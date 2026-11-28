@@ -5,19 +5,31 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
+
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
+	finaljobcontract "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 )
 
 type countingSegmentPreparer struct {
 	calls int
 }
 
-func (p *countingSegmentPreparer) PrepareFinalJobVideoSegment(_ context.Context, _ FinalJobRuntimeAssetV1, _ FinalJobVideoSegmentRequest) (FinalJobRuntimeAssetV1, error) {
+func (p *countingSegmentPreparer) PrepareFinalJobVideoSegment(_ context.Context, _ FinalJobRuntimeAssetV1, request FinalJobVideoSegmentRequest) (FinalJobRuntimeAssetV1, error) {
 	p.calls++
-	return FinalJobRuntimeAssetV1{}, nil
+	return finaljobcontract.RuntimeAssetFromMap(map[string]any{
+		"asset_id": "prepared-stock-fragment", "sha256": strings.Repeat("a", 64),
+		"size_bytes": int64(4096), "kind": "video", "role": "clip",
+		"source_uri":  "https://objectstore.example/prepared-stock-fragment",
+		"duration_us": int64(5_000_000), "frame_count": request.FrameCount,
+		"profile_id": kernelmedia.AssemblyMediaContractID, "copy_eligible": true,
+		"first_frame_keyframe": true, "closed_gop": true,
+		"timeline_revision": request.TimelineRevision, "timeline_sha256": request.TimelineSHA256,
+		"timeline_start_frame": request.TimelineStartFrame,
+	})
 }
 
-// stockBackedFinalJobPlan is the r14 shape: every scene carries a concrete
-// stock binding, so every video segment references a Master-owned stock file.
+// stockBackedFinalJobPlan models a concrete stock binding selected by the
+// producer. It remains a remote source and must not be prepared locally.
 func stockBackedFinalJobPlan(t *testing.T) (string, []any) {
 	t.Helper()
 	stockSHA := strings.Repeat("d", 64)
@@ -53,21 +65,16 @@ func stockBackedFinalJobPlan(t *testing.T) (string, []any) {
 	return string(raw), runtimeAssets
 }
 
-// TestPrepareFinalJobVideoSegmentsLeavesStockToMaster pins the r14 closure: a
-// concrete stock binding is a Master-owned source, exactly like a
-// stock_pool_slot. It must not be downloaded or cut locally and it must remain
-// in the plan and in the runtime assets, otherwise the handoff fails after a
-// successful render (`segment-0003 unexpectedly references stock`).
-func TestPrepareFinalJobVideoSegmentsLeavesStockToMaster(t *testing.T) {
+func TestPrepareFinalJobVideoSegmentsKeepsConcreteStockRemote(t *testing.T) {
 	rawPlan, runtimeAssets := stockBackedFinalJobPlan(t)
 	preparer := &countingSegmentPreparer{}
 
 	preparedPlan, preparedAssets, err := prepareFinalJobVideoSegments(context.Background(), rawPlan, runtimeAssets, preparer)
 	if err != nil {
-		t.Fatalf("prepareFinalJobVideoSegments: %v: a stock-backed plan must reach the Master", err)
+		t.Fatalf("prepareFinalJobVideoSegments: %v", err)
 	}
 	if preparer.calls != 0 {
-		t.Fatalf("preparer calls = %d, want 0: stock bytes must never enter the local fragment path", preparer.calls)
+		t.Fatalf("preparer calls = %d, want 0 for a remote stock binding", preparer.calls)
 	}
 
 	var plan finalJobCompiledPlan
@@ -79,7 +86,7 @@ func TestPrepareFinalJobVideoSegmentsLeavesStockToMaster(t *testing.T) {
 		t.Fatalf("segment binding = %q/%s, want the unchanged stock asset", segment.AssetID, segment.SHA256)
 	}
 	if segment.SourceInUS != 0 || segment.SourceDurationUS != 5_000_000 || segment.FrameCount != 120 {
-		t.Fatalf("stock window = %d + %d over %d frames, want the untouched 0 + 5000000 over 120",
+		t.Fatalf("stock window = %d + %d over %d frames, want 0 + 5000000 over 120",
 			segment.SourceInUS, segment.SourceDurationUS, segment.FrameCount)
 	}
 	var sawStock, sawAudio bool
@@ -113,9 +120,44 @@ func TestPrepareFinalJobVideoSegmentsLeavesStockToMaster(t *testing.T) {
 		}
 	}
 	if !keptStock {
-		t.Fatalf("prepared runtime assets lost the stock Drive reference: %+v", preparedAssets)
+		t.Fatalf("prepared runtime assets lost the remote stock reference: %+v", preparedAssets)
 	}
 	if !keptAudio {
 		t.Fatalf("prepared runtime assets lost the final audio reference: %+v", preparedAssets)
+	}
+}
+
+func TestPrepareFinalJobVideoSegmentsUsesRawPreparedAssetKey(t *testing.T) {
+	rawPlan, runtimeAssets := stockBackedFinalJobPlan(t)
+	stock := runtimeAssets[0].(map[string]any)
+	stock["role"] = "clip"
+	preparer := &countingSegmentPreparer{}
+
+	preparedPlan, _, err := prepareFinalJobVideoSegments(context.Background(), rawPlan, runtimeAssets, preparer)
+	if err != nil {
+		t.Fatalf("prepareFinalJobVideoSegments: %v", err)
+	}
+	if preparer.calls != 1 {
+		t.Fatalf("preparer calls = %d, want 1 for a clip segment", preparer.calls)
+	}
+	var plan finalJobCompiledPlan
+	if err := json.Unmarshal([]byte(preparedPlan), &plan); err != nil {
+		t.Fatalf("decode prepared plan: %v", err)
+	}
+	segment := plan.VideoTracks[0].Segments[0]
+	if segment.AssetID != "prepared-stock-fragment" {
+		t.Fatalf("segment asset id = %q, want prepared-stock-fragment", segment.AssetID)
+	}
+	found := false
+	for _, asset := range plan.Assets {
+		if asset.AssetID == segment.AssetID {
+			found = true
+			if asset.AssetKey != asset.AssetID {
+				t.Fatalf("prepared asset key = %q, want raw asset id %q", asset.AssetKey, asset.AssetID)
+			}
+		}
+	}
+	if !found {
+		t.Fatalf("prepared plan has no asset for segment %q: %+v", segment.AssetID, plan.Assets)
 	}
 }

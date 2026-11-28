@@ -72,18 +72,19 @@ func prepareFinalJobVideoSegments(ctx context.Context, plan *FinalJobCompiledPla
 		}
 		refs[id] = asset
 	}
+	originalAssets := make(map[string]FinalJobPlanAsset, len(plan.Assets))
+	for _, asset := range plan.Assets {
+		originalAssets[asset.AssetID] = asset
+	}
 
 	preparedAssets := make(map[string]FinalJobPlanAsset, len(plan.VideoTracks[0].Segments)+1)
 	preparedRefs := make([]finaljob.RuntimeAssetV1, 0, len(plan.VideoTracks[0].Segments)+1)
 	// Phase 1 — validate every binding and describe the work. This is cheap and
 	// sequential, and it fails before any expensive preparation starts.
 	work := make([]finalJobSegmentWork, 0, len(plan.VideoTracks[0].Segments))
-	// stockBacked marks placements whose bytes stay Master-owned. A concrete
-	// stock binding is not a stock_pool_slot: the stockpipeline picked one file
-	// and the Master downloads, cuts and loops it itself. The Producer has no
-	// certified fragment for those bytes and must not create one (r14: every
-	// scene carried a stock binding, so refusing them failed the whole handoff
-	// after a successful render).
+	// Concrete stock bindings stay Master-owned: the remote worker already has
+	// their canonical source identity and can fetch/cut them without uploading
+	// duplicate local fragments. Opaque stock_pool_slot refs are handled below.
 	stockBacked := make(map[int]bool, len(plan.VideoTracks[0].Segments))
 	for index := range plan.VideoTracks[0].Segments {
 		segment := &plan.VideoTracks[0].Segments[index]
@@ -197,8 +198,7 @@ func prepareFinalJobVideoSegments(ctx context.Context, plan *FinalJobCompiledPla
 	}
 
 	// Preserve the one final audio asset, then add only the fragments referenced
-	// by the executable plan. Original stock, clip, and overlay sources no
-	// longer cross the FINALIZE boundary.
+	// by the executable plan. Concrete stock bindings remain Master-owned.
 	var audioAsset *FinalJobPlanAsset
 	for index := range plan.Assets {
 		if plan.Assets[index].AssetID == plan.FinalAudio.AssetID {
@@ -212,12 +212,6 @@ func prepareFinalJobVideoSegments(ctx context.Context, plan *FinalJobCompiledPla
 	}
 	// The producer re-binds the plan through the SAME asset registry the
 	// payload builder filled: one identity rule, one dedupe rule, one order.
-	// Stock placements keep their original plan asset and runtime reference:
-	// their bytes never become a producer fragment.
-	originalAssets := make(map[string]FinalJobPlanAsset, len(plan.Assets))
-	for _, asset := range plan.Assets {
-		originalAssets[asset.AssetID] = asset
-	}
 	assets := &finalJobPlanAssets{}
 	if err := assets.set([]FinalJobPlanAsset{*audioAsset}); err != nil {
 		return nil, fmt.Errorf("final_job compiled plan final audio: %w", err)
@@ -293,6 +287,11 @@ func finalJobPreparedSegmentRole(segmentID string, source map[string]any) (strin
 	switch role {
 	case "overlay_timeline":
 		return "overlay", nil
+	case "stock":
+		// The output is now a content-addressed certified fragment. Keeping
+		// role=stock would make Master require a Drive identity and download
+		// the original bytes again, bypassing this prepared artifact.
+		return "clip", nil
 	case "clip", "overlay":
 		return role, nil
 	default:
@@ -390,7 +389,7 @@ func finalJobPreparedSegmentAsset(raw map[string]any, request FinalJobVideoSegme
 	ref["asset_id"], ref["sha256"], ref["size_bytes"], ref["source_uri"] = id, sha, size, source
 	delete(ref, "local_path")
 	asset := FinalJobPlanAsset{
-		AssetID: id, AssetKey: "SHA256:" + sha, SHA256: sha, SizeBytes: size,
+		AssetID: id, AssetKey: id, SHA256: sha, SizeBytes: size,
 		Kind: "video", MIME: "video/mp4", DurationUS: durationUS, Width: delivery.Width, Height: delivery.Height,
 		ProfileID: delivery.ID, FrameCount: frameCount,
 		TimelineRevision: request.TimelineRevision, TimelineSHA256: strings.ToLower(request.TimelineSHA256),

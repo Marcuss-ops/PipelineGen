@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 )
 
 // TestFinalJobRenderArtifactRefUsesTheCertifiedObjectStore pins DEMOL-03 step
@@ -38,5 +39,16 @@ func TestFinalJobRenderArtifactRefUsesTheCertifiedObjectStore(t *testing.T) {
 	uri, _ := ref["source_uri"].(string)
 	if !strings.HasPrefix(uri, "https://objects.example/objects/") || !strings.Contains(uri, "sig=") {
 		t.Fatalf("source_uri = %q, want the signed object-store locator", uri)
+	}
+}
+
+func TestExposeFinalJobTypedSourceURLsMirrorsSignedLocatorIntoLegacyURL(t *testing.T) {
+	source := "https://objects.example/objects/sha256?expires=123&sig=abc"
+	assets := []finaljob.RuntimeAssetV1{{
+		AssetID: "prepared-fragment", URL: "velox-asset://prepared-fragment", SourceURI: source,
+	}}
+	exposeFinalJobTypedSourceURLs(assets)
+	if assets[0].URL != source {
+		t.Fatalf("legacy URL = %q, want the signed HTTPS source URI", assets[0].URL)
 	}
 }

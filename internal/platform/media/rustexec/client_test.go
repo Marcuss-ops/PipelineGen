@@ -21,7 +21,18 @@ type fakeRunner struct {
 }
 
 func (f *fakeRunner) Run(_ context.Context, _ string, input []byte) ([]byte, []byte, error) {
-	f.input = input
+	var req request
+	_ = json.Unmarshal(input, &req)
+	if f.input == nil || req.Operation == OperationProbe && f.input == nil {
+		f.input = input
+	}
+	if req.Operation == OperationProbe {
+		var existing response
+		if json.Unmarshal(f.stdout, &existing) == nil && existing.Metadata != nil {
+			return f.stdout, f.stderr, f.err
+		}
+		return []byte(`{"ok":true,"operation":"probe","metadata":{"video_extradata_sha256":"` + kernelmedia.CanonicalVideoExtradataSHA256 + `"}}`), nil, f.err
+	}
 	return f.stdout, f.stderr, f.err
 }
 
@@ -54,7 +65,7 @@ func TestNormalizeHonorsDisableDuration(t *testing.T) {
 
 	opts := mediaexec.NormalizeOptions{
 		Duration: 30, DisableDuration: true, KeepAudio: true,
-		Policy: mediaexec.EncoderPolicy{Codec: "h264_nvenc", Preset: "p1", CRF: 23},
+		Policy: mediaexec.EncoderPolicy{Codec: "libx264", Preset: "veryfast", CRF: 23},
 	}
 	if err := processor.Normalize(context.Background(), "in.mp4", "out.mp4", opts); err != nil {
 		t.Fatalf("Normalize() error = %v", err)

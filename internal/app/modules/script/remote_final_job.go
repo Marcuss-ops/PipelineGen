@@ -323,7 +323,20 @@ func attachFinalJobDriveSourcesV1(finalize *scriptgen.FinalJobFinalizeV1) error 
 			}
 			asset.URL = "velox-drive://" + strings.TrimSpace(asset.DriveFileID)
 		} else {
-			asset.URL = "velox-asset://" + strings.TrimSpace(asset.AssetID)
+			// Master 51 resolves the worker-facing url field and falls back to
+			// master_asset_bridge for velox-asset:// placeholders. Keep the
+			// producer-authorized object-store locator in url and uri as well as
+			// source_uri so deployed resolver variants can download prepared,
+			// content-addressed fragments without the local asset bridge.
+			asset.URL = source
+			uri, err := json.Marshal(source)
+			if err != nil {
+				return fmt.Errorf("encode final-job asset URI %q: %w", asset.AssetID, err)
+			}
+			if asset.Additional == nil {
+				asset.Additional = make(map[string]json.RawMessage)
+			}
+			asset.Additional["uri"] = uri
 			asset.DriveFileID = ""
 		}
 	}

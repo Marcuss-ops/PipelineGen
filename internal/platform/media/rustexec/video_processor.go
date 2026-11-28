@@ -14,6 +14,8 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
 	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
+	kerneldigest "github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"go.uber.org/zap"
 )
 
@@ -132,7 +134,10 @@ func (p *VideoProcessor) Normalize(ctx context.Context, input, output string, op
 	if err != nil {
 		return err
 	}
-	return p.run(ctx, request{
+	if err := validateCanonicalEncode(codec, preset, crf, profile); err != nil {
+		return err
+	}
+	if err := p.run(ctx, request{
 		Operation: "normalize", SourcePath: input, OutputPath: output,
 		Width: uint32(profile.Width), Height: uint32(profile.Height), FPSNum: uint32(profile.FPSNum), FPSDen: uint32(profile.FPSDen),
 		KeyframeInterval: uint32(profile.KeyframeInterval),
@@ -140,7 +145,10 @@ func (p *VideoProcessor) Normalize(ctx context.Context, input, output string, op
 		SampleRate: uint32(profile.SampleRate), Channels: uint32(profile.Channels),
 		Codec: codec, Preset: preset, CRF: crf,
 		DurationSec: durationSeconds(opts), KeepAudio: opts.KeepAudio,
-	})
+	}); err != nil {
+		return err
+	}
+	return p.verifyCanonicalVideoOutput(ctx, output)
 }
 
 func durationSeconds(opts mediaexec.NormalizeOptions) float64 {
@@ -231,7 +239,10 @@ func (p *VideoProcessor) CutAndNormalize(ctx context.Context, input, output, sta
 	if err != nil {
 		return err
 	}
-	return p.run(ctx, request{
+	if err := validateCanonicalEncode(codec, preset, crf, profile); err != nil {
+		return err
+	}
+	if err := p.run(ctx, request{
 		Operation: "cut_and_normalize", SourcePath: input, OutputPath: output,
 		StartSec: startSec, EndSec: endSec, NoAudio: opts.NoAudio,
 		Width: uint32(profile.Width), Height: uint32(profile.Height), FPSNum: uint32(profile.FPSNum), FPSDen: uint32(profile.FPSDen),
@@ -239,7 +250,38 @@ func (p *VideoProcessor) CutAndNormalize(ctx context.Context, input, output, sta
 		AudioCodec:       profile.AudioCodec, AudioBitrate: profile.AudioBitrate,
 		SampleRate: uint32(profile.SampleRate), Channels: uint32(profile.Channels),
 		Codec: codec, Preset: preset, CRF: crf,
-	})
+	}); err != nil {
+		return err
+	}
+	return p.verifyCanonicalVideoOutput(ctx, output)
+}
+
+func validateCanonicalEncode(codec, preset string, crf int, profile mediaexec.VideoProfile) error {
+	contract := kernelmedia.DefaultAssemblyMediaContractV2()
+	if !kernelmedia.IsCanonicalVideoEncoder(codec, preset, crf) {
+		return fmt.Errorf("CANONICAL_VIDEO_ENCODER_REQUIRED: expected %s/%s/crf%d, got %s/%s/crf%d", kernelmedia.CanonicalVideoCodec, kernelmedia.CanonicalVideoPreset, kernelmedia.CanonicalVideoCRF, codec, preset, crf)
+	}
+	if profile.Width != contract.Width || profile.Height != contract.Height || profile.FPSNum != contract.FPS.Num || profile.FPSDen != contract.FPS.Den || profile.KeyframeInterval != contract.KeyframeInterval {
+		return fmt.Errorf("CANONICAL_VIDEO_PROFILE_REQUIRED: expected %dx%d@%d/%d GOP %d", contract.Width, contract.Height, contract.FPS.Num, contract.FPS.Den, contract.KeyframeInterval)
+	}
+	return nil
+}
+
+func (p *VideoProcessor) verifyCanonicalVideoOutput(ctx context.Context, path string) error {
+	result, err := p.client.call(ctx, request{Operation: OperationProbe, SourcePath: path})
+	if err != nil {
+		_ = os.Remove(path)
+		return fmt.Errorf("probe encoded video output: %w", err)
+	}
+	if result.Metadata == nil || !kerneldigest.IsCanonicalSHA256(result.Metadata.VideoExtradataSHA256) || result.Metadata.VideoExtradataSHA256 != kernelmedia.CanonicalVideoExtradataSHA256 {
+		got := ""
+		if result.Metadata != nil {
+			got = result.Metadata.VideoExtradataSHA256
+		}
+		_ = os.Remove(path)
+		return fmt.Errorf("CANONICAL_VIDEO_EXTRADATA_MISMATCH: output avcC SHA-256 %q, expected %s", got, kernelmedia.CanonicalVideoExtradataSHA256)
+	}
+	return nil
 }
 
 func (p *VideoProcessor) RemuxHLS(ctx context.Context, sourceURL, output string) error {

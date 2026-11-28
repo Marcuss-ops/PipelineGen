@@ -17,6 +17,7 @@ import (
 	"testing"
 
 	ytcfg "github.com/Marcuss-ops/PipelineGen/internal/platform/config"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/process"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/ytdlp"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -424,10 +425,22 @@ done
 cp "$src" "$dest"
 `
 
-// TestCutSectionLocal_UsesConfiguredNVENCPreset pins the wiring: the NVENC
-// leg execs -preset with the operator knob value on the very first ffmpeg
-// invocation (no fallback run when NVENC succeeds).
-func TestCutSectionLocal_UsesConfiguredNVENCPreset(t *testing.T) {
+type canonicalSectionRunner struct {
+	delegate   ProcessRunner
+	ffmpegArgs []string
+}
+
+func (r *canonicalSectionRunner) Run(ctx context.Context, name string, args []string, opts process.Options) (*process.Result, error) {
+	if strings.HasSuffix(name, "ffprobe") || name == "ffprobe" {
+		return &process.Result{ExitCode: 0, Stdout: `{"streams":[{"extradata_hash":"SHA256:7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"}]}`}, nil
+	}
+	r.ffmpegArgs = append([]string(nil), args...)
+	return r.delegate.Run(ctx, name, args, opts)
+}
+
+// TestCutSectionLocal_UsesCanonicalEncoderAndVerifiesExtradata pins the
+// local mirror cut to the certified libx264 lane and its exact avcC digest.
+func TestCutSectionLocal_UsesCanonicalEncoderAndVerifiesExtradata(t *testing.T) {
 	workDir := t.TempDir()
 	script := filepath.Join(workDir, "ffmpeg")
 	if err := os.WriteFile(script, []byte(fakeFFMPEGArgvScript), 0o755); err != nil {
@@ -436,18 +449,23 @@ func TestCutSectionLocal_UsesConfiguredNVENCPreset(t *testing.T) {
 	t.Setenv("FFMPEG_PATH", script)
 	argvFile := filepath.Join(workDir, "argv")
 	t.Setenv("FFMPEG_ARGV", argvFile)
-	t.Setenv(EnvNVENCPreset, "p3")
 
 	src := filepath.Join(workDir, "src.mp4")
 	require.NoError(t, os.WriteFile(src, []byte("fake-source-bytes"), 0o644))
 	d := newTestDownloaderCfg(t, &ytcfg.Config{}, defaultRunner{})
+	runner := &canonicalSectionRunner{delegate: defaultRunner{}}
+	d.runner = runner
 	dest := filepath.Join(workDir, "cut.mp4")
 	require.NoError(t, d.cutSectionLocal(context.Background(), src, dest, sectionRange{start: 60, end: 65}))
+	argv := strings.Join(runner.ffmpegArgs, "\n")
+	assert.Contains(t, argv, "libx264")
+	assert.Contains(t, argv, "veryfast")
+	assert.Contains(t, argv, "-crf\n23")
+	assert.Contains(t, argv, "-video_track_timescale\n90000")
+	assert.NotContains(t, argv, "h264_nvenc")
 	argvRaw, err := os.ReadFile(argvFile)
 	require.NoError(t, err)
-	argv := string(argvRaw)
-	assert.Contains(t, argv, "h264_nvenc", "cut must try the NVENC leg first, got:\n%s", argv)
-	assert.Contains(t, argv, "-preset\np3\n", "cut must exec the configured NVENC preset, got:\n%s", argv)
+	assert.NotContains(t, string(argvRaw), "h264_nvenc")
 }
 
 // TestDownloadSections_ViaMirror_NoSectionReencode pins the October 2026

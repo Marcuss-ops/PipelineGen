@@ -194,7 +194,18 @@ func (r *SQLiteStore) FinalizeAggregateParent(ctx context.Context, id string, ta
 		// not a flip race and does NOT bump a separate counter.
 		return fmt.Errorf("%w: parent %q status=%q not in (WAITING_CHILDREN|RUNNING|FINALIZING|SUCCEEDED), or parent_state not awaiting", domainremote.ErrAggregateCASConflict, id, currentStatus)
 	}
-	if err := persistJobResult(ctx, tx, id, 0, resultJSON); err != nil {
+	// Aggregate finalization is a later execution phase than the worker's
+	// waiting_children result. Keep its result ahead of that earlier snapshot
+	// for readers that select the latest row by attempt.
+	resultAttempt := 1
+	if hasSQLiteTable(ctx, tx, "job_results") {
+		if err := tx.QueryRowContext(ctx,
+			`SELECT COALESCE(MAX(attempt), 0) + 1 FROM job_results WHERE job_id = ?`, id,
+		).Scan(&resultAttempt); err != nil {
+			return fmt.Errorf("terminalFlip: read result attempt: %w", err)
+		}
+	}
+	if err := persistJobResult(ctx, tx, id, resultAttempt, resultJSON); err != nil {
 		return fmt.Errorf("terminalFlip: persist result: %w", err)
 	}
 

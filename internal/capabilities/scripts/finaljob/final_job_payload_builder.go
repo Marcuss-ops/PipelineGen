@@ -585,6 +585,11 @@ func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.Ge
 		if err != nil {
 			return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, fmt.Errorf("prepare non-stock final_job segments: %w", err)
 		}
+		// Prepared refs are added after the initial source-URL projection.
+		// Mirror their signed HTTPS source_uri into url as well: deployed
+		// Master workers that predate source_uri propagation otherwise fall
+		// back to master_asset_bridge for the velox-asset:// placeholder.
+		exposeFinalJobTypedSourceURLs(runtimeAssets)
 	}
 	compiledPlan, compiledPlanSHA, err := marshalFinalJobCompiledPlan(compiledPlanObject)
 	if err != nil {

@@ -49,7 +49,11 @@ func BuildOverlayPlanV2Request(
 	// just those two categories; phrases, maps, images and every other lane keep
 	// the caller's toggles.
 	localizedSourceEditorial := isLocalizedSourceEditorial(result.Editorial, language)
-	if localizedSourceEditorial {
+	// Editorial cards also require a certified manifest. When best-effort
+	// extraction produced no manifest, keep the rest of the overlay plan usable
+	// by disabling only the two lanes that have no source data to project.
+	missingEditorial := result.Editorial == nil
+	if localizedSourceEditorial || missingEditorial {
 		canvas = withoutSourceEditorialCategories(canvas)
 	}
 	canvasWire, err := OverlayPlanCanvas(canvas)
@@ -123,7 +127,7 @@ func BuildOverlayPlanV2Request(
 			TimelineStartUS:    bounds[0],
 			DurationUS:         bounds[1] - bounds[0],
 		}
-		if localizedSourceEditorial {
+		if localizedSourceEditorial || missingEditorial {
 			wire.OverlayCategories = withoutSourceEditorialWireCategories(wire.OverlayCategories)
 		}
 		if raw, ok := rawByScene[sceneID]; ok {

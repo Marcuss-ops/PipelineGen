@@ -208,6 +208,19 @@ func (h *GenerateJobHandler) Handle(
 		}
 		return nil, fmt.Errorf("generate job handler: decode envelope: %w", err)
 	}
+	if env.FinalJob && len(env.Items) > 1 {
+		const code = "FINAL_JOB_BATCH_UNSUPPORTED"
+		const message = "final_job requires a single item; submit one final job per item or use one item with multiple output languages"
+		if run != nil && h.runRepo != nil {
+			noteRunLedgerFailure(h.log, "fail_run", run.ID, h.runRepo.FailRun(ctx, scriptgen.FailRunInput{
+				RunID:        run.ID,
+				FailedStage:  scriptgen.StageFailed,
+				ErrorCode:    code,
+				ErrorMessage: message,
+			}))
+		}
+		return nil, job.NewClassifiedFailure(job.FailureConfiguration, "FINALIZING", code, message)
+	}
 
 	if h.log != nil {
 		h.log.Info("handling script.generate job",

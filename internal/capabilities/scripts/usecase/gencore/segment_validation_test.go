@@ -396,7 +396,7 @@ func TestEngineGenerate_RepairPromptReportsShortfallAndContinuesDraft(t *testing
 		t.Fatalf("generation calls=%d, want initial draft and one repair", len(requests))
 	}
 	repair := requests[1].SegmentAssignment + "\n" + requests[1].Prompt
-	for _, required := range []string{"300 words", "short by 150 words", "Existing draft to continue", draft} {
+	for _, required := range []string{"300 words", "short by 150 words", "aim for about 600", "Existing draft to continue", draft} {
 		if !strings.Contains(repair, required) {
 			t.Errorf("repair prompt missing %q: %s", required, repair)
 		}

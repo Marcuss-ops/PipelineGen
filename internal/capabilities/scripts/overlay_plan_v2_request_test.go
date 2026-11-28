@@ -359,6 +359,32 @@ func TestBuildOverlayPlanV2RequestDisablesSourceEditorialForLocalizedPlan(t *tes
 	require.Equal(t, "disabled", request.Scenes[0].OverlayCategories[string(scriptpkg.OverlayCategoryBullets)])
 }
 
+func TestBuildOverlayPlanV2RequestDisablesEditorialLanesWithoutManifest(t *testing.T) {
+	result := &GenerateResult{SourceLanguage: "en"}
+	scene := Scene{
+		ID: "scene-1", DurationMS: 2_000, ExecutionMode: "body",
+		Text: map[Language]string{"en": "Mike Tyson began boxing in Brooklyn."},
+	}
+	canvas := OverlayCanvasSpec{
+		Width: 1920, Height: 1080, FPSNum: 24, FPSDen: 1,
+		OverlayCategories: map[scriptpkg.OverlayCategory]scriptpkg.Toggle{
+			scriptpkg.OverlayCategoryTitles:  scriptpkg.ToggleEnabled,
+			scriptpkg.OverlayCategoryBullets: scriptpkg.ToggleEnabled,
+			scriptpkg.OverlayCategoryPhrases: scriptpkg.ToggleEnabled,
+			scriptpkg.OverlayCategoryImages:  scriptpkg.ToggleEnabled,
+		},
+	}
+	request, err := buildOverlayPlanV2Request(result, "en", canvas, "plan-1", "video-1", "project-1", "seed-1",
+		[]Scene{scene}, nil, nil, nil, map[string][2]int64{"scene-1": {0, 2_000_000}})
+	require.NoError(t, err)
+	require.Equal(t, "disabled", request.Canvas.OverlayCategories[string(scriptpkg.OverlayCategoryTitles)])
+	require.Equal(t, "disabled", request.Canvas.OverlayCategories[string(scriptpkg.OverlayCategoryBullets)])
+	require.Equal(t, "enabled", request.Canvas.OverlayCategories[string(scriptpkg.OverlayCategoryPhrases)])
+	require.Equal(t, "enabled", request.Canvas.OverlayCategories[string(scriptpkg.OverlayCategoryImages)])
+	require.Equal(t, "disabled", request.Scenes[0].OverlayCategories[string(scriptpkg.OverlayCategoryTitles)])
+	require.Equal(t, "disabled", request.Scenes[0].OverlayCategories[string(scriptpkg.OverlayCategoryBullets)])
+}
+
 // bulletStyleFixture builds the smallest plan that projects one bullet, so the
 // per-bullet tests exercise the real envelope instead of a hand-built wire.
 func bulletStyleFixture(t *testing.T, styles []scriptpkg.EditorialBulletStyle) (overlayplan.V2Request, error) {

@@ -27,6 +27,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/mutations"
@@ -219,6 +220,29 @@ func TestReprocessExecute_UploadDriveFalse_SetsSkipPublish(t *testing.T) {
 	}
 	if disp.calledCount != 1 {
 		t.Errorf("dispatcher.EnqueueAndIndex called %d times, want 1 (local rendition still persisted)", disp.calledCount)
+	}
+}
+
+func TestReprocessExecute_UploadDriveFailsClosedWhenPublishFailed(t *testing.T) {
+	t.Parallel()
+	clip, _ := driveBackedClip(t, "clip-publish-failed")
+	proc := &fakeReprocessProcessor{result: &detail.ProcessResult{
+		Status: "processed", LocalPath: "out/result.mp4", ContentSHA256: "new-hash",
+		Error: "drive upload failed: destination unavailable",
+	}}
+	uc, _, disp := newReprocessTestUC(t, clip, proc, &fakeReprocessReader{body: "staged bytes"})
+
+	_, err := uc.Execute(context.Background(), ReprocessRequest{
+		ClipID: "clip-publish-failed", Source: "clip_drive", Force: true, UploadDrive: true,
+	})
+	if err == nil || !strings.Contains(err.Error(), "reprocess publish failed") {
+		t.Fatalf("Execute() error = %v, want fail-closed publish error", err)
+	}
+	if disp.calledCount != 0 {
+		t.Fatalf("dispatcher called %d times after Drive publish failure, want 0", disp.calledCount)
+	}
+	if got := clip.ContentHash(); got != "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" {
+		t.Fatalf("clip content hash changed to %q despite Drive publish failure", got)
 	}
 }
 

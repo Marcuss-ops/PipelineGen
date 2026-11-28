@@ -373,7 +373,7 @@ func (p *Processor) applyPerceptualDuplicate(ctx context.Context, input *detail.
 // stays "processed", so the lifecycle gate remains the single canonical place
 // that flips to a required Drive-upload error.
 func (p *Processor) publishProcessedAsset(ctx context.Context, input *detail.ProcessInput, result *detail.ProcessResult, processedPath string) {
-	if input.FolderID == "" {
+	if input.FolderID == "" && strings.TrimSpace(input.Destination) == "" {
 		return
 	}
 	if input.SkipPublish {

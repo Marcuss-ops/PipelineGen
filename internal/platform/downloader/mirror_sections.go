@@ -35,7 +35,6 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/process"
 )
 
@@ -266,12 +265,9 @@ func (d *YTDLPDownloader) ensureFullSourceCached(ctx context.Context, videoURL, 
 	return entry, nil
 }
 
-// cutSectionLocal cuts [r.start,r.end) from the mirrored full source into
-// destPath (a .mp4 file) with a single GPU-accelerated re-encode when
-// available, falling back to libx264 on CPU-only hosts. The re-encode keeps
-// the exact-start guarantee the staging layer requires (the same guarantee
-// --force-keyframes-at-cuts provided on the network path), but runs at NVENC
-// speed on the already-local bytes instead of after a network fetch.
+// cutSectionLocal cuts [r.start,r.end) from the mirrored full source into a
+// canonical, assembly-ready fragment. These files may flow into final-job
+// assets, so an intermediate NVENC lane is not safe here.
 func (d *YTDLPDownloader) cutSectionLocal(ctx context.Context, srcPath, destPath string, r sectionRange) error {
 	if err := os.MkdirAll(filepath.Dir(destPath), 0o755); err != nil {
 		return fmt.Errorf("cut section mkdir: %w", err)
@@ -281,49 +277,54 @@ func (d *YTDLPDownloader) cutSectionLocal(ctx context.Context, srcPath, destPath
 	durArg := strconv.FormatFloat(duration, 'f', 3, 64)
 	ff := ffmpegPath()
 	cutTimeout := 20 * time.Minute
-	// Encoder policy is owned by the central resolver (percheck_video_encoder_policy):
-	// the NVENC leg uses the canonical NVENC constant and the CPU fallback uses the
-	// downloader's configured codec/preset/CRF (resolved from cfg.Video at
-	// construction) instead of call-site literals.
-	policy := d.videoPolicy
-
-	nvencArgs := []string{
+	contract := media.DefaultAssemblyMediaContractV2()
+	args := []string{
 		"-hide_banner", "-y",
 		"-ss", startArg,
 		"-i", srcPath,
 		"-t", durArg,
-		"-c:v", config.EncoderNVENCH264, "-preset", nvencPreset(),
-		"-pix_fmt", "yuv420p",
-		"-c:a", "aac", "-b:a", "128k",
-		destPath,
+		"-map", "0:v:0", "-map", "0:a:0?",
+		"-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=24/1,setsar=1",
+		"-fps_mode", "cfr",
 	}
-	if res, err := d.runner.Run(ctx, ff, nvencArgs, process.Options{Timeout: cutTimeout, CombinedOutput: true}); err == nil && res != nil {
-		if verifyErr := d.verifier.VerifyFile(destPath); verifyErr == nil {
-			return nil
-		} else {
-			_ = os.Remove(destPath)
-			log.Printf("downloader: nvenc section cut failed verification, retrying libx264: %v", verifyErr)
-		}
-	} else if err != nil {
+	args = append(args, media.CanonicalVideoEncoderArgs()...)
+	args = append(args, "-c:a", contract.AudioCodec, "-b:a", contract.AudioBitrate,
+		"-ar", strconv.Itoa(contract.AudioSampleRate), "-ac", strconv.Itoa(contract.AudioChannels),
+		destPath)
+	if _, err := d.runner.Run(ctx, ff, args, process.Options{Timeout: cutTimeout, CombinedOutput: true}); err != nil {
 		_ = os.Remove(destPath)
-		log.Printf("downloader: nvenc section cut failed (%v), falling back to libx264", err)
-	}
-
-	cpuArgs := []string{
-		"-hide_banner", "-y",
-		"-ss", startArg,
-		"-i", srcPath,
-		"-t", durArg,
-		"-c:v", policy.Codec, "-preset", policy.Preset, "-crf", strconv.Itoa(policy.CRF),
-		"-pix_fmt", "yuv420p",
-		"-c:a", "aac", "-b:a", "128k",
-		destPath,
-	}
-	if _, err := d.runner.Run(ctx, ff, cpuArgs, process.Options{Timeout: cutTimeout, CombinedOutput: true}); err != nil {
-		return fmt.Errorf("cut section libx264 fallback: %w", err)
+		return fmt.Errorf("cut section canonical encode: %w", err)
 	}
 	if verifyErr := d.verifier.VerifyFile(destPath); verifyErr != nil {
+		_ = os.Remove(destPath)
 		return verifyErr
+	}
+	probePath := "ffprobe"
+	if strings.ContainsRune(ff, filepath.Separator) {
+		probePath = filepath.Join(filepath.Dir(ff), "ffprobe")
+	}
+	probe, err := d.runner.Run(ctx, probePath, []string{"-v", "error", "-select_streams", "v:0", "-show_streams", "-show_data_hash", "sha256", "-of", "json", destPath}, process.Options{Timeout: time.Minute, CombinedOutput: false})
+	if err != nil {
+		_ = os.Remove(destPath)
+		return fmt.Errorf("probe canonical section output: %w", err)
+	}
+	if probe == nil {
+		_ = os.Remove(destPath)
+		return fmt.Errorf("probe canonical section output: process runner returned no result")
+	}
+	var report struct {
+		Streams []struct {
+			ExtradataHash string `json:"extradata_hash"`
+		} `json:"streams"`
+	}
+	if err := json.Unmarshal([]byte(probe.Stdout), &report); err != nil || len(report.Streams) != 1 {
+		_ = os.Remove(destPath)
+		return fmt.Errorf("probe canonical section output metadata: invalid ffprobe response")
+	}
+	got := strings.TrimPrefix(strings.TrimSpace(report.Streams[0].ExtradataHash), "SHA256:")
+	if got != media.CanonicalVideoExtradataSHA256 {
+		_ = os.Remove(destPath)
+		return fmt.Errorf("canonical section avcC mismatch: got %q, expected %s", got, media.CanonicalVideoExtradataSHA256)
 	}
 	return nil
 }

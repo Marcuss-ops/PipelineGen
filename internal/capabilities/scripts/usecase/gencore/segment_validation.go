@@ -402,9 +402,23 @@ func (e *Engine) generateSegment(
 			if budget.Max > 0 {
 				maxInstruction = fmt.Sprintf("Do not exceed %d words.", budget.Max)
 			}
-			repairSuffix = fmt.Sprintf("\n\nThe previous draft has %d words and is short by %d words. Expand and improve this existing draft into one paragraph of at least %d words (target about %d), preserving its accurate content. Add only supported context from the scene and global source; do not invent facts, repeat ideas, or add filler. %s Return only the completed paragraph, with no heading or second paragraph.\n\nExisting draft to continue:\n%s", actualWords, missingWords, budget.RequestedMin, budget.Target, maxInstruction, draft)
+			repairTarget := budget.Target + 100
+			if budget.Max > 0 && repairTarget > budget.Max-25 {
+				repairTarget = budget.Max - 25
+			}
+			if repairTarget < budget.RequestedMin {
+				repairTarget = budget.RequestedMin
+			}
+			repairSuffix = fmt.Sprintf("\n\nThe previous draft has %d words and is short by %d words. Expand and improve this existing draft into one paragraph of at least %d words (aim for about %d so the finished scene clears the minimum), preserving its accurate content. Add only supported context from the scene and global source; do not invent facts, repeat ideas, or add filler. %s Return only the completed paragraph, with no heading or second paragraph.\n\nExisting draft to continue:\n%s", actualWords, missingWords, budget.RequestedMin, repairTarget, maxInstruction, draft)
 		} else if budget.Max > 0 {
-			repairSuffix = fmt.Sprintf("\n\nThe previous attempt produced %d words and is short by %d words. Regenerate only this segment as one paragraph with at least %d words (target %d) and no more than %d words. Use only supported source facts; do not invent, repeat, or add filler. Do not add headings or a second paragraph.", actualWords, missingWords, budget.RequestedMin, budget.Target, budget.Max)
+			repairTarget := budget.Target + 100
+			if repairTarget > budget.Max-25 {
+				repairTarget = budget.Max - 25
+			}
+			if repairTarget < budget.RequestedMin {
+				repairTarget = budget.RequestedMin
+			}
+			repairSuffix = fmt.Sprintf("\n\nThe previous attempt produced %d words and is short by %d words. Regenerate only this segment as one paragraph with at least %d words (aim for about %d so the finished scene clears the minimum) and no more than %d words. Use only supported source facts; do not invent, repeat, or add filler. Do not add headings or a second paragraph.", actualWords, missingWords, budget.RequestedMin, repairTarget, budget.Max)
 		} else {
 			repairSuffix = fmt.Sprintf("\n\nThe previous attempt produced %d words and is short by %d words. Regenerate only this segment as one paragraph with at least %d words (target about %d). There is no maximum word count. Use only supported source facts; do not invent, repeat, or add filler. Do not add headings or a second paragraph.", actualWords, missingWords, budget.RequestedMin, budget.Target)
 		}

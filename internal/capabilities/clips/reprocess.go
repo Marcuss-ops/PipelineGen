@@ -196,6 +196,9 @@ func (uc *ReprocessUseCase) Execute(ctx context.Context, req ReprocessRequest) (
 	if err != nil {
 		return nil, fmt.Errorf("reprocess failed: %w", err)
 	}
+	if req.UploadDrive && strings.TrimSpace(result.Error) != "" {
+		return nil, fmt.Errorf("reprocess publish failed: %s", strings.TrimSpace(result.Error))
+	}
 
 	// Update clip with result
 	clip.SetLocalPath(result.LocalPath)
