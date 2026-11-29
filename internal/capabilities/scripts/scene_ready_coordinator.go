@@ -160,7 +160,7 @@ func (c *sceneReadyCoordinator) synthesizeLanguage(ctx context.Context, itemIdx 
 		WorkerID: fmt.Sprintf("tts-%d", itemIdx), MetadataJSON: fmt.Sprintf("{\"scene_id\":%q,\"language\":%q}", sceneID, lang),
 	}, func(measureCtx context.Context) error {
 		var err error
-		audioRef, err = c.runner.voiceoverGen.Generate(measureCtx, VoiceoverInput{RunID: c.runID, SceneID: sceneID, Language: lang, Text: text, Project: c.routing.Project, VoiceoverFolderID: c.routing.VoiceoverFolderID, Timing: c.req.Timing, ForceSynthesis: c.req.ForceRefresh})
+		audioRef, err = c.runner.voiceoverGen.Generate(measureCtx, VoiceoverInput{RunID: c.runID, SceneID: sceneID, Language: lang, Text: text, Project: c.routing.Project, VoiceoverFolderID: c.routing.VoiceoverFolderID, TTSRate: c.req.TTSRate, Timing: c.req.Timing, ForceSynthesis: c.req.ForceRefresh})
 		return err
 	})
 	recordSceneStage(ctx, sceneID, kernobs.SceneStageTTS, kernobs.SceneStageTimes{

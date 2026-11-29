@@ -172,8 +172,12 @@ func SceneRenderSpec(req contract.GenerateRequest, scene contract.Scene) kernels
 	// Source footage is a clip that owns its own caption: the yt_ library
 	// clips AND the pipeline-rendered cliprender_* cards (the "main clips" of
 	// a clip_only run). Stock is excluded regardless of attached source clips.
-	sourceFootage := scene.Stock == nil && (scene.ExecutionMode.IsFixedMedia() || (req.MediaMode != kernelscript.MediaModeStockOnly && SceneClipOwnsCaption(scene)))
-	if !sourceFootage || (scene.ExecutionMode.IsFixedMedia() && LocalizedRenderCaptionText(req, scene) == "") {
+	sourceFootage := scene.Stock == nil && (scene.ExecutionMode.IsFixedMedia() || (req.MediaMode != kernelscript.MediaModeStockOnly && (req.MediaMode == kernelscript.MediaModeClipOnly || SceneClipOwnsCaption(scene))))
+	// An empty fixed-media caption suppresses the title-only intro/outro lane.
+	// A body clip in clip_only mode can still carry its source transcript, so
+	// preserve its subtitle request even when it has no generated text.
+	emptyFixedCaption := scene.ExecutionMode.IsFixedMedia() && scene.Role != kernelscript.SceneRoleBody && LocalizedRenderCaptionText(req, scene) == ""
+	if !sourceFootage || emptyFixedCaption {
 		if spec.Subtitles != nil {
 			subtitles := *spec.Subtitles
 			subtitles.Enabled = false
