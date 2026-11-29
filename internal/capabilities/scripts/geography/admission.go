@@ -115,6 +115,7 @@ type enrichRequest struct {
 	level        string
 	mapsOnly     bool
 	sceneTexts   map[int]string
+	documentText string
 	exclusions   *MapCandidateExclusions
 	personTokens map[string]struct{}
 }
