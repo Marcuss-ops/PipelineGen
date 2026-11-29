@@ -5,8 +5,28 @@
 package scriptgeneration
 
 import (
+	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/overlayplan"
+
+	scriptrunner "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runner"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
+
+// The editing-timeline projection moved into overlayplan (it is a pure
+// function over the frozen generate contract). These wrappers keep the
+// historical root names for in-tree callers and tests.
+func BuildEditingTimeline(result *contract.GenerateResult) (*contract.EditingTimelineV1, error) {
+	return overlayplan.BuildEditingTimeline(result)
+}
+
+func validatePlannedEditingSpans(result *contract.GenerateResult) error {
+	return overlayplan.ValidatePlannedEditingSpans(result)
+}
+
+func planOverlayIntentsForAnnotations(snapshot []scriptrunner.SceneTextSnapshot, annotations map[int]*scriptpkg.SceneAnnotations, registry *capmodel.ChrononOverlayRegistry) []capmodel.OverlayIntent {
+	return overlayplan.PlanOverlayIntentsForAnnotations(snapshot, annotations, registry)
+}
 
 type (
 	PhraseAlignmentRequest = overlayplan.PhraseAlignmentRequest

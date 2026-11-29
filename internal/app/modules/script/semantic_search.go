@@ -3,8 +3,8 @@ package script
 import (
 	"time"
 
-	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	documentadapters "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	sqlitescripts "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/scripts"
 	"go.uber.org/zap"
 )
@@ -27,7 +27,7 @@ func WireSemanticSearchPlanner(deps SemanticSearchPlannerDeps) {
 		log.Warn("semantic production search enabled but no internet image searcher is wired")
 		return
 	}
-	batchConfig := scriptgen.DefaultSemanticSearchBatchConfig()
+	batchConfig := semanticplan.DefaultSemanticSearchBatchConfig()
 	if ttl := time.Duration(cfg.Scripts.SemanticPlanCacheTTLSeconds) * time.Second; ttl > 0 {
 		batchConfig.CacheTTL = ttl
 	}
@@ -39,7 +39,7 @@ func WireSemanticSearchPlanner(deps SemanticSearchPlannerDeps) {
 		batchConfig.Cache = sqlitescripts.NewSQLiteSemanticPlanCacheAdapter(cacheDB, batchConfig.CacheTTL, log)
 		cacheLabel = "sqlite"
 	}
-	planner, err := scriptgen.NewSemanticSearchBatchPlanner(documentadapters.NewSemanticAssetSearch(searcher, scorer), batchConfig)
+	planner, err := semanticplan.NewSemanticSearchBatchPlanner(documentadapters.NewSemanticAssetSearch(searcher, scorer), batchConfig)
 	if err != nil {
 		log.Warn("semantic production search batch unavailable", zap.Error(err))
 		return

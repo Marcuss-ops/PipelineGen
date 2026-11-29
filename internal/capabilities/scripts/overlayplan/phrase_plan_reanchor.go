@@ -8,9 +8,152 @@ import (
 	"unicode"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
+
+// materializeExplicitPhraseRequests restores only the operator-authored phrase
+// surfaces that the semantic planner omitted. Their timestamps come from the
+// certified word timing, and their text must already be present in the
+// language-specific scene annotations. It never invents or estimates copy.
+func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contract.GenerateResult, language contract.Language, limit int) {
+	if plan == nil || result == nil {
+		return
+	}
+	limit = capabilityoverlay.EffectivePhraseOverlayLimit(limit)
+	seen := make(map[string]struct{})
+	for _, item := range plan.Items {
+		if isPhraseItem(item) {
+			seen[phraseKey(item.Text)] = struct{}{}
+		}
+		segments, ok := item.Segments()
+		if !ok {
+			continue
+		}
+		for _, segment := range segments {
+			if isPhraseSegment(segment) {
+				seen[phraseKey(segment.Text)] = struct{}{}
+			}
+		}
+	}
+	if len(seen) >= limit {
+		return
+	}
+	timings := make(map[string]capabilityaudio.SceneSpeechTiming, len(result.SceneSpeechTimings))
+	for _, timing := range result.SceneSpeechTimings {
+		timings[timing.SceneID] = timing
+	}
+	var template *capmodel.OverlayItem
+	for index := range plan.Items {
+		if isPhraseItem(plan.Items[index]) {
+			copy := plan.Items[index]
+			template = &copy
+			break
+		}
+	}
+	for _, scene := range result.Scenes {
+		if len(seen) >= limit {
+			return
+		}
+		annotation := annotationsForLanguage(scene, language, result.SourceLanguage)
+		timing, hasTiming := timings[scene.ID]
+		if annotation == nil || !hasTiming || len(timing.Words) == 0 {
+			continue
+		}
+		baseUS := int64(0)
+		if len(timing.Phrases) > 0 {
+			baseUS = timing.Phrases[0].TimelineStartUS
+		} else {
+			for _, resolved := range result.ResolvedScenes {
+				if resolved.ID == scene.ID {
+					baseUS = resolved.TimelineStartUS
+					break
+				}
+			}
+		}
+		for _, phrase := range annotation.ImportantPhrases {
+			if len(seen) >= limit {
+				return
+			}
+			text := strings.TrimSpace(phrase.Text)
+			if text == "" || phrase.Score < 0.999 {
+				continue
+			}
+			key := phraseKey(text)
+			if _, exists := seen[key]; exists {
+				continue
+			}
+			startUS, endUS, err := locateTimedSurface(timing.Words, text, 0)
+			if err != nil || endUS <= startUS {
+				continue
+			}
+			startUS += baseUS
+			endUS += baseUS
+			if overlapsRequiredOverlayWindow(plan.Items, scene.ID, startUS, endUS) {
+				continue
+			}
+			item := capmodel.OverlayItem{
+				ID:      "explicit-phrase-" + digest.SHA256String(scene.ID + "\x00" + key)[:16],
+				SceneID: scene.ID, Kind: "text_phrase", StartUS: startUS,
+				DurationUS: endUS - startUS, TemplateID: "IMPORTANT_PHRASE", PresetID: "phrase_default",
+				MotionID: "typewriter_word_step_short", Text: text,
+				Params: map[string]any{"editorial_candidate": "operator_requested", "priority": 1.2, "phrase_family": "short_phrase"},
+			}
+			if template != nil {
+				styled := *template
+				item.PresetID, item.MotionID = styled.PresetID, styled.MotionID
+				item.MotionParams, item.Style = styled.MotionParams, styled.Style
+				if styled.Params != nil {
+					for name, value := range styled.Params {
+						if name != "editorial_role" && name != "editorial_candidate" && name != "priority" {
+							item.Params[name] = value
+						}
+					}
+				}
+			}
+			item.StartMs = item.StartUS / 1000
+			item.EndMs = (item.StartUS + item.DurationUS + 999) / 1000
+			plan.Items = append(plan.Items, item)
+			seen[key] = struct{}{}
+		}
+	}
+}
+
+// overlapsRequiredOverlayWindow protects the post-compiler phrase recovery
+// path from adding a full-frame phrase over another text surface. In
+// particular, entity cards may be consumed by the audio compiler and a
+// collision there fails late in COMPILING_AUDIO.
+func overlapsRequiredOverlayWindow(items []capmodel.OverlayItem, sceneID string, startUS, endUS int64) bool {
+	for _, item := range items {
+		if item.SceneID != sceneID || item.DurationUS <= 0 {
+			continue
+		}
+		kind := strings.ToLower(strings.TrimSpace(item.Kind))
+		if kind == "entity_card" || kind == "text_phrase" || kind == "phrase_chain" || kind == "mixed_chain" {
+			itemStart, itemEnd := item.StartUSValue(), item.StartUSValue()+item.DurationUS
+			if startUS < itemEnd && itemStart < endUS {
+				return true
+			}
+		}
+		segments, ok := item.Segments()
+		if !ok {
+			continue
+		}
+		for _, segment := range segments {
+			segmentKind := strings.ToLower(strings.TrimSpace(segment.Kind))
+			if segment.DurationUS <= 0 || (segmentKind != "entity_card" && segmentKind != "text_phrase") {
+				continue
+			}
+			segmentEnd := segment.StartUS + segment.DurationUS
+			if startUS < segmentEnd && segment.StartUS < endUS {
+				return true
+			}
+		}
+	}
+	return false
+}
 
 // reanchorPhrasePlanItems makes the certified scene word timing the final
 // authority for phrase-card windows. The Rust planner still selects and writes

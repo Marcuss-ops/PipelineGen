@@ -6,6 +6,7 @@ import (
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // TestReanchorPhrasePlanItemsKeepsPlannerWindowWhenNotAnchored pins the replay
@@ -44,6 +45,63 @@ func TestReanchorPhrasePlanItemsKeepsPlannerWindowWhenNotAnchored(t *testing.T) 
 	}
 	if got := item.Params["phrase_anchor"]; got != "planner_window" {
 		t.Fatalf("phrase_anchor = %v, want planner_window", got)
+	}
+}
+
+func TestMaterializeExplicitPhraseRequestsRestoresMissingGroundedPhrase(t *testing.T) {
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
+		ID: "existing-phrase", SceneID: "scene-1", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE",
+		Text: "first line", StartUS: 2_000_000, DurationUS: 400_000,
+	}}}
+	result := &contract.GenerateResult{
+		SourceLanguage: "en",
+		Scenes: []contract.Scene{{
+			ID: "scene-1", Text: map[contract.Language]string{"en": "first line second phrase"},
+			Annotations: &scriptpkg.SceneAnnotations{Language: "en", ImportantPhrases: []scriptpkg.AnnotationSpan{
+				{Text: "first line", Score: 1},
+				{Text: "second phrase", Score: 1},
+			}},
+		}},
+		ResolvedScenes: []contract.ResolvedScene{{ID: "scene-1", TimelineStartUS: 2_000_000}},
+	}
+	result.SceneSpeechTimings = []capabilityaudio.SceneSpeechTiming{{
+		SceneID: "scene-1", Words: []capabilityaudio.SpeechWordTiming{
+			{Text: "first", StartUS: 0, EndUS: 200_000},
+			{Text: "line", StartUS: 200_000, EndUS: 400_000},
+			{Text: "second", StartUS: 500_000, EndUS: 700_000},
+			{Text: "phrase", StartUS: 700_000, EndUS: 900_000},
+		},
+	}}
+
+	materializeExplicitPhraseRequests(plan, result, "en", 5)
+	if len(plan.Items) != 2 {
+		t.Fatalf("phrase items = %+v, want existing and restored explicit phrase", plan.Items)
+	}
+	got := plan.Items[1]
+	if got.Text != "second phrase" || got.StartUS != 2_500_000 || got.DurationUS != 400_000 {
+		t.Fatalf("restored phrase = %+v, want text and certified word window", got)
+	}
+}
+
+func TestMaterializeExplicitPhraseRequestsSkipsEntityCardCollision(t *testing.T) {
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
+		ID: "entity-card", SceneID: "scene-1", Kind: "entity_card", StartUS: 2_400_000, DurationUS: 700_000,
+	}}}
+	result := &contract.GenerateResult{
+		SourceLanguage: "en",
+		Scenes: []contract.Scene{{
+			ID: "scene-1", Text: map[contract.Language]string{"en": "second phrase"},
+			Annotations: &scriptpkg.SceneAnnotations{Language: "en", ImportantPhrases: []scriptpkg.AnnotationSpan{{Text: "second phrase", Score: 1}}},
+		}},
+		ResolvedScenes: []contract.ResolvedScene{{ID: "scene-1", TimelineStartUS: 2_000_000}},
+	}
+	result.SceneSpeechTimings = []capabilityaudio.SceneSpeechTiming{{SceneID: "scene-1", Words: []capabilityaudio.SpeechWordTiming{
+		{Text: "second", StartUS: 500_000, EndUS: 700_000}, {Text: "phrase", StartUS: 700_000, EndUS: 900_000},
+	}}}
+
+	materializeExplicitPhraseRequests(plan, result, "en", 5)
+	if len(plan.Items) != 1 || plan.Items[0].Kind != "entity_card" {
+		t.Fatalf("items = %+v, wanted colliding phrase omitted", plan.Items)
 	}
 }
 

@@ -133,8 +133,14 @@ type Store interface {
 	// Additive introduction only.
 	FinalizeAttempt(ctx context.Context, cmd FinalizeAttemptCommand) (FinalizeAttemptResult, error)
 
-	// DeadLetter archives a job that exhausted retries into the dead_letter_jobs table.
-	DeadLetter(ctx context.Context, id string, errMsg string) error
+	// There is deliberately NO standalone DeadLetter method on this
+	// contract. dead_letter_jobs is archive state that only means
+	// something together with the terminal transition it explains, so
+	// the archive travels in FinalizeAttemptCommand.DLQPayload and is
+	// written in the SAME fenced transaction. A lease-free archive
+	// writer let a worker whose lease had been stolen record a failure
+	// for a job another worker was still running; removing the method
+	// is what makes that unrepresentable rather than merely discouraged.
 }
 
 // JobBroker is the canonical port under which any persistence

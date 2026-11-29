@@ -184,6 +184,9 @@ type preflightReport struct {
 	StockRefs int                   `json:"stock_refs"`
 	Stock     []stockPreflightCheck `json:"stock,omitempty"`
 	Errors    []string              `json:"errors,omitempty"`
+	// Warnings are contract mismatches the submit can still admit, kept
+	// distinct from Errors so a warning never reads as a pass and never blocks.
+	Warnings []string `json:"warnings,omitempty"`
 
 	// Verified is true only when every declared source was actually read. It
 	// never claims the sources are healthy: Ok answers that.
@@ -250,6 +253,7 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	report.Clips = len(reqs)
 	h.collectPreflightAssets(ctx, reqs, &report)
 	h.collectPreflightStock(ctx, env, &report)
+	collectStockSubtitleWarnings(env, &report)
 	report.OK = len(report.Errors) == 0 && !report.Unverified
 	report.Verified = !report.Unverified
 	return report
@@ -301,6 +305,34 @@ func (h *HandlerGenerate) collectPreflightStock(ctx context.Context, env *script
 			}
 			report.Errors = append(report.Errors, "stock "+stockCheckLabel(check)+": "+strings.Join(check.Problems, "; "))
 		}
+	}
+}
+
+// collectStockSubtitleWarnings names the contract mismatch that made the
+// 2026-11-28 video look broken: a stock-backed item requested
+// subtitles.enabled, but the remote composer deliberately replaces every
+// stock scene's text with a zero-width space (CompositeVideoScene). The render
+// succeeds and only the intro/clip scenes carry captions, so the operator must
+// be told before spending a render — without turning a stylistic
+// contradiction into a hard preflight failure.
+func collectStockSubtitleWarnings(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil {
+		return
+	}
+	for index, item := range env.Items {
+		if item.MediaMode != scriptpkg.MediaModeStockOnly && item.MediaMode != scriptpkg.MediaModeMixed {
+			continue
+		}
+		if item.Output.Render.Subtitles == nil || !item.Output.Render.Subtitles.Enabled {
+			continue
+		}
+		label := strings.TrimSpace(item.ID)
+		if label == "" {
+			label = fmt.Sprintf("items[%d]", index)
+		}
+		report.Warnings = append(report.Warnings, fmt.Sprintf(
+			"%s: media_mode=%s con subtitles.enabled=true — le scene stock restano deliberate caption-free nel render remoto; i sottotitoli coprono solo intro/clip. Rimuovi subtitles.enabled o usa clip_only se il testo deve seguire tutta la narrazione.",
+			label, item.MediaMode))
 	}
 }
 

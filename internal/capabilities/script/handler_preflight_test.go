@@ -2,6 +2,7 @@ package script
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"net/http/httptest"
@@ -215,6 +216,42 @@ func TestScriptPreflightDriveOnlyClipIsAWarning(t *testing.T) {
 	} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)
+		}
+	}
+}
+
+// TestScriptPreflightWarnsStockScenesAreCaptionFree pins the 2026-11-28
+// contract mismatch: stock_only + subtitles.enabled renders, but the remote
+// composer replaces stock text with a zero-width space. The warning must reach
+// the operator (and the submit output) without blocking the job.
+func TestScriptPreflightWarnsStockScenesAreCaptionFree(t *testing.T) {
+	const payload = `{
+  "version": 2,
+  "items": [{
+    "id": "stock-subs",
+    "language": "it",
+    "media_mode": "stock_only",
+    "source": {"type": "text", "topic": "boxe", "source_text": "testo di prova sufficientemente lungo"},
+    "script_params": {"target_words": 150},
+    "output": {
+      "stock_enabled": "enabled",
+      "stock_bindings": [{"asset_id": "asset-stock-1"}],
+      "render": {"enabled": true, "subtitles": {"enabled": true, "mode": "burn"}}
+    }
+  }]
+}`
+	report := preflightReport{Errors: []string{"unverified in this test"}}
+	var env scriptpkg.GenerationEnvelopeV2
+	if err := json.Unmarshal([]byte(payload), &env); err != nil {
+		t.Fatalf("decode payload: %v", err)
+	}
+	collectStockSubtitleWarnings(&env, &report)
+	if len(report.Warnings) != 1 {
+		t.Fatalf("warnings = %v, want one stock/subtitle warning", report.Warnings)
+	}
+	for _, want := range []string{"stock-subs", "media_mode=stock_only", "subtitles.enabled=true", "caption-free"} {
+		if !strings.Contains(report.Warnings[0], want) {
+			t.Fatalf("warning missing %q: %s", want, report.Warnings[0])
 		}
 	}
 }

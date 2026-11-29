@@ -19,6 +19,7 @@ import (
 	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptrunner "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runner"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -200,7 +201,7 @@ type Runner struct {
 	// source queries against the real retrieval provider and records the
 	// measured outcomes. Nil keeps planning offline: the plan and its
 	// feedback stay pending, no second provider call is issued.
-	semanticSearchPlanner *SemanticSearchBatchPlanner
+	semanticSearchPlanner *semanticplan.SemanticSearchBatchPlanner
 
 	log *zap.Logger
 }

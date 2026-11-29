@@ -142,6 +142,9 @@ func Enrich(ctx context.Context, geocoder capabilitygeocoding.Geocoder, annotati
 		// already certified, never by invented geography. The context grows as
 		// coarse places resolve, so a later city lookup sees them.
 		geoContext := sceneGeoContext(annotation)
+		if err := enrichExplicitFollowingPlaceContext(ctx, geocoder, state, annotation, request.sceneTexts[index], language, request.level, index, &geoContext); err != nil {
+			return err
+		}
 		if err := request.enrichEntities(ctx, state, policy, annotation.PrimaryEntities, index, &geoContext); err != nil {
 			return err
 		}
@@ -174,6 +177,80 @@ func Enrich(ctx context.Context, geocoder capabilitygeocoding.Geocoder, annotati
 		}
 	}
 	return nil
+}
+
+// enrichExplicitFollowingPlaceContext uses an explicitly written place after
+// an ambiguous name as a geocoding frame. For example, "Brooklyn, New York
+// City" grounds New York before Brooklyn is looked up, so the provider cannot
+// silently select a same-named locality in Ohio. The contextual place itself
+// is resolved through the configured geocoder; no coordinates are guessed.
+func enrichExplicitFollowingPlaceContext(ctx context.Context, geocoder capabilitygeocoding.Geocoder, state *enrichState, annotation *scriptpkg.SceneAnnotations, text, language, level string, sceneIndex int, geoContext *capabilitygeocoding.Context) error {
+	if annotation == nil || strings.TrimSpace(text) == "" || geoContext == nil {
+		return nil
+	}
+	entities := append(append([]scriptpkg.AnnotatedEntity(nil), annotation.PrimaryEntities...), annotation.SecondaryEntities...)
+	for _, entity := range entities {
+		if entity.Geo != nil || !isPlaceEntityType(entity.Type) {
+			continue
+		}
+		contextName := explicitFollowingPlaceName(text, entity.CanonicalName)
+		if contextName == "" {
+			continue
+		}
+		key := GeocodeCacheKey(language, contextName, capabilitygeocoding.Context{})
+		result, ok := state.resolved[key]
+		if !ok {
+			var err error
+			result, err = geocoder.Geocode(ctx, capabilitygeocoding.Request{Query: contextName, Language: language, Level: level})
+			if errors.Is(err, capabilitygeocoding.ErrNoResult) {
+				continue
+			}
+			if err != nil {
+				return fmt.Errorf("geocode explicit context %q for place %q in scene %d: %w", contextName, entity.CanonicalName, sceneIndex, err)
+			}
+			if err := result.Validate(); err != nil {
+				return fmt.Errorf("geocode explicit context %q returned invalid coordinates: %w", contextName, err)
+			}
+			state.resolved[key] = result
+		}
+		groundedContext := scriptpkg.AnnotatedEntity{CanonicalName: contextName, Type: "LOCATION", Geo: &scriptpkg.GeoCoordinate{
+			Latitude: result.Latitude, Longitude: result.Longitude, DisplayName: result.DisplayName,
+			Scope: result.Scope, Country: result.Country, CountryCode: result.CountryCode, AdminRegion: result.AdminRegion,
+		}}
+		AdoptGeoContext(geoContext, &groundedContext)
+		if strings.TrimSpace(geoContext.Region) != "" || strings.TrimSpace(geoContext.CountryCode) != "" {
+			return nil
+		}
+	}
+	return nil
+}
+
+// explicitFollowingPlaceName returns the capitalized place phrase immediately
+// after "<ambiguous place>,". The phrase is only a provider query; its result
+// must still pass normal geocoder validation before it can affect a lookup.
+func explicitFollowingPlaceName(text, place string) string {
+	place = strings.TrimSpace(place)
+	if place == "" {
+		return ""
+	}
+	lowerText, lowerPlace := strings.ToLower(text), strings.ToLower(place)
+	index := strings.Index(lowerText, lowerPlace)
+	if index < 0 {
+		return ""
+	}
+	suffix := strings.TrimLeft(text[index+len(place):], " \t")
+	if !strings.HasPrefix(suffix, ",") {
+		return ""
+	}
+	suffix = strings.TrimLeft(suffix[1:], " \t")
+	if end := strings.IndexAny(suffix, ".;!?\n\r"); end >= 0 {
+		suffix = suffix[:end]
+	}
+	match := strings.TrimSpace(capitalizedNameRE.FindString(suffix))
+	if match == "" || !strings.HasPrefix(strings.ToLower(suffix), strings.ToLower(match)) {
+		return ""
+	}
+	return match
 }
 
 // sceneLookupFrames lists the grounded lookup frames a retry may use, in order.

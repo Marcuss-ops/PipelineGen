@@ -5,11 +5,12 @@
 // Per godlike/06 SSOT (one canonical writer per fact), exactly one
 // path may write terminal state transitions out of {SUCCEEDED, FAILED,
 // RETRY_WAIT}. Fase 4(a) collapses the four sibling pre-FASE-4 paths
-// (Complete / Fail / ScheduleRetry — DeadLetter archive is OUT OF
-// SCOPE for FinalizeAttempt because it writes a separate archive
-// table; the canonical DLQ-payload snapshot travels alongside the
-// status transition via FinalizeAttemptCommand.DLQPayload) into that
-// single canonical owner, executed as ONE SQLite transaction so the
+// (Complete / Fail / ScheduleRetry / DeadLetter) into that single
+// canonical owner. The dead_letter_jobs archive is IN scope: the
+// canonical DLQ payload travels in FinalizeAttemptCommand.DLQPayload
+// and is inserted in the SAME fenced transaction as the status change,
+// so the archive cannot outlive a lease the transition lost. The whole
+// operation is executed as ONE SQLite transaction so the
 // (jobs update + job_events insert + optional outbox emit + optional
 // artifact_state patch + optional dead_letter_jobs archive) tripwire
 // lands atomically.
@@ -374,12 +375,9 @@ type FinalizeAttemptResult struct {
 	// dead_letter_jobs in the SAME transaction. The caller
 	// does NOT need to re-query dead_letter_jobs to verify;
 	// this boolean is the canonical post-commit projection.
-	// Always false in current ops because DLQ archiving is a
-	// separate post-Finalize step (kept distinct from terminal
-	// decisions per godlike/07 minimum-blast-radius).
-	// Forward-pointer for future Fase 5 expansion: a single
-	// call to FinalizeAttempt with DLQPayload=non-nil bumps
-	// this to true atomically.
+	// It is true exactly when the command carried a non-nil
+	// DLQPayload and the transaction committed, so a caller can
+	// assert that a failure which asked for an archive got one.
 	DLQRecorded bool
 
 	// OutboxEventsWritten is the list of outbox_event IDs emitted

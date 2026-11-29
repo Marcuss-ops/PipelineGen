@@ -18,6 +18,7 @@ import (
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/color"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	overlayplan "github.com/Marcuss-ops/PipelineGen/internal/kernel/overlayplan"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -566,6 +567,23 @@ func OverlayPlanEntityTimeline(result *contract.GenerateResult, language contrac
 		out.Scenes = append(out.Scenes, wireScene)
 	}
 	return out
+}
+
+// EditorialManifestUsable reports whether an editorial manifest is sealed
+// evidence the v2 plan can project. Structural Validate alone is deliberately
+// narrow (R16), so it accepts a manifest whose spans cannot reconstruct the
+// transcript; the fingerprint is what proves the manifest is the sealed
+// product of the extractor. A nil, uncertified, invalid or unsealed manifest
+// all mean "no usable editorial": the caller disables the title/bullet lanes
+// instead of sending Rust data it cannot render (R18).
+func EditorialManifestUsable(manifest *scriptpkg.EditorialManifest) bool {
+	if manifest == nil || !manifest.Certified {
+		return false
+	}
+	if err := manifest.Validate(); err != nil {
+		return false
+	}
+	return digest.IsCanonicalSHA256(strings.TrimSpace(manifest.Fingerprint))
 }
 
 // isLocalizedSourceEditorial reports whether a plan targets a language other

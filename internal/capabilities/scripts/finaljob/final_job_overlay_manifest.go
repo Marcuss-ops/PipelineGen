@@ -547,9 +547,9 @@ func finalJobDedicatedOverlayRowsTyped(ctx context.Context, result *contract.Gen
 			scheduledStart, scheduledEnd, scheduleErr := ScheduleFinalJobOverlayFrames(result, item, startFrame, endFrame, fpsNum, fpsDen, admittedFrames)
 			if scheduleErr != nil {
 				if errors.Is(scheduleErr, ErrFinalJobOptionalOverlayNoFreeGap) {
-					// Accent and reference cards are optional when the scene has no
-					// remaining frames. Phrase text remains fail-closed because it
-					// carries editorial content.
+					// Accent cards and fused chains are optional when the scene has no
+					// remaining frames. Standalone phrase text remains fail-closed
+					// because it carries an independent editorial surface.
 					continue
 				}
 				return nil, scheduleErr

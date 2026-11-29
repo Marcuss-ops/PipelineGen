@@ -46,6 +46,12 @@ func TestDeriveErrorCode(t *testing.T) {
 		{"nil error", nil, StageGeneratingSceneText, "GENERATING_SCENE_TEXT_FAILED"},
 		{"timeout error", errors.New("context deadline exceeded"), StageTranslatingScenes, "PROVIDER_TIMEOUT"},
 		{"unavailable provider", errors.New("connection refused"), StageGeneratingVoiceovers, "PROVIDER_UNAVAILABLE"},
+		// A local miss is NOT a provider outage. Before this pin the phrase
+		// "not found" was in the PROVIDER_UNAVAILABLE heuristic, so a missing
+		// run row or artifact was reported as an infrastructure incident and a
+		// retry bot waited out a provider cooldown for a condition no provider
+		// can cure.
+		{"local not-found is not a provider outage", errors.New("load run run-42: not found"), StageGeneratingVoiceovers, "GENERATING_VOICEOVERS_FAILED"},
 		{"empty result", errors.New("generate scene text returned zero scenes"), StageGeneratingSceneText, "EMPTY_RESULT"},
 		{"text generation failed", fmt.Errorf("generate scene text failed: %w", errors.New("ollama error")), StageGeneratingSceneText, "TEXT_GENERATION_FAILED"},
 		{"translation failed", errors.New("translate scene scene-2 to es failed: model returned gibberish"), StageTranslatingScenes, "TRANSLATION_FAILED"},

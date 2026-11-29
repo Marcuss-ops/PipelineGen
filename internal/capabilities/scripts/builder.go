@@ -31,6 +31,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/overlayplan"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -63,7 +64,7 @@ func BuildGenerateRequest(env *scriptpkg.GenerationEnvelopeV2, idempotencyKey st
 	// The chapter directive is validated here, once, against the shared
 	// `editorial_composition.v1` chapter rules: the worker re-checks it, but a
 	// payload the contract rejects never reaches a run.
-	if err := validateChapterOverlay(item.ChapterOverlay); err != nil {
+	if err := overlayplan.ValidateChapterOverlay(item.ChapterOverlay); err != nil {
 		return contract.GenerateRequest{}, err
 	}
 	// SSOT: output.render.watermark / output.render.subtitles are the only

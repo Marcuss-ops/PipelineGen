@@ -1,0 +1,229 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "mike-tyson-v2-short-pl-20261129",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "mike-tyson-v2-short-pl",
+      "overlay_categories": {
+        "images": "enabled",
+        "maps": "enabled",
+        "phrases": "enabled",
+        "numbers": "enabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "charts": "enabled",
+        "recaps": "enabled",
+        "titles": "enabled",
+        "bullets": "enabled"
+      },
+      "title": "Mike Tyson — krótki test",
+      "project": "mike-tyson-multilang-v2",
+      "channel_id": "boxe",
+      "language": "pl",
+      "tone": "Detailed, measured sports-documentary narration; conversational and vivid, with room to explain chronology and context.",
+      "style": "Write fluent Polish documentary narration. The requested language is pl; all spoken narration, editorial text, phrase overlays, map labels, entity captions, and generated titles must be in Polish. Keep the wording natural and factual. Use only the supplied facts; do not invent dialogue, tactics, quotations, motives, or private feelings. Include these exact localized original narrator phrases as standalone spoken sentences: “Początki na Brooklynie.” “Narodziny mistrza.” “Tokio zmienia wszystko.” “Walka trwa.” They are editorial copy, not quotations.",
+      "model": "gemma4:e4b",
+      "translation": {},
+      "media_mode": "stock_only",
+      "source": {
+        "type": "text",
+        "topic": "Mike Tyson short biography and boxing career",
+        "source_text": "Mike Tyson was born in Brooklyn in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D’Amato in Catskill; D’Amato became his legal guardian in 1984. Tyson won the United States Junior Olympic heavyweight title in 1981 and 1982, then the National Golden Gloves heavyweight title in 1984. He made his professional debut in 1985 and won the WBC heavyweight championship from Trevor Berbick in 1986, becoming the youngest heavyweight champion. In 1987 he added the WBA and IBF belts. On June 27, 1988, Tyson defeated Michael Spinks in 91 seconds. On February 11, 1990, Buster Douglas defeated Tyson in Tokyo and took the championship. Tyson returned to the ring later that year. Keep the chronology exact. Do not invent dialogue, tactics, quotations, motives, or private feelings. Include the exact narrator phrases “Brooklyn beginnings,” “A champion rises,” “Tokyo changes everything,” and “The fight continues.” These four phrases are original editorial copy, not quotations. Keep each as a standalone spoken sentence."
+      },
+      "script_params": {
+        "target_words": 180,
+        "min_words": 155,
+        "segment_words": 180,
+        "single_scene": true,
+        "skip_quality_gate": false,
+        "segments": [
+          {
+            "id": "short-tyson-career",
+            "kind": "narration",
+            "topic": "Brooklyn beginnings, title rise, Tokyo defeat",
+            "target_words": 180,
+            "min_words": 155,
+            "source_text": "Mike Tyson was born in Brooklyn in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D’Amato in Catskill; D’Amato became his legal guardian in 1984. Tyson won the United States Junior Olympic heavyweight title in 1981 and 1982, then the National Golden Gloves heavyweight title in 1984. He made his professional debut in 1985 and won the WBC heavyweight championship from Trevor Berbick in 1986, becoming the youngest heavyweight champion. In 1987 he added the WBA and IBF belts. On June 27, 1988, Tyson defeated Michael Spinks in 91 seconds. On February 11, 1990, Buster Douglas defeated Tyson in Tokyo and took the championship. Tyson returned to the ring later that year. Keep the chronology exact. Do not invent dialogue, tactics, quotations, motives, or private feelings. Include the exact narrator phrases “Brooklyn beginnings,” “A champion rises,” “Tokyo changes everything,” and “The fight continues.” These four phrases are original editorial copy, not quotations. Keep each as a standalone spoken sentence."
+          }
+        ]
+      },
+      "output": {
+        "render": {
+          "enabled": true,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          },
+          "render_concurrency": 1,
+          "drive_folder_id": "1ZmAX9JyizG1hnuYWxlj73mYxvjFI8gqE",
+          "drive_subfolder_name": "Mike Tyson multilang v2 short pl 2026-11-29"
+        },
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "stock_enabled": "enabled",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "languages": [
+          "pl"
+        ],
+        "stock_bindings": [
+          {
+            "index": 0,
+            "scene_id": "scene-0",
+            "segment_id": "short-tyson-career",
+            "asset_id": "yt_X9G7Md8QI4k_80_135_v1",
+            "name": "Mike Tyson and the Marvis Frazier fight",
+            "source": "youtube",
+            "score": 0.8076,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 55000
+          }
+        ],
+        "tts_rate": "0%"
+      },
+      "overlay_style": {
+        "font_family": "dejavu_sans",
+        "size": {
+          "font_size": 54
+        },
+        "stroke_size": 1
+      },
+      "map_presentation": {
+        "enabled": true,
+        "mode": "auto",
+        "group_nearby_places": true,
+        "max_pins_per_group": 5,
+        "style": "chronon_editorial",
+        "animation": "random",
+        "camera": "auto",
+        "allow_route": true,
+        "selection_mode": "auto"
+      },
+      "max_phrase_overlays": 50,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "pl"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_ONLY",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "docs": {
+        "enabled": false
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "artlist": "disabled",
+          "youtube": "disabled",
+          "internet_images": "enabled",
+          "image_generation": "disabled",
+          "geocoding": "enabled"
+        },
+        "cache": {
+          "read": false,
+          "write": true
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities",
+            "important_phrases",
+            "metrics",
+            "locations",
+            "organizations",
+            "dates"
+          ],
+          "max_entities_per_segment": 8,
+          "max_important_phrases_per_segment": 8,
+          "max_image_queries_per_segment": 4,
+          "image_search_mode": "explicit_only",
+          "important_phrases": [
+            "Początki na Brooklynie.",
+            "Narodziny mistrza.",
+            "Tokio zmienia wszystko.",
+            "Walka trwa."
+          ],
+          "entity_images": {
+            "enabled": true,
+            "entity_types": [
+              "PERSON",
+              "ORG",
+              "GPE"
+            ],
+            "max_per_entity": 1,
+            "scope": "per_scene",
+            "upload_to_drive": true
+          }
+        },
+        "force_refresh_assets": true,
+        "planner": {
+          "candidate_limit": 24,
+          "max_images_per_scene": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      },
+      "intro": null,
+      "outro": null,
+      "max_overlays_per_scene": 16,
+      "max_image_overlays": 10,
+      "max_map_overlays": 4,
+      "overlay_group_limits": {
+        "maps": 4,
+        "short_phrases": 12,
+        "long_phrases": 8,
+        "entities_with_text": 8,
+        "images": 10,
+        "locations": 4
+      },
+      "animation_counts": {
+        "chain_max_segments": 10,
+        "chain_handoff_ms": 0,
+        "maps": 4,
+        "images": 10,
+        "images_with_text": 10,
+        "entities": 8,
+        "entity_caption": 8,
+        "dates": 8,
+        "important_phrase": 12,
+        "short_important_phrase": 12
+      }
+    }
+  ],
+  "final_job": true
+}

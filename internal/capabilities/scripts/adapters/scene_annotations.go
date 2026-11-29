@@ -9,7 +9,7 @@ import (
 
 	"go.uber.org/zap"
 
-	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -277,7 +277,7 @@ func NewSemanticAssetSearch(searcher InternetImageSearcher, scorers ...SemanticC
 	return &SemanticAssetSearch{searcher: searcher, scorer: scorer}
 }
 
-var _ scriptgen.SemanticAssetSearchPort = (*SemanticAssetSearch)(nil)
+var _ semanticplan.SemanticAssetSearchPort = (*SemanticAssetSearch)(nil)
 
 // MaxSemanticVerificationCandidates bounds how many provider candidates one
 // semantic query sends to the pixel/VLM verifier. Provider recall returns
@@ -298,9 +298,9 @@ func capSemanticVerificationCandidates(in []scriptpkg.SegmentAssetCandidate, lim
 }
 
 // Search executes one exact-source query.
-func (s *SemanticAssetSearch) Search(ctx context.Context, req scriptgen.SemanticAssetSearchRequest) (scriptgen.SemanticAssetSearchResponse, error) {
+func (s *SemanticAssetSearch) Search(ctx context.Context, req semanticplan.SemanticAssetSearchRequest) (semanticplan.SemanticAssetSearchResponse, error) {
 	if s == nil || s.searcher == nil {
-		return scriptgen.SemanticAssetSearchResponse{}, fmt.Errorf("semantic asset search: searcher is not configured")
+		return semanticplan.SemanticAssetSearchResponse{}, fmt.Errorf("semantic asset search: searcher is not configured")
 	}
 	entity := strings.TrimSpace(req.Entity)
 	if entity == "" {
@@ -320,7 +320,7 @@ func (s *SemanticAssetSearch) Search(ctx context.Context, req scriptgen.Semantic
 		Provider:     semanticProductionProvider,
 	})
 	if err != nil {
-		return scriptgen.SemanticAssetSearchResponse{}, err
+		return semanticplan.SemanticAssetSearchResponse{}, err
 	}
 	recallMS := time.Since(recallStarted).Milliseconds()
 	candidates = capSemanticVerificationCandidates(candidates, MaxSemanticVerificationCandidates)
@@ -338,7 +338,7 @@ func (s *SemanticAssetSearch) Search(ctx context.Context, req scriptgen.Semantic
 	verifyStarted := time.Now()
 	candidates, err = resolveEntityVisualCandidates(ctx, s.scorer, class, req.SceneContext, candidates)
 	if err != nil {
-		return scriptgen.SemanticAssetSearchResponse{}, fmt.Errorf("semantic candidate verification: %w", err)
+		return semanticplan.SemanticAssetSearchResponse{}, fmt.Errorf("semantic candidate verification: %w", err)
 	}
 	// Split recall from verification: the batch previously exposed only
 	// total_ms, so a 10 s query could not be attributed to provider recall or
@@ -352,8 +352,8 @@ func (s *SemanticAssetSearch) Search(ctx context.Context, req scriptgen.Semantic
 		zap.Int("verify_cap", MaxSemanticVerificationCandidates),
 		zap.Int64("recall_ms", recallMS),
 		zap.Int64("verify_ms", verifyMS))
-	response := scriptgen.SemanticAssetSearchResponse{
-		Hits:     make([]scriptgen.SemanticAssetHit, 0, len(candidates)),
+	response := semanticplan.SemanticAssetSearchResponse{
+		Hits:     make([]semanticplan.SemanticAssetHit, 0, len(candidates)),
 		Provider: semanticProductionProvider,
 		RecallMS: recallMS,
 		VerifyMS: verifyMS,
@@ -388,7 +388,7 @@ func (s *SemanticAssetSearch) Search(ctx context.Context, req scriptgen.Semantic
 		if provider != "" && response.Provider == semanticProductionProvider {
 			response.Provider = provider
 		}
-		response.Hits = append(response.Hits, scriptgen.SemanticAssetHit{
+		response.Hits = append(response.Hits, semanticplan.SemanticAssetHit{
 			AssetID: assetID, URL: url, SHA256: strings.TrimSpace(candidate.ContentSHA256),
 			DriveLink: strings.TrimSpace(candidate.DriveLink), MediaType: strings.TrimSpace(candidate.MIMEType),
 			Provider: provider, Entity: strings.TrimSpace(candidate.Entity),

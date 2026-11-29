@@ -124,6 +124,14 @@ func (h *finalizeDriveDeliveryHandler) Handle(ctx context.Context, evt outboxeve
 		publishCtx = kernobs.WithRun(ctx, delivery)
 		defer delivery.Finish()
 	}
+	// A 410-460 MB master spends minutes uploading after the render is already
+	// SUCCEEDED. Log the start so an operator polling /full knows the transfer
+	// is in flight instead of concluding it stalled (2026-11-28).
+	h.log.Info("finalize artifact Drive delivery started",
+		zap.String("job_id", req.JobID),
+		zap.String("artifact_id", req.ArtifactID),
+		zap.String("storage_key", req.StorageKey),
+		zap.Int64("size_bytes", req.SizeBytes))
 	metadataJSON, err := json.Marshal(map[string]any{
 		"path":          "outbox",
 		"job_id":        req.JobID,

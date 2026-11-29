@@ -11,6 +11,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 	"go.uber.org/zap"
@@ -113,44 +114,18 @@ type phraseImpactEnrichment struct {
 }
 
 // adoptSemanticPlannerView records the consolidated view, its executable plan
-// and the planner-owned feedback. A planning error is logged and withholds the
-// plan instead of failing the run: the editorial products already computed from
-// the same batch stay valid.
+// and the planner-owned feedback. The projection (budget overrides, caller
+// media searches, withheld-plan logging) lives with the plan in
+// semanticplan.BuildPlannerView; this seam only carries the run logger and
+// copies the result onto the enrichment.
 func (r *Runner) adoptSemanticPlannerView(out *phraseImpactEnrichment, result *ScriptSemanticResult, req contract.GenerateRequest) {
-	if result == nil || len(result.Scenes) == 0 {
+	if r == nil || out == nil {
 		return
 	}
-	config := DefaultSemanticProductionPlanConfig()
-	if req.MaxImageOverlays > 0 {
-		config.MaxMediaUnits = req.MaxImageOverlays
-	}
-	if req.MediaPlan.Planner.MaxImagesPerScene > 0 {
-		config.MaxMediaUnitsPerScene = req.MediaPlan.Planner.MaxImagesPerScene
-	}
-	consolidation, plan, feedback, err := PlanScriptProduction(result, config)
-	out.consolidation = consolidation
-	if err != nil {
-		if r.log != nil {
-			r.log.Warn("semantic production plan withheld", zap.Error(err))
-		}
-		return
-	}
-	out.productionPlan = plan
-	callerSearchesAdded := ApplyCallerImageSearches(plan, req.MediaPlan.Searches, req.MediaPlan.Assignments)
-	if len(req.MediaPlan.Searches) > 0 && callerSearchesAdded == 0 && r.log != nil {
-		r.log.Warn("caller image searches did not match a planned media scene",
-			zap.Int("searches", len(req.MediaPlan.Searches)))
-	} else if callerSearchesAdded > 0 && r.log != nil {
-		r.log.Info("caller image searches added to semantic production plan",
-			zap.Int("searches", len(req.MediaPlan.Searches)),
-			zap.Int("added", callerSearchesAdded),
-			zap.Int("planned_queries", plan.Metrics.PlannedQueries))
-	}
-	if len(req.MediaPlan.Searches) > 0 {
-		out.searchFeedback = plan.SearchFeedback()
-	} else {
-		out.searchFeedback = feedback
-	}
+	view := semanticplan.BuildPlannerView(result, req, r.log)
+	out.consolidation = view.Consolidation
+	out.productionPlan = view.Plan
+	out.searchFeedback = view.Feedback
 }
 
 // maxVerbatimEditorialTranscriptRunes bounds the semantic/editorial batch for

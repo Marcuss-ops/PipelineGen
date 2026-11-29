@@ -17,6 +17,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/finaljob"
 	runnerpolicy "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runner"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	"go.uber.org/zap"
 )
@@ -513,7 +514,7 @@ func (r *Runner) SetVidRushPipeline(pipeline *VidRushPipeline) {
 // semantic production plan. When set, every run with a consolidated plan
 // executes its exact-source ladder once, records hit/miss and latency, and
 // publishes the measured report on the result. Nil keeps planning offline.
-func (r *Runner) SetSemanticSearchBatchPlanner(planner *SemanticSearchBatchPlanner) {
+func (r *Runner) SetSemanticSearchBatchPlanner(planner *semanticplan.SemanticSearchBatchPlanner) {
 	if r != nil {
 		r.semanticSearchPlanner = planner
 	}

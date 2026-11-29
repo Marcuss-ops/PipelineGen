@@ -171,6 +171,9 @@ func ScheduleFinalJobOverlayFrames(result *contract.GenerateResult, item capmode
 		}
 		return 0, 0, fmt.Errorf("%w: overlay %q in scene %q", ErrFinalJobOptionalOverlayNoFreeGap, item.ID, item.SceneID)
 	}
+	if finalJobOverlayCanSkipWithoutGap(item) {
+		return 0, 0, fmt.Errorf("%w: chain %q in scene %q", ErrFinalJobOptionalOverlayNoFreeGap, item.ID, item.SceneID)
+	}
 	return 0, 0, fmt.Errorf("final_job overlay %q cannot fit a non-overlapping %d-frame window in scene %q (scene frames [%d,%d), occupied: %s)", item.ID, duration, item.SceneID, sceneStartFrame, sceneEndFrame, finalJobSceneOccupancy(occupied, item.SceneID, sceneStartFrame, sceneEndFrame))
 }
 
@@ -207,6 +210,16 @@ func finalJobOverlayCanShrink(item capmodel.OverlayItem) bool {
 	default:
 		return false
 	}
+}
+
+// finalJobOverlayCanSkipWithoutGap reports fused chains whose dedicated render
+// cannot be safely trimmed to fit the remaining frame gaps. Dropping one
+// collided chain is preferable to failing the whole video at document
+// publication; standalone phrase cards remain fail-closed because they carry
+// their own editorial surface.
+func finalJobOverlayCanSkipWithoutGap(item capmodel.OverlayItem) bool {
+	return strings.EqualFold(strings.TrimSpace(item.Kind), string(capmodel.KindPhraseChain)) ||
+		strings.EqualFold(strings.TrimSpace(item.Kind), string(capmodel.KindMixedChain))
 }
 
 type finalJobClipWindow struct {

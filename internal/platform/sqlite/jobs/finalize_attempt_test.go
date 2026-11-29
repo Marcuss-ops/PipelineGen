@@ -382,6 +382,39 @@ func TestFinalizeAttempt_LeaseLost_WorkerMismatch(t *testing.T) {
 	}
 }
 
+// TestFinalizeAttempt_LeaseLost_ArchivesNothing pins the invariant that made
+// the retired standalone DeadLetter writer unsafe: a failure decision that
+// arrives with a stale lease must leave dead_letter_jobs EMPTY, because the
+// archive and the FAILED transition are the same fact and neither may be
+// written by a worker that no longer owns the job.
+func TestFinalizeAttempt_LeaseLost_ArchivesNothing(t *testing.T) {
+	store, jobID := setupFinalizeTestDB(t)
+	ctx := context.Background()
+	cmd := jobs.FinalizeAttemptCommand{
+		JobID:            jobID,
+		Outcome:          jobs.OutcomeFailedPermanent,
+		WorkerID:         "worker-A",
+		LeaseID:          "LEASE-STOLEN", // seeded lease is "lease-1"
+		ExpectedRevision: 1,
+		ErrorMessage:     "handler failed",
+		DLQPayload:       json.RawMessage(`{"snapshot":true}`),
+	}
+	if _, err := store.FinalizeAttempt(ctx, cmd); !errors.Is(err, ErrLeaseLost) {
+		t.Fatalf("FinalizeAttempt with stale lease: err = %v, want ErrLeaseLost", err)
+	}
+
+	var dlqCount int
+	if err := store.DB().QueryRow(`SELECT COUNT(*) FROM dead_letter_jobs WHERE job_id = ?`, jobID).Scan(&dlqCount); err != nil {
+		t.Fatalf("count dead_letter_jobs: %v", err)
+	}
+	if dlqCount != 0 {
+		t.Errorf("dead_letter_jobs rows = %d after a lost-lease failure, want 0", dlqCount)
+	}
+	if row := readFinalJob(t, store.DB(), jobID); row.status != "RUNNING" {
+		t.Errorf("jobs.status = %q after a lost-lease failure, want RUNNING", row.status)
+	}
+}
+
 // ── Test: CAS-fence: revision mismatch returns ErrTransitionConflict ────────
 
 func TestFinalizeAttempt_TransitionConflict_RevisionMismatch(t *testing.T) {

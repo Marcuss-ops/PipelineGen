@@ -4,6 +4,7 @@ import (
 	"errors"
 	"strings"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	kernelasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -78,7 +79,7 @@ func deriveErrorCode(err error, stage Stage) string {
 	// A total image-provider outage is a preflight verdict, distinct from the
 	// terminal certification failure. The stable code lets a retry bot wait
 	// for the cooldown instead of treating the run as unrenderable content.
-	if errors.Is(err, ErrImageProviderUnavailable) {
+	if errors.Is(err, semanticplan.ErrImageProviderUnavailable) {
 		return "IMAGE_PROVIDER_UNAVAILABLE"
 	}
 
@@ -99,7 +100,14 @@ func deriveErrorCode(err error, stage Stage) string {
 		return "SEMANTIC_CERTIFICATION_FAILED"
 	case containsAny(errStr, "timeout", "deadline exceeded", "context deadline"):
 		return "PROVIDER_TIMEOUT"
-	case containsAny(errStr, "unavailable", "not configured", "not initialized", "not found", "connection refused"):
+	// "not found" is deliberately ABSENT here. It is the one phrase that
+	// appears in local, non-provider failures (a missing run row, a missing
+	// artifact, a missing media file), and matching it reported those as a
+	// provider outage: the retry bot then waited on a cooldown for a condition
+	// no provider can cure, and dashboards counted local misses as incidents.
+	// A provider that is genuinely unreachable says so ("connection refused",
+	// "not configured", "not initialized"), and those phrases stay.
+	case containsAny(errStr, "unavailable", "not configured", "not initialized", "connection refused"):
 		return "PROVIDER_UNAVAILABLE"
 	case containsAny(errStr, "invalid response", "malformed", "decode failed", "parse error"):
 		return "PROVIDER_BAD_RESPONSE"

@@ -1,0 +1,273 @@
+{
+  "version": 2,
+  "preset": "custom",
+  "correlation_id": "mike-tyson-v2-short-en-retry-20261129",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "mike-tyson-v2-short-en",
+      "overlay_categories": {
+        "images": "enabled",
+        "maps": "enabled",
+        "phrases": "enabled",
+        "numbers": "enabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled"
+      },
+      "title": "Mike Tyson — overlay density proof EN",
+      "project": "mike-tyson-multilang-v2",
+      "channel_id": "boxe",
+      "language": "en",
+      "tone": "Detailed, measured sports-documentary narration; conversational and vivid, with room to explain chronology and context.",
+      "style": "Write concise, accurate English documentary narration. Use only facts in the supplied scene briefs. Keep all supplied phrases as exact standalone sentences. Every scene should yield at least ten distinct actual overlay items, using a mix of several phrases, multiple images, a verified map, entity cards, and a chained sequence. Spread overlays across the scene timeline. Do not invent quotations, dialogue, or motives.",
+      "model": "gemma4:e4b",
+      "translation": {},
+      "media_mode": "stock_only",
+      "source": {
+        "type": "text",
+        "topic": "Mike Tyson in three short chapters: Brooklyn, championship, Tokyo",
+        "source_text": "Three short, factual chapters about Mike Tyson, using the named city and people in each chapter. Keep all dates and results exact."
+      },
+      "script_params": {
+        "target_words": 174,
+        "min_words": 150,
+        "segment_words": 58,
+        "single_scene": false,
+        "skip_quality_gate": false,
+        "segments": [
+          {
+            "id": "short-brooklyn",
+            "kind": "narration",
+            "topic": "Brooklyn beginnings and first boxing mentors",
+            "target_words": 58,
+            "min_words": 50,
+            "source_text": "Every champion’s story has a place where the work begins. Mike Tyson was born in Brooklyn, New York City, in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D’Amato in Catskill, New York. Include these five exact original phrases as separate narrator sentences: “Brooklyn roots.” “The first coach.” “A city shapes a fighter.” “Discipline begins.” “The path starts here.” Do not present them as quotations.",
+            "overlay_categories": {
+              "maps": "disabled"
+            }
+          },
+          {
+            "id": "short-champion",
+            "kind": "narration",
+            "topic": "Youngest heavyweight champion and title run",
+            "target_words": 58,
+            "min_words": 50,
+            "source_text": "Tyson made his professional debut in 1985 and defeated Trevor Berbick for the WBC heavyweight championship in 1986, becoming the youngest heavyweight champion. He later held the WBA and IBF belts. Include these five exact original phrases as standalone narrator sentences: “The youngest champion.” “A title changes hands.” “Pressure at the top.” “A record is made.” “The ring becomes a stage.” Do not attribute them as quotations."
+          },
+          {
+            "id": "short-tokyo",
+            "kind": "narration",
+            "topic": "Tokyo defeat and return to the ring",
+            "target_words": 58,
+            "min_words": 50,
+            "source_text": "In 1988 Tyson defeated Michael Spinks in 91 seconds. On February 11, 1990, Buster Douglas defeated Tyson in Tokyo and took the heavyweight championship. Tyson returned to the ring later that year. Include these five exact original phrases as standalone narrator sentences: “Tokyo changes everything.” “The title is gone.” “A new chapter begins.” “The comeback starts.” “The fight continues.” Do not attribute them as quotations."
+          }
+        ]
+      },
+      "output": {
+        "render": {
+          "enabled": true,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          },
+          "render_concurrency": 1,
+          "drive_folder_id": "1ZmAX9JyizG1hnuYWxlj73mYxvjFI8gqE",
+          "drive_subfolder_name": "Mike Tyson multilang v2 short en retry 2026-11-29"
+        },
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "stock_enabled": "enabled",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "languages": [
+          "en"
+        ],
+        "stock_bindings": [
+          {
+            "index": 0,
+            "scene_id": "scene-0",
+            "segment_id": "short-brooklyn",
+            "asset_id": "yt_X9G7Md8QI4k_80_135_v1",
+            "name": "Mike Tyson and the Marvis Frazier fight",
+            "source": "youtube",
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 20000
+          },
+          {
+            "index": 1,
+            "scene_id": "scene-1",
+            "segment_id": "short-champion",
+            "asset_id": "yt_TkDjL0y2v9M_225_270_v1",
+            "name": "Tyson in boxing history and heavyweight fights",
+            "source": "youtube",
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 20000
+          },
+          {
+            "index": 2,
+            "scene_id": "scene-2",
+            "segment_id": "short-tokyo",
+            "asset_id": "yt_hd3YpR-BlfQ_1052_1112_v1",
+            "name": "Tyson recalls the Buster Douglas defeat",
+            "source": "youtube",
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 20000
+          }
+        ],
+        "tts_rate": "0%"
+      },
+      "overlay_style": {
+        "font_family": "dejavu_sans",
+        "size": {
+          "font_size": 54
+        },
+        "stroke_size": 1
+      },
+      "max_phrase_overlays": 15,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_ONLY",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "docs": {
+        "enabled": false
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "artlist": "disabled",
+          "youtube": "disabled",
+          "internet_images": "enabled",
+          "image_generation": "disabled",
+          "geocoding": "enabled"
+        },
+        "cache": {
+          "read": false,
+          "write": true
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities",
+            "important_phrases",
+            "metrics",
+            "locations",
+            "organizations",
+            "dates"
+          ],
+          "max_entities_per_segment": 12,
+          "max_important_phrases_per_segment": 10,
+          "max_image_queries_per_segment": 8,
+          "image_search_mode": "explicit_only",
+          "important_phrases": [
+            "Brooklyn roots.",
+            "The first coach.",
+            "A city shapes a fighter.",
+            "Discipline begins.",
+            "The path starts here.",
+            "The youngest champion.",
+            "A title changes hands.",
+            "Pressure at the top.",
+            "A record is made.",
+            "The ring becomes a stage.",
+            "Tokyo changes everything.",
+            "The title is gone.",
+            "A new chapter begins.",
+            "The comeback starts.",
+            "The fight continues."
+          ],
+          "entity_images": {
+            "enabled": true,
+            "entity_types": [
+              "PERSON",
+              "ORG",
+              "GPE"
+            ],
+            "max_per_entity": 1,
+            "scope": "per_scene",
+            "upload_to_drive": true
+          }
+        },
+        "force_refresh_assets": true,
+        "planner": {
+          "candidate_limit": 24,
+          "max_images_per_scene": 12
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      },
+      "intro": null,
+      "outro": null,
+      "max_overlays_per_scene": 30,
+      "max_image_overlays": 30,
+      "max_map_overlays": 3,
+      "overlay_group_limits": {
+        "maps": 3,
+        "short_phrases": 15,
+        "long_phrases": 15,
+        "entities_with_text": 12,
+        "images": 40,
+        "locations": 3
+      },
+      "animation_counts": {
+        "chain_max_segments": 3,
+        "chain_handoff_ms": 0,
+        "maps": 3,
+        "images": 10,
+        "images_with_text": 10,
+        "entities": 5,
+        "entity_caption": 5,
+        "dates": 3,
+        "important_phrase": 15,
+        "short_important_phrase": 15
+      },
+      "map_type": "chronon_editorial",
+      "map_camera_animation": "slow_approach",
+      "map_label_animation": "none",
+      "map_animation": "territory_glow_reveal"
+    }
+  ],
+  "final_job": true
+}

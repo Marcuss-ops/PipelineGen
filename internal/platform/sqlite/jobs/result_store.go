@@ -296,12 +296,22 @@ func (r *SQLiteStore) RecordArtifactDriveDelivery(ctx context.Context, jobID str
 			return fmt.Errorf("record Drive delivery: encode deliveries: %w", err)
 		}
 		projection["drive_deliveries"] = encodedDeliveries
+		// The top-level projection flips to published from drive_deliveries, but
+		// the artifact entry in __artifact_manifest kept saying
+		// drive_publication=deferred/drive_file_id=null. Patch the same receipt
+		// into the manifest so the two views cannot contradict each other.
 		if nestedResult {
+			if err := patchArtifactManifestDelivery(projection, delivery); err != nil {
+				return err
+			}
 			nested, err := json.Marshal(projection)
 			if err != nil {
 				return fmt.Errorf("record Drive delivery: encode nested result: %w", err)
 			}
 			result["result"] = nested
+		}
+		if err := patchArtifactManifestDelivery(result, delivery); err != nil {
+			return err
 		}
 		updatedPayload, err := json.Marshal(result)
 		if err != nil {
@@ -325,6 +335,77 @@ func (r *SQLiteStore) RecordArtifactDriveDelivery(ctx context.Context, jobID str
 		}
 	}
 	return fmt.Errorf("record Drive delivery: result for job %s kept changing", jobID)
+}
+
+// patchArtifactManifestDelivery rewrites the matching artifact in a result
+// scope's __artifact_manifest after a Drive delivery is confirmed. The value
+// is stored either as a JSON object or as a JSON-encoded string, so both
+// shapes are decoded and re-encoded in their original form. Unknown manifest
+// or artifact fields are preserved: this is a surgical receipt merge, not a
+// re-serialization through the typed manifest. An absent manifest or an
+// artifact that is not in this manifest is a no-op.
+func patchArtifactManifestDelivery(scope map[string]json.RawMessage, delivery DriveDelivery) error {
+	raw, ok := scope[job.ManifestKey]
+	if !ok || len(raw) == 0 {
+		return nil
+	}
+	encodedAsString := false
+	manifestJSON := []byte(raw)
+	if trimmed := strings.TrimSpace(string(raw)); strings.HasPrefix(trimmed, "\"") {
+		var asString string
+		if err := json.Unmarshal(raw, &asString); err != nil {
+			return fmt.Errorf("record Drive delivery: decode artifact manifest string: %w", err)
+		}
+		manifestJSON = []byte(asString)
+		encodedAsString = true
+	}
+	var manifest map[string]any
+	if err := json.Unmarshal(manifestJSON, &manifest); err != nil {
+		return fmt.Errorf("record Drive delivery: decode artifact manifest: %w", err)
+	}
+	artifacts, ok := manifest["artifacts"].([]any)
+	if !ok {
+		return nil
+	}
+	changed := false
+	for _, entry := range artifacts {
+		artifact, ok := entry.(map[string]any)
+		if !ok {
+			continue
+		}
+		id, _ := artifact["id"].(string)
+		if strings.TrimSpace(id) != strings.TrimSpace(delivery.ArtifactID) {
+			continue
+		}
+		artifact["drive_file_id"] = delivery.DriveFileID
+		if link := strings.TrimSpace(delivery.DriveLink); link != "" {
+			artifact["drive_link"] = link
+		}
+		metadata, _ := artifact["artifact_metadata"].(map[string]any)
+		if metadata == nil {
+			metadata = map[string]any{}
+		}
+		metadata["drive_publication"] = "published"
+		artifact["artifact_metadata"] = metadata
+		changed = true
+	}
+	if !changed {
+		return nil
+	}
+	updated, err := json.Marshal(manifest)
+	if err != nil {
+		return fmt.Errorf("record Drive delivery: encode artifact manifest: %w", err)
+	}
+	if encodedAsString {
+		quoted, err := json.Marshal(string(updated))
+		if err != nil {
+			return fmt.Errorf("record Drive delivery: encode artifact manifest string: %w", err)
+		}
+		scope[job.ManifestKey] = quoted
+		return nil
+	}
+	scope[job.ManifestKey] = updated
+	return nil
 }
 
 // persistJobResult is the sole write path for durable job results. The hot

@@ -107,6 +107,50 @@ func TestEnrichKeepsTheCountryFrameForASingleCountryScene(t *testing.T) {
 	}
 }
 
+type explicitContextGeocoder struct {
+	calls []capabilitygeocoding.Request
+}
+
+func (g *explicitContextGeocoder) Geocode(_ context.Context, req capabilitygeocoding.Request) (capabilitygeocoding.Result, error) {
+	g.calls = append(g.calls, req)
+	switch req.Query {
+	case "New York City":
+		return capabilitygeocoding.Result{
+			Latitude: 40.7128, Longitude: -74.0060, Scope: "city",
+			Country: "United States", CountryCode: "us", AdminRegion: "New York",
+		}, nil
+	case "Brooklyn":
+		if req.Context.CountryCode == "us" && req.Context.Region == "New York" {
+			return capabilitygeocoding.Result{
+				Latitude: 40.6782, Longitude: -73.9442, Scope: "city",
+				Country: "United States", CountryCode: "us", AdminRegion: "New York",
+			}, nil
+		}
+		return capabilitygeocoding.Result{
+			Latitude: 41.439754, Longitude: -81.740556, Scope: "city",
+			Country: "United States", CountryCode: "us", AdminRegion: "Ohio",
+		}, nil
+	default:
+		return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
+	}
+}
+
+func TestEnrichUsesExplicitFollowingPlaceToDisambiguateBrooklyn(t *testing.T) {
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{place("Brooklyn")}}
+	geocoder := &explicitContextGeocoder{}
+	texts := map[int]string{0: "Mike Tyson was born in Brooklyn, New York City, in 1966."}
+	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "en", Options{SceneTexts: texts}); err != nil {
+		t.Fatalf("Enrich: %v", err)
+	}
+	geo := annotation.PrimaryEntities[0].Geo
+	if geo == nil || geo.AdminRegion != "New York" || geo.Longitude != -73.9442 {
+		t.Fatalf("Brooklyn geocode = %+v, want Brooklyn, New York", geo)
+	}
+	if len(geocoder.calls) < 2 || geocoder.calls[0].Query != "New York City" || geocoder.calls[1].Query != "Brooklyn" || geocoder.calls[1].Context.Region != "New York" {
+		t.Fatalf("geocoder calls = %+v, want New York City context before contextual Brooklyn lookup", geocoder.calls)
+	}
+}
+
 func TestSceneCountryCodesCountsDistinctGroundedCountries(t *testing.T) {
 	annotation := &scriptpkg.SceneAnnotations{
 		PrimaryEntities: []scriptpkg.AnnotatedEntity{

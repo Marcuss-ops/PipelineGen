@@ -134,3 +134,23 @@ func TestScheduleFinalJobImageOverlayCanBeOmittedWhenSceneHasNoGap(t *testing.T)
 		t.Fatalf("scheduleFinalJobOverlayFrames error = %v, want no-free-optional-overlay sentinel", err)
 	}
 }
+
+func TestScheduleFinalJobChainCanBeOmittedWhenSceneHasNoGap(t *testing.T) {
+	result := &GenerateResult{AudioOutput: AudioOutput{CanonicalTimeline: &capabilityaudio.CanonicalTimeline{
+		Segments: []capabilityaudio.TimelineSegment{{
+			ID: "scene-1", TimelineStartUS: 0, DurationUS: 10_000_000,
+		}},
+	}}}
+	item := capmodel.OverlayItem{
+		ID: "mixed-chain", SceneID: "scene-1", Kind: string(capmodel.KindMixedChain),
+		StartUS: 0, DurationUS: 10_000_000,
+	}
+	occupied := map[string]finalJobFrameWindow{
+		"full-scene": {Start: 0, End: 240, SceneID: "scene-1"},
+	}
+
+	_, _, err := scheduleFinalJobOverlayFrames(result, item, 0, 240, 24, 1, occupied)
+	if !errors.Is(err, errFinalJobOptionalOverlayNoFreeGap) {
+		t.Fatalf("scheduleFinalJobOverlayFrames error = %v, want no-free-optional-overlay sentinel", err)
+	}
+}

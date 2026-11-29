@@ -403,8 +403,15 @@ func finalJobFrameDurationUS(frameCount, fpsNum, fpsDen int64) int64 {
 }
 
 func sameFinalJobAssetIdentity(a, b map[string]any) bool {
-	return strings.EqualFold(FinalJobStringValue(a["sha256"]), FinalJobStringValue(b["sha256"])) &&
-		FinalJobStringValue(a["source_uri"]) == FinalJobStringValue(b["source_uri"]) &&
+	shaA := strings.TrimSpace(FinalJobStringValue(a["sha256"]))
+	shaB := strings.TrimSpace(FinalJobStringValue(b["sha256"]))
+	if shaA != "" && shaB != "" {
+		// A content hash and byte size define the fetched bytes. A content-
+		// addressed asset can arrive through multiple equivalent source URIs;
+		// those aliases must not make one asset look like two sources.
+		return strings.EqualFold(shaA, shaB) && finalJobInt64(a["size_bytes"]) == finalJobInt64(b["size_bytes"])
+	}
+	return FinalJobStringValue(a["source_uri"]) == FinalJobStringValue(b["source_uri"]) &&
 		finalJobInt64(a["size_bytes"]) == finalJobInt64(b["size_bytes"])
 }
 

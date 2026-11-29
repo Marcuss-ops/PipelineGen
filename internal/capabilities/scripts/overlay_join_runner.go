@@ -14,6 +14,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/overlayplan"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/overlayjoin"
@@ -103,7 +104,7 @@ func (r *Runner) assembleFinalVideo(ctx context.Context, runID string, req contr
 	fetchStarted := time.Now()
 	clips := make([]overlayjoin.Clip, 0, len(result.OverlayPlan.Items))
 	for _, item := range result.OverlayPlan.Items {
-		artifact, _, ok := overlayArtifactForItem(result.OverlayRender, item.ID)
+		artifact, _, ok := overlayplan.OverlayArtifactForItem(result.OverlayRender, item.ID)
 		if !ok || artifact == nil {
 			continue
 		}

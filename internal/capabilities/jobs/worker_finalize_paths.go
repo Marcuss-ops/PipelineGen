@@ -3,6 +3,7 @@ package jobs
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
@@ -11,10 +12,74 @@ import (
 	jobscheduling "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs/scheduling"
 	domainremote "github.com/Marcuss-ops/PipelineGen/internal/capabilities/remote"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/outbox"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 	"go.uber.org/zap"
 )
+
+// finalizeJobFailure is the SINGLE worker-side writer of a terminal FAILED
+// outcome. The status transition, the optional dead_letter_jobs archive and the
+// canonical job.completed outbox event are ONE FinalizeAttempt transaction,
+// fenced by (worker_id, lease_id, revision).
+//
+// Before this helper the worker issued Fail() and DeadLetter() as two
+// independent statements. DeadLetter() carried NO lease, revision or terminal-
+// state guard, and it ran even when Fail() had returned ErrLeaseLost — so a
+// worker whose lease had been stolen could archive a job that a different
+// worker was still running, leaving dead_letter_jobs and jobs describing two
+// different executions of the same id. Folding both writes into one fenced
+// transaction makes that state unreachable: the archive exists if and only if
+// the transition that justifies it committed.
+func (w *Worker) finalizeJobFailure(ctx context.Context, j *job.Job, workerID, leaseID string, finalRevision int, errMsg string, archiveDLQ bool) {
+	cmd := job.FinalizeAttemptCommand{
+		JobID:            j.ID,
+		Outcome:          job.OutcomeFailedPermanent,
+		WorkerID:         workerID,
+		LeaseID:          leaseID,
+		ExpectedRevision: finalRevision,
+		ErrorMessage:     errMsg,
+		// Parity with the retired Fail path: the FAILED flip carries the same
+		// audit event and the same canonical job.completed outbox trigger, which
+		// the derived performance projection rebuilds from.
+		EventType: "job_failed",
+		EventData: map[string]any{"error": errMsg},
+		OutboxEvents: []job.OutboxEventSpec{{
+			Type:     outbox.EventJobCompleted,
+			EventKey: outbox.JobCompletedEventKey(j.ID),
+			Payload:  json.RawMessage(`{"job_id":"` + j.ID + `"}`),
+		}},
+	}
+	if archiveDLQ {
+		payload := j.Payload
+		if len(payload) == 0 {
+			payload = json.RawMessage("{}")
+		}
+		cmd.DLQPayload = payload
+	}
+
+	result, err := w.repo.FinalizeAttempt(ctx, cmd)
+	if err != nil {
+		if errors.Is(err, job.ErrLeaseLost) || errors.Is(err, job.ErrTransitionConflict) {
+			w.log.Warn("lease lost while failing — another worker owns this job; nothing was archived",
+				zap.String("job_id", j.ID), zap.Error(err))
+			return
+		}
+		w.log.Error("failed to persist terminal failure", zap.String("job_id", j.ID), zap.Error(err))
+		return
+	}
+	if archiveDLQ {
+		if result.DLQRecorded {
+			w.log.Warn("job moved to dead letter queue", zap.String("job_id", j.ID),
+				zap.Int("retry_count", j.RetryCount), zap.String("error", errMsg))
+			return
+		}
+		// A committed FAILED transition without its archive used to be the
+		// silent half of the split write; report it rather than let the DLQ
+		// quietly disagree with the job row.
+		w.log.Error("terminal failure committed without its DLQ archive", zap.String("job_id", j.ID))
+	}
+}
 
 func (w *Worker) finalizeJobDispatchError(ctx context.Context, j *job.Job, workerID, leaseID string, finalRevision int, dispatchErr error) {
 	// A DEFERRAL is checked FIRST, before any failure logging or retry
@@ -57,18 +122,7 @@ func (w *Worker) finalizeJobDispatchError(ctx context.Context, j *job.Job, worke
 		return
 	}
 
-	if failErr := w.repo.Fail(ctx, j.ID, workerID, leaseID, finalRevision, dispatchErr.Error()); failErr != nil {
-		if errors.Is(failErr, job.ErrLeaseLost) {
-			w.log.Warn("lease lost during fail (exhausted retries)", zap.String("job_id", j.ID))
-		} else {
-			w.log.Error("failed to mark job as failed", zap.String("job_id", j.ID), zap.Error(failErr))
-		}
-	}
-	if dlqErr := w.repo.DeadLetter(ctx, j.ID, dispatchErr.Error()); dlqErr != nil {
-		w.log.Warn("failed to dead-letter job", zap.String("job_id", j.ID), zap.Error(dlqErr))
-	} else {
-		w.log.Warn("job moved to dead letter queue", zap.String("job_id", j.ID), zap.Int("retry_count", j.RetryCount), zap.Error(dispatchErr))
-	}
+	w.finalizeJobFailure(ctx, j, workerID, leaseID, finalRevision, dispatchErr.Error(), true)
 }
 
 // finalizeJobDeferral persists a WAIT as the canonical deferred outcome: the
@@ -141,14 +195,8 @@ func (w *Worker) finalizeJobArtifactPath(ctx context.Context, j *job.Job, worker
 		w.log.Error("artifact-producing job encountered without CompletionPort wired — failing job",
 			zap.String("job_id", j.ID), zap.String("job_type", j.Type),
 			zap.Error(fmt.Errorf("worker.CompletionPort unset (call WithBroker(cp) at composition time)")))
-		if failErr := w.repo.Fail(ctx, j.ID, workerID, leaseID, finalRevision,
-			fmt.Sprintf("worker.CompletionPort not wired for artifact-producing job %q; call WithBroker(cp) on the Worker constructor", j.Type)); failErr != nil {
-			if errors.Is(failErr, job.ErrLeaseLost) {
-				w.log.Warn("lease lost during fail-after-missing-broker", zap.String("job_id", j.ID))
-			} else {
-				w.log.Error("failed to mark artifact-producing job as failed (after missing-broker gate)", zap.String("job_id", j.ID), zap.Error(failErr))
-			}
-		}
+		w.finalizeJobFailure(ctx, j, workerID, leaseID, finalRevision,
+			fmt.Sprintf("worker.CompletionPort not wired for artifact-producing job %q; call WithBroker(cp) on the Worker constructor", j.Type), false)
 		return nil
 	}
 
@@ -157,16 +205,7 @@ func (w *Worker) finalizeJobArtifactPath(ctx context.Context, j *job.Job, worker
 		manifestErr := fmt.Sprintf("artifact manifest extract failed for artifact-producing job %q: %v", j.Type, extractErr)
 		w.log.Error("worker: artifact manifest extract failed — failing job (FASE 1 c typed-error contract)",
 			zap.String("job_id", j.ID), zap.String("job_type", j.Type), zap.Error(extractErr))
-		if failErr := w.repo.Fail(ctx, j.ID, workerID, leaseID, finalRevision, manifestErr); failErr != nil {
-			if errors.Is(failErr, job.ErrLeaseLost) {
-				w.log.Warn("lease lost during fail-after-manifest-extract-error", zap.String("job_id", j.ID))
-			} else {
-				w.log.Error("failed to mark artifact-producing job as failed (after manifest extract error)", zap.String("job_id", j.ID), zap.Error(failErr))
-			}
-		}
-		if dlqErr := w.repo.DeadLetter(ctx, j.ID, manifestErr); dlqErr != nil {
-			w.log.Warn("failed to dead-letter job after manifest extract error", zap.String("job_id", j.ID), zap.Error(dlqErr))
-		}
+		w.finalizeJobFailure(ctx, j, workerID, leaseID, finalRevision, manifestErr, true)
 		return nil
 	}
 
@@ -218,16 +257,7 @@ func (w *Worker) finalizeJobArtifactPath(ctx context.Context, j *job.Job, worker
 		diagnostic := fmt.Sprintf("CompletionPort.CompleteWithArtifacts failed for artifact-producing job %q: %v", j.Type, completionErr)
 		w.log.Error("failed to mark artifact-producing job as completed via CompletionPort — failing job",
 			zap.String("job_id", j.ID), zap.String("job_type", j.Type), zap.Error(completionErr))
-		if failErr := w.repo.Fail(ctx, j.ID, workerID, leaseID, finalRevision, diagnostic); failErr != nil {
-			if errors.Is(failErr, job.ErrLeaseLost) {
-				w.log.Warn("lease lost during fail-after-completion-error", zap.String("job_id", j.ID))
-			} else {
-				w.log.Error("failed to mark artifact-producing job as failed (after CompletionPort error)", zap.String("job_id", j.ID), zap.Error(failErr))
-			}
-		}
-		if dlqErr := w.repo.DeadLetter(ctx, j.ID, diagnostic); dlqErr != nil {
-			w.log.Warn("failed to dead-letter job after CompletionPort error", zap.String("job_id", j.ID), zap.Error(dlqErr))
-		}
+		w.finalizeJobFailure(ctx, j, workerID, leaseID, finalRevision, diagnostic, true)
 	} else {
 		w.log.Info("job completed with artifacts", zap.String("job_id", j.ID), zap.String("job_type", j.Type))
 		// The child is durable and terminal — the only moment its parent can
@@ -244,14 +274,8 @@ func (w *Worker) finalizeJobLegacyComplete(ctx context.Context, j *job.Job, work
 		} else if errors.Is(completeErr, domainremote.ErrCompleteJobPathViolation) {
 			w.log.Error("artifact-producing job cannot complete via legacy Worker path — failing job",
 				zap.String("job_id", j.ID), zap.String("job_type", j.Type), zap.Error(completeErr))
-			if failErr := w.repo.Fail(ctx, j.ID, workerID, leaseID, finalRevision,
-				fmt.Sprintf("legacy Worker cannot complete artifact-producing job %q: %v", j.Type, completeErr)); failErr != nil {
-				if errors.Is(failErr, job.ErrLeaseLost) {
-					w.log.Warn("lease lost during fail-after-artifact-gate", zap.String("job_id", j.ID))
-				} else {
-					w.log.Error("failed to mark artifact-producing job as failed", zap.String("job_id", j.ID), zap.Error(failErr))
-				}
-			}
+			w.finalizeJobFailure(ctx, j, workerID, leaseID, finalRevision,
+				fmt.Sprintf("legacy Worker cannot complete artifact-producing job %q: %v", j.Type, completeErr), false)
 		} else {
 			w.log.Error("failed to mark job as completed", zap.String("job_id", j.ID), zap.Error(completeErr))
 		}

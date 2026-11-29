@@ -54,12 +54,43 @@ func CompileOverlayPlanWithMotionOffset(ctx context.Context, result *contract.Ge
 	if err != nil || compiled == nil {
 		return compiled, err
 	}
+	applySceneMapToggles(compiled, input.Result)
+	materializeExplicitPhraseRequests(compiled, input.Result, input.Language, input.Canvas.MaxPhraseOverlays)
 	appendFixedIntroHook(compiled, input.Result, input.Language)
 	// Adoption is the Go seal boundary: the plan the Rust compiler returned is
 	// not wire-eligible until its derived render identity and master extent are
 	// stamped. Doing this here (not later in the render phase) keeps the bundle
 	// hash, audit, checkpoint and renderer bound to the same document.
 	return SealCompiledOverlayPlan(compiled, input.Result, input.Language, input.Resolved, input.Canvas)
+}
+
+// applySceneMapToggles enforces explicit per-scene map opt-outs after the
+// semantic compiler returns. The v2 wire carries these toggles, but a planner
+// regression previously admitted map candidates from a scene marked disabled.
+// Keep the check at the adoption boundary so no downstream materializer,
+// audit, or renderer can observe the forbidden map item.
+func applySceneMapToggles(plan *capmodel.OverlayPlan, result *contract.GenerateResult) {
+	if plan == nil || result == nil {
+		return
+	}
+	disabled := make(map[string]struct{})
+	for _, scene := range result.Scenes {
+		if scene.OverlayCategories[scriptpkg.OverlayCategoryMaps] == scriptpkg.ToggleDisabled {
+			disabled[strings.TrimSpace(scene.ID)] = struct{}{}
+		}
+	}
+	if len(disabled) == 0 {
+		return
+	}
+	items := plan.Items[:0]
+	for _, item := range plan.Items {
+		_, sceneDisabled := disabled[strings.TrimSpace(item.SceneID)]
+		if sceneDisabled && strings.EqualFold(strings.TrimSpace(item.Kind), "map") {
+			continue
+		}
+		items = append(items, item)
+	}
+	plan.Items = items
 }
 
 // PlanCompileInput is the projection shared by the production entry point and

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -37,7 +37,7 @@ func TestSemanticAssetSearchProjectsTheCanonicalSearcher(t *testing.T) {
 	if adapter == nil {
 		t.Fatal("adapter must be built")
 	}
-	response, err := adapter.Search(context.Background(), scriptgen.SemanticAssetSearchRequest{
+	response, err := adapter.Search(context.Background(), semanticplan.SemanticAssetSearchRequest{
 		CandidateID: "vc_0001", SceneID: "s01", Query: "Alberto Stasi", QueryKind: "exact_mention",
 		Entity: "Alberto Stasi", QueryClass: "person", Language: "it", Limit: 8,
 	})
@@ -80,7 +80,7 @@ func TestSemanticAssetSearchRejectsPlaceholderIcons(t *testing.T) {
 		{AssetID: "icon", PreviewURL: "https://cdn.jsdelivr.net/npm/lucide-static/icons/backpack.svg"},
 		{AssetID: "vector", PreviewURL: "https://images.example/vector", MIMEType: "image/svg+xml"},
 	}}
-	response, err := NewSemanticAssetSearch(searcher).Search(context.Background(), scriptgen.SemanticAssetSearchRequest{Query: "Manny Pacquiao", Limit: 3})
+	response, err := NewSemanticAssetSearch(searcher).Search(context.Background(), semanticplan.SemanticAssetSearchRequest{Query: "Manny Pacquiao", Limit: 3})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,7 +91,7 @@ func TestSemanticAssetSearchRejectsPlaceholderIcons(t *testing.T) {
 
 func TestSemanticAssetSearchPropagatesProviderErrors(t *testing.T) {
 	searcher := &semanticAdapterFakeSearcher{err: errors.New("upstream down")}
-	_, err := NewSemanticAssetSearch(searcher).Search(context.Background(), scriptgen.SemanticAssetSearchRequest{Query: "x", Limit: 1})
+	_, err := NewSemanticAssetSearch(searcher).Search(context.Background(), semanticplan.SemanticAssetSearchRequest{Query: "x", Limit: 1})
 	if err == nil || !strings.Contains(err.Error(), "upstream down") {
 		t.Fatalf("provider error must propagate, got %v", err)
 	}
@@ -102,7 +102,7 @@ func TestSemanticAssetSearchRejectsAMissingSearcher(t *testing.T) {
 		t.Fatal("a nil searcher must not produce a usable adapter")
 	}
 	adapter := &SemanticAssetSearch{}
-	if _, err := adapter.Search(context.Background(), scriptgen.SemanticAssetSearchRequest{Query: "x"}); err == nil {
+	if _, err := adapter.Search(context.Background(), semanticplan.SemanticAssetSearchRequest{Query: "x"}); err == nil {
 		t.Fatal("an empty adapter must fail closed")
 	}
 }

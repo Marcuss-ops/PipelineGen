@@ -8,7 +8,6 @@ import (
 	"strings"
 
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	semanticscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/semantic"
 )
@@ -196,23 +195,6 @@ func chartValueIdentity(value float64) string {
 // Merged here to keep model_render.go under max_lines_per_file_strict=600:
 // render lineage is part of the rendered-output contract. No behaviour change.
 
-// overlayArtifactForItem resolves the certified clip for a semantic item from
-// either the legacy per-item projection or a fused batch reference.
-func overlayArtifactForItem(ref *contract.RenderReference, itemID string) (*contract.RenderArtifact, string, bool) {
-	if ref == nil {
-		return nil, "", false
-	}
-	for _, item := range ref.Items {
-		if item.ItemID == itemID && item.Artifact != nil {
-			return item.Artifact, item.JobID, true
-		}
-	}
-	for _, batch := range ref.Batches {
-		for _, id := range batch.ItemIDs {
-			if id == itemID && batch.Artifact != nil {
-				return batch.Artifact, batch.JobID, true
-			}
-		}
-	}
-	return nil, "", false
-}
+// overlayArtifactForItem now lives with the editing-timeline projection that
+// reads it (overlayplan.OverlayArtifactForItem); render-reference resolution is
+// a pure contract operation, not a runner detail.

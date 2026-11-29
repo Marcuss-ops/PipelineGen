@@ -49,11 +49,14 @@ func BuildOverlayPlanV2Request(
 	// just those two categories; phrases, maps, images and every other lane keep
 	// the caller's toggles.
 	localizedSourceEditorial := isLocalizedSourceEditorial(result.Editorial, language)
-	// Editorial cards also require a certified manifest. When best-effort
-	// extraction produced no manifest, keep the rest of the overlay plan usable
-	// by disabling only the two lanes that have no source data to project.
-	missingEditorial := result.Editorial == nil
-	if localizedSourceEditorial || missingEditorial {
+	// Editorial cards also require a sealed, certified manifest. A manifest
+	// that is absent, uncertified, structurally invalid or unsealed is not
+	// evidence the planner can project: treat all of them alike and disable
+	// only the two lanes that have no trustworthy source data. R18 pins that
+	// corrupt data is a no-op for the candidates, so this gate must not depend
+	// on the caller having remembered to clear Certified.
+	editorialUsable := EditorialManifestUsable(result.Editorial)
+	if localizedSourceEditorial || !editorialUsable {
 		canvas = withoutSourceEditorialCategories(canvas)
 	}
 	canvasWire, err := OverlayPlanCanvas(canvas)
@@ -127,7 +130,7 @@ func BuildOverlayPlanV2Request(
 			TimelineStartUS:    bounds[0],
 			DurationUS:         bounds[1] - bounds[0],
 		}
-		if localizedSourceEditorial || missingEditorial {
+		if localizedSourceEditorial || !editorialUsable {
 			wire.OverlayCategories = withoutSourceEditorialWireCategories(wire.OverlayCategories)
 		}
 		if raw, ok := rawByScene[sceneID]; ok {

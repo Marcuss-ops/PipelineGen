@@ -156,22 +156,13 @@ func (r *SQLiteStore) Cancel(ctx context.Context, id string) error {
 }
 
 // ── DeadLetter ───────────────────────────────────────────────────────────
-
-func (r *SQLiteStore) DeadLetter(ctx context.Context, id string, errMsg string) error {
-	j, err := r.Get(ctx, id)
-	if err != nil || j == nil {
-		return fmt.Errorf("deadLetter: load job: %w", err)
-	}
-	payload := string(j.Payload)
-	if payload == "" {
-		payload = "{}"
-	}
-	_, err = r.db.ExecContext(ctx,
-		`INSERT INTO dead_letter_jobs (job_id, job_type, correlation_id, error, payload_json, retry_count, failed_at)
-		 VALUES (?, ?, ?, ?, ?, ?, ?)`,
-		id, j.Type, j.CorrelationID, errMsg, payload, j.RetryCount, timeutil.FormatRFC3339(time.Now()))
-	return err
-}
+//
+// There is no unfenced DeadLetter writer. The archive is written by
+// FinalizeAttempt inside the transaction that commits the terminal transition
+// (FinalizeAttemptCommand.DLQPayload), so dead_letter_jobs can never describe a
+// run that the jobs row does not agree with. The previous standalone method
+// inserted a row without checking lease, revision or terminal state, which let
+// a worker that had lost its lease archive a job another worker still held.
 
 // ── Retry (transition retry_wait/failed → queued) ───────────────────────
 

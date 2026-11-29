@@ -9,6 +9,7 @@ import (
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
@@ -494,15 +495,10 @@ func applyDefaultSceneRenderSubfolder(req *contract.GenerateRequest) {
 // images or no planner is wired, so text-only and entity-free runs are never
 // gated by provider state.
 func (r *Runner) preflightImageProviders(ctx context.Context, req contract.GenerateRequest) error {
-	if r == nil || r.semanticSearchPlanner == nil {
+	if r == nil {
 		return nil
 	}
-	internetImages := req.MediaPlan.ProviderPolicy.InternetImages.AsBool()
-	entityImages := req.MediaPlan.Extraction.EntityImages.Enabled
-	if !internetImages && !entityImages {
-		return nil
-	}
-	return r.semanticSearchPlanner.PreflightProviders(ctx)
+	return semanticplan.PreflightProviders(ctx, r.semanticSearchPlanner, req)
 }
 
 // setSceneRenderExpectations records the canonical render-unit promise when
@@ -562,49 +558,14 @@ func (r *Runner) attachSceneClipInputAssets(ctx context.Context, runID string, e
 	return true
 }
 
-// semanticSearchBatchTimeout bounds the whole planned retrieval phase. The
-// planner already bounds each query; this is the run-level ceiling that keeps a
-// slow provider from consuming the render budget.
-const semanticSearchBatchTimeout = 5 * time.Minute
-
-// executeSemanticSearchBatch runs every pending composition of the plan,
-// records the measured outcomes and publishes the report on the result. It is
-// fail-soft: a provider outage degrades to `skip_visual` feedback (and a
-// warning), never to a failed generation.
+// executeSemanticSearchBatch runs every pending composition of the plan and
+// publishes the measured report on the result. The policy (guards, run-level
+// timeout, fail-soft publication and the measured log line) lives with the plan
+// in semanticplan.ExecuteBatch; this seam only carries the wired planner and
+// the run logger.
 func (r *Runner) executeSemanticSearchBatch(ctx context.Context, language contract.Language, result *contract.GenerateResult, forceRefresh bool) {
-	bypassCache := forceRefresh
-	if r == nil || r.semanticSearchPlanner == nil || result == nil || result.SemanticProductionPlan == nil {
+	if r == nil {
 		return
 	}
-	if result.SemanticProductionPlan.SearchableUnits() == 0 {
-		return
-	}
-	batchCtx, cancel := context.WithTimeout(ctx, semanticSearchBatchTimeout)
-	defer cancel()
-	report, err := r.semanticSearchPlanner.Run(batchCtx, result.SemanticProductionPlan, string(language), bypassCache)
-	if report != nil {
-		result.SemanticSearchReport = report
-		result.SemanticSearchFeedback = report.Feedback
-	}
-	if err != nil {
-		if r.log != nil {
-			r.log.Warn("semantic search batch incomplete; planning feedback records the misses",
-				zap.Error(err))
-		}
-		return
-	}
-	if r.log != nil {
-		r.log.Info("semantic search batch complete",
-			zap.Int("queries", report.Metrics.Queries),
-			zap.Int("hits", report.Metrics.Hits),
-			zap.Int("misses", report.Metrics.Misses),
-			zap.Float64("hit_rate", report.Metrics.HitRate),
-			zap.Int64("p50_ms", report.Metrics.P50MS),
-			zap.Int64("p95_ms", report.Metrics.P95MS),
-			zap.Int64("recall_ms", report.Metrics.RecallMS),
-			zap.Int64("verify_ms", report.Metrics.VerifyMS),
-			zap.Int64("recall_p50_ms", report.Metrics.RecallP50MS),
-			zap.Int64("verify_p50_ms", report.Metrics.VerifyP50MS),
-			zap.Int64("total_ms", report.Metrics.TotalMS))
-	}
+	semanticplan.ExecuteBatch(ctx, r.semanticSearchPlanner, result, string(language), forceRefresh, r.log)
 }
