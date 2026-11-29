@@ -15,6 +15,7 @@ import (
 	imagesapp "github.com/Marcuss-ops/PipelineGen/internal/capabilities/images"
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	documentadapters "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters"
+	semanticplan "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/rustexec"
 	sqlitescripts "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/scripts"
@@ -124,10 +125,10 @@ func TestLiveSemanticProductionBlendRoutesRealProviders(t *testing.T) {
 		t.Fatalf("create cache schema: %v", err)
 	}
 
-	batchConfig := scriptgen.DefaultSemanticSearchBatchConfig()
+	batchConfig := semanticplan.DefaultSemanticSearchBatchConfig()
 	batchConfig.Cache = sqlitescripts.NewSQLiteSemanticPlanCacheAdapter(cacheDB, time.Hour, log)
 	batchConfig.CacheTTL = time.Hour
-	planner, err := scriptgen.NewSemanticSearchBatchPlanner(documentadapters.NewSemanticAssetSearch(searcher), batchConfig)
+	planner, err := semanticplan.NewSemanticSearchBatchPlanner(documentadapters.NewSemanticAssetSearch(searcher), batchConfig)
 	if err != nil {
 		t.Fatalf("planner: %v", err)
 	}

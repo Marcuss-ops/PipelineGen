@@ -107,7 +107,6 @@ type MapGroupConfig struct {
 // route budget; a group may never exceed it.
 const DefaultMaxPinsPerGroup = 5
 
-
 type PlanInput struct {
 	PlanID    string
 	VideoID   string

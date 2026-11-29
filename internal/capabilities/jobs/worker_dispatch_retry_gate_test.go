@@ -50,7 +50,16 @@ type recordingDispatchStore struct {
 
 func (r *recordingDispatchStore) FinalizeAttempt(_ context.Context, cmd job.FinalizeAttemptCommand) (job.FinalizeAttemptResult, error) {
 	r.finalized = append(r.finalized, cmd)
-	return job.FinalizeAttemptResult{JobID: cmd.JobID, FinalStatus: job.StatusRetryWait, NewRevision: cmd.ExpectedRevision + 1}, nil
+	status := job.StatusRetryWait
+	if cmd.Outcome == job.OutcomeFailedPermanent {
+		status = job.StatusFailed
+	}
+	return job.FinalizeAttemptResult{
+		JobID:       cmd.JobID,
+		FinalStatus: status,
+		NewRevision: cmd.ExpectedRevision + 1,
+		DLQRecorded: len(cmd.DLQPayload) > 0,
+	}, nil
 }
 
 func (r *recordingDispatchStore) ScheduleRetry(_ context.Context, _ string, _, _ string, _ int, _ string, _ time.Duration) error {
@@ -127,8 +136,14 @@ func TestFinalizeJobDispatchError_TerminalFailsAndDeadLetters(t *testing.T) {
 		errors.New("youtube extraction: terminal failure"))
 
 	require.Zero(t, rec.scheduled)
-	require.Equal(t, 1, rec.failed)
-	require.Equal(t, 1, rec.deadLetters)
+	require.Len(t, rec.finalized, 1, "a terminal dispatch error must be persisted through the canonical FinalizeAttempt")
+	cmd := rec.finalized[0]
+	require.Equal(t, job.OutcomeFailedPermanent, cmd.Outcome)
+	require.Equal(t, "job_failed", cmd.EventType)
+	require.JSONEq(t, `{}`, string(cmd.DLQPayload), "a job without a payload still archives an empty snapshot")
+	require.Equal(t, 1, cmd.ExpectedRevision)
+	require.Zero(t, rec.failed, "the retired unfenced Fail path must not run")
+	require.Zero(t, rec.deadLetters, "the retired unfenced DeadLetter path must not run")
 }
 
 // TestFinalizeJobDispatchError_RetryableButBudgetExhaustedDeadLetters pins
@@ -143,8 +158,11 @@ func TestFinalizeJobDispatchError_RetryableButBudgetExhaustedDeadLetters(t *test
 		typedRetryableDispatchError{msg: "youtube extraction: retryable failure"})
 
 	require.Zero(t, rec.scheduled, "the budget is exhausted")
-	require.Equal(t, 1, rec.failed)
-	require.Equal(t, 1, rec.deadLetters)
+	require.Len(t, rec.finalized, 1, "an exhausted budget terminalises through the canonical FinalizeAttempt")
+	require.Equal(t, job.OutcomeFailedPermanent, rec.finalized[0].Outcome)
+	require.NotEmpty(t, rec.finalized[0].DLQPayload)
+	require.Zero(t, rec.failed, "the retired unfenced Fail path must not run")
+	require.Zero(t, rec.deadLetters, "the retired unfenced DeadLetter path must not run")
 }
 
 // ── Deferral gate: a WAIT is neither a retry nor a failure ────────────────

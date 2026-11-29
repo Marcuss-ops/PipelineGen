@@ -95,7 +95,8 @@ func TestFinalizeJobDispatchError_UserCancelStillFails(t *testing.T) {
 	w.finalizeJobDispatchError(context.Background(), j, w.id, "lease-cancel", 1,
 		fmt.Errorf("script.generate cancelled at handler-entry: %w", context.Canceled))
 
-	require.Empty(t, rec.finalized)
-	require.Equal(t, 1, rec.failed)
-	require.Equal(t, 1, rec.deadLetters)
+	require.Len(t, rec.finalized, 1, "a user cancellation is a terminal failure")
+	require.Equal(t, job.OutcomeFailedPermanent, rec.finalized[0].Outcome)
+	require.Zero(t, rec.failed, "the retired unfenced Fail path must not run")
+	require.Zero(t, rec.deadLetters, "the retired unfenced DeadLetter path must not run")
 }
