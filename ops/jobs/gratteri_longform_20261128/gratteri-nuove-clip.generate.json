@@ -1,0 +1,403 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "gratteri_nuove_clip_de_gennaro_20261128-r1",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "gratteri-nuove-clip",
+      "project": "gratteri_nuove_clip_de_gennaro_20261128",
+      "title": "Gratteri e le nuove clip sul caso De Gennaro: cosa mostrano davvero",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, narrativo, sobrio e coinvolgente",
+      "style": "Italiano naturale per un video longform. Struttura ogni segmento di contesto come un discorso originale sulla clip successiva; subito dopo il discorso mostra la clip integrale con audio originale. L'apertura contiene esattamente sei clip brevi senza parlato; la chiusura è un epilogo di circa dieci minuti. Non inventare testimonianze, moventi, prove o collegamenti. Attribuisci ogni opinione alla persona che la esprime. Quando parli di indagini usa 'secondo gli inquirenti' o 'secondo l'intervistato'; non trasformare le accuse in condanne. Le fonti editoriali di riferimento sono gli estratti indicizzati e, per i fatti sulla morte aggiornati al 28-11-2026, le cronache di ANSA e TG La7. Evita titoli o frasi che affermino un omicidio non confermato.",
+      "intro": {
+        "clip_ids": [
+          "yt_3uoTS-45gSg_3112_3127_v1",
+          "yt_3uoTS-45gSg_3201_3216_v1",
+          "yt_3uoTS-45gSg_3219_3232_v1",
+          "yt_3uoTS-45gSg_2243_2258_v1",
+          "yt_3uoTS-45gSg_2836_2849_v1",
+          "yt_n1TEpMfGDPw_1401_1415_v1"
+        ],
+        "title": "Apertura — sei clip sul caso De Gennaro",
+        "display_text": "Le nuove clip, le domande e i fatti verificati",
+        "playback": {
+          "audio_mode": "original_clip"
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Gratteri e le nuove clip sul caso De Gennaro: cosa mostrano davvero",
+        "source_text": "Video di contesto che mette a confronto clip di Gratteri su mafia, politica e apparati con i nuovi estratti giornalistici sul caso De Gennaro. Non affermare che Gratteri mostri filmati inediti di De Gennaro: i job verificati contengono interviste e clip tematiche, non prove video presentate da lui.",
+        "clip_ids": [
+          "yt_3uoTS-45gSg_76_105_v1",
+          "yt_3uoTS-45gSg_1862_1915_v1",
+          "yt_3uoTS-45gSg_2816_2873_v1",
+          "yt_3uoTS-45gSg_3109_3162_v1",
+          "yt_3uoTS-45gSg_2236_2290_v1",
+          "yt_3uoTS-45gSg_3172_3232_v1",
+          "yt_n1TEpMfGDPw_1393_1430_v1",
+          "yt_n1TEpMfGDPw_2882_2920_v1",
+          "yt_Jt2DzyqVTw0_637_693_v1",
+          "yt_Jt2DzyqVTw0_1528_1584_v1"
+        ],
+        "num_clips": 10,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 4199,
+        "min_words": 3550,
+        "segment_words": 290,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Il mutuo soccorso tra mafiosi, istituzioni e politica",
+            "source_text": "Clip di Gratteri sulla rete di relazioni tra criminalità, istituzioni e politica. Riportare la sua tesi come interpretazione generale e precisare che non identifica da sola responsabilità nel caso De Gennaro. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_76_105_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Il mutuo soccorso tra mafiosi, istituzioni e politica",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_76_105_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Piattaforme criptate e ritardo tecnologico",
+            "source_text": "Gratteri descrive sistemi criptati usati dalle mafie e un ritardo tecnologico delle forze pubbliche. Non presentare dettagli tecnici o episodi specifici che la clip non documenta. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_1862_1915_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Piattaforme criptate e ritardo tecnologico",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_1862_1915_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Separazione delle carriere e indipendenza del pubblico ministero",
+            "source_text": "Gratteri espone la sua preoccupazione sugli effetti della separazione delle carriere e sul possibile controllo politico del PM. Trattarla come posizione dell'intervistato e distinguere l'argomento politico dagli effetti normativi accertati. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_2816_2873_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Separazione delle carriere e indipendenza del pubblico ministero",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_2816_2873_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Logge deviate e rapporti con le mafie",
+            "source_text": "Gratteri distingue la massoneria legale dalle logge deviate e parla di possibili alleanze con le mafie. Non generalizzare alla massoneria nel suo complesso. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3109_3162_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Logge deviate e rapporti con le mafie",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3109_3162_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Hacker e sicurezza del Ministero della Giustizia",
+            "source_text": "La clip tratta intrusioni informatiche e falle di sicurezza. Riportare solo ciò che afferma Gratteri, evitando di legare l'episodio a De Gennaro senza un riscontro diretto. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_2236_2290_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Hacker e sicurezza del Ministero della Giustizia",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_2236_2290_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Doppia affiliazione e potere",
+            "source_text": "Gratteri parla del santista della 'ndrangheta e della doppia affiliazione. Contestualizzare il tema con cautela, senza attribuire appartenenze a persone non nominate. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3172_3232_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Doppia affiliazione e potere",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3172_3232_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "La zona grigia e il manovratore",
+            "source_text": "Gratteri formula una critica alle riforme e alla protezione della cosiddetta zona grigia. Evidenziare che è la sua lettura politica e non una prova giudiziaria relativa al caso specifico. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_1393_1430_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "La zona grigia e il manovratore",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_1393_1430_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Pubblica amministrazione e centri di potere",
+            "source_text": "Gratteri parla di centri di potere e di parti della pubblica amministrazione in vendita. Mantenere il passaggio attribuito e non nominare funzionari non citati nella clip. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_2882_2920_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Pubblica amministrazione e centri di potere",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_2882_2920_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "La pista mafia-appalti nel racconto di Attilio Bolzoni",
+            "source_text": "Questo estratto è di Bolzoni, non di Gratteri. Usarlo per spiegare perché il caso è tornato al centro del dibattito, distinguendo la ricostruzione giornalistica dalle conclusioni giudiziarie. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_637_693_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "La pista mafia-appalti nel racconto di Attilio Bolzoni",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_637_693_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Mori, De Donno e i servizi: cosa dice la clip",
+            "source_text": "Questo estratto appartiene all'intervista di Bolzoni. Descrivere i soggetti e i ruoli come li presenta la fonte, senza farlo passare per un video inedito mostrato da Gratteri. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1528_1584_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "Mori, De Donno e i servizi: cosa dice la clip",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1528_1584_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "epilogo-finale-1",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 1 di 3",
+            "source_text": "Epilogo 1: ricapitolare cosa mostrano realmente le clip: opinioni di Gratteri su fenomeni generali e ricostruzioni di Bolzoni sul caso. Scrivi in italiano circa 433 parole di epilogo, con tono rispettoso, preciso e non sensazionalistico. Mantieni la distinzione tra fatto, accusa e ipotesi. Non ripetere le scene precedenti e non formulare accuse non documentate.",
+            "target_words": 433,
+            "min_words": 350,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-2",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 2 di 3",
+            "source_text": "Epilogo 2: spiegare la differenza tra una clip d'intervista, un documento investigativo e una prova sottoposta al contraddittorio. Scrivi in italiano circa 433 parole di epilogo, con tono rispettoso, preciso e non sensazionalistico. Mantieni la distinzione tra fatto, accusa e ipotesi. Non ripetere le scene precedenti e non formulare accuse non documentate.",
+            "target_words": 433,
+            "min_words": 350,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-3",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 3 di 3",
+            "source_text": "Epilogo 3: chiudere con le domande ancora aperte nel dibattito pubblico, senza anticipare colpe o attribuire a Gratteri filmati che non ha mostrato. Scrivi in italiano circa 433 parole di epilogo, con tono rispettoso, preciso e non sensazionalistico. Mantieni la distinzione tra fatto, accusa e ipotesi. Non ripetere le scene precedenti e non formulare accuse non documentate.",
+            "target_words": 433,
+            "min_words": 350,
+            "max_words": 500
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1oW6xyqgA9Q-vb2K0eucM4bwCiZrwDqFS",
+          "drive_subfolder_name": "gratteri_nuove_clip_de_gennaro_20261128",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young"
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.12,
+              "wavelength": 0.025
+            }
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

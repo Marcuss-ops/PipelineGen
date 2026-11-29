@@ -1,0 +1,418 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "mike-tyson-stage0-v10-en-r2-20261128",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "mike-tyson-stage0-v10-en-r2",
+      "overlay_categories": {
+        "images": "disabled",
+        "maps": "disabled",
+        "phrases": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled"
+      },
+      "title": "Mike Tyson — origins, rise and reversal",
+      "project": "mike-tyson-stage0-2lang",
+      "channel_id": "boxe",
+      "language": "en",
+      "tone": "Detailed, measured sports-documentary narration; conversational and vivid, with room to explain chronology and context.",
+      "style": "Write fluently in English as full-length sports documentary voiceover, one paragraph per scene. Preserve names, dates, results, and legal facts. Develop the supplied facts and significance without inventing dialogue, quotations, motives, inner states, or biography; do not optimize for brevity.",
+      "model": "gemma4:e4b",
+      "translation": {},
+      "media_mode": "stock_only",
+      "source": {
+        "type": "text",
+        "topic": "Mike Tyson’s life and boxing career, from Brooklyn through his final fights",
+        "source_text": "Brooklyn, childhood and first contact with boxing\nMike Tyson was born in Brooklyn, New York, on June 30, 1966. A biographical account published by the New Jersey Boxing Hall of Fame says his father left the family when Mike was two and that his mother, Lorna, raised him and his siblings; the family later moved to Brownsville. Keep personal-background claims attributed to that biography and avoid turning them into invented scenes. At Tryon School for Boys in upstate New York, Tyson met counselor Bob Stewart, an amateur boxing champion. Stewart agreed to teach him boxing on the condition that he stay out of trouble and work harder at school. The same biography reports that Tyson improved his reading to seventh-grade level within months and became absorbed in boxing. The Sony Pictures TYSON press-kit timeline says a boxing instructor at a New York State correctional facility for boys brought Tyson to Cus D’Amato’s attention in 1979. The Hall of Fame account dates Stewart’s introduction to D’Amato to 1980; preserve this distinction rather than collapsing the two milestones. Tyson won the United States Junior Olympic heavyweight championship in both 1981 and 1982, and was the 1984 National Golden Gloves heavyweight champion (New Jersey Boxing Hall of Fame amateur record). These milestones provide a documented path from Brooklyn and Tryon to organized amateur boxing. Do not invent private conversations, motives, street incidents beyond those stated, or details of particular amateur bouts.\n\nCus D’Amato, Catskill and the training relationship\nThe New Jersey Boxing Hall of Fame biography identifies Cus D’Amato as a boxing manager and trainer who had guided Floyd Patterson and José Torres, both future world champions. D’Amato operated a gym in Catskill, New York, and was known for taking promising fighters into his household with Camille Ewald. The biography says Bob Stewart introduced Tyson to D’Amato in 1980; after Tyson was paroled from Tryon in September 1980, the fourteen-year-old entered D’Amato’s full-time custody. The Sony Pictures TYSON press-kit timeline separately records D’Amato becoming Tyson’s legal guardian in 1984 and says a boxing instructor first brought Tyson to D’Amato’s attention in 1979. Retain the difference between first notice, introduction, custody, and legal guardianship. Tyson attended Catskill High School and trained in the gym; D’Amato also entered him in amateur bouts and unsanctioned “smokers” against older opponents. Tyson lost to Henry Tillman in the 1984 Olympic trials and again in the box-off, and did not make the Olympic team. The Hall of Fame biography says D’Amato then decided Tyson should turn professional and planned to pursue the heavyweight title before Tyson turned twenty-one. D’Amato died of pneumonia on November 4, 1985, while Tyson was still a young professional. Kevin Rooney took over coaching duties. Explain the documented roles and dates, but do not invent training drills, private dialogue, or what Tyson privately felt.\n\nProfessional debut and rapid rise\nTyson made his professional debut in Albany, New York, on March 6, 1985, against Hector Mercedes and won by first-round knockout (Sony Pictures TYSON press-kit timeline; New Jersey Boxing Hall of Fame biography). BoxRec’s year-by-year record lists Tyson at 15 wins, all by knockout, and no losses in 1985; its 1986 line lists thirteen wins, eleven by knockout. By the end of 1986 his record stood at 22-0 with 21 knockouts (New Jersey Boxing Hall of Fame biography). The Ring Magazine named him Prospect of the Year in 1985 (Hall of Fame career notes). The chronology shows how quickly he moved from debut to title contention, but do not claim every fight ended in the first round: describe the aggregate record accurately. After D’Amato died on November 4, 1985, trainer Kevin Rooney took over the coaching role. The Hall of Fame account says Tyson scored his thirteenth knockout in a Houston bout less than two weeks later and dedicated that fight to D’Amato. On November 22, 1986, Tyson challenged Trevor Berbick for the WBC heavyweight championship and won by second-round knockout. He was twenty years and four months old, becoming the youngest heavyweight champion in history and surpassing Floyd Patterson’s age record (Sony timeline and Hall of Fame biography). Emphasize the contrast between a very frequent early schedule, the undefeated record, and the specific title milestone; avoid invented fight tactics or private reactions.\n\nWinning and unifying heavyweight titles\nTyson entered 1987 as WBC heavyweight champion after defeating Trevor Berbick in November 1986. On March 7, 1987, he defended that title against James “Bonecrusher” Smith and also won the WBA heavyweight championship (Sony Pictures TYSON press-kit timeline; New Jersey Boxing Hall of Fame biography). On May 30 he defended against Pinklon Thomas. On August 1, Tyson defeated Tony Tucker to take the IBF title. The Sony timeline identifies Tyson as the first heavyweight to hold the WBA, WBC, and IBF belts simultaneously. The distinction matters: the Smith bout added the WBA belt, while the Tucker bout added the IBF belt and completed the three-belt collection. On October 16, Tyson defended against Tyrell Biggs in Atlantic City; the Sony timeline notes that Biggs had won the super-heavyweight gold medal at the 1984 Olympics. The Hall of Fame’s title list records Tyson’s WBC reign beginning in 1986, his WBA reign beginning in 1987, and his IBF reign beginning in 1987. BoxRec’s annual summary records four wins in 1987, two by knockout. Use these dates and title distinctions to explain what unification meant in Tyson’s career, rather than presenting every fight as an identical defense. Do not invent tactics, round-by-round action, or motivations.\n\nThe 1988 title defenses and Michael Spinks fight\nThe Sony Pictures TYSON press-kit timeline records a sequence of heavyweight title defenses in 1988: Larry Holmes on January 22, Tony Tubbs on March 21, and Michael Spinks on June 27. Tyson won each bout and remained champion. The New Jersey Boxing Hall of Fame career notes list Holmes and Spinks among the former or current world titleholders Tyson defeated; the Hall’s awards section records that Tyson was named Fighter of the Year by the Boxing Writers Association of America and The Ring Magazine in both 1986 and 1988. Tyson beat Spinks in 91 seconds, according to the documented fight record used in this brief. Spinks had been an Olympic gold medalist and an undefeated heavyweight opponent; do not add a pre-fight record unless independently verified. The three bouts form a compact chronology: a former champion in Holmes, a title defense against Tubbs, and a high-profile meeting with Spinks. The year’s award recognition provides a separate measure of Tyson’s standing beyond the results themselves. Keep the voice grounded in public sporting records and distinguish the significance of title defenses from the fact of the 91-second finish. Do not invent punches, tactics, dialogue, venue atmosphere, or Tyson’s private state of mind.\n\nThe Tokyo defeat and return to competition\nOn February 11, 1990, James “Buster” Douglas defeated Tyson in Tokyo and took the heavyweight championship. The New Jersey Boxing Hall of Fame biography records that Tyson knocked Douglas down in the eighth round, but Douglas recovered and knocked Tyson out in the tenth; this was Tyson’s first professional defeat. Present Douglas as the winner of the contest and avoid describing the outcome as an accident. Tyson returned to competition on June 16, 1990, knocking out Henry Tillman in the first round. Tillman had beaten Tyson in the 1984 Olympic trials and again in the box-off, so the bout also linked the professional comeback to Tyson’s amateur history. On December 8, Tyson knocked out Alex Stewart in the first round (Sony Pictures timeline). In 1991 he fought Donovan Ruddock twice: the first meeting on March 18 ended controversially in Tyson’s favor, and in the June 28 rematch Tyson won a twelve-round unanimous decision (Sony timeline). These results show a sequence of defeat, two quick return wins, then a pair of hard-to-summarize Ruddock contests. Keep each result distinct and do not invent reasons for the Tokyo loss, claims about conditioning, or private motivations.\n\nLegal case, conviction and return after prison\nOn February 10, 1992, an Indiana jury convicted Tyson of one count of rape and two counts of deviate sexual conduct in the case involving Desiree Washington. On March 26, 1992, he was sentenced to ten years in prison with four years suspended, and ordered to serve the sentence immediately (Sony Pictures TYSON press-kit timeline; New Jersey Boxing Hall of Fame biography). State the conviction and sentence plainly and accurately; do not recast the case as an allegation after conviction, minimize the offense, or speculate about the people involved. In August 1993, the Indiana Court of Appeals rejected Tyson’s effort to overturn the conviction and upheld it by a 2–1 decision (contemporaneous Washington Post report). In September 1993, the Indiana Supreme Court declined to review the appeal, leaving the conviction in place (Los Angeles Times archive; Encyclopedia of Indianapolis). Tyson was released from prison on March 25, 1995, after serving about three years (Sony timeline and Hall of Fame biography). This scene should follow the public legal chronology from verdict through appeal and release, clearly distinguishing the appellate court’s decision from the state supreme court’s refusal to take the case. Keep the account factual, neutral, and respectful; do not add courtroom details or claims not supplied here.\n\nThe comeback, Holyfield fights and end of the boxing career\nTyson returned to boxing after his March 25, 1995 release. The New Jersey Boxing Hall of Fame biography records a first comeback bout against Peter McNeeley on August 19, 1995, ending in a knockout after 89 seconds, followed by a December knockout of Buster Mathis Jr. In March 1996, Tyson defeated Frank Bruno to win the WBC heavyweight title again; in September he defeated Bruce Seldon in 93 seconds to win the WBA belt (Sony Pictures TYSON press-kit timeline). Evander Holyfield beat Tyson in their November 1996 title fight. In their June 28, 1997 rematch, Tyson was disqualified in round three after biting Holyfield’s ears. On July 9, Nevada’s athletic commission revoked Tyson’s license and fined him $3 million; the commission restored the license in October 1998 (Sony timeline; Washington Post reports). Tyson resumed fighting, defeating Francois Botha in 1999, Julius Francis and Lou Savarese in 2000, Andrew Golota in 2000, and Brian Nielsen in 2001 (Sony timeline). Lennox Lewis knocked Tyson out in 2002; Tyson later knocked out Clifford Etienne in 49 seconds in 2003, lost to Danny Williams in 2004, and did not come out for the seventh round against Kevin McBride on June 11, 2005, saying he would not fight again (Sony timeline). Use the chronology to trace comeback, renewed championship, discipline, and later bouts without treating them as one continuous title reign or inventing motives.",
+        "cache": {
+          "mode": "disabled"
+        }
+      },
+      "script_params": {
+        "target_words": 4000,
+        "concurrency": 1,
+        "segment_words": 500,
+        "segments": [
+          {
+            "id": "brooklyn-origins",
+            "kind": "narration",
+            "topic": "Brooklyn, childhood and first contact with boxing",
+            "source_text": "Mike Tyson was born in Brooklyn, New York, on June 30, 1966. A biographical account published by the New Jersey Boxing Hall of Fame says his father left the family when Mike was two and that his mother, Lorna, raised him and his siblings; the family later moved to Brownsville. Keep personal-background claims attributed to that biography and avoid turning them into invented scenes. At Tryon School for Boys in upstate New York, Tyson met counselor Bob Stewart, an amateur boxing champion. Stewart agreed to teach him boxing on the condition that he stay out of trouble and work harder at school. The same biography reports that Tyson improved his reading to seventh-grade level within months and became absorbed in boxing. The Sony Pictures TYSON press-kit timeline says a boxing instructor at a New York State correctional facility for boys brought Tyson to Cus D’Amato’s attention in 1979. The Hall of Fame account dates Stewart’s introduction to D’Amato to 1980; preserve this distinction rather than collapsing the two milestones. Tyson won the United States Junior Olympic heavyweight championship in both 1981 and 1982, and was the 1984 National Golden Gloves heavyweight champion (New Jersey Boxing Hall of Fame amateur record). These milestones provide a documented path from Brooklyn and Tryon to organized amateur boxing. Do not invent private conversations, motives, street incidents beyond those stated, or details of particular amateur bouts.",
+            "target_words": 560,
+            "min_words": 450,
+            "max_words": 750,
+            "extract_entities": "disabled",
+            "overlay_categories": {
+              "images": "disabled",
+              "maps": "disabled",
+              "phrases": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled"
+            }
+          },
+          {
+            "id": "cus-damato",
+            "kind": "narration",
+            "topic": "Cus D’Amato, Catskill and the training relationship",
+            "source_text": "The New Jersey Boxing Hall of Fame biography identifies Cus D’Amato as a boxing manager and trainer who had guided Floyd Patterson and José Torres, both future world champions. D’Amato operated a gym in Catskill, New York, and was known for taking promising fighters into his household with Camille Ewald. The biography says Bob Stewart introduced Tyson to D’Amato in 1980; after Tyson was paroled from Tryon in September 1980, the fourteen-year-old entered D’Amato’s full-time custody. The Sony Pictures TYSON press-kit timeline separately records D’Amato becoming Tyson’s legal guardian in 1984 and says a boxing instructor first brought Tyson to D’Amato’s attention in 1979. Retain the difference between first notice, introduction, custody, and legal guardianship. Tyson attended Catskill High School and trained in the gym; D’Amato also entered him in amateur bouts and unsanctioned “smokers” against older opponents. Tyson lost to Henry Tillman in the 1984 Olympic trials and again in the box-off, and did not make the Olympic team. The Hall of Fame biography says D’Amato then decided Tyson should turn professional and planned to pursue the heavyweight title before Tyson turned twenty-one. D’Amato died of pneumonia on November 4, 1985, while Tyson was still a young professional. Kevin Rooney took over coaching duties. Explain the documented roles and dates, but do not invent training drills, private dialogue, or what Tyson privately felt.",
+            "target_words": 560,
+            "min_words": 450,
+            "max_words": 750,
+            "extract_entities": "disabled",
+            "overlay_categories": {
+              "images": "disabled",
+              "maps": "disabled",
+              "phrases": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled"
+            }
+          },
+          {
+            "id": "professional-debut",
+            "kind": "narration",
+            "topic": "Professional debut and rapid rise",
+            "source_text": "Tyson made his professional debut in Albany, New York, on March 6, 1985, against Hector Mercedes and won by first-round knockout (Sony Pictures TYSON press-kit timeline; New Jersey Boxing Hall of Fame biography). BoxRec’s year-by-year record lists Tyson at 15 wins, all by knockout, and no losses in 1985; its 1986 line lists thirteen wins, eleven by knockout. By the end of 1986 his record stood at 22-0 with 21 knockouts (New Jersey Boxing Hall of Fame biography). The Ring Magazine named him Prospect of the Year in 1985 (Hall of Fame career notes). The chronology shows how quickly he moved from debut to title contention, but do not claim every fight ended in the first round: describe the aggregate record accurately. After D’Amato died on November 4, 1985, trainer Kevin Rooney took over the coaching role. The Hall of Fame account says Tyson scored his thirteenth knockout in a Houston bout less than two weeks later and dedicated that fight to D’Amato. On November 22, 1986, Tyson challenged Trevor Berbick for the WBC heavyweight championship and won by second-round knockout. He was twenty years and four months old, becoming the youngest heavyweight champion in history and surpassing Floyd Patterson’s age record (Sony timeline and Hall of Fame biography). Emphasize the contrast between a very frequent early schedule, the undefeated record, and the specific title milestone; avoid invented fight tactics or private reactions.",
+            "target_words": 560,
+            "min_words": 450,
+            "max_words": 750,
+            "extract_entities": "disabled",
+            "overlay_categories": {
+              "images": "disabled",
+              "maps": "disabled",
+              "phrases": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled"
+            }
+          },
+          {
+            "id": "unifying-titles",
+            "kind": "narration",
+            "topic": "Winning and unifying heavyweight titles",
+            "source_text": "Tyson entered 1987 as WBC heavyweight champion after defeating Trevor Berbick in November 1986. On March 7, 1987, he defended that title against James “Bonecrusher” Smith and also won the WBA heavyweight championship (Sony Pictures TYSON press-kit timeline; New Jersey Boxing Hall of Fame biography). On May 30 he defended against Pinklon Thomas. On August 1, Tyson defeated Tony Tucker to take the IBF title. The Sony timeline identifies Tyson as the first heavyweight to hold the WBA, WBC, and IBF belts simultaneously. The distinction matters: the Smith bout added the WBA belt, while the Tucker bout added the IBF belt and completed the three-belt collection. On October 16, Tyson defended against Tyrell Biggs in Atlantic City; the Sony timeline notes that Biggs had won the super-heavyweight gold medal at the 1984 Olympics. The Hall of Fame’s title list records Tyson’s WBC reign beginning in 1986, his WBA reign beginning in 1987, and his IBF reign beginning in 1987. BoxRec’s annual summary records four wins in 1987, two by knockout. Use these dates and title distinctions to explain what unification meant in Tyson’s career, rather than presenting every fight as an identical defense. Do not invent tactics, round-by-round action, or motivations.",
+            "target_words": 560,
+            "min_words": 450,
+            "max_words": 750,
+            "extract_entities": "disabled",
+            "overlay_categories": {
+              "images": "disabled",
+              "maps": "disabled",
+              "phrases": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled"
+            }
+          },
+          {
+            "id": "spinks-peak",
+            "kind": "narration",
+            "topic": "The 1988 title defenses and Michael Spinks fight",
+            "source_text": "The Sony Pictures TYSON press-kit timeline records a sequence of heavyweight title defenses in 1988: Larry Holmes on January 22, Tony Tubbs on March 21, and Michael Spinks on June 27. Tyson won each bout and remained champion. The New Jersey Boxing Hall of Fame career notes list Holmes and Spinks among the former or current world titleholders Tyson defeated; the Hall’s awards section records that Tyson was named Fighter of the Year by the Boxing Writers Association of America and The Ring Magazine in both 1986 and 1988. Tyson beat Spinks in 91 seconds, according to the documented fight record used in this brief. Spinks had been an Olympic gold medalist and an undefeated heavyweight opponent; do not add a pre-fight record unless independently verified. The three bouts form a compact chronology: a former champion in Holmes, a title defense against Tubbs, and a high-profile meeting with Spinks. The year’s award recognition provides a separate measure of Tyson’s standing beyond the results themselves. Keep the voice grounded in public sporting records and distinguish the significance of title defenses from the fact of the 91-second finish. Do not invent punches, tactics, dialogue, venue atmosphere, or Tyson’s private state of mind.",
+            "target_words": 560,
+            "min_words": 450,
+            "max_words": 750,
+            "extract_entities": "disabled",
+            "overlay_categories": {
+              "images": "disabled",
+              "maps": "disabled",
+              "phrases": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled"
+            }
+          },
+          {
+            "id": "tokyo-loss",
+            "kind": "narration",
+            "topic": "The Tokyo defeat and return to competition",
+            "source_text": "On February 11, 1990, James “Buster” Douglas defeated Tyson in Tokyo and took the heavyweight championship. The New Jersey Boxing Hall of Fame biography records that Tyson knocked Douglas down in the eighth round, but Douglas recovered and knocked Tyson out in the tenth; this was Tyson’s first professional defeat. Present Douglas as the winner of the contest and avoid describing the outcome as an accident. Tyson returned to competition on June 16, 1990, knocking out Henry Tillman in the first round. Tillman had beaten Tyson in the 1984 Olympic trials and again in the box-off, so the bout also linked the professional comeback to Tyson’s amateur history. On December 8, Tyson knocked out Alex Stewart in the first round (Sony Pictures timeline). In 1991 he fought Donovan Ruddock twice: the first meeting on March 18 ended controversially in Tyson’s favor, and in the June 28 rematch Tyson won a twelve-round unanimous decision (Sony timeline). These results show a sequence of defeat, two quick return wins, then a pair of hard-to-summarize Ruddock contests. Keep each result distinct and do not invent reasons for the Tokyo loss, claims about conditioning, or private motivations.",
+            "target_words": 560,
+            "min_words": 450,
+            "max_words": 750,
+            "extract_entities": "disabled",
+            "overlay_categories": {
+              "images": "disabled",
+              "maps": "disabled",
+              "phrases": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled"
+            }
+          },
+          {
+            "id": "legal-consequences",
+            "kind": "narration",
+            "topic": "Legal case, conviction and return after prison",
+            "source_text": "On February 10, 1992, an Indiana jury convicted Tyson of one count of rape and two counts of deviate sexual conduct in the case involving Desiree Washington. On March 26, 1992, he was sentenced to ten years in prison with four years suspended, and ordered to serve the sentence immediately (Sony Pictures TYSON press-kit timeline; New Jersey Boxing Hall of Fame biography). State the conviction and sentence plainly and accurately; do not recast the case as an allegation after conviction, minimize the offense, or speculate about the people involved. In August 1993, the Indiana Court of Appeals rejected Tyson’s effort to overturn the conviction and upheld it by a 2–1 decision (contemporaneous Washington Post report). In September 1993, the Indiana Supreme Court declined to review the appeal, leaving the conviction in place (Los Angeles Times archive; Encyclopedia of Indianapolis). Tyson was released from prison on March 25, 1995, after serving about three years (Sony timeline and Hall of Fame biography). This scene should follow the public legal chronology from verdict through appeal and release, clearly distinguishing the appellate court’s decision from the state supreme court’s refusal to take the case. Keep the account factual, neutral, and respectful; do not add courtroom details or claims not supplied here.",
+            "target_words": 560,
+            "min_words": 450,
+            "max_words": 750,
+            "extract_entities": "disabled",
+            "overlay_categories": {
+              "images": "disabled",
+              "maps": "disabled",
+              "phrases": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled"
+            }
+          },
+          {
+            "id": "comeback-later-career",
+            "kind": "narration",
+            "topic": "The comeback, Holyfield fights and end of the boxing career",
+            "source_text": "Tyson returned to boxing after his March 25, 1995 release. The New Jersey Boxing Hall of Fame biography records a first comeback bout against Peter McNeeley on August 19, 1995, ending in a knockout after 89 seconds, followed by a December knockout of Buster Mathis Jr. In March 1996, Tyson defeated Frank Bruno to win the WBC heavyweight title again; in September he defeated Bruce Seldon in 93 seconds to win the WBA belt (Sony Pictures TYSON press-kit timeline). Evander Holyfield beat Tyson in their November 1996 title fight. In their June 28, 1997 rematch, Tyson was disqualified in round three after biting Holyfield’s ears. On July 9, Nevada’s athletic commission revoked Tyson’s license and fined him $3 million; the commission restored the license in October 1998 (Sony timeline; Washington Post reports). Tyson resumed fighting, defeating Francois Botha in 1999, Julius Francis and Lou Savarese in 2000, Andrew Golota in 2000, and Brian Nielsen in 2001 (Sony timeline). Lennox Lewis knocked Tyson out in 2002; Tyson later knocked out Clifford Etienne in 49 seconds in 2003, lost to Danny Williams in 2004, and did not come out for the seventh round against Kevin McBride on June 11, 2005, saying he would not fight again (Sony timeline). Use the chronology to trace comeback, renewed championship, discipline, and later bouts without treating them as one continuous title reign or inventing motives.",
+            "target_words": 560,
+            "min_words": 450,
+            "max_words": 750,
+            "extract_entities": "disabled",
+            "overlay_categories": {
+              "images": "disabled",
+              "maps": "disabled",
+              "phrases": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled"
+            }
+          }
+        ],
+        "style": "Documentary narration, clear and measured. Every scene must contain 450–750 words, target about 500. Use only facts in the sources and scene brief; add no undocumented biography, dialogue, quotations, numbers, dates, or private motives.",
+        "guidelines": "Write one complete paragraph for each scene in order. Each scene must contain 450–750 words and aim for about 500. Use fluent English and develop the documented facts, chronology, context, and consequences. Every sentence must add a sourced detail or explain the significance of a supplied fact. Do not compress into a summary, repeat ideas, invent facts, add filler, or read source labels aloud.",
+        "min_words": 3600
+      },
+      "output": {
+        "render": {
+          "enabled": true,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young"
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.12,
+              "wavelength": 0.025
+            }
+          ],
+          "render_concurrency": 1,
+          "drive_folder_id": "1ZmAX9JyizG1hnuYWxlj73mYxvjFI8gqE",
+          "drive_subfolder_name": "Mike Tyson stage0 v10 retry 2 500w stock intro en 2026-11-28"
+        },
+        "extract_entities": "disabled",
+        "generate_metadata": "disabled",
+        "stock_enabled": "enabled",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "languages": [
+          "en"
+        ],
+        "stock_bindings": [
+          {
+            "index": 0,
+            "scene_id": "scene-0",
+            "segment_id": "brooklyn-origins",
+            "asset_id": "yt_LkWU9lB2zEQ_2550_2610_v1",
+            "name": "Brooklyn, childhood and first contact with boxing",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 60000
+          },
+          {
+            "index": 1,
+            "scene_id": "scene-1",
+            "segment_id": "cus-damato",
+            "asset_id": "yt_LkWU9lB2zEQ_2433_2493_v1",
+            "name": "Cus D’Amato, Catskill and the training relationship",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 60000
+          },
+          {
+            "index": 2,
+            "scene_id": "scene-2",
+            "segment_id": "professional-debut",
+            "asset_id": "yt_X9G7Md8QI4k_145_200_v1",
+            "name": "rogan-prime-tyson-unstoppable-jre",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 55000
+          },
+          {
+            "index": 3,
+            "scene_id": "scene-3",
+            "segment_id": "unifying-titles",
+            "asset_id": "yt_TkDjL0y2v9M_225_270_v1",
+            "name": "Winning and unifying heavyweight titles",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 45000
+          },
+          {
+            "index": 4,
+            "scene_id": "scene-4",
+            "segment_id": "spinks-peak",
+            "asset_id": "yt_hd3YpR-BlfQ_995_1009_v1",
+            "name": "The 1988 title defenses and Michael Spinks fight",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 14000
+          },
+          {
+            "index": 5,
+            "scene_id": "scene-5",
+            "segment_id": "tokyo-loss",
+            "asset_id": "yt_X9G7Md8QI4k_145_200_v1",
+            "name": "rogan-prime-tyson-unstoppable-jre",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 55000
+          },
+          {
+            "index": 6,
+            "scene_id": "scene-6",
+            "segment_id": "legal-consequences",
+            "asset_id": "yt_6VtSrG1hs9U_183_243_v1",
+            "name": "Legal case, conviction and return after prison",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 60000
+          },
+          {
+            "index": 7,
+            "scene_id": "scene-7",
+            "segment_id": "comeback-later-career",
+            "asset_id": "yt_bLYl0zdRl3Y_151_211_v1",
+            "name": "The comeback, Holyfield fights and end of the boxing career",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 60000
+          }
+        ]
+      },
+      "overlay_style": {
+        "font_family": "oswald",
+        "stroke_size": 3
+      },
+      "map_presentation": {
+        "enabled": false
+      },
+      "max_phrase_overlays": 18,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_ONLY",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "docs": {
+        "enabled": false
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "artlist": "disabled",
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "extraction": {
+          "enabled": false,
+          "include": [],
+          "max_important_phrases_per_segment": 8,
+          "max_important_words_per_segment": 8,
+          "image_search_mode": "disabled",
+          "entity_images": {},
+          "max_entities_per_segment": 0
+        },
+        "force_refresh_assets": true,
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 2
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      },
+      "intro": {
+        "clip_ids": [
+          "yt_X9G7Md8QI4k_80_135_v1"
+        ],
+        "title": "Iron Mike: one presence, one ring",
+        "display_text": "One name. One ring. Iron Mike.",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 5000
+        }
+      }
+    }
+  ],
+  "final_job": true
+}

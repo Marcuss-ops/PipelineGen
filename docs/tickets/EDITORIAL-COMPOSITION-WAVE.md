@@ -19,7 +19,7 @@ end-to-end integration those repositories must provide.
 - [x] **ED-10** `chapter_only` policy and title constraints are represented and validated at ingress.
 - [x] **ED-11** Chapter style families and duration are typed and validated.
 - [x] **ED-12** Date, metric, and caption attachments are typed children of entity layers.
-- [ ] **ED-13** RenderingGen places attachments in physical safe areas based on the final layout.
+- [x] **ED-13** RenderingGen places typed date/metric attachments in physical safe areas based on final layout, with fail-closed admission and Vulkan boundary evidence.
 - [x] **ED-14** An attached date and a standalone date for the same composition are rejected as duplicates.
 - [x] **ED-15** Chart values retain typed period, value, unit, scene, and evidence fields.
 - [x] **ED-16** BrainRust's typed chart series bind points to a shared subject and grounded period; multi-language and cross-subject rejection tests cover the association.
@@ -27,11 +27,11 @@ end-to-end integration those repositories must provide.
 - [x] **ED-18** Map photo callouts require a verified asset identity and a declared choreography.
 - [x] **ED-19** Lowered map callout layers retain their pin anchor ID and connector intent.
 - [x] **ED-20** The contract rejects map photos without asset ID and SHA-256 evidence.
-- [ ] **ED-21** RenderingGen calculates camera-aware placement and map/photo geometry.
+- [ ] **ED-21** RenderingGen calculates camera-aware placement and lowers map/photo geometry into synchronized native card and leader layers. Decoded Vulkan output still needs to prove the leader remains attached to the rendered pin as the map camera moves.
 - [x] **ED-22** PipelineGen remains the orchestration/contract boundary; semantic selection and physical rendering stay outside it.
 - [x] **ED-23** BrainRust legacy-branch reachability audit is complete: no dead quantity/parser or planner branch was identified for removal. The chart quantity fallback, prefix fallback, legacy chain handoff, and `playfair_display` alias are reachable compatibility paths with tests and dated removal tickets; the typed-quantity fallback is intentionally retained until bare numeric chart points are typed.
 - [x] **ED-24** Capability catalog is sent with the v2 plan and checked against active renderer-supported registry entries.
-- [ ] **ED-25** Renderer frame and synchronization certification is implemented by RenderingGen/Chronon.
+- [ ] **ED-25** Renderer frame and synchronization certification is implemented by RenderingGen/Chronon for every lowered composition. Progressive-summary, attachment, and map-callout Vulkan reports exist; `sequence_v1` per-member entry/hold/exit pixel boundaries remain open.
 - [x] **ED-26** GPU-native background reuse benchmarks are measured and certified by Chronon; evidence is linked below.
 - [x] **ED-27** BrainRust and RenderingGen have deterministic replay checks; each selector also has seeded 10,000-draw pool-coverage, frequency-tolerance, and normalized-entropy acceptance tests.
 - [x] **PG-TEST** Contract, scripts, and rustexec package tests pass; `make verify-agent` passes.
@@ -39,9 +39,15 @@ end-to-end integration those repositories must provide.
 ## External next steps
 
 1. BrainRust: support ED-09–10 chapter behavior and connect the existing ED-16/17 chart planner to typed cross-scene composition output.
-2. RenderingGen: ED-05 summary sidecar lowering is available only with the explicit PipelineGen opt-in. Remaining runtime work: wire ED-13 attachment placement into final layers; emit ED-21 map/photo callouts as synchronized Chronon layers; expand ED-25 decoded-frame boundary checks.
+2. Optional renderer activation work: ED-05 micro-summary is opt-in and has a certified Vulkan path. Date/metric attachment lowering (ED-13) and map/photo layer emission (ED-21) are not yet selectable at runtime; implement those only when their explicit activation paths are requested.
 3. PipelineGen + asset provider: connect verified geographic media to ED-18–20 callouts when the worker emits them.
-4. ED-26 is measured and filed; use its Chronon host/backend evidence when ED-25 receives real composition lowering and decoded-frame pixel assertions.
+4. ED-25 progressive-summary boundary certification is complete. Extend decoded-frame certification to date/metric attachments and moving-camera callouts when their lowerings become available; ED-26's GPU reuse evidence is already filed.
+
+## Animation group guide and activation
+
+- [x] Keep editorial composition forwarding off by default and require an explicit request opt-in for the progressive micro-summary path.
+- [x] Document each registered animation group by meaning, entrance/hold timing, motion selection, and intended editorial use in [`editorial-composition-groups.md`](../operations/editorial-composition-groups.md).
+- [x] Distinguish registered animation groups from composition intents that do not yet have an active renderer lowering; document their current activation status without implying they render today.
 
 ## Open-criterion execution TODO
 
@@ -71,12 +77,13 @@ Check a box only after the code path and its named verification both exist.
   rectangles; reject layouts that cannot fit.
 - [x] Invoke the resolver from the final sized composite-image caption lowering
   and write the returned position into the actual Chronon text layer.
-- [ ] Lower typed date/metric attachments through the same resolver, including
-  caption-plus-date parent/child placement.
-- [ ] Cover image-only, caption-plus-date, full-screen, badge, safe-area edge,
-  obstacle, and no-fit cases in lowered-plan fixtures.
-- [ ] Render a canary and certify attachment bounds against the final frame
-  layout.
+- [x] Lower typed date/metric attachments through the same resolver, including
+  caption-plus-date parent/child placement; unsupported caption attachments
+  fail closed during admission.
+- [x] Cover image-only, caption-plus-date, full-screen, badge, safe-area edge,
+  obstacle, and no-fit cases through CompileSemantic and resolver fixtures.
+- [x] Render a 60-frame Vulkan canary and certify pre-entry, entry, hold, and
+  post-exit pixels with zero-frame tolerance.
 
 ### ED-21 — Camera-aware map photo callout (RenderingGen)
 
@@ -84,25 +91,28 @@ Check a box only after the code path and its named verification both exist.
   declared choreography and anchor identity.
 - [x] Calculate a stable safe-area photo-card box from the whole camera-projected
   pin track and produce ordered leader-line endpoints for each projection sample.
-- [ ] Consume those results in the active map compiler as an image layer and
-  leader-line layer synchronized to the camera timeline.
-- [ ] Render a moving-camera canary and verify the pin/card connector remains
-  attached while the card stays inside the safe area and clear of blockers.
+- [x] Consume those results in the active map compiler as a screen-space image
+  layer and four-track leader synchronized to baked camera samples.
+- [ ] Render a 60-frame moving-camera Vulkan canary; decoded card and leader
+  samples pass and telemetry reports zero downgrade, but the decoded pin marker
+  does not yet match the projected endpoint through the camera move.
 
 ### ED-25 — Frame and synchronization certification (RenderingGen + Chronon)
 
 - [x] Validate group entrance ordering and cumulative holds; the real Vulkan
   Chronon canary emitted exactly 60 RGBA frames and decoded-frame foreground
   samples passed at frames 20 and 59 with no backend downgrade.
-- [ ] Add decoded-frame visibility checks for each member's entrance, hold, and
-  exit boundaries, with explicit allowed frame tolerance.
-- [ ] Certify progressive summary, attached date, and camera-following callout
-  once their composition lowering is active.
+- [ ] Add decoded-frame visibility checks for every `sequence_v1` member's
+  pre-entry, entry, hold, and post-exit boundaries, with explicit allowed frame
+  tolerance.
+- [x] Certify progressive summary, attached date, and camera-aware map callout
+  through separate Vulkan reports.
 - [x] Connect BrainRust's progressive-summary sidecar to the certified
   `progressive_reveal` animation group; unit-test exact text, ordered source
   starts, cumulative holds, strict decoding, and scene-window rejection.
-- [ ] Render the opt-in progressive-summary sidecar through Vulkan and certify
-  its decoded pixels at each member's entrance/hold/exit boundary.
+- [x] Render the opt-in progressive-summary sidecar through Vulkan and certify
+  decoded pixels at pre-entry, hold, and post-exit boundaries with zero-frame
+  tolerance. Evidence: [`progressive summary Vulkan canary`](../../../RenderingGen/docs/evidence/editorial-composition-vulkan-progressive-summary-20261128-r7/report.json).
 - [x] Store a reproducible evidence report with source/build identity, backend,
   frame metrics, and certification result.
 
@@ -160,8 +170,10 @@ callouts are documented in
 - 2026-11-28: Chronon host probe found an NVIDIA RTX A4000 and Vulkan support. The current checkout still has `CHRONON3D_BUILD_CONTENT=OFF` and no canonical editorial benchmark pack. A local Vulkan CLI build is underway to determine whether a dedicated fixture can provide ED-26 evidence without conflating it with the official 17-scene corpus.
 - 2026-11-28: ED-13's layout tests now also exercise each supported side, safe-area edge fallback, badge placement, obstacle avoidance, full-safe-area parent rejection, and fail-closed no-fit behavior. The package test passes; these tests still target the editorial-layer resolver because no production `editorial_layers.v1` lowering is wired into the semantic compiler yet.
 - 2026-11-28: ED-13's shared safe-area resolver is now called by the active sized composite-image caption lowering. It consumes the final image bounds and measured caption box, and the resolved safe placement is written into the Chronon caption layer. Existing entity-caption and safe-area tests pass. Typed date/metric attachment siblings and their lowered fixtures remain open.
+- 2026-11-28: ED-25's opt-in progressive-summary lowering passed a dedicated Chronon Vulkan canary. The 640x360, 24 fps render produced exactly 60 raw RGBA frames, made each phrase visible only in its certified row after entry, held both phrases through frame 41, and cleared both at frame 42. Pre-entry and inter-member blank rows were checked; telemetry reported 125 GPU submissions and zero execution downgrades. Evidence: [`report`](../../../RenderingGen/docs/evidence/editorial-composition-vulkan-progressive-summary-20261128-r7/report.json), [`compiled plan`](../../../RenderingGen/docs/evidence/editorial-composition-vulkan-progressive-summary-20261128-r7/progressive-summary-plan.json), [`timing sidecar`](../../../RenderingGen/docs/evidence/editorial-composition-vulkan-progressive-summary-20261128-r7/progressive-summary.timing.json).
 - 2026-11-28: RenderingGen's full `go test ./internal/overlay/... -count=1` suite passes after the ED-13 geometry matrix and ED-21 camera projection coverage (`overlay`, `editoriallayers`, and `mapcatalog`).
 - 2026-11-28: Chronon now exposes image decode count/time in its execution reports. A repeatable Vulkan-only ED-26 runner and paired fixture generator are in `Chronon3d/scripts/benchmark_editorial_background_reuse.py`; its measurements remain pending the CLI build and successful native runs.
 - 2026-11-28: ED-26 completed on the RTX A4000 with the Vulkan `chronon3d_cli`. Nine serial cold-process renders emitted six independent one-frame outputs and three persistent two-frame outputs (six frames per variant). Every run reports `effective_backend=vulkan`, positive GPU submissions, and zero execution downgrades. At equal output-frame counts, persistent composition reduced measured image uploads from 31,522,816 to 15,761,408 bytes/frame and image decodes from 1 to 0.5/frame. The evidence includes per-run timing sidecars, GPU residency/allocation, source/build/fixture hashes, and host/driver identity. The official content-pack corpus remains a separate ticket. Artifact: `Chronon3d/docs/evidence/editorial-background-reuse-20261128-r2/report.json`.
 - 2026-11-28: ED-25 canary moved from software encoding to a Vulkan render plus raw RGBA output. It verifies exact 60-frame output, effective Vulkan backend, positive GPU submissions, zero downgrades, and non-background pixels at frames 20 and 59. Its sidecar and reproducible report include source/build/plan hashes and frame metrics. Per-member boundary pixels and progressive-summary/map-callout canaries remain open because those layers are not yet lowered by the active composition path.
+- 2026-11-28: RenderingGen now lowers date/metric attachments from the opt-in entity sidecar and map photo callouts from the opt-in map sidecar. The attachment canary verifies frames 11/12/30/47/48. The map canary verifies the fixed card and decoded leader on the moving-camera output, but a stricter marker-pixel check found the rendered pin does not match the projected endpoint; ED-21 remains open pending that correction. Evidence: [`attachment report`](../../../RenderingGen/docs/evidence/editorial-attachment-vulkan-20261128/report.json) and [`map callout report`](../../../RenderingGen/docs/evidence/editorial-map-callout-vulkan-20261128/report.json). ED-25 remains open for `sequence_v1` decoded pixels at each member's entry/hold/exit boundaries.
 

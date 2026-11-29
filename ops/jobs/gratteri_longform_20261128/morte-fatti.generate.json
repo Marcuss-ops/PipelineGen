@@ -1,0 +1,403 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "gianni_de_gennaro_morte_fatti_20261128-r1",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "morte-fatti",
+      "project": "gianni_de_gennaro_morte_fatti_20261128",
+      "title": "Gianni De Gennaro: autopsia e indagini, cosa sappiamo davvero",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, narrativo, sobrio e coinvolgente",
+      "style": "Italiano naturale per un video longform. Struttura ogni segmento di contesto come un discorso originale sulla clip successiva; subito dopo il discorso mostra la clip integrale con audio originale. L'apertura contiene esattamente sei clip brevi senza parlato; la chiusura è un epilogo di circa dieci minuti. Non inventare testimonianze, moventi, prove o collegamenti. Attribuisci ogni opinione alla persona che la esprime. Quando parli di indagini usa 'secondo gli inquirenti' o 'secondo l'intervistato'; non trasformare le accuse in condanne. Le fonti editoriali di riferimento sono gli estratti indicizzati e, per i fatti sulla morte aggiornati al 28-11-2026, le cronache di ANSA e TG La7. Evita titoli o frasi che affermino un omicidio non confermato.",
+      "intro": {
+        "clip_ids": [
+          "yt_Jt2DzyqVTw0_92_107_v1",
+          "yt_Jt2DzyqVTw0_2421_2436_v1",
+          "yt_6nsjy5zkLds_980_993_v1",
+          "yt_3uoTS-45gSg_85_100_v1",
+          "yt_Jt2DzyqVTw0_316_331_v1",
+          "yt_WdbdwtO2v0E_143_156_v1"
+        ],
+        "title": "Apertura — sei clip sul caso De Gennaro",
+        "display_text": "Le nuove clip, le domande e i fatti verificati",
+        "playback": {
+          "audio_mode": "original_clip"
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Gianni De Gennaro: autopsia e indagini, cosa sappiamo davvero",
+        "source_text": "Ricostruzione documentaristica della morte di Gianni De Gennaro e delle indagini collegate a Via D'Amelio. Il titolo virale proposto dall'utente attribuiva a Gratteri e Saviano la rivelazione di un assassino: non ci sono clip di Saviano nei job verificati e le fonti del 28 novembre riferiscono che l'autopsia ha confermato il suicidio, mentre resta un'indagine per istigazione al suicidio. Non affermare un omicidio né indicare un colpevole.",
+        "clip_ids": [
+          "yt_Jt2DzyqVTw0_83_143_v1",
+          "yt_Jt2DzyqVTw0_300_353_v1",
+          "yt_Jt2DzyqVTw0_637_693_v1",
+          "yt_Jt2DzyqVTw0_1528_1584_v1",
+          "yt_Jt2DzyqVTw0_1584_1630_v1",
+          "yt_Jt2DzyqVTw0_1653_1704_v1",
+          "yt_Jt2DzyqVTw0_1920_1977_v1",
+          "yt_Jt2DzyqVTw0_2397_2442_v1",
+          "yt_6nsjy5zkLds_1034_1085_v1",
+          "yt_6nsjy5zkLds_723_782_v1"
+        ],
+        "num_clips": 10,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 4199,
+        "min_words": 3550,
+        "segment_words": 290,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Bolzoni: De Gennaro e i segreti d'Italia",
+            "source_text": "Attilio Bolzoni definisce la vicenda una tragedia di Stato e parla dei segreti accumulati nella carriera di De Gennaro. Attribuire questa formula a Bolzoni: non significa che sia stato ucciso. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_83_143_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Bolzoni: De Gennaro e i segreti d'Italia",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_83_143_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Il furto del borsone e i documenti ritrovati",
+            "source_text": "L'estratto di Bolzoni riferisce di un furto e di documenti ritrovati dopo perquisizioni. Non aggiungere responsabili, contenuti o collegamenti che la clip non dimostra. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_300_353_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Il furto del borsone e i documenti ritrovati",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_300_353_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "La pista mafia-appalti",
+            "source_text": "Clip di Bolzoni sulla pista mafia-appalti e sul conflitto tra apparati. Separare questo filone dalla causa medico-legale della morte di De Gennaro. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_637_693_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "La pista mafia-appalti",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_637_693_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Mori, De Donno e i servizi",
+            "source_text": "Bolzoni discute ruoli e rapporti istituzionali. È materiale di contesto per l'inchiesta di Via D'Amelio, non una prova di omicidio di De Gennaro. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1528_1584_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Mori, De Donno e i servizi",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1528_1584_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Il rapporto tra polizia giudiziaria e servizi segreti",
+            "source_text": "Descrivere il tema dei confini di competenza e dei controlli come argomento dell'intervista, evitando speculazioni sulla morte. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1584_1630_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Il rapporto tra polizia giudiziaria e servizi segreti",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1584_1630_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "I verbali di Cancemi e le presunte pressioni",
+            "source_text": "La clip richiama i verbali di Salvatore Cancemi e sospetti di pressioni. Usare formule di attribuzione e non presentare ipotesi come accertamenti definitivi. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1653_1704_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "I verbali di Cancemi e le presunte pressioni",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1653_1704_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Il clan Madonia e gli apparati",
+            "source_text": "Bolzoni parla di rapporti tra il clan Madonia e apparati dello Stato. Tenere il tema nel contesto storico-investigativo, senza inferire un nesso con la morte di De Gennaro. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1920_1977_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Il clan Madonia e gli apparati",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1920_1977_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "La microspia vicino alla lapide di Aldo Moro",
+            "source_text": "Clip di Bolzoni sulla microspia al Centro Studi Americani. La vicinanza geografica alla lapide è parte del racconto dell'intervistato, non prova di un piano omicidiario. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_2397_2442_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "La microspia vicino alla lapide di Aldo Moro",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_2397_2442_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Scarpinato e l'indagine fiorentina",
+            "source_text": "Scarpinato parla dell'indagine su Mario Mori e della pista mafia-appalti. Attribuire le accuse alla procura e la lettura a Scarpinato; ricordare che un'indagine non è una condanna. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1034_1085_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "Scarpinato e l'indagine fiorentina",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1034_1085_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Il caso Paragon e lo spionaggio dei giornalisti",
+            "source_text": "Scarpinato discute il presunto spionaggio abusivo con il trojan Paragon. È un altro tema investigativo: non collegarlo alla morte di De Gennaro senza prove. Scrivi un commento documentaristico originale in italiano di circa 290 parole. Deve introdurre e contestualizzare la clip che segue, con attribuzioni esplicite e passaggi chiari. Non inventare fatti, dialoghi, intenzioni o prove; separa accuse, opinioni e fatti verificati. Concludi annunciando in modo naturale l'estratto, poi lascia spazio alla clip originale.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_723_782_v1"
+            ],
+            "target_words": 290,
+            "min_words": 250,
+            "max_words": 370
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "Il caso Paragon e lo spionaggio dei giornalisti",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_723_782_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "epilogo-finale-1",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 1 di 3",
+            "source_text": "Epilogo 1: aggiornamento al 28 novembre 2026. Le cronache riferiscono che l'autopsia a Careggi ha confermato il suicidio e non ha rilevato lesioni attribuibili a terzi. Non descrivere De Gennaro come vittima di omicidio. Scrivi in italiano circa 433 parole di epilogo, con tono rispettoso, preciso e non sensazionalistico. Mantieni la distinzione tra fatto, accusa e ipotesi. Non ripetere le scene precedenti e non formulare accuse non documentate.",
+            "target_words": 433,
+            "min_words": 350,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-2",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 2 di 3",
+            "source_text": "Epilogo 2: la Procura di Grosseto indaga per istigazione al suicidio e deve ancora esaminare lettere, pistola, hard disk e testimonianze. Un'indagine aperta non identifica automaticamente una persona responsabile. Scrivi in italiano circa 433 parole di epilogo, con tono rispettoso, preciso e non sensazionalistico. Mantieni la distinzione tra fatto, accusa e ipotesi. Non ripetere le scene precedenti e non formulare accuse non documentate.",
+            "target_words": 433,
+            "min_words": 350,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-3",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 3 di 3",
+            "source_text": "Epilogo 3: l'inchiesta di Caltanissetta riguarda presunti depistaggi sulla strage di Via D'Amelio; la richiesta di arresto per De Gennaro era stata respinta dal gip. Tenere separate le contestazioni, la morte e le responsabilità ancora da accertare. Conclusione rispettosa per la famiglia, senza speculare sulle motivazioni personali. Scrivi in italiano circa 433 parole di epilogo, con tono rispettoso, preciso e non sensazionalistico. Mantieni la distinzione tra fatto, accusa e ipotesi. Non ripetere le scene precedenti e non formulare accuse non documentate.",
+            "target_words": 433,
+            "min_words": 350,
+            "max_words": 500
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1oW6xyqgA9Q-vb2K0eucM4bwCiZrwDqFS",
+          "drive_subfolder_name": "gianni_de_gennaro_morte_fatti_20261128",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young"
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.12,
+              "wavelength": 0.025
+            }
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

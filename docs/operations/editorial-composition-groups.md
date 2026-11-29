@@ -24,22 +24,28 @@ RenderingGen:
 The setting is carried through the generation request and sealed overlay plan.
 It changes the render fingerprint and is applied to every localized overlay
 plan for that item. When omitted or `false`, the sidecar stays internal and is
-not sent to the renderer. The current renderer opt-in supports the
-`summary`/`progressive` member only; any other sidecar member is rejected
-instead of being silently dropped.
+not sent to the renderer. Explicitly forwarded `summary`/`progressive`, entity
+attachment, and map callout members use their renderer admission checks;
+unsupported or incomplete members fail closed.
 
 ## Animation groups available in RenderingGen
 
-| Group ID | What the group represents | When members appear | Use it for |
-| --- | --- | --- | --- |
-| `sequence_v1` | One scene made from coordinated roles: image, phrase, caption, date, or metric. | Members enter in declared order, separated by `stagger_frames`; each holds to its declared end offset or the group end. Motion selection stays stable per role. | A photo with a headline and date/metric, or another mixed editorial beat that should read as one event. |
-| `progressive_reveal` | A compact list of connected phrases, such as a local micro-summary. | Phrase entrances must be strictly increasing. Each phrase remains visible after entering and holds through the shared group end. | Build a short takeaway one line at a time without replacing the previous line. |
+| Group ID | What the group represents | When members appear | Motion selection | Use it for |
+| --- | --- | --- | --- | --- |
+| `sequence_v1` | One scene made from coordinated roles: image, phrase, caption, date, or metric. | Members enter in declared order, separated by `stagger_frames`; each holds to its declared end offset or the group end. | Deterministic selection per role from that role's certified pool. | A photo with a headline and date/metric, or another mixed editorial beat that should read as one event. |
+| `progressive_reveal` | A compact list of connected phrases, such as a local micro-summary. | Phrase entrances must be strictly increasing. Each phrase remains visible after entering and holds through the shared group end. | Fixed certified soft-reveal phrase motion, so every row uses a compatible, restrained entrance. | Build a short takeaway one line at a time without replacing the previous line. |
 
 These are different choreographies: `sequence_v1` staggers unlike layer roles;
 `progressive_reveal` accumulates phrase members. RenderingGen's runtime catalog
 is the authority for supported roles, motion pools, and deterministic motion
 selection. BrainRust owns the semantic choice and timing; it does not choose
 physical layout or render assets.
+
+These two IDs are the animation groups currently present in the renderer
+catalog. A chart, chapter opening, map callout, or persistent background is an
+editorial composition intent, not a third group: it may use a group only after
+its payload has a supported lowering. This keeps the picker and request options
+from promising a composition that would otherwise be rejected or omitted.
 
 ## Composition intents and current activation surface
 
@@ -48,9 +54,9 @@ physical layout or render assets.
 | Micro-summary | Two or three nearby, related, source-grounded phrases. | Phrase points enter at their certified source times and hold together to the summary group's end. | `enable_editorial_compositions: true`; otherwise preserved only for audit. |
 | Chapter opening | A scene title/card that introduces the next section. | At the start of its scene, using the chapter policy's duration. | `chapter_overlay` (`auto`, `explicit`, or `chapter_only`) is a separate request policy. |
 | Chart | A metric series or comparison with typed periods and values. | At the planner-certified scene/series window. | `enable_charts: true`, subject to `disable_chart_overlays` and chart validation. |
-| Entity image + date/caption | One entity visual with attached supporting text. | Together over the parent image's window. | The current standalone/entity-card paths work; safe-area attachment lowering is still pending. |
+| Entity image + date/metric attachment | One entity visual with attached supporting text. | Together over the parent image's declared window. | Typed date/metric attachments lower only when explicitly forwarded with `enable_editorial_compositions: true`; caption attachments fail closed. |
 | Persistent background | The previous image/background retained beneath new content. | From its source member through the declared composition window. | Contract and Chronon primitives exist; composition-wide activation is not wired to the normal request path yet. |
-| Map photo callout | A verified place image connected to a geographic pin. | Follows the pin's camera samples during the map window. | Contract and camera-aware geometry exist; active map-layer emission is still pending. |
+| Map photo callout | A verified place image connected to a geographic pin. | Leader samples use baked camera projections during the map window. | A verified callout sidecar lowers to a safe-area photo card and native leader tracks only when explicitly forwarded with `enable_editorial_compositions: true`; decoded pin-to-leader alignment is still being certified. |
 
 “Activation today” describes a selectable path, not an automatic editorial
 choice. The renderer accepts only capabilities explicitly present in the

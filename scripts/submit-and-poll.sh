@@ -84,10 +84,9 @@ fi
   request_json() {
     local url="$1" response status body rc
     shift
-    if response=$("$CURL_BIN" -sS --retry 3 --retry-delay 2 --max-time 30 \
-      -w "%{http_code}" -X POST "$url" \
-      -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN" \
-      -H "Content-Type: application/json" "$@"); then
+    if response=$(printf "%s\n" "header = \"X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN\"" "header = \"Content-Type: application/json\"" |
+      "$CURL_BIN" --config - -sS --retry 3 --retry-delay 2 --max-time 30 \
+      -w "%{http_code}" -X POST "$url" "$@"); then
       rc=0
     else
       rc=$?
@@ -127,8 +126,8 @@ fi
     # the remote job. A long render can outlive a transient master/network
     # outage, so after five consecutive misses the loop reports the distinct
     # observation and keeps watching the SAME job id. It never resubmits.
-    if ! body=$("$CURL_BIN" -fsS --max-time 30 \
-      -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN" \
+    if ! body=$(printf "%s\n" "header = \"X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN\"" |
+      "$CURL_BIN" --config - -fsS --max-time 30 \
       "$base/api/jobs/$job_id/full"); then
       misses=$((misses + 1))
       if (( misses >= 5 && polling_unavailable == 0 )); then
