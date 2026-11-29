@@ -119,6 +119,11 @@ func (g *explicitContextGeocoder) Geocode(_ context.Context, req capabilitygeoco
 			Latitude: 40.7128, Longitude: -74.0060, Scope: "city",
 			Country: "United States", CountryCode: "us", AdminRegion: "New York",
 		}, nil
+	case "United States":
+		return capabilitygeocoding.Result{
+			Latitude: 39.8283, Longitude: -98.5795, Scope: "country",
+			Country: "United States", CountryCode: "us",
+		}, nil
 	case "Brooklyn":
 		if req.Context.CountryCode == "us" && req.Context.Region == "New York" {
 			return capabilitygeocoding.Result{
@@ -130,16 +135,77 @@ func (g *explicitContextGeocoder) Geocode(_ context.Context, req capabilitygeoco
 			Latitude: 41.439754, Longitude: -81.740556, Scope: "city",
 			Country: "United States", CountryCode: "us", AdminRegion: "Ohio",
 		}, nil
+	case "Nevada":
+		if req.Context.CountryCode == "us" {
+			return capabilitygeocoding.Result{
+				Latitude: 39.5, Longitude: -116.9, Scope: "region",
+				Country: "United States", CountryCode: "us", AdminRegion: "Nevada",
+			}, nil
+		}
+		return capabilitygeocoding.Result{
+			Latitude: 37.0410583, Longitude: -3.0399539, Scope: "region",
+			Country: "Spain", CountryCode: "es", AdminRegion: "Andalusia",
+		}, nil
 	default:
 		return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
+	}
+}
+
+func TestEnrichReplacesPreGeocodedHomonymWhenExplicitContextConflicts(t *testing.T) {
+	tests := []struct {
+		name, place, text, wrongCountry, wrongCode, wrongRegion string
+		wantCountry, wantCode, wantRegion                       string
+		wantLongitude                                           float64
+	}{
+		{
+			name: "Brooklyn follows New York City", place: "Brooklyn",
+			text:         "These milestones provide a documented path from Brooklyn, New York City, through Tryon.",
+			wrongCountry: "United States", wrongCode: "us", wrongRegion: "Ohio",
+			wantCountry: "United States", wantCode: "us", wantRegion: "New York", wantLongitude: -73.9442,
+		},
+		{
+			name: "Nevada follows United States", place: "Nevada",
+			text:         "The athletic commission in Nevada, United States, revoked his license.",
+			wrongCountry: "Spain", wrongCode: "es", wrongRegion: "Andalusia",
+			wantCountry: "United States", wantCode: "us", wantRegion: "Nevada", wantLongitude: -116.9,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			entity := place(tt.place)
+			entity.Geo = &scriptpkg.GeoCoordinate{
+				Latitude: 37.0410583, Longitude: -3.0399539,
+				Scope: "region", Country: tt.wrongCountry, CountryCode: tt.wrongCode, AdminRegion: tt.wrongRegion,
+			}
+			annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{entity}}
+			geocoder := &explicitContextGeocoder{}
+			if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "en", Options{SceneTexts: map[int]string{0: tt.text}}); err != nil {
+				t.Fatalf("Enrich: %v", err)
+			}
+			geo := annotation.PrimaryEntities[0].Geo
+			if geo == nil || geo.Country != tt.wantCountry || geo.CountryCode != tt.wantCode || geo.AdminRegion != tt.wantRegion || geo.Longitude != tt.wantLongitude {
+				t.Fatalf("%s geocode = %+v, want country=%q code=%q region=%q longitude=%v", tt.place, geo, tt.wantCountry, tt.wantCode, tt.wantRegion, tt.wantLongitude)
+			}
+			foundContextualLookup := false
+			for _, call := range geocoder.calls {
+				if call.Query == tt.place && call.Context.CountryCode == tt.wantCode {
+					foundContextualLookup = true
+				}
+			}
+			if !foundContextualLookup {
+				t.Fatalf("%s was not retried with grounded context: %+v", tt.place, geocoder.calls)
+			}
+		})
 	}
 }
 
 func TestEnrichUsesExplicitFollowingPlaceToDisambiguateBrooklyn(t *testing.T) {
 	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{place("Brooklyn")}}
 	geocoder := &explicitContextGeocoder{}
-	texts := map[int]string{0: "Mike Tyson was born in Brooklyn, New York City, in 1966."}
-	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "en", Options{SceneTexts: texts}); err != nil {
+	texts := map[int]string{0: "From the streets of Brooklyn, a raw intensity began to take hold."}
+	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "en", Options{
+		SceneTexts: texts, DocumentText: "Mike Tyson was born in Brooklyn, New York City, in 1966.",
+	}); err != nil {
 		t.Fatalf("Enrich: %v", err)
 	}
 	geo := annotation.PrimaryEntities[0].Geo
@@ -148,6 +214,70 @@ func TestEnrichUsesExplicitFollowingPlaceToDisambiguateBrooklyn(t *testing.T) {
 	}
 	if len(geocoder.calls) < 2 || geocoder.calls[0].Query != "New York City" || geocoder.calls[1].Query != "Brooklyn" || geocoder.calls[1].Context.Region != "New York" {
 		t.Fatalf("geocoder calls = %+v, want New York City context before contextual Brooklyn lookup", geocoder.calls)
+	}
+}
+
+func TestExplicitFollowingPlaceNameSkipsEarlierPossessiveMention(t *testing.T) {
+	text := "Nevada’s commission revoked his license. On July 9, Nevada, United States, took action."
+	if got := explicitFollowingPlaceName(text, "Nevada"); got != "United States" {
+		t.Fatalf("explicitFollowingPlaceName = %q, want United States after skipping possessive mention", got)
+	}
+}
+
+func TestEnrichUsesDocumentContextWhenNarrationOmitsIt(t *testing.T) {
+	entity := place("Nevada")
+	entity.Geo = &scriptpkg.GeoCoordinate{
+		Latitude: 37.0410583, Longitude: -3.0399539,
+		Scope: "region", Country: "Spain", CountryCode: "es", AdminRegion: "Andalusia",
+	}
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{entity}}
+	geocoder := &explicitContextGeocoder{}
+	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "en", Options{
+		SceneTexts:   map[int]string{0: "The commission in Nevada, Spain, revoked the boxer's license."},
+		DocumentText: "Nevada’s commission acted. On July 9, Nevada, United States, revoked Tyson’s license.",
+	}); err != nil {
+		t.Fatalf("Enrich: %v", err)
+	}
+	geo := annotation.PrimaryEntities[0].Geo
+	if geo == nil || geo.CountryCode != "us" || geo.Longitude != -116.9 {
+		t.Fatalf("Nevada geocode = %+v, want Nevada, United States", geo)
+	}
+}
+
+func TestEnrichGroundedNameUsesDocumentContextWhenAnnotationOmitsPlace(t *testing.T) {
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{
+		{CanonicalName: "Mike Tyson", Text: "Mike Tyson", Type: "PERSON"},
+		{CanonicalName: "Nevada athletic commission", Text: "Nevada athletic commission", Type: "ORG"},
+	}}
+	geocoder := &explicitContextGeocoder{}
+	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "en", Options{
+		SceneTexts:   map[int]string{0: "Nevada athletic commission revoked Tyson’s license after the rematch."},
+		DocumentText: "Nevada’s athletic commission acted. On July 9, Nevada, United States, revoked Tyson’s license.",
+		MapsOnly:     true,
+	}); err != nil {
+		t.Fatalf("Enrich: %v", err)
+	}
+	nevada := groundedPlaceEntity(annotation, "Nevada")
+	if nevada == nil || nevada.Geo == nil || nevada.Geo.CountryCode != "us" || nevada.Geo.Longitude != -116.9 {
+		t.Fatalf("Nevada annotation = %+v, want grounded Nevada, United States", nevada)
+	}
+	foundContextLookup, foundContextualLookup := false, false
+	for _, call := range geocoder.calls {
+		if call.Query == "United States" {
+			foundContextLookup = true
+			if call.Level != "" {
+				t.Errorf("context lookup level = %q, want empty to allow a country result", call.Level)
+			}
+		}
+		if call.Query == "Nevada" && call.Context.CountryCode == "us" {
+			foundContextualLookup = true
+		}
+	}
+	if !foundContextLookup {
+		t.Fatalf("explicit United States context was not geocoded: %+v", geocoder.calls)
+	}
+	if !foundContextualLookup {
+		t.Fatalf("Nevada was not looked up with the grounded United States frame: %+v", geocoder.calls)
 	}
 }
 

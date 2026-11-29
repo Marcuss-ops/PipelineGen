@@ -19,7 +19,12 @@ import (
 
 type Options struct {
 	SceneTexts map[int]string
-	MapsOnly   bool
+	// DocumentText preserves explicit geographic qualifiers from the caller's
+	// source material when generated narration omits them. It is used only as a
+	// textual geocoding context; coordinates still come from the configured
+	// geocoder.
+	DocumentText string
+	MapsOnly     bool
 	// MapLevel is the cartographic level the run asked for. It is forwarded to
 	// the provider so a country-level map never resolves a city, and it is
 	// applied to places that arrive already geocoded by an earlier surface.
@@ -122,6 +127,7 @@ func Enrich(ctx context.Context, geocoder capabilitygeocoding.Geocoder, annotati
 		request.level = constraint
 		request.mapsOnly = options[0].MapsOnly
 		request.sceneTexts = options[0].SceneTexts
+		request.documentText = options[0].DocumentText
 		if request.mapsOnly {
 			request.exclusions, err = MapCandidateExclusionsFor(linguistics.DefaultProfilesOrNil(), language)
 			if err != nil {
@@ -136,15 +142,18 @@ func Enrich(ctx context.Context, geocoder capabilitygeocoding.Geocoder, annotati
 			continue
 		}
 		policy := request.policy(state, annotation, index)
-		policy.prefilterOutOfLevel(annotation)
 		// The scene's own already-grounded places are the lookup context: a
 		// homonymous name is disambiguated by the country/region the scene has
 		// already certified, never by invented geography. The context grows as
 		// coarse places resolve, so a later city lookup sees them.
 		geoContext := sceneGeoContext(annotation)
-		if err := enrichExplicitFollowingPlaceContext(ctx, geocoder, state, annotation, request.sceneTexts[index], language, request.level, index, &geoContext); err != nil {
+		if err := enrichExplicitFollowingPlaceContext(ctx, geocoder, state, annotation, request.sceneTexts[index], request.documentText, language, index, &geoContext, request.personTokens); err != nil {
 			return err
 		}
+		// Resolve explicit country/region context before rejecting a pre-geocoded
+		// homonym by map level. Otherwise an incorrect city result (for example,
+		// Nevada in Spain) is terminally refused before the source can correct it.
+		policy.prefilterOutOfLevel(annotation)
 		if err := request.enrichEntities(ctx, state, policy, annotation.PrimaryEntities, index, &geoContext); err != nil {
 			return err
 		}
@@ -171,7 +180,7 @@ func Enrich(ctx context.Context, geocoder capabilitygeocoding.Geocoder, annotati
 			return err
 		}
 		if request.mapsOnly {
-			if err := geocodeGroundedPlaceNames(ctx, geocoder, state, annotation, request.sceneTexts[index], language, request.level, index, &geoContext, request.personTokens); err != nil {
+			if err := geocodeGroundedPlaceNames(ctx, geocoder, state, annotation, request.sceneTexts[index], request.documentText, language, request.level, index, &geoContext, request.personTokens); err != nil {
 				return err
 			}
 		}
@@ -184,45 +193,102 @@ func Enrich(ctx context.Context, geocoder capabilitygeocoding.Geocoder, annotati
 // City" grounds New York before Brooklyn is looked up, so the provider cannot
 // silently select a same-named locality in Ohio. The contextual place itself
 // is resolved through the configured geocoder; no coordinates are guessed.
-func enrichExplicitFollowingPlaceContext(ctx context.Context, geocoder capabilitygeocoding.Geocoder, state *enrichState, annotation *scriptpkg.SceneAnnotations, text, language, level string, sceneIndex int, geoContext *capabilitygeocoding.Context) error {
-	if annotation == nil || strings.TrimSpace(text) == "" || geoContext == nil {
+func enrichExplicitFollowingPlaceContext(ctx context.Context, geocoder capabilitygeocoding.Geocoder, state *enrichState, annotation *scriptpkg.SceneAnnotations, text, documentText, language string, sceneIndex int, geoContext *capabilitygeocoding.Context, personTokens map[string]struct{}) error {
+	if annotation == nil || (strings.TrimSpace(text) == "" && strings.TrimSpace(documentText) == "") || geoContext == nil {
 		return nil
 	}
-	entities := append(append([]scriptpkg.AnnotatedEntity(nil), annotation.PrimaryEntities...), annotation.SecondaryEntities...)
-	for _, entity := range entities {
-		if entity.Geo != nil || !isPlaceEntityType(entity.Type) {
-			continue
-		}
-		contextName := explicitFollowingPlaceName(text, entity.CanonicalName)
-		if contextName == "" {
-			continue
-		}
-		key := GeocodeCacheKey(language, contextName, capabilitygeocoding.Context{})
-		result, ok := state.resolved[key]
-		if !ok {
-			var err error
-			result, err = geocoder.Geocode(ctx, capabilitygeocoding.Request{Query: contextName, Language: language, Level: level})
-			if errors.Is(err, capabilitygeocoding.ErrNoResult) {
+	for _, group := range [][]scriptpkg.AnnotatedEntity{annotation.PrimaryEntities, annotation.SecondaryEntities} {
+		for i := range group {
+			entity := &group[i]
+			if !isPlaceEntityType(entity.Type) {
 				continue
 			}
+			// The source document is the geographic authority: generated
+			// narration can omit or misstate a qualifier. Fall back to the spoken
+			// scene only when the source gives no explicit following place.
+			contextName := explicitFollowingPlaceName(documentText, entity.CanonicalName)
+			if contextName == "" {
+				contextName = explicitFollowingPlaceName(text, entity.CanonicalName)
+			}
+			if contextName == "" {
+				continue
+			}
+			groundedContext, err := resolveExplicitPlaceContext(ctx, geocoder, state, contextName, entity.CanonicalName, language, sceneIndex, *geoContext, personTokens)
 			if err != nil {
-				return fmt.Errorf("geocode explicit context %q for place %q in scene %d: %w", contextName, entity.CanonicalName, sceneIndex, err)
+				return err
 			}
-			if err := result.Validate(); err != nil {
-				return fmt.Errorf("geocode explicit context %q returned invalid coordinates: %w", contextName, err)
+			if groundedContext == nil {
+				continue
 			}
-			state.resolved[key] = result
-		}
-		groundedContext := scriptpkg.AnnotatedEntity{CanonicalName: contextName, Type: "LOCATION", Geo: &scriptpkg.GeoCoordinate{
-			Latitude: result.Latitude, Longitude: result.Longitude, DisplayName: result.DisplayName,
-			Scope: result.Scope, Country: result.Country, CountryCode: result.CountryCode, AdminRegion: result.AdminRegion,
-		}}
-		AdoptGeoContext(geoContext, &groundedContext)
-		if strings.TrimSpace(geoContext.Region) != "" || strings.TrimSpace(geoContext.CountryCode) != "" {
-			return nil
+			// Annotation providers may already attach coordinates to a homonym
+			// before this explicit context is considered (Nevada, Spain; Brooklyn,
+			// Ohio). Keep that point only when its country and region agree with the
+			// place explicitly named after it. Otherwise the normal enrichment pass
+			// must look the entity up again inside this grounded frame.
+			if entity.Geo != nil && !geoMatchesExplicitContext(entity.Geo, groundedContext.Geo) {
+				entity.Geo = nil
+			}
+			AdoptGeoContext(geoContext, groundedContext)
+			if strings.TrimSpace(geoContext.Region) != "" || strings.TrimSpace(geoContext.CountryCode) != "" {
+				return nil
+			}
 		}
 	}
 	return nil
+}
+
+// resolveExplicitPlaceContext geocodes the place written after an ambiguous
+// name without applying the map's requested level. It returns a grounded
+// entity so callers can apply the result to either shared scene context or a
+// query-local copy.
+func resolveExplicitPlaceContext(ctx context.Context, geocoder capabilitygeocoding.Geocoder, state *enrichState, contextName, placeName, language string, sceneIndex int, baseContext capabilitygeocoding.Context, personTokens map[string]struct{}) (*scriptpkg.AnnotatedEntity, error) {
+	contextName = strings.TrimSpace(contextName)
+	if contextName == "" || personNameToken(personTokens, contextName) {
+		return nil, nil
+	}
+	lookupContext := placeLookupContext(contextName, language, &baseContext)
+	key := GeocodeCacheKey(language, contextName, lookupContext)
+	result, ok := state.resolved[key]
+	if !ok {
+		var err error
+		result, err = geocoder.Geocode(ctx, capabilitygeocoding.Request{Query: contextName, Language: language, Context: lookupContext})
+		if errors.Is(err, capabilitygeocoding.ErrNoResult) {
+			return nil, nil
+		}
+		if err != nil {
+			return nil, fmt.Errorf("geocode explicit context %q for place %q in scene %d: %w", contextName, placeName, sceneIndex, err)
+		}
+		if err := result.Validate(); err != nil {
+			return nil, fmt.Errorf("geocode explicit context %q returned invalid coordinates: %w", contextName, err)
+		}
+		if state.resolved == nil {
+			state.resolved = make(map[string]capabilitygeocoding.Result)
+		}
+		state.resolved[key] = result
+	}
+	return &scriptpkg.AnnotatedEntity{CanonicalName: contextName, Type: "LOCATION", Geo: &scriptpkg.GeoCoordinate{
+		Latitude: result.Latitude, Longitude: result.Longitude, DisplayName: result.DisplayName,
+		Scope: result.Scope, Country: result.Country, CountryCode: result.CountryCode, AdminRegion: result.AdminRegion,
+	}}, nil
+}
+
+func geoMatchesExplicitContext(geo, explicit *scriptpkg.GeoCoordinate) bool {
+	if geo == nil || explicit == nil {
+		return false
+	}
+	if code := strings.ToLower(strings.TrimSpace(explicit.CountryCode)); code != "" {
+		if !strings.EqualFold(strings.TrimSpace(geo.CountryCode), code) {
+			return false
+		}
+	} else if country := strings.TrimSpace(explicit.Country); country != "" {
+		if !strings.EqualFold(strings.TrimSpace(geo.Country), country) {
+			return false
+		}
+	}
+	if region := strings.TrimSpace(explicit.AdminRegion); region != "" && !strings.EqualFold(strings.TrimSpace(geo.AdminRegion), region) {
+		return false
+	}
+	return true
 }
 
 // explicitFollowingPlaceName returns the capitalized place phrase immediately
@@ -234,23 +300,28 @@ func explicitFollowingPlaceName(text, place string) string {
 		return ""
 	}
 	lowerText, lowerPlace := strings.ToLower(text), strings.ToLower(place)
-	index := strings.Index(lowerText, lowerPlace)
-	if index < 0 {
-		return ""
+	searchFrom := 0
+	for searchFrom < len(lowerText) {
+		relative := strings.Index(lowerText[searchFrom:], lowerPlace)
+		if relative < 0 {
+			return ""
+		}
+		index := searchFrom + relative
+		searchFrom = index + len(lowerPlace)
+		suffix := strings.TrimLeft(text[searchFrom:], " \t")
+		if !strings.HasPrefix(suffix, ",") {
+			continue
+		}
+		suffix = strings.TrimLeft(suffix[1:], " \t")
+		if end := strings.IndexAny(suffix, ".;!?\n\r"); end >= 0 {
+			suffix = suffix[:end]
+		}
+		match := strings.TrimSpace(capitalizedNameRE.FindString(suffix))
+		if match != "" && strings.HasPrefix(strings.ToLower(suffix), strings.ToLower(match)) {
+			return match
+		}
 	}
-	suffix := strings.TrimLeft(text[index+len(place):], " \t")
-	if !strings.HasPrefix(suffix, ",") {
-		return ""
-	}
-	suffix = strings.TrimLeft(suffix[1:], " \t")
-	if end := strings.IndexAny(suffix, ".;!?\n\r"); end >= 0 {
-		suffix = suffix[:end]
-	}
-	match := strings.TrimSpace(capitalizedNameRE.FindString(suffix))
-	if match == "" || !strings.HasPrefix(strings.ToLower(suffix), strings.ToLower(match)) {
-		return ""
-	}
-	return match
+	return ""
 }
 
 // sceneLookupFrames lists the grounded lookup frames a retry may use, in order.
@@ -592,10 +663,10 @@ var capitalizedNameRE = regexp.MustCompile(`(?:[A-ZÀ-ÖØ-Þ][\p{L}\p{M}'’’
 // journey narration). It runs only for an explicit maps-only request and only
 // accepts names that the configured geocoder classifies at a geographic level.
 func GeocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding.Geocoder, resolved map[string]capabilitygeocoding.Result, annotation *scriptpkg.SceneAnnotations, text, language string, sceneIndex int, geoContext *capabilitygeocoding.Context) error {
-	return geocodeGroundedPlaceNames(ctx, geocoder, &enrichState{resolved: resolved}, annotation, text, language, "", sceneIndex, geoContext, nil)
+	return geocodeGroundedPlaceNames(ctx, geocoder, &enrichState{resolved: resolved}, annotation, text, "", language, "", sceneIndex, geoContext, nil)
 }
 
-func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding.Geocoder, state *enrichState, annotation *scriptpkg.SceneAnnotations, text, language, level string, sceneIndex int, geoContext *capabilitygeocoding.Context, personTokens map[string]struct{}) error {
+func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding.Geocoder, state *enrichState, annotation *scriptpkg.SceneAnnotations, text, documentText, language, level string, sceneIndex int, geoContext *capabilitygeocoding.Context, personTokens map[string]struct{}) error {
 	if annotation == nil || strings.TrimSpace(text) == "" {
 		return nil
 	}
@@ -659,7 +730,23 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 		}
 	}
 	for _, name := range queries {
-		lookupContext := placeLookupContext(name, language, geoContext)
+		// Keep explicit source context local to this candidate. The context may
+		// not appear in the scene annotation (for example, Nevada is mislabeled
+		// as an organization while United States is omitted entirely).
+		lookupFrame := capabilitygeocoding.Context{}
+		if geoContext != nil {
+			lookupFrame = *geoContext
+		}
+		if contextName := explicitFollowingPlaceName(documentText, name); contextName != "" {
+			grounded, err := resolveExplicitPlaceContext(ctx, geocoder, state, contextName, name, language, sceneIndex, lookupFrame, personTokens)
+			if err != nil {
+				return err
+			}
+			if grounded != nil {
+				AdoptGeoContext(&lookupFrame, grounded)
+			}
+		}
+		lookupContext := placeLookupContext(name, language, &lookupFrame)
 		cacheKey := GeocodeCacheKey(language, name, lookupContext)
 		if state.refused(cacheKey) {
 			continue
@@ -717,5 +804,19 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 	// maps such as "La Toscana" whenever the same scene named a city. The
 	// planner groups candidates by certified plate and the run budget bounds
 	// how many maps are admitted.
+	return nil
+}
+
+func groundedPlaceEntity(annotation *scriptpkg.SceneAnnotations, name string) *scriptpkg.AnnotatedEntity {
+	if annotation == nil || strings.TrimSpace(name) == "" {
+		return nil
+	}
+	for _, group := range [][]scriptpkg.AnnotatedEntity{annotation.PrimaryEntities, annotation.SecondaryEntities} {
+		for i := range group {
+			if isPlaceEntityType(group[i].Type) && strings.EqualFold(strings.TrimSpace(group[i].CanonicalName), strings.TrimSpace(name)) {
+				return &group[i]
+			}
+		}
+	}
 	return nil
 }
