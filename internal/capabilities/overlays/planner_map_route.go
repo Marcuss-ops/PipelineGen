@@ -1,6 +1,7 @@
 package overlays
 
 import (
+	"math"
 	"sort"
 
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
@@ -75,7 +76,10 @@ func plateFitsCanvas(plate MapPlate, canvasWidth, canvasHeight int) bool {
 // the raster. The item's own endpoints are the only route the renderer will
 // travel, so the flyover is re-resolved for them and the chunk keeps its pins
 // only when the new ladder covers every one of them. When no certified journey
-// exists the plate is returned unchanged and the ordinary coverage check decides.
+// exists, use its coarse certified plate as a static map when it covers the
+// chunk. Keeping the old camera ladder would send a route certified for the
+// original group to the worker, where its per-LOD viewport check can reject the
+// whole render after the chunk boundaries have changed.
 func certifyUnitRoute(plate MapPlate, places []MapCandidate, resolver PlateResolver, canvasWidth, canvasHeight int) MapPlate {
 	if len(plate.LODs) < 2 || resolver == nil || canvasWidth <= 0 || canvasHeight <= 0 || len(places) == 0 {
 		return plate
@@ -87,9 +91,63 @@ func certifyUnitRoute(plate MapPlate, places []MapCandidate, resolver PlateResol
 	from, to := routeEndpoints(places, plate.Center)
 	certified, ok := flyovers.ResolveFlyover(from, to, canvasWidth, canvasHeight)
 	if !ok || len(certified.LODs) == 0 || !plateTextMatches(plate, certified) || !plateCoversPlaces(certified, places) {
-		return plate
+		return staticPlateForPlaces(plate, places, canvasWidth, canvasHeight)
 	}
 	return certified
+}
+
+func staticPlateForPlaces(plate MapPlate, places []MapCandidate, canvasWidth, canvasHeight int) MapPlate {
+	if !plate.RasterDeferred || len(places) == 0 || canvasWidth <= 0 || canvasHeight <= 0 {
+		return plate
+	}
+	for _, place := range places {
+		if !plate.Window.Contains(place.Latitude, place.Longitude) {
+			return plate
+		}
+	}
+	// Deferred plates have no raster bytes of their own: the map renderer
+	// fetches tiles for the declared viewport. Recenter that static viewport on
+	// the chunk's projected pin bounds so the pins remain inside the map after
+	// the old, route-specific LOD ladder is discarded.
+	center, ok := deferredStaticCenter(plate, places, canvasWidth, canvasHeight)
+	if !ok {
+		return plate
+	}
+	plate.Center = center
+	plate.Width = canvasWidth
+	plate.Height = canvasHeight
+	plate.LODs = nil
+	return plate
+}
+
+func deferredStaticCenter(plate MapPlate, places []MapCandidate, canvasWidth, canvasHeight int) (capmodel.MapCenter, bool) {
+	firstX, firstY := geodesy.LatLonToGlobalPixel(places[0].Latitude, places[0].Longitude, plate.Zoom)
+	minX, maxX, minY, maxY := firstX, firstX, firstY, firstY
+	worldWidth := geodesy.MercatorTileSize * math.Pow(2, float64(plate.Zoom))
+	for _, place := range places[1:] {
+		x, y := geodesy.LatLonToGlobalPixel(place.Latitude, place.Longitude, plate.Zoom)
+		deltaX := x - firstX
+		if deltaX > worldWidth/2 {
+			deltaX -= worldWidth
+		} else if deltaX < -worldWidth/2 {
+			deltaX += worldWidth
+		}
+		x = firstX + deltaX
+		minX, maxX = math.Min(minX, x), math.Max(maxX, x)
+		minY, maxY = math.Min(minY, y), math.Max(maxY, y)
+	}
+	// Keep a small safety margin so pins are not parked on the frame edge.
+	if maxX-minX > float64(canvasWidth)*0.9 || maxY-minY > float64(canvasHeight)*0.9 {
+		return capmodel.MapCenter{}, false
+	}
+	lat, lon := geodesy.GlobalPixelToLatLon((minX+maxX)/2, (minY+maxY)/2, plate.Zoom)
+	window := geodesy.CenteredOn(lat, lon, plate.Zoom, canvasWidth, canvasHeight)
+	for _, place := range places {
+		if !window.Contains(place.Latitude, place.Longitude) {
+			return capmodel.MapCenter{}, false
+		}
+	}
+	return capmodel.MapCenter{Latitude: lat, Longitude: lon}, true
 }
 
 // plateTextMatches keeps the provenance the plan already carries: a re-resolved

@@ -1,6 +1,7 @@
 package rustexec
 
 import (
+	"strings"
 	"testing"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
@@ -41,6 +42,55 @@ func TestProjectSemanticLinkedEntitiesRepairsIntentOrder(t *testing.T) {
 	}
 	if got := projected[1].SearchIntents; len(got) != 0 {
 		t.Fatalf("an anchorless named entity must keep no intents, got %+v", got)
+	}
+}
+
+func TestProjectSemanticLinkedEntitiesAllowsRepeatedSurfaceForSameCanonicalIdentity(t *testing.T) {
+	canonicalID := "wd:Q123"
+	gloss := "boxing trainer"
+	text := "Cus D’Amato trained Tyson. Cus D’Amato guided other champions."
+	projected, err := projectSemanticLinkedEntities(map[string]string{"s1": text}, []semanticEngineLinkedEntity{
+		{
+			LocalID: "person_01", SurfaceKey: "person:cus-damato", CanonicalSurface: "Cus D’Amato",
+			CanonicalID: &canonicalID, LinkStatus: "linked", CanonicalName: "Cus D’Amato",
+			EntityType: "PERSON", Role: "named_entity", DisambiguationGloss: &gloss,
+			Mentions: []semanticEngineMention{{SceneID: "s1", Surface: "Cus D’Amato", StartByte: 0, EndByte: len("Cus D’Amato")}},
+		},
+		{
+			LocalID: "person_02", SurfaceKey: "person:cus-damato", CanonicalSurface: "Cus D’Amato",
+			CanonicalID: &canonicalID, LinkStatus: "linked", CanonicalName: "Cus D’Amato",
+			EntityType: "PERSON", Role: "named_entity", DisambiguationGloss: &gloss,
+			Mentions: []semanticEngineMention{{SceneID: "s1", Surface: "Cus D’Amato", StartByte: len("Cus D’Amato trained Tyson. "), EndByte: len("Cus D’Amato trained Tyson. Cus D’Amato")}},
+		},
+	})
+	if err != nil {
+		t.Fatalf("same canonical identity with a repeated surface should project: %v", err)
+	}
+	if len(projected) != 2 {
+		t.Fatalf("projected %d identities, want both local IDs preserved for scene coverage", len(projected))
+	}
+}
+
+func TestProjectSemanticLinkedEntitiesRejectsRepeatedSurfaceWithConflictingCanonicalIdentity(t *testing.T) {
+	idA, idB := "wd:Q123", "wd:Q456"
+	glossA, glossB := "boxing trainer", "diplomat"
+	entities := []semanticEngineLinkedEntity{
+		{
+			LocalID: "person_01", SurfaceKey: "person:cus-damato", CanonicalSurface: "Cus D’Amato",
+			CanonicalID: &idA, LinkStatus: "linked", CanonicalName: "Cus D’Amato",
+			EntityType: "PERSON", Role: "named_entity", DisambiguationGloss: &glossA,
+			Mentions: []semanticEngineMention{{SceneID: "s1", Surface: "Cus D’Amato", StartByte: 0, EndByte: len("Cus D’Amato")}},
+		},
+		{
+			LocalID: "person_02", SurfaceKey: "person:cus-damato", CanonicalSurface: "Cus D’Amato",
+			CanonicalID: &idB, LinkStatus: "linked", CanonicalName: "Cus D’Amato",
+			EntityType: "PERSON", Role: "named_entity", DisambiguationGloss: &glossB,
+			Mentions: []semanticEngineMention{{SceneID: "s1", Surface: "Cus D’Amato", StartByte: 0, EndByte: len("Cus D’Amato")}},
+		},
+	}
+	_, err := projectSemanticLinkedEntities(map[string]string{"s1": "Cus D’Amato"}, entities)
+	if err == nil || !strings.Contains(err.Error(), "conflicts across linked identities") {
+		t.Fatalf("conflicting repeated surface error = %v", err)
 	}
 }
 

@@ -23,7 +23,7 @@ func stubCameraPlate(center capmodel.MapCenter) MapPlate {
 	plate := MapPlate{
 		ID: "stub-plate", License: "stub-license", Attribution: "Stub Imagery",
 		Center: center, Zoom: 6, Width: 5760, Height: 3240,
-		Window: geodesy.CenteredOn(center.Latitude, center.Longitude, 6, 5760, 3240),
+		Window: geodesy.CenteredOn(center.Latitude, center.Longitude, 6, 5760, 3240), RasterDeferred: true,
 	}
 	for _, zoom := range []int{7, 8} {
 		plate.LODs = append(plate.LODs, MapPlate{
@@ -97,19 +97,25 @@ func TestMapItemsForSceneRecertifiesTheEmittedRoute(t *testing.T) {
 	}
 }
 
-// When no certified journey exists for the route, the plate is left untouched:
-// the ordinary coverage contract then decides instead of a fabricated ladder.
-func TestMapItemsForSceneKeepsThePlateWhenRecertificationFails(t *testing.T) {
+// When no certified journey exists for the route, render a deferred static
+// viewport around its pin. Reusing the old ladder would apply a camera move
+// that no longer matches the route after chunking.
+func TestMapItemsForSceneFallsBackToStaticPlateWhenRecertificationFails(t *testing.T) {
 	roma := testMapCandidate(t, "roma", "Roma", 41.8933, 12.4829, 50_000, 3_000_000)
-	parigi := testMapCandidate(t, "parigi", "Parigi", 48.8535, 2.3484, 3_100_000, 3_000_000)
 	shared := stubCameraPlate(capmodel.MapCenter{Latitude: roma.Latitude, Longitude: roma.Longitude})
-	plans := []MapPlan{{Plate: shared, Place: roma}, {Plate: shared, Place: parigi}}
+	plans := []MapPlan{{Plate: shared, Place: roma}}
 	stub := &routeStub{flyoverOK: false}
 	items := mapItemsForScene("static__roma", plans, stub, 1920, 1080, 0, 0, "seed", MapGroupConfig{})
 	if len(items) != 1 {
 		t.Fatalf("items = %d, want one map", len(items))
 	}
-	if items[0].Map.Center.Latitude != roma.Latitude {
+	if diff := items[0].Map.Center.Latitude - roma.Latitude; diff > 1e-9 || diff < -1e-9 {
 		t.Fatalf("map centre = %.4f, want the resolved plate centre %.4f", items[0].Map.Center.Latitude, roma.Latitude)
+	}
+	if items[0].Map.CameraMove != nil || len(items[0].Map.LODs) != 0 {
+		t.Fatalf("uncertified camera ladder was retained: move=%+v lods=%d", items[0].Map.CameraMove, len(items[0].Map.LODs))
+	}
+	if !items[0].Map.DynamicRendererOnly || items[0].Map.Width != 1920 || items[0].Map.Height != 1080 || len(items[0].AssetRefs) != 0 {
+		t.Fatalf("static deferred map = %+v assets=%d, want canvas-sized dynamic map without stale raster refs", items[0].Map, len(items[0].AssetRefs))
 	}
 }

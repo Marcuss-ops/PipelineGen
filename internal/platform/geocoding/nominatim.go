@@ -375,26 +375,28 @@ const (
 // ok is false when the name is ambiguous and neither score margin nor the
 // grounded geographic context decides it — that is a certified refusal, not a
 // guess.
+//
+// The grounded region NARROWS the candidate set among same-name places; it
+// does not veto a name outright. Once a city in a state has grounded the
+// scene, a same-country namesake from another state is not an acceptable
+// fallback ("Canterbury" in an Indianapolis scene stays in Indiana). But a
+// scene can legitimately name a second city in another region ("Milano …
+// Firenze"): when every candidate for that name agrees on a region other than
+// the grounded one, there is no namesake to choose between, so the sole
+// region is the answer instead of a refusal that would drop the place.
 func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (searchHit, float64, string, bool) {
 	type scored struct {
-		hit        searchHit
-		score      float64
-		matched    string
-		ctxDecided bool
-		cityLevel  bool
+		hit         searchHit
+		score       float64
+		matched     string
+		ctxDecided  bool
+		cityLevel   bool
+		regionMatch bool
+		region      string
 	}
+	wantRegion := normalizePlaceToken(ctx.Region)
 	scoredHits := make([]scored, 0, len(hits))
 	for _, hit := range hits {
-		// Once a city in a state has grounded the scene, a same-country
-		// namesake from another state is not an acceptable fallback. In
-		// particular, "Canterbury" in an Indianapolis scene must not silently
-		// become Canterbury, New Hampshire.
-		if wantRegion := normalizePlaceToken(ctx.Region); wantRegion != "" {
-			candidateRegion := normalizePlaceToken(firstNonBlank(hit.Address["state"], hit.Address["region"], hit.Address["province"]))
-			if candidateRegion != "" && candidateRegion != wantRegion {
-				continue
-			}
-		}
 		// The country code is grounded context, not a ranking hint: a single
 		// foreign namesake (Pavia, Sweden in an Italian scene) must be
 		// refused, never accepted just because it is the only provider hit.
@@ -414,6 +416,8 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 		s := scored{hit: hit, score: baseScore}
 		s.score += nameMatchScore
 		s.matched = "name"
+		s.region = normalizePlaceToken(firstNonBlank(hit.Address["state"], hit.Address["region"], hit.Address["province"]))
+		s.regionMatch = wantRegion != "" && s.region == wantRegion
 		// Nominatim often returns both a city's administrative boundary and a
 		// same-name county. Prefer the city-level result when the requested
 		// name exactly matches it; this is a structural specificity signal,
@@ -446,6 +450,32 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 	}
 	if len(scoredHits) == 0 {
 		return searchHit{}, 0, "", false
+	}
+	if wantRegion != "" {
+		inRegion := make([]scored, 0, len(scoredHits))
+		for _, candidate := range scoredHits {
+			if candidate.regionMatch {
+				inRegion = append(inRegion, candidate)
+			}
+		}
+		if len(inRegion) > 0 {
+			// The grounded region says which namesake the scene means.
+			scoredHits = inRegion
+		} else {
+			regions := make(map[string]struct{}, len(scoredHits))
+			for _, candidate := range scoredHits {
+				if candidate.region != "" {
+					regions[candidate.region] = struct{}{}
+				}
+			}
+			if len(regions) > 1 {
+				// Same-name places in several other regions and none in the
+				// grounded one: a genuine homonym, so refuse rather than pick.
+				return searchHit{}, 0, "", false
+			}
+			// Every candidate agrees on one other region: that region is the
+			// only place with this name, so it must not be vetoed.
+		}
 	}
 	// Stable ranking: ties keep provider order, so the decision is
 	// deterministic for identical responses.

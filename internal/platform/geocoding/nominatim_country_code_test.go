@@ -11,7 +11,13 @@ import (
 	capgeocoding "github.com/Marcuss-ops/PipelineGen/internal/capabilities/geocoding"
 )
 
-func TestNominatimUsesGroundedStateToRejectNamesake(t *testing.T) {
+// TestNominatimUsesGroundedStateToChooseNamesake pins the narrowing rule: the
+// grounded region chooses between same-name places, so an Indianapolis scene
+// resolves Canterbury to its Indiana hit. The region does not veto a name: a
+// sole same-country place in another region is accepted (see
+// TestNominatimAcceptsSoleCityInAnotherRegion), while candidates spread over
+// several other regions stay ambiguous (TestNominatimRefusesNamesakeAcrossOtherRegions).
+func TestNominatimUsesGroundedStateToChooseNamesake(t *testing.T) {
 	hits := []searchHit{
 		{PlaceID: "1", Name: "Canterbury", Latitude: "43.337165", Longitude: "-71.565628", DisplayName: "Canterbury, New Hampshire, United States", Address: map[string]string{"state": "New Hampshire", "country": "United States", "country_code": "us"}},
 		{PlaceID: "2", Name: "Canterbury", Latitude: "39.768333", Longitude: "-86.158350", DisplayName: "Canterbury, Indianapolis, Indiana, United States", Address: map[string]string{"city": "Indianapolis", "state": "Indiana", "country": "United States", "country_code": "us"}},
@@ -20,8 +26,36 @@ func TestNominatimUsesGroundedStateToRejectNamesake(t *testing.T) {
 	if !ok || got.PlaceID.String() != "2" {
 		t.Fatalf("grounded Indiana context selected place %q (ok=%t), want the Indiana candidate 2", got.PlaceID, ok)
 	}
-	if _, _, _, ok := selectCandidate("Canterbury", capgeocoding.Context{CountryCode: "us", Region: "Indiana"}, hits[:1]); ok {
-		t.Fatal("accepted Canterbury, New Hampshire in an Indiana scene")
+}
+
+// TestNominatimRefusesNamesakeAcrossOtherRegions keeps the homonym guard: when
+// the same name exists in two regions other than the grounded one, the region
+// cannot decide and no candidate is preferred.
+func TestNominatimRefusesNamesakeAcrossOtherRegions(t *testing.T) {
+	hits := []searchHit{
+		{PlaceID: "1", Name: "Canterbury", Latitude: "43.337165", Longitude: "-71.565628", DisplayName: "Canterbury, New Hampshire, United States", Address: map[string]string{"state": "New Hampshire", "country": "United States", "country_code": "us"}},
+		{PlaceID: "3", Name: "Canterbury", Latitude: "45.0", Longitude: "-69.0", DisplayName: "Canterbury, Maine, United States", Address: map[string]string{"state": "Maine", "country": "United States", "country_code": "us"}},
+	}
+	if _, _, _, ok := selectCandidate("Canterbury", capgeocoding.Context{CountryCode: "us", Region: "Indiana"}, hits); ok {
+		t.Fatal("accepted a Canterbury namesake spread over other regions with no grounded match")
+	}
+}
+
+// TestNominatimAcceptsSoleCityInAnotherRegion pins the region-context gap: a
+// tour that grounds Lombardia and then names Firenze (Toscana) must resolve
+// Firenze. Every candidate agrees on Toscana, so there is no namesake to
+// refuse; the region narrows and cannot veto.
+func TestNominatimAcceptsSoleCityInAnotherRegion(t *testing.T) {
+	hits := []searchHit{
+		{PlaceID: "1", Name: "Firenze", Latitude: "43.771", Longitude: "11.254", DisplayName: "Firenze, Toscana, Italia", Addresstype: "county", Importance: 0.72, Address: map[string]string{"county": "Firenze", "state": "Toscana", "country": "Italia", "country_code": "it"}},
+		{PlaceID: "2", Name: "Firenze", Latitude: "43.7698", Longitude: "11.2556", DisplayName: "Firenze, Toscana, Italia", Addresstype: "city", Importance: 0.85, Address: map[string]string{"city": "Firenze", "state": "Toscana", "country": "Italia", "country_code": "it"}},
+	}
+	got, _, rationale, ok := selectCandidate("Firenze", capgeocoding.Context{Country: "Italia", CountryCode: "it", Region: "Lombardia"}, hits)
+	if !ok {
+		t.Fatalf("refused Firenze in a Lombardia-grounded scene (%s)", rationale)
+	}
+	if got.PlaceID.String() != "2" {
+		t.Fatalf("selected Firenze place %q (%s), want the city 2", got.PlaceID, rationale)
 	}
 }
 

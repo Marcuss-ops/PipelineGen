@@ -11,7 +11,7 @@ import (
 func projectSemanticLinkedEntities(texts map[string]string, entities []semanticEngineLinkedEntity) ([]semantic.SemanticIdentity, error) {
 	projected := make([]semantic.SemanticIdentity, 0, len(entities))
 	seenIDs := make(map[string]struct{}, len(entities))
-	seenSurfaceKeys := make(map[string]struct{}, len(entities))
+	seenSurfaceKeys := make(map[string]linkedEntitySurfaceIdentity, len(entities))
 	for _, entity := range entities {
 		id, status, role, canonicalID, gloss, err := validateLinkedEntityHeader(entity, seenIDs, seenSurfaceKeys)
 		if err != nil {
@@ -57,7 +57,7 @@ func projectSemanticLinkedEntities(texts map[string]string, entities []semanticE
 func validateLinkedEntityHeader(
 	entity semanticEngineLinkedEntity,
 	seenIDs map[string]struct{},
-	seenSurfaceKeys map[string]struct{},
+	seenSurfaceKeys map[string]linkedEntitySurfaceIdentity,
 ) (id, status, role, canonicalID, gloss string, err error) {
 	id = strings.TrimSpace(entity.LocalID)
 	if id == "" || strings.TrimSpace(entity.SurfaceKey) == "" || strings.TrimSpace(entity.CanonicalSurface) == "" || strings.TrimSpace(entity.EntityType) == "" {
@@ -66,11 +66,7 @@ func validateLinkedEntityHeader(
 	if _, duplicate := seenIDs[id]; duplicate {
 		return "", "", "", "", "", fmt.Errorf("linked entity local id %q is repeated", id)
 	}
-	if _, duplicate := seenSurfaceKeys[entity.SurfaceKey]; duplicate {
-		return "", "", "", "", "", fmt.Errorf("linked entity surface key %q is repeated", entity.SurfaceKey)
-	}
 	seenIDs[id] = struct{}{}
-	seenSurfaceKeys[entity.SurfaceKey] = struct{}{}
 
 	status = strings.TrimSpace(entity.LinkStatus)
 	if status != "linked" && status != "ambiguous" && status != "unlinked" {
@@ -93,7 +89,34 @@ func validateLinkedEntityHeader(
 	} else if canonicalID != "" || gloss != "" || len(entity.NegativeConstraints) != 0 {
 		return "", "", "", "", "", fmt.Errorf("unresolved entity %q carries linked-only metadata", id)
 	}
+	identity := linkedEntitySurfaceIdentity{
+		canonicalSurface: entity.CanonicalSurface,
+		entityType:       entity.EntityType,
+		status:           status,
+		canonicalID:      canonicalID,
+		canonicalName:    strings.TrimSpace(entity.CanonicalName),
+		role:             role,
+		gloss:            gloss,
+	}
+	if previous, duplicate := seenSurfaceKeys[entity.SurfaceKey]; duplicate && previous != identity {
+		return "", "", "", "", "", fmt.Errorf("linked entity surface key %q conflicts across linked identities", entity.SurfaceKey)
+	}
+	// The semantic engine can emit separate local IDs for one stable surface
+	// when it projects the same canonical person through more than one scene.
+	// Keep both IDs for scene coverage, but reject a duplicate surface that
+	// resolves to a different identity or type.
+	seenSurfaceKeys[entity.SurfaceKey] = identity
 	return id, status, role, canonicalID, gloss, nil
+}
+
+type linkedEntitySurfaceIdentity struct {
+	canonicalSurface string
+	entityType       string
+	status           string
+	canonicalID      string
+	canonicalName    string
+	role             string
+	gloss            string
 }
 
 func projectEntityMentions(entity semanticEngineLinkedEntity, texts map[string]string) ([]semantic.SemanticIdentityMention, error) {
