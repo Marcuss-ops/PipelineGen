@@ -124,9 +124,10 @@ func (r *Runner) runVidRushJoinAndPrepare(ctx context.Context, runID string, req
 		// region names appearing in the spoken scene text.
 		wantMaps := requestWantsMaps(req)
 		if err := r.geocodePlaceAnnotations(ctx, geocoded, string(req.SourceLanguage), geocodeOptions{
-			SceneTexts: sceneTexts,
-			MapsOnly:   wantMaps,
-			MapLevel:   requestedMapLevel(req),
+			SceneTexts:   sceneTexts,
+			DocumentText: req.Source.SourceText,
+			MapsOnly:     wantMaps,
+			MapLevel:     requestedMapLevel(req),
 		}); err != nil {
 			return vidRushPrepareResult{}, err
 		}
