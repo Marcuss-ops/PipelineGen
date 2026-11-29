@@ -15,8 +15,8 @@
         "brand_text": "disabled",
         "charts": "disabled",
         "recaps": "disabled",
-        "titles": "disabled",
-        "bullets": "disabled"
+        "titles": "enabled",
+        "bullets": "enabled"
       },
       "title": "Mike Tyson — long feature EN",
       "project": "mike-tyson-multilang-v2",
