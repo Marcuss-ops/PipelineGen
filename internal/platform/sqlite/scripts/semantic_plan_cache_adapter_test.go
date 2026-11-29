@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	semanticplan "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	_ "github.com/mattn/go-sqlite3"
 )
 
@@ -31,12 +31,12 @@ func openSemanticPlanCacheDB(t *testing.T) *sql.DB {
 	return db
 }
 
-func cachedAnswer(provider string, hits ...scriptgen.SemanticAssetHit) scriptgen.SemanticAssetSearchResponse {
-	return scriptgen.SemanticAssetSearchResponse{Provider: provider, Hits: hits}
+func cachedAnswer(provider string, hits ...semanticplan.SemanticAssetHit) semanticplan.SemanticAssetSearchResponse {
+	return semanticplan.SemanticAssetSearchResponse{Provider: provider, Hits: hits}
 }
 
-func testHit(id, provider string) scriptgen.SemanticAssetHit {
-	return scriptgen.SemanticAssetHit{AssetID: id, URL: "https://example.test/" + id, SHA256: id, Provider: provider, MediaType: "image/jpeg"}
+func testHit(id, provider string) semanticplan.SemanticAssetHit {
+	return semanticplan.SemanticAssetHit{AssetID: id, URL: "https://example.test/" + id, SHA256: id, Provider: provider, MediaType: "image/jpeg"}
 }
 
 // A durable answer must be readable by a NEW adapter over the same database:
@@ -51,7 +51,7 @@ func TestSQLiteSemanticPlanCacheSurvivesRestart(t *testing.T) {
 	writer.now = func() time.Time { return now }
 	hit := testHit("asset-1", "wikimedia_commons")
 	hit.DriveLink = "https://drive.example/file/1"
-	writer.Put(ctx, "alberto stasi\x00person\x00it", scriptgen.SemanticSearchCacheEntry{
+	writer.Put(ctx, "alberto stasi\x00person\x00it", semanticplan.SemanticSearchCacheEntry{
 		Response: cachedAnswer("wikimedia_commons", hit), StoredAt: now,
 		Provider: "wikimedia_commons", ProviderLane: "wikimedia_commons",
 	})
@@ -82,7 +82,7 @@ func TestSQLiteSemanticPlanCacheExpiresAfterTTL(t *testing.T) {
 	now := time.Date(2026, 10, 24, 12, 0, 0, 0, time.UTC)
 	cache := NewSQLiteSemanticPlanCacheAdapter(db, time.Hour, nil)
 	cache.now = func() time.Time { return now }
-	cache.Put(ctx, "key", scriptgen.SemanticSearchCacheEntry{
+	cache.Put(ctx, "key", semanticplan.SemanticSearchCacheEntry{
 		Response: cachedAnswer("duckduckgo", testHit("asset-1", "duckduckgo")), StoredAt: now,
 	})
 
@@ -112,7 +112,7 @@ func TestSQLiteSemanticPlanCacheInvalidatesOneProvider(t *testing.T) {
 	now := time.Date(2026, 10, 24, 12, 0, 0, 0, time.UTC)
 	cache := NewSQLiteSemanticPlanCacheAdapter(db, time.Hour, nil)
 	cache.now = func() time.Time { return now }
-	for key, entry := range map[string]scriptgen.SemanticSearchCacheEntry{
+	for key, entry := range map[string]semanticplan.SemanticSearchCacheEntry{
 		"person":   {Response: cachedAnswer("duckduckgo", testHit("p", "duckduckgo")), StoredAt: now, Provider: "duckduckgo", ProviderLane: "duckduckgo"},
 		"place":    {Response: cachedAnswer("wikimedia_commons", testHit("l", "wikimedia_commons")), StoredAt: now, Provider: "wikimedia_commons", ProviderLane: "wikimedia_commons"},
 		"scenario": {Response: cachedAnswer("searxng", testHit("s", "searxng")), StoredAt: now, Provider: "searxng", ProviderLane: "generic"},
@@ -153,7 +153,7 @@ func TestSQLiteSemanticPlanCacheRejectsEmptyAndMalformedRows(t *testing.T) {
 	ctx := context.Background()
 	cache := NewSQLiteSemanticPlanCacheAdapter(db, time.Hour, nil)
 
-	cache.Put(ctx, "miss", scriptgen.SemanticSearchCacheEntry{Response: scriptgen.SemanticAssetSearchResponse{Provider: "duckduckgo"}})
+	cache.Put(ctx, "miss", semanticplan.SemanticSearchCacheEntry{Response: semanticplan.SemanticAssetSearchResponse{Provider: "duckduckgo"}})
 	var rows int
 	if err := db.QueryRow(`SELECT COUNT(*) FROM semantic_plan_cache`).Scan(&rows); err != nil {
 		t.Fatalf("count rows: %v", err)
@@ -183,7 +183,7 @@ func TestSQLiteSemanticPlanCacheWithoutDatabaseDegradesToMiss(t *testing.T) {
 	if _, ok := cache.Get(context.Background(), "key"); ok {
 		t.Fatal("nil database must be a miss, never a hit")
 	}
-	cache.Put(context.Background(), "key", scriptgen.SemanticSearchCacheEntry{
+	cache.Put(context.Background(), "key", semanticplan.SemanticSearchCacheEntry{
 		Response: cachedAnswer("duckduckgo", testHit("a", "duckduckgo")),
 	})
 	if _, err := cache.InvalidateProvider(context.Background(), "duckduckgo"); err == nil {
