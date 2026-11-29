@@ -298,8 +298,9 @@ func (p *VideoProcessor) Probe(ctx context.Context, path string) (*mediaexec.Med
 	}
 	m := result.Metadata
 	return &mediaexec.MediaInfo{
-		Duration: durationFromSeconds(m.DurationSec),
-		Width:    int(m.Width), Height: int(m.Height), FPS: m.FPS,
+		Duration:             durationFromSeconds(m.DurationSec),
+		VideoExtradataSHA256: m.VideoExtradataSHA256,
+		Width:                int(m.Width), Height: int(m.Height), FPS: m.FPS,
 		VideoCodec: m.VideoCodec, AudioCodec: m.AudioCodec,
 		SampleRate: int(m.SampleRate), Channels: int(m.Channels),
 		HasVideo: m.HasVideo, HasAudio: m.HasAudio,

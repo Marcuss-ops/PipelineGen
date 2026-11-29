@@ -68,7 +68,7 @@ func TestEngineGenerate_UsesGlobalSourceTextFallback(t *testing.T) {
 	engine.ConfigureSegmentValidation(15, 10, 1)
 	plan := &scriptpkg.ResolvedGenerationPlan{
 		Title: "fallback", Topic: "fallback", Language: "en", Mode: "text", TargetWords: 10,
-		SourceText: "authoritative source text for this segment",
+		SourceText: "authoritative source text for this exact segment today",
 		Segments:   []scriptpkg.ScriptSegment{{ID: "one", Topic: "one", TargetWords: 10}},
 	}
 	result, err := engine.Generate(context.Background(), plan)
@@ -218,19 +218,61 @@ func TestDefaultSegmentValidationAllowsFortyPercentUndershoot(t *testing.T) {
 	}
 }
 
-func TestValidateSegmentTexts_ExplicitMinimumIsHard(t *testing.T) {
+// TestValidateSegmentTexts_ExplicitMinimumIsGuidance replaces the old
+// "ExplicitMinimumIsHard" contract (SCRIPTBUDGET-SSOT): min_words is a writing
+// aim, and the hard gate is the configured tolerance of the target.
+func TestValidateSegmentTexts_ExplicitMinimumIsGuidance(t *testing.T) {
 	plan := &scriptpkg.ResolvedGenerationPlan{
-		TargetWords: 280,
-		Segments:    []scriptpkg.ScriptSegment{{Topic: "one", TargetWords: 280, MinWords: 190}},
+		TargetWords: 600,
+		Segments:    []scriptpkg.ScriptSegment{{Topic: "one", TargetWords: 600, MinWords: 510}},
 	}
-	settings := segmentValidationSettings{segmentTolerancePercent: 15, totalTolerancePercent: 10}
-	nearMiss := validateSegmentTexts(plan, []string{textOfNWords(189)}, settings)
-	if nearMiss.Valid {
-		t.Fatalf("189 words must fail an explicit minimum of 190: %+v", nearMiss)
+	settings := segmentValidationSettings{segmentTolerancePercent: 40, totalTolerancePercent: 40}
+	for _, words := range []int{600, 510, 497, 450, 360} {
+		if got := validateSegmentTexts(plan, []string{textOfNWords(words)}, settings); !got.Valid {
+			t.Fatalf("%d words must pass target 600 / min 510 within 40%% tolerance: %+v", words, got)
+		}
 	}
-	valid := validateSegmentTexts(plan, []string{textOfNWords(190)}, settings)
-	if !valid.Valid {
-		t.Fatalf("the exact explicit minimum should pass: %+v", valid)
+	for _, words := range []int{359, 0} {
+		if got := validateSegmentTexts(plan, []string{textOfNWords(words)}, settings); got.Valid {
+			t.Fatalf("%d words must fail the 360-word effective minimum: %+v", words, got)
+		}
+	}
+}
+
+// TestValidateSegmentTexts_ExplicitMinimumHonorsTolerance pins the reported
+// regression: an explicit min_words used to bypass the 40% tolerance entirely,
+// so a 497-word scene against target 600 / min_words 510 was dead-lettered.
+func TestValidateSegmentTexts_ExplicitMinimumHonorsTolerance(t *testing.T) {
+	plan := &scriptpkg.ResolvedGenerationPlan{
+		TargetWords: 600,
+		Segments:    []scriptpkg.ScriptSegment{{ID: "long", Topic: "long", TargetWords: 600, MinWords: 510}},
+	}
+	settings := segmentValidationSettings{segmentTolerancePercent: 40, totalTolerancePercent: 40}
+	if got := validateSegmentTexts(plan, []string{textOfNWords(497)}, settings); !got.Valid {
+		t.Fatalf("497 words is inside the 40%% tolerance of target 600 / min 510: %+v", got)
+	}
+	// floor(target * 60%) = 360 is the accepted boundary: one word below still
+	// fails, so the tolerance is bounded rather than absent. The explicit min of
+	// 510 must not raise that boundary back to a zero-tolerance wall.
+	if got := validateSegmentTexts(plan, []string{textOfNWords(305)}, settings); got.Valid {
+		t.Fatalf("305 words is below the tolerated floor of 360: %+v", got)
+	}
+}
+
+// TestValidateGeneratedSegments_BatchAndStreamingShareTolerance pins #15: the
+// aggregate gate used by both the batch and the assembled path reaches the same
+// verdict as the per-segment gate for the same text and budget.
+func TestValidateGeneratedSegments_BatchAndStreamingShareTolerance(t *testing.T) {
+	plan := &scriptpkg.ResolvedGenerationPlan{
+		TargetWords: 600,
+		Segments:    []scriptpkg.ScriptSegment{{ID: "long", Kind: "narration", Topic: "long", TargetWords: 600, MinWords: 510}},
+	}
+	settings := segmentValidationSettings{segmentTolerancePercent: 40, totalTolerancePercent: 40}
+	if err := validateGeneratedSegments(plan, []string{textOfNWords(497)}, settings); err != nil {
+		t.Fatalf("aggregate gate must accept 497 words like the per-segment gate: %v", err)
+	}
+	if err := validateGeneratedSegments(plan, []string{textOfNWords(359)}, settings); err == nil {
+		t.Fatal("aggregate gate must reject 359 words like the per-segment gate")
 	}
 }
 
@@ -374,7 +416,7 @@ func TestEngineGenerate_SegmentRegenerationStopsAtRetryLimit(t *testing.T) {
 }
 
 func TestEngineGenerate_RepairPromptReportsShortfallAndContinuesDraft(t *testing.T) {
-	draft := textOfNWords(300)
+	draft := textOfNWords(250)
 	gen := &sequentialSegmentGenerator{results: []*scriptports.GenerationResult{
 		proseResult(draft), proseResult(textOfNWords(450)),
 	}}
@@ -396,7 +438,7 @@ func TestEngineGenerate_RepairPromptReportsShortfallAndContinuesDraft(t *testing
 		t.Fatalf("generation calls=%d, want initial draft and one repair", len(requests))
 	}
 	repair := requests[1].SegmentAssignment + "\n" + requests[1].Prompt
-	for _, required := range []string{"300 words", "short by 150 words", "aim for about 600", "Existing draft to continue", draft} {
+	for _, required := range []string{"250 words", "short by 200 words", "aim for about 600", "Existing draft to continue", draft} {
 		if !strings.Contains(repair, required) {
 			t.Errorf("repair prompt missing %q: %s", required, repair)
 		}

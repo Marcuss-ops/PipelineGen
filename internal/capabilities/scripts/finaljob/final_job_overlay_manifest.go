@@ -484,7 +484,19 @@ func finalJobDedicatedOverlayRowsTyped(ctx context.Context, result *contract.Gen
 		itemsByID[strings.TrimSpace(item.ID)] = item
 	}
 	frameDenominator := int64(1_000_000 * fpsDen)
+	type scheduledItem struct {
+		index int
+		item  capmodel.OverlayItem
+	}
+	orderedItems := make([]scheduledItem, 0, len(plan.Items))
 	for index, item := range plan.Items {
+		orderedItems = append(orderedItems, scheduledItem{index: index, item: item})
+	}
+	sort.SliceStable(orderedItems, func(i, j int) bool {
+		return finalJobOverlaySchedulingPriority(orderedItems[i].item) < finalJobOverlaySchedulingPriority(orderedItems[j].item)
+	})
+	for _, scheduled := range orderedItems {
+		index, item := scheduled.index, scheduled.item
 		id := strings.TrimSpace(item.ID)
 		if id == "" {
 			return nil, fmt.Errorf("final_job overlay plan has an item without an ID")
@@ -547,9 +559,9 @@ func finalJobDedicatedOverlayRowsTyped(ctx context.Context, result *contract.Gen
 			scheduledStart, scheduledEnd, scheduleErr := ScheduleFinalJobOverlayFrames(result, item, startFrame, endFrame, fpsNum, fpsDen, admittedFrames)
 			if scheduleErr != nil {
 				if errors.Is(scheduleErr, ErrFinalJobOptionalOverlayNoFreeGap) {
-					// Accent cards and fused chains are optional when the scene has no
-					// remaining frames. Standalone phrase text remains fail-closed
-					// because it carries an independent editorial surface.
+					// Maps, accent cards and fused chains are optional when the scene
+					// has no sufficiently large remaining window. Standalone phrase
+					// text remains fail-closed because it carries its own surface.
 					continue
 				}
 				return nil, scheduleErr
@@ -575,6 +587,22 @@ func finalJobDedicatedOverlayRowsTyped(ctx context.Context, result *contract.Gen
 	return rows, nil
 }
 
+// finalJobOverlaySchedulingPriority reserves contiguous windows for phrases,
+// maps and chains before admitting optional accents that can shrink into the
+// remaining gaps. Stable sorting preserves plan order within each class.
+func finalJobOverlaySchedulingPriority(item capmodel.OverlayItem) int {
+	kind := strings.ToLower(strings.TrimSpace(item.Kind))
+	switch kind {
+	case "phrase", "text_phrase", string(capmodel.KindPhraseChain), string(capmodel.KindMixedChain),
+		string(capmodel.KindMap), string(capmodel.KindMapChain):
+		return 0
+	case "number", "image", "entity_card", "location", "organization":
+		return 2
+	default:
+		return 1
+	}
+}
+
 func finalJobOverlayAssetFromReference(ref map[string]any, artifact *contract.RenderArtifact, frameCount int64, mode string, stream *kerneljob.OverlayStreamV1) kerneljob.OverlayAssetV1 {
 	asset := kerneljob.OverlayAssetV1{
 		AssetID:     FinalJobStringValue(ref["asset_id"]),
@@ -598,7 +626,7 @@ func finalJobOverlayAssetFromReference(ref map[string]any, artifact *contract.Re
 
 func finalJobOverlayRowFromReference(id string, ref map[string]any, artifact contract.RenderArtifact, startFrame, endFrame int64, zIndex int) kerneljob.OverlayRowV1 {
 	frameCount := endFrame - startFrame
-	if refFrameCount := finalJobInt64(ref["frame_count"]); refFrameCount != 0 {
+	if refFrameCount := finalJobInt64(ref["frame_count"]); refFrameCount > 0 && refFrameCount < frameCount {
 		frameCount = refFrameCount
 	}
 	return kerneljob.OverlayRowV1{

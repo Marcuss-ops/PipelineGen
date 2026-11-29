@@ -218,12 +218,12 @@ type GenerationItemV2 struct {
 	// presets. Unknown families fail closed at plan compilation.
 	DateMotionFamily string `json:"date_motion_family,omitempty"`
 	// MotionSeed is the per-render entropy for automatic motion rotation
-	// (phrases, short phrases, images, captions, entity styles). Empty keeps
-	// the historical deterministic behavior derived from plan/video/project
-	// identity, so identical inputs compile byte-identical plans and retries
-	// stay bit-identical. Pass a fresh value per render (e.g. the job UUID)
-	// to rotate the certified catalogs instead of replaying the same
-	// prefix; retries of the same render must reuse the same seed.
+	// (phrases, short phrases, images, captions, entity styles).
+	// BuildGenerateRequest fills an empty value from the job idempotency key,
+	// so a new submission rotates the certified catalogs while a retry of the
+	// same job reuses the same key and replays identically. An explicit value
+	// remains authoritative; an empty key keeps the historical
+	// plan/video/project-derived default.
 	MotionSeed string `json:"motion_seed,omitempty"`
 	// MaxPhraseOverlays sets the requested run-level ceiling for grounded
 	// phrase overlays. A positive value may lower or raise the default, but

@@ -137,6 +137,15 @@ func normalizeBuilderItem(env *scriptpkg.GenerationEnvelopeV2, idempotencyKey st
 		return scriptpkg.GenerationItemV2{}, fmt.Errorf("scriptgeneration: envelope has no items")
 	}
 	item := env.Items[0]
+	// A job that does not pin a motion seed still rotates its automatic
+	// animations. The idempotency key is the job identity: retries of the same
+	// job reuse it (so a replay is identical), while a new submission gets a
+	// new key and therefore a new creative seed. An explicit payload seed
+	// remains authoritative, and an empty key keeps the historical
+	// plan/video/project-derived default.
+	if strings.TrimSpace(item.MotionSeed) == "" {
+		item.MotionSeed = strings.TrimSpace(idempotencyKey)
+	}
 	// Envelope-level force refresh is authoritative across every cache layer,
 	// not only the job/idempotency boundary.
 	if env.ForceRefresh {

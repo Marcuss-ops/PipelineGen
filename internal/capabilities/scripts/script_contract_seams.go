@@ -119,6 +119,13 @@ func vidRushEntityImageOwnsDiscovery(plan mediadomain.MediaPlanSpec) bool {
 	return plan.Extraction.ImageSearchMode != mediadomain.ImageSearchModeDisabled
 }
 
+// semanticSearchBatchDisabled is the explicit caller opt-out for visual asset
+// discovery. It is separate from the VidRush ownership rule: a disabled media
+// plan has no retrieval owner because the caller requested no media search.
+func semanticSearchBatchDisabled(plan mediadomain.MediaPlanSpec) bool {
+	return plan.Mode == mediadomain.MediaPlanModeDisabled
+}
+
 const (
 	// EntityImageDecisionSemanticPlanner is the fallback owner when the media
 	// pipeline does not request an entity-image surface. The semantic plan may

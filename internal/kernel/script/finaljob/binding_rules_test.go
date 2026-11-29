@@ -25,6 +25,24 @@ func TestValidatePlanBindingRulesReportsEveryFrameDurationMismatch(t *testing.T)
 	}
 }
 
+func TestValidatePlanBindingRulesAllowsIntermediateSubFrameSourceShortfall(t *testing.T) {
+	sha := strings.Repeat("d", 64)
+	plan := CompiledPlanV2{
+		Output: PlanOutput{FPSNum: 24, FPSDen: 1},
+		VideoTracks: []PlanVideoTrack{{TrackID: "main", Segments: []PlanSegment{
+			{SegmentID: "short-prepared-source", AssetID: "video", SHA256: sha, TimelineStartFrame: 0, FrameCount: 1441, SourceDurationUS: 60_010_000},
+			{SegmentID: "next", AssetID: "next-video", SHA256: strings.Repeat("e", 64), TimelineStartFrame: 1441, FrameCount: 24, SourceDurationUS: 1_000_000},
+		}}},
+		Assets: []PlanAsset{
+			{AssetID: "video", SHA256: sha, SizeBytes: 100, Kind: "video", DurationUS: 60_010_000},
+			{AssetID: "next-video", SHA256: strings.Repeat("e", 64), SizeBytes: 100, Kind: "video", DurationUS: 1_000_000},
+		},
+	}
+	if err := ValidatePlanBindingRules(plan); err != nil {
+		t.Fatalf("prepared source short by less than one frame rejected: %v", err)
+	}
+}
+
 func TestValidatePlanBindingRulesReproducesGratteriR15R22R28(t *testing.T) {
 	sha := strings.Repeat("b", 64)
 	cases := []struct {

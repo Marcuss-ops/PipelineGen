@@ -102,48 +102,67 @@ func OverlayPlanCanvas(canvas OverlayCanvasSpec) (overlayplan.Canvas, error) {
 	metricMotions := animreg.AnimationCandidates("entity.metric")
 	lightLeakMotions := animreg.AnimationCandidates("image.lightleak")
 	sourceHighlightMotions := animreg.AnimationCandidates("phrase.documentary")
+	// The catalog fingerprint is not optional observability: a sealed plan
+	// records the role/capability view its motions were selected against. A
+	// caller that pins one keeps it; every normal run inherits the embedded
+	// registry digest instead of shipping an empty field.
+	catalogDigest := strings.TrimSpace(canvas.AnimationCatalogDigest)
+	if catalogDigest == "" {
+		catalogDigest = animreg.CatalogDigest()
+	}
+	// The declared duration interval travels with the same phrase projection as
+	// the families: the planner cannot filter a candidate it cannot measure.
+	phraseDurationBounds := make(map[string]overlayplan.MotionDurationBounds)
+	for id, bounds := range animreg.PhraseMotionDurationBounds() {
+		phraseDurationBounds[id] = overlayplan.MotionDurationBounds{
+			MinimumFrames: bounds.MinimumFrames,
+			MaximumFrames: bounds.MaximumFrames,
+		}
+	}
 	return overlayplan.Canvas{
-		OverlayCategories:        overlayCategoriesToWire(canvas.OverlayCategories),
-		GroupLimits:              cloneIntMap(canvas.OverlayGroupLimits),
-		MaxOverlaysPerScene:      canvas.MaxOverlaysPerScene,
-		MaxPhraseOverlays:        canvas.MaxPhraseOverlays,
-		MaxImageOverlays:         canvas.MaxImageOverlays,
-		MaxMapOverlays:           canvas.MaxMapOverlays,
-		MaxGapUS:                 canvas.MaxGapMS * int64(time.Millisecond/time.Microsecond),
-		GapCooldownUS:            canvas.GapCooldownMS * int64(time.Millisecond/time.Microsecond),
-		CoverageMinPercent:       canvas.CoverageMinPercent,
-		PhrasePerMinute:          canvas.PhrasePerMinute,
-		MapPresentation:          presentation,
-		AnimationCounts:          cloneIntMap(canvas.AnimationCounts),
-		ShortPhraseMotion:        canvas.ShortPhraseMotion,
-		ShortPhraseMotionsByWord: shortPhraseMotions,
-		LongPhraseMotions:        longPhraseMotions,
-		PhraseMotionFamily:       strings.TrimSpace(canvas.PhraseMotionFamily),
-		DateMotions:              dateMotions,
-		MetricMotions:            metricMotions,
-		MotionFamilies:           animreg.MotionFamilies(),
-		LightLeakMotions:         lightLeakMotions,
-		SourceHighlightMotions:   sourceHighlightMotions,
-		ImageMotions:             imageMotions,
-		ImageWithTextMotions:     append([]string(nil), canvas.ImageWithTextMotions...),
-		ImagePresets:             capabilityoverlay.ImagePresetCandidates(),
-		EntityImageMotions:       entityImageMotions,
-		EntityCaptionMotions:     entityCaptionMotions,
-		EntityStyleID:            canvas.EntityStyleID,
-		EntityBadgeColor:         entityBadgeColor,
-		AnimationDirectives:      directives,
-		AnimationContractVersion: canvas.AnimationContractVersion,
-		AnimationCatalogDigest:   canvas.AnimationCatalogDigest,
-		DisableEditorialOverlays: canvas.DisableEditorialOverlays,
-		DisableRecapOverlays:     canvas.DisableRecapOverlays,
-		DateMotionFamily:         canvas.DateMotionFamily,
-		EnableCharts:             canvas.EnableCharts,
-		DisableChartOverlays:     canvas.DisableChartOverlays,
-		DisableNumberOverlays:    canvas.DisableNumberOverlays,
-		MapsOnly:                 canvas.MapsOnly,
-		LightLeakOnClipStart:     canvas.RandomLightLeakOnClipStart,
-		LightLeakOnOverlayStart:  canvas.RandomLightLeakOnOverlayStart,
-		EditorialBulletStyles:    bulletStyles,
+		OverlayCategories:          overlayCategoriesToWire(canvas.OverlayCategories),
+		GroupLimits:                cloneIntMap(canvas.OverlayGroupLimits),
+		MaxOverlaysPerScene:        canvas.MaxOverlaysPerScene,
+		MaxPhraseOverlays:          canvas.MaxPhraseOverlays,
+		MaxImageOverlays:           canvas.MaxImageOverlays,
+		MaxMapOverlays:             canvas.MaxMapOverlays,
+		MaxGapUS:                   canvas.MaxGapMS * int64(time.Millisecond/time.Microsecond),
+		GapCooldownUS:              canvas.GapCooldownMS * int64(time.Millisecond/time.Microsecond),
+		CoverageMinPercent:         canvas.CoverageMinPercent,
+		PhrasePerMinute:            canvas.PhrasePerMinute,
+		MapPresentation:            presentation,
+		AnimationCounts:            cloneIntMap(canvas.AnimationCounts),
+		ShortPhraseMotion:          canvas.ShortPhraseMotion,
+		ShortPhraseMotionsByWord:   shortPhraseMotions,
+		LongPhraseMotions:          longPhraseMotions,
+		PhraseMotionFamily:         strings.TrimSpace(canvas.PhraseMotionFamily),
+		PhraseMotionFamilies:       animreg.PhraseMotionFamilies(),
+		PhraseMotionDurationBounds: phraseDurationBounds,
+		DateMotions:                dateMotions,
+		MetricMotions:              metricMotions,
+		MotionFamilies:             animreg.MotionFamilies(),
+		LightLeakMotions:           lightLeakMotions,
+		SourceHighlightMotions:     sourceHighlightMotions,
+		ImageMotions:               imageMotions,
+		ImageWithTextMotions:       append([]string(nil), canvas.ImageWithTextMotions...),
+		ImagePresets:               capabilityoverlay.ImagePresetCandidates(),
+		EntityImageMotions:         entityImageMotions,
+		EntityCaptionMotions:       entityCaptionMotions,
+		EntityStyleID:              canvas.EntityStyleID,
+		EntityBadgeColor:           entityBadgeColor,
+		AnimationDirectives:        directives,
+		AnimationContractVersion:   canvas.AnimationContractVersion,
+		AnimationCatalogDigest:     catalogDigest,
+		DisableEditorialOverlays:   canvas.DisableEditorialOverlays,
+		DisableRecapOverlays:       canvas.DisableRecapOverlays,
+		DateMotionFamily:           canvas.DateMotionFamily,
+		EnableCharts:               canvas.EnableCharts,
+		DisableChartOverlays:       canvas.DisableChartOverlays,
+		DisableNumberOverlays:      canvas.DisableNumberOverlays,
+		MapsOnly:                   canvas.MapsOnly,
+		LightLeakOnClipStart:       canvas.RandomLightLeakOnClipStart,
+		LightLeakOnOverlayStart:    canvas.RandomLightLeakOnOverlayStart,
+		EditorialBulletStyles:      bulletStyles,
 	}, nil
 }
 

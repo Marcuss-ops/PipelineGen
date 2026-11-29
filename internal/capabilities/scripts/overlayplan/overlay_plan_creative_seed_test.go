@@ -48,4 +48,18 @@ func TestCompileOverlayPlanV2StampsTheCreativeSeed(t *testing.T) {
 	if request.Plan.MotionSeed != "creative-seed-7" {
 		t.Fatalf("request motion_seed=%q, want the run creative seed", request.Plan.MotionSeed)
 	}
+	// ANIMRAND-12: the planner receives the registry-owned phrase families,
+	// not a second prefix table. Spot-check one entry from each shape.
+	if len(request.Canvas.PhraseMotionFamilies) == 0 {
+		t.Fatal("request canvas has no phrase_motion_families projection")
+	}
+	for id, want := range map[string]string{
+		"short_phrase_web_aperture_scan": "web",
+		"typewriter_glyph_drift_short":   "typewriter",
+		"doc_01_yellow_marker_sweep":     "documentary",
+	} {
+		if got := request.Canvas.PhraseMotionFamilies[id]; got != want {
+			t.Errorf("phrase_motion_families[%q]=%q, want %q", id, got, want)
+		}
+	}
 }

@@ -90,6 +90,141 @@ func TestValidateAuthoredNarration(t *testing.T) {
 	})
 }
 
+// TestToleranceFloorWords pins the single rounding rule both gates share.
+func TestToleranceFloorWords(t *testing.T) {
+	cases := []struct {
+		name      string
+		declared  int
+		tolerance float64
+		want      int
+	}{
+		{"canonical 40% of 600", 600, SegmentWordsTolerancePercent, 360},
+		{"canonical 40% of 510", 510, SegmentWordsTolerancePercent, 306},
+		{"rounds down", 499, SegmentWordsTolerancePercent, 299},
+		{"explicit tolerance is honored", 600, 15, 510},
+		{"zero tolerance falls back to the canonical one", 600, 0, 360},
+		{"no declared budget has no floor", 0, SegmentWordsTolerancePercent, 0},
+		{"100% tolerance removes the floor", 600, 100, 0},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := ToleranceFloorWords(tc.declared, tc.tolerance); got != tc.want {
+				t.Fatalf("ToleranceFloorWords(%d, %v) = %d, want %d", tc.declared, tc.tolerance, got, tc.want)
+			}
+		})
+	}
+}
+
+// TestResolveWordBudget pins the SSOT resolution: the hard minimum is a
+// percentage of the target, requested min_words stays guidance, and max_words
+// is carried through unchanged (explicit-only ceiling).
+func TestResolveWordBudget(t *testing.T) {
+	budget := ResolveWordBudget(600, 510, 750, SegmentWordsTolerancePercent)
+	if budget.Target != 600 || budget.RequestedMin != 510 || budget.HardMin != 360 || budget.Max != 750 {
+		t.Fatalf("budget = %+v, want target 600 / requested 510 / hard 360 / max 750", budget)
+	}
+	budget = ResolveWordBudget(600, 300, 0, SegmentWordsTolerancePercent)
+	if budget.RequestedMin != 300 || budget.HardMin != 300 {
+		t.Fatalf("lower requested min budget = %+v, want requested/hard 300", budget)
+	}
+	// Without min_words the requested minimum collapses to the hard floor,
+	// which is the historical generator behavior.
+	budget = ResolveWordBudget(600, 0, 0, SegmentWordsTolerancePercent)
+	if budget.RequestedMin != 360 || budget.HardMin != 360 || budget.Max != 0 {
+		t.Fatalf("budget without min_words = %+v, want requested/hard 360 and no max", budget)
+	}
+	// No target: min_words becomes the percentage base rather than vanishing.
+	budget = ResolveWordBudget(0, 500, 0, 15)
+	if budget.Target != 500 || budget.HardMin != 425 {
+		t.Fatalf("min-only budget = %+v, want target 500 / hard 425", budget)
+	}
+	// No budget at all stays a no-op instead of inventing a floor.
+	if budget = ResolveWordBudget(0, 0, 0, SegmentWordsTolerancePercent); budget.HardMin != 0 || budget.Target != 0 {
+		t.Fatalf("empty budget = %+v, want zero values", budget)
+	}
+	// A non-positive tolerance resolves to the canonical percentage.
+	if budget = ResolveWordBudget(100, 80, 0, 0); budget.HardMin != 60 || budget.TolerancePercent != SegmentWordsTolerancePercent {
+		t.Fatalf("zero tolerance budget = %+v, want hard 60 and tolerance 40", budget)
+	}
+}
+
+func TestToleranceCeilingWords(t *testing.T) {
+	cases := []struct {
+		declared  int
+		tolerance float64
+		want      int
+	}{
+		{100, SegmentWordsTolerancePercent, 140},
+		{101, SegmentWordsTolerancePercent, 142}, // 141.4 rounds up
+		{100, 0, 140},
+		{0, SegmentWordsTolerancePercent, 0},
+	}
+	for _, tc := range cases {
+		if got := ToleranceCeilingWords(tc.declared, tc.tolerance); got != tc.want {
+			t.Fatalf("ToleranceCeilingWords(%d, %v) = %d, want %d", tc.declared, tc.tolerance, got, tc.want)
+		}
+	}
+}
+
+// TestNarrationAcceptanceFloor pins the generated-text verdict: an explicit
+// min_words narrows the target but never disables the 40% tolerance, while
+// authored/verbatim copy keeps its exact floor (NarrationWordFloor).
+func TestNarrationAcceptanceFloor(t *testing.T) {
+	cases := []struct {
+		name    string
+		segment ScriptSegment
+		want    int
+	}{
+		{"600/510 accepts 60% of the target", ScriptSegment{Kind: "narration", TargetWords: 600, MinWords: 510}, 360},
+		{"a min above the target cannot lower the floor", ScriptSegment{Kind: "narration", TargetWords: 600, MinWords: 900}, 360},
+		{"a lower requested min caps the hard floor", ScriptSegment{Kind: "narration", TargetWords: 600, MinWords: 100}, 100},
+		{"target only uses the target floor", ScriptSegment{Kind: "narration", TargetWords: 400}, 240},
+		{"no declared bounds keeps the canonical floor", ScriptSegment{Kind: "clip"}, MinimumClipSceneWords},
+		{"intro is exempt", ScriptSegment{Kind: "intro", TargetWords: 600, MinWords: 510}, 0},
+		{"no_voiceover cutaway is exempt", ScriptSegment{Kind: "clip", NoVoiceover: true, TargetWords: 600}, 0},
+		{"the anti-empty floor is never relaxed", ScriptSegment{Kind: "narration", TargetWords: 10, MinWords: 10}, MinimumClipSceneWords},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := NarrationAcceptanceFloor(tc.segment); got != tc.want {
+				t.Fatalf("NarrationAcceptanceFloor(%+v) = %d, want %d", tc.segment, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestNarrationAcceptanceFloorForScene(t *testing.T) {
+	segments := []ScriptSegment{
+		{ID: "long", Kind: "narration", TargetWords: 600, MinWords: 510},
+		{ID: "intro", Kind: "intro", MinWords: 500},
+	}
+	if got := NarrationAcceptanceFloorForScene(segments, "long"); got != 360 {
+		t.Fatalf("long scene floor = %d, want 360", got)
+	}
+	if got := NarrationAcceptanceFloorForScene(segments, "intro"); got != 0 {
+		t.Fatalf("intro floor = %d, want 0", got)
+	}
+	if got := NarrationAcceptanceFloorForScene(segments, "unknown"); got != MinimumClipSceneWords {
+		t.Fatalf("unknown scene floor = %d, want %d", got, MinimumClipSceneWords)
+	}
+}
+
+// TestNarrationWordBudgetTinyTarget pins that the structural floor also lifts
+// repair guidance: a 10-word target can never ask a repair for 6 words while
+// the verdict requires 12.
+func TestNarrationWordBudgetTinyTarget(t *testing.T) {
+	budget, ok := NarrationWordBudget(ScriptSegment{Kind: "narration", TargetWords: 10}, SegmentWordsTolerancePercent)
+	if !ok {
+		t.Fatal("a narrated segment must own a budget")
+	}
+	if budget.HardMin != MinimumClipSceneWords || budget.RequestedMin != MinimumClipSceneWords {
+		t.Fatalf("tiny-target budget = %+v, want hard/requested %d", budget, MinimumClipSceneWords)
+	}
+	if _, ok := NarrationWordBudget(ScriptSegment{Kind: "intro", TargetWords: 600}, SegmentWordsTolerancePercent); ok {
+		t.Fatal("intro must stay exempt")
+	}
+}
+
 func TestNarrationFloorForScene(t *testing.T) {
 	segments := []ScriptSegment{
 		{ID: "intro-01", Kind: "intro", MinWords: 1},

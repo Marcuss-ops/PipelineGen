@@ -31,6 +31,23 @@ func absInt(value int) int {
 	return value
 }
 
+// segmentBudgetLogFields is the single telemetry projection for the word
+// budget: target, requested minimum, effective minimum, actual words,
+// deviation and the policy that produced them.
+func segmentBudgetLogFields(segment scriptpkg.ScriptSegment, index, attempt int, budget segmentBudget, actual int) []zap.Field {
+	return []zap.Field{
+		zap.String("segment_id", segmentIdentity(segment, index)),
+		zap.Int("attempt", attempt+1),
+		zap.Int("target_words", budget.Target),
+		zap.Int("requested_min_words", budget.RequestedMin),
+		zap.Int("effective_min_words", budget.Min),
+		zap.Int("actual_words", actual),
+		zap.Float64("deviation_percent", scriptpkg.WordDeviationPercent(actual, budget.Target)),
+		zap.Float64("tolerance_percent", scriptpkg.SegmentWordsTolerancePercent),
+		zap.String("word_budget_policy", "segment_words_tolerance"),
+	}
+}
+
 // segmentIdentity returns the canonical identity label for a segment: its
 // explicit ID when set, else a deterministic "segment-<index>" fallback. The
 // label is persisted on the canonical ollama.generate operation so a fan-out
@@ -83,32 +100,15 @@ func assembleFrozenSegments(texts []string) string {
 
 // sourceTextFallbackParagraph is the last-resort fallback for plan-level
 // source text when a segment has no individual brief. It is used only after
-// generation has exhausted bounded paragraph-validation retries. Per-segment
-// source_text is context for rewriting and must never be repeated as narration.
+// generation has exhausted bounded paragraph-validation retries. It never
+// pads by repeating the source: a 497-word source produces a 497-word
+// paragraph, and recoverSegmentFallback's validation decides whether that is
+// usable. Repeating the brief until the target was a valid-looking script made
+// of duplicated sentences, which is worse than an honestly short one.
 func sourceTextFallbackParagraph(source string, budget segmentBudget) string {
 	words := strings.Fields(strings.TrimSpace(source))
 	if len(words) == 0 {
 		return ""
-	}
-	if budget.Max > 0 && len(words) > budget.Max {
-		words = words[:budget.Max]
-	}
-	// Prefer the target for deterministic fallback. This also satisfies the
-	// aggregate budget when a plan contains a single segment.
-	fillTo := budget.Target
-	if fillTo < budget.Min {
-		fillTo = budget.Min
-	}
-	if fillTo > 0 {
-		base := append([]string(nil), words...)
-		for len(words) < fillTo {
-			remaining := fillTo - len(words)
-			if remaining >= len(base) {
-				words = append(words, base...)
-			} else {
-				words = append(words, base[:remaining]...)
-			}
-		}
 	}
 	if budget.Max > 0 && len(words) > budget.Max {
 		words = words[:budget.Max]
@@ -369,17 +369,22 @@ func (e *Engine) generateSegment(
 					zap.String("segment_id", segmentIdentity(segment, index)))
 			}
 			if singleReport.Valid {
+				if e.log != nil {
+					e.log.Debug("segment accepted word budget", segmentBudgetLogFields(segment, index, attempt, budget, actualWords)...)
+				}
 				break
 			}
 			if e.log != nil {
-				e.log.Debug("segment response rejected",
+				fields := []zap.Field{
 					zap.String("segment_id", segmentIdentity(segment, index)),
+					zap.Int("attempt", attempt+1),
 					zap.Int("raw_chars", len(result.Script)),
 					zap.Int("raw_words", textutil.CountWords(result.Script)),
 					zap.Int("normalized_chars", len(candidate[0])),
 					zap.Int("normalized_words", textutil.CountWords(candidate[0])),
 					zap.Strings("validation_reasons", singleReport.Reasons),
-				)
+				}
+				e.log.Debug("segment response rejected", append(fields, segmentBudgetLogFields(segment, index, attempt, budget, actualWords)...)...)
 			}
 		}
 		if attempt == attemptLimit {

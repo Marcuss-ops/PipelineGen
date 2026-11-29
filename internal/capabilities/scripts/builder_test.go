@@ -946,6 +946,50 @@ func TestBuildGenerateRequest_DefaultsEntityImageMotionPool(t *testing.T) {
 	}
 }
 
+// TestBuildGenerateRequest_DefaultsMotionSeedToTheJobIdentity closes the
+// runtime repetition gap: a payload that omits motion_seed used to inherit a
+// seed derived only from plan/video/project, so every new run of the same job
+// replayed the same animation prefix. The idempotency key is unique per new
+// submission and stable across retries, which is exactly the required
+// semantics; an explicit motion_seed still wins.
+func TestBuildGenerateRequest_DefaultsMotionSeedToTheJobIdentity(t *testing.T) {
+	const raw = `{"version":2,"items":[{"title":"motion-seed","language":"en","source":{"type":"text","topic":"topic"}}]}`
+	build := func(key string) string {
+		t.Helper()
+		var env scriptpkg.GenerationEnvelopeV2
+		if err := json.Unmarshal([]byte(raw), &env); err != nil {
+			t.Fatal(err)
+		}
+		got, err := BuildGenerateRequest(&env, key)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return got.MotionSeed
+	}
+	first, retry, second := build("job-a"), build("job-a"), build("job-b")
+	if first != "job-a" || retry != first {
+		t.Fatalf("same job must reuse its seed: first=%q retry=%q", first, retry)
+	}
+	if first == second {
+		t.Fatalf("different jobs must not share a seed: both = %q", first)
+	}
+}
+
+func TestBuildGenerateRequest_PreservesExplicitMotionSeed(t *testing.T) {
+	const raw = `{"version":2,"items":[{"title":"motion-seed","language":"en","motion_seed":"pinned-seed","source":{"type":"text","topic":"topic"}}]}`
+	var env scriptpkg.GenerationEnvelopeV2
+	if err := json.Unmarshal([]byte(raw), &env); err != nil {
+		t.Fatal(err)
+	}
+	got, err := BuildGenerateRequest(&env, "job-key")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.MotionSeed != "pinned-seed" {
+		t.Fatalf("explicit motion_seed was rewritten to %q", got.MotionSeed)
+	}
+}
+
 func TestBuildGenerateRequest_DefaultDriveSubfolderIsRunScoped(t *testing.T) {
 	build := func(key string) string {
 		t.Helper()

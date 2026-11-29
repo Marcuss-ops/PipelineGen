@@ -55,9 +55,9 @@ type V2Request struct {
 	// vocabulary, not a pre-selected candidate.
 	NumericLexicon *NumericLexicon `json:"numeric_lexicon,omitempty"`
 	// MotionCapabilities is the declared capability catalog. Rust admits a
-	// motion into a shared-canvas chain from `supports_chain` instead of the
-	// `short_phrase_` id prefix (ED-08). It is additive: when absent the planner
-	// keeps its legacy prefix rule, so an older producer is unchanged.
+	// motion into a shared-canvas chain only from `supports_chain` (ED-08); an
+	// absent catalog or an undeclared id is a refusal, never a `short_phrase_`
+	// prefix fallback.
 	MotionCapabilities *MotionCapabilities `json:"motion_capabilities,omitempty"`
 }
 
@@ -108,6 +108,16 @@ type Canvas struct {
 	// deterministic sampler as the short lane, and the pin still wins.
 	LongPhraseMotions  []string `json:"long_phrase_motions,omitempty"`
 	PhraseMotionFamily string   `json:"phrase_motion_family,omitempty"`
+	// PhraseMotionFamilies maps every phrase motion id to its registry visual
+	// family ("typewriter", "web", "documentary", "classic_apple", ...).
+	// The planner classifies with this metadata instead of an id prefix
+	// (ANIMRAND-12); an absent map is a legacy request.
+	PhraseMotionFamilies map[string]string `json:"phrase_motion_families,omitempty"`
+	// PhraseMotionDurationBounds is the declared frame interval of every
+	// phrase motion, keyed by id. The planner drops a candidate whose declared
+	// minimum exceeds the item's own frame budget; an absent id is adaptive and
+	// carries no floor. An empty map is the legacy contract (no filter).
+	PhraseMotionDurationBounds map[string]MotionDurationBounds `json:"phrase_motion_duration_bounds,omitempty"`
 	// DateMotions and MetricMotions are the certified `entity.date` and
 	// `entity.metric` registry groups. They travel in the request so the Rust
 	// planner selects from the catalog instead of its own copied id list
@@ -153,6 +163,12 @@ type Canvas struct {
 	// editorial bullets. A scene keeps at most one bullet, so scene_id is the
 	// bullet identity; the compiler rejects an unknown or duplicated scene.
 	EditorialBulletStyles []EditorialBulletStyle `json:"editorial_bullet_styles,omitempty"`
+}
+
+// MotionDurationBounds is the declared frame interval of one phrase motion.
+type MotionDurationBounds struct {
+	MinimumFrames int64 `json:"minimum_frames"`
+	MaximumFrames int64 `json:"maximum_frames"`
 }
 
 // EditorialBulletStyle is the wire shape of one per-bullet presentation pin.

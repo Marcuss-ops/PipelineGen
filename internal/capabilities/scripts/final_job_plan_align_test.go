@@ -8,6 +8,51 @@ import (
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
+// TestAlignFinalJobSegmentSourceWindowsPreservesIntermediateTimelineSpan
+// reproduces the one-frame gap caused when a prepared source is one frame
+// shorter than its planned output window. Source availability may be shorter;
+// the output timeline allocation must remain fixed and the fragment preparer
+// supplies the measured tail hold.
+func TestAlignFinalJobSegmentSourceWindowsPreservesIntermediateTimelineSpan(t *testing.T) {
+	plan := finalJobCompiledPlan{
+		DurationUS: 15_000_000,
+		Output:     finalJobPlanOutputBlock(),
+		VideoTracks: []finalJobPlanVideoTrack{{TrackID: "main-video", Segments: []finalJobPlanSegment{
+			{SegmentID: "short-source", AssetID: "short", SHA256: strings.Repeat("a", 64), TimelineStartFrame: 0, FrameCount: 120, SourceInUS: 0, SourceDurationUS: 5_000_000},
+			{SegmentID: "short-source-two", AssetID: "short-two", SHA256: strings.Repeat("b", 64), TimelineStartFrame: 120, FrameCount: 120, SourceInUS: 0, SourceDurationUS: 5_000_000},
+			{SegmentID: "next", AssetID: "next", SHA256: strings.Repeat("c", 64), TimelineStartFrame: 240, FrameCount: 120, SourceInUS: 0, SourceDurationUS: 5_000_000},
+		}}},
+		Assets: []finalJobPlanAsset{
+			{AssetID: "short", SHA256: strings.Repeat("a", 64), SizeBytes: 1, Kind: "video", DurationUS: 4_958_332, FrameCount: 119},
+			{AssetID: "short-two", SHA256: strings.Repeat("b", 64), SizeBytes: 2, Kind: "video", DurationUS: 4_958_332, FrameCount: 119},
+			{AssetID: "next", SHA256: strings.Repeat("c", 64), SizeBytes: 3, Kind: "video", DurationUS: 5_000_000, FrameCount: 120},
+		},
+	}
+
+	if err := alignFinalJobSegmentSourceWindows(&plan); err != nil {
+		t.Fatalf("alignFinalJobSegmentSourceWindows: %v", err)
+	}
+	if err := finalJobValidateVideoCoverage(plan); err != nil {
+		t.Fatalf("aligned plan must preserve continuous output coverage: %v", err)
+	}
+	if err := validateFinalJobPlanBindingRules(plan); err != nil {
+		t.Fatalf("one-frame-short prepared source window must remain admissible: %v", err)
+	}
+	segments := plan.VideoTracks[0].Segments
+	if segments[0].FrameCount != 120 || segments[1].FrameCount != 120 || segments[1].TimelineStartFrame != 120 || segments[2].TimelineStartFrame != 240 {
+		t.Fatalf("timeline = frames %d/%d with starts %d/%d; want 120/120 with starts 120/240", segments[0].FrameCount, segments[1].FrameCount, segments[1].TimelineStartFrame, segments[2].TimelineStartFrame)
+	}
+	if segments[0].SourceInUS != 0 || segments[0].SourceDurationUS != 4_958_332 {
+		t.Fatalf("source window = %d + %d; want available 119-frame source extent 0 + 4958332", segments[0].SourceInUS, segments[0].SourceDurationUS)
+	}
+	if err := alignFinalJobSegmentSourceWindows(&plan); err != nil {
+		t.Fatalf("second alignment pass: %v", err)
+	}
+	if got := plan.VideoTracks[0].Segments[0]; got.FrameCount != 120 || got.SourceDurationUS != 4_958_332 {
+		t.Fatalf("second alignment changed source/timeline windows: %+v", got)
+	}
+}
+
 // TestAlignFinalJobCompiledPlanRejectsPartialStockWindow pins the r56 closure:
 // alignment must not preserve a 5.000s plan window against 4.979s saved stock
 // metadata. The Master only packet-copies whole files, so the Producer rejects

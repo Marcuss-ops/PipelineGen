@@ -16,12 +16,13 @@ import (
 // image/map_view motion certifies it; it is not a second motion id.
 var contractTargetRegistryTargets = map[string][]string{
 	"phrase":      {"phrase", "text", "short_phrase", "long_phrase", "bullet", "caption"},
-	"image":       {"image"},
+	"image":       {"image", "image_group", "web", "shape", "entity"},
 	"date":        {"date"},
 	"metric":      {"metric"},
 	"caption":     {"caption", "text"},
 	"map":         {"map_view"},
 	"map_callout": {"image", "map_view"},
+	"chart":       {"data"},
 }
 
 // TestMotionCapabilitiesMatchTheContractCorpus keeps the embedded copy and the
@@ -93,8 +94,45 @@ func TestMotionCapabilitiesExistInTheRegistry(t *testing.T) {
 	}
 }
 
+// TestMotionCapabilitiesCoverEveryActivePhrase pins the fail-closed selector:
+// every active, renderer-supported text/phrase motion must have a declaration.
+// A missing row would make the planner reject a motion that the picker can
+// still choose, which is exactly the drift the generated catalog prevents.
+func TestMotionCapabilitiesCoverEveryActivePhrase(t *testing.T) {
+	catalog, err := overlayplan.CanonicalMotionCapabilities()
+	if err != nil {
+		t.Fatalf("parse embedded catalog: %v", err)
+	}
+	declared := make(map[string]struct{}, len(catalog.Motions))
+	for _, motion := range catalog.Motions {
+		declared[motion.MotionID] = struct{}{}
+	}
+	textTargets := map[string]struct{}{
+		"text": {}, "phrase": {}, "short_phrase": {}, "important_phrase": {},
+		"long_phrase": {}, "bullet": {}, "caption": {},
+	}
+	for _, entry := range animreg.Canonical().Entries() {
+		if entry.Status != "active" || !entry.RendererSupported {
+			continue
+		}
+		isText := false
+		for _, target := range entry.Targets {
+			if _, ok := textTargets[target]; ok {
+				isText = true
+				break
+			}
+		}
+		if !isText {
+			continue
+		}
+		if _, ok := declared[entry.ID]; !ok {
+			t.Errorf("active text motion %q has no capability declaration", entry.ID)
+		}
+	}
+}
+
 // TestV2RequestCarriesMotionCapabilities pins the wire: the catalog must travel
-// in the request, otherwise the planner keeps the legacy prefix rule.
+// in the request, otherwise the planner refuses text chains by design.
 func TestV2RequestCarriesMotionCapabilities(t *testing.T) {
 	catalog, err := overlayplan.CanonicalMotionCapabilities()
 	if err != nil {

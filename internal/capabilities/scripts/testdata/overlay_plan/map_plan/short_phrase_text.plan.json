@@ -13,7 +13,7 @@
   "media_contract": "overlay-v1",
   "items": [
     {
-      "id": "short-phrase-web-card-stack__we-drove-into-new-orleans-today__short_phrase__01",
+      "id": "classic-playfair-hero-settle__we-drove-into-new-orleans-today__phrase__01",
       "scene_id": "scene-0",
       "kind": "text_phrase",
       "start_ms": 0,
@@ -21,7 +21,7 @@
       "duration_us": 900000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
-      "motion_id": "short_phrase_web_card_stack",
+      "motion_id": "classic_playfair_hero_settle",
       "motion_params": {
         "enter_frames": 8
       },
@@ -41,16 +41,20 @@
         "glow_color": "#FFFFFF",
         "glow_size": 10,
         "height": 600,
+        "motion_catalog_digest": "sha256:0ef21653f91021c3eaee013ec6d423c2113bf336bf1bd22bf74f3a575462a322:v1",
+        "motion_family": "classic_apple",
+        "motion_family_policy": "strict",
         "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
         "phrase_family": "long_phrase",
         "position": "center",
         "priority": 1,
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "083858add106f3ff3699eb02f018132569924ab884fa9ee7eabe79940ed8f2a8",
+      "render_key": "ec6fe8fb3f8b36a166eb903d51496858b3011446daf2b0d2b4c083e906d47613",
       "duration_ms": 900
     }
   ],
-  "fingerprint": "4b42cbf1eb97ebf46d7235aa9b6b675e20cbf2ca858d6029eeee6ae9211e9012"
+  "fingerprint": "c0ea512d3fa3b78274032c86c4319fc0bec3fc71ce53c340c89daaf34b2be1d8"
 }

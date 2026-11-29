@@ -50,10 +50,3 @@ func SeededIndex(sum [digest.SHA256Size]byte, slot, n int) int {
 	// practice. Fall back to the first window so the function stays total.
 	return int(binary.BigEndian.Uint64(sum[0:8]) % size)
 }
-
-// SeededIndexFromText is the convenience form for samplers whose seed is a
-// string: SHA-256 the bytes first, then apply SeededIndex. Callers that
-// already hold a digest use SeededIndex directly.
-func SeededIndexFromText(seed string, slot, n int) int {
-	return SeededIndex(digest.SHA256Sum([]byte(seed)), slot, n)
-}

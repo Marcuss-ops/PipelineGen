@@ -21,10 +21,15 @@
 // replace it so the aggregate and per-scene checks can never share an
 // ambiguous name again.
 //
-// Behaviour contract:
+// Behaviour contract (SCRIPTBUDGET-SSOT):
 //   - target ≤ 0 → no gate (Pass=true, deviation=0).
-//   - target > 0 → PASS when actual ∈ [target*0.75, target*1.25].
+//   - target > 0 → PASS when actual ∈ [target*(1-tolerance), target*(1+tolerance)],
+//     with the canonical 40% tolerance resolved by internal/kernel/script.
 //   - DeviationPercent = (actual - target) / target * 100 (0 when target=0).
+//
+// The old independent ±25% window is gone: the same kernel formula now drives
+// the segment validator, this QA and the runner, so correcting one gate can
+// never leave another one rejecting the same text.
 //
 // Policy (PIPELINEGEN_WORD_BUDGET_POLICY, legacy VELOX_ alias):
 //   - "warn" (default): the gate is observational; it logs and never blocks
@@ -71,11 +76,11 @@ type ReportBudget struct {
 	// segment-count or layout — it is the raw prose word count.
 	ActualWords int `json:"actual_words"`
 
-	// Pass is true when the output fits within
-	// [TargetWords*0.75, TargetWords*1.25] (inclusive) OR when
+	// Pass is true when the output fits within the configured
+	// tolerance window (canonical ±40% by default) OR when
 	// TargetWords is 0 (no gate is configured). False only when
 	// the gate IS configured and the output strays OUTSIDE the
-	// ±25% window.
+	// tolerance window.
 	Pass bool `json:"pass"`
 
 	// DeviationPercent is (ActualWords - TargetWords) / Target
@@ -98,10 +103,17 @@ type ReportScriptBudget struct {
 	Pass       bool           `json:"pass"`
 }
 
-// CheckWordBudget is the canonical post-strip budget gate.
-// Pure function: no logger, no metrics, no I/O. The caller
-// is responsible for logging the report.
+// CheckWordBudget is the canonical post-strip budget gate with the canonical
+// tolerance. Pure function: no logger, no metrics, no I/O. The caller is
+// responsible for logging the report.
 func CheckWordBudget(text string, targetWords int) ReportBudget {
+	return CheckWordBudgetWithTolerance(text, targetWords, scriptpkg.SegmentWordsTolerancePercent)
+}
+
+// CheckWordBudgetWithTolerance is CheckWordBudget with an explicitly configured
+// tolerance. The bounds come from the kernel's single formula, so this gate can
+// never drift from the generator or the runner again.
+func CheckWordBudgetWithTolerance(text string, targetWords int, tolerancePercent float64) ReportBudget {
 	words := textutil.CountWords(text)
 
 	// Step 1: no budget configured → no gate.
@@ -114,16 +126,13 @@ func CheckWordBudget(text string, targetWords int) ReportBudget {
 		}
 	}
 
-	// Step 3-4: tolerance bounds (int truncation is fine —
-	// tighter low bound + tolerant high bound are the names of
-	// the game for ±25%).
-	minOK := int(float64(targetWords) * 0.75)
-	maxOK := int(float64(targetWords) * 1.25)
+	minOK := scriptpkg.ToleranceFloorWords(targetWords, tolerancePercent)
+	maxOK := scriptpkg.ToleranceCeilingWords(targetWords, tolerancePercent)
 
-	// Step 5: gate (inclusive).
+	// Step 2: gate (inclusive).
 	pass := words >= minOK && words <= maxOK
 
-	// Step 6: deviation metric. Safe — targetWords > 0 here.
+	// Step 3: deviation metric. Safe — targetWords > 0 here.
 	deviation := float64(words-targetWords) / float64(targetWords) * 100.0
 
 	return ReportBudget{
@@ -139,7 +148,14 @@ func CheckWordBudget(text string, targetWords int) ReportBudget {
 // It is purely observational: policy enforcement lives in the Engine so the
 // pure gate remains trivially testable.
 func CheckScriptWordBudget(text string, plan *scriptpkg.ResolvedGenerationPlan) ReportScriptBudget {
-	aggregate := CheckWordBudget(text, effectiveScriptTargetWords(plan))
+	return CheckScriptWordBudgetWithTolerances(text, plan,
+		scriptpkg.SegmentWordsTolerancePercent, scriptpkg.SegmentWordsTolerancePercent)
+}
+
+// CheckScriptWordBudgetWithTolerances applies the engine's configured segment
+// and aggregate tolerances so an explicit configuration reaches this gate too.
+func CheckScriptWordBudgetWithTolerances(text string, plan *scriptpkg.ResolvedGenerationPlan, segmentTolerancePercent, totalTolerancePercent float64) ReportScriptBudget {
+	aggregate := CheckWordBudgetWithTolerance(text, effectiveScriptTargetWords(plan), totalTolerancePercent)
 	report := ReportScriptBudget{
 		Aggregate: aggregate,
 		Pass:      aggregate.Pass,
@@ -157,7 +173,7 @@ func CheckScriptWordBudget(text string, plan *scriptpkg.ResolvedGenerationPlan) 
 		if target <= 0 {
 			continue
 		}
-		sceneReport := CheckWordBudget(paragraphs[i], target)
+		sceneReport := CheckWordBudgetWithTolerance(paragraphs[i], target, segmentTolerancePercent)
 		report.Scenes = append(report.Scenes, sceneReport)
 		if !sceneReport.Pass {
 			report.Pass = false
@@ -274,12 +290,22 @@ func WordBudgetPolicy() string {
 // policy, turns a failed gate into a typed error so the run fails closed
 // instead of shipping an over-budget script.
 func (e *Engine) enforceWordBudget(plan *scriptpkg.ResolvedGenerationPlan, text string) error {
-	report := CheckScriptWordBudget(text, plan)
+	settings := segmentValidationSettings{
+		segmentTolerancePercent: defaultSegmentWordsTolerancePercent,
+		totalTolerancePercent:   defaultTotalWordsTolerancePercent,
+	}
+	if e != nil {
+		settings = e.segmentSettings()
+	}
+	report := CheckScriptWordBudgetWithTolerances(text, plan, settings.segmentTolerancePercent, settings.totalTolerancePercent)
 	if e != nil && e.log != nil {
 		fields := []zap.Field{
 			zap.Int("target_words", report.Aggregate.TargetWords),
 			zap.Int("actual_words", report.Aggregate.ActualWords),
+			zap.Int("effective_min_words", scriptpkg.ToleranceFloorWords(report.Aggregate.TargetWords, settings.totalTolerancePercent)),
 			zap.Float64("deviation_percent", report.Aggregate.DeviationPercent),
+			zap.Float64("tolerance_percent", settings.totalTolerancePercent),
+			zap.String("word_budget_policy", "segment_words_tolerance"),
 			zap.Bool("scene_split", report.SceneSplit),
 			zap.Int("scene_reports", len(report.Scenes)),
 		}
@@ -290,6 +316,7 @@ func (e *Engine) enforceWordBudget(plan *scriptpkg.ResolvedGenerationPlan, text 
 			fields = append(fields,
 				zap.Int("scene_index", i),
 				zap.Int("scene_target_words", scene.TargetWords),
+				zap.Int("scene_effective_min_words", scriptpkg.ToleranceFloorWords(scene.TargetWords, settings.segmentTolerancePercent)),
 				zap.Int("scene_actual_words", scene.ActualWords),
 				zap.Float64("scene_deviation_percent", scene.DeviationPercent),
 			)
@@ -314,7 +341,7 @@ func (e *Engine) enforceWordBudget(plan *scriptpkg.ResolvedGenerationPlan, text 
 		ActualWords:      report.Aggregate.ActualWords,
 		DeviationPercent: report.Aggregate.DeviationPercent,
 		Details: []string{
-			"aggregate or explicit scene word budget is outside the ±25% window",
+			"aggregate or explicit scene word budget is outside the configured tolerance window",
 		},
 	}
 }

@@ -1,9 +1,89 @@
 package catalogsync
 
 import (
+	"context"
 	"strings"
 	"testing"
+	"time"
+
+	"go.uber.org/zap"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 )
+
+type catalogSyncReaderFake struct {
+	children []RemoteFile
+}
+
+func (f catalogSyncReaderFake) GetFileMeta(_ context.Context, id string) (*RemoteFileMeta, error) {
+	return &RemoteFileMeta{ID: id, Name: "root", MimeType: folderMimeType}, nil
+}
+
+func (f catalogSyncReaderFake) ListFiles(context.Context, string) ([]RemoteFile, error) {
+	return f.children, nil
+}
+
+func (catalogSyncReaderFake) InspectContent(context.Context, string, string) (string, time.Duration, string, error) {
+	return strings.Repeat("a", 64), 42 * time.Second, "canonical-avcc", nil
+}
+
+type catalogSyncRepoFake struct{}
+
+func (catalogSyncRepoFake) GetClip(context.Context, string) (*asset.Asset, error) { return nil, nil }
+func (catalogSyncRepoFake) ListFolders(context.Context, string) ([]*detail.ClipFolder, error) {
+	return nil, nil
+}
+func (catalogSyncRepoFake) DeleteFolder(context.Context, string) error { return nil }
+
+type catalogSyncIndexerFake struct{}
+
+func (catalogSyncIndexerFake) GetIndexState(context.Context, string) (asset.IndexState, error) {
+	return asset.IndexState("PENDING"), nil
+}
+
+type catalogSyncDispatcherFake struct{ saved *asset.Asset }
+
+func (f *catalogSyncDispatcherFake) EnqueueAndIndex(_ context.Context, clip *asset.Asset, _ string) error {
+	f.saved = clip
+	return nil
+}
+
+func TestSyncFolderIDInspectsVideoDurationAndExtradata(t *testing.T) {
+	dispatcher := &catalogSyncDispatcherFake{}
+	service, err := NewService(Deps{
+		Reader:     catalogSyncReaderFake{children: []RemoteFile{{ID: "drive-video", Name: "clip.mp4", MimeType: "video/mp4"}}},
+		Dispatcher: dispatcher,
+		Log:        zap.NewNop(),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = service.SyncFolderID(context.Background(), "root-folder", "youtube", "clips", "video", catalogSyncRepoFake{}, catalogSyncIndexerFake{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if dispatcher.saved == nil {
+		t.Fatal("video asset was not persisted")
+	}
+	if dispatcher.saved.Duration != 42*time.Second {
+		t.Fatalf("video duration = %s, want 42s", dispatcher.saved.Duration)
+	}
+	if got := dispatcher.saved.GetMetadataString("video_extradata_sha256"); got != "canonical-avcc" {
+		t.Fatalf("video extradata = %q, want canonical-avcc", got)
+	}
+}
+
+func TestIsTemporalMediaType(t *testing.T) {
+	for _, mediaType := range []string{"audio", "video", "clip", "stock"} {
+		if !isTemporalMediaType(mediaType) {
+			t.Errorf("%q should be temporal", mediaType)
+		}
+	}
+	if isTemporalMediaType("image") || isTemporalMediaType("folder") {
+		t.Fatal("image and folder must not be treated as temporal media")
+	}
+}
 
 // TestRemoteFileFingerprint_NeverFabricatesContentHash locks the mediaregistry
 // hash contract at the Drive-only discovery seam: a remote Drive file has no

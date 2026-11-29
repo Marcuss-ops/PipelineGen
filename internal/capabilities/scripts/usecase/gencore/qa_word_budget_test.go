@@ -1,13 +1,16 @@
 // Package scripts — qa_word_budget_test.go (PR-CS-1, FASE 5, DoD #6).
 //
-// Pins CheckWordBudget to the user-spec 5-case test list.
-// Each test is narrow + didactic so a regression surfaces
-// with one failing sub-test + one-line diagnosis.
+// Pins CheckWordBudget to the canonical SCRIPTBUDGET-SSOT contract: the pass
+// window is the kernel tolerance (±40% by default), not the old independent
+// ±25%. Each test is narrow + didactic so a regression surfaces with one
+// failing sub-test + one-line diagnosis.
 package gencore
 
 import (
 	"strings"
 	"testing"
+
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // textOfNWords builds a deterministic N-word string via
@@ -39,35 +42,59 @@ func TestBudget_Target100_Actual100_Pass(t *testing.T) {
 	}
 }
 
-// ── 2. target 100, actual 74 → FAIL (under min 75) ──────────────────
+// ── 2. target 100, actual 59 → FAIL (under the 60% floor) ───────────
 
-func TestBudget_Target100_Actual74_Fail(t *testing.T) {
+func TestBudget_Target100_Actual59_Fail(t *testing.T) {
+	t.Parallel()
+	got := CheckWordBudget(textOfNWords(59), 100)
+	if got.Pass {
+		t.Fatalf("59 words vs target=100 (min=60) MUST fail; got report: %+v", got)
+	}
+	if got.ActualWords != 59 {
+		t.Errorf("ActualWords want 59, got %d", got.ActualWords)
+	}
+	// 59/100 -> -41%.
+	if dev := got.DeviationPercent; dev != -41 {
+		t.Errorf("DeviationPercent want -41, got %v", dev)
+	}
+}
+
+// The old ±25% gate rejected 74; the canonical 40% tolerance must accept it.
+func TestBudget_Target100_Actual74_Pass(t *testing.T) {
 	t.Parallel()
 	got := CheckWordBudget(textOfNWords(74), 100)
-	if got.Pass {
-		t.Fatalf("74 words vs target=100 (min=75) MUST fail; got report: %+v", got)
+	if !got.Pass {
+		t.Fatalf("74 words is inside the 40%% tolerance of target=100; got report: %+v", got)
 	}
-	if got.ActualWords != 74 {
-		t.Errorf("ActualWords want 74, got %d", got.ActualWords)
-	}
-	// 74/100 -> -26%.
 	if dev := got.DeviationPercent; dev != -26 {
 		t.Errorf("DeviationPercent want -26, got %v", dev)
 	}
 }
 
-// ── 3. target 100, actual 126 → FAIL (above max 125) ────────────────
+// ── 3. target 100, actual 141 → FAIL (above the 140% ceiling) ───────
 
-func TestBudget_Target100_Actual126_Fail(t *testing.T) {
+func TestBudget_Target100_Actual141_Fail(t *testing.T) {
+	t.Parallel()
+	got := CheckWordBudget(textOfNWords(141), 100)
+	if got.Pass {
+		t.Fatalf("141 words vs target=100 (max=140) MUST fail; got report: %+v", got)
+	}
+	if got.ActualWords != 141 {
+		t.Errorf("ActualWords want 141, got %d", got.ActualWords)
+	}
+	// 141/100 -> +41%.
+	if dev := got.DeviationPercent; dev != 41 {
+		t.Errorf("DeviationPercent want 41, got %v", dev)
+	}
+}
+
+// The old ±25% gate rejected 126; the canonical 40% tolerance must accept it.
+func TestBudget_Target100_Actual126_Pass(t *testing.T) {
 	t.Parallel()
 	got := CheckWordBudget(textOfNWords(126), 100)
-	if got.Pass {
-		t.Fatalf("126 words vs target=100 (max=125) MUST fail; got report: %+v", got)
+	if !got.Pass {
+		t.Fatalf("126 words is inside the 40%% tolerance of target=100; got report: %+v", got)
 	}
-	if got.ActualWords != 126 {
-		t.Errorf("ActualWords want 126, got %d", got.ActualWords)
-	}
-	// 126/100 -> +26%.
 	if dev := got.DeviationPercent; dev != 26 {
 		t.Errorf("DeviationPercent want 26, got %v", dev)
 	}
@@ -93,26 +120,26 @@ func TestBudget_Target0_NoGate(t *testing.T) {
 				t.Errorf("ActualWords want %d, got %d", n, got.ActualWords)
 			}
 			if got.DeviationPercent != 0 {
-				t.Errorf("DeviationPercent must be 0 when target=0, got %v", got.DeviationPercent)
+				t.Errorf("DeviationPercent must be 0 when target=0, got %v", got)
 			}
 		})
 	}
 }
 
-// ── 5. Short target 12 → acceptable range [9, 15] ───────────────────
+// ── 5. Short target 12 → acceptable range [7, 17] ───────────────────
 
-func TestBudget_ShortTarget12_AcceptableRange9to15(t *testing.T) {
+func TestBudget_ShortTarget12_CanonicalRange(t *testing.T) {
 	t.Parallel()
 	cases := []struct {
 		n    int
 		pass bool
 	}{
-		{8, false},  // below min 9
-		{9, true},   // inclusive lower bound
+		{6, false},  // below floor 7
+		{7, true},   // inclusive lower bound
 		{10, true},  // mid-range
 		{12, true},  // exact
-		{15, true},  // inclusive upper bound
-		{16, false}, // above max 15
+		{17, true},  // inclusive upper bound
+		{18, false}, // above ceiling 17
 	}
 	for _, tc := range cases {
 		tc := tc
@@ -124,6 +151,23 @@ func TestBudget_ShortTarget12_AcceptableRange9to15(t *testing.T) {
 					tc.n, tc.pass, got.Pass, got)
 			}
 		})
+	}
+}
+
+// ── 6. explicit tolerance reaches the pure gate ────────────────────
+
+func TestBudget_ExplicitTolerance(t *testing.T) {
+	t.Parallel()
+	// 15% of 600 is 510, so 510 is the inclusive boundary and 509 fails.
+	if got := CheckWordBudgetWithTolerance(textOfNWords(510), 600, 15); !got.Pass {
+		t.Fatalf("510 words at 15%% tolerance MUST pass; got %+v", got)
+	}
+	if got := CheckWordBudgetWithTolerance(textOfNWords(509), 600, 15); got.Pass {
+		t.Fatalf("509 words at 15%% tolerance MUST fail; got %+v", got)
+	}
+	if got := CheckWordBudgetWithTolerance(textOfNWords(600), 600, 0); !got.Pass {
+		t.Fatalf("a zero tolerance must fall back to the canonical %v%%; got %+v",
+			scriptpkg.SegmentWordsTolerancePercent, got)
 	}
 }
 

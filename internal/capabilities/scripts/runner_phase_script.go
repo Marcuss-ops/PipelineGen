@@ -199,7 +199,9 @@ func (r *Runner) finishSceneTextPhase(ctx context.Context, runID string, req con
 	// discovery and selection for entity images. The semantic plan must
 	// exit instead of running a second retrieval/binding flow over the
 	// same identities. Overlay-only plans keep the semantic fallback.
-	if vidRushEntityImageOwnsDiscovery(req.MediaPlan) {
+	if semanticSearchBatchDisabled(req.MediaPlan) {
+		r.log.Info("semantic search batch skipped: visual media plan is disabled")
+	} else if vidRushEntityImageOwnsDiscovery(req.MediaPlan) {
 		r.log.Info("semantic search batch skipped: VidRush entity-image lane owns discovery")
 	} else {
 		// The plan is only useful if its exact-source ladder is executed

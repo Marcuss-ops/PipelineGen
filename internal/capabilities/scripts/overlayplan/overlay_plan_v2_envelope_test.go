@@ -1,6 +1,10 @@
 package overlayplan
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/animreg"
+)
 
 func TestOverlayPlanCanvasDefaultsTheCertifiedImageMotionPools(t *testing.T) {
 	canvas, err := OverlayPlanCanvas(OverlayCanvasSpec{})
@@ -15,6 +19,27 @@ func TestOverlayPlanCanvasDefaultsTheCertifiedImageMotionPools(t *testing.T) {
 	}
 	if len(canvas.EntityCaptionMotions) == 0 {
 		t.Fatal("entity caption motions must default to the certified pool")
+	}
+}
+
+// TestOverlayPlanCanvasPinsTheAnimationCatalogDigest is PHRASEMOT-10: every
+// request must carry the versioned fingerprint of the registry the planner
+// selects from, so a sealed plan can be replayed against the same catalog.
+func TestOverlayPlanCanvasPinsTheAnimationCatalogDigest(t *testing.T) {
+	canvas, err := OverlayPlanCanvas(OverlayCanvasSpec{})
+	if err != nil {
+		t.Fatalf("OverlayPlanCanvas: %v", err)
+	}
+	if canvas.AnimationCatalogDigest != animreg.CatalogDigest() {
+		t.Fatalf("animation_catalog_digest = %q, want the canonical registry digest %q",
+			canvas.AnimationCatalogDigest, animreg.CatalogDigest())
+	}
+	explicit, err := OverlayPlanCanvas(OverlayCanvasSpec{AnimationCatalogDigest: "sha256:explicit:v9"})
+	if err != nil {
+		t.Fatalf("OverlayPlanCanvas: %v", err)
+	}
+	if explicit.AnimationCatalogDigest != "sha256:explicit:v9" {
+		t.Fatalf("explicit animation_catalog_digest was replaced with %q", explicit.AnimationCatalogDigest)
 	}
 }
 
@@ -35,5 +60,43 @@ func TestOverlayPlanCanvasPreservesExplicitImageMotionPools(t *testing.T) {
 	}
 	if len(canvas.EntityCaptionMotions) != 1 || canvas.EntityCaptionMotions[0] != "caption_one" {
 		t.Fatalf("explicit entity caption motions were replaced: %v", canvas.EntityCaptionMotions)
+	}
+}
+
+// TestOverlayPlanCanvasCarriesTheCanonicalPhraseFamilies is the wire half of
+// PHRASEMOT-06: the planner's family classifier must travel with every phrase
+// pool the canvas ships. A missing map is what silently pushed BrainRust back
+// onto id prefixes.
+func TestOverlayPlanCanvasCarriesTheCanonicalPhraseFamilies(t *testing.T) {
+	canvas, err := OverlayPlanCanvas(OverlayCanvasSpec{})
+	if err != nil {
+		t.Fatalf("OverlayPlanCanvas: %v", err)
+	}
+	if len(canvas.PhraseMotionFamilies) == 0 {
+		t.Fatal("phrase motion families were not projected onto the canvas")
+	}
+	registry := animreg.PhraseMotionFamilies()
+	check := func(id string) {
+		if canvas.PhraseMotionFamilies[id] == "" {
+			t.Errorf("shipped phrase motion %q has no family on the wire", id)
+		}
+		if canvas.PhraseMotionFamilies[id] != registry[id] {
+			t.Errorf("phrase family for %q = %q, registry says %q",
+				id, canvas.PhraseMotionFamilies[id], registry[id])
+		}
+	}
+	if len(canvas.LongPhraseMotions) == 0 {
+		t.Fatal("long phrase pool is empty")
+	}
+	for _, id := range canvas.LongPhraseMotions {
+		check(id)
+	}
+	for words, bucket := range canvas.ShortPhraseMotionsByWord {
+		if len(bucket) == 0 {
+			t.Errorf("short phrase bucket %s is empty", words)
+		}
+		for _, id := range bucket {
+			check(id)
+		}
 	}
 }

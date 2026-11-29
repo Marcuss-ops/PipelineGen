@@ -17,10 +17,10 @@ func budgetWords(n int) string {
 	return strings.TrimSpace(strings.Repeat("parola ", n))
 }
 
-// TestCheckWordBudgetPinsFiveSceneContract freezes the R21 regression: a
-// 500-word scene asked for 3.015 words (503% over budget) passed no gate, and
-// the run shipped with a 3.015-word scene. Five representative scenes pin the
-// pass/fail boundary so the contract cannot silently widen again.
+// TestCheckWordBudgetPinsFiveSceneContract freezes the R21 regression while
+// pinning the canonical SCRIPTBUDGET-SSOT window: a 500-word scene asked for
+// 3.015 words (503% over budget) must still fail, but the accepted band is the
+// kernel tolerance (±40%), not the old independent ±25%.
 func TestCheckWordBudgetPinsFiveSceneContract(t *testing.T) {
 	cases := []struct {
 		name      string
@@ -33,8 +33,10 @@ func TestCheckWordBudgetPinsFiveSceneContract(t *testing.T) {
 		{"on target", 500, 500, true, 0, 0.01},
 		{"within overage", 503, 500, true, 0.6, 0.01},
 		{"R21 runaway", 3015, 500, false, 503, 0.01},
-		{"lower boundary", 375, 500, true, -25, 0.01},
-		{"below lower boundary", 374, 500, false, -25.2, 0.01},
+		{"lower boundary", 300, 500, true, -40, 0.01},
+		{"below lower boundary", 299, 500, false, -40.2, 0.01},
+		{"upper boundary", 700, 500, true, 40, 0.01},
+		{"above upper boundary", 701, 500, false, 40.2, 0.01},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -71,9 +73,10 @@ func fiveSceneText(words ...int) string {
 }
 
 // TestCheckScriptWordBudgetSumsFiveSceneTargets freezes CODEX-02: the live
-// r4 total (4.361 / 3.500 = +24,6%) is inside the aggregate window and must
-// pass, while r5 (4.394 / 3.500 = +25,5%) is outside and must fail. Before
-// the fix both were compared with a single 700-word scene (+523%).
+// r4 total (4.361 / 3.500 = +24,6%) and r5 (+25,5%) are compared with the sum
+// of the five 700-word targets, not with a single scene (+523%). Both are now
+// inside the canonical ±40% window (SCRIPTBUDGET-SSOT), while a +42,6% run is
+// still rejected by both the aggregate and every scene gate.
 func TestCheckScriptWordBudgetSumsFiveSceneTargets(t *testing.T) {
 	plan := fiveScenePlan()
 
@@ -88,7 +91,7 @@ func TestCheckScriptWordBudgetSumsFiveSceneTargets(t *testing.T) {
 		t.Fatalf("r4 deviation = %.2f%%, want +24.6%% (not the historical +523%%)", r4.Aggregate.DeviationPercent)
 	}
 	if !r4.Pass {
-		t.Fatalf("r4 must pass the aggregate ±25%% gate: %+v", r4.Aggregate)
+		t.Fatalf("r4 must pass the aggregate canonical-tolerance gate: %+v", r4.Aggregate)
 	}
 	if !r4.SceneSplit || len(r4.Scenes) != 5 {
 		t.Fatalf("r4 scene split = %v with %d reports, want true/5", r4.SceneSplit, len(r4.Scenes))
@@ -98,18 +101,26 @@ func TestCheckScriptWordBudgetSumsFiveSceneTargets(t *testing.T) {
 	if math.Abs(r5.Aggregate.DeviationPercent-25.5) > 0.06 {
 		t.Fatalf("r5 deviation = %.2f%%, want +25.5%%", r5.Aggregate.DeviationPercent)
 	}
-	if r5.Pass {
-		t.Fatalf("r5 (+25.5%%) must fail the aggregate ±25%% gate: %+v", r5.Aggregate)
+	if !r5.Pass {
+		t.Fatalf("r5 (+25.5%%) is inside the canonical ±40%% window and must pass: %+v", r5.Aggregate)
 	}
-	if len(r5.Scenes) != 5 {
-		t.Fatalf("r5 scene reports = %d, want 5", len(r5.Scenes))
+
+	r6 := CheckScriptWordBudget(fiveSceneText(998, 998, 998, 998, 998), plan)
+	if math.Abs(r6.Aggregate.DeviationPercent-42.57) > 0.06 {
+		t.Fatalf("r6 deviation = %.2f%%, want +42.57%%", r6.Aggregate.DeviationPercent)
 	}
-	for i, scene := range r5.Scenes {
+	if r6.Pass {
+		t.Fatalf("r6 (+42.6%%) must fail the aggregate canonical-tolerance gate: %+v", r6.Aggregate)
+	}
+	if len(r6.Scenes) != 5 {
+		t.Fatalf("r6 scene reports = %d, want 5", len(r6.Scenes))
+	}
+	for i, scene := range r6.Scenes {
 		if scene.TargetWords != 700 {
-			t.Fatalf("r5 scene[%d] target = %d, want 700", i, scene.TargetWords)
+			t.Fatalf("r6 scene[%d] target = %d, want 700", i, scene.TargetWords)
 		}
 		if scene.Pass {
-			t.Fatalf("r5 scene[%d] actual=%d target=%d must fail its own gate", i, scene.ActualWords, scene.TargetWords)
+			t.Fatalf("r6 scene[%d] actual=%d target=%d must fail its own gate", i, scene.ActualWords, scene.TargetWords)
 		}
 	}
 }
@@ -140,7 +151,7 @@ func TestWordBudgetPolicyStrictFailsClosed(t *testing.T) {
 		ID:       "codex-02",
 		Segments: []scriptpkg.ScriptSegment{{Topic: "scene", TargetWords: 100}},
 	}
-	text := budgetWords(126)
+	text := budgetWords(150)
 
 	t.Setenv(EnvWordBudgetPolicy, WordBudgetPolicyWarn)
 	if err := engine.enforceWordBudget(plan, text); err != nil {
@@ -156,7 +167,7 @@ func TestWordBudgetPolicyStrictFailsClosed(t *testing.T) {
 	if !errors.As(err, &budgetErr) {
 		t.Fatalf("strict policy error type = %T, want *WordBudgetError", err)
 	}
-	if budgetErr.TargetWords != 100 || budgetErr.ActualWords != 126 {
-		t.Fatalf("budget error facts = target %d actual %d, want 100/126", budgetErr.TargetWords, budgetErr.ActualWords)
+	if budgetErr.TargetWords != 100 || budgetErr.ActualWords != 150 {
+		t.Fatalf("budget error facts = target %d actual %d, want 100/150", budgetErr.TargetWords, budgetErr.ActualWords)
 	}
 }

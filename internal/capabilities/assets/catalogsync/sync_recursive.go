@@ -14,6 +14,24 @@ import (
 
 const folderMimeType = "application/vnd.google-apps.folder"
 
+func isTemporalMediaType(mediaType string) bool {
+	switch strings.ToLower(strings.TrimSpace(mediaType)) {
+	case "audio", "video", "clip", "stock":
+		return true
+	default:
+		return false
+	}
+}
+
+func isVideoMediaType(mediaType string) bool {
+	switch strings.ToLower(strings.TrimSpace(mediaType)) {
+	case "video", "clip", "stock":
+		return true
+	default:
+		return false
+	}
+}
+
 func validateTarget(target Target) error {
 	if strings.TrimSpace(target.RootFolderID) == "" {
 		return fmt.Errorf("%w: source=%q has no root folder", ErrCatalogSyncInvalidTarget, target.Source)
@@ -227,16 +245,22 @@ func (s *Service) syncFolderRecursive(ctx context.Context, repo CatalogRepositor
 				if existing.Duration > 0 {
 					clip.Duration = existing.Duration
 				}
+				if extradata := existing.GetMetadataString("video_extradata_sha256"); extradata != "" {
+					clip.SetMetadataString("video_extradata_sha256", extradata)
+				} else if extradata := existing.GetMetadataString("extradata_sha256"); extradata != "" {
+					clip.SetMetadataString("extradata_sha256", extradata)
+				}
 			}
-			needsDuration := strings.EqualFold(childMediaType, "audio") && clip.Duration <= 0
-			if clip.ContentHash() == "" || needsDuration {
+			needsDuration := isTemporalMediaType(childMediaType) && clip.Duration <= 0
+			needsExtradata := isVideoMediaType(childMediaType) && clip.GetMetadataString("video_extradata_sha256") == ""
+			if clip.ContentHash() == "" || needsDuration || needsExtradata {
 				inspector, ok := s.reader.(ContentInspector)
 				if !ok {
 					s.log.Warn("new Drive asset needs content inspection but the source reader cannot inspect it", zap.String("id", child.ID))
 					failed++
 					continue
 				}
-				hash, duration, inspectErr := inspector.InspectContent(ctx, child.ID, childName)
+				hash, duration, extradataSHA256, inspectErr := inspector.InspectContent(ctx, child.ID, childName)
 				if inspectErr != nil {
 					s.log.Warn("failed to inspect newly discovered Drive file", zap.String("id", child.ID), zap.Error(inspectErr))
 					failed++
@@ -245,8 +269,11 @@ func (s *Service) syncFolderRecursive(ctx context.Context, repo CatalogRepositor
 				if clip.ContentHash() == "" {
 					clip.SetContentHash(hash)
 				}
-				if needsDuration {
+				if duration > 0 {
 					clip.Duration = duration
+				}
+				if strings.TrimSpace(extradataSHA256) != "" {
+					clip.SetMetadataString("video_extradata_sha256", strings.TrimSpace(extradataSHA256))
 				}
 			}
 		}

@@ -264,3 +264,56 @@ func TestMotionFamiliesClassifiesEveryNumericCandidate(t *testing.T) {
 		t.Fatalf("metric_typewriter_key_strike family=%q, want typewriter", got)
 	}
 }
+
+// TestPhraseMotionFamiliesCoversEveryActivePhrase pins ANIMRAND-12 for the
+// phrase lanes: every active phrase motion carries registry metadata, so the
+// planner never has to infer a family from the id prefix. A new catalog entry
+// without a family fails this gate instead of silently becoming `other`.
+func TestPhraseMotionFamiliesCoversEveryActivePhrase(t *testing.T) {
+	families := PhraseMotionFamilies()
+	allowed := map[string]bool{
+		"typewriter":    true,
+		"web":           true,
+		"product":       true,
+		"editorial":     true,
+		"classic_apple": true,
+		"modern_apple":  true,
+		"apple_clean":   true,
+		"documentary":   true,
+		"text_3d":       true,
+		"brush":         true,
+		"other":         true,
+	}
+	for _, entry := range canonicalAnimationRegistry.entries {
+		if entry.Status != "active" || !entry.RendererSupported || !isPhraseMotionEntry(entry) {
+			continue
+		}
+		family, ok := families[entry.ID]
+		if !ok {
+			t.Errorf("active phrase %q has no registry phrase_family", entry.ID)
+			continue
+		}
+		if !allowed[family] {
+			t.Errorf("active phrase %q has unknown family %q", entry.ID, family)
+		}
+	}
+	for id, want := range map[string]string{
+		"short_phrase_web_aperture_scan":         "web",
+		"typewriter_glyph_drift_short":           "typewriter",
+		"typewriter_glyph_wrap_long":             "typewriter",
+		"short_phrase_product_per_word_rise":     "product",
+		"short_phrase_editorial_focus_resolve":   "editorial",
+		"classic_playfair_baseline_rise":         "classic_apple",
+		"phrase_apple_clean_01_blur_soft_reveal": "apple_clean",
+		"doc_01_yellow_marker_sweep":             "documentary",
+		"text_3d_camera_push":                    "text_3d",
+	} {
+		if got := families[id]; got != want {
+			t.Errorf("phrase family %q=%q, want %q", id, got, want)
+		}
+	}
+	delete(families, "short_phrase_web_aperture_scan")
+	if _, ok := PhraseMotionFamilies()["short_phrase_web_aperture_scan"]; !ok {
+		t.Error("PhraseMotionFamilies handed out the registry map itself")
+	}
+}

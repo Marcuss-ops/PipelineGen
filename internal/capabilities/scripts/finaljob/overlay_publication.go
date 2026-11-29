@@ -112,10 +112,9 @@ func ScheduleFinalJobOverlayFrames(result *contract.GenerateResult, item capmode
 		}
 		candidate = conflictStart - duration
 	}
-	// Image, entity, location and number cards may use a shorter source window
-	// when the full local render cannot fit beside other replace overlays. Keep
-	// at least half a second, then take the largest free gap in the owning
-	// scene. Phrase and other editorial text overlays retain their full window.
+	// Maps and optional accent cards may use a shorter source window when their
+	// full render cannot fit beside other replace overlays. Maps retain at least
+	// two seconds for legible geography; other accents retain half a second.
 	if finalJobOverlayCanShrink(item) {
 		type frameGap struct{ Start, End int64 }
 		windows := make([]frameGap, 0, len(occupied))
@@ -133,7 +132,11 @@ func ScheduleFinalJobOverlayFrames(result *contract.GenerateResult, item capmode
 			windows = append(windows, frameGap{Start: start, End: end})
 		}
 		sort.Slice(windows, func(i, j int) bool { return windows[i].Start < windows[j].Start })
-		minFrames := int64((fpsNum + 2*fpsDen - 1) / (2 * fpsDen)) // half a second
+		minSeconds := int64(1)
+		if strings.EqualFold(strings.TrimSpace(item.Kind), string(capmodel.KindMap)) {
+			minSeconds = 2
+		}
+		minFrames := (int64(fpsNum)*minSeconds + int64(fpsDen) - 1) / int64(fpsDen)
 		if minFrames < 1 {
 			minFrames = 1
 		}
@@ -198,14 +201,13 @@ func finalJobSceneOccupancy(occupied map[string]FinalJobFrameWindow, SceneID str
 	return strings.Join(spans, ", ")
 }
 
-// finalJobOverlayCanShrink identifies replace-mode cards that may move within
+// finalJobOverlayCanShrink identifies replace-mode items that may move within
 // their scene and take a shorter source window to avoid the Master rejecting
-// intersecting overlay frame windows. Entity cards render a full-frame image
-// just like generic image overlays; number, location and organization cards are
-// optional accents too. Phrase text keeps its certified window.
+// intersecting overlay frame windows. Maps keep a two-second minimum; image,
+// entity, number, location and organization accents keep a half-second minimum.
 func finalJobOverlayCanShrink(item capmodel.OverlayItem) bool {
 	switch item.Kind {
-	case "image", "entity_card", "number", "location", "organization":
+	case string(capmodel.KindMap), "image", "entity_card", "number", "location", "organization":
 		return true
 	default:
 		return false

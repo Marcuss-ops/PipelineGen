@@ -80,6 +80,40 @@ func TestFragmentEncoderRewritesLegacyColourVUIToCanonicalAVCC(t *testing.T) {
 	}
 }
 
+func TestFragmentEncoderClonesExactlyOneMissingSourceFrame(t *testing.T) {
+	for _, binary := range []string{"ffmpeg", "ffprobe"} {
+		if _, err := exec.LookPath(binary); err != nil {
+			t.Skipf("%s is not installed", binary)
+		}
+	}
+	ctx := context.Background()
+	dir := t.TempDir()
+	source := filepath.Join(dir, "short-source.mp4")
+	generate := exec.CommandContext(ctx, "ffmpeg",
+		"-hide_banner", "-loglevel", "error", "-y",
+		"-f", "lavfi", "-i", "testsrc=size=1920x1080:rate=24",
+		"-frames:v", "23", "-c:v", "libx264", "-preset", "ultrafast",
+		"-crf", "30", "-pix_fmt", "yuv420p", "-an", source,
+	)
+	if output, err := generate.CombinedOutput(); err != nil {
+		t.Fatalf("generate 23-frame source: %v: %s", err, output)
+	}
+
+	request := segment.VideoSegmentRequest{SegmentID: "short-source-0000", FrameCount: 24}
+	output := filepath.Join(dir, "held-fragment.mp4")
+	preparer := NewSegmentPreparer("", kernelmedia.EncoderPolicy{}, "", 1)
+	if err := preparer.encodeFragment(ctx, source, output, request, false, 1); err != nil {
+		t.Fatalf("encode one-frame hold: %v", err)
+	}
+	probe, err := probeFinalJobFragment(ctx, output)
+	if err != nil {
+		t.Fatalf("probe held fragment: %v", err)
+	}
+	if err := probe.certify(request.FrameCount); err != nil {
+		t.Fatalf("held fragment does not certify exactly %d frames: %v", request.FrameCount, err)
+	}
+}
+
 // TestFragmentEncoderRejectsANonCanonicalPolicy pins the early gate: the
 // preparer normalises the constructor policy, but an explicit policy mutation
 // must still fail before ffmpeg starts instead of emitting bytes the remote mux

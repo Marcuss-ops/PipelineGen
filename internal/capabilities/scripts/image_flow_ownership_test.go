@@ -66,3 +66,15 @@ func TestVidRushEntityImageOwnsDiscovery(t *testing.T) {
 		}
 	}
 }
+
+func TestSemanticSearchBatchDisabledForExplicitlyDisabledMediaPlan(t *testing.T) {
+	if !semanticSearchBatchDisabled(mediadomain.MediaPlanSpec{Mode: mediadomain.MediaPlanModeDisabled}) {
+		t.Fatal("media_plan.mode=disabled must skip semantic asset search")
+	}
+	if semanticSearchBatchDisabled(mediadomain.MediaPlanSpec{Mode: mediadomain.MediaPlanModeHybrid}) {
+		t.Fatal("active media plans must retain semantic search unless another lane owns discovery")
+	}
+	if semanticSearchBatchDisabled(mediadomain.MediaPlanSpec{}) {
+		t.Fatal("an omitted media plan must preserve historical behavior")
+	}
+}

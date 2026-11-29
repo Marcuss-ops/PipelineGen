@@ -93,7 +93,7 @@ func ValidatePlanBindingRules(plan CompiledPlanV2) error {
 				violations = append(violations, fmt.Errorf("invalid_compiled_render_plan: %s", violation))
 			}
 			if plan.Output.FPSNum > 0 && plan.Output.FPSDen > 0 {
-				if violation := frameDurationViolation(id, trackIndex, segmentIndex, track.Segments, segment, int64(plan.Output.FPSNum), int64(plan.Output.FPSDen)); violation != "" {
+				if violation := frameDurationViolation(id, trackIndex, segmentIndex, segment, int64(plan.Output.FPSNum), int64(plan.Output.FPSDen)); violation != "" {
 					violations = append(violations, fmt.Errorf("invalid_compiled_render_plan: %s", violation))
 				}
 			}
@@ -120,22 +120,29 @@ func FrameDurationUSAtFPS(frameCount, fpsNum, fpsDen int64) int64 {
 //   - one microsecond of slack, because a window quantized on the frame grid
 //     (source_in_us + n frames) and the floored frame span differ by that tick
 //     whenever frames/fps is not a whole number of microseconds;
-//   - one cloned frame on the trailing placement of a track. The compiled plan
-//     certifies the final <1/24s of the audio master on the last prepared
-//     fragment and the local muxer clones that frame, so the source window is a
-//     full frame shorter than the timeline placement.
+//   - one cloned source frame on a prepared placement. The fragment preparer
+//     measures the source bytes and clones only the missing tail frame, so the
+//     source window can be a full frame shorter than the timeline placement,
+//     plus up to 1ms because manifest durations are truncated to milliseconds.
 //
 // Anything else is a real source/timeline mismatch: the r15 (179 frames over
 // 5,000,000us) and r22/r28 (a window longer than its frame count) failures stay
 // fail-closed here, before PREPARE.
-func frameDurationViolation(segmentID string, trackIndex, segmentIndex int, trackSegments []PlanSegment, segment PlanSegment, fpsNum, fpsDen int64) string {
+func frameDurationViolation(segmentID string, trackIndex, segmentIndex int, segment PlanSegment, fpsNum, fpsDen int64) string {
 	expectedUS := FrameDurationUSAtFPS(segment.FrameCount, fpsNum, fpsDen)
 	delta := segment.SourceDurationUS - expectedUS
 	if delta >= -1 && delta <= 1 {
 		return ""
 	}
-	if delta < 0 && segmentIndex == len(trackSegments)-1 {
-		if windowFrames := framesCoveringUS(segment.SourceDurationUS, fpsNum, fpsDen); segment.FrameCount-windowFrames == 1 {
+	if delta < 0 && segment.FrameCount > 1 {
+		// A prepared placement may clone at most one trailing source frame.
+		// Allow the source window to cover the first frame_count-1 frames plus
+		// the millisecond truncation the manifest applies to asset durations
+		// (a 2,083,000us clip still carries 50 frames at 24fps while the
+		// placement certifies 51 with a cloned tail). The preparer measures the
+		// bytes and pads only the frames they actually lack.
+		oneFrameShortUS := FrameDurationUSAtFPS(segment.FrameCount-1, fpsNum, fpsDen)
+		if segment.SourceDurationUS+1_000 >= oneFrameShortUS {
 			return ""
 		}
 	}

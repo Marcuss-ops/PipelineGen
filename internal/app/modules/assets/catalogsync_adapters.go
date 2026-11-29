@@ -87,19 +87,19 @@ func (a catalogSyncSourceReader) ListFiles(ctx context.Context, parentID string)
 	return result, nil
 }
 
-func (a catalogSyncSourceReader) InspectContent(ctx context.Context, fileID, filename string) (string, time.Duration, error) {
+func (a catalogSyncSourceReader) InspectContent(ctx context.Context, fileID, filename string) (string, time.Duration, string, error) {
 	reader, ok := a.reader.(interface {
 		DownloadFile(context.Context, string) (io.ReadCloser, string, error)
 	})
 	if !ok {
-		return "", 0, fmt.Errorf("Drive reader does not support content downloads")
+		return "", 0, "", fmt.Errorf("Drive reader does not support content downloads")
 	}
 	if a.probe == nil {
-		return "", 0, fmt.Errorf("media prober is not configured")
+		return "", 0, "", fmt.Errorf("media prober is not configured")
 	}
 	body, _, err := reader.DownloadFile(ctx, fileID)
 	if err != nil {
-		return "", 0, fmt.Errorf("download Drive file %s for content inspection: %w", fileID, err)
+		return "", 0, "", fmt.Errorf("download Drive file %s for content inspection: %w", fileID, err)
 	}
 	defer body.Close()
 	ext := filepath.Ext(filename)
@@ -108,25 +108,25 @@ func (a catalogSyncSourceReader) InspectContent(ctx context.Context, fileID, fil
 	}
 	temp, err := os.CreateTemp("", "catalogsync-*"+ext)
 	if err != nil {
-		return "", 0, fmt.Errorf("create temporary file to inspect Drive file %s: %w", fileID, err)
+		return "", 0, "", fmt.Errorf("create temporary file to inspect Drive file %s: %w", fileID, err)
 	}
 	defer os.Remove(temp.Name())
 	contentSHA256, err := digest.SHA256Reader(io.TeeReader(body, temp))
 	if err != nil {
 		_ = temp.Close()
-		return "", 0, fmt.Errorf("read Drive file %s for content inspection: %w", fileID, err)
+		return "", 0, "", fmt.Errorf("read Drive file %s for content inspection: %w", fileID, err)
 	}
 	if err := temp.Close(); err != nil {
-		return "", 0, fmt.Errorf("close temporary file for Drive file %s: %w", fileID, err)
+		return "", 0, "", fmt.Errorf("close temporary file for Drive file %s: %w", fileID, err)
 	}
 	info, err := a.probe.Probe(ctx, temp.Name())
 	if err != nil {
-		return "", 0, fmt.Errorf("probe Drive file %s: %w", fileID, err)
+		return "", 0, "", fmt.Errorf("probe Drive file %s: %w", fileID, err)
 	}
 	if info == nil || info.Duration <= 0 {
-		return "", 0, fmt.Errorf("probe Drive file %s returned no duration", fileID)
+		return "", 0, "", fmt.Errorf("probe Drive file %s returned no duration", fileID)
 	}
-	return contentSHA256, info.Duration, nil
+	return contentSHA256, info.Duration, info.VideoExtradataSHA256, nil
 }
 
 var (

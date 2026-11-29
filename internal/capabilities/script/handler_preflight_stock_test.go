@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"github.com/gin-gonic/gin"
 )
 
@@ -177,6 +178,55 @@ func TestScriptPreflightAcceptsRegisteredStockDriveFile(t *testing.T) {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)
 		}
+	}
+}
+
+func TestScriptPreflightRejectsIncompatibleStockExtradata(t *testing.T) {
+	stock := fakeStockReader{facts: map[string]StockPreflightFact{
+		"13Hsr2UnregisteredDriveFile": {
+			DriveFileID: "13Hsr2UnregisteredDriveFile", DurationUS: 5_000_000,
+			ContentSHA256Len: 64, ExtradataSHA256: "fee62853c6f6e500c24bf2b83b4c0f7b4a9a143fc7b747da0f2410d7e4bddd4d",
+		},
+	}}
+	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	for _, want := range []string{`"ok":false`, "extradata codec incompatibile", "fee62853c6f6e500"} {
+		if !strings.Contains(rec.Body.String(), want) {
+			t.Fatalf("body missing %q: %s", want, rec.Body.String())
+		}
+	}
+}
+
+func TestScriptPreflightAcceptsCanonicalStockExtradata(t *testing.T) {
+	stock := fakeStockReader{facts: map[string]StockPreflightFact{
+		"13Hsr2UnregisteredDriveFile": {
+			DriveFileID: "13Hsr2UnregisteredDriveFile", DurationUS: 5_000_000,
+			ContentSHA256Len: 64, ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+		},
+	}}
+	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"ok":true`) {
+		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	if strings.Contains(rec.Body.String(), "extradata codec incompatibile") {
+		t.Fatalf("canonical stock extradata was rejected: %s", rec.Body.String())
+	}
+}
+
+func TestScriptPreflightWarnsWhenStockExtradataIsMissing(t *testing.T) {
+	stock := fakeStockReader{facts: map[string]StockPreflightFact{
+		"13Hsr2UnregisteredDriveFile": {
+			DriveFileID: "13Hsr2UnregisteredDriveFile", DurationUS: 5_000_000, ContentSHA256Len: 64,
+		},
+	}}
+	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"ok":true`) {
+		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	if !strings.Contains(rec.Body.String(), "extradata_sha256 assente in catalogo") {
+		t.Fatalf("missing extradata warning: %s", rec.Body.String())
 	}
 }
 

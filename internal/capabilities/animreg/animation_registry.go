@@ -15,20 +15,35 @@ var animationRegistryJSON []byte
 // definitions remain owned by ChrononTemplate; this registry owns selection,
 // lane, family, and renderer-admission metadata for the whole PipelineGen.
 type AnimationEntry struct {
-	ID                    string         `json:"id"`
-	ChrononTemplateFamily string         `json:"chronontemplate_family,omitempty"`
-	Families              []string       `json:"families"`
-	Lanes                 []string       `json:"lanes"`
-	Status                string         `json:"status"`
-	RendererSupported     bool           `json:"renderer_supported"`
-	Targets               []string       `json:"targets"`
-	WordCount             int            `json:"word_count,omitempty"`
-	Order                 map[string]int `json:"order,omitempty"`
-	Random                []string       `json:"random,omitempty"`
-	BlockedLanes          []string       `json:"blocked_lanes,omitempty"`
-	Kind                  string         `json:"kind,omitempty"`
-	MinPinCount           int            `json:"min_pin_count,omitempty"`
-	MaxPinCount           int            `json:"max_pin_count,omitempty"`
+	ID                    string `json:"id"`
+	ChrononTemplateFamily string `json:"chronontemplate_family,omitempty"`
+	// PhraseFamily is the planner's visual family for a phrase motion. It is
+	// explicit registry metadata, not a projection of the id prefix: a new
+	// family must declare it here or the registry conformance test fails.
+	PhraseFamily      string         `json:"phrase_family,omitempty"`
+	Families          []string       `json:"families"`
+	Lanes             []string       `json:"lanes"`
+	Status            string         `json:"status"`
+	RendererSupported bool           `json:"renderer_supported"`
+	Targets           []string       `json:"targets"`
+	WordCount         int            `json:"word_count,omitempty"`
+	Order             map[string]int `json:"order,omitempty"`
+	Random            []string       `json:"random,omitempty"`
+	BlockedLanes      []string       `json:"blocked_lanes,omitempty"`
+	Kind              string         `json:"kind,omitempty"`
+	MinPinCount       int            `json:"min_pin_count,omitempty"`
+	MaxPinCount       int            `json:"max_pin_count,omitempty"`
+	// DurationBounds is the Chronon-declared frame interval of the motion. It
+	// is projected from the owner catalogs by
+	// ops/tools/sync_phrase_duration_bounds.py; the planner uses the minimum to
+	// refuse an entrance that cannot fit the item's own frame budget.
+	DurationBounds *MotionDurationBounds `json:"duration_bounds,omitempty"`
+}
+
+// MotionDurationBounds is the declared frame interval of one motion.
+type MotionDurationBounds struct {
+	MinimumFrames int64 `json:"minimum_frames"`
+	MaximumFrames int64 `json:"maximum_frames"`
 }
 
 // chrononTemplateFamilyGroups derives each target-wide selection group from the
@@ -452,6 +467,12 @@ func (r *AnimationRegistry) WordCount(id string) (int, bool) {
 	return e.WordCount, true
 }
 
+// LaneCompatible reports whether an entry is declared for the lane and is not
+// explicitly blocked from it. An entry with no declared lanes is unconstrained
+// (it predates the lane metadata) and stays compatible; an entry that declares
+// lanes is compatible only with those. Reading the declaration, rather than
+// just the block list, is what lets a caller certify that a long pool contains
+// long-capable motions instead of merely "not blocked" ones.
 func (r *AnimationRegistry) LaneCompatible(id, lane string) bool {
 	if r == nil {
 		return false
@@ -465,7 +486,10 @@ func (r *AnimationRegistry) LaneCompatible(id, lane string) bool {
 			return false
 		}
 	}
-	return true
+	if len(e.Lanes) == 0 {
+		return true
+	}
+	return containsMotion(e.Lanes, lane)
 }
 
 func (r *AnimationRegistry) TargetCandidates(target string) []string {

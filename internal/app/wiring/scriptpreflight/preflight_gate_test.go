@@ -5,6 +5,8 @@ import (
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/operator"
+	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 )
 
 type preflightInventoryStub struct {
@@ -34,5 +36,31 @@ func TestScriptAssetPreflightGateDerivesDriveLinkFromFileID(t *testing.T) {
 	}
 	if want := "https://drive.google.com/file/d/drive-file-123/view"; fact.DriveLink != want {
 		t.Fatalf("DriveLink = %q, want %q", fact.DriveLink, want)
+	}
+}
+
+type stockRegistryStub struct{ saved *asset.Asset }
+
+func (s stockRegistryStub) ResolveByDriveFileID(context.Context, string) ([]*asset.Asset, error) {
+	return []*asset.Asset{s.saved}, nil
+}
+
+func (s stockRegistryStub) ResolveByMediaAssetID(context.Context, string) (*asset.Asset, error) {
+	return s.saved, nil
+}
+
+func TestScriptStockPreflightGateReadsVideoExtradataMetadata(t *testing.T) {
+	saved := &asset.Asset{ID: "asset-1", Name: "clip.mp4", Metadata: map[string]any{
+		"drive_file_id":          "drive-file-1",
+		"video_extradata_sha256": "canonical-avcc",
+		"extradata_sha256":       "legacy-avcc",
+	}}
+	fact, found, err := (scriptStockPreflightGate{registry: stockRegistryStub{saved: saved}}).PreflightStockFacts(
+		context.Background(), scriptapi.StockPreflightRef{Kind: scriptapi.StockReferenceKindDriveFile, ID: "drive-file-1"})
+	if err != nil || !found {
+		t.Fatalf("PreflightStockFacts = found %v, err %v", found, err)
+	}
+	if fact.ExtradataSHA256 != "canonical-avcc" {
+		t.Fatalf("ExtradataSHA256 = %q, want primary video_extradata_sha256 value", fact.ExtradataSHA256)
 	}
 }

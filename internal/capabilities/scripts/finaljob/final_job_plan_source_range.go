@@ -88,7 +88,23 @@ func AlignFinalJobSegmentSourceWindows(plan *FinalJobCompiledPlan, sourceLockedS
 				continue
 			}
 			if shortfall > 0 {
-				segment.FrameCount = totalFrames
+				if _, sourceLocked := stockIDs[segment.AssetID]; sourceLocked {
+					return fmt.Errorf("stock segment %q is short by %d source frame(s); immutable stock windows cannot be padded", segment.SegmentID, shortfall)
+				}
+				// Source availability and output timeline allocation are separate
+				// contracts. Keep FrameCount: changing it here moves the expected
+				// start of every following segment without moving their absolute
+				// TimelineStartFrame, creating a one-frame hole in the compiled
+				// track. The local fragment preparer measures the source bytes and
+				// clones exactly this missing tail frame with tpad. Certify only
+				// the source window that exists; never extend metadata past the
+				// available source frames.
+				segment.SourceInUS = 0
+				segment.SourceDurationUS = min(asset.DurationUS, FinalJobFrameStartUS(totalFrames, fpsNum, fpsDen))
+				if segment.SourceDurationUS <= 0 {
+					return fmt.Errorf("segment %q asset %q has no source window for %d-frame output", segment.SegmentID, asset.AssetID, segment.FrameCount)
+				}
+				continue
 			}
 			maxStart := max(int64(0), totalFrames-segment.FrameCount)
 			startFrame = min(max(startFrame, int64(0)), maxStart)

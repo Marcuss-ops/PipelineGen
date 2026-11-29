@@ -107,16 +107,6 @@ type MapGroupConfig struct {
 // route budget; a group may never exceed it.
 const DefaultMaxPinsPerGroup = 5
 
-// Pins returns the effective per-group pin cap.
-func (c MapGroupConfig) Pins() int {
-	if c.MaxPinsPerGroup <= 0 {
-		return DefaultMaxPinsPerGroup
-	}
-	if c.MaxPinsPerGroup > DefaultMaxPinsPerGroup {
-		return DefaultMaxPinsPerGroup
-	}
-	return c.MaxPinsPerGroup
-}
 
 type PlanInput struct {
 	PlanID    string

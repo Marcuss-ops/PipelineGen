@@ -15,6 +15,7 @@ import (
 	"time"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	semanticplan "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	"github.com/Marcuss-ops/PipelineGen/pkg/providerbudget"
 	"go.uber.org/zap"
 )
@@ -38,33 +39,33 @@ func (p *liveCommonsSearch) SupportsClass(class scriptgen.SemanticSearchClass) b
 	return true
 }
 
-func (p *liveCommonsSearch) Search(ctx context.Context, req scriptgen.SemanticAssetSearchRequest) (scriptgen.SemanticAssetSearchResponse, error) {
+func (p *liveCommonsSearch) Search(ctx context.Context, req semanticplan.SemanticAssetSearchRequest) (semanticplan.SemanticAssetSearchResponse, error) {
 	if req.QueryClass == string(scriptgen.SearchClassPerson) && !p.supportsPerson {
-		return scriptgen.SemanticAssetSearchResponse{}, fmt.Errorf("commons lane does not serve person queries")
+		return semanticplan.SemanticAssetSearchResponse{}, fmt.Errorf("commons lane does not serve person queries")
 	}
 	endpoint := "https://api.wikimedia.org/core/v1/commons/search/page?q=" + url.QueryEscape(req.Query) + "&limit=8"
 	httpReq, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
 	if err != nil {
-		return scriptgen.SemanticAssetSearchResponse{}, err
+		return semanticplan.SemanticAssetSearchResponse{}, err
 	}
 	httpReq.Header.Set("Api-User-Agent", "PipelineGen-Semantic-Search-Probe/1.0")
 	httpReq.Header.Set("User-Agent", "PipelineGen-Semantic-Search-Probe/1.0 (https://pipelinegen.invalid; probe)")
 	resp, err := p.client.Do(httpReq)
 	if err != nil {
-		return scriptgen.SemanticAssetSearchResponse{}, err
+		return semanticplan.SemanticAssetSearchResponse{}, err
 	}
 	defer func() { _ = resp.Body.Close() }()
 	body, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 	if err != nil {
-		return scriptgen.SemanticAssetSearchResponse{}, err
+		return semanticplan.SemanticAssetSearchResponse{}, err
 	}
 	if resp.StatusCode == http.StatusTooManyRequests {
-		return scriptgen.SemanticAssetSearchResponse{}, &providerbudget.RateLimited{
+		return semanticplan.SemanticAssetSearchResponse{}, &providerbudget.RateLimited{
 			Provider: "wikimedia_commons", RetryAfter: retryAfterHeader(resp),
 		}
 	}
 	if resp.StatusCode != http.StatusOK {
-		return scriptgen.SemanticAssetSearchResponse{}, fmt.Errorf("commons HTTP %d", resp.StatusCode)
+		return semanticplan.SemanticAssetSearchResponse{}, fmt.Errorf("commons HTTP %d", resp.StatusCode)
 	}
 	var payload struct {
 		Pages []struct {
@@ -72,9 +73,9 @@ func (p *liveCommonsSearch) Search(ctx context.Context, req scriptgen.SemanticAs
 		} `json:"pages"`
 	}
 	if err := json.Unmarshal(body, &payload); err != nil {
-		return scriptgen.SemanticAssetSearchResponse{}, err
+		return semanticplan.SemanticAssetSearchResponse{}, err
 	}
-	response := scriptgen.SemanticAssetSearchResponse{Provider: "wikimedia_commons_live"}
+	response := semanticplan.SemanticAssetSearchResponse{Provider: "wikimedia_commons_live"}
 	for _, page := range payload.Pages {
 		lower := strings.ToLower(page.Key)
 		if !strings.HasPrefix(page.Key, "File:") {
@@ -84,7 +85,7 @@ func (p *liveCommonsSearch) Search(ctx context.Context, req scriptgen.SemanticAs
 			strings.HasSuffix(lower, ".png") || strings.HasSuffix(lower, ".webp")) {
 			continue
 		}
-		response.Hits = append(response.Hits, scriptgen.SemanticAssetHit{
+		response.Hits = append(response.Hits, semanticplan.SemanticAssetHit{
 			AssetID: page.Key, URL: "https://commons.wikimedia.org/wiki/" + url.PathEscape(page.Key),
 		})
 	}
@@ -147,14 +148,14 @@ func liveCommonsBudget() *providerbudget.Registry {
 	return registry
 }
 
-func livePlanner(t *testing.T, port scriptgen.SemanticAssetSearchPort, cache bool) *scriptgen.SemanticSearchBatchPlanner {
+func livePlanner(t *testing.T, port semanticplan.SemanticAssetSearchPort, cache bool) *semanticplan.SemanticSearchBatchPlanner {
 	t.Helper()
-	config := scriptgen.SemanticSearchBatchConfig{
+	config := semanticplan.SemanticSearchBatchConfig{
 		Limit: 8, QueryTimeout: 12 * time.Second, MaxQueries: 64,
 		MaxConcurrency: 4, RateLimitRetries: 2, Budget: liveCommonsBudget(),
 		DisableCache: !cache,
 	}
-	planner, err := scriptgen.NewSemanticSearchBatchPlanner(port, config)
+	planner, err := semanticplan.NewSemanticSearchBatchPlanner(port, config)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -14,7 +14,6 @@ package gencore
 import (
 	"errors"
 	"fmt"
-	"math"
 	"sort"
 	"strings"
 
@@ -32,12 +31,14 @@ func isSegmentValidationExhausted(err error) bool {
 }
 
 const (
-	defaultSegmentWordsTolerancePercent = 40.0
-	defaultTotalWordsTolerancePercent   = 40.0
+	// Aliases of the kernel's canonical percentage: there is exactly one
+	// number, so a future change cannot leave this package behind.
+	defaultSegmentWordsTolerancePercent = scriptpkg.SegmentWordsTolerancePercent
+	defaultTotalWordsTolerancePercent   = scriptpkg.SegmentWordsTolerancePercent
 	// Small local Ollama models have noticeably variable completion lengths.
-	// Keep the word gate strict, but allow enough bounded regeneration attempts
-	// to obtain a compliant paragraph instead of dead-lettering a valid request
-	// after only three samples.
+	// Keep regeneration bounded while allowing enough attempts to reach the
+	// requested writing target; the final verdict applies the shared tolerance
+	// floor instead of rejecting a paragraph just below min_words.
 	defaultMaxSegmentRegeneration = 2
 )
 
@@ -100,18 +101,14 @@ func segmentBudgetFor(plan *scriptpkg.ResolvedGenerationPlan, index int, toleran
 	if target <= 0 {
 		target = 80
 	}
-	requestedMinWords := segment.MinWords
-	if requestedMinWords <= 0 {
-		requestedMinWords = int(math.Floor(float64(target) * (1 - tolerancePercent/100)))
-	}
-	// An explicit per-scene minimum is a hard contract (for example,
-	// 450–750-word documentary scenes); tolerance applies only when the caller
-	// did not provide min_words.
-	minWords := requestedMinWords
-	// A target is a writing aim, not a hidden word ceiling. Only an
-	// explicitly supplied max_words field may cap the generated segment.
-	maxWords := segment.MaxWords
-	return segmentBudget{Target: target, Min: minWords, RequestedMin: requestedMinWords, Max: maxWords}
+	// The kernel owns the only word-budget formula: the hard minimum is the
+	// lower of an explicit min_words and the percentage floor of the target, so
+	// min_words never disables tolerance. A 600-word scene with
+	// "min_words": 510 failed at 497 words while the same scene without
+	// min_words accepted 360. A target is a writing aim, not a hidden ceiling:
+	// only an explicitly supplied max_words may cap the segment.
+	budget := scriptpkg.ResolveWordBudget(target, segment.MinWords, segment.MaxWords, tolerancePercent)
+	return segmentBudget{Target: budget.Target, Min: budget.HardMin, RequestedMin: budget.RequestedMin, Max: budget.Max}
 }
 
 type segmentValidationReport struct {
@@ -185,7 +182,7 @@ func validateSegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string
 		actual := textutil.CountWords(text)
 		if actual < budget.Min || (budget.Max > 0 && actual > budget.Max) {
 			invalid[i] = struct{}{}
-			reason := fmt.Sprintf("segment[%d] words=%d below minimum=%d target=%d", i, actual, budget.Min, budget.Target)
+			reason := fmt.Sprintf("segment[%d] words=%d below effective minimum=%d (requested_minimum=%d target=%d)", i, actual, budget.Min, budget.RequestedMin, budget.Target)
 			if budget.Max > 0 && actual > budget.Max {
 				reason = fmt.Sprintf("segment[%d] words=%d exceeds explicit maximum=%d target=%d", i, actual, budget.Max, budget.Target)
 			}
@@ -199,7 +196,7 @@ func validateSegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string
 			totalTarget += segmentBudgetFor(plan, i, settings.segmentTolerancePercent).Target
 		}
 	}
-	totalMin := int(math.Floor(float64(totalTarget) * (1 - settings.totalTolerancePercent/100)))
+	totalMin := scriptpkg.ToleranceFloorWords(totalTarget, settings.totalTolerancePercent)
 	totalMax := 0 // no implicit aggregate ceiling; segment max_words are explicit only
 	// Streaming generation validates one scene at a time. Use that segment's
 	// explicit bounds as the complete budget; targets alone never cap output.

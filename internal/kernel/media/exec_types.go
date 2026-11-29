@@ -129,6 +129,7 @@ type CutAndNormalizeOptions struct {
 
 type MediaInfo struct {
 	Duration                      time.Duration
+	VideoExtradataSHA256          string
 	Width, Height                 int
 	FPS                           float64
 	BitRate                       int64

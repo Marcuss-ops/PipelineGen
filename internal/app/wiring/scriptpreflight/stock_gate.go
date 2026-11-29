@@ -74,7 +74,17 @@ func (g scriptStockPreflightGate) PreflightStockFacts(ctx context.Context, ref s
 		DurationUS:       saved.Duration.Microseconds(),
 		SizeBytes:        saved.SizeBytes(),
 		ContentSHA256Len: len(strings.ToLower(saved.ContentHash())),
+		ExtradataSHA256:  firstNonempty(saved.GetMetadataString("video_extradata_sha256"), saved.GetMetadataString("extradata_sha256")),
 	}, true, nil
+}
+
+func firstNonempty(values ...string) string {
+	for _, value := range values {
+		if value = strings.TrimSpace(value); value != "" {
+			return value
+		}
+	}
+	return ""
 }
 
 // resolve reads the same row the handoff reads, by the ONE identity the payload

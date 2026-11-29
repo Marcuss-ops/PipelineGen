@@ -31,8 +31,11 @@ func (g *repairingTextGenerator) RepairSceneText(_ context.Context, _ GenerateRe
 		index = len(g.texts) - 1
 	}
 	out := scene
-	if out.Text == nil {
-		out.Text = make(map[Language]string)
+	// Copy the map: the repair seam must not mutate the caller's scene through
+	// map aliasing, or a rejected candidate would still leak into the scene.
+	out.Text = make(map[Language]string, len(scene.Text))
+	for lang, text := range scene.Text {
+		out.Text[lang] = text
 	}
 	out.Text["it"] = g.texts[index]
 	return out, nil
@@ -64,7 +67,8 @@ func TestRepairShortClipScenesExpandsToFloor(t *testing.T) {
 	scenes := []Scene{{
 		ID:    "scene-1",
 		Index: 0,
-		Text:  map[Language]string{"it": repeatedWords(435)},
+		// 350 is below the tolerated floor of 390 (650 target, 40%).
+		Text: map[Language]string{"it": repeatedWords(350)},
 	}}
 
 	attempts := runner.repairShortClipScenes(context.Background(), "run-repair-ok", req, scenes, nil)
@@ -83,14 +87,43 @@ func TestRepairShortClipScenesExpandsToFloor(t *testing.T) {
 	}
 }
 
-func TestRepairShortClipScenesStopsAfterTwoFailedRepairs(t *testing.T) {
-	gen := &repairingTextGenerator{texts: []string{repeatedWords(435), repeatedWords(435)}}
+// TestRepairShortClipScenesSkipsTextInsideTolerance pins SCRIPTBUDGET-SSOT #8:
+// a 600-word-target scene at 497 words is already inside the 40% tolerance and
+// must not trigger a repair at all.
+func TestRepairShortClipScenesSkipsTextInsideTolerance(t *testing.T) {
+	gen := &repairingTextGenerator{texts: []string{repeatedWords(650)}}
 	runner := &Runner{textGen: gen}
 	req := repairTestRequest()
 	scenes := []Scene{{
 		ID:    "scene-1",
 		Index: 0,
-		Text:  map[Language]string{"it": repeatedWords(435)},
+		Text:  map[Language]string{"it": repeatedWords(497)},
+	}}
+
+	attempts := runner.repairShortClipScenes(context.Background(), "run-repair-skip", req, scenes, nil)
+
+	if len(attempts) != 0 {
+		t.Fatalf("repair attempts = %v, want none for text inside tolerance", attempts)
+	}
+	if got := gen.calls; got != 0 {
+		t.Fatalf("repair calls = %d, want 0", got)
+	}
+	if got := scriptpkg.WordCount(scenes[0].Text["it"]); got != 497 {
+		t.Fatalf("scene words = %d, want the untouched 497", got)
+	}
+	if err := clipSceneValidationError(scenes[0], req, 0, attempts); err != nil {
+		t.Fatalf("497 words is inside tolerance and must pass: %v", err)
+	}
+}
+
+func TestRepairShortClipScenesStopsAfterTwoFailedRepairs(t *testing.T) {
+	gen := &repairingTextGenerator{texts: []string{repeatedWords(350), repeatedWords(350)}}
+	runner := &Runner{textGen: gen}
+	req := repairTestRequest()
+	scenes := []Scene{{
+		ID:    "scene-1",
+		Index: 0,
+		Text:  map[Language]string{"it": repeatedWords(350)},
 	}}
 
 	attempts := runner.repairShortClipScenes(context.Background(), "run-repair-fail", req, scenes, nil)
@@ -98,8 +131,8 @@ func TestRepairShortClipScenesStopsAfterTwoFailedRepairs(t *testing.T) {
 	if got := attempts["scene-1"]; got != maxSceneTextRepairAttempts {
 		t.Fatalf("repair attempts = %d, want %d", got, maxSceneTextRepairAttempts)
 	}
-	if got := scriptpkg.WordCount(scenes[0].Text["it"]); got != 435 {
-		t.Fatalf("scene words = %d, want the unchanged 435", got)
+	if got := scriptpkg.WordCount(scenes[0].Text["it"]); got != 350 {
+		t.Fatalf("scene words = %d, want the unchanged 350", got)
 	}
 	err := clipSceneValidationError(scenes[0], req, 0, attempts)
 	if err == nil {
@@ -113,5 +146,103 @@ func TestRepairShortClipScenesStopsAfterTwoFailedRepairs(t *testing.T) {
 	}
 	if got := gen.calls; got != maxSceneTextRepairAttempts {
 		t.Fatalf("repair calls = %d, want %d", got, maxSceneTextRepairAttempts)
+	}
+}
+
+// TestRepairShortClipScenesKeepsBestCandidate pins #9/#10: a shorter repair
+// must never replace a longer clean draft, even when both are below the floor.
+func TestRepairShortClipScenesKeepsBestCandidate(t *testing.T) {
+	gen := &repairingTextGenerator{texts: []string{repeatedWords(300), repeatedWords(280)}}
+	runner := &Runner{textGen: gen}
+	req := repairTestRequest()
+	scenes := []Scene{{
+		ID:    "scene-1",
+		Index: 0,
+		Text:  map[Language]string{"it": repeatedWords(350)},
+	}}
+
+	attempts := runner.repairShortClipScenes(context.Background(), "run-repair-worse", req, scenes, nil)
+
+	if got := scriptpkg.WordCount(scenes[0].Text["it"]); got != 350 {
+		t.Fatalf("scene words = %d, want the best 350-word candidate", got)
+	}
+	if got := attempts["scene-1"]; got != maxSceneTextRepairAttempts {
+		t.Fatalf("repair attempts = %d, want %d", got, maxSceneTextRepairAttempts)
+	}
+}
+
+// TestClipSceneValidationErrorAcceptsCanonicalTolerance pins the reported
+// failure directly: target 600 / min_words 510 / 497 words must pass, while
+// the 359-word side of the boundary must fail with the effective minimum.
+func TestClipSceneValidationErrorAcceptsCanonicalTolerance(t *testing.T) {
+	req := GenerateRequest{
+		Source:         Source{Type: SourceClips},
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{
+			ID: "scene-1", Kind: "narration", TargetWords: 600, MinWords: 510,
+		}}},
+	}
+	cases := []struct {
+		words   int
+		wantErr bool
+	}{
+		{600, false},
+		{510, false},
+		{497, false},
+		{450, false},
+		{360, false},
+		{359, true},
+	}
+	for _, tc := range cases {
+		scene := Scene{ID: "scene-1", Text: map[Language]string{"it": repeatedWords(tc.words)}}
+		err := clipSceneValidationError(scene, req, 0, nil)
+		if (err != nil) != tc.wantErr {
+			t.Fatalf("words=%d: err=%v, wantErr=%v", tc.words, err, tc.wantErr)
+		}
+		if err != nil && !strings.Contains(err.Error(), "effective_minimum=360") {
+			t.Fatalf("error = %v, want effective_minimum=360", err)
+		}
+	}
+}
+
+// TestClipSceneValidationErrorExemptsAuthoredIntroAndCutaway keeps the
+// authored-intro and no_voiceover contracts untouched by the word budget.
+func TestClipSceneValidationErrorExemptsAuthoredIntroAndCutaway(t *testing.T) {
+	req := GenerateRequest{
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{
+			{ID: "intro", Kind: "intro", TargetWords: 600, MinWords: 510},
+			{ID: "cut", NoVoiceover: true, TargetWords: 600, MinWords: 510},
+		}},
+	}
+	for _, id := range []string{"intro", "cut"} {
+		scene := Scene{ID: id, Text: map[Language]string{"it": "breve"}}
+		if err := clipSceneValidationError(scene, req, 0, nil); err != nil {
+			t.Fatalf("%s must be exempt from the narration word floor: %v", id, err)
+		}
+		if clipSceneNeedsRepair(scene, req, 0) {
+			t.Fatalf("%s must not trigger a word-budget repair", id)
+		}
+	}
+}
+
+func TestClipSceneValidationErrorStillBlocksStructuralDefects(t *testing.T) {
+	req := repairTestRequest()
+	for _, tc := range []struct {
+		name string
+		text string
+		code string
+	}{
+		{"empty", "", "SCRIPT_SCENE_TEXT_INVALID"},
+		{"placeholder", "Scene 1", "SCRIPT_SCENE_TEXT_INVALID"},
+		{"contaminated", repeatedWords(400) + " clip description: leaked prompt", "SCRIPT_SCENE_TEXT_CONTAMINATED"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			scene := Scene{ID: "scene-1", Text: map[Language]string{"it": tc.text}}
+			err := clipSceneValidationError(scene, req, 0, nil)
+			if err == nil || !strings.Contains(err.Error(), tc.code) {
+				t.Fatalf("error = %v, want %s", err, tc.code)
+			}
+		})
 	}
 }

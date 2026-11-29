@@ -189,8 +189,16 @@ func projectSemanticRelations(source string, relations semanticEngineRelationVie
 		AssertedRelations: make([]semantic.SemanticAssertedRelation, 0, len(relations.AssertedRelations)),
 	}
 	for _, relation := range relations.CoMentions {
-		if relation.LeftID == "" || relation.RightID == "" || relation.LeftID == relation.RightID ||
-			relation.Evidence == "" || !strings.Contains(source, relation.Evidence) {
+		if relation.LeftID == "" || relation.RightID == "" {
+			return out, fmt.Errorf("co-mention is not grounded in source_text")
+		}
+		// Identity resolution can collapse two distinct mention indices to one
+		// entity. Such a self co-mention carries no information and must not fail
+		// an otherwise valid scene projection.
+		if relation.LeftID == relation.RightID {
+			continue
+		}
+		if relation.Evidence == "" || !strings.Contains(source, relation.Evidence) {
 			return out, fmt.Errorf("co-mention is not grounded in source_text")
 		}
 		out.CoMentions = append(out.CoMentions, semantic.SemanticCoMention{
@@ -198,8 +206,16 @@ func projectSemanticRelations(source string, relations semanticEngineRelationVie
 		})
 	}
 	for _, relation := range relations.AssertedRelations {
-		if relation.SourceID == "" || relation.TargetID == "" || relation.SourceID == relation.TargetID ||
-			relation.Evidence == "" || !strings.Contains(source, relation.Evidence) ||
+		if relation.SourceID == "" || relation.TargetID == "" {
+			return out, fmt.Errorf("asserted relation is invalid or not grounded in source_text")
+		}
+		// Rust may resolve separate surface mentions (for example, “Mike Tyson”
+		// and “Tyson”) to the same identity. Drop that meaningless edge while
+		// preserving fail-closed checks for every non-self relation.
+		if relation.SourceID == relation.TargetID {
+			continue
+		}
+		if relation.Evidence == "" || !strings.Contains(source, relation.Evidence) ||
 			!validRelationStatus(relation.Status) {
 			return out, fmt.Errorf("asserted relation is invalid or not grounded in source_text")
 		}

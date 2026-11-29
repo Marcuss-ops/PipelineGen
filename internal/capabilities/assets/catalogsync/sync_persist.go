@@ -39,7 +39,14 @@ func (s *Service) upsertPreservingExisting(ctx context.Context, repo CatalogRepo
 			clip.SetLocalPath(existing.LocalPath())
 		}
 		if len(existing.Metadata) > 0 {
-			clip.Metadata = existing.Metadata
+			merged := make(map[string]any, len(existing.Metadata)+len(clip.Metadata))
+			for key, value := range existing.Metadata {
+				merged[key] = value
+			}
+			for key, value := range clip.Metadata {
+				merged[key] = value
+			}
+			clip.Metadata = merged
 		}
 		if !existing.CreatedAt.IsZero() {
 			clip.CreatedAt = existing.CreatedAt

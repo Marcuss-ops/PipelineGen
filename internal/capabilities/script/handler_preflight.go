@@ -44,6 +44,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -110,6 +111,7 @@ type StockPreflightFact struct {
 	DurationUS       int64
 	SizeBytes        int64
 	ContentSHA256Len int
+	ExtradataSHA256  string
 }
 
 // StockPreflightReader resolves one stock reference against the media registry.
@@ -489,6 +491,14 @@ func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg
 	}
 	if !check.Certified {
 		check.Problems = append(check.Problems, "SHA-256 assente nel registro: il riferimento non è certificabile dal Master")
+	}
+	extradataSHA256 := strings.TrimSpace(fact.ExtradataSHA256)
+	if extradataSHA256 == "" {
+		check.Warnings = append(check.Warnings, "extradata_sha256 assente in catalogo: compatibilità packet-copy non verificata")
+	} else if !strings.EqualFold(extradataSHA256, kernelmedia.CanonicalVideoExtradataSHA256) {
+		check.Problems = append(check.Problems, fmt.Sprintf(
+			"extradata codec incompatibile con VELOX_ASSEMBLY_READY_V1: %s (richiesto %s)",
+			extradataSHA256, kernelmedia.CanonicalVideoExtradataSHA256))
 	}
 	return check
 }
