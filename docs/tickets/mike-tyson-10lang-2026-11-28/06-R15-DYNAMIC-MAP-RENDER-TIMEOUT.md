@@ -39,3 +39,4 @@ La certificazione r15 non raggiunge il gate editoriale, il controllo live Indian
   `map_plate_render_test` passa, incluso il caso HD.
 - Ticket ancora aperto fino al deploy pulito del renderer e al render long EN
   riuscito con gate strict e Drive `published`.
+- Installazione live completata il 2026-11-30: `/usr/local/bin/maps_dynamic_map_render`, SHA-256 `34dcac7601220cfeb667dd69e1246c6c9c7a1a30b950aa493a8f275333220882`.

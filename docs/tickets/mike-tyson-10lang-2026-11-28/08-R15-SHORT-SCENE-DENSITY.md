@@ -38,7 +38,7 @@ come autorizzazione al rollout delle altre 19 varianti.
   tutta la scena (prefisso, spazi interni e suffisso) e accorcia solo gli slot
   stretti, fino al minimo leggibile di 1,2 s.
 - Aggiunte regressioni per chain con timestamp non zero e immagini nel suffisso.
-  `cargo test -p overlay-compiler` passa (276 unit, 5 composition contract e 34 overlay-plan contract).
+  `cargo test -p overlay-compiler` passa nel worktree pulito (272 unit, 5 composition contract e 34 overlay-plan contract).
 - Aggiornati tutti i dieci payload short: 75 parole obiettivo per scena, mappe
   abilitate dove il segmento le disabilitava, animazione compatibile con pin e
   titoli authored localizzati per i tre capitoli.
