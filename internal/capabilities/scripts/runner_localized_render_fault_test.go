@@ -35,6 +35,7 @@ func TestLocalizedRenderIPCFailureIsAttributedAndRetried(t *testing.T) {
 	req := defaultTestRequest()
 	req.Languages = []Language{"en"}
 	req.Render = scriptpkg.VideoRenderSpec{Enabled: true}
+	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
 	newResult := func() *GenerateResult {
 		return &GenerateResult{
 			Scenes: []Scene{{

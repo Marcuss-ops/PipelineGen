@@ -360,6 +360,24 @@ func FixedMediaNeedsLocalizedRender(req contract.GenerateRequest, scene contract
 	if !scene.ExecutionMode.IsFixedMedia() {
 		return false
 	}
+	if scene.NativeClip && scene.Role == kernelscript.SceneRoleBody {
+		return false
+	}
+	if req.Render.Subtitles != nil && req.Render.Subtitles.Enabled {
+		return true
+	}
+	return FixedMediaVisualTreatmentRequested(req.Render)
+}
+
+// SceneNeedsLocalizedRender reports whether a regular generated scene needs a
+// clip render. Localized renders always attach the asset's timed transcript;
+// dispatching one when subtitles are off silently burns captions into footage.
+// A render remains necessary when the caller explicitly requests a visual
+// treatment that cannot be applied by final assembly.
+func SceneNeedsLocalizedRender(req contract.GenerateRequest, scene contract.Scene) bool {
+	if scene.ExecutionMode.IsFixedMedia() {
+		return FixedMediaNeedsLocalizedRender(req, scene)
+	}
 	if req.Render.Subtitles != nil && req.Render.Subtitles.Enabled {
 		return true
 	}
@@ -400,6 +418,8 @@ func ExpectedRenderUnits(req contract.GenerateRequest, scenes []contract.Scene) 
 				continue
 			}
 			total += units * len(RenderLanguages(req, scene))
+		} else if !SceneNeedsLocalizedRender(req, scene) {
+			continue
 		} else if req.Audio == "NONE" {
 			total += units * len(RenderLanguages(req, scene))
 		} else {

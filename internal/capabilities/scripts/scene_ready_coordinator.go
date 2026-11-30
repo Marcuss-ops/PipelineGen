@@ -360,7 +360,7 @@ func (c *sceneReadyCoordinator) applySceneVoiceovers(out *contract.Scene, outcom
 }
 
 func (c *sceneReadyCoordinator) dispatchSceneLocalizedRender(scene contract.Scene, lang contract.Language, audioRef contract.AudioReference) error {
-	if len(RenderUnitsForScene(scene)) == 0 {
+	if !sceneNeedsLocalizedRender(c.req, scene) || len(RenderUnitsForScene(scene)) == 0 {
 		return nil
 	}
 	renderText := scene.Text[lang]

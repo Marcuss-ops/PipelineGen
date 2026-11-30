@@ -45,7 +45,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 	}
 	for i := range result.Scenes {
 		scene := &result.Scenes[i]
-		if scene.ExecutionMode.IsFixedMedia() || len(RenderUnitsForScene(*scene)) == 0 ||
+		if scene.ExecutionMode.IsFixedMedia() || !sceneNeedsLocalizedRender(req, *scene) || len(RenderUnitsForScene(*scene)) == 0 ||
 			(req.MediaMode == kernelscript.MediaModeStockOnly && scene.Stock != nil) {
 			continue
 		}

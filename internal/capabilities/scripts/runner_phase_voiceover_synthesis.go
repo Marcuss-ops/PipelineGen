@@ -149,7 +149,7 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 		sceneIndex := item.scene.Index
 		// Only scenes with a visual source clip enter Chronon. Selected stock
 		// bindings and stock-marked clips remain source media for final assembly.
-		needsRender := len(RenderUnitsForScene(*item.scene)) > 0 &&
+		needsRender := len(RenderUnitsForScene(*item.scene)) > 0 && sceneNeedsLocalizedRender(req, *item.scene) &&
 			(item.lang == req.SourceLanguage || (req.Render.Subtitles != nil && req.Render.Subtitles.Enabled))
 		if checkpointDue.due(time.Now()) {
 			var snapshotErr error

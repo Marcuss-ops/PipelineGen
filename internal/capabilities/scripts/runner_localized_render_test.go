@@ -26,7 +26,7 @@ func TestSceneRenderSpecSubtitlePolicy(t *testing.T) {
 		{name: "stock-only never inherits clip subtitles", mode: scriptpkg.MediaModeStockOnly, scene: Scene{Clip: &ClipReference{ID: "yt_abc_0_10_v1"}}, want: false},
 		{name: "artlist clip", scene: Scene{Clip: &ClipReference{ID: "artlist_asset_42"}}, want: false},
 		{name: "fixed media with caption", scene: Scene{ExecutionMode: scriptpkg.SceneExecutionFixedMedia, Text: map[Language]string{"pt": "Abertura"}}, want: true},
-		{name: "fixed media without caption", scene: Scene{ExecutionMode: scriptpkg.SceneExecutionFixedMedia}, want: false},
+		{name: "fixed media without display text keeps timed subtitles", scene: Scene{ExecutionMode: scriptpkg.SceneExecutionFixedMedia}, want: true},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -347,6 +347,7 @@ func TestSetSceneRenderExpectationsRequiresEnqueuer(t *testing.T) {
 	req.Source.Type = SourceClips
 	req.Source.ClipIDs = []string{"clip-0"}
 	req.Render.Enabled = true
+	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
 	scenes := []Scene{{ID: "scene-0", Index: 0, Clip: &ClipReference{ID: "clip-0"}}}
 	result := &GenerateResult{}
 

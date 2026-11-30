@@ -285,6 +285,7 @@ var (
 	localizedRenderErrorCapacity   = renderunits.LocalizedRenderErrorCapacity
 	fixedCaptionText               = renderunits.FixedCaptionText
 	fixedMediaNeedsLocalizedRender = renderunits.FixedMediaNeedsLocalizedRender
+	sceneNeedsLocalizedRender      = renderunits.SceneNeedsLocalizedRender
 	expectedRenderUnits            = renderunits.ExpectedRenderUnits
 	fixedMediaRenderUnits          = renderunits.FixedMediaRenderUnits
 	recordRenderStageProgress      = renderunits.RecordRenderStageProgress
