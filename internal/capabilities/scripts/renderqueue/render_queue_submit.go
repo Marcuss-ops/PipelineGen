@@ -69,7 +69,13 @@ func (e *QueueRenderEnqueuer) enqueueChrononPlan(ctx context.Context, plan capmo
 	if err != nil {
 		return contract.RenderReference{}, err
 	}
-	jobID := plan.PlanID
+	// A plan ID names the logical overlay item, but phrase chains can be
+	// regenerated while a durable run is retried. In that case the plan ID is
+	// stable even though the immutable render request changed, and the queue
+	// correctly rejects reusing the old job ID for the new spec. Bind normal
+	// render jobs to the exact wire payload: byte-identical retries keep the
+	// same idempotency identity, while changed specs get a distinct queue job.
+	jobID := fmt.Sprintf("%s:render:%s", plan.PlanID, digest.SHA256String(string(spec))[:16])
 	jobType := capmodel.JobTypeRender
 	if len(dynamicMapImportSpec) > 0 {
 		jobType = capmodel.JobTypeImport

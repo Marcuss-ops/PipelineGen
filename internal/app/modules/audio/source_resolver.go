@@ -30,6 +30,7 @@ import (
 
 	mediasub "github.com/Marcuss-ops/PipelineGen/internal/app/modules/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	drivepkg "github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
@@ -42,8 +43,11 @@ import (
 // Drive download into scratch. Delegates to the single
 // CanonicalAssetMaterializer — no second download path.
 type AudioAssetSourceAdapter struct {
-	assets    mediasub.AssetDetailsLookup
-	canonical AssetMaterializer
+	assets     mediasub.AssetDetailsLookup
+	canonical  AssetMaterializer
+	mediaProbe interface {
+		Probe(context.Context, string) (*mediaexec.MediaInfo, error)
+	}
 	// sfxPool is optional: it lists the indexed one-shot effects the random
 	// selector may choose from. When it is absent the selector keeps the
 	// built-in whoosh vocabulary.
@@ -71,6 +75,18 @@ func NewAudioAssetSourceAdapter(assets mediasub.AssetDetailsLookup, canonical As
 		adapter.sfxPool = pool[0]
 	}
 	return adapter
+}
+
+// SetClipAudioMediaProber binds the canonical media probe used to measure the
+// materialized clip itself. Catalog duration commonly describes the video
+// container; audio source windows must use the same measured duration the
+// renderer sees after decoding the file.
+func (r *AudioAssetSourceAdapter) SetClipAudioMediaProber(prober interface {
+	Probe(context.Context, string) (*mediaexec.MediaInfo, error)
+}) {
+	if r != nil {
+		r.mediaProbe = prober
+	}
 }
 
 // ListSoundEffectCandidates implements scripts.SoundEffectPoolSource. An
@@ -295,5 +311,16 @@ func (r *AudioAssetSourceAdapter) ResolveClipAudioAsset(ctx context.Context, ass
 	if err != nil {
 		return audio.ResolvedAudioAsset{}, fmt.Errorf("materialize clip %q: %w", assetID, err)
 	}
-	return audio.ResolvedAudioAsset{AssetID: a.ID, Path: result.LocalPath, DurationUS: a.Duration.Microseconds()}, nil
+	durationUS := a.Duration.Microseconds()
+	if r.mediaProbe != nil {
+		info, probeErr := r.mediaProbe.Probe(ctx, result.LocalPath)
+		if probeErr != nil {
+			return audio.ResolvedAudioAsset{}, fmt.Errorf("probe materialized clip %q audio source: %w", assetID, probeErr)
+		}
+		if info == nil || !info.HasAudio || info.Duration <= 0 {
+			return audio.ResolvedAudioAsset{}, fmt.Errorf("clip %q has no measurable audio stream", assetID)
+		}
+		durationUS = info.Duration.Microseconds()
+	}
+	return audio.ResolvedAudioAsset{AssetID: a.ID, Path: result.LocalPath, DurationUS: durationUS}, nil
 }

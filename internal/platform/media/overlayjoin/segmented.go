@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
@@ -37,7 +38,31 @@ var segmentDuration = 15 * time.Second
 // segments and run the canonical encoder once. Frames are produced by the same
 // filters in the same order, so the final encode sees the same pixels.
 func runSegmented(ctx context.Context, spec Spec, ffmpeg string) (Result, error) {
-	workDir, err := os.MkdirTemp(filepath.Dir(spec.OutputPath), ".overlayjoin-parts-")
+	workRoot := strings.TrimSpace(os.Getenv("OVERLAYJOIN_TEMP_DIR"))
+	if workRoot == "" {
+		workRoot = filepath.Dir(spec.OutputPath)
+	}
+	if err := os.MkdirAll(workRoot, 0o700); err != nil {
+		return Result{}, fmt.Errorf("overlayjoin: create temp root %s: %w", workRoot, err)
+	}
+	if os.Getenv("OVERLAYJOIN_KEEP_PARTS") == "" {
+		if err := cleanupStaleParts(workRoot, 24*time.Hour); err != nil {
+			return Result{}, fmt.Errorf("overlayjoin: clean stale temp directories in %s: %w", workRoot, err)
+		}
+	}
+	required, err := estimateIntermediateBytes(spec)
+	if err != nil {
+		return Result{}, fmt.Errorf("overlayjoin: estimate intermediate space: %w", err)
+	}
+	var fs syscall.Statfs_t
+	if err := syscall.Statfs(workRoot, &fs); err != nil {
+		return Result{}, fmt.Errorf("overlayjoin: inspect temp filesystem %s: %w", workRoot, err)
+	}
+	available := uint64(fs.Bavail) * uint64(fs.Bsize)
+	if required > 0 && uint64(required) > available {
+		return Result{}, fmt.Errorf("overlayjoin: insufficient temp space at %s: estimated intermediate requirement %d bytes, available %d bytes; set OVERLAYJOIN_TEMP_DIR to a filesystem with sufficient space", workRoot, required, available)
+	}
+	workDir, err := os.MkdirTemp(workRoot, ".overlayjoin-parts-")
 	if err != nil {
 		return Result{}, fmt.Errorf("overlayjoin: create parts dir: %w", err)
 	}
@@ -94,6 +119,67 @@ func runSegmented(ctx context.Context, spec Spec, ffmpeg string) (Result, error)
 		return Result{}, fmt.Errorf("overlayjoin: ffmpeg produced no output at %s", spec.OutputPath)
 	}
 	return Result{Path: spec.OutputPath, SizeBytes: info.Size(), DurationUS: spec.DurationUS}, nil
+}
+
+// cleanupStaleParts removes only abandoned work directories owned by this
+// renderer. Active renders are far shorter than the retention age, and every
+// invocation uses a unique directory, so concurrent jobs are left untouched.
+func cleanupStaleParts(root string, maxAge time.Duration) error {
+	entries, err := os.ReadDir(root)
+	if err != nil {
+		return err
+	}
+	cutoff := time.Now().Add(-maxAge)
+	for _, entry := range entries {
+		if !entry.IsDir() || !strings.HasPrefix(entry.Name(), ".overlayjoin-parts-") {
+			continue
+		}
+		info, err := entry.Info()
+		if err != nil {
+			return err
+		}
+		if info.ModTime().After(cutoff) {
+			continue
+		}
+		if err := os.RemoveAll(filepath.Join(root, entry.Name())); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// estimateIntermediateBytes reserves the uncompressed YUV420 frame footprint
+// for both the full normalized background and all segmented FFV1 parts. FFV1
+// usually compresses below this bound, but its output depends on source motion
+// and detail; using the raw frame footprint avoids starting a long render on a
+// tmpfs that cannot hold even the worst-case intermediates. A 10% allowance
+// covers container/index overhead.
+func estimateIntermediateBytes(spec Spec) (int64, error) {
+	if spec.DurationUS <= 0 || spec.Width <= 0 || spec.Height <= 0 || spec.fps() <= 0 {
+		return 0, fmt.Errorf("duration, dimensions, and frame rate must be positive")
+	}
+	const maxInt64 = int64(^uint64(0) >> 1)
+	if spec.DurationUS > (maxInt64-999_999)/int64(spec.fps()) {
+		return 0, fmt.Errorf("frame count overflows")
+	}
+	frames := (spec.DurationUS*int64(spec.fps()) + 999_999) / 1_000_000
+	width, height := int64(spec.Width), int64(spec.Height)
+	if width <= 0 || height <= 0 || width > maxInt64/height {
+		return 0, fmt.Errorf("frame dimensions overflow")
+	}
+	pixels := width * height
+	if pixels > maxInt64/3 {
+		return 0, fmt.Errorf("frame dimensions overflow")
+	}
+	frameBytes := pixels * 3 / 2
+	if frames <= 0 || frameBytes > maxInt64/frames/2 {
+		return 0, fmt.Errorf("intermediate byte estimate overflows")
+	}
+	bytes := frameBytes * frames * 2
+	if bytes > maxInt64-bytes/10 {
+		return 0, fmt.Errorf("intermediate byte estimate overflows")
+	}
+	return bytes + bytes/10, nil
 }
 
 // backgroundArgs renders the timeline canvas once, at the exact filter chain

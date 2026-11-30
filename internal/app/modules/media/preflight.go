@@ -115,7 +115,7 @@ func (a *preflightAdapter) Run(ctx context.Context, req scriptgen.GenerateReques
 		clipIDs = append(clipIDs, req.Outro.NormalizedClipIDs()...)
 	}
 
-	fixedClips := make([]scriptgen.FixedClipPreflight, 0, 4)
+	fixedClips := make([]scriptgen.FixedClipPreflight, 0, 4+len(req.ScriptParams.Segments))
 	fixedSections := make([]scriptgen.FixedSectionPreflight, 0, 2)
 	for _, fixedSection := range []struct {
 		name    string
@@ -136,6 +136,20 @@ func (a *preflightAdapter) Run(ctx context.Context, req scriptgen.GenerateReques
 		for _, clipID := range sectionClipIDs {
 			fixedClips = append(fixedClips, scriptgen.FixedClipPreflight{
 				ClipID: clipID, SourceInMS: playback.SourceInMS, SourceOutMS: playback.SourceOutMS,
+			})
+		}
+	}
+	// A no_voiceover segment plays the source clip's own audio. Its explicit
+	// duration is therefore an audio-source window, not just a video timeline
+	// hint. Measure the materialized media during this preflight and reject an
+	// overlong window before generation/audio compilation.
+	for _, segment := range req.ScriptParams.Segments {
+		if !segment.NoVoiceover {
+			continue
+		}
+		for _, clipID := range segment.ClipIDs {
+			fixedClips = append(fixedClips, scriptgen.FixedClipPreflight{
+				ClipID: clipID, SourceOutMS: segment.DurationMS,
 			})
 		}
 	}

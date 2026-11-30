@@ -225,6 +225,12 @@ func wireScriptGenerationMediaPreflight(runner *scriptgen.Runner, cfg *config.Co
 			sfxPool = wiringaudio.NewPostgresSoundEffectPool(root.MediaPostgres)
 		}
 		audioAdapter := wiringaudio.NewAudioAssetSourceAdapter(assetLookup, canonical, sfxPool)
+		if cfg != nil && root != nil {
+			audioAdapter.SetClipAudioMediaProber(rustexec.NewConfiguredVideoProcessor(
+				cfg.External.RustMusclesPath, cfg.External.FfmpegPath,
+				root.MediaExec.Policy, root.MediaExec.Profile, log,
+			))
+		}
 		runner.SetAudioAssetSource(audioAdapter)
 		runner.SetOverlayBackgroundSource(audioAdapter)
 		// Add canonical audio resolvers to the already-wired preflight without
