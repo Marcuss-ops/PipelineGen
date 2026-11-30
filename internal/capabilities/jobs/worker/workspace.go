@@ -12,7 +12,7 @@ type Workspace struct {
 
 func NewWorkspace(root string) (*Workspace, error) {
 	if root == "" {
-		root = filepath.Join(os.TempDir(), "pipelinegen")
+		return nil, fmt.Errorf("worker workspace: configured persistent root is required")
 	}
 	if err := os.MkdirAll(root, 0755); err != nil {
 		return nil, err

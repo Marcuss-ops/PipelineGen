@@ -1,7 +1,7 @@
 {
   "version": 3,
   "preset": "custom",
-  "correlation_id": "crime-today-agenda-rossa-carte-20261130-r3",
+  "correlation_id": "crime-today-agenda-rossa-carte-20261130-final-r1",
   "force_refresh": true,
   "items": [
     {
@@ -56,7 +56,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 52000
+            "duration_ms": 51810,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "saviano-apertura-02",
@@ -67,7 +80,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 58000
+            "duration_ms": 57805,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "saviano-apertura-03",
@@ -78,7 +104,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 33000
+            "duration_ms": 32802,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "saviano-apertura-04",
@@ -89,7 +128,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 48000
+            "duration_ms": 47800,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-01",
@@ -101,7 +153,20 @@
             ],
             "target_words": 105,
             "min_words": 87,
-            "max_words": 129
+            "max_words": 129,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-01",
@@ -112,7 +177,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 141000
+            "duration_ms": 141000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-02",
@@ -124,7 +202,20 @@
             ],
             "target_words": 105,
             "min_words": 87,
-            "max_words": 129
+            "max_words": 129,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-02",
@@ -135,7 +226,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 170000
+            "duration_ms": 170000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-03",
@@ -147,7 +251,20 @@
             ],
             "target_words": 105,
             "min_words": 87,
-            "max_words": 129
+            "max_words": 129,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-03",
@@ -158,7 +275,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 297000
+            "duration_ms": 297000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-04",
@@ -170,7 +300,20 @@
             ],
             "target_words": 105,
             "min_words": 87,
-            "max_words": 129
+            "max_words": 129,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-04",
@@ -181,7 +324,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 163000
+            "duration_ms": 163000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-05",
@@ -193,7 +349,20 @@
             ],
             "target_words": 105,
             "min_words": 87,
-            "max_words": 129
+            "max_words": 129,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-05",
@@ -204,7 +373,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 215000
+            "duration_ms": 215000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-06",
@@ -216,7 +398,20 @@
             ],
             "target_words": 105,
             "min_words": 87,
-            "max_words": 129
+            "max_words": 129,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-06",
@@ -227,7 +422,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 66000
+            "duration_ms": 66000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-07",
@@ -239,7 +447,20 @@
             ],
             "target_words": 72,
             "min_words": 54,
-            "max_words": 96
+            "max_words": 96,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-07",
@@ -250,7 +471,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 45000
+            "duration_ms": 45000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-08",
@@ -262,7 +496,20 @@
             ],
             "target_words": 72,
             "min_words": 54,
-            "max_words": 96
+            "max_words": 96,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-08",
@@ -273,7 +520,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 45000
+            "duration_ms": 45000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-09",
@@ -285,7 +545,20 @@
             ],
             "target_words": 83,
             "min_words": 65,
-            "max_words": 107
+            "max_words": 107,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-09",
@@ -296,7 +569,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 52000
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-10",
@@ -308,7 +594,20 @@
             ],
             "target_words": 100,
             "min_words": 82,
-            "max_words": 124
+            "max_words": 124,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-10",
@@ -319,7 +618,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 63000
+            "duration_ms": 63000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-11",
@@ -331,7 +643,20 @@
             ],
             "target_words": 92,
             "min_words": 74,
-            "max_words": 116
+            "max_words": 116,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-11",
@@ -342,7 +667,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 58000
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-12",
@@ -354,7 +692,20 @@
             ],
             "target_words": 72,
             "min_words": 54,
-            "max_words": 96
+            "max_words": 96,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "commentatore-12",
@@ -365,7 +716,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 45000
+            "duration_ms": 45000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-13",
@@ -377,7 +741,21 @@
             ],
             "target_words": 96,
             "min_words": 78,
-            "max_words": 120
+            "max_words": 120,
+            "duration_ms": 59810,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "saviano-documenti-13",
@@ -388,7 +766,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 60000
+            "duration_ms": 59810,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "contesto-14",
@@ -400,7 +791,21 @@
             ],
             "target_words": 76,
             "min_words": 58,
-            "max_words": 100
+            "max_words": 100,
+            "duration_ms": 47800,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "saviano-documenti-14",
@@ -411,7 +816,20 @@
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 48000
+            "duration_ms": 47800,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           },
           {
             "id": "epilogo-carte",
@@ -423,7 +841,20 @@
             ],
             "target_words": 440,
             "min_words": 390,
-            "max_words": 510
+            "max_words": 510,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           }
         ]
       },
@@ -441,7 +872,7 @@
             "vtt"
           ]
         },
-        "mix_policy": "voiceover_with_ducked_clip",
+        "mix_policy": "voiceover_only",
         "background_music": [
           {
             "asset_id": "bgm6",
@@ -471,7 +902,7 @@
         "render": {
           "enabled": true,
           "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
-          "drive_subfolder_name": "crime_today_de_gennaro_agenda-rossa-carte_20261130",
+          "drive_subfolder_name": "crime_today_de_gennaro_agenda-rossa-carte_20261130_master",
           "render_concurrency": 1,
           "background": {
             "mode": "none"
@@ -493,8 +924,19 @@
       },
       "media_mode": "clip_only",
       "overlay_categories": {
-        "phrases": "disabled"
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
       }
     }
-  ]
+  ],
+  "final_job": true
 }

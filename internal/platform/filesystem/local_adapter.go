@@ -48,11 +48,17 @@ import (
 // application-layer LocalFSPort interface structurally; the
 // // compile-time pin is enforced by the assert at the bottom of
 // this file (declared by the package consumer via explicit assertion).
-type LocalAdapter struct{}
+type LocalAdapter struct{ tempDir string }
 
 // NewLocal returns a fresh LocalAdapter. Safe to call concurrently;
 // the adapter is stateless.
-func NewLocal() *LocalAdapter { return &LocalAdapter{} }
+func NewLocal(tempDirs ...string) *LocalAdapter {
+	var tempDir string
+	if len(tempDirs) > 0 {
+		tempDir = tempDirs[0]
+	}
+	return &LocalAdapter{tempDir: tempDir}
+}
 
 // ── TempDirFS (test-only, in-memory-ish filesystem scoped to a temp dir) ──
 
@@ -140,5 +146,5 @@ func (l *LocalAdapter) CreateTemp(dir, pattern string) (string, io.WriteCloser, 
 
 // TempDir returns the default directory to use for temporary files.
 func (l *LocalAdapter) TempDir() string {
-	return os.TempDir()
+	return l.tempDir
 }

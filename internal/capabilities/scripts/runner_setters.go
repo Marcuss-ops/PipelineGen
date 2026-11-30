@@ -257,6 +257,14 @@ func (r *Runner) SetFinalAudioCacheDir(dir string) {
 	r.finalAudioCacheAllRuns = finalAudioCacheAllRunsFromEnv()
 }
 
+// SetWorkspaceTempRoot supplies the persistent root used by large transient
+// artifacts produced while a script run is in progress.
+func (r *Runner) SetWorkspaceTempRoot(root string) {
+	if r != nil {
+		r.workspaceTempRoot = strings.TrimSpace(root)
+	}
+}
+
 // finalAudioCacheAllRunsEnv is the rollback switch for the non-final gate. The
 // compiled plan hash — not the run class — is the work identity, so the default
 // is every run; "=0" restores the historical final_job-only behaviour without

@@ -417,12 +417,12 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 	return tryRegisterModule(registry, log, sd)
 }
 
-func newRemoteFinalJobAdapter(root *ComposeRoot) (*scriptwiring.RemoteFinalJobAdapter, error) {
+func newRemoteFinalJobAdapter(root *ComposeRoot, tempRoot string) (*scriptwiring.RemoteFinalJobAdapter, error) {
 	if root == nil || root.MediaPostgres == nil || root.Drive == nil || root.Drive.Reader == nil {
 		return nil, fmt.Errorf("remote final-job handoff requires the media SSOT and Drive stock reader")
 	}
 	return scriptwiring.NewRemoteFinalJobAdapterFromEnvironment(
-		pgmedia.NewMediaSearcher(root.MediaPostgres), root.Drive.Reader,
+		pgmedia.NewMediaSearcher(root.MediaPostgres), root.Drive.Reader, tempRoot,
 	)
 }
 
@@ -432,7 +432,7 @@ func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, 
 		log.Warn("remote final-job handoff SIMULATED (" + scriptwiring.FakeFinalJobEnv + "=1): no render will be dispatched; timings cover the LOCAL pipeline only")
 		return nil
 	}
-	remoteFinalJob, err := newRemoteFinalJobAdapter(root)
+	remoteFinalJob, err := newRemoteFinalJobAdapter(root, cfg.Storage.TempPath())
 	if err != nil {
 		log.Warn("remote final-job handoff unavailable; final_job=true requests will fail closed", zap.Error(err))
 		return nil

@@ -42,9 +42,15 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 	if inspection == nil {
 		return scriptapi.AssetPreflightFact{}, false, nil
 	}
-	driveLink := metadataString(inspection.Metadata, "drive_link")
+	localPath, driveLink := resolveInspectionLocations(inspection)
+	if localPath == "" {
+		localPath = metadataString(inspection.Metadata, "local_path")
+	}
 	if driveLink == "" {
-		driveLink = urlutil.DriveFileURL(metadataString(inspection.Metadata, "drive_file_id"))
+		driveLink = metadataString(inspection.Metadata, "drive_link")
+		if driveLink == "" {
+			driveLink = urlutil.DriveFileURL(metadataString(inspection.Metadata, "drive_file_id"))
+		}
 	}
 	return scriptapi.AssetPreflightFact{
 		ClipID:         inspection.ID,
@@ -59,9 +65,42 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 		// assente" from "drive link assente" instead of collapsing them.
 		HasLocalFile: inspection.HasLocalFile,
 		HasDriveFile: inspection.HasDriveFile,
-		LocalPath:    metadataString(inspection.Metadata, "local_path"),
+		LocalPath:    localPath,
 		DriveLink:    driveLink,
 	}, true, nil
+}
+
+func resolveInspectionLocations(inspection *operator.AssetInspection) (localPath, driveLink string) {
+	if inspection == nil {
+		return "", ""
+	}
+	for _, location := range inspection.Locations {
+		if location == nil {
+			continue
+		}
+		switch strings.ToLower(strings.TrimSpace(string(location.LocationKind))) {
+		case "local":
+			if localPath == "" {
+				localPath = strings.TrimPrefix(strings.TrimSpace(location.URI), "file://")
+			}
+		case "drive":
+			if driveLink == "" {
+				driveLink = strings.TrimSpace(location.AccessURL)
+				if driveLink == "" {
+					driveLink = urlutil.DriveFileURL(location.ExternalID)
+				}
+				if driveLink == "" {
+					uri := strings.TrimSpace(location.URI)
+					if strings.HasPrefix(strings.ToLower(uri), "drive://") {
+						driveLink = urlutil.DriveFileURL(strings.TrimPrefix(uri, "drive://"))
+					} else {
+						driveLink = uri
+					}
+				}
+			}
+		}
+	}
+	return localPath, driveLink
 }
 
 // metadataString reads one string entry from the raw metadata_json map. The

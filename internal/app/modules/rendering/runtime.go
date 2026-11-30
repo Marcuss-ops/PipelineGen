@@ -64,7 +64,7 @@ func BuildRenderingRuntime(cfg *config.Config, log *zap.Logger) (*RenderingRunti
 		return nil, nil, fmt.Errorf("rendering runtime: config and logger are required")
 	}
 	cacheRoot := os.Getenv("RENDERINGGEN_CACHE_ROOT")
-	baseRoot := filepath.Join(os.TempDir(), "pipelinegen", "renderinggen")
+	baseRoot := filepath.Join(cfg.Storage.TempPath(), "pipelinegen", "renderinggen")
 	if cacheRoot == "" {
 		cacheRoot = filepath.Join(baseRoot, "cache")
 	}
@@ -118,6 +118,7 @@ func BuildRenderingRuntime(cfg *config.Config, log *zap.Logger) (*RenderingRunti
 		Gate:     gate,
 		Prober:   prober,
 		Version:  os.Getenv("RENDERINGGEN_VERSION"),
+		TempRoot: cfg.Storage.TempPath(),
 	})
 	if err != nil {
 		return nil, nil, err

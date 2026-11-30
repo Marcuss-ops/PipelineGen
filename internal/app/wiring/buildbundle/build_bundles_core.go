@@ -275,7 +275,7 @@ func BuildUtilityBundle(cfg *config.Config, db *storage.SQLiteDB, jobsDB *storag
 
 	// FASE 6: severe readiness probes (temp, tts, drive_root, ollama, outbox).
 	// Temp + TTS + Drive root are wired inline below.
-	rc = rc.WithTempPath(cfg.Storage.DataDir).
+	rc = rc.WithTempPath(cfg.Storage.TempPath()).
 		WithTTSChecker(processinfra.NewTTSChecker("", cfg.Paths.PythonScriptsDir))
 
 	// Outbox worker pool liveness (July 2026): checks that the

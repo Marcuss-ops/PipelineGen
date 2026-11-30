@@ -70,7 +70,7 @@ func TestRenderHandlerEmitsManifestWithDriveOverlayMetadata(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h, err := NewHandlerSet(HandlerSetDeps{Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
+	h, err := NewHandlerSet(HandlerSetDeps{TempRoot: t.TempDir(), Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -154,7 +154,7 @@ func TestRenderHandler_ProbeSHA256AndSizeMatchFileBytes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h, err := NewHandlerSet(HandlerSetDeps{Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
+	h, err := NewHandlerSet(HandlerSetDeps{TempRoot: t.TempDir(), Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -207,7 +207,7 @@ func TestPrepareHandlerConsumesPrepareRequest(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h, err := NewHandlerSet(HandlerSetDeps{Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
+	h, err := NewHandlerSet(HandlerSetDeps{TempRoot: t.TempDir(), Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -252,7 +252,7 @@ func TestPrepareHandlerRejectsFrozenIntent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h, err := NewHandlerSet(HandlerSetDeps{Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
+	h, err := NewHandlerSet(HandlerSetDeps{TempRoot: t.TempDir(), Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -283,7 +283,7 @@ func TestRenderHandlerAlwaysRendersFreshOverlay(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h, err := NewHandlerSet(HandlerSetDeps{Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
+	h, err := NewHandlerSet(HandlerSetDeps{TempRoot: t.TempDir(), Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -316,7 +316,7 @@ func TestRenderHandler_RejectsMediaContractViolation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h, err := NewHandlerSet(HandlerSetDeps{Cache: cache, Renderer: r, Gate: gate, Prober: &audioViolatingProber{}, Version: "test-renderer"})
+	h, err := NewHandlerSet(HandlerSetDeps{TempRoot: t.TempDir(), Cache: cache, Renderer: r, Gate: gate, Prober: &audioViolatingProber{}, Version: "test-renderer"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -340,7 +340,7 @@ func TestRenderHandler_ProbeFailureFailsClosed(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h, err := NewHandlerSet(HandlerSetDeps{Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{err: errors.New("probe unavailable")}, Version: "test-renderer"})
+	h, err := NewHandlerSet(HandlerSetDeps{TempRoot: t.TempDir(), Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{err: errors.New("probe unavailable")}, Version: "test-renderer"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -393,7 +393,7 @@ func TestOverlayHandlersMapRenderingGenPhasesToCanonicalRun(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h, err := NewHandlerSet(HandlerSetDeps{Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
+	h, err := NewHandlerSet(HandlerSetDeps{TempRoot: t.TempDir(), Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -447,7 +447,7 @@ func TestOverlayPrepareMapsMaterializeToCanonicalRun(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h, err := NewHandlerSet(HandlerSetDeps{Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
+	h, err := NewHandlerSet(HandlerSetDeps{TempRoot: t.TempDir(), Cache: cache, Renderer: r, Gate: gate, Prober: &fakeProber{}, Version: "test-renderer"})
 	if err != nil {
 		t.Fatal(err)
 	}

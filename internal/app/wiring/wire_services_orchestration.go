@@ -44,6 +44,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/app/knobs"
@@ -82,6 +83,12 @@ import (
 // glance and the gates (validateIndexerCompatibility +
 // CollectionManager-nil) are consolidated.
 func WireServices(cfg *config.Config, log *zap.Logger, mode string) (*AppDeps, error) {
+	if cfg == nil || strings.TrimSpace(cfg.Storage.TempPath()) == "" {
+		return nil, fmt.Errorf("wire services: configured persistent temp root is required")
+	}
+	if err := os.MkdirAll(cfg.Storage.TempPath(), 0o755); err != nil {
+		return nil, fmt.Errorf("wire services: create configured temp root %q: %w", cfg.Storage.TempPath(), err)
+	}
 	// The knob inventory is the first thing a boot says: every non-default
 	// override is named, and a VELOX_* variable the registry does not know is
 	// warned about instead of silently changing behaviour. Both reads come
@@ -154,11 +161,12 @@ func WireServices(cfg *config.Config, log *zap.Logger, mode string) (*AppDeps, e
 	// The capability owns the ports; these adapters are the only place that
 	// knows the SQLite projections behind them (see
 	// app/modules/registry/asset_transfer_adapters.go).
-	assetSvc := jobsapi.NewAssetTransferService(
+	assetSvc := jobsapi.NewAssetTransferServiceWithUploadRoot(
 		registrywiring.NewWorkerOutputStore(root.Search.AssetIndexService),
 		root.MediaAssetDetailsLookup(),
 		registrywiring.NewImageAssetLookup(root.Repos.ImageRepo),
 		registrywiring.NewVoiceoverLookup(root.Repos.VoiceoverRepo),
+		filepath.Join(cfg.Storage.TempPath(), "pipelinegen", "worker-uploads"),
 		log,
 	)
 	// PR-SOURCESTAGER-CONSOLIDATE (July 2026): wire the canonical

@@ -52,6 +52,7 @@ func (r *Router) registerHealthRoutes(engine *gin.Engine, log *zap.Logger) *tran
 	// port owners. Wired unconditionally — identity is process-local state,
 	// not an optional capability.
 	healthHandler.SetBuildInfo(buildinfo.Current)
+	healthHandler.SetTempRoot(r.cfg.TempPath)
 	// Overlay render cache runtime status (enabled/wired/epoch/reason). The
 	// accessor is process-local state set by the composition root while wiring
 	// the script render runtime, so the health surface reflects the SAME cache

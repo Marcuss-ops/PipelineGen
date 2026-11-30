@@ -216,6 +216,9 @@ func BuildScriptGenerationRuntime(cfg *config.Config, root *ComposeRoot, runRepo
 	if err := validateScriptGenerationRuntime(cfg, root, runRepo); err != nil {
 		return nil, err
 	}
+	if err := scriptgen.CleanupStaleFinalJoinRuns(cfg.Storage.TempPath()); err != nil {
+		return nil, fmt.Errorf("script generation startup temp sweep: %w", err)
+	}
 	mediaSampler, audioRenderer, err := buildScriptGenerationMedia(cfg, root, log)
 	if err != nil {
 		return nil, err
@@ -241,6 +244,8 @@ func BuildScriptGenerationRuntime(cfg *config.Config, root *ComposeRoot, runRepo
 		Preset: kernelmedia.CanonicalVideoPreset,
 		CRF:    kernelmedia.CanonicalVideoCRF,
 	})
+	runner.SetOverlayJoinTempRoot(cfg.Storage.TempPath())
+	runner.SetWorkspaceTempRoot(cfg.Storage.TempPath())
 	// The local render lane produces one certified clip per overlay item; the
 	// join needs those exact bytes back from the object store to place them on
 	// the plan timeline. Wiring the fetcher is what turns a render-enabled job

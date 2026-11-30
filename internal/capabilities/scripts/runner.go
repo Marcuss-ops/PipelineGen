@@ -48,6 +48,8 @@ type Runner struct {
 	// the historical audio-only deliverable (no join, no failure).
 	overlayClipFetcher  OverlayClipFetcher
 	overlayJoinEncoder  mediaexec.EncoderPolicy
+	overlayJoinTempRoot string
+	workspaceTempRoot   string
 	scriptPersistence   ScriptPersistence
 	recorder            ExecutionRecorder
 	sceneCommitObserver SceneCommitObserver

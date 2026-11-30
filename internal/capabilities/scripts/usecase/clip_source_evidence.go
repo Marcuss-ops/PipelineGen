@@ -142,11 +142,12 @@ func (c *ClipSourceBuilder) appendClipDetail(details map[string]scriptpkg.ClipDe
 	// exactly once through the canonical EvidenceResolver.
 	desc := resolveClipEvidence(clip, transcript).Text
 	startMs, endMs := clipTimeline(clip)
-	if startMs < 0 {
-		startMs = parseMetadataMs(clip.GetMetadataString("start_ms"))
-	}
-	if endMs < 0 {
-		endMs = parseMetadataMs(clip.GetMetadataString("end_ms"))
+	originStartMs := metadataMillis(clip, "start_ms")
+	originEndMs := metadataMillis(clip, "end_ms")
+	if startMs < 0 || endMs < 0 {
+		// Zero/zero means no physical trim was certified yet. Origin timestamps
+		// remain available in their dedicated provenance fields below.
+		startMs, endMs = 0, 0
 	}
 	details[id] = scriptpkg.ClipDetail{
 		Name:            clipDisplayName(clip, id),
@@ -155,6 +156,8 @@ func (c *ClipSourceBuilder) appendClipDetail(details map[string]scriptpkg.ClipDe
 		Tags:            append([]string(nil), clip.Tags...),
 		StartMs:         startMs,
 		EndMs:           endMs,
+		OriginStartMs:   originStartMs,
+		OriginEndMs:     originEndMs,
 		TotalDurationMs: clip.Duration.Milliseconds(),
 		DriveLink:       canonicalClipDriveLink(clip),
 		LocalPath:       strings.TrimSpace(clip.LocalPath()),

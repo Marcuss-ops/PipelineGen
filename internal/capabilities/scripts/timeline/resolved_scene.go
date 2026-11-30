@@ -113,6 +113,9 @@ func ResolveScenes(scenes []contract.Scene, language contract.Language, mode aud
 		if scene.ExecutionMode.IsFixedMedia() {
 			intents = protectedFixedAudioIntents(intents)
 		}
+		if err := validateAudioSourceWindows(scene, intents); err != nil {
+			return nil, err
+		}
 		durationUS, err := durationResolver.Resolve(scene, mode, clipBound, intents, func() int64 {
 			if vo != nil {
 				return vo.DurationUS
@@ -149,6 +152,34 @@ func ResolveScenes(scenes []contract.Scene, language contract.Language, mode aud
 		startUS += durationUS
 	}
 	return resolved, nil
+}
+
+func validateAudioSourceWindows(scene contract.Scene, intents []audio.AudioIntent) error {
+	clips := scene.Clips
+	if len(clips) == 0 && scene.Clip != nil {
+		clips = []*contract.ClipReference{scene.Clip}
+	}
+	durations := make(map[string]int64, len(clips))
+	for _, clip := range clips {
+		if clip != nil && clip.ID != "" && clip.DurationUS > 0 {
+			durations[clip.ID] = clip.DurationUS
+		}
+	}
+	for _, intent := range intents {
+		if intent.Mode != audio.AudioClip || intent.ClipAssetID == "" {
+			continue
+		}
+		duration := durations[intent.ClipAssetID]
+		if duration <= 0 || intent.SourceDurationUS <= 0 {
+			continue
+		}
+		if intent.SourceInUS < 0 || intent.SourceInUS > duration || intent.SourceDurationUS > duration-intent.SourceInUS+40_000 {
+			return fmt.Errorf("scene %s clip %s: source window [%d..%d]ms exceeds physical asset duration %dms",
+				scene.ID, intent.ClipAssetID, intent.SourceInUS/1000,
+				(intent.SourceInUS+intent.SourceDurationUS)/1000, duration/1000)
+		}
+	}
+	return nil
 }
 
 // fitVideoSegmentsToScene clamps the materialized clip windows to the sealed
@@ -271,6 +302,10 @@ func resolvedVideos(scene contract.Scene, intents []audio.AudioIntent) ([]audio.
 		inUS, durationUS := clipVisualWindowUS(clip, intents)
 		if durationUS <= 0 {
 			return nil, fmt.Errorf("scene %s clip %s has no usable duration", scene.ID, clip.ID)
+		}
+		if clip.DurationUS > 0 && (inUS < 0 || inUS > clip.DurationUS || durationUS > clip.DurationUS-inUS+40_000) {
+			return nil, fmt.Errorf("scene %s clip %s: source window [%d..%d]ms exceeds physical asset duration %dms",
+				scene.ID, clip.ID, inUS/1000, (inUS+durationUS)/1000, clip.DurationUS/1000)
 		}
 		videos = append(videos, audio.VideoSegment{AssetID: clip.ID, SourceInUS: inUS, SourceDurationUS: durationUS, TimelineOffsetUS: offset, TimelineDurationUS: durationUS})
 		offset += durationUS

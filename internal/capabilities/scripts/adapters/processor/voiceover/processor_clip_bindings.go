@@ -294,6 +294,8 @@ func applyExplicitSegmentClipBindings(scenes []scriptpkg.SpecScene, plan *script
 				SubtitleFileID:  detail.SubtitleFileID,
 				StartMs:         detail.StartMs,
 				EndMs:           detail.EndMs,
+				OriginStartMs:   detail.OriginStartMs,
+				OriginEndMs:     detail.OriginEndMs,
 				DurationMs:      scriptpkg.ClipDurationMs(detail.StartMs, detail.EndMs),
 				TotalDurationMs: detail.TotalDurationMs,
 			}
@@ -356,6 +358,10 @@ func enrichClipBindings(scenes []scriptpkg.SpecScene, plan *scriptpkg.ResolvedGe
 					if binding.StartMs == 0 && binding.EndMs == 0 {
 						binding.StartMs = detail.StartMs
 						binding.EndMs = detail.EndMs
+					}
+					if binding.OriginStartMs == 0 && binding.OriginEndMs == 0 {
+						binding.OriginStartMs = detail.OriginStartMs
+						binding.OriginEndMs = detail.OriginEndMs
 					}
 				}
 				if binding.ClipTitle == "" {

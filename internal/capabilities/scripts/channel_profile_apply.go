@@ -196,6 +196,13 @@ func applyOverlayBackgroundSelection(req *contract.GenerateRequest, policy media
 		}
 		return nil
 	}
+	// Explicit mode=none is caller intent. A blank overlay background would
+	// make the legacy channel policy add a looping plate silently.
+	if background := req.Render.Background; background != nil && overlayBackgroundSelectionIsBlank(req.OverlayBackground) &&
+		strings.EqualFold(strings.TrimSpace(background.Mode), "none") {
+		req.OverlayBackground = &scriptpkg.OverlayBackgroundSpec{Kind: "color", Color: []float64{0, 0, 0, 1}}
+		return nil
+	}
 	if !overlayBackgroundSelectionIsBlank(req.OverlayBackground) {
 		return nil
 	}

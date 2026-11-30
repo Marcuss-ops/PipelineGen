@@ -34,6 +34,16 @@ type VidRushMaterializationProcessor struct {
 	// address, so a durable portrait whose bytes are already on this host is
 	// bound from the CAS instead of being fetched from Drive again.
 	contentStore EntityImageContentStore
+	tempRoot     string
+}
+
+// WithTempRoot binds cleanup of provider downloads to the configured persistent
+// scratch root used by the application and its TMPDIR compatibility setting.
+func (p *VidRushMaterializationProcessor) WithTempRoot(root string) *VidRushMaterializationProcessor {
+	if p != nil {
+		p.tempRoot = strings.TrimSpace(root)
+	}
+	return p
 }
 
 // WithCASStore installs the content-addressed store read side. Optional: a

@@ -193,7 +193,7 @@ func BuildCreatorRuntime(cfg *config.Config, log *zap.Logger) (*CreatorRuntime, 
 	}
 
 	// Workspace ─────────────────────────────────────
-	workspaceRoot := filepath.Join(os.TempDir(), "pipelinegen", "creator")
+	workspaceRoot := filepath.Join(cfg.Storage.TempPath(), "pipelinegen", "creator")
 	ws, err := worker.NewWorkspace(workspaceRoot)
 	if err != nil {
 		return nil, nil, fmt.Errorf("creator workspace: %w", err)
@@ -265,6 +265,7 @@ func BuildCreatorRuntime(cfg *config.Config, log *zap.Logger) (*CreatorRuntime, 
 	generateMany := usecase.NewGenerateManyUseCase(log)
 	generateMany.SetConcurrency(normCfg.MaxBatchWorkers)
 	genJobHandler := scriptjobs.NewGenerateJobHandler(generateOne, generateMany, log)
+	genJobHandler.SetArtifactTempRoot(cfg.Storage.TempPath())
 
 	// Build dispatcher + registry ───────────────────
 	dispatcher := appjobs.NewDispatcher()

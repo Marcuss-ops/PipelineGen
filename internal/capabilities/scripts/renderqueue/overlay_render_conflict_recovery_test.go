@@ -13,6 +13,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 )
 
 // conflictReplayQueueClient rejects the first submit as an identity conflict
@@ -102,5 +104,66 @@ func TestOverlayEnqueueKeepsConflictWhenStoredSpecDiffers(t *testing.T) {
 	}
 	if _, err := enqueuer.enqueueChrononPlan(context.Background(), plan, nil); !errors.Is(err, ErrRenderRequestConflict) {
 		t.Fatalf("different stored spec must stay a conflict, got %v", err)
+	}
+}
+
+type recordingIdentityQueueClient struct {
+	submitted []RenderQueueJob
+	artifact  RenderArtifact
+}
+
+func (c *recordingIdentityQueueClient) Submit(_ context.Context, job RenderQueueJob) error {
+	c.submitted = append(c.submitted, job)
+	return nil
+}
+
+func (c *recordingIdentityQueueClient) Get(_ context.Context, id string) (RenderQueueJob, error) {
+	for _, job := range c.submitted {
+		if job.ID == id {
+			artifact := c.artifact
+			job.State = RenderQueueStateCompleted
+			job.Artifact = &artifact
+			return job, nil
+		}
+	}
+	return RenderQueueJob{}, errors.New("job not found")
+}
+
+func TestOverlayEnqueueSubmitsChangedSpecUnderSamePlanIDAsNewJob(t *testing.T) {
+	t.Setenv(OverlayRenderCacheKillSwitch, "1")
+	client := &recordingIdentityQueueClient{artifact: conflictReplayArtifact()}
+	enqueuer, err := NewQueueRenderEnqueuer(client)
+	if err != nil {
+		t.Fatalf("NewQueueRenderEnqueuer: %v", err)
+	}
+	enqueuer.SetPollInterval(time.Millisecond)
+
+	plan := manifestTestPlan()
+	for i := range plan.Items {
+		plan.Items[i].StartMs = plan.Items[i].StartUS / 1000
+		plan.Items[i].EndMs = (plan.Items[i].StartUS + plan.Items[i].DurationUS + 999) / 1000
+	}
+	if _, err := enqueuer.enqueueChrononPlan(context.Background(), plan, nil); err != nil {
+		t.Fatalf("first enqueue: %v", err)
+	}
+	if _, err := enqueuer.enqueueChrononPlan(context.Background(), plan, nil); err != nil {
+		t.Fatalf("identical replay enqueue: %v", err)
+	}
+	changed := plan
+	changed.Items = append([]capmodel.OverlayItem(nil), plan.Items...)
+	changed.Items[0].StartUS += 500_000
+	changed.Items[0].StartMs += 500
+	if _, err := enqueuer.enqueueChrononPlan(context.Background(), changed, nil); err != nil {
+		t.Fatalf("changed-spec enqueue under stable PlanID: %v", err)
+	}
+	if len(client.submitted) != 3 {
+		t.Fatalf("submitted jobs = %d, want first + identical replay + changed spec", len(client.submitted))
+	}
+	first, replay, changedJob := client.submitted[0], client.submitted[1], client.submitted[2]
+	if first.ID != replay.ID || string(first.OverlaySpec) != string(replay.OverlaySpec) {
+		t.Fatalf("byte-identical replay changed queue identity or spec: first=%s replay=%s", first.ID, replay.ID)
+	}
+	if changedJob.ID == first.ID || string(changedJob.OverlaySpec) == string(first.OverlaySpec) {
+		t.Fatalf("changed phrase-chain spec reused its old queue identity: id=%s", changedJob.ID)
 	}
 }

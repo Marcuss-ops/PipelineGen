@@ -43,7 +43,7 @@ func TestDownloadFinalArtifactVerifiesAndReuses(t *testing.T) {
 	}))
 	defer server.Close()
 
-	adapter := &RemoteFinalJobAdapter{
+	adapter := &RemoteFinalJobAdapter{tempRoot: t.TempDir(),
 		artifactToken: "test-admin-token",
 		client:        &remotejob.Client{HTTP: server.Client()},
 	}
@@ -98,7 +98,7 @@ func TestWithDownloadedArtifactMeasuresTransferAndRecordsOperation(t *testing.T)
 	}))
 	defer server.Close()
 
-	adapter := &RemoteFinalJobAdapter{
+	adapter := &RemoteFinalJobAdapter{tempRoot: t.TempDir(),
 		artifactToken: "test-admin-token",
 		client:        &remotejob.Client{HTTP: server.Client()},
 	}
@@ -174,7 +174,7 @@ func TestWithDownloadedArtifactRequiresArtifactToken(t *testing.T) {
 	}))
 	defer server.Close()
 
-	adapter := &RemoteFinalJobAdapter{client: &remotejob.Client{HTTP: server.Client()}}
+	adapter := &RemoteFinalJobAdapter{tempRoot: t.TempDir(), client: &remotejob.Client{HTTP: server.Client()}}
 	receipt, err := adapter.withDownloadedArtifact(context.Background(), scriptgen.RemoteFinalJobResult{
 		JobID:       "job-no-token",
 		Status:      "SUCCEEDED",
@@ -197,7 +197,7 @@ func TestDownloadFinalArtifactRemovesPartialOnFailure(t *testing.T) {
 		_, _ = w.Write([]byte("tampered"))
 	}))
 	defer server.Close()
-	adapter := &RemoteFinalJobAdapter{
+	adapter := &RemoteFinalJobAdapter{tempRoot: t.TempDir(),
 		artifactToken: "test-admin-token",
 		client:        &remotejob.Client{HTTP: server.Client()},
 	}
@@ -219,7 +219,7 @@ func TestDownloadFinalArtifactRejectsHashMismatch(t *testing.T) {
 		_, _ = w.Write([]byte("tampered"))
 	}))
 	defer server.Close()
-	adapter := &RemoteFinalJobAdapter{
+	adapter := &RemoteFinalJobAdapter{tempRoot: t.TempDir(),
 		artifactToken: "test-admin-token",
 		client:        &remotejob.Client{HTTP: server.Client()},
 	}
@@ -270,7 +270,7 @@ func TestDownloadFinalArtifactUsesParallelRanges(t *testing.T) {
 
 	t.Setenv("VELOX_ARTIFACT_DOWNLOAD_CONNECTIONS", "4")
 	t.Setenv("VELOX_ARTIFACT_DOWNLOAD_PARALLEL_MIN_BYTES", "1024")
-	adapter := &RemoteFinalJobAdapter{
+	adapter := &RemoteFinalJobAdapter{tempRoot: t.TempDir(),
 		artifactToken: "test-admin-token",
 		client:        &remotejob.Client{HTTP: server.Client()},
 	}
@@ -319,8 +319,9 @@ func TestDownloadFinalArtifactResumesPartialFile(t *testing.T) {
 
 	t.Setenv("VELOX_ARTIFACT_DOWNLOAD_CONNECTIONS", "1")
 	jobID := "job-resume-part"
+	tempRoot := t.TempDir()
 	seed := digest.SHA256Sum([]byte(jobID + "|" + wantSHA + "|" + server.URL))
-	path := filepath.Join(os.TempDir(), "pipelinegen-final-"+hex.EncodeToString(seed[:8])+".mp4")
+	path := filepath.Join(tempRoot, "pipelinegen-final-"+hex.EncodeToString(seed[:8])+".mp4")
 	partPath := path + ".part"
 	half := len(payload) / 2
 	if err := os.WriteFile(partPath, payload[:half], 0o600); err != nil {
@@ -328,7 +329,7 @@ func TestDownloadFinalArtifactResumesPartialFile(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = os.Remove(path); _ = os.Remove(partPath) })
 
-	adapter := &RemoteFinalJobAdapter{
+	adapter := &RemoteFinalJobAdapter{tempRoot: tempRoot,
 		artifactToken: "test-admin-token",
 		client:        &remotejob.Client{HTTP: server.Client()},
 	}

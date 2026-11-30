@@ -182,6 +182,7 @@ func buildScriptUseCases(
 
 	// ── Generate job handler ────────────────────────────────────
 	genJobHandler := jobs.NewGenerateJobHandler(oneUC, manyUC, log)
+	genJobHandler.SetArtifactTempRoot(cfg.Storage.TempPath())
 
 	return oneUC, manyUC, genJobHandler, nil
 }

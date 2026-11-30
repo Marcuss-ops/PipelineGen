@@ -268,7 +268,7 @@ func registerScriptPostProcessors(
 	// The CAS read side lets a recycled catalog image name the local copy of
 	// its bytes instead of re-downloading them from Drive.
 	contentStore := vidrushwiring.BuildVidRushCASStore(cfg, log)
-	if !ppReg.Register(adapters.NewVidRushMaterializationProcessorWithCatalog(vidRushProviders, vidRushFinalizer, vidRushCache, entityImageCatalogRepo, ppReg.TimingMetrics()).WithCASStore(contentStore)) {
+	if !ppReg.Register(adapters.NewVidRushMaterializationProcessorWithCatalog(vidRushProviders, vidRushFinalizer, vidRushCache, entityImageCatalogRepo, ppReg.TimingMetrics()).WithCASStore(contentStore).WithTempRoot(cfg.Storage.TempPath())) {
 		return fmt.Errorf("register vidrush materialization processor: composition bug")
 	}
 	log.Info("VidRushMaterializationProcessor wired through the canonical provider registry")

@@ -106,6 +106,66 @@ func TestApplySegmentNoVoiceoverScenesUsesKnownClipDurationWhenEditorialDuration
 	}
 }
 
+func TestCutClipOriginRangeSurvivesNarratedThenFixedSceneAudioCompilation(t *testing.T) {
+	const clipID = "7BVZlFKYz3k_main_07_part01"
+	// The catalog evidence retains the parent's YouTube coordinates separately;
+	// both scene bindings below must use only the already-cut 60.010s file.
+	clipForNarration := &ClipReference{ID: clipID, DurationUS: 60_010_000, SourceInMS: 0, SourceOutMS: 60_010}
+	clipForCutaway := &ClipReference{ID: clipID, DurationUS: 60_010_000, SourceInMS: 0, SourceOutMS: 60_010}
+	req := GenerateRequest{
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{
+			{ID: "contesto-10", ClipIDs: []string{clipID}},
+			{ID: "saviano-documenti-10", NoVoiceover: true, DurationMS: 59_810, ClipIDs: []string{clipID}},
+		}},
+	}
+	scenes := []Scene{
+		{
+			ID: "contesto-10", Index: 0, ExecutionMode: scriptpkg.SceneExecutionGenerated, DurationUS: 60_010_000, DurationMS: 60_010,
+			Clip: clipForNarration, Clips: []*ClipReference{clipForNarration},
+			AudioIntents: []capabilityaudio.AudioIntent{
+				{Mode: capabilityaudio.AudioVoiceover, VoiceoverAssetID: "narration", SourceDurationUS: 60_010_000, TimelineDurationUS: 60_010_000},
+				{Mode: capabilityaudio.AudioClip, ClipAssetID: clipID, SourceInUS: 0, SourceDurationUS: 60_010_000, TimelineDurationUS: 60_010_000, UseOriginalAudio: true},
+			},
+		},
+		{
+			ID: "saviano-documenti-10", Index: 1, DurationUS: 59_810_000, DurationMS: 59_810,
+			Clip: clipForCutaway, Clips: []*ClipReference{clipForCutaway},
+			AudioIntents: []capabilityaudio.AudioIntent{{Mode: capabilityaudio.AudioClip, ClipAssetID: clipID, SourceInUS: 0, SourceDurationUS: 59_810_000, TimelineDurationUS: 59_810_000, UseOriginalAudio: true}},
+		},
+	}
+	applySegmentNoVoiceoverScenes(req, scenes)
+	if scenes[0].ExecutionMode.IsFixedMedia() || !scenes[1].ExecutionMode.IsFixedMedia() {
+		t.Fatalf("scene modes = %q / %q, want narrated then fixed-media cutaway", scenes[0].ExecutionMode, scenes[1].ExecutionMode)
+	}
+	for i, scene := range scenes {
+		clip := scene.Clip
+		if clip == nil || clip.SourceInMS != 0 || clip.SourceOutMS > 60_010 {
+			t.Fatalf("scene %d physical source window = %+v, want [0..60010]ms", i, clip)
+		}
+	}
+	resolved, err := ResolveScenes(scenes, "it", capabilityaudio.AudioModeCombinedTimeline, false)
+	if err != nil {
+		t.Fatalf("resolve narrated + fixed cut-clip scenes: %v", err)
+	}
+	timeline, err := compileResolvedSceneTimeline(resolved)
+	if err != nil {
+		t.Fatalf("compile combined audio timeline: %v", err)
+	}
+	plan, err := capabilityaudio.CompileWithMixPolicy(timeline, capabilityaudio.DefaultAudioProfile(), capabilityaudio.MixVoiceoverWithDuckedClip)
+	if err != nil {
+		t.Fatalf("compile voiceover_with_ducked_clip plan: %v", err)
+	}
+	if len(eventsForRole(plan, capabilityaudio.TrackVoiceover)) == 0 {
+		t.Fatal("narrated scene lost its voiceover while compiling the adjacent fixed cutaway")
+	}
+	for _, event := range eventsForRole(plan, capabilityaudio.TrackClipAudio) {
+		if event.SourceInUS < 0 || event.SourceInUS+event.SourceDurationUS > 60_010_000 {
+			t.Fatalf("compiled clip event escaped the physical file window: %+v", event)
+		}
+	}
+}
+
 func TestValidateClipSceneOutputSkipsNativeCutaway(t *testing.T) {
 	req := GenerateRequest{SourceLanguage: "it"}
 	scenes := []Scene{{

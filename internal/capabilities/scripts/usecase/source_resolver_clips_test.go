@@ -147,8 +147,8 @@ func TestClipSourceBuilder_HydratesAssetTimingAndSubtitleWithoutSearch(t *testin
 	if !ok {
 		t.Fatalf("hydrated clip detail missing: %+v", evidence.ClipDetails)
 	}
-	if detail.StartMs != 1250 || detail.EndMs != 4750 {
-		t.Fatalf("timing was not hydrated from the asset: %+v", detail)
+	if detail.StartMs != 0 || detail.EndMs != 2000 || detail.OriginStartMs != 1250 || detail.OriginEndMs != 4750 {
+		t.Fatalf("physical timing or source provenance was not hydrated from the asset: %+v", detail)
 	}
 	if detail.DriveLink != clip.DriveLink() {
 		t.Fatalf("DriveLink = %q, want %q", detail.DriveLink, clip.DriveLink())
@@ -163,6 +163,61 @@ func TestClipSourceBuilder_HydratesAssetTimingAndSubtitleWithoutSearch(t *testin
 	resolver.mu.RUnlock()
 	if !equalClipIDs(mediaCalls, []string{"clip-a"}) || len(driveCalls) != 0 {
 		t.Fatalf("hydration performed unexpected lookups: media=%v drive=%v", mediaCalls, driveCalls)
+	}
+}
+
+func TestClipTimelineUsesPhysicalWindowForCutClipWithOriginOffsets(t *testing.T) {
+	clip := makeTestClip("cut-clip", "Cut clip", 60_010*time.Millisecond)
+	clip.SetMetadataInt("start_ms", 706_000)
+	clip.SetMetadataInt("end_ms", 766_000)
+	start, end := clipTimeline(clip)
+	if start != 0 || end != 60_010 {
+		t.Fatalf("clipTimeline() = [%d..%d]ms, want physical window [0..60010]ms", start, end)
+	}
+}
+
+func TestClipTimelineStringOriginTimestampsRequireMeasuredPhysicalDuration(t *testing.T) {
+	cut := makeTestClip("cut-string", "Cut clip", 60_010*time.Millisecond)
+	cut.SetMetadataString("start_ms", "706000")
+	cut.SetMetadataString("end_ms", "766000")
+	start, end := clipTimeline(cut)
+	if start != 0 || end != 60_010 {
+		t.Fatalf("string origin timestamps projected to [%d..%d]ms, want measured physical [0..60010]ms", start, end)
+	}
+
+	unknownDuration := makeTestClip("drive-only", "Drive only", 0)
+	unknownDuration.SetMetadataString("start_ms", "706000")
+	unknownDuration.SetMetadataString("end_ms", "766000")
+	start, end = clipTimeline(unknownDuration)
+	if start >= 0 || end >= 0 {
+		t.Fatalf("unmeasured physical duration accepted source range [%d..%d]ms", start, end)
+	}
+	if got := metadataMillis(unknownDuration, "start_ms"); got != 706_000 {
+		t.Fatalf("origin metadata string parsed as %dms, want 706000ms", got)
+	}
+}
+
+func TestClipSourceBuilderStringOriginTimestampsBecomePhysicalEvidence(t *testing.T) {
+	clip := makeTestClip("cut-string-builder", "Cut clip", 60_010*time.Millisecond)
+	clip.SetMetadataString("start_ms", "706000")
+	clip.SetMetadataString("end_ms", "766000")
+	resolver := newFakeClipResolver()
+	resolver.AddClip(clip)
+	builder := NewClipSourceBuilder(resolver, nil, zap.NewNop())
+	builder.ConfigureTextTrackReader(&stubTextTrackReader{
+		tracks: map[string]*detail.TextTrack{"cut-string-builder:en": makeTrack("cut-string-builder", "en", "cut clip transcript")},
+	})
+
+	evidence, _, _, err := builder.BuildClipContext(context.Background(), []string{"cut-string-builder"}, &ClipGenerationOptions{Language: "en"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := evidence.ClipDetails["cut-string-builder"]
+	if got.StartMs != 0 || got.EndMs != 60_010 || got.TotalDurationMs != 60_010 {
+		t.Fatalf("builder emitted non-physical clip range: %+v", got)
+	}
+	if got.OriginStartMs != 706_000 || got.OriginEndMs != 766_000 {
+		t.Fatalf("builder lost source provenance timestamps: %+v", got)
 	}
 }
 

@@ -95,6 +95,7 @@ func finalJobAttachBudget() (time.Duration, error) {
 }
 
 type RemoteFinalJobAdapter struct {
+	tempRoot             string
 	media                *pgmedia.MediaSearcher
 	stock                drive.Reader
 	client               *remotejob.Client
@@ -207,6 +208,7 @@ type finalJobResolveCall struct {
 // RemoteFinalJobConfig contains the resolved service dependencies. The app
 // composition root owns ComposeRoot traversal; this package owns the handoff.
 type RemoteFinalJobConfig struct {
+	TempRoot     string
 	Media        *pgmedia.MediaSearcher
 	Stock        drive.Reader
 	Client       *remotejob.Client
@@ -229,7 +231,10 @@ func NewRemoteFinalJobAdapter(cfg RemoteFinalJobConfig) (*RemoteFinalJobAdapter,
 		return nil, fmt.Errorf("remote final-job queue budget cannot be negative")
 	}
 	cfg.Client.QueueTimeout = cfg.QueueBudget
-	return &RemoteFinalJobAdapter{media: cfg.Media, stock: cfg.Stock, client: cfg.Client, attachBudget: cfg.AttachBudget, queueBudget: cfg.QueueBudget, artifactToken: strings.TrimSpace(cfg.ArtifactToken)}, nil
+	if strings.TrimSpace(cfg.TempRoot) == "" {
+		return nil, fmt.Errorf("remote final-job adapter requires configured persistent temp root")
+	}
+	return &RemoteFinalJobAdapter{tempRoot: strings.TrimSpace(cfg.TempRoot), media: cfg.Media, stock: cfg.Stock, client: cfg.Client, attachBudget: cfg.AttachBudget, queueBudget: cfg.QueueBudget, artifactToken: strings.TrimSpace(cfg.ArtifactToken)}, nil
 }
 
 func (a *RemoteFinalJobAdapter) BaseURL() string {
@@ -239,7 +244,7 @@ func (a *RemoteFinalJobAdapter) BaseURL() string {
 	return a.client.BaseURL
 }
 
-func NewRemoteFinalJobAdapterFromEnvironment(media *pgmedia.MediaSearcher, stock drive.Reader) (*RemoteFinalJobAdapter, error) {
+func NewRemoteFinalJobAdapterFromEnvironment(media *pgmedia.MediaSearcher, stock drive.Reader, tempRoot string) (*RemoteFinalJobAdapter, error) {
 	if media == nil || stock == nil {
 		return nil, fmt.Errorf("remote final-job handoff requires the media SSOT and Drive stock reader")
 	}
@@ -280,7 +285,7 @@ func NewRemoteFinalJobAdapterFromEnvironment(media *pgmedia.MediaSearcher, stock
 		artifactToken = strings.TrimSpace(knobs.String("VELOX_MASTER_ADMIN_TOKEN"))
 	}
 	return NewRemoteFinalJobAdapter(RemoteFinalJobConfig{
-		Media: media, Stock: stock, Client: remotejob.New(base, token),
+		TempRoot: tempRoot, Media: media, Stock: stock, Client: remotejob.New(base, token),
 		AttachBudget: budget, QueueBudget: queueBudget, ArtifactToken: artifactToken,
 	})
 }

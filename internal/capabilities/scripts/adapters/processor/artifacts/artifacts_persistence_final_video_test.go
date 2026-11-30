@@ -14,7 +14,7 @@ import (
 
 func TestPersistGeneratedArtifactsAddsRemoteFinalVideo(t *testing.T) {
 	jobID := "final-video-persistence-test"
-	t.Cleanup(func() { _ = os.RemoveAll(filepath.Join(os.TempDir(), "pipelinegen", "jobs", jobID)) })
+	tempRoot := t.TempDir()
 	source := filepath.Join(t.TempDir(), "master.mp4")
 	payload := []byte("certified-final-video")
 	if err := os.WriteFile(source, payload, 0o644); err != nil {
@@ -37,7 +37,7 @@ func TestPersistGeneratedArtifactsAddsRemoteFinalVideo(t *testing.T) {
 		},
 	}
 
-	artifacts, err := PersistGeneratedArtifacts(context.Background(), jobID, result, nil)
+	artifacts, err := PersistGeneratedArtifacts(context.Background(), tempRoot, jobID, result, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -66,7 +66,7 @@ func TestPersistGeneratedArtifactsAddsRemoteFinalVideo(t *testing.T) {
 		t.Fatalf("drive_publication=%v, want deferred", got)
 	}
 
-	scriptJSON, err := os.ReadFile(filepath.Join(workspaceOutputDir(jobID), "script.json"))
+	scriptJSON, err := os.ReadFile(filepath.Join(workspaceOutputDir(tempRoot, jobID), "script.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

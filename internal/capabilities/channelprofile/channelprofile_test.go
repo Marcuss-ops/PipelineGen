@@ -56,6 +56,7 @@ func TestValidateFailsClosed(t *testing.T) {
 		{"bad watermark position", func(p *Profile) { p.Watermark.Position = "bottom_center" }, "position"},
 		{"watermark opacity out of range", func(p *Profile) { p.Watermark.Opacity = 1.5 }, "opacity"},
 		{"overlay color arity", func(p *Profile) { p.OverlayStyle.Color = []float64{1, 1} }, "RGBA"},
+		{"three-component color is not RGBA", func(p *Profile) { p.OverlayStyle.Color = []float64{1, 1, 1} }, "RGBA"},
 		{"transition without preset", func(p *Profile) { p.OverlayStyle.TransitionIn = &scriptpkg.OverlayTransitionSpec{DurationFrames: 4} }, "preset"},
 		{"sfx without asset", func(p *Profile) { p.SoundEffects = []SoundEffectProfile{{AtMS: 10}} }, "asset_id"},
 		{"boosting sfx gain", func(p *Profile) { p.SoundEffects = []SoundEffectProfile{{AssetID: "x", GainDB: &boost}} }, "gain_db"},

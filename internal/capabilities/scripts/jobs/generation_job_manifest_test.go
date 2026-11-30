@@ -128,7 +128,7 @@ func canonicalEmit(t *testing.T, jobID string, res *script.GenerationResult) (ma
 	t.Helper()
 	ensureFixtureFiles(t, jobID, res)
 	ctx := context.Background()
-	artifacts, err := processor.PersistGeneratedArtifacts(ctx, jobID, res, nil)
+	artifacts, err := processor.PersistGeneratedArtifacts(ctx, t.TempDir(), jobID, res, nil)
 	if err != nil {
 		t.Fatalf("canonicalEmit: PersistGeneratedArtifacts(%q): %v", jobID, err)
 	}

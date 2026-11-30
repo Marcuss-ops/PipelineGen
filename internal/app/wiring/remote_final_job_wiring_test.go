@@ -39,7 +39,7 @@ func TestRemoteFinalJobAdapterFailsClosedWithoutCredentials(t *testing.T) {
 		MediaPostgres: &db,
 	}
 
-	adapter, err := newRemoteFinalJobAdapter(root)
+	adapter, err := newRemoteFinalJobAdapter(root, t.TempDir())
 	if err == nil {
 		t.Fatalf("adapter = %+v, want a fail-closed error when no credentials are configured", adapter)
 	}

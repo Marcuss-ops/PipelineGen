@@ -39,6 +39,37 @@ func TestScriptAssetPreflightGateDerivesDriveLinkFromFileID(t *testing.T) {
 	}
 }
 
+func TestScriptAssetPreflightGateProjectsCanonicalLocationsBeforeLegacyMetadata(t *testing.T) {
+	inspection := &operator.AssetInspection{
+		AssetInventoryItem: operator.AssetInventoryItem{ID: "clip-1", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 14_000, HasLocalFile: true, HasDriveFile: true},
+		Locations: []*asset.Location{
+			{LocationKind: asset.LocationKindLocal, URI: "file://data/media/clips/canonical.mp4", IsPrimary: true},
+			{LocationKind: asset.LocationKindDrive, URI: "drive://drive-id", AccessURL: "https://drive.google.com/file/d/canonical/view", ExternalID: "drive-id"},
+		},
+	}
+	fact, found, err := (scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
+	if err != nil || !found {
+		t.Fatalf("PreflightAssetFacts = found %v, err %v", found, err)
+	}
+	if fact.LocalPath != "data/media/clips/canonical.mp4" || fact.DriveLink != "https://drive.google.com/file/d/canonical/view" {
+		t.Fatalf("canonical location projection = local %q drive %q", fact.LocalPath, fact.DriveLink)
+	}
+}
+
+func TestScriptAssetPreflightGateDriveLocationUsesAccessURLWithoutMetadata(t *testing.T) {
+	inspection := &operator.AssetInspection{
+		AssetInventoryItem: operator.AssetInventoryItem{ID: "clip-1", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 14_000, HasDriveFile: true},
+		Locations:          []*asset.Location{{LocationKind: asset.LocationKindDrive, AccessURL: "https://drive.google.com/file/d/drive-only/view"}},
+	}
+	fact, found, err := (scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
+	if err != nil || !found {
+		t.Fatalf("PreflightAssetFacts = found %v, err %v", found, err)
+	}
+	if fact.DriveLink != "https://drive.google.com/file/d/drive-only/view" || fact.LocalPath != "" {
+		t.Fatalf("drive-only projection = %+v", fact)
+	}
+}
+
 type stockRegistryStub struct{ saved *asset.Asset }
 
 func (s stockRegistryStub) ResolveByDriveFileID(context.Context, string) ([]*asset.Asset, error) {

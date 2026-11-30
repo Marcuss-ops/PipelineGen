@@ -30,11 +30,11 @@ import (
 // manifest. The adapter is the SINGLE canonical home for filesystem ops in this
 // pipeline (PR-GODOBJ-4 KILL K1).
 //
-// Workspace convention matches the worker's Workspace.Prepare:
-//
-//	/tmp/pipelinegen/jobs/<jobID>/output/
+// All generated files live under the configured persistent temp root, in the
+// same root family as worker workspaces.
 func PersistGeneratedArtifacts(
 	ctx context.Context,
+	tempRoot string,
 	jobID string,
 	result *domainScript.GenerationResult,
 	log *zap.Logger,
@@ -42,9 +42,12 @@ func PersistGeneratedArtifacts(
 	if result == nil {
 		return nil, nil
 	}
+	if strings.TrimSpace(tempRoot) == "" {
+		return nil, fmt.Errorf("artifacts_persistence: configured persistent temp root is required")
+	}
 
 	fs := filesystem.NewOS()
-	outDir := workspaceOutputDir(jobID)
+	outDir := workspaceOutputDir(tempRoot, jobID)
 	if err := os.MkdirAll(outDir, 0o755); err != nil {
 		return nil, fmt.Errorf("artifacts_persistence: mkdir %s: %w", outDir, err)
 	}
@@ -371,8 +374,8 @@ func stripVoiceoverLocalPaths(in domainScript.SpecSceneOutput) domainScript.Spec
 }
 
 // workspaceOutputDir returns the job-workspace output directory.
-func workspaceOutputDir(jobID string) string {
-	return filepath.Join(os.TempDir(), "pipelinegen", "jobs", jobID, "output")
+func workspaceOutputDir(tempRoot, jobID string) string {
+	return filepath.Join(tempRoot, "pipelinegen", "jobs", jobID, "output")
 }
 
 // isHTTPArtifactURL reports whether the Master receipt points at bytes the

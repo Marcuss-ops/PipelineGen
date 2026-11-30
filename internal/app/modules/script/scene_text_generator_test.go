@@ -15,9 +15,14 @@ import (
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
+	scenetimeline "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
+	scriptusecase "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/usecase"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/usecase/gencore"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/workunits"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/stretchr/testify/require"
@@ -246,6 +251,138 @@ func TestSceneTextGeneratorConvertScenesEnrichesCanonicalClipFields(t *testing.T
 	got := scenes[0].Clip
 	if got.Path != "/var/lib/pipelinegen/clips/clip-1.mp4" || got.SHA256 == "" || got.AudioPath != got.Path || got.Duration != 6.5 || got.SourceInMS != 1200 || got.SourceOutMS != 4200 {
 		t.Fatalf("canonical clip enrichment incomplete: %#v", got)
+	}
+}
+
+func TestResolveEvidenceClipRepairsLegacyOriginWindowAgainstMeasuredFile(t *testing.T) {
+	clip := &asset.Asset{ID: "cut-clip", Duration: 60_010 * time.Millisecond}
+	clip.SetLocalPath("/var/lib/pipelinegen/clips/cut-clip.mp4")
+	clip.SetContentHash("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+	plan := &scriptpkg.ResolvedGenerationPlan{ClipEvidence: &scriptpkg.ClipEvidence{
+		ClipNames: map[string]string{"cut-clip": "Cut clip"},
+		ClipDetails: map[string]scriptpkg.ClipDetail{"cut-clip": {
+			Name: "Cut clip", StartMs: 706_000, EndMs: 766_000,
+			OriginStartMs: 706_000, OriginEndMs: 766_000,
+		}},
+	}}
+	generator := &SceneTextGenerator{ClipAssets: scenetextClipResolver{clip: clip}}
+	resolved, err := generator.resolveEvidenceClip(context.Background(), plan, "cut-clip", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resolved.SourceInMS != 0 || resolved.SourceOutMS != 60_010 || resolved.DurationUS != 60_010_000 {
+		t.Fatalf("legacy parent-video timestamps escaped into physical file range: %+v", resolved)
+	}
+}
+
+type timestampRegressionClipResolver struct{ clip *asset.Asset }
+
+func (r timestampRegressionClipResolver) ResolveByMediaAssetID(context.Context, string) (*asset.Asset, error) {
+	return r.clip, nil
+}
+
+func (r timestampRegressionClipResolver) ResolveByDriveFileID(context.Context, string) ([]*asset.Asset, error) {
+	return nil, nil
+}
+
+type timestampRegressionTrackReader struct{}
+
+func (timestampRegressionTrackReader) FindReady(_ context.Context, assetID, language string, kind detail.TextTrackKind) (*detail.TextTrack, []detail.TimedCue, error) {
+	return &detail.TextTrack{
+		AssetID: assetID, LanguageCode: language, TextKind: kind, TextContent: "cut clip transcript",
+		SourceType: detail.TextSourceProvided, Status: detail.TextTrackReady, IsCurrent: true,
+	}, nil, nil
+}
+
+func (timestampRegressionTrackReader) ListReadyLanguages(context.Context, string, detail.TextTrackKind) ([]string, error) {
+	return []string{"it"}, nil
+}
+
+func TestStringOriginCutClipFlowsThroughBuilderScenesAndAudioCompiler(t *testing.T) {
+	const clipID = "cut-string-e2e"
+	media := &asset.Asset{ID: clipID, Duration: 60_010 * time.Millisecond}
+	media.SetLocalPath("/var/lib/pipelinegen/clips/cut-string-e2e.mp4")
+	media.SetContentHash("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+	media.SetMetadataString("start_ms", "706000")
+	media.SetMetadataString("end_ms", "766000")
+	builder := scriptusecase.NewClipSourceBuilder(timestampRegressionClipResolver{clip: media}, nil, zap.NewNop())
+	builder.ConfigureTextTrackReader(timestampRegressionTrackReader{})
+	evidence, _, _, err := builder.BuildClipContext(context.Background(), []string{clipID}, &scriptusecase.ClipGenerationOptions{Language: "it"})
+	if err != nil {
+		t.Fatalf("build clip evidence from string metadata: %v", err)
+	}
+	if got := evidence.ClipDetails[clipID]; got.StartMs != 0 || got.EndMs != 60_010 || got.OriginStartMs != 706_000 || got.OriginEndMs != 766_000 {
+		t.Fatalf("builder evidence did not split physical timing from provenance: %+v", got)
+	}
+	plan := &scriptpkg.ResolvedGenerationPlan{ClipEvidence: evidence}
+	generator := &SceneTextGenerator{ClipAssets: scenetextClipResolver{clip: media}}
+	narratedClip, err := generator.resolveEvidenceClip(context.Background(), plan, clipID, false)
+	if err != nil {
+		t.Fatalf("resolve narrated clip from built evidence: %v", err)
+	}
+	fixedClip, err := generator.resolveEvidenceClip(context.Background(), plan, clipID, false)
+	if err != nil {
+		t.Fatalf("resolve fixed clip from built evidence: %v", err)
+	}
+	fixedClip.SourceOutMS = 59_810
+	fixedClip.DurationUS = 59_810_000
+
+	scenes := []scriptgen.Scene{
+		{
+			ID: "narrated", Index: 0, ExecutionMode: scriptpkg.SceneExecutionGenerated,
+			DurationUS: 60_010_000, DurationMS: 60_010, Clip: narratedClip, Clips: []*scriptgen.ClipReference{narratedClip},
+			AudioIntents: []capabilityaudio.AudioIntent{
+				{Mode: capabilityaudio.AudioVoiceover, VoiceoverAssetID: "narration", SourceDurationUS: 60_010_000, TimelineDurationUS: 60_010_000},
+				{Mode: capabilityaudio.AudioClip, ClipAssetID: clipID, SourceInUS: narratedClip.SourceInMS * 1000, SourceDurationUS: 60_010_000, TimelineDurationUS: 60_010_000, UseOriginalAudio: true},
+			},
+		},
+		{
+			ID: "fixed-cutaway", Index: 1, ExecutionMode: scriptpkg.SceneExecutionGenerated,
+			DurationUS: 59_810_000, DurationMS: 59_810, Clip: fixedClip, Clips: []*scriptgen.ClipReference{fixedClip},
+		},
+	}
+	noVoiceoverRequest := scriptgen.GenerateRequest{
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{
+			{ID: "narrated", ClipIDs: []string{clipID}},
+			{ID: "fixed-cutaway", NoVoiceover: true, DurationMS: 59_810, ClipIDs: []string{clipID}},
+		}},
+	}
+	workunits.ApplySegmentNoVoiceoverScenes(noVoiceoverRequest, scenes)
+	if !scenes[1].ExecutionMode.IsFixedMedia() || scenes[1].FixedPlayback == nil || scenes[1].FixedPlayback.SourceOutMS != 59_810 {
+		t.Fatalf("no_voiceover segment was not converted to bounded fixed playback: %+v", scenes[1])
+	}
+	resolved, err := scenetimeline.ResolveScenes(scenes, "it", capabilityaudio.AudioModeCombinedTimeline, false)
+	if err != nil {
+		t.Fatalf("resolve narrated + fixed scenes: %v", err)
+	}
+	timeline, err := scriptaudio.CompileResolvedSceneTimeline(resolved)
+	if err != nil {
+		t.Fatalf("compile scene timeline: %v", err)
+	}
+	audioPlan, err := capabilityaudio.CompileWithMixPolicy(timeline, capabilityaudio.DefaultAudioProfile(), capabilityaudio.MixVoiceoverWithDuckedClip)
+	if err != nil {
+		t.Fatalf("compile voiceover_with_ducked_clip plan: %v", err)
+	}
+	if err := audioPlan.Validate(); err != nil {
+		t.Fatalf("validate compiled audio plan: %v", err)
+	}
+	var voiceoverEvents, clipEvents int
+	for _, track := range audioPlan.Tracks {
+		for _, event := range track.Events {
+			if event.Type == capabilityaudio.EventVoiceover {
+				voiceoverEvents++
+			}
+			if event.Type == capabilityaudio.EventClip {
+				clipEvents++
+				if event.SourceInUS < 0 || event.SourceInUS+event.SourceDurationUS > 60_010_000 {
+					t.Fatalf("compiled audio source escaped physical clip window: %+v", event)
+				}
+			}
+		}
+	}
+	if voiceoverEvents == 0 || clipEvents < 2 {
+		t.Fatalf("compiled events voiceover=%d clip=%d, want narration and original clip audio in both scenes", voiceoverEvents, clipEvents)
 	}
 }
 

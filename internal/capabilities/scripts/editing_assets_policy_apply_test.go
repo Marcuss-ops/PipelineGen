@@ -198,8 +198,8 @@ func TestApplyEditingAssetPolicySelectsChannelBackgroundForOverlay(t *testing.T)
 	if bg == nil {
 		t.Fatal("overlay background was not selected")
 	}
-	if bg.Kind != overlayBackgroundPlateKind || bg.AssetID != "drive-background-discovery" || !bg.Loop {
-		t.Fatalf("overlay background = %+v, want the documentary channel plate", bg)
+	if bg.Kind != "color" || bg.AssetID != "" {
+		t.Fatalf("overlay background = %+v, want an explicit black canvas for background.mode=none", bg)
 	}
 	if req.Render.Background == nil || req.Render.Background.Mode != "none" {
 		t.Fatalf("explicit render background changed: %+v", req.Render.Background)
@@ -245,8 +245,8 @@ func TestApplyEditingAssetPolicyClipOnlyMultiClipKeepsPlate(t *testing.T) {
 	if bg == nil {
 		t.Fatal("multi-clip overlay background was not selected")
 	}
-	if _, ok := mediaregistry.LookupEditorialBackground(bg.AssetID); !ok {
-		t.Fatalf("multi-clip overlay background %q is not a canonical plate", bg.AssetID)
+	if bg.Kind != "color" || bg.AssetID != "" {
+		t.Fatalf("multi-clip overlay background = %+v, want black for background.mode=none", bg)
 	}
 }
 

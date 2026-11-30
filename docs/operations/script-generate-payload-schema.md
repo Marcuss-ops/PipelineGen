@@ -574,6 +574,14 @@ Visual overlay categories can also be selected with the item-level
 matching uses an explicit scene ID first, then its position when the segment
 has no ID (or the same ID as the generated scene).
 
+`phrases=disabled` disables overlays classified as `phrases`, including
+`phrase-chain` items. It does not disable the separate `bullets` and `titles`
+categories: a text-shaped overlay with editorial role `scene_bullet` remains
+controlled by `bullets`, and one with role `scene_title` remains controlled by
+`titles`. Quotes, numbers, entities, maps, charts, recaps, images, and brand
+text also follow their own category switches. The visual form of an overlay
+does not change its category; the editorial role does.
+
 ### Editorial composition opt-in
 
 Planner-generated micro-summary compositions are preserved for audit but are

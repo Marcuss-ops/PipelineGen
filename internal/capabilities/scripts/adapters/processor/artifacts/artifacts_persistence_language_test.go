@@ -12,7 +12,7 @@ import (
 
 func TestPersistGeneratedArtifactsSerializesLocalizedScriptProjection(t *testing.T) {
 	jobID := "localized-script-json-test"
-	t.Cleanup(func() { _ = os.RemoveAll(filepath.Join(os.TempDir(), "pipelinegen", "jobs", jobID)) })
+	tempRoot := t.TempDir()
 	result := &script.GenerationResult{
 		Language: "it",
 		Output: script.ScriptOutput{
@@ -21,11 +21,11 @@ func TestPersistGeneratedArtifactsSerializesLocalizedScriptProjection(t *testing
 			SpecScene: script.SpecSceneOutput{Version: 1, Scenes: []script.SpecScene{{ID: "scene-1", Index: 0, Text: "La storia italiana."}}},
 		},
 	}
-	if _, err := PersistGeneratedArtifacts(context.Background(), jobID, result, nil); err != nil {
+	if _, err := PersistGeneratedArtifacts(context.Background(), tempRoot, jobID, result, nil); err != nil {
 		t.Fatalf("PersistGeneratedArtifacts: %v", err)
 	}
 
-	data, err := os.ReadFile(filepath.Join(workspaceOutputDir(jobID), "script.json"))
+	data, err := os.ReadFile(filepath.Join(workspaceOutputDir(tempRoot, jobID), "script.json"))
 	if err != nil {
 		t.Fatalf("read script.json: %v", err)
 	}

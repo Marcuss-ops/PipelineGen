@@ -35,6 +35,10 @@ type ClipBinding struct {
 	// Together with StartMs it bounds the selected segment within
 	// the underlying clip asset.
 	EndMs int64 `json:"end_ms,omitempty"`
+	// OriginStartMs/OriginEndMs preserve the cut coordinates in the parent
+	// source. They are provenance only and must never be passed to a media seek.
+	OriginStartMs int64 `json:"origin_start_ms,omitempty"`
+	OriginEndMs   int64 `json:"origin_end_ms,omitempty"`
 
 	// DurationMs is the canonical binding-segment-duration
 	// surface; "duration unknown" when zero. Populated by

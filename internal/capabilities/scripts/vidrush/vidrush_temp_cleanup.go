@@ -14,19 +14,20 @@ const vidRushDownloadTempPrefix = "vidrush-image-"
 // once the artifact is finalized.
 //
 // It is deliberately conservative: it deletes ONLY a file that (a) lives in the
-// OS temp directory, (b) carries the vidrush download prefix, and (c) is NOT the
+// configured temp root, (b) carries the VidRush download prefix, and (c) is NOT the
 // path the persisted candidate still points at. When CAS promotion is
 // unavailable the persisted local path IS the download, so the bytes are kept
 // for the render lane instead of being deleted out from under it.
-func cleanupVidRushDownloadedTempArtifact(downloadedPath, persistedPath string) {
+func cleanupVidRushDownloadedTempArtifact(tempRoot, downloadedPath, persistedPath string) {
+	tempRoot = strings.TrimSpace(tempRoot)
 	downloadedPath = strings.TrimSpace(downloadedPath)
-	if downloadedPath == "" {
+	if tempRoot == "" || downloadedPath == "" {
 		return
 	}
 	if persistedPath = strings.TrimSpace(persistedPath); persistedPath != "" && sameFilePath(downloadedPath, persistedPath) {
 		return
 	}
-	if !sameFilePath(filepath.Dir(downloadedPath), os.TempDir()) {
+	if !sameFilePath(filepath.Dir(downloadedPath), tempRoot) {
 		return
 	}
 	if !strings.HasPrefix(filepath.Base(downloadedPath), vidRushDownloadTempPrefix) {

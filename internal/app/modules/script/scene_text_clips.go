@@ -59,7 +59,14 @@ func (g *SceneTextGenerator) resolveEvidenceClip(ctx context.Context, plan *scri
 	clip, err := g.resolveRenderClip(ctx, scriptpkg.ClipBinding{ClipID: clipID, ClipTitle: plan.ClipEvidence.ClipNames[clipID]})
 	if err == nil {
 		if d, ok := plan.ClipEvidence.ClipDetails[clipID]; ok {
-			clip.SourceInMS, clip.SourceOutMS = d.StartMs, d.EndMs
+			physicalDurationMS := int64(math.Round(clip.Duration * 1000))
+			// ClipDetail ranges are canonical physical coordinates when produced
+			// by clipTimeline. Older persisted plans may still contain parent
+			// video timestamps (including JSON strings); never copy those into
+			// the physical file window without checking the measured duration.
+			if d.StartMs >= 0 && d.EndMs > d.StartMs && d.EndMs <= physicalDurationMS {
+				clip.SourceInMS, clip.SourceOutMS = d.StartMs, d.EndMs
+			}
 		}
 		if clip.SourceOutMS <= clip.SourceInMS {
 			clip.SourceInMS = 0

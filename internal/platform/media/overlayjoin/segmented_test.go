@@ -2,11 +2,11 @@ package overlayjoin
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"fmt"
+	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -15,11 +15,9 @@ import (
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
-// TestSegmentedAssemblyMatchesSinglePass is the acceptance proof for the
-// memory fix: the segmented path must emit the same pixels as the single graph.
-// The comparison is framemd5 of the decoded output, not a size or duration
-// check, so a one-frame shift at a segment boundary fails the test.
-func TestSegmentedAssemblyMatchesSinglePass(t *testing.T) {
+// TestSegmentedAssemblyKeepsFrameCountAndDecodes proves compressed segments
+// concatenate into a complete, decodable output without frame loss.
+func TestSegmentedAssemblyKeepsFrameCountAndDecodes(t *testing.T) {
 	for _, binary := range []string{"ffmpeg", "ffprobe"} {
 		if _, err := exec.LookPath(binary); err != nil {
 			t.Skipf("%s is not available", binary)
@@ -44,10 +42,139 @@ func TestSegmentedAssemblyMatchesSinglePass(t *testing.T) {
 		t.Fatalf("single Run: %v", err)
 	}
 
-	got := decodedFrameDigest(t, filepath.Join(dir, "segmented.mp4"))
-	want := decodedFrameDigest(t, filepath.Join(dir, "single.mp4"))
-	if got != want {
-		t.Fatalf("segmented frames differ from the single graph:\n segmented %s\n single    %s", got, want)
+	gotPath := filepath.Join(dir, "segmented.mp4")
+	if got := decodedFrameCount(t, gotPath); got != 96 {
+		t.Fatalf("segmented output has %d decoded frames, want 96", got)
+	}
+	decode := exec.Command("ffmpeg", "-v", "error", "-i", gotPath, "-f", "null", "-")
+	if output, err := decode.CombinedOutput(); err != nil {
+		t.Fatalf("full decode failed: %v: %s", err, output)
+	}
+}
+
+func TestEstimateIntermediateBytesLongformIsBounded(t *testing.T) {
+	clips := make([]Clip, 27)
+	for i := range clips {
+		clips[i] = Clip{Path: fmt.Sprintf("overlay-%02d.mp4", i), StartUS: int64(i) * 90 * 1_000_000, DurationUS: 60 * 1_000_000}
+	}
+	spec := Spec{Width: 1920, Height: 1080, FPS: 24, DurationUS: 45 * 60 * 1_000_000, Clips: clips}
+	if len(spec.Clips) != 27 {
+		t.Fatalf("longform fixture clips=%d, want 27", len(spec.Clips))
+	}
+	got, err := estimateIntermediateBytes(spec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got >= 5<<30 {
+		t.Fatalf("45-minute compressed staging estimate = %d bytes, want < 5 GiB", got)
+	}
+	spec.BackgroundPath = "background.mp4"
+	got, err = estimateIntermediateBytes(spec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got >= 6<<30 {
+		t.Fatalf("45-minute staging estimate including continuous background = %d bytes, want < 6 GiB", got)
+	}
+}
+
+func TestSegmentedLongform27OverlayUsesConfiguredRootAndCompressedCanvas(t *testing.T) {
+	t.Setenv("OVERLAYJOIN_TEMP_DIR", "")
+	t.Setenv("OVERLAYJOIN_KEEP_PARTS", "")
+	root, err := os.MkdirTemp(".", ".overlayjoin-longform-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.RemoveAll(root)
+	root, err = filepath.Abs(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	workRoot := filepath.Join(root, "configured-temp")
+	tracePath := filepath.Join(root, "ffmpeg-args.log")
+	fakeFFmpeg := filepath.Join(root, "ffmpeg-stub")
+	stub := "#!/bin/sh\nlast=\nfor arg in \"$@\"; do last=\"$arg\"; done\nprintf '%s\\n' \"$*\" >> \"$TRACE\"\nmkdir -p \"$(dirname \"$last\")\"\nprintf 'synthetic output\\n' > \"$last\"\n"
+	if err := os.WriteFile(fakeFFmpeg, []byte(stub), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("TRACE", tracePath)
+	audioPath := filepath.Join(root, "audio.m4a")
+	if err := os.WriteFile(audioPath, []byte("fixture"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	clips := make([]Clip, 27)
+	for i := range clips {
+		path := filepath.Join(root, fmt.Sprintf("overlay-%02d.mp4", i))
+		if err := os.WriteFile(path, []byte("fixture"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		clips[i] = Clip{Path: path, StartUS: int64(i) * 90 * 1_000_000, DurationUS: 60 * 1_000_000}
+	}
+	backgroundPath := filepath.Join(root, "background.mp4")
+	if err := os.WriteFile(backgroundPath, []byte("fixture"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	spec := Spec{
+		AudioPath: audioPath, OutputPath: filepath.Join(root, "final.mp4"),
+		Width: 1920, Height: 1080, FPS: 24, BackgroundPath: backgroundPath,
+		Encoder:    mediaexec.EncoderPolicy{Codec: kernelmedia.CanonicalVideoCodec, Preset: kernelmedia.CanonicalVideoPreset, CRF: kernelmedia.CanonicalVideoCRF},
+		DurationUS: 45 * 60 * 1_000_000, Clips: clips, TempRoot: workRoot,
+	}
+	oldThreshold, oldDuration := segmentedInputThreshold, segmentDuration
+	segmentedInputThreshold, segmentDuration = 16, 15*time.Second
+	defer func() { segmentedInputThreshold, segmentDuration = oldThreshold, oldDuration }()
+	if _, err := Run(context.Background(), spec, fakeFFmpeg); err != nil {
+		t.Fatalf("45-minute/27-overlay segmented topology: %v", err)
+	}
+	if _, err := os.Stat(spec.OutputPath); err != nil {
+		t.Fatalf("synthetic final output was not produced: %v", err)
+	}
+	argsLog, err := os.ReadFile(tracePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines := strings.Split(strings.TrimSpace(string(argsLog)), "\n")
+	if len(lines) > 60 { // 27 active windows + 27 blank gaps + background + concat.
+		t.Fatalf("FFmpeg calls = %d, want at most 60 compressed operations", len(lines))
+	}
+	allArgs := string(argsLog)
+	for _, forbidden := range []string{"ffv1", "background.mov", os.TempDir()} {
+		if strings.Contains(allArgs, forbidden) {
+			t.Fatalf("longform command trace contains forbidden intermediate %q", forbidden)
+		}
+	}
+	if !strings.Contains(allArgs, "-ss 90.000000") || !strings.Contains(allArgs, "libx264") {
+		t.Fatalf("longform commands must preserve continuous background phase and encode H.264:\n%s", allArgs[:min(len(allArgs), 2000)])
+	}
+	entries, err := os.ReadDir(workRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 0 {
+		t.Fatalf("longform join left temporary segments behind: %v", entries)
+	}
+}
+
+func TestSegmentedFailureRemovesItsWorkDirectory(t *testing.T) {
+	root := t.TempDir()
+	fakeFFmpeg := filepath.Join(root, "ffmpeg-fail")
+	if err := os.WriteFile(fakeFFmpeg, []byte("#!/bin/sh\nexit 23\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	workRoot := filepath.Join(root, "persistent-work")
+	spec := Spec{
+		Width: 640, Height: 360, FPS: 24, DurationUS: 2_000_000,
+		OutputPath: filepath.Join(root, "final.mp4"), TempRoot: workRoot,
+	}
+	if _, err := runSegmented(context.Background(), spec, fakeFFmpeg); err == nil {
+		t.Fatal("segmented render unexpectedly succeeded with failing ffmpeg")
+	}
+	entries, err := os.ReadDir(workRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 0 {
+		t.Fatalf("failed join left %d temp entries: %v", len(entries), entries)
 	}
 }
 
@@ -134,12 +261,15 @@ func smallTimelineSpec(t *testing.T, dir string, clips int, window time.Duration
 	return spec
 }
 
-func decodedFrameDigest(t *testing.T, path string) string {
+func decodedFrameCount(t *testing.T, path string) int {
 	t.Helper()
-	out, err := exec.Command("ffmpeg", "-v", "error", "-i", path, "-f", "framemd5", "-").Output()
+	out, err := exec.Command("ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries", "stream=nb_read_frames", "-of", "default=nokey=1:noprint_wrappers=1", path).Output()
 	if err != nil {
-		t.Fatalf("framemd5 %s: %v", path, err)
+		t.Fatalf("count frames %s: %v", path, err)
 	}
-	sum := sha256.Sum256(out)
-	return hex.EncodeToString(sum[:])
+	count, err := strconv.Atoi(strings.TrimSpace(string(out)))
+	if err != nil {
+		t.Fatalf("parse frame count %q: %v", out, err)
+	}
+	return count
 }

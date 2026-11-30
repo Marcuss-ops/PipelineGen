@@ -52,7 +52,9 @@ func decodeBody(t *testing.T, w *httptest.ResponseRecorder) map[string]any {
 // curl answers it without inspecting systemd units or binary mtimes.
 func TestHealth_PublishesBuildIdentity(t *testing.T) {
 	router := gin.New()
-	router.GET("/health", buildIdentityHandler(t).Health)
+	handler := buildIdentityHandler(t)
+	handler.SetTempRoot(t.TempDir())
+	router.GET("/health", handler.Health)
 
 	w := httptest.NewRecorder()
 	router.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/health", nil))
@@ -68,6 +70,8 @@ func TestHealth_PublishesBuildIdentity(t *testing.T) {
 	assert.Equal(t, "/etc/pipelinegen/pipelinegen.yaml", build["config_path"])
 	assert.Equal(t, "canary-1", build["worker_id"])
 	assert.Len(t, build["binary_sha256"], 64, "binary_sha256 must be a full digest")
+	assert.NotEmpty(t, resp["temp_dir"])
+	assert.Greater(t, resp["temp_free_bytes"].(float64), float64(0))
 
 	// The fast-liveness contract is unchanged: identity is additive.
 	_, hasChecks := resp["checks"]

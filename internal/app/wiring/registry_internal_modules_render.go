@@ -234,7 +234,7 @@ func buildClipRenderWorker(cfg *config.Config, root *ComposeRoot, log *zap.Logge
 	// resolver is a typed worker error.
 	cacheRoot := os.Getenv("RENDERINGGEN_CACHE_ROOT")
 	if cacheRoot == "" {
-		cacheRoot = filepath.Join(os.TempDir(), "pipelinegen", "renderinggen", "cache")
+		cacheRoot = filepath.Join(cfg.Storage.TempPath(), "pipelinegen", "renderinggen", "cache")
 	}
 	overlayCache, cacheErr := infraoverlays.NewCache(cacheRoot)
 	if cacheErr != nil {

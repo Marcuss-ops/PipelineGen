@@ -83,6 +83,29 @@ func TestScriptPreflightAcceptsHealthyCatalog(t *testing.T) {
 	}
 }
 
+func TestScriptPreflightDurationIsOverflowOnly(t *testing.T) {
+	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
+		"clip": {ClipID: "clip", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 52_010, TextTracks: 1,
+			LocalPath: "clip.mp4", HasLocalFile: true},
+	}}
+	for _, tc := range []struct {
+		requested int64
+		wantError string
+	}{
+		{requested: 51_000},
+		{requested: 52_200},
+		{requested: 53_010, wantError: "di 1000ms"},
+	} {
+		check := preflightAssetCheck(context.Background(), reader, scriptpkg.ClipRequirement{ClipID: "clip", DurationMS: tc.requested})
+		if tc.wantError == "" && len(check.Problems) != 0 {
+			t.Errorf("requested=%dms problems=%v, want green", tc.requested, check.Problems)
+		}
+		if tc.wantError != "" && (len(check.Problems) == 0 || !strings.Contains(strings.Join(check.Problems, " "), tc.wantError)) {
+			t.Errorf("requested=%dms problems=%v, want explicit overflow %q", tc.requested, check.Problems, tc.wantError)
+		}
+	}
+}
+
 // TestScriptPreflightReports422WithPerClipProblems pins the reason the route
 // exists: a formally valid body whose assets cannot render answers 422 and
 // names each clip and the scene that binds it, before any TTS or GPU work.

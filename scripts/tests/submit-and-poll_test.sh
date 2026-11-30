@@ -16,7 +16,7 @@ for arg in "$@"; do
   case "$arg" in http://*|https://*) url="$arg" ;; esac
 done
 case "$url" in
-  */health) exit 0 ;;
+  */health) printf '{"build":{"git_commit":"%s"},"temp_dir":"%s"}\n' "$VELOX_EXPECTED_SERVER_COMMIT" "$VELOX_WORKER_ROOT"; exit 0 ;;
   */api/script/preflight) printf '{"ok":true,"items":1,"clips":0,"unverified":0,"errors":[]}200'; exit 0 ;;
   */api/script/generate) printf '{"job_id":"job-test"}200'; exit 0 ;;
   */api/jobs/job-test/full)
@@ -59,6 +59,7 @@ run_poll() {
   VELOX_MIN_FREE_PERCENT=0 \
   VELOX_REQUIRED_STAGING_BYTES=0 \
   VELOX_WORKER_ROOT="$TMP" \
+  VELOX_EXPECTED_SERVER_COMMIT="$(git -C "$ROOT" rev-parse --short=12 HEAD)" \
   VELOX_POLL_INTERVAL_SECONDS=0.01 \
   VELOX_WAIT_DRIVE_PUBLISHED="$wait_drive" \
   "$ROOT/scripts/submit-and-poll.sh" "$TMP/payload.json" test "$key" "$timeout"
@@ -111,6 +112,7 @@ out="$(
   VELOX_MIN_FREE_PERCENT=0 \
   VELOX_REQUIRED_STAGING_BYTES=999999999999 \
   VELOX_WORKER_ROOT="$TMP" \
+  VELOX_EXPECTED_SERVER_COMMIT="$(git -C "$ROOT" rev-parse --short=12 HEAD)" \
   "$ROOT/scripts/submit-and-poll.sh" "$TMP/payload.json" test key-disk 10 2>&1
 )"
 code=$?

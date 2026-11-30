@@ -299,6 +299,44 @@ func TestCheckpointSnapshotIsADeepCopy(t *testing.T) {
 	require.Nil(t, mustSnapshotNil(t), "a nil result must snapshot to nil rather than an empty result")
 }
 
+func TestPhraseChainPlanSurvivesDurableCheckpointAndResumeFreeze(t *testing.T) {
+	plan := &capmodel.OverlayPlan{
+		SchemaVersion: capmodel.SchemaVersionPlan,
+		PlanID:        "durable-phrase-chain-run",
+		VideoID:       "durable-phrase-chain-run",
+		Width:         1920, Height: 1080, FPSNum: 30, FPSDen: 1, DurationMS: 3000,
+		Items: []capmodel.OverlayItem{{
+			ID: "phrase-chain-1", SceneID: "scene-1", Kind: capmodel.KindPhraseChain,
+			TemplateID: capmodel.TemplatePhraseChain, StartMs: 1000, EndMs: 3000,
+			StartUS: 1_000_000, DurationUS: 2_000_000,
+			Params: map[string]any{"chain_segments": []capmodel.ChainSegment{
+				{Text: "first phrase", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 1_000_000, DurationUS: 1_000_000},
+				{Text: "second phrase", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 2_000_000, DurationUS: 1_000_000},
+			}},
+		}},
+	}
+	result := &GenerateResult{OverlayPlan: plan}
+	require.NoError(t, FreezeFinalJobOverlayPlans(result, false))
+	frozenBeforeRestart := result.OverlayPlan
+	snapshot, err := detachCheckpointResult(result)
+	require.NoError(t, err)
+	require.NotSame(t, result.OverlayPlan, snapshot.OverlayPlan)
+	frozenFingerprint := snapshot.OverlayPlan.Fingerprint
+	frozenRenderDigest := OverlayPlanRenderDigest(snapshot.OverlayPlan)
+
+	// A durable restart resumes from the serialized frozen result. The normal
+	// render-entry freeze must be idempotent and preserve the phrase-chain bytes
+	// whose digest names the queue job, even if the planner could regenerate a
+	// different chain on a fresh planning pass.
+	require.NoError(t, FreezeFinalJobOverlayPlans(snapshot, false))
+	require.Equal(t, frozenFingerprint, snapshot.OverlayPlan.Fingerprint)
+	require.Equal(t, frozenRenderDigest, OverlayPlanRenderDigest(snapshot.OverlayPlan))
+	segments, ok := snapshot.OverlayPlan.Items[0].Segments()
+	require.True(t, ok)
+	require.Len(t, segments, 2)
+	require.Equal(t, frozenBeforeRestart.Items[0].RenderKey, snapshot.OverlayPlan.Items[0].RenderKey)
+}
+
 func mustSnapshotNil(t *testing.T) *GenerateResult {
 	t.Helper()
 	snapshot, err := detachCheckpointResult(nil)

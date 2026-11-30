@@ -139,7 +139,7 @@ func wireScriptGenerationVidRush(runner *scriptgen.Runner, cfg *config.Config, r
 		if root.Repos != nil {
 			entityImageCatalogRepo = root.Repos.EntityImageCatalog
 		}
-		vidRushMaterializer = documentadapters.NewVidRushMaterializationProcessorWithCatalog(vidRushProviders, vidRushFinalizer, vidRushCache, entityImageCatalogRepo, vidRushMetrics).WithMediaSampler(mediaSampler).WithMediaSamplerGroup(mediaSampler).WithLogger(log).WithCASStore(vidrushwiring.BuildVidRushCASStore(cfg, log))
+		vidRushMaterializer = documentadapters.NewVidRushMaterializationProcessorWithCatalog(vidRushProviders, vidRushFinalizer, vidRushCache, entityImageCatalogRepo, vidRushMetrics).WithMediaSampler(mediaSampler).WithMediaSamplerGroup(mediaSampler).WithLogger(log).WithCASStore(vidrushwiring.BuildVidRushCASStore(cfg, log)).WithTempRoot(cfg.Storage.TempPath())
 	}
 	pipeline := &scriptgen.VidRushPipeline{
 		ProviderResolver: vidRushFanout,

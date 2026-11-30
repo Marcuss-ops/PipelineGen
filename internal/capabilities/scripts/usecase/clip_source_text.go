@@ -59,9 +59,12 @@ func clipDisplayName(clip *asset.Asset, id string) string {
 
 func chronologicalSortKey(clip *asset.Asset, id string) int64 {
 	if clip != nil {
-		startMs, _ := clipTimeline(clip)
-		if startMs >= 0 {
-			return startMs
+		// Chronological ordering is allowed to use source provenance; physical
+		// playback ranges are not. Keep this projection separate so an
+		// unmeasured clip can still sort by its parent-video timestamp without
+		// treating that timestamp as a seek into the file.
+		if _, exists := clip.Metadata["start_ms"]; exists {
+			return metadataMillis(clip, "start_ms")
 		}
 	}
 	for i := 0; i < len(id); i++ {
@@ -88,8 +91,21 @@ func clipTimeline(clip *asset.Asset) (int64, int64) {
 	if clip == nil {
 		return -1, -1
 	}
-	startMs := int64(clip.GetMetadataInt("start_ms"))
-	endMs := int64(clip.GetMetadataInt("end_ms"))
+	startMs := metadataMillis(clip, "start_ms")
+	endMs := metadataMillis(clip, "end_ms")
+	// Indexed cut files keep original YouTube offsets in metadata for
+	// provenance even though their local MP4 starts at frame zero. Do not pass
+	// those absolute coordinates to an extractor operating on the cut file.
+	assetDurationMs := clip.Duration.Milliseconds()
+	if assetDurationMs <= 0 {
+		// Without a measured physical duration, metadata timestamps cannot be
+		// proven to address this file. Keep them as provenance only; the later
+		// render resolver can choose [0, measured_duration] after hydration.
+		return -1, -1
+	}
+	if assetDurationMs > 0 && (startMs < 0 || endMs > assetDurationMs) {
+		return 0, assetDurationMs
+	}
 	if endMs > startMs {
 		return startMs, endMs
 	}
@@ -97,6 +113,9 @@ func clipTimeline(clip *asset.Asset) (int64, int64) {
 	chunkDurationSec := int64(clip.GetMetadataInt("chunk_duration_sec"))
 	if chunkIndex >= 0 && chunkDurationSec > 0 {
 		startMs = chunkIndex * chunkDurationSec * 1000
+		if assetDurationMs > 0 && startMs+chunkDurationSec*1000 > assetDurationMs {
+			return 0, assetDurationMs
+		}
 		return startMs, startMs + chunkDurationSec*1000
 	}
 	return -1, -1
@@ -112,6 +131,20 @@ func parseMetadataMs(s string) int64 {
 		return 0
 	}
 	return ms
+}
+
+// metadataMillis reads timestamps regardless of whether the media repository
+// decoded metadata_json numbers as numeric values or retained them as strings.
+// Invalid strings are deliberately treated as absent; they must never become
+// physical source offsets through a later raw-string fallback.
+func metadataMillis(clip *asset.Asset, key string) int64 {
+	if clip == nil {
+		return 0
+	}
+	if value := clip.GetMetadataInt(key); value != 0 {
+		return int64(value)
+	}
+	return parseMetadataMs(clip.GetMetadataString(key))
 }
 
 func dedupTrimmedClipIDs(clipIDs []string) ([]string, error) {

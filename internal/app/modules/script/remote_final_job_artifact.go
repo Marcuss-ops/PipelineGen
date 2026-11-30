@@ -160,8 +160,14 @@ func (a *RemoteFinalJobAdapter) withDownloadedArtifact(ctx context.Context, rece
 // from the bytes already transferred; when the origin advertises byte ranges
 // and the artifact is large enough, independent chunks are fetched in parallel.
 func (a *RemoteFinalJobAdapter) downloadFinalArtifact(ctx context.Context, rawURL, wantSHA, jobID string) (string, int64, string, bool, error) {
+	if strings.TrimSpace(a.tempRoot) == "" {
+		return "", 0, "", false, fmt.Errorf("final artifact download requires configured persistent temp root")
+	}
+	if err := os.MkdirAll(a.tempRoot, 0o755); err != nil {
+		return "", 0, "", false, fmt.Errorf("create final artifact temp root %q: %w", a.tempRoot, err)
+	}
 	seed := digest.SHA256Sum([]byte(jobID + "|" + wantSHA + "|" + rawURL))
-	path := filepath.Join(os.TempDir(), "pipelinegen-final-"+hex.EncodeToString(seed[:8])+".mp4")
+	path := filepath.Join(a.tempRoot, "pipelinegen-final-"+hex.EncodeToString(seed[:8])+".mp4")
 	partPath := path + ".part"
 	if info, err := os.Stat(path); err == nil && info.Mode().IsRegular() {
 		if got, _, hashErr := digest.SHA256File(path); hashErr == nil && (wantSHA == "" || strings.EqualFold(got, wantSHA)) {

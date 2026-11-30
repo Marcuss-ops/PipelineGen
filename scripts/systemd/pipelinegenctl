@@ -7,7 +7,7 @@
 #
 # Usage:
 #   scripts/systemd/pipelinegenctl status
-#   scripts/systemd/pipelinegenctl restart
+#   scripts/systemd/pipelinegenctl restart [--force]
 #   scripts/systemd/pipelinegenctl verify
 #   scripts/systemd/pipelinegenctl restart-verify
 #   scripts/systemd/pipelinegenctl logs
@@ -60,7 +60,7 @@ fail() {
 }
 
 usage() {
-    printf 'Usage: %s {status|restart|verify|restart-verify|logs}\n' "$0" >&2
+    printf 'Usage: %s {status|restart|verify|restart-verify|logs} [--force]\n' "$0" >&2
 }
 
 validate_configuration() {
@@ -172,7 +172,43 @@ CANARY_AUTH_SCRIPT
     fi
 }
 
+check_no_running_jobs() {
+	# A stopped/crashed service cannot have a running HTTP job endpoint to
+	# inspect. Permit bringing it back; the queue drain guard applies only to
+	# services that are currently serving work.
+	if ! is_active; then
+	    log "$SERVICE is inactive; skipping active-job query"
+	    return 0
+	fi
+    [[ -x "$WITH_VELOX_AUTH_BIN" ]] ||
+        fail 'job-drain authentication helper is unavailable'
+    command -v "$JQ_BIN" >/dev/null 2>&1 ||
+        fail 'jq command is required to inspect active jobs'
+    local count
+    if ! count=$("$WITH_VELOX_AUTH_BIN" bash -c '
+        set -eu
+        curl_bin="$1"; jq_bin="$2"; base="$3"
+        body=$("$curl_bin" --silent --show-error --fail --max-time 10 \
+            --header "X-Velox-Admin-Token: ${VELOX_ADMIN_TOKEN}" \
+            "$base/api/jobs?status=RUNNING&limit=1")
+        printf "%s" "$body" | "$jq_bin" -er ".count // (.jobs | length)"
+    ' -- "$CURL_BIN" "$JQ_BIN" "$BASE_URL" 2>/dev/null); then
+        fail 'unable to verify active jobs; restart refused'
+    fi
+    [[ "$count" =~ ^[0-9]+$ ]] || fail 'active-job endpoint returned an invalid count; restart refused'
+    if (( count > 0 )); then
+        fail "$count RUNNING job(s) found; wait for completion or pass --force to restart"
+    fi
+    log 'active-job check passed (0 RUNNING jobs)'
+}
+
 restart_service() {
+    local force="${1:-0}"
+    if [[ "$force" == "1" ]]; then
+        log 'restart forced; active jobs may be interrupted'
+    else
+        check_no_running_jobs
+    fi
     command -v "$TIMEOUT_BIN" >/dev/null 2>&1 ||
         fail 'timeout command is required for a bounded restart'
 
@@ -197,17 +233,22 @@ show_logs() {
 }
 
 main() {
-    [[ $# -eq 1 ]] || {
+    [[ $# -ge 1 && $# -le 2 ]] || {
         usage
         exit 2
     }
+    local command="$1" force=0
+    if [[ $# -eq 2 ]]; then
+        [[ "$2" == "--force" && ( "$command" == "restart" || "$command" == "restart-verify" ) ]] || { usage; exit 2; }
+        force=1
+    fi
 
-    if [[ "$1" == "restart-verify" ]]; then
+    if [[ "$command" == "restart-verify" ]]; then
         QUIET_VERDICT=1
     fi
     validate_configuration
 
-    case "$1" in
+    case "$command" in
         status)
             if is_active; then
                 log "$SERVICE is active"
@@ -217,14 +258,14 @@ main() {
             fi
             ;;
         restart)
-            restart_service
+            restart_service "$force"
             ;;
         verify)
             wait_active
             check_ready
             ;;
         restart-verify)
-            restart_service
+            restart_service "$force"
             check_ready
             check_drive_canary
             printf 'PASS\n'

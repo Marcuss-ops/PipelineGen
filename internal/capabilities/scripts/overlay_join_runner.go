@@ -48,6 +48,16 @@ func (r *Runner) SetOverlayJoinEncoder(policy mediaexec.EncoderPolicy) {
 	r.overlayJoinEncoder = policy
 }
 
+// SetOverlayJoinTempRoot wires the configured persistent scratch root. An
+// unset root is a wiring error: long media jobs must never silently fall back
+// to the process-wide /tmp directory.
+func (r *Runner) SetOverlayJoinTempRoot(path string) {
+	if r == nil {
+		return
+	}
+	r.overlayJoinTempRoot = strings.TrimSpace(path)
+}
+
 // assembleFinalVideo joins the certified per-item overlay renders into the
 // job's own MP4: background over the plan's full duration, every clip on its
 // plan window, the certified final audio muxed in.
@@ -97,10 +107,23 @@ func (r *Runner) assembleFinalVideo(ctx context.Context, runID string, req contr
 		return err
 	}
 
-	joinDir := filepath.Join(os.TempDir(), "pipelinegen-job-final", runID)
+	if r.overlayJoinTempRoot == "" {
+		return fmt.Errorf("final video join: persistent temp root is not configured")
+	}
+	joinRoot := filepath.Join(r.overlayJoinTempRoot, "pipelinegen-job-final")
+	joinDir := filepath.Join(joinRoot, runID)
+	if err := cleanupStaleFinalJoinRuns(joinRoot, runID, 24*time.Hour); err != nil {
+		return fmt.Errorf("final video join: cleanup stale temp runs: %w", err)
+	}
 	if err := os.MkdirAll(joinDir, 0o755); err != nil {
 		return fmt.Errorf("final video join: mkdir %s: %w", joinDir, err)
 	}
+	keepJoinDir := false
+	defer func() {
+		if !keepJoinDir {
+			_ = os.RemoveAll(joinDir)
+		}
+	}()
 	fetchStarted := time.Now()
 	clips := make([]overlayjoin.Clip, 0, len(result.OverlayPlan.Items))
 	for _, item := range result.OverlayPlan.Items {
@@ -147,6 +170,7 @@ func (r *Runner) assembleFinalVideo(ctx context.Context, runID string, req contr
 		Encoder:        r.overlayJoinEncoder,
 		DurationUS:     durationUS,
 		Clips:          clips,
+		TempRoot:       filepath.Join(joinDir, "work"),
 	}, "")
 	joinMS := time.Since(joinStarted).Milliseconds()
 	if err != nil {
@@ -154,6 +178,11 @@ func (r *Runner) assembleFinalVideo(ctx context.Context, runID string, req contr
 		// it before returning so the failure is not another silent stage wall.
 		recordFinalVideoJoin(ctx, finalVideoJoinTiming{clips: len(clips), fetchMS: fetchMS, joinMS: joinMS})
 		return fmt.Errorf("final video join: %w", err)
+	}
+	for _, clip := range clips {
+		if err := os.Remove(clip.Path); err != nil && !os.IsNotExist(err) {
+			return fmt.Errorf("final video join: remove fetched overlay clip %s: %w", clip.Path, err)
+		}
 	}
 	hashStarted := time.Now()
 	digest, err := fileSHA256(joined.Path)
@@ -179,6 +208,7 @@ func (r *Runner) assembleFinalVideo(ctx context.Context, runID string, req contr
 		JoinedItems: len(clips),
 		PlanItems:   len(result.OverlayPlan.Items),
 	}
+	keepJoinDir = true // artifact persistence and Drive publication still need the file.
 	if r.log != nil {
 		r.log.Info("final video joined from certified overlay renders",
 			zap.String("run_id", runID),
@@ -193,6 +223,47 @@ func (r *Runner) assembleFinalVideo(ctx context.Context, runID string, req contr
 			zap.Int64("hash_ms", hashMS))
 	}
 	return nil
+}
+
+// cleanupStaleFinalJoinRuns reclaims only old run directories owned by this
+// joiner. Successful outputs are retained until artifact persistence and Drive
+// publication consume them; abandoned outputs from crashes are bounded by the
+// retention window.
+func cleanupStaleFinalJoinRuns(root, activeRunID string, maxAge time.Duration) error {
+	entries, err := os.ReadDir(root)
+	if os.IsNotExist(err) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	cutoff := time.Now().Add(-maxAge)
+	for _, entry := range entries {
+		if !entry.IsDir() || !strings.HasPrefix(entry.Name(), "run_") || entry.Name() == activeRunID {
+			continue
+		}
+		info, err := entry.Info()
+		if err != nil {
+			return err
+		}
+		if info.ModTime().After(cutoff) {
+			continue
+		}
+		if err := os.RemoveAll(filepath.Join(root, entry.Name())); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// CleanupStaleFinalJoinRuns is the startup sweep for run-owned overlay join
+// workspaces. It removes only directories with the runner's `run_` prefix and
+// older than the fixed 24-hour retention; recent/resumable runs are preserved.
+func CleanupStaleFinalJoinRuns(tempRoot string) error {
+	if strings.TrimSpace(tempRoot) == "" {
+		return fmt.Errorf("final join startup cleanup requires configured temp root")
+	}
+	return cleanupStaleFinalJoinRuns(filepath.Join(tempRoot, "pipelinegen-job-final"), "", 24*time.Hour)
 }
 
 // overlayJoinBackground resolves the plan's background to a local path. A color

@@ -14,7 +14,7 @@ import (
 
 func TestPersistGeneratedArtifactsRequiresAndPublishesCertifiedFinalAudio(t *testing.T) {
 	jobID := "audio-persistence-test"
-	t.Cleanup(func() { _ = os.RemoveAll(filepath.Join(os.TempDir(), "pipelinegen", "jobs", jobID)) })
+	tempRoot := t.TempDir()
 	source := filepath.Join(t.TempDir(), "source.m4a")
 	if err := os.WriteFile(source, []byte("certified-audio"), 0o644); err != nil {
 		t.Fatal(err)
@@ -32,7 +32,7 @@ func TestPersistGeneratedArtifactsRequiresAndPublishesCertifiedFinalAudio(t *tes
 			Bitrate: 128000, DurationMS: 1000, FinalMix: true, CopyEligible: true,
 		},
 	}
-	artifacts, err := PersistGeneratedArtifacts(context.Background(), jobID, result, nil)
+	artifacts, err := PersistGeneratedArtifacts(context.Background(), tempRoot, jobID, result, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -106,7 +106,7 @@ func TestCopyCertifiedAudioIsSafeWhenSourceAlreadyIsDestination(t *testing.T) {
 }
 
 func TestPersistGeneratedArtifactsFailsClosedWhenCombinedAudioIsMissing(t *testing.T) {
-	_, err := PersistGeneratedArtifacts(context.Background(), "audio-missing-test", &script.GenerationResult{AudioMode: "COMBINED_TIMELINE"}, nil)
+	_, err := PersistGeneratedArtifacts(context.Background(), t.TempDir(), "audio-missing-test", &script.GenerationResult{AudioMode: "COMBINED_TIMELINE"}, nil)
 	if err == nil {
 		t.Fatal("combined generation without certified final audio must fail")
 	}
@@ -121,7 +121,7 @@ func TestPersistGeneratedArtifactsRejectsReplacedFinalAudio(t *testing.T) {
 		Path: path, AudioContractVersion: "canonical-audio.v1", AudioPlanVersion: "compiled-audio-plan.v1", AudioPlanSHA256: "plan", FinalAudioSHA256: "old-hash",
 		Codec: "aac", Profile: "LC", SampleRate: 48000, Channels: 2, ChannelLayout: "stereo", DurationMS: 1000, Bitrate: 128000, FinalMix: true, CopyEligible: true,
 	}}
-	if _, err := PersistGeneratedArtifacts(context.Background(), "audio-replaced-test", result, nil); err == nil {
+	if _, err := PersistGeneratedArtifacts(context.Background(), t.TempDir(), "audio-replaced-test", result, nil); err == nil {
 		t.Fatal("replaced final audio must fail hash certification")
 	}
 }

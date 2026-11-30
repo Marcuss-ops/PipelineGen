@@ -33,11 +33,12 @@ type HandlerSet struct {
 	GPUGate         *overlays.GPUGate
 	Prober          capmodel.MediaProber
 	RendererVersion string
+	TempRoot        string
 }
 
 func NewHandlerSet(deps HandlerSetDeps) (*HandlerSet, error) {
-	if deps.Cache == nil || deps.Renderer == nil || deps.Gate == nil || deps.Prober == nil {
-		return nil, fmt.Errorf("overlay handlers: cache, renderer, gpu gate and media prober are required")
+	if deps.Cache == nil || deps.Renderer == nil || deps.Gate == nil || deps.Prober == nil || strings.TrimSpace(deps.TempRoot) == "" {
+		return nil, fmt.Errorf("overlay handlers: cache, renderer, gpu gate, media prober and persistent temp root are required")
 	}
 	version := deps.Version
 	if version == "" {
@@ -47,7 +48,7 @@ func NewHandlerSet(deps HandlerSetDeps) (*HandlerSet, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &HandlerSet{Cache: deps.Cache, AssetPreparer: preparer, Renderer: deps.Renderer, GPUGate: deps.Gate, Prober: deps.Prober, RendererVersion: version}, nil
+	return &HandlerSet{Cache: deps.Cache, AssetPreparer: preparer, Renderer: deps.Renderer, GPUGate: deps.Gate, Prober: deps.Prober, RendererVersion: version, TempRoot: deps.TempRoot}, nil
 }
 
 func (h *HandlerSet) Prepare(ctx context.Context, j *job.Job, _ *job.JobExecutionTools) (map[string]any, error) {
@@ -167,7 +168,7 @@ func (h *HandlerSet) Render(ctx context.Context, j *job.Job, _ *job.JobExecution
 	// Must match worker.Workspace.JobDir: the runner owns cleanup after the
 	// manifest has been uploaded. RenderingGen never leaves job state in its
 	// disposable cache.
-	jobDir := filepath.Join(os.TempDir(), "pipelinegen", "renderinggen", "workspace", "jobs", j.ID, "output")
+	jobDir := filepath.Join(h.TempRoot, "pipelinegen", "renderinggen", "workspace", "jobs", j.ID, "output")
 	if err := os.MkdirAll(jobDir, 0755); err != nil {
 		return nil, err
 	}

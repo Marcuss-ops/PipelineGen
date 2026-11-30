@@ -75,7 +75,7 @@ func (e *QueueRenderEnqueuer) enqueueChrononPlan(ctx context.Context, plan capmo
 	// correctly rejects reusing the old job ID for the new spec. Bind normal
 	// render jobs to the exact wire payload: byte-identical retries keep the
 	// same idempotency identity, while changed specs get a distinct queue job.
-	jobID := fmt.Sprintf("%s:render:%s", plan.PlanID, digest.SHA256String(string(spec))[:16])
+	jobID := overlayRenderJobID(plan.PlanID, spec)
 	jobType := capmodel.JobTypeRender
 	if len(dynamicMapImportSpec) > 0 {
 		jobType = capmodel.JobTypeImport
@@ -268,6 +268,13 @@ func (e *QueueRenderEnqueuer) enqueueChrononPlan(ctx context.Context, plan capmo
 		JobID: jobID, Status: "COMPLETED", Artifact: done.Artifact,
 		CacheHits: cacheHits, RenderedItems: renderedItems,
 	}, nil
+}
+
+// overlayRenderJobID binds retries to both the stable logical plan and exact
+// wire spec. A resumed durable run may regenerate phrase-chain geometry under
+// the same PlanID; changed bytes must never alias the old queue checkpoint.
+func overlayRenderJobID(planID string, spec []byte) string {
+	return fmt.Sprintf("%s:render:%s", planID, digest.SHA256String(string(spec))[:16])
 }
 
 // RenderRequestIdentity is the kernel-owned immutable identity of a render

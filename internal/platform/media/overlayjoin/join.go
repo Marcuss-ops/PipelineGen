@@ -53,6 +53,10 @@ type Spec struct {
 	// DurationUS bounds the output. Zero uses the audio duration.
 	DurationUS int64
 	Clips      []Clip
+	// TempRoot is the configured persistent workspace for segmented join
+	// intermediates. Empty uses the output directory or the explicit
+	// OVERLAYJOIN_TEMP_DIR override.
+	TempRoot string
 }
 
 // Result reports the produced artifact.
@@ -200,7 +204,7 @@ func (s Spec) fps() int {
 // is the cheapest shape. Above it the graph would open every certified clip at
 // once and each future-PTS overlay queues its input: that is the shape that
 // reached 15.6 GiB and was killed in production, so the timeline is rendered in
-// lossless segments instead (see segmented.go).
+// canonical H.264 segments instead (see segmented.go).
 func Run(ctx context.Context, spec Spec, ffmpeg string) (Result, error) {
 	args, err := Args(spec)
 	if err != nil {

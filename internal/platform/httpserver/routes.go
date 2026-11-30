@@ -131,6 +131,7 @@ type RouterConfig struct {
 	// serves the metric surface to the network (verified 2026-09-22).
 	ServerLoopbackOnly bool     // config.IsLoopbackBindHost(cfg.Server.Host)
 	DataDir            string   // cfg.Storage.DataDir
+	TempPath           string   // cfg.Storage.TempPath()
 	DownloadDir        string   // cfg.GoogleAccounting.DownloadDir
 	CORSOrigins        []string // cfg.Security.CORSOrigins
 }

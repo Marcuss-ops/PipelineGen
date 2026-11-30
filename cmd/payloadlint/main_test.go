@@ -87,7 +87,7 @@ func TestLintDirRejectsSemanticContradictions(t *testing.T) {
 	    "media_plan": {"extraction": {"image_search_mode": "disabled",
 	        "entity_images": {"enabled": true}},
 	      "planner": {"max_images_per_scene": 2}},
-	    "max_phrase_overlays": 99,
+	    "max_phrase_overlays": 999,
 	    "output": {"audio": {"mode": "COMBINED_TIMELINE"}}
 	  }]
 	}`)
@@ -102,7 +102,7 @@ func TestLintDirRejectsSemanticContradictions(t *testing.T) {
 	for _, want := range []string{
 		"disabled forbids every image search",
 		"audio.mode is set twice",
-		"max_phrase_overlays=99 exceeds",
+		"max_phrase_overlays=999 exceeds",
 		"images_per_scene=3 disagrees",
 		"target_words=1800 disagrees",
 	} {

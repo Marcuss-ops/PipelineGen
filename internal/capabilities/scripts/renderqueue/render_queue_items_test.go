@@ -22,6 +22,20 @@ func TestResolveOverlayItemWorkersUsesSharedDefaultAndCap(t *testing.T) {
 	}
 }
 
+func TestOverlayRenderJobIdentityChangesWithSpecUnderSamePlanID(t *testing.T) {
+	planID := "durable-run:phrase-chain"
+	first := []byte(`{"items":[{"start_us":1000000,"duration_us":500000}]}`)
+	identicalReplay := []byte(`{"items":[{"start_us":1000000,"duration_us":500000}]}`)
+	regenerated := []byte(`{"items":[{"start_us":1500000,"duration_us":500000}]}`)
+	firstID := overlayRenderJobID(planID, first)
+	if replayID := overlayRenderJobID(planID, identicalReplay); replayID != firstID {
+		t.Fatalf("identical checkpoint replay changed job id: %q != %q", replayID, firstID)
+	}
+	if changedID := overlayRenderJobID(planID, regenerated); changedID == firstID {
+		t.Fatalf("changed phrase-chain spec reused queue job id %q", changedID)
+	}
+}
+
 func manifestTestPlan() capmodel.OverlayPlan {
 	return capmodel.OverlayPlan{
 		SchemaVersion: capmodel.SchemaVersionPlan,

@@ -3,7 +3,6 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
-	"os"
 	"strings"
 	"time"
 
@@ -290,7 +289,7 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 		// and the certification below still runs on the reused reference.
 		if r.finalAudioCacheApplies(req) {
 			cacheStarted := time.Now()
-			if cachedRef, ok := r.finalAudioCache.Take(compiledAudioPlan, os.TempDir()); ok {
+			if cachedRef, ok := r.finalAudioCache.Take(compiledAudioPlan, r.workspaceTempRoot); ok {
 				cached := finalAudioReferenceFromCache(cachedRef)
 				// A cache hit is only accepted when it satisfies the SAME
 				// contract the renderer must satisfy: a stale or foreign entry

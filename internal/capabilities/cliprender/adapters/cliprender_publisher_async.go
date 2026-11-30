@@ -55,7 +55,7 @@ func artifactExtension(localPath, contentType, artifactURL string) string {
 func (p *ClipRenderPublisher) asyncStagingDirectory() (string, error) {
 	root := strings.TrimSpace(p.asyncStagingRoot)
 	if root == "" {
-		root = filepath.Join(os.TempDir(), "pipelinegen", "cliprender", "staging")
+		return "", fmt.Errorf("cliprender async staging root is not configured")
 	}
 	if !filepath.IsAbs(root) {
 		absolute, err := filepath.Abs(root)

@@ -147,7 +147,7 @@ func buildWorkerComposition(ctx context.Context, cfg *config.Config, profile *Wo
 			return nil, err
 		}
 
-		workspaceRoot, ws, wsErr := initWorkspace()
+		workspaceRoot, ws, wsErr := initWorkspace(cfg.Storage.TempPath())
 		if wsErr != nil {
 			log.Error("workspace init failed", zap.Error(wsErr))
 			err = fmt.Errorf("worker workspace: %w", wsErr)
@@ -272,7 +272,7 @@ func buildWorkerComposition(ctx context.Context, cfg *config.Config, profile *Wo
 			return nil, err
 		}
 
-		workspaceRoot, ws, wsErr := initWorkspace()
+		workspaceRoot, ws, wsErr := initWorkspace(cfg.Storage.TempPath())
 		if wsErr != nil {
 			log.Error("workspace init failed", zap.Error(wsErr))
 			err = fmt.Errorf("worker workspace: %w", wsErr)

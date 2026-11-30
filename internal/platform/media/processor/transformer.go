@@ -92,8 +92,7 @@ func (p *Processor) Transform(ctx context.Context, input *detail.TransformInput)
 func (p *Processor) setupDirectoriesFromTransform(input *detail.TransformInput) (tmpDir, saveDir string) {
 	tmpDir = filepath.Join(p.dataDir, p.tempDir)
 	if err := os.MkdirAll(tmpDir, 0o755); err != nil {
-		p.log.Error("failed to create temp directory; falling back to os.TempDir", zap.String("dir", tmpDir), zap.Error(err))
-		tmpDir = os.TempDir()
+		p.log.Error("failed to create configured media temp directory", zap.String("dir", tmpDir), zap.Error(err))
 	}
 
 	saveDir = input.OutputDir
@@ -101,8 +100,7 @@ func (p *Processor) setupDirectoriesFromTransform(input *detail.TransformInput) 
 		saveDir = filepath.Join(p.dataDir, "mediaassets", textutil.SafeName(input.ID))
 	}
 	if err := os.MkdirAll(saveDir, 0o755); err != nil {
-		p.log.Error("failed to create save directory; falling back to tmpDir", zap.String("dir", saveDir), zap.Error(err))
-		saveDir = tmpDir
+		p.log.Error("failed to create configured media output directory", zap.String("dir", saveDir), zap.Error(err))
 	}
 
 	return tmpDir, saveDir

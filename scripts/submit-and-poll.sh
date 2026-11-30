@@ -43,7 +43,21 @@ AUTH_BIN="${VELOX_AUTH_BIN:-$ROOT/scripts/with-velox-auth}"
 # are the failures that actually blocked the 2026-11-03 runs: a full disk
 # (`free disk space below minimum`) and a service that was not answering.
 preflight() {
-  local total_kb free_kb total_bytes free_bytes required_bytes percent_bytes
+  local total_kb free_kb total_bytes free_bytes required_bytes percent_bytes health_json server_commit local_commit server_temp
+  if ! health_json=$("$CURL_BIN" -fsS --max-time 3 "$BASE_URL/health"); then
+    printf 'preflight: %s/health non risponde; avvia il servizio prima del submit\n' "$BASE_URL" >&2
+    return 3
+  fi
+  server_commit=$(printf '%s' "$health_json" | jq -r '.build.git_commit // empty')
+  local_commit=$(git -C "$ROOT" rev-parse --short=12 HEAD)
+  if [[ -z "$server_commit" || "$local_commit" != "$server_commit"* ]]; then
+    printf 'preflight: drift commit server=%s checkout=%s; ricostruisci/deploya il commit corretto prima del submit\n' "${server_commit:-missing}" "$local_commit" >&2
+    return 3
+  fi
+  server_temp=$(printf '%s' "$health_json" | jq -r '.temp_dir // empty')
+  if [[ -n "$server_temp" ]]; then
+    WORKER_ROOT="$server_temp"
+  fi
   read -r total_kb free_kb < <("$DF_BIN" -Pk "$WORKER_ROOT" | awk 'NR==2 {print $2, $4}')
   if [[ ! "$total_kb" =~ ^[0-9]+$ || ! "$free_kb" =~ ^[0-9]+$ ]]; then
     echo "preflight: impossibile leggere lo spazio libero di $WORKER_ROOT" >&2
@@ -62,12 +76,8 @@ preflight() {
       "$free_bytes" "$WORKER_ROOT" "$required_bytes" "$MIN_FREE_BYTES" "$MIN_FREE_PERCENT" "$REQUIRED_STAGING_BYTES" >&2
     return 3
   fi
-  if ! "$CURL_BIN" -fsS --max-time 3 "$BASE_URL/health" >/dev/null; then
-    printf 'preflight: %s/health non risponde; avvia il servizio prima del submit\n' "$BASE_URL" >&2
-    return 3
-  fi
-  printf 'preflight: free=%s total=%s required=%s root=%s health=OK payload=%s\n' \
-    "$free_bytes" "$total_bytes" "$required_bytes" "$WORKER_ROOT" "$PAYLOAD" >&2
+  printf 'preflight: free=%s total=%s required=%s root=%s commit=%s health=OK payload=%s\n' \
+    "$free_bytes" "$total_bytes" "$required_bytes" "$WORKER_ROOT" "$server_commit" "$PAYLOAD" >&2
 }
 
 if [[ "${VELOX_SKIP_PREFLIGHT:-0}" != "1" ]]; then
@@ -188,7 +198,7 @@ fi
     esac
     sleep "$6"
   done
-  if (( polling_unavailable == 1 )); then
+  if (( polling_unavailable == 1 || misses > 0 )); then
     echo "POLLING_UNAVAILABLE job_id=$job_id reason=deadline (JOB_FAILED not inferred; do not resubmit)" >&2
     exit 4
   fi

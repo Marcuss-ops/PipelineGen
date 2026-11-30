@@ -92,12 +92,15 @@ func RegisterWorkerSession(
 //
 // Returns the workspaceRoot path + the constructed *worker.Workspace,
 // or an error covering either failure.
-func initWorkspace() (string, *worker.Workspace, error) {
-	workspaceRoot := filepath.Join(os.TempDir(), "pipelinegen", "jobs")
+func initWorkspace(tempRoot string) (string, *worker.Workspace, error) {
+	if filepath.Clean(tempRoot) == "." || tempRoot == "" {
+		return "", nil, fmt.Errorf("worker workspace requires configured persistent temp root")
+	}
+	workspaceRoot := filepath.Join(tempRoot, "pipelinegen", "jobs")
 	if mkErr := os.MkdirAll(workspaceRoot, 0o755); mkErr != nil {
 		return "", nil, fmt.Errorf("workspace mkdirall %q: %w", workspaceRoot, mkErr)
 	}
-	ws, err := worker.NewWorkspace(filepath.Join(os.TempDir(), "pipelinegen"))
+	ws, err := worker.NewWorkspace(filepath.Join(tempRoot, "pipelinegen"))
 	if err != nil {
 		return "", nil, fmt.Errorf("worker.NewWorkspace: %w", err)
 	}

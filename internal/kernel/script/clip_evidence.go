@@ -160,6 +160,8 @@ type ClipDetail struct {
 	Tags            []string `json:"tags,omitempty"`
 	StartMs         int64    `json:"start_ms,omitempty"`
 	EndMs           int64    `json:"end_ms,omitempty"`
+	OriginStartMs   int64    `json:"origin_start_ms,omitempty"`
+	OriginEndMs     int64    `json:"origin_end_ms,omitempty"`
 	TotalDurationMs int64    `json:"total_duration_ms,omitempty"`
 	DriveLink       string   `json:"drive_link,omitempty"`
 	SubtitleLink    string   `json:"subtitle_link,omitempty"`

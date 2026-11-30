@@ -26,19 +26,19 @@ import (
 // small fixture.
 var segmentedInputThreshold = 16
 
-// segmentDuration is the timeline length of one lossless intermediate. It is a
-// whole number of frames at any integer frame rate (6 s = 6*fps frames), so
-// segment boundaries stay on the frame grid and the reassembled timeline is
-// frame-identical to the single-graph one.
+// segmentDuration is the timeline length of one compressed intermediate. It
+// is a whole number of frames at integer frame rates, keeping segment
+// boundaries on the frame grid.
 var segmentDuration = 15 * time.Second
 
-// segmented plan: normalize the background once (scale/crop/fps/setpts applied
-// exactly as the single graph does), render the timeline in lossless ffv1
-// segments with only the clips that overlap each segment, then concatenate the
-// segments and run the canonical encoder once. Frames are produced by the same
-// filters in the same order, so the final encode sees the same pixels.
+// Segmented joins keep intermediates in the delivery codec. The background is
+// normalized once across the complete timeline, so each segment reads the
+// correct continuous frame instead of restarting a short loop at its boundary.
 func runSegmented(ctx context.Context, spec Spec, ffmpeg string) (Result, error) {
-	workRoot := strings.TrimSpace(os.Getenv("OVERLAYJOIN_TEMP_DIR"))
+	workRoot := strings.TrimSpace(spec.TempRoot)
+	if override := strings.TrimSpace(os.Getenv("OVERLAYJOIN_TEMP_DIR")); override != "" {
+		workRoot = override
+	}
 	if workRoot == "" {
 		workRoot = filepath.Dir(spec.OutputPath)
 	}
@@ -77,8 +77,8 @@ func runSegmented(ctx context.Context, spec Spec, ffmpeg string) (Result, error)
 
 	backgroundPath := ""
 	if spec.BackgroundPath != "" {
-		backgroundPath = filepath.Join(workDir, "background.mov")
-		if err := runFFmpeg(ctx, ffmpeg, 15*time.Minute, backgroundArgs(spec, backgroundPath)); err != nil {
+		backgroundPath = filepath.Join(workDir, "background-loop.mp4")
+		if err := runFFmpeg(ctx, ffmpeg, 30*time.Minute, backgroundArgs(spec, backgroundPath, time.Duration(spec.DurationUS)*time.Microsecond)); err != nil {
 			return Result{}, fmt.Errorf("overlayjoin: normalized background: %w", err)
 		}
 	}
@@ -88,24 +88,35 @@ func runSegmented(ctx context.Context, spec Spec, ffmpeg string) (Result, error)
 		durUS int64
 	}
 	parts := make([]part, 0, spec.DurationUS/segmentUS+1)
-	for start := int64(0); start < spec.DurationUS; start += segmentUS {
-		end := start + segmentUS
-		if end > spec.DurationUS {
-			end = spec.DurationUS
+	for start := int64(0); start < spec.DurationUS; {
+		// Split only where the active clip set changes. Sparse active windows
+		// and blank gaps each become one process, regardless of duration. Keep
+		// the 15-second cap only when a segment would open more inputs than the
+		// single-graph memory threshold.
+		end := spec.DurationUS
+		for _, clip := range spec.Clips {
+			for _, boundary := range []int64{clip.StartUS, clip.StartUS + clip.DurationUS} {
+				if boundary > start && boundary < end {
+					end = boundary
+				}
+			}
 		}
-		path := filepath.Join(workDir, fmt.Sprintf("part-%03d.mov", len(parts)))
+		active := activeClipIndices(spec.Clips, start, end)
+		if len(active) >= segmentedInputThreshold && end-start > segmentUS {
+			end = start + segmentUS
+		}
+		path := filepath.Join(workDir, fmt.Sprintf("part-%03d.mp4", len(parts)))
 		if err := runFFmpeg(ctx, ffmpeg, 20*time.Minute,
 			segmentArgs(spec, backgroundPath, start, end, path)); err != nil {
 			return Result{}, fmt.Errorf("overlayjoin: segment %d: %w", len(parts), err)
 		}
 		parts = append(parts, part{path: path, durUS: end - start})
+		start = end
 	}
 
-	// The concat demuxer offsets the next file by the previous file's duration,
-	// and a lossless MOV reports its last PTS (5.958333 for 144 frames), not the
-	// six-second span. Without the explicit duration the first frame of every
-	// segment lands on the previous last frame's timestamp and one frame per
-	// boundary is dropped as a non-monotonic DTS.
+	// The concat demuxer offsets the next file by the previous file's duration.
+	// Pin each segment's explicit duration so frame-aligned H.264 packet concat
+	// preserves the timeline span at every boundary.
 	listPath := filepath.Join(workDir, "parts.txt")
 	var list strings.Builder
 	for _, p := range parts {
@@ -151,49 +162,38 @@ func cleanupStaleParts(root string, maxAge time.Duration) error {
 	return nil
 }
 
-// estimateIntermediateBytes estimates FFV1 staging at 10% of raw YUV420 bytes,
-// then adds 25% headroom. FFV1's actual ratio depends on source motion and
-// detail, so this is a fail-early planning estimate, not a hard upper bound.
-// A black canvas is generated inside each segment and has no full-length
-// background intermediate to reserve.
+// estimateIntermediateBytes budgets the compressed segment set and final
+// output at 6 Mbit/s, plus a continuous background at 2 Mbit/s when present,
+// 20% headroom, and 64 MiB for audio, container overhead and manifests. No
+// longform timeline is expanded to raw YUV or FFV1.
 func estimateIntermediateBytes(spec Spec) (int64, error) {
 	if spec.DurationUS <= 0 || spec.Width <= 0 || spec.Height <= 0 || spec.fps() <= 0 {
 		return 0, fmt.Errorf("duration, dimensions, and frame rate must be positive")
 	}
-	const maxInt64 = int64(^uint64(0) >> 1)
-	if spec.DurationUS > (maxInt64-999_999)/int64(spec.fps()) {
-		return 0, fmt.Errorf("frame count overflows")
-	}
-	frames := (spec.DurationUS*int64(spec.fps()) + 999_999) / 1_000_000
-	width, height := int64(spec.Width), int64(spec.Height)
-	if width <= 0 || height <= 0 || width > maxInt64/height {
-		return 0, fmt.Errorf("frame dimensions overflow")
-	}
-	pixels := width * height
-	if pixels > maxInt64/3 {
-		return 0, fmt.Errorf("frame dimensions overflow")
-	}
-	frameBytes := pixels * 3 / 2
-	sets := int64(1)
+	const (
+		maxInt64        = int64(^uint64(0) >> 1)
+		videoBitrateBPS = int64(6_000_000)
+		copies          = int64(2)
+		backgroundBPS   = int64(2_000_000)
+		fixedBytes      = int64(64 * 1024 * 1024)
+	)
+	durationSeconds := spec.DurationUS / 1_000_000
+	bytesPerSecond := videoBitrateBPS * copies / 8
 	if spec.BackgroundPath != "" {
-		sets++
+		bytesPerSecond += backgroundBPS / 8
 	}
-	if frames <= 0 || frameBytes > maxInt64/frames/sets {
-		return 0, fmt.Errorf("intermediate byte estimate overflows")
+	bytesPerSecondWithHeadroom := bytesPerSecond * 6 / 5
+	if durationSeconds > (maxInt64-fixedBytes)/bytesPerSecondWithHeadroom {
+		return 0, fmt.Errorf("compressed intermediate estimate overflows for duration_us=%d", spec.DurationUS)
 	}
-	rawBytes := frameBytes * frames * sets
-	estimated := rawBytes / 10
-	if estimated > maxInt64-estimated/4 {
-		return 0, fmt.Errorf("intermediate byte estimate overflows")
-	}
-	return estimated + estimated/4, nil
+	compressed := durationSeconds * bytesPerSecond
+	return compressed + compressed/5 + fixedBytes, nil
 }
 
-// backgroundArgs renders the timeline canvas once, at the exact filter chain
-// the single graph uses, into a lossless, all-intra intermediate. Every segment
-// then reads it with an exact frame seek, so the background frame at segment
-// boundaries is the same pixel the continuous graph would have produced.
-func backgroundArgs(spec Spec, out string) []string {
+// backgroundArgs renders a continuous H.264 background for the requested
+// timeline duration. This preserves the source's natural cycle and lets each
+// segment seek to its timeline offset without restarting the loop.
+func backgroundArgs(spec Spec, out string, loop time.Duration) []string {
 	args := []string{"-y", "-hide_banner", "-loglevel", "error", "-filter_complex_threads", "1", "-threads", "1"}
 	if spec.BackgroundPath != "" {
 		args = append(args, "-stream_loop", "-1", "-i", spec.BackgroundPath)
@@ -204,21 +204,17 @@ func backgroundArgs(spec Spec, out string) []string {
 	graph := fmt.Sprintf("[0:v]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,fps=%d,setpts=PTS-STARTPTS[v]",
 		spec.Width, spec.Height, spec.Width, spec.Height, spec.fps())
 	args = append(args, "-filter_complex", graph, "-map", "[v]", "-an")
-	args = append(args, "-t", seconds(spec.DurationUS))
-	return append(args, losslessArgs(out)...)
+	args = append(args, "-t", seconds(loop.Microseconds()))
+	args = append(args, kernelmedia.CanonicalVideoEncoderArgs()...)
+	args = append(args, "-b:v", "2000k")
+	return append(args, "-r", fmt.Sprint(spec.fps()), "-an", "-movflags", "+faststart", out)
 }
 
 // segmentArgs renders [start,end) with only the clips that intersect it. A clip
 // crossing the boundary is trimmed to the part inside the segment on the frame
 // grid, which is what `overlay` shows for that part of the window anyway.
 func segmentArgs(spec Spec, background string, start, end int64, out string) []string {
-	active := make([]int, 0, len(spec.Clips))
-	for i, clip := range spec.Clips {
-		clipEnd := clip.StartUS + clip.DurationUS
-		if clip.StartUS < end && clipEnd > start {
-			active = append(active, i)
-		}
-	}
+	active := activeClipIndices(spec.Clips, start, end)
 
 	args := []string{"-y", "-hide_banner", "-loglevel", "error",
 		"-filter_complex_threads", strconv.Itoa(filterThreads(len(active)))}
@@ -266,34 +262,29 @@ func segmentArgs(spec Spec, background string, start, end int64, out string) []s
 	}
 
 	args = append(args, "-filter_complex", strings.Join(filters, ";"), "-map", video, "-an", "-t", seconds(end-start))
-	return append(args, losslessArgs(out)...)
+	args = append(args, kernelmedia.CanonicalVideoEncoderArgs()...)
+	return append(args, "-r", fmt.Sprint(spec.fps()), "-an", "-movflags", "+faststart", out)
 }
 
-// concatArgs joins the lossless segments and runs the certified encoder once,
-// with the master audio muxed exactly as the single-graph invocation does.
+func activeClipIndices(clips []Clip, start, end int64) []int {
+	active := make([]int, 0, len(clips))
+	for i, clip := range clips {
+		clipEnd := clip.StartUS + clip.DurationUS
+		if clip.StartUS < end && clipEnd > start {
+			active = append(active, i)
+		}
+	}
+	return active
+}
+
+// concatArgs joins the frame-aligned H.264 segments and muxes the master audio,
+// matching the single-graph invocation's audio contract.
 func concatArgs(spec Spec, listPath string, fps int) []string {
 	args := []string{"-y", "-hide_banner", "-loglevel", "error",
 		"-f", "concat", "-safe", "0", "-i", listPath,
 		"-i", spec.AudioPath,
 		"-map", "0:v:0", "-map", "1:a:0", "-t", seconds(spec.DurationUS)}
-	args = append(args, kernelmedia.CanonicalVideoEncoderArgs()...)
-	return append(args,
-		"-r", fmt.Sprint(fps),
-		"-c:a", "aac", "-b:a", "192k",
-		"-movflags", "+faststart",
-		spec.OutputPath,
-	)
-}
-
-// losslessArgs is the intermediary recipe: all-intra ffv1 in a MOV with the
-// canonical 90000 timescale, so 24 fps timestamps are exact (3750 ticks/frame)
-// and no re-timing filter can duplicate or drop a frame between passes.
-func losslessArgs(out string) []string {
-	return []string{
-		"-c:v", "ffv1", "-level", "3", "-g", "1", "-pix_fmt", "yuv420p",
-		"-video_track_timescale", "90000", "-fps_mode", "passthrough",
-		out,
-	}
+	return append(args, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", spec.OutputPath)
 }
 
 func runFFmpeg(ctx context.Context, ffmpeg string, timeout time.Duration, args []string) error {

@@ -52,6 +52,7 @@ type GenerateJobHandler struct {
 	dispatcher    GenerationDispatcher
 	runRepo       scriptgen.RunRepository
 	durableRunner *scriptgen.Runner
+	tempRoot      string
 }
 
 // NewGenerateJobHandler wires the handler to the unified use cases.
@@ -66,13 +67,28 @@ func NewGenerateJobHandler(
 	if len(runRepo) > 0 {
 		repo = runRepo[0]
 	}
+	single := NewSingleGenerationExecutor(one, log)
 	return &GenerateJobHandler{
 		log:     log,
 		runRepo: repo,
 		dispatcher: NewGenerationDispatcher(
-			NewSingleGenerationExecutor(one, log),
+			single,
 			NewBatchGenerationExecutor(many, log),
 		),
+	}
+}
+
+// SetArtifactTempRoot wires the single persistent scratch root used for
+// generated script/audio/video sidecars in both durable and direct lanes.
+func (h *GenerateJobHandler) SetArtifactTempRoot(root string) {
+	if h == nil {
+		return
+	}
+	h.tempRoot = strings.TrimSpace(root)
+	if dispatcher, ok := h.dispatcher.(*generationDispatcher); ok {
+		if single, ok := dispatcher.single.(*singleGenerationExecutor); ok {
+			single.setArtifactTempRoot(h.tempRoot)
+		}
 	}
 }
 
@@ -340,7 +356,7 @@ func (h *GenerateJobHandler) Handle(
 		if domainResult == nil {
 			return nil, fmt.Errorf("generate job handler: durable result is empty")
 		}
-		artifacts, persistErr := processor.PersistGeneratedArtifacts(ctx, j.ID, domainResult, h.log)
+		artifacts, persistErr := processor.PersistGeneratedArtifacts(ctx, h.tempRoot, j.ID, domainResult, h.log)
 		if persistErr != nil {
 			return nil, fmt.Errorf("generate job handler: durable artifact persistence: %w", persistErr)
 		}

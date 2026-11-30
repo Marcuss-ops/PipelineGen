@@ -63,9 +63,6 @@ func NewAssetTransferService(workerOutputs WorkerOutputStore, querySvc AssetDeta
 }
 
 func NewAssetTransferServiceWithUploadRoot(workerOutputs WorkerOutputStore, querySvc AssetDetailsLookup, images ImageAssetLookup, voiceovers VoiceoverLookup, uploadRoot string, log *zap.Logger) *AssetTransferServiceImpl {
-	if strings.TrimSpace(uploadRoot) == "" {
-		uploadRoot = filepath.Join(os.TempDir(), "pipelinegen", "worker-uploads")
-	}
 	return &AssetTransferServiceImpl{
 		workerOutputs: workerOutputs,
 		querySvc:      querySvc,
@@ -131,6 +128,9 @@ func (s *AssetTransferServiceImpl) InitiateUpload(ctx context.Context, assetID s
 	if s.workerOutputs == nil {
 		return nil, fmt.Errorf("worker-output store not configured")
 	}
+	if strings.TrimSpace(s.uploadRoot) == "" {
+		return nil, fmt.Errorf("persistent worker upload root is not configured")
+	}
 	if err := s.workerOutputs.MarkUploading(ctx, assetID); err != nil {
 		return nil, err
 	}
@@ -146,6 +146,9 @@ func (s *AssetTransferServiceImpl) InitiateUpload(ctx context.Context, assetID s
 func (s *AssetTransferServiceImpl) Upload(ctx context.Context, assetID, filename string, content io.Reader) error {
 	if s.workerOutputs == nil {
 		return fmt.Errorf("worker-output store not configured")
+	}
+	if strings.TrimSpace(s.uploadRoot) == "" {
+		return fmt.Errorf("persistent worker upload root is not configured")
 	}
 	if strings.TrimSpace(assetID) == "" {
 		return fmt.Errorf("asset id is required")

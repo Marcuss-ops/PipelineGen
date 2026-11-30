@@ -45,8 +45,9 @@ type SingleGenerationExecutor interface {
 // singleGenerationExecutor implements SingleGenerationExecutor using
 // the canonical GenerateOneUseCase.
 type singleGenerationExecutor struct {
-	one *gencore.GenerateOneUseCase
-	log *zap.Logger
+	one      *gencore.GenerateOneUseCase
+	log      *zap.Logger
+	tempRoot string
 }
 
 // NewSingleGenerationExecutor constructs the canonical
@@ -58,6 +59,8 @@ func NewSingleGenerationExecutor(one *gencore.GenerateOneUseCase, log *zap.Logge
 		log: log,
 	}
 }
+
+func (e *singleGenerationExecutor) setArtifactTempRoot(root string) { e.tempRoot = root }
 
 // Execute runs the single-item script generation pipeline.
 // It preserves the exact behavior of the former
@@ -150,7 +153,7 @@ func (e *singleGenerationExecutor) Execute(
 		return nil, fmt.Errorf("generate job handler: marshal envelope: %w", mapErr)
 	}
 
-	artifacts, persistErr := processor.PersistGeneratedArtifacts(ctx, j.ID, result, e.log)
+	artifacts, persistErr := processor.PersistGeneratedArtifacts(ctx, e.tempRoot, j.ID, result, e.log)
 	if persistErr != nil {
 		// FASE 1 (c) — typed-error contract: the handler MUST NOT
 		// swallow persistence failure as a silent drop. The error is

@@ -384,10 +384,10 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 	// check only runs when the payload declares the window, so payloads that
 	// derive it from the asset are never judged against a guess.
 	if req.DurationMS > 0 && fact.DurationMS > 0 {
-		if drift := preflightDurationDriftMS(req.DurationMS, fact.DurationMS); drift > preflightClipDurationToleranceMS {
+		if overflow := req.DurationMS - fact.DurationMS; overflow > preflightClipDurationToleranceMS {
 			check.Problems = append(check.Problems, fmt.Sprintf(
-				"durata richiesta %dms vs %dms nel catalogo (tolleranza %dms): la clip non copre la finestra del piano",
-				req.DurationMS, fact.DurationMS, preflightClipDurationToleranceMS))
+				"durata richiesta %dms supera i %dms nel catalogo di %dms (tolleranza %dms): la clip non copre la finestra del piano",
+				req.DurationMS, fact.DurationMS, overflow, preflightClipDurationToleranceMS))
 		}
 	}
 	if req.NeedSpeech && fact.TextTracks == 0 {
@@ -422,14 +422,6 @@ func fallbackValue(value, fallback string) string {
 // frame rounding (one frame at 24 fps is 42 ms), not the one-second mismatch
 // CS27-06 recorded.
 const preflightClipDurationToleranceMS = 250
-
-func preflightDurationDriftMS(requested, catalog int64) int64 {
-	drift := requested - catalog
-	if drift < 0 {
-		return -drift
-	}
-	return drift
-}
 
 // checkPreflightStock resolves every declared stock source sequentially, for
 // the same reason checkPreflightAssets does: a registry lookup is one indexed

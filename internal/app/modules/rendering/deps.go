@@ -20,4 +20,5 @@ type HandlerSetDeps struct {
 	Gate     *overlays.GPUGate
 	Prober   capmodel.MediaProber
 	Version  string
+	TempRoot string
 }

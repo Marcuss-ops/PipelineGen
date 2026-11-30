@@ -20,6 +20,7 @@ import (
 	"errors"
 	"net/http"
 	"strings"
+	"syscall"
 	"time"
 
 	systemhealth "github.com/Marcuss-ops/PipelineGen/internal/capabilities/system/health"
@@ -70,6 +71,7 @@ type HealthHandler struct {
 	// the 2026-11-22 drift (3 admitted vs 2 executed) is visible without
 	// reading systemd units or the worker config.
 	gpuAdmission func() GPUAdmissionStatus
+	tempRoot     string
 }
 
 // NewHealthHandler constructs the handler. Both deps are required;
@@ -92,6 +94,11 @@ func (h *HealthHandler) SetWireRegistry(r *WireRegistry) {
 func (h *HealthHandler) SetBuildInfo(fn func() buildinfo.Identity) {
 	h.build = fn
 }
+
+// SetTempRoot publishes the configured scratch location and filesystem free
+// bytes on /health and /ready, so operators can verify the running storage
+// contract before submitting long renders.
+func (h *HealthHandler) SetTempRoot(root string) { h.tempRoot = root }
 
 // SetRenderCacheStatus installs the overlay render cache status accessor. The
 // composition root wires rendercacheinfo.Current; tests may pass a fixed
@@ -207,10 +214,22 @@ func (h *HealthHandler) healthPayload(resp systemhealth.HealthResponse) gin.H {
 	if identity := h.buildInfo(); identity != nil {
 		payload["build"] = identity
 	}
+	h.addTempInfo(payload)
 	if status := h.renderCacheStatus(); status != nil {
 		payload["render_cache"] = status
 	}
 	return payload
+}
+
+func (h *HealthHandler) addTempInfo(payload gin.H) {
+	if h.tempRoot == "" {
+		return
+	}
+	payload["temp_dir"] = h.tempRoot
+	var stat syscall.Statfs_t
+	if err := syscall.Statfs(h.tempRoot, &stat); err == nil {
+		payload["temp_free_bytes"] = uint64(stat.Bavail) * uint64(stat.Bsize)
+	}
 }
 
 // Ready is the readiness probe. Policy is owned by ReadyChecker;
@@ -282,6 +301,7 @@ func (h *HealthHandler) Ready(c *gin.Context) {
 		// canary must see a disagreement before it admits more work.
 		payload["gpu_admission"] = gpu
 	}
+	h.addTempInfo(payload)
 	c.JSON(status, payload)
 }
 

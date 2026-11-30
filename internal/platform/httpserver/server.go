@@ -144,6 +144,7 @@ func NewServerWithHealth(deps ServerDeps) *Server {
 			ServerGinMode:      cfg.Server.GinMode,
 			ServerLoopbackOnly: config.IsLoopbackBindHost(cfg.Server.Host),
 			DataDir:            cfg.Storage.DataDir,
+			TempPath:           cfg.Storage.TempPath(),
 			DownloadDir:        cfg.GoogleAccounting.DownloadDir,
 			CORSOrigins:        cfg.Security.CORSOrigins,
 			M2M:                m2mSecurity,

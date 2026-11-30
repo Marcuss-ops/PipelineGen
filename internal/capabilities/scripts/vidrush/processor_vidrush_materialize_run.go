@@ -424,14 +424,14 @@ func (r *vidRushMaterializationRun) finalizeMaterializationCandidate(ctx context
 			incEntityImageCatalogLifecycle(r.processor.metrics, scriptmetrics.EntityImageStagePublish, scriptmetrics.EntityImageOutcomeFailure)
 			addEntityImageCatalogCandidates(r.processor.metrics, scriptmetrics.EntityImageStagePublish, scriptmetrics.EntityImageOutcomeRejected, 1)
 		}
-		cleanupVidRushDownloadedTempArtifact(downloadedPath, "")
+		cleanupVidRushDownloadedTempArtifact(r.processor.tempRoot, downloadedPath, "")
 		verified.Candidate.PersistenceStatus = scriptpkg.VidRushStatusFailed
 		verified.Candidate.FailLifecycle(scriptpkg.VidRushLifecycleStageFinalize, err.Error())
 		observeEntityImageCatalogMaterialization(r.processor.metrics, item.catalogStarted)
 		r.warnings = append(r.warnings, fmt.Sprintf("vidrush_materialization: finalize %s for %s: %v", strings.ToLower(strings.TrimSpace(candidate.Provider)), r.segment.SegmentID, err))
 		return verified.Candidate, nil
 	}
-	cleanupVidRushDownloadedTempArtifact(downloadedPath, persisted.LocalPath)
+	cleanupVidRushDownloadedTempArtifact(r.processor.tempRoot, downloadedPath, persisted.LocalPath)
 	persisted.ClearLifecycleFailure()
 	if item.catalogImage {
 		incEntityImageCatalogLifecycle(r.processor.metrics, scriptmetrics.EntityImageStagePublish, scriptmetrics.EntityImageOutcomeSuccess)

@@ -14,7 +14,7 @@ import (
 
 func TestPersistGeneratedArtifactsAddsJoinedLocalFinalVideo(t *testing.T) {
 	jobID := "local-final-video-persistence-test"
-	t.Cleanup(func() { _ = os.RemoveAll(filepath.Join(os.TempDir(), "pipelinegen", "jobs", jobID)) })
+	tempRoot := t.TempDir()
 	source := filepath.Join(t.TempDir(), "final_video.mp4")
 	payload := []byte("joined-overlay-final-video")
 	if err := os.WriteFile(source, payload, 0o644); err != nil {
@@ -34,7 +34,7 @@ func TestPersistGeneratedArtifactsAddsJoinedLocalFinalVideo(t *testing.T) {
 		},
 	}
 
-	artifacts, err := PersistGeneratedArtifacts(context.Background(), jobID, result, nil)
+	artifacts, err := PersistGeneratedArtifacts(context.Background(), tempRoot, jobID, result, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -60,7 +60,7 @@ func TestPersistGeneratedArtifactsAddsJoinedLocalFinalVideo(t *testing.T) {
 		t.Fatalf("drive_publication=%v, want deferred", got)
 	}
 
-	scriptJSON, err := os.ReadFile(filepath.Join(workspaceOutputDir(jobID), "script.json"))
+	scriptJSON, err := os.ReadFile(filepath.Join(workspaceOutputDir(tempRoot, jobID), "script.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -76,7 +76,7 @@ func TestPersistGeneratedArtifactsAddsJoinedLocalFinalVideo(t *testing.T) {
 // compete with it or the job would publish two different videos.
 func TestPersistGeneratedArtifactsPrefersRemoteFinalVideoOverLocalJoin(t *testing.T) {
 	jobID := "local-vs-remote-final-video-test"
-	t.Cleanup(func() { _ = os.RemoveAll(filepath.Join(os.TempDir(), "pipelinegen", "jobs", jobID)) })
+	tempRoot := t.TempDir()
 	dir := t.TempDir()
 	local := filepath.Join(dir, "local.mp4")
 	remote := filepath.Join(dir, "remote.mp4")
@@ -93,7 +93,7 @@ func TestPersistGeneratedArtifactsPrefersRemoteFinalVideoOverLocalJoin(t *testin
 			JobID: "job_remote", Path: remote, SizeBytes: 6,
 		},
 	}
-	artifacts, err := PersistGeneratedArtifacts(context.Background(), jobID, result, nil)
+	artifacts, err := PersistGeneratedArtifacts(context.Background(), tempRoot, jobID, result, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

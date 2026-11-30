@@ -170,7 +170,7 @@ func WireStockPipeline(cfg *config.Config, log *zap.Logger, root *ComposeRoot) (
 		SourceCache: StockSourceCacheDeps{
 			Reader:  stockCacheReader,
 			Writer:  stockCacheWriter,
-			LocalFS: filesystem.NewLocal(),
+			LocalFS: filesystem.NewLocal(cfg.Storage.TempPath()),
 		},
 	})
 }
