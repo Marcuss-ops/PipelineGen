@@ -106,8 +106,21 @@ func (t *CueTranslator) SetBatchChunkSize(size int) {
 // The returned ConcurrencyStats reconstructs the real parallelism of the
 // per-cue fan-out (configured vs observed workers + queue latency).
 func (t *CueTranslator) Translate(ctx context.Context, cues []detail.TimedCue, targetLang string) ([]detail.TimedCue, observability.ConcurrencyStats, error) {
+	return t.TranslateFrom(ctx, cues, t.sourceLang, targetLang)
+}
+
+// TranslateFrom translates cue text using the source language detected for
+// this asset. The constructor language remains a fallback for legacy callers.
+func (t *CueTranslator) TranslateFrom(ctx context.Context, cues []detail.TimedCue, sourceLang, targetLang string) ([]detail.TimedCue, observability.ConcurrencyStats, error) {
 	if t == nil || t.translator == nil {
 		return nil, observability.ConcurrencyStats{}, fmt.Errorf("texttracks.CueTranslator: translator is not configured")
+	}
+	sourceLang = strings.TrimSpace(sourceLang)
+	if sourceLang == "" {
+		sourceLang = strings.TrimSpace(t.sourceLang)
+	}
+	if sourceLang == "" {
+		return nil, observability.ConcurrencyStats{}, fmt.Errorf("texttracks.CueTranslator: source language is required")
 	}
 	out := make([]detail.TimedCue, len(cues))
 	tracker := &observability.ConcurrencyTracker{}
@@ -131,7 +144,7 @@ func (t *CueTranslator) Translate(ctx context.Context, cues []detail.TimedCue, t
 			queuedAt := time.Now()
 			g.Go(func() error {
 				startedAt := time.Now()
-				err := t.translateChunk(gctx, batcher, cues, indexes, targetLang, out)
+				err := t.translateChunk(gctx, batcher, cues, indexes, sourceLang, targetLang, out)
 				tracker.Record(observability.OpTiming{
 					Operation:   "translate",
 					ID:          targetLang,
@@ -152,7 +165,7 @@ func (t *CueTranslator) Translate(ctx context.Context, cues []detail.TimedCue, t
 			queuedAt := time.Now()
 			g.Go(func() error {
 				startedAt := time.Now()
-				translated, err := t.translateOne(gctx, cue.Text, targetLang)
+				translated, err := t.translateOne(gctx, cue.Text, sourceLang, targetLang)
 				tracker.Record(observability.OpTiming{
 					Operation:   "translate",
 					ID:          targetLang,
@@ -182,7 +195,7 @@ func (t *CueTranslator) Translate(ctx context.Context, cues []detail.TimedCue, t
 // translateChunk translates one chunk of cue indexes through the batched port,
 // falling back to the per-cue path for exactly this chunk when the batched
 // answer is unusable (contract violation, provider error, misaligned ids).
-func (t *CueTranslator) translateChunk(ctx context.Context, batcher translation.BatchTranslationPort, cues []detail.TimedCue, indexes []int, targetLang string, out []detail.TimedCue) error {
+func (t *CueTranslator) translateChunk(ctx context.Context, batcher translation.BatchTranslationPort, cues []detail.TimedCue, indexes []int, sourceLang, targetLang string, out []detail.TimedCue) error {
 	segments := make([]translation.BatchTranslationSegment, 0, len(indexes))
 	for _, index := range indexes {
 		segments = append(segments, translation.BatchTranslationSegment{
@@ -192,7 +205,7 @@ func (t *CueTranslator) translateChunk(ctx context.Context, batcher translation.
 	}
 
 	cmd := translation.BatchTranslationCommand{
-		SourceLang: t.sourceLang,
+		SourceLang: sourceLang,
 		TargetLang: targetLang,
 		Segments:   segments,
 		ChunkSize:  len(segments),
@@ -223,13 +236,13 @@ func (t *CueTranslator) translateChunk(ctx context.Context, batcher translation.
 		// just re-print the same dropped id (the failure is already
 		// observed, not transient).
 		if len(indexes) <= 1 {
-			return t.translatePerCue(ctx, cues, indexes, targetLang, out)
+			return t.translatePerCue(ctx, cues, indexes, sourceLang, targetLang, out)
 		}
 		mid := len(indexes) / 2
-		if err := t.translateBisect(ctx, batcher, cues, indexes[:mid], targetLang, out); err != nil {
+		if err := t.translateBisect(ctx, batcher, cues, indexes[:mid], sourceLang, targetLang, out); err != nil {
 			return err
 		}
-		return t.translateBisect(ctx, batcher, cues, indexes[mid:], targetLang, out)
+		return t.translateBisect(ctx, batcher, cues, indexes[mid:], sourceLang, targetLang, out)
 	}
 
 	t.log.Warn("cue batch translation unusable; falling back to per-cue",
@@ -237,13 +250,13 @@ func (t *CueTranslator) translateChunk(ctx context.Context, batcher translation.
 		zap.Int("cues", len(indexes)),
 		zap.Error(batchErr),
 	)
-	return t.translatePerCue(ctx, cues, indexes, targetLang, out)
+	return t.translatePerCue(ctx, cues, indexes, sourceLang, targetLang, out)
 }
 
 // translatePerCue is the correctness floor: every cue translated alone.
-func (t *CueTranslator) translatePerCue(ctx context.Context, cues []detail.TimedCue, indexes []int, targetLang string, out []detail.TimedCue) error {
+func (t *CueTranslator) translatePerCue(ctx context.Context, cues []detail.TimedCue, indexes []int, sourceLang, targetLang string, out []detail.TimedCue) error {
 	for _, index := range indexes {
-		translated, err := t.translateOne(ctx, cues[index].Text, targetLang)
+		translated, err := t.translateOne(ctx, cues[index].Text, sourceLang, targetLang)
 		if err != nil {
 			return fmt.Errorf("cue %d (%q): %w", index+1, cues[index].Text, annotateCueError(err, index+1))
 		}
@@ -257,7 +270,7 @@ func (t *CueTranslator) translatePerCue(ctx context.Context, cues []detail.Timed
 // that misaligns even alone falls back to per-cue. One poisoned cue in N
 // costs ~2*log2(N) small batch calls + 1 per-cue call instead of N per-cue
 // calls; a fully healthy chunk never reaches here (fast path above).
-func (t *CueTranslator) translateBisect(ctx context.Context, batcher translation.BatchTranslationPort, cues []detail.TimedCue, indexes []int, targetLang string, out []detail.TimedCue) error {
+func (t *CueTranslator) translateBisect(ctx context.Context, batcher translation.BatchTranslationPort, cues []detail.TimedCue, indexes []int, sourceLang, targetLang string, out []detail.TimedCue) error {
 	if len(indexes) == 0 {
 		return nil
 	}
@@ -269,7 +282,7 @@ func (t *CueTranslator) translateBisect(ctx context.Context, batcher translation
 		})
 	}
 	cmd := translation.BatchTranslationCommand{
-		SourceLang: t.sourceLang,
+		SourceLang: sourceLang,
 		TargetLang: targetLang,
 		Segments:   segments,
 		ChunkSize:  len(segments),
@@ -281,7 +294,7 @@ func (t *CueTranslator) translateBisect(ctx context.Context, batcher translation
 	if err != nil {
 		// The sub-batch hit a transport error mid-bisect: this range is
 		// genuinely untranslatable in batch, pay per-cue for exactly it.
-		return t.translatePerCue(ctx, cues, indexes, targetLang, out)
+		return t.translatePerCue(ctx, cues, indexes, sourceLang, targetLang, out)
 	}
 	if applyBatchTranslations(out, cues, indexes, res.Segments) == nil {
 		return nil
@@ -289,13 +302,13 @@ func (t *CueTranslator) translateBisect(ctx context.Context, batcher translation
 	if len(indexes) <= 1 {
 		// A lone cue that misaligns even alone is the poison itself:
 		// per-cue is the only remaining path for exactly this cue.
-		return t.translatePerCue(ctx, cues, indexes, targetLang, out)
+		return t.translatePerCue(ctx, cues, indexes, sourceLang, targetLang, out)
 	}
 	mid := len(indexes) / 2
-	if err := t.translateBisect(ctx, batcher, cues, indexes[:mid], targetLang, out); err != nil {
+	if err := t.translateBisect(ctx, batcher, cues, indexes[:mid], sourceLang, targetLang, out); err != nil {
 		return err
 	}
-	return t.translateBisect(ctx, batcher, cues, indexes[mid:], targetLang, out)
+	return t.translateBisect(ctx, batcher, cues, indexes[mid:], sourceLang, targetLang, out)
 }
 
 // applyBatchTranslations copies a batched answer onto the output slice,
@@ -373,10 +386,10 @@ func annotateCueError(err error, cueNumber int) error {
 // answers "" with a nil error would produce subtitles with no words while the
 // run reported success — and a 12-cue chunk that failed its contract would
 // degrade into twelve empty cues instead of a loud failure.
-func (t *CueTranslator) translateOne(ctx context.Context, text, targetLang string) (string, error) {
+func (t *CueTranslator) translateOne(ctx context.Context, text, sourceLang, targetLang string) (string, error) {
 	var lastEmpty error
 	for attempt := 1; attempt <= translationEmptyAttempts; attempt++ {
-		res, err := t.translateOnce(ctx, text, targetLang)
+		res, err := t.translateOnce(ctx, text, sourceLang, targetLang)
 		if err != nil {
 			return "", err
 		}
@@ -404,9 +417,9 @@ func (t *CueTranslator) translateOne(ctx context.Context, text, targetLang strin
 
 // translateOnce is a single provider round-trip for one cue, with no
 // emptiness policy (the caller owns that).
-func (t *CueTranslator) translateOnce(ctx context.Context, text, targetLang string) (translation.TranslationResult, error) {
+func (t *CueTranslator) translateOnce(ctx context.Context, text, sourceLang, targetLang string) (translation.TranslationResult, error) {
 	cmd := translation.TranslationCommand{
-		SourceLang: t.sourceLang,
+		SourceLang: sourceLang,
 		TargetLang: targetLang,
 		Text:       text,
 		ModelHints: map[string]string{
