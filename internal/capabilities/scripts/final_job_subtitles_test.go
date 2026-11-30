@@ -105,6 +105,37 @@ func TestFinalJobFixedMediaSubtitlesRenderEveryClip(t *testing.T) {
 	}
 }
 
+// TestFinalJobFixedMediaSubtitlesDoNotRequireDisplayText ensures a protected
+// intro can burn the clip's translated timed transcript without adding an
+// editorial caption or falling back to BODY narration.
+func TestFinalJobFixedMediaSubtitlesDoNotRequireDisplayText(t *testing.T) {
+	runner, repo, _, _, _, _ := newTestRunner()
+	require.NoError(t, repo.Create(context.Background(), &GenerationRun{ID: "run-subtitles-empty-caption"}))
+	enqueuer := &perClipSubtitleEnqueuer{}
+	runner.SetLocalizedRenderEnqueuer(enqueuer)
+	req := defaultTestRequest()
+	req.SourceLanguage = "en"
+	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
+	scene := fixedSubtitleScene()
+	scene.Text = map[Language]string{"en": ""}
+	result := fixedSubtitleResult(scene)
+
+	if err := runner.ensureFinalJobFixedMediaSubtitles(context.Background(), "run-subtitles-empty-caption", req, result); err != nil {
+		t.Fatalf("ensureFinalJobFixedMediaSubtitles: %v", err)
+	}
+	if len(enqueuer.inputs) != 2 {
+		t.Fatalf("localized render calls = %d, want one per protected clip", len(enqueuer.inputs))
+	}
+	for _, input := range enqueuer.inputs {
+		if input.Text != "" {
+			t.Fatalf("fixed clip text = %q, want empty (no editorial caption or BODY fallback)", input.Text)
+		}
+		if input.Render.Subtitles == nil || !input.Render.Subtitles.Enabled {
+			t.Fatalf("timed transcript subtitles were not enabled: %+v", input.Render.Subtitles)
+		}
+	}
+}
+
 // TestFinalJobFixedMediaSubtitlesSkipAlreadyCertifiedClip keeps retries
 // idempotent: a clip with a certified render is not rendered (or uploaded)
 // again.

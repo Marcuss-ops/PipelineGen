@@ -1,0 +1,112 @@
+{
+  "version": 3,
+  "correlation_id": "totti-ilary-cert-001-intro-en-20261130",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "totti-ilary-cert-001-intro-en",
+      "project": "totti_ilary_certification_20261130",
+      "title": "Totti e Ilary | Due percorsi, una storia pubblica",
+      "language": "en",
+      "model": "gemma4:e4b",
+      "tone": "Light, clear, warm and respectful.",
+      "style": "Write simple English for a general audience. Use only the documented facts in the supplied source text. Do not add allegations, private details, invented dialogue or speculation.",
+      "source": {
+        "type": "clips",
+        "topic": "Francesco Totti and Ilary Blasi: two careers and a public relationship",
+        "source_text": "Documented background for a short bridge: Francesco Totti built his football career with AS Roma. Ilary Blasi built a career in television. Their relationship became public in 2002; they married in 2005 and had three children. They announced their separation in 2022. Present these points neutrally and do not add private details.",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_0_13_v1"
+        ],
+        "num_clips": 1,
+        "ordering_strategy": "input_order",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 65,
+        "min_words": 45,
+        "segment_words": 65,
+        "source_text_verbatim": false,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "bridge-01",
+            "kind": "narration",
+            "topic": "A light introduction to two different careers and a shared public story",
+            "source_text": "Write one short, easy English bridge of about 65 words. Introduce Totti's football career and Blasi's television career, then give the documented relationship milestones in the supplied background. Keep it warm and factual; do not speculate.",
+            "target_words": 65,
+            "min_words": 45,
+            "max_words": 90
+          }
+        ]
+      },
+      "intro": {
+        "title": "Two paths, one public story",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_616_673_v1",
+          "yt_rLccejx00HA_0_59_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 25000
+        }
+      },
+      "output": {
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": false,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "render": {
+          "enabled": true,
+          "render_concurrency": 1,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "totti-ilary-cert-001-intro-en-20261130",
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn"
+          }
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "mix_policy": "voiceover_only",
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "disabled",
+        "extraction": {
+          "enabled": false
+        }
+      },
+      "overlay_categories": {
+        "brand_text": "disabled",
+        "bullets": "disabled",
+        "charts": "disabled",
+        "entities": "disabled",
+        "images": "disabled",
+        "maps": "disabled",
+        "numbers": "disabled",
+        "phrases": "disabled",
+        "quotes": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled"
+      }
+    }
+  ]
+}

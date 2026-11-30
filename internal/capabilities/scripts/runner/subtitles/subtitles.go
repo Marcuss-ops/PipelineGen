@@ -51,7 +51,7 @@ func BuildPlan(req contract.GenerateRequest, source Source, port Port) ([]Job, e
 	needsRender := false
 	for i := range source.Scenes {
 		scene := source.Scenes[i]
-		if !port.FixedMediaNeedsRender(req, scene) || port.CaptionText(req, scene) == "" {
+		if !port.FixedMediaNeedsRender(req, scene) {
 			continue
 		}
 		if len(renderunits.RenderUnitsForScene(scene)) > 0 {
@@ -91,7 +91,7 @@ func BuildPlan(req contract.GenerateRequest, source Source, port Port) ([]Job, e
 	lang := contract.Language(language)
 	jobs := make([]Job, 0, len(source.Scenes))
 	for _, scene := range source.Scenes {
-		if !port.FixedMediaNeedsRender(req, scene) || port.CaptionText(req, scene) == "" {
+		if !port.FixedMediaNeedsRender(req, scene) {
 			continue
 		}
 		for _, unit := range renderunits.RenderUnitsForScene(scene) {

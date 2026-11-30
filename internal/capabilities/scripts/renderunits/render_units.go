@@ -140,15 +140,15 @@ func RenderUnitsForScene(scene contract.Scene) []SceneRenderUnit {
 }
 
 // SceneRenderSpec applies the subtitle policy at the per-scene render seam.
-// Stock visuals are never passed to Chronon. Empty fixed-media captions also
-// disable subtitles to prevent transcript-track fallback.
+// Stock visuals are never passed to Chronon. Fixed media may burn its own
+// timed transcript subtitles even when it has no editorial display caption.
 func SceneRenderSpec(req contract.GenerateRequest, scene contract.Scene) kernelscript.VideoRenderSpec {
 	spec := req.Render
 	// A fixed intro/outro keeps the request's visual treatment (frame, grid,
 	// watermark, background, effects): the localized render IS the clip the
 	// final assembly shows, so stripping the treatment here would ship the raw
-	// source instead of the card the operator asked for. Subtitles are still
-	// gated by the caption below (an empty fixed caption disables them).
+	// source instead of the card the operator asked for. Spoken subtitles come
+	// from the clip's timed transcript track and do not require display text.
 	// Stock stays byte-for-byte source media in the final assembly: no subtitle
 	// burn, frame, shadow, glow, grid, watermark or background treatment.
 	if scene.Stock != nil {
@@ -173,11 +173,7 @@ func SceneRenderSpec(req contract.GenerateRequest, scene contract.Scene) kernels
 	// clips AND the pipeline-rendered cliprender_* cards (the "main clips" of
 	// a clip_only run). Stock is excluded regardless of attached source clips.
 	sourceFootage := scene.Stock == nil && (scene.ExecutionMode.IsFixedMedia() || (req.MediaMode != kernelscript.MediaModeStockOnly && (req.MediaMode == kernelscript.MediaModeClipOnly || SceneClipOwnsCaption(scene))))
-	// An empty fixed-media caption suppresses the title-only intro/outro lane.
-	// A body clip in clip_only mode can still carry its source transcript, so
-	// preserve its subtitle request even when it has no generated text.
-	emptyFixedCaption := scene.ExecutionMode.IsFixedMedia() && scene.Role != kernelscript.SceneRoleBody && LocalizedRenderCaptionText(req, scene) == ""
-	if !sourceFootage || emptyFixedCaption {
+	if !sourceFootage {
 		if spec.Subtitles != nil {
 			subtitles := *spec.Subtitles
 			subtitles.Enabled = false
@@ -351,12 +347,12 @@ func FixedCaptionText(scene contract.Scene, source, lang contract.Language) stri
 }
 
 // FixedMediaNeedsLocalizedRender reports whether a fixed-media clip must go
-// through the local Chronon render lane. That lane requires a timed subtitle
-// track, so a render is meaningful only when the request enables subtitles.
+// through the local Chronon render lane. Requested subtitles use the clip's
+// timed transcript track; display text is optional and never gates that work.
 func FixedMediaNeedsLocalizedRender(req contract.GenerateRequest, scene contract.Scene) bool {
-	// A protected intro/mid/outro clip needs the local lane when it carries a
-	// timed caption (a language-specific subtitle variant) OR when the request
-	// asks for a visual treatment the raw source cannot provide (frame, grid,
+	// A protected intro/mid/outro clip needs the local lane when subtitles are
+	// enabled (its timed transcript supplies the cues) OR when the request asks
+	// for a visual treatment the raw source cannot provide (frame, grid,
 	// watermark, background, effects). Without the second arm an intro without
 	// narration would skip RenderingGen and the final assembly would show the
 	// unstyled source, which is exactly how the r13 foreground-grid variant
@@ -364,7 +360,7 @@ func FixedMediaNeedsLocalizedRender(req contract.GenerateRequest, scene contract
 	if !scene.ExecutionMode.IsFixedMedia() {
 		return false
 	}
-	if req.Render.Subtitles != nil && req.Render.Subtitles.Enabled && LocalizedRenderCaptionText(req, scene) != "" {
+	if req.Render.Subtitles != nil && req.Render.Subtitles.Enabled {
 		return true
 	}
 	return FixedMediaVisualTreatmentRequested(req.Render)

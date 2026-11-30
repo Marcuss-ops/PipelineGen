@@ -154,17 +154,19 @@ func TestFixedMediaKeepsRequestedVisualTreatment(t *testing.T) {
 	if spec.ForegroundScalePercent != 75 {
 		t.Fatalf("foreground scale = %d, want 75", spec.ForegroundScalePercent)
 	}
-	if spec.Subtitles != nil && spec.Subtitles.Enabled {
-		t.Fatal("an empty fixed-media caption must not enable subtitle burn")
+	if spec.Subtitles == nil || !spec.Subtitles.Enabled {
+		t.Fatal("an empty fixed-media display caption must still burn the clip's timed subtitle track")
 	}
 
-	// The caption-only default is unchanged: no caption and no visual treatment
-	// stays on the native clip, never on the localized render lane.
+	// Subtitle-only fixed media uses its timed transcript even without display text.
 	plain := GenerateRequest{SourceLanguage: "it", Render: scriptpkg.VideoRenderSpec{
 		Enabled: true, Subtitles: &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"},
 	}}
-	if fixedMediaNeedsLocalizedRender(plain, intro) {
-		t.Fatal("a captionless intro without treatment must stay native")
+	if !fixedMediaNeedsLocalizedRender(plain, intro) {
+		t.Fatal("a subtitle-enabled intro without display text must use the localized render lane")
+	}
+	if spec := sceneRenderSpec(plain, intro); spec.Subtitles == nil || !spec.Subtitles.Enabled {
+		t.Fatal("a subtitle-only intro must preserve the timed subtitle burn")
 	}
 
 	// A captioned intro keeps its subtitle variant and the treatment.
