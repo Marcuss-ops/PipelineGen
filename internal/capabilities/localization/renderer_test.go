@@ -147,6 +147,28 @@ func TestLocalizedClipRenderer_RendersCertifiedArtifact(t *testing.T) {
 	}
 }
 
+func TestLocalizedClipRenderer_DisableSubtitleBurnStillProducesCertifiedClip(t *testing.T) {
+	compiler := &fakeRendererCompiler{plan: render.RenderPlan{OutputPath: "/tmp/renders/clip-1.it.mp4"}}
+	wire := newTestWire(t, &fakeSubtitleResolver{err: errors.New("subtitle wire must not run")}, &fakeSubtitleCompiler{asset: validSubtitleAsset()})
+	executor := &fakeRenderPlanExecutor{facts: validRenderFacts()}
+	r := newTestRenderer(t, compiler, wire, executor)
+
+	plan := validPlan()
+	plan.TargetLanguage = "it"
+	plan.DisableSubtitleBurn = true
+	plan.Fingerprint = Fingerprint(plan)
+	got, err := r.Render(context.Background(), plan)
+	if err != nil {
+		t.Fatalf("Render without subtitle burn: %v", err)
+	}
+	if got.Status != LocalizedClipRendered {
+		t.Fatalf("status = %q, want RENDERED", got.Status)
+	}
+	if executor.gotSub != nil {
+		t.Fatalf("executor received subtitle asset despite burn disabled: %+v", executor.gotSub)
+	}
+}
+
 // TestLocalizedClipRenderer_ProjectsTheRenderJobIdentity pins the P1 fix
 // (Sept 2026): the certified artifact must name the render plan that produced
 // it, so a run result can correlate a produced clip with its render job

@@ -166,9 +166,12 @@ func (r *LocalizedClipRenderer) Render(ctx context.Context, plan LocalizedClipPl
 	}
 
 	// 2. Translated subtitle ASS, hash-verified against plan.SubtitleSHA256.
-	ass, err := r.wire.Wire(ctx, plan)
-	if err != nil {
-		return LocalizedClipArtifact{Status: LocalizedClipFailed}, fmt.Errorf("localization: render: subtitle wire: %w", err)
+	var ass *SubtitleAsset
+	if !plan.DisableSubtitleBurn {
+		ass, err = r.wire.Wire(ctx, plan)
+		if err != nil {
+			return LocalizedClipArtifact{Status: LocalizedClipFailed}, fmt.Errorf("localization: render: subtitle wire: %w", err)
+		}
 	}
 
 	// 3. Content-addressed reuse (render_reuse.go). Checked AFTER the subtitle
@@ -241,6 +244,10 @@ func (r *LocalizedClipRenderer) Render(ctx context.Context, plan LocalizedClipPl
 	if strings.TrimSpace(facts.RenderJobID) != "" {
 		planRevision = facts.RenderJobID
 	}
+	var subtitlePath, subtitleSHA256 string
+	if ass != nil {
+		subtitlePath, subtitleSHA256 = ass.LocalPath, ass.SHA256
+	}
 	return LocalizedClipArtifact{
 		Version:         LocalizedClipArtifactVersion,
 		JobID:           plan.JobID,
@@ -253,8 +260,8 @@ func (r *LocalizedClipRenderer) Render(ctx context.Context, plan LocalizedClipPl
 		// only observable as a `plan_revision` line in the master log).
 		PlanRevision:   planRevision,
 		LocalPath:      facts.LocalPath,
-		SubtitlePath:   ass.LocalPath,
-		SubtitleSHA256: ass.SHA256,
+		SubtitlePath:   subtitlePath,
+		SubtitleSHA256: subtitleSHA256,
 		SHA256:         facts.SHA256,
 		SizeBytes:      facts.SizeBytes,
 		StorageKey:     facts.StorageKey,

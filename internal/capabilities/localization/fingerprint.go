@@ -49,6 +49,7 @@ func Fingerprint(plan LocalizedClipPlan) string {
 		strings.TrimSpace(plan.SubtitleSHA256),
 		strings.TrimSpace(plan.TargetLanguage),
 		strings.TrimSpace(plan.SubtitleStyleHash),
+		fmt.Sprintf("subtitle-burn-disabled:%t", plan.DisableSubtitleBurn),
 		strings.TrimSpace(plan.OutputProfileHash),
 		strings.TrimSpace(plan.RendererVersion),
 		watermarkFingerprint(plan),

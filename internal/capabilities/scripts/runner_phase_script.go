@@ -405,9 +405,6 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 			if req.Audio != capabilityaudio.AudioModeNone && scene.ExecutionMode.AllowsTTS() {
 				continue
 			}
-			if !sceneNeedsLocalizedRender(req, scene) {
-				continue
-			}
 			// Caption text is a per-scene fact shared by all of the scene's
 			// render units. Fixed-media scenes resolve it without the BODY
 			// source_text fallback (display text only), so an empty

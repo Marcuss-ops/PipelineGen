@@ -282,12 +282,14 @@ func (a *localizedRenderEnqueuerAdapter) resolveFolder(ctx context.Context, key,
 
 func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.LocalizedRenderInput, built localizedRenderRequest) LocalizeInput {
 	return LocalizeInput{
-		AssetID: built.identity.assetID, JobID: in.RunID, SceneID: in.SceneID,
+		DisableSubtitleBurn: in.Render.Subtitles != nil && !in.Render.Subtitles.Enabled,
+		AssetID:             built.identity.assetID, JobID: in.RunID, SceneID: in.SceneID,
 		ClipID: built.identity.clipID, SourceLanguage: built.identity.sourceLang,
 		Request: built.request, FolderID: built.destinationFolder, SubtitleFolderID: built.subtitleFolder,
-		UploadSubtitleArtifact: built.generatedSubtitles && !in.SkipDrivePublication,
-		SkipDrivePublication:   in.SkipDrivePublication,
-		Watermark:              built.watermark, WatermarkSpec: built.watermarkSpec,
+		UploadSubtitleArtifact: built.generatedSubtitles && !in.SkipDrivePublication &&
+			(in.Render.Subtitles == nil || in.Render.Subtitles.Enabled),
+		SkipDrivePublication: in.SkipDrivePublication,
+		Watermark:            built.watermark, WatermarkSpec: built.watermarkSpec,
 		Background: built.background, BackgroundMode: built.backgroundMode, BackgroundKind: built.backgroundKind,
 		BackgroundBlurPX: built.backgroundBlurPX, BackgroundZoom: built.backgroundZoom,
 		Overlays:               built.overlays,

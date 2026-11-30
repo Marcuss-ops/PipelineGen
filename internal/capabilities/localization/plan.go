@@ -84,6 +84,9 @@ type LocalizedClipPlan struct {
 	// detail.TextTrack, not duplicated into the plan.
 	SubtitleTrackID int64  `json:"subtitle_track_id"`
 	SubtitleSHA256  string `json:"subtitle_sha256"`
+	// DisableSubtitleBurn keeps the transcript references for provenance but
+	// instructs the renderer to produce a clean clip without subtitle pixels.
+	DisableSubtitleBurn bool `json:"disable_subtitle_burn,omitempty"`
 
 	// ── Subtitle style ───────────────────────────────────────────
 	// SubtitleStyleHash is the canonical ASS style + generator hash baked

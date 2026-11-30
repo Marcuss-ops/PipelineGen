@@ -144,16 +144,17 @@ func NewLocalizationService(deps LocalizationDeps, cfg LocalizationConfig) (*Loc
 }
 
 type LocalizeInput struct {
-	AssetID        string
-	JobID          string
-	SceneID        string
-	ClipID         string
-	SourceLanguage string
-	Watermark      *cliprender.MaterializedAsset
-	WatermarkSpec  *cliprender.WatermarkSpec
-	Background     *cliprender.MaterializedAsset
-	BackgroundMode string
-	BackgroundKind string
+	DisableSubtitleBurn bool
+	AssetID             string
+	JobID               string
+	SceneID             string
+	ClipID              string
+	SourceLanguage      string
+	Watermark           *cliprender.MaterializedAsset
+	WatermarkSpec       *cliprender.WatermarkSpec
+	Background          *cliprender.MaterializedAsset
+	BackgroundMode      string
+	BackgroundKind      string
 	// BackgroundBlurPX / BackgroundZoom are the blur_source treatment of the
 	// derived plate. They travel beside the mode so the sealed plan can
 	// validate them and fold them into its fingerprint.
@@ -202,6 +203,7 @@ func (s *LocalizationService) Localize(ctx context.Context, in LocalizeInput) (*
 	}
 
 	sourceInput := localization.SourceInput{
+		DisableSubtitleBurn:    in.DisableSubtitleBurn,
 		JobID:                  in.JobID,
 		SceneID:                in.SceneID,
 		AssetID:                facts.AssetID,

@@ -64,6 +64,7 @@ func TestFingerprint_EachRenderFactChangesDigest(t *testing.T) {
 		{"source_sha256", func(p *LocalizedClipPlan) { p.SourceSHA256 = "other-source-sha" }},
 		{"transcript_sha256", func(p *LocalizedClipPlan) { p.TranscriptSHA256 = "other-transcript-sha" }},
 		{"subtitle_sha256", func(p *LocalizedClipPlan) { p.SubtitleSHA256 = "other-subtitle-sha" }},
+		{"subtitle_burn_disabled", func(p *LocalizedClipPlan) { p.DisableSubtitleBurn = true }},
 		{"target_language", func(p *LocalizedClipPlan) { p.TargetLanguage = "it" }},
 		{"subtitle_style_hash", func(p *LocalizedClipPlan) { p.SubtitleStyleHash = "other-style-sha" }},
 		{"output_profile_hash", func(p *LocalizedClipPlan) { p.OutputProfileHash = "other-profile-sha" }},

@@ -32,6 +32,9 @@ import (
 // Plans arrive already fingerprinted + priority-ordered (the PlanBuilder owns
 // that step); the service renders, uploads, and assembles them.
 type LocalizeInput struct {
+	// DisableSubtitleBurn keeps transcript tracks available for localization
+	// planning while rendering a certified clean clip with no ASS burn-in.
+	DisableSubtitleBurn bool
 	// Concurrency is the render fan-out parallelism. <1 is clamped to
 	// DefaultRenderConcurrency.
 	Concurrency int

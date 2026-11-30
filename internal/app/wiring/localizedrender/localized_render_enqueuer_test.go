@@ -915,6 +915,26 @@ func TestLocalizedRenderEnqueuer_PropagatesBackgroundAndStyles(t *testing.T) {
 // TestLocalizedRenderEnqueuer_BlurSourceBackgroundCarriesNoAsset pins the
 // no-asset background modes: blur_source is passed verbatim and never tries
 // to resolve an asset (no resolver is wired).
+func TestLocalizeInputPreservesSubtitleBurnOptOut(t *testing.T) {
+	a := &localizedRenderEnqueuerAdapter{}
+	in := scriptgeneration.LocalizedRenderInput{Render: scriptpkg.VideoRenderSpec{
+		Subtitles: &scriptpkg.VideoSubtitlesSpec{Enabled: false},
+	}}
+	built := localizedRenderRequest{generatedSubtitles: true}
+	got := a.localizeInput(in, built)
+	if !got.DisableSubtitleBurn {
+		t.Fatal("subtitles.enabled=false was lost before the localization service")
+	}
+	if got.UploadSubtitleArtifact {
+		t.Fatal("disabled subtitles must not request an ASS artifact upload")
+	}
+	in.Render.Subtitles.Enabled = true
+	got = a.localizeInput(in, built)
+	if got.DisableSubtitleBurn {
+		t.Fatal("subtitles.enabled=true was converted to a burn opt-out")
+	}
+}
+
 func TestLocalizedRenderEnqueuer_BlurSourceBackgroundCarriesNoAsset(t *testing.T) {
 	l := &recordingLocalizer{}
 	tr := &recordingTrackRepo{}

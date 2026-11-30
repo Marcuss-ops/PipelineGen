@@ -452,10 +452,10 @@ func TestExpectedRenderUnitsCountsFixedMultilingualFanout(t *testing.T) {
 		t.Fatalf("expectedRenderUnits = %d, want 7 (2 clips x 3 langs + 1 generated)", got)
 	}
 	solo := GenerateRequest{SourceLanguage: "en"}
-	// Without subtitles the fixed intro and generated clip both use their raw
-	// library assets; neither needs localized rendering.
-	if got := expectedRenderUnits(solo, []Scene{fixed, generated}); got != 0 {
-		t.Fatalf("expectedRenderUnits source-only = %d, want 0 (both clips fall back to library assets)", got)
+	// Without subtitles, the fixed intro falls back to its library asset while
+	// the generated body still needs a certified clip render for final assembly.
+	if got := expectedRenderUnits(solo, []Scene{fixed, generated}); got != 1 {
+		t.Fatalf("expectedRenderUnits source-only = %d, want 1 (generated body remains certified)", got)
 	}
 }
 
@@ -477,21 +477,15 @@ func TestFixedMediaRenderUnitsSkipsWhenSubtitlesAreDisabled(t *testing.T) {
 	}
 }
 
-func TestGeneratedSceneRenderSkipsTimedTranscriptWhenSubtitlesDisabled(t *testing.T) {
+func TestGeneratedSceneStillRendersWhenSubtitlesDisabled(t *testing.T) {
 	scene := Scene{ID: "scene-body", ExecutionMode: scriptpkg.SceneExecutionGenerated,
 		Clip: &ClipReference{ID: "yt_source_clip", DurationUS: 60_000_000}}
 	req := GenerateRequest{SourceLanguage: "it",
 		Render: scriptpkg.VideoRenderSpec{Enabled: true, Subtitles: &scriptpkg.VideoSubtitlesSpec{Enabled: false}}}
-	if sceneNeedsLocalizedRender(req, scene) {
-		t.Fatal("subtitles-disabled generated scene must use the original clip without localized transcript burn")
-	}
-	if got := expectedRenderUnits(req, []Scene{scene}); got != 0 {
-		t.Fatalf("expected render units = %d, want 0 when subtitles are disabled", got)
+	if got := expectedRenderUnits(req, []Scene{scene}); got != 1 {
+		t.Fatalf("expected render units = %d, want 1 for final assembly certification", got)
 	}
 	req.Render.Subtitles.Enabled = true
-	if !sceneNeedsLocalizedRender(req, scene) {
-		t.Fatal("subtitle-enabled generated scene must keep localized render")
-	}
 	if got := expectedRenderUnits(req, []Scene{scene}); got != 1 {
 		t.Fatalf("expected render units = %d, want 1 when subtitles are enabled", got)
 	}

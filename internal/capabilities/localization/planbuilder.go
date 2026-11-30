@@ -28,6 +28,8 @@ import (
 // value is a canonical fact resolved upstream (registry hash, duration,
 // source language); the builder never re-derives them.
 type SourceInput struct {
+	// DisableSubtitleBurn retains transcript identity but omits subtitle pixels.
+	DisableSubtitleBurn bool
 	// JobID correlates every plan to its enclosing Master job. Defaults to a
 	// stable per-source identity when empty.
 	JobID string
@@ -205,6 +207,7 @@ func (b *LocalizationPlanBuilder) Build(ctx context.Context, source SourceInput,
 			TranscriptSHA256:       transcript.SHA256,
 			SubtitleTrackID:        subtitle.TrackID,
 			SubtitleSHA256:         subtitle.SHA256,
+			DisableSubtitleBurn:    source.DisableSubtitleBurn,
 			SubtitleStyleHash:      subtitleStyleHash,
 			DurationMS:             source.DurationMS,
 			OutputProfileHash:      source.OutputProfileHash,
