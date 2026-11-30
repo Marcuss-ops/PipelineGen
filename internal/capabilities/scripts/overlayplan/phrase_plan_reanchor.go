@@ -419,12 +419,12 @@ func isNumericFactItem(item capmodel.OverlayItem) bool {
 	return strings.EqualFold(strings.TrimSpace(item.Kind), "number")
 }
 
-// isVisualImageItem reports asset-driven overlays. They are not centered text
-// cards: an image deliberately shares the canvas with a phrase caption, so the
-// text-card collision pass must not treat that overlap as a conflict.
-func isVisualImageItem(item capmodel.OverlayItem) bool {
+// isLayeredVisualItem reports full-canvas or asset-backed visuals. Maps and
+// images deliberately share the canvas with phrase captions, so the text-card
+// collision pass must not treat those overlaps as conflicts.
+func isLayeredVisualItem(item capmodel.OverlayItem) bool {
 	switch strings.TrimSpace(item.Kind) {
-	case "image", string(capmodel.KindEntityImage), string(capmodel.KindImagePopup), string(capmodel.KindProduct), string(capmodel.KindLogo):
+	case "map", "image", string(capmodel.KindEntityImage), string(capmodel.KindImagePopup), string(capmodel.KindProduct), string(capmodel.KindLogo):
 		return true
 	}
 	return false
@@ -578,7 +578,7 @@ func resolveReanchoredPhraseOverlaps(plan *capmodel.OverlayPlan) {
 		conflict := false
 		for _, priorIndex := range accepted {
 			prior := items[priorIndex]
-			if isVisualImageItem(item) || isVisualImageItem(prior) {
+			if isLayeredVisualItem(item) || isLayeredVisualItem(prior) {
 				continue
 			}
 			if item.StartUSValue() < prior.EndUSValue() && prior.StartUSValue() < item.EndUSValue() {

@@ -95,3 +95,14 @@ della chain, lasciando senza envelope il parent legacy in millisecondi. Il fix
 considera i segmenti conservati e riallinea il parent al min/max dei figli.
 `go test ./internal/capabilities/scripts/overlayplan` passa con la regressione
 aggiunta. Il run fallito non è certificato e non ha prodotto Drive.
+
+Il retry `job_1796045703460752301_4fc0e256` ha superato la sigillatura e ha
+raggiunto il gate. Gate: `maps` vuoto e momenti Brooklyn=7, champion=9,
+Tokyo=7; le altre metriche editoriali non risultano violate. Il dump
+`/tmp/pipelinegen-overlay-gate-run_3befd6f6-4c18-4e07-aa13-0fe0ce334603.json`
+mostra zero map nel piano, mentre i log dello stesso job confermano che New
+York, Catskill e Tokyo hanno ciascuna una plate risolta e coperta. La perdita
+avviene in `resolveReanchoredPhraseOverlaps`: le mappe erano trattate come
+card testuali in conflitto con titoli/frasi. Il pass ora preserva mappe e
+immagini come layer visuali sotto il testo; una regressione copre la mappa
+sovrapposta a un titolo. Il run resta non certificato e senza Drive.

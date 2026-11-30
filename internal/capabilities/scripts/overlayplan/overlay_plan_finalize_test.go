@@ -165,6 +165,22 @@ func TestResolveReanchoredPhraseOverlapsKeepsEditorialWinnersAndFitsDateTail(t *
 	}
 }
 
+func TestResolveReanchoredPhraseOverlapsPreservesMapUnderText(t *testing.T) {
+	plan := &capmodel.OverlayPlan{Intake: &capmodel.OverlayPlanIntake{}, Items: []capmodel.OverlayItem{
+		{ID: "map", SceneID: "scene-01", Kind: "map", StartUS: 0, DurationUS: 8_000_000},
+		{ID: "title", SceneID: "scene-01", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 0, DurationUS: 2_000_000, Text: "Brooklyn beginnings", Params: map[string]any{"editorial_role": "chapter_title"}},
+	}}
+
+	resolveReanchoredPhraseOverlaps(plan)
+
+	if len(plan.Items) != 2 {
+		t.Fatalf("items=%d, want map and title to coexist", len(plan.Items))
+	}
+	if plan.Intake.DroppedByReason["reanchored_overlap"] != 0 {
+		t.Fatalf("reanchored overlap drops=%d, want 0", plan.Intake.DroppedByReason["reanchored_overlap"])
+	}
+}
+
 func TestResolveReanchoredPhraseOverlapsPreservesDateBeforeAdjacentMetricCards(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Intake: &capmodel.OverlayPlanIntake{}, Items: []capmodel.OverlayItem{
 		{ID: "date", SceneID: "scene-01", Kind: "number", TemplateID: "TIMELINE_DATE_CARD", StartUS: 1_000_000, DurationUS: 5_000_000, Text: "June 28"},
