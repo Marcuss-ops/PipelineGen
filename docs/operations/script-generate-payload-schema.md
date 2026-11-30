@@ -746,12 +746,23 @@ re-deriving the same plan replays the same decorations.
 `max_phrase_overlays` requests the **run-level ceiling** for grounded phrase
 overlays. Zero or omission keeps the certified default of five. Positive values
 may lower or raise that default, but the runtime clamps the effective ceiling to
-**50 phrases per run** (`overlays.MaxPhraseOverlaysHardLimit`; the old "15" in
+**150 phrases per run** (`overlays.MaxPhraseOverlaysHardLimit`; the old "15" in
 this page was stale). Candidates are deduplicated and ranked before admission,
 so the highest-ranked 50 survive an oversized request; the effective limit is
 reported in `phrase_overlay_budget.requested_phrase_overlays`. A request above
 the hard limit is reported by `payloadlint` because the clamp is silent. The
 image ceiling is unaffected.
+
+`min_visual_moments_per_scene` is optional. When positive, the editorial gate
+counts each plan item and expands every chain into its visible segments; every
+scene ID, including scenes with no planned overlays, must meet the threshold.
+The gate report includes `visual_moments_per_scene`, and `strict` policy refuses
+the render if any scene is below the requested minimum. Zero or omission leaves
+the density criterion disabled for jobs without a per-scene target.
+
+`editorial_gate_policy` accepts `warn` or `strict` for the job. `strict` upgrades
+the server's warning policy; `warn` cannot weaken a server-side strict policy.
+Invalid values fail closed as strict.
 
 `max_overlays_per_scene` caps selected overlay items in each scene before
 composition. For example, `2` retains at most two items per scene. Nearby

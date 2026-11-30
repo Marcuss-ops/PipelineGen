@@ -187,7 +187,9 @@ func editorialGateConfig(result *contract.GenerateResult, language contract.Lang
 		categories[string(category)] = string(toggle)
 	}
 	sourceTexts := make([]string, 0, len(result.Scenes))
+	sceneIDs := make([]string, 0, len(result.Scenes))
 	for index := range result.Scenes {
+		sceneIDs = append(sceneIDs, result.Scenes[index].ID)
 		text := strings.TrimSpace(result.Scenes[index].Text[language])
 		if text == "" {
 			continue
@@ -195,12 +197,14 @@ func editorialGateConfig(result *contract.GenerateResult, language contract.Lang
 		sourceTexts = append(sourceTexts, text)
 	}
 	return editorialgate.Config{
-		Policy:            editorialGatePolicy(canvas.EditorialGatePolicy),
-		DurationMS:        plan.DurationMS,
-		Items:             plan.Items,
-		EnabledCategories: categories,
-		SourceTexts:       sourceTexts,
-		MediaContract:     plan.MediaContract,
+		Policy:                   editorialGatePolicy(canvas.EditorialGatePolicy),
+		DurationMS:               plan.DurationMS,
+		Items:                    plan.Items,
+		SceneIDs:                 sceneIDs,
+		MinVisualMomentsPerScene: canvas.MinVisualMomentsPerScene,
+		EnabledCategories:        categories,
+		SourceTexts:              sourceTexts,
+		MediaContract:            plan.MediaContract,
 	}
 }
 

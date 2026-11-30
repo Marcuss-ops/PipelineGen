@@ -269,7 +269,8 @@
       "map_camera_animation": "slow_approach",
       "map_label_animation": "none",
       "map_animation": "territory_glow_reveal",
-      "editorial_gate_policy": "strict"
+      "editorial_gate_policy": "strict",
+      "min_visual_moments_per_scene": 10
     }
   ],
   "final_job": true

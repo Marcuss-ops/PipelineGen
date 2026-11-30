@@ -111,6 +111,20 @@ func TestBuildGenerateRequest_PropagatesEditorialGatePolicy(t *testing.T) {
 	}
 }
 
+func TestBuildGenerateRequest_PropagatesMinimumVisualMoments(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"test","language":"en","min_visual_moments_per_scene":10,"source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
+		t.Fatal(err)
+	}
+	got, err := BuildGenerateRequest(&env, "visual-moments")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.MinVisualMomentsPerScene != 10 {
+		t.Fatalf("minimum visual moments = %d, want 10", got.MinVisualMomentsPerScene)
+	}
+}
+
 // The envelope has ONE final-render flag: final_job. The retired
 // final_job_remote duplicate must be rejected at decode, and final_job alone
 // must reach the durable request so the Master owns the complete video.

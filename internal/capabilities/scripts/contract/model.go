@@ -89,6 +89,8 @@ type GenerateRequest struct {
 	// EditorialGatePolicy optionally selects warn or strict for this job.
 	// Empty leaves the process-level operator policy in force.
 	EditorialGatePolicy string `json:"editorial_gate_policy,omitempty"`
+	// MinVisualMomentsPerScene enables a per-scene density criterion when set.
+	MinVisualMomentsPerScene int `json:"min_visual_moments_per_scene,omitempty"`
 	// EditorialDensity is the single editorial budget preset (minimal,
 	// balanced, dynamic). It derives unset per-kind caps; explicit caps win.
 	EditorialDensity string         `json:"editorial_density,omitempty"`

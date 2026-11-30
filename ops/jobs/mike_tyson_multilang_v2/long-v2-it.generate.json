@@ -493,7 +493,8 @@
         "important_phrase": 120,
         "short_important_phrase": 120
       },
-      "editorial_gate_policy": "strict"
+      "editorial_gate_policy": "strict",
+      "min_visual_moments_per_scene": 10
     }
   ],
   "final_job": true

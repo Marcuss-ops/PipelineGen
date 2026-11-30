@@ -96,6 +96,43 @@ func TestGateFailsOnOverlap(t *testing.T) {
 	}
 }
 
+func TestGateCountsExpandedChainMomentsForEveryScene(t *testing.T) {
+	items := make([]capmodel.OverlayItem, 8)
+	for i := range items {
+		items[i] = card("brooklyn-"+string(rune('a'+i)), "text_phrase", "IMPORTANT_PHRASE", "brooklyn", int64(i*1000), int64(i*1000+600), nil)
+	}
+	chain := card("chain", "image_chain", "IMAGE_CHAIN", "brooklyn", 9000, 11000, nil)
+	chain.SetChainSegments([]capmodel.ChainSegment{{StartUS: 9_000_000, DurationUS: 1_000_000}, {StartUS: 10_000_000, DurationUS: 1_000_000}})
+	items = append(items, chain)
+	for i := 0; i < 9; i++ {
+		items = append(items, card("champion-"+string(rune('a'+i)), "text_phrase", "IMPORTANT_PHRASE", "champion", int64(i*1000), int64(i*1000+600), nil))
+	}
+
+	report := Evaluate(Config{
+		Policy:                   PolicyStrict,
+		DurationMS:               20_000,
+		Items:                    items,
+		SceneIDs:                 []string{"brooklyn", "champion"},
+		MinVisualMomentsPerScene: 10,
+	})
+	if report.VisualMomentsPerScene["brooklyn"] != 10 || report.VisualMomentsPerScene["champion"] != 9 {
+		t.Fatalf("visual moments = %+v, want expanded chain 10 and sparse scene 9", report.VisualMomentsPerScene)
+	}
+	var density Criterion
+	for _, criterion := range report.Criteria {
+		if criterion.Name == "visual_moments_per_scene" {
+			density = criterion
+			break
+		}
+	}
+	if density.Status != StatusFail || density.Value != 9 || density.Threshold != 10 || !strings.Contains(density.Detail, "champion=9") {
+		t.Fatalf("density criterion = %+v, want champion scene to fail at 9/10", density)
+	}
+	if err := report.Enforce(); !errors.Is(err, ErrEditorialQualityGate) {
+		t.Fatalf("strict density enforcement = %v, want ErrEditorialQualityGate", err)
+	}
+}
+
 // A 125 ms numeric card is a flash, not a readable stat.
 func TestGateFailsOnShortCard(t *testing.T) {
 	items := []capmodel.OverlayItem{

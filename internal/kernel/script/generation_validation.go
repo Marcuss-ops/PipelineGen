@@ -187,6 +187,11 @@ func validateEnvelopeMedia(item *GenerationItemV2, ref string) error {
 }
 
 func validateEnvelopePolicy(item *GenerationItemV2, ref string) error {
+	if item.MinVisualMomentsPerScene < 0 {
+		return &PlanInvalidError{ItemID: item.ID, Details: []string{
+			ref + ": min_visual_moments_per_scene cannot be negative",
+		}}
+	}
 	if item.Source.GroundingPolicy != "" && !isValidGroundingPolicy(item.Source.GroundingPolicy) {
 		return &PlanInvalidError{
 			ItemID: item.ID,

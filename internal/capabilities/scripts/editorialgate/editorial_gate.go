@@ -55,6 +55,12 @@ type Config struct {
 	// DurationMS is the plan extent. Zero derives it from the items.
 	DurationMS int64
 	Items      []capmodel.OverlayItem
+	// SceneIDs lists generated scenes, including scenes with no planned
+	// overlays, so an empty scene cannot disappear from the density check.
+	SceneIDs []string
+	// MinVisualMomentsPerScene is disabled when zero. Chain segments count as
+	// individual on-screen moments in addition to their parent chain item.
+	MinVisualMomentsPerScene int
 	// EnabledCategories is the run-level overlay toggle map. Only entries set
 	// to "enabled" are checked for silent zero-item output.
 	EnabledCategories map[string]string
@@ -83,14 +89,15 @@ type Criterion struct {
 // Report is the persisted gate verdict. It is additive by contract: a consumer
 // that only knows status/violations reads the same document.
 type Report struct {
-	SchemaVersion   string      `json:"schema_version"`
-	Policy          string      `json:"policy"`
-	Status          string      `json:"status"`
-	CoveragePercent float64     `json:"coverage_percent"`
-	MaxGapMS        int64       `json:"max_gap_ms"`
-	OverlapCount    int         `json:"overlap_count"`
-	Criteria        []Criterion `json:"criteria"`
-	Violations      []string    `json:"violations,omitempty"`
+	SchemaVersion         string         `json:"schema_version"`
+	Policy                string         `json:"policy"`
+	Status                string         `json:"status"`
+	CoveragePercent       float64        `json:"coverage_percent"`
+	MaxGapMS              int64          `json:"max_gap_ms"`
+	OverlapCount          int            `json:"overlap_count"`
+	Criteria              []Criterion    `json:"criteria"`
+	VisualMomentsPerScene map[string]int `json:"visual_moments_per_scene,omitempty"`
+	Violations            []string       `json:"violations,omitempty"`
 }
 
 // OK reports whether every criterion passed.
@@ -216,6 +223,18 @@ func Evaluate(cfg Config) Report {
 		len(directives) == 0,
 		strings.Join(directives, ", "),
 	))
+	if cfg.MinVisualMomentsPerScene > 0 {
+		moments := visualMomentsPerScene(cfg.Items, cfg.SceneIDs)
+		report.VisualMomentsPerScene = moments
+		minimum, detail := minSceneMoments(moments)
+		report.Criteria = append(report.Criteria, criterion(
+			"visual_moments_per_scene",
+			float64(minimum),
+			float64(cfg.MinVisualMomentsPerScene),
+			minimum >= cfg.MinVisualMomentsPerScene,
+			detail,
+		))
+	}
 
 	for _, entry := range report.Criteria {
 		if entry.Status != StatusFail {
@@ -241,6 +260,47 @@ func criterion(name string, value, threshold float64, ok bool, detail string) Cr
 
 func round2(value float64) float64 {
 	return float64(int64(value*100+0.5)) / 100
+}
+
+func visualMomentsPerScene(items []capmodel.OverlayItem, sceneIDs []string) map[string]int {
+	moments := make(map[string]int, len(sceneIDs))
+	for _, sceneID := range sceneIDs {
+		if sceneID = strings.TrimSpace(sceneID); sceneID != "" {
+			moments[sceneID] = 0
+		}
+	}
+	for _, item := range items {
+		sceneID := strings.TrimSpace(item.SceneID)
+		if sceneID == "" {
+			continue
+		}
+		moments[sceneID]++
+		if segments, ok := item.Segments(); ok && len(segments) > 1 {
+			moments[sceneID] += len(segments) - 1
+		}
+	}
+	return moments
+}
+
+func minSceneMoments(moments map[string]int) (int, string) {
+	if len(moments) == 0 {
+		return 0, "no scene IDs were supplied"
+	}
+	sceneIDs := make([]string, 0, len(moments))
+	for sceneID := range moments {
+		sceneIDs = append(sceneIDs, sceneID)
+	}
+	sort.Strings(sceneIDs)
+	minimum := int(^uint(0) >> 1)
+	details := make([]string, 0, len(sceneIDs))
+	for _, sceneID := range sceneIDs {
+		count := moments[sceneID]
+		if count < minimum {
+			minimum = count
+		}
+		details = append(details, fmt.Sprintf("%s=%d", sceneID, count))
+	}
+	return minimum, strings.Join(details, ", ")
 }
 
 // coverageKind mirrors the planner's coverage owner: decorative light leaks and

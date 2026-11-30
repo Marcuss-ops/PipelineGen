@@ -246,6 +246,9 @@ type GenerationItemV2 struct {
 	// EditorialGatePolicy overrides the server default for this item's sealed
 	// plan. Supported values are warn and strict; empty uses the server policy.
 	EditorialGatePolicy string `json:"editorial_gate_policy,omitempty"`
+	// MinVisualMomentsPerScene asks the editorial gate to enforce an expanded
+	// moment count for every scene. Zero leaves the general gate unchanged.
+	MinVisualMomentsPerScene int `json:"min_visual_moments_per_scene,omitempty"`
 	// EditorialDensity selects one coherent editorial budget preset:
 	// "minimal", "balanced" (default when omitted) or "dynamic". It fills
 	// only the per-kind caps the caller left at zero; explicit
