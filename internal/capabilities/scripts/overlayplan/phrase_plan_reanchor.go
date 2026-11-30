@@ -214,11 +214,11 @@ func reanchorPhrasePlanItems(plan *capmodel.OverlayPlan, result *contract.Genera
 				start, end, err := locateTimedSurface(timing.Words, segment.Text, segment.StartUS-baseUS)
 				if err != nil {
 					degradePhraseAnchor(item, err)
-					continue
+				} else {
+					segment.StartUS = baseUS + start
+					segment.DurationUS = end - start
+					changed = true
 				}
-				segment.StartUS = baseUS + start
-				segment.DurationUS = end - start
-				changed = true
 			}
 			if segment.DurationUS <= 0 {
 				continue
@@ -231,11 +231,18 @@ func reanchorPhrasePlanItems(plan *capmodel.OverlayPlan, result *contract.Genera
 				last = segment.StartUS + segment.DurationUS
 			}
 		}
+		if !hasWindow || last <= first {
+			return fmt.Errorf("overlay plan: phrase chain %q in scene %q has no positive child window", item.ID, item.SceneID)
+		}
 		if changed {
-			if !hasWindow || last <= first {
-				return fmt.Errorf("overlay plan: phrase chain %q in scene %q has no positive child window", item.ID, item.SceneID)
-			}
 			item.SetChainSegments(segments)
+		}
+		// Some Rust plans carry only millisecond parent windows while their
+		// segments retain microsecond precision. If phrase anchoring degrades
+		// because the regenerated transcript no longer contains a cached phrase,
+		// the child windows remain authoritative; still expand the parent to
+		// their exact envelope so sealing cannot reject an otherwise valid chain.
+		if item.StartUSValue() != first || item.EndUSValue() != last {
 			setPhraseWindow(item, first, last-first)
 		}
 	}

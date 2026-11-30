@@ -85,3 +85,13 @@ compilato in `/tmp/pipelinegen-overlay-gate-<plan-id>.json` e registra il
 riepilogo del piano nello status prima di applicare il gate. Il prossimo smoke
 deve identificare quali mappe, date e titoli arrivano al piano e quali vengono
 scartati. Ticket ancora aperto; questo retry non certifica il payload.
+
+Il run diagnostico `job_1796044935984190672_2e7541b9` non è arrivato al gate:
+la sigillatura ha rifiutato `static__tokyo-defeat__phrase-chain__01` con
+`segment 0 escapes the chain window`. La causa riprodotta nel test era il
+fallback per frasi chain non presenti nel voiceover rigenerato: il codice
+conservava il timing planner del segmento ma lo saltava nel calcolo dei limiti
+della chain, lasciando senza envelope il parent legacy in millisecondi. Il fix
+considera i segmenti conservati e riallinea il parent al min/max dei figli.
+`go test ./internal/capabilities/scripts/overlayplan` passa con la regressione
+aggiunta. Il run fallito non è certificato e non ha prodotto Drive.

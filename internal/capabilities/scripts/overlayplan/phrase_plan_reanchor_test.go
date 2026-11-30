@@ -128,6 +128,33 @@ func TestReanchorPhraseChainKeepsSegmentStartingAtZeroInParentWindow(t *testing.
 	}
 }
 
+func TestReanchorPhraseChainRepairsLegacyParentWindowWhenAnchorsDegrade(t *testing.T) {
+	chain := capmodel.OverlayItem{
+		ID: "phrase-chain", SceneID: "scene-1", Kind: capmodel.KindPhraseChain,
+		TemplateID: capmodel.TemplatePhraseChain, StartMs: 100, EndMs: 400,
+	}
+	chain.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", Text: "first phrase", StartUS: 0, DurationUS: 500_000},
+		{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", Text: "second phrase", StartUS: 1_000_000, DurationUS: 500_000},
+	})
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{chain}}
+	result := &contract.GenerateResult{}
+	result.SceneSpeechTimings = []capabilityaudio.SceneSpeechTiming{{SceneID: "scene-1", Words: []capabilityaudio.SpeechWordTiming{
+		{Text: "unmatched", StartUS: 0, EndUS: 300_000},
+	}}}
+
+	if err := reanchorPhrasePlanItems(plan, result); err != nil {
+		t.Fatalf("reanchorPhrasePlanItems() error = %v", err)
+	}
+	got := plan.Items[0]
+	if got.StartUSValue() != 0 || got.EndUSValue() != 1_500_000 {
+		t.Fatalf("chain parent window = [%d,%d), want exact child envelope [0,1500000)", got.StartUSValue(), got.EndUSValue())
+	}
+	if err := capmodel.ValidateChainItem(got); err != nil {
+		t.Fatalf("reanchored chain is invalid: %v", err)
+	}
+}
+
 func TestMaterializeExplicitPhraseRequestsSkipsEntityCardCollision(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
 		ID: "entity-card", SceneID: "scene-1", Kind: "entity_card", StartUS: 2_400_000, DurationUS: 700_000,
