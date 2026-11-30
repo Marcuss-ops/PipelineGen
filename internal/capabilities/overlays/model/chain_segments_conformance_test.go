@@ -12,7 +12,7 @@ import (
 // conformanceFixtureSHA256 pins the byte identity of the fixture shared with
 // RenderingGen's contracts/. If either repository edits its copy without the
 // other, this test fails before a producer/consumer drift can ship.
-const conformanceFixtureSHA256 = "f086bb65d71b435d951ace3ff422ce57408ed9a81bc971e0a1d8a5f90564445d"
+const conformanceFixtureSHA256 = "325f1b1a04a5e7fe0aea3f5d740f6426cf333c6b5ccdf677483dd8aceb7156fd"
 
 // TestChainSegmentsSharedConformanceFixture is the producer half of the
 // cross-repository chain_segments contract: five images, five independent
