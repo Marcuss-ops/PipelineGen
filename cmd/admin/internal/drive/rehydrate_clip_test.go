@@ -155,6 +155,35 @@ func TestBuildRehydrateCommitRequestFailClosed(t *testing.T) {
 	}
 }
 
+func TestBuildRehydrateCommitRequestPreservesExternalManifestMetadataAndMeasuredBytes(t *testing.T) {
+	cand := rehydrateCandidate{
+		ClipID: "7BVZlFKYz3k_main_03_part02", VideoID: "7BVZlFKYz3k",
+		DriveFileID: "drive-saviano-03", StartMs: 186_000, EndMs: 219_000,
+		Filename: "7BVZlFKYz3k_main_03_part02_03m06-03m39.mp4", Name: "Inchiesta",
+		ExtraMetadata: map[string]any{"topic": "Inchiesta", "transcript_text": "La procura"},
+	}
+	req, err := buildRehydrateCommitRequest(cand, "/media/saviano.mp4", "general", cand.VideoID,
+		33*time.Second, strings.Repeat("c", 64), 98765, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if req.AssetID != cand.ClipID || req.ContentHash != strings.Repeat("c", 64) || req.Metadata.SizeBytes != 98765 {
+		t.Fatalf("asset identity/hash/size = %q/%q/%d", req.AssetID, req.ContentHash, req.Metadata.SizeBytes)
+	}
+	if req.Metadata.Extra["topic"] != "Inchiesta" || req.Metadata.Extra["transcript_text"] != "La procura" {
+		t.Fatalf("manifest metadata = %+v", req.Metadata.Extra)
+	}
+	if len(req.Locations) != 2 || req.Locations[0].FileSizeBytes != 98765 || req.Locations[0].ContentSHA256 != strings.Repeat("c", 64) {
+		t.Fatalf("locations = %+v", req.Locations)
+	}
+	if !strings.Contains(req.SearchText, "La procura") {
+		t.Fatalf("search text omits the transcript: %q", req.SearchText)
+	}
+	if req.IndexEventKeySuffix == "" {
+		t.Fatal("external manifest projection changes must emit a distinct reindex event")
+	}
+}
+
 // TestBuildRehydrateCommitRequestOmitsVanishedDriveCopy pins the from-local
 // path: when the published copy no longer exists, the commit must not invent a
 // Drive location (the resolver would trust a link that 404s).

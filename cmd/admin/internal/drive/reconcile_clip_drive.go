@@ -28,7 +28,7 @@ type clipDriveManifestAsset struct {
 	Language    string `json:"language,omitempty"`
 }
 
-var clipDriveAssetIDPattern = regexp.MustCompile(`^yt_.+_\d+_\d+_v\d+$`)
+var clipDriveAssetIDPattern = regexp.MustCompile(`^(?:yt_.+_\d+_\d+_v\d+|[A-Za-z0-9_-]+_(?:main|hook)_\d+_part\d+)$`)
 
 // RunReconcileClipDrive applies Drive locations to existing canonical yt_*
 // assets. The canonical writer updates media_assets, asset_locations and the

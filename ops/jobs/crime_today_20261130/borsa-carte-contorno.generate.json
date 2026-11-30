@@ -1,7 +1,7 @@
 {
   "version": 3,
   "preset": "custom",
-  "correlation_id": "crime-today-borsa-carte-contorno-20261130",
+  "correlation_id": "crime-today-borsa-carte-contorno-20261130-r3",
   "force_refresh": true,
   "items": [
     {
@@ -39,8 +39,8 @@
         "fallback_policy": "strict"
       },
       "script_params": {
-        "target_words": 2317,
-        "min_words": 2085,
+        "target_words": 1942,
+        "min_words": 1747,
         "segment_words": 167,
         "concurrency": 1,
         "segments": [
@@ -52,7 +52,8 @@
               "7BVZlFKYz3k_main_01_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 52000
           },
           {
             "id": "saviano-apertura-02",
@@ -62,7 +63,8 @@
               "7BVZlFKYz3k_main_02_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 58000
           },
           {
             "id": "saviano-apertura-03",
@@ -72,7 +74,8 @@
               "7BVZlFKYz3k_main_03_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 33000
           },
           {
             "id": "saviano-apertura-04",
@@ -82,7 +85,8 @@
               "7BVZlFKYz3k_main_05_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 48000
           },
           {
             "id": "contesto-01",
@@ -93,8 +97,8 @@
               "yt_3By8Vxp5VXM_318_545_v1"
             ],
             "target_words": 167,
-            "min_words": 142,
-            "max_words": 202
+            "min_words": 149,
+            "max_words": 191
           },
           {
             "id": "commentatore-01",
@@ -104,7 +108,8 @@
               "yt_3By8Vxp5VXM_318_545_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 227000
           },
           {
             "id": "contesto-02",
@@ -115,8 +120,8 @@
               "yt_3By8Vxp5VXM_564_705_v1"
             ],
             "target_words": 167,
-            "min_words": 142,
-            "max_words": 202
+            "min_words": 149,
+            "max_words": 191
           },
           {
             "id": "commentatore-02",
@@ -126,7 +131,8 @@
               "yt_3By8Vxp5VXM_564_705_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 141000
           },
           {
             "id": "contesto-03",
@@ -137,8 +143,8 @@
               "yt_3By8Vxp5VXM_925_1095_v1"
             ],
             "target_words": 167,
-            "min_words": 142,
-            "max_words": 202
+            "min_words": 149,
+            "max_words": 191
           },
           {
             "id": "commentatore-03",
@@ -148,7 +154,8 @@
               "yt_3By8Vxp5VXM_925_1095_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 170000
           },
           {
             "id": "contesto-04",
@@ -159,8 +166,8 @@
               "yt_3By8Vxp5VXM_1095_1392_v1"
             ],
             "target_words": 167,
-            "min_words": 142,
-            "max_words": 202
+            "min_words": 149,
+            "max_words": 191
           },
           {
             "id": "commentatore-04",
@@ -170,7 +177,8 @@
               "yt_3By8Vxp5VXM_1095_1392_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 297000
           },
           {
             "id": "contesto-05",
@@ -181,8 +189,8 @@
               "yt_3By8Vxp5VXM_1419_1582_v1"
             ],
             "target_words": 167,
-            "min_words": 142,
-            "max_words": 202
+            "min_words": 149,
+            "max_words": 191
           },
           {
             "id": "commentatore-05",
@@ -192,7 +200,8 @@
               "yt_3By8Vxp5VXM_1419_1582_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 163000
           },
           {
             "id": "contesto-06",
@@ -203,8 +212,8 @@
               "yt_3By8Vxp5VXM_1593_1808_v1"
             ],
             "target_words": 167,
-            "min_words": 142,
-            "max_words": 202
+            "min_words": 149,
+            "max_words": 191
           },
           {
             "id": "commentatore-06",
@@ -214,19 +223,20 @@
               "yt_3By8Vxp5VXM_1593_1808_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 215000
           },
           {
             "id": "contesto-07",
             "kind": "narration",
             "topic": "Il quadro delle stragi del 1992 e 1993",
-            "source_text": "Cusimano richiama altri eventi della stagione stragista. Spiega il collegamento proposto dall’intervistato tenendo distinti i procedimenti. Scrivi un passaggio documentaristico originale in italiano di circa 167 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "Cusimano richiama altri eventi della stagione stragista. Spiega il collegamento proposto dall’intervistato tenendo distinti i procedimenti. Scrivi un passaggio documentaristico originale in italiano di circa 105 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "yt_3By8Vxp5VXM_2005_2071_v1"
             ],
-            "target_words": 167,
-            "min_words": 142,
-            "max_words": 202
+            "target_words": 105,
+            "min_words": 87,
+            "max_words": 129
           },
           {
             "id": "commentatore-07",
@@ -236,19 +246,20 @@
               "yt_3By8Vxp5VXM_2005_2071_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 66000
           },
           {
             "id": "contesto-08",
             "kind": "narration",
             "topic": "Il rapporto riemerso nelle carte",
-            "source_text": "La ricostruzione del video sulla parte seconda parla di un rapporto dei Carabinieri riemerso molti anni dopo. Attribuisci il racconto alla fonte e distingui il documento dalla lettura che se ne dà. Scrivi un passaggio documentaristico originale in italiano di circa 167 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "La ricostruzione del video sulla parte seconda parla di un rapporto dei Carabinieri riemerso molti anni dopo. Attribuisci il racconto alla fonte e distingui il documento dalla lettura che se ne dà. Scrivi un passaggio documentaristico originale in italiano di circa 81 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "yt_R4cvKf7y3e8_715_766_v1"
             ],
-            "target_words": 167,
-            "min_words": 142,
-            "max_words": 202
+            "target_words": 81,
+            "min_words": 63,
+            "max_words": 105
           },
           {
             "id": "commentatore-08",
@@ -258,19 +269,20 @@
               "yt_R4cvKf7y3e8_715_766_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 51000
           },
           {
             "id": "contesto-09",
             "kind": "narration",
             "topic": "Le versioni davanti all’Antimafia",
-            "source_text": "La clip riporta versioni diverse di Contorno e De Gennaro. Metti in evidenza il contrasto senza decidere quale sia vera. Scrivi un passaggio documentaristico originale in italiano di circa 167 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "La clip riporta versioni diverse di Contorno e De Gennaro. Metti in evidenza il contrasto senza decidere quale sia vera. Scrivi un passaggio documentaristico originale in italiano di circa 102 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "yt_R4cvKf7y3e8_1011_1075_v1"
             ],
-            "target_words": 167,
-            "min_words": 142,
-            "max_words": 202
+            "target_words": 102,
+            "min_words": 84,
+            "max_words": 126
           },
           {
             "id": "commentatore-09",
@@ -280,19 +292,20 @@
               "yt_R4cvKf7y3e8_1011_1075_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 64000
           },
           {
             "id": "contesto-10",
             "kind": "narration",
             "topic": "Le dichiarazioni attribuite ai PM",
-            "source_text": "La clip di Saviano riferisce la ricostruzione dei PM su un pranzo e su una presunta informazione anticipata. Attribuire la ricostruzione e ricordare che è una contestazione. Scrivi un passaggio documentaristico originale in italiano di circa 167 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "La clip di Saviano riferisce la ricostruzione dei PM su un pranzo e su una presunta informazione anticipata. Attribuire la ricostruzione e ricordare che è una contestazione. Scrivi un passaggio documentaristico originale in italiano di circa 96 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "7BVZlFKYz3k_main_07_part01"
             ],
-            "target_words": 167,
-            "min_words": 142,
-            "max_words": 202
+            "target_words": 96,
+            "min_words": 78,
+            "max_words": 120
           },
           {
             "id": "saviano-documenti-10",
@@ -302,19 +315,20 @@
               "7BVZlFKYz3k_main_07_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 60000
           },
           {
             "id": "contesto-11",
             "kind": "narration",
             "topic": "Il provvedimento del GIP",
-            "source_text": "Saviano riferisce l’ordinanza del GIP del 3 novembre 2026. Riporta il rigetto dei domiciliari, la mancanza di prova del patto corruttivo e la prescrizione dei fatti più risalenti; non trasformare il provvedimento cautelare in una sentenza sul merito. Scrivi un passaggio documentaristico originale in italiano di circa 167 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "Saviano riferisce l’ordinanza del GIP del 3 novembre 2026. Riporta il rigetto dei domiciliari, la mancanza di prova del patto corruttivo e la prescrizione dei fatti più risalenti; non trasformare il provvedimento cautelare in una sentenza sul merito. Scrivi un passaggio documentaristico originale in italiano di circa 76 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "7BVZlFKYz3k_main_10_part01"
             ],
-            "target_words": 167,
-            "min_words": 142,
-            "max_words": 202
+            "target_words": 76,
+            "min_words": 58,
+            "max_words": 100
           },
           {
             "id": "saviano-documenti-11",
@@ -324,7 +338,8 @@
               "7BVZlFKYz3k_main_10_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 48000
           },
           {
             "id": "epilogo-carte",
@@ -332,7 +347,7 @@
             "topic": "Epilogo: ricostruzione della storia e delle carte",
             "source_text": "Epilogo: ricomponi la sequenza mostrata dalle clip, dal furto e dalle carte fino a Contorno, alle contestazioni e all’Agenda Rossa. Riassumi le voci dei commentatori come ricostruzioni attribuite. Poi chiarisci che cosa Saviano riferisce sull’ordinanza del GIP del 3 novembre 2026: rigetto della misura domiciliare, mancanza di prova del patto corruttivo e prescrizione dei fatti più risalenti. Spiega che un rigetto cautelare non è una sentenza di condanna né equivale a un accertamento definitivo di innocenza. Chiudi separando ciò che le carte citate documentano dalle domande ancora aperte. Stile Crime Today, tono sobrio e rigoroso. Concludi il video senza introdurre nuovi fatti.",
             "clip_ids": [
-              "7BVZlFKYz3k_main_10_part01"
+              "yt_3By8Vxp5VXM_1095_1392_v1"
             ],
             "target_words": 480,
             "min_words": 430,
@@ -387,9 +402,7 @@
           "drive_subfolder_name": "crime_today_de_gennaro_borsa-carte-contorno_20261130",
           "render_concurrency": 1,
           "background": {
-            "mode": "blur_source",
-            "blur_px": 28,
-            "zoom": 1.1
+            "mode": "none"
           },
           "subtitles": {
             "enabled": true,
@@ -406,7 +419,10 @@
           ]
         }
       },
-      "media_mode": "clip_only"
+      "media_mode": "clip_only",
+      "overlay_categories": {
+        "phrases": "disabled"
+      }
     }
   ]
 }

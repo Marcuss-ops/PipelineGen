@@ -1,7 +1,7 @@
 {
   "version": 3,
   "preset": "custom",
-  "correlation_id": "crime-today-contorno-intercettazioni-20261130",
+  "correlation_id": "crime-today-contorno-intercettazioni-20261130-r3",
   "force_refresh": true,
   "items": [
     {
@@ -43,8 +43,8 @@
         "fallback_policy": "strict"
       },
       "script_params": {
-        "target_words": 1790,
-        "min_words": 1611,
+        "target_words": 1669,
+        "min_words": 1502,
         "segment_words": 92,
         "concurrency": 1,
         "segments": [
@@ -56,7 +56,8 @@
               "7BVZlFKYz3k_main_01_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 52000
           },
           {
             "id": "saviano-apertura-02",
@@ -66,7 +67,8 @@
               "7BVZlFKYz3k_main_02_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 58000
           },
           {
             "id": "saviano-apertura-03",
@@ -76,7 +78,8 @@
               "7BVZlFKYz3k_main_03_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 33000
           },
           {
             "id": "saviano-apertura-04",
@@ -86,7 +89,8 @@
               "7BVZlFKYz3k_main_05_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 48000
           },
           {
             "id": "contesto-01",
@@ -97,8 +101,8 @@
               "yt_3By8Vxp5VXM_318_545_v1"
             ],
             "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "min_words": 74,
+            "max_words": 116
           },
           {
             "id": "commentatore-01",
@@ -108,7 +112,8 @@
               "yt_3By8Vxp5VXM_318_545_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 227000
           },
           {
             "id": "contesto-02",
@@ -119,8 +124,8 @@
               "yt_3By8Vxp5VXM_1095_1392_v1"
             ],
             "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "min_words": 74,
+            "max_words": 116
           },
           {
             "id": "commentatore-02",
@@ -130,19 +135,20 @@
               "yt_3By8Vxp5VXM_1095_1392_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 297000
           },
           {
             "id": "contesto-03",
             "kind": "narration",
             "topic": "Il ruolo al DIS e il caso Diaz",
-            "source_text": "Il servizio parla del ruolo istituzionale di De Gennaro e delle accuse sul caso Diaz. Tieni separati i procedimenti Diaz, Contorno e via D’Amelio. Scrivi un passaggio documentaristico originale in italiano di circa 92 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "Il servizio parla del ruolo istituzionale di De Gennaro e delle accuse sul caso Diaz. Tieni separati i procedimenti Diaz, Contorno e via D’Amelio. Scrivi un passaggio documentaristico originale in italiano di circa 73 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "yt_dd5iRj5Ishs_35_81_v1"
             ],
-            "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "target_words": 73,
+            "min_words": 55,
+            "max_words": 97
           },
           {
             "id": "commentatore-03",
@@ -152,19 +158,20 @@
               "yt_dd5iRj5Ishs_35_81_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 46000
           },
           {
             "id": "contesto-04",
             "kind": "narration",
             "topic": "I vertici dell’intelligence in procedimenti diversi",
-            "source_text": "La clip elenca vicende giudiziarie diverse che coinvolgono figure dei servizi. Non suggerire responsabilità comuni. Scrivi un passaggio documentaristico originale in italiano di circa 92 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "La clip elenca vicende giudiziarie diverse che coinvolgono figure dei servizi. Non suggerire responsabilità comuni. Scrivi un passaggio documentaristico originale in italiano di circa 65 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "yt_dd5iRj5Ishs_133_174_v1"
             ],
-            "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "target_words": 65,
+            "min_words": 50,
+            "max_words": 89
           },
           {
             "id": "commentatore-04",
@@ -174,19 +181,20 @@
               "yt_dd5iRj5Ishs_133_174_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 41000
           },
           {
             "id": "contesto-05",
             "kind": "narration",
             "topic": "La telefonata tra Colucci e Mortola",
-            "source_text": "Il filmato riferisce il contenuto di una conversazione intercettata. Attribuisci il resoconto al servizio e non dedurne da sola un accordo. Scrivi un passaggio documentaristico originale in italiano di circa 92 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "Il filmato riferisce il contenuto di una conversazione intercettata. Attribuisci il resoconto al servizio e non dedurne da sola un accordo. Scrivi un passaggio documentaristico originale in italiano di circa 72 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "yt_dd5iRj5Ishs_331_376_v1"
             ],
-            "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "target_words": 72,
+            "min_words": 54,
+            "max_words": 96
           },
           {
             "id": "commentatore-05",
@@ -196,19 +204,20 @@
               "yt_dd5iRj5Ishs_331_376_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 45000
           },
           {
             "id": "contesto-06",
             "kind": "narration",
             "topic": "Le molotov e il processo Diaz",
-            "source_text": "La clip affronta la ricostruzione giudiziaria delle molotov alla scuola Diaz. Mantieni questo capitolo distinto dall’indagine di Caltanissetta. Scrivi un passaggio documentaristico originale in italiano di circa 92 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "La clip affronta la ricostruzione giudiziaria delle molotov alla scuola Diaz. Mantieni questo capitolo distinto dall’indagine di Caltanissetta. Scrivi un passaggio documentaristico originale in italiano di circa 68 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "yt_dd5iRj5Ishs_659_702_v1"
             ],
-            "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "target_words": 68,
+            "min_words": 50,
+            "max_words": 92
           },
           {
             "id": "commentatore-06",
@@ -218,7 +227,8 @@
               "yt_dd5iRj5Ishs_659_702_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 43000
           },
           {
             "id": "contesto-07",
@@ -229,8 +239,8 @@
               "yt_3By8Vxp5VXM_1419_1582_v1"
             ],
             "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "min_words": 74,
+            "max_words": 116
           },
           {
             "id": "commentatore-07",
@@ -240,7 +250,8 @@
               "yt_3By8Vxp5VXM_1419_1582_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 163000
           },
           {
             "id": "contesto-08",
@@ -251,8 +262,8 @@
               "yt_3By8Vxp5VXM_1593_1808_v1"
             ],
             "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "min_words": 74,
+            "max_words": 116
           },
           {
             "id": "commentatore-08",
@@ -262,7 +273,8 @@
               "yt_3By8Vxp5VXM_1593_1808_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 215000
           },
           {
             "id": "contesto-09",
@@ -273,8 +285,8 @@
               "yt_R4cvKf7y3e8_766_826_v1"
             ],
             "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "min_words": 74,
+            "max_words": 116
           },
           {
             "id": "commentatore-09",
@@ -284,7 +296,8 @@
               "yt_R4cvKf7y3e8_766_826_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 60000
           },
           {
             "id": "contesto-10",
@@ -295,8 +308,8 @@
               "yt_R4cvKf7y3e8_826_902_v1"
             ],
             "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "min_words": 74,
+            "max_words": 116
           },
           {
             "id": "commentatore-10",
@@ -306,19 +319,20 @@
               "yt_R4cvKf7y3e8_826_902_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 76000
           },
           {
             "id": "contesto-11",
             "kind": "narration",
             "topic": "Che cosa il GIP distingue dai fatti prescritti",
-            "source_text": "La clip riassume una valutazione del GIP. Riportala come riferita dalla fonte e distingui prescrizione, misura cautelare e accertamento di merito. Scrivi un passaggio documentaristico originale in italiano di circa 92 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "La clip riassume una valutazione del GIP. Riportala come riferita dalla fonte e distingui prescrizione, misura cautelare e accertamento di merito. Scrivi un passaggio documentaristico originale in italiano di circa 84 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "yt_R4cvKf7y3e8_1260_1313_v1"
             ],
-            "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "target_words": 84,
+            "min_words": 66,
+            "max_words": 108
           },
           {
             "id": "commentatore-11",
@@ -328,19 +342,20 @@
               "yt_R4cvKf7y3e8_1260_1313_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 53000
           },
           {
             "id": "contesto-12",
             "kind": "narration",
             "topic": "La borsa dopo la strage",
-            "source_text": "La ricostruzione ripercorre i passaggi della borsa e l’assenza dell’Agenda Rossa. Attieniti ai passaggi riferiti e non attribuire intenzioni. Scrivi un passaggio documentaristico originale in italiano di circa 92 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "La ricostruzione ripercorre i passaggi della borsa e l’assenza dell’Agenda Rossa. Attieniti ai passaggi riferiti e non attribuire intenzioni. Scrivi un passaggio documentaristico originale in italiano di circa 86 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "yt_R4cvKf7y3e8_1542_1596_v1"
             ],
-            "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "target_words": 86,
+            "min_words": 68,
+            "max_words": 110
           },
           {
             "id": "commentatore-12",
@@ -350,19 +365,20 @@
               "yt_R4cvKf7y3e8_1542_1596_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 54000
           },
           {
             "id": "contesto-13",
             "kind": "narration",
             "topic": "Scarantino e la ricostruzione del depistaggio",
-            "source_text": "La clip racconta le accuse sul falso pentito Scarantino. Distingui la ricostruzione video dagli esiti giudiziari e non estenderla a soggetti non citati. Scrivi un passaggio documentaristico originale in italiano di circa 92 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "La clip racconta le accuse sul falso pentito Scarantino. Distingui la ricostruzione video dagli esiti giudiziari e non estenderla a soggetti non citati. Scrivi un passaggio documentaristico originale in italiano di circa 91 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "yt_R4cvKf7y3e8_1596_1653_v1"
             ],
-            "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "target_words": 91,
+            "min_words": 73,
+            "max_words": 115
           },
           {
             "id": "commentatore-13",
@@ -372,7 +388,8 @@
               "yt_R4cvKf7y3e8_1596_1653_v1"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 57000
           },
           {
             "id": "contesto-14",
@@ -383,8 +400,8 @@
               "7BVZlFKYz3k_main_07_part01"
             ],
             "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "min_words": 74,
+            "max_words": 116
           },
           {
             "id": "saviano-documenti-14",
@@ -394,19 +411,20 @@
               "7BVZlFKYz3k_main_07_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 60000
           },
           {
             "id": "contesto-15",
             "kind": "narration",
             "topic": "Il provvedimento del GIP",
-            "source_text": "Saviano riferisce l’ordinanza del GIP del 3 novembre 2026. Riporta il rigetto dei domiciliari, la mancanza di prova del patto corruttivo e la prescrizione dei fatti più risalenti; non trasformare il provvedimento cautelare in una sentenza sul merito. Scrivi un passaggio documentaristico originale in italiano di circa 92 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
+            "source_text": "Saviano riferisce l’ordinanza del GIP del 3 novembre 2026. Riporta il rigetto dei domiciliari, la mancanza di prova del patto corruttivo e la prescrizione dei fatti più risalenti; non trasformare il provvedimento cautelare in una sentenza sul merito. Scrivi un passaggio documentaristico originale in italiano di circa 76 parole per Crime Today. Introduci la clip che segue; attribuisci ogni affermazione alla fonte e separa fatti, accuse e ipotesi. Non inventare dettagli o citazioni.",
             "clip_ids": [
               "7BVZlFKYz3k_main_10_part01"
             ],
-            "target_words": 92,
-            "min_words": 67,
-            "max_words": 127
+            "target_words": 76,
+            "min_words": 58,
+            "max_words": 100
           },
           {
             "id": "saviano-documenti-15",
@@ -416,7 +434,8 @@
               "7BVZlFKYz3k_main_10_part01"
             ],
             "target_words": 0,
-            "no_voiceover": true
+            "no_voiceover": true,
+            "duration_ms": 48000
           },
           {
             "id": "epilogo-carte",
@@ -424,7 +443,7 @@
             "topic": "Epilogo: ricostruzione della storia e delle carte",
             "source_text": "Epilogo: riepiloga il percorso dalle carte su Contorno alle intercettazioni e alle diverse versioni ascoltate. Separa con chiarezza il caso Diaz, le vicende dei servizi e il procedimento di via D’Amelio. Per le carte giudiziarie, usa solo il passaggio che Saviano attribuisce all’ordinanza del GIP del 3 novembre 2026: rigetto dei domiciliari, mancanza di prova del patto corruttivo e prescrizione dei fatti più risalenti, con ulteriori elementi descritti nel racconto. Specifica che la decisione cautelare non costituisce una condanna né una sentenza definitiva di assoluzione. Concludi con le domande documentali che rimangono, senza suggerire risposte. Stile Crime Today, tono sobrio e rigoroso. Concludi il video senza introdurre nuovi fatti.",
             "clip_ids": [
-              "7BVZlFKYz3k_main_10_part01"
+              "yt_3By8Vxp5VXM_1095_1392_v1"
             ],
             "target_words": 410,
             "min_words": 360,
@@ -479,9 +498,7 @@
           "drive_subfolder_name": "crime_today_de_gennaro_contorno-intercettazioni_20261130",
           "render_concurrency": 1,
           "background": {
-            "mode": "blur_source",
-            "blur_px": 28,
-            "zoom": 1.1
+            "mode": "none"
           },
           "subtitles": {
             "enabled": true,
@@ -498,7 +515,10 @@
           ]
         }
       },
-      "media_mode": "clip_only"
+      "media_mode": "clip_only",
+      "overlay_categories": {
+        "phrases": "disabled"
+      }
     }
   ]
 }

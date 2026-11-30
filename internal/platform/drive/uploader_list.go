@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"time"
+
+	"google.golang.org/api/googleapi"
 )
 
 // DriveFileInfo holds summary info for a file in a Drive listing.
@@ -25,47 +27,7 @@ type DriveFileInfo struct {
 
 // ListFiles lists all non-trashed files in a Drive folder.
 func (u *Uploader) ListFiles(ctx context.Context, parentID string) ([]DriveFileInfo, error) {
-	if u.Service == nil {
-		return nil, fmt.Errorf("drive service not configured")
-	}
-	query := fmt.Sprintf("'%s' in parents and trashed=false", parentID)
-	requestCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
-	defer cancel()
-	list, err := u.Service.Files.List().
-		Q(query).
-		Fields("nextPageToken, files(id, name, mimeType, size, md5Checksum, webViewLink, webContentLink, parents)").
-		PageSize(1000).
-		Context(requestCtx).
-		Do()
-	if err != nil {
-		return nil, fmt.Errorf("list Drive children for %s: %w", parentID, err)
-	}
-	// PR-DRIVE-LIST-NIL-GUARD (July 2026): guard against (nil, nil)
-	// edge case in google-api-go-client Files.List. Without this
-	// guard `len(list.Files)` below panics with nil deref. The
-	// typed ErrDriveListNil sentinel lets callers errors.Is to
-	// distinguish the empty-result from transient errors. Mirrors
-	// the nil-guard pattern already in lookupFolderExact + the
-	// `if list == nil || len(list.Files) == 0` short-circuit in
-	// folder_manager.go::firstFolderID.
-	if list == nil {
-		return nil, fmt.Errorf("ListFiles: %w", ErrDriveListNil)
-	}
-
-	result := make([]DriveFileInfo, 0, len(list.Files))
-	for _, f := range list.Files {
-		result = append(result, DriveFileInfo{
-			ID:             f.Id,
-			Name:           f.Name,
-			MimeType:       f.MimeType,
-			Size:           f.Size,
-			MD5Checksum:    f.Md5Checksum,
-			WebViewLink:    f.WebViewLink,
-			WebContentLink: f.WebContentLink,
-			Parents:        f.Parents,
-		})
-	}
-	return result, nil
+	return u.listAllFiles(ctx, parentID, false)
 }
 
 // ListFilesWithAppProperties lists a folder's non-trashed files INCLUDING their
@@ -73,39 +35,64 @@ func (u *Uploader) ListFiles(ctx context.Context, parentID string) ([]DriveFileI
 // projection) so the extra Drive payload is only paid by callers that need the
 // ownership marker — today the Stock destination reconciler.
 func (u *Uploader) ListFilesWithAppProperties(ctx context.Context, parentID string) ([]DriveFileInfo, error) {
+	return u.listAllFiles(ctx, parentID, true)
+}
+
+func (u *Uploader) listAllFiles(ctx context.Context, parentID string, includeAppProperties bool) ([]DriveFileInfo, error) {
 	if u.Service == nil {
 		return nil, fmt.Errorf("drive service not configured")
 	}
 	query := fmt.Sprintf("'%s' in parents and trashed=false", parentID)
 	requestCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
-	list, err := u.Service.Files.List().
-		Q(query).
-		Fields("nextPageToken, files(id, name, mimeType, size, md5Checksum, webViewLink, webContentLink, parents, appProperties)").
-		PageSize(1000).
-		Context(requestCtx).
-		Do()
-	if err != nil {
-		return nil, fmt.Errorf("list Drive children for %s: %w", parentID, err)
+	fields := googleapi.Field("nextPageToken, files(id, name, mimeType, size, md5Checksum, webViewLink, webContentLink, parents)")
+	if includeAppProperties {
+		fields = "nextPageToken, files(id, name, mimeType, size, md5Checksum, webViewLink, webContentLink, parents, appProperties)"
 	}
-	if list == nil {
-		return nil, fmt.Errorf("ListFilesWithAppProperties: %w", ErrDriveListNil)
+	result := make([]DriveFileInfo, 0, 64)
+	pageToken := ""
+	seenTokens := make(map[string]struct{})
+	for {
+		call := u.Service.Files.List().
+			Q(query).
+			Fields(fields).
+			PageSize(1000).
+			Context(requestCtx)
+		if pageToken != "" {
+			call = call.PageToken(pageToken)
+		}
+		list, err := call.Do()
+		if err != nil {
+			return nil, fmt.Errorf("list Drive children for %s: %w", parentID, err)
+		}
+		if list == nil {
+			return nil, fmt.Errorf("list Drive children for %s: %w", parentID, ErrDriveListNil)
+		}
+		for _, f := range list.Files {
+			info := DriveFileInfo{
+				ID:             f.Id,
+				Name:           f.Name,
+				MimeType:       f.MimeType,
+				Size:           f.Size,
+				MD5Checksum:    f.Md5Checksum,
+				WebViewLink:    f.WebViewLink,
+				WebContentLink: f.WebContentLink,
+				Parents:        f.Parents,
+			}
+			if includeAppProperties {
+				info.AppProperties = f.AppProperties
+			}
+			result = append(result, info)
+		}
+		pageToken = list.NextPageToken
+		if pageToken == "" {
+			return result, nil
+		}
+		if _, repeated := seenTokens[pageToken]; repeated {
+			return nil, fmt.Errorf("list Drive children for %s: repeated nextPageToken", parentID)
+		}
+		seenTokens[pageToken] = struct{}{}
 	}
-	result := make([]DriveFileInfo, 0, len(list.Files))
-	for _, f := range list.Files {
-		result = append(result, DriveFileInfo{
-			ID:             f.Id,
-			Name:           f.Name,
-			MimeType:       f.MimeType,
-			Size:           f.Size,
-			MD5Checksum:    f.Md5Checksum,
-			WebViewLink:    f.WebViewLink,
-			WebContentLink: f.WebContentLink,
-			Parents:        f.Parents,
-			AppProperties:  f.AppProperties,
-		})
-	}
-	return result, nil
 }
 
 // SearchFiles lists files matching an arbitrary Drive query string.

@@ -16,14 +16,19 @@ import (
 const folderMimeType = "application/vnd.google-apps.folder"
 
 var canonicalYouTubeClipFilename = regexp.MustCompile(`^(yt_.+_\d+_\d+_v\d+)_.*\.mp4$`)
+var externalYouTubeClipFilename = regexp.MustCompile(`^(.+_(?:main|hook)_\d+_part\d+)_\d{2}m\d{2}-\d{2}m\d{2}\.mp4$`)
 
 func canonicalYouTubeClipAssetID(filename string) string {
 	base := path.Base(strings.TrimSpace(filename))
 	match := canonicalYouTubeClipFilename.FindStringSubmatch(base)
-	if len(match) != 2 {
-		return ""
+	if len(match) == 2 {
+		return match[1]
 	}
-	return match[1]
+	match = externalYouTubeClipFilename.FindStringSubmatch(base)
+	if len(match) == 2 {
+		return match[1]
+	}
+	return ""
 }
 
 func isTemporalMediaType(mediaType string) bool {

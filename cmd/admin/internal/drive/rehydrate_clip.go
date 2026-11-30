@@ -24,6 +24,8 @@ package drive
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -81,6 +83,7 @@ type rehydrateCandidate struct {
 	PolicyVersion string
 	Name          string
 	Filename      string
+	ExtraMetadata map[string]any
 }
 
 func RunRehydrateClip(args []string) error {
@@ -296,6 +299,9 @@ func buildRehydrateCommitRequest(cand rehydrateCandidate, localPath, category, v
 		"duration_source":  "measured",
 		"rehydrated_at":    time.Now().UTC().Format(time.RFC3339),
 	}
+	for key, value := range cand.ExtraMetadata {
+		extra[key] = value
+	}
 	locations := []asset.LocationCommit{
 		{
 			Kind: "local", Provider: "local", URI: localPath,
@@ -309,10 +315,21 @@ func buildRehydrateCommitRequest(cand rehydrateCandidate, localPath, category, v
 		driveLocation := asset.LocationCommit{
 			Kind: "drive", Provider: "drive", ExternalID: cand.DriveFileID,
 			WebViewLink: driveLink, DownloadURL: downloadLink, MimeType: "video/mp4",
-			FileSizeBytes: sizeBytes, IsPrimary: true,
+			FileSizeBytes: sizeBytes, ContentSHA256: hash, IsPrimary: true,
 		}
 		locations = append([]asset.LocationCommit{driveLocation}, locations...)
 		locations[1].IsPrimary = false
+	}
+	searchParts := []string{cand.Name, cand.ClipID}
+	for _, key := range []string{"topic", "summary", "transcript_text"} {
+		if value, ok := cand.ExtraMetadata[key].(string); ok && strings.TrimSpace(value) != "" {
+			searchParts = append(searchParts, value)
+		}
+	}
+	searchText := strings.TrimSpace(strings.Join(searchParts, " "))
+	indexEventKeySuffix, err := externalManifestIndexSuffix(cand.ExtraMetadata)
+	if err != nil {
+		return persistence.CommitRequest{}, fmt.Errorf("encode external clip metadata for index identity: %w", err)
 	}
 	return persistence.CommitRequest{
 		AssetID:        cand.ClipID,
@@ -323,7 +340,7 @@ func buildRehydrateCommitRequest(cand rehydrateCandidate, localPath, category, v
 		Category:       category,
 		DurationMs:     duration.Milliseconds(),
 		ContentHash:    hash,
-		SearchText:     cand.Name + " " + cand.ClipID,
+		SearchText:     searchText,
 		LifecycleState: string(asset.StateActive),
 		IndexState:     string(asset.StateDiscovered),
 		LocalPath:      localPath,
@@ -342,10 +359,23 @@ func buildRehydrateCommitRequest(cand rehydrateCandidate, localPath, category, v
 			SizeBytes:      sizeBytes,
 			Extra:          extra,
 		},
-		Locations:      locations,
-		Taxonomy:       taxonomy,
-		EmitIndexEvent: true,
+		Locations:           locations,
+		Taxonomy:            taxonomy,
+		EmitIndexEvent:      true,
+		IndexEventKeySuffix: indexEventKeySuffix,
 	}, nil
+}
+
+func externalManifestIndexSuffix(metadata map[string]any) (string, error) {
+	if len(metadata) == 0 {
+		return "", nil
+	}
+	metadataBytes, err := json.Marshal(metadata)
+	if err != nil {
+		return "", err
+	}
+	metadataHash := sha256.Sum256(metadataBytes)
+	return "|external-manifest:" + hex.EncodeToString(metadataHash[:]), nil
 }
 
 // loadDriveInventory decodes the inventory document strictly: a malformed tree

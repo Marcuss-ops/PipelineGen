@@ -59,6 +59,53 @@ func TestApplySegmentNoVoiceoverScenesKeepsDatabaseClipAndSkipsTTS(t *testing.T)
 	}
 }
 
+func TestApplySegmentNoVoiceoverScenesDefersUnknownFullClipDuration(t *testing.T) {
+	req := GenerateRequest{
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{
+			ID: "saviano-01", NoVoiceover: true, ClipIDs: []string{"7BVZlFKYz3k_main_01_part01"},
+		}}},
+	}
+	scenes := []Scene{{
+		ID: "saviano-01", Index: 0, DurationMS: 66_800, DurationUS: 66_800_000,
+	}}
+
+	applySegmentNoVoiceoverScenes(req, scenes)
+
+	if scenes[0].FixedPlayback == nil || scenes[0].FixedPlayback.SourceOutMS != 0 {
+		t.Fatalf("fixed playback = %+v, want an open end for the unresolved full clip", scenes[0].FixedPlayback)
+	}
+	if scenes[0].Clip == nil || scenes[0].Clip.SourceOutMS != 0 || scenes[0].Clip.DurationUS != 0 {
+		t.Fatalf("clip = %+v, want no fabricated source end or asset duration", scenes[0].Clip)
+	}
+	if scenes[0].Audio.SourceDurationUS != 0 || scenes[0].Audio.TimelineDurationUS != 0 {
+		t.Fatalf("audio intent = %+v, want duration deferred until media resolution", scenes[0].Audio)
+	}
+	if scenes[0].DurationMS != 66_800 {
+		t.Fatalf("provisional scene duration = %dms, want narration estimate retained only for ordering", scenes[0].DurationMS)
+	}
+}
+
+func TestApplySegmentNoVoiceoverScenesUsesKnownClipDurationWhenEditorialDurationOmitted(t *testing.T) {
+	req := GenerateRequest{
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{
+			ID: "saviano-01", NoVoiceover: true, ClipIDs: []string{"saviano-clip"},
+		}}},
+	}
+	clip := &ClipReference{ID: "saviano-clip", DurationUS: 52_000_000}
+	scenes := []Scene{{ID: "saviano-01", Index: 0, Clip: clip}}
+
+	applySegmentNoVoiceoverScenes(req, scenes)
+
+	if scenes[0].FixedPlayback == nil || scenes[0].FixedPlayback.SourceOutMS != 52_000 {
+		t.Fatalf("fixed playback = %+v, want known complete clip duration 52000ms", scenes[0].FixedPlayback)
+	}
+	if clip.SourceOutMS != 52_000 || clip.DurationUS != 52_000_000 {
+		t.Fatalf("clip = %+v, want source end and duration from catalog metadata", clip)
+	}
+}
+
 func TestValidateClipSceneOutputSkipsNativeCutaway(t *testing.T) {
 	req := GenerateRequest{SourceLanguage: "it"}
 	scenes := []Scene{{

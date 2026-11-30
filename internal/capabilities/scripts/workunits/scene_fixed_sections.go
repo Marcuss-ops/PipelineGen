@@ -128,6 +128,7 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 			continue
 		}
 		durationMS := segment.DurationMS
+		playbackDurationKnown := durationMS > 0
 		clips := renderunits.SceneClips(*scene)
 		if len(clips) == 0 && len(segment.ClipIDs) > 0 {
 			clip := &contract.ClipReference{ID: strings.TrimSpace(segment.ClipIDs[0])}
@@ -141,13 +142,19 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 		if durationMS <= 0 && len(clips) > 0 && clips[0] != nil {
 			if assetDuration := clips[0].AssetDuration(); assetDuration.Known() {
 				durationMS = assetDuration.DurationUS / 1000
+				playbackDurationKnown = durationMS > 0
 			}
 		}
 		if durationMS <= 0 {
 			durationMS = scene.DurationMS
 		}
-		if durationMS <= 0 {
-			continue
+		// scene.DurationMS can be a narration/WPM estimate from materialization.
+		// When the caller omitted duration_ms and catalog metadata is not hydrated
+		// yet, preserve that estimate only for provisional scene ordering. Zero is
+		// the fixed-playback sentinel for "resolve the complete physical clip".
+		playbackOutMS := int64(0)
+		if playbackDurationKnown {
+			playbackOutMS = durationMS
 		}
 
 		scene.ExecutionMode = scriptpkg.SceneExecutionFixedMedia
@@ -164,7 +171,7 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 		scene.FixedPlayback = &scriptpkg.FixedPlaybackPolicy{
 			AudioMode:   scriptpkg.FixedPlaybackOriginalClip,
 			SourceInMS:  0,
-			SourceOutMS: durationMS,
+			SourceOutMS: playbackOutMS,
 		}
 		// A cutaway must not inherit narration captions or TTS from the
 		// segment brief; its only text surface is the clip's own footage.
@@ -177,9 +184,11 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 				continue
 			}
 			clip.SourceInMS = 0
-			clip.SourceOutMS = durationMS
-			clip.DurationUS = durationMS * 1000
-			if clip.Duration <= 0 {
+			clip.SourceOutMS = playbackOutMS
+			if playbackDurationKnown {
+				clip.DurationUS = playbackOutMS * 1000
+			}
+			if playbackDurationKnown && clip.Duration <= 0 {
 				clip.Duration = float64(durationMS) / 1000
 			}
 			if clipID == "" {
@@ -195,8 +204,8 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 		// rebuildFixedMediaTiming seals the fixed-media timeline.
 		intent := capabilityaudio.AudioIntent{
 			Mode: capabilityaudio.AudioClip, ClipAssetID: clipID,
-			SourceInUS: 0, SourceDurationUS: durationMS * 1000,
-			TimelineOffsetUS: 0, TimelineDurationUS: durationMS * 1000,
+			SourceInUS: 0, SourceDurationUS: playbackOutMS * 1000,
+			TimelineOffsetUS: 0, TimelineDurationUS: playbackOutMS * 1000,
 			UseOriginalAudio: true, ProtectedOriginalAudio: true,
 		}
 		scene.Audio = intent
