@@ -88,6 +88,12 @@ func CompileResultOverlayPlan(ctx context.Context, result *contract.GenerateResu
 	// imperative stage direction read aloud) become a typed report on the
 	// result. Warn is the default; strict refuses the render.
 	if plan != nil {
+		// Persist the compiled plan shape before enforcing the gate. A strict
+		// failure happens before final-job preflight, which otherwise means the
+		// status document would omit the only plan summary available to operators.
+		overlaystatus.Update(planID, func(status *overlaystatus.Status) {
+			status.Plan = overlayStatusPlanSummary(plan)
+		})
 		gateReport := editorialgate.Evaluate(editorialGateConfig(result, language, canvas, plan))
 		result.EditorialQualityGate = &gateReport
 		overlaystatus.Update(planID, func(status *overlaystatus.Status) {
@@ -98,6 +104,11 @@ func CompileResultOverlayPlan(ctx context.Context, result *contract.GenerateResu
 				status.Stage = "editorial_gate_failed"
 				status.Error = err.Error()
 			})
+			// Keep the exact compiled items and their source bindings when strict
+			// editorial checks stop the run. This is the same restricted diagnostic
+			// dump used by the entity-image gate and lets us trace category loss to
+			// a specific planner or reanchoring stage.
+			dumpOverlayGateDebug(result, planID)
 			return err
 		}
 	}

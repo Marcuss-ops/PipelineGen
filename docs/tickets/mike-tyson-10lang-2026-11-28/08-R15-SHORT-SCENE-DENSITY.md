@@ -71,3 +71,17 @@ mixed chain di Tokyo. La causa è il sentinel `first == 0` in
 contenitore. La funzione usa ora un flag separato `hasWindow`; il test
 regressione valida la chain con il primo segmento a 0 µs. Ticket ancora aperto
 fino a nuovo smoke strict.
+
+Il retry `job_1796043831740067959_4ba3e305` ha poi superato compilazione e
+sigillatura, ma il gate strict ha rilevato `maps`, `numbers` e `titles` a zero;
+i momenti per scena erano Brooklyn=6, champion=9, Tokyo=8. Coverage (59,76%),
+max gap (9.494 ms), overlap (0), durata minima (601 ms), alpha e source
+directives hanno passato. I trace VidRush mostrano che Brooklyn, New York e
+Catskill sono state risolte dal map resolver, ma lo status persistito non
+includeva il piano per localizzare la perdita.
+
+Il percorso di errore editoriale ora salva anche il dump diagnostico del piano
+compilato in `/tmp/pipelinegen-overlay-gate-<plan-id>.json` e registra il
+riepilogo del piano nello status prima di applicare il gate. Il prossimo smoke
+deve identificare quali mappe, date e titoli arrivano al piano e quali vengono
+scartati. Ticket ancora aperto; questo retry non certifica il payload.
