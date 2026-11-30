@@ -75,9 +75,12 @@ func runSegmented(ctx context.Context, spec Spec, ffmpeg string) (Result, error)
 	fps := spec.fps()
 	segmentUS := int64(segmentDuration / time.Microsecond)
 
-	backgroundPath := filepath.Join(workDir, "background.mov")
-	if err := runFFmpeg(ctx, ffmpeg, 15*time.Minute, backgroundArgs(spec, backgroundPath)); err != nil {
-		return Result{}, fmt.Errorf("overlayjoin: normalized background: %w", err)
+	backgroundPath := ""
+	if spec.BackgroundPath != "" {
+		backgroundPath = filepath.Join(workDir, "background.mov")
+		if err := runFFmpeg(ctx, ffmpeg, 15*time.Minute, backgroundArgs(spec, backgroundPath)); err != nil {
+			return Result{}, fmt.Errorf("overlayjoin: normalized background: %w", err)
+		}
 	}
 
 	type part struct {
@@ -148,12 +151,11 @@ func cleanupStaleParts(root string, maxAge time.Duration) error {
 	return nil
 }
 
-// estimateIntermediateBytes reserves the uncompressed YUV420 frame footprint
-// for both the full normalized background and all segmented FFV1 parts. FFV1
-// usually compresses below this bound, but its output depends on source motion
-// and detail; using the raw frame footprint avoids starting a long render on a
-// tmpfs that cannot hold even the worst-case intermediates. A 10% allowance
-// covers container/index overhead.
+// estimateIntermediateBytes estimates FFV1 staging at 10% of raw YUV420 bytes,
+// then adds 25% headroom. FFV1's actual ratio depends on source motion and
+// detail, so this is a fail-early planning estimate, not a hard upper bound.
+// A black canvas is generated inside each segment and has no full-length
+// background intermediate to reserve.
 func estimateIntermediateBytes(spec Spec) (int64, error) {
 	if spec.DurationUS <= 0 || spec.Width <= 0 || spec.Height <= 0 || spec.fps() <= 0 {
 		return 0, fmt.Errorf("duration, dimensions, and frame rate must be positive")
@@ -172,14 +174,19 @@ func estimateIntermediateBytes(spec Spec) (int64, error) {
 		return 0, fmt.Errorf("frame dimensions overflow")
 	}
 	frameBytes := pixels * 3 / 2
-	if frames <= 0 || frameBytes > maxInt64/frames/2 {
+	sets := int64(1)
+	if spec.BackgroundPath != "" {
+		sets++
+	}
+	if frames <= 0 || frameBytes > maxInt64/frames/sets {
 		return 0, fmt.Errorf("intermediate byte estimate overflows")
 	}
-	bytes := frameBytes * frames * 2
-	if bytes > maxInt64-bytes/10 {
+	rawBytes := frameBytes * frames * sets
+	estimated := rawBytes / 10
+	if estimated > maxInt64-estimated/4 {
 		return 0, fmt.Errorf("intermediate byte estimate overflows")
 	}
-	return bytes + bytes/10, nil
+	return estimated + estimated/4, nil
 }
 
 // backgroundArgs renders the timeline canvas once, at the exact filter chain
@@ -214,8 +221,16 @@ func segmentArgs(spec Spec, background string, start, end int64, out string) []s
 	}
 
 	args := []string{"-y", "-hide_banner", "-loglevel", "error",
-		"-filter_complex_threads", strconv.Itoa(filterThreads(len(active))),
-		"-ss", seconds(start), "-threads", "1", "-i", background}
+		"-filter_complex_threads", strconv.Itoa(filterThreads(len(active)))}
+	if background != "" {
+		args = append(args, "-ss", seconds(start), "-threads", "1", "-i", background)
+	} else {
+		// A color background is cheap to synthesize per segment. Writing a
+		// full-duration all-intra FFV1 black movie first only wastes tmpfs and
+		// is unnecessary because the segment graph already owns its time window.
+		args = append(args, "-f", "lavfi", "-i",
+			fmt.Sprintf("color=c=black:s=%dx%d:r=%d", spec.Width, spec.Height, spec.fps()))
+	}
 	for _, i := range active {
 		args = append(args, "-threads", "1", "-i", spec.Clips[i].Path)
 	}
