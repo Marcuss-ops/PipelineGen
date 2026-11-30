@@ -1,8 +1,8 @@
 {
   "version": 2,
   "preset": "custom",
-  "correlation_id": "mike-tyson-v2-short-tr-retry-20261129",
-  "force_refresh": true,
+  "correlation_id": "mike-tyson-r15-short-v2-tr-cert-20261130",
+  "force_refresh": false,
   "items": [
     {
       "id": "mike-tyson-v2-short-tr",
@@ -18,7 +18,7 @@
         "titles": "enabled",
         "bullets": "enabled"
       },
-      "title": "Mike Tyson — Türkçe kısa katman testi",
+      "title": "Mike Tyson \u2014 T\u00fcrk\u00e7e k\u0131sa katman testi",
       "project": "mike-tyson-multilang-v2",
       "channel_id": "boxe",
       "language": "tr",
@@ -33,9 +33,9 @@
         "source_text": "Three short, factual chapters about Mike Tyson, using the named city and people in each chapter. Keep all dates and results exact."
       },
       "script_params": {
-        "target_words": 195,
+        "target_words": 225,
         "min_words": 165,
-        "segment_words": 58,
+        "segment_words": 75,
         "single_scene": false,
         "skip_quality_gate": false,
         "segments": [
@@ -43,11 +43,11 @@
             "id": "short-brooklyn",
             "kind": "narration",
             "topic": "Brooklyn beginnings and first boxing mentors",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "Every champion’s story has a place where the work begins. Mike Tyson was born in Brooklyn, New York City, in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D’Amato in Catskill, New York. Include these five exact original phrases as separate narrator sentences: “Brooklyn kökleri.” “İlk antrenör.” “Bir şehir bir dövüşçüyü şekillendirir.” “Disiplin başlar.” “Yol burada başlıyor.” Do not present them as quotations.",
+            "source_text": "Every champion\u2019s story has a place where the work begins. Mike Tyson was born in Brooklyn, New York City, in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D\u2019Amato in Catskill, New York. Include these five exact original phrases as separate narrator sentences: \u201cBrooklyn k\u00f6kleri.\u201d \u201c\u0130lk antren\u00f6r.\u201d \u201cBir \u015fehir bir d\u00f6v\u00fc\u015f\u00e7\u00fcy\u00fc \u015fekillendirir.\u201d \u201cDisiplin ba\u015flar.\u201d \u201cYol burada ba\u015fl\u0131yor.\u201d Do not present them as quotations.",
             "overlay_categories": {
-              "maps": "disabled",
+              "maps": "enabled",
               "titles": "enabled",
               "bullets": "enabled"
             }
@@ -56,17 +56,17 @@
             "id": "short-champion",
             "kind": "narration",
             "topic": "Youngest heavyweight champion and title run",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "Tyson made his professional debut in 1985 and defeated Trevor Berbick for the WBC heavyweight championship in 1986, becoming the youngest heavyweight champion. He later held the WBA and IBF belts. Include these five exact original phrases as standalone narrator sentences: “The youngest champion.” “A title changes hands.” “Pressure at the top.” “A record is made.” “The ring becomes a stage.” Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: “En genç şampiyon.” “Unvan el değiştiriyor.” “Zirvede baskı.” “Bir rekor kırılıyor.” “Ring sahneye dönüşüyor.” Do not present them as quotations."
+            "source_text": "Tyson made his professional debut in 1985 and defeated Trevor Berbick for the WBC heavyweight championship in 1986, becoming the youngest heavyweight champion. He later held the WBA and IBF belts. Include these five exact original phrases as standalone narrator sentences: \u201cThe youngest champion.\u201d \u201cA title changes hands.\u201d \u201cPressure at the top.\u201d \u201cA record is made.\u201d \u201cThe ring becomes a stage.\u201d Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: \u201cEn gen\u00e7 \u015fampiyon.\u201d \u201cUnvan el de\u011fi\u015ftiriyor.\u201d \u201cZirvede bask\u0131.\u201d \u201cBir rekor k\u0131r\u0131l\u0131yor.\u201d \u201cRing sahneye d\u00f6n\u00fc\u015f\u00fcyor.\u201d Do not present them as quotations."
           },
           {
             "id": "short-tokyo",
             "kind": "narration",
             "topic": "Tokyo defeat and return to the ring",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "In 1988 Tyson defeated Michael Spinks in 91 seconds. On February 11, 1990, Buster Douglas defeated Tyson in Tokyo and took the heavyweight championship. Tyson returned to the ring later that year. Include these five exact original phrases as standalone narrator sentences: “Tokyo changes everything.” “The title is gone.” “A new chapter begins.” “The comeback starts.” “The fight continues.” Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: “Tokyo her şeyi değiştiriyor.” “Unvan gitti.” “Yeni bir bölüm başlıyor.” “Geri dönüş başlıyor.” “Mücadele sürüyor.” Do not present them as quotations."
+            "source_text": "In 1988 Tyson defeated Michael Spinks in 91 seconds. On February 11, 1990, Buster Douglas defeated Tyson in Tokyo and took the heavyweight championship. Tyson returned to the ring later that year. Include these five exact original phrases as standalone narrator sentences: \u201cTokyo changes everything.\u201d \u201cThe title is gone.\u201d \u201cA new chapter begins.\u201d \u201cThe comeback starts.\u201d \u201cThe fight continues.\u201d Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: \u201cTokyo her \u015feyi de\u011fi\u015ftiriyor.\u201d \u201cUnvan gitti.\u201d \u201cYeni bir b\u00f6l\u00fcm ba\u015fl\u0131yor.\u201d \u201cGeri d\u00f6n\u00fc\u015f ba\u015fl\u0131yor.\u201d \u201cM\u00fccadele s\u00fcr\u00fcyor.\u201d Do not present them as quotations."
           }
         ]
       },
@@ -81,7 +81,7 @@
           },
           "render_concurrency": 1,
           "drive_folder_id": "1ZmAX9JyizG1hnuYWxlj73mYxvjFI8gqE",
-          "drive_subfolder_name": "Mike Tyson multilang v2 short tr retry 2026-11-29"
+          "drive_subfolder_name": "Mike Tyson r15 short-v2-tr cert 2026-11-30"
         },
         "extract_entities": "enabled",
         "generate_metadata": "enabled",
@@ -182,7 +182,7 @@
           "geocoding": "enabled"
         },
         "cache": {
-          "read": false,
+          "read": true,
           "write": true
         },
         "extraction": {
@@ -200,31 +200,31 @@
           "max_image_queries_per_segment": 8,
           "image_search_mode": "explicit_only",
           "important_phrases": [
-            "Brooklyn kökleri.",
-            "İlk antrenör.",
-            "Bir şehir bir dövüşçüyü şekillendirir.",
-            "Disiplin başlar.",
-            "Yol burada başlıyor.",
+            "Brooklyn k\u00f6kleri.",
+            "\u0130lk antren\u00f6r.",
+            "Bir \u015fehir bir d\u00f6v\u00fc\u015f\u00e7\u00fcy\u00fc \u015fekillendirir.",
+            "Disiplin ba\u015flar.",
+            "Yol burada ba\u015fl\u0131yor.",
             "The youngest champion.",
             "A title changes hands.",
             "Pressure at the top.",
             "A record is made.",
             "The ring becomes a stage.",
-            "En genç şampiyon.",
-            "Unvan el değiştiriyor.",
-            "Zirvede baskı.",
-            "Bir rekor kırılıyor.",
-            "Ring sahneye dönüşüyor.",
+            "En gen\u00e7 \u015fampiyon.",
+            "Unvan el de\u011fi\u015ftiriyor.",
+            "Zirvede bask\u0131.",
+            "Bir rekor k\u0131r\u0131l\u0131yor.",
+            "Ring sahneye d\u00f6n\u00fc\u015f\u00fcyor.",
             "Tokyo changes everything.",
             "The title is gone.",
             "A new chapter begins.",
             "The comeback starts.",
             "The fight continues.",
-            "Tokyo her şeyi değiştiriyor.",
+            "Tokyo her \u015feyi de\u011fi\u015ftiriyor.",
             "Unvan gitti.",
-            "Yeni bir bölüm başlıyor.",
-            "Geri dönüş başlıyor.",
-            "Mücadele sürüyor."
+            "Yeni bir b\u00f6l\u00fcm ba\u015fl\u0131yor.",
+            "Geri d\u00f6n\u00fc\u015f ba\u015fl\u0131yor.",
+            "M\u00fccadele s\u00fcr\u00fcyor."
           ],
           "entity_images": {
             "enabled": true,
@@ -238,7 +238,7 @@
             "upload_to_drive": true
           }
         },
-        "force_refresh_assets": true,
+        "force_refresh_assets": false,
         "planner": {
           "candidate_limit": 24,
           "max_images_per_scene": 12
@@ -278,9 +278,32 @@
       "map_type": "chronon_editorial",
       "map_camera_animation": "slow_approach",
       "map_label_animation": "none",
-      "map_animation": "territory_glow_reveal",
+      "map_animation": "radar_location_reveal",
       "editorial_gate_policy": "strict",
-      "min_visual_moments_per_scene": 10
+      "min_visual_moments_per_scene": 10,
+      "chapter_overlay": {
+        "mode": "explicit",
+        "style_family": "documentary",
+        "duration_ms": 3500,
+        "grounding": "authored",
+        "titles": [
+          {
+            "scene_id": "short-brooklyn",
+            "title": "Brooklyn\u2019da ba\u015flang\u0131\u00e7",
+            "chapter_number": 1
+          },
+          {
+            "scene_id": "short-champion",
+            "title": "En gen\u00e7 \u015fampiyon",
+            "chapter_number": 2
+          },
+          {
+            "scene_id": "short-tokyo",
+            "title": "Tokyo yenilgisi",
+            "chapter_number": 3
+          }
+        ]
+      }
     }
   ],
   "final_job": true

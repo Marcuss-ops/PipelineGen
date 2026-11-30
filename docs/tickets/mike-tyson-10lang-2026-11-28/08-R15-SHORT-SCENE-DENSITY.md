@@ -30,3 +30,17 @@ come un singolo momento. Il risultato non soddisfa il minimo di 10 per scena.
 
 Lo short EN non è certificato e non può essere usato come smoke positivo né
 come autorizzazione al rollout delle altre 19 varianti.
+
+## Avanzamento fix — 2026-11-30
+
+- Corretto il calcolo dei limiti chain: `window_us()` restituisce inizio/fine,
+  non inizio/durata. Il planner ora cerca immagini negli intervalli liberi di
+  tutta la scena (prefisso, spazi interni e suffisso) e accorcia solo gli slot
+  stretti, fino al minimo leggibile di 1,2 s.
+- Aggiunte regressioni per chain con timestamp non zero e immagini nel suffisso.
+  `cargo test -p overlay-compiler` passa (276 unit, 5 composition contract e 34 overlay-plan contract).
+- Aggiornati tutti i dieci payload short: 75 parole obiettivo per scena, mappe
+  abilitate dove il segmento le disabilitava, animazione compatibile con pin e
+  titoli authored localizzati per i tre capitoli.
+- Ticket ancora aperto fino allo smoke short EN strict con almeno dieci momenti
+  renderizzati per scena e Drive `published`.

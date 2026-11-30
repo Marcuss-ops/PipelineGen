@@ -29,3 +29,13 @@ dynamic map renderer timed out after 5m0s (pid=553933): context deadline exceede
 ## Impatto
 
 La certificazione r15 non raggiunge il gate editoriale, il controllo live Indiana/Nevada o Drive. Il rollout delle varianti resta fermo finché un retry long EN non supera questo blocco.
+
+## Avanzamento fix — 2026-11-30
+
+- `draw_area_glow` ora rasterizza e sfoca l'alone su un buffer ridotto adattivo;
+  il sigma del kernel resta bounded mentre cerchio interno e label restano HD.
+- Aggiunto un test di render 1920×1080 con radius 1920 px e limite di 2 s.
+- Build `maps_dynamic_map_render` e `maps_map_plate_render_test` riuscita;
+  `map_plate_render_test` passa, incluso il caso HD.
+- Ticket ancora aperto fino al deploy pulito del renderer e al render long EN
+  riuscito con gate strict e Drive `published`.

@@ -1,8 +1,8 @@
 {
   "version": 2,
   "preset": "custom",
-  "correlation_id": "mike-tyson-v2-short-id-retry-20261129",
-  "force_refresh": true,
+  "correlation_id": "mike-tyson-r15-short-v2-id-cert-20261130",
+  "force_refresh": false,
   "items": [
     {
       "id": "mike-tyson-v2-short-id",
@@ -18,7 +18,7 @@
         "titles": "enabled",
         "bullets": "enabled"
       },
-      "title": "Mike Tyson — uji overlay singkat bahasa Indonesia",
+      "title": "Mike Tyson \u2014 uji overlay singkat bahasa Indonesia",
       "project": "mike-tyson-multilang-v2",
       "channel_id": "boxe",
       "language": "id",
@@ -33,9 +33,9 @@
         "source_text": "Three short, factual chapters about Mike Tyson, using the named city and people in each chapter. Keep all dates and results exact."
       },
       "script_params": {
-        "target_words": 195,
+        "target_words": 225,
         "min_words": 165,
-        "segment_words": 58,
+        "segment_words": 75,
         "single_scene": false,
         "skip_quality_gate": false,
         "segments": [
@@ -43,11 +43,11 @@
             "id": "short-brooklyn",
             "kind": "narration",
             "topic": "Brooklyn beginnings and first boxing mentors",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "Every champion’s story has a place where the work begins. Mike Tyson was born in Brooklyn, New York City, in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D’Amato in Catskill, New York. Include these five exact original phrases as separate narrator sentences: “Akar Brooklyn.” “Pelatih pertama.” “Kota membentuk seorang petinju.” “Disiplin dimulai.” “Perjalanan dimulai di sini.” Do not present them as quotations.",
+            "source_text": "Every champion\u2019s story has a place where the work begins. Mike Tyson was born in Brooklyn, New York City, in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D\u2019Amato in Catskill, New York. Include these five exact original phrases as separate narrator sentences: \u201cAkar Brooklyn.\u201d \u201cPelatih pertama.\u201d \u201cKota membentuk seorang petinju.\u201d \u201cDisiplin dimulai.\u201d \u201cPerjalanan dimulai di sini.\u201d Do not present them as quotations.",
             "overlay_categories": {
-              "maps": "disabled",
+              "maps": "enabled",
               "titles": "enabled",
               "bullets": "enabled"
             }
@@ -56,17 +56,17 @@
             "id": "short-champion",
             "kind": "narration",
             "topic": "Youngest heavyweight champion and title run",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "Tyson made his professional debut in 1985 and defeated Trevor Berbick for the WBC heavyweight championship in 1986, becoming the youngest heavyweight champion. He later held the WBA and IBF belts. Include these five exact original phrases as standalone narrator sentences: “The youngest champion.” “A title changes hands.” “Pressure at the top.” “A record is made.” “The ring becomes a stage.” Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: “Juara termuda.” “Gelar berpindah tangan.” “Tekanan di puncak.” “Sebuah rekor tercipta.” “Ring menjadi panggung.” Do not present them as quotations."
+            "source_text": "Tyson made his professional debut in 1985 and defeated Trevor Berbick for the WBC heavyweight championship in 1986, becoming the youngest heavyweight champion. He later held the WBA and IBF belts. Include these five exact original phrases as standalone narrator sentences: \u201cThe youngest champion.\u201d \u201cA title changes hands.\u201d \u201cPressure at the top.\u201d \u201cA record is made.\u201d \u201cThe ring becomes a stage.\u201d Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: \u201cJuara termuda.\u201d \u201cGelar berpindah tangan.\u201d \u201cTekanan di puncak.\u201d \u201cSebuah rekor tercipta.\u201d \u201cRing menjadi panggung.\u201d Do not present them as quotations."
           },
           {
             "id": "short-tokyo",
             "kind": "narration",
             "topic": "Tokyo defeat and return to the ring",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "In 1988 Tyson defeated Michael Spinks in 91 seconds. On February 11, 1990, Buster Douglas defeated Tyson in Tokyo and took the heavyweight championship. Tyson returned to the ring later that year. Include these five exact original phrases as standalone narrator sentences: “Tokyo changes everything.” “The title is gone.” “A new chapter begins.” “The comeback starts.” “The fight continues.” Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: “Tokyo mengubah segalanya.” “Gelar itu hilang.” “Babak baru dimulai.” “Kebangkitan dimulai.” “Pertarungan berlanjut.” Do not present them as quotations."
+            "source_text": "In 1988 Tyson defeated Michael Spinks in 91 seconds. On February 11, 1990, Buster Douglas defeated Tyson in Tokyo and took the heavyweight championship. Tyson returned to the ring later that year. Include these five exact original phrases as standalone narrator sentences: \u201cTokyo changes everything.\u201d \u201cThe title is gone.\u201d \u201cA new chapter begins.\u201d \u201cThe comeback starts.\u201d \u201cThe fight continues.\u201d Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: \u201cTokyo mengubah segalanya.\u201d \u201cGelar itu hilang.\u201d \u201cBabak baru dimulai.\u201d \u201cKebangkitan dimulai.\u201d \u201cPertarungan berlanjut.\u201d Do not present them as quotations."
           }
         ]
       },
@@ -81,7 +81,7 @@
           },
           "render_concurrency": 1,
           "drive_folder_id": "1ZmAX9JyizG1hnuYWxlj73mYxvjFI8gqE",
-          "drive_subfolder_name": "Mike Tyson multilang v2 short id retry 2026-11-29"
+          "drive_subfolder_name": "Mike Tyson r15 short-v2-id cert 2026-11-30"
         },
         "extract_entities": "enabled",
         "generate_metadata": "enabled",
@@ -182,7 +182,7 @@
           "geocoding": "enabled"
         },
         "cache": {
-          "read": false,
+          "read": true,
           "write": true
         },
         "extraction": {
@@ -238,7 +238,7 @@
             "upload_to_drive": true
           }
         },
-        "force_refresh_assets": true,
+        "force_refresh_assets": false,
         "planner": {
           "candidate_limit": 24,
           "max_images_per_scene": 12
@@ -278,9 +278,32 @@
       "map_type": "chronon_editorial",
       "map_camera_animation": "slow_approach",
       "map_label_animation": "none",
-      "map_animation": "territory_glow_reveal",
+      "map_animation": "radar_location_reveal",
       "editorial_gate_policy": "strict",
-      "min_visual_moments_per_scene": 10
+      "min_visual_moments_per_scene": 10,
+      "chapter_overlay": {
+        "mode": "explicit",
+        "style_family": "documentary",
+        "duration_ms": 3500,
+        "grounding": "authored",
+        "titles": [
+          {
+            "scene_id": "short-brooklyn",
+            "title": "Awal karier di Brooklyn",
+            "chapter_number": 1
+          },
+          {
+            "scene_id": "short-champion",
+            "title": "Juara kelas berat termuda",
+            "chapter_number": 2
+          },
+          {
+            "scene_id": "short-tokyo",
+            "title": "Kekalahan di Tokyo",
+            "chapter_number": 3
+          }
+        ]
+      }
     }
   ],
   "final_job": true

@@ -1,8 +1,8 @@
 {
   "version": 2,
   "preset": "custom",
-  "correlation_id": "mike-tyson-v2-short-es-retry-20261129",
-  "force_refresh": true,
+  "correlation_id": "mike-tyson-r15-short-v2-es-cert-20261130",
+  "force_refresh": false,
   "items": [
     {
       "id": "mike-tyson-v2-short-es",
@@ -18,7 +18,7 @@
         "titles": "enabled",
         "bullets": "enabled"
       },
-      "title": "Mike Tyson — prueba breve de overlays en español",
+      "title": "Mike Tyson \u2014 prueba breve de overlays en espa\u00f1ol",
       "project": "mike-tyson-multilang-v2",
       "channel_id": "boxe",
       "language": "es",
@@ -33,9 +33,9 @@
         "source_text": "Three short, factual chapters about Mike Tyson, using the named city and people in each chapter. Keep all dates and results exact."
       },
       "script_params": {
-        "target_words": 195,
+        "target_words": 225,
         "min_words": 165,
-        "segment_words": 58,
+        "segment_words": 75,
         "single_scene": false,
         "skip_quality_gate": false,
         "segments": [
@@ -43,11 +43,11 @@
             "id": "short-brooklyn",
             "kind": "narration",
             "topic": "Brooklyn beginnings and first boxing mentors",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "Every champion’s story has a place where the work begins. Mike Tyson was born in Brooklyn, New York City, in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D’Amato in Catskill, New York. Include these five exact original phrases as separate narrator sentences: “Raíces en Brooklyn.” “El primer entrenador.” “Una ciudad forja a un boxeador.” “Empieza la disciplina.” “El camino empieza aquí.” Do not present them as quotations.",
+            "source_text": "Every champion\u2019s story has a place where the work begins. Mike Tyson was born in Brooklyn, New York City, in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D\u2019Amato in Catskill, New York. Include these five exact original phrases as separate narrator sentences: \u201cRa\u00edces en Brooklyn.\u201d \u201cEl primer entrenador.\u201d \u201cUna ciudad forja a un boxeador.\u201d \u201cEmpieza la disciplina.\u201d \u201cEl camino empieza aqu\u00ed.\u201d Do not present them as quotations.",
             "overlay_categories": {
-              "maps": "disabled",
+              "maps": "enabled",
               "titles": "enabled",
               "bullets": "enabled"
             }
@@ -56,17 +56,17 @@
             "id": "short-champion",
             "kind": "narration",
             "topic": "Youngest heavyweight champion and title run",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "Tyson made his professional debut in 1985 and defeated Trevor Berbick for the WBC heavyweight championship in 1986, becoming the youngest heavyweight champion. He later held the WBA and IBF belts. Include these five exact original phrases as standalone narrator sentences: “The youngest champion.” “A title changes hands.” “Pressure at the top.” “A record is made.” “The ring becomes a stage.” Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: “El campeón más joven.” “El título cambia de manos.” “La presión en la cima.” “Se establece un récord.” “El ring se convierte en escenario.” Do not present them as quotations."
+            "source_text": "Tyson made his professional debut in 1985 and defeated Trevor Berbick for the WBC heavyweight championship in 1986, becoming the youngest heavyweight champion. He later held the WBA and IBF belts. Include these five exact original phrases as standalone narrator sentences: \u201cThe youngest champion.\u201d \u201cA title changes hands.\u201d \u201cPressure at the top.\u201d \u201cA record is made.\u201d \u201cThe ring becomes a stage.\u201d Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: \u201cEl campe\u00f3n m\u00e1s joven.\u201d \u201cEl t\u00edtulo cambia de manos.\u201d \u201cLa presi\u00f3n en la cima.\u201d \u201cSe establece un r\u00e9cord.\u201d \u201cEl ring se convierte en escenario.\u201d Do not present them as quotations."
           },
           {
             "id": "short-tokyo",
             "kind": "narration",
             "topic": "Tokyo defeat and return to the ring",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "In 1988 Tyson defeated Michael Spinks in 91 seconds. On February 11, 1990, Buster Douglas defeated Tyson in Tokyo and took the heavyweight championship. Tyson returned to the ring later that year. Include these five exact original phrases as standalone narrator sentences: “Tokyo changes everything.” “The title is gone.” “A new chapter begins.” “The comeback starts.” “The fight continues.” Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: “Tokio lo cambia todo.” “El título se ha perdido.” “Empieza un nuevo capítulo.” “Comienza el regreso.” “La lucha continúa.” Do not present them as quotations."
+            "source_text": "In 1988 Tyson defeated Michael Spinks in 91 seconds. On February 11, 1990, Buster Douglas defeated Tyson in Tokyo and took the heavyweight championship. Tyson returned to the ring later that year. Include these five exact original phrases as standalone narrator sentences: \u201cTokyo changes everything.\u201d \u201cThe title is gone.\u201d \u201cA new chapter begins.\u201d \u201cThe comeback starts.\u201d \u201cThe fight continues.\u201d Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: \u201cTokio lo cambia todo.\u201d \u201cEl t\u00edtulo se ha perdido.\u201d \u201cEmpieza un nuevo cap\u00edtulo.\u201d \u201cComienza el regreso.\u201d \u201cLa lucha contin\u00faa.\u201d Do not present them as quotations."
           }
         ]
       },
@@ -81,7 +81,7 @@
           },
           "render_concurrency": 1,
           "drive_folder_id": "1ZmAX9JyizG1hnuYWxlj73mYxvjFI8gqE",
-          "drive_subfolder_name": "Mike Tyson multilang v2 short es retry 2026-11-29"
+          "drive_subfolder_name": "Mike Tyson r15 short-v2-es cert 2026-11-30"
         },
         "extract_entities": "enabled",
         "generate_metadata": "enabled",
@@ -182,7 +182,7 @@
           "geocoding": "enabled"
         },
         "cache": {
-          "read": false,
+          "read": true,
           "write": true
         },
         "extraction": {
@@ -200,20 +200,20 @@
           "max_image_queries_per_segment": 8,
           "image_search_mode": "explicit_only",
           "important_phrases": [
-            "Raíces en Brooklyn.",
+            "Ra\u00edces en Brooklyn.",
             "El primer entrenador.",
             "Una ciudad forja a un boxeador.",
             "Empieza la disciplina.",
-            "El camino empieza aquí.",
+            "El camino empieza aqu\u00ed.",
             "The youngest champion.",
             "A title changes hands.",
             "Pressure at the top.",
             "A record is made.",
             "The ring becomes a stage.",
-            "El campeón más joven.",
-            "El título cambia de manos.",
-            "La presión en la cima.",
-            "Se establece un récord.",
+            "El campe\u00f3n m\u00e1s joven.",
+            "El t\u00edtulo cambia de manos.",
+            "La presi\u00f3n en la cima.",
+            "Se establece un r\u00e9cord.",
             "El ring se convierte en escenario.",
             "Tokyo changes everything.",
             "The title is gone.",
@@ -221,10 +221,10 @@
             "The comeback starts.",
             "The fight continues.",
             "Tokio lo cambia todo.",
-            "El título se ha perdido.",
-            "Empieza un nuevo capítulo.",
+            "El t\u00edtulo se ha perdido.",
+            "Empieza un nuevo cap\u00edtulo.",
             "Comienza el regreso.",
-            "La lucha continúa."
+            "La lucha contin\u00faa."
           ],
           "entity_images": {
             "enabled": true,
@@ -238,7 +238,7 @@
             "upload_to_drive": true
           }
         },
-        "force_refresh_assets": true,
+        "force_refresh_assets": false,
         "planner": {
           "candidate_limit": 24,
           "max_images_per_scene": 12
@@ -278,9 +278,32 @@
       "map_type": "chronon_editorial",
       "map_camera_animation": "slow_approach",
       "map_label_animation": "none",
-      "map_animation": "territory_glow_reveal",
+      "map_animation": "radar_location_reveal",
       "editorial_gate_policy": "strict",
-      "min_visual_moments_per_scene": 10
+      "min_visual_moments_per_scene": 10,
+      "chapter_overlay": {
+        "mode": "explicit",
+        "style_family": "documentary",
+        "duration_ms": 3500,
+        "grounding": "authored",
+        "titles": [
+          {
+            "scene_id": "short-brooklyn",
+            "title": "Los comienzos en Brooklyn",
+            "chapter_number": 1
+          },
+          {
+            "scene_id": "short-champion",
+            "title": "El campe\u00f3n m\u00e1s joven",
+            "chapter_number": 2
+          },
+          {
+            "scene_id": "short-tokyo",
+            "title": "La derrota de Tokio",
+            "chapter_number": 3
+          }
+        ]
+      }
     }
   ],
   "final_job": true

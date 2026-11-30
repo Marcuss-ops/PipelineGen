@@ -1,8 +1,8 @@
 {
   "version": 2,
   "preset": "custom",
-  "correlation_id": "mike-tyson-v2-short-ru-retry-20261129",
-  "force_refresh": true,
+  "correlation_id": "mike-tyson-r15-short-v2-ru-cert-20261130",
+  "force_refresh": false,
   "items": [
     {
       "id": "mike-tyson-v2-short-ru",
@@ -18,7 +18,7 @@
         "titles": "enabled",
         "bullets": "enabled"
       },
-      "title": "Майк Тайсон — короткая проверка оверлеев на русском",
+      "title": "\u041c\u0430\u0439\u043a \u0422\u0430\u0439\u0441\u043e\u043d \u2014 \u043a\u043e\u0440\u043e\u0442\u043a\u0430\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043e\u0432\u0435\u0440\u043b\u0435\u0435\u0432 \u043d\u0430 \u0440\u0443\u0441\u0441\u043a\u043e\u043c",
       "project": "mike-tyson-multilang-v2",
       "channel_id": "boxe",
       "language": "ru",
@@ -33,9 +33,9 @@
         "source_text": "Three short, factual chapters about Mike Tyson, using the named city and people in each chapter. Keep all dates and results exact."
       },
       "script_params": {
-        "target_words": 195,
+        "target_words": 225,
         "min_words": 165,
-        "segment_words": 58,
+        "segment_words": 75,
         "single_scene": false,
         "skip_quality_gate": false,
         "segments": [
@@ -43,11 +43,11 @@
             "id": "short-brooklyn",
             "kind": "narration",
             "topic": "Brooklyn beginnings and first boxing mentors",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "Every champion’s story has a place where the work begins. Mike Tyson was born in Brooklyn, New York City, in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D’Amato in Catskill, New York. Include these five exact original phrases as separate narrator sentences: “Бруклинские корни.” “Первый тренер.” “Город формирует бойца.” “Дисциплина начинается.” “Здесь начинается путь.” Do not present them as quotations.",
+            "source_text": "Every champion\u2019s story has a place where the work begins. Mike Tyson was born in Brooklyn, New York City, in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D\u2019Amato in Catskill, New York. Include these five exact original phrases as separate narrator sentences: \u201c\u0411\u0440\u0443\u043a\u043b\u0438\u043d\u0441\u043a\u0438\u0435 \u043a\u043e\u0440\u043d\u0438.\u201d \u201c\u041f\u0435\u0440\u0432\u044b\u0439 \u0442\u0440\u0435\u043d\u0435\u0440.\u201d \u201c\u0413\u043e\u0440\u043e\u0434 \u0444\u043e\u0440\u043c\u0438\u0440\u0443\u0435\u0442 \u0431\u043e\u0439\u0446\u0430.\u201d \u201c\u0414\u0438\u0441\u0446\u0438\u043f\u043b\u0438\u043d\u0430 \u043d\u0430\u0447\u0438\u043d\u0430\u0435\u0442\u0441\u044f.\u201d \u201c\u0417\u0434\u0435\u0441\u044c \u043d\u0430\u0447\u0438\u043d\u0430\u0435\u0442\u0441\u044f \u043f\u0443\u0442\u044c.\u201d Do not present them as quotations.",
             "overlay_categories": {
-              "maps": "disabled",
+              "maps": "enabled",
               "titles": "enabled",
               "bullets": "enabled"
             }
@@ -56,17 +56,17 @@
             "id": "short-champion",
             "kind": "narration",
             "topic": "Youngest heavyweight champion and title run",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "Tyson made his professional debut in 1985 and defeated Trevor Berbick for the WBC heavyweight championship in 1986, becoming the youngest heavyweight champion. He later held the WBA and IBF belts. Include these five exact original phrases as standalone narrator sentences: “The youngest champion.” “A title changes hands.” “Pressure at the top.” “A record is made.” “The ring becomes a stage.” Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: “Самый молодой чемпион.” “Титул переходит из рук в руки.” “Давление на вершине.” “Установлен рекорд.” “Ринг становится сценой.” Do not present them as quotations."
+            "source_text": "Tyson made his professional debut in 1985 and defeated Trevor Berbick for the WBC heavyweight championship in 1986, becoming the youngest heavyweight champion. He later held the WBA and IBF belts. Include these five exact original phrases as standalone narrator sentences: \u201cThe youngest champion.\u201d \u201cA title changes hands.\u201d \u201cPressure at the top.\u201d \u201cA record is made.\u201d \u201cThe ring becomes a stage.\u201d Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: \u201c\u0421\u0430\u043c\u044b\u0439 \u043c\u043e\u043b\u043e\u0434\u043e\u0439 \u0447\u0435\u043c\u043f\u0438\u043e\u043d.\u201d \u201c\u0422\u0438\u0442\u0443\u043b \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438\u0442 \u0438\u0437 \u0440\u0443\u043a \u0432 \u0440\u0443\u043a\u0438.\u201d \u201c\u0414\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u043d\u0430 \u0432\u0435\u0440\u0448\u0438\u043d\u0435.\u201d \u201c\u0423\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d \u0440\u0435\u043a\u043e\u0440\u0434.\u201d \u201c\u0420\u0438\u043d\u0433 \u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0441\u044f \u0441\u0446\u0435\u043d\u043e\u0439.\u201d Do not present them as quotations."
           },
           {
             "id": "short-tokyo",
             "kind": "narration",
             "topic": "Tokyo defeat and return to the ring",
-            "target_words": 65,
+            "target_words": 75,
             "min_words": 55,
-            "source_text": "In 1988 Tyson defeated Michael Spinks in 91 seconds. On February 11, 1990, Buster Douglas defeated Tyson in Tokyo and took the heavyweight championship. Tyson returned to the ring later that year. Include these five exact original phrases as standalone narrator sentences: “Tokyo changes everything.” “The title is gone.” “A new chapter begins.” “The comeback starts.” “The fight continues.” Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: “Токио меняет всё.” “Титул утрачен.” “Начинается новая глава.” “Начинается возвращение.” “Борьба продолжается.” Do not present them as quotations."
+            "source_text": "In 1988 Tyson defeated Michael Spinks in 91 seconds. On February 11, 1990, Buster Douglas defeated Tyson in Tokyo and took the heavyweight championship. Tyson returned to the ring later that year. Include these five exact original phrases as standalone narrator sentences: \u201cTokyo changes everything.\u201d \u201cThe title is gone.\u201d \u201cA new chapter begins.\u201d \u201cThe comeback starts.\u201d \u201cThe fight continues.\u201d Do not attribute them as quotations. Include these five exact original phrases as separate narrator sentences: \u201c\u0422\u043e\u043a\u0438\u043e \u043c\u0435\u043d\u044f\u0435\u0442 \u0432\u0441\u0451.\u201d \u201c\u0422\u0438\u0442\u0443\u043b \u0443\u0442\u0440\u0430\u0447\u0435\u043d.\u201d \u201c\u041d\u0430\u0447\u0438\u043d\u0430\u0435\u0442\u0441\u044f \u043d\u043e\u0432\u0430\u044f \u0433\u043b\u0430\u0432\u0430.\u201d \u201c\u041d\u0430\u0447\u0438\u043d\u0430\u0435\u0442\u0441\u044f \u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0435\u043d\u0438\u0435.\u201d \u201c\u0411\u043e\u0440\u044c\u0431\u0430 \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0430\u0435\u0442\u0441\u044f.\u201d Do not present them as quotations."
           }
         ]
       },
@@ -81,7 +81,7 @@
           },
           "render_concurrency": 1,
           "drive_folder_id": "1ZmAX9JyizG1hnuYWxlj73mYxvjFI8gqE",
-          "drive_subfolder_name": "Mike Tyson multilang v2 short ru retry 2026-11-29"
+          "drive_subfolder_name": "Mike Tyson r15 short-v2-ru cert 2026-11-30"
         },
         "extract_entities": "enabled",
         "generate_metadata": "enabled",
@@ -182,7 +182,7 @@
           "geocoding": "enabled"
         },
         "cache": {
-          "read": false,
+          "read": true,
           "write": true
         },
         "extraction": {
@@ -200,31 +200,31 @@
           "max_image_queries_per_segment": 8,
           "image_search_mode": "explicit_only",
           "important_phrases": [
-            "Бруклинские корни.",
-            "Первый тренер.",
-            "Город формирует бойца.",
-            "Дисциплина начинается.",
-            "Здесь начинается путь.",
+            "\u0411\u0440\u0443\u043a\u043b\u0438\u043d\u0441\u043a\u0438\u0435 \u043a\u043e\u0440\u043d\u0438.",
+            "\u041f\u0435\u0440\u0432\u044b\u0439 \u0442\u0440\u0435\u043d\u0435\u0440.",
+            "\u0413\u043e\u0440\u043e\u0434 \u0444\u043e\u0440\u043c\u0438\u0440\u0443\u0435\u0442 \u0431\u043e\u0439\u0446\u0430.",
+            "\u0414\u0438\u0441\u0446\u0438\u043f\u043b\u0438\u043d\u0430 \u043d\u0430\u0447\u0438\u043d\u0430\u0435\u0442\u0441\u044f.",
+            "\u0417\u0434\u0435\u0441\u044c \u043d\u0430\u0447\u0438\u043d\u0430\u0435\u0442\u0441\u044f \u043f\u0443\u0442\u044c.",
             "The youngest champion.",
             "A title changes hands.",
             "Pressure at the top.",
             "A record is made.",
             "The ring becomes a stage.",
-            "Самый молодой чемпион.",
-            "Титул переходит из рук в руки.",
-            "Давление на вершине.",
-            "Установлен рекорд.",
-            "Ринг становится сценой.",
+            "\u0421\u0430\u043c\u044b\u0439 \u043c\u043e\u043b\u043e\u0434\u043e\u0439 \u0447\u0435\u043c\u043f\u0438\u043e\u043d.",
+            "\u0422\u0438\u0442\u0443\u043b \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438\u0442 \u0438\u0437 \u0440\u0443\u043a \u0432 \u0440\u0443\u043a\u0438.",
+            "\u0414\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u043d\u0430 \u0432\u0435\u0440\u0448\u0438\u043d\u0435.",
+            "\u0423\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d \u0440\u0435\u043a\u043e\u0440\u0434.",
+            "\u0420\u0438\u043d\u0433 \u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0441\u044f \u0441\u0446\u0435\u043d\u043e\u0439.",
             "Tokyo changes everything.",
             "The title is gone.",
             "A new chapter begins.",
             "The comeback starts.",
             "The fight continues.",
-            "Токио меняет всё.",
-            "Титул утрачен.",
-            "Начинается новая глава.",
-            "Начинается возвращение.",
-            "Борьба продолжается."
+            "\u0422\u043e\u043a\u0438\u043e \u043c\u0435\u043d\u044f\u0435\u0442 \u0432\u0441\u0451.",
+            "\u0422\u0438\u0442\u0443\u043b \u0443\u0442\u0440\u0430\u0447\u0435\u043d.",
+            "\u041d\u0430\u0447\u0438\u043d\u0430\u0435\u0442\u0441\u044f \u043d\u043e\u0432\u0430\u044f \u0433\u043b\u0430\u0432\u0430.",
+            "\u041d\u0430\u0447\u0438\u043d\u0430\u0435\u0442\u0441\u044f \u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0435\u043d\u0438\u0435.",
+            "\u0411\u043e\u0440\u044c\u0431\u0430 \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0430\u0435\u0442\u0441\u044f."
           ],
           "entity_images": {
             "enabled": true,
@@ -238,7 +238,7 @@
             "upload_to_drive": true
           }
         },
-        "force_refresh_assets": true,
+        "force_refresh_assets": false,
         "planner": {
           "candidate_limit": 24,
           "max_images_per_scene": 12
@@ -278,9 +278,32 @@
       "map_type": "chronon_editorial",
       "map_camera_animation": "slow_approach",
       "map_label_animation": "none",
-      "map_animation": "territory_glow_reveal",
+      "map_animation": "radar_location_reveal",
       "editorial_gate_policy": "strict",
-      "min_visual_moments_per_scene": 10
+      "min_visual_moments_per_scene": 10,
+      "chapter_overlay": {
+        "mode": "explicit",
+        "style_family": "documentary",
+        "duration_ms": 3500,
+        "grounding": "authored",
+        "titles": [
+          {
+            "scene_id": "short-brooklyn",
+            "title": "\u041d\u0430\u0447\u0430\u043b\u043e \u0432 \u0411\u0440\u0443\u043a\u043b\u0438\u043d\u0435",
+            "chapter_number": 1
+          },
+          {
+            "scene_id": "short-champion",
+            "title": "\u0421\u0430\u043c\u044b\u0439 \u043c\u043e\u043b\u043e\u0434\u043e\u0439 \u0447\u0435\u043c\u043f\u0438\u043e\u043d",
+            "chapter_number": 2
+          },
+          {
+            "scene_id": "short-tokyo",
+            "title": "\u041f\u043e\u0440\u0430\u0436\u0435\u043d\u0438\u0435 \u0432 \u0422\u043e\u043a\u0438\u043e",
+            "chapter_number": 3
+          }
+        ]
+      }
     }
   ],
   "final_job": true
