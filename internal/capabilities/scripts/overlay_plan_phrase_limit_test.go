@@ -80,5 +80,5 @@ func TestCompileResultOverlayPlanBudgetEchoesCallerCeiling(t *testing.T) {
 	require.Zero(t, budget.Materialized)
 	require.Equal(t, capabilityoverlay.MaxPhraseOverlaysHardLimit, budget.Shortfall)
 	require.Equal(t, capabilityoverlay.PhraseBudgetPolicyWarn, budget.Policy)
-	require.Contains(t, budget.Warning, "requested 50")
+	require.Contains(t, budget.Warning, fmt.Sprintf("requested %d", capabilityoverlay.MaxPhraseOverlaysHardLimit))
 }

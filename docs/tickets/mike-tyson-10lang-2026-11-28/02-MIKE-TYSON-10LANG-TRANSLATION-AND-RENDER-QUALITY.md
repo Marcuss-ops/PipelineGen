@@ -73,6 +73,21 @@ Produrre e verificare per EN, IT, PL, RU, DE, ES, PT-BR, FR, TR e ID:
 
 ## Fix locale planner — 2026-11-29
 
+### Certificazione r15 — 2026-11-30
+
+- Deploy pulito PipelineGen `b87fb036d` e BrainRust `ee4c292`; SHA live verificati.
+- Job long EN `job_1796030082575769727_e67daa1f` inviato con
+  `PIPELINEGEN_EDITORIAL_GATE_POLICY=strict` e attesa Drive publication.
+- Il job è fallito in `COMPILING_AUDIO`: `maps_dynamic_map_render` per
+  `static__new-york__map__01` ha superato il timeout di cinque minuti.
+- Nessun report gate finale e nessuna pubblicazione Drive. Ticket aperto:
+  [06-R15-DYNAMIC-MAP-RENDER-TIMEOUT.md](06-R15-DYNAMIC-MAP-RENDER-TIMEOUT.md).
+- La suite Go pulita `internal/capabilities/scripts` resta rossa su due
+  aspettative di test non allineate e sul fixture condiviso mancante; dettagli
+  nei ticket [03](03-GO-PHRASE-HARD-LIMIT-TEST-DRIFT.md),
+  [04](04-GO-RUN-BUDGET-DATE-TAIL.md) e
+  [05](05-CLEAN-WORKTREE-CROSS-REPO-FIXTURE.md).
+
 ### Verifica successiva — 2026-11-29
 
 - Il recupero delle frasi esplicite ora controlla le finestre già pianificate

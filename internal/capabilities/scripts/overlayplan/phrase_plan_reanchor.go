@@ -429,6 +429,33 @@ func resolveReanchoredPhraseOverlaps(plan *capmodel.OverlayPlan) {
 		}
 	}
 	items = filteredItems
+	// Timeline dates carry a long editorial hold and must not be shortened by
+	// a later metric card. Serialize any overlapping metrics after the date,
+	// preserving their authored order and duration. The overlap resolver below
+	// can then apply its normal collision rules to the resulting windows.
+	for _, date := range items {
+		if date.TemplateID != "TIMELINE_DATE_CARD" {
+			continue
+		}
+		cursor := date.EndUSValue()
+		for metricIndex := range items {
+			metric := items[metricIndex]
+			if metric.TemplateID != "METRIC_STAT_CARD" || metric.SceneID != date.SceneID {
+				continue
+			}
+			if date.StartUSValue() >= metric.EndUSValue() || metric.StartUSValue() >= date.EndUSValue() {
+				continue
+			}
+			duration := metric.EndUSValue() - metric.StartUSValue()
+			if duration <= 0 {
+				continue
+			}
+			if metric.StartUSValue() < cursor {
+				setPhraseWindow(&items[metricIndex], cursor, duration)
+			}
+			cursor = items[metricIndex].EndUSValue()
+		}
+	}
 	// A numeric fact can keep its original timing when its tail merely touches a
 	// phrase's certified speech window. Trim that tail to the next phrase start
 	// if at least 600 ms remains readable; otherwise normal priority admission

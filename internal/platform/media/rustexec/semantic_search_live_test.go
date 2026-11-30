@@ -17,7 +17,6 @@ import (
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	semanticplan "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	"github.com/Marcuss-ops/PipelineGen/pkg/providerbudget"
-	"go.uber.org/zap"
 )
 
 // liveCommonsSearch probes the public Wikimedia Commons REST API through the
@@ -127,7 +126,7 @@ func liveGarlascoPlan(t *testing.T) *scriptgen.SemanticProductionPlan {
 		}
 		scenes = append(scenes, scriptgen.SemanticSceneInput{SceneID: fmt.Sprintf("s%02d", index+1), Text: paragraph})
 	}
-	adapter, err := NewSemanticEngineAdapter(NewSemanticEngineExecutor(binary, resolveFFmpegBinary(), zap.NewNop()))
+	adapter, err := NewSemanticEngineAdapter(sharedRealSemanticEngineExecutor(binary))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
-	"go.uber.org/zap"
 )
 
 // TestSemanticEngineRealBinaryLocalizesIdentities proves the Go adapter and the
@@ -17,7 +16,7 @@ func TestSemanticEngineRealBinaryLocalizesIdentities(t *testing.T) {
 	if binary == "" {
 		t.Skip("semantic-engine release binary not installed; run make rust-fetch")
 	}
-	executor := NewExecutor(binary, resolveFFmpegBinary(), zap.NewNop())
+	executor := sharedRealSemanticEngineExecutor(binary)
 	probe, _, err := executor.Run(context.Background(), []byte(`{"operation":"lexicon_profile","language":"it"}`))
 	if err != nil || strings.Contains(string(probe), "unknown operation") {
 		t.Skip("semantic-engine binary predates lexicon_profile/localize_identities")

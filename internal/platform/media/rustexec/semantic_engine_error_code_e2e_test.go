@@ -5,8 +5,6 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
-
-	"go.uber.org/zap"
 )
 
 // TestSemanticEngineRealBinaryErrorCodeSurvivesTheWire pins the worker's
@@ -21,7 +19,7 @@ func TestSemanticEngineRealBinaryErrorCodeSurvivesTheWire(t *testing.T) {
 	if binary == "" {
 		t.Skip("semantic-engine release binary not installed; run make rust-fetch")
 	}
-	executor := NewExecutor(binary, resolveFFmpegBinary(), zap.NewNop())
+	executor := sharedRealSemanticEngineExecutor(binary)
 	cases := []struct {
 		name string
 		// payload is one NDJSON request line, sent exactly as the adapter does.

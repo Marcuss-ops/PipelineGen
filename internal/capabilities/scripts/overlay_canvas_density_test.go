@@ -3,6 +3,8 @@ package scriptgeneration
 import (
 	"strings"
 	"testing"
+
+	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 )
 
 func TestEditorialDensityPresetsFillOnlyUnsetCaps(t *testing.T) {
@@ -49,7 +51,7 @@ func TestEditorialDensityFailsClosedOnUnknownValue(t *testing.T) {
 
 func TestEditorialDensityClampsThePhraseCapToTheHardLimit(t *testing.T) {
 	got := (OverlayCanvasSpec{EditorialDensity: "dynamic", MaxPhraseOverlays: 999}).WithDefaults()
-	if got.MaxPhraseOverlays != 50 {
-		t.Fatalf("phrase cap = %d, want the certified hard limit 50", got.MaxPhraseOverlays)
+	if got.MaxPhraseOverlays != capabilityoverlay.MaxPhraseOverlaysHardLimit {
+		t.Fatalf("phrase cap = %d, want the certified hard limit %d", got.MaxPhraseOverlays, capabilityoverlay.MaxPhraseOverlaysHardLimit)
 	}
 }

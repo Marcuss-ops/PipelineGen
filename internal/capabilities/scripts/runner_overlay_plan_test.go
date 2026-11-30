@@ -486,8 +486,8 @@ func TestRunner_OverlayPlanAppliesRunLevelEditorialBudget(t *testing.T) {
 	}{
 		{"2025", "TIMELINE_DATE_CARD", 1700, 1800},
 		{"March 5, 2026", "TIMELINE_DATE_CARD", 1900, 6900},
-		{"25%", "METRIC_STAT_CARD", 2300, 2400},
-		{"$2 million", "METRIC_STAT_CARD", 2500, 2700},
+		{"25%", "METRIC_STAT_CARD", 6900, 7000},
+		{"$2 million", "METRIC_STAT_CARD", 7000, 7200},
 	} {
 		var item capmodel.OverlayItem
 		for _, candidate := range res.OverlayPlan.Items {
@@ -499,8 +499,8 @@ func TestRunner_OverlayPlanAppliesRunLevelEditorialBudget(t *testing.T) {
 		require.Equal(t, tc.text, item.Text, "typed value must reach the runtime overlay plan")
 		require.Equal(t, tc.template, item.TemplateID)
 		require.NotEmpty(t, item.MotionID, "the Rust planner must choose a motion for %q", tc.text)
-		require.Equal(t, tc.start, item.StartMs, "typed value must start at its certified spoken word boundary")
-		require.Equal(t, tc.end, item.EndMs, "typed value must retain its full planned display window")
+		require.Equal(t, tc.start, item.StartMs, "typed value must keep its resolved presentation start")
+		require.Equal(t, tc.end, item.EndMs, "typed value must keep its full planned display window")
 		if tc.template == "TIMELINE_DATE_CARD" {
 			require.Equal(t, (tc.end-tc.start)*1000, item.DurationUS, "each Date item must carry its planned display window")
 		}

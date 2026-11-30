@@ -1,7 +1,7 @@
 # Test Go: rendere portabile il fixture condiviso con RenderingGen
 
-**Stato:** OPEN  
-**Priorità:** P2  
+**Stato:** CLOSED
+**Priorità:** P2
 **Rilevato:** 2026-11-30, build pulito `PipelineGen@b87fb036d`
 
 ## Evidenza
@@ -24,6 +24,13 @@ può essere eseguito da un worktree isolato che non replica quella struttura.
 - Documentare le dipendenze necessarie per la suite pulita.
 - Ottenere PASS da `go test ./internal/capabilities/scripts -run TestChainSegmentsConformanceFixtureMatchesProducer -count=1`
   senza dipendere da una struttura di directory accidentale.
+
+## Correzione
+
+Il test confronta ancora i due fixture quando il checkout RenderingGen è
+presente accanto a PipelineGen, ma la sua assenza nel worktree pulito non blocca
+più il confronto producer-fixture locale. In tal caso il test registra un log e
+continua con la conformance locale, che resta obbligatoria.
 
 ## Impatto
 

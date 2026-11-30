@@ -137,8 +137,7 @@ func TestSemanticEngineRealBinaryEvaluatesQualityGate(t *testing.T) {
 	if binary == "" {
 		t.Skip("semantic-engine release binary not installed; run make rust-fetch")
 	}
-	executor := NewSemanticEngineExecutor(binary, resolveFFmpegBinary(), zap.NewNop())
-	t.Cleanup(executor.Close)
+	executor := sharedRealSemanticEngineExecutor(binary)
 	adapter, err := NewSemanticEngineAdapter(executor)
 	if err != nil {
 		t.Fatal(err)

@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
-	"go.uber.org/zap"
 )
 
 // ED-09/ED-10: the producer's chapter directive must reach the worker and come
@@ -18,7 +17,7 @@ func TestSemanticEngineRealBinaryAppliesAuthoredChapterOverlay(t *testing.T) {
 	if binary == "" {
 		t.Skip("semantic-engine binary not installed; set VELOX_RUST_SEMANTIC_ENGINE_PATH")
 	}
-	adapter, err := NewSemanticEngineAdapter(NewExecutor(binary, resolveFFmpegBinary(), zap.NewNop()))
+	adapter, err := NewSemanticEngineAdapter(sharedRealSemanticEngineExecutor(binary))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -85,7 +84,7 @@ func TestSemanticEngineRealBinaryChapterManifestDefaultsToAutomatic(t *testing.T
 	if binary == "" {
 		t.Skip("semantic-engine binary not installed; set VELOX_RUST_SEMANTIC_ENGINE_PATH")
 	}
-	adapter, err := NewSemanticEngineAdapter(NewExecutor(binary, resolveFFmpegBinary(), zap.NewNop()))
+	adapter, err := NewSemanticEngineAdapter(sharedRealSemanticEngineExecutor(binary))
 	if err != nil {
 		t.Fatal(err)
 	}

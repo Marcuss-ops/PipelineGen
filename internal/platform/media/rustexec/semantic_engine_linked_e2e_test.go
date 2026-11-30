@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
-	"go.uber.org/zap"
 )
 
 func TestSemanticEngineRealBinaryProjectsLinkedEntities(t *testing.T) {
@@ -14,7 +13,7 @@ func TestSemanticEngineRealBinaryProjectsLinkedEntities(t *testing.T) {
 	if binary == "" {
 		t.Skip("semantic-engine release binary not installed; set VELOX_RUST_SEMANTIC_ENGINE_PATH")
 	}
-	executor := NewExecutor(binary, resolveFFmpegBinary(), zap.NewNop())
+	executor := sharedRealSemanticEngineExecutor(binary)
 	adapter, err := NewSemanticEngineAdapter(executor)
 	if err != nil {
 		t.Fatal(err)
@@ -47,7 +46,7 @@ func TestSemanticEngineRealBinaryKeepsPolishInflectedSurfaceGrounded(t *testing.
 	if binary == "" {
 		t.Skip("semantic-engine binary not installed; set VELOX_RUST_SEMANTIC_ENGINE_PATH")
 	}
-	adapter, err := NewSemanticEngineAdapter(NewExecutor(binary, resolveFFmpegBinary(), zap.NewNop()))
+	adapter, err := NewSemanticEngineAdapter(sharedRealSemanticEngineExecutor(binary))
 	if err != nil {
 		t.Fatal(err)
 	}

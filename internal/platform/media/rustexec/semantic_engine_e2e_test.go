@@ -11,7 +11,6 @@ import (
 	"testing"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
-	"go.uber.org/zap"
 )
 
 // This regression compares every emitted JSON field recursively, not just
@@ -33,7 +32,7 @@ func TestSemanticEngineRealBinaryWireFields(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	executor := NewExecutor(binary, resolveFFmpegBinary(), zap.NewNop())
+	executor := sharedRealSemanticEngineExecutor(binary)
 	body, _, err := executor.Run(context.Background(), payload)
 	if err != nil {
 		t.Fatal(err)
@@ -129,7 +128,7 @@ func TestSemanticEngineRealBinaryAnalysesWholeScript(t *testing.T) {
 	first := "Il 42% dei tecnici ha segnalato il problema, contro il 18% del gruppo di controllo."
 	second := "Il 15 marzo 2008 è la data del delitto."
 	contextQuery := "I tifosi festeggiano sugli spalti dopo la vittoria della squadra."
-	executor := NewExecutor(binary, resolveFFmpegBinary(), zap.NewNop())
+	executor := sharedRealSemanticEngineExecutor(binary)
 	adapter, err := NewSemanticEngineAdapter(executor)
 	if err != nil {
 		t.Fatal(err)
@@ -240,7 +239,7 @@ func TestSemanticEngineRealBinaryConsolidatesGarlascoGold(t *testing.T) {
 		}
 		scenes = append(scenes, scriptgen.SemanticSceneInput{SceneID: fmt.Sprintf("s%02d", index+1), Text: paragraph})
 	}
-	adapter, err := NewSemanticEngineAdapter(NewSemanticEngineExecutor(binary, resolveFFmpegBinary(), zap.NewNop()))
+	adapter, err := NewSemanticEngineAdapter(sharedRealSemanticEngineExecutor(binary))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -309,7 +308,7 @@ func TestSemanticEngineRealBinaryPlansGarlascoProduction(t *testing.T) {
 		}
 		scenes = append(scenes, scriptgen.SemanticSceneInput{SceneID: fmt.Sprintf("s%02d", index+1), Text: paragraph})
 	}
-	adapter, err := NewSemanticEngineAdapter(NewSemanticEngineExecutor(binary, resolveFFmpegBinary(), zap.NewNop()))
+	adapter, err := NewSemanticEngineAdapter(sharedRealSemanticEngineExecutor(binary))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -472,7 +471,7 @@ func TestSemanticEngineRealBinaryPlansPlannerVolumes(t *testing.T) {
 				}
 				scenes = append(scenes, scriptgen.SemanticSceneInput{SceneID: fmt.Sprintf("s%02d", index+1), Text: paragraph})
 			}
-			adapter, err := NewSemanticEngineAdapter(NewSemanticEngineExecutor(binary, resolveFFmpegBinary(), zap.NewNop()))
+			adapter, err := NewSemanticEngineAdapter(sharedRealSemanticEngineExecutor(binary))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -533,7 +532,7 @@ func TestSemanticEngineRealBinaryProjectsCrossSceneGroupsAgainstMemberSources(t 
 		{SceneID: "cause-a", Text: "Lo Stadio Aurora causa la crescita di Torino."},
 		{SceneID: "cause-b", Text: "Torino causa la crescita di Milano."},
 	}
-	executor := NewExecutor(binary, resolveFFmpegBinary(), zap.NewNop())
+	executor := sharedRealSemanticEngineExecutor(binary)
 	adapter, err := NewSemanticEngineAdapter(executor)
 	if err != nil {
 		t.Fatal(err)

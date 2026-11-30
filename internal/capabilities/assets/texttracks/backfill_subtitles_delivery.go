@@ -111,7 +111,7 @@ func (s *BackfillService) alignSubtitleCues(
 			if lang == sourceLanguage {
 				continue
 			}
-			cues, faithful, existing := s.alignedCuesForLanguage(ctx, assetItem, lang, kind, srcCues)
+			cues, faithful, existing := s.alignedCuesForLanguage(ctx, assetItem, sourceLanguage, lang, kind, srcCues)
 			if cues == nil {
 				continue
 			}
@@ -137,6 +137,7 @@ func (s *BackfillService) alignSubtitleCues(
 func (s *BackfillService) alignedCuesForLanguage(
 	ctx context.Context,
 	assetItem *asset.Asset,
+	sourceLanguage string,
 	lang string,
 	kind detail.TextTrackKind,
 	srcCues []detail.TimedCue,
@@ -155,7 +156,7 @@ func (s *BackfillService) alignedCuesForLanguage(
 	// whole-text distribution below is the degraded fallback because it slices
 	// an already-translated transcript by word count.
 	if s.cueTranslator != nil {
-		if perCue, _, tErr := s.cueTranslator.Translate(ctx, srcCues, lang); tErr == nil && len(perCue) == len(srcCues) {
+		if perCue, _, tErr := s.cueTranslator.TranslateFrom(ctx, srcCues, sourceLanguage, lang); tErr == nil && len(perCue) == len(srcCues) {
 			return perCue, true, false
 		} else if tErr != nil {
 			s.log.Warn("texttracks.subtitles: per-cue translation failed; falling back to whole-text distribution",
