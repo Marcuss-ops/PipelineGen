@@ -196,6 +196,7 @@ func (r *Runner) computeOverlayPlanProjection(ctx context.Context, runID string,
 	canvas.MaxMapOverlays = req.MaxMapOverlays
 	canvas.MapsOnly = req.MapsOnly
 	canvas.MaxImageOverlays = req.MaxImageOverlays
+	canvas.EditorialGatePolicy = req.EditorialGatePolicy
 	canvas.AnimationCounts = cloneAnimationCounts(req.AnimationCounts)
 	canvas.OverlayGroupLimits = cloneOverlayGroupLimits(req.OverlayGroupLimits)
 	canvas.OverlayCategories = scriptpkg.CloneOverlayCategories(req.OverlayCategories)

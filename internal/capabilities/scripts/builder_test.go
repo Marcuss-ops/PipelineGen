@@ -97,6 +97,20 @@ func TestBuildGenerateRequest_PropagatesLLMIdentity(t *testing.T) {
 	}
 }
 
+func TestBuildGenerateRequest_PropagatesEditorialGatePolicy(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"test","language":"en","editorial_gate_policy":" STRICT ","source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
+		t.Fatal(err)
+	}
+	got, err := BuildGenerateRequest(&env, "editorial-policy")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.EditorialGatePolicy != "strict" {
+		t.Fatalf("editorial gate policy = %q, want normalized strict", got.EditorialGatePolicy)
+	}
+}
+
 // The envelope has ONE final-render flag: final_job. The retired
 // final_job_remote duplicate must be rejected at decode, and final_job alone
 // must reach the durable request so the Master owns the complete video.

@@ -149,13 +149,33 @@ func CompileResultOverlayPlan(ctx context.Context, result *contract.GenerateResu
 
 // editorialGatePolicy reads the operator policy. Strict fails closed before any
 // render work; warn (default) publishes the report and continues.
-func editorialGatePolicy() string {
+func editorialGatePolicy(override string) string {
+	serverPolicy := editorialgate.PolicyWarn
 	for _, key := range []string{"PIPELINEGEN_EDITORIAL_GATE_POLICY", "VELOX_EDITORIAL_GATE_POLICY"} {
-		if value := strings.TrimSpace(os.Getenv(key)); value != "" {
-			return value
+		if value := strings.ToLower(strings.TrimSpace(os.Getenv(key))); value != "" {
+			serverPolicy = value
+			break
 		}
 	}
-	return editorialgate.PolicyWarn
+	if serverPolicy != editorialgate.PolicyWarn && serverPolicy != editorialgate.PolicyStrict {
+		serverPolicy = editorialgate.PolicyWarn
+	}
+
+	switch strings.ToLower(strings.TrimSpace(override)) {
+	case editorialgate.PolicyStrict:
+		return editorialgate.PolicyStrict
+	case editorialgate.PolicyWarn:
+		// A request can strengthen warn to strict, but cannot weaken an
+		// operator-enforced strict policy.
+		return serverPolicy
+	case "":
+		// Fall back to the operator policy configured for this server.
+	default:
+		// Invalid per-job values fail closed as strict. The invalid value is
+		// reported in the gate result detail so it cannot silently weaken QA.
+		return editorialgate.PolicyStrict
+	}
+	return serverPolicy
 }
 
 // editorialGateConfig gathers the certified facts the gate measures. Source
@@ -175,7 +195,7 @@ func editorialGateConfig(result *contract.GenerateResult, language contract.Lang
 		sourceTexts = append(sourceTexts, text)
 	}
 	return editorialgate.Config{
-		Policy:            editorialGatePolicy(),
+		Policy:            editorialGatePolicy(canvas.EditorialGatePolicy),
 		DurationMS:        plan.DurationMS,
 		Items:             plan.Items,
 		EnabledCategories: categories,

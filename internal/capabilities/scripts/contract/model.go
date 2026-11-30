@@ -86,6 +86,9 @@ type GenerateRequest struct {
 	// MaxImageOverlays is the caller-selected run-level ceiling for all image
 	// overlays, including scene-context and entity-bound imagery.
 	MaxImageOverlays int `json:"max_image_overlays,omitempty"`
+	// EditorialGatePolicy optionally selects warn or strict for this job.
+	// Empty leaves the process-level operator policy in force.
+	EditorialGatePolicy string `json:"editorial_gate_policy,omitempty"`
 	// EditorialDensity is the single editorial budget preset (minimal,
 	// balanced, dynamic). It derives unset per-kind caps; explicit caps win.
 	EditorialDensity string         `json:"editorial_density,omitempty"`

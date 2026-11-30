@@ -416,6 +416,7 @@ func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.Ge
 		MapsOnly:                      item.MapsOnly,
 		MaxMapOverlays:                item.MaxMapOverlays,
 		MaxImageOverlays:              item.MaxImageOverlays,
+		EditorialGatePolicy:           strings.ToLower(strings.TrimSpace(item.EditorialGatePolicy)),
 		EditorialDensity:              strings.TrimSpace(item.EditorialDensity),
 		AnimationCounts:               cloneAnimationCounts(item.AnimationCounts),
 		OverlayGroupLimits:            cloneOverlayGroupLimits(item.OverlayGroupLimits),

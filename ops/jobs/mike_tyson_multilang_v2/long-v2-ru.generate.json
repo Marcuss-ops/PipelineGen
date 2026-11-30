@@ -492,7 +492,8 @@
         "dates": 5,
         "important_phrase": 120,
         "short_important_phrase": 120
-      }
+      },
+      "editorial_gate_policy": "strict"
     }
   ],
   "final_job": true

@@ -278,7 +278,8 @@
       "map_type": "chronon_editorial",
       "map_camera_animation": "slow_approach",
       "map_label_animation": "none",
-      "map_animation": "territory_glow_reveal"
+      "map_animation": "territory_glow_reveal",
+      "editorial_gate_policy": "strict"
     }
   ],
   "final_job": true

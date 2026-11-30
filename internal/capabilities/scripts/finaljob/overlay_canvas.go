@@ -33,6 +33,9 @@ const HeavyPhrasePriorityDefault = 0.85
 // (1920×1080 @ 24/1), matching the AssemblyReadyVideoContract.
 // Golden/certification tests use GoldenOverlayCanvas (1280×720 @ 30/1) explicitly.
 type OverlayCanvasSpec struct {
+	// EditorialGatePolicy is the optional per-job override; empty preserves
+	// the operator policy configured on the PipelineGen process.
+	EditorialGatePolicy string
 	Width                  int
 	Height                 int
 	FPSNum                 int
