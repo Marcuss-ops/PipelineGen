@@ -165,7 +165,7 @@ func TestResolveReanchoredPhraseOverlapsKeepsEditorialWinnersAndFitsDateTail(t *
 	}
 }
 
-func TestResolveReanchoredPhraseOverlapsTrimsAdjacentNumericCards(t *testing.T) {
+func TestResolveReanchoredPhraseOverlapsPreservesDateBeforeAdjacentMetricCards(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Intake: &capmodel.OverlayPlanIntake{}, Items: []capmodel.OverlayItem{
 		{ID: "date", SceneID: "scene-01", Kind: "number", TemplateID: "TIMELINE_DATE_CARD", StartUS: 1_000_000, DurationUS: 5_000_000, Text: "June 28"},
 		{ID: "metric", SceneID: "scene-01", Kind: "number", TemplateID: "METRIC_STAT_CARD", StartUS: 3_000_000, DurationUS: 2_000_000, Text: "29"},
@@ -174,11 +174,11 @@ func TestResolveReanchoredPhraseOverlapsTrimsAdjacentNumericCards(t *testing.T) 
 	if len(plan.Items) != 2 {
 		t.Fatalf("survivors=%d, want both numeric cards", len(plan.Items))
 	}
-	if got := plan.Items[0].DurationUS; got != 2_000_000 {
-		t.Fatalf("date duration=%d, want trimmed 2000000", got)
+	if got := plan.Items[0].DurationUS; got != 5_000_000 {
+		t.Fatalf("date duration=%d, want readable 5000000", got)
 	}
-	if plan.Items[0].EndUSValue() > plan.Items[1].StartUSValue() {
-		t.Fatalf("numeric cards still overlap: %#v", plan.Items)
+	if got := plan.Items[1].StartUSValue(); got != plan.Items[0].EndUSValue() {
+		t.Fatalf("metric start=%d, want serialized after date at %d", got, plan.Items[0].EndUSValue())
 	}
 }
 

@@ -16,6 +16,7 @@
 | [10](10-RUSTEXEC-VERIFY-AGENT-COLD-STARTS.md) | P1 | CLOSED | verify-agent supera il timeout sui cold start di rustexec |
 | [11](11-BACKFILL-SUBTITLE-SOURCE-LANGUAGE.md) | P1 | CLOSED | Propagare la lingua sorgente nella traduzione dei cue |
 | [12](12-MUSCLES-LOUDNESS-METRIC-QUANTIZATION.md) | P1 | CLOSED | Cold loudness decode arrotondato a zero nel test E2E |
+| [13](13-OVERLAYPLAN-DATE-METRIC-TEST-DRIFT.md) | P2 | CLOSED | Test aggiornato al contratto di serializzazione date e metriche |
 
 I soli blocchi tecnici ancora aperti per la certificazione EN sono 06 e 08. Il
 01 resta il rollup della certificazione e del rollout; il 02 raccoglie l'esito

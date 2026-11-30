@@ -56,7 +56,7 @@ func TestMaterializeExplicitPhraseRequestsRestoresMissingGroundedPhrase(t *testi
 	result := &contract.GenerateResult{
 		SourceLanguage: "en",
 		Scenes: []contract.Scene{{
-			ID: "scene-1", Text: map[contract.Language]string{"en": "first line second phrase"},
+			ID: "scene-1", DurationMS: 4000, Text: map[contract.Language]string{"en": "first line second phrase"},
 			Annotations: &scriptpkg.SceneAnnotations{Language: "en", ImportantPhrases: []scriptpkg.AnnotationSpan{
 				{Text: "first line", Score: 1},
 				{Text: "second phrase", Score: 1},
@@ -78,8 +78,27 @@ func TestMaterializeExplicitPhraseRequestsRestoresMissingGroundedPhrase(t *testi
 		t.Fatalf("phrase items = %+v, want existing and restored explicit phrase", plan.Items)
 	}
 	got := plan.Items[1]
-	if got.Text != "second phrase" || got.StartUS != 2_500_000 || got.DurationUS != 400_000 {
-		t.Fatalf("restored phrase = %+v, want text and certified word window", got)
+	if got.Text != "second phrase" || got.StartUS != 2_500_000 || got.DurationUS != 600_000 {
+		t.Fatalf("restored phrase = %+v, want text and readable 600ms window", got)
+	}
+}
+
+func TestReanchorPhrasePlanItemsKeepsReadableFloorWithinScene(t *testing.T) {
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
+		ID: "short-phrase", SceneID: "scene-1", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE",
+		Text: "first coach", StartUS: 2_000_000, DurationUS: 1_000_000,
+	}}}
+	result := &contract.GenerateResult{
+		Scenes: []contract.Scene{{ID: "scene-1", DurationMS: 5_000}},
+	}
+	result.SceneSpeechTimings = []capabilityaudio.SceneSpeechTiming{{SceneID: "scene-1", Words: []capabilityaudio.SpeechWordTiming{{
+		Text: "first", StartUS: 1_000_000, EndUS: 1_250_000,
+	}, {Text: "coach", StartUS: 1_250_000, EndUS: 1_553_000}}}}
+	if err := reanchorPhrasePlanItems(plan, result); err != nil {
+		t.Fatal(err)
+	}
+	if got := plan.Items[0].DurationUS; got != 600_000 {
+		t.Fatalf("duration = %d, want readable 600000us", got)
 	}
 }
 

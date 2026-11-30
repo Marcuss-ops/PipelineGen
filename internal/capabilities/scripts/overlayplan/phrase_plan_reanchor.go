@@ -91,6 +91,7 @@ func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contr
 			}
 			startUS += baseUS
 			endUS += baseUS
+			endUS = readablePhraseEnd(plan.Items, "", scene, startUS, endUS, baseUS)
 			if overlapsRequiredOverlayWindow(plan.Items, scene.ID, startUS, endUS) {
 				continue
 			}
@@ -183,7 +184,14 @@ func reanchorPhrasePlanItems(plan *capmodel.OverlayPlan, result *contract.Genera
 				degradePhraseAnchor(item, err)
 				continue
 			}
-			setPhraseWindow(item, baseUS+start, end-start)
+			startUS, endUS := baseUS+start, baseUS+end
+			for _, scene := range result.Scenes {
+				if scene.ID == item.SceneID {
+					endUS = readablePhraseEnd(plan.Items, item.ID, scene, startUS, endUS, baseUS)
+					break
+				}
+			}
+			setPhraseWindow(item, startUS, endUS-startUS)
 			continue
 		}
 		isPhraseChain := strings.EqualFold(strings.TrimSpace(item.Kind), capmodel.KindPhraseChain) ||
@@ -230,6 +238,35 @@ func reanchorPhrasePlanItems(plan *capmodel.OverlayPlan, result *contract.Genera
 		}
 	}
 	return nil
+}
+
+// readablePhraseEnd enforces the editorial gate's 600 ms card floor when the
+// rest of the scene has room. It never crosses the scene boundary or the next
+// authored overlay start.
+func readablePhraseEnd(items []capmodel.OverlayItem, currentID string, scene contract.Scene, startUS, endUS, sceneBaseUS int64) int64 {
+	const minimumPhraseHoldUS int64 = 600_000
+	if endUS-startUS >= minimumPhraseHoldUS {
+		return endUS
+	}
+	limitUS := sceneBaseUS + scene.DurationUS
+	if scene.DurationUS <= 0 && scene.DurationMS > 0 {
+		limitUS = sceneBaseUS + scene.DurationMS*1000
+	}
+	if limitUS <= startUS {
+		return endUS
+	}
+	for _, item := range items {
+		if item.ID == currentID || item.SceneID != scene.ID || item.DurationUS <= 0 || item.StartUSValue() <= startUS {
+			continue
+		}
+		if next := item.StartUSValue(); next < limitUS {
+			limitUS = next
+		}
+	}
+	if startUS+minimumPhraseHoldUS <= limitUS {
+		return startUS + minimumPhraseHoldUS
+	}
+	return endUS
 }
 
 // degradePhraseAnchor keeps the planner's own window when the certified
