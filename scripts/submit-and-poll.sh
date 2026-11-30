@@ -11,6 +11,7 @@ PROJECT="${2:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [
 IDEMPOTENCY_KEY="${3:-$(basename "$PAYLOAD" .json)-$(date -u +%Y%m%dT%H%M%SZ)}"
 TIMEOUT_SECONDS="${4:-3600}"
 INTERVAL_SECONDS="${VELOX_POLL_INTERVAL_SECONDS:-3}"
+WAIT_DRIVE_PUBLISHED="${VELOX_WAIT_DRIVE_PUBLISHED:-0}"
 # The same floor the artifact staging layer enforces (2 GiB): submitting a run
 # that cannot stage its own output only burns a worker and ends in
 # `ErrDiskSpaceLow` after the render. Keep the two numbers aligned.
@@ -36,6 +37,7 @@ AUTH_BIN="${VELOX_AUTH_BIN:-$ROOT/scripts/with-velox-auth}"
 [[ "$MIN_FREE_BYTES" =~ ^[0-9]+$ ]] || { echo "VELOX_MIN_FREE_BYTES non valido: $MIN_FREE_BYTES" >&2; exit 2; }
 [[ "$MIN_FREE_PERCENT" =~ ^[0-9]+$ ]] && (( MIN_FREE_PERCENT <= 100 )) || { echo "VELOX_MIN_FREE_PERCENT non valido: $MIN_FREE_PERCENT" >&2; exit 2; }
 [[ "$REQUIRED_STAGING_BYTES" =~ ^[0-9]+$ ]] || { echo "VELOX_REQUIRED_STAGING_BYTES non valido: $REQUIRED_STAGING_BYTES" >&2; exit 2; }
+[[ "$WAIT_DRIVE_PUBLISHED" == "0" || "$WAIT_DRIVE_PUBLISHED" == "1" ]] || { echo "VELOX_WAIT_DRIVE_PUBLISHED deve essere 0 o 1" >&2; exit 2; }
 
 # Fail before the Master creates an attempt, not after the render. Both checks
 # are the failures that actually blocked the 2026-11-03 runs: a full disk
@@ -121,6 +123,7 @@ fi
   misses=0
   polling_unavailable=0
   waiting_for_children_reported=0
+  waiting_for_drive_reported=0
   while (( $(date +%s) < deadline )); do
     # POLLING_UNAVAILABLE is an observation of the transport, not a verdict on
     # the remote job. A long render can outlive a transient master/network
@@ -160,8 +163,17 @@ fi
             "{job_id: \$job_id, status, parent_state: .result.parent_state, total_items: .result.total_items, succeeded_count: .result.succeeded_count, failed_count: .result.failed_count, child_job_ids: .result.child_job_ids, stage_progress: .result.stage_progress}"
           exit 1
         fi
+        drive_publication=$(printf "%s" "$body" | jq -r ".drive_publication // \"\"")
+        if [[ "$7" == "1" && "$drive_publication" != "published" ]]; then
+          if (( waiting_for_drive_reported == 0 )); then
+            printf "job %s succeeded; waiting for Drive publication to complete\n" "$job_id" >&2
+            waiting_for_drive_reported=1
+          fi
+          sleep "$6"
+          continue
+        fi
         printf "%s\n" "$body" | jq --arg job_id "$job_id" \
-          "{job_id: \$job_id, status, parent_state: (.result.parent_state // null), current_stage,
+          "{job_id: \$job_id, status, parent_state: (.result.parent_state // null), current_stage, drive_publication,
             expected: (.result.result.render_metrics.expected // null),
             successful: (.result.result.render_metrics.successful // null),
             failed: (.result.result.render_metrics.failed // null),
@@ -182,4 +194,4 @@ fi
   fi
   echo "timeout in attesa del job $job_id" >&2
   exit 2
-' _ "$PAYLOAD" "$PROJECT" "$IDEMPOTENCY_KEY" "$BASE_URL" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS"
+' _ "$PAYLOAD" "$PROJECT" "$IDEMPOTENCY_KEY" "$BASE_URL" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$WAIT_DRIVE_PUBLISHED"

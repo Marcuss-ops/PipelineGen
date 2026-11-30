@@ -332,7 +332,7 @@ func overlappingTextCards(items []capmodel.OverlayItem) []string {
 		if !textSurface(items[i]) {
 			continue
 		}
-		start, end := itemWindowMS(items[i])
+		start, end := itemWindowUS(items[i])
 		if end <= start {
 			continue
 		}
@@ -343,7 +343,7 @@ func overlappingTextCards(items []capmodel.OverlayItem) []string {
 			if items[i].SceneID != "" && items[j].SceneID != "" && items[i].SceneID != items[j].SceneID {
 				continue
 			}
-			otherStart, otherEnd := itemWindowMS(items[j])
+			otherStart, otherEnd := itemWindowUS(items[j])
 			if otherEnd <= otherStart {
 				continue
 			}
@@ -353,6 +353,14 @@ func overlappingTextCards(items []capmodel.OverlayItem) []string {
 		}
 	}
 	return violations
+}
+
+func itemWindowUS(item capmodel.OverlayItem) (int64, int64) {
+	if item.DurationUS > 0 {
+		start := item.StartUS
+		return start, start + item.DurationUS
+	}
+	return item.StartMs * 1000, item.EndMs * 1000
 }
 
 // shortestCardMS reports the smallest centered-text hold in the plan, so the
@@ -406,7 +414,7 @@ func CategoryFor(item capmodel.OverlayItem) string {
 	switch kind {
 	case "text_phrase":
 		switch role {
-		case "scene_title":
+		case "scene_title", "chapter_title":
 			return "titles"
 		case "scene_bullet", "chapter_bullet":
 			return "bullets"
@@ -435,6 +443,11 @@ func emptyEnabledCategories(items []capmodel.OverlayItem, enabled map[string]str
 	counts := make(map[string]int, len(enabled))
 	for _, item := range items {
 		counts[CategoryFor(item)]++
+		if segments, ok := item.Segments(); ok {
+			for _, segment := range segments {
+				counts[CategoryFor(capmodel.OverlayItem{Kind: segment.Kind, Params: segment.Params})]++
+			}
+		}
 	}
 	names := make([]string, 0, len(enabled))
 	for name := range enabled {

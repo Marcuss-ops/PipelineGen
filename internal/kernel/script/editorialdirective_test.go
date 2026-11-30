@@ -8,6 +8,11 @@ func TestFindEditorialDirectivesFindsTheLeakedStageDirections(t *testing.T) {
 		"Apri con tre stacchi rapidi sulla maglia.",
 		"Non leggere gli URL ad alta voce.",
 		"Open with a tight shot of the shirt.",
+		"Overlay Phrases: Brooklyn Roots, Early Challenges.",
+		"Visual Overlays: 1. Image: Olympic archive.",
+		"Visual Plan: Show the championship belt.",
+		"Entity Card: Cus D’Amato.",
+		"Chained Sequence: WBC to WBA to IBF.",
 	}
 	for _, text := range cases {
 		directives := FindEditorialDirectives(text)

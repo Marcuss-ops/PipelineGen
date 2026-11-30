@@ -394,6 +394,41 @@ func resolveReanchoredPhraseOverlaps(plan *capmodel.OverlayPlan) {
 		return
 	}
 	items := plan.Items
+	// A metric card that repeats a number already visible in an overlapping
+	// date card adds no information (for example "28" under "June 28").
+	dropNumericDuplicate := make([]bool, len(items))
+	for dateIndex, date := range items {
+		if date.TemplateID != "TIMELINE_DATE_CARD" {
+			continue
+		}
+		dateTokens := make(map[string]struct{})
+		for _, token := range strings.Fields(strings.ToLower(date.Text)) {
+			token = strings.Trim(token, ".,;:!?()[]{}\"'“”‘’")
+			dateTokens[token] = struct{}{}
+		}
+		for metricIndex, metric := range items {
+			if metricIndex == dateIndex || metric.TemplateID != "METRIC_STAT_CARD" || metric.SceneID != date.SceneID {
+				continue
+			}
+			if date.StartUSValue() >= metric.EndUSValue() || metric.StartUSValue() >= date.EndUSValue() {
+				continue
+			}
+			metricTokens := strings.Fields(strings.ToLower(metric.Text))
+			if len(metricTokens) == 1 {
+				metricToken := strings.Trim(metricTokens[0], ".,;:!?()[]{}\"'“”‘’")
+				if _, contained := dateTokens[metricToken]; contained {
+					dropNumericDuplicate[metricIndex] = true
+				}
+			}
+		}
+	}
+	filteredItems := make([]capmodel.OverlayItem, 0, len(items))
+	for index, item := range items {
+		if !dropNumericDuplicate[index] {
+			filteredItems = append(filteredItems, item)
+		}
+	}
+	items = filteredItems
 	// A numeric fact can keep its original timing when its tail merely touches a
 	// phrase's certified speech window. Trim that tail to the next phrase start
 	// if at least 600 ms remains readable; otherwise normal priority admission
@@ -473,10 +508,28 @@ func resolveReanchoredPhraseOverlaps(plan *capmodel.OverlayPlan) {
 			if isVisualImageItem(item) || isVisualImageItem(prior) {
 				continue
 			}
-			if !isPhraseItem(item) && !isPhraseItem(prior) {
-				continue
-			}
 			if item.StartUSValue() < prior.EndUSValue() && prior.StartUSValue() < item.EndUSValue() {
+				if isNumericFactItem(item) && isNumericFactItem(prior) {
+					// Numeric cards are independently grounded, but two long
+					// minimum holds can cover the same spoken interval. Preserve
+					// both when the earlier card keeps a readable 600 ms window.
+					if item.StartUSValue() >= prior.StartUSValue() {
+						trimmed := item.StartUSValue() - prior.StartUSValue()
+						if trimmed >= 600_000 {
+							setPhraseWindow(&items[priorIndex], prior.StartUSValue(), trimmed)
+							continue
+						}
+					} else {
+						trimmed := prior.StartUSValue() - item.StartUSValue()
+						if trimmed >= 600_000 {
+							setPhraseWindow(&item, item.StartUSValue(), trimmed)
+							continue
+						}
+					}
+				}
+				if !isPhraseItem(item) && !isPhraseItem(prior) {
+					continue
+				}
 				conflict = true
 				break
 			}
@@ -488,6 +541,7 @@ func resolveReanchoredPhraseOverlaps(plan *capmodel.OverlayPlan) {
 		accepted = append(accepted, index)
 	}
 	if len(keep) == len(items) {
+		plan.Items = items
 		return
 	}
 	filtered := make([]capmodel.OverlayItem, 0, len(keep))

@@ -18,10 +18,10 @@ const MaxEntityImageOverlaysPerRun = MaxImageOverlaysPerRun
 const MaxPhraseOverlaysPerRun = 5
 
 // MaxPhraseOverlaysHardLimit is the absolute phrase-overlay ceiling for one
-// run, even when a payload asks for more. Fifty is the acceptance ceiling
-// (25 short + 25 long, the golden throughput mix); the default editorial
-// selection remains five phrases.
-const MaxPhraseOverlaysHardLimit = 50
+// run, even when a payload asks for more. Long-form plans need enough anchored
+// candidates to pace every scene; per-category and per-scene budgets still
+// bound actual admission.
+const MaxPhraseOverlaysHardLimit = 150
 
 // EffectivePhraseOverlayLimit resolves the effective run-level phrase ceiling.
 // A positive caller limit may lower or raise the default, but never exceeds the

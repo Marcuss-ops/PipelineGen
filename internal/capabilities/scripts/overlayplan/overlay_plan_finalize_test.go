@@ -165,6 +165,34 @@ func TestResolveReanchoredPhraseOverlapsKeepsEditorialWinnersAndFitsDateTail(t *
 	}
 }
 
+func TestResolveReanchoredPhraseOverlapsTrimsAdjacentNumericCards(t *testing.T) {
+	plan := &capmodel.OverlayPlan{Intake: &capmodel.OverlayPlanIntake{}, Items: []capmodel.OverlayItem{
+		{ID: "date", SceneID: "scene-01", Kind: "number", TemplateID: "TIMELINE_DATE_CARD", StartUS: 1_000_000, DurationUS: 5_000_000, Text: "June 28"},
+		{ID: "metric", SceneID: "scene-01", Kind: "number", TemplateID: "METRIC_STAT_CARD", StartUS: 3_000_000, DurationUS: 2_000_000, Text: "29"},
+	}}
+	resolveReanchoredPhraseOverlaps(plan)
+	if len(plan.Items) != 2 {
+		t.Fatalf("survivors=%d, want both numeric cards", len(plan.Items))
+	}
+	if got := plan.Items[0].DurationUS; got != 2_000_000 {
+		t.Fatalf("date duration=%d, want trimmed 2000000", got)
+	}
+	if plan.Items[0].EndUSValue() > plan.Items[1].StartUSValue() {
+		t.Fatalf("numeric cards still overlap: %#v", plan.Items)
+	}
+}
+
+func TestResolveReanchoredPhraseOverlapsDropsMetricNestedInDate(t *testing.T) {
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{
+		{ID: "date", SceneID: "scene-01", Kind: "number", TemplateID: "TIMELINE_DATE_CARD", StartUS: 1_000_000, DurationUS: 5_000_000, Text: "June 28"},
+		{ID: "metric", SceneID: "scene-01", Kind: "number", TemplateID: "METRIC_STAT_CARD", StartUS: 2_000_000, DurationUS: 2_000_000, Text: "28"},
+	}}
+	resolveReanchoredPhraseOverlaps(plan)
+	if len(plan.Items) != 1 || plan.Items[0].ID != "date" {
+		t.Fatalf("items=%#v, want only the enclosing date", plan.Items)
+	}
+}
+
 func TestAppendFixedIntroHookUsesOpeningDisplayTextAndThreeSecondWindow(t *testing.T) {
 	plan := &capmodel.OverlayPlan{}
 	result := &contract.GenerateResult{Scenes: []contract.Scene{

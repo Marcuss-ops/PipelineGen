@@ -33,7 +33,8 @@ var editorialDirectiveRE = regexp.MustCompile(
 		// instruction, not of the directive phrase, so it is matched but
 		// not captured.
 		`(?:(?:poi|quindi|infine|adesso|ora|then|finally|next)\s+)?` +
-		`(ricostruisci|apri con|chiudi con|non leggere|evita di|` +
+		`(overlay phrases|visual overlays|visual plan|entity card|chained sequence|` +
+		`ricostruisci|apri con|chiudi con|non leggere|evita di|` +
 		`scrivi (?:un|una|il|la|lo|le|gli|i|tre|due|quattro|cinque)|` +
 		`inserisci|descrivi|narra|parti da|concludi con|` +
 		`open with|start with|end with|do not read|avoid|` +

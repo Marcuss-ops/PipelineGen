@@ -145,6 +145,27 @@ func TestGateFailsOnSilentEnabledCategory(t *testing.T) {
 	}
 }
 
+func TestEnabledCategoriesCountChainSegmentsAndChapterTitles(t *testing.T) {
+	item := phraseCard("chain", 0, 8000)
+	item.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "text_phrase", Params: map[string]any{"editorial_role": "chapter_title"}},
+		{Kind: "text_phrase", Params: map[string]any{"editorial_role": "scene_bullet"}},
+	})
+	if got := emptyEnabledCategories([]capmodel.OverlayItem{item}, map[string]string{"titles": "enabled", "bullets": "enabled"}); len(got) != 0 {
+		t.Fatalf("empty enabled categories = %v, want none", got)
+	}
+}
+
+func TestOverlapUsesCanonicalMicroseconds(t *testing.T) {
+	left := phraseCard("left", 0, 1)
+	left.StartUS, left.DurationUS = 309705740, 1000000
+	right := phraseCard("right", 0, 1)
+	right.StartUS, right.DurationUS = 310705740, 1000000
+	if got := overlappingTextCards([]capmodel.OverlayItem{left, right}); len(got) != 0 {
+		t.Fatalf("overlaps = %v, want adjacent canonical intervals", got)
+	}
+}
+
 // r80 forced transparency on `overlay-v1-noalpha`; the opaque windows turned
 // into black artifacts.
 func TestGateFailsOnTransparencyWithoutAlpha(t *testing.T) {
