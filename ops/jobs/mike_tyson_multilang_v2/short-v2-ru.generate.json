@@ -15,15 +15,15 @@
         "brand_text": "disabled",
         "charts": "disabled",
         "recaps": "disabled",
-        "titles": "disabled",
-        "bullets": "disabled"
+        "titles": "enabled",
+        "bullets": "enabled"
       },
       "title": "Майк Тайсон — короткая проверка оверлеев на русском",
       "project": "mike-tyson-multilang-v2",
       "channel_id": "boxe",
       "language": "ru",
       "tone": "Natural, clear, factual sports-documentary narration for a native audience.",
-      "style": "Write all voiceover naturally in ru. Preserve the listed original editorial overlay phrases exactly in ru, using each as a separate natural standalone sentence, and do not retain English versions. Preserve verified names, dates, places, and results. Keep ten distinct visual overlay moments per scene, using phrases, image assets, map(s), entity cards, and a chain sequence. Do not invent facts, quotations, dialogue, or motives.",
+      "style": "Write concise, factual documentary narration naturally in ru. Use only the supplied scene facts and preserve names, dates, places, and results. Do not invent quotations, dialogue, or motives.",
       "model": "gemma4:e4b",
       "translation": {},
       "media_mode": "stock_only",
@@ -47,7 +47,9 @@
             "min_words": 55,
             "source_text": "Every champion’s story has a place where the work begins. Mike Tyson was born in Brooklyn, New York City, in 1966. At Tryon School he met Bob Stewart, who introduced him to boxing. In 1980 Tyson began training with Cus D’Amato in Catskill, New York. Include these five exact original phrases as separate narrator sentences: “Бруклинские корни.” “Первый тренер.” “Город формирует бойца.” “Дисциплина начинается.” “Здесь начинается путь.” Do not present them as quotations.",
             "overlay_categories": {
-              "maps": "disabled"
+              "maps": "disabled",
+              "titles": "enabled",
+              "bullets": "enabled"
             }
           },
           {
@@ -136,7 +138,7 @@
         },
         "stroke_size": 1
       },
-      "max_phrase_overlays": 15,
+      "max_phrase_overlays": 50,
       "audio": {
         "mode": "COMBINED_TIMELINE",
         "voiceover_languages": [
@@ -251,25 +253,25 @@
       "intro": null,
       "outro": null,
       "max_overlays_per_scene": 30,
-      "max_image_overlays": 30,
+      "max_image_overlays": 75,
       "max_map_overlays": 3,
       "overlay_group_limits": {
         "maps": 3,
-        "short_phrases": 15,
-        "long_phrases": 15,
-        "entities_with_text": 12,
-        "images": 40,
+        "short_phrases": 50,
+        "long_phrases": 50,
+        "entities_with_text": 24,
+        "images": 75,
         "locations": 3
       },
       "animation_counts": {
         "chain_max_segments": 3,
         "chain_handoff_ms": 0,
         "maps": 3,
-        "images": 10,
-        "images_with_text": 10,
-        "entities": 5,
-        "entity_caption": 5,
-        "dates": 3,
+        "images": 45,
+        "images_with_text": 45,
+        "entities": 10,
+        "entity_caption": 10,
+        "dates": 5,
         "important_phrase": 15,
         "short_important_phrase": 15
       },

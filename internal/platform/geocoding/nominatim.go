@@ -391,6 +391,7 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 		matched     string
 		ctxDecided  bool
 		cityLevel   bool
+		regionExact bool
 		regionMatch bool
 		region      string
 	}
@@ -418,6 +419,9 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 		s.matched = "name"
 		s.region = normalizePlaceToken(firstNonBlank(hit.Address["state"], hit.Address["region"], hit.Address["province"]))
 		s.regionMatch = wantRegion != "" && s.region == wantRegion
+		queryPlace := normalizePlaceToken(strings.Split(query, ",")[0])
+		s.regionExact = s.region != "" && s.region == queryPlace &&
+			(strings.EqualFold(hit.Addresstype, "state") || strings.EqualFold(hit.Addresstype, "region"))
 		// Nominatim often returns both a city's administrative boundary and a
 		// same-name county. Prefer the city-level result when the requested
 		// name exactly matches it; this is a structural specificity signal,
@@ -451,6 +455,32 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 	if len(scoredHits) == 0 {
 		return searchHit{}, 0, "", false
 	}
+	// A same-name municipality in a different state can outrank a state
+	// boundary by Nominatim importance (Indiana, PA vs Indiana, US). When the
+	// query itself names that state, prefer its regional result. Cities within
+	// their own state (New York, NY) retain the normal city preference.
+	hasCrossRegionCityNamesake := false
+	for _, candidate := range scoredHits {
+		if !candidate.cityLevel || candidate.region == "" {
+			continue
+		}
+		for _, regional := range scoredHits {
+			if regional.regionExact && candidate.region != regional.region {
+				hasCrossRegionCityNamesake = true
+				break
+			}
+		}
+	}
+	if hasCrossRegionCityNamesake {
+		for i := range scoredHits {
+			if scoredHits[i].regionExact {
+				scoredHits[i].score += 0.20
+				if scoredHits[i].score > 1 {
+					scoredHits[i].score = 1
+				}
+			}
+		}
+	}
 	if wantRegion != "" {
 		inRegion := make([]scored, 0, len(scoredHits))
 		for _, candidate := range scoredHits {
@@ -483,6 +513,9 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 		if scoredHits[i].score != scoredHits[j].score {
 			return scoredHits[i].score > scoredHits[j].score
 		}
+		if hasCrossRegionCityNamesake && scoredHits[i].regionExact != scoredHits[j].regionExact {
+			return scoredHits[i].regionExact
+		}
 		// Equal scores: the city boundary of a name is strictly more specific
 		// than the county/province of the same name. Without this tie-break the
 		// clamp at 1.0 leaves provider order to decide (Pavia county precedes
@@ -501,7 +534,8 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 		// context are refused.
 		if margin < ambiguityMargin &&
 			(!top.ctxDecided || scoredHits[1].ctxDecided) &&
-			(!top.cityLevel || scoredHits[1].cityLevel) {
+			(!top.cityLevel || scoredHits[1].cityLevel) &&
+			(!hasCrossRegionCityNamesake || !top.regionExact || scoredHits[1].regionExact) {
 			return searchHit{}, 0, "", false
 		}
 	}
@@ -540,6 +574,15 @@ func nameMatches(query string, hit searchHit) bool {
 	}
 	if normalizePlaceToken(hit.Name) == want {
 		return true
+	}
+	parts := strings.SplitN(query, ",", 2)
+	if len(parts) == 2 && normalizePlaceToken(hit.Name) == normalizePlaceToken(parts[0]) {
+		qualifier := normalizePlaceToken(parts[1])
+		for _, value := range []string{hit.Address["state"], hit.Address["region"], hit.Address["province"], hit.Address["country"], hit.Address["country_code"]} {
+			if qualifier != "" && normalizePlaceToken(value) == qualifier {
+				return true
+			}
+		}
 	}
 	// The display name's most specific component is the place's own name.
 	first := strings.SplitN(hit.DisplayName, ",", 2)[0]

@@ -378,6 +378,10 @@ func resolveBuilderMapConfig(item scriptpkg.GenerationItemV2) (builderMapConfig,
 // buildGenerateRequestCore projects the identity, source, media and overlay
 // fields. Output/audio fields are applied by applyBuilderOutput.
 func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.GenerationEnvelopeV2, idempotencyKey string, source contract.Source, languages []contract.Language, sourceLang contract.Language, mapCfg builderMapConfig) contract.GenerateRequest {
+	mediaPlan := item.MediaPlan.Clone()
+	// The run-level ceiling governs both generic scene photos and the distinct
+	// entity portraits bound during media resolution.
+	mediaPlan.Extraction.EntityImages.MaxImageOverlays = item.MaxImageOverlays
 	req := contract.GenerateRequest{
 		Model:                         item.Model,
 		TranslationProvider:           strings.ToLower(strings.TrimSpace(item.Translation.Provider)),
@@ -435,7 +439,7 @@ func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.Ge
 		MediaMode:           item.MediaMode,
 		StockBindings:       append([]scriptpkg.StockBindingInput(nil), item.Output.StockBindings...),
 		ScriptParams:        item.ScriptParams,
-		MediaPlan:           item.MediaPlan.Clone(),
+		MediaPlan:           mediaPlan,
 		ExtractEntities:     item.Output.ExtractEntities,
 		GenerateSceneImages: item.Output.GenerateSceneImages,
 		SourceLanguage:      sourceLang,

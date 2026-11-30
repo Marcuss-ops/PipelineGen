@@ -74,7 +74,11 @@ func projectEntityImageBindings(spec scriptpkg.SpecSceneOutput, segments []scrip
 			}
 		}
 	}
-	resolvedEntityAssets := make(map[string]struct{}, capabilityoverlay.MaxEntityImageOverlaysPerRun)
+	imageLimit := policy.MaxImageOverlays
+	if imageLimit <= 0 {
+		imageLimit = capabilityoverlay.MaxEntityImageOverlaysPerRun
+	}
+	resolvedEntityAssets := make(map[string]struct{}, imageLimit)
 	// usedCandidates is the run-scoped distribution ledger. The entity image
 	// library is SHARED across runs on purpose (published once per entity,
 	// reused for cost). Within one run each occurrence still PREFERS an unused
@@ -117,7 +121,7 @@ func projectEntityImageBindings(spec scriptpkg.SpecSceneOutput, segments []scrip
 				if assetKey != "" {
 					usedCandidates[assetKey] = struct{}{}
 					if _, alreadyBound := resolvedEntityAssets[assetKey]; !alreadyBound {
-						if len(resolvedEntityAssets) >= capabilityoverlay.MaxEntityImageOverlaysPerRun {
+						if len(resolvedEntityAssets) >= imageLimit {
 							// Keep the entity in the semantic result, but do not bind
 							// another distinct asset once the run-level render budget is
 							// full. Reusing an already-admitted asset stays free: the budget

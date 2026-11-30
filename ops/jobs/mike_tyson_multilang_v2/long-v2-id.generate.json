@@ -15,8 +15,8 @@
         "brand_text": "disabled",
         "charts": "disabled",
         "recaps": "disabled",
-        "titles": "disabled",
-        "bullets": "disabled"
+        "titles": "enabled",
+        "bullets": "enabled"
       },
       "title": "Mike Tyson — dokumenter panjang ID",
       "project": "mike-tyson-multilang-v2",
@@ -50,7 +50,9 @@
             "target_words": 125,
             "min_words": 100,
             "overlay_categories": {
-              "maps": "disabled"
+              "maps": "disabled",
+              "titles": "enabled",
+              "bullets": "enabled"
             }
           },
           {
@@ -85,7 +87,9 @@
             "target_words": 125,
             "min_words": 100,
             "overlay_categories": {
-              "numbers": "disabled"
+              "numbers": "disabled",
+              "titles": "enabled",
+              "bullets": "enabled"
             }
           },
           {
@@ -379,7 +383,7 @@
         "allow_route": true,
         "selection_mode": "auto"
       },
-      "max_phrase_overlays": 50,
+      "max_phrase_overlays": 120,
       "audio": {
         "mode": "COMBINED_TIMELINE",
         "voiceover_languages": [
@@ -438,8 +442,8 @@
           ],
           "max_entities_per_segment": 10,
           "max_important_phrases_per_segment": 12,
-          "max_image_queries_per_segment": 6,
-          "image_search_mode": "explicit_only",
+          "max_image_queries_per_segment": 10,
+          "image_search_mode": "automatic",
           "important_phrases": [],
           "entity_images": {
             "enabled": true,
@@ -467,27 +471,27 @@
       },
       "intro": null,
       "max_overlays_per_scene": 20,
-      "max_image_overlays": 30,
+      "max_image_overlays": 75,
       "max_map_overlays": 20,
       "overlay_group_limits": {
         "maps": 20,
-        "short_phrases": 50,
-        "long_phrases": 50,
+        "short_phrases": 75,
+        "long_phrases": 75,
         "entities_with_text": 24,
-        "images": 30,
+        "images": 75,
         "locations": 20
       },
       "animation_counts": {
         "chain_max_segments": 10,
         "chain_handoff_ms": 0,
         "maps": 20,
-        "images": 12,
-        "images_with_text": 12,
+        "images": 45,
+        "images_with_text": 45,
         "entities": 10,
         "entity_caption": 10,
         "dates": 5,
-        "important_phrase": 50,
-        "short_important_phrase": 50
+        "important_phrase": 120,
+        "short_important_phrase": 120
       }
     }
   ],

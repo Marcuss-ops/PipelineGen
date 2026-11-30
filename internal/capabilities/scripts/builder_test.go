@@ -459,9 +459,10 @@ func TestBuildGenerateRequest_GenerateTimelineDoesNotImplyAudio(t *testing.T) {
 
 func TestBuildGenerateRequest_MapsMediaPlan(t *testing.T) {
 	env := &scriptpkg.GenerationEnvelopeV2{Items: []scriptpkg.GenerationItemV2{{
-		Title:    "media-plan",
-		Language: "en",
-		Source:   scriptpkg.SourceSpec{Type: scriptpkg.SourceType("text")},
+		Title:            "media-plan",
+		Language:         "en",
+		MaxImageOverlays: 75,
+		Source:           scriptpkg.SourceSpec{Type: scriptpkg.SourceType("text")},
 		MediaPlan: mediadomain.MediaPlanSpec{
 			ProviderPolicy: mediadomain.MediaProviderPolicy{
 				Artlist:        mediadomain.MediaToggleEnabled,
@@ -483,6 +484,9 @@ func TestBuildGenerateRequest_MapsMediaPlan(t *testing.T) {
 	}
 	if got.MediaPlan.Extraction.MaxEntitiesPerSegment != 7 {
 		t.Fatalf("extraction limits = %+v, want max entities 7", got.MediaPlan.Extraction)
+	}
+	if got.MediaPlan.Extraction.EntityImages.MaxImageOverlays != 75 {
+		t.Fatalf("entity image budget = %d, want payload ceiling 75", got.MediaPlan.Extraction.EntityImages.MaxImageOverlays)
 	}
 }
 

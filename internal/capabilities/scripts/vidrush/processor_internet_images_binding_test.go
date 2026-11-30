@@ -298,6 +298,32 @@ func readyEntityImageCandidate(assetID, query, entity string) scriptpkg.SegmentA
 	}
 }
 
+func TestProjectEntityImageBindingsHonorsPayloadImageCeiling(t *testing.T) {
+	spec := scriptpkg.SpecSceneOutput{Version: 1, Scenes: []scriptpkg.SpecScene{{
+		ID: "scene-0", SegmentID: "segment-0", Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{
+			{CanonicalName: "Mike Tyson", Text: "Mike Tyson", Type: "PERSON"},
+			{CanonicalName: "Cus D’Amato", Text: "Cus D’Amato", Type: "PERSON"},
+		}},
+	}}}
+	segments := []scriptpkg.VidRushSegmentResult{{
+		SegmentID: "segment-0", SceneID: "scene-0",
+		Assets: scriptpkg.SegmentAssetSelection{Candidates: []scriptpkg.SegmentAssetCandidate{
+			readyEntityImageCandidate("tyson", "Mike Tyson", "Mike Tyson"),
+			readyEntityImageCandidate("damato", "Cus D’Amato", "Cus D’Amato"),
+		}},
+	}}
+	policy := entityImagePolicyForTest()
+	policy.MaxImageOverlays = 1
+	got := projectEntityImageBindings(spec, segments, policy)
+	entities := got.Scenes[0].Annotations.PrimaryEntities
+	if entities[0].Image == nil || entities[0].Image.Status != "resolved" {
+		t.Fatalf("first entity image = %+v, want admitted binding", entities[0].Image)
+	}
+	if entities[1].Image == nil || entities[1].Image.Status != "not_found" || entities[1].Image.FailureReason != "BUDGET_EXHAUSTED" {
+		t.Fatalf("second entity image = %+v, want payload budget exhaustion", entities[1].Image)
+	}
+}
+
 // TestEntityImage_CandidateMustMatchPrimaryEntity certifies that only a
 // candidate whose query/entity is identity-scoped to the primary entity can be
 // bound. A candidate retrieved for a generic scene keyword is skipped even when

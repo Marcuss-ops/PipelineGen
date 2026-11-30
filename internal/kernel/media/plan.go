@@ -349,6 +349,9 @@ type EntityImagePolicy struct {
 	Required     bool     `json:"required,omitempty"`
 	EntityTypes  []string `json:"entity_types,omitempty"`
 	MaxPerEntity int      `json:"max_per_entity,omitempty"`
+	// MaxImageOverlays is populated from the run-level generation request and
+	// caps distinct verified entity-image assets admitted during binding.
+	MaxImageOverlays int `json:"max_image_overlays,omitempty"`
 	// Scope selects the identity surface used to retrieve and render images.
 	// "entity" preserves canonical cross-scene reuse; "per_scene" gives each
 	// scene its own query, asset selection, and overlay occurrence.

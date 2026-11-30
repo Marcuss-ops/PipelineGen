@@ -11,6 +11,35 @@ import (
 	capgeocoding "github.com/Marcuss-ops/PipelineGen/internal/capabilities/geocoding"
 )
 
+func TestNominatimPrefersIndianaRegionOverPennsylvaniaNamesake(t *testing.T) {
+	hits := []searchHit{
+		{PlaceID: "pa-town", Name: "Indiana", Latitude: "40.6229748", Longitude: "-79.1546786", Addresstype: "city", Address: map[string]string{"city": "Indiana", "state": "Pennsylvania", "country": "United States", "country_code": "us"}},
+		{PlaceID: "in-state", Name: "Indiana", Latitude: "40.3270127", Longitude: "-86.1746933", Addresstype: "state", Address: map[string]string{"state": "Indiana", "country": "United States", "country_code": "us"}},
+	}
+	for _, query := range []string{"Indiana", "Indiana, United States"} {
+		got, _, _, ok := selectCandidate(query, capgeocoding.Context{CountryCode: "us"}, hits)
+		if !ok || got.PlaceID.String() != "in-state" {
+			t.Errorf("query %q selected %q (ok=%t), want Indiana state", query, got.PlaceID, ok)
+		}
+	}
+}
+
+func TestNominatimKeepsCityAndBrooklynSpecificity(t *testing.T) {
+	newYork := []searchHit{
+		{PlaceID: "ny-state", Name: "New York", Addresstype: "state", Address: map[string]string{"state": "New York", "country_code": "us"}},
+		{PlaceID: "ny-city", Name: "New York", Addresstype: "city", Address: map[string]string{"city": "New York", "state": "New York", "country_code": "us"}},
+	}
+	got, _, _, ok := selectCandidate("New York", capgeocoding.Context{CountryCode: "us"}, newYork)
+	if !ok || got.PlaceID.String() != "ny-city" {
+		t.Fatalf("New York selected %q (ok=%t), want city", got.PlaceID, ok)
+	}
+	brooklyn := []searchHit{{PlaceID: "brooklyn", Name: "Brooklyn", Addresstype: "borough", Address: map[string]string{"city": "New York", "state": "New York", "country_code": "us"}}}
+	got, _, _, ok = selectCandidate("Brooklyn", capgeocoding.Context{CountryCode: "us"}, brooklyn)
+	if !ok || got.PlaceID.String() != "brooklyn" {
+		t.Fatalf("Brooklyn selected %q (ok=%t), want Brooklyn", got.PlaceID, ok)
+	}
+}
+
 // TestNominatimUsesGroundedStateToChooseNamesake pins the narrowing rule: the
 // grounded region chooses between same-name places, so an Indianapolis scene
 // resolves Canterbury to its Indiana hit. The region does not veto a name: a
