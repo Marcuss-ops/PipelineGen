@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # build-semantic-engine.sh — build the BrainRust worktree's semantic-engine and
-# stamp the exact checkout it came from.
+# pipelinegen-muscles workers and stamp the exact checkout they came from.
 #
 # Why this exists: `make build-server` consumes the checksum-verified *release*
 # (scripts/ci/rust-fetch.sh), so a change in the BrainRust worktree never reaches
@@ -10,9 +10,9 @@
 # test then ran against a planner nobody had edited.
 #
 # Modes:
-#   (default)  build --release -p semantic-engine, install it atomically in
-#              bin/, and rewrite bin/BRAINRUST_RELEASE.json and bin/.rust-release
-#              with the real git_sha, digest, dirty flag and build time.
+#   (default)  build both release workers, install them atomically in bin/, and
+#              rewrite bin/BRAINRUST_RELEASE.json and bin/.rust-release with
+#              the real git_sha, digests, dirty flag and build time.
 #   --check    verify only: the manifest sha matches the binary, the manifest
 #              git_sha matches BrainRust HEAD, and no Rust source is newer than
 #              the installed binary. No cargo, no toolchain required.
@@ -36,6 +36,7 @@ RUST_PROFILE="${RUST_PROFILE:-release}"
 MANIFEST="$RUST_BIN_DIR/BRAINRUST_RELEASE.json"
 STAMP="$RUST_BIN_DIR/.rust-release"
 BINARY="$RUST_BIN_DIR/semantic-engine"
+MUSCLES_BINARY="$RUST_BIN_DIR/pipelinegen-muscles"
 
 MODE="build"
 ALLOW_DIRTY=0
@@ -92,18 +93,23 @@ PY
 check_freshness() {
   [ -s "$MANIFEST" ] || die "missing $MANIFEST; run 'make build-rust-local'"
   [ -x "$BINARY" ] || die "missing $BINARY; run 'make build-rust-local'"
+  [ -x "$MUSCLES_BINARY" ] || die "missing $MUSCLES_BINARY; run 'make build-rust-local'"
 
-  local head declared_sha actual_sha declared_commit
+  local head declared_sha actual_sha declared_muscles_sha actual_muscles_sha declared_commit
   head="$(brainrust_head)"
   [ -n "$head" ] || die "cannot resolve BrainRust HEAD in $BRAINRUST_DIR"
   declared_commit="$(manifest_value git_sha)"
   declared_sha="$(manifest_value binaries.semantic-engine)"
   actual_sha="$(sha256sum "$BINARY" | cut -d' ' -f1)"
+  declared_muscles_sha="$(manifest_value binaries.pipelinegen-muscles)"
+  actual_muscles_sha="$(sha256sum "$MUSCLES_BINARY" | cut -d' ' -f1)"
 
   [ "$declared_commit" = "$head" ] \
     || die "manifest declares BrainRust $declared_commit but HEAD is $head; run 'make build-rust-local'"
   [ "$declared_sha" = "$actual_sha" ] \
     || die "manifest digest $declared_sha does not match $BINARY ($actual_sha); run 'make build-rust-local'"
+  [ "$declared_muscles_sha" = "$actual_muscles_sha" ] \
+    || die "manifest digest $declared_muscles_sha does not match $MUSCLES_BINARY ($actual_muscles_sha); run 'make build-rust-local'"
 
   local newer
   newer="$(newer_rust_source "$BINARY")"
@@ -114,7 +120,7 @@ check_freshness() {
       die "Rust source newer than the binary: $newer; rebuild with 'make build-rust-local'"
     fi
   fi
-  log "fresh: BrainRust $head, sha256 $actual_sha"
+  log "fresh: BrainRust $head, semantic-engine sha256 $actual_sha, pipelinegen-muscles sha256 $actual_muscles_sha"
 }
 
 build_and_install() {
@@ -124,30 +130,37 @@ build_and_install() {
   head="$(brainrust_head)"
   [ -n "$head" ] || die "cannot resolve BrainRust HEAD in $BRAINRUST_DIR"
 
-  log "build: cargo build --profile $RUST_PROFILE -p semantic-engine --locked"
-  ( cd "$BRAINRUST_DIR" && "$CARGO_BIN" build --profile "$RUST_PROFILE" -p semantic-engine --locked )
+  log "build: cargo build --profile $RUST_PROFILE -p semantic-engine -p pipelinegen-muscles --locked"
+  ( cd "$BRAINRUST_DIR" && "$CARGO_BIN" build --profile "$RUST_PROFILE" -p semantic-engine -p pipelinegen-muscles --locked )
   artifact="$BRAINRUST_DIR/target/$RUST_PROFILE/semantic-engine"
   [ -x "$artifact" ] || die "cargo did not produce $artifact"
+  local muscles_artifact="$BRAINRUST_DIR/target/$RUST_PROFILE/pipelinegen-muscles"
+  [ -x "$muscles_artifact" ] || die "cargo did not produce $muscles_artifact"
 
   mkdir -p "$RUST_BIN_DIR"
   local staging="$BINARY.tmp.$$"
   install -m 0755 "$artifact" "$staging"
   mv -f "$staging" "$BINARY"
+  staging="$MUSCLES_BINARY.tmp.$$"
+  install -m 0755 "$muscles_artifact" "$staging"
+  mv -f "$staging" "$MUSCLES_BINARY"
 
-  local sha dirty=0
+  local sha muscles_sha dirty=0
   sha="$(sha256sum "$BINARY" | cut -d' ' -f1)"
+  muscles_sha="$(sha256sum "$MUSCLES_BINARY" | cut -d' ' -f1)"
   rust_dirty && dirty=1
 
-  python3 - "$MANIFEST" "$sha" "$head" "$dirty" <<'PY'
+  python3 - "$MANIFEST" "$sha" "$muscles_sha" "$head" "$dirty" <<'PY'
 import datetime, json, sys
 from pathlib import Path
 
 path = Path(sys.argv[1])
 manifest = json.loads(path.read_text()) if path.exists() else {}
 manifest.setdefault("binaries", {})["semantic-engine"] = sys.argv[2]
-manifest["git_sha"] = sys.argv[3]
+manifest["binaries"]["pipelinegen-muscles"] = sys.argv[3]
+manifest["git_sha"] = sys.argv[4]
 manifest["source"] = "worktree"
-manifest["worktree_dirty"] = sys.argv[4] == "1"
+manifest["worktree_dirty"] = sys.argv[5] == "1"
 manifest["built_at"] = (
     datetime.datetime.now(datetime.timezone.utc)
     .replace(microsecond=0)
