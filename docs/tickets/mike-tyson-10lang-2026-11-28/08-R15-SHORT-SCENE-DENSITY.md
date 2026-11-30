@@ -44,3 +44,15 @@ come autorizzazione al rollout delle altre 19 varianti.
   titoli authored localizzati per i tre capitoli.
 - Ticket ancora aperto fino allo smoke short EN strict con almeno dieci momenti
   renderizzati per scena e Drive `published`.
+
+## Nuova evidenza smoke — 2026-11-30
+
+Il retry `job_1796040952601030722_3756f06e` è fallito in `COMPILING_AUDIO`,
+prima del quality gate. Il coalescer conservava la mappa risolta, ma il piano
+non era valido: la chain `[0, 4.5 s)` intersecava la mappa
+`[3.316, 11.316 s)`. Quindi la sola eccezione che impedisce di scartare le
+mappe non basta: il resolver deve spostare la mappa in una finestra libera
+della scena, mantenendone la durata e rispettando il limite reale della scena.
+
+Il fix aggiunge questo riposizionamento e una regressione con fine scena
+esplicita. Ticket aperto fino a un nuovo smoke strict valido.
