@@ -102,6 +102,32 @@ func TestReanchorPhrasePlanItemsKeepsReadableFloorWithinScene(t *testing.T) {
 	}
 }
 
+func TestReanchorPhraseChainKeepsSegmentStartingAtZeroInParentWindow(t *testing.T) {
+	chain := capmodel.OverlayItem{
+		ID: "mixed-chain", SceneID: "scene-1", Kind: capmodel.KindMixedChain,
+		TemplateID: capmodel.TemplateMixedChain,
+	}
+	chain.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", Text: "first line", StartUS: 0, DurationUS: 500_000},
+		{Kind: "entity_image", AssetID: "verified-asset", StartUS: 1_000_000, DurationUS: 1_000_000},
+	})
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{chain}}
+	result := &contract.GenerateResult{}
+	result.SceneSpeechTimings = []capabilityaudio.SceneSpeechTiming{{SceneID: "scene-1", Words: []capabilityaudio.SpeechWordTiming{
+		{Text: "first", StartUS: 0, EndUS: 250_000},
+		{Text: "line", StartUS: 250_000, EndUS: 500_000},
+	}}}
+	if err := reanchorPhrasePlanItems(plan, result); err != nil {
+		t.Fatal(err)
+	}
+	if got := plan.Items[0].StartUSValue(); got != 0 {
+		t.Fatalf("parent start = %d, want first segment start 0", got)
+	}
+	if err := capmodel.ValidateChainItem(plan.Items[0]); err != nil {
+		t.Fatalf("reanchored chain is invalid: %v", err)
+	}
+}
+
 func TestMaterializeExplicitPhraseRequestsSkipsEntityCardCollision(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
 		ID: "entity-card", SceneID: "scene-1", Kind: "entity_card", StartUS: 2_400_000, DurationUS: 700_000,

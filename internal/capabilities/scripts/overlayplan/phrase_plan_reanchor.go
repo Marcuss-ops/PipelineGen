@@ -207,6 +207,7 @@ func reanchorPhrasePlanItems(plan *capmodel.OverlayPlan, result *contract.Genera
 		}
 		changed := false
 		var first, last int64
+		hasWindow := false
 		for j := range segments {
 			segment := &segments[j]
 			if isPhraseSegment(*segment) {
@@ -222,15 +223,16 @@ func reanchorPhrasePlanItems(plan *capmodel.OverlayPlan, result *contract.Genera
 			if segment.DurationUS <= 0 {
 				continue
 			}
-			if first == 0 || segment.StartUS < first {
+			if !hasWindow || segment.StartUS < first {
 				first = segment.StartUS
 			}
+			hasWindow = true
 			if segment.StartUS+segment.DurationUS > last {
 				last = segment.StartUS + segment.DurationUS
 			}
 		}
 		if changed {
-			if first == 0 || last <= first {
+			if !hasWindow || last <= first {
 				return fmt.Errorf("overlay plan: phrase chain %q in scene %q has no positive child window", item.ID, item.SceneID)
 			}
 			item.SetChainSegments(segments)

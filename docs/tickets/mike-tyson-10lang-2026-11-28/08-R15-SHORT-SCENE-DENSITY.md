@@ -55,4 +55,19 @@ mappe non basta: il resolver deve spostare la mappa in una finestra libera
 della scena, mantenendone la durata e rispettando il limite reale della scena.
 
 Il fix aggiunge questo riposizionamento e una regressione con fine scena
-esplicita. Ticket aperto fino a un nuovo smoke strict valido.
+esplicita. Il retry `job_1796041855012895712_b5548661` ha riprodotto lo stesso
+errore, perché la mappa del resolver aveva una finestra valida in
+`start_ms/end_ms` ma `duration_us == 0`; il primo fit controllava il campo
+sbagliato e non la spostava. Il fit ora usa `window_us()` e la regressione
+copre anche questa rappresentazione in millisecondi.
+
+Ticket aperto fino a un nuovo smoke strict valido.
+
+Il retry `job_1796042861793469291_ce4bd59d` ha superato il conflitto chain/map,
+poi la sigillatura Go ha rilevato `segment 0 escapes the chain window` nella
+mixed chain di Tokyo. La causa è il sentinel `first == 0` in
+`reanchorPhrasePlanItems`: uno start legittimo a zero veniva scambiato per
+“nessuna finestra”, e il segmento successivo spostava in avanti l'inizio del
+contenitore. La funzione usa ora un flag separato `hasWindow`; il test
+regressione valida la chain con il primo segmento a 0 µs. Ticket ancora aperto
+fino a nuovo smoke strict.
