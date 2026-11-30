@@ -1,0 +1,24 @@
+{
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "url": "https://www.youtube.com/watch?v=vt23utCfewY",
+  "segments": [
+    {
+      "start": "02:26",
+      "end": "02:58",
+      "name": "Le trattative telefoniche e il reato di subornazione di testimone",
+      "category": "clip_60s",
+      "source_title": "FALSISSIMO EP 08 - LA GRANDE MENZOGNA PARTE 2",
+      "summary": "Una testimone riferisce di aver sentito Iovino trattare al telefono con gli avvocati per ottenere più denaro, mentre Corona denuncia l'ipotesi di subornazione di testimone nel processo civile.",
+      "topics": [
+        "Intercettazioni avvocati Cristiano Iovino denaro subornazione testimone articolo 377 codice penale"
+      ]
+    }
+  ],
+  "destination": {
+    "folder_id": "1PcRRaXoy0-hQIgTV8L2CIbFQ-bzdhrBC"
+  }
+}

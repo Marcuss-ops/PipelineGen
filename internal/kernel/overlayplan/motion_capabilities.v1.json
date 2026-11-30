@@ -3258,6 +3258,134 @@
       "supports_persistent_hold": false
     },
     {
+      "motion_id": "typewriter3d_camera_rise_long",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_camera_whip_short",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_card_swing_long",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_depth_push_long",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_dolly_settle_long",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_hero_pull_short",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_iso_slide_long",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_orbit_short",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_parallax_split_short",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_pitch_lift_short",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_roll_settle_short",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_spin_in_long",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_yaw_flip_short",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter3d_z_bounce_short",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter_breath_long",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter_editorial_line_long",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
       "motion_id": "typewriter_glyph_drift_short",
       "family": "typewriter",
       "target": "phrase",
@@ -3323,6 +3451,14 @@
     },
     {
       "motion_id": "typewriter_staccato_short",
+      "family": "typewriter",
+      "target": "phrase",
+      "supports_chain": true,
+      "supports_shared_canvas": true,
+      "supports_persistent_hold": false
+    },
+    {
+      "motion_id": "typewriter_terminal_block_long",
       "family": "typewriter",
       "target": "phrase",
       "supports_chain": true,

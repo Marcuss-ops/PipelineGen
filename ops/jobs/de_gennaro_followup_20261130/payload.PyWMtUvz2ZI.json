@@ -1,0 +1,94 @@
+{
+  "concurrency": 3,
+  "destination": {
+    "create_subfolder": false,
+    "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+  },
+  "force_keyframes": true,
+  "keep_audio": true,
+  "segments": [
+    {
+      "category": "inchiesta",
+      "start": "01:06",
+      "end": "01:47",
+      "name": "Il sequestro e la perquisizione dei Carabinieri nella tenuta",
+      "summary": "Il vicino racconta che la settimana precedente i Carabinieri avevano bloccato l'accesso alla proprietà per 48 ore per eseguire una perquisizione legata all'indagine.",
+      "source_title": "De Gennaro, il vicino: «Era provato. Ieri sera ho visto le luci accese»",
+      "topics": [
+        "Gianni De Gennaro perquisizione sequestro Carabinieri scorta indagini vicino casa custode"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "01:47",
+      "end": "02:31",
+      "name": "Lo stato d'animo di De Gennaro prima della morte: era visibilmente provato",
+      "summary": "Descrizione del forte turbamento di De Gennaro dopo l'avviso di garanzia: non sorrideva più, non mangiava ed era apparso profondamente scosso dal peso della vicenda.",
+      "source_title": "De Gennaro, il vicino: «Era provato. Ieri sera ho visto le luci accese»",
+      "topics": [
+        "Gianni De Gennaro stato animo provato sofferente indagini segreti personaggi"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "03:04",
+      "end": "03:46",
+      "name": "La ricostruzione della notte: nessun rumore e la luce accesa alle 21:30",
+      "summary": "Il testimone, che vive a 200 metri, afferma di non aver sentito alcun colpo né movimenti anomali nella notte, precisando di aver visto accesa solo la luce della camera alle 21:30.",
+      "source_title": "De Gennaro, il vicino: «Era provato. Ieri sera ho visto le luci accese»",
+      "topics": [
+        "Gianni De Gennaro notte morte luce camera accesa nessun sparo scorta Grosseto"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "03:46",
+      "end": "04:01",
+      "name": "La scoperta della morte al mattino",
+      "summary": "Il racconto del rientro da Grosseto al mattino e della notizia della morte appresa dai ragazzi del posto mentre arrivavano le auto delle forze dell'ordine.",
+      "source_title": "De Gennaro, il vicino: «Era provato. Ieri sera ho visto le luci accese»",
+      "topics": [
+        "Gianni De Gennaro scoperta morte Grosseto via vai auto"
+      ]
+    },
+    {
+      "category": "hook_15s",
+      "start": "01:12",
+      "end": "01:26",
+      "name": "Hook indagine: il blocco dei Carabinieri per 48 ore",
+      "summary": "Il vicino svela che i Carabinieri avevano sigillato l'accesso alla tenuta per due giorni durante la perquisizione.",
+      "source_title": "De Gennaro, il vicino: «Era provato. Ieri sera ho visto le luci accese»",
+      "topics": [
+        "Carabinieri perquisizione blocco abitazione De Gennaro 48 ore"
+      ],
+      "hook": "Il vicino svela che i Carabinieri avevano sigillato l'accesso alla tenuta per due giorni durante la perquisizione."
+    },
+    {
+      "category": "hook_15s",
+      "start": "01:47",
+      "end": "02:00",
+      "name": "Hook mistero: Ha visto passare tutti questi personaggi, non era facile uscirne",
+      "summary": "Allusione del vicino al peso dei segreti e dei personaggi incrociati da De Gennaro nella sua carriera.",
+      "source_title": "De Gennaro, il vicino: «Era provato. Ieri sera ho visto le luci accese»",
+      "topics": [
+        "Gianni De Gennaro segreti personaggi indagine pressione"
+      ],
+      "hook": "Allusione del vicino al peso dei segreti e dei personaggi incrociati da De Gennaro nella sua carriera."
+    },
+    {
+      "category": "hook_15s",
+      "start": "03:09",
+      "end": "03:22",
+      "name": "Hook notte del decesso: nessun rumore di sparo e la luce in camera",
+      "summary": "Dettaglio chiave sulla notte della morte: nessun rumore riconducibile a uno sparo e solo la luce della camera accesa alle 21:30.",
+      "source_title": "De Gennaro, il vicino: «Era provato. Ieri sera ho visto le luci accese»",
+      "topics": [
+        "Gianni De Gennaro nessun sparo luce camera accesa notte"
+      ],
+      "hook": "Dettaglio chiave sulla notte della morte: nessun rumore riconducibile a uno sparo e solo la luce della camera accesa alle 21:30."
+    }
+  ],
+  "strategy": "verify",
+  "url": "https://www.youtube.com/watch?v=PyWMtUvz2ZI",
+  "write_summary": true
+}

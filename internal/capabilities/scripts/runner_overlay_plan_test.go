@@ -458,7 +458,7 @@ func TestRunner_OverlayPlanAppliesRunLevelEditorialBudget(t *testing.T) {
 	scene1Phrase := overlayItemByText(t, res.OverlayPlan.Items, "text_phrase", "Growth matters more")
 	requireReviewName(t, scene1Phrase.ID, "growth-matters-more", "phrase", "short_phrase")
 	require.Equal(t, int64(7900), scene1Phrase.StartMs, "scene-1 follows scene-0's certified audio, including its display tail")
-	require.Equal(t, int64(8200), scene1Phrase.EndMs)
+	require.Equal(t, int64(8500), scene1Phrase.EndMs, "phrase timing follows the aligned audio word boundary")
 
 	var person capmodel.OverlayItem
 	personFound := false

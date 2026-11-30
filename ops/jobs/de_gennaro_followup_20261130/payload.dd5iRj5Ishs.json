@@ -1,0 +1,140 @@
+{
+  "concurrency": 3,
+  "destination": {
+    "create_subfolder": false,
+    "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+  },
+  "force_keyframes": true,
+  "keep_audio": true,
+  "segments": [
+    {
+      "category": "inchiesta",
+      "start": "00:35",
+      "end": "01:21",
+      "name": "Gianni De Gennaro al vertice dei servizi segreti DIS e l'accusa di depistaggio sulla Diaz",
+      "summary": "Inquadramento del ruolo di Gianni De Gennaro alla guida del coordinamento dei servizi segreti DIS e delle accuse di depistaggio relative al pestaggio di 93 manifestanti nella scuola Diaz.",
+      "source_title": "De Gennaro e la macelleria messicana",
+      "topics": [
+        "Gianni De Gennaro servizi segreti DIS depistaggio scuola Diaz 21 luglio 2001 G8 Genova"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "02:13",
+      "end": "02:54",
+      "name": "I vertici dei servizi segreti sotto processo: De Gennaro e il generale Mario Mori",
+      "summary": "Panoramica sui vertici dell'intelligence italiana sotto processo, citando il generale Mario Mori imputato a Palermo per la mancata cattura di Provenzano e la fuga di notizie che portò all'omicidio di un pentito.",
+      "source_title": "De Gennaro e la macelleria messicana",
+      "topics": [
+        "Servizi segreti civili militari Gianni De Gennaro Mario Mori processo Palermo mancata cattura Bernardo Provenzano fuga notizie pentito"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "03:00",
+      "end": "03:45",
+      "name": "Il generale Pollari, i dossier illegali e il sequestro Abu Omar con la CIA",
+      "summary": "Le imputazioni a carico del capo del SISMI Nicolò Pollari per i dossieraggi illegali contro magistrati e giornalisti e per la complicità nel sequestro CIA-SISMI dell'imam Abu Omar.",
+      "source_title": "De Gennaro e la macelleria messicana",
+      "topics": [
+        "Nicolò Pollari SISMI Pio Pompa dossier illegali sequestro Abu Omar CIA tortura Egitto"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "05:31",
+      "end": "06:16",
+      "name": "L'intercettazione chiave: il capo De Gennaro mi ha detto di fare marcia indietro",
+      "summary": "Il contenuto della telefonata intercettata tra il questore Colucci e il capo della Digos Mortola, in cui emerge l'ordine di De Gennaro di aggiustare il tiro per proteggere i vertici della polizia.",
+      "source_title": "De Gennaro e la macelleria messicana",
+      "topics": [
+        "Intercettazione Francesco Colucci Spartaco Mortola Gianni De Gennaro depistaggio Diaz catena comando"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "10:59",
+      "end": "11:42",
+      "name": "Le false molotov alla Diaz e la pressione sulla stampa",
+      "summary": "La ricostruzione dell'introduzione delle due bottiglie molotov nella scuola Diaz da parte della polizia per giustificare il blitz e la successiva copertura mediatica.",
+      "source_title": "De Gennaro e la macelleria messicana",
+      "topics": [
+        "Scuola Diaz false molotov polizia scena delitto Colucci Mortola De Gennaro depistaggio"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "11:42",
+      "end": "12:27",
+      "name": "I complimenti di De Gennaro dopo la ritrattazione e la sostituzione del vice capo Andreassi",
+      "summary": "L'intercettazione in cui Colucci riferisce i complimenti ricevuti da De Gennaro dopo averlo scagionato in aula e la rimozione del vice capo Andreassi sostituendolo con il direttore del CESIS Arnaldo La Barbera.",
+      "source_title": "De Gennaro e la macelleria messicana",
+      "topics": [
+        "Francesco Colucci Gianni De Gennaro ritrattazione processo Diaz Antonino Andreassi Arnaldo La Barbera CESIS"
+      ]
+    },
+    {
+      "category": "hook_15s",
+      "start": "00:35",
+      "end": "00:46",
+      "name": "Hook servizi segreti: De Gennaro coordinava i servizi segreti",
+      "summary": "Identificazione immediata del ruolo di vertice di Gianni De Gennaro nel coordinamento dei servizi segreti italiani.",
+      "source_title": "De Gennaro e la macelleria messicana",
+      "topics": [
+        "Gianni De Gennaro capo servizi segreti DIS"
+      ],
+      "hook": "Identificazione immediata del ruolo di vertice di Gianni De Gennaro nel coordinamento dei servizi segreti italiani."
+    },
+    {
+      "category": "hook_15s",
+      "start": "02:30",
+      "end": "02:44",
+      "name": "Hook mafia e servizi: Mario Mori imputato per favoreggiamento alla mafia",
+      "summary": "Riferimento diretto al processo contro l'ex capo dei servizi civili Mario Mori per la mancata cattura di Bernardo Provenzano.",
+      "source_title": "De Gennaro e la macelleria messicana",
+      "topics": [
+        "Mario Mori servizi segreti favoreggiamento mafia mancata cattura Provenzano"
+      ],
+      "hook": "Riferimento diretto al processo contro l'ex capo dei servizi civili Mario Mori per la mancata cattura di Bernardo Provenzano."
+    },
+    {
+      "category": "hook_15s",
+      "start": "03:45",
+      "end": "03:55",
+      "name": "Hook sistema: i vertici dei servizi segreti sotto processo",
+      "summary": "Sintesi ad alto impatto sullo stato dei vertici dell'intelligence italiana coinvolti in procedimenti penali.",
+      "source_title": "De Gennaro e la macelleria messicana",
+      "topics": [
+        "Vertici servizi segreti italiani sotto processo reati"
+      ],
+      "hook": "Sintesi ad alto impatto sullo stato dei vertici dell'intelligence italiana coinvolti in procedimenti penali."
+    },
+    {
+      "category": "hook_15s",
+      "start": "05:44",
+      "end": "05:56",
+      "name": "Hook intercettazione: De Gennaro mi ha detto di fare marcia indietro",
+      "summary": "La frase chiave intercettata che inchioderebbe il vertice della polizia nel tentativo di depistaggio.",
+      "source_title": "De Gennaro e la macelleria messicana",
+      "topics": [
+        "Intercettazione Colucci De Gennaro marcia indietro depistaggio"
+      ],
+      "hook": "La frase chiave intercettata che inchioderebbe il vertice della polizia nel tentativo di depistaggio."
+    },
+    {
+      "category": "hook_15s",
+      "start": "11:42",
+      "end": "11:56",
+      "name": "Hook copertura: dopo averlo scagionato in aula, De Gennaro mi ha fatto i complimenti",
+      "summary": "Il retroscena intercettato subito dopo la falsa testimonianza in aula per salvare la catena di comando.",
+      "source_title": "De Gennaro e la macelleria messicana",
+      "topics": [
+        "Colucci ritrattazione aula complimenti De Gennaro"
+      ],
+      "hook": "Il retroscena intercettato subito dopo la falsa testimonianza in aula per salvare la catena di comando."
+    }
+  ],
+  "strategy": "verify",
+  "url": "https://www.youtube.com/watch?v=dd5iRj5Ishs",
+  "write_summary": true
+}

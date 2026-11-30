@@ -15,10 +15,14 @@ import (
 )
 
 const (
-	EnvInteractiveWorkers     = "PIPELINEGEN_INTERACTIVE_WORKERS"
-	EnvFeederWorkers          = "PIPELINEGEN_FEEDER_WORKERS"
-	DefaultInteractiveWorkers = 2
-	DefaultFeederWorkers      = 2
+	EnvInteractiveWorkers         = "PIPELINEGEN_INTERACTIVE_WORKERS"
+	EnvFeederWorkers              = "PIPELINEGEN_FEEDER_WORKERS"
+	EnvYouTubeExtractWorkers      = "PIPELINEGEN_YOUTUBE_EXTRACT_WORKERS"
+	EnvTextMaterializeWorkers     = "PIPELINEGEN_TEXT_MATERIALIZE_WORKERS"
+	DefaultInteractiveWorkers     = 2
+	DefaultFeederWorkers          = 2
+	DefaultYouTubeExtractWorkers  = 2
+	DefaultTextMaterializeWorkers = 2
 )
 
 // ClipRenderPhaseScope derives both sides of the general/settle pool split
@@ -43,6 +47,46 @@ func FeederJobTypes() []string {
 
 func FeederWorkerBudget() int {
 	return workerBudget(EnvFeederWorkers, DefaultFeederWorkers)
+}
+
+// ExtractWorkerBudget and TextMaterializeWorkerBudget split the former shared
+// feeder lane. The legacy PIPELINEGEN_FEEDER_WORKERS setting remains a
+// compatible aggregate override when neither new per-lane setting is set.
+func ExtractWorkerBudget() int {
+	extract, _ := feederLaneBudgets()
+	return extract
+}
+
+func TextMaterializeWorkerBudget() int {
+	_, materialize := feederLaneBudgets()
+	return materialize
+}
+
+func feederLaneBudgets() (int, int) {
+	extractSet := strings.TrimSpace(os.Getenv(EnvYouTubeExtractWorkers)) != ""
+	materializeSet := strings.TrimSpace(os.Getenv(EnvTextMaterializeWorkers)) != ""
+	if !extractSet && !materializeSet {
+		if strings.TrimSpace(os.Getenv(EnvFeederWorkers)) == "" {
+			return DefaultYouTubeExtractWorkers, DefaultTextMaterializeWorkers
+		}
+		legacy := FeederWorkerBudget()
+		if legacy <= 0 {
+			return 0, 0
+		}
+		if legacy == 1 {
+			return 1, 1
+		}
+		return legacy / 2, (legacy + 1) / 2
+	}
+	extract := workerBudget(EnvYouTubeExtractWorkers, 0)
+	materialize := workerBudget(EnvTextMaterializeWorkers, 0)
+	if !extractSet {
+		extract = DefaultYouTubeExtractWorkers
+	}
+	if !materializeSet {
+		materialize = DefaultTextMaterializeWorkers
+	}
+	return extract, materialize
 }
 
 func workerBudget(env string, defaultBudget int) int {
@@ -74,10 +118,11 @@ func GeneralPoolJobTypes() []string {
 			excluded[typ] = true
 		}
 	}
-	if FeederWorkerBudget() > 0 {
-		for _, typ := range FeederJobTypes() {
-			excluded[typ] = true
-		}
+	if ExtractWorkerBudget() > 0 {
+		excluded[job.TypeYouTubeClipExtract] = true
+	}
+	if TextMaterializeWorkerBudget() > 0 {
+		excluded[job.TypeAssetTextMaterialize] = true
 	}
 	out := make([]string, 0, len(all))
 	for _, typ := range all {

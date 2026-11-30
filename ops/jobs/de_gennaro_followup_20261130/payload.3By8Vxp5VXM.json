@@ -1,0 +1,198 @@
+{
+  "concurrency": 3,
+  "destination": {
+    "create_subfolder": false,
+    "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+  },
+  "force_keyframes": true,
+  "keep_audio": true,
+  "segments": [
+    {
+      "category": "inchiesta",
+      "start": "00:00",
+      "end": "00:56",
+      "name": "Annuncio della morte di Gianni De Gennaro e il legame con l'inchiesta sul depistaggio",
+      "summary": "Nota introduttiva della redazione sulla morte dell'ex capo della Polizia Gianni De Gennaro, avvenuta una settimana dopo la notizia della sua iscrizione nel registro degli indagati a Caltanissetta per il depistaggio di via D'Amelio.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Gianni De Gennaro morte Montiano Toscana Procura Caltanissetta depistaggio strage via D’Amelio"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "05:18",
+      "end": "09:05",
+      "name": "Il rapporto con Salvatore Contorno, la svolta di De Gennaro e le fughe di notizie su Berlusconi e Dell'Utri",
+      "summary": "Ricostruzione del ruolo di De Gennaro nella gestione del pentito Contorno e delle accuse della Procura di Caltanissetta su presunte fughe di notizie riguardanti le dichiarazioni di Salvatore Cancemi su Berlusconi e Dell'Utri.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Gianni De Gennaro Salvatore Contorno Pizza Connection DIA Salvatore Cancemi Silvio Berlusconi Marcello Dell’Utri Caltanissetta"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "09:24",
+      "end": "11:45",
+      "name": "Il fallito attentato dell'Addaura a Falcone e le menti raffinatissime",
+      "summary": "Cusimano ricorda il fallito attentato all'Addaura del 1989, la celebre frase di Falcone sulle menti raffinatissime e i ragionamenti riservati tra Falcone e De Gennaro sugli scenari dietro le stragi.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Attentato Addaura 1989 Giovanni Falcone menti raffinatissime Gianni De Gennaro Saverio Lodato"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "15:25",
+      "end": "18:15",
+      "name": "La regia altra, i depistaggi di Stato e gli strumenti dei servizi segreti",
+      "summary": "Analisi sulla presenza di una regia esterna dietro le stragi e i depistaggi, sottolineando come la manipolazione e l'inquinamento delle prove siano metodi tipici tanto della mafia quanto dei servizi segreti.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Regia altra stragi strategia tensione Arnaldo La Barbera depistaggio servizi segreti"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "18:15",
+      "end": "23:12",
+      "name": "Il rientro armato di Salvatore Contorno a Palermo, gli 11 omicidi, i ricatti e l'hard disk rubato",
+      "summary": "Il nodo centrale dell'inchiesta: il ritorno clandestino e armato di Contorno a Palermo nel 1989 sotto la gestione di La Barbera e De Gennaro, il sospetto coinvolgimento negli omicidi contro i Corleonesi, i ricatti incrociati e il misterioso furto di un hard disk con le intercettazioni.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Salvatore Contorno rientro Palermo 1989 Arnaldo La Barbera Gianni De Gennaro 11 omicidi Gaetano Grado ricatti hard disk"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "23:39",
+      "end": "26:22",
+      "name": "Il mistero dell'Agenda Rossa, il carabiniere Arcangioli e l'ipotesi della copia in mano a De Gennaro",
+      "summary": "Ricostruzione della sparizione della borsa di Borsellino in via D'Amelio per mano del carabiniere Arcangioli e discussione dell'ipotesi investigativa secondo cui De Gennaro avrebbe posseduto una scansione dell'Agenda Rossa.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Agenda Rossa Paolo Borsellino via D’Amelio Giovanni Arcangioli Giuseppe Ayala Gianni De Gennaro Arnaldo La Barbera Lucia Borsellino"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "26:33",
+      "end": "30:08",
+      "name": "Lo scontro tra Polizia e Carabinieri, il generale Mario Mori e le lettere del Corvo",
+      "summary": "Riflessione sulle tensioni storiche tra apparati dello Stato (Polizia vs Carabinieri/ROS di Mario Mori) e sul filo che collega l'attuale indagine sulle lettere anonime del Corvo riguardo alla gestione di Contorno.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Trattativa Stato Mafia Carabinieri Polizia Mario Mori ROS Commissione Antimafia lettere Corvo Salvatore Contorno"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "start": "33:25",
+      "end": "34:31",
+      "name": "Il filo rosso tra le stragi del 92-93 e l'omicidio del padre dei fratelli Graviano",
+      "summary": "Cusimano evidenzia la connessione profonda tra le stragi del 1992 e 1993, indicando nell'omicidio del padre dei fratelli Graviano (avvenuto nel 1989) una pista chiave per comprendere gli equilibri di quella stagione.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Stragi 1992 1993 fratelli Graviano Giuseppe Graviano omicidio padre 1989 Procura Caltanissetta"
+      ]
+    },
+    {
+      "category": "hook_15s",
+      "start": "00:35",
+      "end": "00:50",
+      "name": "Hook cronaca: la morte di De Gennaro una settimana dopo l'avviso di garanzia",
+      "summary": "La notizia della morte di De Gennaro arrivata esattamente a sette giorni dalla diffusione degli atti sull'indagine per il depistaggio di via D'Amelio.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Gianni De Gennaro morte indagato depistaggio via D’Amelio Caltanissetta"
+      ],
+      "hook": "La notizia della morte di De Gennaro arrivata esattamente a sette giorni dalla diffusione degli atti sull'indagine per il depistaggio di via D'Amelio."
+    },
+    {
+      "category": "hook_15s",
+      "start": "07:38",
+      "end": "07:52",
+      "name": "Hook potere: ha disinnescato l'inchiesta sui legami tra Berlusconi, Dell'Utri e la mafia",
+      "summary": "Sintesi dell'accusa mossa a De Gennaro di aver fatto filtrare notizie riservate per fermare l'indagine sui rapporti tra mafia e politica.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Gianni De Gennaro fuga notizie Berlusconi Dell’Utri mafia"
+      ],
+      "hook": "Sintesi dell'accusa mossa a De Gennaro di aver fatto filtrare notizie riservate per fermare l'indagine sui rapporti tra mafia e politica."
+    },
+    {
+      "category": "hook_15s",
+      "start": "15:34",
+      "end": "15:48",
+      "name": "Hook stragi: abbiamo sempre pensato che ci fosse una regia altra",
+      "summary": "Affermazione netta sull'esistenza di mandanti esterni e di una strategia della tensione dietro le stragi mafiose.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Regia altra stragi mafia strategia tensione"
+      ],
+      "hook": "Affermazione netta sull'esistenza di mandanti esterni e di una strategia della tensione dietro le stragi mafiose."
+    },
+    {
+      "category": "hook_15s",
+      "start": "17:58",
+      "end": "18:08",
+      "name": "Hook servizi segreti: strumenti propri della mafia ma anche dei servizi segreti",
+      "summary": "Collegamento diretto tra le tecniche di depistaggio usate nelle stragi e i metodi dei servizi segreti.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Servizi segreti mafia depistaggio manipolazione"
+      ],
+      "hook": "Collegamento diretto tra le tecniche di depistaggio usate nelle stragi e i metodi dei servizi segreti."
+    },
+    {
+      "category": "hook_15s",
+      "start": "18:24",
+      "end": "18:38",
+      "name": "Hook Contorno: tornò armato a Palermo affidato a La Barbera e De Gennaro",
+      "summary": "Il cuore del mistero sul ritorno clandestino di Contorno a Palermo sotto la sorveglianza dei vertici della Polizia.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Salvatore Contorno ritorno Palermo armi Arnaldo La Barbera Gianni De Gennaro"
+      ],
+      "hook": "Il cuore del mistero sul ritorno clandestino di Contorno a Palermo sotto la sorveglianza dei vertici della Polizia."
+    },
+    {
+      "category": "hook_15s",
+      "start": "20:07",
+      "end": "20:21",
+      "name": "Hook gialli di Stato: hanno buttato le carte e rubato solo l'hard disk",
+      "summary": "Il dettaglio inquietante sul furto mirato di un hard disk contenente le trascrizioni relative alla gestione del pentito Contorno.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Furto hard disk intercettazioni Salvatore Contorno De Gennaro"
+      ],
+      "hook": "Il dettaglio inquietante sul furto mirato di un hard disk contenente le trascrizioni relative alla gestione del pentito Contorno."
+    },
+    {
+      "category": "hook_15s",
+      "start": "25:28",
+      "end": "25:41",
+      "name": "Hook Agenda Rossa: si dice che De Gennaro avesse una copia dell'Agenda Rossa",
+      "summary": "L'ipotesi investigativa secondo cui l'ex capo della Polizia avrebbe conservato una scansione della sparita Agenda Rossa di Borsellino.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Agenda Rossa scansione copia Gianni De Gennaro Paolo Borsellino"
+      ],
+      "hook": "L'ipotesi investigativa secondo cui l'ex capo della Polizia avrebbe conservato una scansione della sparita Agenda Rossa di Borsellino."
+    },
+    {
+      "category": "hook_15s",
+      "start": "28:36",
+      "end": "28:49",
+      "name": "Hook Corvo: l'indagine sta ripercorrendo le indicazioni del Corvo",
+      "summary": "Rivelazione sul fatto che le nuove inchieste sui depistaggi ricalcano le accuse contenute nelle celebri lettere anonime del Corvo del 1989.",
+      "source_title": "S02E42 Duemila Secondi, Salvatore Cusimano: Ecco chi era Gianni De Gennaro",
+      "topics": [
+        "Lettere Corvo Palermo indagine Caltanissetta Contorno"
+      ],
+      "hook": "Rivelazione sul fatto che le nuove inchieste sui depistaggi ricalcano le accuse contenute nelle celebri lettere anonime del Corvo del 1989."
+    }
+  ],
+  "strategy": "verify",
+  "url": "https://www.youtube.com/watch?v=3By8Vxp5VXM",
+  "write_summary": true
+}

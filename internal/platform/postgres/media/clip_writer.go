@@ -391,6 +391,12 @@ func metadataPatchFromCanonical(m youtubetypes.CanonicalClipMetadata, out map[st
 	if m.SourceProvider != "" {
 		out["source_provider"] = m.SourceProvider
 	}
+	if m.Language != "" {
+		out["language"] = m.Language
+	}
+	if m.OriginalLanguage != "" {
+		out["original_language"] = m.OriginalLanguage
+	}
 	if m.VideoID != "" {
 		// source_video_id is the canonical provenance key; video_id is
 		// retained as a legacy alias for older consumers (e.g.

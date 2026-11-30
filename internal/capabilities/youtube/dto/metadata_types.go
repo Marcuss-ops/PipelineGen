@@ -303,6 +303,9 @@ type CanonicalClipMetadata struct {
 	// transcript (e.g. "en"). Populated from asset_text_tracks where
 	// is_original=1, or from the source language in the payload.
 	OriginalLanguage string `json:"original_language,omitempty"`
+	// Language mirrors the original transcript language in asset-level
+	// metadata for catalog filters and downstream materialization jobs.
+	Language string `json:"language,omitempty"`
 
 	// AvailableLanguages is the list of BCP-47 language codes for
 	// which text tracks exist (e.g. ["en", "it", "pt-BR"]).

@@ -1,0 +1,125 @@
+{
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "url": "https://www.youtube.com/watch?v=kjV3iAPKTik",
+  "segments": [
+    {
+      "start": "00:36",
+      "end": "00:51",
+      "name": "Lo sfogo sul famoso caffè di Unica",
+      "category": "hook_15s",
+      "source_title": "Totti ha sempre messo le corna, prima Ilary e ora Noemi — Fabrizio Corona svela la verità",
+      "summary": "Fabrizio Corona attacca il primo documentario di Ilary Blasi accusandola di aver raccontato la bugia del caffè a fronte di una relazione durata mesi.",
+      "topics": [
+        "Fabrizio Corona Unica Ilary Blasi documentario caffè tradimento Cristiano Iovino"
+      ],
+      "hook": "Fabrizio Corona attacca il primo documentario di Ilary Blasi accusandola di aver raccontato la bugia del caffè a fronte di una relazione durata mesi."
+    },
+    {
+      "start": "02:31",
+      "end": "02:46",
+      "name": "I tradimenti seriali di Totti",
+      "category": "hook_15s",
+      "source_title": "Totti ha sempre messo le corna, prima Ilary e ora Noemi — Fabrizio Corona svela la verità",
+      "summary": "Corona sostiene che Francesco Totti abbia sempre tradito Ilary Blasi senza volerla lasciare e che oggi stia replicando lo stesso schema.",
+      "topics": [
+        "Francesco Totti Ilary Blasi Noemi Bocchi tradimenti libro Fabrizio Corona esclusiva"
+      ],
+      "hook": "Corona sostiene che Francesco Totti abbia sempre tradito Ilary Blasi senza volerla lasciare e che oggi stia replicando lo stesso schema."
+    },
+    {
+      "start": "03:01",
+      "end": "03:12",
+      "name": "Il sistema identico con Noemi",
+      "category": "hook_15s",
+      "source_title": "Totti ha sempre messo le corna, prima Ilary e ora Noemi — Fabrizio Corona svela la verità",
+      "summary": "Secondo Corona, Totti ha semplicemente sostituito Ilary con Noemi mantenendo intatti abitudini, amicizie e dinamiche quotidiane.",
+      "topics": [
+        "Francesco Totti sostituzione Ilary Blasi Noemi Bocchi routine abitudini sistema"
+      ],
+      "hook": "Secondo Corona, Totti ha semplicemente sostituito Ilary con Noemi mantenendo intatti abitudini, amicizie e dinamiche quotidiane."
+    },
+    {
+      "start": "04:50",
+      "end": "05:05",
+      "name": "Il Capitano continua a tradire",
+      "category": "hook_15s",
+      "source_title": "Totti ha sempre messo le corna, prima Ilary e ora Noemi — Fabrizio Corona svela la verità",
+      "summary": "Corona chiude la sua analisi affermando che Totti non ha cambiato stile di vita e continua a tradire anche la nuova compagna.",
+      "topics": [
+        "Francesco Totti capitano Roma tradimenti Noemi Bocchi vita privata"
+      ],
+      "hook": "Corona chiude la sua analisi affermando che Totti non ha cambiato stile di vita e continua a tradire anche la nuova compagna."
+    },
+    {
+      "start": "05:33",
+      "end": "05:48",
+      "name": "L'annuncio delle foto in albergo",
+      "category": "hook_15s",
+      "source_title": "Totti ha sempre messo le corna, prima Ilary e ora Noemi — Fabrizio Corona svela la verità",
+      "summary": "Anticipazione sull'uscita imminente su un giornale nazionale di fotografie che ritrarrebbero Totti entrare in albergo con un'altra donna.",
+      "topics": [
+        "Paparazzate foto giornale nazionale Francesco Totti albergo tradimento Noemi Bocchi"
+      ],
+      "hook": "Anticipazione sull'uscita imminente su un giornale nazionale di fotografie che ritrarrebbero Totti entrare in albergo con un'altra donna."
+    },
+    {
+      "start": "00:00",
+      "end": "00:56",
+      "name": "L'attacco al documentario Unica di Ilary Blasi",
+      "category": "inchiesta",
+      "source_title": "Totti ha sempre messo le corna, prima Ilary e ora Noemi — Fabrizio Corona svela la verità",
+      "summary": "Partendo dall'uscita di Unica 2, Fabrizio Corona critica aspramente il primo docufilm di Ilary Blasi definendo una presa in giro la versione dell'incontro per un semplice caffè.",
+      "topics": [
+        "Ilary Blasi Unica Unica 2 Netflix caffè Fabrizio Corona podcast Gurulandia critica documentario"
+      ]
+    },
+    {
+      "start": "01:50",
+      "end": "02:48",
+      "name": "I soprannomi e la dinamica Totti-Ilary-Noemi",
+      "category": "inchiesta",
+      "source_title": "Totti ha sempre messo le corna, prima Ilary e ora Noemi — Fabrizio Corona svela la verità",
+      "summary": "Anticipando i temi di Unica 2, Corona introduce i protagonisti usando il soprannome 'giuggiolone' e afferma che Totti non avrebbe mai lasciato Ilary nonostante i tradimenti.",
+      "topics": [
+        "Unica 2 processo separazione Francesco Totti Ilary Blasi Bastian Muller giuggiolone Noemi Bocchi"
+      ]
+    },
+    {
+      "start": "02:48",
+      "end": "03:30",
+      "name": "La ricostruzione dello stesso schema con Noemi Bocchi",
+      "category": "inchiesta",
+      "source_title": "Totti ha sempre messo le corna, prima Ilary e ora Noemi — Fabrizio Corona svela la verità",
+      "summary": "Corona spiega che, iniziata la relazione con Noemi Bocchi, Totti ha ricreato esattamente lo stesso sistema di vita e frequentazioni che aveva con Ilary.",
+      "topics": [
+        "Francesco Totti Noemi Bocchi Ilary Blasi routine amici casa libro Fabrizio Corona"
+      ]
+    },
+    {
+      "start": "04:13",
+      "end": "05:07",
+      "name": "La sostituzione e le presunte nuove scappatelle",
+      "category": "inchiesta",
+      "source_title": "Totti ha sempre messo le corna, prima Ilary e ora Noemi — Fabrizio Corona svela la verità",
+      "summary": "Nel giro di un mese Totti avrebbe riproposto identiche modalità nella gestione dei figli e delle abitazioni, continuando però a tradire anche Noemi.",
+      "topics": [
+        "Francesco Totti gestione figli due case abitudini tradimenti Noemi Bocchi capitano Roma"
+      ]
+    },
+    {
+      "start": "05:07",
+      "end": "06:23",
+      "name": "Lo scoop delle foto in albergo e la programmazione",
+      "category": "inchiesta",
+      "source_title": "Totti ha sempre messo le corna, prima Ilary e ora Noemi — Fabrizio Corona svela la verità",
+      "summary": "Corona rivela che il giovedì successivo usciranno su un quotidiano nazionale le foto di Totti in albergo con una ragazza confermata come testimone, spingendo la redazione ad anticipare l'uscita della puntata.",
+      "topics": [
+        "Uscita libro febbraio scoop giornale nazionale giovedì foto albergo complice tradimento Noemi Bocchi"
+      ]
+    }
+  ]
+}

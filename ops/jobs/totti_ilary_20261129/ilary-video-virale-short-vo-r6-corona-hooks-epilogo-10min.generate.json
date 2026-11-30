@@ -1,0 +1,969 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "ilary-short-vo-r6-corona-hooks-epilogo10m-20261130",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "ilary-short-voiceover-r6-corona-hooks-epilogo-10min",
+      "project": "ilary_totti_sketch_satira_20261129",
+      "title": "Ilary Blasi reagisce al “video hot” di Totti? La ricostruzione e i fatti",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Leggero, brillante e pop; ritmo vivace, battute brevi, nessun tono da inchiesta.",
+      "style": "Video pop in italiano, tono colloquiale e leggero, ritmo vivace e battute brevi. Ogni introduzione narrata prima di una clip contiene 15–35 parole; unica eccezione: l’epilogo conclusivo, 1.400–1.600 parole. Le cinque clip hook iniziali sono complete e senza voiceover. Ordina le clip dalla più interessante alla più leggera. Attribuisci le affermazioni a chi parla: le dichiarazioni di Corona sono sue versioni, non fatti accertati. La reazione di Ilary al titolo è immaginaria; il filmato pubblico mostrato è quello della maglia “Sei Unica”, non materiale intimo. Non inventare citazioni, prove o reazioni reali. Tono divertente, non investigativo e senza chiamare il video satira.",
+      "source": {
+        "type": "clips",
+        "topic": "Ilary Blasi reagisce al “video hot” di Totti? La ricostruzione e i fatti",
+        "source_text": "Ricostruzione immaginaria per intrattenimento: la reazione di Ilary al titolo non è reale e il filmato pubblico è quello della maglia “Sei Unica”, non un video intimo. Le clip fresche di Fabrizio Corona sono commenti e versioni pubbliche: attribuirgli ogni affermazione e non presentarla come fatto accertato. Tono pop, leggero e divertente, non investigativo.",
+        "clip_ids": [
+          "manual_780874f97863",
+          "manual_9ac6341a002b",
+          "yt_TP1mShMhgzE_70_84_v1",
+          "yt_TP1mShMhgzE_49_62_v1",
+          "yt_J7GpwFrGsiU_0_13_v1",
+          "yt_TP1mShMhgzE_49_96_v1",
+          "manual_3bb01fdbdff9",
+          "yt_TP1mShMhgzE_0_44_v1",
+          "yt_t5m6hgzVInU_1936_1990_v1",
+          "yt_J7GpwFrGsiU_4907_4953_v1",
+          "yt_t5m6hgzVInU_1064_1116_v1",
+          "yt_J7GpwFrGsiU_1428_1485_v1",
+          "yt_J7GpwFrGsiU_962_1022_v1",
+          "yt_J7GpwFrGsiU_791_851_v1",
+          "yt_J7GpwFrGsiU_3410_3469_v1",
+          "yt_J7GpwFrGsiU_1975_2035_v1",
+          "yt_J7GpwFrGsiU_2287_2342_v1",
+          "yt_J7GpwFrGsiU_446_503_v1",
+          "yt_J7GpwFrGsiU_105_157_v1",
+          "yt_J7GpwFrGsiU_4010_4069_v1",
+          "yt_k9FS4UZPVVI_259_309_v1",
+          "yt_k9FS4UZPVVI_3035_3093_v1",
+          "yt_k9FS4UZPVVI_1231_1282_v1",
+          "yt_k9FS4UZPVVI_332_385_v1",
+          "yt_t5m6hgzVInU_764_816_v1",
+          "yt_k9FS4UZPVVI_1460_1513_v1",
+          "yt_k9FS4UZPVVI_1650_1709_v1",
+          "yt_k9FS4UZPVVI_3358_3403_v1",
+          "yt_k9FS4UZPVVI_90_145_v1",
+          "yt_rLccejx00HA_0_59_v1",
+          "yt_rLccejx00HA_225_273_v1",
+          "yt_k9FS4UZPVVI_831_883_v1",
+          "yt_k9FS4UZPVVI_2297_2344_v1",
+          "yt_k9FS4UZPVVI_2208_2254_v1",
+          "yt_k9FS4UZPVVI_663_704_v1"
+        ],
+        "num_clips": 35,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2250,
+        "min_words": 1800,
+        "segment_words": 25,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "hook-completo-01",
+            "kind": "clip",
+            "topic": "Corona si offre di testimoniare per Ilary",
+            "clip_ids": [
+              "manual_780874f97863"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Corona si rivolge direttamente a Ilary e propone la propria versione pubblica: una dichiarazione sua, non un fatto accertato."
+          },
+          {
+            "id": "hook-completo-02",
+            "kind": "clip",
+            "topic": "Corona annuncia la testimonianza di Iovino",
+            "clip_ids": [
+              "manual_9ac6341a002b"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Corona presenta la propria versione sulla testimonianza di Cristiano Iovino; la clip mostra le sue parole, non un verdetto."
+          },
+          {
+            "id": "hook-completo-03",
+            "kind": "clip",
+            "topic": "Ilary risponde a Corona in diretta",
+            "clip_ids": [
+              "yt_TP1mShMhgzE_70_84_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Ilary interrompe Corona durante un confronto televisivo pubblico."
+          },
+          {
+            "id": "hook-completo-04",
+            "kind": "clip",
+            "topic": "Ilary contesta il racconto di Corona",
+            "clip_ids": [
+              "yt_TP1mShMhgzE_49_62_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Ilary replica a Corona durante lo scambio in diretta."
+          },
+          {
+            "id": "hook-completo-05",
+            "kind": "clip",
+            "topic": "Totti chiarisce la maglia “Sei Unica”",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_0_13_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Totti spiega pubblicamente a chi fosse dedicata la maglia."
+          },
+          {
+            "id": "capitolo-23",
+            "kind": "narration",
+            "topic": "Come distinguere il confronto pubblico dalle ipotesi del titolo",
+            "source_text": "La reazione di Ilary evocata dal titolo è immaginaria; il filmato pubblico è quello della maglia “Sei Unica”. Le accuse di Corona restano attribuite a lui.",
+            "clip_ids": [
+              "yt_TP1mShMhgzE_49_96_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-23",
+            "kind": "clip",
+            "topic": "Ilary contesta Corona",
+            "clip_ids": [
+              "yt_TP1mShMhgzE_49_96_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-31",
+            "kind": "narration",
+            "topic": "Corona critica il docufilm Unica e il racconto del caffè",
+            "source_text": "Corona critica la versione del caffè raccontata in Unica: è un suo giudizio pubblico, non una sentenza. Commentiamo il contrasto con leggerezza, senza ripetere accuse come fatti.",
+            "clip_ids": [
+              "manual_3bb01fdbdff9"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-31",
+            "kind": "clip",
+            "topic": "Corona critica il docufilm Unica e il racconto del caffè",
+            "clip_ids": [
+              "manual_3bb01fdbdff9"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-04",
+            "kind": "narration",
+            "topic": "Il confronto con Corona",
+            "source_text": "Ilary affronta Corona in TV. Ricorda che questa clip non riguarda il video della maglia né una reazione recente.",
+            "clip_ids": [
+              "yt_TP1mShMhgzE_0_44_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Il confronto con Corona",
+            "clip_ids": [
+              "yt_TP1mShMhgzE_0_44_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-11",
+            "kind": "narration",
+            "topic": "Corona al Grande Fratello VIP",
+            "source_text": "Corona racconta lo scontro televisivo con Ilary. Mantieni separate le versioni e non collegarlo al filmato virale.",
+            "clip_ids": [
+              "yt_t5m6hgzVInU_1936_1990_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-11",
+            "kind": "clip",
+            "topic": "Corona al Grande Fratello VIP",
+            "clip_ids": [
+              "yt_t5m6hgzVInU_1936_1990_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-01",
+            "kind": "narration",
+            "topic": "Il video della maglia",
+            "source_text": "Il filmato pubblico mostra la maglia “Sei Unica”, non contenuti privati. La reazione del titolo è immaginaria; Totti dice che era per la Curva.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4907_4953_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Il video della maglia",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4907_4953_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-12",
+            "kind": "narration",
+            "topic": "Come nasce il racconto della maglia",
+            "source_text": "Corona commenta la storia mediatica della maglia. Confronta la sua lettura con la spiegazione di Totti, senza verdetti.",
+            "clip_ids": [
+              "yt_t5m6hgzVInU_1064_1116_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-12",
+            "kind": "clip",
+            "topic": "Come nasce il racconto della maglia",
+            "clip_ids": [
+              "yt_t5m6hgzVInU_1064_1116_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-25",
+            "kind": "narration",
+            "topic": "La festa dello scudetto",
+            "source_text": "Totti ricorda lo scudetto del 2001 e una notte in motorino. Racconto calcistico, senza aggiungere dettagli.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_1428_1485_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-25",
+            "kind": "clip",
+            "topic": "La festa dello scudetto",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_1428_1485_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-24",
+            "kind": "narration",
+            "topic": "La pressione del derby per un romano",
+            "source_text": "Totti racconta che fu vicino al Real Madrid e scelse di restare. Tono sportivo e leggero.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_962_1022_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-24",
+            "kind": "clip",
+            "topic": "La pressione del derby per un romano",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_962_1022_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-28",
+            "kind": "narration",
+            "topic": "Il cucchiaio contro Van der Sar a Euro 2000",
+            "source_text": "Totti racconta il rigore decisivo del 2006. Una presentazione sportiva breve, poi lascia spazio all’estratto.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_791_851_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-28",
+            "kind": "clip",
+            "topic": "Il cucchiaio contro Van der Sar a Euro 2000",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_791_851_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-29",
+            "kind": "narration",
+            "topic": "La doppietta contro il Torino",
+            "source_text": "Totti racconta una doppietta contro il Torino entrando dalla panchina. Tono divertito sui finali da film.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_3410_3469_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-29",
+            "kind": "clip",
+            "topic": "La doppietta contro il Torino",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_3410_3469_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-30",
+            "kind": "narration",
+            "topic": "La corsa scudetto del 2010 e la tensione negli spogliatoi",
+            "source_text": "Totti racconta le pressioni prima dell’ultimo derby. Attribuisci a lui la ricostruzione e resta sul calcio.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_1975_2035_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-30",
+            "kind": "clip",
+            "topic": "La corsa scudetto del 2010 e la tensione negli spogliatoi",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_1975_2035_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-27",
+            "kind": "narration",
+            "topic": "L’infortunio del 2006",
+            "source_text": "Totti ricorda l’infortunio e il recupero prima dei Mondiali. Spiega il contesto in una frase breve.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_2287_2342_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-27",
+            "kind": "clip",
+            "topic": "L’infortunio del 2006",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_2287_2342_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-26",
+            "kind": "narration",
+            "topic": "Il rapporto con Mazzone",
+            "source_text": "Totti ricorda Carlo Mazzone come una figura importante. Introduci il capitolo con calore, senza inventare citazioni.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_446_503_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-26",
+            "kind": "clip",
+            "topic": "Il rapporto con Mazzone",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_446_503_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-14",
+            "kind": "narration",
+            "topic": "La scelta della Roma",
+            "source_text": "Totti ricorda la scelta della Roma da ragazzo. Usa l’aneddoto per dare contesto al personaggio pubblico.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_105_157_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-14",
+            "kind": "clip",
+            "topic": "La scelta della Roma",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_105_157_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-07",
+            "kind": "narration",
+            "topic": "Il ritiro e la lettera",
+            "source_text": "Totti ricorda il ritiro e la lettera ai tifosi scritta insieme a Ilary. Non attribuire a lei reazioni inventate.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4010_4069_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Il ritiro e la lettera",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4010_4069_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-17",
+            "kind": "narration",
+            "topic": "La docuserie e i confessionali",
+            "source_text": "La clip racconta il taglio quotidiano della docuserie di Ilary. Confrontalo con i titoli rapidi dei social.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_259_309_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "La docuserie e i confessionali",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_259_309_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-21",
+            "kind": "narration",
+            "topic": "La busta bianca in diretta",
+            "source_text": "Ilary ricorda l’imprevisto della busta bianca al GF VIP. Tono da aneddoto televisivo, senza collegamenti inventati.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_3035_3093_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "La busta bianca in diretta",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_3035_3093_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-13",
+            "kind": "narration",
+            "topic": "Il sogno del Grande Fratello",
+            "source_text": "Ilary ricorda che a diciannove anni sognava di condurre il Grande Fratello. Tono pop, non inventare retroscena.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_1231_1282_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-13",
+            "kind": "clip",
+            "topic": "Il sogno del Grande Fratello",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_1231_1282_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-05",
+            "kind": "narration",
+            "topic": "Il sogno di condurre un reality",
+            "source_text": "Ilary parla del suo sogno televisivo. Una battuta sul confessionale, senza inventare programmi o dichiarazioni.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_332_385_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Il sogno di condurre un reality",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_332_385_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-08",
+            "kind": "narration",
+            "topic": "Gli inizi a Passaparola",
+            "source_text": "Corona racconta gli inizi televisivi di Ilary. Attribuisci a lui i dettagli e scherza sul quiz diventato gossip.",
+            "clip_ids": [
+              "yt_t5m6hgzVInU_764_816_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Gli inizi a Passaparola",
+            "clip_ids": [
+              "yt_t5m6hgzVInU_764_816_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-09",
+            "kind": "narration",
+            "topic": "Gli anni da Letterina",
+            "source_text": "Ilary ricorda Passaparola e il coreografo Brian Garrison. Una battuta sulle coreografie, poi la clip completa.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_1460_1513_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "Gli anni da Letterina",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_1460_1513_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-10",
+            "kind": "narration",
+            "topic": "Ilary rifiuta i programmi sportivi e sceglie Fabio Fazio",
+            "source_text": "Ilary parla di maternità e carriera televisiva. Dai spazio al suo lavoro senza inventare scene private.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_1650_1709_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "Ilary rifiuta i programmi sportivi e sceglie Fabio Fazio",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_1650_1709_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-20",
+            "kind": "narration",
+            "topic": "Lo share e Star in the Star",
+            "source_text": "Ilary ricorda un programma e il suo rapporto con gli ascolti. Una battuta sul telecomando, poi estratto.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_3358_3403_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "Lo share e Star in the Star",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_3358_3403_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-06",
+            "kind": "narration",
+            "topic": "Ilary e il podcast",
+            "source_text": "Ilary parla di podcast e social. Distingui le sue parole reali dai commenti ipotetici della nostra ricostruzione.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_90_145_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Ilary e il podcast",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_90_145_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-02",
+            "kind": "narration",
+            "topic": "La serie e le amicizie",
+            "source_text": "Ilary parla della serie e delle amicizie. Presentala come intervista pubblica, non come reazione reale al filmato.",
+            "clip_ids": [
+              "yt_rLccejx00HA_0_59_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "La serie e le amicizie",
+            "clip_ids": [
+              "yt_rLccejx00HA_0_59_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-22",
+            "kind": "narration",
+            "topic": "L’amicizia con Michelle",
+            "source_text": "Ilary racconta l’amicizia con Michelle Hunziker. Usa la clip per allargare il ritratto oltre il gossip.",
+            "clip_ids": [
+              "yt_rLccejx00HA_225_273_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "L’amicizia con Michelle",
+            "clip_ids": [
+              "yt_rLccejx00HA_225_273_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-18",
+            "kind": "narration",
+            "topic": "La sfida del paracadute nella docuserie",
+            "source_text": "Ilary parla di “Chi l’ha visto?” e del Giappone. Resta sui suoi interessi televisivi e personali.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_831_883_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "La sfida del paracadute nella docuserie",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_831_883_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-19",
+            "kind": "narration",
+            "topic": "Bastian e il gossip italiano",
+            "source_text": "Ilary racconta le preoccupazioni iniziali di Bastian per l’attenzione mediatica. Non attribuirgli parole oltre il racconto.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_2297_2344_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Bastian e il gossip italiano",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_2297_2344_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-15",
+            "kind": "narration",
+            "topic": "Ilary racconta l’incontro con Bastian",
+            "source_text": "Ilary racconta il primo incontro con Bastian a New York. Presenta la sua versione e porta il racconto al presente.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_2208_2254_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-15",
+            "kind": "clip",
+            "topic": "Ilary racconta l’incontro con Bastian",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_2208_2254_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "capitolo-03",
+            "kind": "narration",
+            "topic": "Le parodie di Unica",
+            "source_text": "Ilary racconta di aver apprezzato le parodie. Tono autoironico, ma non attribuirle commenti sul video di Totti.",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_663_704_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Le parodie di Unica",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_663_704_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "epilogo-finale-10min",
+            "kind": "narration",
+            "topic": "Epilogo completo: il titolo virale, Corona e la storia pubblica di Totti e Ilary",
+            "source_text": "Scrivi l’unica scena conclusiva lunga del video: circa 1.500 parole per dieci minuti di voiceover a 1,1×. Tono pop, leggero e ironico con misura; niente taglio investigativo, sentenze o riempitivi. Chiudi il percorso partendo dai cinque hook: le dichiarazioni pubbliche di Fabrizio Corona, il confronto televisivo con Ilary e la maglia “Sei Unica” mostrata da Totti. Spiega che la reazione di Ilary suggerita dal titolo è una ricostruzione immaginaria, non un evento reale; il video pubblico mostrato è quello della maglia, non materiale intimo. Riprendi con ordine la notorietà della coppia, le rispettive versioni pubbliche, la separazione resa nota nel 2022, il ruolo dei programmi TV e il modo in cui ogni frase diventa subito un nuovo capitolo del gossip. Attribuisci sempre accuse, ricordi e interpretazioni a chi li ha pronunciati; non affermare chi abbia tradito per primo, non confermare i presunti fatti raccontati da Corona e non inventare reazioni private, prove o dettagli. Distingui ciò che si vede nelle clip dalle opinioni e dalle ricostruzioni. Fai un bilancio narrativo completo, scorrevole e divertente, senza ripetere disclaimer. Lascia aperta la domanda iniziale, chiudi con una battuta sobria e una frase memorabile. Le immagini devono provenire dalla raccolta stock “Saggezza / Ilary Blasi”, senza overlay aggiunti oltre al watermark già configurato.",
+            "target_words": 1500,
+            "min_words": 1400,
+            "max_words": 1600,
+            "clip_ids": [
+              "yt_rLccejx00HA_0_59_v1"
+            ]
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -17,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -24,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "Poppins",
+              "font_size_px": 58,
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#000000",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.55,
+                "blur_px": 4,
+                "offset_y": 2
+              }
+            }
+          },
+          "drive_subfolder_name": "ilary_shortvo_fx_corona_hooks_epilogo10m_r6_20261130",
+          "foreground_scale_percent": 75,
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.22,
+              "wavelength": 0.06
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "watermark": {
+            "enabled": true,
+            "text": "Saggezza Infinita",
+            "position": "center",
+            "opacity": 0.38,
+            "margin_px": 36,
+            "style": {
+              "font": "inter_bold",
+              "font_size_px": 32,
+              "color": "#FFFFFF",
+              "stroke": {
+                "color": "#101820",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.65,
+                "blur_px": 8,
+                "offset_y": 3
+              }
+            }
+          }
+        },
+        "tts_rate": "1.1x",
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 65,
+            "segment_id": "epilogo-finale-10min",
+            "scene_id": "epilogo-finale-10min",
+            "name": "Corona / Ilary epilogue certified stock clip",
+            "source": "drive",
+            "drive_link": "https://drive.google.com/file/d/1OAyvMkgpzYdbbBjvkdZ1MzbO2Jx8c1nu/view?usp=drivesdk",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 30000,
+            "stock_pool_slot": false
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "disabled",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "media_mode": "mixed",
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "final_job": true
+}

@@ -194,6 +194,10 @@ type MapPresentation struct {
 	MaxPinsPerGroup   int      `json:"max_pins_per_group,omitempty"`
 	GroupNearbyPlaces bool     `json:"group_nearby_places,omitempty"`
 	AllowRoute        bool     `json:"allow_route,omitempty"`
+	// Require is the mandatory capability list (closed vocabulary owned by
+	// kernel/script/detail). It travels with the canvas so the render boundary
+	// can fail closed on a capability the composed map cannot honour.
+	Require []string `json:"require,omitempty"`
 }
 
 // Scene is one timed scene. TimelineStartUS/DurationUS are the canonical plan

@@ -342,16 +342,18 @@ func ResolveMapCompositionFor(requested, seed, slot string, input MapComposition
 		// planner's strategy implied a composed presentation.
 		fallbackReason := ""
 		if strategy := strings.TrimSpace(input.Strategy); strategy != "" {
-			fallbackReason = "base_flyover:" + strategy + " presentation is not ported to the native renderer yet (parity gate pending); the base flyover keeps all places"
+			fallbackReason = "base_flyover:" + strategy + " presentation is not ported to the native renderer yet (parity gate pending); the base flyover labels every grounded place"
 		}
 		return "", fallbackReason, nil
 	}
 	fallbackReason := ""
 	if strings.TrimSpace(input.Strategy) == "multi_pin" && input.PinCount > 1 {
 		// The spoken span cannot carry a stop-by-stop tour (the planner's
-		// declared decision): the composition shows every pin together and
-		// activates each one on its spoken timing. Nothing is dropped.
-		fallbackReason = "duration_too_short_for_tour:declared multi_pin composition keeps all places"
+		// declared decision), so the map presents every pin together. The
+		// draw above only admits compositions whose renderer branch draws
+		// every pin (the registry pin budget excludes the single-place
+		// families), so this is a declaration, not a degradation.
+		fallbackReason = "duration_too_short_for_tour:declared multi_pin presentation; the eligible pool is restricted to compositions that draw every grounded place"
 	}
 	return selected, fallbackReason, nil
 }

@@ -41,7 +41,7 @@
         "glow_color": "#FFFFFF",
         "glow_size": 10,
         "height": 600,
-        "motion_catalog_digest": "sha256:0ef21653f91021c3eaee013ec6d423c2113bf336bf1bd22bf74f3a575462a322:v1",
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
         "motion_family": "classic_apple",
         "motion_family_policy": "strict",
         "motion_origin": "auto",
@@ -52,9 +52,9 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "ec6fe8fb3f8b36a166eb903d51496858b3011446daf2b0d2b4c083e906d47613",
+      "render_key": "0e2995b79183e6a53e71c1cdde39ff052e166e8a38713c0b9878d5f08de3ea60",
       "duration_ms": 900
     }
   ],
-  "fingerprint": "c0ea512d3fa3b78274032c86c4319fc0bec3fc71ce53c340c89daaf34b2be1d8"
+  "fingerprint": "787e1f4f32fb95dc5e0cd6f4ff67a28e8a374956a2524ced10fc14a043f2a6a0"
 }

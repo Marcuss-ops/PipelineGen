@@ -322,15 +322,24 @@ func (c *PostgresMediaCommitter) reconcileOneDriveLocation(ctx context.Context, 
 		return fmt.Errorf("asset mutator: drive reconciliation asset %q has no source version", change.AssetID)
 	}
 
-	var locationFileID, locationLink, locationMime string
+	var locationFileID, locationLink, locationMime, locationSHA string
 	var locationSize int64
 	locationErr := tx.QueryRowContext(ctx, `
 		SELECT COALESCE(external_id,''), COALESCE(web_view_link,''),
-		       COALESCE(mime_type,''), COALESCE(file_size_bytes,0)
+		       COALESCE(mime_type,''), COALESCE(file_size_bytes,0), COALESCE(content_sha256,'')
 		FROM asset_locations WHERE asset_id = $1 AND location_kind = 'drive'`, change.AssetID).
-		Scan(&locationFileID, &locationLink, &locationMime, &locationSize)
+		Scan(&locationFileID, &locationLink, &locationMime, &locationSize, &locationSHA)
 	if locationErr != nil && locationErr != sql.ErrNoRows {
 		return fmt.Errorf("asset mutator: read drive location %q: %w", change.AssetID, locationErr)
+	}
+	var localSize int64
+	var localHash string
+	localErr := tx.QueryRowContext(ctx, `
+		SELECT COALESCE(file_size_bytes,0), COALESCE(content_sha256,'')
+		FROM asset_locations WHERE asset_id = $1 AND location_kind = 'local'`, change.AssetID).
+		Scan(&localSize, &localHash)
+	if localErr != nil && localErr != sql.ErrNoRows {
+		return fmt.Errorf("asset mutator: read local location %q: %w", change.AssetID, localErr)
 	}
 	if change.DriveFileID == "" {
 		change.DriveFileID = existingFileID
@@ -353,6 +362,18 @@ func (c *PostgresMediaCommitter) reconcileOneDriveLocation(ctx context.Context, 
 	// writer in this seam that records device-level truth.
 	if change.FileSizeBytes <= 0 {
 		change.FileSizeBytes = locationSize
+		if change.FileSizeBytes <= 0 {
+			change.FileSizeBytes = localSize
+		}
+	}
+	if change.ContentSHA256 == "" && locationErr == nil {
+		change.ContentSHA256 = strings.TrimSpace(locationSHA)
+	}
+	if change.ContentSHA256 == "" && localErr == nil {
+		change.ContentSHA256 = strings.TrimSpace(localHash)
+	}
+	if change.ContentSHA256 == "" {
+		change.ContentSHA256 = contentHash
 	}
 	if change.MimeType == "" {
 		change.MimeType = locationMime
@@ -383,15 +404,16 @@ func (c *PostgresMediaCommitter) reconcileOneDriveLocation(ctx context.Context, 
 			(asset_id, location_kind, uri, external_id, web_view_link, download_url,
 			 mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at,
 			 created_at_ts, updated_at_ts)
-		VALUES ($1, 'drive', $2, $3, $4, $5, $6, $7, '', $8, $9, $10,
-		        NULLIF($9, '')::timestamptz, NULLIF($10, '')::timestamptz)
+		VALUES ($1, 'drive', $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,
+		        NULLIF($10, '')::timestamptz, NULLIF($11, '')::timestamptz)
 		ON CONFLICT (asset_id, location_kind) DO UPDATE SET
 			uri=excluded.uri, external_id=excluded.external_id,
 			web_view_link=excluded.web_view_link, download_url=excluded.download_url,
 			mime_type=excluded.mime_type, file_size_bytes=excluded.file_size_bytes,
+			content_sha256=excluded.content_sha256,
 			updated_at=excluded.updated_at, updated_at_ts=excluded.updated_at_ts`,
 		change.AssetID, uri, change.DriveFileID, change.DriveLink, change.DownloadURL,
-		change.MimeType, change.FileSizeBytes, pgBoolInt(primary), now, now); err != nil {
+		change.MimeType, change.FileSizeBytes, change.ContentSHA256, pgBoolInt(primary), now, now); err != nil {
 		return fmt.Errorf("asset mutator: upsert drive location %q: %w", change.AssetID, err)
 	}
 
@@ -424,6 +446,7 @@ func normalizeDriveLocationPatches(changes []persistence.DriveLocationPatch) ([]
 		change.DriveLink = strings.TrimSpace(change.DriveLink)
 		change.DownloadURL = strings.TrimSpace(change.DownloadURL)
 		change.MimeType = strings.TrimSpace(change.MimeType)
+		change.ContentSHA256 = strings.TrimSpace(change.ContentSHA256)
 		if change.AssetID == "" {
 			return nil, fmt.Errorf("asset mutator: drive location asset id is required")
 		}

@@ -1,0 +1,368 @@
+{
+  "schema_version": "renderinggen.overlay-plan.v1",
+  "plan_id": "economy-scenario-plan",
+  "video_id": "economy-scenario-video",
+  "project_id": "phrase-scenario-project",
+  "entity_variation_seed": "f901bba313341754251ea6e74afdfc9a2a13ceea6d736f916c2728fa2fd5d3fc",
+  "language": "it",
+  "width": 1280,
+  "height": 720,
+  "fps_num": 30,
+  "fps_den": 1,
+  "duration_ms": 19200,
+  "media_contract": "overlay-v1",
+  "items": [
+    {
+      "id": "short-phrase-product-perspective-marquee__il-mercato-cambia-rapidamente__short_phrase__01",
+      "scene_id": "scene-0",
+      "kind": "text_phrase",
+      "start_ms": 0,
+      "end_ms": 1600,
+      "duration_us": 1600000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "short_phrase_product_perspective_marquee",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Il mercato cambia rapidamente",
+      "style": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size": 96,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size_px": 96,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "product",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "short_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "60bb067e231f284450fc4fe9772c3f868e563be64006b581a1b136636dffbb7e",
+      "duration_ms": 1600
+    },
+    {
+      "id": "short-phrase-editorial-contrast-sweep__la-crescita-continua-ancora__short_phrase__01",
+      "scene_id": "scene-1",
+      "kind": "text_phrase",
+      "start_ms": 1600,
+      "end_ms": 3200,
+      "start_us": 1600000,
+      "duration_us": 1600000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "short_phrase_editorial_contrast_sweep",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "La crescita continua ancora",
+      "style": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size": 96,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size_px": 96,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "editorial",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "short_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "36d93025eced935ed8d42230c77648ad1a091851b1b59b17660c79c5c645c493",
+      "duration_ms": 1600
+    },
+    {
+      "id": "short-phrase-product-strikethrough-replace__nuove-opportunita-stanno-emergendo__short_phrase__01",
+      "scene_id": "scene-2",
+      "kind": "text_phrase",
+      "start_ms": 3200,
+      "end_ms": 4800,
+      "start_us": 3200000,
+      "duration_us": 1600000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "short_phrase_product_strikethrough_replace",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Nuove opportunità stanno emergendo",
+      "style": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size": 96,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size_px": 96,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "product",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "short_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "a0ffaf17d83e7096b6de687c2cdc048aa18541cee115af4052cb903c971fde5b",
+      "duration_ms": 1600
+    },
+    {
+      "id": "short-phrase-product-tracking-focus__il-futuro-appare-diverso__short_phrase__01",
+      "scene_id": "scene-3",
+      "kind": "text_phrase",
+      "start_ms": 4800,
+      "end_ms": 6400,
+      "start_us": 4800000,
+      "duration_us": 1600000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "short_phrase_product_tracking_focus",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Il futuro appare diverso",
+      "style": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size": 96,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size_px": 96,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "product",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "short_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "5bb216b03a5245eb1e6d43f5fd96d0480a9df9e3c64fdc44f2c73276816dd95d",
+      "duration_ms": 1600
+    },
+    {
+      "id": "doc-01-yellow-marker-sweep__le-decisioni-dei-consumatori-reagiscono-ai-prezz__phrase__01",
+      "scene_id": "scene-4",
+      "kind": "text_phrase",
+      "start_ms": 6400,
+      "end_ms": 9200,
+      "start_us": 6400000,
+      "duration_us": 2800000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "doc_01_yellow_marker_sweep",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Le decisioni dei consumatori reagiscono ai prezzi",
+      "style": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size": 72,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size_px": 72,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "documentary",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "long_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "6879fc0c5f0bdaad53aa24bb1b0e302be28bafe82b8dabf87fccd4d647f2eeac",
+      "duration_ms": 2800
+    },
+    {
+      "id": "apple-scale-settle__una-politica-monetaria-prudente-influenza-il-cre__phrase__01",
+      "scene_id": "scene-5",
+      "kind": "text_phrase",
+      "start_ms": 9200,
+      "end_ms": 12000,
+      "start_us": 9200000,
+      "duration_us": 2800000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "apple_scale_settle",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Una politica monetaria prudente influenza il credito",
+      "style": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size": 72,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size_px": 72,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "modern_apple",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "long_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "52f5d57a8d1dd1b47c4f1fc62085148195f298a01c0961a7cb7d464ed2c628d3",
+      "duration_ms": 2800
+    },
+    {
+      "id": "text-3d-pitch-lift__i-ricavi-crescono-quando-i-prodotti-raggiungono__phrase__01",
+      "scene_id": "scene-6",
+      "kind": "text_phrase",
+      "start_ms": 12000,
+      "end_ms": 15600,
+      "start_us": 12000000,
+      "duration_us": 3600000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "text_3d_pitch_lift",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "I ricavi crescono quando i prodotti raggiungono il mercato",
+      "style": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size": 72,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size_px": 72,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "text_3d",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "long_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "3d4f21869f59aa8b77e3eadcd6459b0bea20761569c6ab25c771bc4dbb63a96d",
+      "duration_ms": 3600
+    },
+    {
+      "id": "typewriter3d-spin-in-long__le-banche-valutano-i-rischi-prima-di-concedere-f__phrase__01",
+      "scene_id": "scene-7",
+      "kind": "text_phrase",
+      "start_ms": 15600,
+      "end_ms": 19200,
+      "start_us": 15600000,
+      "duration_us": 3600000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "typewriter3d_spin_in_long",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Le banche valutano i rischi prima di concedere fiducia",
+      "style": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size": 72,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size_px": 72,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "typewriter",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "long_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "34a234ac9ae85629a71569191fa659db3dcc0975efa301c697276d59ae6a998a",
+      "duration_ms": 3600
+    }
+  ],
+  "fingerprint": "e9f270e65a229b46e25cbcfacf58be6558b2f1f3fa2b5f22f596dc4cd6bb7531"
+}

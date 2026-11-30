@@ -87,6 +87,60 @@ func PortedMapCompositions() []string {
 	}
 }
 
+// MapCompositionMultiPinIDs lists the certified compositions whose renderer
+// branch iterates EVERY pin. It is derived from the single native
+// implementation (ChrononPlugin/plugins/maps/src/map_plate_render_frames.cpp):
+// route_line/multi_leg_flight build a route over all stops,
+// city_network_expansion draws a node per pin, continental_atlas draws every
+// label, and the base flyover ("" — the else branch) labels every pin.
+//
+// Every other composition calls geo_to_screen(pins.front()) and therefore draws
+// ONE place. Their registry max_pin_count is 1; the map decision report must
+// never claim a place was presented by a composition that cannot draw it.
+func MapCompositionMultiPinIDs() []string {
+	return []string{
+		"route_line",
+		"multi_leg_flight",
+		"city_network_expansion",
+		"continental_atlas",
+		"label_choreography",
+	}
+}
+
+// MapCompositionDrawsAllPins reports whether one composition draws every
+// grounded pin. The empty id is the certified base flyover, which labels every
+// pin, so it always qualifies.
+func MapCompositionDrawsAllPins(id string) bool {
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return true
+	}
+	for _, candidate := range MapCompositionMultiPinIDs() {
+		if candidate == id {
+			return true
+		}
+	}
+	return false
+}
+
+// MapCompositionAppliesPinTiming reports whether a composition's renderer
+// branch honours the per-pin spoken activation windows.
+//
+// The native port applies the schedule where a composition draws EVERY pin:
+// the certified base flyover ("") and city_network_expansion. The route
+// compositions drive their own waypoint timing from route_timing, and the
+// single-place families draw one place, so a schedule sent to those would be
+// accepted and then ignored — which the renderer refuses and this function
+// prevents the producer from asking for.
+func MapCompositionAppliesPinTiming(id string) bool {
+	switch strings.TrimSpace(id) {
+	case "", "city_network_expansion":
+		return true
+	default:
+		return false
+	}
+}
+
 // mapCompositionFamilies builds families from the registry-certified random
 // pool (the restrained sampler subset) restricted to the compositions the
 // single dynamic renderer actually draws (PortedMapCompositions), grouped by

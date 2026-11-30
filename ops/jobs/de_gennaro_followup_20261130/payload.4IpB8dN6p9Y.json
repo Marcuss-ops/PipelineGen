@@ -1,0 +1,62 @@
+{
+  "concurrency": 3,
+  "destination": {
+    "create_subfolder": false,
+    "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+  },
+  "force_keyframes": true,
+  "keep_audio": true,
+  "segments": [
+    {
+      "category": "hook_15s",
+      "start": "00:13",
+      "end": "00:25",
+      "name": "Hook lettera testamento: sostiene di aver sempre obbedito agli ordini ricevuti dagli altri",
+      "summary": "Il passaggio chiave della lettera pubblica di De Gennaro in cui rivendica di aver eseguito ordini superiori.",
+      "source_title": "De Gennaro, il pentito Contorno e le indagini su Berlusconi",
+      "topics": [
+        "Gianni De Gennaro lettera testamento obbedito ordini altri segreti"
+      ],
+      "hook": "Il passaggio chiave della lettera pubblica di De Gennaro in cui rivendica di aver eseguito ordini superiori."
+    },
+    {
+      "category": "hook_15s",
+      "start": "01:21",
+      "end": "01:30",
+      "name": "Hook archivio segreto: negli hard disk di De Gennaro 40 anni di documentazione professionale",
+      "summary": "Rivelazione sul contenuto dei quattro hard disk sequestrati nell'inchiesta sulla morte dell'ex capo della Polizia.",
+      "source_title": "De Gennaro, il pentito Contorno e le indagini su Berlusconi",
+      "topics": [
+        "Hard disk Gianni De Gennaro 40 anni documentazione sequestro"
+      ],
+      "hook": "Rivelazione sul contenuto dei quattro hard disk sequestrati nell'inchiesta sulla morte dell'ex capo della Polizia."
+    },
+    {
+      "category": "hook_15s",
+      "start": "02:30",
+      "end": "02:44",
+      "name": "Hook Arcore: Contorno racconta i suoi rapporti con Vittorio Mangano",
+      "summary": "Il collegamento diretto tra il pentito Totuccio Contorno e lo stalliere mafioso della villa di Arcore.",
+      "source_title": "De Gennaro, il pentito Contorno e le indagini su Berlusconi",
+      "topics": [
+        "Totuccio Contorno Vittorio Mangano Silvio Berlusconi villa Arcore mafia"
+      ],
+      "hook": "Il collegamento diretto tra il pentito Totuccio Contorno e lo stalliere mafioso della villa di Arcore."
+    },
+    {
+      "category": "hook_15s",
+      "start": "02:44",
+      "end": "02:56",
+      "name": "Hook depistaggio: Caltanissetta vuole capire se De Gennaro condizionò Contorno",
+      "summary": "Il sospetto centrale dei magistrati nisseni sul possibile condizionamento del pentito per fermare l'inchiesta sui rapporti tra mafia e politica.",
+      "source_title": "De Gennaro, il pentito Contorno e le indagini su Berlusconi",
+      "topics": [
+        "Procura Caltanissetta Gianni De Gennaro condizionamento Totuccio Contorno Berlusconi"
+      ],
+      "hook": "Il sospetto centrale dei magistrati nisseni sul possibile condizionamento del pentito per fermare l'inchiesta sui rapporti tra mafia e politica."
+    }
+  ],
+  "strategy": "verify",
+  "url": "https://www.youtube.com/watch?v=4IpB8dN6p9Y",
+  "write_summary": true
+}

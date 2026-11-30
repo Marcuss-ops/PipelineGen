@@ -22,7 +22,21 @@ func MapPinTimingPayload(params map[string]any, pins []map[string]any) []map[str
 		return nil
 	}
 	out := make([]map[string]any, 0, len(timing))
+	// The renderer keeps ONE stop per coordinate (its own round-4 identity), so
+	// a schedule for a deduped place would name a pin it never draws and the
+	// native contract refuses it. Mirror that identity here instead of shipping
+	// a schedule the renderer must reject.
+	seen := make(map[[2]int64]bool, len(pins))
 	for _, pin := range pins {
+		lat, okLat := MapPinFloat(pin, "latitude")
+		lon, okLon := MapPinFloat(pin, "longitude")
+		if okLat && okLon {
+			key := mapNativePinKey(lat, lon)
+			if seen[key] {
+				continue
+			}
+			seen[key] = true
+		}
 		id, _ := pin["id"].(string)
 		entry, ok := timing[id]
 		if !ok {

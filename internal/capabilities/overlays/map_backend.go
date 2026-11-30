@@ -128,6 +128,11 @@ func DynamicMapCapabilities() MapBackendCapabilities {
 		CameraFlyOver:         true,
 		NativeCompositions:    true,
 		EditorialCompositions: true,
+		// Per-pin spoken activation is ported natively for the compositions
+		// whose branch draws every pin (see MapCompositionAppliesPinTiming).
+		// A composition that does not apply the schedule declares the
+		// limitation in the map decision report, per map item.
+		PerPinTiming: true,
 	}
 }
 

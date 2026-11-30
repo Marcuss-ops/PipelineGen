@@ -1,0 +1,24 @@
+{
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "url": "https://www.youtube.com/watch?v=kjV3iAPKTik",
+  "segments": [
+    {
+      "start": "00:56",
+      "end": "01:50",
+      "name": "Diritti degli spettatori e retroscena sul libro",
+      "category": "clip_60s",
+      "source_title": "“Totti ha sempre messo le corna, prima Ilary e ora Noemi\" - Fabrizio Corona svela la verità",
+      "summary": "Corona sostiene che gli spettatori paganti vengano ingannati dalle produzioni televisive e promuove il suo libro citando le successive smentite sul famoso caffè.",
+      "topics": [
+        "Diritti utenti televisione risarcimento danni libro Fabrizio Corona retroscena smentita caffè"
+      ]
+    }
+  ],
+  "destination": {
+    "folder_id": "1PcRRaXoy0-hQIgTV8L2CIbFQ-bzdhrBC"
+  }
+}

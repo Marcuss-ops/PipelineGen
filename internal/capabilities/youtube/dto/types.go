@@ -74,14 +74,17 @@ type Segment struct {
 
 // ExtractRequest is the payload for a YouTube clip extraction request.
 type ExtractRequest struct {
-	URL                 string                      `json:"url"`
-	Segments            []Segment                   `json:"segments"`
-	ForceKeyframes      bool                        `json:"force_keyframes"`
-	KeepAudio           *bool                       `json:"keep_audio,omitempty"`
-	WriteSummary        *bool                       `json:"write_summary,omitempty"`
-	Strategy            ExtractionStrategy          `json:"strategy,omitempty"`
-	Concurrency         int                         `json:"concurrency,omitempty"`
-	Destination         *DestinationRequest         `json:"destination,omitempty"`
+	URL            string              `json:"url"`
+	Segments       []Segment           `json:"segments"`
+	ForceKeyframes bool                `json:"force_keyframes"`
+	KeepAudio      *bool               `json:"keep_audio,omitempty"`
+	WriteSummary   *bool               `json:"write_summary,omitempty"`
+	Strategy       ExtractionStrategy  `json:"strategy,omitempty"`
+	Concurrency    int                 `json:"concurrency,omitempty"`
+	Destination    *DestinationRequest `json:"destination,omitempty"`
+	// LocalOnly explicitly opts out of Drive publication. Without this flag a
+	// resolved Drive folder is required before extraction can report success.
+	LocalOnly           bool                        `json:"local_only,omitempty"`
 	SubtitleDestination *SubtitleDestinationRequest `json:"subtitle_destination,omitempty"`
 	// RequireTranscriptReady makes subtitle/transcript acquisition a hard
 	// pre-commit requirement. When true, a segment is never committed or

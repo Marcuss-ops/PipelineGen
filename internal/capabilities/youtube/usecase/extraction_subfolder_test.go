@@ -147,16 +147,16 @@ func TestValidateDriveDestination_FailsClosedOnUnresolvedRoot(t *testing.T) {
 			wantErr: false,
 		},
 		{
-			name:    "no destination at all stays a legitimate local-only extraction",
+			name:    "no destination requires explicit local-only opt-out",
 			dest:    Destination{},
-			req:     &youtubetypes.ExtractRequest{},
+			req:     &youtubetypes.ExtractRequest{LocalOnly: true},
 			wantErr: false,
 		},
 		{
-			name:    "a zero-value destination expresses no Drive intent",
+			name:    "an empty destination without local-only is rejected",
 			dest:    Destination{},
 			req:     &youtubetypes.ExtractRequest{Destination: &youtubetypes.DestinationRequest{}},
-			wantErr: false,
+			wantErr: true,
 		},
 	}
 	for _, tc := range cases {

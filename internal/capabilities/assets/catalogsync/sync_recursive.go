@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"path"
+	"regexp"
 	"strings"
 	"time"
 
@@ -13,6 +14,17 @@ import (
 )
 
 const folderMimeType = "application/vnd.google-apps.folder"
+
+var canonicalYouTubeClipFilename = regexp.MustCompile(`^(yt_.+_\d+_\d+_v\d+)_.*\.mp4$`)
+
+func canonicalYouTubeClipAssetID(filename string) string {
+	base := path.Base(strings.TrimSpace(filename))
+	match := canonicalYouTubeClipFilename.FindStringSubmatch(base)
+	if len(match) != 2 {
+		return ""
+	}
+	return match[1]
+}
 
 func isTemporalMediaType(mediaType string) bool {
 	switch strings.ToLower(strings.TrimSpace(mediaType)) {
@@ -164,6 +176,13 @@ func (s *Service) syncFolderRecursive(ctx context.Context, repo CatalogRepositor
 		if childName == "" {
 			childName = child.ID
 		}
+		assetID := child.ID
+		if canonicalID := canonicalYouTubeClipAssetID(childName); canonicalID != "" {
+			// Canonical YouTube filenames already carry the media_assets identity.
+			// Reuse it so a Drive folder sync attaches the Drive location to the
+			// existing yt_* asset instead of creating a second Drive-ID asset.
+			assetID = canonicalID
+		}
 
 		childPath := path.Join(folderPath, childName)
 		link := strings.TrimSpace(child.WebViewLink)
@@ -193,7 +212,7 @@ func (s *Service) syncFolderRecursive(ctx context.Context, repo CatalogRepositor
 			childMediaType = "folder"
 		}
 		clip := &asset.Asset{
-			ID:        child.ID,
+			ID:        assetID,
 			Name:      childName,
 			Filename:  childName,
 			Group:     target.Source,

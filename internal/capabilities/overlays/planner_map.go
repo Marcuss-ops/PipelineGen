@@ -25,10 +25,12 @@ const (
 	mapPinColor               = "#FF3B30"
 	mapPinRadiusPX            = 10.0
 	mapCameraDurationUS int64 = 8_000_000
-	// mapMaxPresentationUS is the hard render ceiling for one map item. A
+	// mapMaxPresentationUS mirrors the Rust planner's
+	// MAP_PRESENTATION_CEILING_US (20 s since the four-region certification);
+	// the two must agree or Go would split a group the planner kept whole. A
 	// longer spoken span is segmented into consecutive bounded map items; a
 	// map is never stretched across minutes of narration.
-	mapMaxPresentationUS int64 = 10_000_000
+	mapMaxPresentationUS int64 = 20_000_000
 	mapPinReadDurationUS int64 = 1_000_000
 	mapCameraLeadUS      int64 = 2_000_000
 )

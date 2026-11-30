@@ -61,7 +61,10 @@ func (a *SourcingTranscriberAdapter) Transcribe(ctx context.Context, audioPath s
 	if _, err := os.Stat(scriptPath); err != nil {
 		return "", "", err
 	}
-	res, err := executil.Run(ctx, "python3", []string{scriptPath, "--transcribe", "--model", "tiny", "--json-only", audioPath}, executil.Options{CombinedOutput: false})
+	// Let transcribe_detect_lang.py choose the canonical registry model
+	// (large-v3-turbo by default) and honor VELOX_WHISPER_MODEL. The former
+	// hardcoded tiny override bypassed both and materially degraded ASR quality.
+	res, err := executil.Run(ctx, "python3", []string{scriptPath, "--transcribe", "--json-only", audioPath}, executil.Options{CombinedOutput: false})
 	if err != nil {
 		return "", "", err
 	}

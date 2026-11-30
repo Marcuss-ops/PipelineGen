@@ -143,7 +143,7 @@ func TestRegenerateOverlayPlanFixturesFromRustCompiler(t *testing.T) {
 		t.Skipf("set %s=1 to regenerate the overlay plan fixtures from the real Rust compiler", updateOverlayPlanFixturesEnv)
 	}
 	compiler := newRustOverlayPlanFixtureCompiler(t)
-	for _, fixture := range mapPlanV2Fixtures(t) {
+	for _, fixture := range overlayPlanV2Fixtures(t) {
 		fixture := fixture
 		t.Run(fixture.name, func(t *testing.T) {
 			request := buildMapPlanV2RequestForFixture(t, fixture)
@@ -165,7 +165,7 @@ func TestOverlayPlanFixturesMatchRealRustCompiler(t *testing.T) {
 	if compiler == nil {
 		t.Skip("semantic-engine binary not installed; set VELOX_RUST_SEMANTIC_ENGINE_PATH to verify the overlay plan goldens")
 	}
-	for _, fixture := range mapPlanV2Fixtures(t) {
+	for _, fixture := range overlayPlanV2Fixtures(t) {
 		fixture := fixture
 		t.Run(fixture.name, func(t *testing.T) {
 			request := buildMapPlanV2RequestForFixture(t, fixture)

@@ -1,0 +1,36 @@
+{
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "url": "https://www.youtube.com/watch?v=2pj0Qx8wgHA",
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "00:14",
+      "name": "La telefonata di Ilary Blasi e l'incontro chiarificatore",
+      "category": "hook_15s",
+      "source_title": "Fabrizio Corona SVELA i retroscena sul processo Totti e Ilary",
+      "summary": "Fabrizio Corona apre rivelando di aver sentito Ilary Blasi dopo anni e di aver fissato con lei un incontro chiarificatore in vista del processo.",
+      "topics": [
+        "Ilary Blasi telefonata Fabrizio Corona incontro chiarificatore processo documentario"
+      ],
+      "hook": "Fabrizio Corona apre rivelando di aver sentito Ilary Blasi dopo anni e di aver fissato con lei un incontro chiarificatore in vista del processo."
+    },
+    {
+      "start": "01:19",
+      "end": "02:08",
+      "name": "Il retroscena sulla chiamata della manager di Ilary per un caffè",
+      "category": "clip_60s",
+      "source_title": "Fabrizio Corona SVELA i retroscena sul processo Totti e Ilary",
+      "summary": "Corona svela che a contattarlo con insistenza è stata la storica manager di Ilary, Michelle Hunziker e Silvia Toffanin, organizzando un incontro per un caffè.",
+      "topics": [
+        "Manager Ilary Blasi Graziella Lopedota Michelle Hunziker Silvia Toffanin Lele Mora caffe Fabrizio Corona"
+      ]
+    }
+  ],
+  "destination": {
+    "folder_id": "1PcRRaXoy0-hQIgTV8L2CIbFQ-bzdhrBC"
+  }
+}

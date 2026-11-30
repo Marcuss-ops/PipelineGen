@@ -3,6 +3,7 @@ package renderqueue
 import (
 	"encoding/json"
 	"fmt"
+	"os"
 	"strings"
 	"sync"
 
@@ -347,7 +348,14 @@ type mapRenderPresentation struct {
 func mapRenderWirePins(item capmodel.OverlayItem) []map[string]any {
 	pins := make([]map[string]any, 0, len(item.Map.Pins))
 	for _, pin := range item.Map.Pins {
-		pins = append(pins, map[string]any{"id": pin.ID, "label": pin.Label, "latitude": pin.Latitude, "longitude": pin.Longitude})
+		wire := map[string]any{"id": pin.ID, "label": pin.Label, "latitude": pin.Latitude, "longitude": pin.Longitude}
+		// The planner's declared accent travels with the pin: the native
+		// renderer colours the label (and the city-network node) with it. An
+		// empty value is omitted so the renderer keeps its certified white.
+		if accent := strings.TrimSpace(pin.Color); accent != "" {
+			wire["color"] = accent
+		}
+		pins = append(pins, wire)
 	}
 	return pins
 }
@@ -455,6 +463,18 @@ func resolveMapRenderPresentation(plan capmodel.OverlayPlan, seed, slot string, 
 	if err != nil {
 		return mapRenderPresentation{}, err
 	}
+	// `map_presentation.require` is enforced HERE, on the composition the map
+	// will actually render, before any frame exists. A capability the caller
+	// demanded and this composition cannot honour is a contract violation, not
+	// a degradation to declare.
+	if err := capoverlay.ValidateMapRequirements(stringSliceParam(item.Params, "map_require"), capoverlay.MapRequirementState{
+		Composition:      mapAnimation,
+		PinCount:         len(item.Map.Pins),
+		AreaGlowRadiusKM: item.Map.AreaGlowRadiusKM,
+		PinTimingHonored: pinTimingHonored(mapAnimation),
+	}); err != nil {
+		return mapRenderPresentation{}, err
+	}
 	if strings.HasPrefix(mapAnimation, "ed_") || strings.HasPrefix(mapAnimation, "editorial_") {
 		// Editorial scene packs own their labels and marker.
 		labelAnimation = "none"
@@ -528,14 +548,56 @@ func mapTerritoryForFirstPin(item capmodel.OverlayItem) (feature, scope string) 
 // input. Pin timing is grounded DATA: the report carries it (Places), but the
 // base flyover presents every place continuously and the renderer refuses
 // non-empty spoken schedules — declared by the caller.
+// PinTimingEnableEnv opts the producer into the per-pin spoken schedule wire.
+//
+// The renderer that honours the schedule is a NEWER build than the one some
+// hosts still run ("per-pin spoken timing schedules are not ported natively
+// yet" is its refusal). Sending the field to that build would fail the whole
+// map render, so the wire change is gated: default OFF keeps the payload byte
+// for byte what it was, and the flag is turned on together with the renderer
+// deploy.
+const PinTimingEnableEnv = "VELOX_MAP_PIN_TIMING"
+
+// pinTimingHonored is the SINGLE decision point for "does this render apply the
+// per-pin schedule": the composition must draw every pin AND the operator must
+// have enabled the ported renderer. Both the payload and the decision report
+// read it, so they can never disagree.
+func pinTimingHonored(composition string) bool {
+	if !capoverlay.MapCompositionAppliesPinTiming(composition) {
+		return false
+	}
+	switch strings.ToLower(strings.TrimSpace(os.Getenv(PinTimingEnableEnv))) {
+	case "1", "true", "on", "yes":
+		return true
+	default:
+		return false
+	}
+}
+
+// mapPinTimingWire projects the per-pin spoken schedule onto the native wire.
+// It is sent only when the schedule will actually be honoured: the native
+// renderer refuses a schedule it cannot apply, so the producer never asks.
+func mapPinTimingWire(p mapRenderPresentation) []map[string]any {
+	if !pinTimingHonored(p.Composition) {
+		return []map[string]any{}
+	}
+	if p.PinTiming == nil {
+		return []map[string]any{}
+	}
+	return p.PinTiming
+}
+
 func (p mapRenderPresentation) payload(plan capmodel.OverlayPlan, renderWidth, renderHeight int, sampler string, profile capoverlay.MapEncodeProfile) map[string]any {
 	item := plan.Items[0]
 	payload := map[string]any{
 		"width": renderWidth, "height": renderHeight,
 		"fps_num": plan.FPSNum, "fps_den": plan.FPSDen,
 		"duration_us": capoverlay.MapItemDurationMS(item, plan.DurationMS) * 1000, "pins": p.Pins,
-		"camera_anchor":        []float64{p.AnchorLat, p.AnchorLon},
-		"pin_timing":           []map[string]any{},
+		"camera_anchor": []float64{p.AnchorLat, p.AnchorLon},
+		// Per-pin spoken activation windows ride the wire only for a composition
+		// whose renderer branch draws every pin and applies the schedule; every
+		// other composition would accept the field and ignore it.
+		"pin_timing":           mapPinTimingWire(p),
 		"map_group":            p.Group,
 		"map_group_strategy":   p.Strategy,
 		"composition_family":   string(mapCompositionFamily(p.Composition)),

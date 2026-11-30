@@ -91,7 +91,11 @@ func (u *ProcessYouTubeSegmentUseCase) step6to9_SubtitlesDriveWriter(
 	u.applyVideoUploadResult(out, videoUploadRes)
 
 	// Step 9 — metadata analysis + localized atomic super-tx.
-	clipAsset := buildClipAsset(clipID, cmd, *out, fileHash, policyVer)
+	sourceLanguage := ""
+	if bundle != nil {
+		sourceLanguage = bundle.LanguageCode
+	}
+	clipAsset := buildClipAsset(clipID, cmd, *out, fileHash, policyVer, sourceLanguage)
 	clipAsset, metadataEnrichmentJSON, prepErr := u.prepareCommitMetadata(ctx, clipAsset, cmd, clipID, startSec, endSec, bundle)
 	if prepErr != nil {
 		return nil, u.fail(out, prepErr)

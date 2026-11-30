@@ -1,0 +1,120 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "map-require-negative-20261129",
+  "force_refresh": true,
+  "final_job": false,
+  "items": [
+    {
+      "id": "map-require-negative-20261129",
+      "project": "map-require-negative-20261129",
+      "title": "Require senza luoghi: il job deve fallire chiuso",
+      "language": "it",
+      "source": {
+        "type": "text",
+        "topic": "Nessun luogo nel testo"
+      },
+      "script_params": {
+        "source_text_verbatim": true,
+        "target_words": 12,
+        "segments": [
+          {
+            "id": "scene-1",
+            "kind": "narration",
+            "topic": "Astrazione",
+            "target_words": 12,
+            "min_words": 6,
+            "source_text": "Il tempo passa e le idee cambiano, senza fermarsi mai davvero."
+          }
+        ]
+      },
+      "output": {
+        "extract_entities": "enabled",
+        "generate_metadata": "disabled",
+        "generate_scene_images": "disabled",
+        "stock_enabled": "disabled",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled",
+        "render": {
+          "enabled": true,
+          "overlays_only": true,
+          "require_gpu": false,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          }
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json"
+          ]
+        },
+        "mix_policy": "VOICEOVER_ONLY"
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "artlist": "disabled",
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "geocoding": "enabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "locations"
+          ],
+          "max_entities_per_segment": 6
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 4
+        }
+      },
+      "overlay_categories": {
+        "maps": "enabled",
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled"
+      },
+      "max_map_overlays": 1,
+      "map_presentation": {
+        "mode": "manual",
+        "selection_mode": "exact",
+        "animation": "city_network_expansion",
+        "style": "chronon_editorial",
+        "camera": "slow_approach",
+        "group_nearby_places": true,
+        "max_pins_per_group": 4,
+        "require": [
+          "pins",
+          "pin_timing",
+          "pin_presentation"
+        ]
+      }
+    }
+  ]
+}

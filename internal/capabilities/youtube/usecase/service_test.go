@@ -213,7 +213,8 @@ func TestYouTubeClipHandlesPipelineFailure(t *testing.T) {
 	)
 
 	resp, err := svc.Extract(ctx, &youtubetypes.ExtractRequest{
-		URL: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+		LocalOnly: true,
+		URL:       "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
 		Segments: []youtubetypes.Segment{
 			{
 				Name:  "intro",
@@ -271,7 +272,8 @@ func TestYouTubeClipPassesExpectedAssetInputToPipeline(t *testing.T) {
 	)
 
 	resp, err := svc.Extract(ctx, &youtubetypes.ExtractRequest{
-		URL: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+		LocalOnly: true,
+		URL:       "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
 		Segments: []youtubetypes.Segment{
 			{Name: "clip one", Start: "10", End: "20"},
 		},

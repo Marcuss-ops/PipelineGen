@@ -1,0 +1,24 @@
+{
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "url": "https://www.youtube.com/watch?v=iRLn4csjNPM",
+  "segments": [
+    {
+      "start": "06:07",
+      "end": "07:08",
+      "name": "L'audio della testimone sulle trattative telefoniche di Iovino",
+      "category": "clip_60s",
+      "source_title": "PARTE IN ABBONAMENTO - LA GRANDE MENZOGNA PARTE 2 - FALSISSIMO EP 08 #falsissimo #fabriziocorona",
+      "summary": "Un'amica di Corona riferisce di aver ascoltato personalmente le telefonate in cui Cristiano Iovino trattava con gli avvocati per ottenere una cifra più alta.",
+      "topics": [
+        "Audio testimone Cristiano Iovino trattativa avvocati denaro orologi Rolex"
+      ]
+    }
+  ],
+  "destination": {
+    "folder_id": "1PcRRaXoy0-hQIgTV8L2CIbFQ-bzdhrBC"
+  }
+}

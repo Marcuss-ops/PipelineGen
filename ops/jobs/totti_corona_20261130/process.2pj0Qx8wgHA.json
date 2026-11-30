@@ -1,0 +1,113 @@
+{
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "url": "https://www.youtube.com/watch?v=2pj0Qx8wgHA",
+  "segments": [
+    {
+      "start": "00:32",
+      "end": "00:47",
+      "name": "Le scuse di Ilary sui tradimenti di Totti e Flavia Vento",
+      "category": "hook_15s",
+      "source_title": "Fabrizio Corona SVELA i retroscena sul processo Totti e Ilary",
+      "summary": "Corona afferma che Ilary ha dovuto dargli ragione dopo anni sui tradimenti di Francesco Totti, inclusa la storica vicenda legata a Flavia Vento.",
+      "topics": [
+        "Ilary Blasi scuse Fabrizio Corona Francesco Totti tradimenti Flavia Vento matrimonio"
+      ],
+      "hook": "Corona afferma che Ilary ha dovuto dargli ragione dopo anni sui tradimenti di Francesco Totti, inclusa la storica vicenda legata a Flavia Vento."
+    },
+    {
+      "start": "02:14",
+      "end": "02:29",
+      "name": "La posta in gioco nel processo milionario Totti-Ilary",
+      "category": "hook_15s",
+      "source_title": "Fabrizio Corona SVELA i retroscena sul processo Totti e Ilary",
+      "summary": "Nel processo tra Totti e Ilary si decidono le sorti di un patrimonio stramilionario, tra denunce per i Rolex, la villa e l'assegno di mantenimento.",
+      "topics": [
+        "Processo separazione Francesco Totti Ilary Blasi furto Rolex borse patrimonio mantenimento"
+      ],
+      "hook": "Nel processo tra Totti e Ilary si decidono le sorti di un patrimonio stramilionario, tra denunce per i Rolex, la villa e l'assegno di mantenimento."
+    },
+    {
+      "start": "05:03",
+      "end": "05:18",
+      "name": "L'accusa: Cristiano Iovino pagato da Totti per testimoniare",
+      "category": "hook_15s",
+      "source_title": "Fabrizio Corona SVELA i retroscena sul processo Totti e Ilary",
+      "summary": "Corona lancia la bomba secondo cui Cristiano Iovino sarebbe stato pagato da Totti per rilasciare dichiarazioni contro Ilary Blasi.",
+      "topics": [
+        "Cristiano Iovino Dillinger News pagamento Francesco Totti testimonianza processo"
+      ],
+      "hook": "Corona lancia la bomba secondo cui Cristiano Iovino sarebbe stato pagato da Totti per rilasciare dichiarazioni contro Ilary Blasi."
+    },
+    {
+      "start": "05:44",
+      "end": "05:58",
+      "name": "L'unica carta per salvare Ilary Blasi in tribunale",
+      "category": "hook_15s",
+      "source_title": "Fabrizio Corona SVELA i retroscena sul processo Totti e Ilary",
+      "summary": "Secondo Corona, l'unico modo che Ilary Blasi ha per salvarsi nella causa di separazione è chiamarlo a testimoniare in aula.",
+      "topics": [
+        "Ilary Blasi strategia processuale testimone Fabrizio Corona addebito separazione tradimenti Francesco Totti"
+      ],
+      "hook": "Secondo Corona, l'unico modo che Ilary Blasi ha per salvarsi nella causa di separazione è chiamarlo a testimoniare in aula."
+    },
+    {
+      "start": "00:00",
+      "end": "00:58",
+      "name": "Le scuse di Ilary Blasi a Corona e alla stampa sui tradimenti di Totti",
+      "category": "inchiesta",
+      "source_title": "Fabrizio Corona SVELA i retroscena sul processo Totti e Ilary",
+      "summary": "Corona racconta che Ilary Blasi, dopo aver attaccato i giornali a Verissimo, gli ha chiesto scusa ammettendo che aveva ragione sui tradimenti di Totti sin dai tempi di Flavia Vento.",
+      "topics": [
+        "Ilary Blasi documentario Unica Verissimo Corriere della Sera Repubblica Flavia Vento tradimenti Totti"
+      ]
+    },
+    {
+      "start": "02:14",
+      "end": "03:09",
+      "name": "La guerra legale sul patrimonio e il caso del ragazzo del caffè",
+      "category": "inchiesta",
+      "source_title": "Fabrizio Corona SVELA i retroscena sul processo Totti e Ilary",
+      "summary": "Sintesi della causa di separazione dopo 22 anni di matrimonio, tra denunce per i Rolex, spartizione del patrimonio e l'intervista di Totti sul presunto primo tradimento di Ilary.",
+      "topics": [
+        "Processo settembre furto Rolex borse patrimonio mantenimento Corriere della Sera Noemi Bocchi Francesco Totti Ilary Blasi"
+      ]
+    },
+    {
+      "start": "03:28",
+      "end": "04:15",
+      "name": "L'intervista di Cristiano Iovino al Messaggero e la lista testimoni",
+      "category": "inchiesta",
+      "source_title": "Fabrizio Corona SVELA i retroscena sul processo Totti e Ilary",
+      "summary": "Corona analizza la mossa di Cristiano Iovino, passato dal silenzio a un'intervista al Messaggero fino a entrare nella lista dei testimoni di Totti, cambiando l'umore di Ilary.",
+      "topics": [
+        "Cristiano Iovino intervista Il Messaggero lista testimoni Francesco Totti Ilary Blasi"
+      ]
+    },
+    {
+      "start": "04:15",
+      "end": "05:03",
+      "name": "La strategia difensiva di Ilary sulla festa di luglio al Ronin",
+      "category": "inchiesta",
+      "source_title": "Fabrizio Corona SVELA i retroscena sul processo Totti e Ilary",
+      "summary": "Spiegazione dello scontro sulle date di luglio: per evitare l'addebito della separazione, Ilary usa i testimoni di una festa al Ronin per dimostrare che Totti la tradiva già prima.",
+      "topics": [
+        "Festa luglio locale Ronin Milano testimoni Cristiano Iovino Noemi Bocchi addebito separazione Francesco Totti"
+      ]
+    },
+    {
+      "start": "05:03",
+      "end": "05:58",
+      "name": "Lo scoop di Dillinger News su Iovino e la soluzione per Ilary",
+      "category": "inchiesta",
+      "source_title": "Fabrizio Corona SVELA i retroscena sul processo Totti e Ilary",
+      "summary": "Corona rivendica l'indiscrezione di Dillinger News su un presunto compenso versato da Totti a Iovino e sostiene che Ilary debba chiamare proprio lui a testimoniare per vincere.",
+      "topics": [
+        "Dillinger News Tribunale Milano fonti giornalistiche pagamento Iovino testimone Corona Francesco Totti"
+      ]
+    }
+  ]
+}

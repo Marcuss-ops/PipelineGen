@@ -30,18 +30,12 @@ func publishClip(
 	fileHash string,
 	log *zap.Logger,
 ) (*delivery.PublishResult, error) {
-	// Drive filename: subdir (actor name) > display name > raw name.
-	driveName := ""
-	if cand.Subdir != "" && cand.Subdir != "." {
-		driveName = sanitiseDriveName(filepath.Base(cand.Subdir))
+	// Keep the canonical per-clip filename. Display titles and folder names
+	// are not unique and would overwrite sibling clips in the same Drive folder.
+	driveFilename := filepath.Base(cand.LocalPath)
+	if driveFilename == "." || driveFilename == string(filepath.Separator) || driveFilename == "" {
+		return nil, fmt.Errorf("bulk upload: local clip filename is empty")
 	}
-	if driveName == "" {
-		driveName = sanitiseDriveName(cand.DisplayName())
-	}
-	if driveName == "" {
-		driveName = cand.Name
-	}
-	driveFilename := driveName + ".mp4"
 	driveDesc := buildBulkDriveDescription(cand, fileHash, *payload)
 
 	pubGroup := ""
@@ -51,11 +45,13 @@ func publishClip(
 
 	pubReq := delivery.PublishRequest{
 		Destination: delivery.DestinationYouTubeClip,
-		LocalPath:   cand.LocalPath,
-		Filename:    driveFilename,
-		Description: driveDesc,
-		Group:       pubGroup,
-		ProjectID:   payload.DriveFolderID,
+		// Bulk uploads require an explicit verified destination folder; this
+		// is the resolved leaf, so the path builder must not append folders.
+		DestinationFolderID: payload.DriveFolderID,
+		LocalPath:           cand.LocalPath,
+		Filename:            driveFilename,
+		Description:         driveDesc,
+		Group:               pubGroup,
 	}
 	pubRes, err := publisher.Publish(ctx, pubReq)
 	if err != nil {

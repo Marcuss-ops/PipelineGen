@@ -3201,7 +3201,7 @@
         "map.composition": 26
       },
       "min_pin_count": 1,
-      "max_pin_count": 5
+      "max_pin_count": 1
     },
     {
       "id": "territory_glow_reveal",
@@ -3220,7 +3220,7 @@
         "map.composition": 27
       },
       "min_pin_count": 1,
-      "max_pin_count": 5
+      "max_pin_count": 1
     },
     {
       "id": "entity_yaw_caption",
@@ -10878,7 +10878,7 @@
       "targets": [],
       "kind": "map_animation",
       "min_pin_count": 1,
-      "max_pin_count": 5,
+      "max_pin_count": 1,
       "order": {
         "map.composition": 28
       },
@@ -10897,7 +10897,7 @@
       "targets": [],
       "kind": "map_animation",
       "min_pin_count": 1,
-      "max_pin_count": 5,
+      "max_pin_count": 1,
       "order": {
         "map.composition": 29
       },
@@ -10916,7 +10916,7 @@
       "targets": [],
       "kind": "map_animation",
       "min_pin_count": 1,
-      "max_pin_count": 5,
+      "max_pin_count": 1,
       "order": {
         "map.composition": 30
       },
@@ -10935,7 +10935,7 @@
       "targets": [],
       "kind": "map_animation",
       "min_pin_count": 1,
-      "max_pin_count": 5,
+      "max_pin_count": 1,
       "order": {
         "map.composition": 31
       },
@@ -10954,7 +10954,7 @@
       "targets": [],
       "kind": "map_animation",
       "min_pin_count": 1,
-      "max_pin_count": 5,
+      "max_pin_count": 1,
       "order": {
         "map.composition": 32
       },
@@ -10973,7 +10973,7 @@
       "targets": [],
       "kind": "map_animation",
       "min_pin_count": 1,
-      "max_pin_count": 5,
+      "max_pin_count": 1,
       "order": {
         "map.composition": 33
       },
@@ -10992,7 +10992,7 @@
       "targets": [],
       "kind": "map_animation",
       "min_pin_count": 1,
-      "max_pin_count": 5,
+      "max_pin_count": 1,
       "order": {
         "map.composition": 36
       },
@@ -11011,7 +11011,7 @@
       "targets": [],
       "kind": "map_animation",
       "min_pin_count": 1,
-      "max_pin_count": 5,
+      "max_pin_count": 1,
       "order": {
         "map.composition": 37
       },
@@ -11049,7 +11049,7 @@
       "targets": [],
       "kind": "map_animation",
       "min_pin_count": 1,
-      "max_pin_count": 5,
+      "max_pin_count": 1,
       "order": {
         "map.composition": 39
       },
@@ -11068,7 +11068,7 @@
       "targets": [],
       "kind": "map_animation",
       "min_pin_count": 1,
-      "max_pin_count": 5,
+      "max_pin_count": 1,
       "order": {
         "map.composition": 40
       },
@@ -12060,6 +12060,318 @@
         "maximum_frames": 240
       },
       "chronontemplate_family": "web_phrase_v1"
+    },
+    {
+      "id": "typewriter3d_yaw_flip_short",
+      "families": [
+        "phrase.short",
+        "phrase.short.words_1",
+        "phrase.short.words_2",
+        "phrase.short.words_3",
+        "phrase.short.words_4",
+        "phrase.short.words_5"
+      ],
+      "lanes": [
+        "short"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "short_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_pitch_lift_short",
+      "families": [
+        "phrase.short",
+        "phrase.short.words_1",
+        "phrase.short.words_2",
+        "phrase.short.words_3",
+        "phrase.short.words_4",
+        "phrase.short.words_5"
+      ],
+      "lanes": [
+        "short"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "short_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_roll_settle_short",
+      "families": [
+        "phrase.short",
+        "phrase.short.words_1",
+        "phrase.short.words_2",
+        "phrase.short.words_3",
+        "phrase.short.words_4",
+        "phrase.short.words_5"
+      ],
+      "lanes": [
+        "short"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "short_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_z_bounce_short",
+      "families": [
+        "phrase.short",
+        "phrase.short.words_1",
+        "phrase.short.words_2",
+        "phrase.short.words_3",
+        "phrase.short.words_4",
+        "phrase.short.words_5"
+      ],
+      "lanes": [
+        "short"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "short_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_orbit_short",
+      "families": [
+        "phrase.short",
+        "phrase.short.words_1",
+        "phrase.short.words_2",
+        "phrase.short.words_3",
+        "phrase.short.words_4",
+        "phrase.short.words_5"
+      ],
+      "lanes": [
+        "short"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "short_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_hero_pull_short",
+      "families": [
+        "phrase.short",
+        "phrase.short.words_1",
+        "phrase.short.words_2",
+        "phrase.short.words_3",
+        "phrase.short.words_4",
+        "phrase.short.words_5"
+      ],
+      "lanes": [
+        "short"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "short_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_parallax_split_short",
+      "families": [
+        "phrase.short",
+        "phrase.short.words_1",
+        "phrase.short.words_2",
+        "phrase.short.words_3",
+        "phrase.short.words_4",
+        "phrase.short.words_5"
+      ],
+      "lanes": [
+        "short"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "short_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_camera_whip_short",
+      "families": [
+        "phrase.short",
+        "phrase.short.words_1",
+        "phrase.short.words_2",
+        "phrase.short.words_3",
+        "phrase.short.words_4",
+        "phrase.short.words_5"
+      ],
+      "lanes": [
+        "short"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "short_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_depth_push_long",
+      "families": [
+        "phrase.long"
+      ],
+      "lanes": [
+        "long"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "long_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_card_swing_long",
+      "families": [
+        "phrase.long"
+      ],
+      "lanes": [
+        "long"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "long_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_dolly_settle_long",
+      "families": [
+        "phrase.long"
+      ],
+      "lanes": [
+        "long"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "long_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_spin_in_long",
+      "families": [
+        "phrase.long"
+      ],
+      "lanes": [
+        "long"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "long_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_camera_rise_long",
+      "families": [
+        "phrase.long"
+      ],
+      "lanes": [
+        "long"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "long_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter3d_iso_slide_long",
+      "families": [
+        "phrase.long"
+      ],
+      "lanes": [
+        "long"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "long_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter_breath_long",
+      "families": [
+        "phrase.long"
+      ],
+      "lanes": [
+        "long"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "long_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter_editorial_line_long",
+      "families": [
+        "phrase.long"
+      ],
+      "lanes": [
+        "long"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "long_phrase"
+      ],
+      "phrase_family": "typewriter"
+    },
+    {
+      "id": "typewriter_terminal_block_long",
+      "families": [
+        "phrase.long"
+      ],
+      "lanes": [
+        "long"
+      ],
+      "status": "active",
+      "renderer_supported": true,
+      "targets": [
+        "caption",
+        "long_phrase"
+      ],
+      "phrase_family": "typewriter"
     }
   ]
 }

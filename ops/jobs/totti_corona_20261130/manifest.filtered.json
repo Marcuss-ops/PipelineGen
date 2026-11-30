@@ -1,0 +1,55 @@
+{
+  "cancelled_combined_job": "job_1796025264808460409_3af5ddbd",
+  "included_total": 50,
+  "sources": [
+    {
+      "video_id": "kjV3iAPKTik",
+      "segments": 10,
+      "hooks": 5,
+      "clips": 5,
+      "payload": "process.kjV3iAPKTik.json"
+    },
+    {
+      "video_id": "EElc6S7wJZE",
+      "segments": 4,
+      "hooks": 1,
+      "clips": 3,
+      "payload": "process.EElc6S7wJZE.json"
+    },
+    {
+      "video_id": "2pj0Qx8wgHA",
+      "segments": 9,
+      "hooks": 4,
+      "clips": 5,
+      "payload": "process.2pj0Qx8wgHA.json"
+    },
+    {
+      "video_id": "FSKwKkziBhk",
+      "segments": 4,
+      "hooks": 3,
+      "clips": 1,
+      "payload": "process.FSKwKkziBhk.json"
+    },
+    {
+      "video_id": "iRLn4csjNPM",
+      "segments": 13,
+      "hooks": 5,
+      "clips": 8,
+      "payload": "process.iRLn4csjNPM.json"
+    },
+    {
+      "video_id": "vt23utCfewY",
+      "segments": 8,
+      "hooks": 5,
+      "clips": 3,
+      "payload": "process.vt23utCfewY.json"
+    },
+    {
+      "video_id": "MpO--tFoWjA",
+      "segments": 2,
+      "hooks": 1,
+      "clips": 1,
+      "payload": "process.MpO--tFoWjA.json"
+    }
+  ]
+}

@@ -43,6 +43,74 @@ type MapDecisionExclusion struct {
 	Detail string `json:"detail,omitempty"`
 }
 
+// MapExclusionOutsideWindow is the machine-readable reason for a grounded
+// place the planner recognized in the scene but left out of the map because
+// its spoken interval falls before the map window opens (or after it closes).
+// The map still renders; the report explains the missing place instead of
+// leaving an unexplained gap between `detected_entities` and `places`.
+const MapExclusionOutsideWindow = "outside_map_window"
+
+// MapPlaceExclusionsParam carries the out-of-window places from the plan
+// compiler to the render boundary. The decision report is written from the
+// sealed plan alone, so the places that never became pins have to travel with
+// the item they were excluded from.
+const MapPlaceExclusionsParam = "map_place_exclusions"
+
+// MapPlaceExclusion is one grounded place excluded from a map window. Times
+// are absolute positions on the final timeline, so the detail can name both
+// the place and when it was spoken without re-deriving anything.
+type MapPlaceExclusion struct {
+	EntityID string `json:"entity_id"`
+	Label    string `json:"label"`
+	StartUS  int64  `json:"start_us"`
+	EndUS    int64  `json:"end_us"`
+}
+
+// MapPlaceExclusionWindow is the annotation's document: the place list plus
+// the ABSOLUTE window it was measured against. The renderer receives the item
+// rebased to zero (a per-item video), so the window has to travel with the
+// places or the report would compare absolute spoken times against a relative
+// window and claim the wrong thing.
+type MapPlaceExclusionWindow struct {
+	StartUS int64               `json:"start_us"`
+	EndUS   int64               `json:"end_us"`
+	Places  []MapPlaceExclusion `json:"places"`
+}
+
+// ParseMapPlaceExclusions decodes the annotation from an item's params. The
+// param survives a JSON round-trip (plan freeze, wire, checkpoint), so it is
+// decoded conservatively: a malformed entry is skipped rather than failing a
+// render whose map is otherwise valid.
+func ParseMapPlaceExclusions(params map[string]any) (MapPlaceExclusionWindow, bool) {
+	if params == nil {
+		return MapPlaceExclusionWindow{}, false
+	}
+	raw, ok := params[MapPlaceExclusionsParam]
+	if !ok || raw == nil {
+		return MapPlaceExclusionWindow{}, false
+	}
+	encoded, err := json.Marshal(raw)
+	if err != nil {
+		return MapPlaceExclusionWindow{}, false
+	}
+	var window MapPlaceExclusionWindow
+	if err := json.Unmarshal(encoded, &window); err != nil {
+		return MapPlaceExclusionWindow{}, false
+	}
+	kept := window.Places[:0]
+	for _, exclusion := range window.Places {
+		if strings.TrimSpace(exclusion.EntityID) == "" && strings.TrimSpace(exclusion.Label) == "" {
+			continue
+		}
+		kept = append(kept, exclusion)
+	}
+	window.Places = kept
+	if len(window.Places) == 0 {
+		return MapPlaceExclusionWindow{}, false
+	}
+	return window, true
+}
+
 // MapDecisionReport is the complete decision trail of ONE map item.
 type MapDecisionReport struct {
 	Schema            string                 `json:"schema"`
@@ -103,6 +171,22 @@ func (r *MapDecisionReport) JSON() ([]byte, error) {
 		r.Schema = MapDecisionReportSchema
 	}
 	return json.Marshal(r)
+}
+
+// WriteMapDecisionReportForPlan persists a report in a per-plan directory:
+// <dir>/<plan_id>/<item>.map-decision.json. The durable operator directory
+// outlives the run, and every run reuses item ids (`static__milano__map__01`),
+// so the plan id is what keeps two jobs from overwriting each other's trail.
+// A report without a plan id falls back to the flat layout.
+func WriteMapDecisionReportForPlan(dir string, r *MapDecisionReport) (string, error) {
+	if r == nil {
+		return "", fmt.Errorf("map decision report is nil")
+	}
+	planID := strings.TrimSpace(r.PlanID)
+	if planID == "" {
+		return WriteMapDecisionReport(dir, r)
+	}
+	return WriteMapDecisionReport(filepath.Join(dir, planID), r)
 }
 
 // WriteMapDecisionReport persists the report as <dir>/<item>.map-decision.json.

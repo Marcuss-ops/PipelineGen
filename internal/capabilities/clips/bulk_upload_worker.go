@@ -199,6 +199,13 @@ func (w *BulkUploadWorker) HandleJob(ctx context.Context, j *job.Job, tools *app
 		}()
 	}
 	wg.Wait()
+	unprocessed := int64(total) - committed.Load() - failed.Load()
+	if unprocessed > 0 {
+		failed.Add(unprocessed)
+		failedMu.Lock()
+		failedDetails = append(failedDetails, fmt.Sprintf("%d clip(s) were not processed before the job ended", unprocessed))
+		failedMu.Unlock()
+	}
 	reportProgress(true)
 
 	result := finalizeJobResult(total, &committed, &failed, failedDetails, payload)
@@ -209,6 +216,9 @@ func (w *BulkUploadWorker) HandleJob(ctx context.Context, j *job.Job, tools *app
 			"committed": committed.Load(),
 			"failed":    failed.Load(),
 		})
+	}
+	if failed.Load() > 0 {
+		return result, fmt.Errorf("bulk upload incomplete: committed=%d failed=%d total=%d", committed.Load(), failed.Load(), total)
 	}
 	return result, nil
 }

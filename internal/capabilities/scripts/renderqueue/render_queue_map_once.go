@@ -404,7 +404,7 @@ func publishMapDecisionReport(workspace mapRenderWorkspace, report *capoverlay.M
 		return fmt.Errorf("write map decision report: %w", err)
 	}
 	if reportDir := strings.TrimSpace(os.Getenv("PIPELINEGEN_MAP_REPORT_DIR")); reportDir != "" {
-		if _, err := capoverlay.WriteMapDecisionReport(reportDir, report); err != nil {
+		if _, err := capoverlay.WriteMapDecisionReportForPlan(reportDir, report); err != nil {
 			return fmt.Errorf("write map decision report: %w", err)
 		}
 	}
@@ -532,13 +532,24 @@ func RenderDynamicMapVideoOnce(ctx context.Context, plan capmodel.OverlayPlan, g
 	if _, err := report.JSON(); err != nil {
 		return "", fmt.Errorf("encode map decision report: %w", err)
 	}
-	// Renderer confirmed frames: every eligible/scheduled pin was drawn. Pins
-	// without spoken timing still render as markers (no camera follow) — they
-	// are rendered, with the no_spoken_timing exclusion explaining the
-	// degraded camera, not a missing pin.
+	// Renderer confirmed frames. A finished process is NOT proof that a place
+	// was drawn: every single-place composition calls pins.front(), so for a
+	// multi-place item only a composition whose branch iterates every pin can
+	// present all of them. Pins without spoken timing still render as markers
+	// (no camera follow) — they are rendered, with the no_spoken_timing
+	// exclusion explaining the degraded camera, not a missing pin.
+	drawsAllPins := capoverlay.MapCompositionDrawsAllPins(report.Composition)
 	for i := range report.Places {
-		report.Places[i].State = "rendered"
-		report.Places[i].Presented = true
+		if drawsAllPins || i == 0 {
+			report.Places[i].State = "rendered"
+			report.Places[i].Presented = true
+			continue
+		}
+		report.Places[i].State = "not_presented"
+		report.Places[i].Presented = false
+		report.AddExclusion("pin_not_drawn_by_composition", fmt.Sprintf(
+			"place %s is not drawn: composition %q renders the first place only",
+			report.Places[i].EntityID, report.Composition))
 	}
 	report.RecordPhase("render_wall_s", time.Since(renderStarted).Seconds())
 	// Re-encode after state promotion so the log line reflects rendered.

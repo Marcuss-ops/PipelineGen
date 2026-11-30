@@ -1,0 +1,368 @@
+{
+  "schema_version": "renderinggen.overlay-plan.v1",
+  "plan_id": "rick-ross-scenario-plan",
+  "video_id": "rick-ross-scenario-video",
+  "project_id": "phrase-scenario-project",
+  "entity_variation_seed": "4954b1aba8bf036c1cf17b1988c371e85eb5ebdb6c30870826bd3ad5f498f5f1",
+  "language": "it",
+  "width": 1280,
+  "height": 720,
+  "fps_num": 30,
+  "fps_den": 1,
+  "duration_ms": 15200,
+  "media_contract": "overlay-v1",
+  "items": [
+    {
+      "id": "typewriter3d-hero-pull-short__rick-ross__short_phrase__01",
+      "scene_id": "scene-0",
+      "kind": "text_phrase",
+      "start_ms": 0,
+      "end_ms": 800,
+      "duration_us": 800000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "typewriter3d_hero_pull_short",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Rick Ross",
+      "style": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size": 96,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size_px": 96,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "typewriter",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "short_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "b7d0a5ed7ba46d4588e6c789096d79f134c90920cf9336cdb05659c893aafef5",
+      "duration_ms": 800
+    },
+    {
+      "id": "short-phrase-editorial-contrast-sweep__il-rapper-di-miami__short_phrase__01",
+      "scene_id": "scene-1",
+      "kind": "text_phrase",
+      "start_ms": 800,
+      "end_ms": 2400,
+      "start_us": 800000,
+      "duration_us": 1600000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "short_phrase_editorial_contrast_sweep",
+      "motion_params": {
+        "enter_frames": 23
+      },
+      "text": "Il rapper di Miami",
+      "style": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size": 96,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size_px": 96,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "editorial",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "short_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "02d8d7e5597c7c6ef932542bd095905cdfccb5dfe88d781aeba51b416d0e011b",
+      "duration_ms": 1600
+    },
+    {
+      "id": "phrase-apple-clean-16-scale-line-build__nel-2015-rick-ross-ha-venduto-1500-dischi__phrase__01",
+      "scene_id": "scene-2",
+      "kind": "text_phrase",
+      "start_ms": 2400,
+      "end_ms": 5600,
+      "start_us": 2400000,
+      "duration_us": 3200000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "phrase_apple_clean_16_scale_line_build",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Nel 2015 Rick Ross ha venduto 1500 dischi",
+      "style": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size": 72,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size_px": 72,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "apple_clean",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "long_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "46b009025141903a074e7538854fa6b257dd2efdc51f4c279066f1af011115f5",
+      "duration_ms": 3200
+    },
+    {
+      "id": "classic-playfair-quiet-zoom__nel-2016-ne-ha-venduti-1200__phrase__01",
+      "scene_id": "scene-3",
+      "kind": "text_phrase",
+      "start_ms": 5600,
+      "end_ms": 8000,
+      "start_us": 5600000,
+      "duration_us": 2400000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "classic_playfair_quiet_zoom",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Nel 2016 ne ha venduti 1200",
+      "style": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size": 72,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size_px": 72,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "classic_apple",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "long_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "7334a3c6ae875c3443c501069249c2c21914d46564e523f195fdfa7d7c87e068",
+      "duration_ms": 2400
+    },
+    {
+      "id": "short-phrase-product-word-stack__la-sua-ascesa__short_phrase__01",
+      "scene_id": "scene-4",
+      "kind": "text_phrase",
+      "start_ms": 8000,
+      "end_ms": 9200,
+      "start_us": 8000000,
+      "duration_us": 1200000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "short_phrase_product_word_stack",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "La sua ascesa",
+      "style": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size": 96,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size_px": 96,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "product",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "short_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "9e9db2553e861bef16fbec26e847c5c923478c71a8ef6a25ecdae473b147e130",
+      "duration_ms": 1200
+    },
+    {
+      "id": "short-phrase-shape-phrase-wipe__un-impero-costruito-sulla-musica__short_phrase__01",
+      "scene_id": "scene-5",
+      "kind": "text_phrase",
+      "start_ms": 9200,
+      "end_ms": 11200,
+      "start_us": 9200000,
+      "duration_us": 2000000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "short_phrase_shape_phrase_wipe",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Un impero costruito sulla musica",
+      "style": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size": 96,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size_px": 96,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "other",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "short_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "1523182b28a4f082d22347bc3caa6353d920e7d4f20fd6d02d1f6700c6c8f232",
+      "duration_ms": 2000
+    },
+    {
+      "id": "doc-08-mixed-font-emphasis__nel-2018-ne-ha-venduti-1800__phrase__01",
+      "scene_id": "scene-6",
+      "kind": "text_phrase",
+      "start_ms": 11200,
+      "end_ms": 13600,
+      "start_us": 11200000,
+      "duration_us": 2400000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "doc_08_mixed_font_emphasis",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Nel 2018 ne ha venduti 1800",
+      "style": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size": 72,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size_px": 72,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "documentary",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "long_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "8d47495792a97d722902d0f6f4eaededb89189534e0844b89755b50ee71a0fdc",
+      "duration_ms": 2400
+    },
+    {
+      "id": "short-phrase-product-perspective-marquee__la-sua-storia-continua__short_phrase__01",
+      "scene_id": "scene-7",
+      "kind": "text_phrase",
+      "start_ms": 13600,
+      "end_ms": 15200,
+      "start_us": 13600000,
+      "duration_us": 1600000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "short_phrase_product_perspective_marquee",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "La sua storia continua",
+      "style": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size": 96,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "oswald",
+        "font_size_px": 96,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "product",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "short_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "361eb2f7c4d0bc2ebf23c340e013282075df48890af9b476eb424f3148ecd0d4",
+      "duration_ms": 1600
+    }
+  ],
+  "fingerprint": "fbebdf57b0a10a814141134d3ecda504f084f5cacf30e6ca369cd89248f5e513"
+}

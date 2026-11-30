@@ -62,7 +62,15 @@
         "short_phrase_web_geometric_yaw_open",
         "short_phrase_web_geometric_pow_scale",
         "short_phrase_web_geometric_pitch_lift",
-        "short_phrase_web_geometric_depth_push"
+        "short_phrase_web_geometric_depth_push",
+        "typewriter3d_yaw_flip_short",
+        "typewriter3d_pitch_lift_short",
+        "typewriter3d_roll_settle_short",
+        "typewriter3d_z_bounce_short",
+        "typewriter3d_orbit_short",
+        "typewriter3d_hero_pull_short",
+        "typewriter3d_parallax_split_short",
+        "typewriter3d_camera_whip_short"
       ],
       "2": [
         "typewriter_glyph_square_short",
@@ -104,7 +112,15 @@
         "short_phrase_web_geometric_yaw_open",
         "short_phrase_web_geometric_pow_scale",
         "short_phrase_web_geometric_pitch_lift",
-        "short_phrase_web_geometric_depth_push"
+        "short_phrase_web_geometric_depth_push",
+        "typewriter3d_yaw_flip_short",
+        "typewriter3d_pitch_lift_short",
+        "typewriter3d_roll_settle_short",
+        "typewriter3d_z_bounce_short",
+        "typewriter3d_orbit_short",
+        "typewriter3d_hero_pull_short",
+        "typewriter3d_parallax_split_short",
+        "typewriter3d_camera_whip_short"
       ],
       "3": [
         "short_phrase_burst",
@@ -151,7 +167,15 @@
         "short_phrase_web_geometric_yaw_open",
         "short_phrase_web_geometric_pow_scale",
         "short_phrase_web_geometric_pitch_lift",
-        "short_phrase_web_geometric_depth_push"
+        "short_phrase_web_geometric_depth_push",
+        "typewriter3d_yaw_flip_short",
+        "typewriter3d_pitch_lift_short",
+        "typewriter3d_roll_settle_short",
+        "typewriter3d_z_bounce_short",
+        "typewriter3d_orbit_short",
+        "typewriter3d_hero_pull_short",
+        "typewriter3d_parallax_split_short",
+        "typewriter3d_camera_whip_short"
       ],
       "4": [
         "short_phrase_editorial_contrast_sweep",
@@ -198,7 +222,15 @@
         "short_phrase_web_geometric_yaw_open",
         "short_phrase_web_geometric_pow_scale",
         "short_phrase_web_geometric_pitch_lift",
-        "short_phrase_web_geometric_depth_push"
+        "short_phrase_web_geometric_depth_push",
+        "typewriter3d_yaw_flip_short",
+        "typewriter3d_pitch_lift_short",
+        "typewriter3d_roll_settle_short",
+        "typewriter3d_z_bounce_short",
+        "typewriter3d_orbit_short",
+        "typewriter3d_hero_pull_short",
+        "typewriter3d_parallax_split_short",
+        "typewriter3d_camera_whip_short"
       ],
       "5": [
         "short_phrase_editorial_focus_resolve",
@@ -242,7 +274,15 @@
         "short_phrase_web_geometric_yaw_open",
         "short_phrase_web_geometric_pow_scale",
         "short_phrase_web_geometric_pitch_lift",
-        "short_phrase_web_geometric_depth_push"
+        "short_phrase_web_geometric_depth_push",
+        "typewriter3d_yaw_flip_short",
+        "typewriter3d_pitch_lift_short",
+        "typewriter3d_roll_settle_short",
+        "typewriter3d_z_bounce_short",
+        "typewriter3d_orbit_short",
+        "typewriter3d_hero_pull_short",
+        "typewriter3d_parallax_split_short",
+        "typewriter3d_camera_whip_short"
       ]
     },
     "long_phrase_motions": [
@@ -333,7 +373,16 @@
       "short_phrase_web_geometric_yaw_open",
       "short_phrase_web_geometric_pow_scale",
       "short_phrase_web_geometric_pitch_lift",
-      "short_phrase_web_geometric_depth_push"
+      "short_phrase_web_geometric_depth_push",
+      "typewriter3d_depth_push_long",
+      "typewriter3d_card_swing_long",
+      "typewriter3d_dolly_settle_long",
+      "typewriter3d_spin_in_long",
+      "typewriter3d_camera_rise_long",
+      "typewriter3d_iso_slide_long",
+      "typewriter_breath_long",
+      "typewriter_editorial_line_long",
+      "typewriter_terminal_block_long"
     ],
     "phrase_motion_families": {
       "air_rise_type_on": "classic_apple",
@@ -478,6 +527,22 @@
       "text_3d_word_cascade": "text_3d",
       "text_3d_yaw_flip_in": "text_3d",
       "text_3d_yaw_sweep": "text_3d",
+      "typewriter3d_camera_rise_long": "typewriter",
+      "typewriter3d_camera_whip_short": "typewriter",
+      "typewriter3d_card_swing_long": "typewriter",
+      "typewriter3d_depth_push_long": "typewriter",
+      "typewriter3d_dolly_settle_long": "typewriter",
+      "typewriter3d_hero_pull_short": "typewriter",
+      "typewriter3d_iso_slide_long": "typewriter",
+      "typewriter3d_orbit_short": "typewriter",
+      "typewriter3d_parallax_split_short": "typewriter",
+      "typewriter3d_pitch_lift_short": "typewriter",
+      "typewriter3d_roll_settle_short": "typewriter",
+      "typewriter3d_spin_in_long": "typewriter",
+      "typewriter3d_yaw_flip_short": "typewriter",
+      "typewriter3d_z_bounce_short": "typewriter",
+      "typewriter_breath_long": "typewriter",
+      "typewriter_editorial_line_long": "typewriter",
       "typewriter_glyph_drift_short": "typewriter",
       "typewriter_glyph_square_short": "typewriter",
       "typewriter_glyph_wrap_long": "typewriter",
@@ -487,6 +552,7 @@
       "typewriter_soft_edge_long": "typewriter",
       "typewriter_soft_glide_short": "typewriter",
       "typewriter_staccato_short": "typewriter",
+      "typewriter_terminal_block_long": "typewriter",
       "typewriter_word_burst_short": "typewriter",
       "typewriter_word_lift_short": "typewriter",
       "typewriter_word_step_short": "typewriter",
@@ -1072,7 +1138,7 @@
       "trump_entity_text_15"
     ],
     "image_motion_offset": 2,
-    "animation_catalog_digest": "sha256:0ef21653f91021c3eaee013ec6d423c2113bf336bf1bd22bf74f3a575462a322:v1",
+    "animation_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
     "disable_editorial_overlays": false,
     "disable_recap_overlays": false,
     "enable_charts": false,
@@ -4675,6 +4741,134 @@
         "supports_persistent_hold": false
       },
       {
+        "motion_id": "typewriter3d_camera_rise_long",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_camera_whip_short",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_card_swing_long",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_depth_push_long",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_dolly_settle_long",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_hero_pull_short",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_iso_slide_long",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_orbit_short",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_parallax_split_short",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_pitch_lift_short",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_roll_settle_short",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_spin_in_long",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_yaw_flip_short",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter3d_z_bounce_short",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter_breath_long",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter_editorial_line_long",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
         "motion_id": "typewriter_glyph_drift_short",
         "family": "typewriter",
         "target": "phrase",
@@ -4740,6 +4934,14 @@
       },
       {
         "motion_id": "typewriter_staccato_short",
+        "family": "typewriter",
+        "target": "phrase",
+        "supports_chain": true,
+        "supports_shared_canvas": true,
+        "supports_persistent_hold": false
+      },
+      {
+        "motion_id": "typewriter_terminal_block_long",
         "family": "typewriter",
         "target": "phrase",
         "supports_chain": true,

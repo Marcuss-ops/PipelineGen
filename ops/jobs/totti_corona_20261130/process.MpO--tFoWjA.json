@@ -1,0 +1,33 @@
+{
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "url": "https://www.youtube.com/watch?v=MpO--tFoWjA",
+  "segments": [
+    {
+      "start": "54:17",
+      "end": "54:32",
+      "name": "La bomba finale su Francesco Totti e Sabrina Ferilli",
+      "category": "hook_15s",
+      "source_title": "TUTTA LA VERITÀ SU FALSISSIMO E FERRAGNEZ — Con Fabrizio Corona",
+      "summary": "In chiusura di puntata viene lanciata l'indiscrezione bomba su un presunto flirt tra Francesco Totti e Sabrina Ferilli.",
+      "topics": [
+        "Francesco Totti Sabrina Ferilli Pupone Capitano gossip esclusiva Fabrizio Corona"
+      ],
+      "hook": "In chiusura di puntata viene lanciata l'indiscrezione bomba su un presunto flirt tra Francesco Totti e Sabrina Ferilli."
+    },
+    {
+      "start": "54:17",
+      "end": "55:16",
+      "name": "L'accusa shock su Francesco Totti e Sabrina Ferilli e la sfida alla querela",
+      "category": "inchiesta",
+      "source_title": "TUTTA LA VERITÀ SU FALSISSIMO E FERRAGNEZ — Con Fabrizio Corona",
+      "summary": "Negli ultimi minuti Corona conferma le voci su un presunto flirt tra Francesco Totti e Sabrina Ferilli, sfidando l'attrice a querelarlo e minacciando di portare le prove in aula.",
+      "topics": [
+        "Francesco Totti Sabrina Ferilli Flavio Cattaneo querela avvocato Ivano Chiesa"
+      ]
+    }
+  ]
+}

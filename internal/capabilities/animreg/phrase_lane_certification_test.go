@@ -38,6 +38,78 @@ func TestPhraseLanesCertifyTheShortLongSplit(t *testing.T) {
 	}
 }
 
+// TestTypewriterPhrasePackParityWithRenderingGenCatalog pins the 17 motions
+// the RenderingGen typewriter pack adds to the phrase catalog. The pack is
+// split by phrase length in RenderingGen's own test; the registry must expose
+// the same ids in the same lane and with the same family, otherwise a
+// catalog-visible motion exists that the producer can never select.
+func TestTypewriterPhrasePackParityWithRenderingGenCatalog(t *testing.T) {
+	shortIDs := []string{
+		"typewriter3d_yaw_flip_short",
+		"typewriter3d_pitch_lift_short",
+		"typewriter3d_roll_settle_short",
+		"typewriter3d_z_bounce_short",
+		"typewriter3d_orbit_short",
+		"typewriter3d_hero_pull_short",
+		"typewriter3d_parallax_split_short",
+		"typewriter3d_camera_whip_short",
+	}
+	longIDs := []string{
+		"typewriter3d_depth_push_long",
+		"typewriter3d_card_swing_long",
+		"typewriter3d_dolly_settle_long",
+		"typewriter3d_spin_in_long",
+		"typewriter3d_camera_rise_long",
+		"typewriter3d_iso_slide_long",
+		"typewriter_breath_long",
+		"typewriter_editorial_line_long",
+		"typewriter_terminal_block_long",
+	}
+	shortBucket := map[string]bool{}
+	for _, id := range AnimationCandidates("phrase.short.words_3") {
+		shortBucket[id] = true
+	}
+	longPool := map[string]bool{}
+	for _, id := range AnimationCandidates("phrase.long") {
+		longPool[id] = true
+	}
+	families := PhraseMotionFamilies()
+	for _, id := range shortIDs {
+		if Canonical().IsRetired(id) || !Canonical().RendererSupported(id) {
+			t.Errorf("short typewriter motion %q is not active and renderer-supported", id)
+		}
+		if !Canonical().LaneCompatible(id, "short") {
+			t.Errorf("short typewriter motion %q is not short-lane compatible", id)
+		}
+		if Canonical().LaneCompatible(id, "long") {
+			t.Errorf("short typewriter motion %q leaked into the long lane", id)
+		}
+		if !shortBucket[id] {
+			t.Errorf("short typewriter motion %q is absent from the 3-word bucket", id)
+		}
+		if families[id] != "typewriter" {
+			t.Errorf("short typewriter motion %q has family %q", id, families[id])
+		}
+	}
+	for _, id := range longIDs {
+		if Canonical().IsRetired(id) || !Canonical().RendererSupported(id) {
+			t.Errorf("long typewriter motion %q is not active and renderer-supported", id)
+		}
+		if !Canonical().LaneCompatible(id, "long") {
+			t.Errorf("long typewriter motion %q is not long-lane compatible", id)
+		}
+		if Canonical().LaneCompatible(id, "short") {
+			t.Errorf("long typewriter motion %q leaked into the short lane", id)
+		}
+		if !longPool[id] {
+			t.Errorf("long typewriter motion %q is absent from phrase.long", id)
+		}
+		if families[id] != "typewriter" {
+			t.Errorf("long typewriter motion %q has family %q", id, families[id])
+		}
+	}
+}
+
 // TestSharedPhraseGesturesReachBothLanes pins the other half: a motion that
 // declares both lanes must be offered by the long pool and by the short bucket
 // its own word_count names (or by at least one bucket when it is length

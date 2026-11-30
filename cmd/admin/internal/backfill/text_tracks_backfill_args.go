@@ -29,6 +29,8 @@ func parseTextTracksBackfillArgs(args []string) (textTracksBackfillDeps, error) 
 			deps.JSON = true
 		case a == "--only-missing":
 			deps.OnlyMissing = true
+		case a == "--force-cue-retranslation":
+			deps.ForceCueRetranslation = true
 		case a == "--all":
 			deps.OnlyMissing = false
 		case a == "--resume":

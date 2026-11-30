@@ -249,6 +249,10 @@ func (r *Runner) computeOverlayPlanProjection(ctx context.Context, runID string,
 			}
 		}
 	}
+	// Places the scene names but the map window cannot cover are declared on
+	// the item, so the Map Decision Report explains the gap between the
+	// detected places and the pins instead of silently showing fewer places.
+	annotateMapPlaceExclusions(result)
 	// Per-pin styles are applied before the random draw: a pin that declares
 	// its own effect stack has authored that photo's look, and the draw must
 	// leave it alone.

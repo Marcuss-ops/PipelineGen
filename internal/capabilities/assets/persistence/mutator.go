@@ -88,6 +88,9 @@ type DriveLocationPatch struct {
 	// MimeType is the IANA media type of the delivered object (e.g.
 	// "video/mp4"). Empty means "not attested by this caller".
 	MimeType string
+	// ContentSHA256 is the verified byte identity of the Drive object. Empty
+	// means the writer should preserve or derive an existing canonical hash.
+	ContentSHA256 string
 
 	// FileSizeBytes is the object's real size in bytes. <= 0 means "not
 	// attested by this caller".

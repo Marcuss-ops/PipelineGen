@@ -50,6 +50,7 @@ var commandRegistry = map[string]commandHandler{
 	"benchmark":                      rendering.RunBenchmark,
 	"broken-references":              audit.RunBrokenReferences,
 	"check-drive-names":              drive.RunCheckDriveNames,
+	"reconcile-clip-drive":           drive.RunReconcileClipDrive,
 	"clip-drive-audit":               audit.RunClipDriveAudit,
 	"clip-drive-orphan-cleanup":      audit.RunClipDriveOrphanCleanup,
 	"check-indexed-ids":              audit.RunCheckIndexedIds,

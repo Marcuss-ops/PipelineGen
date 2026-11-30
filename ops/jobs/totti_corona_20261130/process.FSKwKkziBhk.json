@@ -1,0 +1,57 @@
+{
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "url": "https://www.youtube.com/watch?v=FSKwKkziBhk",
+  "segments": [
+    {
+      "start": "02:35",
+      "end": "02:50",
+      "name": "La bomba sul presunto flirt tra Totti e Sabrina Ferilli",
+      "category": "hook_15s",
+      "source_title": "Totti e Sabrina Ferilli: l'ACCUSA shock di Corona",
+      "summary": "In chiusura di puntata viene sganciata la bomba su un presunto incontro intimo tra Francesco Totti e Sabrina Ferilli.",
+      "topics": [
+        "Francesco Totti Sabrina Ferilli Pupone Capitano gossip esclusiva Fabrizio Corona"
+      ],
+      "hook": "In chiusura di puntata viene sganciata la bomba su un presunto incontro intimo tra Francesco Totti e Sabrina Ferilli."
+    },
+    {
+      "start": "02:50",
+      "end": "03:05",
+      "name": "La sfida diretta a Sabrina Ferilli sulla querela",
+      "category": "hook_15s",
+      "source_title": "Totti e Sabrina Ferilli: l'ACCUSA shock di Corona",
+      "summary": "Corona si rivolge direttamente a Sabrina Ferilli e al compagno Flavio Cattaneo, confermando la notizia e sfidandola a querelarlo.",
+      "topics": [
+        "Sabrina Ferilli Flavio Cattaneo querela intimidatoria sfida Fabrizio Corona"
+      ],
+      "hook": "Corona si rivolge direttamente a Sabrina Ferilli e al compagno Flavio Cattaneo, confermando la notizia e sfidandola a querelarlo."
+    },
+    {
+      "start": "03:10",
+      "end": "03:25",
+      "name": "La minaccia dell'interrogatorio in tribunale con Ivano Chiesa",
+      "category": "hook_15s",
+      "source_title": "Totti e Sabrina Ferilli: l'ACCUSA shock di Corona",
+      "summary": "Corona avverte che in caso di processo il suo avvocato Ivano Chiesa la interrogherebbe in aula portando le prove della vicenda.",
+      "topics": [
+        "Processo diffamazione interrogatorio aula avvocato Ivano Chiesa prove Sabrina Ferilli"
+      ],
+      "hook": "Corona avverte che in caso di processo il suo avvocato Ivano Chiesa la interrogherebbe in aula portando le prove della vicenda."
+    },
+    {
+      "start": "02:35",
+      "end": "03:35",
+      "name": "L'accusa su Totti e Sabrina Ferilli e la sfida alla querela",
+      "category": "inchiesta",
+      "source_title": "Totti e Sabrina Ferilli: l'ACCUSA shock di Corona",
+      "summary": "Corona conferma l'indiscrezione su un presunto flirt tra Francesco Totti e Sabrina Ferilli, sfidando l'attrice a querelarlo e minacciando di portare le prove in tribunale.",
+      "topics": [
+        "Francesco Totti Sabrina Ferilli Flavio Cattaneo querela avvocato Ivano Chiesa prove processo"
+      ]
+    }
+  ]
+}

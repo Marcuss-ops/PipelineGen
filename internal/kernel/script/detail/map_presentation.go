@@ -63,6 +63,62 @@ type MapPresentationSpec struct {
 	// SelectionMode is "auto" (pick compatible certified variants) or "exact"
 	// (explicit ids only; an incompatible pairing fails closed). Empty = auto.
 	SelectionMode string `json:"selection_mode,omitempty"`
+	// Require is the mandatory capability list: every id named here must be
+	// honoured by the composed map, otherwise the render fails closed naming
+	// what is missing (see MapRequirementIDs).
+	//
+	// The difference matters. Without `require`, a capability the renderer has
+	// not ported is a DECLARED degradation: the map still renders, the decision
+	// report says what was simplified. With `require`, the same situation is a
+	// contract violation and the map does not render at all. A caller that
+	// cannot accept the degradation asks for the capability instead.
+	Require []string `json:"require,omitempty"`
+}
+
+// MapRequirementIDs is the closed vocabulary of map_presentation.require.
+//
+// Each id names a capability the composed map can or cannot honour. The ids
+// are the caller's vocabulary, not the renderer's: `pin_timing` is the per-pin
+// spoken schedule, `area_glow` the pulsing radius ring, `pins` that every
+// grounded place is actually drawn, `pin_presentation` the accent color and
+// extra cards of each pin. Any other id fails closed at ingress, so a typo can
+// never silently become "no requirement".
+var MapRequirementIDs = []string{"pins", "pin_timing", "area_glow", "pin_presentation"}
+
+// NormalizeMapRequirements canonicalizes a requirement list: trimmed,
+// lowercased, de-duplicated in declaration order, and validated against the
+// closed vocabulary. It is the ingress gate, so an unknown capability fails
+// with the field named and the accepted ids listed.
+func NormalizeMapRequirements(ids []string) ([]string, error) {
+	if len(ids) == 0 {
+		return nil, nil
+	}
+	seen := make(map[string]struct{}, len(ids))
+	out := make([]string, 0, len(ids))
+	for _, raw := range ids {
+		id := strings.ToLower(strings.TrimSpace(raw))
+		if id == "" {
+			return nil, fmt.Errorf("map_presentation.require contains an empty capability id")
+		}
+		if !isMapRequirementID(id) {
+			return nil, fmt.Errorf("map_presentation.require %q is not a certified capability; choose one of %s", raw, strings.Join(MapRequirementIDs, ", "))
+		}
+		if _, duplicate := seen[id]; duplicate {
+			continue
+		}
+		seen[id] = struct{}{}
+		out = append(out, id)
+	}
+	return out, nil
+}
+
+func isMapRequirementID(id string) bool {
+	for _, known := range MapRequirementIDs {
+		if id == known {
+			return true
+		}
+	}
+	return false
 }
 
 // MapPresentation is the RESOLVED canonical map configuration. It is the only
@@ -84,6 +140,7 @@ type MapPresentation struct {
 	Camera               string   `json:"camera"`
 	AllowRoute           bool     `json:"allow_route"`
 	SelectionMode        string   `json:"selection_mode"`
+	Require              []string `json:"require,omitempty"`
 }
 
 // DefaultMaxPinsPerGroup is the certified renderer budget for one map group.
@@ -109,6 +166,11 @@ func (s *MapPresentationSpec) Normalize() (MapPresentation, error) {
 		resolved.Enabled = false
 		return resolved, nil
 	}
+	require, err := NormalizeMapRequirements(s.Require)
+	if err != nil {
+		return MapPresentation{}, err
+	}
+	resolved.Require = require
 	resolved.AnimationPool = append([]string(nil), s.AnimationPool...)
 	resolved.StylePool = append([]string(nil), s.StylePool...)
 	resolved.Preset = strings.TrimSpace(s.Preset)

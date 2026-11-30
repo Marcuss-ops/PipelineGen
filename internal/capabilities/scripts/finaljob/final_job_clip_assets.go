@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 func FinalJobRenderLanguage(req contract.GenerateRequest, result *contract.GenerateResult) (string, error) {
@@ -197,19 +198,40 @@ func RenderedClipAssetRef(ctx context.Context, resolver FinalJobAssetResolver, r
 	}
 	driveID := strings.TrimSpace(rendered.DriveFileID)
 	sha := strings.TrimSpace(rendered.SHA256)
+	localPath := strings.TrimSpace(rendered.LocalPath)
+	storageKey := strings.ToLower(strings.TrimSpace(rendered.StorageKey))
+	if localPath != "" {
+		// A previous final-job attempt may already have rewritten this staged
+		// file's MP4 timescale in place. In that case its current digest differs
+		// from the render certificate, while SHA256/StorageKey still agree on
+		// the original certified bytes. Only repair a bad/missing certificate
+		// from disk when the disk bytes themselves match the certified key.
+		localSHA, _, err := digest.SHA256File(localPath)
+		if err != nil {
+			return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q: hash local render: %w", SceneID, rendered.AssetID, err)
+		}
+		if sha == "" {
+			sha = localSHA
+		} else if storageKey != "" && sha != storageKey {
+			if storageKey == localSHA {
+				sha = localSHA
+			} else {
+				return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q has neither matching certificate SHA %q nor local SHA %q for storage key %q", SceneID, rendered.AssetID, sha, localSHA, storageKey)
+			}
+		}
+	}
 	if (!FinalJobObjectStoreConfigured() && driveID == "") || len(sha) != 64 || rendered.DurationMS <= 0 {
 		return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q is not a certified MP4 (64-char SHA256 and positive duration required)", SceneID, rendered.AssetID)
 	}
 	if FinalJobObjectStoreConfigured() {
 		size := rendered.SizeBytes
-		storageKey := strings.ToLower(strings.TrimSpace(rendered.StorageKey))
 		if storageKey == "" {
 			storageKey = sha
 		}
 		if storageKey != sha {
 			return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q has storage key %q, want its SHA-256", SceneID, rendered.AssetID, storageKey)
 		}
-		if localPath := strings.TrimSpace(rendered.LocalPath); localPath != "" {
+		if localPath != "" {
 			// A localized render may carry the x264 1/12288 track timebase. The
 			// remote final-job packet-copy lane cannot mix it with the 1/90000
 			// stock/intro sources, so rewrite the container timescale before the

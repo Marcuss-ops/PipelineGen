@@ -63,10 +63,12 @@ func normalizeJobRunnerDeps(deps JobRunnerDeps) JobRunnerDeps {
 }
 
 const (
-	JobRunnerPoolGeneral     = "general"
-	JobRunnerPoolSettle      = "clip-render-settle"
-	JobRunnerPoolInteractive = "interactive"
-	JobRunnerPoolFeeder      = "feeder"
+	JobRunnerPoolGeneral         = "general"
+	JobRunnerPoolSettle          = "clip-render-settle"
+	JobRunnerPoolInteractive     = "interactive"
+	JobRunnerPoolFeeder          = "feeder"
+	JobRunnerPoolYouTubeExtract  = "youtube-extract"
+	JobRunnerPoolTextMaterialize = "text-materialize"
 )
 
 func workerDefault(cfg *config.Config) int {
@@ -300,7 +302,7 @@ func BuildJobRunner(deps JobRunnerDeps) (*appjobs.Runner, *instaeditcalendar.Rep
 		return nil, nil
 	}
 	cfg := jobRunnerBaseConfig(deps)
-	if InteractiveWorkerBudget() > 0 || FeederWorkerBudget() > 0 {
+	if InteractiveWorkerBudget() > 0 || ExtractWorkerBudget() > 0 || TextMaterializeWorkerBudget() > 0 {
 		if scoped := GeneralPoolJobTypes(); scoped != nil {
 			cfg.JobTypes = scoped
 			deps.Log.Info("general pool scoped away from the dedicated lanes",
@@ -365,6 +367,36 @@ func BuildFeederRunner(deps JobRunnerDeps) (*appjobs.Runner, *instaeditcalendar.
 		zap.Strings("job_types", cfg.JobTypes),
 		zap.String("excluded_from", JobRunnerPoolGeneral))
 	return newJobRunnerPool(deps, JobRunnerPoolFeeder, cfg)
+}
+
+// BuildYouTubeExtractRunner owns extraction jobs in an independent lane so
+// materialization fan-out cannot hold new source videos behind a FIFO backlog.
+func BuildYouTubeExtractRunner(deps JobRunnerDeps) (*appjobs.Runner, *instaeditcalendar.Reporter) {
+	deps = normalizeJobRunnerDeps(deps)
+	budget := ExtractWorkerBudget()
+	if budget <= 0 || !jobRunnerRootReady(deps) {
+		return nil, nil
+	}
+	cfg := jobRunnerBaseConfig(deps)
+	cfg.Workers = budget
+	cfg.JobTypes = []string{job.TypeYouTubeClipExtract}
+	deps.Log.Info("youtube extraction pool created", zap.Int("workers", budget), zap.Strings("job_types", cfg.JobTypes))
+	return newJobRunnerPool(deps, JobRunnerPoolYouTubeExtract, cfg)
+}
+
+// BuildTextMaterializeRunner owns transcript and subtitle materialization
+// independently from source extraction.
+func BuildTextMaterializeRunner(deps JobRunnerDeps) (*appjobs.Runner, *instaeditcalendar.Reporter) {
+	deps = normalizeJobRunnerDeps(deps)
+	budget := TextMaterializeWorkerBudget()
+	if budget <= 0 || !jobRunnerRootReady(deps) {
+		return nil, nil
+	}
+	cfg := jobRunnerBaseConfig(deps)
+	cfg.Workers = budget
+	cfg.JobTypes = []string{job.TypeAssetTextMaterialize}
+	deps.Log.Info("text materialization pool created", zap.Int("workers", budget), zap.Strings("job_types", cfg.JobTypes))
+	return newJobRunnerPool(deps, JobRunnerPoolTextMaterialize, cfg)
 }
 
 // buildClipRenderSettleRunner constructs the DEDICATED clip.render settle pool,
@@ -444,12 +476,20 @@ func BuildJobRunnerStep(deps JobRunnerDeps) *StartupStep {
 			Reporter: interactiveReporter,
 		})
 	}
-	if feeder, feederReporter := BuildFeederRunner(deps); feeder != nil {
+	if extract, extractReporter := BuildYouTubeExtractRunner(deps); extract != nil {
 		pools = append(pools, JobRunnerPool{
-			Name:     JobRunnerPoolFeeder,
-			Runner:   feeder,
-			Workers:  FeederWorkerBudget(),
-			Reporter: feederReporter,
+			Name:     JobRunnerPoolYouTubeExtract,
+			Runner:   extract,
+			Workers:  ExtractWorkerBudget(),
+			Reporter: extractReporter,
+		})
+	}
+	if materialize, materializeReporter := BuildTextMaterializeRunner(deps); materialize != nil {
+		pools = append(pools, JobRunnerPool{
+			Name:     JobRunnerPoolTextMaterialize,
+			Runner:   materialize,
+			Workers:  TextMaterializeWorkerBudget(),
+			Reporter: materializeReporter,
 		})
 	}
 	if settle, settleReporter := BuildClipRenderSettleRunner(deps); settle != nil {

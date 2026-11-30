@@ -1,0 +1,103 @@
+{
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "url": "https://www.youtube.com/watch?v=vt23utCfewY",
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "00:15",
+      "name": "Cristiano Iovino testimone a favore di Totti",
+      "category": "hook_15s",
+      "source_title": "FALSISSIMO EP 08 - LA GRANDE MENZOGNA PARTE 2",
+      "summary": "Fabrizio Corona apre rivelando che Cristiano Iovino, presunto flirt di Ilary Blasi, ha deciso di testimoniare in tribunale a favore di Francesco Totti.",
+      "topics": [
+        "Cristiano Iovino uomo del caffè testimone processo separazione Francesco Totti Ilary Blasi"
+      ],
+      "hook": "Fabrizio Corona apre rivelando che Cristiano Iovino, presunto flirt di Ilary Blasi, ha deciso di testimoniare in tribunale a favore di Francesco Totti."
+    },
+    {
+      "start": "00:30",
+      "end": "00:45",
+      "name": "La cifra presunta pagata a Cristiano Iovino",
+      "category": "hook_15s",
+      "source_title": "FALSISSIMO EP 08 - LA GRANDE MENZOGNA PARTE 2",
+      "summary": "Corona lancia lo scoop secondo cui Cristiano Iovino avrebbe ricevuto 150.000 euro da Totti per rilasciare l'intervista al Messaggero, sottolineando di non essere mai stato querelato.",
+      "topics": [
+        "Cristiano Iovino 150000 euro Francesco Totti intervista Il Messaggero esclusiva Corona"
+      ],
+      "hook": "Corona lancia lo scoop secondo cui Cristiano Iovino avrebbe ricevuto 150.000 euro da Totti per rilasciare l'intervista al Messaggero, sottolineando di non essere mai stato querelato."
+    },
+    {
+      "start": "01:00",
+      "end": "01:14",
+      "name": "Il presunto ruolo di Noemi Bocchi nella strategia mediatica",
+      "category": "hook_15s",
+      "source_title": "FALSISSIMO EP 08 - LA GRANDE MENZOGNA PARTE 2",
+      "summary": "Secondo Corona, dietro l'intervista di Totti al Corriere ci sarebbe la regia di Noemi Bocchi per ribaltare la narrazione mediatica contro Ilary Blasi.",
+      "topics": [
+        "Noemi Bocchi regia intervista Francesco Totti Corriere della Sera Ilary Blasi"
+      ],
+      "hook": "Secondo Corona, dietro l'intervista di Totti al Corriere ci sarebbe la regia di Noemi Bocchi per ribaltare la narrazione mediatica contro Ilary Blasi."
+    },
+    {
+      "start": "02:08",
+      "end": "02:23",
+      "name": "Il presunto faccia a faccia e l'accordo tra Totti e Iovino",
+      "category": "hook_15s",
+      "source_title": "FALSISSIMO EP 08 - LA GRANDE MENZOGNA PARTE 2",
+      "summary": "Corona ricostruisce le parole con cui Totti avrebbe convinto Iovino a stringere un accordo economico per chiudere la vicenda a proprio vantaggio.",
+      "topics": [
+        "Francesco Totti Cristiano Iovino accordo economico incontro separazione"
+      ],
+      "hook": "Corona ricostruisce le parole con cui Totti avrebbe convinto Iovino a stringere un accordo economico per chiudere la vicenda a proprio vantaggio."
+    },
+    {
+      "start": "02:36",
+      "end": "02:51",
+      "name": "L'accusa di subornazione di testimone",
+      "category": "hook_15s",
+      "source_title": "FALSISSIMO EP 08 - LA GRANDE MENZOGNA PARTE 2",
+      "summary": "Corona sostiene che un accordo economico per pilotare una testimonianza nella causa civile configurerebbe il reato di subornazione di testimone.",
+      "topics": [
+        "Subornazione testimone articolo 377 codice penale processo civile Francesco Totti Cristiano Iovino"
+      ],
+      "hook": "Corona sostiene che un accordo economico per pilotare una testimonianza nella causa civile configurerebbe il reato di subornazione di testimone."
+    },
+    {
+      "start": "00:00",
+      "end": "00:52",
+      "name": "La testimonianza di Iovino e l'accusa dei 150.000 euro",
+      "category": "inchiesta",
+      "source_title": "FALSISSIMO EP 08 - LA GRANDE MENZOGNA PARTE 2",
+      "summary": "Corona analizza il passaggio di Cristiano Iovino tra i testimoni di Totti, sostenendo che l'intervista al Messaggero sia stata pagata 150.000 euro per ribaltare l'addebito nella separazione.",
+      "topics": [
+        "Cristiano Iovino Il Messaggero 150000 euro Francesco Totti separazione beni Ilary Blasi"
+      ]
+    },
+    {
+      "start": "00:52",
+      "end": "01:41",
+      "name": "La regia di Noemi Bocchi e le voci confermate da Maurizio Sorge",
+      "category": "inchiesta",
+      "source_title": "FALSISSIMO EP 08 - LA GRANDE MENZOGNA PARTE 2",
+      "summary": "Mentre sostiene che Noemi Bocchi abbia orchestrato la strategia mediatica di Totti, Corona presenta l'audio del paparazzo Maurizio Sorge che conferma le voci romane e i contatti avuti con Ilary.",
+      "topics": [
+        "Noemi Bocchi intervista Corriere della Sera tradimenti Francesco Totti paparazzo Maurizio Sorge"
+      ]
+    },
+    {
+      "start": "01:41",
+      "end": "02:26",
+      "name": "La retrodatazione al 2020 e il presunto patto con Iovino",
+      "category": "inchiesta",
+      "source_title": "FALSISSIMO EP 08 - LA GRANDE MENZOGNA PARTE 2",
+      "summary": "Attraverso il racconto di Paolo Tarantini, legato alla migliore amica di Ilary, emerge la retrodatazione al 2020 della relazione con Iovino e il presunto patto economico proposto da Totti.",
+      "topics": [
+        "Paolo Tarantini Ughetta amica Ilary Blasi retrodatazione 2020 accordo economico Totti Iovino"
+      ]
+    }
+  ]
+}

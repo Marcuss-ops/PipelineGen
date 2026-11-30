@@ -1,13 +1,21 @@
 package overlayplan
 
 import (
+	"errors"
 	"fmt"
+	"sort"
 	"strings"
 
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
+
+// ErrMapRequirementUnsatisfied means the payload required mandatory map
+// capabilities but the compiled plan carries no map item at all. It is
+// distinct from a per-item shortfall (the renderer validates those): here
+// there is no map whose capabilities could be certified.
+var ErrMapRequirementUnsatisfied = errors.New("map requirement unsatisfied")
 
 // overlay_plan_v2_map_items.go — lowering of the Rust-selected map items onto
 // certified plates: chain presets, plate resolution, pin timing and the
@@ -266,6 +274,45 @@ func ApplyRequestedMapAnimation(plan *capmodel.OverlayPlan, requested string) er
 	return nil
 }
 
+// requireMapItem enforces map_presentation.require on the compiled plan. The
+// requirement is a promise about the delivered video: with no map item there
+// is nothing for the renderer to certify, so the run fails closed with the
+// planned overlay kinds instead of shipping a map-less video.
+func requireMapItem(plan *capmodel.OverlayPlan, resolved scriptpkg.MapPresentation) error {
+	if len(resolved.Require) == 0 {
+		return nil
+	}
+	kinds := make(map[string]int, len(plan.Items))
+	maps := 0
+	for _, item := range plan.Items {
+		kind := strings.TrimSpace(item.Kind)
+		if kind == "" {
+			kind = "unknown"
+		}
+		kinds[kind]++
+		if strings.EqualFold(kind, "map") && item.Map != nil {
+			maps++
+		}
+	}
+	if maps > 0 {
+		return nil
+	}
+	reason := "the script grounded no resolvable place"
+	if !resolved.Enabled {
+		reason = "map_presentation.enabled=false contradicts the requirement"
+	}
+	planned := make([]string, 0, len(kinds))
+	for kind, count := range kinds {
+		planned = append(planned, fmt.Sprintf("%s=%d", kind, count))
+	}
+	sort.Strings(planned)
+	if len(planned) == 0 {
+		planned = append(planned, "none")
+	}
+	return fmt.Errorf("%w: map_presentation.require %v but the plan has no map item (%s; overlays: %s)",
+		ErrMapRequirementUnsatisfied, resolved.Require, reason, strings.Join(planned, ","))
+}
+
 // ApplyRequestedMapPresentation applies the two independent runtime choices
 // to every materialized map. The pools are carried on each map item because
 // the dynamic renderer resolves style after the Rust planner seals the plan.
@@ -278,6 +325,13 @@ func ApplyRequestedMapPresentation(plan *capmodel.OverlayPlan, presentation *scr
 	resolved := *presentation
 	resolved.AnimationPool = append([]string(nil), presentation.AnimationPool...)
 	resolved.StylePool = append([]string(nil), presentation.StylePool...)
+	// A mandatory capability is a promise about the delivered video, not about
+	// one item: before this gate the requirement was only validated on an
+	// existing map, so a script whose places never grounded produced a green
+	// run with no map at all. Fail closed instead of silently dropping it.
+	if err := requireMapItem(plan, resolved); err != nil {
+		return err
+	}
 	if err := ExpandMapPresetPresentation(&resolved); err != nil {
 		return err
 	}
@@ -309,6 +363,11 @@ func ApplyRequestedMapPresentation(plan *capmodel.OverlayPlan, presentation *scr
 		}
 		if resolved.MountainOverlayAsset != "" {
 			item.Params["mountain_overlay_asset"] = resolved.MountainOverlayAsset
+		}
+		// The mandatory capabilities ride the item: the render boundary is the
+		// last owner of the composed map, so the requirement has to reach it.
+		if len(resolved.Require) > 0 {
+			item.Params["map_require"] = append([]string(nil), resolved.Require...)
 		}
 	}
 	if !strings.EqualFold(animation, "random") {

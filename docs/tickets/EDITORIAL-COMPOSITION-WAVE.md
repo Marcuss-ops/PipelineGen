@@ -38,10 +38,10 @@ end-to-end integration those repositories must provide.
 
 ## External next steps
 
-1. BrainRust: support ED-09–10 chapter behavior and connect the existing ED-16/17 chart planner to typed cross-scene composition output.
-2. Optional renderer activation work: ED-05 micro-summary is opt-in and has a certified Vulkan path. Date/metric attachment lowering (ED-13) and map/photo layer emission (ED-21) are not yet selectable at runtime; implement those only when their explicit activation paths are requested.
-3. PipelineGen + asset provider: connect verified geographic media to ED-18–20 callouts when the worker emits them.
-4. ED-25 progressive-summary boundary certification is complete. Extend decoded-frame certification to date/metric attachments and moving-camera callouts when their lowerings become available; ED-26's GPU reuse evidence is already filed.
+1. BrainRust: complete production selection/emission for chapter directives (ED-09–10) and connect the typed ED-16/17 chart series to cross-scene composition output. PipelineGen's ingress and composition validators already accept these contracts; this item tracks the upstream planner.
+2. ED-21: finish the moving-camera decoded-pixel assertion so the rendered pin marker and leader endpoint remain aligned. Map/photo layers already have an explicit runtime path behind `enable_editorial_compositions: true`; this is a renderer certification gap, not a missing activation path.
+3. ED-25: add decoded-frame visibility checks for every `sequence_v1` member's pre-entry, entry, hold, and post-exit boundaries with a declared frame tolerance. Progressive summary and date/metric attachment canaries already exist.
+4. Connect verified geographic media to ED-18–20 callouts when BrainRust emits the corresponding callout sidecar. ED-26's GPU reuse evidence is already filed.
 
 ## Animation group guide and activation
 

@@ -63,19 +63,26 @@ func buildClipAsset(
 	out youtubetypes.ProcessSegmentResult,
 	fileHash string,
 	policyVersion string,
+	sourceLanguages ...string,
 ) youtubetypes.ClipAsset {
+	sourceLanguage := ""
+	if len(sourceLanguages) > 0 {
+		sourceLanguage = sourceLanguages[0]
+	}
 	md := youtubetypes.CanonicalClipMetadata{
-		SourceURL:       cmd.VideoURL,
-		TranscriptPath:  "",
-		NormalizedGroup: deriveNormalizedGroup(cmd),
-		SourceProvider:  "youtube",
-		VideoID:         cmd.VideoID,
-		ClipStartSec:    out.Item.StartSeconds,
-		ClipEndSec:      out.Item.EndSeconds,
-		ClipDurationSec: out.Item.Duration,
-		PolicyVersion:   policyVersion,
-		DrivePath:       out.Item.DriveLink,
-		ContentHash:     fileHash,
+		SourceURL:        cmd.VideoURL,
+		TranscriptPath:   "",
+		NormalizedGroup:  deriveNormalizedGroup(cmd),
+		SourceProvider:   "youtube",
+		VideoID:          cmd.VideoID,
+		ClipStartSec:     out.Item.StartSeconds,
+		ClipEndSec:       out.Item.EndSeconds,
+		ClipDurationSec:  out.Item.Duration,
+		PolicyVersion:    policyVersion,
+		DrivePath:        out.Item.DriveLink,
+		ContentHash:      fileHash,
+		Language:         sourceLanguage,
+		OriginalLanguage: sourceLanguage,
 	}
 	md.Summary = cmd.Segment.Summary
 	md.Category = cmd.Segment.Category

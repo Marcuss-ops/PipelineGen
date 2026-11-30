@@ -77,21 +77,35 @@ func resolveDestination(req *youtubetypes.ExtractRequest) Destination {
 // Pure and side-effect free so the rule is testable without a wired Drive
 // resolver (see the package doc of this file).
 func validateDriveDestination(dest Destination, req *youtubetypes.ExtractRequest) error {
-	if req == nil || req.Destination == nil {
+	if req == nil {
+		return nil
+	}
+	if req.LocalOnly {
+		if dest.FolderID != "" || strings.TrimSpace(dest.FolderPath) != "" || destinationHasDriveIntent(req.Destination) {
+			return fmt.Errorf("youtube extraction: local_only cannot be combined with a Drive destination")
+		}
 		return nil
 	}
 	if dest.FolderID != "" {
 		return nil
 	}
+	if req.Destination == nil {
+		return fmt.Errorf("youtube extraction: destination.folder_id is required unless local_only=true")
+	}
 	subfolder := strings.TrimSpace(req.Destination.SubfolderName)
 	group := strings.TrimSpace(req.Destination.Group)
-	if strings.TrimSpace(dest.FolderPath) == "" && subfolder == "" && group == "" {
-		// No Drive intent at all: nothing to honour, nothing to refuse.
-		return nil
-	}
 	return fmt.Errorf(
 		"youtube extraction: Drive destination requested but the root folder did not resolve to a folder id (group=%q folder_path=%q subfolder=%q) — refusing to report success for an extraction that would upload nothing",
 		group, strings.TrimSpace(dest.FolderPath), subfolder)
+}
+
+func destinationHasDriveIntent(req *youtubetypes.DestinationRequest) bool {
+	if req == nil {
+		return false
+	}
+	return strings.TrimSpace(req.FolderID) != "" || strings.TrimSpace(req.FolderPath) != "" ||
+		strings.TrimSpace(req.Group) != "" || strings.TrimSpace(req.SubfolderName) != "" ||
+		req.CreateSubfolder
 }
 
 // resolveSubtitleDestination resolves the Drive folder that subtitle

@@ -68,7 +68,7 @@ func (s *Service) upsertPreservingExisting(ctx context.Context, repo CatalogRepo
 	// Drive catalog rows use the Drive file ID as their stable asset ID.
 	// Apply this after merging existing metadata so a stale metadata blob
 	// cannot erase the canonical drive_file_id on re-sync.
-	if strings.TrimSpace(clip.ID) != "" {
+	if strings.TrimSpace(clip.DriveFileID()) == "" && strings.TrimSpace(clip.ID) != "" {
 		clip.SetDriveFileID(clip.ID)
 	}
 

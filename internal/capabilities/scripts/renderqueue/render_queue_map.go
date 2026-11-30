@@ -372,6 +372,12 @@ func mapCameraAnimationsCertified() []string {
 	return capoverlay.AnimationCandidates("map.camera")
 }
 
+// secondsUS renders a microsecond position as seconds for the report detail:
+// operators read the report against the spoken script, not in raw µs.
+func secondsUS(us int64) float64 {
+	return float64(us) / 1_000_000
+}
+
 // decisionReport records every decision behind one map render: the resolved
 // presentation, the grounded places with their spoken schedule, the declared
 // degradations and the backend that will draw it. It fails closed when the
@@ -419,14 +425,30 @@ func (p mapRenderPresentation) decisionReport(plan capmodel.OverlayPlan, seed st
 	// Declared degradations of the base flyover presentation: each one is
 	// recorded here and its wire field is sent in the certified-closed value —
 	// never a field the renderer would silently ignore or approximate.
-	if len(p.PinTiming) > 0 {
-		report.AddExclusion("per_pin_timing_not_ported", "per-pin spoken timing declined: the native base flyover presents every place continuously (camera-activation family awaits its parity gate)")
+	// Per-pin spoken activation is ported for the compositions that draw every
+	// pin (base flyover, city_network_expansion). A composition that drives its
+	// own waypoint timing, or draws a single place, cannot apply it — that
+	// limitation is declared per map instead of being claimed globally.
+	if len(p.PinTiming) > 0 && !pinTimingHonored(p.Composition) {
+		report.AddExclusion("per_pin_timing_not_ported", fmt.Sprintf("per-pin spoken timing declined: composition %q does not apply the per-pin schedule on this host (enable %s with a ported renderer)", p.Composition, PinTimingEnableEnv))
 	}
-	if item.Map.AreaGlowRadiusKM > 0 && p.Composition != "area_glow_pulse" {
+	if item.Map.AreaGlowRadiusKM > 0 && !capoverlay.MapCompositionDrawsAreaGlow(p.Composition) {
 		report.AddExclusion("area_glow_not_ported", fmt.Sprintf("area glow ring of %.1f km declined: the selected composition %q does not draw the ring (area_glow_pulse is the ported glow composition)", item.Map.AreaGlowRadiusKM, p.Composition))
 	}
-	if hasPinAccent(item.Map.Pins) {
-		report.AddExclusion("pin_presentation_simplified", "pin accent color and extra cards are not ported: the native base flyover draws the certified camera-aligned labels")
+	// The declared pin accent is drawn by the compositions that read it (base
+	// flyover, city_network_expansion). A composition with a fixed palette
+	// ignores it, and that is declared per map instead of claimed globally.
+	if hasPinAccent(item.Map.Pins) && !capoverlay.MapCompositionHonoursPinAccent(p.Composition) {
+		report.AddExclusion("pin_presentation_simplified", fmt.Sprintf("pin accent color declined: composition %q renders its own fixed palette instead of the declared pin accent", p.Composition))
+	}
+	// A place the script named but the map window does not cover is explained
+	// here: the planner decided the window, the renderer can only draw the pins
+	// inside it, and a report that listed only the surviving pins would make the
+	// omission look like the script never mentioned the place.
+	if window, ok := capoverlay.ParseMapPlaceExclusions(item.Params); ok {
+		for _, place := range window.Places {
+			report.AddExclusion(capoverlay.MapExclusionOutsideWindow, fmt.Sprintf("place %q (entity %s) spoken at %.3f–%.3fs lies outside this map's window %.3f–%.3fs", place.Label, place.EntityID, secondsUS(place.StartUS), secondsUS(place.EndUS), secondsUS(window.StartUS), secondsUS(window.EndUS)))
+		}
 	}
 	return report, nil
 }

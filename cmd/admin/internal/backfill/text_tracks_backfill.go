@@ -77,6 +77,7 @@
 //	--resume                Resume from a previous checkpoint
 //	--retry-failed          Retry only the failed asset IDs from
 //	                        a previous run
+//	--force-cue-retranslation Rebuild translated subtitle cues from source cues
 //	--apply                 Write to DB (default: dry-run)
 //	--dry-run               Count only, don't write
 //	--json                  Machine-readable JSON output
@@ -107,19 +108,20 @@ import (
 // textTracksBackfillDeps groups parsed CLI flags. Pure data; the
 // parsing function below is the only mutator.
 type textTracksBackfillDeps struct {
-	Apply       bool
-	DryRun      bool
-	JSON        bool
-	OnlyMissing bool
-	Limit       int
-	Progress    int
-	Source      string
-	Languages   string
-	TextKind    string
-	AssetIDs    string
-	Checkpoint  string
-	Resume      bool
-	RetryFailed bool
+	Apply                 bool
+	DryRun                bool
+	JSON                  bool
+	OnlyMissing           bool
+	ForceCueRetranslation bool
+	Limit                 int
+	Progress              int
+	Source                string
+	Languages             string
+	TextKind              string
+	AssetIDs              string
+	Checkpoint            string
+	Resume                bool
+	RetryFailed           bool
 }
 
 // textTracksBackfillReport is the JSON-serialisable report.
@@ -130,6 +132,7 @@ type textTracksBackfillReport struct {
 	TargetLanguages         []string `json:"target_languages"`
 	TextKind                string   `json:"text_kind"`
 	OnlyMissing             bool     `json:"only_missing"`
+	ForceCueRetranslation   bool     `json:"force_cue_retranslation,omitempty"`
 	Limit                   int      `json:"limit,omitempty"`
 	AssetIDs                []string `json:"asset_ids,omitempty"`
 	TotalCandidates         int      `json:"total_candidates"`
@@ -278,13 +281,14 @@ func RunTextTracksBackfill(args []string) error {
 	}
 
 	opts := texttracks.BackfillOptions{
-		Source:          deps.Source,
-		SourceLanguage:  sourceLang,
-		TargetLanguages: targetLangs,
-		TextKind:        textKind,
-		OnlyMissing:     deps.OnlyMissing,
-		Limit:           deps.Limit,
-		AssetIDs:        cli.SplitCSV(deps.AssetIDs),
+		Source:                deps.Source,
+		SourceLanguage:        sourceLang,
+		TargetLanguages:       targetLangs,
+		TextKind:              textKind,
+		OnlyMissing:           deps.OnlyMissing,
+		ForceCueRetranslation: deps.ForceCueRetranslation,
+		Limit:                 deps.Limit,
+		AssetIDs:              cli.SplitCSV(deps.AssetIDs),
 	}
 	if err := opts.Validate(); err != nil {
 		return fmt.Errorf("text-tracks-backfill: %w", err)
@@ -303,16 +307,17 @@ func RunTextTracksBackfill(args []string) error {
 			return fmt.Errorf("text-tracks-backfill: list candidates: %w", err)
 		}
 		report := textTracksBackfillReport{
-			Mode:            "dry-run",
-			Source:          deps.Source,
-			SourceLanguage:  sourceLang,
-			TargetLanguages: targetLangs,
-			TextKind:        string(textKind),
-			OnlyMissing:     deps.OnlyMissing,
-			Limit:           deps.Limit,
-			TotalCandidates: len(candidates),
-			FailedAssetIDs:  []string{},
-			SkippedAssetIDs: []string{},
+			Mode:                  "dry-run",
+			Source:                deps.Source,
+			SourceLanguage:        sourceLang,
+			TargetLanguages:       targetLangs,
+			TextKind:              string(textKind),
+			OnlyMissing:           deps.OnlyMissing,
+			ForceCueRetranslation: deps.ForceCueRetranslation,
+			Limit:                 deps.Limit,
+			TotalCandidates:       len(candidates),
+			FailedAssetIDs:        []string{},
+			SkippedAssetIDs:       []string{},
 		}
 		if deps.JSON {
 			printTextTracksBackfillJSON(report)
@@ -359,6 +364,7 @@ func RunTextTracksBackfill(args []string) error {
 		TargetLanguages:         targetLangs,
 		TextKind:                string(textKind),
 		OnlyMissing:             deps.OnlyMissing,
+		ForceCueRetranslation:   deps.ForceCueRetranslation,
 		Limit:                   deps.Limit,
 		TotalCandidates:         report.TotalCandidates,
 		Processed:               report.Processed,

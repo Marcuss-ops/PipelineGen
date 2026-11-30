@@ -232,6 +232,9 @@ type BackfillOptions struct {
 	// multilingual renderer, which generates ASS from its own per-cue cues).
 	// Default false preserves the standalone backfill CLI behaviour.
 	SkipSubtitleMaterialization bool
+	// ForceCueRetranslation rebuilds translated timed cues from the source cues.
+	// It is intended to repair assets created with the legacy static source language.
+	ForceCueRetranslation bool
 }
 
 // Validate returns an error for any invalid input. Empty

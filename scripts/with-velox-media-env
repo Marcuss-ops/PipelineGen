@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+REPO_DIR="$(cd "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd)"
+# shellcheck source=scripts/lib/dotenv.sh
+source "$SCRIPT_DIR/lib/dotenv.sh"
+load_dotenv_missing "$REPO_DIR/.env"
+
+if [[ "${PIPELINEGEN_MEDIA_POSTGRES_ENABLED:-}" != "true" || -z "${PIPELINEGEN_MEDIA_POSTGRES_DSN:-}" ]]; then
+    echo "Media PostgreSQL is unavailable. Load the service media environment before running this command."
+    exit 2
+fi
+
+exec "$@"

@@ -375,6 +375,9 @@ func TestNativeMapRenderEndToEnd(t *testing.T) {
 	if renderer == "" {
 		t.Skip("VELOX_MAP_NATIVE_RENDERER_PATH not configured; native map render e2e is host-gated")
 	}
+	// The per-pin spoken schedule is certified against a renderer that ports it;
+	// the producer turns the wire field on with the same flag the deploy uses.
+	t.Setenv("VELOX_MAP_PIN_TIMING", "1")
 	plan := capmodel.OverlayPlan{
 		PlanID: "map-e2e", VideoID: "map-e2e-video", Fingerprint: "map-e2e-fingerprint",
 		Width: 1920, Height: 1080, FPSNum: 30, FPSDen: 1, DurationMS: 6000,
@@ -446,10 +449,17 @@ func TestNativeMapRenderEndToEnd(t *testing.T) {
 	require.NoError(t, json.Unmarshal(raw, &report))
 	require.Equal(t, "pipelinegen.map-decision.v1", report.Schema)
 	require.Equal(t, "dynamic", report.Backend, "the native renderer executes the dynamic backend")
-	require.Contains(t, report.BackendReason, "per-pin spoken timing declined")
+	require.Contains(t, report.BackendReason, "capabilities cover all map render requirements",
+		"per-pin spoken timing is ported: the backend must not decline it any more")
 	require.Equal(t, "chronon_editorial", report.Basemap)
 	require.Contains(t, capabilityoverlay.PortedMapCompositions(), report.Composition,
 		"the selected documentary composition must be drawn by the native renderer")
+	// A finished process is not a correct map. For a two-place item only a
+	// composition whose renderer branch iterates every pin can draw both;
+	// every single-place branch calls pins.front() and would silently drop
+	// the second place. This is the assertion that catches it.
+	require.True(t, capabilityoverlay.MapCompositionDrawsAllPins(report.Composition),
+		"composition %q draws a single place; it must never be selected for a 2-pin map", report.Composition)
 	require.Len(t, report.Places, 2)
 	for _, place := range report.Places {
 		require.Equal(t, "rendered", place.State, "place %s", place.EntityID)
@@ -459,9 +469,39 @@ func TestNativeMapRenderEndToEnd(t *testing.T) {
 	for _, exclusion := range report.Exclusions {
 		declared[exclusion.Reason] = exclusion.Detail
 	}
-	for _, want := range []string{"per_pin_timing_not_ported", "area_glow_not_ported", "pin_presentation_simplified"} {
-		require.NotEmpty(t, declared[want], "degradation %q must be declared in the map decision report, got %v", want, declared)
+	// The declared pin accent is drawn by the compositions that read it. The
+	// certified default path must not declare the degradation any more; a
+	// composition with its own fixed palette must still declare it honestly.
+	if capabilityoverlay.MapCompositionHonoursPinAccent(report.Composition) {
+		require.Empty(t, declared["pin_presentation_simplified"],
+			"composition %q draws the declared accent; it must not be declared degraded, got %v", report.Composition, declared)
+	} else {
+		require.NotEmpty(t, declared["pin_presentation_simplified"],
+			"composition %q ignores the accent; it must declare pin_presentation_simplified, got %v", report.Composition, declared)
 	}
+	// Per-pin spoken timing IS ported for a composition that draws every pin;
+	// a composition that drives its own waypoint timing must declare the
+	// limitation instead of silently ignoring the schedule.
+	if capabilityoverlay.MapCompositionAppliesPinTiming(report.Composition) {
+		require.Empty(t, declared["per_pin_timing_not_ported"],
+			"composition %q applies the per-pin schedule; it must not be declared declined", report.Composition)
+	} else {
+		require.NotEmpty(t, declared["per_pin_timing_not_ported"],
+			"composition %q ignores the schedule; it must declare per_pin_timing_not_ported, got %v", report.Composition, declared)
+	}
+	// Area glow IS ported through area_glow_pulse: when that composition is
+	// selected the ring is drawn and must not be declared declined; any other
+	// composition must declare it. Requiring the degradation unconditionally
+	// certified a gap that no longer exists and hid the real defect below.
+	if report.Composition == "area_glow_pulse" {
+		require.Empty(t, declared["area_glow_not_ported"],
+			"the glow composition draws the ring; it must not be declared declined")
+	} else {
+		require.NotEmpty(t, declared["area_glow_not_ported"],
+			"a composition that does not draw the ring must declare area_glow_not_ported, got %v", declared)
+	}
+	require.Empty(t, declared["pin_not_drawn_by_composition"],
+		"no grounded place may be dropped by the selected composition")
 
 	// Opt-in second render: the same plan, a new process-local raster (cold
 	// tile cache) and the same encoder must be byte-identical. Run with

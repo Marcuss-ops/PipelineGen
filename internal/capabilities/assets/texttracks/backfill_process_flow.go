@@ -206,7 +206,7 @@ func (s *BackfillService) deliverBackfillSubtitles(
 	if opts.SkipSubtitleMaterialization {
 		return
 	}
-	delivery, err := s.MaterializeSubtitleArtifacts(ctx, assetItem, opts.SourceLanguage, opts.TargetLanguages, opts.TextKind)
+	delivery, err := s.MaterializeSubtitleArtifacts(ctx, assetItem, opts.SourceLanguage, opts.TargetLanguages, opts.TextKind, opts.ForceCueRetranslation)
 	if err != nil {
 		s.log.Warn("backfill: subtitle artifact delivery failed",
 			zap.String("asset_id", assetItem.ID), zap.Error(err))

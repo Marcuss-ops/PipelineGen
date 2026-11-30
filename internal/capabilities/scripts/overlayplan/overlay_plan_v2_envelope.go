@@ -61,6 +61,7 @@ func OverlayPlanCanvas(canvas OverlayCanvasSpec) (overlayplan.Canvas, error) {
 		presentation.AllowRoute = canvas.MapPresentation.AllowRoute
 		presentation.AnimationPool = append([]string(nil), canvas.MapPresentation.AnimationPool...)
 		presentation.StylePool = append([]string(nil), canvas.MapPresentation.StylePool...)
+		presentation.Require = append([]string(nil), canvas.MapPresentation.Require...)
 	}
 	// The pin is validated before it is encoded: a font the runtime does not
 	// bundle or a motion the registry does not certify must fail here, with the

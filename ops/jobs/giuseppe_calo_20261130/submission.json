@@ -1,0 +1,152 @@
+{
+  "concurrency": 3,
+  "destination": {
+    "create_subfolder": false,
+    "folder_id": "1W-8dzkh5IsPO99fbmzRN61l7jwKtIk4K"
+  },
+  "force_keyframes": true,
+  "keep_audio": true,
+  "segments": [
+    {
+      "category": "inchiesta",
+      "end": "14:04",
+      "name": "Il vertice della Cupola: Michele Greco 'il Papa' e la Commissione",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "13:16",
+      "summary": "Contorno identifica l'organo supremo di Cosa Nostra (la Commissione di 10-11 capi famiglia) e indica in Michele Greco, detto 'il Papa', il capo assoluto che la presiedeva.",
+      "topics": [
+        "Commissione Cosa Nostra Cupola Michele Greco Papa Bernardo Brusca Stefano Bontate vertice comando"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "end": "23:44",
+      "name": "Come venivano decisi gli omicidi all'insaputa di Bontate e il ruolo dei Corleonesi",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "21:41",
+      "summary": "Spiegazione di come la maggioranza corleonese nella Commissione decidesse ed eseguisse gli omicidi senza nemmeno convocare o informare Stefano Bontate, con l'avallo silenzioso di Michele Greco.",
+      "topics": [
+        "Commissione deliberazione omicidi Corleonesi Stefano Bontate Totuccio Inzerillo Peppe Di Cristina Michele Greco"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "end": "25:36",
+      "name": "La regola della Cupola sui delitti eccellenti e l'omertà di Michele Greco",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "23:44",
+      "summary": "Contorno chiarisce che per statuto nessun omicidio importante (inclusi quelli contro lo Stato) poteva avvenire senza il via libera della Commissione, accusando Michele Greco di aver coperto i killer di Bontate.",
+      "topics": [
+        "Commissione autorizzazione delitti eccellenti Stato Michele Greco omicidio Bontate Pino Greco Scarpuzzedda"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "end": "27:34",
+      "name": "I complici e la trappola per l'omicidio di Stefano Bontate",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "26:22",
+      "summary": "Contorno fa i nomi di chi preparò l'agguato mortale contro Stefano Bontate la sera del suo compleanno, citando i fratelli Pullarà e Giuseppe Lucchese (uomo di Michele Greco).",
+      "topics": [
+        "Omicidio Stefano Bontate mandanti complici fratelli Pullarà Giuseppe Lucchese Michele Greco trappola"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "end": "34:05",
+      "name": "I traditori interni che vendettero Stefano Bontate ai killer",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "33:25",
+      "summary": "Elenco diretto dei membri della stessa famiglia mafiosa e dei parenti (i fratelli Pullarà, Nino Bontate e Giovanni Teresi) che tradirono Stefano Bontate consegnandolo ai Corleonesi.",
+      "topics": [
+        "Fratelli Pullarà Nino Bontate Giovanni Teresi traditori interni mandanti omicidio Stefano Bontate"
+      ]
+    },
+    {
+      "category": "inchiesta",
+      "end": "36:01",
+      "name": "L'ordine di lupara bianca per aver pronunciato il nome di Michele Greco",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "35:08",
+      "summary": "Contorno racconta come il giovane Salvatore Di Gregorio fu fatto sparire da Cosa Nostra subito dopo essersi lasciato sfuggire davanti alla polizia che il vero capomafia era Michele Greco.",
+      "topics": [
+        "Salvatore Di Gregorio lupara bianca Michele Greco capomafia ordine eliminazione"
+      ]
+    },
+    {
+      "category": "hook_15s",
+      "end": "13:57",
+      "hook": "Contorno indica direttamente il numero uno della Cupola mafiosa: Michele Greco.",
+      "name": "Hook vertice mafia: 'Il capo Commissione era il Papa, Michele Greco'",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "13:45",
+      "summary": "Contorno indica direttamente il numero uno della Cupola mafiosa: Michele Greco.",
+      "topics": [
+        "Michele Greco il Papa capo Commissione Cupola mafia"
+      ]
+    },
+    {
+      "category": "hook_15s",
+      "end": "22:20",
+      "hook": "Denuncia della presa del potere da parte dei Corleonesi che decidevano gli omicidi in autonomia.",
+      "name": "Hook strategia stragista: 'Hanno fatto tanti omicidi, hanno l'Italia in mano'",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "22:07",
+      "summary": "Denuncia della presa del potere da parte dei Corleonesi che decidevano gli omicidi in autonomia.",
+      "topics": [
+        "Corleonesi Commissione omicidi controllo Italia"
+      ]
+    },
+    {
+      "category": "hook_15s",
+      "end": "24:36",
+      "hook": "Contorno smonta l'alibi di Michele Greco dimostrando che l'omicidio Bontate fu eseguito dai suoi uomini di fiducia.",
+      "name": "Hook mandanti: 'Pino Greco viene ad ammazzare Bontate e Michele Greco non sa niente?'",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "24:23",
+      "summary": "Contorno smonta l'alibi di Michele Greco dimostrando che l'omicidio Bontate fu eseguito dai suoi uomini di fiducia.",
+      "topics": [
+        "Pino Greco Scarpuzzedda Michele Greco mandanti omicidio Bontate"
+      ]
+    },
+    {
+      "category": "hook_15s",
+      "end": "25:28",
+      "hook": "Spiegazione cruda del potere di vita e di morte detenuto esclusivamente dalla Cupola.",
+      "name": "Hook regola del sangue: 'In Commissione si decideva chi doveva morire o campare'",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "25:16",
+      "summary": "Spiegazione cruda del potere di vita e di morte detenuto esclusivamente dalla Cupola.",
+      "topics": [
+        "Commissione Cosa Nostra decisione vita morte delitti eccellenti"
+      ]
+    },
+    {
+      "category": "hook_15s",
+      "end": "33:49",
+      "hook": "I nomi e cognomi dei traditori interni che parteciparono alla condanna a morte di Bontate.",
+      "name": "Hook tradimento: 'Fratelli Pullarà, Nino Bontate e Giovanni Teresi si sono venduti il suo sangue'",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "33:36",
+      "summary": "I nomi e cognomi dei traditori interni che parteciparono alla condanna a morte di Bontate.",
+      "topics": [
+        "Fratelli Pullarà Nino Bontate Giovanni Teresi traditori omicidio"
+      ]
+    },
+    {
+      "category": "hook_15s",
+      "end": "35:50",
+      "hook": "La prova dell'intangibilità del capo della Cupola: basta farne il nome ai carabinieri per sparire nel nulla.",
+      "name": "Hook lupara bianca: scomparso per aver fatto il nome di Michele Greco",
+      "source_title": "Maxiprocesso V - Le parole di Contorno (Focus: Chi ordinava gli omicidi)",
+      "start": "35:38",
+      "summary": "La prova dell'intangibilità del capo della Cupola: basta farne il nome ai carabinieri per sparire nel nulla.",
+      "topics": [
+        "Salvatore Di Gregorio lupara bianca Michele Greco capomafia"
+      ]
+    }
+  ],
+  "strategy": "verify",
+  "url": "https://www.youtube.com/watch?v=pR91fQFxIy8",
+  "write_summary": true
+}

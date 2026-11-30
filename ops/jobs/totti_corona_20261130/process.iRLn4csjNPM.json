@@ -1,0 +1,158 @@
+{
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "url": "https://www.youtube.com/watch?v=iRLn4csjNPM",
+  "segments": [
+    {
+      "start": "05:17",
+      "end": "05:32",
+      "name": "Il presunto incontro segreto tra Totti e Cristiano Iovino",
+      "category": "hook_15s",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Corona ricostruisce il presunto incontro riservato in cui Totti avrebbe affrontato Cristiano Iovino riguardo alla relazione avuta con Ilary Blasi.",
+      "topics": [
+        "Francesco Totti Cristiano Iovino incontro Roma accordo separazione Ilary Blasi"
+      ],
+      "hook": "Corona ricostruisce il presunto incontro riservato in cui Totti avrebbe affrontato Cristiano Iovino riguardo alla relazione avuta con Ilary Blasi."
+    },
+    {
+      "start": "07:08",
+      "end": "07:23",
+      "name": "L'accusa di subornazione di testimone nel processo Totti-Ilary",
+      "category": "hook_15s",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Corona sostiene che un accordo economico extra-giudiziale per far testimoniare Iovino configurerebbe il reato di subornazione di testimone.",
+      "topics": [
+        "Subornazione testimone articolo 377 codice penale processo civile Francesco Totti Cristiano Iovino"
+      ],
+      "hook": "Corona sostiene che un accordo economico extra-giudiziale per far testimoniare Iovino configurerebbe il reato di subornazione di testimone."
+    },
+    {
+      "start": "09:05",
+      "end": "09:20",
+      "name": "La reazione glaciale di Noemi Bocchi al presunto tradimento di Totti",
+      "category": "hook_15s",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Corona evidenzia l'imperturbabilità di Noemi Bocchi davanti alle telecamere di Striscia la Notizia dopo le voci su Totti in albergo con una giornalista.",
+      "topics": [
+        "Noemi Bocchi Tapiro Striscia la Notizia tradimento giornalista albergo Francesco Totti"
+      ],
+      "hook": "Corona evidenzia l'imperturbabilità di Noemi Bocchi davanti alle telecamere di Striscia la Notizia dopo le voci su Totti in albergo con una giornalista."
+    },
+    {
+      "start": "11:46",
+      "end": "12:01",
+      "name": "Il mistero dell'anello da 300.000 euro regalato a Noemi Bocchi",
+      "category": "hook_15s",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Corona lancia un sospetto sull'anello da centinaia di migliaia di euro regalato da Totti a Noemi Bocchi, collegandolo al passato dell'ex marito di lei.",
+      "topics": [
+        "Francesco Totti anello 300000 euro Noemi Bocchi Mario Caucci gioielleria"
+      ],
+      "hook": "Corona lancia un sospetto sull'anello da centinaia di migliaia di euro regalato da Totti a Noemi Bocchi, collegandolo al passato dell'ex marito di lei."
+    },
+    {
+      "start": "13:39",
+      "end": "13:54",
+      "name": "L'appello diretto di Corona a Ilary Blasi per testimoniare gratis",
+      "category": "hook_15s",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Corona si rivolge direttamente a Ilary Blasi offrendosi di testimoniare gratuitamente in tribunale sui presunti mille tradimenti di Totti.",
+      "topics": [
+        "Fabrizio Corona appello Ilary Blasi testimone processo tradimenti Francesco Totti"
+      ],
+      "hook": "Corona si rivolge direttamente a Ilary Blasi offrendosi di testimoniare gratuitamente in tribunale sui presunti mille tradimenti di Totti."
+    },
+    {
+      "start": "01:04",
+      "end": "02:07",
+      "name": "Le voci romane su Totti e Iovino e l'audio del paparazzo Maurizio Sorge",
+      "category": "inchiesta",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Dopo lo scoppio del caso mediatico e la serie Unica, a Roma circolano voci su Iovino e Totti confermate in un audio dal paparazzo Maurizio Sorge, contattato anche da Ilary.",
+      "topics": [
+        "Roma voci Francesco Totti Cristiano Iovino Serie Unica paparazzo Maurizio Sorge Ilary Blasi"
+      ]
+    },
+    {
+      "start": "02:07",
+      "end": "03:38",
+      "name": "La strategia legale di Totti per difendere il patrimonio e le spese al gioco",
+      "category": "inchiesta",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Corona sostiene che Totti, consigliato dal suo avvocato, abbia cercato una nuova strategia per proteggere il proprio patrimonio e le finanze segnate dal gioco d'azzardo.",
+      "topics": [
+        "Avvocato Antonio Conte patrimonio Francesco Totti spese gioco scommesse Russia mantenimento"
+      ]
+    },
+    {
+      "start": "04:03",
+      "end": "05:17",
+      "name": "La testimonianza di Paolo Tarantini e la retrodatazione al 2020",
+      "category": "inchiesta",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Attraverso il racconto di Paolo Tarantini, legato alla migliore amica di Ilary, emerge il sospetto che la data della relazione con Iovino sia stata anticipata per scagionare Totti.",
+      "topics": [
+        "Paolo Tarantini Ughetta amica Ilary Blasi Cristiano Iovino retrodatazione 2020 Noemi Bocchi Francesco Totti"
+      ]
+    },
+    {
+      "start": "05:17",
+      "end": "06:07",
+      "name": "Il presunto patto tra Totti e Iovino",
+      "category": "inchiesta",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Corona ricostruisce il presunto faccia a faccia in cui Totti avrebbe proposto a Iovino un accordo economico per chiudere la vicenda a proprio vantaggio.",
+      "topics": [
+        "Francesco Totti Cristiano Iovino accordo economico Maurizio Costanzo Flavia Vento"
+      ]
+    },
+    {
+      "start": "07:08",
+      "end": "08:12",
+      "name": "L'accusa giuridica di subornazione di testimone",
+      "category": "inchiesta",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Corona denuncia la gravità legale di un eventuale accordo economico per pilotare una testimonianza civile, citando il reato di subornazione di testimone.",
+      "topics": [
+        "Subornazione testimone articolo 377 codice penale causa civile separazione Totti Blasi"
+      ]
+    },
+    {
+      "start": "08:12",
+      "end": "09:50",
+      "name": "Il potere silenzioso di Noemi Bocchi e la gestione dei contratti",
+      "category": "inchiesta",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Analisi del ruolo di Noemi Bocchi, descritta come riservata ma abile nel gestire Totti durante la separazione, i suoi contratti d'immagine e persino le voci di tradimento.",
+      "topics": [
+        "Noemi Bocchi Annamaria Bernardini de Pace Tapiro Striscia la Notizia diritti immagine Francesco Totti"
+      ]
+    },
+    {
+      "start": "11:46",
+      "end": "12:56",
+      "name": "Il sospetto sull'anello da 300.000 euro comprato dall'amica di Noemi",
+      "category": "inchiesta",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Corona mette a confronto l'anello regalato da Totti a Noemi con uno acquistato anni prima dall'ex marito nella stessa gioielleria gestita dalla migliore amica di lei.",
+      "topics": [
+        "Anello 300000 euro Francesco Totti Mario Caucci gioielleria amica Noemi Bocchi"
+      ]
+    },
+    {
+      "start": "12:56",
+      "end": "14:41",
+      "name": "L'appello finale di Corona a Ilary Blasi per testimoniare in aula",
+      "category": "inchiesta",
+      "source_title": "LA GRANDE MENZOGNA PARTE 2 — FALSISSIMO EP 08",
+      "summary": "Ritenendo ingiusto che Ilary rischi di perdere la causa nonostante i presunti innumerevoli tradimenti di Totti, Corona si offre pubblicamente di testimoniare gratis per lei.",
+      "topics": [
+        "Processo separazione Ilary Blasi Bastian Muller testimone gratuito Fabrizio Corona Falsissimo tradimenti Francesco Totti"
+      ]
+    }
+  ]
+}
