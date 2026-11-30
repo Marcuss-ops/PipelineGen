@@ -15,7 +15,7 @@
 | [09](09-BR-RES-05-CHAIN-CONFORMANCE-DRIFT.md) | P1 | CLOSED | Fixture chain disallineata dal producer e dal binario pulito |
 | [10](10-RUSTEXEC-VERIFY-AGENT-COLD-STARTS.md) | P1 | CLOSED | verify-agent supera il timeout sui cold start di rustexec |
 | [11](11-BACKFILL-SUBTITLE-SOURCE-LANGUAGE.md) | P1 | CLOSED | Propagare la lingua sorgente nella traduzione dei cue |
-| [12](12-MUSCLES-LOUDNESS-METRIC-QUANTIZATION.md) | P1 | OPEN | Cold loudness decode arrotondato a zero nel test E2E |
+| [12](12-MUSCLES-LOUDNESS-METRIC-QUANTIZATION.md) | P1 | CLOSED | Cold loudness decode arrotondato a zero nel test E2E |
 | [09](09-BR-RES-05-CHAIN-CONFORMANCE-DRIFT.md) | P1 | OPEN | Fixture chain disallineata dal producer e dal binario pulito |
 | [10](10-RUSTEXEC-VERIFY-AGENT-COLD-STARTS.md) | P1 | OPEN | verify-agent supera il timeout sui cold start di rustexec |
 
