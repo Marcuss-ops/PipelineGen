@@ -135,9 +135,11 @@ const (
 // value is now the measured count. It shrinks, never grows.
 // 2026-11-23 (BON-09 workstream A): the unused AssetExecutionResult DTO and
 // two orphaned location fields (OverlayArtifactRef.DriveLink,
-// VLMJobConfig.LocalPath) were removed. The baseline is lowered to the
-// measured count in the same change, as the ratchet requires.
-var mediaIdentityBaselineOffenses = 251
+// VLMJobConfig.LocalPath) were removed. 2026-12-01: the Drive reconciliation
+// manifest now keeps provider locations in a separate nested value, removing
+// the two repeated-identity findings; this baseline stays at the measured
+// count as required by the ratchet.
+var mediaIdentityBaselineOffenses = 250
 
 // mediaIdentityContentAddressFields are the field names that make a struct an
 // IDENTITY record: the canonical content-address vocabulary. Without one of

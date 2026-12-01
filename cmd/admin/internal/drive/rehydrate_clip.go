@@ -24,8 +24,6 @@ package drive
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -43,6 +41,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	capregistry "github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"go.uber.org/zap"
 )
 
@@ -374,8 +373,7 @@ func externalManifestIndexSuffix(metadata map[string]any) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	metadataHash := sha256.Sum256(metadataBytes)
-	return "|external-manifest:" + hex.EncodeToString(metadataHash[:]), nil
+	return "|external-manifest:" + digest.SHA256Bytes(metadataBytes), nil
 }
 
 // loadDriveInventory decodes the inventory document strictly: a malformed tree

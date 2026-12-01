@@ -1,0 +1,306 @@
+// Package geography owns grounded place enrichment for script annotations.
+package geography
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"regexp"
+	"strings"
+	"unicode"
+
+	capabilitygeocoding "github.com/Marcuss-ops/PipelineGen/internal/capabilities/geocoding"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/linguistics"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+)
+
+// capitalizedNameFragment rejects a one-token location annotation that is
+// actually one part of a grounded multi-token proper name in the scene. It
+// covers cases where entity extraction omitted the corresponding PERSON row.
+func capitalizedNameFragment(sceneText, candidate string) bool {
+	candidate = strings.ToLower(strings.TrimSpace(candidate))
+	if candidate == "" || strings.Contains(candidate, " ") {
+		return false
+	}
+	for _, span := range capitalizedNameRE.FindAllString(sceneText, -1) {
+		parts := strings.Fields(strings.ToLower(strings.TrimSpace(span)))
+		// A leading article is not part of a proper name. Without this,
+		// "La Toscana" looks like a two-token name and the correct single-token
+		// annotation "Toscana" is discarded as if it were a person-name
+		// fragment (e.g. "Chiara" from "Chiara Poggi").
+		if len(parts) >= 2 && isCapitalizedNameArticle(parts[0]) {
+			parts = parts[1:]
+		}
+		if len(parts) < 2 {
+			continue
+		}
+		for _, part := range parts {
+			if part == candidate {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func isCapitalizedNameArticle(part string) bool {
+	switch part {
+	case "il", "lo", "la", "i", "gli", "le", "l'", "l’", "un", "uno", "una", "un'", "un’",
+		"the", "a", "an", "el", "los", "las", "les", "der", "die", "das":
+		return true
+	default:
+		return false
+	}
+}
+
+func stripPersonNameMapCandidates(annotation *scriptpkg.SceneAnnotations, sceneText string) {
+	if annotation == nil {
+		return
+	}
+	strip := func(entities []scriptpkg.AnnotatedEntity) {
+		for index := range entities {
+			entity := &entities[index]
+			if !isPlaceEntityType(entity.Type) {
+				continue
+			}
+			name := strings.TrimSpace(entity.CanonicalName)
+			if personNameFragment(annotation, name) || capitalizedNameFragment(sceneText, name) || (len(name) > 1 && name == strings.ToUpper(name)) {
+				entity.Geo = nil
+			}
+		}
+	}
+	strip(annotation.PrimaryEntities)
+	strip(annotation.SecondaryEntities)
+}
+
+// personNameFragment rejects only single-token candidate places that are
+// already grounded as part of a multi-token PERSON name in this scene.
+func personNameFragment(annotation *scriptpkg.SceneAnnotations, candidate string) bool {
+	if annotation == nil {
+		return false
+	}
+	normalize := func(value string) string {
+		return strings.ToLower(strings.Join(strings.Fields(strings.TrimSpace(value)), " "))
+	}
+	name := normalize(candidate)
+	if name == "" || strings.Contains(name, " ") {
+		return false
+	}
+	for _, entity := range append(append([]scriptpkg.AnnotatedEntity(nil), annotation.PrimaryEntities...), annotation.SecondaryEntities...) {
+		if !strings.EqualFold(strings.TrimSpace(entity.Type), "PERSON") {
+			continue
+		}
+		for _, part := range strings.Fields(normalize(entity.CanonicalName)) {
+			if part == name {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// containsGroundedPlaceName prevents a semantic annotation or a geocoder
+// homonym from creating a map stop for a name that the scene never says.
+// Compare Unicode letters/digits while treating punctuation and spacing as
+// separators, so possessives and sentence punctuation remain harmless.
+func containsGroundedPlaceName(sceneText, candidate string) bool {
+	normalize := func(s string) string {
+		var b strings.Builder
+		space := true
+		for _, r := range s {
+			r = unicode.ToLower(r)
+			if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') || (r >= 'à' && r <= 'ö') || (r >= 'ø' && r <= 'ÿ') {
+				b.WriteRune(r)
+				space = false
+			} else if !space {
+				b.WriteByte(' ')
+				space = true
+			}
+		}
+		return strings.TrimSpace(b.String())
+	}
+	needle := normalize(candidate)
+	if needle == "" {
+		return false
+	}
+	text := " " + normalize(sceneText) + " "
+	if !strings.Contains(text, " "+needle+" ") {
+		return false
+	}
+	// Proper place names are case-sensitive evidence here: a lowercase verb
+	// such as "vigevano" must not become the city Vigevano by homonym lookup.
+	if !strings.Contains(sceneText, candidate) {
+		return false
+	}
+	// These temporal words are frequently mislabeled as Italian place names;
+	// Nominatim can return tiny homonymous localities for them.
+	if strings.EqualFold(needle, "anno") || strings.EqualFold(needle, "anni") {
+		return false
+	}
+	return true
+}
+
+var capitalizedNameRE = regexp.MustCompile(`(?:[A-ZÀ-ÖØ-Þ][\p{L}\p{M}'’’-]*)(?:[ \t]+[A-ZÀ-ÖØ-Þ][\p{L}\p{M}'’’-]*){0,3}`)
+
+// geocodeGroundedPlaceNames recovers exact proper-name spans that the semantic
+// extractor can mislabel as people or omit (for example, a town named in a
+// journey narration). It runs only for an explicit maps-only request and only
+// accepts names that the configured geocoder classifies at a geographic level.
+func GeocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding.Geocoder, resolved map[string]capabilitygeocoding.Result, annotation *scriptpkg.SceneAnnotations, text, language string, sceneIndex int, geoContext *capabilitygeocoding.Context) error {
+	return geocodeGroundedPlaceNames(ctx, geocoder, &enrichState{resolved: resolved}, annotation, text, "", language, "", sceneIndex, geoContext, nil)
+}
+
+func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding.Geocoder, state *enrichState, annotation *scriptpkg.SceneAnnotations, text, documentText, language, level string, sceneIndex int, geoContext *capabilitygeocoding.Context, personTokens map[string]struct{}) error {
+	if annotation == nil || strings.TrimSpace(text) == "" {
+		return nil
+	}
+	exclusions, err := MapCandidateExclusionsFor(linguistics.DefaultProfilesOrNil(), language)
+	if err != nil {
+		return fmt.Errorf("load map candidate exclusion lexicon: %w", err)
+	}
+	ignored := exclusions.Words
+	seen := make(map[string]struct{})
+	entityIndexes := make(map[string]int)
+	for _, entity := range append(append([]scriptpkg.AnnotatedEntity(nil), annotation.PrimaryEntities...), annotation.SecondaryEntities...) {
+		canonical := strings.ToLower(strings.TrimSpace(entity.CanonicalName))
+		// Keep unresolved named places eligible for a context-aware retry below:
+		// their first annotation lookup may have run before the country entity.
+		if entity.Geo != nil || !isPlaceEntityType(entity.Type) || isGenericPlaceLabel(entity.CanonicalName, language) {
+			seen[canonical] = struct{}{}
+			seen[strings.ToLower(normalizeGeocodePlaceQuery(entity.CanonicalName, language))] = struct{}{}
+		}
+		if entity.Geo != nil && (entity.Geo.Scope == "continent" || entity.Geo.Scope == "country" || entity.Geo.Scope == "region" || entity.Geo.Scope == "city") {
+			seen[canonical] = struct{}{}
+		}
+	}
+	for index, entity := range annotation.PrimaryEntities {
+		entityIndexes[strings.ToLower(normalizeGeocodePlaceQuery(entity.CanonicalName, language))] = index
+	}
+	queries := make([]string, 0, 8)
+	for _, span := range capitalizedNameRE.FindAllStringIndex(text, -1) {
+		match := text[span[0]:span[1]]
+		name := normalizeGeocodePlaceQuery(match, language)
+		key := strings.ToLower(name)
+		if name == "" || isGenericPlaceLabel(name, language) {
+			continue
+		}
+		if state.nameRefused(name) {
+			continue
+		}
+		if _, ok := ignored[key]; ok {
+			continue
+		}
+		// Sentence-start capitalized prose is not a place name. Multiword
+		// proper names and single words after geographic cues remain eligible.
+		if len(strings.Fields(name)) == 1 && len(name) < 4 {
+			continue
+		}
+		// Capitalization alone is weak evidence: sentence-initial adverbs
+		// ("Infine") and uppercase organizations ("ANSA") must not become
+		// map pins merely because a geocoder happens to know a homonymous town.
+		if len(name) > 1 && name == strings.ToUpper(name) {
+			continue
+		}
+		if IgnoredMapCandidate(exclusions, name, language) || groundedPersonName(annotation, name) || personNameToken(personTokens, name) {
+			continue
+		}
+		if _, ok := seen[key]; ok {
+			continue
+		}
+		seen[key] = struct{}{}
+		queries = append(queries, name)
+		if len(queries) >= 8 {
+			break
+		}
+	}
+	for _, name := range queries {
+		// Keep explicit source context local to this candidate. The context may
+		// not appear in the scene annotation (for example, Nevada is mislabeled
+		// as an organization while United States is omitted entirely).
+		lookupFrame := capabilitygeocoding.Context{}
+		if geoContext != nil {
+			lookupFrame = *geoContext
+		}
+		if contextName := explicitFollowingPlaceName(documentText, name); contextName != "" {
+			grounded, err := resolveExplicitPlaceContext(ctx, geocoder, state, contextName, name, language, sceneIndex, lookupFrame, personTokens)
+			if err != nil {
+				return err
+			}
+			if grounded != nil {
+				AdoptGeoContext(&lookupFrame, grounded)
+			}
+		}
+		lookupContext := placeLookupContext(name, language, &lookupFrame)
+		cacheKey := GeocodeCacheKey(language, name, lookupContext)
+		if state.refused(cacheKey) {
+			continue
+		}
+		result, ok := state.resolved[cacheKey]
+		if !ok {
+			var err error
+			result, err = geocoder.Geocode(ctx, capabilitygeocoding.Request{Query: name, Language: language, Context: lookupContext, Level: level})
+			if errors.Is(err, capabilitygeocoding.ErrNoResult) {
+				// The same normalized span appears in every scene that names the
+				// place; refuse the key for the rest of the run instead of asking
+				// the provider once per scene.
+				state.refuse(cacheKey)
+				continue
+			}
+			if err != nil {
+				return fmt.Errorf("geocode named map candidate %q in scene %d: %w", name, sceneIndex, err)
+			}
+			if err := result.Validate(); err != nil {
+				return fmt.Errorf("geocode named map candidate %q returned invalid coordinates: %w", name, err)
+			}
+			state.resolved[cacheKey] = result
+		}
+		if result.Scope != "continent" && result.Scope != "country" && result.Scope != "region" && result.Scope != "city" {
+			continue
+		}
+		// The requested level decides what this map may pin. A provider that
+		// ignores the hint (or a cached answer from before the level existed)
+		// must not slip a city onto a country-level plate here either.
+		if !capabilitygeocoding.ScopeFitsLevel(result.Scope, level) {
+			state.refuse(cacheKey)
+			continue
+		}
+		geo := &scriptpkg.GeoCoordinate{
+			Latitude: result.Latitude, Longitude: result.Longitude,
+			DisplayName: result.DisplayName, Scope: result.Scope,
+			Country: result.Country, CountryCode: result.CountryCode,
+			AdminRegion: result.AdminRegion,
+		}
+		if index, exists := entityIndexes[strings.ToLower(name)]; exists {
+			annotation.PrimaryEntities[index].Geo = geo
+			annotation.PrimaryEntities[index].CanonicalName = name
+			annotation.PrimaryEntities[index].Text = name
+			annotation.PrimaryEntities[index].Type = "LOCATION"
+			continue
+		}
+		annotation.PrimaryEntities = append(annotation.PrimaryEntities, scriptpkg.AnnotatedEntity{
+			ID:   "map-place-" + strings.ToLower(strings.ReplaceAll(strings.Fields(name)[0], "'", "")),
+			Text: name, CanonicalName: name, Type: "LOCATION", Confidence: 0.85,
+			Geo: geo,
+		})
+	}
+	// Keep every grounded scope. A city, its region and its country are
+	// distinct map candidates; collapsing them here silently lost regional
+	// maps such as "La Toscana" whenever the same scene named a city. The
+	// planner groups candidates by certified plate and the run budget bounds
+	// how many maps are admitted.
+	return nil
+}
+
+func groundedPlaceEntity(annotation *scriptpkg.SceneAnnotations, name string) *scriptpkg.AnnotatedEntity {
+	if annotation == nil || strings.TrimSpace(name) == "" {
+		return nil
+	}
+	for _, group := range [][]scriptpkg.AnnotatedEntity{annotation.PrimaryEntities, annotation.SecondaryEntities} {
+		for i := range group {
+			if isPlaceEntityType(group[i].Type) && strings.EqualFold(strings.TrimSpace(group[i].CanonicalName), strings.TrimSpace(name)) {
+				return &group[i]
+			}
+		}
+	}
+	return nil
+}

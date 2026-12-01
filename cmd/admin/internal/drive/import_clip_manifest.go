@@ -17,6 +17,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cli"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/event"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 )
 
@@ -186,10 +187,10 @@ func waitForExternalClipIndex(ctx context.Context, db *sql.DB, videoID string, e
 			       count(*) FILTER (WHERE NULLIF(metadata_json::jsonb->>'indexed_content_hash', '') =
 			                        COALESCE(NULLIF(binary_sha256, ''), NULLIF(content_sha256, ''))),
 			       (SELECT count(*) FROM outbox_events
-			        WHERE event_type='asset.index.requested' AND status='dead_letter'
+			        WHERE event_type=$3 AND status='dead_letter'
 			          AND left(aggregate_id, $1)=$2)
 			FROM media_assets
-			WHERE left(id, $1)=$2`, len(videoID), videoID).Scan(&total, &indexed, &deadLetters)
+			WHERE left(id, $1)=$2`, len(videoID), videoID, event.AssetIndexRequested).Scan(&total, &indexed, &deadLetters)
 		if err != nil {
 			return fmt.Errorf("read clip index fence: %w", err)
 		}

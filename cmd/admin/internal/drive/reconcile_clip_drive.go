@@ -20,12 +20,52 @@ type clipDriveManifest struct {
 }
 
 type clipDriveManifestAsset struct {
-	AssetID     string `json:"asset_id"`
-	DriveFileID string `json:"drive_file_id"`
-	DriveLink   string `json:"drive_link,omitempty"`
-	DownloadURL string `json:"download_url,omitempty"`
-	MimeType    string `json:"mime_type,omitempty"`
-	Language    string `json:"language,omitempty"`
+	AssetID     string                    `json:"asset_id"`
+	Location    clipDriveManifestLocation `json:"-"`
+	DownloadURL string                    `json:"download_url,omitempty"`
+	MimeType    string                    `json:"mime_type,omitempty"`
+	Language    string                    `json:"language,omitempty"`
+}
+
+// clipDriveManifestLocation is the provider-location portion of one manifest
+// row. Keeping it separate from AssetID preserves the one-owner-per-fact
+// boundary while the custom decoder below accepts the existing flat JSON.
+type clipDriveManifestLocation struct {
+	DriveFileID string
+	DriveLink   string
+}
+
+func (a *clipDriveManifestAsset) UnmarshalJSON(data []byte) error {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	decode := func(name string, target any) error {
+		raw, ok := fields[name]
+		if !ok {
+			return nil
+		}
+		if err := json.Unmarshal(raw, target); err != nil {
+			return fmt.Errorf("decode %s: %w", name, err)
+		}
+		return nil
+	}
+	if err := decode("asset_id", &a.AssetID); err != nil {
+		return err
+	}
+	if err := decode("drive_file_id", &a.Location.DriveFileID); err != nil {
+		return err
+	}
+	if err := decode("drive_link", &a.Location.DriveLink); err != nil {
+		return err
+	}
+	if err := decode("download_url", &a.DownloadURL); err != nil {
+		return err
+	}
+	if err := decode("mime_type", &a.MimeType); err != nil {
+		return err
+	}
+	return decode("language", &a.Language)
 }
 
 var clipDriveAssetIDPattern = regexp.MustCompile(`^(?:yt_.+_\d+_\d+_v\d+|[A-Za-z0-9_-]+_(?:main|hook)_\d+_part\d+)$`)
@@ -121,30 +161,30 @@ func clipDrivePatches(manifest clipDriveManifest) ([]persistence.DriveLocationPa
 	var languages []languagePatch
 	for _, a := range manifest.Assets {
 		a.AssetID = strings.TrimSpace(a.AssetID)
-		a.DriveFileID = strings.TrimSpace(a.DriveFileID)
+		a.Location.DriveFileID = strings.TrimSpace(a.Location.DriveFileID)
 		if !clipDriveAssetIDPattern.MatchString(a.AssetID) {
 			return nil, nil, fmt.Errorf("invalid canonical YouTube clip asset_id %q", a.AssetID)
 		}
-		if a.DriveFileID == "" {
+		if a.Location.DriveFileID == "" {
 			return nil, nil, fmt.Errorf("drive_file_id is required for %s", a.AssetID)
 		}
-		if assetsSeen[a.AssetID] || driveSeen[a.DriveFileID] {
-			return nil, nil, fmt.Errorf("duplicate asset or Drive file identity: %s / %s", a.AssetID, a.DriveFileID)
+		if assetsSeen[a.AssetID] || driveSeen[a.Location.DriveFileID] {
+			return nil, nil, fmt.Errorf("duplicate asset or Drive file identity: %s / %s", a.AssetID, a.Location.DriveFileID)
 		}
-		assetsSeen[a.AssetID], driveSeen[a.DriveFileID] = true, true
-		driveLink := strings.TrimSpace(a.DriveLink)
+		assetsSeen[a.AssetID], driveSeen[a.Location.DriveFileID] = true, true
+		driveLink := strings.TrimSpace(a.Location.DriveLink)
 		if driveLink == "" {
-			driveLink = "https://drive.google.com/file/d/" + a.DriveFileID + "/view"
+			driveLink = "https://drive.google.com/file/d/" + a.Location.DriveFileID + "/view"
 		}
 		downloadURL := strings.TrimSpace(a.DownloadURL)
 		if downloadURL == "" {
-			downloadURL = "https://drive.google.com/uc?export=download&id=" + a.DriveFileID
+			downloadURL = "https://drive.google.com/uc?export=download&id=" + a.Location.DriveFileID
 		}
 		mimeType := strings.TrimSpace(a.MimeType)
 		if mimeType == "" {
 			mimeType = "video/mp4"
 		}
-		patches = append(patches, persistence.DriveLocationPatch{AssetID: a.AssetID, DriveFileID: a.DriveFileID, DriveLink: driveLink, DownloadURL: downloadURL, MimeType: mimeType})
+		patches = append(patches, persistence.DriveLocationPatch{AssetID: a.AssetID, DriveFileID: a.Location.DriveFileID, DriveLink: driveLink, DownloadURL: downloadURL, MimeType: mimeType})
 		if language := strings.TrimSpace(a.Language); language != "" {
 			if language != "it" {
 				return nil, nil, fmt.Errorf("unsupported source language %q for %s (expected it)", language, a.AssetID)
