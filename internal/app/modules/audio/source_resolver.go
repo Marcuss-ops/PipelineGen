@@ -151,6 +151,25 @@ func (r *AudioAssetSourceAdapter) ResolveOverlayBackground(ctx context.Context, 
 				AssetID: plate.ID, DriveFileID: plate.DriveFileID,
 				ExpectedSHA256: plate.SHA256, Extension: filepath.Ext(plate.Filename),
 			})
+			// Some editorial aliases intentionally point at identical bytes
+			// (01 and 05 currently share a certified digest). If the requested
+			// Drive object was deleted, try another registry entry with the same
+			// digest. The canonical materializer still verifies the bytes against
+			// the requested digest. Never mask permission, network, or hash errors.
+			if drivepkg.DriveIsNotFound(matErr) {
+				for _, candidate := range mediaregistry.EditorialBackgroundAssets() {
+					if candidate.ID == plate.ID || candidate.SHA256 != plate.SHA256 || candidate.DriveFileID == "" {
+						continue
+					}
+					materialized, matErr = r.canonical.Materialize(ctx, drivepkg.MaterializeRequest{
+						AssetID: candidate.ID, DriveFileID: candidate.DriveFileID,
+						ExpectedSHA256: plate.SHA256, Extension: filepath.Ext(candidate.Filename),
+					})
+					if matErr == nil || !drivepkg.DriveIsNotFound(matErr) {
+						break
+					}
+				}
+			}
 			if matErr != nil {
 				return scriptgen.OverlayBackgroundAsset{}, fmt.Errorf("materialize overlay background %q: %w", plate.ID, matErr)
 			}
