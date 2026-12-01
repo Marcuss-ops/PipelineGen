@@ -192,6 +192,10 @@ func (r *Runner) computeOverlayPlanProjection(ctx context.Context, runID string,
 	canvas.MapPresentation = req.MapPresentation
 	canvas.EditorialDensity = strings.TrimSpace(req.EditorialDensity)
 	canvas.MaxPhraseOverlays = req.MaxPhraseOverlays
+	canvas.MaxPhrasesPerScene = req.MaxPhrasesPerScene
+	canvas.MaxShortPhrasesPerScene = req.MaxShortPhrasesPerScene
+	canvas.MaxLongPhrasesPerScene = req.MaxLongPhrasesPerScene
+	canvas.PhraseMotionFamilyPolicy = req.PhraseMotionFamilyPolicy
 	canvas.MaxOverlaysPerScene = req.MaxOverlaysPerScene
 	canvas.MaxMapOverlays = req.MaxMapOverlays
 	canvas.MapsOnly = req.MapsOnly

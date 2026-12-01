@@ -16,6 +16,8 @@ func TestIngressPhraseMotionFamilySurvives(t *testing.T) {
 	raw := []byte(`{"correlation_id":"ingress-family-probe","items":[{` +
 		`"id":"probe","project":"probe","title":"Probe","language":"it",` +
 		`"phrase_motion_family":"modern_product_v1",` +
+		`"phrase_motion_family_policy":"fallback",` +
+		`"max_phrases_per_scene":4,"max_short_phrases_per_scene":2,"max_long_phrases_per_scene":2,` +
 		`"date_motion_family":"typewriter",` +
 		`"animation_counts":{"important_phrase":10,"short_important_phrase":5,"maps":1},` +
 		`"source":{"type":"text","topic":"Probe","source_text":"Probe text for ingress."},` +
@@ -35,6 +37,9 @@ func TestIngressPhraseMotionFamilySurvives(t *testing.T) {
 	}
 	if req.PhraseMotionFamily != "modern_product_v1" {
 		t.Fatalf("BuildGenerateRequest lost phrase_motion_family: %q", req.PhraseMotionFamily)
+	}
+	if req.PhraseMotionFamilyPolicy != "fallback" || req.MaxPhrasesPerScene != 4 || req.MaxShortPhrasesPerScene != 2 || req.MaxLongPhrasesPerScene != 2 {
+		t.Fatalf("BuildGenerateRequest lost family policy or per-scene phrase caps: %+v", req)
 	}
 	if req.DateMotionFamily != "typewriter" {
 		t.Fatalf("BuildGenerateRequest lost date_motion_family: %q", req.DateMotionFamily)

@@ -83,6 +83,24 @@ func TestMaterializeExplicitPhraseRequestsRestoresMissingGroundedPhrase(t *testi
 	}
 }
 
+func TestPhraseSceneCapsCountItemsAndKeepShortLongLanes(t *testing.T) {
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{
+		{ID: "s1", SceneID: "scene-1", Kind: "text_phrase", Text: "Due carriere"},
+		{ID: "s2", SceneID: "scene-1", Kind: "text_phrase", Text: "Prima della notorietà"},
+		{ID: "l1", SceneID: "scene-1", Kind: "text_phrase", Text: "Il percorso sportivo resta legato alla squadra della capitale"},
+		{ID: "l2", SceneID: "scene-1", Kind: "text_phrase", Text: "La televisione apre una strada professionale distinta"},
+		{ID: "extra", SceneID: "scene-1", Kind: "text_phrase", Text: "Un’altra frase oltre il budget"},
+		{ID: "dup", SceneID: "scene-2", Kind: "text_phrase", Text: "Due carriere"},
+	}}
+	enforcePhraseSceneCaps(plan, 4, 2, 2)
+	if len(plan.Items) != 5 {
+		t.Fatalf("kept %d phrases, want four in scene-1 and one in scene-2: %+v", len(plan.Items), plan.Items)
+	}
+	if plan.Items[4].SceneID != "scene-2" {
+		t.Fatalf("same phrase in another scene was incorrectly deduplicated: %+v", plan.Items)
+	}
+}
+
 func TestReanchorPhrasePlanItemsKeepsReadableFloorWithinScene(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
 		ID: "short-phrase", SceneID: "scene-1", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE",

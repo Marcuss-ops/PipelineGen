@@ -180,6 +180,38 @@ func deleteNestedStyleKey(params map[string]any, key string) {
 	delete(nested, key)
 }
 
+// plannerPhraseStyleParams keeps the planner's distinct phrase family and
+// size, while allowing run-level color and effects to reach the renderer.
+// phrase_family owns typography only; treating it as a lock for the whole
+// style block silently discarded caller-selected contrast and card styling.
+func plannerPhraseStyleParams(styleParams map[string]any) map[string]any {
+	if len(styleParams) == 0 {
+		return nil
+	}
+	params := make(map[string]any, len(styleParams))
+	for key, value := range styleParams {
+		if key == "font_family" || key == "font_size_px" {
+			continue
+		}
+		if key == "style" {
+			if nested, ok := value.(map[string]any); ok {
+				copyNested := make(map[string]any, len(nested))
+				for nestedKey, nestedValue := range nested {
+					if nestedKey != "font_family" && nestedKey != "font_size" {
+						copyNested[nestedKey] = nestedValue
+					}
+				}
+				if len(copyNested) > 0 {
+					params[key] = copyNested
+				}
+			}
+			continue
+		}
+		params[key] = value
+	}
+	return params
+}
+
 func applyTextStyleToItem(item *capmodel.OverlayItem, styleParams map[string]any) {
 	if item == nil || len(styleParams) == 0 {
 		return
@@ -283,10 +315,12 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 					continue
 				}
 				if capabilityoverlay.IsTextOverlayKind(segment.Kind) || chainSegmentHasCaption(*segment) {
-					if !plannerPhraseFamilyLocked(segment.Params) {
-						applyTextStyleToChainSegment(segment, runStyle)
-						changed = true
+					style := runStyle
+					if plannerPhraseFamilyLocked(segment.Params) {
+						style = plannerPhraseStyleParams(runStyle)
 					}
+					applyTextStyleToChainSegment(segment, style)
+					changed = changed || len(style) > 0
 				}
 			}
 			if changed {
@@ -299,12 +333,21 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 			applyTextStyleToItem(item, bulletBaseParamsForScene(item.SceneID, pins, bulletStyle))
 			continue
 		}
-		if capabilityoverlay.IsTextOverlayKind(item.Kind) || overlayItemHasCaption(*item) {
-			if !plannerPhraseFamilyLocked(item.Params) {
-				applyTextStyleToItem(item, runStyle)
+		if capabilityoverlay.IsTextOverlayKind(item.Kind) || overlayItemHasCaption(*item) || textOnlyEntityCard(*item) {
+			style := runStyle
+			if plannerPhraseFamilyLocked(item.Params) {
+				style = plannerPhraseStyleParams(runStyle)
 			}
+			applyTextStyleToItem(item, style)
 		}
 	}
+}
+
+// textOnlyEntityCard is an entity name card without a resolved portrait. Its
+// text is still visible copy and must receive the same run-level style as a
+// phrase; image-caption handling below intentionally requires image assets.
+func textOnlyEntityCard(item capmodel.OverlayItem) bool {
+	return item.Kind == "entity_card" && len(item.AssetRefs) == 0 && strings.TrimSpace(item.Text) != ""
 }
 
 // segmentIsImage reports whether a chain segment is an image segment, i.e.

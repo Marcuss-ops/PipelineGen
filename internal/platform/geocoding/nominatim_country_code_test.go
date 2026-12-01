@@ -40,6 +40,17 @@ func TestNominatimKeepsCityAndBrooklynSpecificity(t *testing.T) {
 	}
 }
 
+func TestNominatimUsesPlaceRankToChooseProminentRoma(t *testing.T) {
+	hits := []searchHit{
+		{PlaceID: "roma-italy", Name: "Roma", Addresstype: "city", Importance: 0.84, PlaceRank: 16, Address: map[string]string{"city": "Roma", "country": "Italia", "country_code": "it"}},
+		{PlaceID: "roma-texas", Name: "Roma", Addresstype: "city", Importance: 0.73, PlaceRank: 18, Address: map[string]string{"city": "Roma", "state": "Texas", "country": "United States", "country_code": "us"}},
+	}
+	got, _, _, ok := selectCandidate("Roma", capgeocoding.Context{}, hits)
+	if !ok || got.PlaceID.String() != "roma-italy" {
+		t.Fatalf("selected %q (ok=%t), want prominent Roma, Italy", got.PlaceID, ok)
+	}
+}
+
 // TestNominatimUsesGroundedStateToChooseNamesake pins the narrowing rule: the
 // grounded region chooses between same-name places, so an Indianapolis scene
 // resolves Canterbury to its Indiana hit. The region does not veto a name: a

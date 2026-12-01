@@ -77,12 +77,15 @@ type PlanIdentity struct {
 // Canvas carries the run-level selection controls. Rendering metadata stays
 // opaque and is deliberately absent from this contract.
 type Canvas struct {
-	OverlayCategories   map[string]string `json:"overlay_categories"`
-	GroupLimits         map[string]int    `json:"group_limits,omitempty"`
-	MaxOverlaysPerScene int               `json:"max_overlays_per_scene"`
-	MaxPhraseOverlays   int               `json:"max_phrase_overlays"`
-	MaxImageOverlays    int               `json:"max_image_overlays"`
-	MaxMapOverlays      int               `json:"max_map_overlays"`
+	OverlayCategories       map[string]string `json:"overlay_categories"`
+	GroupLimits             map[string]int    `json:"group_limits,omitempty"`
+	MaxOverlaysPerScene     int               `json:"max_overlays_per_scene"`
+	MaxPhraseOverlays       int               `json:"max_phrase_overlays"`
+	MaxPhrasesPerScene      int               `json:"max_phrases_per_scene,omitempty"`
+	MaxShortPhrasesPerScene int               `json:"max_short_phrases_per_scene,omitempty"`
+	MaxLongPhrasesPerScene  int               `json:"max_long_phrases_per_scene,omitempty"`
+	MaxImageOverlays        int               `json:"max_image_overlays"`
+	MaxMapOverlays          int               `json:"max_map_overlays"`
 	// Coverage pacing (ITCLOSE-05). MaxGapUS is the longest uncovered
 	// interval the planner may leave after its gap-aware pass; GapCooldownUS is
 	// the minimum distance between a promoted card and its neighbours;
@@ -106,8 +109,9 @@ type Canvas struct {
 	// LongPhraseMotions is the certified long-phrase (6+ words) entrance pool.
 	// It has no per-length buckets: the planner rotates this pool with the same
 	// deterministic sampler as the short lane, and the pin still wins.
-	LongPhraseMotions  []string `json:"long_phrase_motions,omitempty"`
-	PhraseMotionFamily string   `json:"phrase_motion_family,omitempty"`
+	LongPhraseMotions        []string `json:"long_phrase_motions,omitempty"`
+	PhraseMotionFamily       string   `json:"phrase_motion_family,omitempty"`
+	PhraseMotionFamilyPolicy string   `json:"phrase_motion_family_policy,omitempty"`
 	// PhraseMotionFamilies maps every phrase motion id to its registry visual
 	// family ("typewriter", "web", "documentary", "classic_apple", ...).
 	// The planner classifies with this metadata instead of an id prefix

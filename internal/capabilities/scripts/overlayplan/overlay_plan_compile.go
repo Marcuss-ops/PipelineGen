@@ -55,7 +55,8 @@ func CompileOverlayPlanWithMotionOffset(ctx context.Context, result *contract.Ge
 		return compiled, err
 	}
 	applySceneMapToggles(compiled, input.Result)
-	materializeExplicitPhraseRequests(compiled, input.Result, input.Language, input.Canvas.MaxPhraseOverlays)
+	enforcePhraseSceneCaps(compiled, input.Canvas.MaxPhrasesPerScene, input.Canvas.MaxShortPhrasesPerScene, input.Canvas.MaxLongPhrasesPerScene)
+	materializeExplicitPhraseRequests(compiled, input.Result, input.Language, input.Canvas.MaxPhraseOverlays, input.Canvas.MaxPhrasesPerScene, input.Canvas.MaxShortPhrasesPerScene, input.Canvas.MaxLongPhrasesPerScene)
 	appendFixedIntroHook(compiled, input.Result, input.Language)
 	// Adoption is the Go seal boundary: the plan the Rust compiler returned is
 	// not wire-eligible until its derived render identity and master extent are

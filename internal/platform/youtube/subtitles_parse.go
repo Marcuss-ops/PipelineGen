@@ -120,11 +120,34 @@ func loadCues(vttPath string, startSec, endSec float64) ([]vttCue, error) {
 			}
 		}
 		text := textutil.CleanSubtitleText(strings.Join(textLines, " "))
+		text = stripTranscriptArtifacts(text)
 		if text != "" {
 			cues = append(cues, vttCue{start: cueStart, end: cueEnd, text: text})
 		}
 	}
 	return cues, nil
+}
+
+// stripTranscriptArtifacts removes WebVTT speaker markers and non-speech
+// annotations before cues enter transcript indexing, phrase extraction, or
+// semantic analysis. Keep this at the shared parser so timed and plain-text
+// consumers receive the same normalized words.
+func stripTranscriptArtifacts(text string) string {
+	fields := strings.Fields(text)
+	kept := fields[:0]
+	for _, field := range fields {
+		field = strings.TrimLeft(field, ">")
+		if field == "" {
+			continue
+		}
+		annotation := strings.Trim(strings.ToLower(field), ".,!?;:")
+		switch annotation {
+		case "[music]", "[applause]", "[laughter]", "[laughing]", "[cheering]", "[silence]", "[inaudible]":
+			continue
+		}
+		kept = append(kept, field)
+	}
+	return strings.Join(kept, " ")
 }
 
 // ParseVTTFile applies the YouTube rolling-cue dedup algorithm on

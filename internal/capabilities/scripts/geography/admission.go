@@ -3,6 +3,7 @@ package geography
 import (
 	"context"
 	"sort"
+	"strings"
 
 	capabilitygeocoding "github.com/Marcuss-ops/PipelineGen/internal/capabilities/geocoding"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -58,9 +59,13 @@ func (p sceneAdmission) decide(entity scriptpkg.AnnotatedEntity, requirePlace bo
 		if IgnoredMapCandidate(p.exclusions, entity.CanonicalName, p.language) {
 			return GeoAdmissionDecision{Reason: GeoRejectedIgnoredName, ClearGeo: true}
 		}
-		if personNameFragment(p.annotation, entity.CanonicalName) ||
+		// A semantic GPE is stronger evidence than capitalization shape. In
+		// particular, "Roma" in "AS Roma" must not be discarded as a fragment
+		// of the club name before the map geocoder can resolve it.
+		semanticGPE := strings.EqualFold(strings.TrimSpace(entity.Type), "GPE")
+		if !semanticGPE && (personNameFragment(p.annotation, entity.CanonicalName) ||
 			personNameToken(p.personTokens, entity.CanonicalName) ||
-			capitalizedNameFragment(p.sceneText, entity.CanonicalName) {
+			capitalizedNameFragment(p.sceneText, entity.CanonicalName)) {
 			return GeoAdmissionDecision{Reason: GeoRejectedPersonName, ClearGeo: true}
 		}
 		if !containsGroundedPlaceName(p.sceneText, entity.CanonicalName) {

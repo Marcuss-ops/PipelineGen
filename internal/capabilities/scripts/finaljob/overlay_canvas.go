@@ -113,8 +113,12 @@ type OverlayCanvasSpec struct {
 	// MaxPhraseOverlays overrides the run-level grounded-phrase ceiling for
 	// this render. It is caller-supplied (request max_phrase_overlays); zero
 	// keeps the certified default (capabilityoverlay.MaxPhraseOverlaysPerRun).
-	MaxPhraseOverlays   int
-	MaxOverlaysPerScene int
+	MaxPhraseOverlays        int
+	MaxPhrasesPerScene       int
+	MaxShortPhrasesPerScene  int
+	MaxLongPhrasesPerScene   int
+	PhraseMotionFamilyPolicy string
+	MaxOverlaysPerScene      int
 	// Coverage pacing (ITCLOSE-05). MaxGapMS is the longest uncovered interval
 	// the planner may leave; GapCooldownMS is the minimum distance between a
 	// promoted card and its neighbours; CoverageMinPercent is the editorial

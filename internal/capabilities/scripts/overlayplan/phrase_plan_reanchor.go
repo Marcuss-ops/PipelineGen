@@ -18,15 +18,17 @@ import (
 // surfaces that the semantic planner omitted. Their timestamps come from the
 // certified word timing, and their text must already be present in the
 // language-specific scene annotations. It never invents or estimates copy.
-func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contract.GenerateResult, language contract.Language, limit int) {
+func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contract.GenerateResult, language contract.Language, limit int, sceneCaps ...int) {
 	if plan == nil || result == nil {
 		return
 	}
 	limit = capabilityoverlay.EffectivePhraseOverlayLimit(limit)
-	seen := make(map[string]struct{})
+	counts := make(map[string][2]int) // all, short; long is derived
+	phraseCount := 0
 	for _, item := range plan.Items {
 		if isPhraseItem(item) {
-			seen[phraseKey(item.Text)] = struct{}{}
+			counts[item.SceneID] = addPhraseCount(counts[item.SceneID], item.Text)
+			phraseCount++
 		}
 		segments, ok := item.Segments()
 		if !ok {
@@ -34,11 +36,12 @@ func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contr
 		}
 		for _, segment := range segments {
 			if isPhraseSegment(segment) {
-				seen[phraseKey(segment.Text)] = struct{}{}
+				counts[item.SceneID] = addPhraseCount(counts[item.SceneID], segment.Text)
+				phraseCount++
 			}
 		}
 	}
-	if len(seen) >= limit {
+	if phraseCount >= limit {
 		return
 	}
 	timings := make(map[string]capabilityaudio.SceneSpeechTiming, len(result.SceneSpeechTimings))
@@ -54,7 +57,7 @@ func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contr
 		}
 	}
 	for _, scene := range result.Scenes {
-		if len(seen) >= limit {
+		if phraseCount >= limit {
 			return
 		}
 		annotation := annotationsForLanguage(scene, language, result.SourceLanguage)
@@ -74,7 +77,7 @@ func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contr
 			}
 		}
 		for _, phrase := range annotation.ImportantPhrases {
-			if len(seen) >= limit {
+			if phraseCount >= limit || phraseCapsFull(counts[scene.ID], sceneCaps) {
 				return
 			}
 			text := strings.TrimSpace(phrase.Text)
@@ -82,7 +85,10 @@ func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contr
 				continue
 			}
 			key := phraseKey(text)
-			if _, exists := seen[key]; exists {
+			if phraseAlreadyInScene(plan.Items, scene.ID, key) {
+				continue
+			}
+			if phraseCapsFull(counts[scene.ID], sceneCaps) {
 				continue
 			}
 			startUS, endUS, err := locateTimedSurface(timing.Words, text, 0)
@@ -100,7 +106,7 @@ func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contr
 				SceneID: scene.ID, Kind: "text_phrase", StartUS: startUS,
 				DurationUS: endUS - startUS, TemplateID: "IMPORTANT_PHRASE", PresetID: "phrase_default",
 				MotionID: "typewriter_word_step_short", Text: text,
-				Params: map[string]any{"editorial_candidate": "operator_requested", "priority": 1.2, "phrase_family": "short_phrase"},
+				Params: map[string]any{"editorial_candidate": "operator_requested", "priority": 1.2, "phrase_family": phraseFamily(text)},
 			}
 			if template != nil {
 				styled := *template
@@ -117,9 +123,89 @@ func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contr
 			item.StartMs = item.StartUS / 1000
 			item.EndMs = (item.StartUS + item.DurationUS + 999) / 1000
 			plan.Items = append(plan.Items, item)
-			seen[key] = struct{}{}
+			counts[scene.ID] = addPhraseCount(counts[scene.ID], text)
+			phraseCount++
 		}
 	}
+}
+
+func phraseFamily(text string) string {
+	if len(strings.Fields(text)) <= 5 {
+		return "short_phrase"
+	}
+	return "long_phrase"
+}
+func addPhraseCount(c [2]int, text string) [2]int {
+	c[0]++
+	if phraseFamily(text) == "short_phrase" {
+		c[1]++
+	}
+	return c
+}
+func phraseCapsFull(c [2]int, caps []int) bool {
+	if len(caps) > 0 && caps[0] > 0 && c[0] >= caps[0] {
+		return true
+	}
+	if len(caps) > 1 && caps[1] > 0 && c[1] >= caps[1] {
+		return true
+	}
+	if len(caps) > 2 && caps[2] > 0 && c[0]-c[1] >= caps[2] {
+		return true
+	}
+	return false
+}
+func phraseAlreadyInScene(items []capmodel.OverlayItem, sceneID, key string) bool {
+	for _, item := range items {
+		if item.SceneID == sceneID && isPhraseItem(item) && phraseKey(item.Text) == key {
+			return true
+		}
+		segments, _ := item.Segments()
+		for _, seg := range segments {
+			if item.SceneID == sceneID && isPhraseSegment(seg) && phraseKey(seg.Text) == key {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func enforcePhraseSceneCaps(plan *capmodel.OverlayPlan, maxAll, maxShort, maxLong int) {
+	if plan == nil || maxAll <= 0 && maxShort <= 0 && maxLong <= 0 {
+		return
+	}
+	counts := map[string][2]int{}
+	kept := make([]capmodel.OverlayItem, 0, len(plan.Items))
+	for _, item := range plan.Items {
+		texts := []string{}
+		if isPhraseItem(item) {
+			texts = append(texts, item.Text)
+		} else if segs, ok := item.Segments(); ok {
+			for _, seg := range segs {
+				if isPhraseSegment(seg) {
+					texts = append(texts, seg.Text)
+				}
+			}
+		}
+		if len(texts) == 0 {
+			kept = append(kept, item)
+			continue
+		}
+		c := counts[item.SceneID]
+		allowed := true
+		for _, text := range texts {
+			short := phraseFamily(text) == "short_phrase"
+			if maxAll > 0 && c[0] >= maxAll || short && maxShort > 0 && c[1] >= maxShort || !short && maxLong > 0 && c[0]-c[1] >= maxLong {
+				allowed = false
+				break
+			}
+			c = addPhraseCount(c, text)
+		}
+		if allowed {
+			counts[item.SceneID] = c
+			kept = append(kept, item)
+		}
+	}
+	plan.Items = kept
 }
 
 // overlapsRequiredOverlayWindow protects the post-compiler phrase recovery

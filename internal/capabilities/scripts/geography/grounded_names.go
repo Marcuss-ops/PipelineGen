@@ -64,7 +64,16 @@ func stripPersonNameMapCandidates(annotation *scriptpkg.SceneAnnotations, sceneT
 				continue
 			}
 			name := strings.TrimSpace(entity.CanonicalName)
-			if personNameFragment(annotation, name) || capitalizedNameFragment(sceneText, name) || (len(name) > 1 && name == strings.ToUpper(name)) {
+			// Keep semantically linked geographic identities (for example Roma,
+			// wd:Q220) intact. Name-fragment heuristics apply only to unlinked,
+			// weakly typed candidates.
+			// GPE is already an explicit semantic place label. Requiring a
+			// Wikidata ID here is too strict: the extractor often emits a valid
+			// GPE without linking it. In "AS Roma", the capitalized-name
+			// heuristic otherwise mistakes the city for part of the club name
+			// and erases the coordinates just resolved by the geocoder.
+			semanticGPE := strings.EqualFold(strings.TrimSpace(entity.Type), "GPE")
+			if !semanticGPE && (personNameFragment(annotation, name) || capitalizedNameFragment(sceneText, name) || (len(name) > 1 && name == strings.ToUpper(name))) {
 				entity.Geo = nil
 			}
 		}
@@ -190,6 +199,11 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 		if _, ok := ignored[key]; ok {
 			continue
 		}
+		// A map lookup needs semantic grounding or a nearby spatial cue. This
+		// excludes isolated title fragments such as "Hall" from "Hall of Fame".
+		if fixedNonPlaceFragment(text, span[0], span[1]) {
+			continue
+		}
 		// Sentence-start capitalized prose is not a place name. Multiword
 		// proper names and single words after geographic cues remain eligible.
 		if len(strings.Fields(name)) == 1 && len(name) < 4 {
@@ -289,6 +303,17 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 	// planner groups candidates by certified plate and the run budget bounds
 	// how many maps are admitted.
 	return nil
+}
+
+func fixedNonPlaceFragment(text string, start, end int) bool {
+	if start < 0 || end > len(text) || start >= end {
+		return false
+	}
+	rest := strings.ToLower(strings.TrimSpace(text[end:]))
+	// A capitalized first token from this fixed non-geographic title is never
+	// independently geocoded. Keep this vocabulary deliberately narrow; other
+	// candidate names continue through normal semantic and provider grounding.
+	return strings.HasPrefix(rest, "of fame")
 }
 
 func groundedPlaceEntity(annotation *scriptpkg.SceneAnnotations, name string) *scriptpkg.AnnotatedEntity {

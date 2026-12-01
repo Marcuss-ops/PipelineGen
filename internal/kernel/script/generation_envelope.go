@@ -230,7 +230,11 @@ type GenerationItemV2 struct {
 	// runtime caps it at overlay.MaxPhraseOverlaysHardLimit; zero or omitted
 	// keeps overlay.MaxPhraseOverlaysPerRun. Dedup and semantic ranking still
 	// run first, and the effective limit is reported in the phrase budget.
-	MaxPhraseOverlays int `json:"max_phrase_overlays,omitempty"`
+	MaxPhraseOverlays        int    `json:"max_phrase_overlays,omitempty"`
+	MaxPhrasesPerScene       int    `json:"max_phrases_per_scene,omitempty"`
+	MaxShortPhrasesPerScene  int    `json:"max_short_phrases_per_scene,omitempty"`
+	MaxLongPhrasesPerScene   int    `json:"max_long_phrases_per_scene,omitempty"`
+	PhraseMotionFamilyPolicy string `json:"phrase_motion_family_policy,omitempty"`
 	// MaxOverlaysPerScene caps the rendered overlay items in each scene.
 	// Zero retains the established scene budget.
 	MaxOverlaysPerScene int `json:"max_overlays_per_scene,omitempty"`

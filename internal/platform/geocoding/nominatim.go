@@ -345,6 +345,7 @@ type searchHit struct {
 	Type        string            `json:"type"`
 	Addresstype string            `json:"addresstype"`
 	Importance  float64           `json:"importance"`
+	PlaceRank   int               `json:"place_rank"`
 	Address     map[string]string `json:"address"`
 }
 
@@ -447,8 +448,15 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 			}
 			s.score += importanceScore * importance
 		}
-		if s.score > 1 {
-			s.score = 1
+		// Nominatim marks globally prominent places (notably capitals) with a
+		// lower place_rank and higher importance. Give that documented signal
+		// enough weight to distinguish Roma, Italy from tiny same-name localities
+		// when the narration itself has no country cue, while preserving the
+		// ambiguity refusal for peers at the same rank.
+		if hit.PlaceRank > 0 && hit.PlaceRank <= 16 {
+			s.score += 0.15
+		} else if hit.PlaceRank > 0 && hit.PlaceRank <= 18 {
+			s.score += 0.05
 		}
 		scoredHits = append(scoredHits, s)
 	}
@@ -475,9 +483,6 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 		for i := range scoredHits {
 			if scoredHits[i].regionExact {
 				scoredHits[i].score += 0.20
-				if scoredHits[i].score > 1 {
-					scoredHits[i].score = 1
-				}
 			}
 		}
 	}
@@ -541,7 +546,11 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 	}
 	rationale := fmt.Sprintf("candidates=%d score=%.2f margin=%.2f match=%s context_decided=%t",
 		len(scoredHits), top.score, margin, orNone(top.matched), top.ctxDecided)
-	return top.hit, top.score, rationale, true
+	confidence := top.score
+	if confidence > 1 {
+		confidence = 1
+	}
+	return top.hit, confidence, rationale, true
 }
 
 // contextCountryContradicts reports whether a resolved country code disagrees
@@ -685,7 +694,9 @@ func nominatimFeatureType(level string) string {
 }
 
 func (n *Nominatim) cachePath(req capgeocoding.Request) string {
-	key := strings.ToLower(req.Language) + "\x00" + strings.ToLower(strings.Join(strings.Fields(req.Query), " "))
+	// Version the key whenever disambiguation semantics change, so stale
+	// positive and negative answers cannot mask the new resolver.
+	key := "nominatim-disambiguation-v2\x00" + strings.ToLower(req.Language) + "\x00" + strings.ToLower(strings.Join(strings.Fields(req.Query), " "))
 	// A level-scoped answer is a different lookup: the same name can be a city
 	// and a state, and a cached country hit must never satisfy a municipality
 	// map. The empty level keeps the historical key.

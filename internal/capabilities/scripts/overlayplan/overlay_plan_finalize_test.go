@@ -41,9 +41,13 @@ func TestNormalizeLegacyChainSegmentTemplates(t *testing.T) {
 // those two families distinct instead of flattening both to the run font.
 func TestApplyPayloadOverlayStyleKeepsPlannerPhraseFamily(t *testing.T) {
 	fontSize := 72.0
+	glowSize := 6.0
 	canvas := OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{
 		FontFamily: "bricolage_grotesque",
 		Size:       &scriptpkg.OverlaySizeSpec{FontSize: &fontSize},
+		Color:      []float64{1, 1, 1, 1},
+		GlowSize:   &glowSize,
+		GlowColor:  "#111111",
 	}}
 	items := []capmodel.OverlayItem{
 		{
@@ -72,8 +76,32 @@ func TestApplyPayloadOverlayStyleKeepsPlannerPhraseFamily(t *testing.T) {
 	if got := items[0].Params["font_size_px"]; got != 96.0 {
 		t.Fatalf("planner short-phrase size was flattened: font_size_px=%v", got)
 	}
+	if got := items[0].Params["fill"]; got != "#FFFFFF" {
+		t.Fatalf("planner phrase discarded run-level fill: fill=%v", got)
+	}
+	if got := items[0].Params["glow_color"]; got != "#111111" {
+		t.Fatalf("planner phrase discarded run-level glow color: glow_color=%v", got)
+	}
+	if got := items[0].Style["fill"]; got != "#FFFFFF" {
+		t.Fatalf("planner phrase discarded run-level effective fill: %v", got)
+	}
 	if got := items[1].Params["font_family"]; got != "bricolage_grotesque" {
 		t.Fatalf("unlocked phrase must receive the run-level font: font_family=%v", got)
+	}
+}
+
+func TestApplyPayloadOverlayStyleStylesTextOnlyEntityCard(t *testing.T) {
+	canvas := OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{Color: []float64{1, 1, 1, 1}}}
+	items := []capmodel.OverlayItem{{
+		ID: "entity-name", Kind: "entity_card", Text: "Francesco Totti",
+		Params: map[string]any{},
+	}}
+	ApplyPayloadOverlayStyleToItems(items, canvas)
+	if got := items[0].Params["fill"]; got != "#FFFFFF" {
+		t.Fatalf("text-only entity card did not receive run fill: %v", got)
+	}
+	if got := items[0].Style["fill"]; got != "#FFFFFF" {
+		t.Fatalf("text-only entity card effective style fill=%v", got)
 	}
 }
 

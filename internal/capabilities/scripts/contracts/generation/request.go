@@ -44,6 +44,10 @@ type Request struct {
 	MapLevel                    string                           `json:"map_level,omitempty"`
 	MapPresentation             *scriptpkg.MapPresentation       `json:"map_presentation,omitempty"`
 	MaxPhraseOverlays           int                              `json:"max_phrase_overlays,omitempty"`
+	MaxPhrasesPerScene          int                              `json:"max_phrases_per_scene,omitempty"`
+	MaxShortPhrasesPerScene     int                              `json:"max_short_phrases_per_scene,omitempty"`
+	MaxLongPhrasesPerScene      int                              `json:"max_long_phrases_per_scene,omitempty"`
+	PhraseMotionFamilyPolicy    string                           `json:"phrase_motion_family_policy,omitempty"`
 	MaxOverlaysPerScene         int                              `json:"max_overlays_per_scene,omitempty"`
 	MapsOnly                    bool                             `json:"maps_only,omitempty"`
 	MaxMapOverlays              int                              `json:"max_map_overlays,omitempty"`
