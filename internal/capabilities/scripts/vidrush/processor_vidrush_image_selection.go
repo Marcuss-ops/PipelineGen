@@ -13,6 +13,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/entitytype"
+	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -236,6 +237,9 @@ func selectExactVidRushImages(candidates []scriptpkg.SegmentAssetCandidate, targ
 	if target <= 0 {
 		return nil
 	}
+	if plan != nil && plan.MediaPlan.Extraction.ImageSearchMode == mediadomain.ImageSearchModeExplicitOnly && len(segments) > 0 {
+		candidates = removeIdentityPortraitsFromContextSelection(candidates, plan, segments[0])
+	}
 	selectionCandidates := preferSelectableVidRushImages(candidates)
 	if plan != nil && entityImageSurfaceEnabled(plan) && len(segments) > 0 {
 		selectionCandidates = filterEntityImageSelectionCandidates(selectionCandidates, segments[0], plan.MediaPlan.Extraction.EntityImages.EntityTypes)
@@ -294,6 +298,46 @@ func selectExactVidRushImages(candidates []scriptpkg.SegmentAssetCandidate, targ
 		selected = selected[:target]
 	}
 	return selected
+}
+
+// removeIdentityPortraitsFromContextSelection keeps results discovered through
+// the entity portrait lane available to identity binding, but prevents them
+// from consuming generic contextual-image slots in explicit_only mode.
+func removeIdentityPortraitsFromContextSelection(candidates []scriptpkg.SegmentAssetCandidate, plan *scriptpkg.ResolvedGenerationPlan, segment scriptpkg.VidRushSegmentResult) []scriptpkg.SegmentAssetCandidate {
+	if plan == nil || !plan.MediaPlan.Extraction.EntityImages.Enabled || !plan.MediaPlan.Extraction.EntityImages.PerScene() {
+		return candidates
+	}
+	identityQueries := sceneScopedImageQueriesForTypes(segment, plan.MediaPlan.Extraction.EntityImages.EntityTypes)
+	if len(identityQueries) == 0 {
+		return candidates
+	}
+	manual := ResolveManualSegmentQueries(plan, scriptpkg.CanonicalSegment{ID: segment.SegmentID}, scriptpkg.VidRushProviderInternetImages, mediadomain.SlotSecondaryImage)
+	manualSet := make(map[string]struct{}, len(manual))
+	for _, query := range manual {
+		manualSet[normalizedImageQueryKey(query)] = struct{}{}
+	}
+	identitySet := make(map[string]struct{}, len(identityQueries))
+	for _, query := range identityQueries {
+		key := normalizedImageQueryKey(query)
+		if _, explicitlyPinned := manualSet[key]; !explicitlyPinned {
+			identitySet[key] = struct{}{}
+		}
+	}
+	if len(identitySet) == 0 {
+		return candidates
+	}
+	out := make([]scriptpkg.SegmentAssetCandidate, 0, len(candidates))
+	for _, candidate := range candidates {
+		if _, portraitResult := identitySet[normalizedImageQueryKey(candidate.Query)]; portraitResult {
+			continue
+		}
+		out = append(out, candidate)
+	}
+	return out
+}
+
+func normalizedImageQueryKey(query string) string {
+	return strings.ToLower(strings.Join(strings.Fields(strings.TrimSpace(query)), " "))
 }
 
 // filterEntityImageSelectionCandidates prevents a broad scene result from

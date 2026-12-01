@@ -61,6 +61,27 @@ func TestVidRushFanoutPlanEntityImagesExcludeVisualConceptQueries(t *testing.T) 
 	}
 }
 
+func TestVidRushFanoutDoesNotSearchUnresolvedSingleTokenPersonAliases(t *testing.T) {
+	plan := &scriptpkg.ResolvedGenerationPlan{MediaPlan: mediadomain.MediaPlanSpec{
+		Extraction:     mediadomain.MediaExtractionPolicy{EntityImages: mediadomain.EntityImagePolicy{Enabled: true, Scope: "per_scene"}},
+		ProviderPolicy: mediadomain.MediaProviderPolicy{InternetImages: mediadomain.MediaToggleEnabled},
+	}}
+	segment := scriptpkg.VidRushSegmentResult{SegmentID: "scene-02", Insights: scriptpkg.SegmentInsights{
+		Entities: []scriptpkg.ExtractedEntity{{Value: "Ilary", Type: "PERSON"}, {Value: "Blasi", Type: "PERSON"}},
+	}}
+	fanout := buildVidRushFanoutPlan(plan, segment, &gatedImageSearcher{}, nil)
+	if len(fanout.imageQueries) != 0 {
+		t.Fatalf("unresolved alias portrait queries = %#v, want none", fanout.imageQueries)
+	}
+
+	segment.Insights.ImageEntityCanonicalNames = map[string]string{"Ilary": "Ilary Blasi", "Blasi": "Ilary Blasi"}
+	fanout = buildVidRushFanoutPlan(plan, segment, &gatedImageSearcher{}, nil)
+	want := []string{"Ilary Blasi portrait"}
+	if !reflect.DeepEqual(fanout.imageQueries, want) {
+		t.Fatalf("script-resolved alias portrait queries = %#v, want %#v", fanout.imageQueries, want)
+	}
+}
+
 func TestVidRushFanoutPlanIncludesBrandImageQueries(t *testing.T) {
 	plan := &scriptpkg.ResolvedGenerationPlan{MediaPlan: mediadomain.MediaPlanSpec{
 		Extraction:     mediadomain.MediaExtractionPolicy{Include: []string{mediadomain.ExtractionIncludeBrands}},

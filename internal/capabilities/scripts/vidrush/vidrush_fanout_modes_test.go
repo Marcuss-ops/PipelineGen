@@ -134,3 +134,19 @@ func TestImageSearchModeDisabledRetrievesNothing(t *testing.T) {
 		t.Fatal("disabled image search must not enable the image provider")
 	}
 }
+
+func TestExplicitOnlyKeepsPortraitResultsOutOfContextSelection(t *testing.T) {
+	plan := imageModePlan(mediadomain.ImageSearchModeExplicitOnly)
+	plan.MediaPlan.Searches = []mediadomain.SegmentMediaSearch{
+		{SegmentID: "scene-1", Slot: mediadomain.SlotSecondaryImage, Query: "Garlasco piazza"},
+	}
+	segment := imageModeSegment()
+	candidates := []scriptpkg.SegmentAssetCandidate{
+		{AssetID: "portrait-result", Query: "Alberto Stasi portrait"},
+		{AssetID: "context-result", Query: "Garlasco piazza"},
+	}
+	got := removeIdentityPortraitsFromContextSelection(candidates, plan, segment)
+	if len(got) != 1 || got[0].AssetID != "context-result" {
+		t.Fatalf("context selection candidates = %+v, want only the caller-pinned contextual result", got)
+	}
+}

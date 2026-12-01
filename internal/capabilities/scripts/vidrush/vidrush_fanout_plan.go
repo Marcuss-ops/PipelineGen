@@ -231,6 +231,18 @@ func sceneScopedImageQueriesForTypes(segment scriptpkg.VidRushSegmentResult, ent
 			// which correctly belongs to the separate contextual-image lane; a
 			// bare name would let collages/news cards bind as portraits.
 			name := strings.TrimSpace(entity.Value)
+			// Scene-local one-token PERSON surfaces (for example "Ilary" or
+			// "Blasi") are not safe portrait queries. Use a script-resolved
+			// canonical name when one is available; otherwise leave the identity
+			// lane empty until the script-wide resolver can disambiguate it.
+			if len(strings.Fields(name)) < 2 {
+				canonical := canonicalImageEntityName(segment, name)
+				if len(strings.Fields(strings.TrimSpace(canonical))) >= 2 {
+					name = canonical
+				} else if !hasLinkedMononymIdentity(segment, name) {
+					continue
+				}
+			}
 			if name != "" {
 				queries = appendUniqueImageQueries(queries, []string{name + " portrait"})
 			}
@@ -239,6 +251,16 @@ func sceneScopedImageQueriesForTypes(segment scriptpkg.VidRushSegmentResult, ent
 		queries = appendUniqueImageQueries(queries, entity.SearchIntents)
 	}
 	return plausibleSceneImageQueries(queries)
+}
+
+func hasLinkedMononymIdentity(segment scriptpkg.VidRushSegmentResult, name string) bool {
+	for surface, id := range segment.Insights.ImageEntityCanonicalIDs {
+		if normalizeEntityMatch(surface) == normalizeEntityMatch(name) &&
+			strings.HasPrefix(strings.ToLower(strings.TrimSpace(id)), "wd:") {
+			return true
+		}
+	}
+	return false
 }
 
 // vidRushForbiddenProviders lists provider values that MUST be rejected
