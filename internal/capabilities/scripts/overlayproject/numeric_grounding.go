@@ -116,7 +116,7 @@ func CleanNumericOverlayValue(value string) string {
 		return ""
 	}
 	if IsNumericOverlayValue(value) {
-		return value
+		return trimTrailingNumericFunctionWords(value)
 	}
 	trimmed := value
 	for !IsNumericOverlayValue(trimmed) {
@@ -143,6 +143,39 @@ func CleanNumericOverlayValue(value string) string {
 		return parts[0]
 	}
 	return ""
+}
+
+// trimTrailingNumericFunctionWords removes dangling connectors that happen to
+// be accepted by the numeric context vocabulary. A connector such as "per"
+// can be valid inside a numeric surface, but should not survive when it trails
+// a complete value ("8 ottobre 2026 per" → "8 ottobre 2026").
+func trimTrailingNumericFunctionWords(value string) string {
+	fields := strings.Fields(value)
+	profiles := linguistics.DefaultProfiles()
+	for len(fields) > 1 {
+		last := strings.ToLower(strings.Trim(fields[len(fields)-1], "'’.,;:!?()[]{}\""))
+		if !isLinguisticFunctionWord(profiles, last) {
+			break
+		}
+		candidate := strings.Join(fields[:len(fields)-1], " ")
+		if !IsNumericOverlayValue(candidate) {
+			break
+		}
+		fields = fields[:len(fields)-1]
+	}
+	return strings.Join(fields, " ")
+}
+
+func isLinguisticFunctionWord(profiles *linguistics.Profiles, word string) bool {
+	if _, ok := profiles.FunctionWords("fallback")[word]; ok {
+		return true
+	}
+	for _, language := range profiles.Languages() {
+		if _, ok := profiles.FunctionWords(language)[word]; ok {
+			return true
+		}
+	}
+	return false
 }
 
 // RecoverNumericSuffix re-attaches a %/currency sign when it immediately
