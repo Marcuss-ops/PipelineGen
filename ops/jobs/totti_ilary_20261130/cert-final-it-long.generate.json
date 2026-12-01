@@ -1,0 +1,188 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "totti-ilary-final-it-long-20261130",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "totti-ilary-final-it-long",
+      "project": "totti_ilary_certification_20261130",
+      "title": "Totti e Ilary: cinque capitoli di una storia pubblica",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Leggero, chiaro e rispettoso; frasi brevi, parole comuni, senza gossip.",
+      "style": "Racconto documentario semplice in cinque scene. Distingui sempre i fatti documentati dalle interpretazioni. Non aggiungere dettagli privati, citazioni inventate o accuse. Mantieni la narrazione adatta al pubblico generale.",
+      "source": {
+        "type": "clips",
+        "topic": "La storia pubblica di Francesco Totti e Ilary Blasi raccontata con semplicità",
+        "source_text": "Usa esclusivamente le informazioni documentate nei cinque segmenti. Non inventare dettagli biografici, privati o controversi.",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_105_157_v1",
+          "yt_J7GpwFrGsiU_4010_4069_v1",
+          "yt_rLccejx00HA_0_59_v1",
+          "yt_J7GpwFrGsiU_616_673_v1"
+        ],
+        "num_clips": 4,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2750,
+        "segment_words": 550,
+        "min_words": 2000,
+        "source_text_verbatim": false,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "scene-01",
+            "kind": "narration",
+            "topic": "Le origini e l’inizio della notorietà",
+            "source_text": "Scrivi la prima scena di un racconto biografico semplice, con ritmo caldo e frasi comprensibili anche a chi non segue il calcio o la televisione. Il tema è l’avvio di due percorsi distinti, prima che diventino una coppia conosciuta dal pubblico. Per Francesco Totti resta sui dati della sua carriera a Roma: entrò nel settore giovanile della Roma nel 1989; la carriera in prima squadra cominciò nel 1993; giocò con la Roma per tutta la carriera da calciatore; l’ultima partita ufficiale fu il 28 maggio 2017 contro il Genoa. La storia ufficiale del club registra 786 presenze e 307 gol. Roma è quindi insieme città, squadra e luogo della sua storia sportiva, non un dettaglio di sfondo. Per Ilary Blasi, usa la biografia Mediaset: nel 2001 debuttò a Passaparola come Letterina, ruolo svolto fino al 2003; in seguito lavorò in programmi come Top of the Pops, Festivalbar e Le Iene, poi condusse anche il Grande Fratello VIP. Racconta come sport e televisione abbiano creato due percorsi pubblici diversi. Non inventare la loro infanzia, pensieri, incontri o motivazioni. Evita di anticipare qui la separazione. Questa scena deve presentare le persone e spiegare in che cosa consisteva la loro notorietà iniziale, non ripetere più volte che erano famosi. Chiudi preparando il passaggio alla loro relazione diventata pubblica.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_105_157_v1"
+            ],
+            "target_words": 550,
+            "min_words": 330,
+            "max_words": 700
+          },
+          {
+            "id": "scene-02",
+            "kind": "narration",
+            "topic": "L’incontro, la relazione e il matrimonio",
+            "source_text": "Racconta il passaggio da due carriere separate a una relazione osservata dal pubblico, senza romanzare sentimenti o incontri privati. La cronologia documentata è questa: la relazione divenne di dominio pubblico nel 2002; ANSA collega quel momento al derby del 10 marzo 2002, quando Totti mostrò una maglia con la scritta “6 unica”. In seguito Totti ha spiegato che quel messaggio era rivolto alla Curva Sud. Mantieni separate la scena pubblica, la spiegazione data da Totti e le interpretazioni che i giornali hanno costruito. Non affermare che il gesto fosse una dichiarazione privata a Ilary se la fonte citata non lo prova. Totti e Blasi si sposarono a Roma il 19 giugno 2005. Le fonti dell’epoca riportano che la cerimonia fu seguita anche in televisione; descrivi il dato soltanto come un segno della notorietà della coppia, senza aggiungere numeri o dettagli non verificati. Presenta il matrimonio come una tappa pubblica, non come la fine di una favola. Spiega perché un derby, una maglia e un matrimonio in una città come Roma potessero diventare immagini riprese da giornali e televisioni. Non attribuire dialoghi, prime impressioni, promesse o dettagli privati. Non tornare continuamente alla fama: questa scena parla della cronologia 2002–2005 e del modo in cui un gesto sportivo entrò nel racconto dei media.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4907_4953_v1"
+            ],
+            "target_words": 550,
+            "min_words": 330,
+            "max_words": 700
+          },
+          {
+            "id": "scene-03",
+            "kind": "narration",
+            "topic": "Il successo, il lavoro e la famiglia",
+            "source_text": "Questa scena deve mostrare che la storia non era fatta solo dalla coppia: Francesco Totti e Ilary Blasi avevano professioni proprie e una famiglia. Per la parte sportiva usa dati dell’AS Roma: Totti disputò 786 partite ufficiali e segnò 307 gol per il club; contribuì alla vittoria dello scudetto 2000–01; giocò la sua ultima partita con la Roma il 28 maggio 2017. Non trasformare ogni dato in un superlativo e non inventare classifiche. Per la parte televisiva usa la biografia Mediaset: Ilary iniziò a Passaparola nel 2001, passò a programmi come Top of the Pops e Festivalbar, condusse Le Iene e presentò le prime edizioni del Grande Fratello VIP. La coppia ebbe tre figli. Non includere nomi, scuole, routine, fotografie o aneddoti dei figli: il loro dato è rilevante solo per descrivere la famiglia in modo rispettoso. Racconta il contrasto tra il calendario sportivo e il lavoro televisivo con esempi generali, senza inventare che cosa facessero in un giorno specifico. Spiega come, mentre le carriere proseguivano, il pubblico vedeva spesso i due ambiti affiancati. Evita di ripetere la scena del derby e non anticipare le cause della separazione. Questa parte deve dare sostanza concreta al lungo periodo condiviso: carriera, lavoro, famiglia, passaggio del tempo.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4010_4069_v1"
+            ],
+            "target_words": 550,
+            "min_words": 330,
+            "max_words": 700
+          },
+          {
+            "id": "scene-04",
+            "kind": "narration",
+            "topic": "L’annuncio della separazione",
+            "source_text": "Ricostruisci soltanto ciò che è documentato: l’11 luglio 2022 Francesco Totti e Ilary Blasi annunciarono pubblicamente la separazione. ANSA riportò che i due erano sposati da 17 anni; la dichiarazione di Ilary parlava di una relazione durata vent’anni e di tre figli. Parafrasa queste informazioni senza inventare citazioni. La data dell’annuncio è certa; i motivi privati non sono il tema di questa scena. Molti articoli e programmi televisivi hanno aggiunto ipotesi e versioni diverse, ma non ripeterle come fatti e non scegliere una parte. Non inserire accuse, presunti tradimenti, dettagli processuali, patrimoni, messaggi o pettegolezzi. Se menzioni l’attenzione dei media, descrivi il fenomeno con una frase sobria e spiega che la notorietà non rende pubblica ogni parte della vita privata. Usa parole quotidiane, niente linguaggio da tribunale o da cronaca scandalistica. La separazione chiude il periodo del matrimonio, ma non cancella le due carriere né il ruolo condiviso di genitori. Non trasformare la scena in una lezione morale. Concentrati sulla distanza tra un comunicato pubblico breve e il grande racconto mediatico che ne è seguito. Chiudi con un passaggio verso due percorsi personali e professionali che proseguono separatamente.",
+            "clip_ids": [
+              "yt_rLccejx00HA_0_59_v1"
+            ],
+            "target_words": 550,
+            "min_words": 330,
+            "max_words": 700
+          },
+          {
+            "id": "scene-05",
+            "kind": "narration",
+            "topic": "Due percorsi differenti",
+            "source_text": "Concludi il racconto in modo equilibrato e prudente. Dopo la separazione annunciata nel 2022, Francesco Totti e Ilary Blasi hanno continuato a essere figure pubbliche nei rispettivi settori, lo sport e la televisione. Per Totti puoi ricordare il riconoscimento di AS Roma: la sua carriera si è conclusa nel 2017 dopo 786 presenze e 307 gol per il club, ed è entrato nella Hall of Fame giallorossa. Per Ilary puoi citare la sua continuazione del lavoro televisivo e il documentario Netflix “Unica”, uscito nel 2023, presentandolo come il suo racconto personale e non come un resoconto neutrale condiviso da tutti. Non descrivere relazioni attuali, decisioni private o sviluppi legali successivi, perché non servono a chiudere questa storia e richiederebbero verifiche separate. Riprendi i soli passaggi centrali: due carriere avviate in tempi e ambienti diversi, la relazione divenuta pubblica nel 2002, il matrimonio nel 2005, tre figli, l’annuncio della separazione nel 2022. Evita riassunti ripetuti parola per parola; costruisci invece un finale sul valore e sui limiti di una storia raccontata attraverso immagini e notizie. La coppia ha avuto una lunga fase condivisa, ma ogni persona resta distinta dall’etichetta di “coppia famosa”. Termina con una frase semplice e non giudicante.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_616_673_v1"
+            ],
+            "target_words": 550,
+            "min_words": 330,
+            "max_words": 700
+          }
+        ]
+      },
+      "intro": {
+        "title": "Due percorsi, una storia pubblica",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_0_13_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 13000
+        }
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "render": {
+          "enabled": true,
+          "render_concurrency": 1,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "totti-ilary-final-it-long-20261130",
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn"
+          }
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only"
+      },
+      "media_plan": {
+        "mode": "disabled",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ]
+}

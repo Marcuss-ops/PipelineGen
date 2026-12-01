@@ -1,0 +1,112 @@
+{
+  "version": 3,
+  "correlation_id": "totti-ilary-cert-002-intro-es-20261130",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "totti-ilary-cert-002-intro-es",
+      "project": "totti_ilary_certification_20261130",
+      "title": "Totti e Ilary | Dos caminos, una historia pública",
+      "language": "es",
+      "model": "gemma4:e4b",
+      "tone": "Claro, sencillo, cálido y respetuoso.",
+      "style": "Escribe en español sencillo para público general. Usa solo los hechos documentados del texto fuente; no inventes acusaciones, detalles privados, diálogos ni especulaciones. Cada frase factual debe coincidir con uno de los hechos permitidos.",
+      "source": {
+        "type": "clips",
+        "topic": "Francesco Totti e Ilary Blasi: due carriere e una relazione pubblica",
+        "source_text": "Francesco Totti desarrolló su carrera futbolística en la AS Roma. Ilary Blasi desarrolló una carrera en televisión. Su relación se hizo pública en 2002. Se casaron en 2005 y tienen tres hijos. Anunciaron su separación en 2022. Presenta estos puntos con neutralidad y no añadas detalles privados.",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_616_673_v1"
+        ],
+        "num_clips": 1,
+        "ordering_strategy": "input_order",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 50,
+        "min_words": 42,
+        "segment_words": 50,
+        "source_text_verbatim": false,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "bridge-01",
+            "kind": "narration",
+            "topic": "Una introducción sencilla a dos carreras y una historia pública compartida",
+            "source_text": "Escribe una introducción neutral de unas 50 palabras en español sencillo. Incluye solo estos puntos: Francesco Totti desarrolló su carrera futbolística en la AS Roma; Ilary Blasi desarrolló una carrera en televisión; su relación se hizo pública en 2002; se casaron en 2005 y tienen tres hijos; anunciaron su separación en 2022. No añadas cuándo se conocieron, edades, motivos, sentimientos, conflicto ni detalles privados.",
+            "target_words": 50,
+            "min_words": 42,
+            "max_words": 70
+          }
+        ]
+      },
+      "intro": {
+        "title": "Dos caminos, una historia pública",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_0_13_v1",
+          "yt_J7GpwFrGsiU_4907_4953_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 13000
+        }
+      },
+      "output": {
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": false,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "render": {
+          "enabled": true,
+          "render_concurrency": 1,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "totti-ilary-cert-002-intro-es-20261130",
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn"
+          }
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "es"
+        ],
+        "mix_policy": "voiceover_only",
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "disabled",
+        "extraction": {
+          "enabled": false
+        }
+      },
+      "overlay_categories": {
+        "brand_text": "disabled",
+        "bullets": "disabled",
+        "charts": "disabled",
+        "entities": "disabled",
+        "images": "disabled",
+        "maps": "disabled",
+        "numbers": "disabled",
+        "phrases": "disabled",
+        "quotes": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled"
+      }
+    }
+  ]
+}

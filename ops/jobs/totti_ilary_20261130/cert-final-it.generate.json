@@ -1,0 +1,188 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "totti-ilary-final-it-r2-20261130",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "totti-ilary-final-it",
+      "project": "totti_ilary_certification_20261130",
+      "title": "Totti e Ilary: due percorsi, una storia pubblica",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Leggero, chiaro e rispettoso; frasi brevi, parole comuni, senza gossip.",
+      "style": "Racconto documentario semplice in cinque scene. Distingui sempre i fatti documentati dalle interpretazioni. Non aggiungere dettagli privati, citazioni inventate o accuse. Mantieni la narrazione adatta al pubblico generale.",
+      "source": {
+        "type": "clips",
+        "topic": "La storia pubblica di Francesco Totti e Ilary Blasi raccontata con semplicità",
+        "source_text": "Usa esclusivamente le informazioni documentate nei cinque segmenti. Non inventare dettagli biografici, privati o controversi.",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_105_157_v1",
+          "yt_J7GpwFrGsiU_4010_4069_v1",
+          "yt_rLccejx00HA_0_59_v1",
+          "yt_J7GpwFrGsiU_616_673_v1"
+        ],
+        "num_clips": 4,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 560,
+        "segment_words": 112,
+        "min_words": 450,
+        "source_text_verbatim": false,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "scene-01",
+            "kind": "narration",
+            "topic": "Due percorsi, una città",
+            "source_text": "Racconta in modo semplice le origini pubbliche dei due percorsi: Francesco Totti è cresciuto a Roma e ha legato la carriera calcistica all’AS Roma; Ilary Blasi ha costruito una carriera nella televisione italiana. Non inventare scene dell’infanzia o incontri privati. Spiega con parole comuni come sport e televisione siano due mondi diversi che il pubblico ha poi visto avvicinarsi.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_105_157_v1"
+            ],
+            "target_words": 112,
+            "min_words": 90,
+            "max_words": 140
+          },
+          {
+            "id": "scene-02",
+            "kind": "narration",
+            "topic": "La coppia diventa una storia pubblica",
+            "source_text": "Attieniti alla cronologia documentata: la relazione divenne di dominio pubblico nel 2002; il gesto della maglia “6 unica” nel derby del 10 marzo 2002 è ricordato nel racconto pubblico della coppia; si sposarono a Roma nel giugno 2005. Non inventare come si conobbero, dialoghi, motivazioni o dettagli privati. Mantieni tono leggero, senza trasformare il gesto in una prova di sentimenti privati.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4907_4953_v1"
+            ],
+            "target_words": 112,
+            "min_words": 90,
+            "max_words": 140
+          },
+          {
+            "id": "scene-03",
+            "kind": "narration",
+            "topic": "Carriere e famiglia sotto i riflettori",
+            "source_text": "Descrivi due carriere distinte: Totti è stato un calciatore simbolo dell’AS Roma e ha giocato la sua ultima partita con il club nel maggio 2017; Blasi ha proseguito il lavoro televisivo come conduttrice. Hanno avuto tre figli. Parla della notorietà pubblica senza esporre i figli o inventare abitudini familiari. Usa frasi brevi e comprensibili.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4010_4069_v1"
+            ],
+            "target_words": 112,
+            "min_words": 90,
+            "max_words": 140
+          },
+          {
+            "id": "scene-04",
+            "kind": "narration",
+            "topic": "L’annuncio della separazione",
+            "source_text": "Racconta solo il fatto verificabile: l’11 luglio 2022 Totti e Blasi annunciarono pubblicamente la separazione, dopo circa vent’anni insieme e tre figli. Distingui l’annuncio dai commenti e dalle versioni circolate sui media. Non menzionare accuse, tradimenti, cause o dettagli del processo; non attribuire citazioni non presenti nelle fonti. Tono rispettoso, niente sensazionalismo.",
+            "clip_ids": [
+              "yt_rLccejx00HA_0_59_v1"
+            ],
+            "target_words": 112,
+            "min_words": 90,
+            "max_words": 140
+          },
+          {
+            "id": "scene-05",
+            "kind": "narration",
+            "topic": "Due percorsi che proseguono",
+            "source_text": "Chiudi con una sintesi prudente: dopo l’annuncio del 2022, Francesco Totti e Ilary Blasi hanno continuato a essere figure pubbliche nei rispettivi ambiti, calcio e televisione. Non aggiungere aggiornamenti personali o sentimentali non verificati. Riassumi i punti certi: due carriere, una relazione diventata pubblica, il matrimonio, tre figli e la separazione annunciata. Termina con una frase semplice sul confine tra storia pubblica e vita privata.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_616_673_v1"
+            ],
+            "target_words": 112,
+            "min_words": 90,
+            "max_words": 140
+          }
+        ]
+      },
+      "intro": {
+        "title": "Due percorsi, una storia pubblica",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_0_13_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 13000
+        }
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "render": {
+          "enabled": true,
+          "render_concurrency": 1,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "totti-ilary-final-it-r2-20261130",
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn"
+          }
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only"
+      },
+      "media_plan": {
+        "mode": "disabled",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ]
+}

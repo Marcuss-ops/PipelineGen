@@ -1,0 +1,103 @@
+# Media clip discovery and review runbook
+
+Use this workflow whenever you need to find, inspect, locate, watch, or listen to a clip in the Velox media catalog. The media catalog is the source of truth for asset identity and current locations. A repository job folder usually contains payloads and manifests, not the media bytes themselves.
+
+The same catalog is available in the operator console at `/admin` (Content Library → Asset Inspector). Use the UI when you want to browse or inspect interactively; use the API steps below when you need reproducible searches, exact IDs, transcript text, or machine-readable locations.
+
+## 1. Search for clips
+
+For semantic discovery, use the indexed media API with a short query, ANN mode, and the media filters that fit the task. Load the admin token through `with-velox-auth`; never read or print the secret file directly.
+
+```bash
+refactored/scripts/with-velox-auth bash -c '
+curl -sS -X POST "${VELOX_BASE_URL:-http://127.0.0.1:8000}/api/media/search" \
+  -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data-binary @- <<JSON
+{"query":"short topic query","mode":"ann","filters":{"source":"youtube","media_type":"video"},"limit":40}
+JSON
+'
+```
+
+Use a query describing the subject or scene, not a long paragraph. To find an asset by a known title, source ID, or exact phrase, use the operator inventory endpoint:
+
+```bash
+refactored/scripts/with-velox-auth bash -c '
+curl -sS --get "${VELOX_BASE_URL:-http://127.0.0.1:8000}/api/assets/operator/assets" \
+  -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN" \
+  --data-urlencode "search=search words" \
+  --data-urlencode "source=youtube" \
+  --data-urlencode "media_type=video" \
+  --data-urlencode "limit=100"
+'
+```
+
+The inventory endpoint supports filters such as `source`, `provider`, `media_type`, `lifecycle_state`, `asset_state`, `index_state`, `has_drive_file`, and `has_speech`. Results are paginated; follow `next_cursor` / `has_more` rather than assuming one page is complete. Search is a discovery aid: when a result matters, inspect its exact asset ID.
+
+## 2. Inspect an asset and its text
+
+Fetch the full operator inspection for each candidate. It includes asset identity and state, metadata, known locations, processing history, and current `text_tracks` (transcripts, translations, summaries, with timed cues when present).
+
+```bash
+refactored/scripts/with-velox-auth bash -c '
+ASSET_ID="yt_<source-id>_<start>_<end>_v1"
+curl -sS "${VELOX_BASE_URL:-http://127.0.0.1:8000}/api/assets/operator/assets/${ASSET_ID}" \
+  -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN"
+'
+```
+
+For an exact source video, IDs commonly contain the YouTube ID (`yt_<11-character-id>_...`). A planner asset may instead have a `planner:` ID. Keep the full asset ID when moving from search to inspection or download; a source-video ID and a clip asset ID are not interchangeable.
+
+Check `lifecycle_state` before use, then examine `locations` to understand whether the asset currently has a local file, Drive location, or another storage location. `has_local_file` and `has_drive_file` in the inventory are useful filters, but the detailed `locations` list is how to see the current recorded paths/URIs and Drive references. These can change after cleanup or reconciliation; do not rely on an old transcript, report, or guessed filesystem path.
+
+To read the transcript, inspect `text_tracks` and choose the current track with the needed `text_kind` and language. The full text is in `text_content`; timestamped `cues` help locate a passage without first downloading the video. If the track is absent, the clip may not have a ready transcript; `has_speech=true` is a convenient inventory filter for transcript coverage.
+
+## 3. Watch or listen to a clip
+
+If the inspection shows a local file, the operator preview route streams that local file and supports byte ranges. It returns `no local file available` when only a remote location exists.
+
+```bash
+refactored/scripts/with-velox-auth bash -c '
+ASSET_ID="yt_<source-id>_<start>_<end>_v1"
+curl -fL "${VELOX_BASE_URL:-http://127.0.0.1:8000}/api/assets/operator/assets/${ASSET_ID}/preview" \
+  -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN" \
+  -o /tmp/clip-preview.mp4
+'
+```
+
+For a remote asset, download through the supported media download command when M2M credentials are configured:
+
+```bash
+velox download '<asset_id>' --m2m -o /tmp/clip-review.mp4
+```
+
+The equivalent M2M route is `GET /api/v1/media/assets/{id}/download` with a bearer token that has `media.read`. That route streams an ACTIVE asset from an available local, object-storage, or Drive location. Keep credentials in the existing M2M environment; do not put tokens in command history or documentation. The admin-token wrapper is for the operator endpoints above and should not be assumed to authorize M2M routes.
+
+Inspect or play the downloaded file with the tools available on the host:
+
+```bash
+ffprobe -v error -show_format -show_streams /tmp/clip-review.mp4
+ffplay -autoexit /tmp/clip-review.mp4
+```
+
+Use the transcript and cue times to seek to a passage, for example `ffplay -ss 00:01:23 /tmp/clip-review.mp4`. If `ffplay` is unavailable or no GUI/audio device is attached, use `ffprobe` for stream/duration checks and the transcript cues for content review, or pass the file to an available media viewer. Do not claim to have visually or audibly reviewed a clip based only on its title or transcript.
+
+## 4. Keep locations and counts straight
+
+- **Catalog asset:** a media record and stable asset ID. It may have one or more physical locations.
+- **Local file:** a copy available on the service host or a configured workspace. A location URI may not exist on the agent's machine.
+- **Drive file:** a remote copy. Use the Drive location returned by asset inspection, or the supported download route; do not construct a Drive URL from a filename.
+- **Job input:** a payload or manifest under `ops/jobs/`. It names source URLs, segments, or asset IDs; it is not proof that a corresponding MP4 is in the repository.
+- **Derived output:** a rendered episode or localized render, separate from its source clips. Check its owning job's `artifacts/` directory or job response.
+
+When reporting clip totals, define the scope (source videos, asset IDs, B-roll, derived renders) and deduplicate by full asset ID. A search result count is not necessarily a complete inventory. For a full inventory, page through the operator list with explicit filters and record the query and time of the snapshot.
+
+## Endpoint reference
+
+| Task | Endpoint / command | Notes |
+| --- | --- | --- |
+| Semantic discovery | `POST /api/media/search` | Admin API; short query, `mode: ann`, suitable filters. |
+| Text/ID inventory | `GET /api/assets/operator/assets` | Admin API; search and filter; cursor-paginated. |
+| Inspect one asset | `GET /api/assets/operator/assets/{id}` | Admin API; includes locations and current text tracks. |
+| Preview a local file | `GET /api/assets/operator/assets/{id}/preview` | Admin API; local location only. |
+| Download an asset | `velox download {id} --m2m -o FILE` | M2M credentials with `media.read`; route is `GET /api/v1/media/assets/{id}/download`. |

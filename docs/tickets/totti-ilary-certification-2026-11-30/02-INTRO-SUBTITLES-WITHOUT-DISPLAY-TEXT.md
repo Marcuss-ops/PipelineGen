@@ -1,6 +1,6 @@
 # Sottotitoli parlati sulle intro senza display text
 
-**Stato:** FIX LOCALE APPLICATO — deploy e verifica live in corso  
+**Stato:** FIX DEPLOYATO E VERIFICATO LIVE
 **Priorità:** P0, blocca la certificazione intro EN/ES  
 **Rilevato:** 2026-11-30
 
@@ -23,4 +23,7 @@ La policy di `FixedMediaNeedsLocalizedRender` e il piano `runner/subtitles.Build
 
 - Test mirati `internal/capabilities/scripts/...` superati il 2026-11-30.
 - Primo job live pre-fix: `job_1796072662418918382_77933e7c`; `SUCCEEDED`, ma non accettato: solo 1 localized render, 0 per la scena intro.
-- Resta da ricostruire/riavviare il servizio e ripetere il job con lo stesso caso. La chiusura richiede conferma dei cue EN tradotti e sincronizzati su entrambe le clip, audio originale preservato e video riproducibile.
+- Il binario `99493d28d` è stato ricostruito, installato e riavviato; `/health` e `/ready` rispondono, hash dell'eseguibile live verificato.
+- Retry `job_1796073341799752469_076787d4`: `expected=3`, `successful=3`, `failed=0`; localized renders EN per entrambe le clip intro e la clip del ponte.
+- I frame estratti dalle due intro mostrano cue inglesi impressi; `ffprobe` conferma video H.264 e audio AAC presenti. Il piano audio mantiene le due clip originali protette e in ordine prima del voiceover.
+- La fedeltà della traduzione di una delle due clip è un problema distinto, aperto nel ticket 03. Il difetto di dispatch senza `display_text` è chiuso.

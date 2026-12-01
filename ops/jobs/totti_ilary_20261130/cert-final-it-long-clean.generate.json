@@ -1,0 +1,187 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "totti-ilary-final-it-long-clean-20261130",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "totti-ilary-final-it-long-clean",
+      "project": "totti_ilary_certification_20261130",
+      "title": "Totti e Ilary: cinque capitoli di una storia pubblica",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Italiano semplice e chiaro, tono leggero e rispettoso.",
+      "style": "Usa alla lettera il testo verificato fornito in ciascuna scena. Non aggiungere o omettere fatti. Il video narrato deve seguire il testo scena per scena.",
+      "source": {
+        "type": "clips",
+        "topic": "La storia pubblica di Francesco Totti e Ilary Blasi raccontata con semplicità",
+        "source_text": "Usa esclusivamente le informazioni documentate nei cinque segmenti. Non inventare dettagli biografici, privati o controversi.",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_105_157_v1",
+          "yt_J7GpwFrGsiU_4010_4069_v1",
+          "yt_rLccejx00HA_0_59_v1",
+          "yt_J7GpwFrGsiU_616_673_v1"
+        ],
+        "num_clips": 4,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2750,
+        "segment_words": 550,
+        "min_words": 2000,
+        "source_text_verbatim": true,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "scene-01",
+            "kind": "narration",
+            "topic": "Le origini e l’inizio della notorietà",
+            "source_text": "I percorsi di Francesco Totti e Ilary Blasi, prima di intrecciarsi nella vita pubblica, erano due traiettorie separate, modellate da mondi completamente diversi: uno forgiato sul campo di gioco, l'altro illuminato dalle luci dello studio televisivo. Per Totti, la sua storia è indissolubilmente legata al colore della maglia e alla storia di una città. Il suo cammino nel calcio ha avuto inizio nel settore giovanile della Roma, un percorso che ha segnato l'inizio di una vita dedicata allo sport. La sua incursione nella prima squadra è avvenuta nel 1993, e da quel momento in poi, la sua carriera è stata interamente dedicata al club. Roma non è stata semplicemente uno sfondo, ma il tessuto stesso della sua storia sportiva. I dati ufficiali parlano di 786 presenze e 307 gol, numeri che raccontano anni di dedizione e appartenenza. L'ultima partita ufficiale, giocata il 28 maggio 2017 contro il Genoa, ha chiuso un capitolo di una vita intera, un capitolo scritto sotto i colori della sua squadra. Ricordi di quel periodo, come raccontato, sono intrisi di decisioni importanti, momenti in cui si doveva scegliere, e la scelta era stata quella di Roma, nonostante le vicinanze e le passioni di altri. Nel frattempo, il mondo di Ilary Blasi si stava costruendo sotto i riflettori della televisione. La sua notorietà è nata in un contesto mediatico specifico. Nel 2001, ha fatto il suo debutto in televisione, partecipando a programmi come Passaparola, dove ha ricoperto il ruolo di Letterina, un ruolo che ha mantenuto fino al 2003. Da quel momento, il suo passaggio nel panorama televisivo è stato costante, attraversando diverse piattaforme e generi. Ha lavorato in programmi che hanno saputo catturare l'attenzione del pubblico, come Top of the Pops, Festivalbar e Le Iene. La sua presenza televisiva si è evoluta, portandola anche a condurre programmi di grande richiamo, come il Grande Fratello VIP. Questi due mondi, quello del tifo appassionato e della disciplina sportiva, e quello della presenza costante e del racconto mediatico, hanno plasmato due figure pubbliche distinte. Il calcio, per Totti, era una vocazione assoluta, un luogo dove la passione si traduceva in prestazioni e in un legame profondo con la comunità che lo sosteneva. La sua carriera è stata un racconto di fedeltà a un unico progetto, alla Roma. Per Blasi, la televisione ha offerto una piattaforma per la sua presenza, un modo per interagire con il pubblico attraverso la narrazione e la partecipazione a programmi di intrattenimento. Entrambi i percorsi, uno sul campo e l'altro davanti alla telecamera, hanno creato due figure riconoscibili, due nomi che il pubblico ha iniziato a conoscere in ambiti specifici. Non si tratta di inventare dettagli intimi, ma di riconoscere le basi su cui si sono costruite queste due vite pubbliche. Questi due mondi, apparentemente distanti, hanno iniziato a convergere. Le vite di Francesco Totti e Ilary Blasi, sebbene iniziate su binari separati, hanno presto cominciato a intersecarsi nell'occhio vigile dei media. Le loro storie individuali, costruite su sport e spettacolo, hanno gettato le basi per un legame che, col tempo, ha iniziato a essere raccontato e osservato da tutti. La narrazione pubblica ha iniziato a cambiare, spostando l'attenzione dalle singole performance ai momenti di condivisione. È in questo crocevia che i due percorsi, prima distinti, hanno cominciato a tessere insieme la trama di una storia che il pubblico avrebbe presto iniziato a seguire.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_105_157_v1"
+            ],
+            "target_words": 550,
+            "min_words": 400,
+            "max_words": 700
+          },
+          {
+            "id": "scene-02",
+            "kind": "narration",
+            "topic": "L’incontro, la relazione e il matrimonio",
+            "source_text": "Il passaggio da due traiettorie professionali distinte a un legame che inizia a essere osservato dal pubblico è un fenomeno che, nel contesto di figure pubbliche, si trasforma rapidamente in narrazione mediatica. Non si tratta di raccontare sentimenti privati, ma di documentare come certi momenti, vissuti in contesti specifici, vengano catturati e rielaborati dall'attenzione dei media. La cronologia di questo intreccio, osservata attraverso le lenti della cronaca sportiva e popolare, inizia a prendere forma nel 2002. È in quel periodo che un gesto avvenuto durante un evento sportivo specifico, il derby del 10 marzo 2002, cattura l'attenzione. In quel momento, Totti esibisce una maglia con la scritta \"6 unica\". Questo dettaglio, apparentemente banale, diventa un punto di riferimento nel racconto pubblico. Successivamente, Totti stesso fornisce chiarimenti su questo gesto. È stato specificato che il riferimento della scritta non era indirizzato a un contesto personale o privato, bensì era destinato alla Curva Sud, una sezione specifica dello stadio. Questa distinzione è fondamentale: ciò che è un'interpretazione giornalistica o un'ipotesi esterna non deve essere confuso con quanto dichiarato direttamente dall'individuo. Il gesto sportivo, quindi, entra nel racconto pubblico come un evento legato all'ambiente calcistico, prima di essere filtrato e interpretato da chi osserva. Il tempo prosegue, e la relazione, ormai visibile al pubblico, prosegue il suo sviluppo. Un altro momento significativo, che segna un passaggio di fase ben definito, è il matrimonio. Totti e Blasi scelgono Roma come cornice per celebrare questo passo, il 19 giugno 2005. Le fonti dell'epoca registrano che questa cerimonia non è rimasta confinata alla sfera privata. La sua diffusione, anche attraverso i canali televisivi, è un dato che riflette la notorietà acquisita dalla coppia nel tempo. Questo evento viene presentato come un momento pubblico, un punto di riferimento nella cronologia, piuttosto che come la conclusione di una narrazione romantica privata. Questi momenti – un gesto in stadio, un evento pubblico come il matrimonio – diventano immagini riprese e analizzate dai giornali e dalla televisione perché sono intrinsecamente legati alla visibilità delle persone coinvolte. In una città come Roma, dove la vita sportiva e la vita pubblica sono spesso intrecciate, un gesto fatto in campo o un evento celebrato in una cornice cittadina acquisisce immediatamente una risonanza mediatica. La narrazione non si ferma a descrivere l'evento, ma ne analizza la sua ricezione. La cronologia tra il 2002 e il 2005 è dunque un esempio di come un'interazione personale, se inserita nel contesto di una vita pubblica, venga inevitabilmente inglobata nel racconto collettivo, trasformando un'espressione sportiva in un elemento di un racconto più ampio sulla vita di una coppia sotto i riflettori.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4907_4953_v1"
+            ],
+            "target_words": 550,
+            "min_words": 400,
+            "max_words": 700
+          },
+          {
+            "id": "scene-03",
+            "kind": "narration",
+            "topic": "Il successo, il lavoro e la famiglia",
+            "source_text": "La storia di Francesco Totti e Ilary Blasi è un intreccio complesso, un racconto che va ben oltre la semplice narrazione di una coppia. Dietro il palcoscenico della vita pubblica, c'erano carriere ben definite, un impegno professionale distinto per entrambi, e la presenza solida di una famiglia. La vita di Francesco era profondamente legata al campo da gioco, al ritmo intenso e alle pressioni del calcio professionistico. Nel corso della sua lunga carriera con l'AS Roma, i dati parlano chiaro: Totti ha disputato un totale di 786 partite ufficiali, segnando 307 gol per il club. Questo percorso non è stato solo una serie di incontri, ma un contributo fondamentale, come dimostrato dalla vittoria dello scudetto nel 2000-2001. Il suo ultimo intervento sul campo con la Roma si è tenuto il 28 maggio 2017, segnando la conclusione di un capitolo sportivo di grande rilevanza. Parallelamente, il percorso di Ilary Blasi si è sviluppato nel mondo della televisione. La sua incursione nel panorama mediatico è iniziata nel 2001 con programmi come Passaparola. Da lì, la sua presenza è diventata più diffusa, toccando spazi come Top of the Pops e Festivalbar. La sua capacità di presentare e condurre è stata messa alla prova in programmi di grande richiamo, inclusa la conduzione di Le Iene e la presentazione delle prime edizioni del Grande Fratello VIP. Questi due mondi, quello dello sport ad alta intensità e quello della televisione di grande visibilità, hanno spesso coesistito nel tempo, creando un'immagine pubblica affiancata per il pubblico. La gestione di queste due traiettorie professionali, ognuna con i propri cicli di lavoro e le proprie esigenze, si è svolta mentre la coppia costruiva la propria vita privata. La famiglia, composta da tre figli, è stata il fulcro di questo lungo periodo condiviso. Non si tratta solo di cronaca di eventi pubblici, ma di un intreccio di impegni che richiedeva una gestione costante del tempo e delle priorità. Il passaggio del tempo, osservato attraverso le lenti dei loro rispettivi ambiti, mostra un ritmo diverso. Mentre Totti affrontava la fisicità e la strategia di una partita, il cui calendario è scandito da settimane di allenamenti e incontri, Ilary si muoveva nel flusso costante della produzione televisiva, dove ogni giorno porta con sé nuove sfide di fronte al pubblico. In momenti di transizione, come l'avvicinarsi della fine di un’epoca sportiva per Totti, l'impatto emotivo era palpabile. Si è registrato che, nelle tre settimane precedenti l'addio al calcio, vi furono momenti di profonda riflessione. Si racconta di un periodo in cui la difficoltà nel definire il futuro, nel gestire l'impatto di tale cambiamento, ha portato a momenti di grande turbamento. In quel contesto, la scrittura di messaggi ai tifosi è avvenuta in collaborazione, un atto che rifletteva la condivisione di un momento cruciale, un momento di pausa e di riflessione collettiva prima di un nuovo inizio. Questo intreccio tra la dedizione sportiva, la presenza costante nei media e la costruzione di una famiglia è ciò che definisce il lungo periodo che hanno condiviso. È la testimonianza di come due vite, ognuna con le sue dinamiche specifiche, possano intrecciarsi nel tessuto della vita pubblica, lasciando un segno tangibile attraverso le loro professioni e la loro storia familiare.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4010_4069_v1"
+            ],
+            "target_words": 550,
+            "min_words": 400,
+            "max_words": 700
+          },
+          {
+            "id": "scene-04",
+            "kind": "narration",
+            "topic": "L’annuncio della separazione",
+            "source_text": "L'11 luglio 2022 segnò un momento di svolta nella vita pubblica di Francesco Totti e Ilary Blasi. In quella data, la coppia ha deciso di rendere nota al pubblico la loro separazione. Questo annuncio, sebbene conciso, ha immediatamente innescato un'ondata di attenzione mediatica, un fenomeno comune quando figure di grande notorietà condividono momenti così intimi della loro esistenza. È importante sottolineare che, nonostante l'enorme interesse che i media hanno riversato su questa vicenda, la notorietà pubblica non equivale a una trasparenza totale sulla vita privata di una persona. Ciò che è stato comunicato in quel momento è un fatto documentato, un punto di arrivo per un capitolo importante della loro storia condivisa. Si è saputo, attraverso i resoconti riportati, che il matrimonio tra Francesco Totti e Ilary Blasi aveva attraversato un periodo di diciassette anni. Allo stesso tempo, le dichiarazioni fatte da Ilary Blasi hanno fatto riferimento a una relazione che, nel suo complesso, aveva abbracciato vent'anni, un arco di tempo significativo che ha visto la crescita di tre figli. Questi dati costituiscono il nucleo informativo di questo segmento, un quadro oggettivo di ciò che è stato reso noto al pubblico in quel giorno specifico. Non è il momento di analizzare le ragioni profonde o le dinamiche interne che hanno portato a questa decisione; il focus qui è sul momento dell'annuncio e sulle sue implicazioni pubbliche immediate. Il racconto mediatico che ha seguito questo annuncio è stato vasto e variegato, popolato da molteplici ipotesi e interpretazioni. Tuttavia, nel mantenere una narrazione fedele ai fatti documentati, è necessario evitare di riproporre queste speculazioni come verità assolute. Non si tratta di un'analisi giornalistica che cerca di ricostruire ogni dettaglio nascosto, ma di un resoconto che si attiene ai fatti certi: la data dell'annuncio e i dati fondamentali sulla durata della loro unione. Non vengono inserite accuse, né si entra nei dettagli legali, patrimoniali o nei pettegolezzi che spesso accompagnano eventi di questa portata. La separazione, per quanto segnata da un comunicato pubblico, rappresenta la chiusura di un ciclo matrimoniale. Questo evento, pur essendo di grande risonanza nel panorama mediatico, non cancella la realtà che queste due persone continuano a essere attori nelle loro rispettive carriere professionali. Inoltre, il ruolo di genitori, un legame fondamentale e duraturo, rimane un elemento centrale e condiviso, indipendentemente dalle scelte personali prese. Non si tratta di trasformare questo momento in una lezione morale o in un giudizio sul percorso intrapreso. Ciò che emerge chiaramente è la distanza tra la brevità di un comunicato ufficiale e la vastità del racconto che i media hanno costruito attorno ad esso. L'attenzione si sposta dunque da quel singolo momento di annuncio a come questo evento ridefinisce i percorsi futuri. La separazione segna, in sostanza, la divergenza di due traiettorie che, fino a quel momento, erano intrecciate. Da questo punto di svolta, si aprono due strade distinte, percorsi personali e professionali che proseguiranno ora separatamente, ognuno con le proprie sfide e le proprie evoluzioni.",
+            "clip_ids": [
+              "yt_rLccejx00HA_0_59_v1"
+            ],
+            "target_words": 550,
+            "min_words": 400,
+            "max_words": 700
+          },
+          {
+            "id": "scene-05",
+            "kind": "narration",
+            "topic": "Due percorsi differenti",
+            "source_text": "La traiettoria di una vita pubblica è spesso un intreccio complesso di scelte, opportunità mancate e percorsi che, pur iniziando insieme, finiscono per divergere in direzioni singolari. Nel caso di Francesco Totti, la sua carriera calcistica è stata un capitolo monumentale, un racconto scritto sul campo. Si può ricordare come, fin da giovanissimo, la sua vocazione per il calcio lo abbia portato a confrontarsi con offerte importanti. Un episodio significativo riguarda il periodo intorno al 2004, quando si è trovato molto vicino al Real Madrid. Si narra che l'opportunità fosse concreta, ma la decisione finale è stata legata a un legame più profondo con la sua città e la sua squadra del cuore, la Roma. Ancora prima, quando era un ragazzo, l'interesse per il calcio era così forte da attirare l'attenzione di club di alto livello. Si fa riferimento al Milan, che lo aveva avvicinato quando aveva solo dodici anni, proponendo cifre considerevoli, fino a 160 milioni. Tuttavia, in quel momento, la sua famiglia, in particolare sua madre, sembrava desiderosa che rimanesse legato a Roma. Queste prime scelte, fatte in un contesto di gioventù e di grandi aspettative, hanno plasmato il cammino che avrebbe poi intrapreso. Nel panorama della sua vita personale, la relazione con Ilary Blasi è diventata nota al pubblico nel 2002. Questo ha segnato l'inizio di una fase condivisa, culminata nel matrimonio nel 2005, e ha dato vita a tre figli. Questi anni insieme hanno rappresentato un lungo periodo di visibilità condivisa, un'immagine pubblica consolidata. Tuttavia, il tempo porta con sé cambiamenti, e nel 2022 è stato annunciato il loro percorso di separazione. Questo evento ha segnato un punto di svolta, un momento in cui le due vite, pur avendo condiviso tanto, hanno iniziato a tracciare strade separate. Dopo questa separazione, entrambi hanno continuato a operare nei rispettivi ambiti. Per Totti, la sua carriera sportiva ha raggiunto la sua conclusione nel 2017. La sua permanenza con l'AS Roma è stata leggendaria, segnata da 786 presenze e 307 gol, un contributo che gli ha valso un posto nella Hall of Fame giallorossa. Ilary Blasi, nel frattempo, ha proseguito la sua attività nel mondo della televisione. Un esempio di questo percorso è il documentario Netflix intitolato \"Unica\", uscito nel 2023. Questo progetto, come è stato presentato, rappresenta la sua narrazione personale, un racconto che riflette la sua esperienza individuale. Osservare queste due traiettorie parallele ci permette di riflettere sul valore di ciò che viene raccontato attraverso i media. La coppia ha vissuto una lunga fase di condivisione, ma è fondamentale riconoscere che, nonostante la loro notorietà collettiva, ogni individuo mantiene la propria identità distinta. La storia, come la vediamo attraverso le notizie e le immagini, è un mosaico di momenti, ma la vita continua a procedere, ognuno secondo il proprio ritmo.",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_616_673_v1"
+            ],
+            "target_words": 550,
+            "min_words": 400,
+            "max_words": 700
+          }
+        ]
+      },
+      "intro": {
+        "title": "Due percorsi, una storia pubblica",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_0_13_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 13000
+        }
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "render": {
+          "enabled": true,
+          "render_concurrency": 1,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "totti-ilary-final-it-long-clean-20261130",
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          }
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only"
+      },
+      "media_plan": {
+        "mode": "disabled",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ]
+}

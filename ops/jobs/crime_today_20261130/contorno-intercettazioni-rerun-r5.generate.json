@@ -1,0 +1,1062 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "crime-today-contorno-intercettazioni-20261130-rerun-r5",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "crime-today-contorno-intercettazioni",
+      "project": "crime_today_de_gennaro_20261130",
+      "title": "Crime Today | Contorno, le intercettazioni e le versioni a confronto",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico e rigoroso; ritmo da longform, nessun tono sensazionalistico.",
+      "style": "Video longform in italiano progettato per 35–45 minuti. Apertura con le clip Saviano già presenti nel catalogo; seguono commentatori e servizi già indicizzati. Alterna narrazione originale e clip integrali. Distingui fatti documentati, accuse, ipotesi investigative, interpretazioni e decisioni giudiziarie. Attribuisci le contestazioni alle fonti. L’epilogo ricostruisce la vicenda e spiega il provvedimento cautelare del GIP come riferito nel materiale; non emettere verdetti.",
+      "source": {
+        "type": "clips",
+        "topic": "Crime Today: Gianni De Gennaro, Contorno e le carte di via D’Amelio — Contorno, le intercettazioni e le versioni a confronto",
+        "source_text": "Racconto documentaristico basato esclusivamente su clip già presenti e indicizzate. Le clip sono fonti giornalistiche e narrative: non usarle per trasformare accuse in fatti accertati.",
+        "clip_ids": [
+          "7BVZlFKYz3k_hook_05_part01",
+          "yt_dd5iRj5Ishs_659_702_v1",
+          "yt_4IpB8dN6p9Y_164_176_v1",
+          "yt_Jt2DzyqVTw0_637_693_v1",
+          "yt_R4cvKf7y3e8_651_715_v1",
+          "FCingV0B0iE_main_06_part01",
+          "yt_3By8Vxp5VXM_1095_1392_v1",
+          "yt_dd5iRj5Ishs_35_81_v1",
+          "Ex1UOVTg8jE_main_10_part01",
+          "yt_3By8Vxp5VXM_1104_1118_v1",
+          "5cRQsL2cbuQ_main_06_part01",
+          "yt_4IpB8dN6p9Y_81_90_v1",
+          "7BVZlFKYz3k_main_05_part01",
+          "wQWJVZkNS2k_main_12_part01",
+          "yt_R4cvKf7y3e8_766_826_v1",
+          "7BVZlFKYz3k_main_03_part02",
+          "yUlPGkr8NiE_main_03_part01",
+          "yt_R4cvKf7y3e8_1542_1596_v1",
+          "yt_3By8Vxp5VXM_1716_1729_v1",
+          "IT3ZbIQHg7U_main_01_part01",
+          "yt_R4cvKf7y3e8_1793_1850_v1",
+          "yt_3By8Vxp5VXM_1593_1808_v1",
+          "yt_dd5iRj5Ishs_331_376_v1",
+          "yt_R4cvKf7y3e8_52_110_v1",
+          "yt_Jt2DzyqVTw0_83_143_v1",
+          "yt_PyWMtUvz2ZI_107_151_v1"
+        ],
+        "num_clips": 26,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2575,
+        "min_words": 2253,
+        "segment_words": 55,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "crime-apertura-01",
+            "kind": "clip",
+            "topic": "Contorno prima dell’interrogatorio dei PM",
+            "clip_ids": [
+              "7BVZlFKYz3k_hook_05_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "crime-apertura-02",
+            "kind": "clip",
+            "topic": "Le false molotov e il processo Diaz",
+            "clip_ids": [
+              "yt_dd5iRj5Ishs_659_702_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "crime-apertura-03",
+            "kind": "clip",
+            "topic": "Il sospetto sul possibile condizionamento di Contorno",
+            "clip_ids": [
+              "yt_4IpB8dN6p9Y_164_176_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "crime-apertura-04",
+            "kind": "clip",
+            "topic": "Bolzoni sulla guerra tra apparati",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_637_693_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "crime-apertura-05",
+            "kind": "clip",
+            "topic": "Le versioni degli investigatori sul codice delle lumache",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_651_715_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "crime-apertura-06",
+            "kind": "clip",
+            "topic": "Ingroia sulle cautele nel valutare le accuse",
+            "clip_ids": [
+              "FCingV0B0iE_main_06_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Rientro, protezione e piste investigative",
+            "source_text": "La clip riguarda rientro, protezione e piste investigative. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1095_1392_v1"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-01",
+            "kind": "clip",
+            "topic": "Rientro, protezione e piste investigative",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1095_1392_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 297000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Il ruolo al DIS e il caso Diaz",
+            "source_text": "La clip riguarda il ruolo al dis e il caso diaz. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "yt_dd5iRj5Ishs_35_81_v1"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-02",
+            "kind": "clip",
+            "topic": "Il ruolo al DIS e il caso Diaz",
+            "clip_ids": [
+              "yt_dd5iRj5Ishs_35_81_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 46000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "I vertici dell’intelligence in procedimenti diversi",
+            "source_text": "La clip riguarda i vertici dell’intelligence in procedimenti diversi. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_10_part01"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-03",
+            "kind": "clip",
+            "topic": "I vertici dell’intelligence in procedimenti diversi",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_10_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Il rientro di Contorno e la gestione affidata a De Gennaro",
+            "source_text": "La clip riguarda il rientro di contorno e la gestione affidata a de gennaro. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1104_1118_v1"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-04",
+            "kind": "clip",
+            "topic": "Il rientro di Contorno e la gestione affidata a De Gennaro",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1104_1118_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "La telefonata tra Colucci e Mortola",
+            "source_text": "La clip riguarda la telefonata tra colucci e mortola. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "5cRQsL2cbuQ_main_06_part01"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-05",
+            "kind": "clip",
+            "topic": "La telefonata tra Colucci e Mortola",
+            "clip_ids": [
+              "5cRQsL2cbuQ_main_06_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55018,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Gli archivi e i documenti professionali",
+            "source_text": "La clip riguarda gli archivi e i documenti professionali. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "yt_4IpB8dN6p9Y_81_90_v1"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-06",
+            "kind": "clip",
+            "topic": "Gli archivi e i documenti professionali",
+            "clip_ids": [
+              "yt_4IpB8dN6p9Y_81_90_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 9000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "La borsa di Borsellino e l’ipotesi sulla copia",
+            "source_text": "La clip riguarda la borsa di borsellino e l’ipotesi sulla copia. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_05_part01"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-07",
+            "kind": "clip",
+            "topic": "La borsa di Borsellino e l’ipotesi sulla copia",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_05_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 48000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "I verbali mancanti e la ricostruzione del Corvo",
+            "source_text": "La clip riguarda i verbali mancanti e la ricostruzione del corvo. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "wQWJVZkNS2k_main_12_part01"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-08",
+            "kind": "clip",
+            "topic": "I verbali mancanti e la ricostruzione del Corvo",
+            "clip_ids": [
+              "wQWJVZkNS2k_main_12_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 31000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Le anomalie balistiche e il rientro",
+            "source_text": "La clip riguarda le anomalie balistiche e il rientro. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_766_826_v1"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-09",
+            "kind": "clip",
+            "topic": "Le anomalie balistiche e il rientro",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_766_826_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Le diverse letture operative del rientro",
+            "source_text": "La clip riguarda le diverse letture operative del rientro. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_03_part02"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-10",
+            "kind": "clip",
+            "topic": "Le diverse letture operative del rientro",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_03_part02"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 33000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Che cosa il GIP distingue dai fatti prescritti",
+            "source_text": "La clip riguarda che cosa il gip distingue dai fatti prescritti. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "yUlPGkr8NiE_main_03_part01"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-11",
+            "kind": "clip",
+            "topic": "Che cosa il GIP distingue dai fatti prescritti",
+            "clip_ids": [
+              "yUlPGkr8NiE_main_03_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 50005,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "La borsa dopo la strage",
+            "source_text": "La clip riguarda la borsa dopo la strage. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-12",
+            "kind": "clip",
+            "topic": "La borsa dopo la strage",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Le indicazioni del Corvo nelle indagini",
+            "source_text": "La clip riguarda le indicazioni del corvo nelle indagini. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1716_1729_v1"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-13",
+            "kind": "clip",
+            "topic": "Le indicazioni del Corvo nelle indagini",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1716_1729_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Il provvedimento del GIP e il rigetto della richiesta cautelare",
+            "source_text": "La clip riguarda il provvedimento del gip e il rigetto della richiesta cautelare. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "IT3ZbIQHg7U_main_01_part01"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "duration_ms": 58005,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "saviano-documenti-14",
+            "kind": "clip",
+            "topic": "Il provvedimento del GIP e il rigetto della richiesta cautelare",
+            "clip_ids": [
+              "IT3ZbIQHg7U_main_01_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Il Corvo e le convergenze ipotizzate",
+            "source_text": "La clip riguarda il corvo e le convergenze ipotizzate. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1793_1850_v1"
+            ],
+            "target_words": 55,
+            "min_words": 45,
+            "max_words": 70,
+            "duration_ms": 47800,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "saviano-documenti-15",
+            "kind": "clip",
+            "topic": "Il Corvo e le convergenze ipotizzate",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1793_1850_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-carte",
+            "kind": "narration",
+            "topic": "Epilogo: ricostruzione della storia e delle carte",
+            "source_text": "Epilogo documentaristico completo: ricostruisci il percorso delle carte e delle intercettazioni su Contorno, mettendo a confronto le versioni riportate da giornalisti, investigatori e commentatori. Spiega con precisione i punti di contatto e le differenze tra il caso Diaz, i servizi, le contestazioni sul silenzio di Contorno e il procedimento di via D’Amelio, senza fonderli in un’unica vicenda. Riporta il contenuto dell’ordinanza del GIP del 3 novembre 2026 soltanto come attribuito da Saviano: rigetto dei domiciliari, mancanza di prova del patto corruttivo e prescrizione dei fatti più risalenti; chiarisci i limiti di una decisione cautelare. Distingui ciò che è documentato, le accuse, le interpretazioni e i quesiti non risolti. Non inventare nessi causali o citazioni, evita ripetizioni e riempitivi. Scrivi circa 1750 parole in italiano, tono sobrio e rigoroso, per un epilogo narrato di circa 10–15 minuti a 1.1x. Concludi senza introdurre fatti nuovi.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1593_1808_v1",
+              "yt_dd5iRj5Ishs_331_376_v1",
+              "yt_R4cvKf7y3e8_52_110_v1",
+              "7BVZlFKYz3k_main_03_part02",
+              "yt_Jt2DzyqVTw0_83_143_v1",
+              "yt_PyWMtUvz2ZI_107_151_v1"
+            ],
+            "target_words": 1750,
+            "min_words": 1575,
+            "max_words": 1950,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -26,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "crime_today_de_gennaro_contorno-intercettazioni_20261130_rerun-r5_master",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young"
+          },
+          "foreground_scale_percent": 75,
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.08,
+              "wavelength": 0.12
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ]
+        },
+        "tts_rate": "1.1x"
+      },
+      "media_mode": "clip_only",
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_plan": {
+        "mode": "disabled"
+      }
+    }
+  ],
+  "final_job": true
+}

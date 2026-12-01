@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "correlation_id": "totti-ilary-cert-001-intro-en-20261130",
+  "correlation_id": "totti-ilary-cert-001-intro-en-r4-20261130",
   "force_refresh": true,
   "items": [
     {
@@ -10,22 +10,22 @@
       "language": "en",
       "model": "gemma4:e4b",
       "tone": "Light, clear, warm and respectful.",
-      "style": "Write simple English for a general audience. Use only the documented facts in the supplied source text. Do not add allegations, private details, invented dialogue or speculation.",
+      "style": "Write one short bridge in simple English, using only facts explicitly listed in source_text. Allowed facts: Totti played football with AS Roma; Blasi built a television career; their relationship became public in 2002; they married in 2005; they have three children; they announced their separation in 2022. Do not infer when they met, their ages, motives, feelings, private details, or conflict. Do not call either person legendary or iconic. Every factual statement must match one of the allowed facts.",
       "source": {
         "type": "clips",
         "topic": "Francesco Totti and Ilary Blasi: two careers and a public relationship",
         "source_text": "Documented background for a short bridge: Francesco Totti built his football career with AS Roma. Ilary Blasi built a career in television. Their relationship became public in 2002; they married in 2005 and had three children. They announced their separation in 2022. Present these points neutrally and do not add private details.",
         "clip_ids": [
-          "yt_J7GpwFrGsiU_0_13_v1"
+          "yt_J7GpwFrGsiU_616_673_v1"
         ],
         "num_clips": 1,
         "ordering_strategy": "input_order",
         "fallback_policy": "strict"
       },
       "script_params": {
-        "target_words": 65,
-        "min_words": 45,
-        "segment_words": 65,
+        "target_words": 50,
+        "min_words": 42,
+        "segment_words": 50,
         "source_text_verbatim": false,
         "concurrency": 1,
         "segments": [
@@ -33,23 +33,23 @@
             "id": "bridge-01",
             "kind": "narration",
             "topic": "A light introduction to two different careers and a shared public story",
-            "source_text": "Write one short, easy English bridge of about 65 words. Introduce Totti's football career and Blasi's television career, then give the documented relationship milestones in the supplied background. Keep it warm and factual; do not speculate.",
-            "target_words": 65,
-            "min_words": 45,
-            "max_words": 90
+            "source_text": "Write a neutral bridge of about 50 words in simple English. State only these points: Francesco Totti's football career with AS Roma; Ilary Blasi's television career; their relationship became public in 2002; they married in 2005 and have three children; they announced their separation in 2022. Do not add when they met, their ages, reasons, feelings, conflict, or private details. Use clear transitions, no speculation.",
+            "target_words": 50,
+            "min_words": 42,
+            "max_words": 70
           }
         ]
       },
       "intro": {
         "title": "Two paths, one public story",
         "clip_ids": [
-          "yt_J7GpwFrGsiU_616_673_v1",
-          "yt_rLccejx00HA_0_59_v1"
+          "yt_J7GpwFrGsiU_0_13_v1",
+          "yt_J7GpwFrGsiU_4907_4953_v1"
         ],
         "playback": {
           "audio_mode": "original_clip",
           "source_in_ms": 0,
-          "source_out_ms": 25000
+          "source_out_ms": 13000
         }
       },
       "output": {
@@ -62,7 +62,7 @@
           "enabled": true,
           "render_concurrency": 1,
           "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
-          "drive_subfolder_name": "totti-ilary-cert-001-intro-en-20261130",
+          "drive_subfolder_name": "totti-ilary-cert-001-intro-en-r4-20261130",
           "background": {
             "mode": "none"
           },
