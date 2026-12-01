@@ -18,6 +18,10 @@ import (
 //
 // Zero I/O in the builder.
 type GenerateRequest struct {
+	// SkipScriptJSONDrivePublication retains the script artifact locally but
+	// does not enqueue or perform its Drive publication.
+	SkipScriptJSONDrivePublication bool `json:"skip_script_json_drive_publication,omitempty"`
+
 	TranslationProvider    string `json:"translation_provider,omitempty"`
 	TranslationModel       string `json:"translation_model,omitempty"`
 	TranslationConcurrency int    `json:"translation_concurrency,omitempty"`

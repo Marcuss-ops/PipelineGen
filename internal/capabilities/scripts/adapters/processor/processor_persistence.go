@@ -61,14 +61,16 @@ import (
 // processor/artifacts subpackage. New callers should import that package
 // directly; existing callers keep compiling without a second wrapper file.
 type NormalizationConfig = artifactstore.NormalizationConfig
+type PersistOptions = artifactstore.PersistOptions
 
 var (
-	NormalizeItem             = artifactstore.NormalizeItem
-	ApplyPreset               = artifactstore.ApplyPreset
-	BuildItemIdentity         = artifactstore.BuildItemIdentity
-	BuildEnvelopeIdentity     = artifactstore.BuildEnvelopeIdentity
-	BuildManifestV2           = artifactstore.BuildManifestV2
-	PersistGeneratedArtifacts = artifactstore.PersistGeneratedArtifacts
+	NormalizeItem                        = artifactstore.NormalizeItem
+	ApplyPreset                          = artifactstore.ApplyPreset
+	BuildItemIdentity                    = artifactstore.BuildItemIdentity
+	BuildEnvelopeIdentity                = artifactstore.BuildEnvelopeIdentity
+	BuildManifestV2                      = artifactstore.BuildManifestV2
+	PersistGeneratedArtifacts            = artifactstore.PersistGeneratedArtifacts
+	PersistGeneratedArtifactsWithOptions = artifactstore.PersistGeneratedArtifactsWithOptions
 )
 
 // Compatibility aliases for the reconciliation and voiceover families. The

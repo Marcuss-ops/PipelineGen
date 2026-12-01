@@ -38,8 +38,8 @@ const deferredDriveJobType = job.TypeScriptGenerate
 // finalizeDrivePublicationDeferrable reports whether this staged artifact may
 // publish its Drive copy after completion instead of inside it. The
 // per-artifact drive_publication metadata override wins over the scope rule:
-// "sync" pins the synchronous path (today's behaviour), "deferred" requests
-// the asynchronous one.
+// "sync" pins the synchronous path, "deferred" requests the asynchronous
+// one, and "disabled" keeps the artifact local.
 func finalizeDrivePublicationDeferrable(jobType string, va finalization.VerifiedArtifact) bool {
 	override := ""
 	if value, ok := va.ArtifactMetadata[finalization.DrivePublicationMetadataKey].(string); ok {
@@ -50,6 +50,8 @@ func finalizeDrivePublicationDeferrable(jobType string, va finalization.Verified
 		return false
 	case finalization.DrivePublicationDeferred:
 		return true
+	case finalization.DrivePublicationDisabled:
+		return false
 	}
 	if strings.TrimSpace(jobType) != deferredDriveJobType {
 		return false
@@ -60,6 +62,23 @@ func finalizeDrivePublicationDeferrable(jobType string, va finalization.Verified
 	default:
 		return false
 	}
+}
+
+func drivePublicationDisabled(va finalization.VerifiedArtifact) bool {
+	value, ok := va.ArtifactMetadata[finalization.DrivePublicationMetadataKey].(string)
+	return ok && strings.EqualFold(strings.TrimSpace(value), finalization.DrivePublicationDisabled)
+}
+
+func localOnlyFinalizeArtifact(va finalization.VerifiedArtifact) finalization.PublishedArtifact {
+	artifact := pendingFinalizeArtifact(va)
+	metadata := make(map[string]any, len(artifact.ArtifactMetadata))
+	for key, value := range artifact.ArtifactMetadata {
+		metadata[key] = value
+	}
+	metadata["delivery_status"] = "local_only"
+	metadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationDisabled
+	artifact.ArtifactMetadata = metadata
+	return artifact
 }
 
 // stageDeferredDrivePublication detaches the certified artifact bytes from the

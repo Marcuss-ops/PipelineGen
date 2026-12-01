@@ -153,7 +153,9 @@ func (e *singleGenerationExecutor) Execute(
 		return nil, fmt.Errorf("generate job handler: marshal envelope: %w", mapErr)
 	}
 
-	artifacts, persistErr := processor.PersistGeneratedArtifacts(ctx, e.tempRoot, j.ID, result, e.log)
+	artifacts, persistErr := processor.PersistGeneratedArtifactsWithOptions(ctx, e.tempRoot, j.ID, result, processor.PersistOptions{
+		SkipScriptJSONDrivePublication: item.Output.SkipScriptJSONDrivePublication,
+	}, e.log)
 	if persistErr != nil {
 		// FASE 1 (c) — typed-error contract: the handler MUST NOT
 		// swallow persistence failure as a silent drop. The error is

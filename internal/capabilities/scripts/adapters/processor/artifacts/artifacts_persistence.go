@@ -39,6 +39,25 @@ func PersistGeneratedArtifacts(
 	result *domainScript.GenerationResult,
 	log *zap.Logger,
 ) ([]job.Artifact, error) {
+	return PersistGeneratedArtifactsWithOptions(ctx, tempRoot, jobID, result, PersistOptions{}, log)
+}
+
+// PersistOptions controls optional remote delivery while preserving the local
+// artifact manifest and bytes.
+type PersistOptions struct {
+	SkipScriptJSONDrivePublication bool
+}
+
+// PersistGeneratedArtifactsWithOptions writes the canonical artifact sidecar
+// and attaches explicit delivery intent when requested by the job payload.
+func PersistGeneratedArtifactsWithOptions(
+	ctx context.Context,
+	tempRoot string,
+	jobID string,
+	result *domainScript.GenerationResult,
+	options PersistOptions,
+	log *zap.Logger,
+) ([]job.Artifact, error) {
 	if result == nil {
 		return nil, nil
 	}
@@ -61,6 +80,12 @@ func PersistGeneratedArtifacts(
 	scriptArtifact, err := persistScriptJSONArtifact(fs, outDir, jobID, result, language)
 	if err != nil {
 		return nil, err
+	}
+	if options.SkipScriptJSONDrivePublication {
+		if scriptArtifact.ArtifactMetadata == nil {
+			scriptArtifact.ArtifactMetadata = make(map[string]any)
+		}
+		scriptArtifact.ArtifactMetadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationDisabled
 	}
 	artifacts = append(artifacts, scriptArtifact)
 

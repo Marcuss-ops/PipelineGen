@@ -13,6 +13,11 @@ import (
 // Caller-explicit ToggleDisabled survives the applySafetyDefaults +
 // ApplyPreset chain. SaveToDB is a bool persistence flag.
 type OutputSpec struct {
+	// SkipScriptJSONDrivePublication keeps generated script.json available as a
+	// local job artifact while suppressing its Drive copy. Other deliverables
+	// (audio, video, overlays) keep their configured publication behavior.
+	SkipScriptJSONDrivePublication bool `json:"skip_script_json_drive_publication,omitempty"`
+
 	// VideoRender requests reconstruction of every resolved clip with the
 	// selected subtitle/watermark layers. It is opt-in and is carried through
 	// script.generate into the localized render fan-out.

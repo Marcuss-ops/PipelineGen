@@ -43,8 +43,10 @@ block already owns authoritatively:
 | `items[].map_camera_animation` | `items[].map_presentation.camera` | the same camera move, resolved by the presentation contract. |
 | `items[].map_label_animation` | — (omit the key) | retained compositions draw their own text; the legacy field was fixed to `none` and only existed to say nothing. |
 
-Everything else is unchanged in version 3: same nesting, same fields, same
-validators. `script_params.images_per_scene` and
+Everything else is unchanged in version 3: same nesting and validators.
+`output.skip_script_json_drive_publication=true` keeps the required `script.json`
+job artifact local and suppresses only its Drive copy; audio, video, and overlay
+delivery continue to follow their own settings. `script_params.images_per_scene` and
 `media_plan.planner.max_images_per_scene` both stay because they are not the
 same fact (a cadence and a ceiling); `payloadlint` still reports them when they
 disagree. `map_animation` also stays accepted in both versions: it is the
@@ -971,7 +973,8 @@ present.
 2. **A render key on `output` instead of `output.render`.** Render
    delivery is `output.render.drive_subfolder_name`; `output` itself only
    carries the postprocessor toggles, `save_to_db`, `generate_timeline`,
-   `languages` and `drive_folder_id`. A key placed one level too high is a
+   `languages`, `drive_folder_id`, and `skip_script_json_drive_publication`.
+   A key placed one level too high is a
    `400` (unknown field) — never a silent drop. The **result** envelope is
    where `items` reappears (`GenerationEnvelopeResult.items`); there is no
    top-level `output` key in the request or the result.

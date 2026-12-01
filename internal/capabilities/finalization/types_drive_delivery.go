@@ -30,10 +30,11 @@ const (
 	// absence) keeps the broker's own scope decision.
 	DrivePublicationMetadataKey = "drive_publication"
 
-	// DrivePublicationSync / DrivePublicationDeferred are the two accepted
-	// values of DrivePublicationMetadataKey.
+	// Values of DrivePublicationMetadataKey. Disabled keeps the certified
+	// artifact local and emits no Drive delivery intent.
 	DrivePublicationSync     = "sync"
 	DrivePublicationDeferred = "deferred"
+	DrivePublicationDisabled = "disabled"
 )
 
 // FinalizeDriveDeliveryRequest is the durable outbox payload for one deferred

@@ -356,7 +356,9 @@ func (h *GenerateJobHandler) Handle(
 		if domainResult == nil {
 			return nil, fmt.Errorf("generate job handler: durable result is empty")
 		}
-		artifacts, persistErr := processor.PersistGeneratedArtifacts(ctx, h.tempRoot, j.ID, domainResult, h.log)
+		artifacts, persistErr := processor.PersistGeneratedArtifactsWithOptions(ctx, h.tempRoot, j.ID, domainResult, processor.PersistOptions{
+			SkipScriptJSONDrivePublication: runRequest.SkipScriptJSONDrivePublication,
+		}, h.log)
 		if persistErr != nil {
 			return nil, fmt.Errorf("generate job handler: durable artifact persistence: %w", persistErr)
 		}

@@ -131,6 +131,10 @@ func (b *Broker) CompleteWithArtifacts(ctx context.Context, cmd appjobs.Complete
 			for i := range verified {
 				i, va := i, verified[i]
 				g.Go(func() error {
+					if drivePublicationDisabled(va) {
+						artifacts[i] = localOnlyFinalizeArtifact(va)
+						return nil
+					}
 					if b.deferredDriveStore != nil && finalizeDrivePublicationDeferrable(j.Type, va) {
 						var intent finalization.FinalizeDriveDeliveryRequest
 						stageErr := kernobs.MeasureOperation(pubCtx, kernobs.OperationInfo{
