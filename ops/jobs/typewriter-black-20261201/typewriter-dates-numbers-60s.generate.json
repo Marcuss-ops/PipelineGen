@@ -2,8 +2,8 @@
   "version": 3,
   "preset": "custom",
   "correlation_id": "typewriter-black-dates-numbers-60s-20261201",
-  "force_refresh": true,
-  "final_job": true,
+  "force_refresh": false,
+  "final_job": false,
   "items": [
     {
       "id": "typewriter-black-dates-numbers-60s-20261201",
@@ -18,7 +18,7 @@
       },
       "script_params": {
         "target_words": 150,
-        "min_words": 90,
+        "min_words": 140,
         "source_text_verbatim": true,
         "single_scene": false,
         "segments": [
@@ -26,18 +26,18 @@
             "id": "scene-01",
             "kind": "narration",
             "topic": "Cronologia iniziale e metriche",
-            "source_text": "Il progetto è nato il 12 marzo 1998. La redazione ha avviato il lavoro con un investimento iniziale di 45 milioni di euro. Dopo mesi di preparazione, il 19 giugno 2005 si è tenuta l'inaugurazione, seguita da 12.500 spettatori. Le date e i numeri sono presentati come schede animate per verificare leggibilità e ritmo.",
-            "target_words": 70,
-            "min_words": 40,
+            "source_text": "Il progetto è nato il 12 marzo 1998. La redazione ha avviato il lavoro con un investimento iniziale di 45 milioni di euro. Dopo mesi di preparazione, il 19 giugno 2005 si è tenuta l'inaugurazione, seguita da 12.500 spettatori. Le date e i numeri sono presentati come schede animate per verificare leggibilità e ritmo. Questa sequenza accompagna il racconto con una scansione lenta, lasciando il tempo per osservare ogni passaggio e leggere la data con chiarezza.",
+            "target_words": 75,
+            "min_words": 68,
             "duration_ms": 30000
           },
           {
             "id": "scene-02",
             "kind": "narration",
             "topic": "Risultati e chiusura del percorso",
-            "source_text": "Il bilancio complessivo ha superato 350 milioni di euro. Il percorso si è concluso il 28 maggio 2017. Nei dati finali compaiono 786 presenze ufficiali e 307 gol, con un tasso di partecipazione dell'84 per cento. Questa seconda parte conclude il test con altre date e metriche, mantenendo il fondo nero e il testo bianco.",
-            "target_words": 70,
-            "min_words": 40,
+            "source_text": "Il bilancio complessivo ha superato 350 milioni di euro. Il percorso si è concluso il 28 maggio 2017. Nei dati finali compaiono 786 presenze ufficiali e 307 gol, con un tasso di partecipazione dell'84 per cento. Questa seconda parte conclude il test con altre date e metriche, mantenendo il fondo nero e il testo bianco. La voce procede con ritmo misurato e la grafica resta pulita, così i dati risultano chiari senza aggiungere distrazioni visive.",
+            "target_words": 75,
+            "min_words": 68,
             "duration_ms": 30000
           }
         ]
@@ -45,8 +45,15 @@
       "date_motion_family": "typewriter",
       "overlay_style": {
         "font_family": "inter_bold",
-        "color": [1, 1, 1, 1],
-        "size": {"font_size": 88},
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": {
+          "font_size": 88
+        },
         "glow_size": 18,
         "glow_color": "#FFFFFF",
         "stroke_size": 0
@@ -78,7 +85,9 @@
         "generate_scene_images": "disabled",
         "voiceover_enabled": "enabled",
         "tts_rate": "0%",
-        "languages": ["it"],
+        "languages": [
+          "it"
+        ],
         "stock_enabled": "enabled",
         "stock_bindings": [
           {
@@ -112,18 +121,26 @@
           "require_gpu": false,
           "drive_folder_id": "1J7iR-etbiwYz9wfVjz-6mV0JFv8vNoTi",
           "drive_subfolder_name": "typewriter-dates-numbers-final-20261201",
-          "background": {"mode": "none"},
-          "subtitles": {"enabled": false}
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          }
         }
       },
       "audio": {
         "mode": "COMBINED_TIMELINE",
         "mix_policy": "VOICEOVER_ONLY",
-        "voiceover_languages": ["it"],
+        "voiceover_languages": [
+          "it"
+        ],
         "timing": {
           "mode": "required",
           "boundary": "word",
-          "formats": ["json"]
+          "formats": [
+            "json"
+          ]
         }
       },
       "media_plan": {
@@ -135,13 +152,18 @@
           "image_generation": "disabled",
           "geocoding": "disabled"
         },
-        "cache": {"read": true, "write": true},
+        "cache": {
+          "read": true,
+          "write": true
+        },
         "materialization": {
           "mode": "selected",
           "upload_to_drive": false,
           "wait_for_ready": true
         },
-        "planner": {"candidate_limit": 8}
+        "planner": {
+          "candidate_limit": 8
+        }
       }
     }
   ]
