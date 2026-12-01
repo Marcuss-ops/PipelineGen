@@ -79,6 +79,7 @@ func SceneImageCandidates(result *contract.GenerateResult, sceneID string, start
 	// re-run with ad-hoc instrumentation.
 	segmentCandidates, readyCandidates, excludedByHash := 0, 0, 0
 	logSelection := func() []capabilityoverlay.ImageCandidate {
+		spreadSceneImages(out, startUS, sceneEndUS)
 		log.Printf("scene images: scene_id=%s segment_candidates=%d ready=%d excluded_by_hash=%d limit=%d emitted=%d",
 			strings.TrimSpace(sceneID), segmentCandidates, readyCandidates, excludedByHash, limit, len(out))
 		return out
@@ -196,6 +197,37 @@ func SceneImageCandidates(result *contract.GenerateResult, sceneID string, start
 		return logSelection()
 	}
 	return logSelection()
+}
+
+// spreadSceneImages distributes a scene's ready stills over its certified
+// timeline. Retrieval order is still preserved, but a batch of images no
+// longer lands entirely in the opening seconds and leaves the rest of a long
+// scene uncovered. Keep the opening five-second entity-card beat and reserve
+// the final five seconds for the next scene transition.
+func spreadSceneImages(images []capabilityoverlay.ImageCandidate, sceneStartUS, sceneEndUS int64) {
+	if len(images) < 2 || sceneStartUS < 0 || sceneEndUS <= sceneStartUS {
+		return
+	}
+	const edgeUS = int64(capabilityoverlay.MaxImageOverlayDurationMS * 1000)
+	startUS := ((sceneStartUS / 1000) * 1000) + edgeUS
+	endUS := sceneEndUS - edgeUS - edgeUS // leave one still duration at the end
+	if endUS < startUS {
+		return
+	}
+	durationUS := edgeUS
+	spanUS := endUS - startUS
+	// If the scene is too short to space every still without overlap, retain
+	// the existing sequential schedule rather than creating collisions.
+	if spanUS < int64(len(images)-1)*durationUS {
+		return
+	}
+	for i := range images {
+		positionUS := startUS + int64(i)*spanUS/int64(len(images)-1)
+		images[i].StartUS = positionUS
+		images[i].DurationUS = durationUS
+		images[i].StartMs = positionUS / 1000
+		images[i].EndMs = (positionUS + durationUS + 999) / 1000
+	}
 }
 
 // EntityImageCardReservation counts the scene's unique image-bearing entity
