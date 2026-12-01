@@ -76,7 +76,9 @@
         "extract_entities": "enabled",
         "generate_metadata": "disabled",
         "generate_scene_images": "disabled",
-        "voiceover_enabled": "disabled",
+        "voiceover_enabled": "enabled",
+        "tts_rate": "0%",
+        "languages": ["it"],
         "stock_enabled": "enabled",
         "stock_bindings": [
           {
@@ -114,7 +116,16 @@
           "subtitles": {"enabled": false}
         }
       },
-      "audio": {"mode": "NONE"},
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "mix_policy": "VOICEOVER_ONLY",
+        "voiceover_languages": ["it"],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": ["json"]
+        }
+      },
       "media_plan": {
         "mode": "disabled",
         "provider_policy": {
