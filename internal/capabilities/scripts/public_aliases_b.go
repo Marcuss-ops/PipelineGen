@@ -84,6 +84,8 @@ type (
 type (
 	FinalJobAssetResolver           = finaljob.FinalJobAssetResolver
 	FinalJobSourceHandoff           = finaljob.FinalJobSourceHandoff
+	FinalJobPrepareV1               = finaljob.FinalJobPrepareV1
+	FinalJobDeliveryPlanEntryV1     = finaljob.FinalJobDeliveryPlanEntryV1
 	FinalJobFinalizeV1              = finaljob.FinalJobFinalizeV1
 	FinalJobOverlayCheckpointRepair = finaljob.FinalJobOverlayCheckpointRepair
 	FinalJobRuntimeAssetV1          = finaljob.FinalJobRuntimeAssetV1

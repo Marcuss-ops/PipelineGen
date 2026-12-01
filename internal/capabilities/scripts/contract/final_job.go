@@ -11,9 +11,11 @@ type RemoteFinalJobResult struct {
 	// Attempt distinguishes a new Master lease from a replay of PREPARE for
 	// the same logical render. Retries of a terminal receipt increment it;
 	// retries of PREPARE_INTENT keep it stable for idempotent reconciliation.
-	Attempt     int    `json:"attempt,omitempty"`
-	WorkerID    string `json:"worker_id,omitempty"`
-	ArtifactURL string `json:"artifact_url,omitempty"`
+	Attempt        int    `json:"attempt,omitempty"`
+	WorkerID       string `json:"worker_id,omitempty"`
+	ArtifactURL    string `json:"artifact_url,omitempty"`
+	DeliveryStatus string `json:"delivery_status,omitempty"`
+	DriveFileID    string `json:"drive_file_id,omitempty"`
 	// ArtifactPath is the local copy the adapter downloads from ArtifactURL
 	// after a SUCCEEDED receipt. It is deliberately persisted with the durable
 	// receipt (the worker and the artifact persister are separate boundaries)

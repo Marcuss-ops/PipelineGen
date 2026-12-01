@@ -29,12 +29,15 @@ type Client struct {
 }
 
 type Result struct {
-	JobID          string
-	Status         string
-	DispatchStatus string
-	WorkerID       string
-	ArtifactURL    string
-	SHA256         string
+	JobID             string
+	Status            string
+	DispatchStatus    string
+	WorkerID          string
+	ArtifactURL       string
+	SHA256            string
+	DeliveryStatus    string
+	DriveFileID       string
+	ArtifactSizeBytes int64
 	// Timing decomposes the wait on the Master clock. Zero fields mean the
 	// Master did not report that phase (or the job never reached it); they are
 	// never inferred from local wall time, because the render outlives any one
@@ -100,9 +103,12 @@ type jobEnvelope struct {
 	Result   json.RawMessage `json:"result"`
 	// The Master status API currently exposes these fields at the top level;
 	// older deployments wrapped the same values in artifact/result.
-	ArtifactURL    string `json:"artifact_url"`
-	ArtifactSHA256 string `json:"sha256"`
-	Error          string `json:"error"`
+	ArtifactURL       string `json:"artifact_url"`
+	ArtifactSHA256    string `json:"sha256"`
+	DeliveryStatus    string `json:"delivery_status"`
+	DriveFileID       string `json:"drive_file_id"`
+	ArtifactSizeBytes int64  `json:"artifact_size_bytes"`
+	Error             string `json:"error"`
 	// ErrorCode is the Master's STRUCTURED failure identity. The free-text
 	// Error alone cannot distinguish a transient worker fault from a rejected
 	// preparation, and guessing from prose is how a job that can never succeed
@@ -361,11 +367,23 @@ func (c *Client) Poll(ctx context.Context, jobID string) (Result, error) {
 	switch strings.ToUpper(strings.TrimSpace(state.Status)) {
 	case "SUCCEEDED", "SUCCESS", "COMPLETED":
 		state.Status = "SUCCEEDED"
+		if deliveryPending(state.DeliveryStatus) {
+			return resultFrom(jobID, state), fmt.Errorf("remote job %s is awaiting artifact delivery: %w", jobID, ErrRemotePending)
+		}
 		return resultFrom(jobID, state), nil
 	case "FAILED", "CANCELED", "CANCELLED", "REJECTED":
 		return resultFrom(jobID, state), fmt.Errorf("remote job %s ended %s: %s", jobID, state.Status, state.Error)
 	}
 	return resultFrom(jobID, state), fmt.Errorf("remote job %s is still %s: %w", jobID, state.Status, ErrRemotePending)
+}
+
+func deliveryPending(status string) bool {
+	switch strings.ToUpper(strings.TrimSpace(status)) {
+	case "PENDING", "RUNNING", "RETRY_WAIT", "VERIFYING", "PUBLISHING":
+		return true
+	default:
+		return false
+	}
 }
 
 // Attach waits for a job that was ALREADY submitted: the poll phase of the

@@ -10,6 +10,7 @@ package artifacts
 
 import (
 	"context"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -271,6 +272,31 @@ func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.Generati
 	remote := result.RemoteFinalVideo
 	artifactPath := strings.TrimSpace(remote.Path)
 	if artifactPath == "" {
+		if strings.EqualFold(strings.TrimSpace(remote.DeliveryStatus), "SUCCEEDED") && strings.TrimSpace(remote.DriveFileID) != "" && isHTTPArtifactURL(remote.ArtifactURL) {
+			if remote.SizeBytes <= 0 || !validSHA256(remote.SHA256) {
+				return job.Artifact{}, false, fmt.Errorf("artifacts_persistence: prepublished remote final video %s lacks verified size or sha256", remote.JobID)
+			}
+			metadata := map[string]any{
+				"remote_job_id":     remote.JobID,
+				"artifact_url":      remote.ArtifactURL,
+				"drive_file_id":     remote.DriveFileID,
+				"drive_link":        remote.ArtifactURL,
+				"delivery_status":   "SUCCEEDED",
+				"drive_publication": "published",
+			}
+			for key, value := range languageRoutingMetadata(language) {
+				metadata[key] = value
+			}
+			return job.Artifact{
+				ID: jobID + ":final_video", Kind: job.ArtifactKindFinalVideo,
+				Filename: finalVideoFilename(result.Title), MIMEType: "video/mp4",
+				SizeBytes: remote.SizeBytes, SHA256: strings.ToLower(strings.TrimSpace(remote.SHA256)),
+				Required: false, DriveLanguage: language,
+				RemoteFileID: remote.DriveFileID, RemoteWebViewLink: remote.ArtifactURL,
+				DriveFileID: remote.DriveFileID, DriveLink: remote.ArtifactURL,
+				ArtifactMetadata: metadata,
+			}, true, nil
+		}
 		if isHTTPArtifactURL(remote.ArtifactURL) {
 			return job.Artifact{}, false, fmt.Errorf("artifacts_persistence: remote final video %s was not downloaded; configure VELOX_ARTIFACT_TOKEN or VELOX_MASTER_ADMIN_TOKEN", remote.JobID)
 		}
@@ -307,6 +333,15 @@ func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.Generati
 		MIMEType: "video/mp4", SizeBytes: info.Size(), SHA256: videoSHA,
 		Required: true, DriveLanguage: language, ArtifactMetadata: metadata,
 	}, true, nil
+}
+
+func validSHA256(value string) bool {
+	value = strings.TrimSpace(value)
+	if len(value) != 64 {
+		return false
+	}
+	_, err := hex.DecodeString(value)
+	return err == nil
 }
 
 // copyCertifiedAudio materializes a certified final master in the artifact

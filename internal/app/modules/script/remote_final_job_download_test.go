@@ -188,6 +188,21 @@ func TestWithDownloadedArtifactRequiresArtifactToken(t *testing.T) {
 	}
 }
 
+func TestWithDownloadedArtifactSkipsVerifiedDrivePublication(t *testing.T) {
+	adapter := &RemoteFinalJobAdapter{}
+	receipt, err := adapter.withDownloadedArtifact(context.Background(), scriptgen.RemoteFinalJobResult{
+		JobID: "job-drive-published", Status: "SUCCEEDED", DeliveryStatus: "SUCCEEDED",
+		ArtifactURL: "https://drive.google.com/file/d/file-123/view", DriveFileID: "file-123",
+		SHA256: strings.Repeat("a", 64), ArtifactSizeBytes: 1234,
+	})
+	if err != nil {
+		t.Fatalf("verified Drive receipt should not require download credentials: %v", err)
+	}
+	if receipt.ArtifactPath != "" || receipt.Timing != nil {
+		t.Fatalf("verified Drive receipt was materialized locally: %+v", receipt)
+	}
+}
+
 // TestDownloadFinalArtifactRemovesPartialOnFailure pins that a rejected
 // transfer leaves no .part file behind: the download path is a deterministic
 // temp file reused across retries, and a leftover partial would be resumed from

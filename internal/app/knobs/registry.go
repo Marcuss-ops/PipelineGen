@@ -156,6 +156,12 @@ var registry = []Knob{
 		Description:    "Credentials file carrying the final-job bearer token when VELOX_FINAL_JOB_M2M_SECRET is unset.",
 	},
 	{
+		Name: "VELOX_FINAL_JOB_DRIVE_DESTINATION_ID", Kind: KindEnv, Default: "",
+		Owner:          "internal/app/modules/script/remote_final_job_config.go",
+		SafeProduction: "unset until the Master Drive destination is configured",
+		Description:    "Master-side Google Drive destination folder ID for remote final-job delivery; contains no token or OAuth credential.",
+	},
+	{
 		Name: "VELOX_FINAL_JOB_DUMP_DIR", Kind: KindEnv, Default: "",
 		Owner:          "internal/app/modules/script/remote_final_job.go",
 		SafeProduction: "unset",

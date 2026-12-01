@@ -33,6 +33,15 @@ func withOuterTiming(inner, outer jobEnvelope) jobEnvelope {
 	if len(inner.WorkerTiming) == 0 {
 		inner.WorkerTiming = outer.WorkerTiming
 	}
+	if inner.DeliveryStatus == "" {
+		inner.DeliveryStatus = outer.DeliveryStatus
+	}
+	if inner.DriveFileID == "" {
+		inner.DriveFileID = outer.DriveFileID
+	}
+	if inner.ArtifactSizeBytes == 0 {
+		inner.ArtifactSizeBytes = outer.ArtifactSizeBytes
+	}
 	return inner
 }
 
@@ -105,8 +114,11 @@ func timingFromState(state jobEnvelope) Timing {
 
 func resultFrom(jobID string, state jobEnvelope) Result {
 	var artifact struct {
-		URL    string `json:"url"`
-		SHA256 string `json:"sha256"`
+		URL            string `json:"url"`
+		SHA256         string `json:"sha256"`
+		DeliveryStatus string `json:"delivery_status"`
+		DriveFileID    string `json:"drive_file_id"`
+		SizeBytes      int64  `json:"artifact_size_bytes"`
 	}
 	_ = json.Unmarshal(state.Artifact, &artifact)
 	if artifact.URL == "" {
@@ -118,7 +130,16 @@ func resultFrom(jobID string, state jobEnvelope) Result {
 	if artifact.SHA256 == "" {
 		artifact.SHA256 = state.ArtifactSHA256
 	}
-	return Result{JobID: jobID, Status: state.Status, DispatchStatus: state.DispatchStatus, WorkerID: state.WorkerID, ArtifactURL: artifact.URL, SHA256: artifact.SHA256, Timing: timingFromState(state)}
+	if artifact.DeliveryStatus == "" {
+		artifact.DeliveryStatus = state.DeliveryStatus
+	}
+	if artifact.DriveFileID == "" {
+		artifact.DriveFileID = state.DriveFileID
+	}
+	if artifact.SizeBytes == 0 {
+		artifact.SizeBytes = state.ArtifactSizeBytes
+	}
+	return Result{JobID: jobID, Status: state.Status, DispatchStatus: state.DispatchStatus, WorkerID: state.WorkerID, ArtifactURL: artifact.URL, SHA256: artifact.SHA256, DeliveryStatus: artifact.DeliveryStatus, DriveFileID: artifact.DriveFileID, ArtifactSizeBytes: artifact.SizeBytes, Timing: timingFromState(state)}
 }
 
 func remoteJobStillPrefetching(dispatchStatus string) bool {

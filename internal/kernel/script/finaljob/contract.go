@@ -59,14 +59,24 @@ type EnvelopeV1 struct {
 const EnvelopeSchemaV1 = "pipelinegen.final-job.v1"
 
 type PrepareV1 struct {
-	IdempotencyKey           string `json:"idempotency_key"`
-	JobType                  string `json:"job_type"`
-	RenderOnly               bool   `json:"render_only"`
-	VideoName                string `json:"video_name"`
-	ScriptText               string `json:"script_text"`
-	CompiledRenderPlanJSON   string `json:"compiled_render_plan_json"`
-	CompiledRenderPlanSHA256 string `json:"compiled_render_plan_sha256"`
-	PlacementPinWorkerID     string `json:"placement_pin_worker_id,omitempty"`
+	IdempotencyKey           string                `json:"idempotency_key"`
+	JobType                  string                `json:"job_type"`
+	RenderOnly               bool                  `json:"render_only"`
+	VideoName                string                `json:"video_name"`
+	ScriptText               string                `json:"script_text"`
+	CompiledRenderPlanJSON   string                `json:"compiled_render_plan_json"`
+	CompiledRenderPlanSHA256 string                `json:"compiled_render_plan_sha256"`
+	PlacementPinWorkerID     string                `json:"placement_pin_worker_id,omitempty"`
+	DeliveryPlan             []DeliveryPlanEntryV1 `json:"delivery_plan,omitempty"`
+}
+
+// DeliveryPlanEntryV1 routes the completed Master artifact to one server-side
+// destination. It contains only the destination identity; provider credentials
+// remain in the Master delivery provider.
+type DeliveryPlanEntryV1 struct {
+	DestinationID string `json:"destination_id"`
+	Priority      int    `json:"priority,omitempty"`
+	RetryBudget   *int   `json:"retry_budget,omitempty"`
 }
 
 type FinalizeV1 struct {

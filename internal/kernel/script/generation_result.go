@@ -179,12 +179,14 @@ type GenerationTimings struct {
 // composite render. It carries the delivery folder resolved by the render plan
 // because the generic video destination cannot infer the job folder.
 type RemoteFinalVideoArtifact struct {
-	JobID         string `json:"job_id,omitempty"`
-	Path          string `json:"path,omitempty"`
-	SHA256        string `json:"sha256,omitempty"`
-	SizeBytes     int64  `json:"size_bytes,omitempty"`
-	ArtifactURL   string `json:"artifact_url,omitempty"`
-	DriveFolderID string `json:"drive_folder_id,omitempty"`
+	JobID          string `json:"job_id,omitempty"`
+	Path           string `json:"path,omitempty"`
+	SHA256         string `json:"sha256,omitempty"`
+	SizeBytes      int64  `json:"size_bytes,omitempty"`
+	ArtifactURL    string `json:"artifact_url,omitempty"`
+	DeliveryStatus string `json:"delivery_status,omitempty"`
+	DriveFileID    string `json:"drive_file_id,omitempty"`
+	DriveFolderID  string `json:"drive_folder_id,omitempty"`
 }
 
 // LocalFinalVideoArtifact is the job-owned final render assembled from the

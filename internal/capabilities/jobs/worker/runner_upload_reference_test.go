@@ -109,6 +109,40 @@ func TestUploadManifest_ReferencedFinalAudioIsNotReshipped(t *testing.T) {
 	}
 }
 
+func TestUploadManifest_PrepublishedFinalVideoIsNotDownloadedOrReshipped(t *testing.T) {
+	manifest := &scriptpkg.ArtifactManifest{
+		SchemaVersion: scriptpkg.SchemaVersionArtifactManifestV1,
+		JobID:         "drive-final-job",
+		Artifacts: []scriptpkg.Artifact{{
+			ID: "drive-final-job:final_video", Kind: scriptpkg.ArtifactKindFinalVideo,
+			Filename: "final.mp4", MIMEType: "video/mp4", SizeBytes: 1234,
+			SHA256:   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+			Required: false, DriveFileID: "drive-file-123", DriveLink: "https://drive.google.com/file/d/drive-file-123/view",
+			RemoteFileID: "drive-file-123", RemoteWebViewLink: "https://drive.google.com/file/d/drive-file-123/view",
+			ArtifactMetadata: map[string]any{
+				"drive_publication": "published", "delivery_status": "SUCCEEDED",
+				"drive_file_id": "drive-file-123", "drive_link": "https://drive.google.com/file/d/drive-file-123/view",
+			},
+		}},
+	}
+	client := &countingAssetClient{}
+	r := &Runner{log: zap.NewNop(), assetClient: client}
+	remote, err := r.uploadManifest(context.Background(), "drive-final-job", map[string]any{scriptpkg.ManifestKey: manifest})
+	if err != nil {
+		t.Fatalf("uploadManifest: %v", err)
+	}
+	if len(client.uploads) != 0 {
+		t.Fatalf("uploads=%v, want no upload for Master-published artifact", client.uploads)
+	}
+	if remote == nil || len(remote.Artifacts) != 1 {
+		t.Fatalf("remote manifest = %#v", remote)
+	}
+	artifact := remote.Artifacts[0]
+	if artifact.Status != scriptpkg.StatusSkipped || artifact.ArtifactMetadata["drive_file_id"] != "drive-file-123" || artifact.ArtifactMetadata["delivery_status"] != "SUCCEEDED" {
+		t.Fatalf("prepublished reference projection = %+v", artifact)
+	}
+}
+
 // TestUploadManifest_UnreferencedFinalAudioStillFailsClosedOnMissingFile pins
 // the safety net: WITHOUT the full published reference (missing drive_file_id)
 // the master keeps the generic path — and a required artifact whose file is

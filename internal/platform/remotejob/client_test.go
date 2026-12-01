@@ -176,6 +176,31 @@ func TestAttachQueueBudgetDoesNotCutAStartedRender(t *testing.T) {
 	}
 }
 
+func TestPollWaitsForVerifiedDriveDelivery(t *testing.T) {
+	polls := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		polls++
+		if polls == 1 {
+			_, _ = w.Write([]byte(`{"job_id":"master-job-1","status":"SUCCEEDED","delivery_status":"RUNNING","artifact_url":"https://master/artifact","sha256":"` + strings.Repeat("a", 64) + `"}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"job_id":"master-job-1","status":"SUCCEEDED","delivery_status":"SUCCEEDED","artifact_url":"https://drive.google.com/file/d/file-123/view","drive_file_id":"file-123","artifact_size_bytes":1234,"sha256":"` + strings.Repeat("a", 64) + `"}`))
+	}))
+	defer server.Close()
+	client := New(server.URL, "test-token")
+	first, err := client.Poll(context.Background(), "master-job-1")
+	if !errors.Is(err, ErrRemotePending) || first.DeliveryStatus != "RUNNING" {
+		t.Fatalf("first poll = %#v, %v; want pending delivery", first, err)
+	}
+	final, err := client.Poll(context.Background(), "master-job-1")
+	if err != nil {
+		t.Fatalf("final poll: %v", err)
+	}
+	if final.DeliveryStatus != "SUCCEEDED" || final.DriveFileID != "file-123" || final.ArtifactSizeBytes != 1234 || final.ArtifactURL != "https://drive.google.com/file/d/file-123/view" {
+		t.Fatalf("final Drive receipt = %#v", final)
+	}
+}
+
 // TestPollSeparatesTerminalFailureFromPending pins that a dead job is NOT
 // reported as "still running": the two decisions need different handling, and
 // only one of them is worth retrying.
