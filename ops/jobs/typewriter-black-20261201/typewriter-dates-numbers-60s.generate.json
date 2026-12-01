@@ -2,8 +2,8 @@
   "version": 3,
   "preset": "custom",
   "correlation_id": "typewriter-black-dates-numbers-60s-20261201",
-  "force_refresh": false,
-  "final_job": false,
+  "force_refresh": true,
+  "final_job": true,
   "items": [
     {
       "id": "typewriter-black-dates-numbers-60s-20261201",
@@ -122,7 +122,7 @@
           "enabled": true,
           "render_concurrency": 1,
           "require_gpu": false,
-          "drive_folder_id": "1J7iR-etbiwYz9wfVjz-6mV0JFv8vNoTi",
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
           "drive_subfolder_name": "typewriter-dates-numbers-final-20261201",
           "background": {
             "mode": "none"
