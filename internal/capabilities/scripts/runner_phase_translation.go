@@ -58,6 +58,19 @@ func (r *Runner) runTranslationPhase(ctx context.Context, runID string, req cont
 				if sourceText == "" {
 					continue
 				}
+				// Generation accepts ISO-639-1 codes (for example "pt"), while
+				// delivery may request a regional tag ("pt-BR"). When the
+				// prompt already produced the requested regional variant, carry
+				// that text into the delivery slot instead of asking the
+				// translator to translate Portuguese into Portuguese. The prompt
+				// and voice selection remain responsible for the regional form.
+				if sameBaseLanguage(req.SourceLanguage, lang) {
+					if result.Scenes[i].Text == nil {
+						result.Scenes[i].Text = make(map[contract.Language]string)
+					}
+					result.Scenes[i].Text[lang] = sourceText
+					continue
+				}
 				// The envelope is the first authority; when it lost this unit,
 				// the per-artifact row restores it without a translator call.
 				if restored, ok := r.loadTranslationCheckpoint(ctx, runID, result.Scenes[i].ID, req.SourceLanguage, lang, sourceText); ok {
@@ -185,6 +198,17 @@ func (r *Runner) runTranslationPhase(ctx context.Context, runID string, req cont
 	return true
 }
 
+func sameBaseLanguage(a, b contract.Language) bool {
+	base := func(language contract.Language) string {
+		value := strings.TrimSpace(string(language))
+		if i := strings.IndexByte(value, '-'); i >= 0 {
+			value = value[:i]
+		}
+		return strings.ToLower(value)
+	}
+	return base(a) != "" && base(a) == base(b)
+}
+
 // ErrTranslationIncomplete is the typed failure for a translation phase that
 // completed without producing every requested target. It is deliberately a
 // postcondition, not a provider error: R108 reached SUCCEEDED with zero calls
@@ -223,7 +247,7 @@ func validateTranslationCoverage(result *contract.GenerateResult, req contract.G
 			switch {
 			case translated == "":
 				gaps = append(gaps, fmt.Sprintf("scene %s: missing %s translation", scene.ID, lang))
-			case len([]rune(sourceText)) >= 20 && normalizeTranslationText(translated) == normalizeTranslationText(sourceText):
+			case !sameBaseLanguage(req.SourceLanguage, lang) && len([]rune(sourceText)) >= 20 && normalizeTranslationText(translated) == normalizeTranslationText(sourceText):
 				gaps = append(gaps, fmt.Sprintf("scene %s: %s translation is identical to the %s source", scene.ID, lang, req.SourceLanguage))
 			}
 		}

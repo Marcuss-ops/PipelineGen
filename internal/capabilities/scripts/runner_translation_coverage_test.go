@@ -42,6 +42,16 @@ func TestValidateTranslationCoverageRejectsSourceEcho(t *testing.T) {
 	require.Contains(t, err.Error(), "identical to the en source")
 }
 
+func TestValidateTranslationCoverageAllowsSameBaseRegionalVariant(t *testing.T) {
+	const source = "Este texto em português brasileiro já está na variante pedida."
+	result := &GenerateResult{Scenes: []Scene{{
+		ID:   "scene-1",
+		Text: map[Language]string{"pt": source, "pt-BR": source},
+	}}}
+	req := GenerateRequest{SourceLanguage: "pt", Languages: []Language{"pt-BR"}}
+	require.NoError(t, validateTranslationCoverage(result, req))
+}
+
 // TestTranslationPhaseFailsWhenTargetIsSourceEcho proves the postcondition is
 // wired into the durable phase, not only unit-tested in isolation.
 func TestTranslationPhaseFailsWhenTargetIsSourceEcho(t *testing.T) {
@@ -62,4 +72,18 @@ func TestTranslationPhaseFailsWhenTargetIsSourceEcho(t *testing.T) {
 	runner.Execute(context.Background(), runID, req)
 	run := awaitCompletion(t, repo, runID, time.Second)
 	require.Equal(t, RunStatusFailed, run.Status)
+}
+
+func TestTranslationPhaseCopiesSameBaseRegionalVariantWithoutProviderCall(t *testing.T) {
+	ctx := context.Background()
+	runner, repo, _, translator, _, _ := newTestRunner()
+	const runID = "run-translation-regional-variant"
+	req := GenerateRequest{SourceLanguage: "pt", Languages: []Language{"pt-BR"}}
+	require.NoError(t, repo.Create(ctx, &GenerationRun{ID: runID, Request: req, Status: RunStatusPending, CurrentStage: StageNormalizing}))
+	const source = "Este texto em português brasileiro já está na variante pedida."
+	result := &GenerateResult{Scenes: []Scene{{ID: "scene-1", Index: 0, Text: map[Language]string{"pt": source}}}}
+
+	require.True(t, runner.runTranslationPhase(ctx, runID, req, NewExecutionContext(runID, "regional"), -1, result))
+	require.Equal(t, source, result.Scenes[0].Text["pt-BR"])
+	require.Zero(t, translator.callCounts["scene-1"], "same-base regional variants must not call the translator")
 }
