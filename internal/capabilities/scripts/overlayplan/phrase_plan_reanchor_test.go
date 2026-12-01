@@ -1,9 +1,11 @@
 package overlayplan
 
 import (
+	"slices"
 	"testing"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -104,6 +106,37 @@ func TestMaterializeExplicitPhraseRequestsContinuesAfterSceneCap(t *testing.T) {
 	materializeExplicitPhraseRequests(plan, result, "en", 5, 1)
 	if len(plan.Items) != 2 || plan.Items[1].SceneID != "scene-2" {
 		t.Fatalf("items = %+v, want scene-2 phrase despite scene-1 reaching its cap", plan.Items)
+	}
+}
+
+func TestMaterializeExplicitLongPhraseUsesLongPhraseMotion(t *testing.T) {
+	phrase := "Totti entered Roma’s Hall of Fame after his playing career"
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
+		ID: "short-template", SceneID: "scene-1", Kind: "text_phrase", Text: "Short phrase",
+		MotionID: "short_phrase_editorial_claude_terminal_focus", StartUS: 1_000_000, DurationUS: 850_000,
+	}}}
+	result := &contract.GenerateResult{
+		SourceLanguage: "en",
+		Scenes: []contract.Scene{{
+			ID: "scene-1", Text: map[contract.Language]string{"en": phrase},
+			Annotations: &scriptpkg.SceneAnnotations{Language: "en", ImportantPhrases: []scriptpkg.AnnotationSpan{{Text: phrase, Score: 1}}},
+		}},
+		ResolvedScenes: []contract.ResolvedScene{{ID: "scene-1", TimelineStartUS: 10_000_000}},
+	}
+	words := []string{"Totti", "entered", "Roma’s", "Hall", "of", "Fame", "after", "his", "playing", "career"}
+	timings := make([]capabilityaudio.SpeechWordTiming, 0, len(words))
+	for i, word := range words {
+		start := int64(i) * 200_000
+		timings = append(timings, capabilityaudio.SpeechWordTiming{Text: word, StartUS: start, EndUS: start + 200_000})
+	}
+	result.SceneSpeechTimings = []capabilityaudio.SceneSpeechTiming{{SceneID: "scene-1", Words: timings}}
+
+	materializeExplicitPhraseRequests(plan, result, "en", 5)
+	if len(plan.Items) != 2 {
+		t.Fatalf("items = %+v, want the explicit long phrase restored", plan.Items)
+	}
+	if motions := capabilityoverlay.LongPhraseMotions(); !slices.Contains(motions, plan.Items[1].MotionID) {
+		t.Fatalf("motion = %q, want one of the certified long phrase motions %v", plan.Items[1].MotionID, motions)
 	}
 }
 

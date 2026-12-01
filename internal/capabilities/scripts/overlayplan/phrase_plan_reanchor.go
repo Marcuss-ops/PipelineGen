@@ -128,6 +128,14 @@ func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contr
 					}
 				}
 			}
+			if phraseFamily(text) == "long_phrase" {
+				// A copied short-phrase template can only animate up to five
+				// words. Restored long phrases must use the certified long-phrase
+				// motion pool, even when the first plan phrase is short.
+				if motions := capabilityoverlay.LongPhraseMotions(); len(motions) > 0 {
+					item.MotionID = motions[0]
+				}
+			}
 			item.StartMs = item.StartUS / 1000
 			item.EndMs = (item.StartUS + item.DurationUS + 999) / 1000
 			plan.Items = append(plan.Items, item)
