@@ -163,6 +163,66 @@ func RandomClipStartSFXIntentsWithPoolExcluding(timeline capabilityaudio.Canonic
 	return intents
 }
 
+// ClipStartGroupSFXIntents applies the clips group policy, then its default
+// policy, then the legacy random flag. Explicitly pinned clip IDs are excluded
+// here because their separately resolved intents have higher precedence.
+func ClipStartGroupSFXIntents(timeline capabilityaudio.CanonicalTimeline, policies map[string]scriptpkg.GroupSFXPolicy, legacyRandom bool, pool []string, familyPools map[string][]string, excludedClipIDs []string) []scriptpkg.SoundEffectIntent {
+	policy, configured := policies["clips"]
+	if !configured {
+		policy, configured = policies["default"]
+	}
+	if !configured {
+		if !legacyRandom {
+			return nil
+		}
+		return RandomClipStartSFXIntentsWithPoolExcluding(timeline, pool, excludedClipIDs)
+	}
+	if policy.Mode == "none" {
+		return nil
+	}
+	selectionPool := pool
+	if policy.Mode == "random" && strings.TrimSpace(policy.Family) != "" {
+		selectionPool = familyPools[strings.ToLower(strings.TrimSpace(policy.Family))]
+		if len(selectionPool) == 0 {
+			return nil
+		}
+	}
+	excluded := make(map[string]struct{}, len(excludedClipIDs))
+	for _, id := range excludedClipIDs {
+		excluded[strings.TrimSpace(id)] = struct{}{}
+	}
+	intents := make([]scriptpkg.SoundEffectIntent, 0)
+	for _, scene := range timeline.Segments {
+		for _, clip := range scene.EffectiveVideoSegments() {
+			clipID := strings.TrimSpace(clip.AssetID)
+			if clipID == "" || clip.Freeze {
+				continue
+			}
+			if _, skip := excluded[clipID]; skip {
+				continue
+			}
+			startUS := scene.TimelineStartUS + clip.TimelineOffsetUS
+			if startUS < 0 || startUS >= timeline.DurationUS || startUS%1000 != 0 {
+				continue
+			}
+			intent := scriptpkg.SoundEffectIntent{AtMS: startUS / 1000, GainDB: scriptpkg.DefaultClipStartSFXGainDB, DurationMS: scriptpkg.DefaultClipStartSFXDurationMS}
+			if policy.Mode == "fixed" {
+				intent.AssetID = strings.TrimSpace(policy.AssetID)
+			} else {
+				intent.AssetID = RandomSFXID(timeline, len(intents), intent, selectionPool)
+			}
+			if policy.GainDB != nil {
+				intent.GainDB = *policy.GainDB
+			}
+			if policy.DurationMS != nil {
+				intent.DurationMS = *policy.DurationMS
+			}
+			intents = append(intents, intent)
+		}
+	}
+	return intents
+}
+
 // ClipStartSFXIntents expands explicit per-clip cues into absolute SFX
 // intents at the canonical clip starts. A cue is fail-closed: a duplicate
 // clip_id, an invalid cue, or a clip that never appears as a real video
