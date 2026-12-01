@@ -125,17 +125,17 @@ type RemoteFinalJobTiming struct {
 // phases. Queue and execution are Master-clock intervals; these are the only
 // numbers that say why the remote render took as long as it did.
 type RemoteFinalJobWorkerTiming struct {
-	LeasedAt   string  `json:"leased_at,omitempty"`
-	StartedAt  string  `json:"started_at,omitempty"`
-	FinishedAt string  `json:"finished_at,omitempty"`
-	DownloadMS int64   `json:"download_ms,omitempty"`
-	DecodeMS   int64   `json:"decode_ms,omitempty"`
-	ComposeMS  int64   `json:"compose_ms,omitempty"`
-	EncodeMS   int64   `json:"encode_ms,omitempty"`
-	MuxMS      int64   `json:"mux_ms,omitempty"`
-	UploadMS   int64   `json:"upload_ms,omitempty"`
-	Frames     int64   `json:"frames,omitempty"`
-	EncodeFPS  float64 `json:"encode_fps,omitempty"`
+	LeasedAt   string   `json:"leased_at,omitempty"`
+	StartedAt  string   `json:"started_at,omitempty"`
+	FinishedAt string   `json:"finished_at,omitempty"`
+	DownloadMS *int64   `json:"download_ms,omitempty"`
+	DecodeMS   *int64   `json:"decode_ms,omitempty"`
+	ComposeMS  *int64   `json:"compose_ms,omitempty"`
+	EncodeMS   *int64   `json:"encode_ms,omitempty"`
+	MuxMS      *int64   `json:"mux_ms,omitempty"`
+	UploadMS   *int64   `json:"upload_ms,omitempty"`
+	Frames     *int64   `json:"frames,omitempty"`
+	EncodeFPS  *float64 `json:"encode_fps,omitempty"`
 }
 
 // The receipt types are owned by the kernel/media/finaljob contract; the

@@ -497,9 +497,23 @@ func TestMalformedWorkerTimingStaysUnknown(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Poll(%s): %v", body, err)
 		}
-		if got.Timing.Worker.Encode < 0 || got.Timing.Worker.Upload < 0 {
+		if got.Timing.Worker.Encode < 0 || got.Timing.Worker.Upload < 0 || got.Timing.Worker.EncodeReported || got.Timing.Worker.UploadReported {
 			t.Fatalf("worker timing(%s) = %#v, want no negative phase", body, got.Timing.Worker)
 		}
+	}
+}
+
+func TestWorkerTimingKeepsNullDistinctFromMeasuredZero(t *testing.T) {
+	body := `{"status":"SUCCEEDED","worker_timing":{"started_at":"2026-11-01T08:00:00Z","download_ms":null,"decode_ms":0,"frames":null}}`
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte(body)) }))
+	defer server.Close()
+	got, err := New(server.URL, "test-token").Poll(context.Background(), "job-null-timing")
+	if err != nil {
+		t.Fatal(err)
+	}
+	worker := got.Timing.Worker
+	if worker.DownloadReported || !worker.DecodeReported || worker.Decode != 0 || worker.FramesReported {
+		t.Fatalf("worker timing lost null-versus-zero evidence: %+v", worker)
 	}
 }
 

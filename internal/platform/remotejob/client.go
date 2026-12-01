@@ -53,17 +53,25 @@ type Capabilities struct {
 // WorkerTiming is the worker-side split of one remote render, relayed by the
 // Master as `worker_timing` on GET /api/v1/jobs/{id}.
 type WorkerTiming struct {
-	LeasedAt   time.Time
-	StartedAt  time.Time
-	FinishedAt time.Time
-	Download   time.Duration
-	Decode     time.Duration
-	Compose    time.Duration
-	Encode     time.Duration
-	Mux        time.Duration
-	Upload     time.Duration
-	Frames     int64
-	EncodeFPS  float64
+	LeasedAt          time.Time
+	StartedAt         time.Time
+	FinishedAt        time.Time
+	Download          time.Duration
+	Decode            time.Duration
+	Compose           time.Duration
+	Encode            time.Duration
+	Mux               time.Duration
+	Upload            time.Duration
+	Frames            int64
+	EncodeFPS         float64
+	DownloadReported  bool
+	DecodeReported    bool
+	ComposeReported   bool
+	EncodeReported    bool
+	MuxReported       bool
+	UploadReported    bool
+	FramesReported    bool
+	EncodeFPSReported bool
 }
 
 // Timing is what a final-job wait is actually made of:
@@ -132,17 +140,17 @@ type jobEnvelope struct {
 // workerTimingWire is the on-the-wire worker report. Durations are integer
 // milliseconds and times are RFC3339Nano, matching the Master contract.
 type workerTimingWire struct {
-	LeasedAt   string  `json:"leased_at"`
-	StartedAt  string  `json:"started_at"`
-	FinishedAt string  `json:"finished_at"`
-	DownloadMS int64   `json:"download_ms"`
-	DecodeMS   int64   `json:"decode_ms"`
-	ComposeMS  int64   `json:"compose_ms"`
-	EncodeMS   int64   `json:"encode_ms"`
-	MuxMS      int64   `json:"mux_ms"`
-	UploadMS   int64   `json:"upload_ms"`
-	Frames     int64   `json:"frames"`
-	EncodeFPS  float64 `json:"encode_fps"`
+	LeasedAt   string   `json:"leased_at"`
+	StartedAt  string   `json:"started_at"`
+	FinishedAt string   `json:"finished_at"`
+	DownloadMS *int64   `json:"download_ms"`
+	DecodeMS   *int64   `json:"decode_ms"`
+	ComposeMS  *int64   `json:"compose_ms"`
+	EncodeMS   *int64   `json:"encode_ms"`
+	MuxMS      *int64   `json:"mux_ms"`
+	UploadMS   *int64   `json:"upload_ms"`
+	Frames     *int64   `json:"frames"`
+	EncodeFPS  *float64 `json:"encode_fps"`
 }
 
 func New(baseURL, token string) *Client {

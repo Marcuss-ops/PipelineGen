@@ -57,18 +57,43 @@ func workerTimingFrom(raw json.RawMessage) WorkerTiming {
 		return WorkerTiming{}
 	}
 	return WorkerTiming{
-		LeasedAt:   parseMasterTime(wire.LeasedAt),
-		StartedAt:  parseMasterTime(wire.StartedAt),
-		FinishedAt: parseMasterTime(wire.FinishedAt),
-		Download:   nonNegativeMS(wire.DownloadMS),
-		Decode:     nonNegativeMS(wire.DecodeMS),
-		Compose:    nonNegativeMS(wire.ComposeMS),
-		Encode:     nonNegativeMS(wire.EncodeMS),
-		Mux:        nonNegativeMS(wire.MuxMS),
-		Upload:     nonNegativeMS(wire.UploadMS),
-		Frames:     wire.Frames,
-		EncodeFPS:  wire.EncodeFPS,
+		LeasedAt:          parseMasterTime(wire.LeasedAt),
+		StartedAt:         parseMasterTime(wire.StartedAt),
+		FinishedAt:        parseMasterTime(wire.FinishedAt),
+		Download:          nonNegativeMS(int64OrZero(wire.DownloadMS)),
+		Decode:            nonNegativeMS(int64OrZero(wire.DecodeMS)),
+		Compose:           nonNegativeMS(int64OrZero(wire.ComposeMS)),
+		Encode:            nonNegativeMS(int64OrZero(wire.EncodeMS)),
+		Mux:               nonNegativeMS(int64OrZero(wire.MuxMS)),
+		Upload:            nonNegativeMS(int64OrZero(wire.UploadMS)),
+		Frames:            int64OrZero(wire.Frames),
+		EncodeFPS:         float64OrZero(wire.EncodeFPS),
+		DownloadReported:  validNonNegativeInt64(wire.DownloadMS),
+		DecodeReported:    validNonNegativeInt64(wire.DecodeMS),
+		ComposeReported:   validNonNegativeInt64(wire.ComposeMS),
+		EncodeReported:    validNonNegativeInt64(wire.EncodeMS),
+		MuxReported:       validNonNegativeInt64(wire.MuxMS),
+		UploadReported:    validNonNegativeInt64(wire.UploadMS),
+		FramesReported:    validNonNegativeInt64(wire.Frames),
+		EncodeFPSReported: validNonNegativeFloat64(wire.EncodeFPS),
 	}
+}
+
+func validNonNegativeInt64(value *int64) bool     { return value != nil && *value >= 0 }
+func validNonNegativeFloat64(value *float64) bool { return value != nil && *value >= 0 }
+
+func int64OrZero(value *int64) int64 {
+	if value == nil {
+		return 0
+	}
+	return *value
+}
+
+func float64OrZero(value *float64) float64 {
+	if value == nil {
+		return 0
+	}
+	return *value
 }
 
 // nonNegativeMS refuses a negative worker phase: a worker clock cannot produce
