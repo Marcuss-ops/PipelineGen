@@ -699,7 +699,7 @@ func nominatimFeatureType(level string) string {
 func (n *Nominatim) cachePath(req capgeocoding.Request) string {
 	// Version the key whenever disambiguation semantics change, so stale
 	// positive and negative answers cannot mask the new resolver.
-	key := "nominatim-disambiguation-v2\x00" + strings.ToLower(req.Language) + "\x00" + strings.ToLower(strings.Join(strings.Fields(req.Query), " "))
+	key := "nominatim-disambiguation-v3\x00" + strings.ToLower(req.Language) + "\x00" + strings.ToLower(strings.Join(strings.Fields(req.Query), " "))
 	// A level-scoped answer is a different lookup: the same name can be a city
 	// and a state, and a cached country hit must never satisfy a municipality
 	// map. The empty level keeps the historical key.

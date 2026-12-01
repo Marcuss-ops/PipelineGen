@@ -4,11 +4,13 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
 	"sync"
 	"testing"
 	"time"
 
 	capgeocoding "github.com/Marcuss-ops/PipelineGen/internal/capabilities/geocoding"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 func TestNominatimPrefersIndianaRegionOverPennsylvaniaNamesake(t *testing.T) {
@@ -63,6 +65,18 @@ func TestNominatimUsesActualRomaPlaceRanksToRejectTexasNamesake(t *testing.T) {
 	got, _, _, ok := selectCandidate("Roma", capgeocoding.Context{}, hits)
 	if !ok || got.PlaceID.String() != "roma-italy-city" {
 		t.Fatalf("selected %q (ok=%t), want Roma, Italy city; a real unqualified lookup must not refuse this prominent result", got.PlaceID, ok)
+	}
+}
+
+func TestNominatimDisambiguationChangeUsesFreshCacheNamespace(t *testing.T) {
+	adapter, err := NewNominatim(NominatimConfig{BaseURL: "https://nominatim.openstreetmap.org/search", UserAgent: "PipelineGen-test", CacheDir: t.TempDir()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	req := capgeocoding.Request{Query: "Roma", Language: "it"}
+	oldKey := digest.SHA256String("nominatim-disambiguation-v2\x00it\x00roma")
+	if got := filepath.Base(adapter.cachePath(req)); got == oldKey+".json" {
+		t.Fatal("rank-policy update reused the v2 cache entry, including its stale no-result")
 	}
 }
 
