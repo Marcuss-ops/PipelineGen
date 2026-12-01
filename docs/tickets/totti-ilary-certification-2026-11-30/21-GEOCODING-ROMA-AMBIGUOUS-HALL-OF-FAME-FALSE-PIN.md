@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-01  
 **Priorità:** P0 — mappa finale geograficamente falsa  
-**Stato:** FIX CODICE APPLICATO — verifica live R16 pendente
+**Stato:** FIX CODICE APPLICATO — verifica live R17 pendente
 
 ## Evidenza R14
 
@@ -14,6 +14,7 @@ Il final job `job_1796113993287651006_47416242` è riuscito e ha pubblicato un m
 2. Le span maiuscole venivano recuperate come candidati mappa senza distinguere un frammento di espressione fissa da un luogo. “Hall of Fame” diventava il candidato autonomo `Hall`.
 3. `capitalizedNameFragment` azzerava la geo di ogni candidato incluso in un nome multi-parola. L’eccezione richiedeva un ID canonico, ma l’estrattore aveva prodotto Roma come `GPE` senza Wikidata ID; così “AS Roma” faceva scartare Roma.
 4. La cache riutilizzava no-result prodotti dal vecchio algoritmo.
+5. Anche dopo aver corretto il filtro GPE, R16 è rimasto senza mappe. Il no-result live ha isolato una seconda causa: Nominatim restituiva Roma città (rank 15, importance 0,856) e Roma, Texas (rank 16, importance 0,482); i due rank cadevano nella stessa fascia e la differenza finale restava sotto `ambiguityMargin=0.08`.
 
 ## Correzione
 
@@ -22,10 +23,11 @@ Il final job `job_1796113993287651006_47416242` è riuscito e ha pubblicato un m
 - Il recupero delle span esclude il frammento iniziale della locuzione non geografica “Hall of Fame”.
 - Ogni annotazione semanticamente tipizzata `GPE` prevale sull’euristica dei frammenti, anche senza ID canonico, sia durante l’ammissione al geocoder sia al filtro finale.
 - La regressione `TestSemanticGPEIsNotDroppedAsPartOfACapitalizedName` verifica che Roma raggiunga il geocoder e conservi le coordinate; un `LOCATION` debole che è solo un frammento resta escluso.
+- Le fasce di `place_rank` separano ora 15 (Roma capitale) da 16 (omonimo cittadino), mantenendo la soglia anti-ambiguità per risultati nella stessa fascia. `TestNominatimUsesActualRomaPlaceRanksToRejectTexasNamesake` riproduce tutti e tre i risultati Nominatim osservati (Roma città e provincia in Italia, Roma in Texas) e richiede il comune italiano.
 
 ## Esito R15 e verifica richiesta su R16
 
-R15 ha escluso Hall ma ha prodotto zero mappe: `geocoded_places=0`, `matched_map_candidates=0`, `map_items=0`. Il report NLP conserva Roma come GPE; il filtro “AS Roma” è la causa residua verificata. Il pacchetto `internal/capabilities/scripts/geography` passa con la regressione aggiunta.
+R15 e R16 hanno escluso Hall ma prodotto zero mappe: `geocoded_places=0`, `matched_map_candidates=0`, `map_items=0`. Il report NLP conserva Roma come GPE. R16 ha verificato che il filtro “AS Roma” non era l’unico blocco: la risposta reale Nominatim veniva rifiutata per margine insufficiente. I test `internal/platform/geocoding` e `internal/capabilities/scripts/geography` passano dopo la correzione di entrambe le cause.
 
 - Roma, se ammessa, deve avere coordinate e display name in Italia; `Hall` non deve comparire fra candidati, item mappa o pin renderizzati.
 - Ogni candidato scartato deve avere una decisione tracciabile. Se Roma resta ambigua, il job non deve trasformare un omonimo arbitrario in mappa.
@@ -33,4 +35,4 @@ R15 ha escluso Hall ma ha prodotto zero mappe: `geocoded_places=0`, `matched_map
 
 ## Esito
 
-R14 resta non consegnabile per la mappa falsa. R15 ha un master consegnato senza mappe e non chiude il requisito geografico. Ticket aperto fino alla revisione di un master R16 con mappa di Roma verificata e nessun pin falso.
+R14 resta non consegnabile per la mappa falsa. R15 e R16 hanno master consegnati senza mappe e non chiudono il requisito geografico. Ticket aperto fino alla revisione di un master R17 con mappa centrata su Roma, Lazio, Italia e nessun pin falso.

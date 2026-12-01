@@ -51,6 +51,21 @@ func TestNominatimUsesPlaceRankToChooseProminentRoma(t *testing.T) {
 	}
 }
 
+func TestNominatimUsesActualRomaPlaceRanksToRejectTexasNamesake(t *testing.T) {
+	// Nominatim's live Roma response includes both the Italian city and a
+	// Texas town. Their old place-rank bands were identical (15/16), leaving
+	// only a 0.038 importance margin and causing a false ambiguity refusal.
+	hits := []searchHit{
+		{PlaceID: "roma-italy-city", Name: "Roma", Latitude: "41.8933203", Longitude: "12.4829321", Addresstype: "city", Importance: 0.85632479, PlaceRank: 15, Address: map[string]string{"city": "Roma", "state": "Lazio", "country": "Italia", "country_code": "it"}},
+		{PlaceID: "roma-italy-county", Name: "Roma", Latitude: "41.8520413", Longitude: "12.6312117", Addresstype: "county", Importance: 0.56861296, PlaceRank: 12, Address: map[string]string{"county": "Roma", "state": "Lazio", "country": "Italia", "country_code": "it"}},
+		{PlaceID: "roma-texas", Name: "Roma", Latitude: "26.4094075", Longitude: "-99.0144578", Addresstype: "town", Importance: 0.481683, PlaceRank: 16, Address: map[string]string{"town": "Roma", "state": "Texas", "country": "United States", "country_code": "us"}},
+	}
+	got, _, _, ok := selectCandidate("Roma", capgeocoding.Context{}, hits)
+	if !ok || got.PlaceID.String() != "roma-italy-city" {
+		t.Fatalf("selected %q (ok=%t), want Roma, Italy city; a real unqualified lookup must not refuse this prominent result", got.PlaceID, ok)
+	}
+}
+
 // TestNominatimUsesGroundedStateToChooseNamesake pins the narrowing rule: the
 // grounded region chooses between same-name places, so an Indianapolis scene
 // resolves Canterbury to its Indiana hit. The region does not veto a name: a

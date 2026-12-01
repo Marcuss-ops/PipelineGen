@@ -448,14 +448,17 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 			}
 			s.score += importanceScore * importance
 		}
-		// Nominatim marks globally prominent places (notably capitals) with a
-		// lower place_rank and higher importance. Give that documented signal
-		// enough weight to distinguish Roma, Italy from tiny same-name localities
-		// when the narration itself has no country cue, while preserving the
-		// ambiguity refusal for peers at the same rank.
-		if hit.PlaceRank > 0 && hit.PlaceRank <= 16 {
+		// Lower Nominatim place_rank values represent broader, more prominent
+		// place identities. Rank 15 identifies the Italian capital; rank 16
+		// includes town-level namesakes such as Roma, Texas. Keep the bands
+		// separate enough that the actual Roma response is not rejected as a
+		// near-tie, while candidates within the same rank still need context or
+		// a meaningful importance lead.
+		if hit.PlaceRank > 0 && hit.PlaceRank <= 15 {
+			s.score += 0.30
+		} else if hit.PlaceRank <= 16 && hit.PlaceRank > 0 {
 			s.score += 0.15
-		} else if hit.PlaceRank > 0 && hit.PlaceRank <= 18 {
+		} else if hit.PlaceRank <= 18 && hit.PlaceRank > 0 {
 			s.score += 0.05
 		}
 		scoredHits = append(scoredHits, s)
