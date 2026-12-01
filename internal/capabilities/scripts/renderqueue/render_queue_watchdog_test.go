@@ -3,6 +3,7 @@ package renderqueue
 import (
 	"context"
 	"errors"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -15,6 +16,32 @@ import (
 // samples it through Get exactly like an older deployment.
 type stalledQueueClient struct {
 	startedAt time.Time
+}
+
+type parentCancellationQueueClient struct {
+	cancelled atomic.Bool
+}
+
+func (*parentCancellationQueueClient) Submit(context.Context, RenderQueueJob) error { return nil }
+func (*parentCancellationQueueClient) Get(context.Context, string) (RenderQueueJob, error) {
+	return RenderQueueJob{ID: "overlay-child", State: "running", StartedAt: time.Now()}, nil
+}
+func (c *parentCancellationQueueClient) Cancel(context.Context, string) error {
+	c.cancelled.Store(true)
+	return nil
+}
+
+func TestParentCancellationCancelsOverlayChild(t *testing.T) {
+	client := &parentCancellationQueueClient{}
+	enqueuer := &QueueRenderEnqueuer{client: client, pollInterval: time.Millisecond}
+	ctx, cancel := context.WithCancel(context.Background())
+	go func() {
+		time.Sleep(10 * time.Millisecond)
+		cancel()
+	}()
+	_, _, err := enqueuer.waitForCompletion(ctx, "overlay-child")
+	require.ErrorIs(t, err, context.Canceled)
+	require.True(t, client.cancelled.Load(), "parent cancellation must terminate the queue child")
 }
 
 func (c *stalledQueueClient) Submit(context.Context, RenderQueueJob) error { return nil }

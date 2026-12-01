@@ -78,8 +78,8 @@ func TestMaterializeExplicitPhraseRequestsRestoresMissingGroundedPhrase(t *testi
 		t.Fatalf("phrase items = %+v, want existing and restored explicit phrase", plan.Items)
 	}
 	got := plan.Items[1]
-	if got.Text != "second phrase" || got.StartUS != 2_500_000 || got.DurationUS != 600_000 {
-		t.Fatalf("restored phrase = %+v, want text and readable 600ms window", got)
+	if got.Text != "second phrase" || got.StartUS != 2_500_000 || got.DurationUS != 850_000 {
+		t.Fatalf("restored phrase = %+v, want text and readable 850ms window", got)
 	}
 }
 
@@ -101,6 +101,17 @@ func TestPhraseSceneCapsCountItemsAndKeepShortLongLanes(t *testing.T) {
 	}
 }
 
+func TestEnforcePhraseDurationFloorDropsUnreadableCards(t *testing.T) {
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
+		ID: "too-short", SceneID: "scene-1", Kind: "text_phrase", Text: "Before the couple",
+		StartUS: 1_000_000, DurationUS: 96_000,
+	}}}
+	enforcePhraseDurationFloor(plan)
+	if len(plan.Items) != 0 {
+		t.Fatalf("unreadable phrase survived: %+v", plan.Items)
+	}
+}
+
 func TestReanchorPhrasePlanItemsKeepsReadableFloorWithinScene(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
 		ID: "short-phrase", SceneID: "scene-1", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE",
@@ -115,8 +126,8 @@ func TestReanchorPhrasePlanItemsKeepsReadableFloorWithinScene(t *testing.T) {
 	if err := reanchorPhrasePlanItems(plan, result); err != nil {
 		t.Fatal(err)
 	}
-	if got := plan.Items[0].DurationUS; got != 600_000 {
-		t.Fatalf("duration = %d, want readable 600000us", got)
+	if got := plan.Items[0].DurationUS; got != 850_000 {
+		t.Fatalf("duration = %d, want readable 850000us", got)
 	}
 }
 

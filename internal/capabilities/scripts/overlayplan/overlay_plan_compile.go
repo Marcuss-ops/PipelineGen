@@ -389,6 +389,7 @@ func SealCompiledOverlayPlan(plan *capmodel.OverlayPlan, result *contract.Genera
 	}
 	dedupeReanchoredPhrasePlanItems(plan)
 	resolveReanchoredPhraseOverlaps(plan)
+	enforcePhraseDurationFloor(plan)
 	return finalizeSealedOverlayPlan(*plan, result, language, resolved, canvas)
 }
 

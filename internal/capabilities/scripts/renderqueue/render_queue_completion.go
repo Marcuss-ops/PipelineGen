@@ -12,6 +12,7 @@ package renderqueue
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	"net/url"
@@ -250,6 +251,19 @@ func (e *QueueRenderEnqueuer) waitForCompletion(ctx context.Context, id string) 
 	}()
 	job, metrics, err := renderqueue.WaitRenderQueueTerminalWatched(
 		ctx, e.client, id, e.pollInterval, 0, e.renderStallAfter())
+	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+		// The parent script job owns the lifetime of every overlay child. Queue
+		// cancellation must use a detached, bounded context because ctx is the
+		// cancellation signal that brought us here.
+		if canceller, ok := e.client.(renderqueue.RenderQueueCanceller); ok {
+			cancelCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+			cancelErr := canceller.Cancel(cancelCtx, id)
+			cancel()
+			if cancelErr != nil {
+				err = errors.Join(err, fmt.Errorf("cancel child render %s after parent cancellation: %w", id, cancelErr))
+			}
+		}
+	}
 	metrics.WaitStartedAt = waitStarted
 	metrics.WaitFinishedAt = time.Now()
 	return job, metrics, err

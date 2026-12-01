@@ -14,6 +14,8 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
+const minimumPhraseHoldUS int64 = 850_000
+
 // materializeExplicitPhraseRequests restores only the operator-authored phrase
 // surfaces that the semantic planner omitted. Their timestamps come from the
 // certified word timing, and their text must already be present in the
@@ -98,6 +100,9 @@ func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contr
 			startUS += baseUS
 			endUS += baseUS
 			endUS = readablePhraseEnd(plan.Items, "", scene, startUS, endUS, baseUS)
+			if endUS-startUS < minimumPhraseHoldUS {
+				continue
+			}
 			if overlapsRequiredOverlayWindow(plan.Items, scene.ID, startUS, endUS) {
 				continue
 			}
@@ -301,8 +306,15 @@ func reanchorPhrasePlanItems(plan *capmodel.OverlayPlan, result *contract.Genera
 				if err != nil {
 					degradePhraseAnchor(item, err)
 				} else {
-					segment.StartUS = baseUS + start
-					segment.DurationUS = end - start
+					startUS, endUS := baseUS+start, baseUS+end
+					for _, scene := range result.Scenes {
+						if scene.ID == item.SceneID {
+							endUS = readablePhraseEnd(plan.Items, item.ID, scene, startUS, endUS, baseUS)
+							break
+						}
+					}
+					segment.StartUS = startUS
+					segment.DurationUS = endUS - startUS
 					changed = true
 				}
 			}
@@ -318,7 +330,9 @@ func reanchorPhrasePlanItems(plan *capmodel.OverlayPlan, result *contract.Genera
 			}
 		}
 		if !hasWindow || last <= first {
-			return fmt.Errorf("overlay plan: phrase chain %q in scene %q has no positive child window", item.ID, item.SceneID)
+			item.SetChainSegments(nil)
+			item.DurationUS = 0
+			continue
 		}
 		if changed {
 			item.SetChainSegments(segments)
@@ -335,11 +349,10 @@ func reanchorPhrasePlanItems(plan *capmodel.OverlayPlan, result *contract.Genera
 	return nil
 }
 
-// readablePhraseEnd enforces the editorial gate's 600 ms card floor when the
-// rest of the scene has room. It never crosses the scene boundary or the next
-// authored overlay start.
+// readablePhraseEnd enforces an 850 ms phrase-card hold when the rest of the
+// scene has room. It never crosses the scene boundary or the next authored
+// overlay start; zero available duration tells the caller to drop the phrase.
 func readablePhraseEnd(items []capmodel.OverlayItem, currentID string, scene contract.Scene, startUS, endUS, sceneBaseUS int64) int64 {
-	const minimumPhraseHoldUS int64 = 600_000
 	if endUS-startUS >= minimumPhraseHoldUS {
 		return endUS
 	}
@@ -361,7 +374,7 @@ func readablePhraseEnd(items []capmodel.OverlayItem, currentID string, scene con
 	if startUS+minimumPhraseHoldUS <= limitUS {
 		return startUS + minimumPhraseHoldUS
 	}
-	return endUS
+	return startUS
 }
 
 // degradePhraseAnchor keeps the planner's own window when the certified
@@ -723,6 +736,55 @@ func setPhraseWindow(item *capmodel.OverlayItem, startUS, durationUS int64) {
 	item.DurationUS = durationUS
 	item.StartMs = startUS / 1000
 	item.EndMs = (startUS + durationUS + 999) / 1000
+}
+
+// enforcePhraseDurationFloor is the final timing guard after overlap
+// resolution. A phrase that cannot hold for the readable floor is removed;
+// keeping a 96 ms card would pass planning but fail editorial review and be
+// unreadable in the master.
+func enforcePhraseDurationFloor(plan *capmodel.OverlayPlan) {
+	if plan == nil {
+		return
+	}
+	kept := plan.Items[:0]
+	for _, item := range plan.Items {
+		if isPhraseItem(item) {
+			if item.DurationUS < minimumPhraseHoldUS {
+				continue
+			}
+			kept = append(kept, item)
+			continue
+		}
+		segments, ok := item.Segments()
+		if !ok {
+			kept = append(kept, item)
+			continue
+		}
+		readable := make([]capmodel.ChainSegment, 0, len(segments))
+		for _, segment := range segments {
+			if !isPhraseSegment(segment) || segment.DurationUS >= minimumPhraseHoldUS {
+				readable = append(readable, segment)
+				continue
+			}
+			// Reanchoring already extended phrase windows where room existed.
+		}
+		if len(readable) == 0 {
+			continue
+		}
+		item.SetChainSegments(readable)
+		first, last := readable[0].StartUS, readable[0].StartUS+readable[0].DurationUS
+		for _, segment := range readable[1:] {
+			if segment.StartUS < first {
+				first = segment.StartUS
+			}
+			if end := segment.StartUS + segment.DurationUS; end > last {
+				last = end
+			}
+		}
+		setPhraseWindow(&item, first, last-first)
+		kept = append(kept, item)
+	}
+	plan.Items = kept
 }
 
 // locateTimedSurface matches whole tokens against the provider's certified
