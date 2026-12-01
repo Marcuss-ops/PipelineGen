@@ -45,6 +45,31 @@ func TestProjectSemanticLinkedEntitiesRepairsIntentOrder(t *testing.T) {
 	}
 }
 
+func TestProjectSemanticLinkedEntitiesDropsIdentityIntentFromVisualConcept(t *testing.T) {
+	projected, err := projectSemanticLinkedEntities(
+		map[string]string{"s1": "The Roma derby brought Francesco Totti into view."},
+		[]semanticEngineLinkedEntity{{
+			LocalID: "concept_01", SurfaceKey: "roma-derby", CanonicalSurface: "The Roma derby",
+			LinkStatus: "unlinked", Role: "visual_concept", EntityType: "CONCEPT",
+			Mentions: []semanticEngineMention{{SceneID: "s1", Surface: "The Roma derby", StartByte: 0, EndByte: 14}},
+			SearchIntents: []semanticEngineSearchIntent{
+				{Kind: "identity", Query: "person_03", Lang: "en"},
+				{Kind: "contextual", Query: "Roma derby Totti match", Lang: "en"},
+			},
+		}},
+	)
+	if err != nil {
+		t.Fatalf("unsafe visual-concept identity intent should be discarded: %v", err)
+	}
+	if len(projected) != 1 {
+		t.Fatalf("projected %d entities, want 1", len(projected))
+	}
+	intents := projected[0].SearchIntents
+	if len(intents) != 1 || intents[0].Kind != "contextual" || intents[0].Query != "Roma derby Totti match" {
+		t.Fatalf("search intents = %+v, want only the contextual query", intents)
+	}
+}
+
 func TestProjectSemanticLinkedEntitiesAllowsRepeatedSurfaceForSameCanonicalIdentity(t *testing.T) {
 	canonicalID := "wd:Q123"
 	gloss := "boxing trainer"

@@ -204,7 +204,10 @@ func projectEntitySearchIntents(entity semanticEngineLinkedEntity, id, role stri
 			return nil, fmt.Errorf("linked entity %q has an invalid search intent", id)
 		}
 		if role == "visual_concept" && kind == "identity" {
-			return nil, fmt.Errorf("visual concept %q cannot carry an identity search intent", id)
+			// Visual concepts are not people or other named identities. A worker
+			// may still attach an identity query to a generic concept; discard
+			// that unsafe query while preserving any grounded contextual queries.
+			continue
 		}
 		projected := semantic.SemanticSearchIntent{Kind: kind, Query: query, Lang: language}
 		if kind == "identity" {
