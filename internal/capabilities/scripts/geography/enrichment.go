@@ -120,6 +120,14 @@ func Enrich(ctx context.Context, geocoder capabilitygeocoding.Geocoder, annotati
 	}
 	indices := sortedSceneIndexes(annotations)
 	request := enrichRequest{geocoder: geocoder, language: language, personTokens: personNameTokens(annotations)}
+	profiles := linguistics.DefaultProfilesOrNil()
+	if profiles != nil {
+		var err error
+		request.exclusions, err = MapCandidateExclusionsFor(profiles, language)
+		if err != nil {
+			return fmt.Errorf("load map candidate exclusion lexicon: %w", err)
+		}
+	}
 	if len(options) > 0 {
 		constraint, err := capabilitygeocoding.ConstraintLevel(options[0].MapLevel)
 		if err != nil {
@@ -130,11 +138,8 @@ func Enrich(ctx context.Context, geocoder capabilitygeocoding.Geocoder, annotati
 		request.allowSentenceInitialFallback = options[0].AllowSentenceInitialFallback
 		request.sceneTexts = options[0].SceneTexts
 		request.documentText = options[0].DocumentText
-		if request.mapsOnly {
-			request.exclusions, err = MapCandidateExclusionsFor(linguistics.DefaultProfilesOrNil(), language)
-			if err != nil {
-				return fmt.Errorf("load map candidate exclusion lexicon: %w", err)
-			}
+		if profiles == nil && request.mapsOnly {
+			return fmt.Errorf("load map candidate exclusion lexicon: lexicon registry is not installed")
 		}
 	}
 	state := &enrichState{resolved: make(map[string]capabilitygeocoding.Result)}

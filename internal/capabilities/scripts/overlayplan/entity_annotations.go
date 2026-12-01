@@ -11,6 +11,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/linguistics"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -65,6 +66,9 @@ func ProjectEntityAnnotations(text, language string, seg scriptpkg.VidRushSegmen
 	for _, entity := range seg.Insights.Entities {
 		value := strings.TrimSpace(entity.Value)
 		if value == "" {
+			continue
+		}
+		if blockedEntitySurface(language, value) {
 			continue
 		}
 		kind := NormalizeEntityAnnotationType(entity.Type)
@@ -148,6 +152,16 @@ func ProjectEntityAnnotations(text, language string, seg scriptpkg.VidRushSegmen
 		return nil
 	}
 	return ann
+}
+
+func blockedEntitySurface(language, value string) bool {
+	profiles := linguistics.DefaultProfilesOrNil()
+	if profiles == nil {
+		return false
+	}
+	key := strings.ToLower(strings.Join(strings.Fields(value), " "))
+	_, blocked := profiles.EntityBlocklist(language)[key]
+	return blocked
 }
 
 // EntityImageBindingFor projects only a durable, semantically approved,

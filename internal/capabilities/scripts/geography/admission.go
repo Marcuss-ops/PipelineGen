@@ -56,10 +56,10 @@ func (p sceneAdmission) decide(entity scriptpkg.AnnotatedEntity, requirePlace bo
 	if requirePlace && !isPlaceEntityType(entity.Type) {
 		return GeoAdmissionDecision{Reason: GeoRejectedNotPlace}
 	}
+	if isPlaceEntityType(entity.Type) && IgnoredMapCandidate(p.exclusions, entity.CanonicalName, p.language) {
+		return GeoAdmissionDecision{Reason: GeoRejectedIgnoredName, ClearGeo: true}
+	}
 	if p.mapsOnly {
-		if IgnoredMapCandidate(p.exclusions, entity.CanonicalName, p.language) {
-			return GeoAdmissionDecision{Reason: GeoRejectedIgnoredName, ClearGeo: true}
-		}
 		// A semantic GPE is stronger evidence than capitalization shape. In
 		// particular, "Roma" in "AS Roma" must not be discarded as a fragment
 		// of the club name before the map geocoder can resolve it.
