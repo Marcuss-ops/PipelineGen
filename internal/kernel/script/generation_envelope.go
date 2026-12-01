@@ -217,6 +217,8 @@ type GenerationItemV2 struct {
 	// presets, "didone" the date_didone_* presets, and "date_v1" the classic
 	// presets. Unknown families fail closed at plan compilation.
 	DateMotionFamily string `json:"date_motion_family,omitempty"`
+	// MetricMotionFamily narrows metric-card motion selection to a certified family.
+	MetricMotionFamily string `json:"metric_motion_family,omitempty"`
 	// MotionSeed is the per-render entropy for automatic motion rotation
 	// (phrases, short phrases, images, captions, entity styles).
 	// BuildGenerateRequest fills an empty value from the job idempotency key,

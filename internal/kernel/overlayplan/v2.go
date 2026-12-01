@@ -157,6 +157,7 @@ type Canvas struct {
 	DisableEditorialOverlays bool              `json:"disable_editorial_overlays"`
 	DisableRecapOverlays     bool              `json:"disable_recap_overlays"`
 	DateMotionFamily         string            `json:"date_motion_family,omitempty"`
+	MetricMotionFamily       string            `json:"metric_motion_family,omitempty"`
 	EnableCharts             bool              `json:"enable_charts"`
 	DisableChartOverlays     bool              `json:"disable_chart_overlays"`
 	DisableNumberOverlays    bool              `json:"disable_number_overlays"`

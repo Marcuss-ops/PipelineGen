@@ -23,6 +23,7 @@ func (r GenerateRequest) Generation() generation.Request {
 		ChapterOverlay:                r.ChapterOverlay,
 		EditorialBulletStyles:         r.EditorialBulletStyles,
 		DateMotionFamily:              r.DateMotionFamily,
+		MetricMotionFamily:            r.MetricMotionFamily,
 		MotionSeed:                    r.MotionSeed,
 		ImageMotions:                  r.ImageMotions,
 		ImageWithTextMotions:          r.ImageWithTextMotions,

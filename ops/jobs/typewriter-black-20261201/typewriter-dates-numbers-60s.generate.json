@@ -43,6 +43,7 @@
         ]
       },
       "date_motion_family": "typewriter",
+      "metric_motion_family": "typewriter",
       "overlay_style": {
         "font_family": "inter_bold",
         "color": [
@@ -55,7 +56,9 @@
           "font_size": 88
         },
         "glow_size": 18,
+        "glow_intensity": 0.65,
         "glow_color": "#FFFFFF",
+        "letter_spacing": -3,
         "stroke_size": 0
       },
       "overlay_background": {

@@ -409,6 +409,7 @@ func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.Ge
 		ChapterOverlay:                item.ChapterOverlay,
 		EditorialBulletStyles:         append([]scriptpkg.EditorialBulletStyle(nil), item.EditorialBulletStyles...),
 		DateMotionFamily:              item.DateMotionFamily,
+		MetricMotionFamily:            item.MetricMotionFamily,
 		MotionSeed:                    strings.TrimSpace(item.MotionSeed),
 		ImageMotions:                  append([]string(nil), item.ImageMotions...),
 		ImageWithTextMotions:          append([]string(nil), item.ImageWithTextMotions...),

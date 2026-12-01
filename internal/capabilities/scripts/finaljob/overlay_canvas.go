@@ -66,6 +66,7 @@ type OverlayCanvasSpec struct {
 	LongPhraseMotions  []string
 	PhraseMotionFamily string
 	DateMotionFamily   string
+	MetricMotionFamily string
 	// EditorialBulletStyles pins the font and entrance motion of individual
 	// projected editorial bullets, keyed by scene. Empty keeps the
 	// presentation defaults. The canvas carries it because the pin is a

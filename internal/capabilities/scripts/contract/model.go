@@ -49,7 +49,8 @@ type GenerateRequest struct {
 	EditorialBulletStyles []scriptpkg.EditorialBulletStyle `json:"editorial_bullet_styles,omitempty"`
 	// DateMotionFamily narrows date-card motion selection to a certified
 	// ChrononTemplate date family (auto, date_v1, didone, typewriter).
-	DateMotionFamily string `json:"date_motion_family,omitempty"`
+	DateMotionFamily   string `json:"date_motion_family,omitempty"`
+	MetricMotionFamily string `json:"metric_motion_family,omitempty"`
 	// MotionSeed is the per-render entropy for automatic motion rotation.
 	// Empty preserves the historical PlanID/VideoID behavior (byte-identical
 	// retries); a fresh value per render rotates the catalogs.

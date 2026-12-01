@@ -161,6 +161,7 @@ func OverlayPlanCanvas(canvas OverlayCanvasSpec) (overlayplan.Canvas, error) {
 		DisableEditorialOverlays:   canvas.DisableEditorialOverlays,
 		DisableRecapOverlays:       canvas.DisableRecapOverlays,
 		DateMotionFamily:           canvas.DateMotionFamily,
+		MetricMotionFamily:         canvas.MetricMotionFamily,
 		EnableCharts:               canvas.EnableCharts,
 		DisableChartOverlays:       canvas.DisableChartOverlays,
 		DisableNumberOverlays:      canvas.DisableNumberOverlays,

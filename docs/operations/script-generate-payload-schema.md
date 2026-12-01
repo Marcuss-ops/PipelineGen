@@ -105,7 +105,10 @@ rejected at ingress instead of silently doing nothing.
 `playfair_display_italic`, `bricolage_grotesque`, `oswald`, or `abril_fatface`; the queue stages the
 selected content-addressed font once per family and RenderingGen rejects any
 unbundled selection. `size.font_size` sets text size in pixels; `glow_size`
-accepts `0..256`; `glow_color` accepts `#RRGGBB`; `stroke_size` accepts `0..64`. Omit a field to retain the
+accepts `0..256`; `glow_intensity` accepts `0..1` (65% is `0.65`);
+`letter_spacing` accepts `-25..25` as a percentage of resolved font size
+(`-3` means tracking at `-3%`); `glow_color` accepts `#RRGGBB`;
+`stroke_size` accepts `0..64`. Omit a field to retain the
 preset/role default; explicit zero disables the relevant effect. Run typography
 applies to phrase, word, number, quote, entity captions, and captioned image
 layers, without changing image geometry or image styles. Precedence for a
@@ -415,6 +418,7 @@ that lane; an unknown or lane-incompatible id fails closed at plan compilation.
 |---|---|---|---|
 | Short phrases (1–5 words) | `short_phrase_motion` | one id | seeded per-word rotation; `phrase_motion_family` still applies |
 | Dates (timeline date cards) | `date_motion_family` | `auto`, `date_v1`, `didone`, `typewriter` | full certified date pool (39 presets), seeded per card |
+| Metrics (stat cards) | `metric_motion_family` | `auto`, `classic`, `didone`, `typewriter` | full certified metric pool, seeded per card |
 | Single images without caption | `image_motions` | array of ids | certified automatic image pool, seeded per image |
 | Images with caption | `image_with_text_motions` | array of ids | certified image-with-text pool, seeded per image |
 | Entity images | `entity_image_motions` | array of ids | full certified entity-image catalog, seeded per card |
@@ -479,6 +483,8 @@ reject Italian pins; the remaining seven cover Italy.
 `10`, a run with at least ten date cards rotates all ten; a lower count keeps
 the lane window that size. `didone` and `date_v1` select the other two date
 families. Unknown families fail closed.
+`metric_motion_family: "typewriter"` restricts stat cards to certified
+`metric_typewriter_*` presets, including when the run contains a single metric.
 
 Entity cards take `entity_image_motions` and `entity_caption_motions` through
 the compile-path assignment.

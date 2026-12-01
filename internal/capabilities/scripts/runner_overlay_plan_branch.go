@@ -164,6 +164,7 @@ func (r *Runner) computeOverlayPlanProjection(ctx context.Context, runID string,
 	canvas.PhraseMotionFamily = req.PhraseMotionFamily
 	canvas.EditorialBulletStyles = req.EditorialBulletStyles
 	canvas.DateMotionFamily = req.DateMotionFamily
+	canvas.MetricMotionFamily = req.MetricMotionFamily
 	canvas.MotionSeed = strings.TrimSpace(req.MotionSeed)
 	// Goal E2: the phrases the semantic profile grounded as most relevant take
 	// the prominent entrance, the rest keep the calm rotation. The canvas may

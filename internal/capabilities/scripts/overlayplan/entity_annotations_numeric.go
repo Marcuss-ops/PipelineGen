@@ -10,7 +10,7 @@ import (
 // Ground explicit unit-bearing quantities in the final scene text even when
 // VidRush omitted them from NER. Bare dates and years remain in the timeline
 // date lane.
-var groundedSceneNumberRE = regexp.MustCompile(`(?i)\b\d+(?:[.,]\d+)?\s+(?:ann[io]|years?|mes[ie]|months?|giorn[io]|days?|or[ae]|hours?|minut[io]|minutes?|second[io]|seconds?|euro|euros|chilometri|kilometri|km|metri|meters?|metres?|kg|chilogrammi|percento|per\s+cento)\b`)
+var groundedSceneNumberRE = regexp.MustCompile(`(?i)\b\d+(?:[.,]\d+)?\s+(?:(?:ann[io]|years?|mes[ie]|months?|giorn[io]|days?|or[ae]|hours?|minut[io]|minutes?|second[io]|seconds?|euro|euros|chilometri|kilometri|km|metri|meters?|metres?|kg|chilogrammi|percento|per\s+cento)\b|(?:milion[ie]|miliard[io])(?:\s+di\s+euro)?\b|(?:spettator[ie]|presenze|gol|reti|partite|presenze|voti|persone|abitanti|dipendenti|utenti|clienti|iscritti|accessi|visualizzazioni|edizioni|vittorie|sconfitte|punti|record|anni|mesi|giorni)\b)`)
 
 func isUppercaseAcronym(value string) bool {
 	letters := 0

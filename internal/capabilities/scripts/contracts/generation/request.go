@@ -26,6 +26,7 @@ type Request struct {
 	ChapterOverlay                *scriptpkg.ChapterOverlaySpec                  `json:"chapter_overlay,omitempty"`
 	EditorialBulletStyles         []scriptpkg.EditorialBulletStyle               `json:"editorial_bullet_styles,omitempty"`
 	DateMotionFamily              string                                         `json:"date_motion_family,omitempty"`
+	MetricMotionFamily            string                                         `json:"metric_motion_family,omitempty"`
 	MotionSeed                    string                                         `json:"motion_seed,omitempty"`
 	ImageMotions                  []string                                       `json:"image_motions,omitempty"`
 	ImageWithTextMotions          []string                                       `json:"image_with_text_motions,omitempty"`

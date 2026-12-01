@@ -109,6 +109,12 @@ func StyleParams(style *scriptpkg.OverlayStyleSpec) map[string]any {
 	if style.GlowSize != nil {
 		params["glow_size"] = *style.GlowSize
 	}
+	if style.GlowIntensity != nil {
+		params["glow_intensity"] = *style.GlowIntensity
+	}
+	if style.LetterSpacing != nil {
+		params["letter_spacing_percent"] = *style.LetterSpacing
+	}
 	if style.GlowColor != "" {
 		params["glow_color"] = style.GlowColor
 		if style.GlowSize != nil && *style.GlowSize > 0 {
@@ -554,7 +560,7 @@ func IsAssetImageOverlayItem(item capmodel.OverlayItem) bool {
 // IsRuntimeTextStyleParam reports flat renderer keys for text styling.
 func IsRuntimeTextStyleParam(key string) bool {
 	switch key {
-	case "font_family", "font_size_px", "fill", "glow_size", "glow_color", "stroke_size", "shadow_blur_px", "shadow_opacity", "shadow_offset_x_px", "shadow_offset_y_px",
+	case "font_family", "font_size_px", "fill", "glow_size", "glow_intensity", "letter_spacing_percent", "glow_color", "stroke_size", "shadow_blur_px", "shadow_opacity", "shadow_offset_x_px", "shadow_offset_y_px",
 		"cursor_color", "cursor_width_px", "cursor_height_px", "cursor_blink":
 		return true
 	default:
