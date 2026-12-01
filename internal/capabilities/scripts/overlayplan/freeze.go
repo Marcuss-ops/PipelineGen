@@ -200,8 +200,15 @@ func editorialGateConfig(result *contract.GenerateResult, language contract.Lang
 	sourceTexts := make([]string, 0, len(result.Scenes))
 	sceneIDs := make([]string, 0, len(result.Scenes))
 	for index := range result.Scenes {
-		sceneIDs = append(sceneIDs, result.Scenes[index].ID)
-		text := strings.TrimSpace(result.Scenes[index].Text[language])
+		scene := result.Scenes[index]
+		// Fixed intro/outro media is not a narrated scene and cannot carry
+		// generated visual moments. Keep it out of the per-scene density floor
+		// while retaining every generated scene, including empty ones.
+		if scene.ExecutionMode.Normalize().IsFixedMedia() {
+			continue
+		}
+		sceneIDs = append(sceneIDs, scene.ID)
+		text := strings.TrimSpace(scene.Text[language])
 		if text == "" {
 			continue
 		}

@@ -8,6 +8,20 @@ import (
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
+func TestEditorialGateConfigExcludesFixedMediaFromSceneDensityFloor(t *testing.T) {
+	result := &contract.GenerateResult{Scenes: []contract.Scene{
+		{ID: "scene-intro", ExecutionMode: scriptpkg.SceneExecutionFixedMedia},
+		{ID: "scene-01", ExecutionMode: scriptpkg.SceneExecutionGenerated, Text: map[contract.Language]string{"en": "Narrated scene"}},
+	}}
+	cfg := editorialGateConfig(result, "en", OverlayCanvasSpec{MinVisualMomentsPerScene: 10}, &capmodel.OverlayPlan{})
+	if len(cfg.SceneIDs) != 1 || cfg.SceneIDs[0] != "scene-01" {
+		t.Fatalf("density scene IDs = %v, want only generated scene-01", cfg.SceneIDs)
+	}
+	if len(cfg.SourceTexts) != 1 || cfg.SourceTexts[0] != "Narrated scene" {
+		t.Fatalf("source texts = %v, want only narrated scene text", cfg.SourceTexts)
+	}
+}
+
 func TestNormalizeLegacyChainSegmentTemplates(t *testing.T) {
 	brand := capmodel.OverlayItem{
 		ID: "brand", Kind: string(capmodel.KindBrandText), TemplateID: "logo_default",
