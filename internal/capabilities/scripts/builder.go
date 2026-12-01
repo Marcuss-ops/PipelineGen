@@ -255,6 +255,7 @@ type builderAudioIntent struct {
 	randomSFXOnClipStart     bool
 	randomSFXOnImageOverlay  bool
 	randomSFXOnPhraseOverlay bool
+	overlayGroupSFX          map[string]scriptpkg.GroupSFXPolicy
 	voiceoverLanguages       []contract.Language
 }
 
@@ -293,6 +294,8 @@ func resolveBuilderAudio(item scriptpkg.GenerationItemV2, languages []contract.L
 	if clipStartSoundEffects == nil {
 		clipStartSoundEffects = item.Output.Audio.ClipStartSoundEffects
 	}
+	overlayGroupSFX := item.Audio.OverlayGroupSFX
+	if overlayGroupSFX == nil { overlayGroupSFX = item.Output.Audio.OverlayGroupSFX }
 	voiceoverLanguages := item.Audio.VoiceoverLanguages
 	if voiceoverLanguages == nil {
 		voiceoverLanguages = item.Output.Audio.VoiceoverLanguages
@@ -322,6 +325,7 @@ func resolveBuilderAudio(item scriptpkg.GenerationItemV2, languages []contract.L
 		randomSFXOnClipStart:     item.Audio.RandomSFXOnClipStart || item.Output.Audio.RandomSFXOnClipStart,
 		randomSFXOnImageOverlay:  item.Audio.RandomSFXOnImageOverlay || item.Output.Audio.RandomSFXOnImageOverlay,
 		randomSFXOnPhraseOverlay: item.Audio.RandomSFXOnPhraseOverlay || item.Output.Audio.RandomSFXOnPhraseOverlay,
+		overlayGroupSFX:          overlayGroupSFX,
 		voiceoverLanguages:       toLanguages(voiceoverLanguages),
 	}, nil
 }
@@ -479,6 +483,7 @@ func applyBuilderOutput(req *contract.GenerateRequest, item scriptpkg.Generation
 	req.RandomSFXOnClipStart = audio.randomSFXOnClipStart
 	req.RandomSFXOnImageOverlay = audio.randomSFXOnImageOverlay
 	req.RandomSFXOnPhraseOverlay = audio.randomSFXOnPhraseOverlay
+	req.OverlayGroupSFX = audio.overlayGroupSFX
 }
 
 // normalizeImageToggleCoherence turns the explicit "no scene images" pair into

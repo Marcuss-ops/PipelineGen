@@ -52,6 +52,13 @@ type overlaySFXCueWindow struct {
 // sound play several times inside one clip. pool is the indexed SFX library
 // projection; nil keeps the built-in whoosh vocabulary.
 func OverlaySFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.OverlayPlan, pool []string) ([]scriptpkg.SoundEffectIntent, error) {
+	return OverlayGroupSFXIntentsForPlan(req, plan, pool, nil)
+}
+
+// OverlayGroupSFXIntentsForPlan applies per-group policies, then legacy
+// image/phrase flags when no matching group or default policy was supplied.
+// familyPools contains only indexed assets from the requested SFX family.
+func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.OverlayPlan, pool []string, familyPools map[string][]string) ([]scriptpkg.SoundEffectIntent, error) {
 	if plan == nil {
 		return nil, nil
 	}
@@ -65,18 +72,22 @@ func OverlaySFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.Overl
 	intents := make([]scriptpkg.SoundEffectIntent, 0, len(plan.Items))
 	for index := range plan.Items {
 		item := &plan.Items[index]
-		isImage := capoverlay.IsImageOverlayItem(*item)
+		group := overlaySFXGroup(*item)
+		if group == "" { continue }
+		isImage := group == "images"
 		phraseWindows := []overlaySFXCueWindow(nil)
-		if req.RandomSFXOnPhraseOverlay && isPhraseSFXItem(*item) {
+		policy, configured := req.OverlayGroupSFX[group]
+		if !configured { policy, configured = req.OverlayGroupSFX["default"] }
+		legacyRandom := !configured && ((group == "images" && req.RandomSFXOnImageOverlay) || (group == "phrases" && req.RandomSFXOnPhraseOverlay))
+		if group == "phrases" && ((configured && policy.Mode != "none") || legacyRandom) {
 			phraseWindows = phraseSFXCueWindows(*item)
 		}
-		if !isImage && len(phraseWindows) == 0 {
+		if group == "phrases" && len(phraseWindows) == 0 {
 			continue
 		}
-		windows := phraseWindows
-		if isImage {
-			windows = overlaySFXCueWindows(*item)
-		}
+		windows := []overlaySFXCueWindow{{durationMS: item.EndMs - item.StartMs}}
+		if group == "phrases" { windows = phraseWindows }
+		if isImage { windows = overlaySFXCueWindows(*item) }
 		if len(windows) == 0 {
 			continue
 		}
@@ -98,7 +109,17 @@ func OverlaySFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.Overl
 				if cue.GainDB != nil {
 					gainDB = *cue.GainDB
 				}
-			} else if (isImage && req.RandomSFXOnImageOverlay) || (!isImage && req.RandomSFXOnPhraseOverlay) {
+			} else if configured {
+				switch policy.Mode {
+				case "fixed": assetID = strings.TrimSpace(policy.AssetID)
+				case "random":
+					selectionPool := pool
+					if family := strings.ToLower(strings.TrimSpace(policy.Family)); family != "" { selectionPool = familyPools[family] }
+					assetID = selectOverlayWhoosh(selectionPool, plan, *item, window.startOffsetMS)
+				}
+				if policy.DurationMS != nil { durationMS = *policy.DurationMS }
+				if policy.GainDB != nil { gainDB = *policy.GainDB }
+			} else if legacyRandom {
 				assetID = selectOverlayWhoosh(pool, plan, *item, window.startOffsetMS)
 			}
 			if assetID == "" {
@@ -127,6 +148,19 @@ func OverlaySFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.Overl
 		return intents[i].AssetID < intents[j].AssetID
 	})
 	return intents, nil
+}
+
+func overlaySFXGroup(item capmodel.OverlayItem) string {
+	if capoverlay.IsImageOverlayItem(item) { return "images" }
+	kind := strings.ToLower(strings.TrimSpace(item.Kind))
+	template := strings.ToUpper(strings.TrimSpace(item.TemplateID))
+	if isPhraseSFXItem(item) { return "phrases" }
+	if strings.Contains(template, "DATE") || strings.Contains(kind, "date") { return "dates" }
+	if strings.Contains(template, "METRIC") || strings.Contains(template, "NUMBER") || strings.Contains(kind, "number") || strings.Contains(kind, "metric") { return "numbers" }
+	if strings.Contains(kind, "map") || strings.Contains(template, "MAP") { return "maps" }
+	if strings.Contains(template, "CHART") || strings.Contains(kind, "chart") { return "charts" }
+	if strings.Contains(kind, "entity") || strings.Contains(kind, "location") || strings.Contains(kind, "organization") || strings.Contains(kind, "person") { return "entities" }
+	return ""
 }
 
 func isPhraseSFXItem(item capmodel.OverlayItem) bool {

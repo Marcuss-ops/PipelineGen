@@ -17,6 +17,7 @@ type Config struct {
 	RandomSFXOnClipStart     bool                                   `json:"random_sfx_on_clip_start,omitempty"`
 	RandomSFXOnImageOverlay  bool                                   `json:"random_sfx_on_image_overlay,omitempty"`
 	RandomSFXOnPhraseOverlay bool                                   `json:"random_sfx_on_phrase_overlay,omitempty"`
+	OverlayGroupSFX          map[string]scriptpkg.GroupSFXPolicy    `json:"overlay_group_sfx,omitempty"`
 	MixPolicy                capabilityaudio.AudioMixPolicy         `json:"mix_policy,omitempty"`
 	BackgroundMusic          []scriptpkg.BackgroundMusicIntent      `json:"background_music,omitempty"`
 	SoundEffects             []scriptpkg.SoundEffectIntent          `json:"sound_effects,omitempty"`

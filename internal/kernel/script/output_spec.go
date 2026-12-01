@@ -104,6 +104,10 @@ type OutputSpec struct {
 
 type AudioOutputConfig struct {
 	Mode string `json:"mode,omitempty"`
+	// OverlayGroupSFX selects the sound-effect policy independently for each
+	// visual group. Missing policies remain silent unless a legacy random flag
+	// explicitly enables that lane.
+	OverlayGroupSFX map[string]GroupSFXPolicy `json:"overlay_group_sfx,omitempty"`
 	// RandomSFXOnClipStart adds a deterministic random whoosh at the start
 	// of every real video clip in the generated timeline. It is opt-in.
 	RandomSFXOnClipStart bool `json:"random_sfx_on_clip_start,omitempty"`
@@ -146,6 +150,16 @@ type AudioOutputConfig struct {
 	// timeline offsets (at_ms) or relative to a scene (scene_id + anchor +
 	// offset_ms). Each entry references an asset by asset_id only.
 	SoundEffects []SoundEffectIntent `json:"sound_effects,omitempty"`
+}
+
+// GroupSFXPolicy is the per-animation-group sound-effect policy. Random
+// selection is deterministic for a given render; fixed repeats one asset.
+type GroupSFXPolicy struct {
+	Mode       string   `json:"mode"`
+	AssetID    string   `json:"asset_id,omitempty"`
+	Family     string   `json:"family,omitempty"`
+	GainDB     *float64 `json:"gain_db,omitempty"`
+	DurationMS *int64   `json:"duration_ms,omitempty"`
 }
 
 // HasAnyPostprocessor returns true when at least one active postprocessor

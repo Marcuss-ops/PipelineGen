@@ -66,6 +66,13 @@ const (
 // deployment whose SFX library has not been indexed keeps rendering instead of
 // failing.
 func FilterSoundEffectCandidates(candidates []SoundEffectCandidate) []string {
+	return FilterSoundEffectCandidatesByFamily(candidates, "")
+}
+
+// FilterSoundEffectCandidatesByFamily keeps the normal editorial cue bounds
+// while optionally restricting the pool to one indexed family.
+func FilterSoundEffectCandidatesByFamily(candidates []SoundEffectCandidate, requestedFamily string) []string {
+	requestedFamily = strings.ToLower(strings.TrimSpace(requestedFamily))
 	seen := make(map[string]struct{}, len(candidates))
 	ids := make([]string, 0, len(candidates))
 	for _, candidate := range candidates {
@@ -73,6 +80,7 @@ func FilterSoundEffectCandidates(candidates []SoundEffectCandidate) []string {
 		if _, ok := editorialCueFamilies[family]; !ok {
 			continue
 		}
+		if requestedFamily != "" && family != requestedFamily { continue }
 		if candidate.DurationUS < minCueSourceUS || candidate.DurationUS > maxCueSourceUS {
 			continue
 		}
