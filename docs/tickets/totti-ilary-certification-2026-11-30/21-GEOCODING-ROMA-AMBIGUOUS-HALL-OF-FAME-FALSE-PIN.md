@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-01  
 **Priorità:** P0 — mappa finale geograficamente falsa  
-**Stato:** FIX CODICE APPLICATO — verifica live R17 pendente
+**Stato:** CHIUSO SU R17 — mappa corretta renderizzata e master pubblicato
 
 ## Evidenza R14
 
@@ -35,4 +35,16 @@ R15 e R16 hanno escluso Hall ma prodotto zero mappe: `geocoded_places=0`, `match
 
 ## Esito
 
-R14 resta non consegnabile per la mappa falsa. R15 e R16 hanno master consegnati senza mappe e non chiudono il requisito geografico. Ticket aperto fino alla revisione di un master R17 con mappa centrata su Roma, Lazio, Italia e nessun pin falso.
+R14 resta non consegnabile per la mappa falsa. R15 e R16 hanno master consegnati senza mappe.
+
+## Verifica conclusiva R17 — 2026-12-01
+
+- Job `job_1796118418033239710_0b2e4cd3`: `SUCCEEDED`; pubblicazione Drive completata.
+- Master MP4: [R17 — più immagini, Roma sulla mappa e quattro frasi per scena](https://drive.google.com/file/d/1kuo3s7EYHE40aZxp42rOIv8vhmDNbRFR/view?usp=drivesdk), 192.628.796 byte, SHA-256 `a9b9ca07ac0703e9ce7ca588e1ddba4216b9f2d625daed8e1a9ea8574e00efaf`.
+- Il piano e la timeline finale contengono 3 mappe, tutte renderizzate; Hall/New York non compare.
+- `static__la-roma__map__01`: pin finale `Roma`, 41.8933203, 12.4829321 (Roma, Lazio). Il frame a 26 s mostra il pin etichettato Roma.
+- `static__curva-sud__map__01`: Curva Sud, 41.9329782, 12.4550214 (Stadio Olimpico).
+- `static__roma__map__01`: Roma, 41.8933203, 12.4829321.
+- L'alias `La Roma` che Nominatim può risolvere a Piano La Roma, Abruzzo è separato nel ticket 23; R17 non ha consegnato quel falso pin.
+
+Il difetto bloccante di R14 è chiuso. I limiti residui di timing e palette sono nel ticket 25.

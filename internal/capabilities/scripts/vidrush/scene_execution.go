@@ -60,7 +60,7 @@ func hasImageSearchSegments(plan *scriptpkg.ResolvedGenerationPlan, input Proces
 			continue
 		}
 		if scriptpkg.SceneHasDirectStockBinding(input.SpecScene, input.StockBindings, segment.SceneID, segment.SegmentID, segment.Position) {
-			if stockBoundEntityImageMaterializationEnabled(plan) {
+			if stockBoundImageOverlaysEnabled(plan) {
 				return true
 			}
 			continue

@@ -7,6 +7,7 @@ import (
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	scenecontract "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contracts/scene"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 func TestConfigRoundTripPreservesAudioFields(t *testing.T) {
@@ -16,6 +17,7 @@ func TestConfigRoundTripPreservesAudioFields(t *testing.T) {
 		RandomSFXOnClipStart: true, RandomSFXOnImageOverlay: true, RandomSFXOnPhraseOverlay: true,
 		MixPolicy:         capabilityaudio.AudioMixPolicy("voiceover_ducked_clip"),
 		VoiceoverFolderID: "folder", TTSRate: "1.1",
+		OverlayGroupSFX: map[string]scriptpkg.GroupSFXPolicy{"maps": {Mode: "fixed", AssetID: "map-sfx"}},
 	}
 	raw, err := json.Marshal(config)
 	if err != nil {

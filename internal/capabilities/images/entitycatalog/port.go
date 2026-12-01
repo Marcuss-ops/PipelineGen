@@ -55,7 +55,7 @@ const (
 	// accepted/rejected entity-image verdict. Bump this whenever the model, prompt, or
 	// scoring thresholds change: a verdict from another version is evidence
 	// about different pixels under different rules, so it is not reusable.
-	CandidateVerifierVersion = "entity-image-visual/v4"
+	CandidateVerifierVersion = "entity-image-visual/v5"
 	// CandidateVerifierVersionPinned is the offline media-manifest verifier.
 	// It is trusted for its exact content hash, but it is not a VLM verdict.
 	CandidateVerifierVersionPinned = "media-manifest.v1/pinned"
@@ -229,6 +229,9 @@ func NormalizePersonEntityID(value string) string {
 func ValidateEntity(entity Entity) error {
 	if strings.ToUpper(strings.TrimSpace(entity.EntityType)) != EntityTypePerson {
 		return errors.New("entity image catalog: entity type must be PERSON")
+	}
+	if len(strings.Fields(strings.TrimSpace(entity.CanonicalName))) < 2 {
+		return errors.New("entity image catalog: unlinked single-token PERSON identities are not catalog eligible")
 	}
 	_, err := CanonicalizePersonIdentity(entity.CanonicalName, entity.CanonicalEntityID)
 	return err

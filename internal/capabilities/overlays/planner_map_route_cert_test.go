@@ -119,3 +119,44 @@ func TestMapItemsForSceneFallsBackToStaticPlateWhenRecertificationFails(t *testi
 		t.Fatalf("static deferred map = %+v assets=%d, want canvas-sized dynamic map without stale raster refs", items[0].Map, len(items[0].AssetRefs))
 	}
 }
+
+type fixedFlyoverResolver struct{ plate MapPlate }
+
+func (r fixedFlyoverResolver) ResolvePlate(float64, float64) (MapPlate, bool) { return r.plate, true }
+func (r fixedFlyoverResolver) ResolveFlyover(capmodel.MapCenter, capmodel.MapCenter, int, int) (MapPlate, bool) {
+	return r.plate, true
+}
+
+func TestCertifyUnitRouteRejectsRasterThatContainsPinsButNotCameraViewport(t *testing.T) {
+	places := []MapCandidate{
+		testMapCandidate(t, "west", "West", 0, -3, 100_000, 2_000_000),
+		testMapCandidate(t, "east", "East", 0, 3, 2_100_000, 2_000_000),
+	}
+	plate := MapPlate{
+		ID: "tight-flyover", License: "stub-license", Attribution: "Stub Imagery",
+		Center: capmodel.MapCenter{Latitude: 0, Longitude: 0}, Zoom: 6, Width: 5760, Height: 3240,
+		RasterDeferred: true,
+	}
+	plate.Window = geodesy.CenteredOn(0, 0, plate.Zoom, plate.Width, plate.Height)
+	for _, zoom := range []int{8, 10} {
+		plate.LODs = append(plate.LODs, MapPlate{
+			ID: plate.ID, License: plate.License, Attribution: plate.Attribution,
+			Center: plate.Center, Zoom: zoom, Width: plate.Width, Height: plate.Height,
+			Window: geodesy.CenteredOn(0, 0, zoom, plate.Width, plate.Height),
+		})
+	}
+	if !plateCoversPlaces(plate, places) {
+		t.Fatal("fixture must contain both pins in every raster")
+	}
+	from, to := routeEndpoints(places, plate.Center)
+	if plateCoversCameraMove(plate, from, to, 1920, 1080) {
+		t.Fatal("fixture's intermediate LOD must fail active viewport coverage")
+	}
+	got := certifyUnitRoute(plate, places, fixedFlyoverResolver{plate: plate}, 1920, 1080)
+	if !got.RasterDeferred || len(got.LODs) != 0 {
+		t.Fatalf("uncertified flyover ladder was retained: deferred=%t lods=%d", got.RasterDeferred, len(got.LODs))
+	}
+	if !geodesy.CenteredOn(got.Center.Latitude, got.Center.Longitude, got.Zoom, 1920, 1080).Contains(0, -3) || !geodesy.CenteredOn(got.Center.Latitude, got.Center.Longitude, got.Zoom, 1920, 1080).Contains(0, 3) {
+		t.Fatalf("static fallback does not cover both pins: center=%+v zoom=%d", got.Center, got.Zoom)
+	}
+}

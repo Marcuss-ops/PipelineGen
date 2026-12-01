@@ -34,8 +34,53 @@ func normalizeEntityMatch(value string) string {
 // pixel/visual verifier owns that decision. Requiring the canonical name in
 // every URL made the catalog drop valid portraits before the VLM could see
 // them, which is the Kaufmann zero-image failure mode.
-func PersonImageSourceIdentityFailure(canonicalName, sourceURL, _ string) string {
-	return personImageSourceNameMismatch(canonicalName, sourceURL)
+func PersonImageSourceIdentityFailure(canonicalName, sourceURL, sourcePageURL string) string {
+	if reason := personImageSourceNameMismatch(canonicalName, sourceURL); reason != "" {
+		return reason
+	}
+	return personImageSourcePageMismatch(canonicalName, sourcePageURL)
+}
+
+func personImageSourcePageMismatch(canonicalName, sourcePageURL string) string {
+	parsed, err := url.Parse(strings.TrimSpace(sourcePageURL))
+	if err != nil {
+		return ""
+	}
+	host := strings.ToLower(strings.TrimSpace(parsed.Hostname()))
+	commons := host == "commons.wikimedia.org"
+	if !commons && host != "wikipedia.org" && !strings.HasSuffix(host, ".wikipedia.org") {
+		return ""
+	}
+	if !strings.HasPrefix(parsed.Path, "/wiki/") {
+		return ""
+	}
+	title, err := url.PathUnescape(strings.TrimPrefix(parsed.Path, "/wiki/"))
+	if err != nil || title == "" {
+		return ""
+	}
+	if strings.Contains(title, ":") && !(commons && strings.HasPrefix(strings.ToLower(title), "file:")) {
+		return ""
+	}
+	title = strings.TrimPrefix(strings.TrimPrefix(title, "File:"), "file:")
+	title = strings.ReplaceAll(title, "_", " ")
+	want := strings.Fields(normalizeEntityMatch(canonicalName))
+	got := strings.Fields(normalizeEntityMatch(title))
+	if len(want) == 0 || len(got) == 0 {
+		return ""
+	}
+	for start := 0; start+len(want) <= len(got); start++ {
+		match := true
+		for i := range want {
+			if got[start+i] != want[i] {
+				match = false
+				break
+			}
+		}
+		if match {
+			return ""
+		}
+	}
+	return fmt.Sprintf("encyclopedia source page names %q, not requested person %s", title, canonicalName)
 }
 
 // PersonImageSourceIdentityPenalty returns a soft ranking penalty for a
@@ -59,7 +104,7 @@ func PersonImageSourceIdentityPenalty(canonicalName, sourceURL string) float64 {
 // verifier and later source checks.
 func personImageSourceNameMismatch(canonicalName, sourceURL string) string {
 	name := strings.Fields(normalizeEntityMatch(canonicalName))
-	if len(name) < 2 || strings.TrimSpace(sourceURL) == "" {
+	if len(name) == 0 || strings.TrimSpace(sourceURL) == "" {
 		return ""
 	}
 	parsed, err := url.Parse(strings.TrimSpace(sourceURL))
@@ -74,6 +119,12 @@ func personImageSourceNameMismatch(canonicalName, sourceURL string) string {
 	}
 	basename = strings.TrimSuffix(basename, path.Ext(basename))
 	tokens := strings.FieldsFunc(strings.ToLower(basename), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsNumber(r) })
+	if len(name) == 1 {
+		if len(tokens) > 0 && tokens[0] != name[0] && len([]rune(tokens[0])) >= 4 {
+			return fmt.Sprintf("image source filename names %q, not requested person %s", tokens[0], canonicalName)
+		}
+		return ""
+	}
 	if len(tokens) < 2 || tokens[0] != name[0] {
 		return ""
 	}

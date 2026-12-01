@@ -28,6 +28,9 @@ type Options struct {
 	// applied to places that arrive already geocoded by an earlier surface.
 	// Empty keeps the level-agnostic lookup.
 	MapLevel string
+	// AllowSentenceInitialFallback is set only when a positive map budget asks
+	// the pipeline to discover places missing from semantic annotations.
+	AllowSentenceInitialFallback bool
 }
 
 func IsPlaceEntityType(entityType string) bool { return entitytype.Is(entityType, entitytype.Place) }
@@ -124,6 +127,7 @@ func Enrich(ctx context.Context, geocoder capabilitygeocoding.Geocoder, annotati
 		}
 		request.level = constraint
 		request.mapsOnly = options[0].MapsOnly
+		request.allowSentenceInitialFallback = options[0].AllowSentenceInitialFallback
 		request.sceneTexts = options[0].SceneTexts
 		request.documentText = options[0].DocumentText
 		if request.mapsOnly {
@@ -178,7 +182,7 @@ func Enrich(ctx context.Context, geocoder capabilitygeocoding.Geocoder, annotati
 			return err
 		}
 		if request.mapsOnly {
-			if err := geocodeGroundedPlaceNames(ctx, geocoder, state, annotation, request.sceneTexts[index], request.documentText, language, request.level, index, &geoContext, request.personTokens); err != nil {
+			if err := geocodeGroundedPlaceNames(ctx, geocoder, state, annotation, request.sceneTexts[index], request.documentText, language, request.level, index, &geoContext, request.personTokens, request.allowSentenceInitialFallback); err != nil {
 				return err
 			}
 		}

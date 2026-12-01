@@ -127,6 +127,61 @@ func TestOverlaySFXIntentsRandomUsesIndexedPool(t *testing.T) {
 	}
 }
 
+func TestOverlayGroupSFXPoliciesCoverAllOverlayGroupsAndHonorDefaults(t *testing.T) {
+	plan := &capmodel.OverlayPlan{PlanID: "group-sfx", Items: []capmodel.OverlayItem{
+		{ID: "map", Kind: "map", StartMs: 100, EndMs: 1000},
+		{ID: "date", Kind: "date", TemplateID: "TIMELINE_DATE_CARD", StartMs: 1100, EndMs: 2000},
+		{ID: "number", Kind: "metric_stat_card", TemplateID: "METRIC_STAT_CARD", StartMs: 2100, EndMs: 3000},
+		{ID: "chart", Kind: "chart_card", StartMs: 3100, EndMs: 4000},
+		{ID: "entity", Kind: "entity_card", StartMs: 4100, EndMs: 5000},
+		{ID: "image", Kind: "image", StartMs: 5100, EndMs: 6000, AssetRefs: []capmodel.OverlayAssetRef{{AssetID: "img"}}},
+		{ID: "phrase", Kind: "text_phrase", StartMs: 6100, EndMs: 7000},
+	}}
+	gain, duration := -12.0, int64(400)
+	req := GenerateRequest{AudioConfig: AudioConfig{
+		RandomSFXOnImageOverlay: true, RandomSFXOnPhraseOverlay: true,
+		OverlayGroupSFX: map[string]scriptpkg.GroupSFXPolicy{
+			"default":  {Mode: "none"},
+			"maps":     {Mode: "fixed", AssetID: "map-hit", GainDB: &gain, DurationMS: &duration},
+			"dates":    {Mode: "fixed", AssetID: "date-hit"},
+			"numbers":  {Mode: "fixed", AssetID: "number-hit"},
+			"charts":   {Mode: "fixed", AssetID: "chart-hit"},
+			"entities": {Mode: "fixed", AssetID: "entity-hit"},
+			"images":   {Mode: "fixed", AssetID: "image-hit"},
+		},
+	}}
+	intents, err := overlaySFXGroupIntentsForPlan(req, plan, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(intents) != 6 {
+		t.Fatalf("intents=%+v, want six configured groups; default none must suppress legacy phrase random", intents)
+	}
+	want := map[int64]string{100: "map-hit", 1100: "date-hit", 2100: "number-hit", 3100: "chart-hit", 4100: "entity-hit", 5100: "image-hit"}
+	for _, intent := range intents {
+		if want[intent.AtMS] != intent.AssetID {
+			t.Errorf("at %d: asset=%q, want %q", intent.AtMS, intent.AssetID, want[intent.AtMS])
+		}
+		if intent.AtMS == 100 && (intent.GainDB != gain || intent.DurationMS != duration) {
+			t.Errorf("map intent=%+v, want configured gain/duration", intent)
+		}
+	}
+}
+
+func TestOverlayGroupSFXRandomFamilyUsesOnlyThatFamilyPool(t *testing.T) {
+	req := GenerateRequest{AudioConfig: AudioConfig{OverlayGroupSFX: map[string]scriptpkg.GroupSFXPolicy{
+		"default": {Mode: "none"}, "phrases": {Mode: "random", Family: "photo"},
+	}}}
+	plan := &capmodel.OverlayPlan{PlanID: "family", Items: []capmodel.OverlayItem{{ID: "p", Kind: "text_phrase", StartMs: 10, EndMs: 800}}}
+	intents, err := overlaySFXGroupIntentsForPlan(req, plan, []string{"transition-only"}, map[string][]string{"photo": {"photo-only"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(intents) != 1 || intents[0].AssetID != "photo-only" {
+		t.Fatalf("family selection=%+v, want photo-only", intents)
+	}
+}
+
 func TestOverlaySFXIntentsRandomImageLaneCoversEntityImageButNotPhrase(t *testing.T) {
 	plan := &capmodel.OverlayPlan{
 		PlanID: "plan-entity-sfx", VideoID: "video",

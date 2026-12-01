@@ -332,7 +332,7 @@ func (p *VidRushMaterializationProcessor) materializeStockBoundEntityImages(ctx 
 	cloned.Cache.ImageGeneration = "BYPASSED"
 	cloned.Cache.YouTube = "BYPASSED"
 	cloned.Cache.Binding = "STOCK_BOUND"
-	if !stockBoundEntityImageMaterializationEnabled(plan) || p.providers == nil || p.finalizer == nil {
+	if !stockBoundImageOverlaysEnabled(plan) || p.providers == nil || p.finalizer == nil {
 		cloned.Cache.InternetImages = "BYPASSED"
 		return vidRushMaterializedSegment{result: cloned}, nil
 	}
@@ -369,10 +369,18 @@ func clearStockBoundSceneImages(segment *scriptpkg.VidRushSegmentResult) {
 	segment.Assets.GeneratedImages = nil
 }
 
-func stockBoundEntityImageMaterializationEnabled(plan *scriptpkg.ResolvedGenerationPlan) bool {
-	return plan != nil && plan.MediaPlan.ProviderPolicy.InternetImages.AsBool() &&
-		plan.MediaPlan.Extraction.EntityImages.Enabled &&
-		plan.MediaPlan.Extraction.EntityImages.PerScene()
+func stockBoundImageOverlaysEnabled(plan *scriptpkg.ResolvedGenerationPlan) bool {
+	if plan == nil || !plan.MediaPlan.ProviderPolicy.InternetImages.AsBool() ||
+		plan.MediaPlan.Extraction.ImageSearchMode == mediadomain.ImageSearchModeDisabled {
+		return false
+	}
+	if plan.MediaPlan.Extraction.EntityImages.Enabled && plan.MediaPlan.Extraction.EntityImages.PerScene() {
+		return true
+	}
+	// Generic contextual image retrieval has its own request surface. It must
+	// remain available on stock-bound scenes even when risky entity portraits
+	// are disabled; the direct stock binding still owns the scene's video.
+	return plan.OverlayCategories[scriptpkg.OverlayCategoryImages] == scriptpkg.ToggleEnabled
 }
 
 func (p *VidRushMaterializationProcessor) hydrateEntityCatalogMaterialization(ctx context.Context, candidate scriptpkg.SegmentAssetCandidate) (scriptpkg.SegmentAssetCandidate, error) {

@@ -73,6 +73,17 @@ func TestValidateEntityRequiresPersonAndMatchingCanonicalName(t *testing.T) {
 	}
 }
 
+func TestValidateEntityRejectsUnlinkedSingleTokenPersonBucket(t *testing.T) {
+	err := ValidateEntity(Entity{
+		CanonicalEntityID: "person:ilary",
+		EntityType:        EntityTypePerson,
+		CanonicalName:     "Ilary",
+	})
+	if err == nil || !strings.Contains(err.Error(), "single-token") {
+		t.Fatalf("single-token entity validation error = %v, want catalog eligibility rejection", err)
+	}
+}
+
 func TestValidateMaterializationRejectsInvalidContentSHA(t *testing.T) {
 	materialization := Materialization{CandidateID: 1, Status: MaterializationStatusPending}
 	if err := ValidateMaterialization(materialization); err != nil {

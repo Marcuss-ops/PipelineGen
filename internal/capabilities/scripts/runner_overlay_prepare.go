@@ -124,10 +124,11 @@ func (r *Runner) runVidRushJoinAndPrepare(ctx context.Context, runID string, req
 		// region names appearing in the spoken scene text.
 		wantMaps := requestWantsMaps(req)
 		if err := r.geocodePlaceAnnotations(ctx, geocoded, string(req.SourceLanguage), geocodeOptions{
-			SceneTexts:   sceneTexts,
-			DocumentText: req.Source.SourceText,
-			MapsOnly:     wantMaps,
-			MapLevel:     requestedMapLevel(req),
+			SceneTexts:                   sceneTexts,
+			DocumentText:                 req.Source.SourceText,
+			MapsOnly:                     wantMaps,
+			MapLevel:                     requestedMapLevel(req),
+			AllowSentenceInitialFallback: requestHasPositiveMapBudget(req),
 		}); err != nil {
 			return vidRushPrepareResult{}, err
 		}
@@ -493,7 +494,11 @@ func requestedMapLevel(req contract.GenerateRequest) string {
 }
 
 func requestWantsMaps(req contract.GenerateRequest) bool {
-	if req.MapsOnly || req.MaxMapOverlays > 0 {
+	return req.MapsOnly || requestHasPositiveMapBudget(req)
+}
+
+func requestHasPositiveMapBudget(req contract.GenerateRequest) bool {
+	if req.MaxMapOverlays > 0 {
 		return true
 	}
 	for _, lane := range []string{"maps", "one_map", "two_maps"} {

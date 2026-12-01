@@ -156,10 +156,10 @@ var capitalizedNameRE = regexp.MustCompile(`(?:[A-ZÀ-ÖØ-Þ][\p{L}\p{M}'’’
 // journey narration). It runs only for an explicit maps-only request and only
 // accepts names that the configured geocoder classifies at a geographic level.
 func GeocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding.Geocoder, resolved map[string]capabilitygeocoding.Result, annotation *scriptpkg.SceneAnnotations, text, language string, sceneIndex int, geoContext *capabilitygeocoding.Context) error {
-	return geocodeGroundedPlaceNames(ctx, geocoder, &enrichState{resolved: resolved}, annotation, text, "", language, "", sceneIndex, geoContext, nil)
+	return geocodeGroundedPlaceNames(ctx, geocoder, &enrichState{resolved: resolved}, annotation, text, "", language, "", sceneIndex, geoContext, nil, false)
 }
 
-func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding.Geocoder, state *enrichState, annotation *scriptpkg.SceneAnnotations, text, documentText, language, level string, sceneIndex int, geoContext *capabilitygeocoding.Context, personTokens map[string]struct{}) error {
+func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding.Geocoder, state *enrichState, annotation *scriptpkg.SceneAnnotations, text, documentText, language, level string, sceneIndex int, geoContext *capabilitygeocoding.Context, personTokens map[string]struct{}, allowSentenceInitialFallback bool) error {
 	if annotation == nil || strings.TrimSpace(text) == "" {
 		return nil
 	}
@@ -202,21 +202,24 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 		if _, ok := ignored[key]; ok {
 			continue
 		}
-		// A map lookup needs semantic grounding or a nearby spatial cue. This
-		// excludes isolated title fragments such as "Hall" from "Hall of Fame".
+		// A map lookup needs semantic grounding or a nearby spatial cue. A
+		// requested map may also recover a sentence-initial place that the NER
+		// omitted ("Pavia apre il racconto"), while curated administrative
+		// regions such as "La Toscana" are valid without a locative preposition.
+		// Exclusions and person-name evidence below still apply before lookup.
 		if fixedNonPlaceFragment(text, span[0], span[1]) {
 			continue
 		}
-		// This recovery path only handles names omitted by semantic extraction.
-		// Capitalization is not enough to send a span to a public geocoder:
-		// require a single city-like token immediately governed by an explicit
-		// spatial relation ("a Roma", "da Torino", "in London"). Multiword
-		// names must arrive as semantic place entities; otherwise show no pin.
-		if len(strings.Fields(name)) != 1 || (!hasGeographicCueBefore(text, span[0], language) && explicitFollowingPlaceName(documentText, name) == "") {
+		knownRegion := isKnownAdministrativeRegion(name, language)
+		sentenceInitial := allowSentenceInitialFallback && isSentenceInitial(span[0], text)
+		// The geocoder is the final place classifier, so grounded multiword
+		// names can be recovered too. A name needs a locative cue, an explicit
+		// map-request sentence start, a curated region identity, or a clear
+		// coordination with a place already introduced by a locative cue.
+		if !hasGeographicCueBefore(text, span[0], language) && explicitFollowingPlaceName(documentText, name) == "" && !sentenceInitial && !knownRegion && !hasKnownGeoAnchorBefore(text, span[0], language) && !hasCoordinatedGeographicCue(text, span[0], language) {
 			continue
 		}
-		// Sentence-start capitalized prose is not a place name. Multiword
-		// proper names and single words after geographic cues remain eligible.
+		// Very short sentence-initial words are especially likely to be prose.
 		if len(strings.Fields(name)) == 1 && len(name) < 4 {
 			continue
 		}
@@ -226,7 +229,8 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 		if len(name) > 1 && name == strings.ToUpper(name) {
 			continue
 		}
-		if IgnoredMapCandidate(exclusions, name, language) || groundedPersonName(annotation, name) || personNameToken(personTokens, name) {
+		personTokenConflict := personNameToken(personTokens, name) && !hasExplicitGeographicUse(text, name, language)
+		if IgnoredMapCandidate(exclusions, name, language) || groundedPersonName(annotation, name) || personTokenConflict {
 			continue
 		}
 		if _, ok := seen[key]; ok {
@@ -316,6 +320,90 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 	return nil
 }
 
+func isKnownAdministrativeRegion(name, language string) bool {
+	name = strings.ToLower(strings.TrimSpace(normalizeGeocodePlaceQuery(name, language)))
+	_, ok := geoNameWordSet(language, "admin_regions")[name]
+	return ok
+}
+
+func hasKnownGeoAnchorBefore(text string, candidateStart int, language string) bool {
+	for _, span := range capitalizedNameRE.FindAllStringIndex(text, -1) {
+		if span[0] >= candidateStart {
+			break
+		}
+		name := normalizeGeocodePlaceQuery(text[span[0]:span[1]], language)
+		key := strings.ToLower(strings.TrimSpace(name))
+		if isKnownAdministrativeRegion(name, language) {
+			return true
+		}
+		if _, ok := geoNameWordSet(language, "country_names")[key]; ok {
+			return true
+		}
+	}
+	return false
+}
+
+func isSentenceInitial(start int, text string) bool {
+	if start < 0 || start > len(text) {
+		return false
+	}
+	prefix := strings.TrimSpace(text[:start])
+	if prefix == "" {
+		return true
+	}
+	last := prefix[len(prefix)-1]
+	return last == '.' || last == '!' || last == '?' || last == ':' || last == ';'
+}
+
+func hasCoordinatedGeographicCue(text string, candidateStart int, language string) bool {
+	if candidateStart <= 0 || candidateStart > len(text) {
+		return false
+	}
+	for _, span := range capitalizedNameRE.FindAllStringIndex(text, -1) {
+		if span[0] >= candidateStart || !hasGeographicCueBefore(text, span[0], language) {
+			continue
+		}
+		gap := text[span[1]:candidateStart]
+		for _, nested := range capitalizedNameRE.FindAllStringIndex(gap, -1) {
+			gap = gap[:nested[0]] + strings.Repeat(" ", nested[1]-nested[0]) + gap[nested[1]:]
+		}
+		gap = strings.ToLower(strings.TrimSpace(gap))
+		gap = strings.ReplaceAll(gap, ",", " ")
+		gap = strings.Join(strings.Fields(gap), " ")
+		switch gap {
+		case "", "e", "ed", "and", "&":
+			return true
+		}
+	}
+	return false
+}
+
+// hasExplicitGeographicUse disambiguates a token that is also a person's
+// surname elsewhere in the script. A locative relation immediately before
+// the name or an administrative qualifier immediately after it makes the
+// local geographic reading explicit.
+func hasExplicitGeographicUse(text, candidate, language string) bool {
+	if strings.TrimSpace(text) == "" || strings.TrimSpace(candidate) == "" {
+		return false
+	}
+	// Keep byte offsets in the original UTF-8 surface; case folding can change
+	// byte length for some Unicode letters.
+	start := strings.Index(text, candidate)
+	if start < 0 {
+		return false
+	}
+	if hasGeographicCueBefore(text, start, language) {
+		return true
+	}
+	rest := strings.ToLower(strings.TrimSpace(text[start+len(candidate):]))
+	for _, suffix := range []string{"state", "state of", "d.c.", "dc", "district of columbia"} {
+		if strings.HasPrefix(rest, suffix) {
+			return true
+		}
+	}
+	return false
+}
+
 func fixedNonPlaceFragment(text string, start, end int) bool {
 	if start < 0 || end > len(text) || start >= end {
 		return false
@@ -355,7 +443,7 @@ func hasGeographicCueBefore(text string, start int, language string) bool {
 	var cues map[string]struct{}
 	switch lang {
 	case "it":
-		cues = map[string]struct{}{"a": {}, "ad": {}, "in": {}, "da": {}, "dal": {}, "dallo": {}, "dalla": {}, "dall'": {}, "dall’": {}, "nei": {}, "nel": {}, "nello": {}, "nella": {}, "nelle": {}, "negli": {}, "sul": {}, "sullo": {}, "sulla": {}, "sulle": {}, "allo": {}, "alla": {}, "alle": {}, "agli": {}, "verso": {}, "presso": {}, "di": {}}
+		cues = map[string]struct{}{"a": {}, "ad": {}, "in": {}, "da": {}, "dal": {}, "dallo": {}, "dalla": {}, "dall'": {}, "dall’": {}, "nei": {}, "nel": {}, "nello": {}, "nella": {}, "nelle": {}, "negli": {}, "sul": {}, "sullo": {}, "sulla": {}, "sulle": {}, "allo": {}, "alla": {}, "alle": {}, "agli": {}, "verso": {}, "presso": {}, "di": {}, "tra": {}, "fra": {}}
 	case "es":
 		cues = map[string]struct{}{"a": {}, "en": {}, "desde": {}, "hacia": {}, "hasta": {}, "cerca": {}, "del": {}, "de": {}}
 	default:

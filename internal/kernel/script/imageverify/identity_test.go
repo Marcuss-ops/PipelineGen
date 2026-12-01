@@ -35,3 +35,14 @@ func TestPersonImageSourceIdentityFailureIsDecisive(t *testing.T) {
 		}
 	}
 }
+
+func TestPersonImageSourceIdentityFailureRejectsHillaryPortraitForIlaryBlasi(t *testing.T) {
+	got := PersonImageSourceIdentityFailure(
+		"Ilary Blasi",
+		"https://upload.wikimedia.org/wikipedia/commons/2/27/Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg",
+		"https://commons.wikimedia.org/wiki/File:Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg",
+	)
+	if got == "" {
+		t.Fatal("Hillary Clinton's Wikimedia filename must not verify as Ilary Blasi")
+	}
+}

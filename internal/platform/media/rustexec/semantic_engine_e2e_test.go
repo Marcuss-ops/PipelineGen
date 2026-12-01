@@ -127,7 +127,7 @@ func TestSemanticEngineRealBinaryAnalysesWholeScript(t *testing.T) {
 	}
 	first := "Il 42% dei tecnici ha segnalato il problema, contro il 18% del gruppo di controllo."
 	second := "Il 15 marzo 2008 è la data del delitto."
-	contextQuery := "I tifosi festeggiano sugli spalti dopo la vittoria della squadra."
+	contextQuery := "Ilary Blasi festeggia con Francesco Totti allo Stadio Olimpico."
 	executor := sharedRealSemanticEngineExecutor(binary)
 	adapter, err := NewSemanticEngineAdapter(executor)
 	if err != nil {
@@ -187,9 +187,9 @@ func TestSemanticEngineRealBinaryAnalysesWholeScript(t *testing.T) {
 	if three == nil {
 		t.Fatal("scene s3 missing from semantic result")
 	}
-	// v3 entity_search is identity-only: the grounded subject surface is the
-	// query, and untyped sentence windows are deliberately not emitted.
-	sawTifosi, sawSpalti := false, false
+	// v3 entity_search is identity-only: grounded named entities are queried,
+	// while common single-token nouns are intentionally not promoted to identities.
+	sawIlary, sawTotti, sawStadio := false, false, false
 	for _, proposal := range three.Proposals {
 		if proposal.Type != "entity_search" {
 			continue
@@ -202,14 +202,16 @@ func TestSemanticEngineRealBinaryAnalysesWholeScript(t *testing.T) {
 			t.Fatalf("entity_search query %q is not a grounded identity surface", query)
 		}
 		switch query {
-		case "tifosi":
-			sawTifosi = true
-		case "spalti":
-			sawSpalti = true
+		case "Ilary Blasi":
+			sawIlary = true
+		case "Francesco Totti":
+			sawTotti = true
+		case "Stadio Olimpico":
+			sawStadio = true
 		}
 	}
-	if !sawTifosi || !sawSpalti {
-		t.Fatalf("real worker omitted grounded identity searches: %+v", three.Proposals)
+	if !sawIlary || !sawTotti || !sawStadio {
+		t.Fatalf("real worker omitted grounded named-entity searches: %+v", three.Proposals)
 	}
 	if len(three.ContextualImageQueries) != 0 {
 		t.Fatalf("untyped sentence became a contextual query: %+v", three.ContextualImageQueries)

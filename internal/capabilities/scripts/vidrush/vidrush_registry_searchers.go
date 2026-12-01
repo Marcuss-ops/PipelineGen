@@ -142,7 +142,7 @@ func (f *VidRushProviderFanout) ResolveProviders(ctx context.Context, plan *scri
 		// A stock binding owns the scene's video. The explicit entity-image
 		// policy may still fetch verified portrait overlays; keep every video
 		// provider disabled on this sidecar path.
-		if !stockBoundEntityImageMaterializationEnabled(plan) {
+		if !stockBoundImageOverlaysEnabled(plan) {
 			updated.Cache.InternetImages = "BYPASSED"
 			updated.Cache.YouTube = "BYPASSED"
 			updated.Cache.Binding = "STOCK_BOUND"
@@ -178,7 +178,7 @@ func (f *VidRushProviderFanout) ResolveProviders(ctx context.Context, plan *scri
 		if !stockBound {
 			updated.Assets.SecondaryImages = AppendProviderCandidatesUnique(updated.Assets.SecondaryImages, pinned)
 		}
-		if !stockBoundEntityImageMaterializationEnabled(plan) || !fanoutPlan.imagesEnabled {
+		if !stockBoundImageOverlaysEnabled(plan) || !fanoutPlan.imagesEnabled {
 			updated.Cache.InternetImages = MediaManifestCacheState
 			updated.Cache.InternetImagesProviderSearches = 0
 			return updated, nil

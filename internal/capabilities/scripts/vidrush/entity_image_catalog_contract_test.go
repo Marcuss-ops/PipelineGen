@@ -50,3 +50,15 @@ func TestPersonCatalogIdentityExplicitlyExcludesNonPersonEntities(t *testing.T) 
 		}
 	}
 }
+
+func TestPersonCatalogIdentityRejectsUnlinkedSingleTokenBuckets(t *testing.T) {
+	segment := scriptpkg.VidRushSegmentResult{Insights: scriptpkg.SegmentInsights{
+		Entities:                []scriptpkg.ExtractedEntity{{Value: "Ilary", Type: "PERSON", CanonicalID: "local:scene:person_03"}},
+		ImageEntityCanonicalIDs: map[string]string{"Ilary": "person:ilary"},
+	}}
+	if _, eligible, err := personCatalogIdentityForSegmentQuery(segment, "Ilary portrait"); err != nil {
+		t.Fatalf("single-token lookup: %v", err)
+	} else if eligible {
+		t.Fatal("an unlinked single-token PERSON must not create a persistent catalog bucket")
+	}
+}

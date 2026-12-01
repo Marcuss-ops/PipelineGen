@@ -1,0 +1,31 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "test-image-chains-entities-20261201",
+  "force_refresh": true,
+  "final_job": false,
+  "items": [{
+    "id": "test-image-chains-entities-20261201",
+    "project": "test-image-chains-entities-20261201",
+    "title": "Test image chain, immagini contestuali ed entity images su 2 argomenti",
+    "language": "it",
+    "source": {"type": "text", "topic": "Due ambiti distinti: calcio italiano ed esplorazione spaziale"},
+    "script_params": {
+      "source_text_verbatim": true,
+      "target_words": 100,
+      "segments": [
+        {"id": "scene-1", "kind": "narration", "topic": "Calcio italiano e protagonisti", "target_words": 50, "min_words": 30, "source_text": "Nella storia recente del calcio italiano, i nomi di Francesco Totti, Alessandro Del Piero e Gianluigi Buffon tornano insieme quando si racconta la vittoria ai Mondiali. Dalle notti allo Stadio Olimpico fino alla finale di Berlino, gli stadi pieni e la Coppa del Mondo restano immagini simboliche di quella generazione."},
+        {"id": "scene-2", "kind": "narration", "topic": "Esplorazione spaziale e astronauti", "target_words": 50, "min_words": 30, "source_text": "Nell’esplorazione spaziale moderna, astronauti come Samantha Cristoforetti, Luca Parmitano e Neil Armstrong rappresentano tappe diverse della corsa oltre l’atmosfera. Dai lanci dei razzi spaziali fino alla Stazione Spaziale Internazionale e alla superficie della Luna, ogni missione lascia fotografie iconiche nello spazio."}
+      ]
+    },
+    "max_image_overlays": 16,
+    "max_overlays_per_scene": 10,
+    "animation_counts": {"chain_enabled": 1, "chain_gap_ms": 5000, "chain_max_segments": 4, "chain_handoff_ms": 0, "chain_camera": 1},
+    "overlay_background": {"kind": "color", "color": [0.96, 0.95, 0.92, 1]},
+    "overlay_style": {"color": [0.08, 0.08, 0.08, 1]},
+    "overlay_categories": {"images": "enabled", "phrases": "disabled", "maps": "disabled", "numbers": "disabled", "quotes": "disabled", "brand_text": "disabled", "charts": "disabled", "recaps": "disabled", "titles": "disabled", "bullets": "disabled"},
+    "output": {"extract_entities": "enabled", "generate_metadata": "disabled", "generate_scene_images": "disabled", "stock_enabled": "disabled", "save_to_db": true, "generate_timeline": true, "voiceover_enabled": "enabled", "tts_rate": "0%", "render": {"enabled": true, "overlays_only": true, "require_gpu": false, "background": {"mode": "none"}, "subtitles": {"enabled": false}}},
+    "audio": {"mode": "COMBINED_TIMELINE", "timing": {"mode": "required", "boundary": "word", "formats": ["json"]}, "mix_policy": "VOICEOVER_ONLY", "overlay_group_sfx": {"default": {"mode": "none"}}},
+    "media_plan": {"mode": "hybrid", "provider_policy": {"artlist": "disabled", "youtube": "disabled", "internet_images": "enabled", "image_generation": "disabled", "geocoding": "disabled"}, "cache": {"read": true, "write": true}, "extraction": {"enabled": true, "include": ["entities"], "max_entities_per_segment": 20, "image_search_mode": "automatic", "max_image_queries_per_segment": 4, "entity_images": {"enabled": true, "required": false, "entity_types": ["PERSON"], "max_per_entity": 1, "scope": "per_scene", "upload_to_drive": false}}, "materialization": {"mode": "selected", "upload_to_drive": false, "wait_for_ready": true}, "planner": {"candidate_limit": 32, "max_images_per_scene": 6}}
+  }]
+}

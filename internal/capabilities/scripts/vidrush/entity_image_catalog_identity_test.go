@@ -49,6 +49,7 @@ func TestPersonImageSourceIdentityAllowsGenericFilenameForVisualVerification(t *
 		{name: "double escaped canonical filename", sourceURL: "https://media.example/angela%2520taccia.jpg"},
 		{name: "canonical source page without durable image URL provenance", sourceURL: "https://cdn.example/IMG_6075.jpeg", sourcePageURL: "https://news.example/angela-taccia-avvocata-sempio"},
 		{name: "unrelated Wikipedia article cannot certify a trusted portrait", sourceURL: "https://upload.wikimedia.org/wikipedia/commons/Mike_Tyson_Photo.jpg", sourcePageURL: "https://en.wikipedia.org/wiki/Mike_Tyson", wantRejected: true},
+		{name: "Hillary Commons filename cannot certify Ilary Blasi", sourceURL: "https://upload.wikimedia.org/wikipedia/commons/2/27/Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg", sourcePageURL: "https://commons.wikimedia.org/wiki/File:Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg", wantRejected: true},
 		{name: "matching Wikipedia article preserves a trusted portrait", sourceURL: "https://upload.wikimedia.org/wikipedia/commons/portrait.jpg", sourcePageURL: "https://en.wikipedia.org/wiki/Angela_Taccia", wantRejected: false},
 		{name: "generic Wikipedia topic remains eligible for visual verification", sourceURL: "https://upload.wikimedia.org/wikipedia/commons/portrait.jpg", sourcePageURL: "https://en.wikipedia.org/wiki/Miss_Black_America", wantRejected: true},
 	}
@@ -59,6 +60,29 @@ func TestPersonImageSourceIdentityAllowsGenericFilenameForVisualVerification(t *
 				t.Fatalf("identity failure = %q, want rejected=%v", got, tc.wantRejected)
 			}
 		})
+	}
+}
+
+func TestTrustedEncyclopediaIdentityRequiresCanonicalSourceEvidence(t *testing.T) {
+	wrong := scriptpkg.SegmentAssetCandidate{
+		Provider: "internet_images", RetrievalProvider: "wikimedia_commons",
+		SourceURL:     "https://upload.wikimedia.org/wikipedia/commons/2/27/Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg",
+		SourcePageURL: "https://commons.wikimedia.org/wiki/File:Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg",
+	}
+	if isTrustedEncyclopediaImageCandidate(wrong, "Ilary Blasi") {
+		t.Fatal("trusted Wikimedia provenance bypassed the canonical identity mismatch")
+	}
+	matching := scriptpkg.SegmentAssetCandidate{
+		Provider: "internet_images", RetrievalProvider: "wikimedia_commons",
+		SourceURL:     "https://upload.wikimedia.org/wikipedia/commons/portrait.jpg",
+		SourcePageURL: "https://en.wikipedia.org/wiki/Ilary_Blasi",
+	}
+	if !isTrustedEncyclopediaImageCandidate(matching, "Ilary Blasi") {
+		t.Fatal("matching encyclopedia identity should remain eligible for the trusted-source path")
+	}
+	matching.SourcePageURL = ""
+	if isTrustedEncyclopediaImageCandidate(matching, "Ilary Blasi") {
+		t.Fatal("generic Wikimedia filename without a matching source page bypassed visual verification")
 	}
 }
 

@@ -91,7 +91,7 @@ func TestGroundedNameRecoveryRequiresSpatialCueAndSingleToken(t *testing.T) {
 	text := "Totti ha citato Passaparola, Le Iene e Grande Fratello Vip; poi si trasferì a Roma."
 	annotation := &scriptpkg.SceneAnnotations{}
 	geocoder := &levelRecordingGeocoder{}
-	if err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}}, annotation, text, "", "it", "", 0, nil, nil); err != nil {
+	if err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}}, annotation, text, "", "it", "", 0, nil, nil, false); err != nil {
 		t.Fatalf("grounded-name recovery: %v", err)
 	}
 	if len(geocoder.calls) != 1 || geocoder.calls[0].Query != "Roma" {
@@ -112,5 +112,37 @@ func TestItalianFootballClubAliasLaRomaIsNotGeocoded(t *testing.T) {
 	}
 	if annotation.PrimaryEntities[0].Geo != nil {
 		t.Fatalf("club alias received geographic coordinates: %+v", annotation.PrimaryEntities[0].Geo)
+	}
+}
+
+func TestGroundedNameRecoveryInheritsLocativeCueAcrossPlaceCoordination(t *testing.T) {
+	installMapLevelLexicon(t)
+	text := "Il racconto parte tra Roma, Firenze e Milano."
+	annotation := &scriptpkg.SceneAnnotations{}
+	geocoder := &levelRecordingGeocoder{}
+	if err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}}, annotation, text, "", "it", "municipality", 0, nil, nil, false); err != nil {
+		t.Fatalf("grounded-name recovery: %v", err)
+	}
+	got := make(map[string]bool)
+	for _, call := range geocoder.calls {
+		got[call.Query] = true
+	}
+	for _, want := range []string{"Roma", "Firenze", "Milano"} {
+		if !got[want] {
+			t.Errorf("coordinated place %q did not inherit the locative cue; calls=%+v", want, geocoder.calls)
+		}
+	}
+}
+
+func TestGroundedNameRecoveryAllowsGeocoderToClassifyMultiwordPlace(t *testing.T) {
+	installMapLevelLexicon(t)
+	text := "New York apre il racconto di viaggio."
+	annotation := &scriptpkg.SceneAnnotations{}
+	geocoder := &levelRecordingGeocoder{}
+	if err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}}, annotation, text, "", "it", "municipality", 0, nil, nil, true); err != nil {
+		t.Fatalf("grounded-name recovery: %v", err)
+	}
+	if len(geocoder.calls) != 1 || geocoder.calls[0].Query != "New York" {
+		t.Fatalf("geocoder calls = %+v, want a candidate New York for geographic classification", geocoder.calls)
 	}
 }

@@ -90,10 +90,38 @@ func certifyUnitRoute(plate MapPlate, places []MapCandidate, resolver PlateResol
 	}
 	from, to := routeEndpoints(places, plate.Center)
 	certified, ok := flyovers.ResolveFlyover(from, to, canvasWidth, canvasHeight)
-	if !ok || len(certified.LODs) == 0 || !plateTextMatches(plate, certified) || !plateCoversPlaces(certified, places) {
+	if !ok || len(certified.LODs) == 0 || !plateTextMatches(plate, certified) || !plateCoversPlaces(certified, places) || !plateCoversCameraMove(certified, from, to, canvasWidth, canvasHeight) {
 		return staticPlateForPlaces(plate, places, canvasWidth, canvasHeight)
 	}
 	return certified
+}
+
+// plateCoversCameraMove proves the viewport coverage of every raster over the
+// exact zoom range where it is visible, including cross-fade bands. Pin
+// containment alone is insufficient: the basemap can contain every endpoint
+// while the moving camera still exposes pixels outside an intermediate LOD.
+func plateCoversCameraMove(plate MapPlate, from, to capmodel.MapCenter, canvasWidth, canvasHeight int) bool {
+	if len(plate.LODs) == 0 || canvasWidth <= 0 || canvasHeight <= 0 {
+		return false
+	}
+	windows := make([]geodesy.Window, 0, len(plate.LODs)+1)
+	zooms := make([]int, 0, len(plate.LODs)+1)
+	windows = append(windows, plate.Window)
+	zooms = append(zooms, plate.Zoom)
+	for _, lod := range plate.LODs {
+		windows = append(windows, geodesy.CenteredOn(lod.Center.Latitude, lod.Center.Longitude, lod.Zoom, lod.Width, lod.Height))
+		zooms = append(zooms, lod.Zoom)
+	}
+	startZoom, endZoom := float64(plate.Zoom), float64(plate.LODs[len(plate.LODs)-1].Zoom)
+	fromPoint := geodesy.Point{Latitude: from.Latitude, Longitude: from.Longitude}
+	toPoint := geodesy.Point{Latitude: to.Latitude, Longitude: to.Longitude}
+	for index, window := range windows {
+		low, high := flyoverActiveZoomRange(index, zooms, startZoom, endZoom)
+		if !window.CoversMove(fromPoint, toPoint, startZoom, endZoom, low, high, canvasWidth, canvasHeight) {
+			return false
+		}
+	}
+	return true
 }
 
 func staticPlateForPlaces(plate MapPlate, places []MapCandidate, canvasWidth, canvasHeight int) MapPlate {

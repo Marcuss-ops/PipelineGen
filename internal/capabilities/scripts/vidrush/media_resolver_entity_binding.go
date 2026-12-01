@@ -13,6 +13,7 @@ package vidrush
 import (
 	"strings"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/images/entitycatalog"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters/imagegate"
 
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
@@ -86,6 +87,7 @@ func projectEntityImageBindings(spec scriptpkg.SpecSceneOutput, segments []scrip
 	// reuse it in every scene: per_scene controls overlay placement, not the
 	// obligation to find N distinct photos of one face.
 	usedCandidates := make(map[string]struct{})
+	personNames := scriptWidePersonNames(spec, segments)
 	for i := range out.Scenes {
 		if out.Scenes[i].Annotations == nil {
 			continue
@@ -105,6 +107,7 @@ func projectEntityImageBindings(spec scriptpkg.SpecSceneOutput, segments []scrip
 				entity.Image = missingEntityImageBinding(previousImage, "SEGMENT_MISSING")
 				return
 			}
+			canonicalizeScriptPersonAlias(entity, personNames)
 			variantSeed := strings.TrimSpace(out.Scenes[i].ID) + "|" + entityImageIdentity(*entity)
 			candidate, ok := findEntityImageCandidateFrom(*entity, *seg, variantSeed, usedCandidates)
 			if !ok {
@@ -155,7 +158,7 @@ func projectEntityImageBindings(spec scriptpkg.SpecSceneOutput, segments []scrip
 					SHA256: asset.ResolveContentAddress(candidate.ContentSHA256),
 				}
 			} else {
-				entity.Image = missingEntityImageBinding(previousImage, entityImageFailureReason(*entity, *seg), entityImageSearchQuery(*entity, *seg))
+				entity.Image = missingEntityImageBinding(previousImage, entityImageFailureReason(*entity, *seg), entityImageSearchQuery(*entity, *seg, personNames...))
 			}
 		}
 		for entityIndex := range out.Scenes[i].Annotations.PrimaryEntities {
@@ -213,13 +216,14 @@ func missingEntityImageBinding(previous *scriptpkg.EntityImageBinding, reason st
 	return binding
 }
 
-func entityImageSearchQuery(entity scriptpkg.AnnotatedEntity, seg scriptpkg.VidRushSegmentResult) string {
+func entityImageSearchQuery(entity scriptpkg.AnnotatedEntity, seg scriptpkg.VidRushSegmentResult, scriptWideNames ...string) string {
 	want := normalizeEntityMatch(entity.CanonicalName)
 	if want == "" {
 		want = normalizeEntityMatch(entity.Text)
 	}
 	for query, canonicalID := range seg.Insights.ImageEntityCanonicalIDs {
-		if normalizeEntityMatch(query) == want && canonicalID != "" {
+		if normalizeEntityMatch(query) == want && canonicalID != "" &&
+			(len(strings.Fields(query)) > 1 || strings.HasPrefix(strings.ToLower(strings.TrimSpace(canonicalID)), "wd:")) {
 			return strings.TrimSpace(query)
 		}
 	}
@@ -235,25 +239,167 @@ func entityImageSearchQuery(entity scriptpkg.AnnotatedEntity, seg scriptpkg.VidR
 	if !strings.EqualFold(strings.TrimSpace(entity.Type), "PERSON") || len(strings.Fields(query)) != 1 {
 		return query
 	}
-	if strings.TrimSpace(entity.CanonicalEntityID) != "" {
+	canonicalID := strings.ToLower(strings.TrimSpace(entity.CanonicalEntityID))
+	if strings.HasPrefix(canonicalID, "wd:") {
 		return query
 	}
 	token := normalizeEntityMatch(query)
+	var fullNames []string
+	seenNames := make(map[string]struct{})
+	addName := func(value string) {
+		value = strings.TrimSpace(value)
+		if len(strings.Fields(value)) < 2 || !entityQueryContainsToken(value, token) {
+			return
+		}
+		key := normalizeEntityMatch(value)
+		if _, ok := seenNames[key]; ok {
+			return
+		}
+		seenNames[key] = struct{}{}
+		fullNames = append(fullNames, value)
+	}
 	for _, other := range seg.Insights.Entities {
 		if !strings.EqualFold(strings.TrimSpace(other.Type), "PERSON") {
 			continue
 		}
-		value := strings.TrimSpace(other.Value)
-		if len(strings.Fields(value)) > 1 && entityQueryContainsToken(value, token) {
-			return value
-		}
+		addName(other.Value)
 	}
 	for candidateQuery := range seg.Insights.ImageEntityCanonicalIDs {
-		if len(strings.Fields(candidateQuery)) > 1 && entityQueryContainsToken(candidateQuery, token) {
-			return strings.TrimSpace(candidateQuery)
+		addName(candidateQuery)
+	}
+	for _, name := range scriptWideNames {
+		addName(name)
+	}
+	if len(fullNames) != 1 {
+		return ""
+	}
+	return fullNames[0]
+}
+
+func scriptWidePersonNames(spec scriptpkg.SpecSceneOutput, segments []scriptpkg.VidRushSegmentResult) []string {
+	seen := make(map[string]struct{})
+	var names []string
+	add := func(value, kind string) {
+		value = strings.TrimSpace(value)
+		if !strings.EqualFold(strings.TrimSpace(kind), "PERSON") || len(strings.Fields(value)) < 2 {
+			return
+		}
+		key := normalizeEntityMatch(value)
+		if key == "" {
+			return
+		}
+		if _, ok := seen[key]; ok {
+			return
+		}
+		seen[key] = struct{}{}
+		names = append(names, value)
+	}
+	for _, scene := range spec.Scenes {
+		if scene.Annotations == nil {
+			continue
+		}
+		for _, entity := range append(append([]scriptpkg.AnnotatedEntity(nil), scene.Annotations.PrimaryEntities...), scene.Annotations.SecondaryEntities...) {
+			name := entity.CanonicalName
+			if strings.TrimSpace(name) == "" {
+				name = entity.Text
+			}
+			add(name, entity.Type)
 		}
 	}
-	return ""
+	for _, segment := range segments {
+		for _, entity := range segment.Insights.Entities {
+			add(entity.Value, entity.Type)
+		}
+	}
+	return names
+}
+
+// hydrateScriptWidePersonAliases restores a full PERSON identity discovered
+// elsewhere in the script before per-scene image discovery and cataloging.
+// Scene-local semantic extraction can emit a local:... id for a short alias
+// even though the script-wide plan already resolved that alias to one full
+// name. Only a unique full-name match is propagated.
+func hydrateScriptWidePersonAliases(spec scriptpkg.SpecSceneOutput, segment *scriptpkg.VidRushSegmentResult) {
+	if segment == nil {
+		return
+	}
+	names := scriptWidePersonNames(spec, nil)
+	if segment.Insights.ImageEntityCanonicalIDs == nil {
+		segment.Insights.ImageEntityCanonicalIDs = make(map[string]string)
+	}
+	if segment.Insights.ImageEntityCanonicalNames == nil {
+		segment.Insights.ImageEntityCanonicalNames = make(map[string]string)
+	}
+	for index := range segment.Insights.Entities {
+		entity := &segment.Insights.Entities[index]
+		if !strings.EqualFold(strings.TrimSpace(entity.Type), "PERSON") || len(strings.Fields(strings.TrimSpace(entity.Value))) != 1 {
+			continue
+		}
+		alias := strings.TrimSpace(entity.Value)
+		token := normalizeEntityMatch(alias)
+		var matches []string
+		for _, full := range names {
+			if entityQueryContainsToken(full, token) {
+				matches = append(matches, full)
+			}
+		}
+		if len(matches) != 1 {
+			continue
+		}
+		identity, err := entitycatalog.CanonicalizePersonName(matches[0])
+		if err != nil {
+			continue
+		}
+		segment.Insights.ImageEntityCanonicalIDs[alias] = identity.CanonicalEntityID
+		segment.Insights.ImageEntityCanonicalNames[alias] = matches[0]
+		segment.Insights.ImageEntityCanonicalIDs[matches[0]] = identity.CanonicalEntityID
+		segment.Insights.ImageEntityCanonicalNames[matches[0]] = matches[0]
+		entity.Value = matches[0]
+		entity.CanonicalID = identity.CanonicalEntityID
+		entity.SearchIntents = []string{matches[0]}
+		present := false
+		for _, candidate := range segment.Insights.Entities {
+			if strings.EqualFold(strings.TrimSpace(candidate.Type), "PERSON") && normalizeEntityMatch(candidate.Value) == normalizeEntityMatch(matches[0]) {
+				present = true
+				break
+			}
+		}
+		if !present {
+			segment.Insights.Entities = append(segment.Insights.Entities, scriptpkg.ExtractedEntity{
+				Value: matches[0], Type: "PERSON", CanonicalID: identity.CanonicalEntityID,
+				SearchIntents: []string{matches[0]},
+			})
+		}
+	}
+}
+
+func canonicalizeScriptPersonAlias(entity *scriptpkg.AnnotatedEntity, names []string) {
+	if entity == nil || !strings.EqualFold(strings.TrimSpace(entity.Type), "PERSON") {
+		return
+	}
+	name := strings.TrimSpace(entity.CanonicalName)
+	if name == "" {
+		name = strings.TrimSpace(entity.Text)
+	}
+	if len(strings.Fields(name)) != 1 {
+		return
+	}
+	token := normalizeEntityMatch(name)
+	var matches []string
+	for _, full := range names {
+		if entityQueryContainsToken(full, token) {
+			matches = append(matches, full)
+		}
+	}
+	if len(matches) != 1 {
+		return
+	}
+	identity, err := entitycatalog.CanonicalizePersonName(matches[0])
+	if err != nil {
+		return
+	}
+	entity.CanonicalName = matches[0]
+	entity.CanonicalEntityID = identity.CanonicalEntityID
 }
 
 // entityQueryContainsToken compares whole normalized tokens, so "Natalia"

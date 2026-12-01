@@ -50,9 +50,10 @@ func TestSemanticEngineRealBinaryKeepsPolishInflectedSurfaceGrounded(t *testing.
 	if err != nil {
 		t.Fatal(err)
 	}
+	text := "Prezydent opowiadał o Krakowie po zakończeniu nagrania."
 	semanticScript, err := adapter.SemanticScript(context.Background(), "pl", []scriptgen.SemanticSceneInput{{
 		SceneID: "pokoju",
-		Text:    "Proszę zamknąć drzwi w pokoju po zakończeniu nagrania.",
+		Text:    text,
 	}})
 	if err != nil {
 		t.Fatalf("Polish inflected identity projection failed: %v", err)
@@ -61,16 +62,39 @@ func TestSemanticEngineRealBinaryKeepsPolishInflectedSurfaceGrounded(t *testing.
 	if bundle == nil || len(semanticScript.Identities) == 0 {
 		t.Fatalf("expected Polish scene identities, got %+v", bundle)
 	}
+	var foundInflectedPlace bool
 	for _, identity := range semanticScript.Identities {
-		grounded := false
 		for _, mention := range identity.Mentions {
-			if mention.Surface == identity.CanonicalSurface {
-				grounded = true
-				break
+			if mention.Surface == "Krakowie" && mention.Start >= 0 && mention.End <= len(text) && text[mention.Start:mention.End] == mention.Surface {
+				foundInflectedPlace = true
 			}
 		}
-		if !grounded {
-			t.Errorf("canonical surface %q has no grounded mention: %+v", identity.CanonicalSurface, identity.Mentions)
-		}
+	}
+	if !foundInflectedPlace {
+		t.Fatalf("Polish inflected place surface was not grounded in the source text: %+v", semanticScript.Identities)
+	}
+}
+
+func TestSemanticEngineRealBinaryAcceptsEmptyEntityProjection(t *testing.T) {
+	binary := resolveSemanticEngineBinary()
+	if binary == "" {
+		t.Skip("semantic-engine binary not installed; set VELOX_RUST_SEMANTIC_ENGINE_PATH")
+	}
+	adapter, err := NewSemanticEngineAdapter(sharedRealSemanticEngineExecutor(binary))
+	if err != nil {
+		t.Fatal(err)
+	}
+	semanticScript, err := adapter.SemanticScript(context.Background(), "pl", []scriptgen.SemanticSceneInput{{
+		SceneID: "no-entities",
+		Text:    "Proszę zamknąć drzwi w pokoju po zakończeniu nagrania.",
+	}})
+	if err != nil {
+		t.Fatalf("real semantic-engine rejected an empty v3 entity projection: %v", err)
+	}
+	if semanticScript.Scenes["no-entities"] == nil {
+		t.Fatalf("empty-entity scene missing from semantic result: %+v", semanticScript.Scenes)
+	}
+	if len(semanticScript.Identities) != 0 {
+		t.Fatalf("fixture unexpectedly produced identities: %+v", semanticScript.Identities)
 	}
 }

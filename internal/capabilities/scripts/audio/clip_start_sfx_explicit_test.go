@@ -86,3 +86,40 @@ func TestRandomClipStartSFXExcludesExplicitClips(t *testing.T) {
 		t.Fatalf("random cue = %+v, want clip-b at 4000ms", intents[0])
 	}
 }
+
+func TestClipStartGroupSFXFixedOverridesRandomAndRespectsPins(t *testing.T) {
+	duration, gain := int64(500), -12.0
+	policies := map[string]scriptpkg.GroupSFXPolicy{
+		"default": {Mode: "none"},
+		"clips":   {Mode: "fixed", AssetID: "fixed-cue", DurationMS: &duration, GainDB: &gain},
+	}
+	intents := ClipStartGroupSFXIntents(explicitClipSFXTimeline(), policies, true, nil, nil, []string{"intro-a"})
+	if len(intents) != 2 {
+		t.Fatalf("intents=%+v, want fixed cue on two unpinned clips", intents)
+	}
+	for i, wantAt := range []int64{2000, 4000} {
+		if intents[i].AssetID != "fixed-cue" || intents[i].AtMS != wantAt || intents[i].DurationMS != duration || intents[i].GainDB != gain {
+			t.Errorf("intent[%d]=%+v", i, intents[i])
+		}
+	}
+}
+
+func TestClipStartGroupSFXNoneOverridesLegacyAndFamilyIsRestricted(t *testing.T) {
+	timeline := explicitClipSFXTimeline()
+	if got := ClipStartGroupSFXIntents(timeline, map[string]scriptpkg.GroupSFXPolicy{"default": {Mode: "none"}}, true, []string{"legacy"}, nil, nil); len(got) != 0 {
+		t.Fatalf("none policy emitted cues: %+v", got)
+	}
+	policy := map[string]scriptpkg.GroupSFXPolicy{"clips": {Mode: "random", Family: "photo"}}
+	got := ClipStartGroupSFXIntents(timeline, policy, false, []string{"transition-only"}, map[string][]string{"photo": {"photo-only"}}, nil)
+	if len(got) != 3 {
+		t.Fatalf("family cues=%+v, want one per real clip", got)
+	}
+	for _, cue := range got {
+		if cue.AssetID != "photo-only" {
+			t.Errorf("cue=%+v escaped photo family", cue)
+		}
+	}
+	if got := ClipStartGroupSFXIntents(timeline, policy, false, []string{"transition-only"}, nil, nil); len(got) != 0 {
+		t.Fatalf("missing family pool fell back outside family: %+v", got)
+	}
+}

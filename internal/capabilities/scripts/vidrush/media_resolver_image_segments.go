@@ -58,13 +58,14 @@ func (p *MediaResolverImageStage) processInternetImageSegmentsPhase(ctx context.
 	var warnings []string
 	for _, seg := range input.VidRushSegments {
 		updated := CloneVidRushSegmentResult(seg)
+		hydrateScriptWidePersonAliases(input.SpecScene, &updated)
 		if imageSearchMode == mediadomain.ImageSearchModeDisabled {
 			updated.Cache.InternetImages = "BYPASSED"
 			updatedSegments = append(updatedSegments, updated)
 			continue
 		}
 		stockBound := scriptpkg.SceneHasDirectStockBinding(input.SpecScene, input.StockBindings, seg.SceneID, seg.SegmentID, seg.Position)
-		if (stockBound && !stockBoundEntityImageMaterializationEnabled(plan)) ||
+		if (stockBound && !stockBoundImageOverlaysEnabled(plan)) ||
 			(!stockBound && !sceneAllowsMediaSearch(input.SpecScene, seg.SceneID, seg.SegmentID, seg.Position)) {
 			updated.Cache.InternetImages = "BYPASSED"
 			updatedSegments = append(updatedSegments, updated)

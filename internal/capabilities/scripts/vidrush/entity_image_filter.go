@@ -225,7 +225,8 @@ func personImageEncyclopediaPageMismatch(canonicalName, sourcePageURL string) st
 		return ""
 	}
 	host := strings.ToLower(strings.TrimSpace(parsed.Hostname()))
-	if host != "wikipedia.org" && !strings.HasSuffix(host, ".wikipedia.org") {
+	commons := host == "commons.wikimedia.org"
+	if !commons && host != "wikipedia.org" && !strings.HasSuffix(host, ".wikipedia.org") {
 		return ""
 	}
 	const articlePrefix = "/wiki/"
@@ -233,9 +234,13 @@ func personImageEncyclopediaPageMismatch(canonicalName, sourcePageURL string) st
 		return ""
 	}
 	title, err := url.PathUnescape(strings.TrimPrefix(parsed.Path, articlePrefix))
-	if err != nil || title == "" || strings.Contains(title, ":") {
+	if err != nil || title == "" {
 		return ""
 	}
+	if strings.Contains(title, ":") && !(commons && strings.HasPrefix(strings.ToLower(title), "file:")) {
+		return ""
+	}
+	title = strings.TrimPrefix(strings.TrimPrefix(title, "File:"), "file:")
 	title = strings.ReplaceAll(title, "_", " ")
 	want := strings.Fields(normalizeEntityMatch(canonicalName))
 	got := strings.Fields(normalizeEntityMatch(title))
@@ -292,6 +297,12 @@ func PersonImageSourceIdentityPenalty(canonicalName, sourceURL string) float64 {
 
 func personQueryContainsCanonicalName(query, canonicalName string) bool {
 	want := strings.Fields(normalizeEntityMatch(canonicalName))
+	if parsed, err := url.Parse(strings.TrimSpace(query)); err == nil && parsed.Host != "" {
+		query = strings.TrimPrefix(parsed.Path, "/wiki/")
+		query = path.Base(query)
+	}
+	query = strings.TrimSuffix(query, path.Ext(query))
+	query = strings.NewReplacer("_", " ", "-", " ").Replace(query)
 	got := strings.Fields(normalizeEntityMatch(query))
 	if len(want) == 0 || len(got) < len(want) {
 		return false
@@ -416,6 +427,9 @@ func personCatalogIdentityForSegmentQuery(segment scriptpkg.VidRushSegmentResult
 		}
 	}
 	if exactEntityName != "" {
+		if len(strings.Fields(exactEntityName)) < 2 {
+			return entitycatalog.PersonIdentity{}, false, nil
+		}
 		identity, err := entitycatalog.CanonicalizePersonNameWithAliases(exactEntityName, aliasGraph)
 		return identity, err == nil, err
 	}
@@ -453,12 +467,15 @@ func personCatalogIdentityForSegmentQuery(segment scriptpkg.VidRushSegmentResult
 		return entitycatalog.PersonIdentity{}, false, nil
 	}
 	if bestName != "" {
-		if candidates := aliasGraph.Candidates(bestName); len(candidates) > 1 {
-			return entitycatalog.PersonIdentity{CanonicalName: bestName, Unresolved: true, Candidates: candidates}, false, entitycatalog.ErrAmbiguousPersonName
-		}
 		canonicalName := canonicalImageEntityName(segment, bestName)
 		if canonicalName == "" {
 			canonicalName = bestName
+		}
+		if len(strings.Fields(canonicalName)) < 2 {
+			return entitycatalog.PersonIdentity{}, false, nil
+		}
+		if candidates := aliasGraph.Candidates(bestName); len(candidates) > 1 {
+			return entitycatalog.PersonIdentity{CanonicalName: bestName, Unresolved: true, Candidates: candidates}, false, entitycatalog.ErrAmbiguousPersonName
 		}
 		identity, err := entitycatalog.CanonicalizePersonIdentityWithAliases(canonicalName, bestID, aliasGraph)
 		return identity, err == nil, err
@@ -479,6 +496,9 @@ func personCatalogIdentityForSegmentQuery(segment scriptpkg.VidRushSegmentResult
 		}
 	}
 	if bestName != "" && bestWords > 0 {
+		if len(strings.Fields(bestName)) < 2 {
+			return entitycatalog.PersonIdentity{}, false, nil
+		}
 		identity, err := entitycatalog.CanonicalizePersonName(bestName)
 		return identity, err == nil, err
 	}
@@ -562,6 +582,9 @@ func personCatalogIdentityForQuery(spec scriptpkg.SpecSceneOutput, idx sceneIden
 			}
 			if name == "" || (normalizeEntityMatch(name) != normalizeEntityMatch(query) && normalizeEntityMatch(entity.Text) != normalizeEntityMatch(query)) {
 				continue
+			}
+			if len(strings.Fields(name)) < 2 && !strings.HasPrefix(strings.ToLower(strings.TrimSpace(entity.CanonicalEntityID)), "wd:") {
+				return entitycatalog.PersonIdentity{}, false, nil
 			}
 			identity, err := entitycatalog.CanonicalizePersonIdentity(name, entity.CanonicalEntityID)
 			if err != nil {

@@ -1,0 +1,184 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "test-sfx-overlays-clips-20261201",
+  "force_refresh": true,
+  "final_job": false,
+  "items": [
+    {
+      "id": "test-sfx-overlays-clips-20261201",
+      "project": "test-sfx-overlays-clips-20261201",
+      "title": "Test SFX random e pin espliciti su clip, immagini e frasi",
+      "language": "it",
+      "source": {
+        "type": "clips",
+        "topic": "Verifica audio SFX su clip e overlay",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_105_157_v1"
+        ]
+      },
+      "script_params": {
+        "source_text_verbatim": true,
+        "target_words": 40,
+        "segments": [
+          {
+            "id": "scene-1",
+            "kind": "narration",
+            "topic": "Clip e overlay con SFX",
+            "target_words": 40,
+            "min_words": 25,
+            "source_text": "Quando entra una fotografia di Francesco Totti o una frase chiave sullo schermo, il suono deve accompagnare esattamente l’istante di ingresso dell’overlay. Un passaggio pulito mantiene il ritmo del montaggio e rende ogni stacco immediatamente percepibile all’ascolto."
+          },
+          {
+            "id": "clip-totti",
+            "kind": "clip",
+            "topic": "Clip Totti per cue SFX di avvio",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_105_157_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Clip originale di Francesco Totti, senza voiceover.",
+            "duration_ms": 52000
+          }
+        ]
+      },
+      "max_phrase_overlays": 4,
+      "max_image_overlays": 4,
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0.96,
+          0.95,
+          0.92,
+          1
+        ]
+      },
+      "overlay_style": {
+        "color": [
+          0.08,
+          0.08,
+          0.08,
+          1
+        ]
+      },
+      "overlay_categories": {
+        "images": "enabled",
+        "phrases": "enabled",
+        "maps": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled"
+      },
+      "output": {
+        "extract_entities": "enabled",
+        "generate_metadata": "disabled",
+        "generate_scene_images": "disabled",
+        "stock_enabled": "disabled",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled",
+        "tts_rate": "0%",
+        "render": {
+          "enabled": true,
+          "overlays_only": true,
+          "require_gpu": false,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          }
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json"
+          ]
+        },
+        "mix_policy": "VOICEOVER_ONLY",
+        "random_sfx_on_clip_start": true,
+        "random_sfx_on_image_overlay": true,
+        "random_sfx_on_phrase_overlay": true,
+        "overlay_group_sfx": {
+          "default": {
+            "mode": "none"
+          },
+          "clips": {
+            "mode": "fixed",
+            "asset_id": "1hHMV6dc4yC2EsC5nTBg3mgqOtUAgw9t2",
+            "gain_db": -6,
+            "duration_ms": 250
+          },
+          "images": {
+            "mode": "fixed",
+            "asset_id": "1zdt3pqA-GO9SSAqbPuyH50c1Ljv9dkJh",
+            "gain_db": -16,
+            "duration_ms": 250
+          },
+          "phrases": {
+            "mode": "random",
+            "family": "transition",
+            "gain_db": -18,
+            "duration_ms": 250
+          }
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "artlist": "disabled",
+          "youtube": "disabled",
+          "internet_images": "enabled",
+          "image_generation": "disabled",
+          "geocoding": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "important_phrases": [
+            "Quando entra una fotografia",
+            "il ritmo del montaggio"
+          ],
+          "max_entities_per_segment": 10,
+          "image_search_mode": "automatic",
+          "max_image_queries_per_segment": 2,
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 1,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 12,
+          "max_images_per_scene": 3
+        }
+      },
+      "media_mode": "clip_only"
+    }
+  ]
+}

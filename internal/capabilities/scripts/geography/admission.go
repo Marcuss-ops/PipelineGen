@@ -38,14 +38,15 @@ type GeoAdmissionDecision struct {
 // scene text and the run-scoped refusals — cannot drift between the primary
 // list, the secondary list and the retry frames.
 type sceneAdmission struct {
-	mapsOnly     bool
-	language     string
-	level        string
-	sceneText    string
-	annotation   *scriptpkg.SceneAnnotations
-	exclusions   *MapCandidateExclusions
-	personTokens map[string]struct{}
-	state        *enrichState
+	mapsOnly                     bool
+	language                     string
+	level                        string
+	sceneText                    string
+	annotation                   *scriptpkg.SceneAnnotations
+	exclusions                   *MapCandidateExclusions
+	personTokens                 map[string]struct{}
+	allowSentenceInitialFallback bool
+	state                        *enrichState
 }
 
 // decide applies the one admission policy. requirePlace keeps the historical
@@ -63,9 +64,14 @@ func (p sceneAdmission) decide(entity scriptpkg.AnnotatedEntity, requirePlace bo
 		// particular, "Roma" in "AS Roma" must not be discarded as a fragment
 		// of the club name before the map geocoder can resolve it.
 		semanticGPE := strings.EqualFold(strings.TrimSpace(entity.Type), "GPE")
-		if !semanticGPE && (personNameFragment(p.annotation, entity.CanonicalName) ||
-			personNameToken(p.personTokens, entity.CanonicalName) ||
-			capitalizedNameFragment(p.sceneText, entity.CanonicalName)) {
+		// A GPE tag does not override a cross-scene person-name collision when
+		// this scene uses the token as a sentence subject ("Washington filed").
+		// A local locative relation or an administrative suffix is sufficient
+		// evidence to retain the geographic reading ("in Washington", "Washington State").
+		personTokenConflict := personNameToken(p.personTokens, entity.CanonicalName) &&
+			!hasExplicitGeographicUse(p.sceneText, entity.CanonicalName, p.language)
+		if personTokenConflict || (!semanticGPE && (personNameFragment(p.annotation, entity.CanonicalName) ||
+			capitalizedNameFragment(p.sceneText, entity.CanonicalName))) {
 			return GeoAdmissionDecision{Reason: GeoRejectedPersonName, ClearGeo: true}
 		}
 		if !containsGroundedPlaceName(p.sceneText, entity.CanonicalName) {
@@ -115,14 +121,15 @@ func (p sceneAdmission) prefilterOutOfLevel(annotation *scriptpkg.SceneAnnotatio
 
 // enrichRequest carries the run-scoped inputs every admission path needs.
 type enrichRequest struct {
-	geocoder     capabilitygeocoding.Geocoder
-	language     string
-	level        string
-	mapsOnly     bool
-	sceneTexts   map[int]string
-	documentText string
-	exclusions   *MapCandidateExclusions
-	personTokens map[string]struct{}
+	geocoder                     capabilitygeocoding.Geocoder
+	language                     string
+	level                        string
+	mapsOnly                     bool
+	sceneTexts                   map[int]string
+	documentText                 string
+	exclusions                   *MapCandidateExclusions
+	personTokens                 map[string]struct{}
+	allowSentenceInitialFallback bool
 }
 
 func sortedSceneIndexes(annotations map[int]*scriptpkg.SceneAnnotations) []int {
@@ -136,14 +143,15 @@ func sortedSceneIndexes(annotations map[int]*scriptpkg.SceneAnnotations) []int {
 
 func (r enrichRequest) policy(state *enrichState, annotation *scriptpkg.SceneAnnotations, sceneIndex int) sceneAdmission {
 	return sceneAdmission{
-		mapsOnly:     r.mapsOnly,
-		language:     r.language,
-		level:        r.level,
-		sceneText:    r.sceneTexts[sceneIndex],
-		annotation:   annotation,
-		exclusions:   r.exclusions,
-		personTokens: r.personTokens,
-		state:        state,
+		mapsOnly:                     r.mapsOnly,
+		language:                     r.language,
+		level:                        r.level,
+		sceneText:                    r.sceneTexts[sceneIndex],
+		annotation:                   annotation,
+		exclusions:                   r.exclusions,
+		personTokens:                 r.personTokens,
+		allowSentenceInitialFallback: r.allowSentenceInitialFallback,
+		state:                        state,
 	}
 }
 

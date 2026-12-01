@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-01  
 **Priorità:** P1 — rilascio non attribuibile  
-**Stato:** CHIUSO — rilascio R15 da worktree isolati
+**Stato:** CHIUSO — rilascio allineato e verificato live il 2026-12-01
 
 ## Sintomo
 
@@ -18,4 +18,10 @@ La prima build PipelineGen incorporava `git_dirty=true`; `/ready` rispondeva 503
 
 ## Nota operativa
 
-Per rilasciare cambi pendenti mantenendo intatto il checkout condiviso, creare una build attribuibile da un worktree isolato, includere tutte le modifiche di codice necessarie e verificare hash/binari prima del restart. Non impostare `GitDirtyOverride=false` sul binario costruito dal checkout sporco: il readiness gate deve restare autorevole.
+## Riallineamento successivo — 2026-12-01
+
+Il fix di geocodifica e i guard audio sono stati consolidati nel commit `8e4183bf26259ad5dbd75333ad468fe3cad4e347`, build `worker-calendar-v1.1.0-522-g8e4183bf2`.
+
+Verifica live: `/health=200`, `/ready=200`, `git_dirty=false`, commit `8e4183bf2`, PID `519043`; SHA-256 processo e file `refactored/bin/pipelinegen`: `a6ce1de324692dc84b7bb55be836cf35ef2cdd68e677f141a19254a850f5c72a`.
+
+Il job produttivo `job_1796119250232742232_3932e0ba` era ancora attivo al controllo e non è stato interrotto. Le modifiche test audio rimaste nel checkout non sono state eliminate. Prima di nuovi submit il checkout usato dal wrapper deve corrispondere al commit live e superare il controllo clean-tree.

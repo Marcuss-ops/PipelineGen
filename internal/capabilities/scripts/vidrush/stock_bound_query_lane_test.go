@@ -101,7 +101,7 @@ func TestStockBoundClearingKeepsEntityCandidatesAsOverlays(t *testing.T) {
 			}},
 		},
 	}
-	if !stockBoundEntityImageMaterializationEnabled(plan) {
+	if !stockBoundImageOverlaysEnabled(plan) {
 		t.Fatal("stock-bound entity-image sidecar must stay enabled for per-scene PERSON overlays")
 	}
 
@@ -120,5 +120,27 @@ func TestStockBoundClearingKeepsEntityCandidatesAsOverlays(t *testing.T) {
 	}
 	if len(segment.Assets.Candidates) != 1 || segment.Assets.Candidates[0].AssetID != "entity-image-11" {
 		t.Fatalf("stock clearing dropped the entity overlay candidates: %+v", segment.Assets.Candidates)
+	}
+}
+
+func TestStockBoundContextualImagesSurviveDisabledEntityImageLane(t *testing.T) {
+	plan := &scriptpkg.ResolvedGenerationPlan{
+		OverlayCategories: map[scriptpkg.OverlayCategory]scriptpkg.Toggle{
+			scriptpkg.OverlayCategoryImages: scriptpkg.ToggleEnabled,
+		},
+		MediaPlan: mediadomain.MediaPlanSpec{
+			ProviderPolicy: mediadomain.MediaProviderPolicy{InternetImages: mediadomain.MediaToggleEnabled},
+			Extraction: mediadomain.MediaExtractionPolicy{
+				ImageSearchMode: mediadomain.ImageSearchModeExplicitOnly,
+				EntityImages:    mediadomain.EntityImagePolicy{Enabled: false},
+			},
+		},
+	}
+	if !stockBoundImageOverlaysEnabled(plan) {
+		t.Fatal("explicit contextual image overlays must remain enabled when entity portraits are disabled")
+	}
+	plan.MediaPlan.Extraction.ImageSearchMode = mediadomain.ImageSearchModeDisabled
+	if stockBoundImageOverlaysEnabled(plan) {
+		t.Fatal("disabled image search must bypass every stock-bound image lane")
 	}
 }

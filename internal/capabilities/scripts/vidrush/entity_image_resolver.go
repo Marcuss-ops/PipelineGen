@@ -429,7 +429,7 @@ func (s *OptionalEntityImageScorer) ScoreImageCandidates(ctx context.Context, qu
 			strings.EqualFold(strings.TrimSpace(cand.SemanticStatus), entitycatalog.CandidateSemanticRejected) {
 			continue
 		}
-		if isTrustedEncyclopediaImageCandidate(*cand) {
+		if isTrustedEncyclopediaImageCandidate(*cand, query) {
 			acceptDeterministically(cand, 0.85, "deterministic identity verification confirmed (trusted source)")
 			continue
 		}
@@ -477,7 +477,11 @@ func acceptDeterministically(cand *scriptpkg.SegmentAssetCandidate, floorScore f
 	cand.QualityReason = reason
 }
 
-func isTrustedEncyclopediaImageCandidate(cand scriptpkg.SegmentAssetCandidate) bool {
+func isTrustedEncyclopediaImageCandidate(cand scriptpkg.SegmentAssetCandidate, canonicalName string) bool {
+	if personImageSourceIdentityFailure(canonicalName, cand.SourceURL, cand.SourcePageURL) != "" ||
+		(!personQueryContainsCanonicalName(cand.SourceURL, canonicalName) && !personQueryContainsCanonicalName(cand.SourcePageURL, canonicalName)) {
+		return false
+	}
 	for _, prov := range []string{cand.RetrievalProvider, cand.Provider} {
 		switch strings.ToLower(strings.TrimSpace(prov)) {
 		case "wikipedia", "wikimedia", "wikimedia_commons", "wikidata":

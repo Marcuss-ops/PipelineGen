@@ -180,6 +180,9 @@ func overlaySFXGroup(item capmodel.OverlayItem) string {
 	if strings.Contains(template, "METRIC") || strings.Contains(template, "NUMBER") || strings.Contains(kind, "number") || strings.Contains(kind, "metric") {
 		return "numbers"
 	}
+	if item.Params["chart_card"] == true || item.Params["chart_bar"] == true || strings.TrimSpace(stringValue(item.Params["chart_group_id"])) != "" {
+		return "charts"
+	}
 	if strings.Contains(kind, "map") || strings.Contains(template, "MAP") {
 		return "maps"
 	}
