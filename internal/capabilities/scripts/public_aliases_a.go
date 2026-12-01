@@ -272,14 +272,14 @@ func SearchClassFromQuery(query string) contract.SemanticSearchClass {
 // in scripts/overlayproject and the root keeps the historical names.
 
 var (
-	annotationsForLanguage   = overlayproject.AnnotationsForLanguage
-	isNumericOverlayValue    = overlayproject.IsNumericOverlayValue
-	overlaySFXIntentsForPlan = overlayproject.OverlaySFXIntentsForPlan
+	annotationsForLanguage        = overlayproject.AnnotationsForLanguage
+	isNumericOverlayValue         = overlayproject.IsNumericOverlayValue
+	overlaySFXIntentsForPlan      = overlayproject.OverlaySFXIntentsForPlan
 	overlaySFXGroupIntentsForPlan = overlayproject.OverlayGroupSFXIntentsForPlan
-	recoverNumericSuffix     = overlayproject.RecoverNumericSuffix
-	overlaySFXCueGainDB      = overlayproject.OverlaySFXCueGainDB
-	overlaySFXCueDurationMS  = overlayproject.OverlaySFXCueDurationMS
-	cleanNumericOverlayValue = overlayproject.CleanNumericOverlayValue
+	recoverNumericSuffix          = overlayproject.RecoverNumericSuffix
+	overlaySFXCueGainDB           = overlayproject.OverlaySFXCueGainDB
+	overlaySFXCueDurationMS       = overlayproject.OverlaySFXCueDurationMS
+	cleanNumericOverlayValue      = overlayproject.CleanNumericOverlayValue
 )
 
 // Package scriptgeneration — phrases_aliases.go is the facade over

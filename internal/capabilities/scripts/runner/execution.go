@@ -402,7 +402,7 @@ func (e *Execution) parallelFanOut() bool {
 		// Resolve BGM/SFX assets and materialize original clip audio in
 		// parallel with TTS. Best-effort: skip when the source is nil.
 		var prefetched *contract.AudioPrefetchResult
-		if e.host.AudioAssetSource() != nil && (len(e.req.BackgroundMusic) > 0 || len(e.req.SoundEffects) > 0 || len(e.req.ClipStartSoundEffects) > 0 || e.req.RandomSFXOnClipStart ||
+		if e.host.AudioAssetSource() != nil && (len(e.req.BackgroundMusic) > 0 || len(e.req.SoundEffects) > 0 || len(e.req.ClipStartSoundEffects) > 0 || e.req.RandomSFXOnClipStart || len(e.req.OverlayGroupSFX) > 0 ||
 			e.req.MixPolicy.Normalize() == capabilityaudio.MixVoiceoverWithDuckedClip) {
 			bgmIDs := make([]string, len(e.req.BackgroundMusic))
 			for i, b := range e.req.BackgroundMusic {
@@ -415,7 +415,7 @@ func (e *Execution) parallelFanOut() bool {
 			for _, cue := range e.req.ClipStartSoundEffects {
 				sfxIDs = append(sfxIDs, cue.AssetID)
 			}
-			if e.req.RandomSFXOnClipStart {
+			if e.req.RandomSFXOnClipStart || len(e.req.OverlayGroupSFX) > 0 {
 				clipStartTimeline, timelineErr := scriptaudio.CompileCanonicalTimeline(*e.result)
 				if timelineErr != nil {
 					e.host.Logger().Warn("clip-start SFX prefetch timeline unavailable; compile will resolve assets synchronously", zap.String("run_id", e.runID), zap.Error(timelineErr))
@@ -424,7 +424,7 @@ func (e *Execution) parallelFanOut() bool {
 					for _, cue := range e.req.ClipStartSoundEffects {
 						excluded = append(excluded, cue.ClipID)
 					}
-					for _, intent := range scriptaudio.RandomClipStartSFXIntentsWithPoolExcluding(clipStartTimeline, e.host.SoundEffectPool(prepareCtx, e.runID), excluded) {
+					for _, intent := range scriptaudio.ClipStartGroupSFXIntents(clipStartTimeline, e.req.OverlayGroupSFX, e.req.RandomSFXOnClipStart, e.host.SoundEffectPool(prepareCtx, e.runID), nil, excluded) {
 						sfxIDs = append(sfxIDs, intent.AssetID)
 					}
 				}

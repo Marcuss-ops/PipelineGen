@@ -104,16 +104,24 @@ func (r *Runner) extendAudioPlanWithOverlaySFX(
 }
 
 func (r *Runner) soundEffectFamilyPools(ctx context.Context, runID string) map[string][]string {
-	if r == nil || r.audioAssetSource == nil { return nil }
+	if r == nil || r.audioAssetSource == nil {
+		return nil
+	}
 	source, ok := r.audioAssetSource.(scriptaudio.SoundEffectPoolSource)
-	if !ok { return nil }
+	if !ok {
+		return nil
+	}
 	candidates, err := source.ListSoundEffectCandidates(ctx)
 	if err != nil {
-		if r.log != nil { r.log.Warn("sound-effect family pools unavailable", zap.String("run_id", runID), zap.Error(err)) }
+		if r.log != nil {
+			r.log.Warn("sound-effect family pools unavailable", zap.String("run_id", runID), zap.Error(err))
+		}
 		return nil
 	}
 	out := make(map[string][]string, 4)
-	for _, family := range []string{"foley", "photo", "transition", "ui"} { out[family] = scriptaudio.FilterSoundEffectCandidatesByFamily(candidates, family) }
+	for _, family := range []string{"foley", "photo", "transition", "ui"} {
+		out[family] = scriptaudio.FilterSoundEffectCandidatesByFamily(candidates, family)
+	}
 	return out
 }
 

@@ -295,7 +295,9 @@ func resolveBuilderAudio(item scriptpkg.GenerationItemV2, languages []contract.L
 		clipStartSoundEffects = item.Output.Audio.ClipStartSoundEffects
 	}
 	overlayGroupSFX := item.Audio.OverlayGroupSFX
-	if overlayGroupSFX == nil { overlayGroupSFX = item.Output.Audio.OverlayGroupSFX }
+	if overlayGroupSFX == nil {
+		overlayGroupSFX = item.Output.Audio.OverlayGroupSFX
+	}
 	voiceoverLanguages := item.Audio.VoiceoverLanguages
 	if voiceoverLanguages == nil {
 		voiceoverLanguages = item.Output.Audio.VoiceoverLanguages

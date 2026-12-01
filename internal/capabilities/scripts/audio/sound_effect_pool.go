@@ -80,7 +80,9 @@ func FilterSoundEffectCandidatesByFamily(candidates []SoundEffectCandidate, requ
 		if _, ok := editorialCueFamilies[family]; !ok {
 			continue
 		}
-		if requestedFamily != "" && family != requestedFamily { continue }
+		if requestedFamily != "" && family != requestedFamily {
+			continue
+		}
 		if candidate.DurationUS < minCueSourceUS || candidate.DurationUS > maxCueSourceUS {
 			continue
 		}

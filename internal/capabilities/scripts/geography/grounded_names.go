@@ -193,6 +193,9 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 		if name == "" || isGenericPlaceLabel(name, language) {
 			continue
 		}
+		if isKnownNonGeographicName(name, language) {
+			continue
+		}
 		if state.nameRefused(name) {
 			continue
 		}
@@ -202,6 +205,14 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 		// A map lookup needs semantic grounding or a nearby spatial cue. This
 		// excludes isolated title fragments such as "Hall" from "Hall of Fame".
 		if fixedNonPlaceFragment(text, span[0], span[1]) {
+			continue
+		}
+		// This recovery path only handles names omitted by semantic extraction.
+		// Capitalization is not enough to send a span to a public geocoder:
+		// require a single city-like token immediately governed by an explicit
+		// spatial relation ("a Roma", "da Torino", "in London"). Multiword
+		// names must arrive as semantic place entities; otherwise show no pin.
+		if len(strings.Fields(name)) != 1 || (!hasGeographicCueBefore(text, span[0], language) && explicitFollowingPlaceName(documentText, name) == "") {
 			continue
 		}
 		// Sentence-start capitalized prose is not a place name. Multiword
@@ -314,6 +325,44 @@ func fixedNonPlaceFragment(text string, start, end int) bool {
 	// independently geocoded. Keep this vocabulary deliberately narrow; other
 	// candidate names continue through normal semantic and provider grounding.
 	return strings.HasPrefix(rest, "of fame")
+}
+
+func isKnownNonGeographicName(name, language string) bool {
+	lang := strings.ToLower(strings.SplitN(strings.TrimSpace(language), "-", 2)[0])
+	return lang == "it" && strings.EqualFold(strings.Join(strings.Fields(strings.TrimSpace(name)), " "), "La Roma")
+}
+
+// hasGeographicCueBefore accepts a capitalized fallback candidate only when
+// the text immediately relates it to a place. It deliberately does not accept
+// generic title phrases such as "in Grande Fratello Vip" or club references
+// such as "per la Roma" merely because they contain a preposition.
+func hasGeographicCueBefore(text string, start int, language string) bool {
+	if start <= 0 || start > len(text) {
+		return false
+	}
+	prefix := strings.ToLower(strings.TrimSpace(text[:start]))
+	// Restrict the window so an unrelated preposition earlier in the sentence
+	// cannot ground a later capitalized title or proper noun.
+	if len(prefix) > 40 {
+		prefix = prefix[len(prefix)-40:]
+	}
+	fields := strings.Fields(prefix)
+	if len(fields) == 0 {
+		return false
+	}
+	last := strings.Trim(fields[len(fields)-1], " ,;:([{\"'’")
+	lang := strings.ToLower(strings.SplitN(strings.TrimSpace(language), "-", 2)[0])
+	var cues map[string]struct{}
+	switch lang {
+	case "it":
+		cues = map[string]struct{}{"a": {}, "ad": {}, "in": {}, "da": {}, "dal": {}, "dallo": {}, "dalla": {}, "dall'": {}, "dall’": {}, "nei": {}, "nel": {}, "nello": {}, "nella": {}, "nelle": {}, "negli": {}, "sul": {}, "sullo": {}, "sulla": {}, "sulle": {}, "allo": {}, "alla": {}, "alle": {}, "agli": {}, "verso": {}, "presso": {}, "di": {}}
+	case "es":
+		cues = map[string]struct{}{"a": {}, "en": {}, "desde": {}, "hacia": {}, "hasta": {}, "cerca": {}, "del": {}, "de": {}}
+	default:
+		cues = map[string]struct{}{"to": {}, "in": {}, "at": {}, "from": {}, "near": {}, "toward": {}, "towards": {}, "of": {}}
+	}
+	_, ok := cues[last]
+	return ok
 }
 
 func groundedPlaceEntity(annotation *scriptpkg.SceneAnnotations, name string) *scriptpkg.AnnotatedEntity {

@@ -740,6 +740,30 @@ stack. An image that already declares `effects` — through
 `overlay_style.image.effects` or a pin `style.effects` — is left untouched, and
 re-deriving the same plan replays the same decorations.
 
+For per-animation-group control, use `audio.overlay_group_sfx`. Supported groups
+are `images`, `phrases`, `dates`, `numbers`, `maps`, `entities`, `charts`, and
+`clips`; `default` supplies the fallback policy for groups omitted from the
+object. If no group/default policy is supplied, the existing random image,
+phrase, and clip-start flags remain the fallback. An explicit `none` disables
+that group. Group policies take precedence over the legacy flags, while an
+individual `overlay_images[].sound_effect` or `clip_start_sound_effects` pin
+takes precedence over its group policy.
+
+`mode` is `none`, `random`, or `fixed`. Random selection is deterministic and
+may be restricted to `foley`, `photo`, `transition`, or `ui`. Fixed mode
+requires `asset_id`. `gain_db` and `duration_ms` are optional; overlay cues
+default to -18 dB / 250 ms and clip-start cues to -6 dB / 250 ms.
+
+```json
+"audio": {
+  "overlay_group_sfx": {
+    "default": {"mode": "none"},
+    "images": {"mode": "fixed", "asset_id": "sfx_asset_id", "gain_db": -16, "duration_ms": 250},
+    "phrases": {"mode": "random", "family": "transition", "gain_db": -18}
+  }
+}
+```
+
 ```json
 {
   "animation_contract_version": 2,

@@ -73,11 +73,15 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 	for index := range plan.Items {
 		item := &plan.Items[index]
 		group := overlaySFXGroup(*item)
-		if group == "" { continue }
+		if group == "" {
+			continue
+		}
 		isImage := group == "images"
 		phraseWindows := []overlaySFXCueWindow(nil)
 		policy, configured := req.OverlayGroupSFX[group]
-		if !configured { policy, configured = req.OverlayGroupSFX["default"] }
+		if !configured {
+			policy, configured = req.OverlayGroupSFX["default"]
+		}
 		legacyRandom := !configured && ((group == "images" && req.RandomSFXOnImageOverlay) || (group == "phrases" && req.RandomSFXOnPhraseOverlay))
 		if group == "phrases" && ((configured && policy.Mode != "none") || legacyRandom) {
 			phraseWindows = phraseSFXCueWindows(*item)
@@ -86,8 +90,12 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 			continue
 		}
 		windows := []overlaySFXCueWindow{{durationMS: item.EndMs - item.StartMs}}
-		if group == "phrases" { windows = phraseWindows }
-		if isImage { windows = overlaySFXCueWindows(*item) }
+		if group == "phrases" {
+			windows = phraseWindows
+		}
+		if isImage {
+			windows = overlaySFXCueWindows(*item)
+		}
 		if len(windows) == 0 {
 			continue
 		}
@@ -111,14 +119,21 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 				}
 			} else if configured {
 				switch policy.Mode {
-				case "fixed": assetID = strings.TrimSpace(policy.AssetID)
+				case "fixed":
+					assetID = strings.TrimSpace(policy.AssetID)
 				case "random":
 					selectionPool := pool
-					if family := strings.ToLower(strings.TrimSpace(policy.Family)); family != "" { selectionPool = familyPools[family] }
+					if family := strings.ToLower(strings.TrimSpace(policy.Family)); family != "" {
+						selectionPool = familyPools[family]
+					}
 					assetID = selectOverlayWhoosh(selectionPool, plan, *item, window.startOffsetMS)
 				}
-				if policy.DurationMS != nil { durationMS = *policy.DurationMS }
-				if policy.GainDB != nil { gainDB = *policy.GainDB }
+				if policy.DurationMS != nil {
+					durationMS = *policy.DurationMS
+				}
+				if policy.GainDB != nil {
+					gainDB = *policy.GainDB
+				}
 			} else if legacyRandom {
 				assetID = selectOverlayWhoosh(pool, plan, *item, window.startOffsetMS)
 			}
@@ -151,15 +166,29 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 }
 
 func overlaySFXGroup(item capmodel.OverlayItem) string {
-	if capoverlay.IsImageOverlayItem(item) { return "images" }
+	if capoverlay.IsImageOverlayItem(item) {
+		return "images"
+	}
 	kind := strings.ToLower(strings.TrimSpace(item.Kind))
 	template := strings.ToUpper(strings.TrimSpace(item.TemplateID))
-	if isPhraseSFXItem(item) { return "phrases" }
-	if strings.Contains(template, "DATE") || strings.Contains(kind, "date") { return "dates" }
-	if strings.Contains(template, "METRIC") || strings.Contains(template, "NUMBER") || strings.Contains(kind, "number") || strings.Contains(kind, "metric") { return "numbers" }
-	if strings.Contains(kind, "map") || strings.Contains(template, "MAP") { return "maps" }
-	if strings.Contains(template, "CHART") || strings.Contains(kind, "chart") { return "charts" }
-	if strings.Contains(kind, "entity") || strings.Contains(kind, "location") || strings.Contains(kind, "organization") || strings.Contains(kind, "person") { return "entities" }
+	if isPhraseSFXItem(item) {
+		return "phrases"
+	}
+	if strings.Contains(template, "DATE") || strings.Contains(kind, "date") {
+		return "dates"
+	}
+	if strings.Contains(template, "METRIC") || strings.Contains(template, "NUMBER") || strings.Contains(kind, "number") || strings.Contains(kind, "metric") {
+		return "numbers"
+	}
+	if strings.Contains(kind, "map") || strings.Contains(template, "MAP") {
+		return "maps"
+	}
+	if strings.Contains(template, "CHART") || strings.Contains(kind, "chart") {
+		return "charts"
+	}
+	if strings.Contains(kind, "entity") || strings.Contains(kind, "location") || strings.Contains(kind, "organization") || strings.Contains(kind, "person") {
+		return "entities"
+	}
 	return ""
 }
 

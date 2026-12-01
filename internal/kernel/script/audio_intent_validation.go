@@ -135,27 +135,48 @@ func validateAudioIntentBlock(item GenerationItemV2, ref string) []string {
 }
 
 func validateOverlayGroupSFX(policies map[string]GroupSFXPolicy, ref string) []string {
-	if len(policies) == 0 { return nil }
+	if len(policies) == 0 {
+		return nil
+	}
 	allowedGroups := map[string]struct{}{"default": {}, "images": {}, "phrases": {}, "dates": {}, "numbers": {}, "maps": {}, "entities": {}, "charts": {}, "clips": {}}
 	allowedFamilies := map[string]struct{}{"foley": {}, "photo": {}, "transition": {}, "ui": {}}
 	var details []string
 	for group, policy := range policies {
 		prefix := ref + ": audio.overlay_group_sfx." + group
-		if _, ok := allowedGroups[group]; !ok { details = append(details, prefix+": unsupported group (allowed: default, images, phrases, dates, numbers, maps, entities, charts, clips)"); continue }
+		if _, ok := allowedGroups[group]; !ok {
+			details = append(details, prefix+": unsupported group (allowed: default, images, phrases, dates, numbers, maps, entities, charts, clips)")
+			continue
+		}
 		switch policy.Mode {
 		case "none":
-			if strings.TrimSpace(policy.AssetID) != "" || strings.TrimSpace(policy.Family) != "" || policy.GainDB != nil || policy.DurationMS != nil { details = append(details, prefix+": mode none does not accept asset_id, family, gain_db, or duration_ms") }
+			if strings.TrimSpace(policy.AssetID) != "" || strings.TrimSpace(policy.Family) != "" || policy.GainDB != nil || policy.DurationMS != nil {
+				details = append(details, prefix+": mode none does not accept asset_id, family, gain_db, or duration_ms")
+			}
 		case "random":
-			if strings.TrimSpace(policy.AssetID) != "" { details = append(details, prefix+": asset_id is only valid with mode fixed") }
-			if family := strings.ToLower(strings.TrimSpace(policy.Family)); family != "" { if _, ok := allowedFamilies[family]; !ok { details = append(details, prefix+": family must be foley, photo, transition, or ui") } }
+			if strings.TrimSpace(policy.AssetID) != "" {
+				details = append(details, prefix+": asset_id is only valid with mode fixed")
+			}
+			if family := strings.ToLower(strings.TrimSpace(policy.Family)); family != "" {
+				if _, ok := allowedFamilies[family]; !ok {
+					details = append(details, prefix+": family must be foley, photo, transition, or ui")
+				}
+			}
 		case "fixed":
-			if strings.TrimSpace(policy.AssetID) == "" { details = append(details, prefix+": asset_id is required with mode fixed") }
-			if strings.TrimSpace(policy.Family) != "" { details = append(details, prefix+": family is only valid with mode random") }
+			if strings.TrimSpace(policy.AssetID) == "" {
+				details = append(details, prefix+": asset_id is required with mode fixed")
+			}
+			if strings.TrimSpace(policy.Family) != "" {
+				details = append(details, prefix+": family is only valid with mode random")
+			}
 		default:
 			details = append(details, prefix+": mode must be none, random, or fixed")
 		}
-		if policy.GainDB != nil && (*policy.GainDB < AudioGainMinDB || *policy.GainDB > AudioGainMaxDB) { details = append(details, fmt.Sprintf("%s: gain_db must be within [%.0f, %.0f] dB", prefix, AudioGainMinDB, AudioGainMaxDB)) }
-		if policy.DurationMS != nil && (*policy.DurationMS <= 0 || *policy.DurationMS > 60_000) { details = append(details, prefix+": duration_ms must be greater than 0 and at most 60000") }
+		if policy.GainDB != nil && (*policy.GainDB < AudioGainMinDB || *policy.GainDB > AudioGainMaxDB) {
+			details = append(details, fmt.Sprintf("%s: gain_db must be within [%.0f, %.0f] dB", prefix, AudioGainMinDB, AudioGainMaxDB))
+		}
+		if policy.DurationMS != nil && (*policy.DurationMS <= 0 || *policy.DurationMS > 60_000) {
+			details = append(details, prefix+": duration_ms must be greater than 0 and at most 60000")
+		}
 	}
 	return details
 }

@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	capabilitygeocoding "github.com/Marcuss-ops/PipelineGen/internal/capabilities/geocoding"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -82,5 +83,34 @@ func TestWeakLocationFragmentStillLosesCoordinates(t *testing.T) {
 	StripPersonNameMapCandidates(annotation, text)
 	if annotation.PrimaryEntities[0].Geo != nil {
 		t.Fatal("weak LOCATION fragment unexpectedly kept coordinates")
+	}
+}
+
+func TestGroundedNameRecoveryRequiresSpatialCueAndSingleToken(t *testing.T) {
+	installMapLevelLexicon(t)
+	text := "Totti ha citato Passaparola, Le Iene e Grande Fratello Vip; poi si trasferì a Roma."
+	annotation := &scriptpkg.SceneAnnotations{}
+	geocoder := &levelRecordingGeocoder{}
+	if err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}}, annotation, text, "", "it", "", 0, nil, nil); err != nil {
+		t.Fatalf("grounded-name recovery: %v", err)
+	}
+	if len(geocoder.calls) != 1 || geocoder.calls[0].Query != "Roma" {
+		t.Fatalf("geocoder calls = %+v, want only the spatially cued city Roma", geocoder.calls)
+	}
+}
+
+func TestItalianFootballClubAliasLaRomaIsNotGeocoded(t *testing.T) {
+	installMapLevelLexicon(t)
+	geocoder := &levelRecordingGeocoder{}
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{place("La Roma")}}
+	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "it",
+		Options{MapsOnly: true, SceneTexts: map[int]string{0: "La Roma è una squadra amata dai tifosi."}, MapLevel: "municipality"}); err != nil {
+		t.Fatalf("Enrich: %v", err)
+	}
+	if len(geocoder.calls) != 0 {
+		t.Fatalf("club alias reached geocoder: %+v", geocoder.calls)
+	}
+	if annotation.PrimaryEntities[0].Geo != nil {
+		t.Fatalf("club alias received geographic coordinates: %+v", annotation.PrimaryEntities[0].Geo)
 	}
 }

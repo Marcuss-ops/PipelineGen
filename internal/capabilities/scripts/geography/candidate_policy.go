@@ -121,6 +121,12 @@ func geocodeAnnotatedEntity(ctx context.Context, geocoder capabilitygeocoding.Ge
 	if name == "" {
 		return nil
 	}
+	// The Italian football club is routinely called "la Roma" in narration.
+	// Nominatim also knows a small locality named Piano La Roma, so treating
+	// this club alias as a place can produce a convincing but false map pin.
+	if isKnownNonGeographicName(name, language) {
+		return nil
+	}
 	if isGenericPlaceLabel(name, language) {
 		return nil
 	}

@@ -123,7 +123,9 @@ func CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(
 	sfx []scriptpkg.SoundEffectIntent,
 	clipStartSFX []scriptpkg.ClipStartSoundEffectIntent,
 	randomSFXOnClipStart bool,
+	overlayGroupSFX map[string]scriptpkg.GroupSFXPolicy,
 	sfxPool []string,
+	familyPools map[string][]string,
 ) (audio.CanonicalTimeline, audio.CompiledAudioPlan, audio.ResolvedAudioAssets, audiocontract.CompileTimings, error) {
 	// Audio-only narration runs may be compiled before clip materialization.
 	// With VOICEOVER_ONLY there is deliberately no dependency on a local clip
@@ -143,13 +145,11 @@ func CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(
 		}
 		sfx = append(append([]scriptpkg.SoundEffectIntent(nil), sfx...), explicit...)
 	}
-	if randomSFXOnClipStart {
-		excluded := make([]string, 0, len(clipStartSFX))
-		for _, cue := range clipStartSFX {
-			excluded = append(excluded, cue.ClipID)
-		}
-		sfx = append(append([]scriptpkg.SoundEffectIntent(nil), sfx...), scriptaudio.RandomClipStartSFXIntentsWithPoolExcluding(timeline, sfxPool, excluded)...)
+	excluded := make([]string, 0, len(clipStartSFX))
+	for _, cue := range clipStartSFX {
+		excluded = append(excluded, cue.ClipID)
 	}
+	sfx = append(append([]scriptpkg.SoundEffectIntent(nil), sfx...), scriptaudio.ClipStartGroupSFXIntents(timeline, overlayGroupSFX, randomSFXOnClipStart, sfxPool, familyPools, excluded)...)
 	planStarted := time.Now()
 	compiled, err := CompileAudioWithIntents(ctx, timeline, profile, policy, bgm, sfx, source)
 	timings.AudioPlanCompileMS = time.Since(planStarted).Milliseconds()
