@@ -348,6 +348,16 @@ func TestFixedRenderLanguagesPinsSourceFirstDedupedOrder(t *testing.T) {
 	}
 }
 
+func TestFixedRenderLanguagesUsesRequestedRegionalVariantForSameBaseSource(t *testing.T) {
+	req := GenerateRequest{SourceLanguage: "pt", Languages: []Language{"pt-BR"}}
+	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true}
+	scene := Scene{ID: "scene-intro", ExecutionMode: scriptpkg.SceneExecutionFixedMedia}
+	got := fixedRenderLanguages(req, scene)
+	if len(got) != 1 || got[0] != "pt-BR" {
+		t.Fatalf("fixedRenderLanguages = %v, want only requested regional variant pt-BR", got)
+	}
+}
+
 // TestFixedCaptionTextFallsBackToSourceNeverBody certifies per-language fixed
 // captions: translated display text wins, source display text is the fallback,
 // BODY narration never leaks.

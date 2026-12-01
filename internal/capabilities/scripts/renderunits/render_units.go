@@ -294,12 +294,22 @@ func RenderLanguages(req contract.GenerateRequest, scene contract.Scene) []contr
 	}
 	langs := make([]contract.Language, 0, len(req.Languages)+1)
 	seen := make(map[contract.Language]bool, len(req.Languages)+1)
+	regionalVariant := firstRegionalVariant(req.SourceLanguage, req.Languages)
 	if req.SourceLanguage != "" {
-		langs = append(langs, req.SourceLanguage)
-		seen[req.SourceLanguage] = true
+		// A regional target of the source language is the same spoken
+		// language for this generated clip. Render that requested locale once
+		// (for example pt-BR) instead of also requesting a source "pt" clip
+		// whose subtitle track may not exist and whose content is equivalent.
+		if regionalVariant != "" {
+			langs = append(langs, regionalVariant)
+			seen[regionalVariant] = true
+		} else {
+			langs = append(langs, req.SourceLanguage)
+			seen[req.SourceLanguage] = true
+		}
 	}
 	for _, lang := range req.Languages {
-		if lang == "" || seen[lang] {
+		if lang == "" || seen[lang] || (regionalVariant != "" && lang == req.SourceLanguage) {
 			continue
 		}
 		seen[lang] = true
@@ -309,6 +319,26 @@ func RenderLanguages(req contract.GenerateRequest, scene contract.Scene) []contr
 		langs = append(langs, req.SourceLanguage)
 	}
 	return langs
+}
+
+func sameLanguageBase(a, b contract.Language) bool {
+	base := func(language contract.Language) string {
+		value := strings.TrimSpace(string(language))
+		if i := strings.IndexByte(value, '-'); i >= 0 {
+			value = value[:i]
+		}
+		return strings.ToLower(value)
+	}
+	return base(a) != "" && base(a) == base(b)
+}
+
+func firstRegionalVariant(source contract.Language, targets []contract.Language) contract.Language {
+	for _, target := range targets {
+		if target != "" && target != source && sameLanguageBase(source, target) {
+			return target
+		}
+	}
+	return ""
 }
 
 // FixedRenderLanguages is retained as a named compatibility helper for fixed
