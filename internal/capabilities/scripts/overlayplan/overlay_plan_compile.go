@@ -223,15 +223,29 @@ func PrepareOverlayPlanCompile(ctx context.Context, result *contract.GenerateRes
 	// windows; it must not choose which scene wins a slot.
 	imagesByScene := make(map[string][]capabilityoverlay.ImageCandidate)
 	if sceneImagesEnabled && genericImageCeiling > 0 {
+		// BrainRust deduplicates image hashes across scenes after receiving the
+		// projected candidates. Exclude earlier scene candidates here as well,
+		// before per-scene spreading, so dropped duplicates cannot leave large
+		// uncovered intervals in the final timeline. Keep the entity-only set
+		// unchanged for ImagePlan.ExcludedSHA256 below.
+		candidateImageHashes := make(map[string]struct{}, len(perSceneImageHashes))
+		for hash := range perSceneImageHashes {
+			candidateImageHashes[hash] = struct{}{}
+		}
 		for _, scene := range timedScenes {
 			startUS, ok := timelineStartUS[scene.ID]
 			if !ok {
 				continue
 			}
 			limit := GenericSceneImageLimit(result, scene.ID, canvas.MaxOverlaysPerScene)
-			candidates := SceneImageCandidates(result, scene.ID, startUS, perSceneImageHashes, timelineEndUS[scene.ID], limit)
+			candidates := SceneImageCandidates(result, scene.ID, startUS, candidateImageHashes, timelineEndUS[scene.ID], limit)
 			if len(candidates) > 0 {
 				imagesByScene[scene.ID] = candidates
+				for _, candidate := range candidates {
+					if hash := strings.ToLower(strings.TrimSpace(candidate.SHA256)); hash != "" {
+						candidateImageHashes[hash] = struct{}{}
+					}
+				}
 			}
 		}
 	}

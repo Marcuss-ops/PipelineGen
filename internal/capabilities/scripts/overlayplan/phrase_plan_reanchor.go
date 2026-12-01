@@ -79,8 +79,11 @@ func materializeExplicitPhraseRequests(plan *capmodel.OverlayPlan, result *contr
 			}
 		}
 		for _, phrase := range annotation.ImportantPhrases {
-			if phraseCount >= limit || phraseCapsFull(counts[scene.ID], sceneCaps) {
+			if phraseCount >= limit {
 				return
+			}
+			if phraseCapsFull(counts[scene.ID], sceneCaps) {
+				break
 			}
 			text := strings.TrimSpace(phrase.Text)
 			if text == "" || phrase.Score < 0.999 {

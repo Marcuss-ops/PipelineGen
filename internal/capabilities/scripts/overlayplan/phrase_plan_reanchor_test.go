@@ -83,6 +83,30 @@ func TestMaterializeExplicitPhraseRequestsRestoresMissingGroundedPhrase(t *testi
 	}
 }
 
+func TestMaterializeExplicitPhraseRequestsContinuesAfterSceneCap(t *testing.T) {
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
+		ID: "scene-1-phrase", SceneID: "scene-1", Kind: "text_phrase", Text: "already used phrase",
+		StartUS: 2_000_000, DurationUS: 850_000,
+	}}}
+	result := &contract.GenerateResult{
+		SourceLanguage: "en",
+		Scenes: []contract.Scene{
+			{ID: "scene-1", Text: map[contract.Language]string{"en": "already used phrase"}, Annotations: &scriptpkg.SceneAnnotations{Language: "en", ImportantPhrases: []scriptpkg.AnnotationSpan{{Text: "already used phrase", Score: 1}}}},
+			{ID: "scene-2", Text: map[contract.Language]string{"en": "second scene phrase"}, Annotations: &scriptpkg.SceneAnnotations{Language: "en", ImportantPhrases: []scriptpkg.AnnotationSpan{{Text: "second scene phrase", Score: 1}}}},
+		},
+		ResolvedScenes: []contract.ResolvedScene{{ID: "scene-1", TimelineStartUS: 2_000_000}, {ID: "scene-2", TimelineStartUS: 10_000_000}},
+	}
+	result.SceneSpeechTimings = []capabilityaudio.SceneSpeechTiming{
+		{SceneID: "scene-1", Words: []capabilityaudio.SpeechWordTiming{{Text: "already", StartUS: 0, EndUS: 300_000}, {Text: "used", StartUS: 300_000, EndUS: 600_000}, {Text: "phrase", StartUS: 600_000, EndUS: 900_000}}},
+		{SceneID: "scene-2", Words: []capabilityaudio.SpeechWordTiming{{Text: "second", StartUS: 0, EndUS: 300_000}, {Text: "scene", StartUS: 300_000, EndUS: 600_000}, {Text: "phrase", StartUS: 600_000, EndUS: 900_000}}},
+	}
+
+	materializeExplicitPhraseRequests(plan, result, "en", 5, 1)
+	if len(plan.Items) != 2 || plan.Items[1].SceneID != "scene-2" {
+		t.Fatalf("items = %+v, want scene-2 phrase despite scene-1 reaching its cap", plan.Items)
+	}
+}
+
 func TestPhraseSceneCapsCountItemsAndKeepShortLongLanes(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{
 		{ID: "s1", SceneID: "scene-1", Kind: "text_phrase", Text: "Due carriere"},
