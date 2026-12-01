@@ -34,7 +34,7 @@ func (r *Runner) extendAudioPlanWithOverlaySFX(
 	if result == nil {
 		return plan, assets, nil
 	}
-	intents, err := scriptaudio.OverlayGroupSFXIntentsForPlan(req, result.OverlayPlan, r.soundEffectPool(ctx, runID), r.soundEffectFamilyPools(ctx, runID))
+	intents, err := overlaySFXGroupIntentsForPlan(req, result.OverlayPlan, r.soundEffectPool(ctx, runID), r.soundEffectFamilyPools(ctx, runID))
 	if err != nil {
 		return plan, assets, err
 	}

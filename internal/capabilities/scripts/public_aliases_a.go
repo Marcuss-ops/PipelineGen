@@ -275,6 +275,7 @@ var (
 	annotationsForLanguage   = overlayproject.AnnotationsForLanguage
 	isNumericOverlayValue    = overlayproject.IsNumericOverlayValue
 	overlaySFXIntentsForPlan = overlayproject.OverlaySFXIntentsForPlan
+	overlaySFXGroupIntentsForPlan = overlayproject.OverlayGroupSFXIntentsForPlan
 	recoverNumericSuffix     = overlayproject.RecoverNumericSuffix
 	overlaySFXCueGainDB      = overlayproject.OverlaySFXCueGainDB
 	overlaySFXCueDurationMS  = overlayproject.OverlaySFXCueDurationMS
