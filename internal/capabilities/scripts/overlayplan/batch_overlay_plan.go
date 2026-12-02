@@ -9,6 +9,7 @@ import (
 	capoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	scripttimeline "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -116,6 +117,14 @@ func CompileOverlayPlanFromGenerationResult(
 	}
 	if len(capResult.Scenes) == 0 {
 		return nil, nil
+	}
+	resolved, err := scripttimeline.ResolveScenes(capResult.Scenes, language, capResult.AudioMode, false)
+	if err != nil {
+		return nil, fmt.Errorf("batch overlay plan: resolve scenes: %w", err)
+	}
+	capResult.ResolvedScenes = resolved
+	if err := CompileResultPhraseTimings(ctx, aligner, capResult, language); err != nil {
+		return nil, fmt.Errorf("batch overlay plan: compile phrase timings: %w", err)
 	}
 	// The batch postprocessor owns the enriched VidRush segment surface while
 	// the overlay compiler consumes scene-local annotations. Project the exact

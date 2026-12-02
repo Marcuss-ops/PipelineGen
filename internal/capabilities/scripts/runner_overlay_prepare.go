@@ -81,6 +81,15 @@ func (r *Runner) runVidRushJoinAndPrepare(ctx context.Context, runID string, req
 	if err != nil {
 		return vidRushPrepareResult{}, err
 	}
+	language := strings.TrimSpace(string(req.SourceLanguage))
+	if language == "" {
+		for _, scene := range snapshot {
+			if scene.Annotations != nil && strings.TrimSpace(scene.Annotations.Language) != "" {
+				language = strings.TrimSpace(scene.Annotations.Language)
+				break
+			}
+		}
+	}
 	if req.EntityExtractionDisabled() {
 		segments = retainExplicitlyEnabledSegments(req, snapshot, segments)
 	}
@@ -90,7 +99,7 @@ func (r *Runner) runVidRushJoinAndPrepare(ctx context.Context, runID string, req
 	if r.vidRushPipeline != nil {
 		phraseSelector = r.vidRushPipeline.PhraseSelector
 	}
-	annotations, err := computeSegmentEntityAnnotations(ctx, phraseSelector, snapshot, req.SourceLanguage, segments, phraseLimit, includePhrases, req.MediaPlan.Extraction.ImportantPhrases)
+	annotations, err := computeSegmentEntityAnnotations(ctx, phraseSelector, snapshot, contract.Language(language), segments, phraseLimit, includePhrases, req.MediaPlan.Extraction.ImportantPhrases)
 	if err != nil {
 		return vidRushPrepareResult{}, err
 	}
@@ -123,7 +132,7 @@ func (r *Runner) runVidRushJoinAndPrepare(ctx context.Context, runID string, req
 		// already found by semantic extraction and skipped grounded country and
 		// region names appearing in the spoken scene text.
 		wantMaps := requestWantsMaps(req)
-		if err := r.geocodePlaceAnnotations(ctx, geocoded, string(req.SourceLanguage), geocodeOptions{
+		if err := r.geocodePlaceAnnotations(ctx, geocoded, language, geocodeOptions{
 			SceneTexts:                   sceneTexts,
 			DocumentText:                 req.Source.SourceText,
 			MapsOnly:                     wantMaps,

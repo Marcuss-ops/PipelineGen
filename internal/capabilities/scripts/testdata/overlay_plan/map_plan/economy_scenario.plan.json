@@ -9,7 +9,7 @@
   "height": 720,
   "fps_num": 30,
   "fps_den": 1,
-  "duration_ms": 19200,
+  "duration_ms": 21600,
   "media_contract": "overlay-v1",
   "items": [
     {
@@ -17,8 +17,8 @@
       "scene_id": "scene-0",
       "kind": "text_phrase",
       "start_ms": 0,
-      "end_ms": 1600,
-      "duration_us": 1600000,
+      "end_ms": 1800,
+      "duration_us": 1800000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
       "motion_id": "short_phrase_product_perspective_marquee",
@@ -52,17 +52,17 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "60bb067e231f284450fc4fe9772c3f868e563be64006b581a1b136636dffbb7e",
-      "duration_ms": 1600
+      "render_key": "33001f938b870e2375d92363a2ef2d6fc992487fed8d76da9dad964efda83dd9",
+      "duration_ms": 1800
     },
     {
       "id": "short-phrase-editorial-contrast-sweep__la-crescita-continua-ancora__short_phrase__01",
       "scene_id": "scene-1",
       "kind": "text_phrase",
-      "start_ms": 1600,
-      "end_ms": 3200,
-      "start_us": 1600000,
-      "duration_us": 1600000,
+      "start_ms": 1800,
+      "end_ms": 3600,
+      "start_us": 1800000,
+      "duration_us": 1800000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
       "motion_id": "short_phrase_editorial_contrast_sweep",
@@ -96,17 +96,17 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "36d93025eced935ed8d42230c77648ad1a091851b1b59b17660c79c5c645c493",
-      "duration_ms": 1600
+      "render_key": "7dcadda2d504e5ccae527fcfc9c6c20e44afc303427fcf6e1e85e4da49861f19",
+      "duration_ms": 1800
     },
     {
       "id": "short-phrase-product-strikethrough-replace__nuove-opportunita-stanno-emergendo__short_phrase__01",
       "scene_id": "scene-2",
       "kind": "text_phrase",
-      "start_ms": 3200,
-      "end_ms": 4800,
-      "start_us": 3200000,
-      "duration_us": 1600000,
+      "start_ms": 3600,
+      "end_ms": 5400,
+      "start_us": 3600000,
+      "duration_us": 1800000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
       "motion_id": "short_phrase_product_strikethrough_replace",
@@ -140,17 +140,17 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "a0ffaf17d83e7096b6de687c2cdc048aa18541cee115af4052cb903c971fde5b",
-      "duration_ms": 1600
+      "render_key": "cc3c8bc9e3f3b315ac318953f8764526db84b2a3ce2401d6eeafb7e984d886bd",
+      "duration_ms": 1800
     },
     {
       "id": "short-phrase-product-tracking-focus__il-futuro-appare-diverso__short_phrase__01",
       "scene_id": "scene-3",
       "kind": "text_phrase",
-      "start_ms": 4800,
-      "end_ms": 6400,
-      "start_us": 4800000,
-      "duration_us": 1600000,
+      "start_ms": 5400,
+      "end_ms": 7200,
+      "start_us": 5400000,
+      "duration_us": 1800000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
       "motion_id": "short_phrase_product_tracking_focus",
@@ -184,17 +184,17 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "5bb216b03a5245eb1e6d43f5fd96d0480a9df9e3c64fdc44f2c73276816dd95d",
-      "duration_ms": 1600
+      "render_key": "fa0b857644723f5bfdcf4e8a42dbc517a0861e3ed8803d1cd521e57630cb3eb4",
+      "duration_ms": 1800
     },
     {
       "id": "doc-01-yellow-marker-sweep__le-decisioni-dei-consumatori-reagiscono-ai-prezz__phrase__01",
       "scene_id": "scene-4",
       "kind": "text_phrase",
-      "start_ms": 6400,
-      "end_ms": 9200,
-      "start_us": 6400000,
-      "duration_us": 2800000,
+      "start_ms": 7200,
+      "end_ms": 10350,
+      "start_us": 7200000,
+      "duration_us": 3150000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
       "motion_id": "doc_01_yellow_marker_sweep",
@@ -228,17 +228,17 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "6879fc0c5f0bdaad53aa24bb1b0e302be28bafe82b8dabf87fccd4d647f2eeac",
-      "duration_ms": 2800
+      "render_key": "2a473d8d961e87cc4b52ffbb63b8456569024284ca3ed098cefb34c42e845347",
+      "duration_ms": 3150
     },
     {
       "id": "apple-scale-settle__una-politica-monetaria-prudente-influenza-il-cre__phrase__01",
       "scene_id": "scene-5",
       "kind": "text_phrase",
-      "start_ms": 9200,
-      "end_ms": 12000,
-      "start_us": 9200000,
-      "duration_us": 2800000,
+      "start_ms": 10350,
+      "end_ms": 13500,
+      "start_us": 10350000,
+      "duration_us": 3150000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
       "motion_id": "apple_scale_settle",
@@ -272,17 +272,17 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "52f5d57a8d1dd1b47c4f1fc62085148195f298a01c0961a7cb7d464ed2c628d3",
-      "duration_ms": 2800
+      "render_key": "306e553acf5576752248a1f5217e142ddbb0c935fdb3b64a6ab44c482d7d30db",
+      "duration_ms": 3150
     },
     {
       "id": "text-3d-pitch-lift__i-ricavi-crescono-quando-i-prodotti-raggiungono__phrase__01",
       "scene_id": "scene-6",
       "kind": "text_phrase",
-      "start_ms": 12000,
-      "end_ms": 15600,
-      "start_us": 12000000,
-      "duration_us": 3600000,
+      "start_ms": 13500,
+      "end_ms": 17550,
+      "start_us": 13500000,
+      "duration_us": 4050000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
       "motion_id": "text_3d_pitch_lift",
@@ -316,17 +316,17 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "3d4f21869f59aa8b77e3eadcd6459b0bea20761569c6ab25c771bc4dbb63a96d",
-      "duration_ms": 3600
+      "render_key": "157fa15322cc0ec5a92419dacb4c45f62be276c6288b97cd442319a21d4c3a98",
+      "duration_ms": 4050
     },
     {
       "id": "typewriter3d-spin-in-long__le-banche-valutano-i-rischi-prima-di-concedere-f__phrase__01",
       "scene_id": "scene-7",
       "kind": "text_phrase",
-      "start_ms": 15600,
-      "end_ms": 19200,
-      "start_us": 15600000,
-      "duration_us": 3600000,
+      "start_ms": 17550,
+      "end_ms": 21600,
+      "start_us": 17550000,
+      "duration_us": 4050000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
       "motion_id": "typewriter3d_spin_in_long",
@@ -360,9 +360,9 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "34a234ac9ae85629a71569191fa659db3dcc0975efa301c697276d59ae6a998a",
-      "duration_ms": 3600
+      "render_key": "b31d771051370a844921ccd1f6e2bfed7a01eb564b008909fb6be68568fe88f0",
+      "duration_ms": 4050
     }
   ],
-  "fingerprint": "e9f270e65a229b46e25cbcfacf58be6558b2f1f3fa2b5f22f596dc4cd6bb7531"
+  "fingerprint": "b13966307c9054429d38cc682d05e50cd615aad175f0047c2f3d3ac7f738a960"
 }

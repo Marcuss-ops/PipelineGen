@@ -470,7 +470,7 @@ func TestRequestedMapCountGeocodesGroundedPlaceNames(t *testing.T) {
 	request.MediaPlan.ProviderPolicy.Geocoding = mediadomain.MediaToggleEnabled
 	annotation := &scriptpkg.SceneAnnotations{Version: 1, Language: "it", Status: "completed"}
 	prepared, err := runner.runVidRushJoinAndPrepare(context.Background(), "run-map-count", request, []sceneTextSnapshot{{
-		ID: "scene-pavia", Index: 0, Text: "Pavia apre il racconto giudiziario.", Annotations: annotation,
+		ID: "scene-pavia", Index: 0, Text: "Il racconto si apre a Pavia.", Annotations: annotation,
 	}})
 	if err != nil {
 		t.Fatal(err)

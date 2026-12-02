@@ -1154,13 +1154,13 @@
     "maps_only": false
   },
   "seal": {
-    "audio_duration_us": 19200000
+    "audio_duration_us": 21600000
   },
   "scenes": [
     {
       "id": "scene-0",
       "text": "Il mercato cambia rapidamente",
-      "duration_ms": 1600,
+      "duration_ms": 1800,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1169,42 +1169,42 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 1600000,
+          "duration_us": 1800000,
           "words": [
             {
               "index": 0,
               "text": "Il",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "mercato",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "cambia",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "rapidamente",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             }
           ]
         }
       },
       "timeline_start_us": 0,
-      "duration_us": 1600000
+      "duration_us": 1800000
     },
     {
       "id": "scene-1",
       "text": "La crescita continua ancora",
-      "duration_ms": 1600,
+      "duration_ms": 1800,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1214,42 +1214,42 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 1600000,
+          "duration_us": 1800000,
           "words": [
             {
               "index": 0,
               "text": "La",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "crescita",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "continua",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "ancora",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             }
           ]
         }
       },
-      "timeline_start_us": 1600000,
-      "duration_us": 1600000
+      "timeline_start_us": 1800000,
+      "duration_us": 1800000
     },
     {
       "id": "scene-2",
       "text": "Nuove opportunità stanno emergendo",
-      "duration_ms": 1600,
+      "duration_ms": 1800,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1259,42 +1259,42 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 1600000,
+          "duration_us": 1800000,
           "words": [
             {
               "index": 0,
               "text": "Nuove",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "opportunità",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "stanno",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "emergendo",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             }
           ]
         }
       },
-      "timeline_start_us": 3200000,
-      "duration_us": 1600000
+      "timeline_start_us": 3600000,
+      "duration_us": 1800000
     },
     {
       "id": "scene-3",
       "text": "Il futuro appare diverso",
-      "duration_ms": 1600,
+      "duration_ms": 1800,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1304,42 +1304,42 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 1600000,
+          "duration_us": 1800000,
           "words": [
             {
               "index": 0,
               "text": "Il",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "futuro",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "appare",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "diverso",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             }
           ]
         }
       },
-      "timeline_start_us": 4800000,
-      "duration_us": 1600000
+      "timeline_start_us": 5400000,
+      "duration_us": 1800000
     },
     {
       "id": "scene-4",
       "text": "Le decisioni dei consumatori reagiscono ai prezzi",
-      "duration_ms": 2800,
+      "duration_ms": 3150,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1349,60 +1349,60 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 2800000,
+          "duration_us": 3150000,
           "words": [
             {
               "index": 0,
               "text": "Le",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "decisioni",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "dei",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "consumatori",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             },
             {
               "index": 4,
               "text": "reagiscono",
-              "start_us": 1600000,
-              "end_us": 2000000
+              "start_us": 1800000,
+              "end_us": 2250000
             },
             {
               "index": 5,
               "text": "ai",
-              "start_us": 2000000,
-              "end_us": 2400000
+              "start_us": 2250000,
+              "end_us": 2700000
             },
             {
               "index": 6,
               "text": "prezzi",
-              "start_us": 2400000,
-              "end_us": 2800000
+              "start_us": 2700000,
+              "end_us": 3150000
             }
           ]
         }
       },
-      "timeline_start_us": 6400000,
-      "duration_us": 2800000
+      "timeline_start_us": 7200000,
+      "duration_us": 3150000
     },
     {
       "id": "scene-5",
       "text": "Una politica monetaria prudente influenza il credito",
-      "duration_ms": 2800,
+      "duration_ms": 3150,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1412,60 +1412,60 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 2800000,
+          "duration_us": 3150000,
           "words": [
             {
               "index": 0,
               "text": "Una",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "politica",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "monetaria",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "prudente",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             },
             {
               "index": 4,
               "text": "influenza",
-              "start_us": 1600000,
-              "end_us": 2000000
+              "start_us": 1800000,
+              "end_us": 2250000
             },
             {
               "index": 5,
               "text": "il",
-              "start_us": 2000000,
-              "end_us": 2400000
+              "start_us": 2250000,
+              "end_us": 2700000
             },
             {
               "index": 6,
               "text": "credito",
-              "start_us": 2400000,
-              "end_us": 2800000
+              "start_us": 2700000,
+              "end_us": 3150000
             }
           ]
         }
       },
-      "timeline_start_us": 9200000,
-      "duration_us": 2800000
+      "timeline_start_us": 10350000,
+      "duration_us": 3150000
     },
     {
       "id": "scene-6",
       "text": "I ricavi crescono quando i prodotti raggiungono il mercato",
-      "duration_ms": 3600,
+      "duration_ms": 4050,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1475,72 +1475,72 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 3600000,
+          "duration_us": 4050000,
           "words": [
             {
               "index": 0,
               "text": "I",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "ricavi",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "crescono",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "quando",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             },
             {
               "index": 4,
               "text": "i",
-              "start_us": 1600000,
-              "end_us": 2000000
+              "start_us": 1800000,
+              "end_us": 2250000
             },
             {
               "index": 5,
               "text": "prodotti",
-              "start_us": 2000000,
-              "end_us": 2400000
+              "start_us": 2250000,
+              "end_us": 2700000
             },
             {
               "index": 6,
               "text": "raggiungono",
-              "start_us": 2400000,
-              "end_us": 2800000
+              "start_us": 2700000,
+              "end_us": 3150000
             },
             {
               "index": 7,
               "text": "il",
-              "start_us": 2800000,
-              "end_us": 3200000
+              "start_us": 3150000,
+              "end_us": 3600000
             },
             {
               "index": 8,
               "text": "mercato",
-              "start_us": 3200000,
-              "end_us": 3600000
+              "start_us": 3600000,
+              "end_us": 4050000
             }
           ]
         }
       },
-      "timeline_start_us": 12000000,
-      "duration_us": 3600000
+      "timeline_start_us": 13500000,
+      "duration_us": 4050000
     },
     {
       "id": "scene-7",
       "text": "Le banche valutano i rischi prima di concedere fiducia",
-      "duration_ms": 3600,
+      "duration_ms": 4050,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1550,74 +1550,74 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 3600000,
+          "duration_us": 4050000,
           "words": [
             {
               "index": 0,
               "text": "Le",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "banche",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "valutano",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "i",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             },
             {
               "index": 4,
               "text": "rischi",
-              "start_us": 1600000,
-              "end_us": 2000000
+              "start_us": 1800000,
+              "end_us": 2250000
             },
             {
               "index": 5,
               "text": "prima",
-              "start_us": 2000000,
-              "end_us": 2400000
+              "start_us": 2250000,
+              "end_us": 2700000
             },
             {
               "index": 6,
               "text": "di",
-              "start_us": 2400000,
-              "end_us": 2800000
+              "start_us": 2700000,
+              "end_us": 3150000
             },
             {
               "index": 7,
               "text": "concedere",
-              "start_us": 2800000,
-              "end_us": 3200000
+              "start_us": 3150000,
+              "end_us": 3600000
             },
             {
               "index": 8,
               "text": "fiducia",
-              "start_us": 3200000,
-              "end_us": 3600000
+              "start_us": 3600000,
+              "end_us": 4050000
             }
           ]
         }
       },
-      "timeline_start_us": 15600000,
-      "duration_us": 3600000
+      "timeline_start_us": 17550000,
+      "duration_us": 4050000
     }
   ],
   "entity_timeline": {
     "version": 1,
     "project_id": "phrase-scenario-project",
     "language": "it",
-    "duration_us": 19200000
+    "duration_us": 21600000
   },
   "media": {},
   "budgets": {
@@ -1627,35 +1627,35 @@
   "scene_windows": {
     "scene-0": [
       0,
-      1600000
+      1800000
     ],
     "scene-1": [
-      1600000,
-      3200000
+      1800000,
+      3600000
     ],
     "scene-2": [
-      3200000,
-      4800000
+      3600000,
+      5400000
     ],
     "scene-3": [
-      4800000,
-      6400000
+      5400000,
+      7200000
     ],
     "scene-4": [
-      6400000,
-      9200000
+      7200000,
+      10350000
     ],
     "scene-5": [
-      9200000,
-      12000000
+      10350000,
+      13500000
     ],
     "scene-6": [
-      12000000,
-      15600000
+      13500000,
+      17550000
     ],
     "scene-7": [
-      15600000,
-      19200000
+      17550000,
+      21600000
     ]
   },
   "editorial": {

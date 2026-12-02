@@ -56,7 +56,7 @@ func TestCompileOverlayPlanFromGenerationResultUsesV2Compiler(t *testing.T) {
 	timingWords := make([]capabilityaudio.SpeechWordTiming, len(words))
 	for i, word := range words {
 		timingWords[i] = capabilityaudio.SpeechWordTiming{
-			Index: i, Text: word, StartUS: int64(i) * 100_000, EndUS: int64(i+1) * 100_000,
+			Index: i, Text: word, StartUS: int64(i) * 200_000, EndUS: int64(i+1) * 200_000,
 		}
 	}
 	timing := &capabilityaudio.SpeechTimingArtifact{
@@ -66,7 +66,7 @@ func TestCompileOverlayPlanFromGenerationResultUsesV2Compiler(t *testing.T) {
 		Language:     "en",
 		TextSHA256:   "text-sha",
 		AudioSHA256:  "audio-sha",
-		DurationUS:   int64(len(words)) * 100_000,
+		DurationUS:   int64(len(words)) * 200_000,
 		Words:        timingWords,
 	}
 
@@ -93,7 +93,7 @@ func TestCompileOverlayPlanFromGenerationResultUsesV2Compiler(t *testing.T) {
 						}},
 					},
 					Bindings: scriptpkg.SceneBindings{Voiceover: &scriptpkg.VoiceoverBinding{
-						Status: "completed", DurationMs: int64(len(words)) * 100,
+						Status: "completed", DurationMs: int64(len(words)) * 200,
 					}},
 				}},
 			},

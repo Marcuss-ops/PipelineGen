@@ -434,31 +434,22 @@ func TestRunner_OverlayPlanAppliesRunLevelEditorialBudget(t *testing.T) {
 		}
 	}
 	require.Equal(t, 1, images)
-	require.Equal(t, 2, phrases)
+	require.Equal(t, 1, phrases)
 	require.Equal(t, 5, numbers, "spoken value cards survive on their independent bounded lane")
 	require.Equal(t, 0, brands, "verified Apple logo asset suppresses the brand-text fallback")
 	require.Equal(t, 1, namedCards, "Cupertino keeps its text-only place card")
-	require.Len(t, res.OverlayPlan.Items, 9)
+	require.Len(t, res.OverlayPlan.Items, 8)
 	budget := *res.PhraseOverlayBudget
 	require.Equal(t, capabilityoverlay.MaxPhraseOverlaysPerRun, budget.Requested)
-	require.Equal(t, 2, budget.Materialized)
-	require.Equal(t, capabilityoverlay.MaxPhraseOverlaysPerRun-2, budget.Shortfall)
+	require.Equal(t, 1, budget.Materialized)
+	require.Equal(t, capabilityoverlay.MaxPhraseOverlaysPerRun-1, budget.Shortfall)
 	require.Equal(t, capabilityoverlay.PhraseBudgetPolicyWarn, budget.Policy)
-	require.Contains(t, budget.Warning, "missing 3")
-
-	phrase := overlayItemByText(t, res.OverlayPlan.Items, "text_phrase", "Apple changed everything")
-	requireReviewName(t, phrase.ID, "apple-changed-everything", "phrase", "short_phrase")
-	require.Equal(t, "IMPORTANT_PHRASE", phrase.TemplateID)
-	// The three-word phrase is anchored from its first word ("Apple" at 400ms).
-	require.Equal(t, int64(400), phrase.StartMs)
-	require.Equal(t, int64(700), phrase.EndMs)
-	require.NotEmpty(t, phrase.PresetID)
-	require.NotEmpty(t, phrase.MotionID)
+	require.Contains(t, budget.Warning, "missing 4")
 
 	scene1Phrase := overlayItemByText(t, res.OverlayPlan.Items, "text_phrase", "Growth matters more")
 	requireReviewName(t, scene1Phrase.ID, "growth-matters-more", "phrase", "short_phrase")
 	require.Equal(t, int64(7900), scene1Phrase.StartMs, "scene-1 follows scene-0's certified audio, including its display tail")
-	require.Equal(t, int64(8500), scene1Phrase.EndMs, "phrase timing follows the aligned audio word boundary")
+	require.Equal(t, int64(8750), scene1Phrase.EndMs, "phrase is held for the minimum readable duration")
 
 	var person capmodel.OverlayItem
 	personFound := false

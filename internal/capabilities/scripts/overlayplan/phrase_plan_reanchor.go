@@ -772,27 +772,23 @@ func enforcePhraseDurationFloor(plan *capmodel.OverlayPlan) {
 			continue
 		}
 		readable := make([]capmodel.ChainSegment, 0, len(segments))
+		changed := false
 		for _, segment := range segments {
 			if !isPhraseSegment(segment) || segment.DurationUS >= minimumPhraseHoldUS {
 				readable = append(readable, segment)
 				continue
 			}
 			// Reanchoring already extended phrase windows where room existed.
+			changed = true
 		}
 		if len(readable) == 0 {
 			continue
 		}
-		item.SetChainSegments(readable)
-		first, last := readable[0].StartUS, readable[0].StartUS+readable[0].DurationUS
-		for _, segment := range readable[1:] {
-			if segment.StartUS < first {
-				first = segment.StartUS
-			}
-			if end := segment.StartUS + segment.DurationUS; end > last {
-				last = end
-			}
+		if !changed {
+			kept = append(kept, item)
+			continue
 		}
-		setPhraseWindow(&item, first, last-first)
+		item.SetChainSegments(readable)
 		kept = append(kept, item)
 	}
 	plan.Items = kept

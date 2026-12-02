@@ -1154,13 +1154,13 @@
     "maps_only": false
   },
   "seal": {
-    "audio_duration_us": 15200000
+    "audio_duration_us": 17100000
   },
   "scenes": [
     {
       "id": "scene-0",
       "text": "Rick Ross",
-      "duration_ms": 800,
+      "duration_ms": 900,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1169,30 +1169,30 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 800000,
+          "duration_us": 900000,
           "words": [
             {
               "index": 0,
               "text": "Rick",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "Ross",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             }
           ]
         }
       },
       "timeline_start_us": 0,
-      "duration_us": 800000
+      "duration_us": 900000
     },
     {
       "id": "scene-1",
       "text": "Il rapper di Miami",
-      "duration_ms": 1600,
+      "duration_ms": 1800,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1202,42 +1202,42 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 1600000,
+          "duration_us": 1800000,
           "words": [
             {
               "index": 0,
               "text": "Il",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "rapper",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "di",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "Miami",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             }
           ]
         }
       },
-      "timeline_start_us": 800000,
-      "duration_us": 1600000
+      "timeline_start_us": 900000,
+      "duration_us": 1800000
     },
     {
       "id": "scene-2",
       "text": "Nel 2015 Rick Ross ha venduto 1500 dischi",
-      "duration_ms": 3200,
+      "duration_ms": 3600,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1247,66 +1247,66 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 3200000,
+          "duration_us": 3600000,
           "words": [
             {
               "index": 0,
               "text": "Nel",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "2015",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "Rick",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "Ross",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             },
             {
               "index": 4,
               "text": "ha",
-              "start_us": 1600000,
-              "end_us": 2000000
+              "start_us": 1800000,
+              "end_us": 2250000
             },
             {
               "index": 5,
               "text": "venduto",
-              "start_us": 2000000,
-              "end_us": 2400000
+              "start_us": 2250000,
+              "end_us": 2700000
             },
             {
               "index": 6,
               "text": "1500",
-              "start_us": 2400000,
-              "end_us": 2800000
+              "start_us": 2700000,
+              "end_us": 3150000
             },
             {
               "index": 7,
               "text": "dischi",
-              "start_us": 2800000,
-              "end_us": 3200000
+              "start_us": 3150000,
+              "end_us": 3600000
             }
           ]
         }
       },
-      "timeline_start_us": 2400000,
-      "duration_us": 3200000
+      "timeline_start_us": 2700000,
+      "duration_us": 3600000
     },
     {
       "id": "scene-3",
       "text": "Nel 2016 ne ha venduti 1200",
-      "duration_ms": 2400,
+      "duration_ms": 2700,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1316,54 +1316,54 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 2400000,
+          "duration_us": 2700000,
           "words": [
             {
               "index": 0,
               "text": "Nel",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "2016",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "ne",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "ha",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             },
             {
               "index": 4,
               "text": "venduti",
-              "start_us": 1600000,
-              "end_us": 2000000
+              "start_us": 1800000,
+              "end_us": 2250000
             },
             {
               "index": 5,
               "text": "1200",
-              "start_us": 2000000,
-              "end_us": 2400000
+              "start_us": 2250000,
+              "end_us": 2700000
             }
           ]
         }
       },
-      "timeline_start_us": 5600000,
-      "duration_us": 2400000
+      "timeline_start_us": 6300000,
+      "duration_us": 2700000
     },
     {
       "id": "scene-4",
       "text": "La sua ascesa",
-      "duration_ms": 1200,
+      "duration_ms": 1350,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1373,36 +1373,36 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 1200000,
+          "duration_us": 1350000,
           "words": [
             {
               "index": 0,
               "text": "La",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "sua",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "ascesa",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             }
           ]
         }
       },
-      "timeline_start_us": 8000000,
-      "duration_us": 1200000
+      "timeline_start_us": 9000000,
+      "duration_us": 1350000
     },
     {
       "id": "scene-5",
       "text": "Un impero costruito sulla musica",
-      "duration_ms": 2000,
+      "duration_ms": 2250,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1412,48 +1412,48 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 2000000,
+          "duration_us": 2250000,
           "words": [
             {
               "index": 0,
               "text": "Un",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "impero",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "costruito",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "sulla",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             },
             {
               "index": 4,
               "text": "musica",
-              "start_us": 1600000,
-              "end_us": 2000000
+              "start_us": 1800000,
+              "end_us": 2250000
             }
           ]
         }
       },
-      "timeline_start_us": 9200000,
-      "duration_us": 2000000
+      "timeline_start_us": 10350000,
+      "duration_us": 2250000
     },
     {
       "id": "scene-6",
       "text": "Nel 2018 ne ha venduti 1800",
-      "duration_ms": 2400,
+      "duration_ms": 2700,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1463,54 +1463,54 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 2400000,
+          "duration_us": 2700000,
           "words": [
             {
               "index": 0,
               "text": "Nel",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "2018",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "ne",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "ha",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             },
             {
               "index": 4,
               "text": "venduti",
-              "start_us": 1600000,
-              "end_us": 2000000
+              "start_us": 1800000,
+              "end_us": 2250000
             },
             {
               "index": 5,
               "text": "1800",
-              "start_us": 2000000,
-              "end_us": 2400000
+              "start_us": 2250000,
+              "end_us": 2700000
             }
           ]
         }
       },
-      "timeline_start_us": 11200000,
-      "duration_us": 2400000
+      "timeline_start_us": 12600000,
+      "duration_us": 2700000
     },
     {
       "id": "scene-7",
       "text": "La sua storia continua",
-      "duration_ms": 1600,
+      "duration_ms": 1800,
       "execution_mode": "",
       "short_phrase_overlay": true,
       "overlay_categories": {},
@@ -1520,44 +1520,44 @@
       },
       "voiceover": {
         "timing": {
-          "duration_us": 1600000,
+          "duration_us": 1800000,
           "words": [
             {
               "index": 0,
               "text": "La",
               "start_us": 0,
-              "end_us": 400000
+              "end_us": 450000
             },
             {
               "index": 1,
               "text": "sua",
-              "start_us": 400000,
-              "end_us": 800000
+              "start_us": 450000,
+              "end_us": 900000
             },
             {
               "index": 2,
               "text": "storia",
-              "start_us": 800000,
-              "end_us": 1200000
+              "start_us": 900000,
+              "end_us": 1350000
             },
             {
               "index": 3,
               "text": "continua",
-              "start_us": 1200000,
-              "end_us": 1600000
+              "start_us": 1350000,
+              "end_us": 1800000
             }
           ]
         }
       },
-      "timeline_start_us": 13600000,
-      "duration_us": 1600000
+      "timeline_start_us": 15300000,
+      "duration_us": 1800000
     }
   ],
   "entity_timeline": {
     "version": 1,
     "project_id": "phrase-scenario-project",
     "language": "it",
-    "duration_us": 15200000
+    "duration_us": 17100000
   },
   "media": {},
   "budgets": {
@@ -1567,35 +1567,35 @@
   "scene_windows": {
     "scene-0": [
       0,
-      800000
+      900000
     ],
     "scene-1": [
-      800000,
-      2400000
+      900000,
+      2700000
     ],
     "scene-2": [
-      2400000,
-      5600000
+      2700000,
+      6300000
     ],
     "scene-3": [
-      5600000,
-      8000000
+      6300000,
+      9000000
     ],
     "scene-4": [
-      8000000,
-      9200000
+      9000000,
+      10350000
     ],
     "scene-5": [
-      9200000,
-      11200000
+      10350000,
+      12600000
     ],
     "scene-6": [
-      11200000,
-      13600000
+      12600000,
+      15300000
     ],
     "scene-7": [
-      13600000,
-      15200000
+      15300000,
+      17100000
     ]
   },
   "editorial": {

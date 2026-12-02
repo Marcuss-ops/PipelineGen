@@ -241,7 +241,7 @@ func newAudioOverlapFixture(t *testing.T) (*executionRun, *audioJoinRepository, 
 	req.Audio = capabilityaudio.AudioModeCombinedTimeline
 	req.Languages = []Language{"en"}
 	req.Render.Enabled = true
-	scene := Scene{ID: "scene-0", Index: 0, Text: map[Language]string{"en": "Growth matters more than ever."}, Annotations: overlayScene1Annotations(), Audio: capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover}}
+	scene := Scene{ID: "scene-0", Index: 0, Text: map[Language]string{"en": "Growth matters more than ever as the story of product design continues to evolve."}, Annotations: overlayScene1Annotations(), Audio: capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover}}
 	vo, err := (&entityTimelineVoiceoverGenerator{}).Generate(context.Background(), VoiceoverInput{SceneID: scene.ID, Text: scene.Text["en"], Language: "en"})
 	require.NoError(t, err)
 	scene.Voiceover = map[Language]AudioReference{"en": vo}

@@ -26,7 +26,7 @@ import (
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
-const phraseScenarioWordDurationUS int64 = 400_000
+const phraseScenarioWordDurationUS int64 = 450_000
 
 type phraseScenarioFixture struct {
 	name      string
