@@ -23,3 +23,14 @@ Set `output.tts_rate` explicitly to `1.1x` and regenerate the final video.
   callers are required to specify it.
 - A longform request with an explicit rate renders at that rate without falling
   back to the adapter default.
+
+## Stato implementazione
+
+Il default `script.generate` è `+0%` (velocità naturale) e vive in
+`internal/kernel/audio/tts_rate.go` (`DefaultTTSRate`), condiviso da adapter,
+runner e preflight. `/api/script/preflight` valida `output.tts_rate` e riporta
+`effective_tts_rate` + `tts_rate_source` (`explicit`/`default`); il runner
+registra gli stessi valori in `audio_metrics` del risultato del job. Un rate
+esplicito (`1.1x`) arriva al sintetizzatore come `+10%` senza fallback al
+default. Resta solo operativa la rigenerazione del render r4 con `1.1x` e
+l'ascolto del campione, che richiede un nuovo submit.

@@ -29,3 +29,15 @@ caller explicitly selects scene-only output.
 - A requested final video is not reported as complete until the final MP4 is
   present and published.
 - Preflight reports the exact top-level `final_job=true` requirement.
+
+## Stato implementazione
+
+Il preflight ora restituisce `delivery_mode` e avvisa quando `output.render`
+richiede solo render di scene: per la composizione finale indica il requisito
+top-level `final_job=true`. Nei job, `render_status` distingue
+`rendered_scenes_only` e `rendered_pending_delivery`; `rendered` e
+`final_video_delivered=true` richiedono un MP4 certificato (SHA-256 e dimensione)
+e la ricevuta Drive del video. Se il payload omette `final_job` ma il risultato
+contiene un MP4 finale certificato e pubblicato, l'evidenza del risultato vince
+e il job resta `rendered`: il flag descrive la richiesta, la ricevuta descrive
+ciò che è stato consegnato.

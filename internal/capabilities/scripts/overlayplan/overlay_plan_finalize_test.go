@@ -3,6 +3,7 @@ package overlayplan
 import (
 	"testing"
 
+	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -251,6 +252,58 @@ func TestResolveReanchoredPhraseOverlapsDropsMetricNestedInDate(t *testing.T) {
 	}
 }
 
+// A fixed intro longer than five words used to keep the short-phrase typewriter
+// motion and failed the renderer at 85%. It must take a certified long-phrase
+// motion and carry the matching phrase_family.
+func TestAppendFixedIntroHookUsesLongPhraseMotionForLongDisplayText(t *testing.T) {
+	plan := &capmodel.OverlayPlan{}
+	result := &contract.GenerateResult{Scenes: []contract.Scene{
+		{ID: "scene-intro", Role: scriptpkg.SceneRoleOpening, ExecutionMode: scriptpkg.SceneExecutionFixedMedia, DurationUS: 5_000_000,
+			Text: map[contract.Language]string{"it": "Questa introduzione contiene davvero troppe parole"}},
+	}}
+
+	appendFixedIntroHook(plan, result, "it", OverlayCanvasSpec{})
+
+	if len(plan.Items) != 1 {
+		t.Fatalf("hook count=%d, want 1", len(plan.Items))
+	}
+	hook := plan.Items[0]
+	if got := hook.Params["phrase_family"]; got != "long_phrase" {
+		t.Fatalf("phrase_family=%v, want long_phrase", got)
+	}
+	long := capabilityoverlay.LongPhraseMotions()
+	found := false
+	for _, id := range long {
+		if hook.MotionID == id {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Fatalf("motion=%q is not in the certified long-phrase pool %v", hook.MotionID, long)
+	}
+}
+
+// With the phrases category disabled, a fixed intro must not add an automatic
+// hook: the caller asked for zero overlays, while subtitles are a separate
+// burn-in layer and remain untouched.
+func TestAppendFixedIntroHookSkipsWhenPhrasesDisabled(t *testing.T) {
+	plan := &capmodel.OverlayPlan{}
+	result := &contract.GenerateResult{Scenes: []contract.Scene{
+		{ID: "scene-intro", Role: scriptpkg.SceneRoleOpening, ExecutionMode: scriptpkg.SceneExecutionFixedMedia, DurationUS: 5_000_000,
+			Text: map[contract.Language]string{"it": "Accuse, repliche, fonti"}},
+	}}
+	canvas := OverlayCanvasSpec{OverlayCategories: map[scriptpkg.OverlayCategory]scriptpkg.Toggle{
+		scriptpkg.OverlayCategoryPhrases: scriptpkg.ToggleDisabled,
+	}}
+
+	appendFixedIntroHook(plan, result, "it", canvas)
+
+	if len(plan.Items) != 0 {
+		t.Fatalf("hook count=%d, want 0 when phrases are disabled", len(plan.Items))
+	}
+}
+
 func TestAppendFixedIntroHookUsesOpeningDisplayTextAndThreeSecondWindow(t *testing.T) {
 	plan := &capmodel.OverlayPlan{}
 	result := &contract.GenerateResult{Scenes: []contract.Scene{
@@ -258,7 +311,7 @@ func TestAppendFixedIntroHookUsesOpeningDisplayTextAndThreeSecondWindow(t *testi
 		{ID: "scene-outro", Role: scriptpkg.SceneRoleClosing, ExecutionMode: scriptpkg.SceneExecutionFixedMedia, DurationUS: 5_000_000, Text: map[contract.Language]string{"it": "Guarda i prossimi aggiornamenti"}},
 	}}
 
-	appendFixedIntroHook(plan, result, "it")
+	appendFixedIntroHook(plan, result, "it", OverlayCanvasSpec{})
 
 	if len(plan.Items) != 1 {
 		t.Fatalf("hook count=%d, want 1", len(plan.Items))

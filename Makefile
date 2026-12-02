@@ -81,7 +81,7 @@ help:
 	@echo ""
 	@echo "DEPLOY"
 	@echo "  make deploy           Build + restart + wait-for-ready + verify the running binary"
-	@echo "  make deploy-status    On-disk vs /proc/<MainPID>/exe hash, uptime, health"
+	@echo "  make deploy-status    Checkout/runtime commit, server binary, BrainRust manifest, health"
 	@echo "  make deploy-wait      Block until /health answers (no build, no restart)"
 	@echo "  make deploy-dry-run   Preflight + plan only"
 	@echo "  make deploy-golden    Deploy chain + golden run x3 + goldensummary median (GOLDEN_LABEL=<prefix>)"

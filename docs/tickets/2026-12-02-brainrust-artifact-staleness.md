@@ -29,3 +29,9 @@ deployment preflight summary.
   `make build-rust-local` remedy.
 - After rebuilding, deploy verifies the Rust binaries and manifest against the
   current BrainRust HEAD.
+
+## Stato implementazione
+
+Il deploy accetta `--refresh-rust`: esegue `make build-rust-local`, verifica
+manifest e binario prima della build Go e ripete il controllo dopo il deploy.
+`--status` mostra anche il commit del manifest e quello del checkout BrainRust.

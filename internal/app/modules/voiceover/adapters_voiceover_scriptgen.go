@@ -30,12 +30,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"math"
-	"strconv"
 	"strings"
 	"time"
 
 	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
 	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
@@ -70,13 +69,9 @@ const (
 	voiceoverTTSInitialBackoff = 250 * time.Millisecond
 	voiceoverTTSMaxBackoff     = 2 * time.Second
 
-	// defaultScriptgenTTSRate is the canonical speaking rate for generated
-	// narration. -20% (0.8x) is intentional: the 17 chars/s quality gate
-	// still failed at natural speed on the E2E-04 scenes. Keeping the
-	// default at the script.generate boundary makes the contract explicit
-	// and keeps the cache fingerprint honest now that the rate actually
-	// reaches the synthesizer.
-	defaultScriptgenTTSRate = "-20%"
+	// defaultScriptgenTTSRate keeps unspecified narration at natural speed.
+	// Slower or faster delivery must be requested through output.tts_rate.
+	defaultScriptgenTTSRate = kernelaudio.DefaultTTSRate
 )
 
 // isRetryableVoiceoverTTS honors the per-item pipeline's own retryability
@@ -378,32 +373,8 @@ func (g *ScriptVoiceoverGenerator) Generate(
 // canonical output is what reaches the TTS provider AND the cache
 // fingerprint, so "1.1x" and "+10%" share one cache entry.
 func normalizeTTSRate(raw string) (string, error) {
-	trimmed := strings.TrimSpace(raw)
-	if trimmed == "" {
-		return defaultScriptgenTTSRate, nil
-	}
-	if strings.HasSuffix(trimmed, "%") {
-		value := strings.TrimSuffix(strings.TrimPrefix(trimmed, "+"), "%")
-		n, err := strconv.Atoi(value)
-		if err != nil || n < -50 || n > 100 {
-			return "", fmt.Errorf("expected -50%%..+100%% or a multiplier 0.5x..2.0x")
-		}
-		return fmt.Sprintf("%+d%%", n), nil
-	}
-
-	multiplier := trimmed
-	if strings.HasSuffix(strings.ToLower(multiplier), "x") {
-		multiplier = multiplier[:len(multiplier)-1]
-	}
-	factor, err := strconv.ParseFloat(multiplier, 64)
-	if err != nil || math.IsNaN(factor) || math.IsInf(factor, 0) || factor <= 0 {
-		return "", fmt.Errorf("expected -50%%..+100%% or a multiplier 0.5x..2.0x")
-	}
-	pct := int(math.Round((factor - 1.0) * 100))
-	if pct < -50 || pct > 100 {
-		return "", fmt.Errorf("multiplier %.4gx is outside 0.5x..2.0x", factor)
-	}
-	return fmt.Sprintf("%+d%%", pct), nil
+	rate, _, err := kernelaudio.NormalizeTTSRate(raw)
+	return rate, err
 }
 
 // sanitizeFilename replaces characters unsafe for filenames with

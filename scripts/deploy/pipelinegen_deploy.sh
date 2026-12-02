@@ -30,6 +30,8 @@
 #   scripts/deploy/pipelinegen_deploy.sh --dry-run        # preflight + plan only
 #   scripts/deploy/pipelinegen_deploy.sh --skip-build     # deploy the current bin
 #   scripts/deploy/pipelinegen_deploy.sh --skip-restart   # install + verify only
+#   scripts/deploy/pipelinegen_deploy.sh --status         # inspect checkout/runtime/Rust identity
+#   scripts/deploy/pipelinegen_deploy.sh --refresh-rust   # rebuild local BrainRust artifacts first
 #
 # Exit codes
 # ----------
@@ -64,15 +66,25 @@ BRAINRUST_MANIFEST="${DEPLOY_BRAINRUST_MANIFEST:-$ROOT_DIR/bin/BRAINRUST_RELEASE
 DRY_RUN=0
 SKIP_BUILD=0
 SKIP_RESTART=0
+STATUS_ONLY=0
+REFRESH_RUST=0
 for arg in "$@"; do
   case "$arg" in
     --dry-run)      DRY_RUN=1 ;;
     --skip-build)   SKIP_BUILD=1 ;;
     --skip-restart) SKIP_RESTART=1 ;;
+    --status)       STATUS_ONLY=1 ;;
+    --refresh-rust) REFRESH_RUST=1 ;;
     -h|--help)      sed -n '2,50p' "${BASH_SOURCE[0]}"; exit 0 ;;
     *) printf 'unknown argument: %s\n' "$arg" >&2; exit 2 ;;
   esac
 done
+
+if [ "$STATUS_ONLY" = "1" ]; then
+  [ "$#" = "1" ] || { printf '[deploy] --status must be used alone\n' >&2; exit 2; }
+  exec bash "$ROOT_DIR/scripts/deploy/pipelinegen_deploy_status.sh"
+fi
+[ "$SKIP_BUILD" = "0" ] || [ "$REFRESH_RUST" = "0" ] || { printf '[deploy] ERROR: --refresh-rust requires the normal Go build; remove --skip-build\n' >&2; exit 1; }
 
 log() { printf '[deploy] %s\n' "$*"; }
 die() { printf '[deploy] ERROR: %s\n' "$*" >&2; exit 1; }
@@ -118,6 +130,10 @@ PY
     log "rust: installed source=$source is release-pinned; sibling checkout freshness is not applicable"
     return 0
   fi
+  if [ "$REFRESH_RUST" = "1" ]; then
+    log "rust: freshness check deferred until requested local rebuild"
+    return 0
+  fi
   # Locally-built binaries are attributable to the BrainRust worktree and need
   # a freshness check against that exact checkout.
   if [ ! -d "$brainrust/.git" ] && [ ! -f "$brainrust/.git" ]; then
@@ -132,6 +148,18 @@ PY
     return 0
   fi
   die "$out (rebuild with 'make build-rust-local' or set DEPLOY_SKIP_RUST_FRESHNESS=1)"
+}
+
+step_refresh_rust() {
+  [ "$REFRESH_RUST" = "1" ] || return 0
+  log "rust: make build-rust-local"
+  "$MAKE_BIN" -C "$ROOT_DIR" build-rust-local
+  local out
+  if out="$(bash "$ROOT_DIR/scripts/ci/build-semantic-engine.sh" --check 2>&1)"; then
+    log "rust: refreshed artifacts verified: $out"
+  else
+    die "refreshed BrainRust artifacts failed verification: $out"
+  fi
 }
 
 step_preflight() {
@@ -247,6 +275,43 @@ step_identity() {
   log "identity: MainPID=$pid sha256=$running_sha — running IS the built binary"
 }
 
+step_rust_identity() {
+  local out source expected_semantic expected_muscles actual_semantic actual_muscles
+  source="$(python3 - "$BRAINRUST_MANIFEST" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as f:
+    print(json.load(f).get("source", "release"))
+PY
+  )"
+  if [ "$source" != "worktree" ]; then
+    expected_semantic="$(python3 - "$BRAINRUST_MANIFEST" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as f:
+    print(json.load(f).get("binaries", {}).get("semantic-engine", ""))
+PY
+    )"
+    expected_muscles="$(python3 - "$BRAINRUST_MANIFEST" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as f:
+    print(json.load(f).get("binaries", {}).get("pipelinegen-muscles", ""))
+PY
+    )"
+    actual_semantic="$(file_sha256 "$ROOT_DIR/bin/semantic-engine")"
+    actual_muscles="$(file_sha256 "$ROOT_DIR/bin/pipelinegen-muscles")"
+    [ -n "$expected_semantic" ] && [ "$expected_semantic" = "$actual_semantic" ] \
+      || die "release semantic-engine does not match the BrainRust manifest"
+    [ -n "$expected_muscles" ] && [ "$expected_muscles" = "$actual_muscles" ] \
+      || die "release pipelinegen-muscles does not match the BrainRust manifest"
+    log "rust identity: release-pinned binaries match manifest sha256"
+    return 0
+  fi
+  if out="$(bash "$ROOT_DIR/scripts/ci/build-semantic-engine.sh" --check 2>&1)"; then
+    log "rust identity: manifest and installed semantic-engine match BrainRust HEAD: $out"
+  else
+    die "post-deploy BrainRust identity check failed: $out"
+  fi
+}
+
 if [ "$DRY_RUN" = "1" ]; then
   log "DRY RUN — plan only"
   log "  service:      $SERVICE"
@@ -269,15 +334,18 @@ if [ "$DRY_RUN" = "1" ]; then
   fi
   log "  ready probe:  $BASE_URL/health (timeout ${HEALTH_TIMEOUT}s)"
   log "  identity:     sha256($PROC_ROOT/<MainPID>/exe) == sha256($BIN_PATH)"
+  log "  rust refresh: $([ "$REFRESH_RUST" = "1" ] && echo 'make build-rust-local' || echo skip)"
   exit 0
 fi
 
 step_preflight
+step_refresh_rust
 step_build
 step_install
 step_drain
 step_restart
 step_wait_health
 step_identity
+step_rust_identity
 
 printf '[deploy] OK  sha256=%s  sha1=%s\n' "$BUILT_SHA" "$BUILT_SHA1"

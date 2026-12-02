@@ -30,15 +30,15 @@ import (
 // flagged final_job but has no durable remote_final_job receipt yet.
 const RemoteFinalJobRequested = "requested"
 
-// Render/delivery states. "Rendered" means the deliverable bytes exist and
-// carry a certified locator (the object store); it never implies that Drive
-// has a copy. Delivery is a separate, asynchronous fact: it stays "pending"
-// until the outbox consumer confirms a drive_file_id, and only then becomes
-// "published". A view must never report delivered from a render alone.
+// Render/delivery states distinguish scene assets, a completed MP4 awaiting
+// Drive, and a published final video. "rendered" is reserved for a final job
+// with certified bytes and a confirmed video receipt.
 const (
-	RenderStatusRendered      = "rendered"
-	DrivePublicationPending   = "pending"
-	DrivePublicationPublished = "published"
+	RenderStatusRendered        = "rendered"
+	RenderStatusRenderedPending = "rendered_pending_delivery"
+	RenderStatusScenesOnly      = "rendered_scenes_only"
+	DrivePublicationPending     = "pending"
+	DrivePublicationPublished   = "published"
 )
 
 // DeliveryVisibility is the flattened routing projection surfaced on
@@ -56,13 +56,15 @@ type DeliveryVisibility struct {
 	// have to dig into result.remote_final_job.timing.
 	RemoteFinalJobTiming map[string]any `json:"remote_final_job_timing,omitempty"`
 
-	// RenderStatus answers "does the deliverable exist?": "rendered" when a
-	// certified render locator is present, empty when the result proves no
-	// render (never invented).
+	// RenderStatus distinguishes scene-only work from a final MP4 and keeps a
+	// final MP4 awaiting Drive publication out of the completed state.
 	RenderStatus string `json:"render_status,omitempty"`
 	// DrivePublication answers "has delivery completed?": "pending" while the
 	// asynchronous outbox has no confirmed file id, "published" once it has.
 	DrivePublication string `json:"drive_publication,omitempty"`
+	// FinalVideoDelivered is true only when a final job has a certified MP4
+	// receipt and the Drive outbox confirms its video file identity.
+	FinalVideoDelivered bool `json:"final_video_delivered"`
 	// DriveFileID is the confirmed Drive identity of the final deliverable.
 	// Empty until the delivery outbox reports it; never a placeholder.
 	DriveFileID string `json:"drive_file_id,omitempty"`
@@ -156,6 +158,7 @@ func (v DeliveryVisibility) deliveryFields() map[string]any {
 		"render_status":           v.RenderStatus,
 		"drive_publication":       v.DrivePublication,
 		"drive_file_id":           v.DriveFileID,
+		"final_video_delivered":   v.FinalVideoDelivered,
 	}
 }
 
@@ -169,26 +172,47 @@ func projectRenderDelivery(vis *DeliveryVisibility, result map[string]any) {
 	if vis == nil || result == nil {
 		return
 	}
-	rendered := false
-	driveID := ""
-	for _, scope := range deliveryScopes(result) {
-		if renderProvesDeliverable(scope, vis.FinalJob) {
-			rendered = true
+	scopes := deliveryScopes(result)
+	finalVideoRendered := false
+	sceneAssetsRendered := false
+	for _, scope := range scopes {
+		if certifiedFinalVideo(scope) {
+			finalVideoRendered = true
 		}
-		if driveID == "" {
-			if id, _ := scopeDriveDelivery(scope, !vis.FinalJob); id != "" {
-				driveID = id
-			}
+		if renderProvesDeliverable(scope) {
+			sceneAssetsRendered = true
 		}
 	}
-	if driveID != "" {
-		// A confirmed upload is itself proof that certified bytes existed.
-		rendered = true
-	}
-	if !rendered {
+	// A final job that has not produced its MP4 yet reports no render status:
+	// its overlay intermediates are not the requested deliverable. A job whose
+	// payload omitted final_job but whose result carries a certified final
+	// receipt is still a rendered video — the evidence wins over the flag.
+	if vis.FinalJob && !finalVideoRendered {
 		return
 	}
-	vis.RenderStatus = RenderStatusRendered
+	if !finalVideoRendered && !sceneAssetsRendered {
+		return
+	}
+	driveID := ""
+	for _, scope := range scopes {
+		if id, _ := scopeDriveDelivery(scope, !vis.FinalJob && !finalVideoRendered); id != "" {
+			driveID = id
+			break
+		}
+	}
+	if finalVideoRendered {
+		if driveID == "" {
+			vis.RenderStatus = RenderStatusRenderedPending
+			vis.DrivePublication = DrivePublicationPending
+			return
+		}
+		vis.RenderStatus = RenderStatusRendered
+		vis.FinalVideoDelivered = true
+		vis.DrivePublication = DrivePublicationPublished
+		vis.DriveFileID = driveID
+		return
+	}
+	vis.RenderStatus = RenderStatusScenesOnly
 	if driveID == "" {
 		vis.DrivePublication = DrivePublicationPending
 		return
@@ -198,13 +222,22 @@ func projectRenderDelivery(vis *DeliveryVisibility, result map[string]any) {
 }
 
 // renderProvesDeliverable reports whether one result scope carries a
-// certified deliverable locator. Status alone is not enough: a RUNNING
-// receipt names no bytes. A final job's deliverable is the master video, so
-// its overlay intermediates are not render evidence for the job; an ordinary
-// overlay-only run is proven by its certified overlay artifact.
-func renderProvesDeliverable(scope map[string]any, finalJob bool) bool {
+// certified video receipt or scene artifact. Status alone is not enough: a
+// RUNNING receipt names no bytes. A final job's deliverable is the master MP4;
+// its overlay intermediates are not render evidence for the job.
+func renderProvesDeliverable(scope map[string]any) bool {
+	// This projection is used only for jobs without final_job=true. A certified
+	// overlay is a scene asset, never proof of final video delivery.
+	return certifiedOverlayArtifact(scope)
+}
+
+func certifiedFinalVideo(scope map[string]any) bool {
 	if receipt, ok := scope["remote_final_job"].(map[string]any); ok && receipt != nil {
-		if strings.EqualFold(stringAt(receipt, "status"), "SUCCEEDED") && stringAt(receipt, "sha256") != "" {
+		size := numberAt(receipt, "artifact_size_bytes")
+		if size <= 0 {
+			size = numberAt(receipt, "size_bytes")
+		}
+		if strings.EqualFold(stringAt(receipt, "status"), "SUCCEEDED") && stringAt(receipt, "sha256") != "" && size > 0 {
 			return true
 		}
 	}
@@ -213,16 +246,18 @@ func renderProvesDeliverable(scope map[string]any, finalJob bool) bool {
 	// still carries remote_final_job (capability contract shape). Both are
 	// evidence, neither is delivery.
 	if remote, ok := scope["remote_final_video"].(map[string]any); ok && remote != nil {
-		if stringAt(remote, "sha256") != "" {
+		if stringAt(remote, "sha256") != "" && numberAt(remote, "size_bytes") > 0 {
 			return true
 		}
 	}
 	if local, ok := scope["local_final_video"].(map[string]any); ok && local != nil {
-		if stringAt(local, "SHA256") != "" || stringAt(local, "sha256") != "" {
+		hasSHA := stringAt(local, "SHA256") != "" || stringAt(local, "sha256") != ""
+		hasSize := numberAt(local, "SizeBytes") > 0 || numberAt(local, "size_bytes") > 0
+		if hasSHA && hasSize {
 			return true
 		}
 	}
-	return !finalJob && certifiedOverlayArtifact(scope)
+	return false
 }
 
 // certifiedOverlayArtifact recognizes the object-store locator of an overlay
@@ -368,6 +403,22 @@ func resultScopes(root map[string]any) []map[string]any {
 func stringAt(m map[string]any, key string) string {
 	s, _ := m[key].(string)
 	return s
+}
+
+func numberAt(m map[string]any, key string) float64 {
+	switch value := m[key].(type) {
+	case float64:
+		return value
+	case int:
+		return float64(value)
+	case int64:
+		return float64(value)
+	case json.Number:
+		n, _ := value.Float64()
+		return n
+	default:
+		return 0
+	}
 }
 
 func boolAt(m map[string]any, key string) bool {

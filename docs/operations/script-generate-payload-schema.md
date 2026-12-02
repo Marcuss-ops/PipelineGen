@@ -44,6 +44,17 @@ block already owns authoritatively:
 | `items[].map_label_animation` | — (omit the key) | retained compositions draw their own text; the legacy field was fixed to `none` and only existed to say nothing. |
 
 Everything else is unchanged in version 3: same nesting and validators.
+
+## Narration rate (`output.tts_rate`)
+
+`items[].output.tts_rate` is optional. Accepted spellings are a signed
+percentage in `-50%..+100%` (`"+10%"`, `"0%"`, `"-20%"`) or a multiplier in
+`0.5x..2.0x` (`"1.1x"`, `"0.8"`). Omitted or blank means the canonical default
+`+0%` (natural speed); a slower rate is never applied silently. `/api/script/preflight`
+validates the value and reports `effective_tts_rate` plus `tts_rate_source`
+(`explicit` or `default`); the same values are recorded in the job result's
+`audio_metrics`. An invalid value fails Stage 0 with `output.tts_rate` named.
+
 `output.skip_script_json_drive_publication=true` keeps the required `script.json`
 job artifact local and suppresses only its Drive copy; audio, video, and overlay
 delivery continue to follow their own settings. `script_params.images_per_scene` and

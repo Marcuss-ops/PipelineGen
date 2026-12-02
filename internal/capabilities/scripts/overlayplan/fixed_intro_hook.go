@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
@@ -12,12 +13,15 @@ import (
 
 const fixedIntroHookWindowUS int64 = 3_000_000
 
-// appendFixedIntroHook puts the caller's short display line over the first
+// appendFixedIntroHook puts the caller's display line over the first
 // three seconds of its protected intro clip. Fixed-media scenes are deliberately
 // excluded from Rust's speech-timed overlay request, so this item is authored
 // at the fixed scene's absolute timeline origin before the plan is sealed.
-func appendFixedIntroHook(plan *capmodel.OverlayPlan, result *contract.GenerateResult, language contract.Language) {
+func appendFixedIntroHook(plan *capmodel.OverlayPlan, result *contract.GenerateResult, language contract.Language, canvas OverlayCanvasSpec) {
 	if plan == nil || result == nil {
+		return
+	}
+	if canvas.OverlayCategories[scriptpkg.OverlayCategoryPhrases] == scriptpkg.ToggleDisabled {
 		return
 	}
 	for _, scene := range result.Scenes {
@@ -36,6 +40,15 @@ func appendFixedIntroHook(plan *capmodel.OverlayPlan, result *contract.GenerateR
 			continue
 		}
 		id := fmt.Sprintf("fixed-intro-hook-%s", digest.SHA256String(scene.ID + "\x00" + text)[:16])
+		family := phraseFamily(text)
+		motionID := "typewriter_word_step_short"
+		if family == "long_phrase" {
+			motions := capabilityoverlay.LongPhraseMotions()
+			if len(motions) == 0 {
+				return
+			}
+			motionID = motions[0]
+		}
 		plan.Items = append(plan.Items, capmodel.OverlayItem{
 			ID:         id,
 			SceneID:    scene.ID,
@@ -46,7 +59,7 @@ func appendFixedIntroHook(plan *capmodel.OverlayPlan, result *contract.GenerateR
 			DurationUS: duration,
 			TemplateID: "IMPORTANT_PHRASE",
 			PresetID:   "phrase_default",
-			MotionID:   "typewriter_word_step_short",
+			MotionID:   motionID,
 			MotionParams: map[string]any{
 				"enter_frames": 8,
 			},
@@ -66,7 +79,7 @@ func appendFixedIntroHook(plan *capmodel.OverlayPlan, result *contract.GenerateR
 				"glow_color":          "#FFFFFF",
 				"glow_size":           10,
 				"height":              600,
-				"phrase_family":       "short_phrase",
+				"phrase_family":       family,
 				"position":            "center",
 				"priority":            1.2,
 				"width":               1700,

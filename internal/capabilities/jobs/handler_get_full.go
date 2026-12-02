@@ -118,6 +118,9 @@ func (h *JobsHandler) GetFull(c *gin.Context) {
 				if terminal.DriveFileID != "" {
 					resp["drive_file_id"] = terminal.DriveFileID
 				}
+				if terminal.RenderStatus != "" {
+					resp["final_video_delivered"] = terminal.FinalVideoDelivered
+				}
 			}
 			if snapshot.CurrentStage == "CORE_READY" && len(snapshot.Result) > 0 {
 				var result struct {

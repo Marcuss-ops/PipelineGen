@@ -2,8 +2,10 @@
 
 **Type:** audio localization / configuration defect  
 **Observed:** 2026-12-02  
-**Affected render:** Gratteri longform, revision r4  
+**Affected renders:** Gratteri longform, revisions r4–r5  
 **Evidence:** the user requested Italian narration with the existing `fr-FR-RemyMultilingualNeural` voice. A prior correction replaced that mapping with `it-IT-DiegoNeural` without authorization. The repository's multilingual voice defaults test already pins Remy for both `it` and `fr`.
+
+**R6 resolution evidence:** the runtime registry maps `it` to Remy again. The voiceover database records 21 generated rows with `language=it` and `voice=fr-FR-RemyMultilingualNeural`; the final script is Italian and the audio stage reports 21 TTS calls.
 
 ## Problem
 
@@ -22,4 +24,11 @@ registry, then verify the generated narration language and listen to a sample.
 
 - The `it` and `fr` registry entries retain the user's requested Remy voice.
 - The narration text and voiceover language metadata are Italian.
-- A regenerated sample confirms Italian speech while retaining Remy's voice.
+- A regenerated job dispatches Italian text to Remy's multilingual voice and records `language=it` for every generated voiceover.
+
+## Stato implementazione
+
+I file `config.yaml`, `config/multilingual.yaml`, `config.example.yaml` e
+`config.production.example.yaml` riportano Remy per `it` e `fr`. La revisione
+r6 è stata rigenerata: il database registra 21 voiceover `generated` con
+lingua `it` e voce `fr-FR-RemyMultilingualNeural`; il master dura 39:46.

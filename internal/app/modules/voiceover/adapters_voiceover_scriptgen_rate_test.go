@@ -46,8 +46,8 @@ func TestNormalizeTTSRate(t *testing.T) {
 		raw  string
 		want string
 	}{
-		{"", "-20%"},
-		{"   ", "-20%"},
+		{"", "+0%"},
+		{"   ", "+0%"},
 		{"+10%", "+10%"},
 		{"10%", "+10%"},
 		{"-20%", "-20%"},
@@ -102,7 +102,7 @@ func TestScriptVoiceoverGeneratorForwardsNormalizedRate(t *testing.T) {
 		{"+10%", "+10%"},
 		{"1.05x", "+5%"},
 		{"0.8x", "-20%"},
-		{"", "-20%"},
+		{"", "+0%"},
 	} {
 		t.Run(tc.raw, func(t *testing.T) {
 			exec := &capturingVoiceoverExecutor{}

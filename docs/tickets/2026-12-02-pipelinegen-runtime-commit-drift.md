@@ -29,3 +29,10 @@ not weaken the submit preflight commit check.
 - A mismatch is detected before payload submission and points to the standard
   deploy command.
 - The service and worker revisions are verified after deployment.
+
+## Stato implementazione
+
+`make deploy-status` ora mostra checkout commit, runtime commit, confronto dei
+binari e identità Rust; `scripts/deploy/pipelinegen_deploy.sh --status` espone
+lo stesso controllo. Il messaggio di preflight del submit indica questi
+comandi e la procedura deploy canonica.

@@ -10,6 +10,7 @@ import (
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
+	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
@@ -37,6 +38,9 @@ func (r *Runner) runSceneTextPhase(ctx context.Context, runID string, req contra
 		r.markGenerationStart(runID, time.Now())
 		hb := r.startStageHeartbeat(runID, StageGeneratingSceneText)
 		defer hb.close()
+		if run != nil {
+			r.setJobStageRetryState(runID, run.AttemptCount, MaxRetries)
+		}
 		// PERFLIVE-03: a run that requires images must not spend generation,
 		// TTS and render when every image provider lane is already cooling
 		// down. One available lane continues normally; only a total outage
@@ -56,6 +60,13 @@ func (r *Runner) runSceneTextPhase(ctx context.Context, runID string, req contra
 			r.failExecutionStepBestEffort(ctx, exec, scriptStep, cause)
 			r.failRunWithRetry(ctx, runID, StageGeneratingSceneText, cause)
 			return result, false
+		}
+		if !streamed {
+			totalScenes := len(req.ScriptParams.Segments)
+			if totalScenes == 0 {
+				totalScenes = len(scenes)
+			}
+			r.writeJobStageProgress(ctx, runID, job.StageScript, len(scenes), totalScenes)
 		}
 		// Make the scene-text path decision auditable: the streaming overlap is
 		// a wall-clock claim, and a claim nobody can read from a run is not a

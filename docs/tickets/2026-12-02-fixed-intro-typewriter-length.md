@@ -31,3 +31,9 @@ when the caller requests no overlays.
 - A request with all overlay categories disabled and no display text produces
   zero overlay items while retaining subtitle burn-in.
 - Any unsupported phrase length is reported before render work is queued.
+
+## Stato implementazione
+
+L'hook sceglie ora una motion certificata per `long_phrase` quando il testo ha
+almeno sei parole. Se la categoria frasi è disabilitata, non aggiunge l'hook;
+così un piano senza overlay resta senza elementi introduttivi automatici.

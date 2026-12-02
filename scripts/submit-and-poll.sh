@@ -51,7 +51,7 @@ preflight() {
   server_commit=$(printf '%s' "$health_json" | jq -r '.build.git_commit // empty')
   local_commit=$(git -C "$ROOT" rev-parse --short=12 HEAD)
   if [[ -z "$server_commit" || "$local_commit" != "$server_commit"* ]]; then
-    printf 'preflight: drift commit server=%s checkout=%s; ricostruisci/deploya il commit corretto prima del submit\n' "${server_commit:-missing}" "$local_commit" >&2
+    printf 'preflight: drift commit server=%s checkout=%s; verifica con `make deploy-status`, poi esegui `scripts/deploy/pipelinegen_deploy.sh` prima del submit\n' "${server_commit:-missing}" "$local_commit" >&2
     return 3
   fi
   server_temp=$(printf '%s' "$health_json" | jq -r '.temp_dir // empty')
@@ -122,7 +122,7 @@ fi
     printf "preflight non ammesso; non invio il job:\\n%s\\n" "$preflight" >&2
     exit 1
   fi
-  printf "%s\\n" "$preflight" | jq -c "{ok, items, clips, unverified, errors}"
+  printf "%s\\n" "$preflight" | jq -c "{ok, items, clips, final_job: .delivery_mode == \"final_video\", delivery_mode, warnings, unverified, errors}"
   response=$(request_json "$base/api/script/generate" \
     -H "Idempotency-Key: $idem" --data-binary "@$payload")
   job_id=$(printf "%s" "$response" | jq -r ".job_id // empty")

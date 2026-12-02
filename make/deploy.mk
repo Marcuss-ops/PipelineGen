@@ -7,7 +7,7 @@
 #
 # Contract (see the driver header for the full rationale):
 #   make deploy        build -> install -> restart -> wait-for-ready -> verify identity
-#   make deploy-status one block: on-disk hash vs /proc/<MainPID>/exe hash, uptime, health
+#   make deploy-status checkout/runtime commits, server binary, BrainRust manifest and health
 #   make deploy-wait   block until /health answers (no build, no restart)
 #   make deploy-dry-run preflight + plan only (no build, no restart)
 #   make deploy-selftest hermetic: exercises restart/ready/identity against fakes

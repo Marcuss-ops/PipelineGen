@@ -19,3 +19,14 @@ did not communicate the real progress or long-running substage clearly.
   staying at a single percentage for the entire generation stage.
 - A long-running stage distinguishes an active heartbeat from a stalled
   operation and reports the relevant timeout or retry state.
+
+## Stato implementazione
+
+Gli heartbeat pubblicano ora `active_substage`, `heartbeat_state`,
+`heartbeat_at`, i secondi trascorsi nello stage e nell'operazione,
+`completed_scenes`/`total_scenes` e lo stato retry (`retry_attempt`,
+`max_retries`, `retry_state`). La generazione streaming avanza il progresso a
+ogni scena emessa; il percorso batch aggiorna il progresso al termine del
+gruppo generato. Non esiste un timeout per-stage configurato, quindi non viene
+inventato: lo stato di timeout resta vuoto finché una sorgente reale non esiste,
+mentre il budget di retry della run è ora visibile.

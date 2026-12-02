@@ -10,6 +10,7 @@ import (
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
+	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -58,6 +59,20 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 		if result.AudioMetrics == nil {
 			result.AudioMetrics = &contract.AudioPipelineMetrics{}
 		}
+		// Record the rate that will actually reach the synthesizer (and its
+		// provenance) on the durable result, so an omitted output.tts_rate is
+		// auditable instead of a silent slowdown. The adapter normalizes the
+		// same way; failing here keeps a direct-runner caller from starting TTS
+		// with a rate the ingress validator would have rejected.
+		effectiveRate, rateSource, rateErr := kernelaudio.NormalizeTTSRate(req.TTSRate)
+		if rateErr != nil {
+			cause := fmt.Errorf("voiceover phase: invalid TTS rate %q: %w", req.TTSRate, rateErr)
+			r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, cause)
+			r.failRunWithRetry(ctx, runID, StageGeneratingVoiceovers, cause)
+			return false
+		}
+		result.AudioMetrics.EffectiveTTSRate = effectiveRate
+		result.AudioMetrics.TTSRateSource = rateSource
 		// A streaming SceneReady coordinator may have completed TTS before
 		// this stage opened. Register those already-materialized assets here;
 		// buildVoiceoverWork will correctly skip synthesis for them.

@@ -44,6 +44,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -177,10 +178,16 @@ type stockPreflightCheck struct {
 
 // preflightReport is the JSON body of the route.
 type preflightReport struct {
-	OK     bool                  `json:"ok"`
-	Items  int                   `json:"items"`
-	Clips  int                   `json:"clips"`
-	Assets []assetPreflightCheck `json:"assets,omitempty"`
+	OK           bool   `json:"ok"`
+	Items        int    `json:"items"`
+	Clips        int    `json:"clips"`
+	DeliveryMode string `json:"delivery_mode"`
+	// EffectiveTTSRate and TTSRateSource make the narration speed auditable
+	// before any audio is synthesized: "mixed" means items requested different
+	// rates and the per-item values stay authoritative.
+	EffectiveTTSRate string                `json:"effective_tts_rate,omitempty"`
+	TTSRateSource    string                `json:"tts_rate_source,omitempty"`
+	Assets           []assetPreflightCheck `json:"assets,omitempty"`
 	// StockRefs counts the declared stock sources, Stock carries the verdict of
 	// each one. A payload with stock but no wired reader is unverified, never ok.
 	StockRefs int                   `json:"stock_refs"`
@@ -250,7 +257,12 @@ func (h *HandlerGenerate) Preflight(c *gin.Context) {
 // buildPreflightReport is the whole verdict of the route: contract facts
 // (clips, stock sources) measured against the wired readers, never a render.
 func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2) preflightReport {
-	report := preflightReport{Items: len(env.Items)}
+	report := preflightReport{Items: len(env.Items), DeliveryMode: preflightDeliveryMode(env)}
+	if report.DeliveryMode == "scene_assets_only" {
+		report.Warnings = append(report.Warnings,
+			"output.render.enabled=true renders scene assets only; set top-level final_job=true to request final MP4 composition and delivery")
+	}
+	collectPreflightTTSRate(env, &report)
 	reqs := scriptpkg.CollectClipRequirements(env)
 	report.Clips = len(reqs)
 	h.collectPreflightAssets(ctx, reqs, &report)
@@ -259,6 +271,64 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	report.OK = len(report.Errors) == 0 && !report.Unverified
 	report.Verified = !report.Unverified
 	return report
+}
+
+// collectPreflightTTSRate validates every item's output.tts_rate with the same
+// canonical normalizer the voiceover adapter uses, and reports the effective
+// rate for the envelope. An invalid rate fails Stage 0 instead of surfacing
+// minutes later as a TTS error.
+func collectPreflightTTSRate(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil {
+		return
+	}
+	seen := make(map[string]struct{})
+	allExplicit := true
+	for index, item := range env.Items {
+		rate, source, err := kernelaudio.NormalizeTTSRate(item.Output.TTSRate)
+		label := strings.TrimSpace(item.ID)
+		if label == "" {
+			label = fmt.Sprintf("items[%d]", index)
+		}
+		if err != nil {
+			report.Errors = append(report.Errors, fmt.Sprintf(
+				"%s: output.tts_rate=%q non valido: %v", label, item.Output.TTSRate, err))
+			continue
+		}
+		if source == kernelaudio.TTSRateSourceDefault {
+			allExplicit = false
+		}
+		seen[rate] = struct{}{}
+	}
+	switch len(seen) {
+	case 0:
+	case 1:
+		for rate := range seen {
+			report.EffectiveTTSRate = rate
+		}
+		if allExplicit {
+			report.TTSRateSource = kernelaudio.TTSRateSourceExplicit
+		} else {
+			report.TTSRateSource = kernelaudio.TTSRateSourceDefault
+		}
+	default:
+		report.EffectiveTTSRate = "mixed"
+		report.TTSRateSource = kernelaudio.TTSRateSourceExplicit
+	}
+}
+
+func preflightDeliveryMode(env *scriptpkg.GenerationEnvelopeV2) string {
+	if env == nil {
+		return "unknown"
+	}
+	if env.FinalJob {
+		return "final_video"
+	}
+	for _, item := range env.Items {
+		if item.Output.Render.Enabled {
+			return "scene_assets_only"
+		}
+	}
+	return "script_only"
 }
 
 // collectPreflightAssets fills the per-clip section. A nil catalog reader is

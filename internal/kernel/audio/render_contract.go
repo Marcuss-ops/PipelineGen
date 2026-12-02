@@ -54,7 +54,13 @@ type AudioPipelineMetrics struct {
 	VoiceoverReused      int               `json:"voiceover_reused,omitempty"`
 	VoiceoverGenerated   int               `json:"voiceover_generated,omitempty"`
 	VoiceoverDBCacheHits int               `json:"voiceover_db_cache_hits,omitempty"`
-	CacheOutcome         string            `json:"cache_outcome,omitempty"`
+	// EffectiveTTSRate is the canonical rate that actually reached the
+	// synthesizer; TTSRateSource records whether the caller supplied it or the
+	// product default applied. Together they make an omitted output.tts_rate
+	// auditable instead of a silent slowdown.
+	EffectiveTTSRate string `json:"effective_tts_rate,omitempty"`
+	TTSRateSource    string `json:"tts_rate_source,omitempty"`
+	CacheOutcome     string `json:"cache_outcome,omitempty"`
 }
 
 type TTSSSceneMetric struct {

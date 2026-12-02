@@ -83,6 +83,43 @@ func TestScriptPreflightAcceptsHealthyCatalog(t *testing.T) {
 	}
 }
 
+// TestScriptPreflightReportsEffectiveTTSRate pins the rate contract at Stage
+// 0: an omitted output.tts_rate is reported as the natural-speed default, an
+// explicit spelling is normalized once more, and an invalid value fails before
+// any TTS work is queued.
+func TestScriptPreflightReportsEffectiveTTSRate(t *testing.T) {
+	for _, tc := range []struct {
+		name       string
+		rate       string
+		wantStatus int
+		wantRate   string
+		wantSource string
+		wantBody   string
+	}{
+		{name: "default", rate: "", wantStatus: http.StatusOK, wantRate: `"effective_tts_rate":"+0%"`, wantSource: `"tts_rate_source":"default"`},
+		{name: "explicit multiplier", rate: `"1.1x"`, wantStatus: http.StatusOK, wantRate: `"effective_tts_rate":"+10%"`, wantSource: `"tts_rate_source":"explicit"`},
+		{name: "invalid", rate: `"abc"`, wantStatus: http.StatusUnprocessableEntity, wantBody: "output.tts_rate"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			rateBlock := ""
+			if tc.rate != "" {
+				rateBlock = `,"output":{"tts_rate":` + tc.rate + `}`
+			}
+			body := `{"version":2,"items":[{"id":"item-rate","language":"it","script_params":{"target_words":150},"source":{"type":"text","source_text":"testo"}` + rateBlock + `}]}`
+			rec := postPreflight(t, fakeAssetReader{}, body)
+			if rec.Code != tc.wantStatus {
+				t.Fatalf("status=%d want=%d body=%s", rec.Code, tc.wantStatus, rec.Body.String())
+			}
+			got := rec.Body.String()
+			for _, want := range []string{tc.wantRate, tc.wantSource, tc.wantBody} {
+				if want != "" && !strings.Contains(got, want) {
+					t.Fatalf("body=%s, want %s", got, want)
+				}
+			}
+		})
+	}
+}
+
 func TestScriptPreflightDurationIsOverflowOnly(t *testing.T) {
 	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
 		"clip": {ClipID: "clip", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 52_010, TextTracks: 1,

@@ -76,6 +76,24 @@ func TestStageHeartbeatCloseIsIdempotent(t *testing.T) {
 	hb.close()
 }
 
+// TestJobStageRetryStateIsPublishedForHeartbeats: a long stage must be able
+// to report that the run is on its last attempt, not only how long it has been
+// waiting. The state is published on the run/job binding the heartbeat reads.
+func TestJobStageRetryStateIsPublishedForHeartbeats(t *testing.T) {
+	r := &Runner{}
+	r.jobStages.Store("run-retry", &jobStageState{jobID: "job-retry"})
+
+	if attempt, max := r.jobStageStateForJob("job-retry").retryState(); attempt != 0 || max != 0 {
+		t.Fatalf("retry state before publish = (%d, %d), want (0, 0)", attempt, max)
+	}
+
+	r.setJobStageRetryState("run-retry", 2, MaxRetries)
+	attempt, max := r.jobStageStateForJob("job-retry").retryState()
+	if attempt != 2 || max != MaxRetries {
+		t.Fatalf("retry state = (%d, %d), want (2, %d)", attempt, max, MaxRetries)
+	}
+}
+
 func TestJobStageForRunStageCoversEveryDurableStage(t *testing.T) {
 	tests := []struct {
 		name  string

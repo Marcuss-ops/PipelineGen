@@ -143,7 +143,7 @@ func TestJobDeliveryFieldsStableKeySet(t *testing.T) {
 	want := []string{
 		"channel_id", "final_job", "drive_folder_id", "drive_subfolder_name",
 		"remote_final_job_id", "remote_final_job_status", "remote_final_job_timing",
-		"render_status", "drive_publication", "drive_file_id",
+		"render_status", "drive_publication", "drive_file_id", "final_video_delivered",
 	}
 	if len(fields) != len(want) {
 		t.Fatalf("deliveryFields key count = %d, want %d: %v", len(fields), len(want), fields)
@@ -166,7 +166,7 @@ func TestExtractDeliveryVisibility_RenderedIsNotDelivered(t *testing.T) {
 		"version": 2,
 		"ok": true,
 		"items": [{"item_id": "item-1", "result": {
-			"remote_final_job": {"job_id": "master-1", "status": "SUCCEEDED", "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"},
+			"remote_final_job": {"job_id": "master-1", "status": "SUCCEEDED", "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "artifact_size_bytes": 1024},
 			"overlay_render": {"job_id": "overlay-1", "status": "COMPLETED", "artifact": {
 				"sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
 				"storage_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -176,8 +176,8 @@ func TestExtractDeliveryVisibility_RenderedIsNotDelivered(t *testing.T) {
 		"summary": {"total": 1, "succeeded": 1, "failed": 0}
 	}`)
 	vis := ExtractDeliveryVisibility(json.RawMessage(realShapePayload), result)
-	if vis.RenderStatus != RenderStatusRendered {
-		t.Fatalf("RenderStatus = %q, want %q", vis.RenderStatus, RenderStatusRendered)
+	if vis.RenderStatus != RenderStatusRenderedPending {
+		t.Fatalf("RenderStatus = %q, want %q", vis.RenderStatus, RenderStatusRenderedPending)
 	}
 	if vis.DrivePublication != DrivePublicationPending {
 		t.Fatalf("DrivePublication = %q, want %q (no confirmed upload yet)", vis.DrivePublication, DrivePublicationPending)
@@ -201,8 +201,8 @@ func TestExtractDeliveryVisibility_OverlayOnlyRunIsRendered(t *testing.T) {
 		}}}
 	}`)
 	vis := ExtractDeliveryVisibility(json.RawMessage(`{}`), result)
-	if vis.RenderStatus != RenderStatusRendered || vis.DrivePublication != DrivePublicationPending {
-		t.Fatalf("overlay-only projection = %q/%q, want rendered/pending", vis.RenderStatus, vis.DrivePublication)
+	if vis.RenderStatus != RenderStatusScenesOnly || vis.DrivePublication != DrivePublicationPending {
+		t.Fatalf("overlay-only projection = %q/%q, want rendered_scenes_only/pending", vis.RenderStatus, vis.DrivePublication)
 	}
 }
 
@@ -216,12 +216,12 @@ func TestExtractDeliveryVisibility_TerminalRemoteFinalVideoIsRendered(t *testing
 	result := json.RawMessage(`{
 		"version": 2, "ok": true,
 		"items": [{"item_id": "item-1", "result": {
-			"remote_final_video": {"job_id": "master-1", "sha256": "9999999999999999999999999999999999999999999999999999999999999999", "artifact_url": "https://objects.example/objects/9999"}
+			"remote_final_video": {"job_id": "master-1", "sha256": "9999999999999999999999999999999999999999999999999999999999999999", "size_bytes": 1024, "artifact_url": "https://objects.example/objects/9999"}
 		}}]
 	}`)
 	vis := ExtractDeliveryVisibility(json.RawMessage(realShapePayload), result)
-	if vis.RenderStatus != RenderStatusRendered {
-		t.Fatalf("RenderStatus = %q, want rendered from remote_final_video", vis.RenderStatus)
+	if vis.RenderStatus != RenderStatusRenderedPending {
+		t.Fatalf("RenderStatus = %q, want rendered pending Drive delivery", vis.RenderStatus)
 	}
 	if vis.DrivePublication != DrivePublicationPending {
 		t.Fatalf("DrivePublication = %q, want pending", vis.DrivePublication)
@@ -237,15 +237,15 @@ func TestExtractDeliveryVisibility_SidecarDeliveryDoesNotMaskTheFinalVideo(t *te
 
 	result := json.RawMessage(`{
 		"result": {
-			"remote_final_job": {"job_id": "master-1", "status": "SUCCEEDED", "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"},
+			"remote_final_job": {"job_id": "master-1", "status": "SUCCEEDED", "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "artifact_size_bytes": 1024},
 			"drive_deliveries": {
 				"job-1:script_json": {"artifact_id": "job-1:script_json", "kind": "script", "drive_file_id": "drive-script-1", "delivery_status": "completed"}
 			}
 		}
 	}`)
 	vis := ExtractDeliveryVisibility(json.RawMessage(realShapePayload), result)
-	if vis.RenderStatus != RenderStatusRendered {
-		t.Fatalf("RenderStatus = %q, want rendered", vis.RenderStatus)
+	if vis.RenderStatus != RenderStatusRenderedPending {
+		t.Fatalf("RenderStatus = %q, want rendered pending Drive delivery", vis.RenderStatus)
 	}
 	if vis.DrivePublication != DrivePublicationPending || vis.DriveFileID != "" {
 		t.Fatalf("delivery = %q/%q, want pending with no file id (sidecar is not the video)", vis.DrivePublication, vis.DriveFileID)
@@ -265,7 +265,7 @@ func TestExtractDeliveryVisibility_DeliveredNeedsTheOutboxReceipt(t *testing.T) 
 
 	delivered := json.RawMessage(`{
 		"result": {
-			"remote_final_job": {"job_id": "master-1", "status": "SUCCEEDED", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+			"remote_final_job": {"job_id": "master-1", "status": "SUCCEEDED", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "artifact_size_bytes": 1024},
 			"drive_deliveries": {
 				"job-1:final_video": {"artifact_id": "job-1:final_video", "kind": "video", "drive_file_id": "drive-video-1", "drive_link": "https://drive/file/video-1", "delivery_status": "completed"}
 			}
@@ -278,6 +278,9 @@ func TestExtractDeliveryVisibility_DeliveredNeedsTheOutboxReceipt(t *testing.T) 
 	if vis.DrivePublication != DrivePublicationPublished || vis.DriveFileID != "drive-video-1" {
 		t.Fatalf("delivery projection = %q/%q, want %q/drive-video-1", vis.DrivePublication, vis.DriveFileID, DrivePublicationPublished)
 	}
+	if !vis.FinalVideoDelivered {
+		t.Fatal("FinalVideoDelivered = false, want true after certified render and video publication")
+	}
 }
 
 // TestExtractDeliveryVisibility_NeverInventsDeliveryFromARender keeps the
@@ -288,7 +291,7 @@ func TestExtractDeliveryVisibility_NeverInventsDeliveryFromARender(t *testing.T)
 
 	result := json.RawMessage(`{
 		"items": [{"item_id": "item-1", "result": {
-			"remote_final_job": {"job_id": "master-1", "status": "SUCCEEDED", "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},
+			"remote_final_job": {"job_id": "master-1", "status": "SUCCEEDED", "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "artifact_size_bytes": 1024},
 			"drive_deliveries": {"job-1:final_video": {"artifact_id": "job-1:final_video", "kind": "video", "drive_file_id": "", "delivery_status": "pending"}}
 		}}]
 	}`)

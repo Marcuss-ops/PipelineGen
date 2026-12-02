@@ -15,6 +15,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	sceneplanner "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/scene"
+	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -302,6 +303,7 @@ func (r *Runner) generateSceneTextStreamingWithTrace(ctx context.Context, runID 
 	var sceneMu sync.Mutex
 	sceneByIndex := make(map[int]contract.Scene)
 	var bodyOrdinal atomic.Int64
+	var progressCompleted atomic.Int64
 	emit := func(scene contract.Scene) error {
 		scene = applyOwnedImportantPhraseHints(req, scene)
 		// A no_voiceover cutaway must become fixed media BEFORE the
@@ -329,6 +331,10 @@ func (r *Runner) generateSceneTextStreamingWithTrace(ctx context.Context, runID 
 		}
 		if ready != nil {
 			ready.submit(scene)
+		}
+		if totalScenes := len(req.ScriptParams.Segments); totalScenes > 0 {
+			completed := int(progressCompleted.Add(1))
+			r.writeJobStageProgress(ctx, runID, job.StageScript, completed, totalScenes)
 		}
 		return nil
 	}

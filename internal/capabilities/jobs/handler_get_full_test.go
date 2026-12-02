@@ -630,7 +630,7 @@ func TestGetFull_KeepsPublishedDeliveryOverALiveCheckpoint(t *testing.T) {
 	}
 	result := json.RawMessage(`{
 		"items": [{"item_id": "item-1", "result": {
-			"remote_final_job": {"job_id": "master-1", "status": "SUCCEEDED", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+			"remote_final_job": {"job_id": "master-1", "status": "SUCCEEDED", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "artifact_size_bytes": 1024},
 			"drive_deliveries": {
 				"job-1:final_video": {"artifact_id": "job-1:final_video", "kind": "video", "drive_file_id": "drive-video-1", "drive_link": "https://drive/file/video-1", "delivery_status": "completed"}
 			}
@@ -645,15 +645,17 @@ func TestGetFull_KeepsPublishedDeliveryOverALiveCheckpoint(t *testing.T) {
 	body := runGetFullWithHistory(t, stub, &stubHistoryReader{scriptRun: snapshot})
 
 	var response struct {
-		RenderStatus     string `json:"render_status"`
-		DrivePublication string `json:"drive_publication"`
-		DriveFileID      string `json:"drive_file_id"`
+		RenderStatus        string `json:"render_status"`
+		DrivePublication    string `json:"drive_publication"`
+		DriveFileID         string `json:"drive_file_id"`
+		FinalVideoDelivered bool   `json:"final_video_delivered"`
 	}
 	require.NoError(t, json.Unmarshal(body, &response))
 	assert.Equal(t, "rendered", response.RenderStatus)
 	assert.Equal(t, "published", response.DrivePublication,
 		"a live checkpoint must not overwrite the outbox-confirmed delivery")
 	assert.Equal(t, "drive-video-1", response.DriveFileID)
+	assert.True(t, response.FinalVideoDelivered)
 }
 
 // TestGetFull_TimingNullWithoutReport pins the shape-stability contract: the

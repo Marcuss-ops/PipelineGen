@@ -3,6 +3,8 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
+	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -54,16 +56,66 @@ func (r *Runner) startStageHeartbeat(runID string, stage Stage) *stageHeartbeat 
 			if jobID == "" {
 				return
 			}
-			floor, _ := jobStageProgressBand(jobStage)
+			floor, ceiling := jobStageProgressBand(jobStage)
+			stageProgress := 0
+			stageDetail := ""
+			if r.jobStageSink != nil {
+				if statuses, err := r.jobStageSink.ListJobStageStatuses(context.Background(), jobID); err == nil {
+					for _, status := range statuses {
+						if status.Stage == jobStage {
+							stageProgress = status.Progress
+							stageDetail = status.Detail
+							break
+						}
+					}
+				}
+			}
+			aggregateProgress := floor + (ceiling-floor)*stageProgress/100
 			message := fmt.Sprintf("%s: %s still working (%s)", stage, operation, operationElapsed.Round(time.Second))
-			r.writeJobProgress(context.Background(), jobID, jobStage, floor, message, map[string]any{
+			heartbeatAt := time.Now().UTC()
+			data := map[string]any{
 				"stage": string(jobStage), "operation": operation,
+				"active_substage": operation, "heartbeat_state": "alive",
+				"heartbeat_at":              heartbeatAt.Format(time.RFC3339Nano),
 				"stage_elapsed_seconds":     int(stageElapsed.Seconds()),
 				"operation_elapsed_seconds": int(operationElapsed.Seconds()),
-			})
+				"stage_progress_pct":        stageProgress,
+			}
+			if completed, total, ok := parseProgressDetail(stageDetail); ok {
+				data["completed_scenes"] = completed
+				data["total_scenes"] = total
+			}
+			if state := r.jobStageStateForJob(jobID); state != nil {
+				if attempt, maxRetries := state.retryState(); maxRetries > 0 {
+					data["retry_attempt"] = attempt
+					data["max_retries"] = maxRetries
+					if attempt >= maxRetries {
+						data["retry_state"] = "exhausted"
+					} else {
+						data["retry_state"] = "available"
+					}
+				}
+			}
+			r.writeJobProgress(context.Background(), jobID, jobStage, aggregateProgress, message, data)
 		}
 	}
 	return newStageHeartbeatWithProgress(log, runID, stage, stageHeartbeatInterval, progress)
+}
+
+func parseProgressDetail(detail string) (completed, total int, ok bool) {
+	parts := strings.SplitN(detail, "/", 2)
+	if len(parts) != 2 {
+		return 0, 0, false
+	}
+	completed, err := strconv.Atoi(strings.TrimSpace(parts[0]))
+	if err != nil {
+		return 0, 0, false
+	}
+	total, err = strconv.Atoi(strings.TrimSpace(parts[1]))
+	if err != nil || total <= 0 {
+		return 0, 0, false
+	}
+	return completed, total, true
 }
 
 // newStageHeartbeat builds a heartbeat with an explicit interval. Tests use a
@@ -190,6 +242,32 @@ type jobStageState struct {
 	// from an earlier stage can arrive after a later one already advanced.
 	progressMu   sync.Mutex
 	lastProgress int
+	// retryAttempt/maxRetries carry the run's retry budget into heartbeat
+	// payloads: a long stage must distinguish a healthy wait from one that is
+	// already at its last attempt. Zero means the budget was not published.
+	retryAttempt int
+	maxRetries   int
+}
+
+// setRetryState publishes the run's retry budget for heartbeat payloads.
+func (s *jobStageState) setRetryState(attempt, maxRetries int) {
+	if s == nil {
+		return
+	}
+	s.progressMu.Lock()
+	defer s.progressMu.Unlock()
+	s.retryAttempt = attempt
+	s.maxRetries = maxRetries
+}
+
+// retryState returns the published retry budget (zero when unknown).
+func (s *jobStageState) retryState() (attempt, maxRetries int) {
+	if s == nil {
+		return 0, 0
+	}
+	s.progressMu.Lock()
+	defer s.progressMu.Unlock()
+	return s.retryAttempt, s.maxRetries
 }
 
 // monotoneProgress keeps jobs.progress from moving backwards when concurrent
@@ -272,6 +350,23 @@ func (r *Runner) SetJobProgressSink(sink JobProgressSink) {
 	if r != nil {
 		r.jobProgressSink = sink
 	}
+}
+
+// setJobStageRetryState publishes the run's attempt budget on the job stage
+// state, so the next heartbeat can report retry state alongside the substage.
+func (r *Runner) setJobStageRetryState(runID string, attempt, maxRetries int) {
+	if r == nil || runID == "" {
+		return
+	}
+	raw, ok := r.jobStages.Load(runID)
+	if !ok {
+		return
+	}
+	state, ok := raw.(*jobStageState)
+	if !ok || state == nil {
+		return
+	}
+	state.setRetryState(attempt, maxRetries)
 }
 
 // bindJobStage associates a durable run with the job whose stage rows it feeds.
