@@ -1,7 +1,7 @@
 {
   "schema": "go_lexicon_profiles.v1",
   "source": "BrainRust/lexicon/profiles",
-  "rust_schema_version": "language_profiles.v1-91e52c32dbf25ce0",
+  "rust_schema_version": "language_profiles.v1-2263bd7b0a49d5ec",
   "profiles": [
     {
       "schema": "language_profile.v1",
@@ -1056,7 +1056,10 @@
         "visitar",
         "visitas"
       ],
-      "place_candidate_blocklist": [],
+      "place_candidate_blocklist": [
+        "antes",
+        "estos"
+      ],
       "place_candidate_token_blocklist": [],
       "negative_particles": [],
       "visual_verbs": [],
@@ -2928,7 +2931,10 @@
         "visitas",
         "visite"
       ],
-      "place_candidate_blocklist": [],
+      "place_candidate_blocklist": [
+        "antes",
+        "ele"
+      ],
       "place_candidate_token_blocklist": [],
       "negative_particles": [],
       "visual_verbs": [],

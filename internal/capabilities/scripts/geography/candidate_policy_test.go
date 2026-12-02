@@ -85,6 +85,28 @@ func TestPolishMapCandidateBlocklistExcludesCommonWords(t *testing.T) {
 	}
 }
 
+func TestSpanishAndPortugueseMapBlocklistsExcludeFalseCandidates(t *testing.T) {
+	installMapLevelLexicon(t)
+	cases := []struct {
+		language string
+		words    []string
+	}{
+		{language: "es", words: []string{"Antes", "Estos"}},
+		{language: "pt-BR", words: []string{"Antes", "Ele"}},
+	}
+	for _, tc := range cases {
+		exclusions, err := MapCandidateExclusionsFor(linguistics.DefaultProfilesOrNil(), tc.language)
+		if err != nil {
+			t.Fatalf("%s map exclusions: %v", tc.language, err)
+		}
+		for _, word := range tc.words {
+			if !IgnoredMapCandidate(exclusions, word, tc.language) {
+				t.Errorf("%s false map candidate %q was not excluded", tc.language, word)
+			}
+		}
+	}
+}
+
 type nameRecoveryGeocoder struct {
 	calls []capabilitygeocoding.Request
 }
