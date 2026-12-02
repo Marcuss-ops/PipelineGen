@@ -27,6 +27,9 @@ func TestNormalizeGeocodePlaceQueryStripsOnlyKnownItalianRegionArticles(t *testi
 		{"Roma'da", "tr", "Roma"},
 		{"Roma’ya", "tr", "Roma"},
 		{"İtalya'dan", "tr", "İtalya"},
+		{"Rzymem", "pl", "Rzym"},
+		{"Rzymie", "pl", "Rzym"},
+		{"Rzym", "pl", "Rzym"},
 		{"La Toscana", "en", "La Toscana"},
 	}
 	for _, tc := range cases {

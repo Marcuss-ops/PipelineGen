@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"unicode/utf8"
 
 	capabilitygeocoding "github.com/Marcuss-ops/PipelineGen/internal/capabilities/geocoding"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/linguistics"
@@ -192,10 +193,9 @@ func geocodeAnnotatedEntity(ctx context.Context, geocoder capabilitygeocoding.Ge
 		CountryCode: strings.ToLower(strings.TrimSpace(result.CountryCode)),
 		AdminRegion: strings.TrimSpace(result.AdminRegion),
 	}
-	if name != strings.Join(strings.Fields(strings.TrimSpace(entity.CanonicalName)), " ") {
-		entity.CanonicalName = name
-		entity.Text = name
-	}
+	// `name` is the provider query and may be normalized (for example a
+	// locative-inflected Polish city). Keep the extracted source name intact:
+	// downstream map planning matches it back to the spoken entity occurrence.
 	// A resolved country/region becomes context for the finer places the
 	// scene names after it (never the reverse: context is only ever grounded).
 	AdoptGeoContext(geoContext, entity)
@@ -220,6 +220,19 @@ func normalizeGeocodePlaceQuery(value, language string) string {
 		lower := strings.ToLower(last)
 		for _, suffix := range []string{"'dan", "'den", "'tan", "'ten", "’dan", "’den", "’tan", "’ten", "'da", "'de", "'ta", "'te", "’da", "’de", "’ta", "’te", "'ya", "'ye", "’ya", "’ye", "'a", "'e", "’a", "’e"} {
 			if strings.HasSuffix(lower, suffix) && len(last) > len(suffix) {
+				words[len(words)-1] = last[:len(last)-len(suffix)]
+				break
+			}
+		}
+	}
+	if lang == "pl" && len(words) > 0 {
+		// Polish city names are commonly inflected after locative cues:
+		// "w Rzymie" / "z Rzymem". Keep the spoken form on the annotation;
+		// only normalize the provider query so Nominatim receives the lemma.
+		last := words[len(words)-1]
+		lower := strings.ToLower(last)
+		for _, suffix := range []string{"em", "ie"} {
+			if strings.HasSuffix(lower, suffix) && utf8.RuneCountInString(last[:len(last)-len(suffix)]) >= 3 {
 				words[len(words)-1] = last[:len(last)-len(suffix)]
 				break
 			}

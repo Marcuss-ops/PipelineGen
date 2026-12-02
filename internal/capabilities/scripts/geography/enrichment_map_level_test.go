@@ -40,6 +40,8 @@ func (g *levelRecordingGeocoder) Geocode(_ context.Context, req capabilitygeocod
 		result = capabilitygeocoding.Result{Latitude: 42.6384, Longitude: 12.6743, Scope: "country", Country: "Italia", CountryCode: "it"}
 	case "Roma":
 		result = capabilitygeocoding.Result{Latitude: 41.8933, Longitude: 12.4829, Scope: "city", Country: "Italia", CountryCode: "it"}
+	case "Rzym":
+		result = capabilitygeocoding.Result{Latitude: 41.8933, Longitude: 12.4829, Scope: "city", Country: "Włochy", CountryCode: "it"}
 	default:
 		return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
 	}
@@ -50,6 +52,26 @@ func (g *levelRecordingGeocoder) Geocode(_ context.Context, req capabilitygeocod
 		return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
 	}
 	return result, nil
+}
+
+func TestPolishInflectedCityGeocodesWithoutChangingSpokenEntity(t *testing.T) {
+	installMapLevelLexicon(t)
+	geocoder := &levelRecordingGeocoder{}
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{place("Rzymie")}}
+	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "pl",
+		Options{MapsOnly: true, SceneTexts: map[int]string{0: "Ślub odbył się w Rzymie."}}); err != nil {
+		t.Fatal(err)
+	}
+	if len(geocoder.calls) == 0 || geocoder.calls[0].Query != "Rzym" {
+		t.Fatalf("geocoder calls = %+v, want normalized query Rzym", geocoder.calls)
+	}
+	entity := annotation.PrimaryEntities[0]
+	if entity.Geo == nil {
+		t.Fatal("inflected Polish city did not receive verified coordinates")
+	}
+	if entity.Text != "Rzymie" || entity.CanonicalName != "Rzymie" || entity.Type != "GPE" {
+		t.Fatalf("geocoding rewrote source entity: %+v", entity)
+	}
 }
 
 // requestedLevels returns the distinct level each request carried.

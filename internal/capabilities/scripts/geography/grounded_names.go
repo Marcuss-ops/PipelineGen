@@ -189,7 +189,10 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 	queries := make([]string, 0, 8)
 	for _, span := range capitalizedNameRE.FindAllStringIndex(text, -1) {
 		match := text[span[0]:span[1]]
-		name := normalizeGeocodePlaceQuery(match, language)
+		name := match
+		if !strings.EqualFold(strings.SplitN(strings.TrimSpace(language), "-", 2)[0], "pl") || hasExactPlaceEntity(annotation, match) {
+			name = normalizeGeocodePlaceQuery(match, language)
+		}
 		key := strings.ToLower(name)
 		if name == "" || isGenericPlaceLabel(name, language) {
 			continue
@@ -311,9 +314,9 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 		}
 		if index, exists := entityIndexes[strings.ToLower(name)]; exists {
 			annotation.PrimaryEntities[index].Geo = geo
-			annotation.PrimaryEntities[index].CanonicalName = name
-			annotation.PrimaryEntities[index].Text = name
-			annotation.PrimaryEntities[index].Type = "LOCATION"
+			// Keep the source form and entity type. The normalized name is
+			// only a geocoder query; changing "Rzymem" to "Rzym" here breaks
+			// the later source-to-audio occurrence match used to build map pins.
 			continue
 		}
 		annotation.PrimaryEntities = append(annotation.PrimaryEntities, scriptpkg.AnnotatedEntity{
@@ -342,6 +345,24 @@ func hasRecognizedPlaceEntity(annotation *scriptpkg.SceneAnnotations, candidate,
 		}
 		name := strings.ToLower(strings.Join(strings.Fields(normalizeGeocodePlaceQuery(entity.CanonicalName, language)), " "))
 		if name == candidate {
+			return true
+		}
+	}
+	return false
+}
+
+func hasExactPlaceEntity(annotation *scriptpkg.SceneAnnotations, candidate string) bool {
+	if annotation == nil {
+		return false
+	}
+	want := strings.ToLower(strings.Join(strings.Fields(strings.TrimSpace(candidate)), " "))
+	for _, entity := range append(append([]scriptpkg.AnnotatedEntity(nil), annotation.PrimaryEntities...), annotation.SecondaryEntities...) {
+		typ := strings.ToUpper(strings.TrimSpace(entity.Type))
+		if typ != "GPE" && typ != "LOC" && typ != "LOCATION" {
+			continue
+		}
+		name := strings.ToLower(strings.Join(strings.Fields(strings.TrimSpace(entity.CanonicalName)), " "))
+		if name == want {
 			return true
 		}
 	}
