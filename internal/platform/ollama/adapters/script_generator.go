@@ -26,6 +26,15 @@ func (a *ScriptGeneratorAdapter) WarmModel(ctx context.Context, model string) er
 	return a.generator.WarmModel(ctx, model)
 }
 
+// UnloadModel exposes the optional post-generation GPU handoff without
+// widening the provider-neutral ScriptGenerator contract.
+func (a *ScriptGeneratorAdapter) UnloadModel(ctx context.Context, model string) error {
+	if a == nil || a.generator == nil {
+		return scriptports.ErrScriptGeneratorUnavailable
+	}
+	return a.generator.UnloadModel(ctx, model)
+}
+
 // CheckHealth exposes the Ollama liveness probe through the narrow script
 // adapter without widening the provider-neutral generation interface.
 func (a *ScriptGeneratorAdapter) CheckHealth(ctx context.Context) error {

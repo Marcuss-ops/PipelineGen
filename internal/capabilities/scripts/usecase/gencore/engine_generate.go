@@ -4,9 +4,12 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/pkg/defaults"
+
+	"go.uber.org/zap"
 )
 
 // ── Generate: the canonical engine entry point ────────────────────────
@@ -91,11 +94,29 @@ func (e *Engine) Generate(ctx context.Context, plan *scriptpkg.ResolvedGeneratio
 	}
 
 	genResult, err := e.generateSegments(ctx, plan, buildTextGenerationRequest(plan, in))
+	e.unloadGenerationModel(ctx, in.model)
 	if err != nil {
 		return nil, fmt.Errorf("engine: ollama generation failed: %w", err)
 	}
 	e.logGenerationSuccess(genResult)
 	return e.finalizeGeneratedOutput(plan, genResult)
+}
+
+// unloadGenerationModel returns the local GPU to the renderer after narration
+// is complete. Providers that do not manage a resident model need no handoff.
+func (e *Engine) unloadGenerationModel(ctx context.Context, model string) {
+	unloader, ok := e.ollamaGen.(interface {
+		UnloadModel(context.Context, string) error
+	})
+	if !ok || unloader == nil {
+		return
+	}
+	cleanupCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 15*time.Second)
+	defer cancel()
+	if err := unloader.UnloadModel(cleanupCtx, model); err != nil && e.log != nil {
+		e.log.Warn("engine: model unload failed — continuing best-effort",
+			zap.String("model", model), zap.Error(err))
+	}
 }
 
 func sourceTextVerbatimResult(plan *scriptpkg.ResolvedGenerationPlan) (*EngineResult, error) {

@@ -441,3 +441,12 @@ func (g *Generator) GenerateScript(ctx context.Context, req types.TextGeneration
 		GenerationSource: "ollama",
 	}, nil
 }
+
+// UnloadModel forwards the renderer handoff to Ollama. It releases the
+// generator's resident text model after scene narration has completed.
+func (g *Generator) UnloadModel(ctx context.Context, model string) error {
+	if g == nil || g.client == nil {
+		return fmt.Errorf("ollama client not initialized")
+	}
+	return g.client.UnloadModel(ctx, model)
+}

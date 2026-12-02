@@ -168,3 +168,30 @@ func (c *Client) WarmModel(ctx context.Context, model string) error {
 	}
 	return nil
 }
+
+// UnloadModel asks Ollama to release a resident model after the script text
+// phase so GPU memory is available to the renderer. The request is best-effort
+// at the engine boundary; generation correctness does not depend on unloading.
+func (c *Client) UnloadModel(ctx context.Context, model string) error {
+	if c == nil {
+		return fmt.Errorf("ollama client is nil")
+	}
+	model = strings.TrimSpace(model)
+	if model == "" {
+		model = c.model
+	}
+	if model == "" || c.useVLLM || c.useNvidiaForLLM {
+		return nil
+	}
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	_, err := c.GenerateDetailed(ctx, model, "", map[string]any{
+		"keep_alive":  "0",
+		"num_predict": 1,
+	})
+	if err != nil {
+		return fmt.Errorf("unload Ollama model %q: %w", model, err)
+	}
+	return nil
+}

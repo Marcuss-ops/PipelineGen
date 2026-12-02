@@ -58,6 +58,25 @@ type fakeOllamaGen struct {
 	capturedReq atomic.Pointer[scriptports.TextGenerationRequest]
 }
 
+type unloadableFakeOllamaGen struct {
+	*fakeOllamaGen
+	model string
+}
+
+func (f *unloadableFakeOllamaGen) UnloadModel(_ context.Context, model string) error {
+	f.model = model
+	return nil
+}
+
+func TestEngineUnloadGenerationModelUsesOptionalProviderSeam(t *testing.T) {
+	generator := &unloadableFakeOllamaGen{fakeOllamaGen: &fakeOllamaGen{}}
+	engine := &Engine{ollamaGen: generator}
+	engine.unloadGenerationModel(context.Background(), "gemma4:e4b")
+	if generator.model != "gemma4:e4b" {
+		t.Fatalf("unloaded model = %q, want gemma4:e4b", generator.model)
+	}
+}
+
 // GenerateScript mirrors the real owner-owned boundary: like
 // *ollama.Generator.GenerateScript, it emits the canonical ollama/generate
 // operation itself. The Engine fan-out must not re-time the same boundary, so

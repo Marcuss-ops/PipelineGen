@@ -119,6 +119,17 @@ func TestExplicitCallerKeepAliveStillWinsOverEnv(t *testing.T) {
 	}
 }
 
+func TestUnloadModelSendsZeroKeepAlive(t *testing.T) {
+	server, seen := keepAliveCaptureServer(t, `{"response":"","done":true}`)
+	c := NewClient(server.URL, "gemma4:e4b", 5)
+	if err := c.UnloadModel(context.Background(), "gemma4:e4b"); err != nil {
+		t.Fatalf("UnloadModel: %v", err)
+	}
+	if len(*seen) != 1 || (*seen)[0] != "0" {
+		t.Fatalf("unload keep_alive = %v, want [0]", *seen)
+	}
+}
+
 // resetEnvKeepAliveForTest re-arms the once-guard so a test that changes the
 // environment observes the new value. Production callers never need this.
 func resetEnvKeepAliveForTest() {
