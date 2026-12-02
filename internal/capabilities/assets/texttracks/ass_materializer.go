@@ -88,10 +88,12 @@ var defaultFontPresets = map[string]FontPreset{
 	// typefaces, a heavier keyline and a rounder drop so the captions stay
 	// legible over the busy, fast-cut source frames. Variant ids are matched by
 	// substring, most specific first (see ResolveFontPreset).
-	"young":        {FontName: "Poppins", FontSize: 60, Bold: 1, Outline: 4.0, Shadow: 5, MarginV: 40},
-	"young-pop":    {FontName: "Poppins", FontSize: 64, Bold: 1, Outline: 5.0, Shadow: 7, MarginV: 44},
-	"young-clean":  {FontName: "Montserrat", FontSize: 56, Bold: 1, Outline: 3.0, Shadow: 2, MarginV: 40},
-	"young-center": {FontName: "Poppins", FontSize: 60, Bold: 1, Outline: 4.0, Shadow: 5, MarginV: 40},
+	// MarginV 96 keeps two 54px lines inside the lower 1080p safe area
+	// (bottom edge at 984px) instead of clipping the frame at the old 40px.
+	"young":        {FontName: "Poppins", FontSize: 54, Bold: 1, Outline: 4.0, Shadow: 5, MarginV: 96},
+	"young-pop":    {FontName: "Poppins", FontSize: 58, Bold: 1, Outline: 5.0, Shadow: 7, MarginV: 108},
+	"young-clean":  {FontName: "Montserrat", FontSize: 52, Bold: 1, Outline: 3.0, Shadow: 2, MarginV: 96},
+	"young-center": {FontName: "Poppins", FontSize: 54, Bold: 1, Outline: 4.0, Shadow: 5, MarginV: 96},
 }
 
 // ResolveFontPreset maps a style ID or preset name to standard typography parameters.

@@ -86,8 +86,8 @@ func TestResolveFontPreset_PoppinsHasStrongerShadowThanMontserrat(t *testing.T) 
 
 func TestResolveFontPreset_YoungFamilyIsDistinct(t *testing.T) {
 	base := ResolveFontPreset("subs-young")
-	if base.FontName != "Poppins" || base.FontSize != 60 {
-		t.Fatalf("subs-young preset = %+v; want Poppins @ 60", base)
+	if base.FontName != "Poppins" || base.FontSize != 54 {
+		t.Fatalf("subs-young preset = %+v; want Poppins @ 54", base)
 	}
 
 	pop := ResolveFontPreset("subs-young-pop")
@@ -121,12 +121,13 @@ func TestCompileASSContent_YoungVariantsDifferAndCenterAligns(t *testing.T) {
 	if err != nil {
 		t.Fatalf("CompileASSContent(subs-young): %v", err)
 	}
-	if !strings.Contains(base, "Style: subs-young,Poppins,60,") {
+	if !strings.Contains(base, "Style: subs-young,Poppins,54,") {
 		t.Fatalf("expected the young style row, got:\n%s", base)
 	}
-	// Bold, outline 4.0, shadow 5, alignment 2 (bottom-center), marginV 40.
-	if !strings.Contains(base, ",1,4.0,5,2,10,10,40,1") {
-		t.Fatalf("expected bottom-center alignment for the base young preset, got:\n%s", base)
+	// Bold, outline 4.0, shadow 5, alignment 2 (bottom-center), safe-area
+	// marginV 96 for two lines at 1080p.
+	if !strings.Contains(base, ",1,4.0,5,2,10,10,96,1") {
+		t.Fatalf("expected bottom-center safe-area alignment for the base young preset, got:\n%s", base)
 	}
 
 	center, err := CompileASSContent(testCues(), "subs-young-center")
@@ -134,7 +135,7 @@ func TestCompileASSContent_YoungVariantsDifferAndCenterAligns(t *testing.T) {
 		t.Fatalf("CompileASSContent(subs-young-center): %v", err)
 	}
 	// Alignment 5 (true screen center) is derived from the "center" token.
-	if !strings.Contains(center, ",1,4.0,5,5,10,10,40,1") {
+	if !strings.Contains(center, ",1,4.0,5,5,10,10,96,1") {
 		t.Fatalf("expected centered alignment for subs-young-center, got:\n%s", center)
 	}
 

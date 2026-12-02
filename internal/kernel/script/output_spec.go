@@ -438,9 +438,9 @@ var canonicalSubtitlePresets = map[string]VideoVisualStyleSpec{
 	// "Young" family — generate-time projection of the ASS typography in
 	// assets/texttracks/ass_materializer.go::ResolveFontPreset (same ids by
 	// substring); sizes must agree with the burnt ASS preset.
-	"subs-young":       {Font: "Poppins", FontSizePX: 60},
-	"subs-young-pop":   {Font: "Poppins", FontSizePX: 64},
-	"subs-young-clean": {Font: "Montserrat", FontSizePX: 56}, "subs-young-center": {Font: "Poppins", FontSizePX: 60, Position: "middle_center"},
+	"subs-young":       {Font: "Poppins", FontSizePX: 54},
+	"subs-young-pop":   {Font: "Poppins", FontSizePX: 58},
+	"subs-young-clean": {Font: "Montserrat", FontSizePX: 52}, "subs-young-center": {Font: "Poppins", FontSizePX: 54, Position: "middle_center"},
 }
 
 // IsValidSubtitlePreset reports whether id names a CANONICAL subtitle preset

@@ -30,10 +30,10 @@ func TestVideoRenderSpecNormalizeResolvesYoungSubtitleFamily(t *testing.T) {
 		wantSize     float64
 		wantPosition string
 	}{
-		{"subs-young", "Poppins", 60, "bottom_center"},
-		{"subs-young-pop", "Poppins", 64, "bottom_center"},
-		{"subs-young-clean", "Montserrat", 56, "bottom_center"},
-		{"subs-young-center", "Poppins", 60, "middle_center"},
+		{"subs-young", "Poppins", 54, "bottom_center"},
+		{"subs-young-pop", "Poppins", 58, "bottom_center"},
+		{"subs-young-clean", "Montserrat", 52, "bottom_center"},
+		{"subs-young-center", "Poppins", 54, "middle_center"},
 	}
 	seen := map[VideoVisualStyleSpec]string{}
 	for _, tc := range tests {
@@ -57,7 +57,7 @@ func TestVideoRenderSpecNormalizeResolvesYoungSubtitleFamily(t *testing.T) {
 	// exactly like preset.
 	viaStyleID := VideoRenderSpec{Subtitles: &VideoSubtitlesSpec{Enabled: true, StyleID: "subs-young"}}
 	viaStyleID.Normalize()
-	if viaStyleID.Subtitles.Style == nil || viaStyleID.Subtitles.Style.Font != "Poppins" || viaStyleID.Subtitles.Style.FontSizePX != 60 {
+	if viaStyleID.Subtitles.Style == nil || viaStyleID.Subtitles.Style.Font != "Poppins" || viaStyleID.Subtitles.Style.FontSizePX != 54 {
 		t.Fatalf("style_id subs-young resolved = %+v", viaStyleID.Subtitles.Style)
 	}
 }
@@ -74,7 +74,7 @@ func TestVideoRenderSpecNormalizePresetPreservesInlineStroke(t *testing.T) {
 	}}
 	render.Normalize()
 	style := render.Subtitles.Style
-	if style == nil || style.Font != "Poppins" || style.FontSizePX != 60 {
+	if style == nil || style.Font != "Poppins" || style.FontSizePX != 54 {
 		t.Fatalf("preset fields were not merged: %+v", style)
 	}
 	if style.Position != "bottom_center" || style.Stroke == nil || style.Stroke.Color != "#000000" || style.Stroke.Width != 2 {
