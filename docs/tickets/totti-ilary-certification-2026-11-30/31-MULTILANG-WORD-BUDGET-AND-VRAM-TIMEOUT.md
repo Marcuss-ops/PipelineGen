@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P0 — causa timeout in generazione, crash Vulkan e violazione del requisito 400–700 parole su 5 lingue
-**Stato:** APERTO — mitigazione parziale (`1e081c4de`) insufficiente
+**Stato:** PARZIALE — handoff Ollama deployato; budget PL/RU/TR/pt-BR conforme; leak Chronon3d in test locale
 
 ## Evidenza
 
@@ -11,10 +11,20 @@
    [error] [executor] frame 1 failed: node 'CompositeNode' error [ExecutionFailure] failed to acquire composite destination framebuffer
    [warning] [vulkan] transient cleanup retained bindings=25 surfaces.physical_surfaces=357 unplanned=6 job_persistent=351
    ```
-2. **Mitigazione parziale (`1e081c4de`) e nuovi timeout Ollama**: il commit `1e081c4de` ha ridotto `PIPELINEGEN_OLLAMA_KEEP_ALIVE` da `24h` a `2m` in `scripts/systemd/pipelinegen.service.d/ollama-keepalive.conf`. Tuttavia:
+2. **Handoff Ollama e timeout**: i commit `fc3e50924`/`e76f0cc86` mantengono Gemma calda durante la generazione, fanno unload prima di `RENDERING_OVERLAYS` e tolgono le verifiche VLM opzionali dalla lane Gemma. Le ultime run certificate non hanno riportato `PROVIDER_TIMEOUT`.
+3. **Budget aggiornato sulle run più recenti** (tutte le scene devono restare tra 400 e 700 parole):
+   - `pt-BR R6`: `526/459/555/572/525` — conforme.
+   - `PL R6`: `430/425/466/414/414` — conforme.
+   - `RU R5`: `448/445/413/449/470` — conforme.
+   - `TR R4`: `458/416/471/402/428` — conforme.
+   - `ID R5`: `426/438/534/495/490` — conforme, ma job fallito al gate visuale (ticket 34).
+   - `DE R3`: ancora 4/5 sotto soglia; payload `DE R4` preparato con target 700 e min/max 400–700.
+4. **Leak Vulkan ancora aperto**: il diff locale `Chronon3d` aggiunge il retirement delle superfici `JobPersistent` non più referenziate. La prima build test completata aveva Vulkan disabilitato e quindi non includeva il test aggiunto; non viene conteggiata come verifica. La build `linux-video-test` con Vulkan ON ha poi rilevato che il materializer non è un membro di `Impl`; il codice è stato spostato nella `VulkanSurfaceAuthority`, che ne è proprietaria. La build/test mirata è ripartita; fix non ancora nel daemon live.
+
+Evidenza storica dei timeout e dei run sotto-budget:
    - `pt-BR` r4 (`job_1796159794630550415_778d1c79`) ha impiegato **35m 17s**.
    - I job `job_1796159433297257188_23017d57` (`pt-BR` r3), `job_1796162985917067372_6d77d50e` (`pl` r2) e `job_1796167341472441018_58d685a7` (`de` r2) sono falliti in `GENERATING_SCENE_TEXT` con `PROVIDER_TIMEOUT` dopo `3m0s`.
-3. **Violazione del requisito editoriale 400–700 parole/scena**: per evitare il timeout da 3 minuti, nei payload `pl-r5`, `ru-r2`, `tr-r1`, `id-r2` e `de-r3` sono stati ridotti `segment_words` a `400–490` e `min_words` a `1500`. Complici la formula `effective_min = min(explicit_min, target * 0.60)` in `segment_validation_rules.go:105`, i master prodotti risultano fuori specifica:
+5. **Violazione storica del requisito editoriale 400–700 parole/scena**: i primi retry avevano payload ridotti e master fuori specifica:
    - **PL r5** (`1a786249`): `291 / 287 / 336 / 284 / 410` (4/5 scene < 400)
    - **RU r2** (`11dfab7c`): `279 / 284 / 309 / 281 / 286` (5/5 scene < 400)
    - **TR r1** (`1ce85f2b`): `273 / 304 / 319 / 310 / 291` (5/5 scene < 400)
@@ -32,3 +42,14 @@
 - Zero errori `CompositeNode` framebuffer / VRAM durante 5+ run sequenziali consecutivi.
 - Zero `PROVIDER_TIMEOUT` su `gemma4:e4b` con 5 scene × 400–700 parole.
 - Tutte e 10 le lingue certificate hanno **ogni scena narrata compresa tra 400 e 700 parole**.
+
+### Checkpoint live — 2026-12-02 11:17 UTC
+
+- ID R6 (`job_1796209997092807501_f1b69534`) è fallito in `GENERATING_SCENE_TEXT` con `PROVIDER_TIMEOUT` a 3 minuti; nessuna scena né overlay è stata prodotta.
+- Root cause ambientale osservata: `chronon3d_cli` inattivo tratteneva 10.607 MiB sulla RTX A4000 da 16.376 MiB; `ollama ps` era vuoto e Gemma 7.5B non entrava in GPU. Riavviando `chronon3d.service` a job terminato, la memoria è scesa a 145 MiB. Il daemon è ripartito col binario precedente; il nuovo lifecycle finalizer resta da compilare e testare.
+- `ollama run gemma4:e4b` ha risposto `OK`; retry ID R6 `job_1796210282121182876_503ee55c` è poi riuscito: 5 scene `408/407/575/533/497` parole, tutte nel budget. Restart temporaneo ha mitigato il consumo VRAM, ma non sostituisce il fix lifecycle Chronon3d.
+- Build del test Vulkan ripresa sul preset con Vulkan ON; raggiunte 150/401 unità compilate. La build non è ancora completata; test e deploy del nuovo daemon sono ancora pending.
+- Per non contendere CPU alla certificazione DE R4 (`job_1796211038012588171_95f7ff76`), la build è stata sospesa a 150/401 unità. Test mirato e deploy restano aperti.
+- DE R4 ha prodotto TTS `501/530/395/438/491` parole; una scena resta sotto il minimo 400 e il gate del job è ancora pending. Se il gate la respinge, il retry dovrà dare un margine sopra il minimo (non puntare a 400 esatte).
+- Payload DE R5 di retry preparato (non inviato): mantiene strict e il vincolo tecnico 400–700, ma chiede esplicitamente 520–680 parole con target 600 per lasciare margine al conteggio finale.
+- DE R4 è terminato `SUCCEEDED`, ma non certificabile: TTS `501/530/395/438/491`, una scena sotto 400. Drive video ancora in pending. Il retry R5 verrà inviato dopo il deploy del disambiguamento Roma→Rom.

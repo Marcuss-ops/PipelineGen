@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P1 — criteri di accettazione ancora non verificati end-to-end
-**Stato:** APERTO
+**Stato:** IN CORSO — PL/RU/TR intro verificate; ID R6 preparato, body QA e zero-entità ancora da fare
 
 ## Evidenza
 
@@ -10,7 +10,11 @@
 2. **Verifica visiva parziale sui master prodotti**:
    - Per `EN`, `ES` (R1), `IT`, `FR`, `DE` (R1) è stato ispezionato **solo il frame `t=3s` dell'intro** (`/var/tmp/totti-*-intro*.jpg`), confermando sottotitoli bruciati nitidi in `Montserrat` (con nota editoriale: Argos traduce letteralmente *"Per la curva."* in *"For the curve."* / *"Para la curva."* / *"Pour la courbe."* / *"Für die Kurve."*).
    - **Nessun frame delle scene 1–5** (corpo del video) è stato estratto o controllato per verificare leggibilità e assenza di artefatti su `image_chain`, `mixed_chain`, `phrase_chain`, `short_phrase`, mappe e immagini contestuali sui master multilang (incluso `ES r2` ripulito).
-   - Per `pt-BR`, `pl`, `ru`, `tr`, `id` non esistono ancora frame verificati (e i master attuali hanno `subtitles.enabled = false`, vedi ticket 30).
+   - Frame intro a `t=3s` di PL (polacco), RU (cirillico) e TR (diacritici) verificati: sottotitoli leggibili.
+   - ID R6 (`job_1796210282121182876_503ee55c`) è `SUCCEEDED` con policy `strict`, 5 scene a 408/407/575/533/497 parole, 76 overlay e mappa Roma; Drive pubblicato: [video ID R6](https://drive.google.com/file/d/17_fj91-YFwNsNHB9sWVkNJ73nMOpNG2j/view?usp=drivesdk). SHA-256 `e31609c76e6c84e6f16458b06c2d6c177cef1142d96a349b99fa549f36771a42`.
+   - Contact sheet ID R6 (`/var/tmp/id-r6-qa/contact-sheet.jpg`) controllato: intro t=3s con sottotitolo leggibile; un frame del corpo per ciascuna scena 1–5 non mostra difetti evidenti. QA body visiva delle altre lingue ancora da completare.
+   - Primo tentativo ID R6 (`job_1796209997092807501_f1b69534`) era fallito per pressione VRAM; Chronon3d inattivo occupava 10,6 GiB. Restart ha sbloccato la generazione. Il fix lifecycle è ancora da verificare nel test Vulkan dedicato.
+   - La build non ha ancora eseguito un job E2E dedicato a zero entità; frame corpo scene 1–5 ancora da campionare.
 
 ## Attività richieste
 
@@ -24,3 +28,10 @@
 
 - Job E2E a 0 entità chiuso `SUCCEEDED` e archiviato con evidenza.
 - Evidenza visiva (intro + campione corpo scene 1–5) confermata per le lingue consegnate.
+
+### Stato al 2026-12-02 11:27 UTC
+
+- ID R6 chiusa e archiviata con contatto visivo locale e file Drive sopra.
+- DE R4 (`job_1796211038012588171_95f7ff76`) è partito in strict con target 700 e min/max 400–700 per ogni scena; TTS rileva `501/530/395/438/491`, una scena è sotto 400, e il renderer ha risolto uno dei pin `Roma` in Texas. Run da escludere dalla certificazione.
+- Esito DE R4: job `SUCCEEDED` lato render remoto ma non conforme a parole/mappe; video Drive ancora `pending`, quindi nessun frame QA DE R4 accettato.
+- Restano: job E2E strict con `entities: []`; intro/body frame delle altre lingue finali; esito DE R4 e anomalia mappa PL Derby prima della certificazione 10/10 definitiva.

@@ -34,13 +34,13 @@
 | [27 — Ricerca immagini contestuali restituisce risultati fuori tema](27-IMAGE-SEARCH-RELEVANCE-TOTTI-ILARY.md) | P1 revisione editoriale | CHIUSO PER IMMAGINI CONTESTUALI SU R19 | Contact sheet R19 verificato; query esplicite pertinenti in tutte le scene. La falsa identità nella corsia entity-image è ticket 28. |
 | [28 — Entity image dell’alias “Ilary” risolta come Hillary Clinton](28-ENTITY-IMAGE-ALIAS-ILARY-RESOLVES-HILLARY-CLINTON.md) | P0 identità visuale | FIX STRUTTURALE IN CODICE — R21 e contact sheet pendenti | Alias script-wide, guard catalogo, provenance Commons e verifier v5; il binding errato è in quarantena locale. |
 | [29 — Corsia immagini contestuali bypassata su scene stock-bound](29-STOCK-BOUND-CONTEXTUAL-IMAGE-LANE-BYPASSED.md) | P0 blocca render R20 | CHIUSO SU MULTILANG R20+ | Il gate stock-bound consente le immagini contestuali esplicite; confermato su EN R20 e tutti i run multilang (47–50 immagini/run). |
-| [30 — Fallback alfabetico sottotitoli sorgente rompe Argos (`de -> pt-BR/pl/ru/tr/id`)](30-SUBTITLE-SOURCE-ALPHABETICAL-FALLBACK-BREAKS-ARGOS.md) | P0 blocca 5 lingue | APERTO — causa radice isolata | Dopo il run `DE`, `resolveExistingSubtitleLanguage` seleziona `"de"` (primo in ordine alfabetico) invece di `it`/`en`; `pt-BR/pl/ru/tr/id` hanno girato con `subtitles.enabled=false`. |
-| [31 — Contesa VRAM GPU, timeout Gemma 3m e budget < 400 parole/scena](31-MULTILANG-WORD-BUDGET-AND-VRAM-TIMEOUT.md) | P0 qualità/stabilità | APERTO — mitigazione `1e081c4de` parziale | `CompositeNode` framebuffer failure (`job_persistent=351`), timeout Gemma 3m e taglio `segment_words` sotto 400 parole/scena su `pl`, `ru`, `tr`, `id` e `de-r3`. |
-| [32 — Mappe false in polacco (`Media`, `Można`) e mappe disabilitate su `ru`, `tr`, `id`](32-MULTILANG-MAPS-PL-FALSE-PINS-AND-RU-TR-ID-DISABLED.md) | P0 mappe | APERTO — `es`/`pt-BR` chiusi | `pl` r5 ha 2/2 mappe false; `ru`, `tr`, `id` hanno girato con `maps: "disabled"` (0 mappe). |
-| [33 — `semantic-engine` abortisce il run su `age fact` non fondato](33-SEMANTIC-ENGINE-UNGROUNDED-AGE-FACT-ABORTS-RUN.md) | P1 stabilità | APERTO | `pl` r4 (`a4154e3f`) abortito al 40% per un singolo `age fact` non fondato su `person_02`. |
-| [34 — Certificazione E2E a 0 entità e QA visiva frame corpo + intro mancanti](34-ZERO-ENTITY-E2E-AND-BODY-FRAME-QA.md) | P1 accettazione | APERTO | Manca 1 run E2E reale con `entities: []` e manca QA visiva dei frame delle scene 1–5 (finora verificato solo `t=3s` intro su 5 lingue). |
-| [35 — Step 4–5: ottimizzazione tempi multilang (~8m → ~3m) e Master 51 / Worker](35-STEP4-STEP5-MULTILANG-SPEED-AND-REMOTE-WORKER.md) | P1 prestazioni | APERTO | `concurrency: 1`, nessun Visual Asset Pack cross-lingua, doppio hop MP4 `51→77→Drive`, prefetch `transfer_cancelled`, manca Split `PREPARE/FINALIZE`. |
-| [36 — Igiene Git (push commit locali, payload untracked) e `image_neon_trace`](36-GIT-PUSH-CLEAN-TREE-AND-CHRONON-NEON-TRACE.md) | P2 rilascio | APERTO | Commit non pushati (`refactored` +11, `Chronon3d` +1, `RenderingGen` +1), ~38 payload untracked (`dirty_build`) e root cause Vulkan `image_neon_trace`. |
+| [30 — Fallback alfabetico sottotitoli sorgente rompe Argos (`de -> pt-BR/pl/ru/tr/id`)](30-SUBTITLE-SOURCE-ALPHABETICAL-FALLBACK-BREAKS-ARGOS.md) | P0 blocca 5 lingue | FIX DEPLOYATO — regression test verde, 10/10 tracce intro READY | La lingua sorgente è l'originale autorevole; non dipende più dall'ordine alfabetico. |
+| [31 — Contesa VRAM GPU, timeout Gemma 3m e budget < 400 parole/scena](31-MULTILANG-WORD-BUDGET-AND-VRAM-TIMEOUT.md) | P0 qualità/stabilità | PARZIALE — handoff Ollama live; retirement Vulkan in test | PL/RU/TR/pt-BR rispettano ora 400–700; ID r5 anche, ma il job ha fallito il gate visivo; DE R4 da eseguire. Leak Chronon3d non ancora deployato. |
+| [32 — Mappe false in polacco (`Media`, `Można`) e mappe disabilitate su `ru`, `tr`, `id`](32-MULTILANG-MAPS-PL-FALSE-PINS-AND-RU-TR-ID-DISABLED.md) | P0 mappe | PARZIALE — fix multilingua live; Derby resta falso pin PL | RU R5 e TR R4 hanno mappe Roma valide; PL R6 ha ancora `Derby`; ID maps presenti ma job non certificato. |
+| [33 — `semantic-engine` abortisce il run su `age fact` non fondato](33-SEMANTIC-ENGINE-UNGROUNDED-AGE-FACT-ABORTS-RUN.md) | P1 stabilità | FIX DEPLOYATO | Marker polacchi aggiunti e age fact non fondati scartati senza abortire l'intera scena. |
+| [34 — Certificazione E2E a 0 entità e QA visiva frame corpo + intro mancanti](34-ZERO-ENTITY-E2E-AND-BODY-FRAME-QA.md) | P1 accettazione | IN CORSO | Intro PL/RU/TR verificate; ID r6 è preparato. Restano il run ID riuscito, DE pulito, frame corpo e job E2E a zero entità. |
+| [35 — Step 4–5: ottimizzazione tempi multilang (~8m → ~3m) e Master 51 / Worker](35-STEP4-STEP5-MULTILANG-SPEED-AND-REMOTE-WORKER.md) | P1 prestazioni | PARZIALE — Split PREPARE attivo | Master 51 espone la capability e Producer la abilita; receipt Drive diretto e cache visual cross-lingua non risultano ancora live. |
+| [36 — Igiene Git (push commit locali, payload untracked) e `image_neon_trace`](36-GIT-PUSH-CLEAN-TREE-AND-CHRONON-NEON-TRACE.md) | P2 rilascio | APERTO — Chronon fix da provare/deployare | `refactored` è +20, BrainRust +3, Chronon3d +1, RenderingGen +1 rispetto a origin; il gate verify-main ha già respinto il push e non è stato aggirato. |
 
 ## Esito dei controlli iniziali (fasi EN/ES)
 
@@ -79,7 +79,7 @@
 **Tracking GitHub (`Marcuss-ops/VeloxEditiingg`):** [#45 — Blocchi residui certificazione 10 lingue](https://github.com/Marcuss-ops/VeloxEditiingg/issues/45) · [#46 — Ottimizzazioni Step 4–5 & Master 51 / Worker](https://github.com/Marcuss-ops/VeloxEditiingg/issues/46)
 **Binari live:** `refactored` commit `1e081c4de` (+11 locali non pushati), `Chronon3d` `c8f1cf63f` (+1), `RenderingGen` `a0e933a` (+1), `BrainRust` `0d79f54`.
 
-**Esito onesto attuale: 5/10 lingue PASS complete (`EN`, `ES r2`, `IT`, `FR`, `DE r1`), 5/10 lingue ancora FAIL (`pt-BR`, `PL`, `RU`, `TR`, `ID`)** perché le 5 nuove lingue hanno completato il render solo con workaround non conformi (sottotitoli intro disabilitati, e per `pl/ru/tr/id` anche budget < 400 parole/scena e mappe false o disabilitate).
+**Snapshot storico alle 10:28 UTC (superato dal checkpoint in fondo):** 5/10 lingue PASS complete e 5/10 ancora FAIL. I run successivi hanno corretto sottotitoli e budget; il riepilogo più recente è riportato in fondo.
 
 | Lingua | Miglior Job `SUCCEEDED` | Tempo | Parole scene 1–5 (req. 400–700) | Intro Sub bruciati | Mappe | Gate Strict & Chain | Drive File ID | Esito Certificazione |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -100,3 +100,31 @@
 2. **Rilancio sequenziale delle 5 lingue FAIL (`pt-BR → pl → ru → tr → id`)** + eventuale `DE` pulito con 400–700 parole/scena, 1 lingua alla volta.
 3. **P1 certificazione (ticket 33, 34):** non-fatal `age fact` su `semantic-engine`, test E2E a **0 entità (`entities: []`)** e QA visiva dei frame del corpo + intro mancanti.
 4. **Step 4–5 + igiene (ticket 35, 36):** ottimizzazioni velocità Producer + Master 51/Worker, pulizia payload untracked e `git push` dei 3 repository.
+
+### Checkpoint operativo — 2026-12-02 10:59 UTC
+
+Questo checkpoint supersede il riepilogo 10:28 qui sopra.
+
+- **Sottotitoli intro:** 10/10 tracce `READY` (`it/en/es/fr/de/pt-BR/pl/ru/tr/id`). Ticket 30 chiuso sul fix; test `TestLocalizedRenderEnqueuer_UsesOriginalTranscriptInsteadOfAlphabeticalTranslation` passato. Frame intro PL, RU e TR verificati leggibili.
+- **Run:** 9/10 lingue hanno un job `SUCCEEDED`; 8 sono conformi senza riserve note. PL R6 è riuscito ma ha ancora il falso pin `Derby`; ID R5 è `FAILED` al gate visuale pur avendo 426/438/534/495/490 parole e mappe presenti. ID R6 è preparato con 20 immagini locali SHA-verificate per scene 4–5; non è stato ancora inviato.
+- **Budget:** pt-BR R6 `526/459/555/572/525`; PL R6 `430/425/466/414/414`; RU R5 `448/445/413/449/470`; TR R4 `458/416/471/402/428`; ID R5 `426/438/534/495/490`. DE R4 è preparato a 700 target e 400–700 min/max, da lanciare.
+- **Producer:** commit `aa5a8982f`, servizio healthy e `git_dirty=false`; `VELOX_FINAL_JOB_SPLIT_PREPARE=true` attivo dal riavvio delle 10:38 UTC. Master 51 v1.4.55 annuncia `overlay_projection_finalize`. I receipt dei job già esaminati usano ancora l'URL artifact Master; l'upload Drive diretto non è ancora dimostrato live.
+- **Chronon3d:** retirement delle superfici `JobPersistent` non bound è nel working tree. Fast-dev non includeva Vulkan; la build Vulkan ha rilevato e fatto correggere l'ownership del materializer (`VulkanSurfaceAuthority`). Build/test mirata ripartita; nessun test passato o deploy ancora, daemon live al vecchio binario.
+- **Resta dopo ID/DE:** correggere/verificare Derby su PL; una run E2E strict con zero entità; frame intro/body delle consegne; implementare Visual Asset Pack/cache cross-lingua e chiudere il doppio hop Drive; aggiornare i ticket e rivalutare i push senza aggirare `verify-main`.
+- **Working tree:** sono comparse modifiche locali non mie in `internal/capabilities/scripts/builder.go` e `builder_test.go`; sono state preservate e non incluse nel commit operativo.
+
+### Checkpoint operativo — 2026-12-02 11:22 UTC
+
+- **ID R6:** primo job (`job_1796209997092807501_f1b69534`) fallito a `GENERATING_SCENE_TEXT` dopo 3m. Root cause confermata: Chronon3d inattivo tratteneva 10,6 GiB VRAM e impediva a Gemma di avviarsi. Il daemon è stato riavviato a job fermo; retry `job_1796210282121182876_503ee55c` ha generato tutte le 5 scene nei budget (`408/407/575/533/497 parole`), la mappa Roma è renderizzata e il job sta completando PREPARE/FINALIZE remoto. Gate/Drive ancora in attesa.
+- **Chronon3d #31:** patch locale sposta la retirement nella `VulkanSurfaceAuthority`, proprietaria del materializer. La build Vulkan era a 122/523, sospesa per togliere contesa al job; daemon riavviato ma il fix non è ancora deployato. Nessun test/build pass dichiarato.
+
+### Checkpoint operativo — 2026-12-02 11:27 UTC
+
+- **ID R6** (`job_1796210282121182876_503ee55c`): `SUCCEEDED`, `drive_publication=published`, 2.447 parole, 76 overlay pianificati, strict impostato e render intro `id` presente. Scene generate: `408/407/575/533/497`. Video Drive `17_fj91-YFwNsNHB9sWVkNJ73nMOpNG2j`; SHA MP4 `e31609c76e6c84e6f16458b06c2d6c177cef1142d96a349b99fa549f36771a42`. Contact sheet `/var/tmp/id-r6-qa/contact-sheet.jpg`: intro a 3s leggibile e un campione per ciascuna scena senza difetti evidenti.
+- **Conteggio aggiornato:** 10/10 lingue hanno ora almeno un job `SUCCEEDED` con intro localizzata; 9/10 risultano pulite dai difetti noti. PL resta con falso pin `Derby`; DE R4 va ancora rilanciata per certificare il budget sulla run attuale.
+- **VRAM:** il primo ID R6 ha confermato il conflitto: daemon Chronon3d inattivo 10,6 GiB VRAM, Gemma non disponibile. Dopo restart, il retry è passato; resta da compilare/testare il retirement automatico per impedire l’accumulo nel lifecycle ordinario.
+- **Split final job:** questo run ha usato PREPARE/FINALIZE e prodotto `SUCCEEDED`; il receipt ricevuto dal Producer conteneva ancora `artifact_url` del Master. Il video è stato scaricato su 77 e poi pubblicato su Drive (`artifact_download_ms` ~42,3s): il salto diretto Master→Drive non è ancora operativo.
+- **Residuo #34:** E2E a zero entità e frame body degli altri master ancora aperti. **Residuo #31/#36:** compilazione Vulkan test ripresa dopo il run ID; test specifico e deploy del binario restano pending.
+- **DE R4** (`job_1796211038012588171_95f7ff76`) è ancora `RUNNING` in render remoto. TTS `501/530/395/438/491`: una scena sotto 400; in più, il log mappe mostra `Roma` in Texas (`26.409,-99.014`), quindi il run non sarà contato conforme. R5 prompt 520–680 già preparato; prima si corregge la disambiguazione geografica.
+- In caso di rifiuto del gate DE R4, è già pronto `/var/tmp/totti-ilary-cert-final-20261202/totti-ilary-de-cert-final-r5.generate.json`: prompt con margine 520–680 parole, policy strict. Non è ancora stato inviato.
+- DE R4 (`job_1796211038012588171_95f7ff76`) è terminato `SUCCEEDED`, ma resta non conforme: una scena `395` parole, un pin Roma in Texas; Drive video è ancora pending. Ho corretto localmente la query tedesca `Roma`→`Rom` in `candidate_policy.go` e il test mirato passa; fix non ancora buildato/deployato.

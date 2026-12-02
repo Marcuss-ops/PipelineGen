@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P0 — blocca i sottotitoli bruciati sull'intro per `pt-BR`, `pl`, `ru`, `tr`, `id`
-**Stato:** APERTO — causa radice isolata nel codice
+**Stato:** FIX DEPLOYATO — test regressione verde; 10/10 tracce intro `READY`
 
 ## Evidenza
 
@@ -12,7 +12,8 @@
    texttracks.materialize.start asset_id="yt_J7GpwFrGsiU_0_13_v1" source_language="de" candidate_count=1
    translation: primary provider failed, falling back source="de" target="pt-BR" reason="argos: bridge error: argos translate(de->pt) failed: 'NoneType' object has no attribute 'translate'"
    ```
-3. Per aggirare l'errore, i payload successivi (`pt-BR` r4/r5, `pl` r1..r5, `ru` r1/r2, `tr` r1, `id` r1/r2) hanno impostato `render.subtitles.enabled = false`, producendo 5 master **senza `localized_renders` e senza sottotitoli bruciati sull'intro** (`asset_subtitle_artifacts` contiene tuttora solo `it, en, es, fr, de`).
+3. Il fix è nel commit PipelineGen `9485234aa`: la risoluzione enumera le tracce e preferisce quella originale autorevole, senza usare l'ordine alfabetico. Il test `TestLocalizedRenderEnqueuer_UsesOriginalTranscriptInsteadOfAlphabeticalTranslation` copre le tracce `de/en/es/fr/it` e tutti i target `pt/pl/ru/tr/id`; è passato anche nel checkout live.
+4. Stato live al 2026-12-02 10:50 UTC: tutti i sottotitoli intro `it/en/es/fr/de/pt-BR/pl/ru/tr/id` sono `READY`. I frame intro PL/RU/TR mostrano testo localizzato leggibile; la verifica del frame ID resta parte del rilancio finale e del ticket 34.
 
 ## Causa radice
 
@@ -21,16 +22,17 @@ In `refactored/internal/app/wiring/localizedrender/localized_render_enqueuer.go:
 - Prima del run `DE`, la prima lingua in elenco era `"en"`, per cui esistono tutti i pacchetti Argos (`translate-en_fr`, `translate-en_de`, `translate-en_pt`, `translate-en_pl`, `translate-en_ru`, `translate-en_tr`, `translate-en_id`).
 - Appena `"de"` è stata aggiunta al DB, `"de"` ha preceduto alfabeticamente `"en"` e `"it"`, diventando la sorgente di traduzione per ogni nuova lingua — ma Argos non dispone di pacchetti `de -> *` né `de -> en`.
 
-## Correzione richiesta
+## Correzione consegnata
 
-- Aggiornare `resolveExistingSubtitleLanguage` in `internal/app/wiring/localizedrender/localized_render_enqueuer.go` affinché scelga con priorità deterministica:
+- `resolveExistingSubtitleLanguage` in `internal/app/wiring/localizedrender/localized_render_enqueuer.go` sceglie con priorità deterministica:
   1. la traccia marcata `is_original = true` (o lingua originale dell'asset, qui `it`, con pivot `it -> en -> target`), oppure
   2. la traccia pivot `"en"` quando disponibile e traducibile da Argos,
   3. mai una traduzione derivata arbitraria solo perché prima in ordine alfabetico (`de`).
-- Aggiungere regression test con tracce READY `["de", "en", "it"]` verificando che la sorgente scelta per `pt-BR`/`pl`/`ru`/`tr`/`id` sia `it` (originale) o `en` (pivot) e mai `de`.
-- Pre-materializzare o verificare on-demand `asset_subtitle_artifacts` su `yt_J7GpwFrGsiU_0_13_v1` per tutte e 5 le lingue (`pt-BR`, `pl`, `ru`, `tr`, `id`).
+- La regression test verifica che la sorgente sia `it` (originale) e mai `de` per `pt/pl/ru/tr/id`.
+- Tutte e cinque le tracce mancanti sono state materializzate; l'asset intro ha ora 10 lingue `READY`.
 
 ## Criteri di accettazione
 
-- `asset_subtitle_artifacts` contiene tutte e 10 le lingue `READY` (5 cue, 13.000 ms) per `yt_J7GpwFrGsiU_0_13_v1`.
-- I rilanci di `pt-BR`, `pl`, `ru`, `tr`, `id` girano con `render.subtitles.enabled = true`, producono `localized_renders` per `scene-intro` e mostrano sottotitoli bruciati e leggibili nei frame estratti (incluso cirillico `ru` con `Montserrat`).
+- `asset_subtitle_artifacts` contiene le 10 lingue `READY` per `yt_J7GpwFrGsiU_0_13_v1` — **soddisfatto**.
+- La selezione sorgente non dipende più dall'ordine alfabetico — **soddisfatto e testato**.
+- La certificazione video finale dell'ID e il frame intro ID restano nel ticket 34; non riaprono il fix del selettore.

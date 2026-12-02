@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P1 — fallimento evitabile in `GENERATING_SCENE_TEXT` su testi multilingua
-**Stato:** APERTO
+**Stato:** FIX DEPLOYATO — warning + skip del singolo age fact invalid
 
 ## Evidenza
 
@@ -18,6 +18,12 @@ Un singolo attributo secondario (`age fact`) non verificabile sul testo polacco 
 
 - In `BrainRust` (`semantic-engine`) o nel boundary di consumo in PipelineGen, rendere non-fatale un singolo `age fact` non fondato: scartare l'attributo non valido registrando un warning/metrica diagnostica invece di restituire errore fatale sull'intera scena.
 - Aggiungere un test di regressione con testo che produce un `age fact` non fondato su una persona verificando che l'estrazione completi e ometta solo il fatto invalido.
+
+## Stato della correzione
+
+- Il boundary Go `internal/platform/media/rustexec/semantic_engine_people_events.go` riconosce i marker polacchi e scarta con warning il solo age fact non fondato, invece di abortire la scena.
+- Regression test in `semantic_engine_people_events_test.go`; il fix è incluso nel deploy PipelineGen `9485234aa` e successivi.
+- La run PL che fallì (`a4154e3f`) precede il fix. La conferma live su un nuovo rilancio PL resta utile, ma non blocca lo stato del fix codice.
 
 ## Criteri di accettazione
 

@@ -2,22 +2,24 @@
 
 **Data:** 2026-12-02
 **Priorità:** P2 — igiene rilascio e prevenzione regressioni GPU
-**Stato:** APERTO
+**Stato:** APERTO — payload archiviati; Chronon3d fix superfici in verifica; push non tentato in questo checkpoint
 
 ## Evidenza
 
-1. **Commit locali non ancora pushati su `origin/main`**:
-   - `refactored/` (`PipelineGen`): **11 commit avanti** (`HEAD = 1e081c4de` rispetto a `origin/main = e89ac705a`).
+1. **Commit locali non ancora pushati su `origin/main`** (conteggio al checkpoint 10:59 UTC):
+   - `refactored/` (`PipelineGen`): **20 commit avanti**, `HEAD = aa5a8982f` prima delle modifiche locali correnti.
    - `Chronon3d/`: **1 commit avanti** (`HEAD = c8f1cf63f` — fix `gpu_slot_pool::drain()` su GPU poisoned).
    - `RenderingGen/`: **1 commit avanti** (`HEAD = a0e933a` — timeout 90s su stato `prepared` bloccato).
-   - `BrainRust/`: sincronizzato (`0d79f54`).
-2. **Worktree sporco da ~38 payload di prova**: `refactored/ops/jobs/totti_ilary_multilang_20261201/` contiene decine di `totti-ilary-*.generate.json` non tracciati, che hanno costretto a spostare/ripristinare file in `/var/tmp/totti-payload-*` ad ogni `make build-server` per passare il gate `clean-tree` (con cartelle temporanee residue ancora presenti in `/var/tmp/totti-payload-*`).
-3. **Root cause `image_neon_trace` non ancora risolta**: nei run EN R7 e nei log di certificazione (`RenderingGen/renderinggen/motion-certification/latest/image-vulkan-failures/image_neon_trace.log`), l'effetto `image_neon_trace` ha provocato `Vulkan device lost during vkQueueSubmit` al frame 2. Il deadlock a valle è ora protetto da `c8f1cf63f` + `a0e933a`, ma l'effetto non è ancora stato fixato o messo in quarantena nel catalogo motion.
+   - `BrainRust/`: **3 commit avanti**, `HEAD = 07cd124`.
+2. **Payload operativi**: circa 38 payload sono stati spostati fuori dal worktree Git nell'archivio `/var/tmp/totti-ilary-payload-archive-20261202`; le nuove prove ID/DE restano anch'esse in `/var/tmp`. Nessun payload `totti-ilary-*.generate.json` è attualmente untracked in `refactored/ops/jobs`.
+3. **Chronon3d surfaces**: il working tree contiene il retirement deterministico delle superfici `JobPersistent` unbound e un regression test. Il target test con preset precedente terminava senza trovare il test perché Vulkan era disabilitato; è ora in corso la build mirata con preset `linux-video-test` (Vulkan ON). Fix non ancora committato/deployato.
+4. **Root cause `image_neon_trace` non ancora risolta**: nei run EN R7 e nei log di certificazione l'effetto ha provocato `Vulkan device lost during vkQueueSubmit` al frame 2. Il deadlock a valle è protetto da `c8f1cf63f` + `a0e933a`; l'effetto non è ancora stato fixato o messo in quarantena.
 
 ## Azioni richieste
 
-- Spostare i payload di lavoro temporanei fuori dalla repo git (o tenere solo i template canonici e ignorare/archiviare i run `r6..r20`), ripulire `/var/tmp/totti-payload-*` e `/var/tmp/totti-ilary-payloads-*`.
-- Verificare test e `git push origin main` su `refactored/`, `Chronon3d/` e `RenderingGen/` al termine dei fix P0 (ticket 30–32).
+- Completare test mirato, build video e deploy del fix surface retirement.
+- Chiudere l'eventuale output temporaneo del payload ID/DE fuori dal worktree Git; mantenere il gate clean-tree per build release.
+- Verificare i gate e poi rivalutare `git push origin main` sui repository aggiornati. Non aggirare `verify-main`.
 - Isolare/fixare (o escludere temporaneamente dal pool automatico) `image_neon_trace` in `Chronon3d`/`RenderingGen` fino a certificazione Vulkan verde.
 
 ## Criteri di accettazione

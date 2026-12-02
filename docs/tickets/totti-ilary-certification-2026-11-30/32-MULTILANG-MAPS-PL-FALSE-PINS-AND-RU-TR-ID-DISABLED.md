@@ -2,13 +2,19 @@
 
 **Data:** 2026-12-02
 **Priorità:** P0 — qualità mappe non conforme su `pl`, `ru`, `tr`, `id`
-**Stato:** APERTO — `es` e `pt-BR` risolti (`2cb9d47b7`, `1e081c4de`); mancano `pl`, `ru`, `tr`, `id`
+**Stato:** PARZIALE — Unicode/cue multilingua deployati; ID R6 ha mappa Roma corretta; PL `Derby` e DE R4 `Roma` (Texas) sono falsi pin aperti
 
 ## Evidenza
 
 1. I commit `2cb9d47b7` e `1e081c4de` hanno ripulito le mappe spurie in spagnolo (`ES r2` `job_1796166797117246838_15931c7a`: `Stadio Olimpico`, `Roma`, `Curva Sud`) e portoghese (`pt-BR r5` `job_1796162012162469919_ab08a8fd`: `Roma` ×2).
-2. Tuttavia sulle ultime 4 lingue rimangono due problemi aperti:
-   - **Polacco (`pl` r5, `job_1796164209432360833_1a786249`)**: il piano contiene 2 mappe e sono **entrambe falsi positivi**: `static__media__map__01` (`Media`) e `static__mozna__map__01` (`Można`, "si può"), con 0 mappe reali su Roma / Curva Sud.
+2. Dopo i fix Unicode, cue locativi e normalizzazione polacca/russa, `RU R5` e `TR R4` hanno renderizzato mappe Roma valide; `pt-BR R6` è pulito. Le run ID recenti hanno mappe, ma `ID R5` non ha superato il gate visuale.
+3. Resta aperto il falso positivo polacco: `PL R6` geocodifica `Derby` a `45.724, 7.090` (Valle d'Aosta). Il resto del set mappa PL include Roma normalizzata (`Rzymie/Rzymem`).
+4. **ID R6** (`job_1796210282121182876_503ee55c`) ha eseguito con mappe enabled e strict: `overlay_audit.planned_by_kind.map = 1`; i log del map renderer mostrano la località `Roma` alle coordinate `41.8933203, 12.4829321`. Nessun falso pin segnalato nel run.
+5. **DE R4** (`job_1796211038012588171_95f7ff76`) ha emesso `Roma` a `26.4094075, -99.0144578` (Roma, Texas) insieme a `Rom` e `Curva Sud` italiani. Run non conforme; serve correggere la disambiguazione contestuale delle località omonime e rilanciare DE.
+6. Fix nel working tree: per lingua tedesca il provider query del toponimo singolo `Roma` viene normalizzato all'esonimo locale `Rom`, che nello stesso run ha risolto correttamente `41.8933203,12.4829321`. Test `TestNormalizeGeocodePlaceQueryStripsOnlyKnownItalianRegionArticles` passa; fix non ancora deployato né verificato live.
+
+Evidenza storica dei primi run:
+   - **Polacco (`pl` r5, `job_1796164209432360833_1a786249`)**: il piano conteneva 2 mappe false (`Media`, `Można`), con 0 mappe reali su Roma / Curva Sud. Le voci `media` e `można` sono state aggiunte alla blocklist; il falso pin successivo `Derby` è un caso distinto ancora aperto.
    - **Russo (`ru`), Turco (`tr`), Indonesiano (`id`)**: `ru` r1 (`job_1796164694648724879_74d8e36d`) è fallito al gate con `editorial quality gate failed: category_population: maps`; nei run successivi (`ru-r2` `11dfab7c`, `tr-r1` `1ce85f2b`, `id-r2` `ebed47f0`) la categoria è stata disabilitata nel payload (`overlay_categories.maps: "disabled"`), producendo **0 mappe** nonostante la presenza di entità `GPE`/`LOCATION` nel testo (`ru`: 2 GPE; `tr`: 4 GPE + 1 LOCATION; `id`: 12 LOCATION).
 
 ## Correzione richiesta

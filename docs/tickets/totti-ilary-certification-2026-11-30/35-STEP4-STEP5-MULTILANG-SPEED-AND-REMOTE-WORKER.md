@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P1 — prestazioni e scalabilità su 10 lingue
-**Stato:** APERTO — solo primi passi minori (`702f209b1` script JSON locali)
+**Stato:** PARZIALE — Split PREPARE attivato su Producer; ottimizzazione cross-lingua e receipt Drive diretto ancora da completare
 
 ## Evidenza (baseline misurata sui run 2026-12-01)
 
@@ -16,7 +16,8 @@ Colli di bottiglia confermati sia lato Producer (77) sia lato Master 51 / Worker
 2. **Nessun riuso cross-lingua del materiale visivo**: ogni lingua ripete da zero ricerca/verifica immagini contestuali, dedup e render CPU delle mappe (~41s cold per mappa).
 3. **Doppio hop di rete sull'MP4 finale (~52s sprecati/lingua)**: `Master 51 → Producer 77` (~39,5s a ~3,7 MB/s, 4 connessioni di default) e poi `Producer 77 → Google Drive` (~12,8s), nonostante il Producer salti già il download quando `artifact_url` è un link Drive (`internal/app/modules/script/remote_final_job_artifact.go:101-116`).
 4. **Prefetch/cache worker remoto (`VeloxEditiingg`)**: sui job ispezionati su Master 51, `queue_telemetry` mostra basso `cache_hit` (2–5 su 93–388 asset), centinaia di righe asset vuote, `prefetch_completed_at: null` e `2 × transfer_cancelled` sistematici.
-5. **Capability Split `PREPARE/FINALIZE` e telemetria incompleta su Master 51**: Master 51 espone solo `["video_source_certification.v1"]` (non ancora `FinalJobOverlayProjectionCapability`, già pronto sul Producer in `remote_final_job_split.go`); `worker_timing` popola solo `download_ms` lasciando a `0` `decode_ms/compose_ms/encode_ms/mux_ms/upload_ms/frames/encode_fps`; `DELETE /api/v1/jobs/{id}` non interrompe ancora un job già in esecuzione sul worker.
+5. **Split PREPARE/FINALIZE**: Master 51 v1.4.55 espone `overlay_projection_finalize`; Producer ha `VELOX_FINAL_JOB_SPLIT_PREPARE=true` attivo. ID R6 (`job_1796210282121182876_503ee55c`) ha usato PREPARE/FINALIZE: PREPARE accettato, FINALIZE remoto `SUCCEEDED`, 76 overlay riusati nel flusso, Drive pubblicato. Il tempo complessivo del job è ancora da misurare come ottimizzazione completa.
+6. **Receipt Drive diretto**: ID R6 ha ancora ricevuto `artifact_url` all'endpoint artifact Master; il Producer ha scaricato 247.465.972 byte in ~42,3s e poi pubblicato il video su Drive. Receipt `delivery_status/drive_file_id` diretto non osservato: doppio hop ancora aperto.
 
 ## Interventi pianificati
 
