@@ -215,6 +215,12 @@ func normalizeGeocodePlaceQuery(value, language string) string {
 	words := strings.Fields(strings.TrimSpace(value))
 	lang := strings.ToLower(strings.TrimSpace(language))
 	lang = strings.SplitN(lang, "-", 2)[0]
+	if lang == "de" && len(words) == 1 && strings.EqualFold(words[0], "Roma") {
+		// German narration uses the exonym "Rom". Querying the Italian form
+		// "Roma" is ambiguous in Nominatim and can resolve to Roma, Texas even
+		// when the surrounding scenes clearly place the story in Italy.
+		return "Rom"
+	}
 	if lang == "tr" && len(words) > 0 {
 		last := words[len(words)-1]
 		lower := strings.ToLower(last)

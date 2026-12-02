@@ -25,6 +25,7 @@ func TestNormalizeGeocodePlaceQueryStripsOnlyKnownItalianRegionArticles(t *testi
 		{"La Spezia", "it", "La Spezia"},
 		{"L'Aquila", "it", "L'Aquila"},
 		{"Roma'da", "tr", "Roma"},
+		{"Roma", "de", "Rom"},
 		{"Roma’ya", "tr", "Roma"},
 		{"İtalya'dan", "tr", "İtalya"},
 		{"Rzymem", "pl", "Rzym"},
