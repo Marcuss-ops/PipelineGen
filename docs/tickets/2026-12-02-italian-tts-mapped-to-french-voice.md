@@ -1,29 +1,25 @@
-# Italian narration used a French TTS voice
+# Italian narration voice selection was changed against the user's preference
 
 **Type:** audio localization / configuration defect  
 **Observed:** 2026-12-02  
 **Affected render:** Gratteri longform, revision r4  
-**Evidence:** runtime `config.yaml` mapped `code: it` to `fr-FR-RemyMultilingualNeural`; narration was heard in French.
+**Evidence:** the user requested Italian narration with the existing `fr-FR-RemyMultilingualNeural` voice. A prior correction replaced that mapping with `it-IT-DiegoNeural` without authorization. The repository's multilingual voice defaults test already pins Remy for both `it` and `fr`.
 
 ## Problem
 
-The Italian language entry in the runtime multilingual voice registry selected a
-French voice. The same incorrect mapping was present in the example and
-multilingual configuration templates, so new deployments could inherit it.
-The request correctly selected language `it`; changing the script text would
-not fix the voice registry mismatch.
+The voice ID is a user-selected voice preference, distinct from the requested
+speech language. Changing the voice to Diego changed the voiceover identity
+instead of fixing language selection. Italian narration must retain Remy while
+the job and generated voiceover metadata remain explicitly in Italian.
 
 ## Correction
 
-Set the `it` voice to `it-IT-DiegoNeural` in the runtime configuration and all
-tracked configuration templates. Restart the service so it loads the corrected
-registry, then explicitly verify the selected locale for Italian narration.
+Restore `fr-FR-RemyMultilingualNeural` for `it` in the runtime configuration
+and all tracked templates. Restart the service so it loads the restored
+registry, then verify the generated narration language and listen to a sample.
 
 ## Acceptance criteria
 
-- Every Italian voice registry entry uses an `it-IT-*` voice.
-- French entries remain mapped to French voices.
-- An Italian script request produces Italian speech from the configured Italian
-  voice after service restart.
-- Add a configuration validation check that rejects a voice whose locale does
-  not match the configured language.
+- The `it` and `fr` registry entries retain the user's requested Remy voice.
+- The narration text and voiceover language metadata are Italian.
+- A regenerated sample confirms Italian speech while retaining Remy's voice.

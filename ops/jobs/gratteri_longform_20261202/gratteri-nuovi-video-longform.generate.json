@@ -1,7 +1,7 @@
 {
   "version": 3,
   "preset": "custom",
-  "correlation_id": "gratteri-nuovi-video-longform-20261202-r5",
+  "correlation_id": "gratteri-nuovi-video-longform-20261202-r6",
   "force_refresh": true,
   "items": [
     {
@@ -548,7 +548,7 @@
         "render": {
           "enabled": true,
           "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
-        "drive_subfolder_name": "gratteri-nuovi-video-longform-35-50min-20261202-r5",
+        "drive_subfolder_name": "gratteri-nuovi-video-longform-35-50min-20261202-r6",
           "render_concurrency": 1,
           "background": {
             "mode": "blur_source",
@@ -563,8 +563,8 @@
           "effects": [
             {
               "type": "scanlines",
-              "amount": 0.08,
-              "wavelength": 0.12
+              "amount": 0.18,
+              "wavelength": 0.025
             }
           ],
           "foreground_scale_percent": 75

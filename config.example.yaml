@@ -155,7 +155,7 @@ media:
         enabled: true
         translate_clips: true
         generate_tts: true
-        edge_tts_voice: it-IT-DiegoNeural
+        edge_tts_voice: fr-FR-RemyMultilingualNeural
       - code: en
         enabled: true
         translate_clips: true
