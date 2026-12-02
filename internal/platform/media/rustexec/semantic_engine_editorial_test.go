@@ -9,6 +9,7 @@ import (
 
 	coreasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	semantic "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/semantic"
 )
 
 type semanticEditorialRunner struct {
@@ -138,6 +139,41 @@ func TestSemanticEngineEditorialPreservesE5PassagesAndStillAnalyzesOnce(t *testi
 	}
 	if len(embedder.calls) != 1 || len(embedder.calls[0]) != 3 {
 		t.Fatalf("E5 passage batches=%v, want the three canonical sentences", embedder.calls)
+	}
+}
+
+// Ticket 02: when no requested product consumes E5 clustering, the adapter
+// must not split sentences or call the CPU embedder at all.
+func TestSemanticEngineEditorialLexicalOnlySkipsE5Passages(t *testing.T) {
+	transcript := semanticSceneOne + "\n\n" + semanticSceneTwo
+	startTwo := len(semanticSceneOne) + 2
+	endOne := len(semanticSceneOne)
+	endTwo := startTwo + len(semanticSceneTwo)
+	scenes := []scriptpkg.SceneAnalysisInput{
+		{SceneID: "scene_01", Text: semanticSceneOne, StartByte: ptrInt(0), EndByte: &endOne},
+		{SceneID: "scene_02", Text: semanticSceneTwo, StartByte: &startTwo, EndByte: &endTwo},
+	}
+	editorial := `"editorial":{"summary":"Grounded summary.","bullet_points":[],"heavy_sentences":[],"chapter_manifest":{"schema_version":"chapter_manifest.v1","chapters":[]},"scene_highlights":[],"timings":{}},`
+	manifest := []byte(strings.Replace(semanticFixture, `"scenes": [`, editorial+`"scenes": [`, 1))
+	runner := &semanticEditorialRunner{transcript: transcript, manifest: manifest}
+	executor := &Executor{runner: runner, outputLimit: 64 * 1024, binaryPath: "semantic-engine"}
+	adapter, err := NewSemanticEngineAdapter(executor)
+	if err != nil {
+		t.Fatal(err)
+	}
+	embedder := &phraseImpactFakeEmbedder{batchResponse: func(texts []string) [][]float32 {
+		return make([][]float32, len(texts))
+	}}
+	adapter.SetPassageEmbedder(embedder)
+	if _, _, err := adapter.AnalyzeSemanticEditorial(context.Background(), transcript, "en", scenes, nil,
+		semantic.EditorialOptions{LexicalOnly: true}); err != nil {
+		t.Fatalf("lexical-only editorial analysis failed: %v", err)
+	}
+	if len(runner.operations) != 1 || runner.operations[0] != "analyze_script" {
+		t.Fatalf("worker operations=%v, want one analyze_script and no sentence split", runner.operations)
+	}
+	if len(embedder.calls) != 0 {
+		t.Fatalf("E5 embedder called in lexical-only mode: %d batches", len(embedder.calls))
 	}
 }
 

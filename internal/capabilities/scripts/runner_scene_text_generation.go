@@ -13,6 +13,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	semantic "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/semantic"
 	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 	"go.uber.org/zap"
 )
@@ -140,6 +141,35 @@ const maxVerbatimEditorialTranscriptRunes = 12000
 // skipped the batch unconditionally, so a verbatim payload with editorial
 // overlays enabled reached the planner without an `editorial` section and the
 // whole plan failed closed.
+// needsSemanticEmbeddings reports whether any requested editorial product
+// consumes the E5 passage vectors. When every clustering consumer is
+// explicitly disabled, the 32-sentence embedding batches are pure CPU cost on
+// the critical path (44s on de-r8); Phrase Impact keeps its lexical fallback.
+// An unset category map preserves the historical semantic behaviour.
+func needsSemanticEmbeddings(req contract.GenerateRequest) bool {
+	if req.ChapterOverlay != nil || req.DocsRequested() || req.EnableCharts && !req.DisableChartOverlays {
+		return true
+	}
+	if req.DisableEditorialOverlays {
+		return false
+	}
+	seen := false
+	for _, category := range []scriptpkg.OverlayCategory{
+		scriptpkg.OverlayCategoryBullets, scriptpkg.OverlayCategoryCharts,
+		scriptpkg.OverlayCategoryRecaps, scriptpkg.OverlayCategoryQuotes,
+	} {
+		toggle, ok := req.OverlayCategories[category]
+		if !ok {
+			continue
+		}
+		seen = true
+		if toggle == scriptpkg.ToggleEnabled {
+			return true
+		}
+	}
+	return !seen
+}
+
 func shouldComputeEditorialEnrichment(req contract.GenerateRequest, transcript string) bool {
 	if !req.ScriptParams.SourceTextVerbatim {
 		return true
@@ -204,7 +234,8 @@ func (r *Runner) computePhraseImpactEnrichment(ctx context.Context, transcript s
 		if len(sceneInputs) == 0 {
 			return out, nil
 		}
-		semanticResult, impactRes, err := batch.AnalyzeSemanticEditorial(ctx, transcript, language, sceneInputs, req.ChapterOverlay)
+		semanticResult, impactRes, err := batch.AnalyzeSemanticEditorial(ctx, transcript, language, sceneInputs, req.ChapterOverlay,
+			semantic.EditorialOptions{LexicalOnly: !needsSemanticEmbeddings(req)})
 		if err == nil {
 			r.adoptSemanticPlannerView(out, semanticResult, req)
 			out.summary = impactRes.Summary

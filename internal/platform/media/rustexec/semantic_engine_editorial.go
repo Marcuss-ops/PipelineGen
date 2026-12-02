@@ -75,6 +75,7 @@ func (a *SemanticEngineAdapter) AnalyzeSemanticEditorial(
 	language string,
 	scenes []scriptpkg.SceneAnalysisInput,
 	chapter *scriptpkg.ChapterOverlaySpec,
+	opts ...semantic.EditorialOptions,
 ) (*semantic.ScriptSemanticResult, scriptpkg.PhraseImpactResult, error) {
 	language = strings.TrimSpace(language)
 	transcript = strings.TrimSpace(transcript)
@@ -84,7 +85,7 @@ func (a *SemanticEngineAdapter) AnalyzeSemanticEditorial(
 	if len(scenes) == 0 {
 		return nil, scriptpkg.PhraseImpactResult{}, fmt.Errorf("semantic-engine: editorial scenes are required")
 	}
-	editorial, err := a.prepareEditorialRequest(ctx, transcript, language, scenes, chapter)
+	editorial, err := a.prepareEditorialRequest(ctx, transcript, language, scenes, chapter, opts...)
 	if err != nil {
 		return nil, scriptpkg.PhraseImpactResult{}, err
 	}
@@ -193,6 +194,7 @@ func (a *SemanticEngineAdapter) prepareEditorialRequest(
 	language string,
 	scenes []scriptpkg.SceneAnalysisInput,
 	chapter *scriptpkg.ChapterOverlaySpec,
+	opts ...semantic.EditorialOptions,
 ) (*semanticEngineEditorial, error) {
 	if a == nil || a.executor == nil {
 		return nil, fmt.Errorf("semantic-engine: executor is not configured")
@@ -204,7 +206,7 @@ func (a *SemanticEngineAdapter) prepareEditorialRequest(
 			"summary_length": "medium", "bullet_count": 5, "min_heavy": 3, "max_heavy": 15,
 		},
 	}
-	if a.embedder != nil {
+	if a.embedder != nil && !semantic.ResolveEditorialOptions(opts).LexicalOnly {
 		started := time.Now()
 		payload, err := json.Marshal(map[string]string{
 			"operation": "split_sentences", "transcript": transcript, "language": language,

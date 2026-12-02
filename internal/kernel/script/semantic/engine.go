@@ -299,5 +299,22 @@ type SceneSemanticBatchAnalyzer interface {
 // The chapter directive is the caller's `chapter_overlay`; nil keeps the
 // automatic, transcript-grounded chapter extraction.
 type SceneSemanticEditorialBatchAnalyzer interface {
-	AnalyzeSemanticEditorial(context.Context, string, string, []scriptpkg.SceneAnalysisInput, *scriptpkg.ChapterOverlaySpec) (*ScriptSemanticResult, scriptpkg.PhraseImpactResult, error)
+	AnalyzeSemanticEditorial(context.Context, string, string, []scriptpkg.SceneAnalysisInput, *scriptpkg.ChapterOverlaySpec, ...EditorialOptions) (*ScriptSemanticResult, scriptpkg.PhraseImpactResult, error)
+}
+
+// EditorialOptions narrows the unified semantic/editorial batch without
+// changing its identity. LexicalOnly skips sentence splitting and the E5
+// embedding pass when no requested product uses semantic clustering (Ticket
+// 02). Phrase Impact still runs from its lexical fallback.
+type EditorialOptions struct {
+	LexicalOnly bool
+}
+
+// ResolveEditorialOptions takes the first caller-supplied option set; the
+// zero value preserves the historical semantic behaviour.
+func ResolveEditorialOptions(opts []EditorialOptions) EditorialOptions {
+	if len(opts) == 0 {
+		return EditorialOptions{}
+	}
+	return opts[0]
 }
