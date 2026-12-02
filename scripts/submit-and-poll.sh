@@ -122,7 +122,7 @@ fi
     printf "preflight non ammesso; non invio il job:\\n%s\\n" "$preflight" >&2
     exit 1
   fi
-  printf "%s\\n" "$preflight" | jq -c "{ok, items, clips, final_job: .delivery_mode == \"final_video\", delivery_mode, warnings, unverified, errors}"
+  printf "%s\\n" "$preflight" | jq -c "{ok, items, clips, final_job: (.delivery_mode == \"final_video\"), delivery_mode, warnings, unverified, errors}"
   response=$(request_json "$base/api/script/generate" \
     -H "Idempotency-Key: $idem" --data-binary "@$payload")
   job_id=$(printf "%s" "$response" | jq -r ".job_id // empty")

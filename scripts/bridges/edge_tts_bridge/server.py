@@ -42,6 +42,7 @@ import json
 import os
 import socket
 import sys
+import tempfile
 import threading
 import time
 
@@ -129,14 +130,12 @@ async def handle_synthesize(request: web.Request) -> web.Response:
         )
     voice_resolve_ms = round((time.monotonic() - resolve_started) * 1000)
 
-    out_dir = os.path.dirname(parsed.out)
+    out_dir = os.path.dirname(os.path.abspath(parsed.out))
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
 
     out_path = os.path.abspath(parsed.out)
-    audio_part = out_path + ".part"
     meta_path = out_path + ".metadata.jsonl"
-    meta_part = meta_path + ".part"
 
     verify_language = requires_language_validation(parsed.lang, voice)
     max_attempts = MAX_SYNTHESIS_ATTEMPTS if verify_language else 1
@@ -147,15 +146,21 @@ async def handle_synthesize(request: web.Request) -> web.Response:
     stream_ms = 0
     language_validation_ms = 0
     for attempts in range(1, max_attempts + 1):
-        remove_partials(audio_part, meta_part)
+        audio_fd, audio_attempt = tempfile.mkstemp(
+            prefix=f".{os.path.basename(out_path)}.attempt-",
+            suffix=".mp3",
+            dir=out_dir,
+        )
+        os.close(audio_fd)
+        meta_attempt = audio_attempt + ".metadata.jsonl.part"
         boundary_count = 0
         attempt_started = time.monotonic()
         try:
             communicate = Communicate(
                 parsed.text, voice, boundary=edge_boundary_mode(parsed.boundary),
                 **({"rate": parsed.rate} if parsed.rate else {}))
-            with open(audio_part, "wb") as audio_fh, \
-                    open(meta_part, "w", encoding="utf-8") as meta_fh:
+            with open(audio_attempt, "wb") as audio_fh, \
+                    open(meta_attempt, "w", encoding="utf-8") as meta_fh:
                 async for chunk in communicate.stream():
                     if chunk["type"] == "audio":
                         audio_fh.write(chunk["data"])
@@ -164,15 +169,15 @@ async def handle_synthesize(request: web.Request) -> web.Response:
                         meta_fh.write("\n")
                         boundary_count += 1
         except Exception as exc:  # pylint: disable=broad-except
-            remove_partials(audio_part, meta_part)
+            remove_partials(audio_attempt, meta_attempt)
             return web.json_response({
                 "ok": False,
                 "error": str(exc),
             })
         stream_ms += round((time.monotonic() - attempt_started) * 1000)
 
-        if not os.path.exists(audio_part) or os.path.getsize(audio_part) == 0:
-            remove_partials(audio_part, meta_part)
+        if not os.path.exists(audio_attempt) or os.path.getsize(audio_attempt) == 0:
+            remove_partials(audio_attempt, meta_attempt)
             return web.json_response({
                 "ok": False,
                 "error": "generated file is empty or missing",
@@ -183,9 +188,9 @@ async def handle_synthesize(request: web.Request) -> web.Response:
 
         validation_started = time.monotonic()
         try:
-            detection = await asyncio.to_thread(_detect_audio_language, audio_part)
+            detection = await asyncio.to_thread(_detect_audio_language, audio_attempt)
         except Exception as exc:  # pylint: disable=broad-except
-            remove_partials(audio_part, meta_part)
+            remove_partials(audio_attempt, meta_attempt)
             return web.json_response({
                 "ok": False,
                 "error": f"voice language verification unavailable: {exc}",
@@ -196,8 +201,9 @@ async def handle_synthesize(request: web.Request) -> web.Response:
         last_probability = probability
         if matches:
             break
-        remove_partials(audio_part, meta_part)
+        remove_partials(audio_attempt, meta_attempt)
     else:
+        remove_partials(audio_attempt, meta_attempt)
         return web.json_response({
             "ok": False,
             "error": (
@@ -207,13 +213,13 @@ async def handle_synthesize(request: web.Request) -> web.Response:
             ),
         }, status=422)
 
-    os.replace(audio_part, out_path)
-    if boundary_count > 0 and os.path.exists(meta_part):
-        os.replace(meta_part, meta_path)
+    os.replace(audio_attempt, out_path)
+    if boundary_count > 0 and os.path.exists(meta_attempt):
+        os.replace(meta_attempt, meta_path)
     else:
         # Zero boundaries: drop the empty/stale metadata file so callers
         # can distinguish "timing unavailable" from "timing captured".
-        remove_partials(meta_part, meta_path)
+        remove_partials(meta_attempt, meta_path)
 
     return web.json_response({
         "ok": True,
