@@ -30,6 +30,10 @@ func TestNormalizeGeocodePlaceQueryStripsOnlyKnownItalianRegionArticles(t *testi
 		{"Rzymem", "pl", "Rzym"},
 		{"Rzymie", "pl", "Rzym"},
 		{"Rzym", "pl", "Rzym"},
+		{"Римом", "ru", "Рим"},
+		{"Риме", "ru", "Рим"},
+		{"Рима", "ru", "Рим"},
+		{"Рим", "ru", "Рим"},
 		{"La Toscana", "en", "La Toscana"},
 	}
 	for _, tc := range cases {

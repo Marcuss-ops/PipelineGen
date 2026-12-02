@@ -238,6 +238,19 @@ func normalizeGeocodePlaceQuery(value, language string) string {
 			}
 		}
 	}
+	if lang == "ru" && len(words) > 0 {
+		// Russian place names commonly appear in oblique cases after a
+		// locative cue: "в Риме", "Римом", or "из Рима". Keep the source
+		// form on the annotation and send the nominative to the provider.
+		last := words[len(words)-1]
+		lower := strings.ToLower(last)
+		for _, suffix := range []string{"ом", "ем", "е", "а", "у", "ы"} {
+			if strings.HasSuffix(lower, suffix) && utf8.RuneCountInString(last[:len(last)-len(suffix)]) >= 2 {
+				words[len(words)-1] = last[:len(last)-len(suffix)]
+				break
+			}
+		}
+	}
 	if lang == "pt" && len(words) == 2 && strings.EqualFold(words[0], "o") {
 		if _, isCountry := geoNameWordSet(lang, "country_names")[strings.ToLower(words[1])]; isCountry {
 			words = words[1:]

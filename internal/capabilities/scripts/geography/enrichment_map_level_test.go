@@ -42,6 +42,8 @@ func (g *levelRecordingGeocoder) Geocode(_ context.Context, req capabilitygeocod
 		result = capabilitygeocoding.Result{Latitude: 41.8933, Longitude: 12.4829, Scope: "city", Country: "Italia", CountryCode: "it"}
 	case "Rzym":
 		result = capabilitygeocoding.Result{Latitude: 41.8933, Longitude: 12.4829, Scope: "city", Country: "Włochy", CountryCode: "it"}
+	case "Рим":
+		result = capabilitygeocoding.Result{Latitude: 41.8933, Longitude: 12.4829, Scope: "city", Country: "Италия", CountryCode: "it"}
 	default:
 		return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
 	}
@@ -52,6 +54,26 @@ func (g *levelRecordingGeocoder) Geocode(_ context.Context, req capabilitygeocod
 		return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
 	}
 	return result, nil
+}
+
+func TestRussianInflectedCityGeocodesWithoutChangingSpokenEntity(t *testing.T) {
+	installMapLevelLexicon(t)
+	geocoder := &levelRecordingGeocoder{}
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{place("Римом")}}
+	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "ru",
+		Options{MapsOnly: true, SceneTexts: map[int]string{0: "Путь Тотти оставался связан с Римом."}}); err != nil {
+		t.Fatal(err)
+	}
+	if len(geocoder.calls) == 0 || geocoder.calls[0].Query != "Рим" {
+		t.Fatalf("geocoder calls = %+v, want normalized query Рим", geocoder.calls)
+	}
+	entity := annotation.PrimaryEntities[0]
+	if entity.Geo == nil {
+		t.Fatal("inflected Russian city did not receive verified coordinates")
+	}
+	if entity.Text != "Римом" || entity.CanonicalName != "Римом" || entity.Type != "GPE" {
+		t.Fatalf("geocoding rewrote source entity: %+v", entity)
+	}
 }
 
 func TestPolishInflectedCityGeocodesWithoutChangingSpokenEntity(t *testing.T) {
