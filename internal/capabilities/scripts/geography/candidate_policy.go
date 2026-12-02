@@ -37,7 +37,7 @@ func MapCandidateExclusionsFor(registry *linguistics.Profiles, language string) 
 	if err != nil {
 		return nil, err
 	}
-	words := make(map[string]struct{}, len(profile.EntityBlocklist)+len(profile.StopWords)+len(profile.FunctionWords)+len(profile.PlaceCandidateBlocklist))
+	words := make(map[string]struct{}, len(profile.EntityBlocklist)+len(profile.StopWords)+len(profile.FunctionWords)+len(profile.PlaceCandidateBlocklist)+len(profile.WordSets["pronouns"])+len(profile.WordSets["possessives"]))
 	for word := range profile.EntityBlocklist {
 		words[word] = struct{}{}
 	}
@@ -50,9 +50,22 @@ func MapCandidateExclusionsFor(registry *linguistics.Profiles, language string) 
 	for word := range profile.PlaceCandidateBlocklist {
 		words[word] = struct{}{}
 	}
-	tokens := make(map[string]struct{}, len(profile.PlaceCandidateTokenBlocklist))
+	// Pronouns and possessives are closed-class language tokens, not place
+	// names. Include them in the map gate so sentence-initial words such as
+	// Portuguese "Seu" cannot become plausible but false geocoder matches.
+	for _, setName := range []string{"pronouns", "possessives"} {
+		for word := range profile.WordSets[setName] {
+			words[word] = struct{}{}
+		}
+	}
+	tokens := make(map[string]struct{}, len(profile.PlaceCandidateTokenBlocklist)+len(profile.WordSets["pronouns"])+len(profile.WordSets["possessives"]))
 	for token := range profile.PlaceCandidateTokenBlocklist {
 		tokens[token] = struct{}{}
+	}
+	for _, setName := range []string{"pronouns", "possessives"} {
+		for token := range profile.WordSets[setName] {
+			tokens[token] = struct{}{}
+		}
 	}
 	return &MapCandidateExclusions{Words: words, Tokens: tokens}, nil
 }

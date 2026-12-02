@@ -107,6 +107,35 @@ func TestSpanishAndPortugueseMapBlocklistsExcludeFalseCandidates(t *testing.T) {
 	}
 }
 
+func TestPortuguesePronounsAndPossessivesAreNotMapCandidates(t *testing.T) {
+	installMapLevelLexicon(t)
+	exclusions, err := MapCandidateExclusionsFor(linguistics.DefaultProfilesOrNil(), "pt-BR")
+	if err != nil {
+		t.Fatalf("Portuguese map exclusions: %v", err)
+	}
+	for _, word := range []string{"Seu", "Sua", "seus", "suas", "Ele"} {
+		if !IgnoredMapCandidate(exclusions, word, "pt-BR") {
+			t.Errorf("Portuguese closed-class word %q was not excluded", word)
+		}
+	}
+	if IgnoredMapCandidate(exclusions, "Roma", "pt-BR") {
+		t.Fatal("real Portuguese place name Roma was excluded")
+	}
+}
+
+func TestGermanRestoredEntityBlocklistEntriesReachMapGate(t *testing.T) {
+	installMapLevelLexicon(t)
+	exclusions, err := MapCandidateExclusionsFor(linguistics.DefaultProfilesOrNil(), "de")
+	if err != nil {
+		t.Fatalf("German map exclusions: %v", err)
+	}
+	for _, word := range []string{"Präsenz", "zeitgenössischen Medien"} {
+		if !IgnoredMapCandidate(exclusions, word, "de") {
+			t.Errorf("German false candidate %q was not excluded", word)
+		}
+	}
+}
+
 type nameRecoveryGeocoder struct {
 	calls []capabilitygeocoding.Request
 }

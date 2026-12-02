@@ -1,7 +1,7 @@
 {
   "schema": "go_lexicon_profiles.v1",
   "source": "BrainRust/lexicon/profiles",
-  "rust_schema_version": "language_profiles.v1-2263bd7b0a49d5ec",
+  "rust_schema_version": "language_profiles.v1-b8ec73f2881baca7",
   "profiles": [
     {
       "schema": "language_profile.v1",
@@ -142,7 +142,9 @@
         "entdecke",
         "entdeckt",
         "erkunde",
-        "erkundet"
+        "erkundet",
+        "präsenz",
+        "zeitgenössischen medien"
       ],
       "place_candidate_blocklist": [],
       "place_candidate_token_blocklist": [],
@@ -2957,6 +2959,28 @@
           "você",
           "vocês",
           "vós"
+        ],
+        "possessives": [
+          "meu",
+          "meus",
+          "minha",
+          "minhas",
+          "nossa",
+          "nossas",
+          "nosso",
+          "nossos",
+          "seu",
+          "seus",
+          "sua",
+          "suas",
+          "teu",
+          "teus",
+          "tua",
+          "tuas",
+          "vossa",
+          "vossas",
+          "vosso",
+          "vossos"
         ],
         "adpositions": [
           "a",
