@@ -128,3 +128,14 @@ Questo checkpoint supersede il riepilogo 10:28 qui sopra.
 - **DE R4** (`job_1796211038012588171_95f7ff76`) è ancora `RUNNING` in render remoto. TTS `501/530/395/438/491`: una scena sotto 400; in più, il log mappe mostra `Roma` in Texas (`26.409,-99.014`), quindi il run non sarà contato conforme. R5 prompt 520–680 già preparato; prima si corregge la disambiguazione geografica.
 - In caso di rifiuto del gate DE R4, è già pronto `/var/tmp/totti-ilary-cert-final-20261202/totti-ilary-de-cert-final-r5.generate.json`: prompt con margine 520–680 parole, policy strict. Non è ancora stato inviato.
 - DE R4 (`job_1796211038012588171_95f7ff76`) è terminato `SUCCEEDED`, ma resta non conforme: una scena `395` parole, un pin Roma in Texas; Drive video è ancora pending. Ho corretto localmente la query tedesca `Roma`→`Rom` in `candidate_policy.go` e il test mirato passa; fix non ancora buildato/deployato.
+- Il fix è ora nel commit `27b2f7da0`, incluso nella build pulita `f14e26475`; servizio healthy e `git_dirty=false`. DE R5 (`job_1796211751127335930_c84fbb0b`) è strict, prompt 520–680 parole; TTS `529/473/680/496/581` è tutto nel range. In corso mappe e render; attendiamo verifica Roma/Italia e pubblicazione.
+- DE R5 è fallito prima del render per `max_gap 28.157s > 25s`: il payload conservava 4 frasi/scena. DE R6 (`job_1796212045820788517_12625b0e`) usa cap 10 frasi/scena, 50 totali, 6 short/4 long. Testo `2.613` parole e TTS `513/443/584/484/562`; ora materializza le immagini.
+
+### Checkpoint operativo — 2026-12-02 11:59 UTC
+
+- **DE R6** (`job_1796212045820788517_12625b0e`): `SUCCEEDED`, Drive `published`, 2.642 parole, TTS `513/443/584/484/562`, 80 overlay totali, 3 mappe pianificate, intro `de` materializzata dalla cache. Video Drive `1TZxON9UgWkZYIhMqTL2ngVSjDXTL1mcp`.
+- **Certificazione lingue:** tutte le 10 lingue hanno una run riuscita e intro localizzata. Restano 2 difetti noti sulle mappe: `Derby` in PL R6 e `Dauer` in DE R6; le due run vanno ripetute dopo la correzione. Le altre 8 lingue non richiedono rerun in base ai controlli attuali.
+- **Residuo di accettazione:** 1 E2E strict a `entities: []`; QA frame intro/corpo sui master finali. ID R6 è già stato controllato visivamente su intro e scene 1–5.
+- **Fix mappe in preparazione:** BrainRust `bfabb9e` aggiunge `derby` al blocklist PL e `dauer` al blocklist DE; `profiles.generated.json` è rigenerato. La build e il deploy non sono ancora avvenuti.
+- **Stima residua:** 2 fix e 2 rerun mirati, più E2E zero-entità e QA visiva. In condizioni stabili, circa 45–90 minuti includendo build/restart e controlli; timeout/provider o gate possono allungare il tempo. Le ottimizzazioni #35 e i push restano fuori dalla chiusura della certificazione.
+- **Chronon3d #31:** leak retirement ancora senza build/test/deploy verificati; è un residuo di stabilità separato e non lo conto tra i passaggi di certificazione delle 10 lingue.

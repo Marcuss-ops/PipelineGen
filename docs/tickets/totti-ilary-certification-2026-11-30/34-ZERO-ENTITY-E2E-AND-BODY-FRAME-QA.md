@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P1 — criteri di accettazione ancora non verificati end-to-end
-**Stato:** IN CORSO — PL/RU/TR intro verificate; ID R6 preparato, body QA e zero-entità ancora da fare
+**Stato:** IN CORSO — ID R6 verificato visivamente; DE R6 pubblicato ma non certificabile per falso pin; zero-entità e QA complessiva ancora da fare
 
 ## Evidenza
 
@@ -34,4 +34,7 @@
 - ID R6 chiusa e archiviata con contatto visivo locale e file Drive sopra.
 - DE R4 (`job_1796211038012588171_95f7ff76`) è partito in strict con target 700 e min/max 400–700 per ogni scena; TTS rileva `501/530/395/438/491`, una scena è sotto 400, e il renderer ha risolto uno dei pin `Roma` in Texas. Run da escludere dalla certificazione.
 - Esito DE R4: job `SUCCEEDED` lato render remoto ma non conforme a parole/mappe; video Drive ancora `pending`, quindi nessun frame QA DE R4 accettato.
-- Restano: job E2E strict con `entities: []`; intro/body frame delle altre lingue finali; esito DE R4 e anomalia mappa PL Derby prima della certificazione 10/10 definitiva.
+- DE R5 (`job_1796211751127335930_c84fbb0b`) ha superato il budget parole ma è fallito al gate audio `max_gap` prima della fase mappe.
+- DE R6 (`job_1796212045820788517_12625b0e`) è `SUCCEEDED`, strict e pubblicato su Drive; 2.642 parole, TTS `513/443/584/484/562`, intro `de` localizzata.
+- DE R6 non è certificabile per il falso pin `Dauer`; il fix `Roma`→`Rom` ha funzionato e i pin `Rom`/`Curva Sud` sono italiani. Video Drive `1TZxON9UgWkZYIhMqTL2ngVSjDXTL1mcp`.
+- Restano: eliminare i falsi pin `Derby` (PL) e `Dauer` (DE), eseguire un job E2E strict con `entities: []`, e completare la QA dei frame intro/corpo per i master finali. ID R6 ha già intro e scene 1–5 controllati.

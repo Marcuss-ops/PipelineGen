@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P0 — qualità mappe non conforme su `pl`, `ru`, `tr`, `id`
-**Stato:** PARZIALE — Unicode/cue multilingua deployati; ID R6 ha mappa Roma corretta; PL `Derby` e DE R4 `Roma` (Texas) sono falsi pin aperti
+**Stato:** PARZIALE — fix multilingua deployati; restano due falsi pin da eliminare: PL `Derby` e DE `Dauer`
 
 ## Evidenza
 
@@ -10,8 +10,10 @@
 2. Dopo i fix Unicode, cue locativi e normalizzazione polacca/russa, `RU R5` e `TR R4` hanno renderizzato mappe Roma valide; `pt-BR R6` è pulito. Le run ID recenti hanno mappe, ma `ID R5` non ha superato il gate visuale.
 3. Resta aperto il falso positivo polacco: `PL R6` geocodifica `Derby` a `45.724, 7.090` (Valle d'Aosta). Il resto del set mappa PL include Roma normalizzata (`Rzymie/Rzymem`).
 4. **ID R6** (`job_1796210282121182876_503ee55c`) ha eseguito con mappe enabled e strict: `overlay_audit.planned_by_kind.map = 1`; i log del map renderer mostrano la località `Roma` alle coordinate `41.8933203, 12.4829321`. Nessun falso pin segnalato nel run.
-5. **DE R4** (`job_1796211038012588171_95f7ff76`) ha emesso `Roma` a `26.4094075, -99.0144578` (Roma, Texas) insieme a `Rom` e `Curva Sud` italiani. Run non conforme; serve correggere la disambiguazione contestuale delle località omonime e rilanciare DE.
-6. Fix nel working tree: per lingua tedesca il provider query del toponimo singolo `Roma` viene normalizzato all'esonimo locale `Rom`, che nello stesso run ha risolto correttamente `41.8933203,12.4829321`. Test `TestNormalizeGeocodePlaceQueryStripsOnlyKnownItalianRegionArticles` passa; fix non ancora deployato né verificato live.
+5. **DE R4** (`job_1796211038012588171_95f7ff76`) ha emesso `Roma` a `26.4094075, -99.0144578` (Roma, Texas) insieme a `Rom` e `Curva Sud` italiani. Run non conforme.
+6. Il fix tedesco (`Roma` → esonimo `Rom`) è deployato nel commit `f14e26475` e ha risolto l'omonimia live: DE R6 ha incluso `Rom` e `Curva Sud` italiani. DE R5 è escluso perché fallito al gate audio `max_gap`.
+7. **DE R6** (`job_1796212045820788517_12625b0e`) è `SUCCEEDED` e pubblicato su Drive, con 2.642 parole e tutte le scene nel budget; tuttavia ha pianificato 3 mappe e una è il falso positivo `Dauer` (località in Germania, non pertinente alla storia). Il run non è certificabile finché questa mappa non viene esclusa.
+8. Le esclusioni sorgente `pl: derby` e `de: dauer` sono state aggiunte ai lessici e committate in BrainRust (`bfabb9e`); il profilo Go è stato rigenerato. **Fix non ancora buildato né deployato**, quindi nessun rerun certificato dopo la correzione.
 
 Evidenza storica dei primi run:
    - **Polacco (`pl` r5, `job_1796164209432360833_1a786249`)**: il piano conteneva 2 mappe false (`Media`, `Można`), con 0 mappe reali su Roma / Curva Sud. Le voci `media` e `można` sono state aggiunte alla blocklist; il falso pin successivo `Derby` è un caso distinto ancora aperto.
@@ -27,3 +29,8 @@ Evidenza storica dei primi run:
 
 - `pl`, `ru`, `tr`, `id` girano con `overlay_categories.maps: "enabled"` e `editorial_gate_policy: "strict"`.
 - Ogni lingua produce almeno 1–3 mappe geografiche coerenti (Roma / Stadio Olimpico / Curva Sud / Genova) e **zero** mappe generate da parole comuni/avverbi/modali.
+
+### Residuo operativo
+
+- Restano build/deploy del profilo aggiornato, poi due rerun mirati per certificare l'assenza di `Derby` e `Dauer`. RU, TR, ID e pt-BR hanno mappe Roma verificate.
+- Si rilanciano solo PL e DE dopo la correzione; non serve ripetere le altre lingue.

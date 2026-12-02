@@ -1,7 +1,7 @@
 {
   "schema": "go_lexicon_profiles.v1",
   "source": "BrainRust/lexicon/profiles",
-  "rust_schema_version": "language_profiles.v1-b8ec73f2881baca7",
+  "rust_schema_version": "language_profiles.v1-2253637ef7447faa",
   "profiles": [
     {
       "schema": "language_profile.v1",
@@ -146,7 +146,9 @@
         "präsenz",
         "zeitgenössischen medien"
       ],
-      "place_candidate_blocklist": [],
+      "place_candidate_blocklist": [
+        "dauer"
+      ],
       "place_candidate_token_blocklist": [],
       "negative_particles": [],
       "visual_verbs": [],
@@ -2744,6 +2746,7 @@
         "zwiedź"
       ],
       "place_candidate_blocklist": [
+        "derby",
         "media",
         "można"
       ],
