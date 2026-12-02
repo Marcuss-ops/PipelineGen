@@ -273,3 +273,25 @@ func TestGroundedNameRecoveryAllowsGeocoderToClassifyMultiwordPlace(t *testing.T
 		t.Fatalf("geocoder calls = %+v, want a candidate New York for geographic classification", geocoder.calls)
 	}
 }
+
+func TestSentenceInitialSingleWordNeedsRecognizedPlaceEntity(t *testing.T) {
+	installMapLevelLexicon(t)
+	text := "Pavia apre il racconto."
+	geocoder := &levelRecordingGeocoder{}
+	annotation := &scriptpkg.SceneAnnotations{}
+	if err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}}, annotation, text, "", "it", "", 0, nil, nil, true); err != nil {
+		t.Fatalf("untyped sentence-initial candidate: %v", err)
+	}
+	if len(geocoder.calls) != 0 {
+		t.Fatalf("sentence capitalization alone reached geocoder: %+v", geocoder.calls)
+	}
+
+	geocoder = &levelRecordingGeocoder{}
+	annotation.PrimaryEntities = []scriptpkg.AnnotatedEntity{place("Pavia")}
+	if err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}}, annotation, text, "", "it", "", 0, nil, nil, true); err != nil {
+		t.Fatalf("recognized sentence-initial place: %v", err)
+	}
+	if len(geocoder.calls) != 1 || geocoder.calls[0].Query != "Pavia" {
+		t.Fatalf("recognized GPE calls = %+v, want Pavia", geocoder.calls)
+	}
+}

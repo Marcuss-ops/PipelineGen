@@ -40,10 +40,14 @@ const chrononVulkanBackend = "vulkan"
 // gpuTelemetryRenderEnqueuer returns a render reference whose artifacts carry
 // the owner-measured Chronon telemetry, with the per-item lineage populated.
 type gpuTelemetryRenderEnqueuer struct {
-	items []OverlayItemRenderReference
+	items     []OverlayItemRenderReference
+	onEnqueue func()
 }
 
 func (e *gpuTelemetryRenderEnqueuer) EnqueueChrononPlanItems(ctx context.Context, plan capmodel.OverlayPlan) (RenderReference, error) {
+	if e.onEnqueue != nil {
+		e.onEnqueue()
+	}
 	return e.EnqueueChrononPlan(ctx, plan)
 }
 
@@ -183,6 +187,30 @@ func TestOverlayRenderPhaseFailureRecordsOutcomeWithoutGpuMetrics(t *testing.T) 
 	require.Equal(t, renderSamplesBefore, histogramSampleTotal(t, observability.ChrononRenderSeconds),
 		"a failed render certified no artifact, so the GPU series must stay untouched")
 	require.Equal(t, framesBefore, metricValue(t, observability.ChrononFramesRenderedTotal.WithLabelValues(chrononVulkanBackend)))
+}
+
+func TestOverlayRenderPhaseHandoffsInferenceModelBeforeGPUWork(t *testing.T) {
+	handoffDone := false
+	enqueuer := &gpuTelemetryRenderEnqueuer{onEnqueue: func() {
+		require.True(t, handoffDone, "overlay render must wait for inference model release")
+	}}
+	runner := &Runner{overlayRenderEnqueuer: enqueuer, log: zap.NewNop()}
+	runner.SetOverlayModelHandoff(func(context.Context) error {
+		handoffDone = true
+		return nil
+	})
+	req := defaultTestRequest()
+	req.Render.Enabled = true
+	result := &GenerateResult{OverlayPlan: &capmodel.OverlayPlan{
+		SchemaVersion: capmodel.SchemaVersionPlan, PlanID: "plan-handoff", VideoID: "video-handoff",
+		Items: []capmodel.OverlayItem{{ID: "image-1"}},
+	}}
+	if !runner.runOverlayRenderPhase(context.Background(), "run-handoff", req, ExecutionContext{}, 0, audioCompileState{}, result) {
+		t.Fatal("overlay render phase failed")
+	}
+	if !handoffDone {
+		t.Fatal("inference handoff was not requested")
+	}
 }
 
 // TestRecordChrononArtifactMetricsPrefersItemLineageOverDuplicatedArtifact pins

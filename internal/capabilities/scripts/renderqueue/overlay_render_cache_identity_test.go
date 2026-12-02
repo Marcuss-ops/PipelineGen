@@ -160,3 +160,37 @@ func TestOverlayRenderCacheIdentityIgnoresRunIdentity(t *testing.T) {
 		t.Fatal("an entity variation seed must change the render context digest")
 	}
 }
+
+func TestImageOverlayCacheIdentityUsesVisualContentAndFrameDuration(t *testing.T) {
+	imagePlan := func(planID string, startMS, durationUS, planDuration int64, seed string) capmodel.OverlayPlan {
+		return capmodel.OverlayPlan{
+			SchemaVersion:       capmodel.SchemaVersionPlan,
+			PlanID:              planID,
+			ProjectID:           "project-1",
+			Width:               1920,
+			Height:              1080,
+			FPSNum:              24,
+			FPSDen:              1,
+			DurationMS:          planDuration,
+			EntityVariationSeed: seed,
+			Items: []capmodel.OverlayItem{{
+				ID: "image-1", Kind: "image", TemplateID: "IMAGE_OVERLAY",
+				StartMs: startMS, EndMs: startMS + (durationUS+999)/1000,
+				StartUS: startMS * 1000, DurationUS: durationUS,
+				AssetRefs: []capmodel.OverlayAssetRef{{AssetID: "photo", SHA256: strings.Repeat("a", 64)}},
+			}},
+		}
+	}
+	first, okFirst := overlayRenderCacheKeyForPlan(imagePlan("run-it", 1_000, 2_000_000, 90_000, "it-seed"), "stable-epoch")
+	second, okSecond := overlayRenderCacheKeyForPlan(imagePlan("run-pl", 9_000, 1_999_999, 93_000, "pl-seed"), "stable-epoch")
+	if !okFirst || !okSecond {
+		t.Fatalf("visual cache keys unavailable: first=%t second=%t", okFirst, okSecond)
+	}
+	if first.Digest() != second.Digest() {
+		t.Fatal("same image at a different language timeline offset and same frame bucket must reuse its visual artifact")
+	}
+	otherDuration, ok := overlayRenderCacheKeyForPlan(imagePlan("run-ru", 0, 2_100_000, 93_000, "ru-seed"), "stable-epoch")
+	if !ok || first.Digest() == otherDuration.Digest() {
+		t.Fatal("a different rendered frame count must not alias the image artifact")
+	}
+}

@@ -204,15 +204,24 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 			continue
 		}
 		// A map lookup needs semantic grounding or a nearby spatial cue. A
-		// requested map may also recover a sentence-initial place that the NER
-		// omitted ("Pavia apre il racconto"), while curated administrative
-		// regions such as "La Toscana" are valid without a locative preposition.
+		// requested map can send multiword sentence-initial names through the
+		// geocoder classifier; lone sentence-initial words require a recognized
+		// place entity or locative cue. Curated administrative regions remain
+		// valid without a locative preposition.
 		// Exclusions and person-name evidence below still apply before lookup.
 		if fixedNonPlaceFragment(text, span[0], span[1]) {
 			continue
 		}
 		knownRegion := isKnownAdministrativeRegion(name, language)
 		sentenceInitial := allowSentenceInitialFallback && isSentenceInitial(span[0], text)
+		// Sentence capitalization is punctuation, not geographic evidence. A
+		// lone token at the start of a sentence can use the map-request fallback
+		// only when semantic extraction already identified that exact token as a
+		// place. Multiword proper names still go through the geocoder's place
+		// classifier, and single-token cities still qualify with a locative cue.
+		if sentenceInitial && len(strings.Fields(name)) == 1 && !hasRecognizedPlaceEntity(annotation, name, language) {
+			sentenceInitial = false
+		}
 		// The geocoder is the final place classifier, so grounded multiword
 		// names can be recovered too. A name needs a locative cue, an explicit
 		// map-request sentence start, a curated region identity, or a clear
@@ -319,6 +328,24 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 	// planner groups candidates by certified plate and the run budget bounds
 	// how many maps are admitted.
 	return nil
+}
+
+func hasRecognizedPlaceEntity(annotation *scriptpkg.SceneAnnotations, candidate, language string) bool {
+	if annotation == nil {
+		return false
+	}
+	candidate = strings.ToLower(strings.Join(strings.Fields(normalizeGeocodePlaceQuery(candidate, language)), " "))
+	for _, entity := range append(append([]scriptpkg.AnnotatedEntity(nil), annotation.PrimaryEntities...), annotation.SecondaryEntities...) {
+		typ := strings.ToUpper(strings.TrimSpace(entity.Type))
+		if typ != "GPE" && typ != "LOC" && typ != "LOCATION" {
+			continue
+		}
+		name := strings.ToLower(strings.Join(strings.Fields(normalizeGeocodePlaceQuery(entity.CanonicalName, language)), " "))
+		if name == candidate {
+			return true
+		}
+	}
+	return false
 }
 
 func isKnownAdministrativeRegion(name, language string) bool {

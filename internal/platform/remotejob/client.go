@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -545,12 +546,37 @@ func (c *Client) Submit(ctx context.Context, pre, finalize map[string]any) (Resu
 }
 
 func (c *Client) request(ctx context.Context, method, path string, body any, out any, wantStatus int) error {
-	var reader io.Reader
+	var encoded []byte
 	if body != nil {
-		encoded, err := json.Marshal(body)
+		var err error
+		encoded, err = json.Marshal(body)
 		if err != nil {
 			return fmt.Errorf("encode request: %w", err)
 		}
+	}
+	delays := [...]time.Duration{2 * time.Second, 5 * time.Second, 10 * time.Second}
+	for attempt := 0; ; attempt++ {
+		err := c.requestOnce(ctx, method, path, encoded, out, wantStatus)
+		if err == nil || attempt == len(delays) || !retryableRemoteRequest(method, path, err) {
+			return err
+		}
+		timer := time.NewTimer(delays[attempt])
+		select {
+		case <-ctx.Done():
+			timer.Stop()
+			return ctx.Err()
+		case <-timer.C:
+		}
+	}
+}
+
+// requestOnce performs one wire attempt. PREPARE is a non-idempotent POST, so
+// callers may replay it only when the connection failed during DNS/dial before
+// the request could reach the Master. FINALIZE is keyed by an existing job id
+// and is safe to retry, as are reads and DELETE.
+func (c *Client) requestOnce(ctx context.Context, method, path string, encoded []byte, out any, wantStatus int) error {
+	var reader io.Reader
+	if encoded != nil {
 		reader = bytes.NewReader(encoded)
 	}
 	req, err := http.NewRequestWithContext(ctx, method, c.BaseURL+path, reader)
@@ -558,7 +584,7 @@ func (c *Client) request(ctx context.Context, method, path string, body any, out
 		return err
 	}
 	req.Header.Set("Authorization", "Bearer "+c.Token)
-	if body != nil {
+	if encoded != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}
 	resp, err := c.HTTP.Do(req)
@@ -568,15 +594,10 @@ func (c *Client) request(ctx context.Context, method, path string, body any, out
 	defer func() { _ = resp.Body.Close() }()
 	data, err := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
 	if err != nil {
-		return err
+		return fmt.Errorf("%w: read remote response: %v", ErrRemoteTransient, err)
 	}
 	if resp.StatusCode != wantStatus {
 		body := strings.TrimSpace(string(data))
-		// The Master reports an invalid compiled plan as HTTP 500 with a
-		// misleading `m2m_quota_failure` envelope, so the typed parsers must run
-		// BEFORE the generic 5xx transient branch. Both parsers require an exact
-		// code AND a plan/capability token, so a genuine infrastructure 500 still
-		// stays transient.
 		if planErr := parsePlanValidationError(resp.StatusCode, body); planErr != nil {
 			return planErr
 		}
@@ -594,4 +615,27 @@ func (c *Client) request(ctx context.Context, method, path string, body any, out
 		}
 	}
 	return nil
+}
+
+func retryableRemoteRequest(method, path string, err error) bool {
+	method = strings.ToUpper(strings.TrimSpace(method))
+	safeReplay := method == http.MethodGet || method == http.MethodDelete ||
+		(method == http.MethodPost && strings.HasSuffix(strings.TrimRight(path, "/"), "/finalize"))
+	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+		return false
+	}
+	var urlErr *url.Error
+	var opErr *net.OpError
+	if errors.As(err, &urlErr) {
+		if errors.As(urlErr, &opErr) && opErr.Op == "dial" {
+			return true
+		}
+		if safeReplay {
+			return true
+		}
+	}
+	if !errors.Is(err, ErrRemoteTransient) {
+		return false
+	}
+	return safeReplay
 }

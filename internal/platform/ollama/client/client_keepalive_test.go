@@ -3,6 +3,7 @@ package client
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"sync"
@@ -120,13 +121,52 @@ func TestExplicitCallerKeepAliveStillWinsOverEnv(t *testing.T) {
 }
 
 func TestUnloadModelSendsZeroKeepAlive(t *testing.T) {
-	server, seen := keepAliveCaptureServer(t, `{"response":"","done":true}`)
+	var seen []string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/api/ps":
+			_, _ = w.Write([]byte(`{"models":[{"name":"gemma4:e4b"}]}`))
+		case "/api/generate":
+			var body map[string]any
+			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+				t.Errorf("decode unload request: %v", err)
+			}
+			seen = append(seen, fmt.Sprint(body["keep_alive"]))
+			_, _ = w.Write([]byte(`{"response":"","done":true}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	t.Cleanup(server.Close)
 	c := NewClient(server.URL, "gemma4:e4b", 5)
 	if err := c.UnloadModel(context.Background(), "gemma4:e4b"); err != nil {
 		t.Fatalf("UnloadModel: %v", err)
 	}
-	if len(*seen) != 1 || (*seen)[0] != "0" {
-		t.Fatalf("unload keep_alive = %v, want [0]", *seen)
+	if len(seen) != 1 || seen[0] != "0" {
+		t.Fatalf("unload keep_alive = %v, want [0]", seen)
+	}
+}
+
+func TestUnloadAbsentModelDoesNotIssueGenerateRequest(t *testing.T) {
+	generateCalls := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if r.URL.Path == "/api/ps" {
+			_, _ = w.Write([]byte(`{"models":[]}`))
+			return
+		}
+		if r.URL.Path == "/api/generate" {
+			generateCalls++
+		}
+		http.NotFound(w, r)
+	}))
+	t.Cleanup(server.Close)
+	if err := NewClient(server.URL, "gemma4:e4b", 5).UnloadModel(context.Background(), "gemma4:e4b"); err != nil {
+		t.Fatalf("UnloadModel for absent model: %v", err)
+	}
+	if generateCalls != 0 {
+		t.Fatalf("absent model unload triggered %d generate calls, want 0", generateCalls)
 	}
 }
 

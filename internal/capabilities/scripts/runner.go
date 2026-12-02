@@ -57,13 +57,16 @@ type Runner struct {
 	vidRushTiming       VidRushTimingRecorder
 	// jobStageSink mirrors durable run stages into job_stage_status rows of
 	// the single-item job; jobStages maps runID -> open job stage state.
-	jobStageSink                job.JobStageStatusStore
-	jobProgressSink             JobProgressSink
-	jobStages                   sync.Map
-	vidRushPipeline             *VidRushPipeline
-	phraseAligner               contract.PhraseAligner
-	localizedIdentity           LocalizedIdentityMatcher
-	finalJobSubmitter           FinalJobSubmitter
+	jobStageSink      job.JobStageStatusStore
+	jobProgressSink   JobProgressSink
+	jobStages         sync.Map
+	vidRushPipeline   *VidRushPipeline
+	phraseAligner     contract.PhraseAligner
+	localizedIdentity LocalizedIdentityMatcher
+	finalJobSubmitter FinalJobSubmitter
+	// overlayModelHandoff unloads resident inference models after image
+	// verification has completed and before GPU overlay rendering begins.
+	overlayModelHandoff         func(context.Context) error
 	finalJobCapabilityPreflight interface {
 		CheckFinalJobCapabilities(context.Context, contract.GenerateRequest) error
 	}
@@ -206,6 +209,15 @@ type Runner struct {
 	semanticSearchPlanner *semanticplan.SemanticSearchBatchPlanner
 
 	log *zap.Logger
+}
+
+// SetOverlayModelHandoff wires the explicit inference-to-renderer GPU handoff.
+// A nil callback keeps CPU-only and test runtimes unchanged.
+func (r *Runner) SetOverlayModelHandoff(handoff func(context.Context) error) {
+	if r == nil {
+		return
+	}
+	r.overlayModelHandoff = handoff
 }
 
 type vidRushSceneWaiter interface {

@@ -169,9 +169,10 @@ func (c *Client) WarmModel(ctx context.Context, model string) error {
 	return nil
 }
 
-// UnloadModel asks Ollama to release a resident model after the script text
-// phase so GPU memory is available to the renderer. The request is best-effort
-// at the engine boundary; generation correctness does not depend on unloading.
+// UnloadModel asks Ollama to release a resident model so GPU memory is
+// available to the renderer. It checks /api/ps first: issuing a generate
+// request with keep_alive=0 for an already absent model would load that model
+// just to unload it, which can itself saturate inference admission.
 func (c *Client) UnloadModel(ctx context.Context, model string) error {
 	if c == nil {
 		return fmt.Errorf("ollama client is nil")
@@ -186,7 +187,14 @@ func (c *Client) UnloadModel(ctx context.Context, model string) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	_, err := c.GenerateDetailed(ctx, model, "", map[string]any{
+	resident, err := c.IsModelResident(ctx, model)
+	if err != nil {
+		return fmt.Errorf("check Ollama model %q before unload: %w", model, err)
+	}
+	if !resident {
+		return nil
+	}
+	_, err = c.GenerateDetailed(ctx, model, "", map[string]any{
 		"keep_alive":  "0",
 		"num_predict": 1,
 	})

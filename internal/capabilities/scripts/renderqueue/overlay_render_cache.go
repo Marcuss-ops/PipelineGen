@@ -123,7 +123,16 @@ func overlayRenderCacheKeyForPlan(plan capmodel.OverlayPlan, epoch string) (Over
 	var renderKey string
 	if len(plan.Items) == 1 {
 		item := plan.Items[0]
-		renderKey = strings.ToLower(strings.TrimSpace(item.RenderKey))
+		if normalizedPlan, normalizedItem, ok := languageIndependentImageInput(plan, item); ok {
+			// This artifact is an image-only alpha clip. Its visual pixels do not
+			// depend on the language's absolute timeline offset or whole-script
+			// seed, so address it by the image item itself and its frame-duration
+			// bucket. Any text-bearing item continues to use its exact RenderKey.
+			plan, item = normalizedPlan, normalizedItem
+			renderKey = capmodel.ComputeRenderKey(plan, item)
+		} else {
+			renderKey = strings.ToLower(strings.TrimSpace(item.RenderKey))
+		}
 		if renderKey == "" {
 			renderKey = capmodel.ComputeRenderKey(plan, item)
 		}
@@ -162,6 +171,46 @@ func overlayRenderCacheKeyForPlan(plan capmodel.OverlayPlan, epoch string) (Over
 	return key, true
 }
 
+// languageIndependentImageInput returns an image-only item normalized to the
+// exact output frame count. Timeline start and whole-plan duration are not
+// rendered into a standalone transparent image clip; translated captions,
+// entity cards, maps and image chains retain their exact identities.
+func languageIndependentImageInput(plan capmodel.OverlayPlan, item capmodel.OverlayItem) (capmodel.OverlayPlan, capmodel.OverlayItem, bool) {
+	if !strings.EqualFold(strings.TrimSpace(item.Kind), "image") ||
+		strings.TrimSpace(item.Text) != "" || strings.TrimSpace(item.EntityCaption) != "" ||
+		strings.TrimSpace(item.EntityStyleID) != "" || item.Frame != nil || item.Map != nil ||
+		strings.TrimSpace(item.CaptionMotionID) != "" || len(item.CaptionMotionParams) != 0 ||
+		strings.TrimSpace(item.CaptionFontFamily) != "" || strings.TrimSpace(item.CaptionLayout) != "" ||
+		strings.TrimSpace(item.CaptionColor) != "" || len(item.AssetRefs) == 0 || plan.FPSNum <= 0 || plan.FPSDen <= 0 {
+		return capmodel.OverlayPlan{}, capmodel.OverlayItem{}, false
+	}
+	durationUS := item.DurationUS
+	if durationUS <= 0 {
+		durationUS = (item.EndMs - item.StartMs) * 1000
+	}
+	if durationUS <= 0 {
+		return capmodel.OverlayPlan{}, capmodel.OverlayItem{}, false
+	}
+	frameUSNumerator := int64(1_000_000) * int64(plan.FPSDen)
+	frameDenominator := int64(plan.FPSNum)
+	frames := (durationUS*frameDenominator + frameUSNumerator - 1) / frameUSNumerator
+	if frames <= 0 {
+		return capmodel.OverlayPlan{}, capmodel.OverlayItem{}, false
+	}
+	// Ceiling to a whole frame is the renderer's actual duration bucket; two
+	// localized timelines that request the same number of frames render the
+	// same standalone clip even if their source offsets differ by microseconds.
+	bucketUS := (frames*frameUSNumerator + frameDenominator - 1) / frameDenominator
+	item.StartMs = 0
+	item.EndMs = (bucketUS + 999) / 1000
+	item.StartUS = 0
+	item.DurationUS = bucketUS
+	item.RenderKey = ""
+	plan.DurationMS = 0
+	plan.EntityVariationSeed = ""
+	return plan, item, true
+}
+
 // overlayPlanRenderContextDigest hashes the plan-level facts that change the
 // pixels but are NOT part of an item's RenderKey: background/source, canvas
 // floor, foreground scale, entity variation seed, media
@@ -189,7 +238,7 @@ func overlayPlanRenderContextDigest(plan capmodel.OverlayPlan) string {
 		Height          int    `json:"height"`
 		FPSNum          int    `json:"fps_num"`
 		FPSDen          int    `json:"fps_den"`
-		DurationMS      int64  `json:"duration_ms"`
+		DurationMS      int64  `json:"duration_ms,omitempty"`
 		ForegroundScale int    `json:"foreground_scale_percent"`
 		EntitySeed      string `json:"entity_variation_seed"`
 		MediaContract   string `json:"media_contract"`
@@ -240,7 +289,7 @@ func overlayPlanRenderContextDigest(plan capmodel.OverlayPlan) string {
 		// params instead of the right-anchored preset, maps hold 2 s and entity
 		// cards are capped at 5 s. Rows written with the old pixels must not be
 		// reused.
-		CacheVersion:    13,
+		CacheVersion:    14,
 		SchemaVersion:   strings.TrimSpace(plan.SchemaVersion),
 		Renderer:        renderer,
 		Width:           plan.Width,
@@ -265,6 +314,7 @@ func overlayPlanRenderContextDigest(plan capmodel.OverlayPlan) string {
 			context.MapBackend = strings.TrimSpace(backend)
 		}
 		if strings.TrimSpace(item.EntityStyleID) != "" {
+			context.EntitySeed = strings.TrimSpace(plan.EntityVariationSeed)
 			context.SamplingIdentity = strings.Join([]string{
 				samplingPlanIdentity(plan), strings.TrimSpace(plan.VideoID), strings.TrimSpace(item.ID),
 			}, "\x00")

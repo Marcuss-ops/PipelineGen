@@ -49,7 +49,7 @@ var artifactHTTPClient = &http.Client{
 }
 
 const (
-	defaultArtifactDownloadConnections = 4
+	defaultArtifactDownloadConnections = 8
 	maxArtifactDownloadConnections     = 8
 	defaultArtifactParallelMinBytes    = int64(8 << 20)
 )

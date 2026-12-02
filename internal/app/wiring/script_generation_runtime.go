@@ -229,6 +229,11 @@ func BuildScriptGenerationRuntime(cfg *config.Config, root *ComposeRoot, runRepo
 		&scriptGenerationTranslator{port: scriptGenerationTranslationPort(root), ollama: root.AI.OllamaTranslator},
 		root.AI.ScriptVoiceoverGenerator,
 	)
+	if visionClient := visionVerdictClient(root); visionClient != nil {
+		runner.SetOverlayModelHandoff(func(ctx context.Context) error {
+			return visionClient.UnloadModel(ctx, visionClient.Model())
+		})
+	}
 	// Bind the run logger BEFORE any other wiring: NewRunner defaults to
 	// zap.NewNop(), so without this call every runner decision (stage
 	// transitions, prefetch outcome, skipped/failed units, checkpoint

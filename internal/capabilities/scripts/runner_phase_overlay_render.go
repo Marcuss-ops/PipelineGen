@@ -99,6 +99,16 @@ type overlayRenderOutcome struct {
 // must not re-wait on it).
 func (r *Runner) runOverlayRenderPhase(ctx context.Context, runID string, req contract.GenerateRequest, exec ExecutionContext, resumeIdx int, state audioCompileState, result *contract.GenerateResult) bool {
 	ctx = r.withMapRenderProgress(ctx, runID)
+	if r.overlayModelHandoff != nil && (req.Render.Enabled || req.Render.OverlaysOnly) && !stageSkipped(resumeIdx, StageCompilingAudio) {
+		handoffCtx, cancel := context.WithTimeout(ctx, 15*time.Second)
+		err := r.overlayModelHandoff(handoffCtx)
+		cancel()
+		if err != nil {
+			r.failExecutionStepBestEffort(ctx, exec, state.Step, err)
+			r.failRunWithRetry(ctx, runID, StageCompilingAudio, fmt.Errorf("release inference model before overlay rendering: %w", err))
+			return false
+		}
+	}
 	outcomes, fanOutErr := r.renderOverlayPlans(ctx, req, resumeIdx, result)
 	if fanOutErr != nil {
 		r.failExecutionStepBestEffort(ctx, exec, state.Step, fanOutErr)
