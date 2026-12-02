@@ -213,6 +213,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, err
 	}
+	attachFinalJobDriveDeliveryPlan(&envelope.Prepare)
 	if a.preflight != nil {
 		if err := a.preflightFinalJob(ctx, envelope.Plan); err != nil {
 			return scriptgen.RemoteFinalJobResult{}, err
@@ -485,19 +486,19 @@ func finalJobTiming(timing remotejob.Timing) *scriptgen.RemoteFinalJobTiming {
 // that reported zeroes (a render with no download, e.g. a cached source).
 func finalJobWorkerTiming(worker remotejob.WorkerTiming) *scriptgen.RemoteFinalJobWorkerTiming {
 	if worker.LeasedAt.IsZero() && worker.StartedAt.IsZero() && worker.FinishedAt.IsZero() &&
-		worker.Download == 0 && worker.Decode == 0 && worker.Compose == 0 && worker.Encode == 0 &&
-		worker.Mux == 0 && worker.Upload == 0 && worker.Frames == 0 && worker.EncodeFPS == 0 {
+		!worker.DownloadReported && !worker.DecodeReported && !worker.ComposeReported && !worker.EncodeReported &&
+		!worker.MuxReported && !worker.UploadReported && !worker.FramesReported && !worker.EncodeFPSReported {
 		return nil
 	}
 	projected := &scriptgen.RemoteFinalJobWorkerTiming{
-		DownloadMS: worker.Download.Milliseconds(),
-		DecodeMS:   worker.Decode.Milliseconds(),
-		ComposeMS:  worker.Compose.Milliseconds(),
-		EncodeMS:   worker.Encode.Milliseconds(),
-		MuxMS:      worker.Mux.Milliseconds(),
-		UploadMS:   worker.Upload.Milliseconds(),
-		Frames:     worker.Frames,
-		EncodeFPS:  worker.EncodeFPS,
+		DownloadMS: optionalInt64(worker.Download.Milliseconds(), worker.DownloadReported),
+		DecodeMS:   optionalInt64(worker.Decode.Milliseconds(), worker.DecodeReported),
+		ComposeMS:  optionalInt64(worker.Compose.Milliseconds(), worker.ComposeReported),
+		EncodeMS:   optionalInt64(worker.Encode.Milliseconds(), worker.EncodeReported),
+		MuxMS:      optionalInt64(worker.Mux.Milliseconds(), worker.MuxReported),
+		UploadMS:   optionalInt64(worker.Upload.Milliseconds(), worker.UploadReported),
+		Frames:     optionalInt64(worker.Frames, worker.FramesReported),
+		EncodeFPS:  optionalFloat64(worker.EncodeFPS, worker.EncodeFPSReported),
 	}
 	if !worker.LeasedAt.IsZero() {
 		projected.LeasedAt = worker.LeasedAt.UTC().Format(time.RFC3339Nano)
@@ -509,6 +510,20 @@ func finalJobWorkerTiming(worker remotejob.WorkerTiming) *scriptgen.RemoteFinalJ
 		projected.FinishedAt = worker.FinishedAt.UTC().Format(time.RFC3339Nano)
 	}
 	return projected
+}
+
+func optionalInt64(value int64, reported bool) *int64 {
+	if !reported {
+		return nil
+	}
+	return &value
+}
+
+func optionalFloat64(value float64, reported bool) *float64 {
+	if !reported {
+		return nil
+	}
+	return &value
 }
 
 // mergeFinalJobTiming adds the phases only one side observed: the handoff is

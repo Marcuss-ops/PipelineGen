@@ -73,6 +73,12 @@ knobs:
     safe_production: "/etc/pipelinegen/final_job_credentials.json"
     owner: "internal/app/modules/script/remote_final_job_config.go"
     description: "Credentials file carrying the final-job bearer token when VELOX_FINAL_JOB_M2M_SECRET is unset."
+  VELOX_FINAL_JOB_DRIVE_DESTINATION_ID:
+    kind: env
+    default: ""
+    safe_production: "unset until the Master Drive destination is configured"
+    owner: "internal/app/modules/script/remote_final_job_config.go"
+    description: "Master-side Google Drive destination folder ID for remote final-job delivery; contains no token or OAuth credential."
   VELOX_FINAL_JOB_DUMP_DIR:
     kind: env
     default: ""

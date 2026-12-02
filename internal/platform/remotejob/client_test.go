@@ -176,6 +176,31 @@ func TestAttachQueueBudgetDoesNotCutAStartedRender(t *testing.T) {
 	}
 }
 
+func TestPollWaitsForVerifiedDriveDelivery(t *testing.T) {
+	polls := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		polls++
+		if polls == 1 {
+			_, _ = w.Write([]byte(`{"job_id":"master-job-1","status":"SUCCEEDED","delivery_status":"RUNNING","artifact_url":"https://master/artifact","sha256":"` + strings.Repeat("a", 64) + `"}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"job_id":"master-job-1","status":"SUCCEEDED","delivery_status":"SUCCEEDED","artifact_url":"https://drive.google.com/file/d/file-123/view","drive_file_id":"file-123","artifact_size_bytes":1234,"sha256":"` + strings.Repeat("a", 64) + `"}`))
+	}))
+	defer server.Close()
+	client := New(server.URL, "test-token")
+	first, err := client.Poll(context.Background(), "master-job-1")
+	if !errors.Is(err, ErrRemotePending) || first.DeliveryStatus != "RUNNING" {
+		t.Fatalf("first poll = %#v, %v; want pending delivery", first, err)
+	}
+	final, err := client.Poll(context.Background(), "master-job-1")
+	if err != nil {
+		t.Fatalf("final poll: %v", err)
+	}
+	if final.DeliveryStatus != "SUCCEEDED" || final.DriveFileID != "file-123" || final.ArtifactSizeBytes != 1234 || final.ArtifactURL != "https://drive.google.com/file/d/file-123/view" {
+		t.Fatalf("final Drive receipt = %#v", final)
+	}
+}
+
 // TestPollSeparatesTerminalFailureFromPending pins that a dead job is NOT
 // reported as "still running": the two decisions need different handling, and
 // only one of them is worth retrying.
@@ -472,9 +497,23 @@ func TestMalformedWorkerTimingStaysUnknown(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Poll(%s): %v", body, err)
 		}
-		if got.Timing.Worker.Encode < 0 || got.Timing.Worker.Upload < 0 {
+		if got.Timing.Worker.Encode < 0 || got.Timing.Worker.Upload < 0 || got.Timing.Worker.EncodeReported || got.Timing.Worker.UploadReported {
 			t.Fatalf("worker timing(%s) = %#v, want no negative phase", body, got.Timing.Worker)
 		}
+	}
+}
+
+func TestWorkerTimingKeepsNullDistinctFromMeasuredZero(t *testing.T) {
+	body := `{"status":"SUCCEEDED","worker_timing":{"started_at":"2026-11-01T08:00:00Z","download_ms":null,"decode_ms":0,"frames":null}}`
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte(body)) }))
+	defer server.Close()
+	got, err := New(server.URL, "test-token").Poll(context.Background(), "job-null-timing")
+	if err != nil {
+		t.Fatal(err)
+	}
+	worker := got.Timing.Worker
+	if worker.DownloadReported || !worker.DecodeReported || worker.Decode != 0 || worker.FramesReported {
+		t.Fatalf("worker timing lost null-versus-zero evidence: %+v", worker)
 	}
 }
 

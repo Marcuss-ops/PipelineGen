@@ -77,3 +77,36 @@ func TestPersistGeneratedArtifactsAddsRemoteFinalVideo(t *testing.T) {
 		t.Fatalf("script.json lost the remote final video receipt: %s", scriptJSON)
 	}
 }
+
+func TestPersistGeneratedArtifactsKeepsVerifiedDriveReferenceWithoutBytes(t *testing.T) {
+	jobID := "final-video-drive-reference"
+	const fileID = "drive-file-verified"
+	const driveURL = "https://drive.google.com/file/d/drive-file-verified/view"
+	videoSHA := strings.Repeat("a", 64)
+	result := &script.GenerationResult{
+		Title: "Remote final", Language: "it",
+		RemoteFinalVideo: &script.RemoteFinalVideoArtifact{
+			JobID: "job_remote", SHA256: videoSHA, SizeBytes: 1234,
+			ArtifactURL: driveURL, DeliveryStatus: "SUCCEEDED", DriveFileID: fileID,
+		},
+	}
+	artifacts, err := PersistGeneratedArtifacts(context.Background(), t.TempDir(), jobID, result, nil)
+	if err != nil {
+		t.Fatalf("PersistGeneratedArtifacts: %v", err)
+	}
+	var final job.Artifact
+	for _, artifact := range artifacts {
+		if artifact.Kind == job.ArtifactKindFinalVideo {
+			final = artifact
+		}
+	}
+	if final.Kind != job.ArtifactKindFinalVideo {
+		t.Fatalf("prepublished final video missing: %+v", artifacts)
+	}
+	if final.Required || final.Path != "" || final.DriveFileID != fileID || final.RemoteFileID != fileID || final.RemoteWebViewLink != driveURL {
+		t.Fatalf("prepublished Drive reference = %+v", final)
+	}
+	if final.SHA256 != videoSHA || final.SizeBytes != 1234 || final.ArtifactMetadata["drive_publication"] != "published" {
+		t.Fatalf("prepublished artifact identity = %+v", final)
+	}
+}

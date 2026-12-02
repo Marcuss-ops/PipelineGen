@@ -609,10 +609,12 @@ func TestRemoteFinalJobTimingAttributesPayloadAndPrepare(t *testing.T) {
 }
 
 func TestRemoteFinalJobTimingKeepsTheWorkerBlockAcrossMerge(t *testing.T) {
-	base := &RemoteFinalJobTiming{HandoffMS: 1200, Worker: &RemoteFinalJobWorkerTiming{EncodeMS: 10, Frames: 1}}
-	extra := &RemoteFinalJobTiming{ExecutionMS: 5000, Worker: &RemoteFinalJobWorkerTiming{EncodeMS: 90, Frames: 240}}
+	baseEncode, baseFrames := int64(10), int64(1)
+	extraEncode, extraFrames := int64(90), int64(240)
+	base := &RemoteFinalJobTiming{HandoffMS: 1200, Worker: &RemoteFinalJobWorkerTiming{EncodeMS: &baseEncode, Frames: &baseFrames}}
+	extra := &RemoteFinalJobTiming{ExecutionMS: 5000, Worker: &RemoteFinalJobWorkerTiming{EncodeMS: &extraEncode, Frames: &extraFrames}}
 	merged := base.Merge(extra)
-	if merged.Worker == nil || merged.Worker.EncodeMS != 90 || merged.Worker.Frames != 240 {
+	if merged.Worker == nil || merged.Worker.EncodeMS == nil || *merged.Worker.EncodeMS != 90 || merged.Worker.Frames == nil || *merged.Worker.Frames != 240 {
 		t.Fatalf("worker block = %#v, want the newer observation", merged.Worker)
 	}
 	if merged.HandoffMS != 1200 || merged.ExecutionMS != 5000 {

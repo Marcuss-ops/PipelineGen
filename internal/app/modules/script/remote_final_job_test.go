@@ -331,21 +331,27 @@ func TestFinalJobTimingProjectsTheWorkerSplit(t *testing.T) {
 		CompletedAt: time.Date(2026, 11, 1, 8, 5, 0, 0, time.UTC),
 		Execution:   4*time.Minute + 30*time.Second,
 		Worker: remotejob.WorkerTiming{
-			Compose:   182 * time.Second,
-			Encode:    96 * time.Second,
-			Upload:    14800 * time.Millisecond,
-			Frames:    6550,
-			EncodeFPS: 68.2,
+			Decode:          0,
+			Compose:         182 * time.Second,
+			Encode:          96 * time.Second,
+			Upload:          14800 * time.Millisecond,
+			Frames:          6550,
+			EncodeFPS:       68.2,
+			ComposeReported: true, DecodeReported: true, EncodeReported: true, UploadReported: true,
+			FramesReported: true, EncodeFPSReported: true,
 		},
 	}
 	projected := finalJobTiming(timing)
 	if projected == nil || projected.Worker == nil {
 		t.Fatalf("projected = %#v, want a worker block", projected)
 	}
-	if projected.Worker.ComposeMS != 182000 || projected.Worker.EncodeMS != 96000 {
+	if projected.Worker.ComposeMS == nil || *projected.Worker.ComposeMS != 182000 || projected.Worker.EncodeMS == nil || *projected.Worker.EncodeMS != 96000 {
 		t.Fatalf("worker block = %#v, want compose 182000 encode 96000", projected.Worker)
 	}
-	if projected.Worker.Frames != 6550 || projected.Worker.EncodeFPS != 68.2 {
+	if projected.Worker.DecodeMS == nil || *projected.Worker.DecodeMS != 0 || projected.Worker.DownloadMS != nil {
+		t.Fatalf("worker timing must preserve measured zero and omit missing phase: %+v", projected.Worker)
+	}
+	if projected.Worker.Frames == nil || *projected.Worker.Frames != 6550 || projected.Worker.EncodeFPS == nil || *projected.Worker.EncodeFPS != 68.2 {
 		t.Fatalf("worker frames = %#v", projected.Worker)
 	}
 	if empty := finalJobTiming(remotejob.Timing{}); empty != nil {

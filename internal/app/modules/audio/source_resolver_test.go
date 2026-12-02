@@ -8,6 +8,8 @@ package audio
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -21,6 +23,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
+	"google.golang.org/api/googleapi"
 )
 
 // fakeAssetStore is a minimal in-memory detail.Store for the adapter tests.
@@ -99,6 +102,21 @@ func (f *fakeAssetMaterializer) Materialize(_ context.Context, req drive.Materia
 	return f.result, f.err
 }
 
+type sequenceMaterializer struct {
+	requests []drive.MaterializeRequest
+	errors   []error
+	result   *drive.MaterializeResult
+}
+
+func (m *sequenceMaterializer) Materialize(_ context.Context, req drive.MaterializeRequest) (*drive.MaterializeResult, error) {
+	m.requests = append(m.requests, req)
+	index := len(m.requests) - 1
+	if index < len(m.errors) && m.errors[index] != nil {
+		return nil, m.errors[index]
+	}
+	return m.result, nil
+}
+
 // TestResolveOverlayBackgroundMaterializesMissingRegistryPlate pins r110: a
 // registry-owned plate with no media-catalog row and no local fixture is
 // downloaded through the canonical materializer with its Drive identity and
@@ -121,6 +139,38 @@ func TestResolveOverlayBackgroundMaterializesMissingRegistryPlate(t *testing.T) 
 	require.Equal(t, plate.DriveFileID, materializer.req.DriveFileID)
 	require.Equal(t, plate.SHA256, materializer.req.ExpectedSHA256)
 	require.Equal(t, ".mp4", materializer.req.Extension)
+}
+
+func TestResolveOverlayBackgroundRetriesSameDigestAliasOnlyOnDriveNotFound(t *testing.T) {
+	t.Chdir(t.TempDir())
+	plate, ok := mediaregistry.LookupEditorialBackground("drive-background-01")
+	require.True(t, ok)
+	materializer := &sequenceMaterializer{
+		errors: []error{fmt.Errorf("requested alias: %w", &googleapi.Error{Code: 404})},
+		result: &drive.MaterializeResult{LocalPath: "/cache/verified.mp4", SHA256: plate.SHA256},
+	}
+	adapter := NewAudioAssetSourceAdapter(nil, materializer)
+
+	got, err := adapter.ResolveOverlayBackground(context.Background(), plate.ID)
+	require.NoError(t, err)
+	require.Equal(t, plate.ID, got.AssetID, "public alias remains stable")
+	require.Equal(t, plate.SHA256, got.SHA256)
+	require.Len(t, materializer.requests, 2)
+	require.Equal(t, plate.DriveFileID, materializer.requests[0].DriveFileID)
+	require.Equal(t, "drive-background-05", materializer.requests[1].AssetID)
+	require.Equal(t, plate.SHA256, materializer.requests[1].ExpectedSHA256)
+}
+
+func TestResolveOverlayBackgroundDoesNotRetryNon404MaterializationError(t *testing.T) {
+	t.Chdir(t.TempDir())
+	plate, ok := mediaregistry.LookupEditorialBackground("drive-background-01")
+	require.True(t, ok)
+	materializer := &sequenceMaterializer{errors: []error{errors.New("temporary network failure")}}
+	adapter := NewAudioAssetSourceAdapter(nil, materializer)
+
+	_, err := adapter.ResolveOverlayBackground(context.Background(), plate.ID)
+	require.ErrorContains(t, err, "temporary network failure")
+	require.Len(t, materializer.requests, 1)
 }
 
 // TestAudioAssetSourceAdapterCarriesCertifiedDuration certifies the

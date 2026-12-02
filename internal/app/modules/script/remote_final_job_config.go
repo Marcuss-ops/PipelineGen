@@ -57,6 +57,22 @@ func finalJobWorkerPin() (string, error) {
 	return pin, nil
 }
 
+func attachFinalJobDriveDeliveryPlan(prepare *scriptgen.FinalJobPrepareV1) {
+	if prepare == nil {
+		return
+	}
+	destinationID := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_DRIVE_DESTINATION_ID"))
+	if destinationID == "" {
+		return
+	}
+	retryBudget := 3
+	prepare.DeliveryPlan = []scriptgen.FinalJobDeliveryPlanEntryV1{{
+		DestinationID: destinationID,
+		Priority:      0,
+		RetryBudget:   &retryBudget,
+	}}
+}
+
 // finalJobQueueBudget reads VELOX_FINAL_JOB_QUEUE_SECONDS: how long a handoff
 // may wait for the Master to lease and START the job before the wait is handed
 // back. It bounds the failure mode r9 exposed (46 minutes in PENDING, then a

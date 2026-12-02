@@ -33,6 +33,15 @@ func withOuterTiming(inner, outer jobEnvelope) jobEnvelope {
 	if len(inner.WorkerTiming) == 0 {
 		inner.WorkerTiming = outer.WorkerTiming
 	}
+	if inner.DeliveryStatus == "" {
+		inner.DeliveryStatus = outer.DeliveryStatus
+	}
+	if inner.DriveFileID == "" {
+		inner.DriveFileID = outer.DriveFileID
+	}
+	if inner.ArtifactSizeBytes == 0 {
+		inner.ArtifactSizeBytes = outer.ArtifactSizeBytes
+	}
 	return inner
 }
 
@@ -48,18 +57,43 @@ func workerTimingFrom(raw json.RawMessage) WorkerTiming {
 		return WorkerTiming{}
 	}
 	return WorkerTiming{
-		LeasedAt:   parseMasterTime(wire.LeasedAt),
-		StartedAt:  parseMasterTime(wire.StartedAt),
-		FinishedAt: parseMasterTime(wire.FinishedAt),
-		Download:   nonNegativeMS(wire.DownloadMS),
-		Decode:     nonNegativeMS(wire.DecodeMS),
-		Compose:    nonNegativeMS(wire.ComposeMS),
-		Encode:     nonNegativeMS(wire.EncodeMS),
-		Mux:        nonNegativeMS(wire.MuxMS),
-		Upload:     nonNegativeMS(wire.UploadMS),
-		Frames:     wire.Frames,
-		EncodeFPS:  wire.EncodeFPS,
+		LeasedAt:          parseMasterTime(wire.LeasedAt),
+		StartedAt:         parseMasterTime(wire.StartedAt),
+		FinishedAt:        parseMasterTime(wire.FinishedAt),
+		Download:          nonNegativeMS(int64OrZero(wire.DownloadMS)),
+		Decode:            nonNegativeMS(int64OrZero(wire.DecodeMS)),
+		Compose:           nonNegativeMS(int64OrZero(wire.ComposeMS)),
+		Encode:            nonNegativeMS(int64OrZero(wire.EncodeMS)),
+		Mux:               nonNegativeMS(int64OrZero(wire.MuxMS)),
+		Upload:            nonNegativeMS(int64OrZero(wire.UploadMS)),
+		Frames:            int64OrZero(wire.Frames),
+		EncodeFPS:         float64OrZero(wire.EncodeFPS),
+		DownloadReported:  validNonNegativeInt64(wire.DownloadMS),
+		DecodeReported:    validNonNegativeInt64(wire.DecodeMS),
+		ComposeReported:   validNonNegativeInt64(wire.ComposeMS),
+		EncodeReported:    validNonNegativeInt64(wire.EncodeMS),
+		MuxReported:       validNonNegativeInt64(wire.MuxMS),
+		UploadReported:    validNonNegativeInt64(wire.UploadMS),
+		FramesReported:    validNonNegativeInt64(wire.Frames),
+		EncodeFPSReported: validNonNegativeFloat64(wire.EncodeFPS),
 	}
+}
+
+func validNonNegativeInt64(value *int64) bool     { return value != nil && *value >= 0 }
+func validNonNegativeFloat64(value *float64) bool { return value != nil && *value >= 0 }
+
+func int64OrZero(value *int64) int64 {
+	if value == nil {
+		return 0
+	}
+	return *value
+}
+
+func float64OrZero(value *float64) float64 {
+	if value == nil {
+		return 0
+	}
+	return *value
 }
 
 // nonNegativeMS refuses a negative worker phase: a worker clock cannot produce
@@ -105,8 +139,11 @@ func timingFromState(state jobEnvelope) Timing {
 
 func resultFrom(jobID string, state jobEnvelope) Result {
 	var artifact struct {
-		URL    string `json:"url"`
-		SHA256 string `json:"sha256"`
+		URL            string `json:"url"`
+		SHA256         string `json:"sha256"`
+		DeliveryStatus string `json:"delivery_status"`
+		DriveFileID    string `json:"drive_file_id"`
+		SizeBytes      int64  `json:"artifact_size_bytes"`
 	}
 	_ = json.Unmarshal(state.Artifact, &artifact)
 	if artifact.URL == "" {
@@ -118,7 +155,16 @@ func resultFrom(jobID string, state jobEnvelope) Result {
 	if artifact.SHA256 == "" {
 		artifact.SHA256 = state.ArtifactSHA256
 	}
-	return Result{JobID: jobID, Status: state.Status, DispatchStatus: state.DispatchStatus, WorkerID: state.WorkerID, ArtifactURL: artifact.URL, SHA256: artifact.SHA256, Timing: timingFromState(state)}
+	if artifact.DeliveryStatus == "" {
+		artifact.DeliveryStatus = state.DeliveryStatus
+	}
+	if artifact.DriveFileID == "" {
+		artifact.DriveFileID = state.DriveFileID
+	}
+	if artifact.SizeBytes == 0 {
+		artifact.SizeBytes = state.ArtifactSizeBytes
+	}
+	return Result{JobID: jobID, Status: state.Status, DispatchStatus: state.DispatchStatus, WorkerID: state.WorkerID, ArtifactURL: artifact.URL, SHA256: artifact.SHA256, DeliveryStatus: artifact.DeliveryStatus, DriveFileID: artifact.DriveFileID, ArtifactSizeBytes: artifact.SizeBytes, Timing: timingFromState(state)}
 }
 
 func remoteJobStillPrefetching(dispatchStatus string) bool {

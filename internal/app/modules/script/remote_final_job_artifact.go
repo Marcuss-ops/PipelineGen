@@ -95,7 +95,7 @@ func finalJobResult(jobID string, remote remotejob.Result) scriptgen.RemoteFinal
 	if id == "" {
 		id = strings.TrimSpace(jobID)
 	}
-	return scriptgen.RemoteFinalJobResult{JobID: id, Status: remote.Status, WorkerID: remote.WorkerID, ArtifactURL: remote.ArtifactURL, SHA256: remote.SHA256, ReportOwner: scriptgen.FinalJobReportOwner, Timing: finalJobTiming(remote.Timing)}
+	return scriptgen.RemoteFinalJobResult{JobID: id, Status: remote.Status, WorkerID: remote.WorkerID, ArtifactURL: remote.ArtifactURL, DeliveryStatus: remote.DeliveryStatus, DriveFileID: remote.DriveFileID, ArtifactSizeBytes: remote.ArtifactSizeBytes, SHA256: remote.SHA256, ReportOwner: scriptgen.FinalJobReportOwner, Timing: finalJobTiming(remote.Timing)}
 }
 
 // withDownloadedArtifact materializes the Master's final MP4 locally so the
@@ -111,6 +111,11 @@ func (a *RemoteFinalJobAdapter) withDownloadedArtifact(ctx context.Context, rece
 	}
 	rawURL := strings.TrimSpace(receipt.ArtifactURL)
 	lower := strings.ToLower(rawURL)
+	if strings.EqualFold(strings.TrimSpace(receipt.DeliveryStatus), "SUCCEEDED") && strings.TrimSpace(receipt.DriveFileID) != "" && strings.HasPrefix(lower, "https://") {
+		// The Master has verified and published this exact artifact. Preserve
+		// its immutable Drive identity and avoid a redundant Producer download.
+		return receipt, nil
+	}
 	if rawURL == "" || (!strings.HasPrefix(lower, "https://") && !strings.HasPrefix(lower, "http://")) {
 		return receipt, nil
 	}

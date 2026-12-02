@@ -115,12 +115,14 @@ func DurableResultToDomainForLanguage(in *contract.GenerateResult, language stri
 	}
 	if in.RemoteFinalJob != nil && strings.EqualFold(strings.TrimSpace(in.RemoteFinalJob.Status), "SUCCEEDED") {
 		out.RemoteFinalVideo = &domain.RemoteFinalVideoArtifact{
-			JobID:         in.RemoteFinalJob.JobID,
-			Path:          in.RemoteFinalJob.ArtifactPath,
-			SHA256:        in.RemoteFinalJob.SHA256,
-			SizeBytes:     in.RemoteFinalJob.ArtifactSizeBytes,
-			ArtifactURL:   in.RemoteFinalJob.ArtifactURL,
-			DriveFolderID: in.Render.DriveFolderID,
+			JobID:          in.RemoteFinalJob.JobID,
+			Path:           in.RemoteFinalJob.ArtifactPath,
+			SHA256:         in.RemoteFinalJob.SHA256,
+			SizeBytes:      in.RemoteFinalJob.ArtifactSizeBytes,
+			ArtifactURL:    in.RemoteFinalJob.ArtifactURL,
+			DeliveryStatus: in.RemoteFinalJob.DeliveryStatus,
+			DriveFileID:    in.RemoteFinalJob.DriveFileID,
+			DriveFolderID:  in.Render.DriveFolderID,
 		}
 	}
 	if in.LocalFinalVideo != nil {

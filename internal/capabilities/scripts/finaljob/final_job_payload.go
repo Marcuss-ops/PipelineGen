@@ -20,6 +20,7 @@ import (
 type FinalJobEnvelopeV1 = finaljob.EnvelopeV1
 type FinalJobCompiledPlanV2 = finaljob.CompiledPlanV2
 type FinalJobPrepareV1 = finaljob.PrepareV1
+type FinalJobDeliveryPlanEntryV1 = finaljob.DeliveryPlanEntryV1
 type FinalJobFinalizeV1 = finaljob.FinalizeV1
 type FinalJobRuntimeAssetV1 = finaljob.RuntimeAssetV1
 type FinalJobRuntimePayloadV1 = finaljob.RuntimePayloadV1
