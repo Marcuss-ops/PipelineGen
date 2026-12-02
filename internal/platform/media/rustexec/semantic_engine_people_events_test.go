@@ -46,6 +46,32 @@ func TestProjectSemanticPersonAgesAcceptsGroundedSpelledNumbers(t *testing.T) {
 	}
 }
 
+func TestProjectSemanticPersonAgesDropsOnlyUngroundedFacts(t *testing.T) {
+	source := "Maria is 39 years old. Gianni is 44 years old."
+	first := strings.Index(source, "39")
+	second := strings.Index(source, "44")
+	ages, err := projectSemanticPersonAges(source, []semanticEngineIdentity{{ID: "maria"}, {ID: "gianni"}}, []semanticEnginePersonAgeFact{
+		{PersonID: "maria", Age: 40, StartByte: first, EndByte: first + 2, Evidence: source},
+		{PersonID: "gianni", Age: 44, StartByte: second, EndByte: second + 2, Evidence: source},
+	})
+	if err != nil {
+		t.Fatalf("one invalid age fact aborted the scene: %v", err)
+	}
+	if len(ages) != 1 || ages[0].PersonID != "gianni" || ages[0].Age != 44 {
+		t.Fatalf("age facts = %+v, want only grounded Gianni age", ages)
+	}
+}
+
+func TestHasAgeContextRecognizesPolishAgeMarkers(t *testing.T) {
+	for _, marker := range []string{"lat", "lata", "latach", "roku", "wieku", "letni", "letnia"} {
+		source := "Osoba ma 30 " + marker + "."
+		start := strings.Index(source, "30")
+		if !hasAgeContext(source, start, start+2) {
+			t.Errorf("Polish marker %q was not recognized", marker)
+		}
+	}
+}
+
 func TestProjectSemanticPersonRelationsAndEventsRequiresGroundedEvidence(t *testing.T) {
 	source := "Marco is the father of Luca."
 	identities := []semanticEngineIdentity{{ID: "person_01"}, {ID: "person_02"}}

@@ -79,7 +79,8 @@ func projectSemanticPersonAges(source string, identities []semanticEngineIdentit
 		}
 		if !identityOK || age.Age < 0 || age.Age > 120 || !validValue ||
 			!evidenceContainsSpan(source, age.Evidence, age.StartByte, age.EndByte) {
-			return nil, fmt.Errorf("age fact for %q is ungrounded or invalid", age.PersonID)
+			log.Printf("[semantic-engine WARN] dropping ungrounded person age %q age=%d", age.PersonID, age.Age)
+			continue
 		}
 		out = append(out, semanticscript.SemanticPersonAgeFact{
 			PersonID: age.PersonID, Age: age.Age, AsOf: derefString(age.AsOf),
@@ -107,7 +108,7 @@ func hasAgeContext(source string, start, end int) bool {
 	// require the exact word span to sit next to an explicit age unit or cue.
 	lo, hi := max(0, start-64), min(len(source), end+64)
 	context := strings.ToLower(source[lo:hi])
-	for _, marker := range []string{"anni", "anno", "years old", "year old", "years", "aged", "age", "ans", "jahre", "jahr", "años", "año", "anos", "ano", "лет", "года", "год", "yaşında", "yasında", "tahun", "umurnya"} {
+	for _, marker := range []string{"anni", "anno", "years old", "year old", "years", "aged", "age", "ans", "jahre", "jahr", "años", "año", "anos", "ano", "лет", "года", "год", "yaşında", "yasında", "tahun", "umurnya", "lat", "lata", "latach", "roku", "wieku", "letni", "letnia"} {
 		if strings.Contains(context, marker) {
 			return true
 		}

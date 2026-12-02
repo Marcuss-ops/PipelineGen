@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	capabilitygeocoding "github.com/Marcuss-ops/PipelineGen/internal/capabilities/geocoding"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/linguistics"
@@ -118,7 +119,7 @@ func containsGroundedPlaceName(sceneText, candidate string) bool {
 		space := true
 		for _, r := range s {
 			r = unicode.ToLower(r)
-			if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') || (r >= 'à' && r <= 'ö') || (r >= 'ø' && r <= 'ÿ') {
+			if unicode.IsLetter(r) || unicode.IsDigit(r) {
 				b.WriteRune(r)
 				space = false
 			} else if !space {
@@ -149,7 +150,7 @@ func containsGroundedPlaceName(sceneText, candidate string) bool {
 	return true
 }
 
-var capitalizedNameRE = regexp.MustCompile(`(?:[A-ZÀ-ÖØ-Þ][\p{L}\p{M}'’’-]*)(?:[ \t]+[A-ZÀ-ÖØ-Þ][\p{L}\p{M}'’’-]*){0,3}`)
+var capitalizedNameRE = regexp.MustCompile(`(?:\p{Lu}[\p{L}\p{M}'’’-]*)(?:[ \t]+\p{Lu}[\p{L}\p{M}'’’-]*){0,3}`)
 
 // geocodeGroundedPlaceNames recovers exact proper-name spans that the semantic
 // extractor can mislabel as people or omit (for example, a town named in a
@@ -220,7 +221,7 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 			continue
 		}
 		// Very short sentence-initial words are especially likely to be prose.
-		if len(strings.Fields(name)) == 1 && len(name) < 4 {
+		if len(strings.Fields(name)) == 1 && utf8.RuneCountInString(name) < 3 {
 			continue
 		}
 		// Capitalization alone is weak evidence: sentence-initial adverbs
@@ -431,8 +432,9 @@ func hasGeographicCueBefore(text string, start int, language string) bool {
 	prefix := strings.ToLower(strings.TrimSpace(text[:start]))
 	// Restrict the window so an unrelated preposition earlier in the sentence
 	// cannot ground a later capitalized title or proper noun.
-	if len(prefix) > 40 {
-		prefix = prefix[len(prefix)-40:]
+	prefixRunes := []rune(prefix)
+	if len(prefixRunes) > 40 {
+		prefix = string(prefixRunes[len(prefixRunes)-40:])
 	}
 	fields := strings.Fields(prefix)
 	if len(fields) == 0 {
@@ -442,15 +444,61 @@ func hasGeographicCueBefore(text string, start int, language string) bool {
 	lang := strings.ToLower(strings.SplitN(strings.TrimSpace(language), "-", 2)[0])
 	var cues map[string]struct{}
 	switch lang {
+	case "ru":
+		cues = wordSet("в", "во", "на", "из", "к", "до", "у", "около", "возле", "рядом")
+	case "tr":
+		// Turkish relates a proper name to place through an inflected suffix
+		// (Roma'da, Roma'ya, İtalya'dan), not a standalone preposition.
+		return hasTurkishLocativeSuffixAt(text, start)
+	case "id":
+		cues = wordSet("di", "ke", "dari", "dekat", "menuju", "dalam", "sekitar")
+	case "pl":
+		cues = wordSet("w", "we", "na", "do", "z", "ze", "przy", "pod", "od", "ku", "wokół")
+	case "fr":
+		cues = wordSet("à", "au", "aux", "en", "dans", "de", "du", "des", "vers", "près", "depuis")
+	case "de":
+		cues = wordSet("in", "im", "am", "an", "auf", "aus", "nach", "bei", "von", "zu", "zum", "zur", "über")
+	case "pt":
+		cues = wordSet("em", "no", "na", "nos", "nas", "de", "do", "da", "dos", "das", "para", "perto")
 	case "it":
-		cues = map[string]struct{}{"a": {}, "ad": {}, "in": {}, "da": {}, "dal": {}, "dallo": {}, "dalla": {}, "dall'": {}, "dall’": {}, "nei": {}, "nel": {}, "nello": {}, "nella": {}, "nelle": {}, "negli": {}, "sul": {}, "sullo": {}, "sulla": {}, "sulle": {}, "allo": {}, "alla": {}, "alle": {}, "agli": {}, "verso": {}, "presso": {}, "di": {}, "tra": {}, "fra": {}}
+		cues = wordSet("a", "ad", "in", "da", "dal", "dallo", "dalla", "dall'", "dall’", "nei", "nel", "nello", "nella", "nelle", "negli", "sul", "sullo", "sulla", "sulle", "allo", "alla", "alle", "agli", "verso", "presso", "di", "tra", "fra")
 	case "es":
-		cues = map[string]struct{}{"a": {}, "en": {}, "desde": {}, "hacia": {}, "hasta": {}, "cerca": {}, "del": {}, "de": {}}
+		cues = wordSet("a", "en", "desde", "hacia", "hasta", "cerca", "del", "de")
 	default:
-		cues = map[string]struct{}{"to": {}, "in": {}, "at": {}, "from": {}, "near": {}, "toward": {}, "towards": {}, "of": {}}
+		cues = wordSet("to", "in", "at", "from", "near", "toward", "towards", "of")
 	}
 	_, ok := cues[last]
 	return ok
+}
+
+func wordSet(words ...string) map[string]struct{} {
+	set := make(map[string]struct{}, len(words))
+	for _, word := range words {
+		set[word] = struct{}{}
+	}
+	return set
+}
+
+func hasTurkishLocativeSuffixAt(text string, start int) bool {
+	if start < 0 || start >= len(text) {
+		return false
+	}
+	end := start
+	for end < len(text) {
+		r, size := utf8.DecodeRuneInString(text[end:])
+		if unicode.IsSpace(r) || (unicode.IsPunct(r) && r != '\'' && r != '’') {
+			break
+		}
+		end += size
+	}
+	token := strings.ToLower(text[start:end])
+	suffixes := []string{"'dan", "'den", "'tan", "'ten", "’dan", "’den", "’tan", "’ten", "'da", "'de", "'ta", "'te", "’da", "’de", "’ta", "’te", "'ya", "'ye", "’ya", "’ye", "'a", "'e", "’a", "’e"}
+	for _, suffix := range suffixes {
+		if strings.HasSuffix(token, suffix) && utf8.RuneCountInString(token[:len(token)-len(suffix)]) >= 2 {
+			return true
+		}
+	}
+	return false
 }
 
 func groundedPlaceEntity(annotation *scriptpkg.SceneAnnotations, name string) *scriptpkg.AnnotatedEntity {

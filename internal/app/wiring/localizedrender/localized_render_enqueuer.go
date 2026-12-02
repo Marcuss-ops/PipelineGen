@@ -23,6 +23,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -371,23 +372,114 @@ func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguage(ctx con
 	if err != nil {
 		return "", fmt.Errorf("localized render: find source subtitles for %q: %w", assetID, err)
 	}
-	if track != nil && len(cues) > 0 && !invalidSubtitleText(track.TextContent, cues) {
+	requestedUsable := track != nil && len(cues) > 0 && !invalidSubtitleText(track.TextContent, cues)
+	if requestedUsable && authoritativeSubtitleSource(track) {
 		return requested, nil
 	}
-	languages, err := a.tracks.ListReadyLanguages(ctx, assetID, detail.TextTrackTranscript)
+	tracks, err := a.tracks.ListByAsset(ctx, assetID)
 	if err != nil {
-		return "", fmt.Errorf("localized render: list source subtitle languages for %q: %w", assetID, err)
+		return "", fmt.Errorf("localized render: list source subtitle tracks for %q: %w", assetID, err)
 	}
-	for _, language := range languages {
+	// A READY language is not necessarily a source language: this asset can
+	// already have several translated tracks. In particular, ListReadyLanguages
+	// is alphabetically sorted, so taking its first usable entry can make a
+	// previous output (for example German) the source for the next locale. Use
+	// the text-track provenance to follow the original transcript instead.
+	sourceLanguages := make(map[string]struct{})
+	for _, candidate := range tracks {
+		language := strings.TrimSpace(candidate.LanguageCode)
+		if candidate.TextKind == detail.TextTrackTranscript && candidate.Status == detail.TextTrackReady && candidate.IsCurrent && authoritativeSubtitleSource(&candidate) {
+			if language != "" {
+				sourceLanguages[language] = struct{}{}
+			}
+		}
+	}
+
+	findUsable := func(language string) (bool, error) {
+		language = strings.TrimSpace(language)
+		if language == "" || language == requested {
+			return false, nil
+		}
 		candidate, candidateCues, findErr := a.tracks.FindReady(ctx, assetID, language, detail.TextTrackTranscript)
 		if findErr != nil {
-			return "", fmt.Errorf("localized render: find fallback subtitles for %q/%q: %w", assetID, language, findErr)
+			return false, fmt.Errorf("localized render: find fallback subtitles for %q/%q: %w", assetID, language, findErr)
 		}
-		if candidate != nil && len(candidateCues) > 0 && !invalidSubtitleText(candidate.TextContent, candidateCues) {
-			return language, nil
+		return candidate != nil && authoritativeSubtitleSource(candidate) && len(candidateCues) > 0 && !invalidSubtitleText(candidate.TextContent, candidateCues), nil
+	}
+	originalLanguages := make([]string, 0, len(sourceLanguages))
+	for language := range sourceLanguages {
+		if language != requested {
+			originalLanguages = append(originalLanguages, language)
 		}
 	}
+	sort.Strings(originalLanguages)
+	usableOriginals := make([]string, 0, len(originalLanguages))
+	for _, language := range originalLanguages {
+		ok, findErr := findUsable(language)
+		if findErr != nil {
+			return "", findErr
+		}
+		if ok {
+			usableOriginals = append(usableOriginals, language)
+		}
+	}
+	if len(usableOriginals) == 1 {
+		return usableOriginals[0], nil
+	}
+	if len(usableOriginals) > 1 {
+		// A requested-language translation can disambiguate multiple original
+		// tracks only when its persisted lineage points at one of them.
+		if track != nil {
+			lineage := strings.TrimSpace(track.SourceLanguageCode)
+			for _, language := range usableOriginals {
+				if language == lineage {
+					return language, nil
+				}
+			}
+		}
+		return "", fmt.Errorf("localized render: ambiguous original subtitle language for %q: %s", assetID, strings.Join(usableOriginals, ", "))
+	}
+	// If legacy data has no authoritative-source marker, follow the requested
+	// track's explicit source lineage only when that referenced track itself
+	// identifies as a source. This never means "take the first alphabetic READY
+	// language".
+	if track != nil {
+		lineage := strings.TrimSpace(track.SourceLanguageCode)
+		if lineage != "" && lineage != requested {
+			ok, findErr := findUsable(lineage)
+			if findErr != nil {
+				return "", findErr
+			}
+			if ok {
+				return lineage, nil
+			}
+		}
+	}
+	if requestedUsable {
+		return requested, nil
+	}
+	if len(tracks) == 0 {
+		// No stored transcript exists yet; the canonical transcript resolver
+		// below remains responsible for acquiring one in the declared source
+		// language.
+		return "", nil
+	}
+	if len(sourceLanguages) > 0 {
+		return "", fmt.Errorf("localized render: original subtitle track for %q has no usable timed cues", assetID)
+	}
 	return "", nil
+}
+
+func authoritativeSubtitleSource(track *detail.TextTrack) bool {
+	if track == nil {
+		return false
+	}
+	if track.IsOriginal {
+		return true
+	}
+	language := strings.TrimSpace(track.LanguageCode)
+	sourceLanguage := strings.TrimSpace(track.SourceLanguageCode)
+	return track.SourceType != detail.TextSourceTranslation && (sourceLanguage == "" || sourceLanguage == language)
 }
 
 func (a *localizedRenderEnqueuerAdapter) ensureDatabaseSubtitles(ctx context.Context, assetID, sourceLang, targetLang string, in scriptgeneration.LocalizedRenderInput) (bool, error) {

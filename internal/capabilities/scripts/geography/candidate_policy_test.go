@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	capabilitygeocoding "github.com/Marcuss-ops/PipelineGen/internal/capabilities/geocoding"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/linguistics"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -23,12 +24,87 @@ func TestNormalizeGeocodePlaceQueryStripsOnlyKnownItalianRegionArticles(t *testi
 		{"La Valle d'Aosta", "it", "Valle d'Aosta"},
 		{"La Spezia", "it", "La Spezia"},
 		{"L'Aquila", "it", "L'Aquila"},
+		{"Roma'da", "tr", "Roma"},
+		{"Roma’ya", "tr", "Roma"},
+		{"İtalya'dan", "tr", "İtalya"},
 		{"La Toscana", "en", "La Toscana"},
 	}
 	for _, tc := range cases {
 		if got := normalizeGeocodePlaceQuery(tc.in, tc.language); got != tc.want {
 			t.Fatalf("normalizeGeocodePlaceQuery(%q,%q) = %q, want %q", tc.in, tc.language, got, tc.want)
 		}
+	}
+}
+
+func TestUnicodePlaceGroundingAndLocalizedLocativeCues(t *testing.T) {
+	if !containsGroundedPlaceName("Пара приехала в Рим и осталась там.", "Рим") {
+		t.Fatal("Cyrillic place name was not grounded in scene text")
+	}
+	if !containsGroundedPlaceName("Mieszkał w Łodzi i podróżował do Rzymu.", "Łodzi") {
+		t.Fatal("Polish place name with diacritics was not grounded in scene text")
+	}
+	cases := []struct {
+		text, name, language string
+	}{
+		{"Летом они были в Риме.", "Риме", "ru"},
+		{"Lokasinya di Roma.", "Roma", "id"},
+		{"Był w Rzymie.", "Rzymie", "pl"},
+		{"Il habite à Rome.", "Rome", "fr"},
+		{"Sie war in Rom.", "Rom", "de"},
+		{"Ela esteve em Roma.", "Roma", "pt"},
+		{"Totti Roma'da oynadı.", "Roma", "tr"},
+		{"Totti Roma'ya gitti.", "Roma", "tr"},
+	}
+	for _, tc := range cases {
+		start := strings.Index(tc.text, tc.name)
+		if start < 0 || !hasGeographicCueBefore(tc.text, start, tc.language) {
+			t.Errorf("%s cue not recognized in %q", tc.language, tc.text)
+		}
+	}
+	if hasGeographicCueBefore("Totti wspomniał Roma.", strings.Index("Totti wspomniał Roma.", "Roma"), "tr") {
+		t.Fatal("Turkish location matching accepted a standalone preposition instead of a suffix")
+	}
+	if got := capitalizedNameRE.FindString("В Риме и Риме"); got == "" {
+		t.Fatal("Unicode uppercase regex did not capture a Cyrillic proper name")
+	}
+}
+
+func TestPolishMapCandidateBlocklistExcludesCommonWords(t *testing.T) {
+	installMapLevelLexicon(t)
+	exclusions, err := MapCandidateExclusionsFor(linguistics.DefaultProfilesOrNil(), "pl")
+	if err != nil {
+		t.Fatalf("Polish map exclusions: %v", err)
+	}
+	for _, word := range []string{"Media", "Można"} {
+		if !IgnoredMapCandidate(exclusions, word, "pl") {
+			t.Errorf("common Polish word %q was not excluded", word)
+		}
+	}
+	if IgnoredMapCandidate(exclusions, "Rzym", "pl") {
+		t.Fatal("real Polish place name Rzym was excluded")
+	}
+}
+
+type nameRecoveryGeocoder struct {
+	calls []capabilitygeocoding.Request
+}
+
+func (g *nameRecoveryGeocoder) Geocode(_ context.Context, request capabilitygeocoding.Request) (capabilitygeocoding.Result, error) {
+	g.calls = append(g.calls, request)
+	return capabilitygeocoding.Result{Latitude: 52.52, Longitude: 13.405, Scope: "city", Country: "Germany", CountryCode: "de"}, nil
+}
+
+func TestGroundedRecoveryAcceptsThreeRunePlaceName(t *testing.T) {
+	installMapLevelLexicon(t)
+	geocoder := &nameRecoveryGeocoder{}
+	text := "Er reiste nach Rom."
+	err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}},
+		&scriptpkg.SceneAnnotations{}, text, "", "de", "", 0, nil, nil, false)
+	if err != nil {
+		t.Fatalf("grounded recovery: %v", err)
+	}
+	if len(geocoder.calls) != 1 || geocoder.calls[0].Query != "Rom" {
+		t.Fatalf("geocoder calls = %+v, want the three-rune place name Rom", geocoder.calls)
 	}
 }
 

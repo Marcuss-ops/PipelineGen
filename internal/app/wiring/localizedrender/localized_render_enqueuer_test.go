@@ -80,6 +80,7 @@ func (l *recordingLocalizer) uploadedFolderSnapshot() []string {
 // detail.TextTrackRepository interface.
 type recordingTrackRepo struct {
 	mu     sync.Mutex
+	listed []detail.TextTrack
 	tracks []detail.TextTrack
 	ready  map[string][]detail.TimedCue
 	err    error
@@ -116,7 +117,9 @@ func (r *recordingTrackRepo) Find(context.Context, string, string, detail.TextTr
 	return nil, nil
 }
 func (r *recordingTrackRepo) ListByAsset(context.Context, string) ([]detail.TextTrack, error) {
-	return nil, nil
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return append([]detail.TextTrack(nil), r.listed...), nil
 }
 func (r *recordingTrackRepo) FindReady(_ context.Context, assetID, language string, _ detail.TextTrackKind) (*detail.TextTrack, []detail.TimedCue, error) {
 	r.mu.Lock()
@@ -124,6 +127,14 @@ func (r *recordingTrackRepo) FindReady(_ context.Context, assetID, language stri
 	cues := r.ready[language]
 	if len(cues) == 0 {
 		return nil, nil, nil
+	}
+	for _, listed := range r.listed {
+		if listed.LanguageCode == language && listed.TextKind == detail.TextTrackTranscript {
+			track := listed
+			track.AssetID = assetID
+			track.TextContent = cues[0].Text
+			return &track, append([]detail.TimedCue(nil), cues...), nil
+		}
 	}
 	return &detail.TextTrack{ID: 1, AssetID: assetID, LanguageCode: language, TextKind: detail.TextTrackTranscript, TextContent: cues[0].Text, TextHash: detail.TextHash(cues[0].Text, language, detail.TextTrackTranscript), Status: detail.TextTrackReady}, append([]detail.TimedCue(nil), cues...), nil
 }
@@ -361,6 +372,41 @@ func TestLocalizedRenderEnqueuer_MapsToSingleLanguageLocalize(t *testing.T) {
 	// <clips root>/<language>.
 	if in.FolderID != "folder-1/es" {
 		t.Fatalf("folder = %q", in.FolderID)
+	}
+}
+
+func TestLocalizedRenderEnqueuer_UsesOriginalTranscriptInsteadOfAlphabeticalTranslation(t *testing.T) {
+	ready := make(map[string][]detail.TimedCue)
+	listed := make([]detail.TextTrack, 0, 5)
+	for _, language := range []string{"de", "en", "es", "fr", "it"} {
+		ready[language] = []detail.TimedCue{{StartMs: 0, EndMs: 1200, Text: "Roma"}}
+		track := detail.TextTrack{
+			LanguageCode: language,
+			TextKind:     detail.TextTrackTranscript,
+			Status:       detail.TextTrackReady,
+			IsCurrent:    true,
+		}
+		if language == "it" {
+			track.SourceType = detail.TextSourceYouTubeSubtitle
+			track.SourceLanguageCode = "it"
+			track.IsOriginal = true
+		} else {
+			track.SourceType = detail.TextSourceTranslation
+			track.SourceLanguageCode = "it"
+		}
+		listed = append(listed, track)
+	}
+	repo := &recordingTrackRepo{listed: listed, ready: ready}
+	adapter := newTestEnqueuerAdapter(&recordingLocalizer{}, repo, &recordingCueWriter{})
+
+	for _, target := range []string{"pt", "pl", "ru", "tr", "id"} {
+		got, err := adapter.resolveExistingSubtitleLanguage(context.Background(), "clip-1", target)
+		if err != nil {
+			t.Fatalf("target %q: resolve source: %v", target, err)
+		}
+		if got != "it" {
+			t.Errorf("target %q: source language = %q, want original Italian transcript (not first alphabetic READY language)", target, got)
+		}
 	}
 }
 

@@ -1,7 +1,7 @@
 {
   "schema": "go_lexicon_profiles.v1",
   "source": "BrainRust/lexicon/profiles",
-  "rust_schema_version": "language_profiles.v1-7ae767707cc28490",
+  "rust_schema_version": "language_profiles.v1-91e52c32dbf25ce0",
   "profiles": [
     {
       "schema": "language_profile.v1",
@@ -142,9 +142,7 @@
         "entdecke",
         "entdeckt",
         "erkunde",
-        "erkundet",
-        "präsenz",
-        "zeitgenössischen medien"
+        "erkundet"
       ],
       "place_candidate_blocklist": [],
       "place_candidate_token_blocklist": [],
@@ -1046,12 +1044,10 @@
         "y"
       ],
       "entity_blocklist": [
-        "antes",
         "conoce",
         "conoced",
         "descubre",
         "descubrid",
-        "estos",
         "explora",
         "explorad",
         "recorre",
@@ -2742,7 +2738,10 @@
         "zwiedzaj",
         "zwiedź"
       ],
-      "place_candidate_blocklist": [],
+      "place_candidate_blocklist": [
+        "media",
+        "można"
+      ],
       "place_candidate_token_blocklist": [],
       "negative_particles": [],
       "visual_verbs": [],
@@ -2920,7 +2919,6 @@
         "é"
       ],
       "entity_blocklist": [
-        "antes",
         "conheça",
         "descubra",
         "explora",

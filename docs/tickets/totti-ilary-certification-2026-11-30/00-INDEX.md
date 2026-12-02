@@ -33,7 +33,14 @@
 | [26 — Final job remoto non scarica un asset Drive autenticato](26-REMOTE-DRIVE-ASSET-REDIRECT-TO-LOGIN.md) | P1 affidabilità render | APERTO — retry automatico R4 riuscito; preflight worker-fetch da correggere | R3 ha ricevuto redirect Google `ServiceLogin`; R4 è poi riuscito e pubblicato, ma il preflight locale non prova la leggibilità dal worker. |
 | [27 — Ricerca immagini contestuali restituisce risultati fuori tema](27-IMAGE-SEARCH-RELEVANCE-TOTTI-ILARY.md) | P1 revisione editoriale | CHIUSO PER IMMAGINI CONTESTUALI SU R19 | Contact sheet R19 verificato; query esplicite pertinenti in tutte le scene. La falsa identità nella corsia entity-image è ticket 28. |
 | [28 — Entity image dell’alias “Ilary” risolta come Hillary Clinton](28-ENTITY-IMAGE-ALIAS-ILARY-RESOLVES-HILLARY-CLINTON.md) | P0 identità visuale | FIX STRUTTURALE IN CODICE — R21 e contact sheet pendenti | Alias script-wide, guard catalogo, provenance Commons e verifier v5; il binding errato è in quarantena locale. |
-| [29 — Corsia immagini contestuali bypassata su scene stock-bound](29-STOCK-BOUND-CONTEXTUAL-IMAGE-LANE-BYPASSED.md) | P0 blocca render R20 | FIX IN CODICE — R21 da verificare | Il gate stock-bound ora consente le immagini contestuali esplicite anche con `entity_images` disattivato. |
+| [29 — Corsia immagini contestuali bypassata su scene stock-bound](29-STOCK-BOUND-CONTEXTUAL-IMAGE-LANE-BYPASSED.md) | P0 blocca render R20 | CHIUSO SU MULTILANG R20+ | Il gate stock-bound consente le immagini contestuali esplicite; confermato su EN R20 e tutti i run multilang (47–50 immagini/run). |
+| [30 — Fallback alfabetico sottotitoli sorgente rompe Argos (`de -> pt-BR/pl/ru/tr/id`)](30-SUBTITLE-SOURCE-ALPHABETICAL-FALLBACK-BREAKS-ARGOS.md) | P0 blocca 5 lingue | APERTO — causa radice isolata | Dopo il run `DE`, `resolveExistingSubtitleLanguage` seleziona `"de"` (primo in ordine alfabetico) invece di `it`/`en`; `pt-BR/pl/ru/tr/id` hanno girato con `subtitles.enabled=false`. |
+| [31 — Contesa VRAM GPU, timeout Gemma 3m e budget < 400 parole/scena](31-MULTILANG-WORD-BUDGET-AND-VRAM-TIMEOUT.md) | P0 qualità/stabilità | APERTO — mitigazione `1e081c4de` parziale | `CompositeNode` framebuffer failure (`job_persistent=351`), timeout Gemma 3m e taglio `segment_words` sotto 400 parole/scena su `pl`, `ru`, `tr`, `id` e `de-r3`. |
+| [32 — Mappe false in polacco (`Media`, `Można`) e mappe disabilitate su `ru`, `tr`, `id`](32-MULTILANG-MAPS-PL-FALSE-PINS-AND-RU-TR-ID-DISABLED.md) | P0 mappe | APERTO — `es`/`pt-BR` chiusi | `pl` r5 ha 2/2 mappe false; `ru`, `tr`, `id` hanno girato con `maps: "disabled"` (0 mappe). |
+| [33 — `semantic-engine` abortisce il run su `age fact` non fondato](33-SEMANTIC-ENGINE-UNGROUNDED-AGE-FACT-ABORTS-RUN.md) | P1 stabilità | APERTO | `pl` r4 (`a4154e3f`) abortito al 40% per un singolo `age fact` non fondato su `person_02`. |
+| [34 — Certificazione E2E a 0 entità e QA visiva frame corpo + intro mancanti](34-ZERO-ENTITY-E2E-AND-BODY-FRAME-QA.md) | P1 accettazione | APERTO | Manca 1 run E2E reale con `entities: []` e manca QA visiva dei frame delle scene 1–5 (finora verificato solo `t=3s` intro su 5 lingue). |
+| [35 — Step 4–5: ottimizzazione tempi multilang (~8m → ~3m) e Master 51 / Worker](35-STEP4-STEP5-MULTILANG-SPEED-AND-REMOTE-WORKER.md) | P1 prestazioni | APERTO | `concurrency: 1`, nessun Visual Asset Pack cross-lingua, doppio hop MP4 `51→77→Drive`, prefetch `transfer_cancelled`, manca Split `PREPARE/FINALIZE`. |
+| [36 — Igiene Git (push commit locali, payload untracked) e `image_neon_trace`](36-GIT-PUSH-CLEAN-TREE-AND-CHRONON-NEON-TRACE.md) | P2 rilascio | APERTO | Commit non pushati (`refactored` +11, `Chronon3d` +1, `RenderingGen` +1), ~38 payload untracked (`dirty_build`) e root cause Vulkan `image_neon_trace`. |
 
 ## Esito dei controlli iniziali (fasi EN/ES)
 
@@ -65,3 +72,31 @@
 - MP4 H.264/AAC, 1920×1080, 173.638.430 byte, decodifica completa senza errori. Drive: [master R11](https://drive.google.com/file/d/1CjYTQNmBc-xeFzO1mvTtnqjqTVykWDdk/view?usp=drivesdk), file ID `1CjYTQNmBc-xeFzO1mvTtnqjqTVykWDdk`.
 - I fix PipelineGen e RenderingGen sono stati compilati, installati e i servizi riavviati; health/ready confermano i binari aggiornati. Suite `go test ./internal/capabilities/scripts/... -count=1` e `go test ./internal/overlay -count=1` superate; payload lint R11 superato.
 - Chiusura goal: video finale consegnato e requisiti richiesti verificati. Restano follow-up non bloccanti descritti nei ticket 10, 11 e 15 (sfondo automatico/contrasto e allineamento del catalogo `modern_apple`).
+
+
+## Certificazione 10 lingue sequenziale — aggiornamento 2026-12-02
+
+**Tracking GitHub (`Marcuss-ops/VeloxEditiingg`):** [#45 — Blocchi residui certificazione 10 lingue](https://github.com/Marcuss-ops/VeloxEditiingg/issues/45) · [#46 — Ottimizzazioni Step 4–5 & Master 51 / Worker](https://github.com/Marcuss-ops/VeloxEditiingg/issues/46)
+**Binari live:** `refactored` commit `1e081c4de` (+11 locali non pushati), `Chronon3d` `c8f1cf63f` (+1), `RenderingGen` `a0e933a` (+1), `BrainRust` `0d79f54`.
+
+**Esito onesto attuale: 5/10 lingue PASS complete (`EN`, `ES r2`, `IT`, `FR`, `DE r1`), 5/10 lingue ancora FAIL (`pt-BR`, `PL`, `RU`, `TR`, `ID`)** perché le 5 nuove lingue hanno completato il render solo con workaround non conformi (sottotitoli intro disabilitati, e per `pl/ru/tr/id` anche budget < 400 parole/scena e mappe false o disabilitate).
+
+| Lingua | Miglior Job `SUCCEEDED` | Tempo | Parole scene 1–5 (req. 400–700) | Intro Sub bruciati | Mappe | Gate Strict & Chain | Drive File ID | Esito Certificazione |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **EN** | `job_1796152836250865810_26a08e55` (R20) | 6m 53s | `533/554/532/617/526` | Sì (`en`, frame OK) | `Rome`×2, `Curva Sud` | PASS · 68 · 4 chain | `1_OcJmhc60Kr2Zam4ie3mEZbWZipqRNGf` | **PASS** (manca QA frame corpo — #34) |
+| **ES** | `job_1796166797117246838_15931c7a` (R2) | 8m 23s | `585/531/617/503/577` | Sì (`es`, localized OK) | `Stadio Olimpico`, `Roma`, `Curva Sud` | PASS · 73 · 6 chain | `1uSFjtQ6K0kB8i7V3m1t9YghUgpqwp9Zy` | **PASS** (R2 ripulito da `Antes`/`Estos`) |
+| **IT** | `job_1796154142421087180_5516999c` (R1) | 8m 04s | `564/469/501/564/610` | Sì (`it`, frame OK) | `Roma`×2, `Curva Sud` | PASS · 67 · 5 chain | `1FbRFq7keG1VfdY8--Z5jfLSNTroe85VC` | **PASS** |
+| **FR** | `job_1796154742269600453_8b27facc` (R1) | 7m 40s | `487/483/492/507/535` | Sì (`fr`, frame OK) | `Rome`×2, `Curva Sud` | PASS · 71 · 6 chain | `1rYDD1cIw5pzJAG5r3qaUjA7lBEkJXcNx` | **PASS** |
+| **DE** | `job_1796155349041344443_9c9cb91f` (R1) | 10m 09s | `543/594/487/536/519` | Sì (`de`, frame OK) | `Rom`×2, `Curva Sud` | PASS · 69 · 9 chain | `1YHfqDKUNiakDpuolfT-FQS8eofrdeZdv` | **PASS su R1** (`R3 e71005e7` pulisce ORG ma scende a 292–404 parole — #31) |
+| **pt-BR** | `job_1796162012162469919_ab08a8fd` (R5) | 7m 49s | `440/480/523/519/605` | **NO** (`enabled: false`) | `Roma`×2 | PASS · 71 · 4 chain | `12qOKmN3qTJb4hN1ziyrJCUfHQR8SdNBu` | **FAIL** — mancano sottotitoli intro (#30) |
+| **PL** | `job_1796164209432360833_1a786249` (R5) | 7m 05s | **`291/287/336/284/410`** | **NO** (`enabled: false`) | **`Media`, `Można`** (2 false) | PASS · 69 · 5 chain | `1_D3v5tTvIS6KvPeoggHiTz08S5dj-kug` | **FAIL** — sub OFF (#30), <400 parole (#31), mappe false (#32) |
+| **RU** | `job_1796164944634294870_11dfab7c` (R2) | 5m 48s | **`279/284/309/281/286`** | **NO** (`enabled: false`) | **`[]` (`maps: disabled`)** | PASS · 63 · 3 chain | `1SImixugC1UQDFFxwVqD275KIe9cM1aLM` | **FAIL** — sub OFF (#30), <400 parole (#31), maps OFF (#32) |
+| **TR** | `job_1796165318165090048_1ce85f2b` (R1) | 7m 55s | **`273/304/319/310/291`** | **NO** (`enabled: false`) | **`[]` (`maps: disabled`)** | PASS · 68 · 6 chain | `16PcJA2cpfE2V8fsHwcnW9d_bDqM6SQDI` | **FAIL** — sub OFF (#30), <400 parole (#31), maps OFF (#32) |
+| **ID** | `job_1796166127197731603_ebed47f0` (R2) | 6m 46s | **`334/340/327/456/391`** | **NO** (`enabled: false`) | **`[]` (`maps: disabled`)** | PASS · 66 · 4 chain | `1PXw6Jr2IMxTXlETy_nit3UuSpGtZqMGw` | **FAIL** — sub OFF (#30), <400 parole (#31), maps OFF (#32) |
+
+### Prossima sequenza di chiusura
+
+1. **P0 tecnici (ticket 30, 31, 32):** fix selezione sorgente sottotitoli (`is_original`/`en` invece di `"de"`), handoff VRAM esplicito + analisi `job_persistent` Chronon3d + ripristino budget ≥ 400 parole/scena, stoplist `pl` e abilitazione mappe `ru/tr/id`.
+2. **Rilancio sequenziale delle 5 lingue FAIL (`pt-BR → pl → ru → tr → id`)** + eventuale `DE` pulito con 400–700 parole/scena, 1 lingua alla volta.
+3. **P1 certificazione (ticket 33, 34):** non-fatal `age fact` su `semantic-engine`, test E2E a **0 entità (`entities: []`)** e QA visiva dei frame del corpo + intro mancanti.
+4. **Step 4–5 + igiene (ticket 35, 36):** ottimizzazioni velocità Producer + Master 51/Worker, pulizia payload untracked e `git push` dei 3 repository.
