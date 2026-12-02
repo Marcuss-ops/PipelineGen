@@ -1,0 +1,31 @@
+# Locally built semantic engine did not match BrainRust HEAD
+
+**Type:** build and deployment reliability  
+**Observed:** 2026-12-02
+
+## Problem
+
+The first deploy preflight rejected the checked-in local semantic-engine
+manifest: it recorded BrainRust commit `07cd124d`, while the sibling BrainRust
+checkout was at `78be68dd`. A release build could not proceed with a stale
+semantic-engine binary.
+
+## Workaround used
+
+Ran `make build-rust-local`, which rebuilt the release artifacts and stamped
+the manifest with BrainRust `78be68dd`; the official PipelineGen deploy then
+passed its freshness and binary-identity checks.
+
+## Requested change
+
+Make stale local semantic-engine artifacts easier to refresh before an
+operator deployment, with the required build command and mismatch shown in the
+deployment preflight summary.
+
+## Acceptance criteria
+
+- A stale BrainRust manifest is reported before the Go server build begins.
+- The error names the recorded and current commits and gives the canonical
+  `make build-rust-local` remedy.
+- After rebuilding, deploy verifies the Rust binaries and manifest against the
+  current BrainRust HEAD.
