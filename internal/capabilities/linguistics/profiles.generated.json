@@ -1,7 +1,7 @@
 {
   "schema": "go_lexicon_profiles.v1",
   "source": "BrainRust/lexicon/profiles",
-  "rust_schema_version": "language_profiles.v1-2253637ef7447faa",
+  "rust_schema_version": "language_profiles.v1-ac1fe4e31bae5659",
   "profiles": [
     {
       "schema": "language_profile.v1",
@@ -147,7 +147,8 @@
         "zeitgenössischen medien"
       ],
       "place_candidate_blocklist": [
-        "dauer"
+        "dauer",
+        "sportarena"
       ],
       "place_candidate_token_blocklist": [],
       "negative_particles": [],
