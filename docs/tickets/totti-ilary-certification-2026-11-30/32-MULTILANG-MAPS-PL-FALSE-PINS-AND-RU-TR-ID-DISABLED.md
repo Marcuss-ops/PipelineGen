@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P0 — qualità mappe non conforme su `pl`, `ru`, `tr`, `id`
-**Stato:** PARZIALE — fix multilingua deployati; restano due falsi pin da eliminare: PL `Derby` e DE `Dauer`
+**Stato:** PARZIALE — PL R7 ripulita e pubblicata; resta solo la verifica del rerun DE contro `Dauer`
 
 ## Evidenza
 
@@ -13,7 +13,8 @@
 5. **DE R4** (`job_1796211038012588171_95f7ff76`) ha emesso `Roma` a `26.4094075, -99.0144578` (Roma, Texas) insieme a `Rom` e `Curva Sud` italiani. Run non conforme.
 6. Il fix tedesco (`Roma` → esonimo `Rom`) è deployato nel commit `f14e26475` e ha risolto l'omonimia live: DE R6 ha incluso `Rom` e `Curva Sud` italiani. DE R5 è escluso perché fallito al gate audio `max_gap`.
 7. **DE R6** (`job_1796212045820788517_12625b0e`) è `SUCCEEDED` e pubblicato su Drive, con 2.642 parole e tutte le scene nel budget; tuttavia ha pianificato 3 mappe e una è il falso positivo `Dauer` (località in Germania, non pertinente alla storia). Il run non è certificabile finché questa mappa non viene esclusa.
-8. Le esclusioni sorgente `pl: derby` e `de: dauer` sono state aggiunte ai lessici e committate in BrainRust (`bfabb9e`); il profilo Go è stato rigenerato. **Fix non ancora buildato né deployato**, quindi nessun rerun certificato dopo la correzione.
+8. Le esclusioni sorgente `pl: derby` e `de: dauer` sono state aggiunte ai lessici e committate in BrainRust (`bfabb9e`); il profilo Go è rigenerato, buildato e live sul servizio (`41d743f20`).
+9. **PL R7** (`job_1796213118825707318_4c99b86c`) è `SUCCEEDED` e pubblicata su Drive (`13x4ESpQd0hGxhzB4UJBx29_Y0MFwrNJJ`). Scene: `429/427/412/436/420` parole; mappe pianificate `Rzymem`, `Curva Sud`, `Rzymie`; `Derby` assente. Intro PL localizzata.
 
 Evidenza storica dei primi run:
    - **Polacco (`pl` r5, `job_1796164209432360833_1a786249`)**: il piano conteneva 2 mappe false (`Media`, `Można`), con 0 mappe reali su Roma / Curva Sud. Le voci `media` e `można` sono state aggiunte alla blocklist; il falso pin successivo `Derby` è un caso distinto ancora aperto.
@@ -32,5 +33,5 @@ Evidenza storica dei primi run:
 
 ### Residuo operativo
 
-- Restano build/deploy del profilo aggiornato, poi due rerun mirati per certificare l'assenza di `Derby` e `Dauer`. RU, TR, ID e pt-BR hanno mappe Roma verificate.
+- PL è chiusa con R7. Resta un solo rerun mirato DE per verificare l'assenza di `Dauer`; RU, TR, ID e pt-BR hanno mappe Roma verificate.
 - Si rilanciano solo PL e DE dopo la correzione; non serve ripetere le altre lingue.

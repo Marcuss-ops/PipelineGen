@@ -134,8 +134,8 @@ Questo checkpoint supersede il riepilogo 10:28 qui sopra.
 ### Checkpoint operativo — 2026-12-02 11:59 UTC
 
 - **DE R6** (`job_1796212045820788517_12625b0e`): `SUCCEEDED`, Drive `published`, 2.642 parole, TTS `513/443/584/484/562`, 80 overlay totali, 3 mappe pianificate, intro `de` materializzata dalla cache. Video Drive `1TZxON9UgWkZYIhMqTL2ngVSjDXTL1mcp`.
-- **Certificazione lingue:** tutte le 10 lingue hanno una run riuscita e intro localizzata. Restano 2 difetti noti sulle mappe: `Derby` in PL R6 e `Dauer` in DE R6; le due run vanno ripetute dopo la correzione. Le altre 8 lingue non richiedono rerun in base ai controlli attuali.
-- **Residuo di accettazione:** 1 E2E strict a `entities: []`; QA frame intro/corpo sui master finali. ID R6 è già stato controllato visivamente su intro e scene 1–5.
-- **Fix mappe in preparazione:** BrainRust `bfabb9e` aggiunge `derby` al blocklist PL e `dauer` al blocklist DE; `profiles.generated.json` è rigenerato. La build e il deploy non sono ancora avvenuti.
-- **Stima residua:** 2 fix e 2 rerun mirati, più E2E zero-entità e QA visiva. In condizioni stabili, circa 45–90 minuti includendo build/restart e controlli; timeout/provider o gate possono allungare il tempo. Le ottimizzazioni #35 e i push restano fuori dalla chiusura della certificazione.
+- **Certificazione lingue:** tutte le 10 lingue hanno una run riuscita e intro localizzata. PL R7 ha eliminato `Derby` e il video è pubblicato; resta solo il rerun DE per verificare la rimozione di `Dauer`.
+- **Ambito attivo:** per richiesta esplicita si completano solo PL e DE; gli altri controlli già svolti restano invariati. E2E zero-entità e QA visiva aggiuntiva restano fuori da questo giro.
+- **Fix mappe:** BrainRust `bfabb9e` aggiunge `derby` al blocklist PL e `dauer` al blocklist DE; build/deploy `41d743f20` completati. PL R7 (`job_1796213118825707318_4c99b86c`) è `SUCCEEDED`, pubblicata, scene `429/427/412/436/420`, tre mappe coerenti (`Rzymem`, `Curva Sud`, `Rzymie`), senza `Derby`.
+- **Stima residua:** un rerun DE e la verifica del pin/pubblicazione, circa 10–20 minuti se procede regolarmente. Le ottimizzazioni #35 e i push restano fuori dalla chiusura.
 - **Chronon3d #31:** leak retirement ancora senza build/test/deploy verificati; è un residuo di stabilità separato e non lo conto tra i passaggi di certificazione delle 10 lingue.
