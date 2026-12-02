@@ -3,7 +3,10 @@
 from typing import Any, Dict, Optional, Tuple
 
 
-MAX_SYNTHESIS_ATTEMPTS = 6
+# A long narration can contain dozens of independently synthesized chunks.
+# Twelve bounded attempts keep the per-chunk false-failure probability low
+# across the complete episode while still failing closed if Edge stays wrong.
+MAX_SYNTHESIS_ATTEMPTS = 12
 MIN_LANGUAGE_PROBABILITY = 0.60
 
 

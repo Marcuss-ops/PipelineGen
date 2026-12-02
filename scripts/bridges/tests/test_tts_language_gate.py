@@ -61,7 +61,7 @@ class EdgeLanguageGateTests(unittest.TestCase):
         )
 
     def test_retry_budget_is_bounded(self):
-        self.assertEqual(MAX_SYNTHESIS_ATTEMPTS, 6)
+        self.assertEqual(MAX_SYNTHESIS_ATTEMPTS, 12)
 
 
 class EdgeSynthesisLanguageRetryTests(unittest.TestCase):
@@ -108,7 +108,7 @@ class EdgeSynthesisLanguageRetryTests(unittest.TestCase):
             self.assertEqual(len(syntheses), 2)
             self.assertEqual(output.read_bytes(), b"verified-audio")
 
-    def test_six_wrong_language_chunks_fail_closed(self):
+    def test_wrong_language_chunks_fail_closed_at_retry_limit(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             output = Path(temp_dir) / "voice.mp3"
 
@@ -131,8 +131,8 @@ class EdgeSynthesisLanguageRetryTests(unittest.TestCase):
 
             payload = json.loads(response.body.decode("utf-8"))
             self.assertEqual(response.status, 422)
-            self.assertIn("after 6 synthesis attempts", payload["error"])
-            self.assertEqual(detector.call_count, 6)
+            self.assertIn("after 12 synthesis attempts", payload["error"])
+            self.assertEqual(detector.call_count, 12)
             self.assertFalse(output.exists())
 
 

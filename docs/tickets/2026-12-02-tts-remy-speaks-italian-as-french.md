@@ -16,7 +16,7 @@
 
 - Keep `fr-FR-RemyMultilingualNeural` for Italian, as requested.
 - For a multilingual voice whose primary locale differs from the requested language, transcribe each synthesized chunk with the repository's local faster-whisper `tiny` model. Accept it only when the detected base language matches the requested language with probability at least `0.60`.
-- Retry mismatched or low-confidence output up to six synthesis attempts. If verification is unavailable or all attempts fail, fail the chunk and do not publish unverified audio.
+- Retry mismatched or low-confidence output up to twelve synthesis attempts. Long episodes contain many independent chunks, so this bounded retry budget reduces the chance that one chunk exhausts its retries and fails the entire job. If verification is unavailable or all attempts fail, fail the chunk and do not publish unverified audio.
 - Change only the Italian Edge provider identity to `edge-tts:it-language-gate-v1`. This makes old Italian chunks miss the cache without deleting historical media rows or invalidating other language caches.
 
 ## Implementation references
@@ -29,7 +29,7 @@
 ## Acceptance
 
 - A short Remy Italian sample is accepted only when Whisper detects Italian.
-- French and uncertain chunks are discarded and retried; six failed attempts return an error.
+- French and uncertain chunks are discarded and retried; twelve failed attempts return an error.
 - Unavailable local language verification returns an error rather than an unverified MP3.
 - Italian cache rows from before the gate cannot be reused; other language cache identities remain unchanged.
 - Re-render r7 with the existing Remy voice, then verify its generated narration windows and published master before delivery.
