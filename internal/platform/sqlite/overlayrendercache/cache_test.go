@@ -33,6 +33,22 @@ func newTestCache(t *testing.T) *Cache {
 	return cache
 }
 
+// TestNewFailsClosedWhenTableMissing pins the health contract: a cache plane
+// without the repaired table must make construction fail with a typed error,
+// so /health reports wired=false instead of advertising a cache that would
+// reject every lookup and store at render time.
+func TestNewFailsClosedWhenTableMissing(t *testing.T) {
+	db, err := sql.Open("sqlite3", "file:overlay-render-cache-missing?mode=memory&cache=shared")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = db.Close() }()
+
+	if _, err := New(db); !errors.Is(err, ErrSchemaMissing) {
+		t.Fatalf("New(without table) = %v, want ErrSchemaMissing", err)
+	}
+}
+
 func testKey() scriptgen.OverlayRenderCacheKey {
 	return scriptgen.OverlayRenderCacheKey{
 		RenderKey:   strings.Repeat("a", 64),

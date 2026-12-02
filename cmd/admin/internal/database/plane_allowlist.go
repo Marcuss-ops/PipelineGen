@@ -38,6 +38,9 @@ func cacheTableAllowlist() map[string]bool {
 		"artifact_cache_entries",
 		"artifact_cache_metrics",
 		"media_query_cache",
+		// Restored by cache-plane migration 309; the baseline skipped the
+		// historical overlay-render cache migration 278.
+		"overlay_render_cache_entries",
 		"render_attempt_analytics",
 		"research_cache",
 		"schema_migrations",

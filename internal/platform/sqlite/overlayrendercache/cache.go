@@ -23,6 +23,12 @@ import (
 // ErrNotWired is returned when the adapter is constructed without a database.
 var ErrNotWired = errors.New("overlay render cache sqlite adapter: not wired")
 
+// ErrSchemaMissing identifies a cache database that has not received the
+// overlay-render cache migration. Failing construction makes startup health
+// report the cache as unwired instead of claiming it is active while every
+// lookup and store fails at runtime.
+var ErrSchemaMissing = errors.New("overlay render cache sqlite adapter: missing table overlay_render_cache_entries")
+
 // Cache is the SQLite-backed index. It is safe for concurrent use: every
 // method is a single statement or a single-row transaction on *sql.DB.
 type Cache struct {
@@ -34,6 +40,13 @@ var _ scriptgen.OverlayRenderCache = (*Cache)(nil)
 func New(db *sql.DB) (*Cache, error) {
 	if db == nil {
 		return nil, ErrNotWired
+	}
+	var table string
+	if err := db.QueryRow(`SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'overlay_render_cache_entries'`).Scan(&table); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, ErrSchemaMissing
+		}
+		return nil, fmt.Errorf("overlay render cache sqlite adapter: inspect schema: %w", err)
 	}
 	return &Cache{db: db}, nil
 }

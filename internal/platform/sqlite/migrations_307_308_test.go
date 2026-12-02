@@ -49,6 +49,9 @@ var (
 		"artifact_cache_entries",
 		"artifact_cache_metrics",
 		"media_query_cache",
+		// Restored by migration 309 after the cache baseline skipped the
+		// historical overlay-render cache migration.
+		"overlay_render_cache_entries",
 		"render_attempt_analytics",
 		"research_cache",
 		"schema_migrations",
