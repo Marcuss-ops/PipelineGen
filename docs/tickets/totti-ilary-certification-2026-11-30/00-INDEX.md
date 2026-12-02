@@ -134,9 +134,10 @@ Questo checkpoint supersede il riepilogo 10:28 qui sopra.
 ### Checkpoint operativo — 2026-12-02 11:59 UTC
 
 - **DE R6** (`job_1796212045820788517_12625b0e`): `SUCCEEDED`, Drive `published`, 2.642 parole, TTS `513/443/584/484/562`, 80 overlay totali, 3 mappe pianificate, intro `de` materializzata dalla cache. Video Drive `1TZxON9UgWkZYIhMqTL2ngVSjDXTL1mcp`.
-- **Certificazione lingue:** tutte le 10 lingue hanno una run riuscita e intro localizzata. PL R7 ha eliminato `Derby` ed è pubblicata. DE R7 ha eliminato `Dauer`, ma ha prodotto il falso pin `Sportarena`; va ripetuta solo DE.
+- **Certificazione lingue:** tutte le 10 lingue hanno una run riuscita e intro localizzata. PL R7 è pubblicata e senza `Derby`. DE R8 è `SUCCEEDED` con scene nel budget e mappe corrette, senza `Dauer`/`Sportarena`; Drive publication è ancora pending.
 - **Ambito attivo:** per richiesta esplicita si completano solo PL e DE; gli altri controlli già svolti restano invariati. E2E zero-entità e QA visiva aggiuntiva restano fuori da questo giro.
-- **Fix mappe:** BrainRust `bfabb9e` aggiunge `derby`/`dauer`; build/deploy `41d743f20` completati. PL R7 (`job_1796213118825707318_4c99b86c`) è `SUCCEEDED`, pubblicata, scene `429/427/412/436/420`, tre mappe coerenti (`Rzymem`, `Curva Sud`, `Rzymie`), senza `Derby`.
+- **Fix mappe:** BrainRust `bfabb9e` aggiunge `derby`/`dauer`, `78be68d` aggiunge `sportarena`; build/deploy finali `13a26f91b`. PL R7 (`job_1796213118825707318_4c99b86c`) è `SUCCEEDED`, pubblicata, scene `429/427/412/436/420`, tre mappe coerenti (`Rzymem`, `Curva Sud`, `Rzymie`), senza `Derby`.
 - **DE R7:** `job_1796213880585586564_48476c9c` ha TTS `473/476/490/527/454`, `Rom` in Italia e nessun `Dauer`, ma mappa erroneamente `Sportarena` in Alto Adige; Drive publication pending. BrainRust `78be68d` aggiunge l'esclusione, profilo rigenerato, build/deploy da fare.
-- **Stima residua:** una build/restart e un rerun DE, circa 15–25 minuti se procede regolarmente. Le ottimizzazioni #35 e i push restano fuori dalla chiusura.
+- **DE R8:** BrainRust `78be68d` aggiunge `sportarena`; profilo build/deploy su `13a26f91b`. Job `job_1796214734393528033_5dd1ef99` `SUCCEEDED`, scene `523/489/489/524/509`, mappe Roma/Curva Sud, senza i falsi pin noti. Drive publication ancora pending.
+- **Residuo per chiudere PL/DE:** conferma di pubblicazione Drive DE R8. I ticket E2E zero-entità, QA visiva aggiuntiva, ottimizzazioni #35 e push restano fuori dall'ambito richiesto.
 - **Chronon3d #31:** leak retirement ancora senza build/test/deploy verificati; è un residuo di stabilità separato e non lo conto tra i passaggi di certificazione delle 10 lingue.
