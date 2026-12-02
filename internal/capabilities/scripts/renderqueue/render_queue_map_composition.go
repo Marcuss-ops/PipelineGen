@@ -47,15 +47,11 @@ func mapLabelAnimationsCertified() []string {
 }
 
 // mapRunSeed is the stable per-run seed for a map's presentation choices. The
-// plan fingerprint is the canonical variant knob — a new fingerprint IS a new
-// variant — with PlanID/VideoID as fallbacks for a plan stamped before the
-// fingerprint was computed. It never reads wall-clock or process state, so the
-// same run always resolves the same map presentation.
+// explicit creative seed and project identity are preferred over submission
+// IDs, which are unique per retry and must not change a project's map style.
+// Plan identity remains the fallback when no creative identity was supplied.
 func mapRunSeed(plan capmodel.OverlayPlan) string {
-	// Child render plans get their own fingerprint and ID. Prefer the parent
-	// job identity so a run-level style choice remains the same across all map
-	// clips belonging to that video.
-	for _, candidate := range []string{plan.ResultJobID, plan.DriveJobID, plan.Fingerprint, plan.PlanID, plan.VideoID} {
+	for _, candidate := range []string{plan.MotionSeed, plan.ProjectID, plan.Fingerprint, plan.PlanID, plan.VideoID, plan.ResultJobID, plan.DriveJobID} {
 		if seed := strings.TrimSpace(candidate); seed != "" {
 			return seed
 		}
@@ -589,10 +585,25 @@ func mapPinTimingWire(p mapRenderPresentation) []map[string]any {
 
 func (p mapRenderPresentation) payload(plan capmodel.OverlayPlan, renderWidth, renderHeight int, sampler string, profile capoverlay.MapEncodeProfile) map[string]any {
 	item := plan.Items[0]
+	pins := p.Pins
+	if strings.EqualFold(strings.TrimSpace(p.Label), "none") {
+		// Pin labels are not rendered in this mode. Removing localized text from
+		// the render payload lets identical maps share their content cache across
+		// language variants without changing the visual output.
+		pins = make([]map[string]any, len(p.Pins))
+		for i, pin := range p.Pins {
+			pins[i] = make(map[string]any, len(pin))
+			for key, value := range pin {
+				if key != "label" {
+					pins[i][key] = value
+				}
+			}
+		}
+	}
 	payload := map[string]any{
 		"width": renderWidth, "height": renderHeight,
 		"fps_num": plan.FPSNum, "fps_den": plan.FPSDen,
-		"duration_us": capoverlay.MapItemDurationMS(item, plan.DurationMS) * 1000, "pins": p.Pins,
+		"duration_us": capoverlay.MapItemDurationMS(item, plan.DurationMS) * 1000, "pins": pins,
 		"camera_anchor": []float64{p.AnchorLat, p.AnchorLon},
 		// Per-pin spoken activation windows ride the wire only for a composition
 		// whose renderer branch draws every pin and applies the schedule; every

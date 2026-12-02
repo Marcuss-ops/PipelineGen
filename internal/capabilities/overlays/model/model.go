@@ -38,6 +38,11 @@ type OverlayPlan struct {
 	PlanID                       string `json:"plan_id"`
 	VideoID                      string `json:"video_id"`
 	ProjectID                    string `json:"project_id,omitempty"`
+	// MotionSeed is the creative per-render seed already sealed by the script
+	// overlay planner. It is producer metadata used for deterministic map style
+	// selection; it is deliberately excluded from the renderer wire and plan
+	// fingerprint because the selected style values themselves are render input.
+	MotionSeed string `json:"-"`
 	// EntityVariationSeed salts the worker's "random" entity-style sampling
 	// (renderinggen.overlay-plan.v1 `entity_variation_seed`). Empty keeps the
 	// historical plan-identity sampling; a per-render value resamples every

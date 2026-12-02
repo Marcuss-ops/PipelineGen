@@ -306,7 +306,7 @@ func maintenanceSweeperSteps(deps MaintenanceDeps) []StartupStep {
 		deps.Log.Warn("clip dedup sweeper not registered: media SSOT closed (dedup sweeps media_assets on PostgreSQL only)")
 	}
 
-	if deps.Services.Autotag != nil {
+	if deps.Services.Autotag != nil && deps.Config != nil && deps.Config.VLM.Enabled {
 		at := deps.Services.Autotag
 		steps = append(steps, StartupStep{
 			Name: "vlm-autotag-sweeper", Required: false,
@@ -319,6 +319,8 @@ func maintenanceSweeperSteps(deps MaintenanceDeps) []StartupStep {
 			},
 			Stop: func(_ context.Context) error { return nil },
 		})
+	} else if deps.Services.Autotag != nil {
+		deps.Log.Info("VLM auto-tag sweeper not registered: VLM is disabled or configuration is unavailable")
 	}
 	return steps
 }

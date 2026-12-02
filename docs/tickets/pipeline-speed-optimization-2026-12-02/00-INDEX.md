@@ -46,10 +46,10 @@ Analisi su **25 job `script.generate` SUCCEEDED** e **35 job FAILED/CANCELLED** 
 
 | # | Ticket | Priorità | Guadagno stimato | Stato |
 |---|---|---|---|---|
-| 06 | [06-DYNAMIC-MAP-CPU-RENDER-AND-JOBID-CACHE-BUST.md](./06-DYNAMIC-MAP-CPU-RENDER-AND-JOBID-CACHE-BUST.md) | **P1** | **-40s / -100s** (seed deterministico per cache mappe + fast/static option) | APERTO |
+| 06 | [06-DYNAMIC-MAP-CPU-RENDER-AND-JOBID-CACHE-BUST.md](./06-DYNAMIC-MAP-CPU-RENDER-AND-JOBID-CACHE-BUST.md) | **P1** | **-40s / -100s** (seed deterministico per cache mappe + fast/static option) | PASSO 1 NEL CODICE (MotionSeed/ProjectID + label strippate su `label=none`, con test); restano cap durata, profilo fast e verifica live |
 | 07 | [07-OVERLAY-GPU-SERIALIZATION-AND-IMAGE-CLIP-OVERHEAD.md](./07-OVERLAY-GPU-SERIALIZATION-AND-IMAGE-CLIP-OVERHEAD.md) | **P1** | **-100s / -180s** (`gpu_lanes: 2`, batching, offload `image_overlay` semplici) | APERTO |
 | 08 | [08-AUDIO-COMPILE-VOICEOVER-ONLY-BGM-AND-FIFO-OVERHEAD.md](./08-AUDIO-COMPILE-VOICEOVER-ONLY-BGM-AND-FIFO-OVERHEAD.md) | **P1** | **-45s** (fix BGM su `voiceover_only` + fast-path `concat` FFmpeg; critico dopo #01/#07) | APERTO |
-| 09 | [09-BACKGROUND-JOB-CONTENTION-AND-IDLE-SWEEPERS.md](./09-BACKGROUND-JOB-CONTENTION-AND-IDLE-SWEEPERS.md) | **P2** | Elimina contesa Ollama/CPU da `asset.text.materialize` e sweeper VLM a vuoto | APERTO |
+| 09 | [09-BACKGROUND-JOB-CONTENTION-AND-IDLE-SWEEPERS.md](./09-BACKGROUND-JOB-CONTENTION-AND-IDLE-SWEEPERS.md) | **P2** | Elimina contesa Ollama/CPU da `asset.text.materialize` e sweeper VLM a vuoto | PASSO 3 NEL CODICE (sweeper VLM gated su `vlm.enabled`, con test); restano priorità job e dedup `system.cleanup` |
 | 10 | [10-STRICT-EDITORIAL-GATE-LATE-FAILURES-AND-RETRY-WASTE.md](./10-STRICT-EDITORIAL-GATE-LATE-FAILURES-AND-RETRY-WASTE.md) | **P2** | Abbatte il **58% di failure rate** (`max_gap` / `maps` gate dopo 3–8 min) | APERTO |
 
 ---
