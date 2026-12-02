@@ -24,7 +24,7 @@ Usage:
   velox search   "<query>" [--source SOURCE] [--kind ASSET_KIND] [--role SEMANTIC_ROLE]
                  [--limit N] [--universe U] [--mode hybrid|ann] [--m2m] [--json]
   velox jobs     [--json]
-  velox gc       [--data-dir DIR] [--older-than 168h] [--include-cas] [--apply] [--json]
+  velox gc       [--data-dir DIR] [--older-than 24h] [--include-cas] [--apply] [--json]
   velox types    --m2m [--json]
 
 Environment:

@@ -13,10 +13,24 @@ import (
 // Caller-explicit ToggleDisabled survives the applySafetyDefaults +
 // ApplyPreset chain. SaveToDB is a bool persistence flag.
 type OutputSpec struct {
-	// SkipScriptJSONDrivePublication keeps generated script.json available as a
-	// local job artifact while suppressing its Drive copy. Other deliverables
-	// (audio, video, overlays) keep their configured publication behavior.
-	SkipScriptJSONDrivePublication bool `json:"skip_script_json_drive_publication,omitempty"`
+	// SkipScriptJSONDrivePublication is the LEGACY opt-out for the script.json
+	// Drive copy. It is a pointer so an omitted field means "not stated" and
+	// the default can be local-only without breaking old payloads that wrote
+	// `skip_script_json_drive_publication: false` explicitly.
+	SkipScriptJSONDrivePublication *bool `json:"skip_script_json_drive_publication,omitempty"`
+	// PublishScriptJSONToDrive is the explicit opt-in for the script.json Drive
+	// copy. The full result is already durable in job_results (/api/jobs/{id}
+	// /full) and on the job filesystem, and no downstream consumer reads it
+	// from Drive, so the default is local-only.
+	PublishScriptJSONToDrive bool `json:"publish_script_json_to_drive,omitempty"`
+	// PublishFinalAudioToDrive opts the certified master back into Drive. Final
+	// jobs hand the audio to the Master 51 through the ObjectStore, so the
+	// default (false) keeps it local.
+	PublishFinalAudioToDrive bool `json:"publish_final_audio_to_drive,omitempty"`
+	// PublishFinalVideoToDrive opts the composite into Drive when the plan did
+	// not resolve render.drive_folder_id. The default (false) keeps it local
+	// instead of falling back to the youtube_clip catalog folder.
+	PublishFinalVideoToDrive bool `json:"publish_final_video_to_drive,omitempty"`
 
 	// VideoRender requests reconstruction of every resolved clip with the
 	// selected subtitle/watermark layers. It is opt-in and is carried through

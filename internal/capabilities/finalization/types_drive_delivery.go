@@ -35,6 +35,10 @@ const (
 	DrivePublicationSync     = "sync"
 	DrivePublicationDeferred = "deferred"
 	DrivePublicationDisabled = "disabled"
+	// DrivePublicationPublished marks an artifact that was ALREADY published by
+	// another actor (the Master 51 direct delivery). The Producer records that
+	// identity; it never stages, uploads or downloads the bytes.
+	DrivePublicationPublished = "published"
 )
 
 // FinalizeDriveDeliveryRequest is the durable outbox payload for one deferred

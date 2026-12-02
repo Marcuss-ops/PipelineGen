@@ -57,8 +57,17 @@ func finalJobWorkerPin() (string, error) {
 	return pin, nil
 }
 
-func attachFinalJobDriveDeliveryPlan(prepare *scriptgen.FinalJobPrepareV1) {
-	if prepare == nil {
+// finalJobDriveDeliveryRequested reports whether THIS job asked for a Drive
+// delivery. The destination id is a deployment fact (where Drive files go); the
+// decision to deliver at all belongs to the payload, so a certification or
+// URL-only run must never create a Drive file just because the operator
+// configured a destination.
+func finalJobDriveDeliveryRequested(req scriptgen.GenerateRequest) bool {
+	return req.PublishFinalVideoToDrive || strings.TrimSpace(req.Render.DriveFolderID) != ""
+}
+
+func attachFinalJobDriveDeliveryPlan(prepare *scriptgen.FinalJobPrepareV1, requested bool) {
+	if prepare == nil || !requested {
 		return
 	}
 	destinationID := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_DRIVE_DESTINATION_ID"))

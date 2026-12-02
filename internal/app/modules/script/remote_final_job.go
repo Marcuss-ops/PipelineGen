@@ -35,6 +35,12 @@ func (a *RemoteFinalJobAdapter) SubmitFinalJob(ctx context.Context, runID string
 	if downloadErr != nil {
 		return receipt, errors.Join(finalJobWaitError(waitErr), downloadErr)
 	}
+	// The Master has muxed the audio it downloaded: the final master object is
+	// now one-shot garbage on the transfer buffer. Release it immediately so the
+	// store does not have to wait for the TTL sweep (best-effort).
+	if strings.EqualFold(strings.TrimSpace(receipt.Status), "SUCCEEDED") {
+		releaseFinalJobOneShotObjects(ctx, result)
+	}
 	return receipt, finalJobWaitError(waitErr)
 }
 
@@ -213,7 +219,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, err
 	}
-	attachFinalJobDriveDeliveryPlan(&envelope.Prepare)
+	attachFinalJobDriveDeliveryPlan(&envelope.Prepare, finalJobDriveDeliveryRequested(req))
 	if a.preflight != nil {
 		if err := a.preflightFinalJob(ctx, envelope.Plan); err != nil {
 			return scriptgen.RemoteFinalJobResult{}, err

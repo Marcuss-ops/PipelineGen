@@ -56,8 +56,10 @@ func TestPersistGeneratedArtifactsAddsJoinedLocalFinalVideo(t *testing.T) {
 	if got := final.ArtifactMetadata["joined_items"]; got != 4 {
 		t.Fatalf("joined_items=%v, want 4", got)
 	}
-	if got := final.ArtifactMetadata["drive_publication"]; got != "deferred" {
-		t.Fatalf("drive_publication=%v, want deferred", got)
+	// A local join without an explicit Drive request is local-only: it must
+	// never be deferred into the youtube_clip catalog tree.
+	if got := final.ArtifactMetadata["drive_publication"]; got != "disabled" {
+		t.Fatalf("drive_publication=%v, want disabled", got)
 	}
 
 	scriptJSON, err := os.ReadFile(filepath.Join(workspaceOutputDir(tempRoot, jobID), "script.json"))

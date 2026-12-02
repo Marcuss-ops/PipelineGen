@@ -202,6 +202,15 @@ func (f *vidRushArtifactFinalizer) Finalize(ctx context.Context, artifact script
 		verified.RootFolderName = subpath[0]
 		verified.DriveSubpath = subpath
 	}
+	// An entity image is an INTERMEDIATE once the caller did not explicitly ask
+	// for a Drive copy: its durable identity is the local content address
+	// (data/cas) and the renderer reads LocalPath directly. Marking the role
+	// here (before Prepare) is what lets the single ArtifactDrivePolicy skip the
+	// 1.744 synchronous Drive uploads measured on 2026-12-01..02, and it keeps
+	// the rollback one env var away (PIPELINE_ARTIFACT_DRIVE_POLICY=all).
+	if isPublishedImageCandidate(candidate) {
+		verified.ArtifactMetadata = entityImageArtifactMetadata(artifact.RequireDrivePublication)
+	}
 	published, err := f.preparation.Prepare(ctx, verified)
 	if err != nil {
 		return scriptpkg.SegmentAssetCandidate{}, err
@@ -256,6 +265,20 @@ func (f *vidRushArtifactFinalizer) Finalize(ctx context.Context, artifact script
 		candidate.IndexStatus = current
 	}
 	return candidate, nil
+}
+
+// entityImageArtifactMetadata classifies an entity image for the single
+// ArtifactDrivePolicy: an explicit upload_to_drive request keeps the historical
+// deliverable classification (the policy then publishes it, whatever the
+// deployment switch says), everything else is an INTERMEDIATE whose durable
+// location is the local content address.
+func entityImageArtifactMetadata(requireDrive bool) map[string]any {
+	if requireDrive {
+		return nil
+	}
+	return map[string]any{
+		finalization.MetadataArtifactRole: string(finalization.RoleIntermediate),
+	}
 }
 
 // entityImageLibraryDestination resolves the canonical image library location of

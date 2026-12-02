@@ -396,6 +396,20 @@ func resolveBuilderMapConfig(item scriptpkg.GenerationItemV2) (builderMapConfig,
 	return cfg, nil
 }
 
+// resolveScriptJSONDrivePublication answers the ONE question the persistence
+// layer asks: must script.json be skipped on Drive? An explicit legacy
+// skip_script_json_drive_publication wins (backward compatibility with payloads
+// that wrote `false` to mean "publish"); otherwise the artifact is local-only
+// unless the caller opted in with publish_script_json_to_drive.
+func resolveScriptJSONDrivePublication(output scriptpkg.OutputSpec) *bool {
+	if output.SkipScriptJSONDrivePublication != nil {
+		explicit := *output.SkipScriptJSONDrivePublication
+		return &explicit
+	}
+	skip := !output.PublishScriptJSONToDrive
+	return &skip
+}
+
 // buildGenerateRequestCore projects the identity, source, media and overlay
 // fields. Output/audio fields are applied by applyBuilderOutput.
 func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.GenerationEnvelopeV2, idempotencyKey string, source contract.Source, languages []contract.Language, sourceLang contract.Language, mapCfg builderMapConfig) contract.GenerateRequest {
@@ -411,7 +425,10 @@ func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.Ge
 		Tone:                           item.Tone,
 		Style:                          item.Style,
 		Render:                         item.Output.Render,
-		SkipScriptJSONDrivePublication: item.Output.SkipScriptJSONDrivePublication,
+		SkipScriptJSONDrivePublication: resolveScriptJSONDrivePublication(item.Output),
+		PublishScriptJSONToDrive:       item.Output.PublishScriptJSONToDrive,
+		PublishFinalAudioToDrive:       item.Output.PublishFinalAudioToDrive,
+		PublishFinalVideoToDrive:       item.Output.PublishFinalVideoToDrive,
 		OverlayBackground:              item.OverlayBackground,
 		OverlayStyle:                   item.OverlayStyle,
 		MapType:                        mapCfg.typ,

@@ -8,6 +8,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"os"
 	"strings"
 
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
@@ -37,12 +38,16 @@ func (f *vidRushArtifactFinalizer) reusePublishedImageByContent(ctx context.Cont
 		// identity: it can never authorize a reuse decision.
 		return scriptpkg.SegmentAssetCandidate{}, false
 	}
+	// The content address is the durable identity. A Drive copy is one possible
+	// location of it, NOT a precondition: since entity images are promoted to
+	// the local CAS and marked intermediate (Drive policy=deliverables), a
+	// perfectly reusable image has no drive_link. Filtering on Drive here made
+	// the same bytes re-download and re-finalize on every run.
 	var assetID, driveLink, driveFileID string
 	err := f.mediaDB.QueryRowContext(ctx, `
 		SELECT id, COALESCE(drive_link, ''), COALESCE(drive_file_id, '')
 		FROM media_assets
 		WHERE content_sha256 = $1
-		  AND (COALESCE(drive_link, '') <> '' OR COALESCE(drive_file_id, '') <> '')
 		  AND COALESCE(deleted_at, '') = ''
 		ORDER BY CASE WHEN id = $2 THEN 0 ELSE 1 END, id
 		LIMIT 1`, contentSHA256, strings.TrimSpace(artifact.Candidate.AssetID)).Scan(&assetID, &driveLink, &driveFileID)
@@ -62,14 +67,20 @@ func (f *vidRushArtifactFinalizer) reusePublishedImageByContent(ctx context.Cont
 		// still needs a navigable link; the id is its canonical form.
 		driveLink = urlutil.DriveFileURL(strings.TrimSpace(driveFileID))
 	}
-	if assetID == "" || driveLink == "" {
+	if assetID == "" {
+		return scriptpkg.SegmentAssetCandidate{}, false
+	}
+	localPath := f.reusableLocalPath(contentSHA256, artifact.LocalPath)
+	if driveLink == "" && localPath == "" {
+		// Neither a Drive locator nor the bytes on this host: the row is a
+		// projection with no current location, so it cannot authorize a reuse.
 		return scriptpkg.SegmentAssetCandidate{}, false
 	}
 	reused := artifact.Candidate
 	reused.AssetID = assetID
 	reused.DriveLink = driveLink
 	reused.ContentSHA256 = contentSHA256
-	reused.LocalPath = artifact.LocalPath
+	reused.LocalPath = localPath
 	reused.MIMEType = firstNonEmpty(artifact.MIMEType, reused.MIMEType, "application/octet-stream")
 	reused.Width, reused.Height, reused.DurationMs = artifact.Width, artifact.Height, artifact.DurationMs
 	reused.AcquisitionStatus = scriptpkg.VidRushStatusAcquired
@@ -85,6 +96,25 @@ func (f *vidRushArtifactFinalizer) reusePublishedImageByContent(ctx context.Cont
 			zap.String("provider", reused.Provider), zap.String("entity", reused.Entity))
 	}
 	return reused, true
+}
+
+// reusableLocalPath returns a local path for the content address: the CAS copy
+// when this host holds it, otherwise the verified download the caller already
+// has. Empty means the bytes are not here (a Drive-only legacy row).
+func (f *vidRushArtifactFinalizer) reusableLocalPath(contentSHA256, verifiedPath string) string {
+	if f.cas != nil {
+		if path, err := f.cas.LocalPath(contentSHA256); err == nil {
+			if info, statErr := os.Stat(path); statErr == nil && !info.IsDir() && info.Size() > 0 {
+				return path
+			}
+		}
+	}
+	if path := strings.TrimSpace(verifiedPath); path != "" {
+		if info, err := os.Stat(path); err == nil && !info.IsDir() && info.Size() > 0 {
+			return path
+		}
+	}
+	return ""
 }
 
 // isPublishedImageCandidate limits content-address reuse to the image families

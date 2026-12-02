@@ -37,7 +37,6 @@ type Runner struct {
 	translator            Translator
 	voiceoverGen          VoiceoverGenerator
 	combinedAudioRenderer CombinedAudioRenderer
-	finalAudioPublisher   FinalAudioPublisher
 	// audioAssetSource turns the run's BGM/SFX asset_ids into verified
 	// local paths + certified durations before the audio plan is compiled.
 	// Nil means the audio intent block is not resolvable — a run that

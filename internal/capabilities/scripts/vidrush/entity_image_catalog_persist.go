@@ -318,10 +318,14 @@ func setEntityImageCatalogCandidateStatus(ctx context.Context, repo entitycatalo
 
 func applyEntityImageCatalogMaterialization(candidate scriptpkg.SegmentAssetCandidate, materialization *entitycatalog.Materialization, contentStore EntityImageContentStore) (scriptpkg.SegmentAssetCandidate, bool) {
 	if materialization == nil || materialization.Status != entitycatalog.MaterializationStatusMaterialized ||
-		strings.TrimSpace(materialization.AssetID) == "" || strings.TrimSpace(materialization.DriveLink) == "" ||
+		strings.TrimSpace(materialization.AssetID) == "" ||
 		strings.TrimSpace(materialization.ContentSHA256) == "" {
 		return candidate, false
 	}
+	// A Drive copy is optional: a CAS-only materialization is durable exactly
+	// like a Drive one, and its LocalPath is resolved from the content address
+	// below. Requiring DriveLink here discarded every image the new policy kept
+	// local, which made a warm run re-download them forever.
 	candidate.AssetID = materialization.AssetID
 	candidate.DriveLink = materialization.DriveLink
 	candidate.ContentSHA256 = materialization.ContentSHA256
@@ -333,6 +337,11 @@ func applyEntityImageCatalogMaterialization(candidate scriptpkg.SegmentAssetCand
 	// re-download a copy that is already local. A miss leaves the path empty
 	// and the normal materializer falls back to the Drive copy.
 	candidate.LocalPath = resolveMaterializedImageLocalPath(contentStore, materialization.ContentSHA256)
+	if strings.TrimSpace(candidate.DriveLink) == "" && strings.TrimSpace(candidate.LocalPath) == "" {
+		// The catalog row names a durable asset, but neither locator is
+		// available on this host: this is not a reusable materialization.
+		return candidate, false
+	}
 	candidate.RightsStatus = "unknown_allowed"
 	candidate.AcquisitionStatus = scriptpkg.VidRushStatusAcquired
 	candidate.VerificationStatus = scriptpkg.VidRushStatusVerified

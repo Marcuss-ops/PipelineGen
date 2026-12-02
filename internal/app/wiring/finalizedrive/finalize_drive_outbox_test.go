@@ -18,6 +18,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
 	infraartifacts "github.com/Marcuss-ops/PipelineGen/internal/platform/artifactstaging"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/cas"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	outboxevents "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outboxevents"
 	"go.uber.org/zap"
 )
@@ -78,10 +79,18 @@ var _ persistence.AssetMutator = (*stubAssetMutator)(nil)
 
 func stagedDeliveryFixture(t *testing.T) (*cas.Store, string, []byte) {
 	t.Helper()
+	store, sha, content, _ := stagedDeliveryFixtureUnder(t, "cas")
+	return store, sha, content
+}
+
+// stagedDeliveryFixtureUnder stages one certified object under a named root and
+// returns that root so a test can assert on the managed staging directory.
+func stagedDeliveryFixtureUnder(t *testing.T, name string) (*cas.Store, string, []byte, string) {
+	t.Helper()
 	content := []byte(`{"title":"golden"}`)
 	sum := sha256.Sum256(content)
 	sha := hex.EncodeToString(sum[:])
-	root := filepath.Join(t.TempDir(), "cas")
+	root := filepath.Join(t.TempDir(), name)
 	stager, err := infraartifacts.NewLocalStore(infraartifacts.Config{Workspace: filepath.Join(root, ".staging")})
 	if err != nil {
 		t.Fatal(err)
@@ -93,7 +102,7 @@ func stagedDeliveryFixture(t *testing.T) (*cas.Store, string, []byte) {
 	if _, err := store.Put(context.Background(), strings.NewReader(string(content))); err != nil {
 		t.Fatal(err)
 	}
-	return store, sha, content
+	return store, sha, content, root
 }
 
 func deliveryEvent(t *testing.T, req finalization.FinalizeDriveDeliveryRequest) outboxevents.Event {
@@ -109,7 +118,7 @@ func TestFinalizeDriveDeliveryHandler_PublishesAndReconciles(t *testing.T) {
 	store, sha, content := stagedDeliveryFixture(t)
 	preparation := &stubPreparation{}
 	mutator := &stubAssetMutator{}
-	handler, err := newFinalizeDriveDeliveryHandler(preparation, mutator, store, nil, nil, zap.NewNop())
+	handler, err := newFinalizeDriveDeliveryHandler(preparation, mutator, store, nil, "", nil, nil, nil, zap.NewNop())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -153,11 +162,68 @@ func TestFinalizeDriveDeliveryHandler_PublishesAndReconciles(t *testing.T) {
 	}
 }
 
+// TestFinalizeDriveDeliveryHandler_ReleasesStagedCopyOnceDelivered is Ticket
+// 06: the ephemeral staged copy is removed as soon as Drive confirmed the
+// upload, so <data>/finalize-staging returns to zero instead of accumulating
+// one 200–452 MB file per job.
+func TestFinalizeDriveDeliveryHandler_ReleasesStagedCopyOnceDelivered(t *testing.T) {
+	store, sha, content, root := stagedDeliveryFixtureUnder(t, "finalize-staging")
+	handler, err := newFinalizeDriveDeliveryHandler(&stubPreparation{}, &stubAssetMutator{}, store, nil, root, nil, nil, nil, zap.NewNop())
+	if err != nil {
+		t.Fatal(err)
+	}
+	req := finalization.NewFinalizeDriveDeliveryRequest(finalization.FinalizeDriveDeliveryRequest{
+		JobID: "job-1", AssetID: "job-1:final_video", ArtifactID: "job-1:final_video",
+		Kind: finalization.KindVideo, Filename: "final.mp4", MIMEType: "video/mp4",
+		SHA256: sha, SizeBytes: int64(len(content)), IdempotencyKey: "job-1:final_video",
+		Requirement: finalization.ArtifactRequirementRequired, StorageKey: sha,
+	})
+	objectPath, err := store.LocalPath(sha)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := handler.Handle(context.Background(), deliveryEvent(t, req)); err != nil {
+		t.Fatalf("Handle: %v", err)
+	}
+	if _, statErr := os.Stat(objectPath); !os.IsNotExist(statErr) {
+		t.Fatalf("the staged copy must be gone after delivery (stat err=%v)", statErr)
+	}
+}
+
+// TestStorageKeyStillPending keeps a shared staged copy alive until the last
+// intent completes, and ignores the currently processed event.
+func TestStorageKeyStillPending(t *testing.T) {
+	other := outboxevents.Event{ID: 8, PayloadJSON: `{"storage_key":"abc"}`}
+	current := outboxevents.Event{ID: 7, PayloadJSON: `{"storage_key":"abc"}`}
+	if !storageKeyStillPending([]outboxevents.Event{current, other}, 7, "abc") {
+		t.Fatal("a second pending intent with the same storage key must keep the copy")
+	}
+	if storageKeyStillPending([]outboxevents.Event{current}, 7, "abc") {
+		t.Fatal("the currently processed event must not keep its own bytes alive")
+	}
+	if storageKeyStillPending([]outboxevents.Event{{ID: 9, PayloadJSON: `not-json`}}, 7, "abc") {
+		t.Fatal("an undecodable payload is not a reference")
+	}
+}
+
+// TestFinalizeDriveStagingDirIsNotTheCASTree pins the isolation: staging must
+// never share <data>/cas with the durable entity-image cache.
+func TestFinalizeDriveStagingDirIsNotTheCASTree(t *testing.T) {
+	cfg := &config.Config{}
+	staging := FinalizeDriveStagingDir(cfg)
+	if staging == "" || !strings.HasSuffix(filepath.ToSlash(staging), "/finalize-staging") {
+		t.Fatalf("staging dir = %q, want a dedicated finalize-staging root", staging)
+	}
+	if strings.HasSuffix(filepath.ToSlash(staging), "/cas") {
+		t.Fatalf("staging dir = %q, must not be the CAS root", staging)
+	}
+}
+
 func TestFinalizeDriveDeliveryHandler_FailsClosedOnInvalidPayload(t *testing.T) {
 	store, sha, content := stagedDeliveryFixture(t)
 	preparation := &stubPreparation{}
 	mutator := &stubAssetMutator{}
-	handler, err := newFinalizeDriveDeliveryHandler(preparation, mutator, store, nil, nil, zap.NewNop())
+	handler, err := newFinalizeDriveDeliveryHandler(preparation, mutator, store, nil, "", nil, nil, nil, zap.NewNop())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -179,7 +245,7 @@ func TestFinalizeDriveDeliveryHandler_MissingObjectFails(t *testing.T) {
 	store, sha, content := stagedDeliveryFixture(t)
 	preparation := &stubPreparation{}
 	mutator := &stubAssetMutator{}
-	handler, err := newFinalizeDriveDeliveryHandler(preparation, mutator, store, nil, nil, zap.NewNop())
+	handler, err := newFinalizeDriveDeliveryHandler(preparation, mutator, store, nil, "", nil, nil, nil, zap.NewNop())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -198,7 +264,7 @@ func TestFinalizeDriveDeliveryHandler_MissingObjectFails(t *testing.T) {
 
 func TestRegisterFinalizeDriveDeliveryHandler_RequiresRegistry(t *testing.T) {
 	store, _, _ := stagedDeliveryFixture(t)
-	if err := RegisterFinalizeDriveDeliveryHandler(nil, &stubPreparation{}, &stubAssetMutator{}, store, nil, nil, zap.NewNop()); err == nil {
+	if err := RegisterFinalizeDriveDeliveryHandler(nil, &stubPreparation{}, &stubAssetMutator{}, store, nil, "", nil, nil, nil, zap.NewNop()); err == nil {
 		t.Fatal("nil registry must fail closed at composition time")
 	}
 }
@@ -226,7 +292,7 @@ func TestFinalizeDriveOutboxRegistry_SplitJobsPlane(t *testing.T) {
 	// registry — the exact lookup the pool performs at dispatch time.
 	store, _, _ := stagedDeliveryFixture(t)
 	selected := FinalizeDriveOutboxRegistry(eventsRegistry, jobsRegistry, true)
-	if err := RegisterFinalizeDriveDeliveryHandler(selected, &stubPreparation{}, &stubAssetMutator{}, store, nil, nil, zap.NewNop()); err != nil {
+	if err := RegisterFinalizeDriveDeliveryHandler(selected, &stubPreparation{}, &stubAssetMutator{}, store, nil, "", nil, nil, nil, zap.NewNop()); err != nil {
 		t.Fatalf("register on selected registry: %v", err)
 	}
 	if _, ok := selected.Get(finalization.EventFinalizeDriveDeliveryRequested); !ok {

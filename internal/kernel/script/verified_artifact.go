@@ -26,4 +26,12 @@ type VerifiedArtifact struct {
 	// OutputDriveSubpath is the deterministic child path below
 	// OutputDriveFolderID (for example: title/language/images).
 	OutputDriveSubpath []string
+	// RequireDrivePublication is the caller's explicit request for a Google
+	// Drive copy (media_plan.extraction.entity_images.upload_to_drive). An
+	// entity image is otherwise an INTERMEDIATE: its durable identity is the
+	// local content address (data/cas), which the renderer reads directly, so
+	// copying it to Drive is pure latency. The finalizer marks it
+	// finalization.RoleIntermediate and the artifact drive policy decides
+	// whether that role still needs Drive (rollback: PIPELINE_ARTIFACT_DRIVE_POLICY=all).
+	RequireDrivePublication bool
 }

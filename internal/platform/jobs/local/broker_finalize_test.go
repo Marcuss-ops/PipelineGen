@@ -110,10 +110,11 @@ var _ job.Store = (*stubJobStore)(nil)
 // observe the publisher state at the exact moment the single SQLite TX
 // commits; gotIDs captures the artifact order the finalizer received.
 type stubJobFinalizer struct {
-	calls  int
-	refs   []finalization.ArtifactRef
-	before func()
-	gotIDs []string
+	calls         int
+	refs          []finalization.ArtifactRef
+	before        func()
+	gotIDs        []string
+	lastArtifacts []finalization.PublishedArtifact
 }
 
 func (f *stubJobFinalizer) CompleteWithArtifacts(_ context.Context, req finalization.FinalizationRequest) (*finalization.FinalizationResult, error) {
@@ -122,6 +123,7 @@ func (f *stubJobFinalizer) CompleteWithArtifacts(_ context.Context, req finaliza
 	}
 	f.calls++
 	f.gotIDs = make([]string, len(req.Artifacts))
+	f.lastArtifacts = append([]finalization.PublishedArtifact(nil), req.Artifacts...)
 	for i, a := range req.Artifacts {
 		f.gotIDs[i] = a.ArtifactID
 	}
@@ -355,6 +357,65 @@ func brokerForFinalize(prep finalization.ArtifactPreparationService, fin *stubJo
 		finalizer:   fin,
 		preparation: prep,
 		log:         zap.NewNop(),
+	}
+}
+
+// TestBroker_CompleteWithArtifacts_AcceptsPrepublishedArtifactWithoutLocalPath
+// is Ticket 04's direct-delivery fix: the Master 51 publishes the composite to
+// Drive itself, so the Producer holds only the Drive identity + sha256. The
+// broker used to fail with "no local path for canonical publication" the moment
+// VELOX_FINAL_JOB_DRIVE_DESTINATION_ID was enabled.
+func TestBroker_CompleteWithArtifacts_AcceptsPrepublishedArtifactWithoutLocalPath(t *testing.T) {
+	sha := strings.Repeat("b", 64)
+	stagedBytes, err := json.Marshal(remote.StagedArtifacts{{
+		ArtifactID:  "job-prepublished:final_video",
+		Destination: "youtube_clip",
+		Path:        "", // never downloaded: the Master delivered directly
+		Filename:    "Titolo.mp4",
+		MIMEType:    "video/mp4",
+		SizeBytes:   1234,
+		SHA256:      sha,
+		Required:    true,
+		DriveGroup:  "job-prepublished",
+		ArtifactMetadata: map[string]any{
+			finalization.DrivePublicationMetadataKey: finalization.DrivePublicationPublished,
+			"drive_file_id":                          "drive-file-direct",
+			"drive_link":                             "https://drive.example/direct",
+		},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	publisher := &failPublisher{failOn: 1}
+	fin := &stubJobFinalizer{}
+	b := &Broker{
+		jobs: &stubJobStore{job: &job.Job{
+			ID: "job-prepublished", Type: job.TypeScriptGenerate, WorkerID: "w-1", LeaseID: "lease-1",
+			Revision: 3, RetryCount: 0,
+		}},
+		finalizer:   fin,
+		preparation: assetfinalizer.NewArtifactPreparation(publisher, nil),
+		log:         zap.NewNop(),
+	}
+
+	if _, err := b.CompleteWithArtifacts(context.Background(), appjobs.CompleteWithArtifactsCommand{
+		WorkerID: "w-1", LeaseID: "lease-1", JobID: "job-prepublished", ExpectedRevision: 3,
+		StagedArtifacts: stagedBytes,
+	}); err != nil {
+		t.Fatalf("CompleteWithArtifacts: %v", err)
+	}
+	if got := publisher.callCount(); got != 0 {
+		t.Fatalf("publisher calls = %d, want 0 (already published by the Master)", got)
+	}
+	if fin.calls != 1 || len(fin.gotIDs) != 1 || fin.gotIDs[0] != "job-prepublished:final_video" {
+		t.Fatalf("finalizer received %+v, want the prepublished artifact", fin.gotIDs)
+	}
+	published := fin.lastArtifacts[0]
+	if published.Location.Provider != "drive" || published.Location.FileID != "drive-file-direct" || published.Location.Action != finalization.PublishReused {
+		t.Fatalf("location = %+v, want the reused Drive identity", published.Location)
+	}
+	if published.SHA256 != sha {
+		t.Fatalf("sha256 = %q, want the certified content address", published.SHA256)
 	}
 }
 

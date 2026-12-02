@@ -406,6 +406,13 @@ func (r *vidRushMaterializationRun) finalizeMaterializationCandidate(ctx context
 	// run bundle and published by the finalizer into the canonical image
 	// library (<ImagesRootFolder>/<canonical-entity-slug>/<file>).
 	verified = routeGenerationOutputToPlanBundle(r.plan, verified)
+	// Carry the caller's explicit Drive intent (entity_images.upload_to_drive)
+	// so the finalizer can classify an image as intermediate when it was NOT
+	// requested. Without it the policy cannot distinguish "no Drive" from
+	// "forgot to say" and must keep uploading.
+	if r.plan != nil {
+		verified.RequireDrivePublication = r.plan.MediaPlan.Extraction.EntityImages.UploadToDrive
+	}
 	// The provider wrote the acquired bytes into os.TempDir. Once the finalizer
 	// has promoted them into the content-addressed store (and only then) the
 	// download is disposable; the helper compares the two paths itself.
@@ -447,13 +454,13 @@ func (r *vidRushMaterializationRun) finalizeMaterializationCandidate(ctx context
 	if item.isImage && readyVidRushCandidate(persisted) {
 		r.markReadyImage(state, persisted)
 	}
-	if key := vidRushCandidateIdentity(persisted); key != "" && strings.TrimSpace(persisted.PersistenceStatus) == scriptpkg.VidRushStatusPersisted && strings.TrimSpace(persisted.DriveLink) != "" {
+	if key := vidRushCandidateIdentity(persisted); key != "" && strings.TrimSpace(persisted.PersistenceStatus) == scriptpkg.VidRushStatusPersisted && hasDurableImageLocation(persisted) {
 		cacheStore(vidrushMaterializedCache, key, persisted)
 		if cacheErr := storeVidRushPersistentJSON(ctx, r.processor.cache, "materialized", key, persisted); cacheErr != nil {
 			r.warnings = append(r.warnings, fmt.Sprintf("vidrush_materialization: durable cache write %s: %v", key, cacheErr))
 		}
 	}
-	if cacheKey != "" && strings.TrimSpace(persisted.PersistenceStatus) == scriptpkg.VidRushStatusPersisted && strings.TrimSpace(persisted.DriveLink) != "" {
+	if cacheKey != "" && strings.TrimSpace(persisted.PersistenceStatus) == scriptpkg.VidRushStatusPersisted && hasDurableImageLocation(persisted) {
 		cacheStore(vidrushMaterializedCache, cacheKey, persisted)
 		if cacheErr := storeVidRushPersistentJSON(ctx, r.processor.cache, "materialized", cacheKey, persisted); cacheErr != nil {
 			r.warnings = append(r.warnings, fmt.Sprintf("vidrush_materialization: durable cache write %s: %v", cacheKey, cacheErr))

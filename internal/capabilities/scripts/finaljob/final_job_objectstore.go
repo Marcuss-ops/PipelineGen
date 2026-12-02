@@ -51,7 +51,7 @@ func signStoredFinalJobObject(_ string, storageKey, sha string, sizeBytes int64)
 	if len(secret) < 32 {
 		return nil, fmt.Errorf("OBJECTSTORE_SIGNING_SECRET must contain at least 32 characters")
 	}
-	expires := time.Now().Add(7 * 24 * time.Hour).Unix()
+	expires := time.Now().Add(finalJobObjectStoreURLTTL()).Unix()
 	objectPath := "/objects/" + sha
 	message := fmt.Sprintf("GET\n%s\n%d", objectPath, expires)
 	mac := hmac.New(digest.NewSHA256, []byte(secret))
@@ -205,6 +205,67 @@ func finalJobPrivateObjectStoreURL() string {
 		return config.LoopbackURLPrefix + "9000"
 	}
 	return storeURL
+}
+
+// finalJobObjectStoreURLTTL reads VELOX_OBJECTSTORE_URL_TTL: how long a signed
+// download link stays valid. The 7-day historical value kept links alive long
+// after the Master had consumed (and the sweeper had removed) the bytes. Six
+// hours covers the render plus the 15-minute queue budget and retries without
+// minting a week-long capability. Values are clamped to [30m, 48h]; a malformed
+// value falls back to the default rather than failing a job.
+func finalJobObjectStoreURLTTL() time.Duration {
+	const (
+		defaultTTL = 6 * time.Hour
+		minimumTTL = 30 * time.Minute
+		maximumTTL = 48 * time.Hour
+	)
+	raw := strings.TrimSpace(os.Getenv("VELOX_OBJECTSTORE_URL_TTL"))
+	if raw == "" {
+		return defaultTTL
+	}
+	parsed, err := time.ParseDuration(raw)
+	if err != nil || parsed <= 0 {
+		return defaultTTL
+	}
+	if parsed < minimumTTL {
+		return minimumTTL
+	}
+	if parsed > maximumTTL {
+		return maximumTTL
+	}
+	return parsed
+}
+
+// DeleteFinalJobObject releases one one-shot object (the final audio master)
+// after the Master confirmed the mux. It is BEST-EFFORT by contract: a 404 means
+// the object is already gone (the sweeper got there first), a timeout means the
+// store is slow, and neither is a reason to fail a finished job. Only a
+// malformed content address is reported, because that is a programming error.
+func DeleteFinalJobObject(ctx context.Context, sha string) error {
+	sha = strings.ToLower(strings.TrimSpace(sha))
+	if len(sha) != 64 {
+		return fmt.Errorf("delete objectstore asset: %q is not a sha256 content address", sha)
+	}
+	storeURL := finalJobPrivateObjectStoreURL()
+	reqCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(reqCtx, http.MethodDelete, storeURL+"/objects/"+sha, nil)
+	if err != nil {
+		return fmt.Errorf("build objectstore delete: %w", err)
+	}
+	if token := strings.TrimSpace(os.Getenv("OBJECTSTORE_TOKEN")); token != "" {
+		req.Header.Set("Authorization", "Bearer "+token)
+	}
+	resp, err := finalJobObjectStoreHeadClient.Do(req)
+	if err != nil {
+		// Slow or unreachable store: the TTL sweeper owns the object now.
+		return nil
+	}
+	// Any status is terminal for this release attempt: 204 removed it, 404 means
+	// it was already gone, and an auth/server error will be retried by the
+	// sweeper. The finished job must not fail on a cleanup call.
+	_ = resp.Body.Close()
+	return nil
 }
 
 func FinalJobObjectStoreConfigured() bool {

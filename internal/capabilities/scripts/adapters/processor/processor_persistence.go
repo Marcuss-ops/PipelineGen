@@ -71,6 +71,7 @@ var (
 	BuildManifestV2                      = artifactstore.BuildManifestV2
 	PersistGeneratedArtifacts            = artifactstore.PersistGeneratedArtifacts
 	PersistGeneratedArtifactsWithOptions = artifactstore.PersistGeneratedArtifactsWithOptions
+	PersistOptionsFromFlags              = artifactstore.PersistOptionsFromFlags
 )
 
 // Compatibility aliases for the reconciliation and voiceover families. The

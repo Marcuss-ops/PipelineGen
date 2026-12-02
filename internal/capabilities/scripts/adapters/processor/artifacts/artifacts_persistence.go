@@ -47,6 +47,32 @@ func PersistGeneratedArtifacts(
 // artifact manifest and bytes.
 type PersistOptions struct {
 	SkipScriptJSONDrivePublication bool
+	// PublishFinalAudioToDrive is the explicit opt-in for the certified master's
+	// Drive copy. Default false: a final job hands the certified audio bytes to
+	// the Master 51 through the HTTPS ObjectStore handoff, so a Drive upload is
+	// a 37–46 MB round-trip with no reader (46 in two days). The artifact stays
+	// local and is recorded as delivery_status=local_only.
+	PublishFinalAudioToDrive bool
+	// PublishFinalVideoToDrive is the explicit opt-in for the composite's Drive
+	// copy when the plan did not resolve a delivery folder. Without it (and
+	// without render.drive_folder_id) the video stays local; it must never
+	// fall back to the youtube_clip catalog folder.
+	PublishFinalVideoToDrive bool
+}
+
+// PersistOptionsFromFlags projects the request-level delivery flags onto the
+// persistence options. A nil skip flag means "not stated" and therefore keeps
+// the local-only default.
+func PersistOptionsFromFlags(skipScriptJSON *bool, publishFinalAudio, publishFinalVideo bool) PersistOptions {
+	options := PersistOptions{
+		PublishFinalAudioToDrive: publishFinalAudio,
+		PublishFinalVideoToDrive: publishFinalVideo,
+		// An unstated flag means "local only": the builder resolves the
+		// pointer for every real request, so nil at this boundary is a caller
+		// that did not opt in, not a request to publish.
+		SkipScriptJSONDrivePublication: skipScriptJSON == nil || *skipScriptJSON,
+	}
+	return options
 }
 
 // PersistGeneratedArtifactsWithOptions writes the canonical artifact sidecar
@@ -91,7 +117,7 @@ func PersistGeneratedArtifactsWithOptions(
 	artifacts = append(artifacts, scriptArtifact)
 
 	if result.AudioMode == "COMBINED_TIMELINE" {
-		audioArtifact, err := persistFinalAudioArtifact(outDir, result, language)
+		audioArtifact, err := persistFinalAudioArtifact(outDir, result, language, options.PublishFinalAudioToDrive)
 		if err != nil {
 			return nil, err
 		}
@@ -101,7 +127,7 @@ func PersistGeneratedArtifactsWithOptions(
 	// The local lane's joined video is the job's deliverable when no remote
 	// master exists. A remote master wins when both exist.
 	if result.RemoteFinalVideo == nil && result.LocalFinalVideo != nil {
-		videoArtifact, err := persistLocalFinalVideoArtifact(jobID, result, language)
+		videoArtifact, err := persistLocalFinalVideoArtifact(jobID, result, language, options.PublishFinalVideoToDrive)
 		if err != nil {
 			return nil, err
 		}
@@ -109,7 +135,7 @@ func PersistGeneratedArtifactsWithOptions(
 	}
 
 	if result.RemoteFinalVideo != nil {
-		videoArtifact, present, err := persistRemoteFinalVideoArtifact(jobID, result, language)
+		videoArtifact, present, err := persistRemoteFinalVideoArtifact(jobID, result, language, options.PublishFinalVideoToDrive)
 		if err != nil {
 			return nil, err
 		}
@@ -190,7 +216,7 @@ func validateCertifiedFinalAudio(result *domainScript.GenerationResult, fs *file
 	return info, sourceSHA, nil
 }
 
-func persistFinalAudioArtifact(outDir string, result *domainScript.GenerationResult, language string) (job.Artifact, error) {
+func persistFinalAudioArtifact(outDir string, result *domainScript.GenerationResult, language string, publishToDrive bool) (job.Artifact, error) {
 	fs := filesystem.NewOS()
 	sourceInfo, sourceSHA, err := validateCertifiedFinalAudio(result, fs)
 	if err != nil {
@@ -214,12 +240,20 @@ func persistFinalAudioArtifact(outDir string, result *domainScript.GenerationRes
 	result.FinalAudio.Path = finalPath
 	result.FinalAudio.SizeBytes = info.Size()
 	result.FinalAudio.FinalAudioSHA256 = sourceSHA
+	metadata := finalAudioMetadata(result, language)
+	// The Drive publication is opt-in. Marking it disabled HERE is what stops
+	// the broker from staging a 40 MB copy into the CAS and emitting a
+	// finalize.drive_delivery event for a master no consumer reads from Drive.
+	// The broker already understands drive_publication=disabled natively.
+	if !publishToDrive {
+		metadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationDisabled
+	}
 	return job.Artifact{
 		ID: result.FinalAudio.AssetID, Kind: job.ArtifactKindFinalAudio,
 		Path: finalPath, Filename: "final_audio.m4a", MIMEType: "audio/mp4",
 		SizeBytes: info.Size(), SHA256: sourceSHA, Required: true,
 		DriveLanguage:    language,
-		ArtifactMetadata: finalAudioMetadata(result, language),
+		ArtifactMetadata: metadata,
 	}, nil
 }
 
@@ -249,7 +283,7 @@ func finalAudioMetadata(result *domainScript.GenerationResult, language string) 
 
 // persistLocalFinalVideoArtifact registers the job's own joined video exactly
 // like a remote master, with deferred Drive publication.
-func persistLocalFinalVideoArtifact(jobID string, result *domainScript.GenerationResult, language string) (job.Artifact, error) {
+func persistLocalFinalVideoArtifact(jobID string, result *domainScript.GenerationResult, language string, publishToDrive bool) (job.Artifact, error) {
 	local := result.LocalFinalVideo
 	videoPath := strings.TrimSpace(local.Path)
 	if videoPath == "" {
@@ -270,15 +304,23 @@ func persistLocalFinalVideoArtifact(jobID string, result *domainScript.Generatio
 		return job.Artifact{}, fmt.Errorf("artifacts_persistence: local final video hash mismatch")
 	}
 	metadata := map[string]any{
-		"source":                                 "overlay_join",
-		"joined_items":                           local.JoinedItems,
-		"plan_items":                             local.PlanItems,
-		"width":                                  local.Width,
-		"height":                                 local.Height,
-		"fps":                                    local.FPS,
-		"duration_us":                            local.DurationUS,
-		finalization.DrivePublicationMetadataKey: finalization.DrivePublicationDeferred,
+		"source":       "overlay_join",
+		"joined_items": local.JoinedItems,
+		"plan_items":   local.PlanItems,
+		"width":        local.Width,
+		"height":       local.Height,
+		"fps":          local.FPS,
+		"duration_us":  local.DurationUS,
 	}
+	// A local joined video is a deliverable only when the caller asked for a
+	// Drive copy. Deferring it unconditionally sent 200–452 MB into the CAS and
+	// then into the youtube_clip catalog folder, which is where source clips
+	// live — never where a finished video belongs.
+	drivePublication := finalization.DrivePublicationDisabled
+	if publishToDrive {
+		drivePublication = finalization.DrivePublicationDeferred
+	}
+	metadata[finalization.DrivePublicationMetadataKey] = drivePublication
 	for key, value := range languageRoutingMetadata(language) {
 		metadata[key] = value
 	}
@@ -293,7 +335,7 @@ func persistLocalFinalVideoArtifact(jobID string, result *domainScript.Generatio
 // persistRemoteFinalVideoArtifact registers the downloaded composite master.
 // An empty path with a downloadable URL is a hard failure; an empty opaque URL
 // carries no artifact. The bool reports whether an artifact was produced.
-func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.GenerationResult, language string) (job.Artifact, bool, error) {
+func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.GenerationResult, language string, publishToDrive bool) (job.Artifact, bool, error) {
 	remote := result.RemoteFinalVideo
 	artifactPath := strings.TrimSpace(remote.Path)
 	if artifactPath == "" {
@@ -302,12 +344,12 @@ func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.Generati
 				return job.Artifact{}, false, fmt.Errorf("artifacts_persistence: prepublished remote final video %s lacks verified size or sha256", remote.JobID)
 			}
 			metadata := map[string]any{
-				"remote_job_id":     remote.JobID,
-				"artifact_url":      remote.ArtifactURL,
-				"drive_file_id":     remote.DriveFileID,
-				"drive_link":        remote.ArtifactURL,
-				"delivery_status":   "SUCCEEDED",
-				"drive_publication": "published",
+				"remote_job_id":                          remote.JobID,
+				"artifact_url":                           remote.ArtifactURL,
+				"drive_file_id":                          remote.DriveFileID,
+				"drive_link":                             remote.ArtifactURL,
+				"delivery_status":                        "SUCCEEDED",
+				finalization.DrivePublicationMetadataKey: finalization.DrivePublicationPublished,
 			}
 			for key, value := range languageRoutingMetadata(language) {
 				metadata[key] = value
@@ -342,15 +384,23 @@ func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.Generati
 		return job.Artifact{}, false, fmt.Errorf("artifacts_persistence: remote final video hash mismatch")
 	}
 	metadata := map[string]any{
-		"remote_job_id":                          remote.JobID,
-		"artifact_url":                           remote.ArtifactURL,
-		finalization.DrivePublicationMetadataKey: finalization.DrivePublicationDeferred,
+		"remote_job_id": remote.JobID,
+		"artifact_url":  remote.ArtifactURL,
 	}
-	// Pin the exact job folder resolved by the render plan. Without it a video
-	// artifact falls back to the generic youtube_clip tree.
-	if folderID := strings.TrimSpace(remote.DriveFolderID); folderID != "" {
+	// The Drive delivery is strictly conditional: a resolved destination folder
+	// (render.drive_folder_id) OR the explicit publish flag. Without one the
+	// video stays local — and it is NEVER deferred into the youtube_clip
+	// catalog folder, which is a source library, not a delivery surface.
+	folderID := strings.TrimSpace(remote.DriveFolderID)
+	switch {
+	case folderID != "":
 		metadata["resolved_folder_id"] = folderID
 		metadata["drive_folder_id"] = folderID
+		metadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationDeferred
+	case publishToDrive:
+		metadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationDeferred
+	default:
+		metadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationDisabled
 	}
 	return job.Artifact{
 		ID: jobID + ":final_video", Kind: job.ArtifactKindFinalVideo,

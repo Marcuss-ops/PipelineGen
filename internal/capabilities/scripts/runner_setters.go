@@ -233,14 +233,6 @@ func (r *Runner) OverlayBackgroundSource() OverlayBackgroundSource {
 	return r.overlayBackgroundSource
 }
 
-// SetFinalAudioPublisher wires the canonical delivery publisher used to make
-// the certified full-audio Drive link available to the document phase.
-func (r *Runner) SetFinalAudioPublisher(publisher FinalAudioPublisher) {
-	if r != nil {
-		r.finalAudioPublisher = publisher
-	}
-}
-
 // SetFinalAudioCacheDir enables cross-run reuse of a certified master keyed by
 // the compiled audio plan. An empty directory (or an explicit "off") disables
 // the cache, which is how an A/B run measures it. Nil-safe.

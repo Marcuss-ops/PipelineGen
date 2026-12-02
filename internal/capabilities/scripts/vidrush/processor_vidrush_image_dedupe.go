@@ -47,8 +47,9 @@ func dedupeMaterializedImagesAcrossSegments(plan *scriptpkg.ResolvedGenerationPl
 					continue
 				}
 				// Only a materialized candidate can replace a selected image:
-				// the overlay needs the durable Drive/content address.
-				if candidate.DriveLink == "" || len(candidate.ContentSHA256) != 64 {
+				// the overlay needs a durable content-addressed location, which is
+				// a Drive copy OR the local CAS object (CAS-first).
+				if !hasDurableImageLocation(candidate) {
 					continue
 				}
 				seen[key] = struct{}{}

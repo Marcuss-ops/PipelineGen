@@ -11,7 +11,7 @@ import (
 func TestAttachFinalJobDriveDeliveryPlanUsesOnlyConfiguredDestinationID(t *testing.T) {
 	t.Setenv("VELOX_FINAL_JOB_DRIVE_DESTINATION_ID", "drive-destination-77")
 	prepare := scriptgen.FinalJobPrepareV1{}
-	attachFinalJobDriveDeliveryPlan(&prepare)
+	attachFinalJobDriveDeliveryPlan(&prepare, true)
 	if len(prepare.DeliveryPlan) != 1 || prepare.DeliveryPlan[0].DestinationID != "drive-destination-77" {
 		t.Fatalf("delivery plan = %+v", prepare.DeliveryPlan)
 	}
@@ -27,10 +27,29 @@ func TestAttachFinalJobDriveDeliveryPlanUsesOnlyConfiguredDestinationID(t *testi
 	}
 }
 
+// TestAttachFinalJobDriveDeliveryPlanRequiresAPayloadRequest is the delivery
+// contract: the configured destination is WHERE a file would go, never WHY one
+// is created. A certification/URL-only run must create no Drive file.
+func TestAttachFinalJobDriveDeliveryPlanRequiresAPayloadRequest(t *testing.T) {
+	t.Setenv("VELOX_FINAL_JOB_DRIVE_DESTINATION_ID", "drive-destination-77")
+	prepare := scriptgen.FinalJobPrepareV1{}
+	request := scriptgen.GenerateRequest{}
+	attachFinalJobDriveDeliveryPlan(&prepare, finalJobDriveDeliveryRequested(request))
+	if len(prepare.DeliveryPlan) != 0 {
+		t.Fatalf("delivery plan = %+v, want unset without a payload request", prepare.DeliveryPlan)
+	}
+
+	request.PublishFinalVideoToDrive = true
+	attachFinalJobDriveDeliveryPlan(&prepare, finalJobDriveDeliveryRequested(request))
+	if len(prepare.DeliveryPlan) != 1 {
+		t.Fatalf("delivery plan = %+v, want the explicit opt-in to attach it", prepare.DeliveryPlan)
+	}
+}
+
 func TestAttachFinalJobDriveDeliveryPlanRemainsUnsetWithoutDestination(t *testing.T) {
 	t.Setenv("VELOX_FINAL_JOB_DRIVE_DESTINATION_ID", "")
 	prepare := scriptgen.FinalJobPrepareV1{}
-	attachFinalJobDriveDeliveryPlan(&prepare)
+	attachFinalJobDriveDeliveryPlan(&prepare, true)
 	if len(prepare.DeliveryPlan) != 0 {
 		t.Fatalf("delivery plan = %+v, want unset for compatibility", prepare.DeliveryPlan)
 	}

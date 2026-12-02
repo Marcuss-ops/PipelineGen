@@ -58,7 +58,9 @@ for unit in \
   pipelinegen.service \
   pipelinegen-worker.service \
   chronon3d.service \
-  chronon3d-b.service; do
+  chronon3d-b.service \
+  pipelinegen-scratch-gc.service \
+  pipelinegen-scratch-gc.timer; do
   render "$HERE/$unit" "$DEST/$unit"
 done
 

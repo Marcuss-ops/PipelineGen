@@ -8,7 +8,6 @@
 package wiring
 
 import (
-	"database/sql"
 	"fmt"
 	"path/filepath"
 	"time"
@@ -16,19 +15,16 @@ import (
 	wiringaudio "github.com/Marcuss-ops/PipelineGen/internal/app/modules/audio"
 	mediasub "github.com/Marcuss-ops/PipelineGen/internal/app/modules/media"
 	scriptwiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/script"
-	vowiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/voiceover"
 	assetspersistence "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	capcheckpoint "github.com/Marcuss-ops/PipelineGen/internal/capabilities/checkpoint"
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	documentadapters "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/rustexec"
 	sqlitecheckpoint "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/checkpoint"
 	scriptjobs "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/jobregistry"
 	sqlitescripts "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/scripts"
-	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"go.uber.org/zap"
 )
 
@@ -121,28 +117,6 @@ func wireScriptGenerationSemanticAnalyzer(runner *scriptgen.Runner, cfg *config.
 // audio publisher and the cross-run master cache.
 func wireScriptGenerationAudioAssets(runner *scriptgen.Runner, cfg *config.Config, root *ComposeRoot, committer assetspersistence.AssetCommitter, audioRenderer *rustexec.CombinedAudioRenderer, log *zap.Logger) error {
 	runner.SetCombinedAudioRenderer(audioRenderer)
-	var finalAudioDB *sql.DB
-	var finalAudioDrivePublisher delivery.Publisher
-	var finalAudioDriveGate *concurrent.FairSemaphore
-	if root != nil {
-		if root.DB != nil && root.DB.DB != nil {
-			finalAudioDB = root.DB.DB
-			if root.MediaPostgres != nil {
-				finalAudioDB = root.MediaPostgres
-			}
-		}
-		if root.Drive != nil {
-			finalAudioDrivePublisher = root.Drive.Publisher
-		}
-		finalAudioDriveGate = root.DriveUploadGate
-	}
-	runner.SetFinalAudioPublisher(vowiring.NewFinalAudioPublisher(vowiring.FinalAudioPublisherDeps{
-		DB:        finalAudioDB,
-		Publisher: finalAudioDrivePublisher,
-		Committer: committer,
-		Gate:      finalAudioDriveGate,
-		Log:       log,
-	}))
 	if cfg != nil {
 		// Cross-run reuse of a certified master: the audio plan hash is the work
 		// identity, so an unchanged plan must not be re-mixed and re-encoded.

@@ -211,7 +211,21 @@ func initCompositionMinimalWithContext(_ context.Context, cfg *config.Config, lo
 						if root.ObservabilityDB != nil {
 							observer = finalizedrive.FinalizeDriveDeliveryObserver(root.ObservabilityDB.DB)
 						}
-						if regErr := finalizedrive.RegisterFinalizeDriveDeliveryHandler(outboxRegistry, preparation, mutator, objectStore, root.Jobs.Repo, observer, log); regErr != nil {
+						// The legacy <data>/cas root is opened read-only so an intent
+						// enqueued before the staging split still resolves; it is never
+						// deleted from (the entity-image cache lives there).
+						legacyObjectStore, legacyErr := finalizedrive.BuildLegacyFinalizeDriveObjectStore(cfg)
+						if legacyErr != nil {
+							log.Warn("legacy finalize CAS not readable; pre-split delivery intents must be re-emitted", zap.Error(legacyErr))
+							legacyObjectStore = nil
+						}
+						var pendingEvents *outboxevents.Repository
+						if splitJobsPlane {
+							pendingEvents = outboxevents.NewRepository(root.Jobs.DB.DB)
+						} else if root.Outbox != nil {
+							pendingEvents = root.Outbox.EventsRepo
+						}
+						if regErr := finalizedrive.RegisterFinalizeDriveDeliveryHandler(outboxRegistry, preparation, mutator, objectStore, legacyObjectStore, finalizedrive.FinalizeDriveStagingDir(cfg), root.Jobs.Repo, pendingEvents, observer, log); regErr != nil {
 							partialCleanup()
 							return nil, nil, nil, fmt.Errorf("wire services composition: %w", regErr)
 						}

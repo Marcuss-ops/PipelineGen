@@ -13,6 +13,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"mime"
+	"os"
 	"path/filepath"
 	"strings"
 	"time"
@@ -38,6 +39,17 @@ type finalizeDriveDeliveryHandler struct {
 	preparation finalization.ArtifactPreparationService
 	mutator     persistence.AssetMutator
 	objects     *cas.Store
+	// legacyObjects is the pre-isolation staging root (<data>/cas). It is read
+	// only, so a delivery intent enqueued before the split still resolves.
+	legacyObjects *cas.Store
+	// stagingRoot is the managed ephemeral root. Only files under it are ever
+	// deleted after delivery: <data>/cas also stores the durable entity images
+	// and must never lose bytes to a staging cleanup.
+	stagingRoot string
+	// pendingEvents reads the same outbox plane that drains this handler, so a
+	// staged copy shared by another still-pending intent is kept until the last
+	// delivery completes.
+	pendingEvents *outboxevents.Repository
 	// deliveries is the job-result projection the confirmed Drive identity is
 	// written back to, so /full can report drive_publication=published and the
 	// real drive_file_id. Nil degrades to the asset-only reconcile: the
@@ -63,7 +75,10 @@ func newFinalizeDriveDeliveryHandler(
 	preparation finalization.ArtifactPreparationService,
 	mutator persistence.AssetMutator,
 	objects *cas.Store,
+	legacyObjects *cas.Store,
+	stagingRoot string,
 	deliveries *sqljobs.SQLiteStore,
+	pendingEvents *outboxevents.Repository,
 	observer *kernobs.RunObserver,
 	log *zap.Logger,
 ) (*finalizeDriveDeliveryHandler, error) {
@@ -79,7 +94,11 @@ func newFinalizeDriveDeliveryHandler(
 	if log == nil {
 		log = zap.NewNop()
 	}
-	return &finalizeDriveDeliveryHandler{preparation: preparation, mutator: mutator, objects: objects, deliveries: deliveries, observer: observer, log: log}, nil
+	return &finalizeDriveDeliveryHandler{
+		preparation: preparation, mutator: mutator, objects: objects,
+		legacyObjects: legacyObjects, stagingRoot: stagingRoot,
+		deliveries: deliveries, pendingEvents: pendingEvents, observer: observer, log: log,
+	}, nil
 }
 
 func (h *finalizeDriveDeliveryHandler) EventType() string {
@@ -107,6 +126,18 @@ func (h *finalizeDriveDeliveryHandler) Handle(ctx context.Context, evt outboxeve
 	objectPath, err := h.objects.LocalPath(req.StorageKey)
 	if err != nil {
 		return fmt.Errorf("finalize Drive delivery %s: resolve storage key %s: %w", req.ArtifactID, req.StorageKey, err)
+	}
+	if info, statErr := os.Stat(objectPath); statErr != nil {
+		// Transparent read migration: an intent enqueued before the staging
+		// root moved still points at the old <data>/cas copy.
+		if legacyPath := h.legacyObjectPath(req.StorageKey); legacyPath != "" {
+			if legacyInfo, legacyErr := os.Stat(legacyPath); legacyErr == nil && !legacyInfo.IsDir() {
+				objectPath, info = legacyPath, legacyInfo
+			}
+		}
+		if info == nil {
+			return fmt.Errorf("finalize Drive delivery %s: staged object %s is missing", req.ArtifactID, req.StorageKey)
+		}
 	}
 	verified := req.ToVerifiedArtifact()
 	verified.LocalPath = objectPath
@@ -210,14 +241,82 @@ func (h *finalizeDriveDeliveryHandler) Handle(ctx context.Context, evt outboxeve
 			return fmt.Errorf("finalize Drive delivery %s: project delivery into job result: %w", req.ArtifactID, err)
 		}
 	}
-	// No staged-copy cleanup: the artifact bytes live in the content-addressed
-	// object store, where reuse dedupes and lifecycle is the store's own.
+	// The staged copy exists only for this upload. Remove it now that Drive has
+	// the bytes, unless another pending intent shares the same storage key.
+	h.releaseStagedCopy(ctx, evt, req, objectPath)
 	h.log.Info("finalize artifact Drive delivery completed",
 		zap.String("job_id", req.JobID),
 		zap.String("artifact_id", req.ArtifactID),
 		zap.String("drive_file_id", published.Location.FileID),
 		zap.Int64("size_bytes", req.SizeBytes))
 	return nil
+}
+
+// legacyObjectPath resolves the pre-split <data>/cas address, or "" when no
+// legacy store is wired.
+func (h *finalizeDriveDeliveryHandler) legacyObjectPath(storageKey string) string {
+	if h == nil || h.legacyObjects == nil {
+		return ""
+	}
+	path, err := h.legacyObjects.LocalPath(storageKey)
+	if err != nil {
+		return ""
+	}
+	return path
+}
+
+// storageKeyStillPending reports whether another pending delivery intent still
+// references the same storage key. The current event is ignored: it is being
+// processed, so its own row must not keep its bytes alive forever.
+func storageKeyStillPending(pending []outboxevents.Event, currentID int64, storageKey string) bool {
+	storageKey = strings.TrimSpace(storageKey)
+	if storageKey == "" {
+		return false
+	}
+	for _, other := range pending {
+		if other.ID == currentID {
+			continue
+		}
+		var payload struct {
+			StorageKey string `json:"storage_key"`
+		}
+		if err := json.Unmarshal([]byte(other.PayloadJSON), &payload); err == nil && strings.TrimSpace(payload.StorageKey) == storageKey {
+			return true
+		}
+	}
+	return false
+}
+
+// releaseStagedCopy deletes the ephemeral staged copy after a successful Drive
+// delivery. Three guards keep it safe:
+//
+//   - only files under the managed staging root are deleted (the legacy
+//     <data>/cas root also holds the durable entity-image cache);
+//   - a file another pending intent still references is kept until that
+//     delivery completes (two languages can share one artifact);
+//   - a lookup failure keeps the file: the next GC pass owns it.
+func (h *finalizeDriveDeliveryHandler) releaseStagedCopy(ctx context.Context, evt outboxevents.Event, req finalization.FinalizeDriveDeliveryRequest, objectPath string) {
+	if h == nil || strings.TrimSpace(h.stagingRoot) == "" || !strings.HasPrefix(objectPath, h.stagingRoot) {
+		return
+	}
+	if h.pendingEvents != nil {
+		pending, err := h.pendingEvents.ListPending(ctx)
+		if err != nil {
+			h.log.Warn("finalize Drive delivery: pending-event lookup failed; keeping the staged copy for the scratch GC",
+				zap.String("artifact_id", req.ArtifactID), zap.Error(err))
+			return
+		}
+		if storageKeyStillPending(pending, evt.ID, req.StorageKey) {
+			return
+		}
+	}
+	if err := os.Remove(objectPath); err != nil && !os.IsNotExist(err) {
+		h.log.Warn("finalize Drive delivery: staged-copy cleanup failed; the scratch GC will retry",
+			zap.String("artifact_id", req.ArtifactID), zap.String("path", objectPath), zap.Error(err))
+		return
+	}
+	h.log.Info("finalize Drive delivery: staged copy released",
+		zap.String("artifact_id", req.ArtifactID), zap.String("path", objectPath))
 }
 
 // RegisterFinalizeDriveDeliveryHandler wires the consumer onto the SQLite
@@ -229,14 +328,17 @@ func RegisterFinalizeDriveDeliveryHandler(
 	preparation finalization.ArtifactPreparationService,
 	mutator persistence.AssetMutator,
 	objects *cas.Store,
+	legacyObjects *cas.Store,
+	stagingRoot string,
 	deliveries *sqljobs.SQLiteStore,
+	pendingEvents *outboxevents.Repository,
 	observer *kernobs.RunObserver,
 	log *zap.Logger,
 ) error {
 	if registry == nil {
 		return fmt.Errorf("register finalize Drive delivery handler: outbox registry is required")
 	}
-	handler, err := newFinalizeDriveDeliveryHandler(preparation, mutator, objects, deliveries, observer, log)
+	handler, err := newFinalizeDriveDeliveryHandler(preparation, mutator, objects, legacyObjects, stagingRoot, deliveries, pendingEvents, observer, log)
 	if err != nil {
 		return err
 	}
@@ -261,20 +363,41 @@ func FinalizeDriveOutboxRegistry(eventsRegistry, jobsRegistry *outboxevents.Hand
 	return eventsRegistry
 }
 
-// BuildFinalizeDriveObjectStore opens (or creates) the local content-addressed
-// object store (H1) the deferred delivery stages artifacts through. It shares
-// the canonical <data>/cas root with the other CAS clients: objects are
-// content-addressed, so concurrent producers dedup instead of colliding.
+// FinalizeDriveStagingDir is the DEDICATED ephemeral root for the deferred
+// Drive staging copies. It is deliberately NOT <data>/cas: that root holds the
+// durable entity-image cache too, and sharing it meant a 200–452 MB video copy
+// sat next to (and was indistinguishable from) reusable image bytes.
+func FinalizeDriveStagingDir(cfg *config.Config) string {
+	if cfg == nil {
+		return ""
+	}
+	return filepath.Join(cfg.Storage.AbsDataDir(), "finalize-staging")
+}
+
+// BuildFinalizeDriveObjectStore opens the dedicated ephemeral staging store.
 func BuildFinalizeDriveObjectStore(cfg *config.Config) (*cas.Store, error) {
 	if cfg == nil {
 		return nil, fmt.Errorf("finalize Drive delivery: config is required")
 	}
-	casRoot := filepath.Join(cfg.Storage.AbsDataDir(), "cas")
-	stager, err := infraartifacts.NewLocalStore(infraartifacts.Config{Workspace: filepath.Join(casRoot, ".staging")})
+	return buildFinalizeCASStore(FinalizeDriveStagingDir(cfg))
+}
+
+// BuildLegacyFinalizeDriveObjectStore opens the historical <data>/cas root
+// READ-ONLY, so an intent enqueued before the split still resolves. Nothing is
+// ever deleted from it by this handler (the entity-image cache lives there).
+func BuildLegacyFinalizeDriveObjectStore(cfg *config.Config) (*cas.Store, error) {
+	if cfg == nil {
+		return nil, fmt.Errorf("finalize Drive delivery: config is required")
+	}
+	return buildFinalizeCASStore(filepath.Join(cfg.Storage.AbsDataDir(), "cas"))
+}
+
+func buildFinalizeCASStore(root string) (*cas.Store, error) {
+	stager, err := infraartifacts.NewLocalStore(infraartifacts.Config{Workspace: filepath.Join(root, ".staging")})
 	if err != nil {
 		return nil, fmt.Errorf("finalize Drive delivery: local store: %w", err)
 	}
-	store, err := cas.NewStore(cas.Config{Root: casRoot, Stager: stager})
+	store, err := cas.NewStore(cas.Config{Root: root, Stager: stager})
 	if err != nil {
 		return nil, fmt.Errorf("finalize Drive delivery: cas store: %w", err)
 	}

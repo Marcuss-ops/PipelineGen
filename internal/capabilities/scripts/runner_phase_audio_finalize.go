@@ -2,14 +2,9 @@ package scriptgeneration
 
 import (
 	"context"
-	"errors"
 	"fmt"
-	"os"
-	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
-	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
-	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"go.uber.org/zap"
 )
 
@@ -60,82 +55,4 @@ func (r *Runner) runAudioFinalizePhase(ctx context.Context, runID string, exec E
 		return false
 	}
 	return true
-}
-
-// publishFinalAudioNeeded reports whether the legacy Drive audio publisher is
-// needed. Final jobs publish the certified local audio bytes directly to the
-// HTTPS Objectstore during handoff, so they never need this Drive round-trip.
-func publishFinalAudioNeeded(req contract.GenerateRequest, r *Runner) bool {
-	return false
-}
-
-func (r *Runner) publishFinalAudio(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, result *contract.GenerateResult) bool {
-	if result == nil || result.FinalAudio == nil || r.finalAudioPublisher == nil {
-		return true
-	}
-	if strings.TrimSpace(result.FinalAudio.AssetID) != "" && strings.TrimSpace(result.FinalAudio.DriveLink) != "" && strings.TrimSpace(result.FinalAudio.DriveFileID) != "" {
-		return true
-	}
-	if _, err := os.Stat(result.FinalAudio.Path); errors.Is(err, os.ErrNotExist) {
-		cause := fmt.Errorf("publish final audio: %w: %s", ErrFinalAudioLocalArtifactMissing, result.FinalAudio.Path)
-		r.failRunWithRetry(ctx, runID, StagePublishingDocuments, cause)
-		return false
-	}
-	lang := primaryVoiceoverLanguage(req)
-	result.FinalAudio.Filename = audioOutputFilename(req.OutputName, lang)
-	var published FinalAudioPublishResult
-	// The upload is measured under its own stage, not under the audio compile
-	// stage: publishing is IO against Drive, and charging it to the audio stage
-	// made drive.upload that stage's reported dominant operation.
-	err := kernobs.MeasureOperation(ctx, kernobs.OperationInfo{
-		Stage: StageAudioPublish, Component: "drive", Operation: "upload", Provider: "drive",
-	}, func(measureCtx context.Context) error {
-		var err error
-		published, err = r.finalAudioPublisher.PublishFinalAudio(measureCtx, runID, lang, *result.FinalAudio, routing.VoiceoverFolderID)
-		return err
-	})
-	var uploadMS int64
-	if run := kernobs.FromContext(ctx); run != nil {
-		uploadMS = kernobs.SummarizeOperations(run.Report(), string(StageAudioPublish), "upload").TotalMs
-	}
-	if err != nil || strings.TrimSpace(published.DriveLink) == "" || strings.TrimSpace(published.AssetID) == "" || strings.TrimSpace(published.DriveFileID) == "" {
-		if err == nil {
-			err = fmt.Errorf("publisher returned an empty Drive file ID, Drive link, or canonical asset ID")
-		}
-		r.failRunWithRetry(ctx, runID, StagePublishingDocuments, fmt.Errorf("publish final audio: %w", err))
-		return false
-	}
-	if result.AudioMetrics != nil {
-		result.AudioMetrics.UploadMS = uploadMS
-	}
-	result.FinalAudio.AssetID = strings.TrimSpace(published.AssetID)
-	result.FinalAudio.DriveFileID = strings.TrimSpace(published.DriveFileID)
-	result.FinalAudio.DriveLink = strings.TrimSpace(published.DriveLink)
-	// Drive correlation: the published final_audio asset is traceable to its
-	// upload via (language, asset_id) = (source language, published.AssetID).
-	if err := r.recordArtifactOperation(ctx, exec, ArtifactOperation{
-		OperationID: artifactOperationID(exec.Attempt, OperationDriveUpload, "final_audio", string(lang)),
-		Kind:        OperationDriveUpload,
-		Language:    lang,
-		AssetID:     strings.TrimSpace(published.AssetID),
-		Status:      "COMPLETED",
-	}); err != nil {
-		r.failRunWithRetry(ctx, runID, StagePublishingDocuments, err)
-		return false
-	}
-	r.checkpoint(ctx, runID, result)
-	if r.log != nil {
-		r.log.Info("certified final audio published before documents", zap.String("run_id", runID), zap.String("language", string(lang)))
-	}
-	return true
-}
-
-func audioOutputFilename(outputName string, language contract.Language) string {
-	name := strings.TrimSpace(outputName)
-	if name == "" {
-		name = "voiceover"
-	}
-	name = strings.NewReplacer("/", "-", "\\", "-", ":", "-", "\n", " ", "\r", " ").Replace(name)
-	name = strings.Join(strings.Fields(name), " ")
-	return fmt.Sprintf("%s [%s].m4a", name, strings.TrimSpace(string(language)))
 }

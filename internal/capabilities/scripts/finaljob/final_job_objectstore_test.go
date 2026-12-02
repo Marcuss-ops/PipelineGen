@@ -2,8 +2,13 @@ package finaljob
 
 import (
 	"context"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
@@ -40,6 +45,96 @@ func TestFinalJobRenderArtifactRefUsesTheCertifiedObjectStore(t *testing.T) {
 	if !strings.HasPrefix(uri, "https://objects.example/objects/") || !strings.Contains(uri, "sig=") {
 		t.Fatalf("source_uri = %q, want the signed object-store locator", uri)
 	}
+}
+
+// signedExpiry returns the expires timestamp of a signed source_uri.
+func signedExpiry(t *testing.T, ref map[string]any) int64 {
+	t.Helper()
+	raw, _ := ref["source_uri"].(string)
+	parsed, err := url.Parse(raw)
+	if err != nil {
+		t.Fatalf("parse source_uri: %v", err)
+	}
+	expires, err := strconv.ParseInt(parsed.Query().Get("expires"), 10, 64)
+	if err != nil {
+		t.Fatalf("expires = %q: %v", parsed.Query().Get("expires"), err)
+	}
+	return expires
+}
+
+// TestSignedObjectURLTTL pins the short-lived link contract: 6h by default,
+// configurable, and clamped so a typo cannot mint a week-long capability.
+func TestSignedObjectURLTTL(t *testing.T) {
+	t.Setenv("OBJECTSTORE_PUBLIC_URL", "https://objects.example")
+	t.Setenv("OBJECTSTORE_SIGNING_SECRET", strings.Repeat("s", 32))
+	sha := strings.Repeat("b", 64)
+
+	cases := []struct {
+		raw  string
+		want time.Duration
+	}{
+		{"", 6 * time.Hour},
+		{"1h30m", 90 * time.Minute},
+		{"1m", 30 * time.Minute},
+		{"100h", 48 * time.Hour},
+		{"not-a-duration", 6 * time.Hour},
+	}
+	for _, tc := range cases {
+		t.Run(tc.raw, func(t *testing.T) {
+			t.Setenv("VELOX_OBJECTSTORE_URL_TTL", tc.raw)
+			ref, err := signStoredFinalJobObject("", sha, sha, 1024)
+			if err != nil {
+				t.Fatalf("signStoredFinalJobObject: %v", err)
+			}
+			got := time.Until(time.Unix(signedExpiry(t, ref), 0))
+			if delta := got - tc.want; delta > time.Minute || delta < -time.Minute {
+				t.Fatalf("ttl = %s, want %s", got, tc.want)
+			}
+		})
+	}
+}
+
+// TestDeleteFinalJobObjectIsBestEffort proves the post-job release never fails a
+// finished job: 204, 404 and an unreachable store all return nil, while a
+// malformed address (a programming error) is reported.
+func TestDeleteFinalJobObjectIsBestEffort(t *testing.T) {
+	const sha = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+	seen := make(chan *http.Request, 1)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		seen <- r.Clone(context.Background())
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	t.Setenv("RENDERINGGEN_STORE_URL", server.URL)
+	t.Setenv("OBJECTSTORE_TOKEN", "token")
+	if err := DeleteFinalJobObject(context.Background(), sha); err != nil {
+		t.Fatalf("DeleteFinalJobObject: %v", err)
+	}
+	req := <-seen
+	if req.Method != http.MethodDelete || req.URL.Path != "/objects/"+sha {
+		t.Fatalf("request = %s %s, want DELETE /objects/%s", req.Method, req.URL.Path, sha)
+	}
+	if req.Header.Get("Authorization") != "Bearer token" {
+		t.Fatalf("authorization = %q", req.Header.Get("Authorization"))
+	}
+
+	missing := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	t.Setenv("RENDERINGGEN_STORE_URL", missing.URL)
+	if err := DeleteFinalJobObject(context.Background(), sha); err != nil {
+		t.Fatalf("a 404 must be a no-op, got %v", err)
+	}
+	missing.Close()
+
+	// Connection refused (the store restarted or is down) is also a no-op.
+	if err := DeleteFinalJobObject(context.Background(), sha); err != nil {
+		t.Fatalf("an unreachable store must be a no-op, got %v", err)
+	}
+
+	if err := DeleteFinalJobObject(context.Background(), "not-a-sha"); err == nil {
+		t.Fatal("a malformed content address must be reported")
+	}
+	server.Close()
 }
 
 func TestExposeFinalJobTypedSourceURLsMirrorsSignedLocatorIntoLegacyURL(t *testing.T) {

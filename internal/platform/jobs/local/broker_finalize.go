@@ -2,6 +2,7 @@ package local
 
 import (
 	"context"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -106,7 +107,20 @@ func (b *Broker) CompleteWithArtifacts(ctx context.Context, cmd appjobs.Complete
 			// zero wasted uploads (godlike/07 fail-closed: validation errors
 			// surface in input order, never racing with publishers).
 			verified := make([]finalization.VerifiedArtifact, 0, len(staged))
-			for _, ref := range staged {
+			prepublished := make([]finalization.PublishedArtifact, len(staged))
+			isPrepublished := make([]bool, len(staged))
+			for i, ref := range staged {
+				// The Master 51 can deliver the composite DIRECTLY to Drive. Such
+				// an artifact has a Drive identity and a certified sha256 but no
+				// local path (the Producer deliberately skipped the 300 MB
+				// download). Requiring a path here failed the whole finalize with
+				// "staged artifact has no local path", i.e. the direct-delivery
+				// bypass could never be enabled.
+				if published, ok := prepublishedStagedArtifact(cmd.JobID, ref); ok {
+					prepublished[i], isPrepublished[i] = published, true
+					verified = append(verified, finalization.VerifiedArtifact{})
+					continue
+				}
 				v, err := verifiedFromStagedRef(ctx, ref, cmd.JobID, b.folderResolver)
 				if err != nil {
 					return nil, err
@@ -131,6 +145,12 @@ func (b *Broker) CompleteWithArtifacts(ctx context.Context, cmd appjobs.Complete
 			for i := range verified {
 				i, va := i, verified[i]
 				g.Go(func() error {
+					if isPrepublished[i] {
+						// Nothing to publish and nothing to stage: register the
+						// identity the Master already produced.
+						artifacts[i] = prepublished[i]
+						return nil
+					}
 					if drivePublicationDisabled(va) {
 						artifacts[i] = localOnlyFinalizeArtifact(va)
 						return nil
@@ -363,6 +383,78 @@ func verifiedFromStagedRef(ctx context.Context, ref *remote.StagedArtifactRefere
 	// destinations that do not need one (image, stock, document, video) are
 	// unaffected by the empty value.
 	return verified, nil
+}
+
+// prepublishedStagedArtifact recognizes an artifact that was ALREADY delivered
+// to Drive by another actor (the Master 51 direct delivery) and projects it into
+// the finalize spine without a local path.
+//
+// The wire contract is explicit: drive_publication="published", a Drive file id
+// and a canonical 64-hex sha256. Anything less is not a delivery claim, so the
+// normal staged path (which requires the bytes on this host) stays in charge.
+func prepublishedStagedArtifact(jobID string, ref *remote.StagedArtifactReference) (finalization.PublishedArtifact, bool) {
+	if ref == nil {
+		return finalization.PublishedArtifact{}, false
+	}
+	publication, _ := ref.ArtifactMetadata[finalization.DrivePublicationMetadataKey].(string)
+	if !strings.EqualFold(strings.TrimSpace(publication), finalization.DrivePublicationPublished) {
+		return finalization.PublishedArtifact{}, false
+	}
+	driveFileID, _ := ref.ArtifactMetadata["drive_file_id"].(string)
+	driveFileID = strings.TrimSpace(driveFileID)
+	sha := strings.ToLower(strings.TrimSpace(ref.SHA256))
+	if driveFileID == "" || len(sha) != 64 {
+		return finalization.PublishedArtifact{}, false
+	}
+	if _, err := hex.DecodeString(sha); err != nil {
+		return finalization.PublishedArtifact{}, false
+	}
+	kind, err := publishedKind(ref.Destination)
+	if err != nil {
+		return finalization.PublishedArtifact{}, false
+	}
+	driveLink, _ := ref.ArtifactMetadata["drive_link"].(string)
+	driveLink = strings.TrimSpace(driveLink)
+	if driveLink == "" {
+		if artifactURL, _ := ref.ArtifactMetadata["artifact_url"].(string); strings.TrimSpace(artifactURL) != "" {
+			driveLink = strings.TrimSpace(artifactURL)
+		}
+	}
+	metadata := make(map[string]any, len(ref.ArtifactMetadata)+2)
+	for key, value := range ref.ArtifactMetadata {
+		metadata[key] = value
+	}
+	metadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationPublished
+	metadata["delivery_status"] = "completed"
+	requirement := finalization.ArtifactRequirementOptional
+	if ref.Required {
+		requirement = finalization.ArtifactRequirementRequired
+	}
+	idempotencyKey := strings.TrimSpace(ref.ArtifactID)
+	if idempotencyKey == "" {
+		idempotencyKey = jobID + ":prepublished:" + sha
+	}
+	return finalization.PublishedArtifact{
+		ArtifactID:       ref.ArtifactID,
+		Kind:             kind,
+		Filename:         ref.Filename,
+		MIMEType:         ref.MIMEType,
+		SizeBytes:        ref.SizeBytes,
+		SHA256:           sha,
+		SourceVersion:    1,
+		Requirement:      requirement,
+		IdempotencyKey:   idempotencyKey,
+		Source:           string(kind),
+		ProjectID:        jobID,
+		Language:         ref.DriveLanguage,
+		ArtifactMetadata: metadata,
+		Location: finalization.AssetLocation{
+			Provider:    "drive",
+			FileID:      driveFileID,
+			WebViewLink: driveLink,
+			Action:      finalization.PublishReused,
+		},
+	}, true
 }
 
 // resolveOverlayParentFolder resolves the parent video's already-resolved

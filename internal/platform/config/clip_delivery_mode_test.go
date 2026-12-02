@@ -1,6 +1,22 @@
 package config
 
-import "testing"
+import (
+	"reflect"
+	"testing"
+)
+
+// TestClipRenderDeliveryModeDefaultIsObjectStore is Ticket 07: Drive is no
+// longer the implicit destination of a rendered clip. A standalone clip.render
+// run must stop at the ObjectStore unless the operator opts into `drive`.
+func TestClipRenderDeliveryModeDefaultIsObjectStore(t *testing.T) {
+	field, ok := reflect.TypeOf(JobsConfig{}).FieldByName("ClipRenderDeliveryMode")
+	if !ok {
+		t.Fatal("JobsConfig.ClipRenderDeliveryMode is missing")
+	}
+	if got := field.Tag.Get("default"); got != ClipRenderDeliveryObjectStore {
+		t.Fatalf("clip_render_delivery_mode default = %q, want %q", got, ClipRenderDeliveryObjectStore)
+	}
+}
 
 func TestNormalizeClipRenderDeliveryMode(t *testing.T) {
 	cases := []struct {
@@ -8,7 +24,7 @@ func TestNormalizeClipRenderDeliveryMode(t *testing.T) {
 		want    string
 		wantErr bool
 	}{
-		{in: "", want: ClipRenderDeliveryDrive},
+		{in: "", want: ClipRenderDeliveryObjectStore},
 		{in: "drive", want: ClipRenderDeliveryDrive},
 		{in: " Object_Store ", want: ClipRenderDeliveryObjectStore},
 		{in: "BOTH", want: ClipRenderDeliveryBoth},

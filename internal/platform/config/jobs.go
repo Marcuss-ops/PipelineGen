@@ -20,12 +20,13 @@ const (
 )
 
 // NormalizeClipRenderDeliveryMode validates the operator-selected delivery
-// mode. An empty value is the backwards-compatible `drive`; anything else is a
-// fail-closed configuration error (a typo must not silently disable Drive).
+// mode. An empty value is `object_store` (the canonical mode: bytes are served
+// by the authenticated media route and Drive is delivery-only), anything else
+// is a fail-closed configuration error.
 func NormalizeClipRenderDeliveryMode(raw string) (string, error) {
 	switch mode := strings.ToLower(strings.TrimSpace(raw)); mode {
 	case "":
-		return ClipRenderDeliveryDrive, nil
+		return ClipRenderDeliveryObjectStore, nil
 	case ClipRenderDeliveryDrive, ClipRenderDeliveryObjectStore, ClipRenderDeliveryBoth:
 		return mode, nil
 	default:
@@ -64,10 +65,12 @@ type JobsConfig struct {
 	// deferral entirely (same effect as the wait knob).
 	ClipRenderSettleWindowSeconds int `yaml:"clip_render_settle_window_seconds" env:"VELOX_CLIP_RENDER_SETTLE_WINDOW_SECONDS" default:"1200"`
 	// ClipRenderDeliveryMode selects how a rendered clip is delivered:
-	// `drive` (default, historical), `object_store` (no Drive upload; the
-	// certified locator is the primary location and bytes are served by the
-	// authenticated media route) or `both` (transitional). See CR-19.
-	ClipRenderDeliveryMode string `yaml:"clip_render_delivery_mode" env:"VELOX_CLIP_RENDER_DELIVERY_MODE" default:"drive"`
+	// `object_store` (default: no Drive upload; the certified locator is the
+	// primary location and bytes are served by the authenticated media route),
+	// `drive` (legacy explicit override) or `both` (transitional). The old
+	// `drive` default silently uploaded every standalone clip.render run to
+	// Google Drive. See CR-19.
+	ClipRenderDeliveryMode string `yaml:"clip_render_delivery_mode" env:"VELOX_CLIP_RENDER_DELIVERY_MODE" default:"object_store"`
 	AutoCleanupHours       int    `yaml:"auto_cleanup_hours" default:"24"`
 	CatalogSyncInterval    string `yaml:"catalog_sync_interval" env:"VELOX_CATALOG_SYNC_INTERVAL" default:"6h"`
 	YouTubeExtractTimeout  int    `yaml:"youtube_extract_timeout_seconds" env:"VELOX_YOUTUBE_EXTRACT_TIMEOUT" default:"1200"`

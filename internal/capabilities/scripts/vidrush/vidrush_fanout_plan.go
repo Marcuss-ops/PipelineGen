@@ -329,6 +329,23 @@ func readyVidRushCandidate(candidate scriptpkg.SegmentAssetCandidate) bool {
 	return readyVidRushCandidateWithMode(candidate, false)
 }
 
+// hasDurableImageLocation is the CAS-first durability predicate for a persisted
+// image. The bytes are durable when their canonical content address is backed
+// by EITHER a Drive copy OR the local content-addressed store (LocalPath). The
+// Drive-only form was the reason a CAS-promoted entity image never counted as
+// ready once it stopped being uploaded to Drive.
+func hasDurableImageLocation(candidate scriptpkg.SegmentAssetCandidate) bool {
+	if strings.TrimSpace(candidate.ContentSHA256) == "" {
+		return false
+	}
+	if strings.TrimSpace(candidate.DriveLink) != "" {
+		return true
+	}
+	// A local path is durable ONLY when it is addressed by a canonical content
+	// address: a legacy short digest plus a filesystem path proves nothing.
+	return strings.TrimSpace(candidate.LocalPath) != "" && len(strings.TrimSpace(candidate.ContentSHA256)) == 64
+}
+
 // readyVidRushCandidateWithMode is the single readiness predicate for every
 // provider. allowURLFallback selects the explicit durable-vs-local mode used
 // by verifiedImageCandidateWithoutDrive: a verified content address may bind
@@ -351,7 +368,7 @@ func readyVidRushCandidateWithMode(candidate scriptpkg.SegmentAssetCandidate, al
 	if allowURLFallback {
 		return false
 	}
-	return candidate.ReadyForBinding() && strings.TrimSpace(candidate.ContentSHA256) != "" && strings.TrimSpace(candidate.DriveLink) != ""
+	return candidate.ReadyForBinding() && hasDurableImageLocation(candidate)
 }
 
 // youtubeCandidateReady is the one YouTube readiness rule. The historical
@@ -401,17 +418,16 @@ func internetImageCandidateReady(candidate scriptpkg.SegmentAssetCandidate, allo
 	}
 	durable := strings.EqualFold(candidate.PersistenceStatus, scriptpkg.VidRushStatusPersisted) &&
 		vidRushIndexReady(candidate.IndexStatus) &&
-		strings.TrimSpace(candidate.DriveLink) != ""
+		hasDurableImageLocation(candidate)
 	if durable {
 		return true
 	}
 	// Older lanes can record a usable Drive copy with a non-canonical index
 	// status (for example "queued"). The lifecycle predicate remains the
 	// authority; the fallback only accepts a candidate that already proves it
-	// is ready for binding and has both a content address and a Drive copy.
-	return candidate.ReadyForBinding() &&
-		strings.TrimSpace(candidate.ContentSHA256) != "" &&
-		strings.TrimSpace(candidate.DriveLink) != ""
+	// is ready for binding and has both a content address and a durable
+	// location (Drive copy or CAS object).
+	return candidate.ReadyForBinding() && hasDurableImageLocation(candidate)
 }
 
 func vidRushIndexReady(status string) bool {

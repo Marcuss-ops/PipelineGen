@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the PipelineGen scratch GC every 6 hours
+Documentation=file://@VELOX_ROOT@/refactored/docs/tickets/drive-and-objectstore-cleanup-2026-12-02/06-LOCAL-CAS-ISOLATION-AND-SCRATCH-GC-AUTOMATION.md
+
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=6h
+Persistent=true
+Unit=pipelinegen-scratch-gc.service
+
+[Install]
+WantedBy=timers.target

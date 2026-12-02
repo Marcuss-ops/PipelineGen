@@ -462,11 +462,12 @@ func (p *VidRushMaterializationProcessor) persistEntityCatalogMaterialization(ct
 		return nil
 	}
 	// A catalog-managed image is reusable only when its canonical materialization
-	// is durable. Do not allow a successful VidRush result to hide a missing
-	// reference-database row or incomplete Drive/hash identity.
-	if strings.TrimSpace(persisted.AssetID) == "" || strings.TrimSpace(persisted.DriveLink) == "" || strings.TrimSpace(persisted.ContentSHA256) == "" {
+	// is durable. The durable locator is the content address, backed by a Drive
+	// copy OR the local CAS object (CAS-first); a Drive-only requirement would
+	// reject every image the deliverables policy keeps local.
+	if strings.TrimSpace(persisted.AssetID) == "" || !hasDurableImageLocation(persisted) {
 		outcome = scriptmetrics.EntityImageOutcomeFailure
-		return fmt.Errorf("entity image catalog: materialized candidate %d is missing asset_id, drive_link, or content_sha256", candidateID)
+		return fmt.Errorf("entity image catalog: materialized candidate %d is missing asset_id, content_sha256, or a durable location", candidateID)
 	}
 	now := time.Now().UTC()
 	if err := p.catalog.UpsertMaterialization(ctx, entitycatalog.Materialization{

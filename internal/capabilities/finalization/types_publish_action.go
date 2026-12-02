@@ -21,12 +21,16 @@ const (
 	PublishUpdated PublishAction = "updated"
 	PublishSkipped PublishAction = "skipped"
 	PublishRenamed PublishAction = "renamed"
+	// PublishReused records an artifact another actor already published: the
+	// Master 51 delivers the composite directly to Drive, so the Producer must
+	// register that identity without uploading (or downloading) anything.
+	PublishReused PublishAction = "reused"
 )
 
 // Valid returns true if a is one of the four canonical actions.
 func (a PublishAction) Valid() bool {
 	switch a {
-	case PublishCreated, PublishUpdated, PublishSkipped, PublishRenamed:
+	case PublishCreated, PublishUpdated, PublishSkipped, PublishRenamed, PublishReused:
 		return true
 	}
 	return false

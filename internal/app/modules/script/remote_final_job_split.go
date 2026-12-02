@@ -88,7 +88,7 @@ func (a *RemoteFinalJobAdapter) PrepareFinalJobSource(ctx context.Context, runID
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, splitPrepareNotSent(err)
 	}
-	attachFinalJobDriveDeliveryPlan(&envelope.Prepare)
+	attachFinalJobDriveDeliveryPlan(&envelope.Prepare, finalJobDriveDeliveryRequested(req))
 	pre, baseFinalize, err := envelope.MasterPayloads()
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, splitPrepareNotSent(fmt.Errorf("serialize split final-job envelope: %w", err))

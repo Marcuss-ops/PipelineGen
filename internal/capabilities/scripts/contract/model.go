@@ -19,8 +19,17 @@ import (
 // Zero I/O in the builder.
 type GenerateRequest struct {
 	// SkipScriptJSONDrivePublication retains the script artifact locally but
-	// does not enqueue or perform its Drive publication.
-	SkipScriptJSONDrivePublication bool `json:"skip_script_json_drive_publication,omitempty"`
+	// does not enqueue or perform its Drive publication. Pointer so an omitted
+	// legacy field is distinguishable from an explicit `false`.
+	SkipScriptJSONDrivePublication *bool `json:"skip_script_json_drive_publication,omitempty"`
+	// PublishScriptJSONToDrive is the explicit opt-in for the script.json Drive
+	// copy (default: local only).
+	PublishScriptJSONToDrive bool `json:"publish_script_json_to_drive,omitempty"`
+	// PublishFinalAudioToDrive opts the certified final audio into Drive.
+	PublishFinalAudioToDrive bool `json:"publish_final_audio_to_drive,omitempty"`
+	// PublishFinalVideoToDrive opts the composite into Drive when no delivery
+	// folder was resolved.
+	PublishFinalVideoToDrive bool `json:"publish_final_video_to_drive,omitempty"`
 
 	TranslationProvider    string `json:"translation_provider,omitempty"`
 	TranslationModel       string `json:"translation_model,omitempty"`

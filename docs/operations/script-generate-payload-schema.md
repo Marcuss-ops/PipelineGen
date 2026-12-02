@@ -55,9 +55,15 @@ validates the value and reports `effective_tts_rate` plus `tts_rate_source`
 (`explicit` or `default`); the same values are recorded in the job result's
 `audio_metrics`. An invalid value fails Stage 0 with `output.tts_rate` named.
 
-`output.skip_script_json_drive_publication=true` keeps the required `script.json`
-job artifact local and suppresses only its Drive copy; audio, video, and overlay
-delivery continue to follow their own settings. `script_params.images_per_scene` and
+`script.json` is **local by default** (`delivery_status: "local_only"`): the
+full result is already durable in `job_results` (`/api/jobs/{id}/full`) and on
+the job filesystem, and no downstream consumer reads it from Google Drive.
+`output.publish_script_json_to_drive=true` opts the Drive copy back in. The
+legacy `output.skip_script_json_drive_publication` is still honoured for
+backward compatibility when it is present: an explicit `false` keeps the old
+"publish" behaviour, and `true` keeps it local. Audio, video, and overlay
+delivery follow their own settings (`output.publish_final_audio_to_drive` and
+`output.publish_final_video_to_drive`, both local-only by default). `script_params.images_per_scene` and
 `media_plan.planner.max_images_per_scene` both stay because they are not the
 same fact (a cadence and a ceiling); `payloadlint` still reports them when they
 disagree. `map_animation` also stays accepted in both versions: it is the
@@ -984,7 +990,9 @@ present.
 2. **A render key on `output` instead of `output.render`.** Render
    delivery is `output.render.drive_subfolder_name`; `output` itself only
    carries the postprocessor toggles, `save_to_db`, `generate_timeline`,
-   `languages`, `drive_folder_id`, and `skip_script_json_drive_publication`.
+   `languages`, `drive_folder_id`, `publish_script_json_to_drive`,
+   `publish_final_audio_to_drive`, `publish_final_video_to_drive`, and the
+   legacy `skip_script_json_drive_publication`.
    A key placed one level too high is a
    `400` (unknown field) — never a silent drop. The **result** envelope is
    where `items` reappears (`GenerationEnvelopeResult.items`); there is no

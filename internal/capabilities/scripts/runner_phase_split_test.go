@@ -332,8 +332,6 @@ func TestFinalJobAudioSkipsDrivePublishAndFinalizesAfterOverlayJoin(t *testing.T
 	audioPath := filepath.Join(t.TempDir(), "final-audio.m4a")
 	require.NoError(t, os.WriteFile(audioPath, []byte("certified audio"), 0o600))
 	audio.path = audioPath
-	publisher := &observingFinalAudioPublisher{called: make(chan FinalAudioReference, 1)}
-	e.r.SetFinalAudioPublisher(publisher)
 
 	finished := make(chan bool, 1)
 	go func() { finished <- e.audioCompile() }()
@@ -342,11 +340,8 @@ func TestFinalJobAudioSkipsDrivePublishAndFinalizesAfterOverlayJoin(t *testing.T
 	close(audio.release)
 	awaitAudioBarrier(t, audio.drained)
 
-	select {
-	case published := <-publisher.called:
-		t.Fatalf("final-job audio unexpectedly used the legacy Drive publisher: %+v", published)
-	case <-time.After(100 * time.Millisecond):
-	}
+	// The legacy Drive publisher no longer exists (Ticket 07): there is
+	// nothing to observe, only the join ordering below.
 	select {
 	case <-finished:
 		t.Fatal("audio pipeline finished before the overlay sibling joined")

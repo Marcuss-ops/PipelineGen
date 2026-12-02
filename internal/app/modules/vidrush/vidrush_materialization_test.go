@@ -4,11 +4,34 @@ import (
 	"reflect"
 	"testing"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 )
 
 const testImagesRoot = "1-jaglYikruz_OkXlg_L07ZcU-ii5fiRy"
+
+// TestEntityImageArtifactMetadata pins the role classification the single
+// ArtifactDrivePolicy reads: an explicit upload_to_drive request keeps the
+// image a deliverable, and every other entity image is an intermediate whose
+// durable location is the local content address (so Drive policy=deliverables
+// skips it with zero HTTP calls to Google).
+func TestEntityImageArtifactMetadata(t *testing.T) {
+	if metadata := entityImageArtifactMetadata(true); metadata != nil {
+		t.Fatalf("explicit Drive request must stay a deliverable, got %#v", metadata)
+	}
+	metadata := entityImageArtifactMetadata(false)
+	if got := metadata[finalization.MetadataArtifactRole]; got != string(finalization.RoleIntermediate) {
+		t.Fatalf("artifact_role = %v, want %q", got, finalization.RoleIntermediate)
+	}
+	intermediate := finalization.VerifiedArtifact{ArtifactMetadata: metadata}
+	if (finalization.DrivePolicy{Mode: finalization.DrivePolicyDeliverables}).RequiresDrive(intermediate) {
+		t.Fatal("CAS-only entity image must not require a Drive publication")
+	}
+	if !finalization.DefaultDrivePolicy().RequiresDrive(intermediate) {
+		t.Fatal("the historical policy must keep publishing entity images (rollback switch)")
+	}
+}
 
 // TestEntityImageLibraryDestinationPinsCanonicalSlugUnderTheImagesRoot pins the
 // library layout an entity image must land in:

@@ -109,22 +109,15 @@ func (r *Runner) audioCompilePhase(ctx context.Context, runID string, req contra
 	// timeline itself remains in audio_finalize below, after both siblings join.
 	audioPublished := false
 	if compiled {
-		if !publishFinalAudioNeeded(req, r) {
-			// The final-job handoff publishes certified master-audio bytes to
-			// Objectstore over HTTPS; no run needs a Drive copy.
-			if r.log != nil {
-				r.log.Info("final audio Drive publish skipped: final handoff uses HTTPS Objectstore",
-					zap.String("run_id", runID))
-			}
-			audioPublished = true
-		} else {
-			audioPublished = r.measurePhase(ctx, StageAudioPublish, func(c context.Context) bool {
-				return r.publishFinalAudio(c, runID, req, routing, exec, result)
-			})
-			if !audioPublished {
-				cancel()
-			}
+		// The final-job handoff publishes certified master-audio bytes to the
+		// HTTPS ObjectStore. There is no Drive round-trip on ANY run: the
+		// historical publisher was dead code and its last caller was removed
+		// with Ticket 07.
+		if r.log != nil {
+			r.log.Info("final audio Drive publish skipped: final handoff uses HTTPS Objectstore",
+				zap.String("run_id", runID))
 		}
+		audioPublished = true
 	}
 	var splitDone chan finalJobSplitOutcome
 	if compiled && audioPublished && done != nil {
