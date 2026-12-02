@@ -23,6 +23,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	semantic "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/semantic"
 	"github.com/Marcuss-ops/PipelineGen/pkg/textutil"
 	"go.uber.org/zap"
 )
@@ -490,6 +491,9 @@ func (r *Runner) Execute(ctx context.Context, runID string, req contract.Generat
 // ExecuteWithContext is the worker-facing entry point that preserves the
 // broker's root/parent/project/video correlation across every stage.
 func (r *Runner) ExecuteWithContext(ctx context.Context, runID string, req contract.GenerateRequest, exec ExecutionContext) {
+	// One run-scoped cache lets the whole-script semantic analysis hand its
+	// per-scene entities to the later SceneIR extraction pass.
+	ctx = semantic.WithSceneEntityCache(ctx)
 	if !r.prepareExecution(ctx, runID, req, &exec) {
 		return
 	}

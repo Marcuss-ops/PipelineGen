@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02  
 **Priorità:** P0 — secondo maggior collo di bottiglia del critical path  
-**Stato:** PASSO 1 RISOLTO NEL CODICE (E5 saltato quando nessun prodotto editoriale lo usa); unificazione delle passate e verifica live ancora da fare  
+**Stato:** RISOLTO NEL CODICE — E5 saltato quando nessun prodotto editoriale lo usa; la passata whole-script pubblica le entità per scena in una cache run-scoped e `SceneIRSegmentEnricher` non richiama più il worker. Resta la verifica live su `de-r8`  
 **Impatto stimato:** **-100s / -145s** su **ogni singolo job** (anche a cache fredda).
 
 ---

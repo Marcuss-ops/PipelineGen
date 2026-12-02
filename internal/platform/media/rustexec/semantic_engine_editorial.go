@@ -103,7 +103,31 @@ func (a *SemanticEngineAdapter) AnalyzeSemanticEditorial(
 	if err := validateChapterOverlayResult(chapter, result.ChapterManifest, scenes); err != nil {
 		return nil, scriptpkg.PhraseImpactResult{}, err
 	}
+	cacheSemanticSceneEntities(ctx, language, scenes, script)
 	return script, *result, nil
+}
+
+// cacheSemanticSceneEntities projects the whole-script bundles once and
+// publishes them to the run-scoped cache. The later per-scene extraction
+// pass then serves the same entities without a second worker invocation.
+// A projection error leaves that scene uncached; the extraction path still
+// validates the bundle and fails closed if it is genuinely invalid.
+func cacheSemanticSceneEntities(ctx context.Context, language string, scenes []scriptpkg.SceneAnalysisInput, result *semantic.ScriptSemanticResult) {
+	cache := semantic.SceneEntityCacheFromContext(ctx)
+	if cache == nil || result == nil {
+		return
+	}
+	for _, scene := range scenes {
+		bundle, ok := result.Scenes[scene.SceneID]
+		if !ok {
+			continue
+		}
+		entities, err := projectBundleToVisualEntities(result, bundle)
+		if err != nil {
+			continue
+		}
+		cache.Put(language, scene.Text, entities)
+	}
 }
 
 // validateChapterOverlayResult prevents a worker that silently ignores an

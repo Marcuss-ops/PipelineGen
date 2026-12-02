@@ -404,6 +404,11 @@ func (a *VisualNERAdapter) Extract(ctx context.Context, language, sourceText str
 	if a == nil || a.executor == nil {
 		return nil, fmt.Errorf("visualner: executor is not configured")
 	}
+	// The unified whole-script analysis has already extracted this scene in
+	// the same run. Serve its projection instead of paying a second NER pass.
+	if entities, ok := semantic.SceneEntityCacheFromContext(ctx).Get(language, sourceText); ok {
+		return entities, nil
+	}
 	language = strings.TrimSpace(language)
 	if language == "" {
 		return nil, fmt.Errorf("visualner: language is required")

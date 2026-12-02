@@ -598,15 +598,21 @@ func buildSemanticEditorialResult(editorial *semanticEngineEditorial, manifest *
 }
 
 // Extract adapts the unified semantic worker to the existing SceneIR/asset
-// search port. It intentionally analyses the scene in its own document
-// context: a scene-text-only cache can leak coreference and entity-linking
-// decisions between scripts that happen to contain the same sentence.
+// search port. When the run carries the SceneEntityCache filled by the
+// whole-script analysis, the scene is already analysed and no second worker
+// call is made. Without that run-scoped cache it analyses the scene in its
+// own document context: a process-global scene-text cache would leak
+// coreference and entity-linking decisions between scripts that happen to
+// contain the same sentence.
 func (a *SemanticEngineAdapter) Extract(
 	ctx context.Context,
 	language string,
 	sourceText string,
 	_ int,
 ) ([]semantic.VisualEntity, error) {
+	if entities, ok := semantic.SceneEntityCacheFromContext(ctx).Get(language, sourceText); ok {
+		return entities, nil
+	}
 	result, _, err := a.semanticBundles(ctx, language, []semantic.SemanticSceneInput{{SceneID: "scene", Text: sourceText}}, nil)
 	if err != nil {
 		return nil, err
@@ -614,6 +620,16 @@ func (a *SemanticEngineAdapter) Extract(
 	bundle, ok := result.Scenes["scene"]
 	if !ok {
 		return nil, fmt.Errorf("semantic-engine: manifest omitted the requested scene")
+	}
+	return projectBundleToVisualEntities(result, bundle)
+}
+
+// projectBundleToVisualEntities is the single projection from a semantic
+// bundle to the SceneIR extraction contract. It is shared by the on-demand
+// extraction and the whole-script cache so both surfaces cannot drift.
+func projectBundleToVisualEntities(result *semantic.ScriptSemanticResult, bundle *semantic.SemanticCandidateBundle) ([]semantic.VisualEntity, error) {
+	if result == nil || bundle == nil {
+		return nil, fmt.Errorf("semantic-engine: semantic bundle is required")
 	}
 	out := make([]semantic.VisualEntity, 0, len(bundle.Entities))
 	identitiesByID := result.IdentityByID()
