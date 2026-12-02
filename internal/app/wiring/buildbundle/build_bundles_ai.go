@@ -113,6 +113,17 @@ func newVisionVerdictClient(cfg *config.Config, scriptClient *client.Client) *cl
 	return client.NewClient(visionURL, visionModel, cfg.External.OllamaTimeoutSeconds)
 }
 
+func entityImageVLMMode(cfg *config.Config) string {
+	if cfg == nil {
+		return "off"
+	}
+	mode := strings.TrimSpace(cfg.External.EntityImageVLMMode)
+	if strings.TrimSpace(cfg.External.OllamaVisionURL) == "" && (mode == "" || strings.EqualFold(mode, "optional")) {
+		return "off"
+	}
+	return mode
+}
+
 func whisperBridgeVersion(scriptPath string) string {
 	body, err := os.ReadFile(scriptPath)
 	if err != nil {
@@ -162,8 +173,16 @@ func BuildAIBundle(ctx context.Context, cfg *config.Config, dbs *Databases, log 
 	}
 	// One scorer instance is shared by every wiring site. The scorer owns the
 	// per-identity attempt budget; the client owns transport retries.
+	visionVLMMode := entityImageVLMMode(cfg)
+	if !strings.EqualFold(strings.TrimSpace(cfg.External.EntityImageVLMMode), strings.TrimSpace(visionVLMMode)) {
+		// Optional image checks must not issue background calls through the text
+		// generation endpoint. On a single Ollama lane that reloads/competes for
+		// Gemma while scenes are being generated. Keep the deterministic fallback
+		// until a dedicated vision endpoint is configured.
+		log.Info("optional entity-image VLM disabled: dedicated vision endpoint is not configured")
+	}
 	visionVerdictScorer := scriptadapters.NewOptionalEntityImageScorer(
-		cfg.External.EntityImageVLMMode,
+		visionVLMMode,
 		ollamaadapters.NewOllamaPersonImageScorerWithDownloader(visionVerdictClient, func(ctx context.Context, candidate scriptpkg.SegmentAssetCandidate) ([]byte, string, error) {
 			return vidrush.DownloadVidRushImageForCandidate(ctx, vidrush.ProviderImageHTTPClient(), candidate, vidrush.DefaultVidRushImagePolicy())
 		}),
