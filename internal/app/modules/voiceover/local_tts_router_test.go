@@ -69,7 +69,8 @@ func TestLanguageRoutedTTS_ProviderIdentityForFingerprint(t *testing.T) {
 
 	require.Equal(t, "local-tts:pocket", router.ProviderIdentityFor("en"))
 	require.Equal(t, "local-tts:pocket", router.ProviderIdentityFor("en-US"))
-	require.Equal(t, "edge-tts", router.ProviderIdentityFor("it"))
+	require.Equal(t, "edge-tts:it-language-gate-v1", router.ProviderIdentityFor("it"))
+	require.Equal(t, "edge-tts:it-language-gate-v1", router.ProviderIdentityFor("it-IT"))
 	require.Equal(t, "edge-tts", router.ProviderIdentityFor("fr-FR"))
 }
 

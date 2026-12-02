@@ -78,6 +78,14 @@ func (r *languageRoutedTTS) ProviderIdentityFor(language voiceover.Language) str
 	if r.routes(language) {
 		return r.localProviderID
 	}
+	if normalizeBaseLanguage(string(language)) == "it" && r.fallbackProviderID != "" {
+		// Italian cross-locale multilingual Edge voices now pass a language-ID
+		// gate before their audio is accepted. Bump only this cache lane so
+		// previously cached Italian chunks synthesized by the nondeterministic
+		// Edge response cannot bypass verification; other language caches stay
+		// reusable.
+		return r.fallbackProviderID + ":it-language-gate-v1"
+	}
 	return r.fallbackProviderID
 }
 

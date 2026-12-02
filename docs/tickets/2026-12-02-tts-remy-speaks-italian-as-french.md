@@ -1,0 +1,39 @@
+# Remy Edge TTS can return French for Italian narration
+
+**Type:** TTS language validation / cache isolation defect  
+**Observed:** 2026-12-02  
+**Affected renders:** Gratteri r4 and r6; the prepared extended payload is r7
+
+## Evidence
+
+- The r6 voiceover rows are labelled `language=it` and use the requested `fr-FR-RemyMultilingualNeural` voice, but offline Whisper analysis of the delivered audio found French in 23 of 65 inspected windows (35.4%). Nine of 21 narration scenes contained at least one French window.
+- A controlled set of 32 identical Edge requests was reported as 18 Italian and 14 French. This matches the mixed-language chunks seen in the render; the Edge voice can no longer be treated as deterministic for Italian.
+- The voiceover pipeline synthesizes long narration in separate chunks. A wrong-language response can therefore appear inside a scene even when adjacent chunks are Italian.
+- Existing Italian cache rows can contain French audio while still carrying the requested Italian language and Remy voice metadata. Reusing those rows would bypass any provider-side fix.
+- The bridge's SSML experiments did not provide a reliable language control: `<lang xml:lang="it-IT">` yielded no audio, while setting only the root language remained nondeterministic.
+
+## Mitigation
+
+- Keep `fr-FR-RemyMultilingualNeural` for Italian, as requested.
+- For a multilingual voice whose primary locale differs from the requested language, transcribe each synthesized chunk with the repository's local faster-whisper `tiny` model. Accept it only when the detected base language matches the requested language with probability at least `0.60`.
+- Retry mismatched or low-confidence output up to six synthesis attempts. If verification is unavailable or all attempts fail, fail the chunk and do not publish unverified audio.
+- Change only the Italian Edge provider identity to `edge-tts:it-language-gate-v1`. This makes old Italian chunks miss the cache without deleting historical media rows or invalidating other language caches.
+
+## Implementation references
+
+- `scripts/bridges/edge_tts_bridge/language_gate.py` — mismatch detection policy and confidence threshold.
+- `scripts/bridges/edge_tts_bridge/server.py` — local Whisper verification, retry loop, and fail-closed response.
+- `scripts/bridges/tests/test_tts_language_gate.py` — language matching and retry-budget coverage.
+- `internal/app/modules/voiceover/local_tts_router.go` — Italian-only cache identity revision.
+
+## Acceptance
+
+- A short Remy Italian sample is accepted only when Whisper detects Italian.
+- French and uncertain chunks are discarded and retried; six failed attempts return an error.
+- Unavailable local language verification returns an error rather than an unverified MP3.
+- Italian cache rows from before the gate cannot be reused; other language cache identities remain unchanged.
+- Re-render r7 with the existing Remy voice, then verify its generated narration windows and published master before delivery.
+
+## Status
+
+Mitigation is implemented locally. r7 remains to be regenerated and audited after deployment of the updated bridge and cache identity.

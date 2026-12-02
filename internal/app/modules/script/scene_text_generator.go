@@ -282,6 +282,11 @@ func (g *SceneTextGenerator) GenerateSceneTextStreamWithTrace(
 	if err := g.checkGenerationHealth(ctx); err != nil {
 		return scriptpkg.SourceTrace{}, err
 	}
+	// One warm for the whole stream, one unload at its end (also on error or
+	// cancellation). Per-segment Engine.Generate calls keep the model
+	// resident, otherwise each scene pays a 12–20s cold reload.
+	g.Engine.WarmGenerationModel(ctx, plan.Model)
+	defer g.Engine.UnloadGenerationModel(ctx, plan.Model)
 
 	generateOne := func(index int, segment scriptpkg.ScriptSegment) sceneSegmentResult {
 		return g.generateStreamSegment(ctx, req, plan, segments, index, segment)
@@ -377,6 +382,7 @@ func (g *SceneTextGenerator) generateStreamSegment(
 		segmentPlan.Segments = nil
 	}
 	segmentPlan.SingleScene = true
+	segmentPlan.KeepModelResident = true
 	segmentPlan.Topic = strings.TrimSpace(segment.Topic)
 	segmentPlan.TargetWords = segmentReq.ScriptParams.TargetWords
 	// The aggregate key is not safe for a segment replay, but the segment

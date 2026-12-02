@@ -617,10 +617,26 @@ func TestBuildEditorialPrompt_ForcesExplicitEntityMention(t *testing.T) {
 // proves the adapter emits each scene before issuing the next model call
 // (true streaming) rather than returning the complete result up front.
 type recordingStreamScriptGenerator struct {
-	mu     sync.Mutex
-	calls  int
-	events []string
-	inputs []scriptports.TextGenerationRequest
+	mu      sync.Mutex
+	calls   int
+	warms   int
+	unloads int
+	events  []string
+	inputs  []scriptports.TextGenerationRequest
+}
+
+func (g *recordingStreamScriptGenerator) WarmModel(context.Context, string) error {
+	g.mu.Lock()
+	g.warms++
+	g.mu.Unlock()
+	return nil
+}
+
+func (g *recordingStreamScriptGenerator) UnloadModel(context.Context, string) error {
+	g.mu.Lock()
+	g.unloads++
+	g.mu.Unlock()
+	return nil
 }
 
 func v1Envelope(text string) string {
@@ -703,6 +719,13 @@ func TestSceneTextGeneratorStreamsSegmentsOneAtATime(t *testing.T) {
 	require.Equal(t, 3, callCount)
 	require.Equal(t, 3, emitCount)
 	require.Contains(t, events[:3], "call:1", "a second segment must start before the first emission")
+	// Ticket 04: one warm before the fan-out and one unload after every
+	// segment. Per-segment unloads cold-reloaded the model between scenes.
+	gen.mu.Lock()
+	warms, unloads := gen.warms, gen.unloads
+	gen.mu.Unlock()
+	require.Equal(t, 1, warms, "streaming must warm the model exactly once")
+	require.Equal(t, 1, unloads, "streaming must unload the model exactly once")
 	inputs := gen.snapshotInputs()
 	require.Len(t, inputs, 3)
 	wantBriefs := map[string]bool{"only intro brief": true, "only body brief": true, "only outro brief": true}

@@ -94,12 +94,26 @@ func (e *Engine) Generate(ctx context.Context, plan *scriptpkg.ResolvedGeneratio
 	}
 
 	genResult, err := e.generateSegments(ctx, plan, buildTextGenerationRequest(plan, in))
-	e.unloadGenerationModel(ctx, in.model)
+	if !plan.KeepModelResident {
+		e.unloadGenerationModel(ctx, in.model)
+	}
 	if err != nil {
 		return nil, fmt.Errorf("engine: ollama generation failed: %w", err)
 	}
 	e.logGenerationSuccess(genResult)
 	return e.finalizeGeneratedOutput(plan, genResult)
+}
+
+// UnloadGenerationModel is the exported phase-boundary handoff for callers
+// that kept the model resident across several Generate calls.
+func (e *Engine) UnloadGenerationModel(ctx context.Context, model string) {
+	e.unloadGenerationModel(ctx, model)
+}
+
+// WarmGenerationModel is the exported one-shot warm for a streaming caller
+// that will keep the model resident across its per-scene Generate calls.
+func (e *Engine) WarmGenerationModel(ctx context.Context, model string) {
+	e.warmGenerationModel(ctx, model)
 }
 
 // unloadGenerationModel returns the local GPU to the renderer after narration

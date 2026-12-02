@@ -121,7 +121,9 @@ func (e *Engine) generateSegments(
 	plan *scriptpkg.ResolvedGenerationPlan,
 	req ports.TextGenerationRequest,
 ) (*ports.GenerationResult, error) {
-	e.warmGenerationModel(ctx, req.Model)
+	if plan == nil || !plan.KeepModelResident {
+		e.warmGenerationModel(ctx, req.Model)
+	}
 	generate := e.segmentGenerator()
 	if plan == nil || len(plan.Segments) == 0 {
 		return generate(ctx, req)

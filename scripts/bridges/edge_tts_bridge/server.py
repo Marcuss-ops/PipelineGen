@@ -42,6 +42,7 @@ import json
 import os
 import socket
 import sys
+import threading
 import time
 
 from aiohttp import web
@@ -53,8 +54,38 @@ apply_edge_tts_compat()
 from edge_tts import Communicate
 
 from .boundaries import boundary_line, remove_partials
+from .language_gate import (
+    MAX_SYNTHESIS_ATTEMPTS,
+    language_detection_matches,
+    requires_language_validation,
+)
 from .request import SynthesizeRequest, SynthesizeRequestError, edge_boundary_mode
 from .voice_resolver import VoiceResolutionError, resolve_voice
+
+_LANGUAGE_MODEL = None
+_LANGUAGE_MODEL_LOCK = threading.Lock()
+
+
+def _detect_audio_language(audio_path: str) -> dict:
+    """Detect language with the local faster-whisper tiny model, without downloads."""
+    global _LANGUAGE_MODEL
+    with _LANGUAGE_MODEL_LOCK:
+        if _LANGUAGE_MODEL is None:
+            from faster_whisper import WhisperModel
+
+            _LANGUAGE_MODEL = WhisperModel(
+                "tiny",
+                device="cpu",
+                compute_type="int8",
+                local_files_only=True,
+            )
+        segments, info = _LANGUAGE_MODEL.transcribe(audio_path, beam_size=1)
+        # Materialize the first segment so faster-whisper performs detection.
+        next(iter(segments), None)
+    return {
+        "language": info.language,
+        "probability": float(info.language_probability),
+    }
 
 
 async def handle_synthesize(request: web.Request) -> web.Response:
@@ -107,34 +138,74 @@ async def handle_synthesize(request: web.Request) -> web.Response:
     meta_path = out_path + ".metadata.jsonl"
     meta_part = meta_path + ".part"
 
+    verify_language = requires_language_validation(parsed.lang, voice)
+    max_attempts = MAX_SYNTHESIS_ATTEMPTS if verify_language else 1
     boundary_count = 0
-    stream_started = time.monotonic()
-    try:
-        communicate = Communicate(
-            parsed.text, voice, boundary=edge_boundary_mode(parsed.boundary),
-            **({"rate": parsed.rate} if parsed.rate else {}))
-        with open(audio_part, "wb") as audio_fh, \
-                open(meta_part, "w", encoding="utf-8") as meta_fh:
-            async for chunk in communicate.stream():
-                if chunk["type"] == "audio":
-                    audio_fh.write(chunk["data"])
-                elif chunk["type"] == "WordBoundary":
-                    meta_fh.write(boundary_line(chunk))
-                    meta_fh.write("\n")
-                    boundary_count += 1
-    except Exception as exc:  # pylint: disable=broad-except
+    attempts = 0
+    last_detected_language = "unknown"
+    last_probability = 0.0
+    stream_ms = 0
+    language_validation_ms = 0
+    for attempts in range(1, max_attempts + 1):
         remove_partials(audio_part, meta_part)
-        return web.json_response({
-            "ok": False,
-            "error": str(exc),
-        })
+        boundary_count = 0
+        attempt_started = time.monotonic()
+        try:
+            communicate = Communicate(
+                parsed.text, voice, boundary=edge_boundary_mode(parsed.boundary),
+                **({"rate": parsed.rate} if parsed.rate else {}))
+            with open(audio_part, "wb") as audio_fh, \
+                    open(meta_part, "w", encoding="utf-8") as meta_fh:
+                async for chunk in communicate.stream():
+                    if chunk["type"] == "audio":
+                        audio_fh.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        meta_fh.write(boundary_line(chunk))
+                        meta_fh.write("\n")
+                        boundary_count += 1
+        except Exception as exc:  # pylint: disable=broad-except
+            remove_partials(audio_part, meta_part)
+            return web.json_response({
+                "ok": False,
+                "error": str(exc),
+            })
+        stream_ms += round((time.monotonic() - attempt_started) * 1000)
 
-    if not os.path.exists(audio_part) or os.path.getsize(audio_part) == 0:
+        if not os.path.exists(audio_part) or os.path.getsize(audio_part) == 0:
+            remove_partials(audio_part, meta_part)
+            return web.json_response({
+                "ok": False,
+                "error": "generated file is empty or missing",
+            })
+
+        if not verify_language:
+            break
+
+        validation_started = time.monotonic()
+        try:
+            detection = await asyncio.to_thread(_detect_audio_language, audio_part)
+        except Exception as exc:  # pylint: disable=broad-except
+            remove_partials(audio_part, meta_part)
+            return web.json_response({
+                "ok": False,
+                "error": f"voice language verification unavailable: {exc}",
+            }, status=503)
+        language_validation_ms += round((time.monotonic() - validation_started) * 1000)
+        matches, detected, probability = language_detection_matches(parsed.lang, detection)
+        last_detected_language = detected or "unknown"
+        last_probability = probability
+        if matches:
+            break
         remove_partials(audio_part, meta_part)
+    else:
         return web.json_response({
             "ok": False,
-            "error": "generated file is empty or missing",
-        })
+            "error": (
+                f"voice language mismatch after {max_attempts} synthesis attempts: "
+                f"expected {parsed.lang}, detected {last_detected_language} "
+                f"({last_probability:.2f})"
+            ),
+        }, status=422)
 
     os.replace(audio_part, out_path)
     if boundary_count > 0 and os.path.exists(meta_part):
@@ -151,7 +222,10 @@ async def handle_synthesize(request: web.Request) -> web.Response:
         "metadata_path": meta_path if boundary_count > 0 else "",
         "boundary_count": boundary_count,
         "voice_resolve_ms": voice_resolve_ms,
-        "stream_ms": round((time.monotonic() - stream_started) * 1000),
+        "stream_ms": stream_ms,
+        "synthesis_attempts": attempts,
+        "language_verified": verify_language,
+        "language_validation_ms": language_validation_ms,
     })
 
 

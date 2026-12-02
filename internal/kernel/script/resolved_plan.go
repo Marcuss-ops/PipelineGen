@@ -67,8 +67,13 @@ type ResolvedGenerationPlan struct {
 	SearchResults []SearchResultItem `json:"search_results,omitempty"`
 
 	// ── Sizing ────────────────────────────────────────────────────────
-	TargetWords                   int                        `json:"target_words,omitempty"`
-	SingleScene                   bool                       `json:"single_scene,omitempty"`
+	TargetWords int  `json:"target_words,omitempty"`
+	SingleScene bool `json:"single_scene,omitempty"`
+	// KeepModelResident suppresses the per-call unload/warm. A streaming
+	// caller that runs one Engine.Generate per scene warms once before the
+	// fan-out and unloads once after it, instead of forcing a cold model
+	// reload between every scene (Ticket 04).
+	KeepModelResident             bool                       `json:"keep_model_resident,omitempty"`
 	Duration                      int                        `json:"duration,omitempty"`
 	MinWords                      int                        `json:"min_words,omitempty"`
 	NumClips                      int                        `json:"num_clips,omitempty"`
