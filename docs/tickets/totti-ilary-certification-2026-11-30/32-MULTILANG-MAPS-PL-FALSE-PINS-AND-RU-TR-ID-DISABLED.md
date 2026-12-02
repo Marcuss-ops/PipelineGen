@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P0 — qualità mappe non conforme su `pl`, `ru`, `tr`, `id`
-**Stato:** QUASI CHIUSO — PL R7 pulita/pubblicata; DE R8 pulita e riuscita, in attesa di pubblicazione Drive
+**Stato:** CHIUSO — PL R7 e DE R8 conformi, con mappe pulite e video pubblicati su Drive
 
 ## Evidenza
 
@@ -17,7 +17,7 @@
 9. **PL R7** (`job_1796213118825707318_4c99b86c`) è `SUCCEEDED` e pubblicata su Drive (`13x4ESpQd0hGxhzB4UJBx29_Y0MFwrNJJ`). Scene: `429/427/412/436/420` parole; mappe pianificate `Rzymem`, `Curva Sud`, `Rzymie`; `Derby` assente. Intro PL localizzata.
 10. **DE R7** (`job_1796213880585586564_48476c9c`) è `SUCCEEDED` lato render remoto, TTS `473/476/490/527/454` e intro `de` presente. La mappa `Rom` è corretta (`41.8933203,12.4829321`), `Dauer` è sparita, ma un nuovo falso pin `Sportarena` è stato geocodificato in Alto Adige (`46.8161771,11.2408519`). Drive publication è pending e non è certificata. Run non conforme.
 11. BrainRust `78be68d` aggiunge `sportarena` al blocklist tedesco; `profiles.generated.json` è stato rigenerato e buildato/deployato nel commit `13a26f91b`.
-12. **DE R8** (`job_1796214734393528033_5dd1ef99`), sul build `13a26f91b`, è `SUCCEEDED` remoto; TTS `523/489/489/524/509`, intro `de` presente. Mappe pianificate: `Rom`/Roma, `Curva Sud` e una seconda Roma; `Dauer` e `Sportarena` assenti. Drive publication è ancora `pending`; certificazione finale subordinata alla comparsa del file Drive.
+12. **DE R8** (`job_1796214734393528033_5dd1ef99`), sul build `13a26f91b`, è `SUCCEEDED`, strict e pubblicato su Drive (`102b0J_uITEIjj4V2UfCHjAiF5XpYr4As`). TTS `523/489/489/524/509`, intro `de` presente. Mappe pianificate: `Rom`/Roma, `Curva Sud` e una seconda Roma; `Dauer` e `Sportarena` assenti.
 
 Evidenza storica dei primi run:
    - **Polacco (`pl` r5, `job_1796164209432360833_1a786249`)**: il piano conteneva 2 mappe false (`Media`, `Można`), con 0 mappe reali su Roma / Curva Sud. Le voci `media` e `można` sono state aggiunte alla blocklist; il falso pin successivo `Derby` è un caso distinto ancora aperto.
@@ -36,5 +36,5 @@ Evidenza storica dei primi run:
 
 ### Residuo operativo
 
-- PL è chiusa con R7. DE R8 ha superato budget/mappe/intro; resta solo confermare Drive. RU, TR, ID e pt-BR hanno mappe Roma verificate.
+- PL è chiusa con R7; DE è chiusa con R8. Tutte e due hanno superato budget, intro, mappe e pubblicazione Drive. RU, TR, ID e pt-BR hanno mappe Roma verificate.
 - Si rilanciano solo PL e DE dopo la correzione; non serve ripetere le altre lingue.
