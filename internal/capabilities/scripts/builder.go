@@ -266,14 +266,6 @@ func resolveBuilderAudio(item scriptpkg.GenerationItemV2, languages []contract.L
 	if audioModeInput == "" {
 		audioModeInput = item.Output.Audio.Mode
 	}
-	audioMode, err := audiocap.ResolveAudioMode(audiocap.AudioMode(audioModeInput), item.Output.VoiceoverEnabled.AsBool())
-	if err != nil {
-		return false, builderAudioIntent{}, fmt.Errorf("scriptgeneration: %w", err)
-	}
-	needsVoiceover := audioMode == audiocap.AudioModeChunkedVoiceover || audioMode == audiocap.AudioModeCombinedTimeline
-	if needsVoiceover && strings.TrimSpace(item.Project) == "" {
-		return false, builderAudioIntent{}, fmt.Errorf("%w: voiceover publishing requires a resolved Project", ErrProjectRequired)
-	}
 	timing := item.Audio.Timing
 	if timing == nil {
 		timing = item.Output.Audio.Timing
@@ -302,6 +294,29 @@ func resolveBuilderAudio(item scriptpkg.GenerationItemV2, languages []contract.L
 	if voiceoverLanguages == nil {
 		voiceoverLanguages = item.Output.Audio.VoiceoverLanguages
 	}
+	randomSFXOnClipStart := item.Audio.RandomSFXOnClipStart || item.Output.Audio.RandomSFXOnClipStart
+	randomSFXOnImageOverlay := item.Audio.RandomSFXOnImageOverlay || item.Output.Audio.RandomSFXOnImageOverlay
+	randomSFXOnPhraseOverlay := item.Audio.RandomSFXOnPhraseOverlay || item.Output.Audio.RandomSFXOnPhraseOverlay
+	hasAudioIntents := len(backgroundMusic) > 0 || len(soundEffects) > 0 || len(clipStartSoundEffects) > 0 ||
+		randomSFXOnClipStart || randomSFXOnImageOverlay || randomSFXOnPhraseOverlay || len(overlayGroupSFX) > 0
+	if strings.TrimSpace(audioModeInput) == "" && hasAudioIntents {
+		// An explicitly selected SFX/BGM block must produce a compiled final
+		// audio track. When the caller omitted the mode, select that lane here;
+		// otherwise the runner's NONE/CHUNKED path would accept and then omit
+		// the effects from the delivered audio.
+		audioModeInput = string(audiocap.AudioModeCombinedTimeline)
+	}
+	audioMode, err := audiocap.ResolveAudioMode(audiocap.AudioMode(audioModeInput), item.Output.VoiceoverEnabled.AsBool())
+	if err != nil {
+		return false, builderAudioIntent{}, fmt.Errorf("scriptgeneration: %w", err)
+	}
+	if hasAudioIntents && audioMode != audiocap.AudioModeCombinedTimeline {
+		return false, builderAudioIntent{}, fmt.Errorf("scriptgeneration: audio sound effects and music require audio.mode=COMBINED_TIMELINE; got %q", audioMode)
+	}
+	needsVoiceover := audioMode == audiocap.AudioModeChunkedVoiceover || audioMode == audiocap.AudioModeCombinedTimeline
+	if needsVoiceover && strings.TrimSpace(item.Project) == "" {
+		return false, builderAudioIntent{}, fmt.Errorf("%w: voiceover publishing requires a resolved Project", ErrProjectRequired)
+	}
 	if needsVoiceover && voiceoverLanguages != nil {
 		if len(voiceoverLanguages) == 0 {
 			return false, builderAudioIntent{}, fmt.Errorf("scriptgeneration: audio.voiceover_languages must not be empty when audio is enabled")
@@ -324,9 +339,9 @@ func resolveBuilderAudio(item scriptpkg.GenerationItemV2, languages []contract.L
 		backgroundMusic:          backgroundMusic,
 		soundEffects:             soundEffects,
 		clipStartSoundEffects:    clipStartSoundEffects,
-		randomSFXOnClipStart:     item.Audio.RandomSFXOnClipStart || item.Output.Audio.RandomSFXOnClipStart,
-		randomSFXOnImageOverlay:  item.Audio.RandomSFXOnImageOverlay || item.Output.Audio.RandomSFXOnImageOverlay,
-		randomSFXOnPhraseOverlay: item.Audio.RandomSFXOnPhraseOverlay || item.Output.Audio.RandomSFXOnPhraseOverlay,
+		randomSFXOnClipStart:     randomSFXOnClipStart,
+		randomSFXOnImageOverlay:  randomSFXOnImageOverlay,
+		randomSFXOnPhraseOverlay: randomSFXOnPhraseOverlay,
 		overlayGroupSFX:          overlayGroupSFX,
 		voiceoverLanguages:       toLanguages(voiceoverLanguages),
 	}, nil

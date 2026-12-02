@@ -575,6 +575,30 @@ func TestBuildGenerateRequest_MapsAudioIntentBlock(t *testing.T) {
 	}
 }
 
+func TestBuildGenerateRequest_SFXWithoutModeEnablesCombinedTimeline(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"sfx-auto-mix","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"audio":{"sound_effects":[{"asset_id":"whoosh","at_ms":1000}]}}]}`), &env); err != nil {
+		t.Fatal(err)
+	}
+	got, err := BuildGenerateRequest(&env, "sfx-auto-mix")
+	if err != nil {
+		t.Fatalf("SFX intent without an explicit mode must select the combined timeline: %v", err)
+	}
+	if got.Audio != capabilityaudio.AudioModeCombinedTimeline || len(got.SoundEffects) != 1 {
+		t.Fatalf("audio mode/SFX = %q/%d, want combined timeline/one SFX", got.Audio, len(got.SoundEffects))
+	}
+}
+
+func TestBuildGenerateRequest_RejectsSFXInExplicitNonCombinedMode(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"sfx-muted","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"audio":{"mode":"NONE","sound_effects":[{"asset_id":"whoosh","at_ms":1000}]}}]}`), &env); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := BuildGenerateRequest(&env, "sfx-muted"); err == nil || !strings.Contains(err.Error(), "require audio.mode=COMBINED_TIMELINE") {
+		t.Fatalf("explicit NONE with SFX must fail clearly, got %v", err)
+	}
+}
+
 func TestBuildGenerateRequestCarriesOverlayGroupSFX(t *testing.T) {
 	const payload = `{"version":3,"preset":"custom","items":[{"id":"group-sfx","project":"group-sfx","title":"group sfx","language":"en","source":{"type":"text","topic":"test"},"script_params":{"target_words":1,"segments":[{"id":"scene-1","kind":"narration","topic":"test","target_words":1,"min_words":1,"source_text":"Hello."}]},"output":{"voiceover_enabled":"enabled"},"audio":{"mode":"COMBINED_TIMELINE","overlay_group_sfx":{"maps":{"mode":"fixed","asset_id":"map-hit"},"phrases":{"mode":"random","family":"transition"}}}}]}`
 	var env scriptpkg.GenerationEnvelopeV2
