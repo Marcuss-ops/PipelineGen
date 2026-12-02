@@ -157,13 +157,54 @@ func TestGroundedRecoveryAcceptsThreeRunePlaceName(t *testing.T) {
 	installMapLevelLexicon(t)
 	geocoder := &nameRecoveryGeocoder{}
 	text := "Er reiste nach Rom."
+	// German capitalizes every noun, so the place must come from semantic
+	// extraction; capitalization plus a locative preposition is not evidence.
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{place("Rom")}}
 	err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}},
-		&scriptpkg.SceneAnnotations{}, text, "", "de", "", 0, nil, nil, false)
+		annotation, text, "", "de", "", 0, nil, nil, false)
 	if err != nil {
 		t.Fatalf("grounded recovery: %v", err)
 	}
 	if len(geocoder.calls) != 1 || geocoder.calls[0].Query != "Rom" {
 		t.Fatalf("geocoder calls = %+v, want the three-rune place name Rom", geocoder.calls)
+	}
+}
+
+// A German scene is full of capitalized common nouns. None may reach the
+// geocoder just because a locative preposition precedes it; only the semantic
+// place entity does.
+func TestGermanCapitalizedNounsDoNotReachGeocoder(t *testing.T) {
+	installMapLevelLexicon(t)
+	geocoder := &nameRecoveryGeocoder{}
+	text := "Die Erscheinung und das Programme waren in der Öffentlichkeit. " +
+		"Die Karriere begann in Deutschland, die Reise ging nach Rom."
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{place("Rom")}}
+	if err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}},
+		annotation, text, "", "de", "", 0, nil, nil, true); err != nil {
+		t.Fatalf("grounded recovery: %v", err)
+	}
+	for _, call := range geocoder.calls {
+		if call.Query != "Rom" && call.Query != "Deutschland" {
+			t.Errorf("generic German noun %q reached the geocoder: %+v", call.Query, geocoder.calls)
+		}
+	}
+	if len(geocoder.calls) > 2 {
+		t.Fatalf("geocoder calls = %+v, want only the grounded places", geocoder.calls)
+	}
+}
+
+// The run-level budget stops the sequential Nominatim storm even when a scene
+// names many coordinated places.
+func TestGroundedRecoveryHonorsRunLookupBudget(t *testing.T) {
+	installMapLevelLexicon(t)
+	geocoder := &nameRecoveryGeocoder{}
+	text := "Il viaggio passa tra Roma, Firenze, Milano, Napoli, Torino, Venezia, Bologna e Genova."
+	if err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}},
+		&scriptpkg.SceneAnnotations{}, text, "", "it", "municipality", 0, nil, nil, false); err != nil {
+		t.Fatalf("grounded recovery: %v", err)
+	}
+	if got := len(geocoder.calls); got != defaultGeocodeLookupBudget {
+		t.Fatalf("provider calls = %d, want the run budget %d (calls=%+v)", got, defaultGeocodeLookupBudget, geocoder.calls)
 	}
 }
 

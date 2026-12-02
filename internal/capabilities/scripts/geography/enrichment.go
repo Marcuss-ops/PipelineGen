@@ -37,6 +37,12 @@ func IsPlaceEntityType(entityType string) bool { return entitytype.Is(entityType
 
 func isPlaceEntityType(entityType string) bool { return IsPlaceEntityType(entityType) }
 
+// defaultGeocodeLookupBudget bounds the provider lookups one run may pay for.
+// The observed German job issued 33 sequential Nominatim requests (1 req/s)
+// from a blind capitalized-noun scan; the map budget is a handful of plates,
+// so a small cap removes the storm without dropping a legitimate map.
+const defaultGeocodeLookupBudget = 5
+
 // enrichState is the run-scoped geography state: the positive answers already
 // paid for and the lookups the requested cartographic level refused. A refusal
 // is terminal for the run, so the retry frames never re-ask a provider for a
@@ -44,6 +50,10 @@ func isPlaceEntityType(entityType string) bool { return IsPlaceEntityType(entity
 type enrichState struct {
 	resolved map[string]capabilitygeocoding.Result
 	refused_ map[string]struct{}
+	// lookups counts provider calls (cache hits behind the adapter included)
+	// and is capped per run. maxLookups overrides the default in tests.
+	lookups    int
+	maxLookups int
 	// refusedNames holds the places already known to sit outside the requested
 	// level (a place that arrived pre-geocoded at another scale). The level is
 	// constant for the run and so is the scope of a name: neither the retry
@@ -81,6 +91,24 @@ func (s *enrichState) refused(key string) bool {
 	}
 	_, ok := s.refused_[key]
 	return ok
+}
+
+// tryLookup reserves one provider lookup for the run. A false result means
+// the budget is exhausted; callers skip the candidate instead of failing the
+// job, because a missing optional map is not a generation error.
+func (s *enrichState) tryLookup() bool {
+	budget := defaultGeocodeLookupBudget
+	if s != nil && s.maxLookups > 0 {
+		budget = s.maxLookups
+	}
+	if s == nil {
+		return true
+	}
+	if s.lookups >= budget {
+		return false
+	}
+	s.lookups++
+	return true
 }
 
 func (s *enrichState) refuse(key string) {

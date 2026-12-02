@@ -132,12 +132,20 @@ func (r *Runner) runVidRushJoinAndPrepare(ctx context.Context, runID string, req
 		// already found by semantic extraction and skipped grounded country and
 		// region names appearing in the spoken scene text.
 		wantMaps := requestWantsMaps(req)
-		if err := r.geocodePlaceAnnotations(ctx, geocoded, language, geocodeOptions{
-			SceneTexts:                   sceneTexts,
-			DocumentText:                 req.Source.SourceText,
-			MapsOnly:                     wantMaps,
-			MapLevel:                     requestedMapLevel(req),
-			AllowSentenceInitialFallback: requestHasPositiveMapBudget(req),
+		// Geocoding is a sequential provider boundary: without an operation
+		// observation its strict 1 req/s wall disappears inside prepare_join.
+		if err := kernobs.MeasureOperation(ctx, kernobs.OperationInfo{
+			Stage:     kernobs.StageOverlayPrepare,
+			Component: kernobs.ComponentName("geocoder"),
+			Operation: kernobs.OperationResolve,
+		}, func(opCtx context.Context) error {
+			return r.geocodePlaceAnnotations(opCtx, geocoded, language, geocodeOptions{
+				SceneTexts:                   sceneTexts,
+				DocumentText:                 req.Source.SourceText,
+				MapsOnly:                     wantMaps,
+				MapLevel:                     requestedMapLevel(req),
+				AllowSentenceInitialFallback: requestHasPositiveMapBudget(req),
+			})
 		}); err != nil {
 			return vidRushPrepareResult{}, err
 		}

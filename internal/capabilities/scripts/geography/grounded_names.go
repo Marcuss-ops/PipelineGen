@@ -216,6 +216,20 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 			continue
 		}
 		knownRegion := isKnownAdministrativeRegion(name, language)
+		// German capitalizes every noun, so a locative preposition in front of a
+		// capitalized span is not geographic evidence ("in Erscheinung", "im
+		// Programm"). In noun-capitalizing languages a single-token candidate
+		// must already be a semantic place entity or a curated country/region;
+		// multiword proper names still reach the geocoder classifier below.
+		if requiresSemanticGroundingForCapitalizedCandidates(language) {
+			words := strings.Fields(name)
+			if len(words) > 1 && isGermanArticle(words[0]) {
+				words = words[1:]
+			}
+			if len(words) == 1 && !knownRegion && !hasRecognizedPlaceEntity(annotation, name, language) {
+				continue
+			}
+		}
 		sentenceInitial := allowSentenceInitialFallback && isSentenceInitial(span[0], text)
 		// Sentence capitalization is punctuation, not geographic evidence. A
 		// lone token at the start of a sentence can use the map-request fallback
@@ -279,6 +293,9 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 		}
 		result, ok := state.resolved[cacheKey]
 		if !ok {
+			if !state.tryLookup() {
+				break
+			}
 			var err error
 			result, err = geocoder.Geocode(ctx, capabilitygeocoding.Request{Query: name, Language: language, Context: lookupContext, Level: level})
 			if errors.Is(err, capabilitygeocoding.ErrNoResult) {
@@ -331,6 +348,22 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 	// planner groups candidates by certified plate and the run budget bounds
 	// how many maps are admitted.
 	return nil
+}
+
+// requiresSemanticGroundingForCapitalizedCandidates reports the languages
+// whose orthography capitalizes common nouns, so capitalization alone cannot
+// identify a proper place name.
+func requiresSemanticGroundingForCapitalizedCandidates(language string) bool {
+	return strings.EqualFold(strings.SplitN(strings.TrimSpace(language), "-", 2)[0], "de")
+}
+
+func isGermanArticle(word string) bool {
+	switch strings.ToLower(strings.TrimSpace(word)) {
+	case "der", "die", "das", "den", "dem", "des", "ein", "eine", "einer", "eines", "einem", "einen":
+		return true
+	default:
+		return false
+	}
 }
 
 func hasRecognizedPlaceEntity(annotation *scriptpkg.SceneAnnotations, candidate, language string) bool {
