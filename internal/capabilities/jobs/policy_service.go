@@ -51,11 +51,16 @@ type UploadResponse struct {
 }
 
 type resolvedAsset struct {
-	AssetID      string
-	Filename     string
-	LocalPath    string
-	DriveLink    string
-	DownloadLink string
+	AssetID  string
+	Filename string
+	// The location fields are runtime routing values for one download, never
+	// serialized data: the content address (AssetID) stays the identity and
+	// the durable locations remain owned by asset_locations. json:"-" is the
+	// media-identity gate's required shape for a value that must not cross a
+	// process boundary as a second source of truth.
+	LocalPath    string `json:"-"`
+	DriveLink    string `json:"-"`
+	DownloadLink string `json:"-"`
 }
 
 func NewAssetTransferService(workerOutputs WorkerOutputStore, querySvc AssetDetailsLookup, images ImageAssetLookup, voiceovers VoiceoverLookup, log *zap.Logger) *AssetTransferServiceImpl {

@@ -2,10 +2,10 @@ package semantic
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"strings"
 	"sync"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // SceneEntityCache carries the entities already projected by the unified
@@ -43,8 +43,7 @@ func SceneEntityCacheFromContext(ctx context.Context) *SceneEntityCache {
 }
 
 func (c *SceneEntityCache) key(language, text string) string {
-	sum := sha256.Sum256([]byte(strings.TrimSpace(text)))
-	return strings.ToLower(strings.TrimSpace(language)) + ":" + hex.EncodeToString(sum[:])
+	return strings.ToLower(strings.TrimSpace(language)) + ":" + digest.SHA256Bytes([]byte(strings.TrimSpace(text)))
 }
 
 // Put stores one scene's projected entities. Defensive copies keep a caller
