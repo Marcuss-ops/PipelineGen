@@ -38,7 +38,9 @@ package voiceover
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"strings"
 	"sync/atomic"
 	"time"
 
@@ -129,12 +131,22 @@ func (r *retryableTTSProvider) Synthesize(ctx context.Context, input voiceover.T
 	// Circuit breaker gate: if open and cooldown not expired, reject immediately.
 	if opened := r.openedAt.Load(); opened != 0 {
 		if elapsed := time.Since(time.Unix(0, opened)); elapsed < r.cbCooldown {
+			remaining := r.cbCooldown - elapsed
 			r.log.Warn("voiceover TTS circuit breaker open — rejecting call",
 				zap.Duration("elapsed", elapsed),
 				zap.Duration("cooldown", r.cbCooldown),
-				zap.Int64("remaining_ms", (r.cbCooldown-elapsed).Milliseconds()),
+				zap.Int64("remaining_ms", remaining.Milliseconds()),
 			)
-			return voiceover.TTSOutput{}, ErrTTSCircuitBreakerOpen
+			timer := time.NewTimer(remaining)
+			defer timer.Stop()
+			select {
+			case <-ctx.Done():
+				return voiceover.TTSOutput{}, ctx.Err()
+			case <-timer.C:
+				// Wait out the provider cooldown before probing. Returning the
+				// open error here made the outer scene retry loop spend all its
+				// attempts in milliseconds while the breaker remained open.
+			}
 		}
 		// Cooldown expired → half-open: allow one probe call.
 		r.log.Info("voiceover TTS circuit breaker half-open — probing")
@@ -161,6 +173,13 @@ func (r *retryableTTSProvider) Synthesize(ctx context.Context, input voiceover.T
 	})
 
 	if err != nil {
+		if !countsTowardTTSCircuitBreaker(err) {
+			r.log.Warn("voiceover TTS failure excluded from circuit breaker",
+				zap.String("filename", input.Filename),
+				zap.Error(err),
+			)
+			return voiceover.TTSOutput{}, fmt.Errorf("retryableTTSProvider.Synthesize: all %d attempts failed: %w", r.maxRetries, err)
+		}
 		// All retries exhausted — increment circuit breaker counter.
 		failures := r.consecutiveFailures.Add(1)
 		r.log.Warn("voiceover TTS synthesis failed after all retries",
@@ -199,6 +218,18 @@ func (r *retryableTTSProvider) Synthesize(ctx context.Context, input voiceover.T
 		r.log.Info("voiceover TTS circuit breaker closed (probe succeeded)")
 	}
 	return out, nil
+}
+
+// countsTowardTTSCircuitBreaker excludes failures that say nothing about
+// provider health. Cancellation and local timeouts commonly come from sibling
+// chunks or scene deadlines; a 422 language-gate response is specific to the
+// submitted text/voice pair. Counting these globally lets one bad chunk open
+// the breaker for unrelated scenes.
+func countsTowardTTSCircuitBreaker(err error) bool {
+	if err == nil || errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, ErrTTSCircuitBreakerOpen) {
+		return false
+	}
+	return !strings.Contains(strings.ToLower(err.Error()), "synthesize returned 422:")
 }
 
 // ── rateLimitedTTSProvider ────────────────────────────────────────────────
