@@ -128,7 +128,7 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 				if snapshot, snapshotErr := detachCheckpointResult(result); snapshotErr != nil {
 					r.log.Warn("voiceover failure checkpoint snapshot failed", zap.String("run_id", runID), zap.Error(snapshotErr))
 				} else if snapshot != nil {
-					r.checkpoint(ctx, runID, snapshot)
+					_ = r.checkpoint(ctx, runID, snapshot)
 				}
 				cause := fmt.Errorf("voiceover generation failed: %w", err)
 				r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, cause)

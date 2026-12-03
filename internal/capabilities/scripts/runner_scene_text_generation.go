@@ -6,7 +6,6 @@ package scriptgeneration
 
 import (
 	"context"
-	"strings"
 	"time"
 	"unicode/utf8"
 
@@ -200,32 +199,6 @@ func (r *Runner) computePhraseImpactEnrichment(ctx context.Context, transcript s
 			})
 		}
 		return out, nil
-	}
-	chapterScenes, chapterTopics := make([]string, 0, len(scenes)), make([]string, 0, len(scenes))
-	for _, scene := range scenes {
-		if !scene.ExecutionMode.CountsTowardBodyWordBudget() {
-			continue
-		}
-		text := strings.TrimSpace(scene.Text[req.SourceLanguage])
-		if text == "" {
-			continue
-		}
-		chapterSceneIndex := len(chapterScenes)
-		chapterScenes = append(chapterScenes, text)
-		topic := scene.ID
-		for _, spec := range req.ScriptParams.Segments {
-			if spec.ID != "" && spec.ID == scene.ID && strings.TrimSpace(spec.Topic) != "" {
-				topic = spec.Topic
-				break
-			}
-		}
-		if topic == scene.ID && chapterSceneIndex < len(req.ScriptParams.Segments) && strings.TrimSpace(req.ScriptParams.Segments[chapterSceneIndex].Topic) != "" {
-			topic = req.ScriptParams.Segments[chapterSceneIndex].Topic
-		}
-		chapterTopics = append(chapterTopics, topic)
-	}
-	if strings.Join(chapterScenes, "\n\n") != transcript {
-		chapterScenes, chapterTopics = nil, nil
 	}
 	sceneInputs := buildSceneAnalysisInputs(transcript, scenes, req)
 	out := &phraseImpactEnrichment{}

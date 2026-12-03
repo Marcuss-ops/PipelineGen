@@ -61,9 +61,7 @@ func JobsPlaneShapes() (map[string]TableShape, error) {
 			}
 			proj.Columns = append(proj.Columns, col)
 		}
-		for _, u := range shape.Uniques {
-			proj.Uniques = append(proj.Uniques, u)
-		}
+		proj.Uniques = append(proj.Uniques, shape.Uniques...)
 		out[table] = proj
 	}
 	return out, nil

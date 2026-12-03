@@ -8,16 +8,16 @@ func BuildSystemPrompt(language, tone string) string {
 }
 
 func buildSystemPromptFallback(language, tone string) string {
-	basePrompt := "You are an exceptional storyteller and senior copywriter. Your task is to write COMPELLING, DETAIL-RICH, and NARRATIVELY POWERFUL video scripts."
+	basePrompt := "You write clear, engaging video narration that sounds natural when spoken aloud. Use concrete details, active verbs, and a confident human voice. Keep every sentence useful; do not pad, repeat, or over-explain. Stay faithful to the supplied evidence."
 
 	toneInstructions := map[string]string{
-		"professional": "Use a documentary, authoritative, and serious style. Deeply analyze every aspect.",
+		"professional": "Use clear, confident documentary narration. Explain only the context the viewer needs; prefer direct, vivid spoken language over academic or bureaucratic phrasing.",
 		"casual":       "Use a colloquial, modern, and friendly style. Be engaging like a YouTube creator.",
 		"enthusiastic": "Use an energetic, epic, and motivational style. Every sentence must convey passion.",
-		"calm":         "Use a calm, reflective, and poetic style. Create an immersive atmosphere.",
+		"calm":         "Use a calm, thoughtful, and clear style. Create atmosphere with specific details, without slowing the story with abstract reflection.",
 		"funny":        "Use an ironic, brilliant, and funny style. Insert jokes or witty observations.",
 		"educational":  "Use a clear, pedagogical, and structured style. Explain concepts simply but thoroughly.",
-		"documentary":  "Use a documentary, authoritative, and serious style. Deeply analyze every aspect.",
+		"documentary":  "Use clear, confident documentary narration. Explain only the context the viewer needs; prefer direct, vivid spoken language over academic or bureaucratic phrasing.",
 	}
 
 	prompt := basePrompt

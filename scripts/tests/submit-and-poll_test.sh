@@ -12,9 +12,17 @@ cat > "$TMP/bin/curl" <<'EOF'
 #!/usr/bin/env bash
 set -u
 url=""
+config_stdin=0
+prev=""
 for arg in "$@"; do
   case "$arg" in http://*|https://*) url="$arg" ;; esac
+  [[ "$prev" == "--config" && "$arg" == "-" ]] && config_stdin=1
+  prev="$arg"
 done
+# Real curl consumes the --config payload from stdin. Drain it so the writer
+# never sees SIGPIPE when this fake exits first under load (pipefail=141).
+# Other calls (/health) inherit the test's stdin, so they must not block on it.
+if (( config_stdin )); then cat >/dev/null 2>&1 || true; fi
 case "$url" in
   */health) printf '{"build":{"git_commit":"%s"},"temp_dir":"%s"}\n' "$VELOX_EXPECTED_SERVER_COMMIT" "$VELOX_WORKER_ROOT"; exit 0 ;;
   */api/script/preflight) printf '{"ok":true,"items":1,"clips":0,"unverified":0,"errors":[]}200'; exit 0 ;;

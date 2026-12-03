@@ -61,7 +61,7 @@ func finalJobImageVerifiedRefContext(ctx context.Context, ref capmodel.OverlayAs
 	if path := strings.TrimSpace(ref.LocalPath); path != "" && usableLocalAssetPath(path) {
 		if file, err := os.Open(path); err == nil {
 			verified := FinalJobImageBytesVerified(file, sha)
-			file.Close()
+			_ = file.Close()
 			if verified {
 				return true
 			}
@@ -142,14 +142,14 @@ func finalJobImageURLVerified(ctx context.Context, location, sha string) bool {
 		// retryable because they describe time, not the resource.
 		if response.StatusCode >= 400 && response.StatusCode < 500 &&
 			response.StatusCode != http.StatusRequestTimeout && response.StatusCode != http.StatusTooManyRequests {
-			response.Body.Close()
+			_ = response.Body.Close()
 			return false
 		}
 		verified := false
 		if response.StatusCode >= 200 && response.StatusCode < 300 {
 			verified = FinalJobImageBytesVerified(response.Body, sha)
 		}
-		response.Body.Close()
+		_ = response.Body.Close()
 		if verified {
 			return true
 		}
@@ -174,7 +174,7 @@ func newFinalJobImageHTTPClient() *http.Client {
 			return nil, fmt.Errorf("final_job preflight: resolve upstream %q: %w", host, err)
 		}
 		for _, resolved := range ips {
-			if isFinalJobPrivateIP(resolved.IP) && !(ImageAllowLoopback.Load() && resolved.IP.IsLoopback()) {
+			if isFinalJobPrivateIP(resolved.IP) && (!ImageAllowLoopback.Load() || !resolved.IP.IsLoopback()) {
 				continue
 			}
 			return dialer.DialContext(ctx, network, net.JoinHostPort(resolved.IP.String(), port))
@@ -217,7 +217,7 @@ func validateFinalJobImageHost(ctx context.Context, host string) error {
 		return fmt.Errorf("final_job preflight: blocked loopback image host")
 	}
 	if ip := net.ParseIP(host); ip != nil {
-		if isFinalJobPrivateIP(ip) && !(ImageAllowLoopback.Load() && ip.IsLoopback()) {
+		if isFinalJobPrivateIP(ip) && (!ImageAllowLoopback.Load() || !ip.IsLoopback()) {
 			return fmt.Errorf("final_job preflight: blocked private image host")
 		}
 		return nil
@@ -230,7 +230,7 @@ func validateFinalJobImageHost(ctx context.Context, host string) error {
 		return fmt.Errorf("final_job preflight: image host resolved to no address")
 	}
 	for _, resolved := range ips {
-		if isFinalJobPrivateIP(resolved.IP) && !(ImageAllowLoopback.Load() && resolved.IP.IsLoopback()) {
+		if isFinalJobPrivateIP(resolved.IP) && (!ImageAllowLoopback.Load() || !resolved.IP.IsLoopback()) {
 			return fmt.Errorf("final_job preflight: image host resolved to a blocked address")
 		}
 	}

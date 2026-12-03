@@ -253,10 +253,6 @@ const SearchClassObject = contract.SearchClassObject
 const SearchClassOrganization = contract.SearchClassOrganization
 const SearchClassPerson = contract.SearchClassPerson
 
-func normalizeIdentitySurface(surface string) string {
-	return contract.NormalizeIdentitySurface(surface)
-}
-
 func SearchClassForIdentityKind(kind string) contract.SemanticSearchClass {
 	return contract.SearchClassForIdentityKind(kind)
 }

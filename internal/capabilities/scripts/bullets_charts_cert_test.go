@@ -22,20 +22,6 @@ import (
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 )
 
-func certNumbers(texts ...string) []capabilityoverlay.TimedAnnotation {
-	out := make([]capabilityoverlay.TimedAnnotation, 0, len(texts))
-	var cursor int64
-	for _, text := range texts {
-		out = append(out, capabilityoverlay.TimedAnnotation{
-			Text: text, Type: "PERCENT",
-			StartMs: cursor / 1000, EndMs: (cursor + 8_000_000 + 999) / 1000,
-			StartUS: cursor, DurationUS: 8_000_000, Score: 0.9,
-		})
-		cursor += 10_000_000
-	}
-	return out
-}
-
 // C1 — Chart positivo: label e barre sono un'unità atomica della categoria
 // charts, non phrases.
 // C2 — Chart disabilitato: `charts: disabled` → 0 grafici (label E barre).

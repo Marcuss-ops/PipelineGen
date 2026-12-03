@@ -1,0 +1,2369 @@
+{
+  "channel_id": "",
+  "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+  "created_at": "2026-12-03T11:18:29Z",
+  "current_attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+  "current_correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+  "current_detail": "job completed successfully",
+  "current_kind": "youtube_clip.extract",
+  "current_micro_kind": "job.complete",
+  "current_parent_run_id": "",
+  "current_payload": {},
+  "current_run_id": "run_1796296712884063257_8a86a17d1713",
+  "current_sequence": 35,
+  "current_stage": "job_completed",
+  "current_status": "completed",
+  "current_step": "SUCCEEDED",
+  "current_sub_kind": "job.complete",
+  "current_trace": {
+    "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+    "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+    "parent_run_id": "",
+    "run_id": "run_1796296712884063257_8a86a17d1713",
+    "sequence": 35
+  },
+  "drive_file_id": "",
+  "drive_folder_id": "",
+  "drive_publication": "",
+  "drive_subfolder_name": "",
+  "error": "",
+  "events": [
+    {
+      "id": "evt_1796296709412775041_4620e3",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-03T11:18:29Z"
+    },
+    {
+      "id": "evt_1796296712861554297_66f5b8",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796296712768884595_5f692580",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796296712768884595_5f692580",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_42615_2"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_42615_2"
+      },
+      "created_at": "2026-12-03T11:18:32Z"
+    },
+    {
+      "id": "evt_1796296712904781683_280194",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_42615_2",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796296712768884595_5f692580",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796296712768884595_5f692580",
+          "revision": 2,
+          "worker_id": "YOutube_42615_2"
+        },
+        "revision": 2,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_42615_2"
+      },
+      "created_at": "2026-12-03T11:18:32Z"
+    },
+    {
+      "id": "evt_1796296712936000692_70890d",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-03T11:18:32Z"
+    },
+    {
+      "id": "evt_1796296773481124981_c4f36b",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Downloading source sections: 1/1 blocks",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Downloading source sections: 1/1 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/1 blocks",
+        "micro_kind": "1_1",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/1 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_1",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-03T11:19:33Z"
+    },
+    {
+      "id": "evt_1796296833426201101_478a37",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 1/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 1/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/15 segments done",
+        "micro_kind": "1_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/15 segments done",
+          "progress": 29
+        },
+        "progress": 29,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 5,
+        "status": "running",
+        "sub_kind": "1_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 5
+        }
+      },
+      "created_at": "2026-12-03T11:20:33Z"
+    },
+    {
+      "id": "evt_1796296866491004990_1ca37e",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 2/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 2/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/15 segments done",
+        "micro_kind": "2_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/15 segments done",
+          "progress": 34
+        },
+        "progress": 34,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 7,
+        "status": "running",
+        "sub_kind": "2_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 7
+        }
+      },
+      "created_at": "2026-12-03T11:21:06Z"
+    },
+    {
+      "id": "evt_1796296903377025943_d4f87a",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 3/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 3/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/15 segments done",
+        "micro_kind": "3_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/15 segments done",
+          "progress": 39
+        },
+        "progress": 39,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 9,
+        "status": "running",
+        "sub_kind": "3_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 9
+        }
+      },
+      "created_at": "2026-12-03T11:21:43Z"
+    },
+    {
+      "id": "evt_1796296939863303595_bd28ae",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 4/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 4/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/15 segments done",
+        "micro_kind": "4_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/15 segments done",
+          "progress": 43
+        },
+        "progress": 43,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 11,
+        "status": "running",
+        "sub_kind": "4_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 11
+        }
+      },
+      "created_at": "2026-12-03T11:22:19Z"
+    },
+    {
+      "id": "evt_1796296973411511150_14ccd1",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 5/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 5/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/15 segments done",
+        "micro_kind": "5_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/15 segments done",
+          "progress": 48
+        },
+        "progress": 48,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 13,
+        "status": "running",
+        "sub_kind": "5_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 13
+        }
+      },
+      "created_at": "2026-12-03T11:22:53Z"
+    },
+    {
+      "id": "evt_1796297013978759707_86b8a6",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 6/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 6/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/15 segments done",
+        "micro_kind": "6_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/15 segments done",
+          "progress": 53
+        },
+        "progress": 53,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 15,
+        "status": "running",
+        "sub_kind": "6_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 15
+        }
+      },
+      "created_at": "2026-12-03T11:23:33Z"
+    },
+    {
+      "id": "evt_1796297052738405776_53a8e3",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 7/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 7/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/15 segments done",
+        "micro_kind": "7_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/15 segments done",
+          "progress": 57
+        },
+        "progress": 57,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 17,
+        "status": "running",
+        "sub_kind": "7_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 17
+        }
+      },
+      "created_at": "2026-12-03T11:24:12Z"
+    },
+    {
+      "id": "evt_1796297073055287590_f36602",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 8/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 8/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/15 segments done",
+        "micro_kind": "8_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/15 segments done",
+          "progress": 62
+        },
+        "progress": 62,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 19,
+        "status": "running",
+        "sub_kind": "8_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 19
+        }
+      },
+      "created_at": "2026-12-03T11:24:33Z"
+    },
+    {
+      "id": "evt_1796297095286801465_935963",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 9/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 9/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/15 segments done",
+        "micro_kind": "9_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/15 segments done",
+          "progress": 67
+        },
+        "progress": 67,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 21,
+        "status": "running",
+        "sub_kind": "9_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 21
+        }
+      },
+      "created_at": "2026-12-03T11:24:55Z"
+    },
+    {
+      "id": "evt_1796297116355997367_57801a",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 10/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 10/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/15 segments done",
+        "micro_kind": "10_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/15 segments done",
+          "progress": 71
+        },
+        "progress": 71,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 23,
+        "status": "running",
+        "sub_kind": "10_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 23
+        }
+      },
+      "created_at": "2026-12-03T11:25:16Z"
+    },
+    {
+      "id": "evt_1796297144077291797_b11352",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 11/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 11/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/15 segments done",
+        "micro_kind": "11_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/15 segments done",
+          "progress": 76
+        },
+        "progress": 76,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 25,
+        "status": "running",
+        "sub_kind": "11_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 25
+        }
+      },
+      "created_at": "2026-12-03T11:25:44Z"
+    },
+    {
+      "id": "evt_1796297164331881834_b2fedf",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 12/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 12/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/15 segments done",
+        "micro_kind": "12_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/15 segments done",
+          "progress": 81
+        },
+        "progress": 81,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 27,
+        "status": "running",
+        "sub_kind": "12_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 27
+        }
+      },
+      "created_at": "2026-12-03T11:26:04Z"
+    },
+    {
+      "id": "evt_1796297186648952961_052b61",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 13/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 13/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/15 segments done",
+        "micro_kind": "13_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/15 segments done",
+          "progress": 85
+        },
+        "progress": 85,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 29,
+        "status": "running",
+        "sub_kind": "13_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 29
+        }
+      },
+      "created_at": "2026-12-03T11:26:26Z"
+    },
+    {
+      "id": "evt_1796297208233767374_0298a1",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 14/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 14/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/15 segments done",
+        "micro_kind": "14_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/15 segments done",
+          "progress": 90
+        },
+        "progress": 90,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 31,
+        "status": "running",
+        "sub_kind": "14_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 31
+        }
+      },
+      "created_at": "2026-12-03T11:26:48Z"
+    },
+    {
+      "id": "evt_1796297229026634192_d27761",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 15/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 15/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/15 segments done",
+        "micro_kind": "15_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/15 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 33,
+        "status": "running",
+        "sub_kind": "15_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 33
+        }
+      },
+      "created_at": "2026-12-03T11:27:09Z"
+    },
+    {
+      "id": "evt_1796297229032012890_874cab",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 34,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 34
+        }
+      },
+      "created_at": "2026-12-03T11:27:09Z"
+    },
+    {
+      "id": "evt_1796297229045421261_a68e38",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 35,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 35
+        }
+      },
+      "created_at": "2026-12-03T11:27:09Z"
+    }
+  ],
+  "final_job": false,
+  "final_video_delivered": false,
+  "id": "job_1796296709413054374_3ee99ab2",
+  "job": {
+    "id": "job_1796296709413054374_3ee99ab2",
+    "type": "youtube_clip.extract",
+    "status": "SUCCEEDED",
+    "priority": 0,
+    "payload": {
+      "concurrency": 3,
+      "destination": {
+        "create_subfolder": false,
+        "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      "force_keyframes": true,
+      "keep_audio": true,
+      "segments": [
+        {
+          "category": "stock",
+          "end": "00:00:04",
+          "name": "Il Traditore deposizione 00:00:00-00:00:04",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:00",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:00-00:00:04.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:08",
+          "name": "Il Traditore deposizione 00:00:04-00:00:08",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:04",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:04-00:00:08.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:12",
+          "name": "Il Traditore deposizione 00:00:08-00:00:12",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:08",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:08-00:00:12.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:16",
+          "name": "Il Traditore deposizione 00:00:12-00:00:16",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:12",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:12-00:00:16.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:20",
+          "name": "Il Traditore deposizione 00:00:16-00:00:20",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:16",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:16-00:00:20.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:24",
+          "name": "Il Traditore deposizione 00:00:20-00:00:24",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:20",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:20-00:00:24.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:28",
+          "name": "Il Traditore deposizione 00:00:24-00:00:28",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:24",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:24-00:00:28.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:32",
+          "name": "Il Traditore deposizione 00:00:28-00:00:32",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:28",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:28-00:00:32.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:36",
+          "name": "Il Traditore deposizione 00:00:32-00:00:36",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:32",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:32-00:00:36.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:40",
+          "name": "Il Traditore deposizione 00:00:36-00:00:40",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:36",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:36-00:00:40.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:44",
+          "name": "Il Traditore deposizione 00:00:40-00:00:44",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:40",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:40-00:00:44.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:48",
+          "name": "Il Traditore deposizione 00:00:44-00:00:48",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:44",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:44-00:00:48.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:52",
+          "name": "Il Traditore deposizione 00:00:48-00:00:52",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:48",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:48-00:00:52.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:00:56",
+          "name": "Il Traditore deposizione 00:00:52-00:00:56",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:52",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:52-00:00:56.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        },
+        {
+          "category": "stock",
+          "end": "00:01:00",
+          "name": "Il Traditore deposizione 00:00:56-00:01:00",
+          "source_channel": "01Distribution",
+          "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+          "start": "00:00:56",
+          "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:56-00:01:00.",
+          "topics": [
+            "Totuccio Contorno",
+            "Salvatore Contorno",
+            "maxiprocesso",
+            "De Gennaro",
+            "mafia",
+            "depistaggio",
+            "parte 1 (00:00:00-00:01:00)",
+            "minuto 0"
+          ]
+        }
+      ],
+      "strategy": "verify",
+      "url": "https://www.youtube.com/watch?v=kInoApibnOw",
+      "write_summary": true
+    },
+    "result": {
+      "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+      "drive_folder_path": "",
+      "folder": null,
+      "items": [
+        {
+          "id": "yt_kInoApibnOw_0_4_v1",
+          "name": "Il Traditore deposizione 00 00 00 00 00 04",
+          "start": "00:00:00",
+          "end": "00:00:04",
+          "end_seconds": 4,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_0_4_v1_il-traditore-deposizione-00-00-00-00-00.mp4",
+          "content_sha256": "d22b7a28096a2133e2c248638f8231ec3dc80ee79fe7958f2926c1b233a77b42",
+          "size_bytes": 699610,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_0_4_v1_il-traditore-deposizione-00-00-00-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1dQlK9C7wCG9naCO8fxVQ5MGWIvr36CfO/view?usp=drivesdk",
+          "drive_file_id": "1dQlK9C7wCG9naCO8fxVQ5MGWIvr36CfO",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_4_8_v1",
+          "name": "Il Traditore deposizione 00 00 04 00 00 08",
+          "start": "00:00:04",
+          "end": "00:00:08",
+          "start_seconds": 4,
+          "end_seconds": 8,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_4_8_v1_il-traditore-deposizione-00-00-04-00-00.mp4",
+          "content_sha256": "acfc6b64c7e26982cff2d280ff7ee4d9158fe1dd2008e125c95dbe0ab1662f4b",
+          "size_bytes": 752985,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_4_8_v1_il-traditore-deposizione-00-00-04-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1GPJhenSRIExoz0uZ6KZYhb8jOVr9_9sR/view?usp=drivesdk",
+          "drive_file_id": "1GPJhenSRIExoz0uZ6KZYhb8jOVr9_9sR",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_8_12_v1",
+          "name": "Il Traditore deposizione 00 00 08 00 00 12",
+          "start": "00:00:08",
+          "end": "00:00:12",
+          "start_seconds": 8,
+          "end_seconds": 12,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_8_12_v1_il-traditore-deposizione-00-00-08-00-00.mp4",
+          "content_sha256": "3216ed0fd7529d716731aead9ef56f7bfb7d5c581fba4c0a396b724a735b4188",
+          "size_bytes": 659106,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_8_12_v1_il-traditore-deposizione-00-00-08-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1p-c5Pa3t8qM4g5FfSgZmaUjNqKWgZQho/view?usp=drivesdk",
+          "drive_file_id": "1p-c5Pa3t8qM4g5FfSgZmaUjNqKWgZQho",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_12_16_v1",
+          "name": "Il Traditore deposizione 00 00 12 00 00 16",
+          "start": "00:00:12",
+          "end": "00:00:16",
+          "start_seconds": 12,
+          "end_seconds": 16,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_12_16_v1_il-traditore-deposizione-00-00-12-00-00.mp4",
+          "content_sha256": "b5fe80870ffd5b9dbc6d148a11a06838fb2bce3608da13b247799cf8d855c277",
+          "size_bytes": 1045077,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_12_16_v1_il-traditore-deposizione-00-00-12-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1tHWnqsCWSRHoPgin5zy_0LFK5j8-2r5F/view?usp=drivesdk",
+          "drive_file_id": "1tHWnqsCWSRHoPgin5zy_0LFK5j8-2r5F",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_16_20_v1",
+          "name": "Il Traditore deposizione 00 00 16 00 00 20",
+          "start": "00:00:16",
+          "end": "00:00:20",
+          "start_seconds": 16,
+          "end_seconds": 20,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_16_20_v1_il-traditore-deposizione-00-00-16-00-00.mp4",
+          "content_sha256": "45ba504e66e2db8ec72587a65932b9cd78c14872b60d09fbd6ec1b5702fcd0cd",
+          "size_bytes": 1291307,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_16_20_v1_il-traditore-deposizione-00-00-16-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1_xY-JMjrYHcAaxTznZQRK55E7bm3Bp4C/view?usp=drivesdk",
+          "drive_file_id": "1_xY-JMjrYHcAaxTznZQRK55E7bm3Bp4C",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_20_24_v1",
+          "name": "Il Traditore deposizione 00 00 20 00 00 24",
+          "start": "00:00:20",
+          "end": "00:00:24",
+          "start_seconds": 20,
+          "end_seconds": 24,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_20_24_v1_il-traditore-deposizione-00-00-20-00-00.mp4",
+          "content_sha256": "e7ae09de0a61f66d1368dd7cc503cef70f9e1bc8f5449deaf23763b0d490ea18",
+          "size_bytes": 724089,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_20_24_v1_il-traditore-deposizione-00-00-20-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1eBI2xuTluUruv07glCTD4v0jmd7Zc-WW/view?usp=drivesdk",
+          "drive_file_id": "1eBI2xuTluUruv07glCTD4v0jmd7Zc-WW",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_24_28_v1",
+          "name": "Il Traditore deposizione 00 00 24 00 00 28",
+          "start": "00:00:24",
+          "end": "00:00:28",
+          "start_seconds": 24,
+          "end_seconds": 28,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_24_28_v1_il-traditore-deposizione-00-00-24-00-00.mp4",
+          "content_sha256": "9caf9853dcdeb8e35c564c18bb21f3010a2f554b823910110ed01d9c8cdc0e75",
+          "size_bytes": 837543,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_24_28_v1_il-traditore-deposizione-00-00-24-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1vin5KgzXKeycuTgcXi6YL0WrrutDDeri/view?usp=drivesdk",
+          "drive_file_id": "1vin5KgzXKeycuTgcXi6YL0WrrutDDeri",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_28_32_v1",
+          "name": "Il Traditore deposizione 00 00 28 00 00 32",
+          "start": "00:00:28",
+          "end": "00:00:32",
+          "start_seconds": 28,
+          "end_seconds": 32,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_28_32_v1_il-traditore-deposizione-00-00-28-00-00.mp4",
+          "content_sha256": "96e4f40c6892f3ac6d2808a3c2b3a61e3a048916e3b1a629fd8bd6e018183f70",
+          "size_bytes": 930336,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_28_32_v1_il-traditore-deposizione-00-00-28-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1iM1RwGanNb5V2ZpTtrKBu8boMO5WQ3KJ/view?usp=drivesdk",
+          "drive_file_id": "1iM1RwGanNb5V2ZpTtrKBu8boMO5WQ3KJ",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_32_36_v1",
+          "name": "Il Traditore deposizione 00 00 32 00 00 36",
+          "start": "00:00:32",
+          "end": "00:00:36",
+          "start_seconds": 32,
+          "end_seconds": 36,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_32_36_v1_il-traditore-deposizione-00-00-32-00-00.mp4",
+          "content_sha256": "daf30ef9eafd337c273e95e37cffdfdb0308800021da4570c5b36b2d08ac2aa2",
+          "size_bytes": 884350,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_32_36_v1_il-traditore-deposizione-00-00-32-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1DTND2WUoaJgTkGzmahn9OUCnHU4-miII/view?usp=drivesdk",
+          "drive_file_id": "1DTND2WUoaJgTkGzmahn9OUCnHU4-miII",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_36_40_v1",
+          "name": "Il Traditore deposizione 00 00 36 00 00 40",
+          "start": "00:00:36",
+          "end": "00:00:40",
+          "start_seconds": 36,
+          "end_seconds": 40,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_36_40_v1_il-traditore-deposizione-00-00-36-00-00.mp4",
+          "content_sha256": "789d60c8106504145002aa035b34a0149a82ef697aab589f8dbcdea17bc47d3f",
+          "size_bytes": 722179,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_36_40_v1_il-traditore-deposizione-00-00-36-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1tP1HW5nvBtEsx44M7S6tLTGoJW9VV2fW/view?usp=drivesdk",
+          "drive_file_id": "1tP1HW5nvBtEsx44M7S6tLTGoJW9VV2fW",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_40_44_v1",
+          "name": "Il Traditore deposizione 00 00 40 00 00 44",
+          "start": "00:00:40",
+          "end": "00:00:44",
+          "start_seconds": 40,
+          "end_seconds": 44,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_40_44_v1_il-traditore-deposizione-00-00-40-00-00.mp4",
+          "content_sha256": "d7d1b0c2c01f7412a37d39987db5ca952bc5f8c82a30986071e73ac44dc8fd5c",
+          "size_bytes": 657035,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_40_44_v1_il-traditore-deposizione-00-00-40-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1EIMh8oJWGjMs0oF-SxM74--Nro1HBFF9/view?usp=drivesdk",
+          "drive_file_id": "1EIMh8oJWGjMs0oF-SxM74--Nro1HBFF9",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_44_48_v1",
+          "name": "Il Traditore deposizione 00 00 44 00 00 48",
+          "start": "00:00:44",
+          "end": "00:00:48",
+          "start_seconds": 44,
+          "end_seconds": 48,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_44_48_v1_il-traditore-deposizione-00-00-44-00-00.mp4",
+          "content_sha256": "d02ff608f575f5eb3a1d529e43285aff50d51a2ec77a56c0fc405f04bc0c309f",
+          "size_bytes": 557933,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_44_48_v1_il-traditore-deposizione-00-00-44-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1BYWV_yKeeLvrX3g8rpAfIzIu5jn1bxa9/view?usp=drivesdk",
+          "drive_file_id": "1BYWV_yKeeLvrX3g8rpAfIzIu5jn1bxa9",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_48_52_v1",
+          "name": "Il Traditore deposizione 00 00 48 00 00 52",
+          "start": "00:00:48",
+          "end": "00:00:52",
+          "start_seconds": 48,
+          "end_seconds": 52,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_48_52_v1_il-traditore-deposizione-00-00-48-00-00.mp4",
+          "content_sha256": "75c364bc206ee73686c8a816c68dd91997c444ef04dec0b908a3977054e350b2",
+          "size_bytes": 591543,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_48_52_v1_il-traditore-deposizione-00-00-48-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1pNPw9RGuTYAr4OmLRHGkfv09IwTyRi3u/view?usp=drivesdk",
+          "drive_file_id": "1pNPw9RGuTYAr4OmLRHGkfv09IwTyRi3u",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_52_56_v1",
+          "name": "Il Traditore deposizione 00 00 52 00 00 56",
+          "start": "00:00:52",
+          "end": "00:00:56",
+          "start_seconds": 52,
+          "end_seconds": 56,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_52_56_v1_il-traditore-deposizione-00-00-52-00-00.mp4",
+          "content_sha256": "87f098590b831a26cd4a1c12ce64a95372e7a93500690199193b4e94edc7713e",
+          "size_bytes": 712307,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_52_56_v1_il-traditore-deposizione-00-00-52-00-00.mp4",
+          "drive_link": "https://drive.google.com/file/d/1ZQIHpBJaJMKWrf1TsvxOc2xn2oXrAvIx/view?usp=drivesdk",
+          "drive_file_id": "1ZQIHpBJaJMKWrf1TsvxOc2xn2oXrAvIx",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        {
+          "id": "yt_kInoApibnOw_56_60_v1",
+          "name": "Il Traditore deposizione 00 00 56 00 01 00",
+          "start": "00:00:56",
+          "end": "00:01:00",
+          "start_seconds": 56,
+          "end_seconds": 60,
+          "duration_seconds": 4,
+          "filename": "yt_kInoApibnOw_56_60_v1_il-traditore-deposizione-00-00-56-00-01.mp4",
+          "content_sha256": "185c6e7da18040efbc81c763219fc643085270146c7e499a5fe94196c6fae6dc",
+          "size_bytes": 1021880,
+          "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_56_60_v1_il-traditore-deposizione-00-00-56-00-01.mp4",
+          "drive_link": "https://drive.google.com/file/d/1zD_U0l4lzqeyuc-jpM07oMZLRtBz0CgS/view?usp=drivesdk",
+          "drive_file_id": "1zD_U0l4lzqeyuc-jpM07oMZLRtBz0CgS",
+          "status": "processed",
+          "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        }
+      ],
+      "message": "YouTube clip extraction completed",
+      "ok": true,
+      "source_url": "https://www.youtube.com/watch?v=kInoApibnOw",
+      "stats": {
+        "requested": 15,
+        "processed": 15,
+        "skipped": 0,
+        "failed": 0
+      },
+      "video_id": "kInoApibnOw"
+    },
+    "progress": 100,
+    "retry_count": 0,
+    "max_retries": 2,
+    "worker_id": "YOutube_42615_2",
+    "revision": 3,
+    "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+    "created_at": "2026-12-03T11:18:29Z",
+    "updated_at": "2026-12-03T11:27:09.062452664Z",
+    "started_at": "2026-12-03T11:18:32.884060074Z",
+    "completed_at": "2026-12-03T11:27:09.062452664Z",
+    "scheduling": {
+      "job_type": "youtube_clip.extract",
+      "available_at": "2026-12-03T11:18:29Z",
+      "priority": 0
+    }
+  },
+  "lease_expiry": null,
+  "progress": 100,
+  "remote_final_job_id": "",
+  "remote_final_job_status": "",
+  "remote_final_job_timing": null,
+  "render_status": "",
+  "result": {
+    "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+    "drive_folder_path": "",
+    "folder": null,
+    "items": [
+      {
+        "id": "yt_kInoApibnOw_0_4_v1",
+        "name": "Il Traditore deposizione 00 00 00 00 00 04",
+        "start": "00:00:00",
+        "end": "00:00:04",
+        "end_seconds": 4,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_0_4_v1_il-traditore-deposizione-00-00-00-00-00.mp4",
+        "content_sha256": "d22b7a28096a2133e2c248638f8231ec3dc80ee79fe7958f2926c1b233a77b42",
+        "size_bytes": 699610,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_0_4_v1_il-traditore-deposizione-00-00-00-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1dQlK9C7wCG9naCO8fxVQ5MGWIvr36CfO/view?usp=drivesdk",
+        "drive_file_id": "1dQlK9C7wCG9naCO8fxVQ5MGWIvr36CfO",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_4_8_v1",
+        "name": "Il Traditore deposizione 00 00 04 00 00 08",
+        "start": "00:00:04",
+        "end": "00:00:08",
+        "start_seconds": 4,
+        "end_seconds": 8,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_4_8_v1_il-traditore-deposizione-00-00-04-00-00.mp4",
+        "content_sha256": "acfc6b64c7e26982cff2d280ff7ee4d9158fe1dd2008e125c95dbe0ab1662f4b",
+        "size_bytes": 752985,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_4_8_v1_il-traditore-deposizione-00-00-04-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1GPJhenSRIExoz0uZ6KZYhb8jOVr9_9sR/view?usp=drivesdk",
+        "drive_file_id": "1GPJhenSRIExoz0uZ6KZYhb8jOVr9_9sR",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_8_12_v1",
+        "name": "Il Traditore deposizione 00 00 08 00 00 12",
+        "start": "00:00:08",
+        "end": "00:00:12",
+        "start_seconds": 8,
+        "end_seconds": 12,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_8_12_v1_il-traditore-deposizione-00-00-08-00-00.mp4",
+        "content_sha256": "3216ed0fd7529d716731aead9ef56f7bfb7d5c581fba4c0a396b724a735b4188",
+        "size_bytes": 659106,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_8_12_v1_il-traditore-deposizione-00-00-08-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1p-c5Pa3t8qM4g5FfSgZmaUjNqKWgZQho/view?usp=drivesdk",
+        "drive_file_id": "1p-c5Pa3t8qM4g5FfSgZmaUjNqKWgZQho",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_12_16_v1",
+        "name": "Il Traditore deposizione 00 00 12 00 00 16",
+        "start": "00:00:12",
+        "end": "00:00:16",
+        "start_seconds": 12,
+        "end_seconds": 16,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_12_16_v1_il-traditore-deposizione-00-00-12-00-00.mp4",
+        "content_sha256": "b5fe80870ffd5b9dbc6d148a11a06838fb2bce3608da13b247799cf8d855c277",
+        "size_bytes": 1045077,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_12_16_v1_il-traditore-deposizione-00-00-12-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1tHWnqsCWSRHoPgin5zy_0LFK5j8-2r5F/view?usp=drivesdk",
+        "drive_file_id": "1tHWnqsCWSRHoPgin5zy_0LFK5j8-2r5F",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_16_20_v1",
+        "name": "Il Traditore deposizione 00 00 16 00 00 20",
+        "start": "00:00:16",
+        "end": "00:00:20",
+        "start_seconds": 16,
+        "end_seconds": 20,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_16_20_v1_il-traditore-deposizione-00-00-16-00-00.mp4",
+        "content_sha256": "45ba504e66e2db8ec72587a65932b9cd78c14872b60d09fbd6ec1b5702fcd0cd",
+        "size_bytes": 1291307,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_16_20_v1_il-traditore-deposizione-00-00-16-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1_xY-JMjrYHcAaxTznZQRK55E7bm3Bp4C/view?usp=drivesdk",
+        "drive_file_id": "1_xY-JMjrYHcAaxTznZQRK55E7bm3Bp4C",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_20_24_v1",
+        "name": "Il Traditore deposizione 00 00 20 00 00 24",
+        "start": "00:00:20",
+        "end": "00:00:24",
+        "start_seconds": 20,
+        "end_seconds": 24,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_20_24_v1_il-traditore-deposizione-00-00-20-00-00.mp4",
+        "content_sha256": "e7ae09de0a61f66d1368dd7cc503cef70f9e1bc8f5449deaf23763b0d490ea18",
+        "size_bytes": 724089,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_20_24_v1_il-traditore-deposizione-00-00-20-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1eBI2xuTluUruv07glCTD4v0jmd7Zc-WW/view?usp=drivesdk",
+        "drive_file_id": "1eBI2xuTluUruv07glCTD4v0jmd7Zc-WW",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_24_28_v1",
+        "name": "Il Traditore deposizione 00 00 24 00 00 28",
+        "start": "00:00:24",
+        "end": "00:00:28",
+        "start_seconds": 24,
+        "end_seconds": 28,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_24_28_v1_il-traditore-deposizione-00-00-24-00-00.mp4",
+        "content_sha256": "9caf9853dcdeb8e35c564c18bb21f3010a2f554b823910110ed01d9c8cdc0e75",
+        "size_bytes": 837543,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_24_28_v1_il-traditore-deposizione-00-00-24-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1vin5KgzXKeycuTgcXi6YL0WrrutDDeri/view?usp=drivesdk",
+        "drive_file_id": "1vin5KgzXKeycuTgcXi6YL0WrrutDDeri",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_28_32_v1",
+        "name": "Il Traditore deposizione 00 00 28 00 00 32",
+        "start": "00:00:28",
+        "end": "00:00:32",
+        "start_seconds": 28,
+        "end_seconds": 32,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_28_32_v1_il-traditore-deposizione-00-00-28-00-00.mp4",
+        "content_sha256": "96e4f40c6892f3ac6d2808a3c2b3a61e3a048916e3b1a629fd8bd6e018183f70",
+        "size_bytes": 930336,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_28_32_v1_il-traditore-deposizione-00-00-28-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1iM1RwGanNb5V2ZpTtrKBu8boMO5WQ3KJ/view?usp=drivesdk",
+        "drive_file_id": "1iM1RwGanNb5V2ZpTtrKBu8boMO5WQ3KJ",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_32_36_v1",
+        "name": "Il Traditore deposizione 00 00 32 00 00 36",
+        "start": "00:00:32",
+        "end": "00:00:36",
+        "start_seconds": 32,
+        "end_seconds": 36,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_32_36_v1_il-traditore-deposizione-00-00-32-00-00.mp4",
+        "content_sha256": "daf30ef9eafd337c273e95e37cffdfdb0308800021da4570c5b36b2d08ac2aa2",
+        "size_bytes": 884350,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_32_36_v1_il-traditore-deposizione-00-00-32-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1DTND2WUoaJgTkGzmahn9OUCnHU4-miII/view?usp=drivesdk",
+        "drive_file_id": "1DTND2WUoaJgTkGzmahn9OUCnHU4-miII",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_36_40_v1",
+        "name": "Il Traditore deposizione 00 00 36 00 00 40",
+        "start": "00:00:36",
+        "end": "00:00:40",
+        "start_seconds": 36,
+        "end_seconds": 40,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_36_40_v1_il-traditore-deposizione-00-00-36-00-00.mp4",
+        "content_sha256": "789d60c8106504145002aa035b34a0149a82ef697aab589f8dbcdea17bc47d3f",
+        "size_bytes": 722179,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_36_40_v1_il-traditore-deposizione-00-00-36-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1tP1HW5nvBtEsx44M7S6tLTGoJW9VV2fW/view?usp=drivesdk",
+        "drive_file_id": "1tP1HW5nvBtEsx44M7S6tLTGoJW9VV2fW",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_40_44_v1",
+        "name": "Il Traditore deposizione 00 00 40 00 00 44",
+        "start": "00:00:40",
+        "end": "00:00:44",
+        "start_seconds": 40,
+        "end_seconds": 44,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_40_44_v1_il-traditore-deposizione-00-00-40-00-00.mp4",
+        "content_sha256": "d7d1b0c2c01f7412a37d39987db5ca952bc5f8c82a30986071e73ac44dc8fd5c",
+        "size_bytes": 657035,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_40_44_v1_il-traditore-deposizione-00-00-40-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1EIMh8oJWGjMs0oF-SxM74--Nro1HBFF9/view?usp=drivesdk",
+        "drive_file_id": "1EIMh8oJWGjMs0oF-SxM74--Nro1HBFF9",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_44_48_v1",
+        "name": "Il Traditore deposizione 00 00 44 00 00 48",
+        "start": "00:00:44",
+        "end": "00:00:48",
+        "start_seconds": 44,
+        "end_seconds": 48,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_44_48_v1_il-traditore-deposizione-00-00-44-00-00.mp4",
+        "content_sha256": "d02ff608f575f5eb3a1d529e43285aff50d51a2ec77a56c0fc405f04bc0c309f",
+        "size_bytes": 557933,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_44_48_v1_il-traditore-deposizione-00-00-44-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1BYWV_yKeeLvrX3g8rpAfIzIu5jn1bxa9/view?usp=drivesdk",
+        "drive_file_id": "1BYWV_yKeeLvrX3g8rpAfIzIu5jn1bxa9",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_48_52_v1",
+        "name": "Il Traditore deposizione 00 00 48 00 00 52",
+        "start": "00:00:48",
+        "end": "00:00:52",
+        "start_seconds": 48,
+        "end_seconds": 52,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_48_52_v1_il-traditore-deposizione-00-00-48-00-00.mp4",
+        "content_sha256": "75c364bc206ee73686c8a816c68dd91997c444ef04dec0b908a3977054e350b2",
+        "size_bytes": 591543,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_48_52_v1_il-traditore-deposizione-00-00-48-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1pNPw9RGuTYAr4OmLRHGkfv09IwTyRi3u/view?usp=drivesdk",
+        "drive_file_id": "1pNPw9RGuTYAr4OmLRHGkfv09IwTyRi3u",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_52_56_v1",
+        "name": "Il Traditore deposizione 00 00 52 00 00 56",
+        "start": "00:00:52",
+        "end": "00:00:56",
+        "start_seconds": 52,
+        "end_seconds": 56,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_52_56_v1_il-traditore-deposizione-00-00-52-00-00.mp4",
+        "content_sha256": "87f098590b831a26cd4a1c12ce64a95372e7a93500690199193b4e94edc7713e",
+        "size_bytes": 712307,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_52_56_v1_il-traditore-deposizione-00-00-52-00-00.mp4",
+        "drive_link": "https://drive.google.com/file/d/1ZQIHpBJaJMKWrf1TsvxOc2xn2oXrAvIx/view?usp=drivesdk",
+        "drive_file_id": "1ZQIHpBJaJMKWrf1TsvxOc2xn2oXrAvIx",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      },
+      {
+        "id": "yt_kInoApibnOw_56_60_v1",
+        "name": "Il Traditore deposizione 00 00 56 00 01 00",
+        "start": "00:00:56",
+        "end": "00:01:00",
+        "start_seconds": 56,
+        "end_seconds": 60,
+        "duration_seconds": 4,
+        "filename": "yt_kInoApibnOw_56_60_v1_il-traditore-deposizione-00-00-56-00-01.mp4",
+        "content_sha256": "185c6e7da18040efbc81c763219fc643085270146c7e499a5fe94196c6fae6dc",
+        "size_bytes": 1021880,
+        "local_path": "data/media/clips/general/yt_kInoApibnOw/yt_kInoApibnOw_56_60_v1_il-traditore-deposizione-00-00-56-00-01.mp4",
+        "drive_link": "https://drive.google.com/file/d/1zD_U0l4lzqeyuc-jpM07oMZLRtBz0CgS/view?usp=drivesdk",
+        "drive_file_id": "1zD_U0l4lzqeyuc-jpM07oMZLRtBz0CgS",
+        "status": "processed",
+        "drive_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+      }
+    ],
+    "message": "YouTube clip extraction completed",
+    "ok": true,
+    "source_url": "https://www.youtube.com/watch?v=kInoApibnOw",
+    "stats": {
+      "requested": 15,
+      "processed": 15,
+      "skipped": 0,
+      "failed": 0
+    },
+    "video_id": "kInoApibnOw"
+  },
+  "retryable": false,
+  "stages": [],
+  "started_at": "2026-12-03T11:18:32.884060074Z",
+  "status": "SUCCEEDED",
+  "timeline": [
+    {
+      "id": "evt_1796296709412775041_4620e3",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-03T11:18:29Z"
+    },
+    {
+      "id": "evt_1796296712861554297_66f5b8",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796296712768884595_5f692580",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796296712768884595_5f692580",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_42615_2"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_42615_2"
+      },
+      "created_at": "2026-12-03T11:18:32Z"
+    },
+    {
+      "id": "evt_1796296712904781683_280194",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_42615_2",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796296712768884595_5f692580",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796296712768884595_5f692580",
+          "revision": 2,
+          "worker_id": "YOutube_42615_2"
+        },
+        "revision": 2,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_42615_2"
+      },
+      "created_at": "2026-12-03T11:18:32Z"
+    },
+    {
+      "id": "evt_1796296712936000692_70890d",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-03T11:18:32Z"
+    },
+    {
+      "id": "evt_1796296773481124981_c4f36b",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Downloading source sections: 1/1 blocks",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Downloading source sections: 1/1 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/1 blocks",
+        "micro_kind": "1_1",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/1 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_1",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-03T11:19:33Z"
+    },
+    {
+      "id": "evt_1796296833426201101_478a37",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 1/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 1/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/15 segments done",
+        "micro_kind": "1_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/15 segments done",
+          "progress": 29
+        },
+        "progress": 29,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 5,
+        "status": "running",
+        "sub_kind": "1_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 5
+        }
+      },
+      "created_at": "2026-12-03T11:20:33Z"
+    },
+    {
+      "id": "evt_1796296866491004990_1ca37e",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 2/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 2/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/15 segments done",
+        "micro_kind": "2_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/15 segments done",
+          "progress": 34
+        },
+        "progress": 34,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 7,
+        "status": "running",
+        "sub_kind": "2_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 7
+        }
+      },
+      "created_at": "2026-12-03T11:21:06Z"
+    },
+    {
+      "id": "evt_1796296903377025943_d4f87a",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 3/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 3/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/15 segments done",
+        "micro_kind": "3_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/15 segments done",
+          "progress": 39
+        },
+        "progress": 39,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 9,
+        "status": "running",
+        "sub_kind": "3_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 9
+        }
+      },
+      "created_at": "2026-12-03T11:21:43Z"
+    },
+    {
+      "id": "evt_1796296939863303595_bd28ae",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 4/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 4/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/15 segments done",
+        "micro_kind": "4_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/15 segments done",
+          "progress": 43
+        },
+        "progress": 43,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 11,
+        "status": "running",
+        "sub_kind": "4_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 11
+        }
+      },
+      "created_at": "2026-12-03T11:22:19Z"
+    },
+    {
+      "id": "evt_1796296973411511150_14ccd1",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 5/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 5/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/15 segments done",
+        "micro_kind": "5_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/15 segments done",
+          "progress": 48
+        },
+        "progress": 48,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 13,
+        "status": "running",
+        "sub_kind": "5_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 13
+        }
+      },
+      "created_at": "2026-12-03T11:22:53Z"
+    },
+    {
+      "id": "evt_1796297013978759707_86b8a6",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 6/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 6/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/15 segments done",
+        "micro_kind": "6_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/15 segments done",
+          "progress": 53
+        },
+        "progress": 53,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 15,
+        "status": "running",
+        "sub_kind": "6_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 15
+        }
+      },
+      "created_at": "2026-12-03T11:23:33Z"
+    },
+    {
+      "id": "evt_1796297052738405776_53a8e3",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 7/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 7/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/15 segments done",
+        "micro_kind": "7_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/15 segments done",
+          "progress": 57
+        },
+        "progress": 57,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 17,
+        "status": "running",
+        "sub_kind": "7_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 17
+        }
+      },
+      "created_at": "2026-12-03T11:24:12Z"
+    },
+    {
+      "id": "evt_1796297073055287590_f36602",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 8/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 8/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/15 segments done",
+        "micro_kind": "8_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/15 segments done",
+          "progress": 62
+        },
+        "progress": 62,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 19,
+        "status": "running",
+        "sub_kind": "8_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 19
+        }
+      },
+      "created_at": "2026-12-03T11:24:33Z"
+    },
+    {
+      "id": "evt_1796297095286801465_935963",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 9/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 9/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/15 segments done",
+        "micro_kind": "9_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/15 segments done",
+          "progress": 67
+        },
+        "progress": 67,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 21,
+        "status": "running",
+        "sub_kind": "9_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 21
+        }
+      },
+      "created_at": "2026-12-03T11:24:55Z"
+    },
+    {
+      "id": "evt_1796297116355997367_57801a",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 10/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 10/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/15 segments done",
+        "micro_kind": "10_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/15 segments done",
+          "progress": 71
+        },
+        "progress": 71,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 23,
+        "status": "running",
+        "sub_kind": "10_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 23
+        }
+      },
+      "created_at": "2026-12-03T11:25:16Z"
+    },
+    {
+      "id": "evt_1796297144077291797_b11352",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 11/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 11/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/15 segments done",
+        "micro_kind": "11_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/15 segments done",
+          "progress": 76
+        },
+        "progress": 76,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 25,
+        "status": "running",
+        "sub_kind": "11_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 25
+        }
+      },
+      "created_at": "2026-12-03T11:25:44Z"
+    },
+    {
+      "id": "evt_1796297164331881834_b2fedf",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 12/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 12/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/15 segments done",
+        "micro_kind": "12_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/15 segments done",
+          "progress": 81
+        },
+        "progress": 81,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 27,
+        "status": "running",
+        "sub_kind": "12_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 27
+        }
+      },
+      "created_at": "2026-12-03T11:26:04Z"
+    },
+    {
+      "id": "evt_1796297186648952961_052b61",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 13/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 13/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/15 segments done",
+        "micro_kind": "13_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/15 segments done",
+          "progress": 85
+        },
+        "progress": 85,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 29,
+        "status": "running",
+        "sub_kind": "13_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 29
+        }
+      },
+      "created_at": "2026-12-03T11:26:26Z"
+    },
+    {
+      "id": "evt_1796297208233767374_0298a1",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 14/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 14/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/15 segments done",
+        "micro_kind": "14_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/15 segments done",
+          "progress": 90
+        },
+        "progress": 90,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 31,
+        "status": "running",
+        "sub_kind": "14_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 31
+        }
+      },
+      "created_at": "2026-12-03T11:26:48Z"
+    },
+    {
+      "id": "evt_1796297229026634192_d27761",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "Extracting clips: 15/15 segments done",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "Extracting clips: 15/15 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/15 segments done",
+        "micro_kind": "15_15",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/15 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 33,
+        "status": "running",
+        "sub_kind": "15_15",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 33
+        }
+      },
+      "created_at": "2026-12-03T11:27:09Z"
+    },
+    {
+      "id": "evt_1796297229032012890_874cab",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 34,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 34
+        }
+      },
+      "created_at": "2026-12-03T11:27:09Z"
+    },
+    {
+      "id": "evt_1796297229045421261_a68e38",
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+        "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796296712884063257_8a86a17d1713",
+        "sequence": 35,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796296712883748624_38d357e2516bfd68",
+          "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+          "parent_run_id": "",
+          "run_id": "run_1796296712884063257_8a86a17d1713",
+          "sequence": 35
+        }
+      },
+      "created_at": "2026-12-03T11:27:09Z"
+    }
+  ],
+  "timing": {
+    "wall_ms": 516167,
+    "execution_wall_ms": 516167,
+    "queue_wait_ms": 3000,
+    "attributed_ms": 514241,
+    "unattributed_ms": 1926,
+    "unattributed_percent": 0.3731350512527922,
+    "overlapped_ms": 0,
+    "bottleneck_stage": "youtube.segment_fanout",
+    "bottleneck_percent": 88.30301045979306,
+    "critical_path": [
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 58438,
+        "percent": 11.321529659974388,
+        "anchored": true,
+        "start_offset_ms": 1890,
+        "end_offset_ms": 60329,
+        "gap_before_ms": 1890
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 455791,
+        "percent": 88.30301045979306,
+        "anchored": true,
+        "start_offset_ms": 60348,
+        "end_offset_ms": 516140,
+        "gap_before_ms": 19
+      },
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 9,
+        "percent": 0.0017436217348261317,
+        "anchored": true,
+        "start_offset_ms": 516156,
+        "end_offset_ms": 516166,
+        "gap_before_ms": 16
+      }
+    ],
+    "stages": [
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 9
+      },
+      {
+        "name": "youtube.commit",
+        "duration_ms": 569
+      },
+      {
+        "name": "youtube.cut",
+        "duration_ms": 97379
+      },
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 58438
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 455791
+      },
+      {
+        "name": "youtube.transcript",
+        "duration_ms": 169287
+      },
+      {
+        "name": "youtube.upload",
+        "duration_ms": 33095
+      }
+    ],
+    "run_mode": "warm",
+    "force_refresh": false
+  },
+  "type": "youtube_clip.extract",
+  "updated_at": "2026-12-03T11:27:09.062452664Z",
+  "warnings": [],
+  "worker_id": "YOutube_42615_2"
+}

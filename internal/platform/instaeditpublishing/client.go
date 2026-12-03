@@ -306,7 +306,7 @@ func (c *Client) upload(ctx context.Context, asset *presignResponse, video video
 	if err != nil {
 		return fmt.Errorf("open video for InstaEdit upload: %w", err)
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodPut, uploadURL, file)
 	if err != nil {
@@ -324,7 +324,7 @@ func (c *Client) upload(ctx context.Context, asset *presignResponse, video video
 	if err != nil {
 		return fmt.Errorf("upload video to InstaEdit storage: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		body, _ := io.ReadAll(io.LimitReader(resp.Body, maxResponseBody))
 		return &HTTPError{StatusCode: resp.StatusCode, Message: strings.TrimSpace(string(body))}
@@ -475,7 +475,7 @@ func (c *Client) materializeVideo(ctx context.Context, req ports.YouTubeUploadRe
 	if err != nil {
 		return "", func() {}, fmt.Errorf("download video_url: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		body, _ := io.ReadAll(io.LimitReader(resp.Body, maxResponseBody))
 		return "", func() {}, fmt.Errorf("download video_url: InstaEdit source returned HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
@@ -562,7 +562,7 @@ func (c *Client) do(ctx context.Context, method, path string, body []byte, idemp
 	if err != nil {
 		return nil, fmt.Errorf("call InstaEdit: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	data, readErr := io.ReadAll(io.LimitReader(resp.Body, maxResponseBody))
 	if readErr != nil {
 		return nil, fmt.Errorf("read InstaEdit response: %w", readErr)

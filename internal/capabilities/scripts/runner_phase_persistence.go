@@ -67,7 +67,7 @@ func (r *Runner) persistScript(ctx context.Context, runID string, req contract.G
 		return false
 	}
 	result.ScriptID = scriptID
-	r.checkpoint(ctx, runID, result)
+	_ = r.checkpoint(ctx, runID, result)
 	if err := r.completeExecutionStep(ctx, exec, step); err != nil {
 		r.failExecutionStepBestEffort(ctx, exec, step, err)
 		r.failRunWithRetry(ctx, runID, StagePublishingDocuments, err)

@@ -51,7 +51,7 @@ func BuildChatMessages(req *types.TextGenerationRequest) []types.Message {
 
 	var userContent string
 	if !isStructured {
-		userContent = fmt.Sprintf(`TASK: Write a true NARRATIVE DOCUMENTARY scene of about %d words (%d seconds, about %d minutes).
+		userContent = fmt.Sprintf(`TASK: Write a spoken narrative documentary scene of about %d words (%d seconds, about %d minutes).
 
 VIDEO TITLE: %s
 NARRATIVE STYLE: %s
@@ -59,16 +59,19 @@ NARRATIVE STYLE: %s
 REFERENCE INPUT / INSTRUCTIONS:
 "%s"
 
-STRICT QUALITY REQUIREMENTS (FAILURE IS NOT AN OPTION):
-1. LENGTH: This scene is about %d minutes of narration. You MUST write at least %d words.
-2. STYLE: Cinematic and immersive.
-3. FORMAT: Write as straight continuous prose only.
-4. NO META-TEXT: Write ONLY the spoken script.
-5. NO TIMESTAMPS: Do not include ANY time markers like [0:00], (0:15), [INIZIO], or ranges.
-6. NO SPEAKER LABELS: Do NOT write "Narrator:", "Narratore:", "Voice:", "Voce:", or any other label. Start directly with the story.
-7. NO STAGE DIRECTIONS: Do not include descriptions of shots, music, or tone in brackets.
+WRITING REQUIREMENTS:
+1. LENGTH: Aim for about %d words. Meet the requested minimum without adding padding; keep close to the target.
+2. VOICE: Write for a human narrator speaking to a curious viewer. Be direct, vivid, conversational, and brisk. Vary sentence length. Use concrete details and active verbs.
+3. MOMENTUM: Open on the strongest specific, evidence-backed detail. Make clear why it matters, then move the story forward. Each sentence should add a fact, a consequence, or a useful connection.
+4. FACTS: Attribute disputed claims naturally and precisely. Keep allegations, opinions, and established facts distinct. Do not inflate the title's promise or invent motives, events, or certainty.
+5. EDITING: Cut filler, repeated setup, abstract commentary, stacked caveats, and bureaucratic phrases such as "it is important to note" or "this demonstrates". Do not force a cliffhanger or a moral.
+6. FORMAT: Write as straight continuous prose only.
+7. NO META-TEXT: Write ONLY the spoken script.
+8. NO TIMESTAMPS: Do not include ANY time markers like [0:00], (0:15), [INIZIO], or ranges.
+9. NO SPEAKER LABELS: Do NOT write "Narrator:", "Narratore:", "Voice:", "Voce:", or any other label. Start directly with the story.
+10. NO STAGE DIRECTIONS: Do not include descriptions of shots, music, or tone in brackets.
 
-SCRIPT:`, targetWords, durationSeconds, durationMinutes, sanitizedTitle, req.Tone, sanitizedSource, durationMinutes, targetWords)
+SCRIPT:`, targetWords, durationSeconds, durationMinutes, sanitizedTitle, req.Tone, sanitizedSource, targetWords)
 	}
 	if isStructured {
 		// Build per-clip JSON prompt with actual clip IDs
@@ -137,7 +140,7 @@ func BuildTextPrompt(req *types.TextGenerationRequest) string {
 	sanitizedSource := types.SanitizeInput(req.SourceText)
 	sanitizedTitle := types.SanitizeInput(req.Title)
 
-	taskBody := fmt.Sprintf(`TASK: Write a true NARRATIVE DOCUMENTARY scene of about %d words (%d seconds, about %d minutes).
+	taskBody := fmt.Sprintf(`TASK: Write a spoken narrative documentary scene of about %d words (%d seconds, about %d minutes).
 
 VIDEO TITLE: %s
 NARRATIVE STYLE: %s
@@ -145,18 +148,21 @@ NARRATIVE STYLE: %s
 REFERENCE INPUT / INSTRUCTIONS:
 "%s"
 
-STRICT QUALITY REQUIREMENTS (FAILURE IS NOT AN OPTION):
-1. LENGTH: This scene is about %d minutes of narration. You MUST write at least %d words.
-2. STYLE: Cinematic and immersive.
-3. FORMAT: Write as straight continuous prose only.
-4. NO META-TEXT: Write ONLY the spoken script.
-5. NO TIMESTAMPS: Do not include ANY time markers like [0:00], (0:15), [INIZIO], or ranges.
-6. NO SPEAKER LABELS: Do NOT write "Narrator:", "Narratore:", "Voice:", "Voce:", or any other label. Start directly with the story.
-7. NO STAGE DIRECTIONS: Do not include descriptions of shots, music, or tone in brackets.
+WRITING REQUIREMENTS:
+1. LENGTH: Aim for about %d words. Meet the requested minimum without adding padding; keep close to the target.
+2. VOICE: Write for a human narrator speaking to a curious viewer. Be direct, vivid, conversational, and brisk. Vary sentence length. Use concrete details and active verbs.
+3. MOMENTUM: Open on the strongest specific, evidence-backed detail. Make clear why it matters, then move the story forward. Each sentence should add a fact, a consequence, or a useful connection.
+4. FACTS: Attribute disputed claims naturally and precisely. Keep allegations, opinions, and established facts distinct. Do not inflate the title's promise or invent motives, events, or certainty.
+5. EDITING: Cut filler, repeated setup, abstract commentary, stacked caveats, and bureaucratic phrases such as "it is important to note" or "this demonstrates". Do not force a cliffhanger or a moral.
+6. FORMAT: Write as straight continuous prose only.
+7. NO META-TEXT: Write ONLY the spoken script.
+8. NO TIMESTAMPS: Do not include ANY time markers like [0:00], (0:15), [INIZIO], or ranges.
+9. NO SPEAKER LABELS: Do NOT write "Narrator:", "Narratore:", "Voice:", "Voce:", or any other label. Start directly with the story.
+10. NO STAGE DIRECTIONS: Do not include descriptions of shots, music, or tone in brackets.
 
 SCRIPT:`,
 		targetWords, durationSeconds, durationMinutes, sanitizedTitle, req.Tone,
-		sanitizedSource, durationMinutes, targetWords,
+		sanitizedSource, targetWords,
 	)
 
 	// Apply grounding policy to the task body so it sits after the

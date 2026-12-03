@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "canonical": {
+    "fps_num": 24,
+    "fps_den": 1
+  },
+  "transition": {
+    "min_ms": 80,
+    "max_fast_ms": 300,
+    "max_fraction_percent": 40,
+    "preset_default_ms": {
+      "crossfade_fast": 150,
+      "flash_white": 180,
+      "light_leak_hard": 200,
+      "light_leak_soft": 260,
+      "shake_light": 200,
+      "shake_strong": 240,
+      "squeeze_in": 180,
+      "whip_left": 160,
+      "whip_right": 160,
+      "zoom_punch": 180
+    }
+  },
+  "light_leak": {
+    "max_duration_us": 1200000
+  }
+}

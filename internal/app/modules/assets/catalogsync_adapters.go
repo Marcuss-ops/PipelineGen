@@ -92,7 +92,7 @@ func (a catalogSyncSourceReader) InspectContent(ctx context.Context, fileID, fil
 		DownloadFile(context.Context, string) (io.ReadCloser, string, error)
 	})
 	if !ok {
-		return "", 0, "", fmt.Errorf("Drive reader does not support content downloads")
+		return "", 0, "", fmt.Errorf("drive reader does not support content downloads")
 	}
 	if a.probe == nil {
 		return "", 0, "", fmt.Errorf("media prober is not configured")
@@ -101,7 +101,7 @@ func (a catalogSyncSourceReader) InspectContent(ctx context.Context, fileID, fil
 	if err != nil {
 		return "", 0, "", fmt.Errorf("download Drive file %s for content inspection: %w", fileID, err)
 	}
-	defer body.Close()
+	defer func() { _ = body.Close() }()
 	ext := filepath.Ext(filename)
 	if ext == "" {
 		ext = ".bin"
@@ -110,7 +110,7 @@ func (a catalogSyncSourceReader) InspectContent(ctx context.Context, fileID, fil
 	if err != nil {
 		return "", 0, "", fmt.Errorf("create temporary file to inspect Drive file %s: %w", fileID, err)
 	}
-	defer os.Remove(temp.Name())
+	defer func() { _ = os.Remove(temp.Name()) }()
 	contentSHA256, err := digest.SHA256Reader(io.TeeReader(body, temp))
 	if err != nil {
 		_ = temp.Close()

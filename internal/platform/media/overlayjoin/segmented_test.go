@@ -85,7 +85,7 @@ func TestSegmentedLongform27OverlayUsesConfiguredRootAndCompressedCanvas(t *test
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer os.RemoveAll(root)
+	defer func() { _ = os.RemoveAll(root) }()
 	root, err = filepath.Abs(root)
 	if err != nil {
 		t.Fatal(err)

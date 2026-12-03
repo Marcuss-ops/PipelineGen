@@ -60,7 +60,7 @@ func dynamicMapVideoIdentity(path string) (string, int64, error) {
 		return "", 0, fmt.Errorf("preverified dynamic map identity is incomplete or non-canonical")
 	}
 	for _, ch := range identity.SHA256 {
-		if !((ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'f')) {
+		if (ch < '0' || ch > '9') && (ch < 'a' || ch > 'f') {
 			return "", 0, fmt.Errorf("preverified dynamic map identity has an invalid SHA-256 digest")
 		}
 	}

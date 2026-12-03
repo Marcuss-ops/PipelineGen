@@ -115,7 +115,7 @@ func RunReconcileClipDrive(args []string) error {
 	if db == nil {
 		return fmt.Errorf("media PostgreSQL is disabled; refusing to reconcile against a secondary catalog")
 	}
-	defer db.Close()
+	defer func() { _ = db.Close() }()
 	writer, err := mediasub.NewPostgresMediaCommitter(mediasub.CommitterDeps{DB: db, Log: log})
 	if err != nil {
 		return err

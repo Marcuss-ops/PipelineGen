@@ -11,9 +11,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/lifecycle"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/texttracks"
-	texttrackspkg "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/texttracks"
 	appjobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
-	jobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/staging"
@@ -53,7 +51,7 @@ func BuildDomainBundle(ctx context.Context, cfg *config.Config, dbs *Databases, 
 	return buildbundle.BuildDomainBundle(ctx, cfg, dbs, log, driveBundle, repos, media, search, process, ai, outbox, mediaConfig, driveUploadGate, mediaPostgres...)
 }
 
-func BuildOutboxBundle(ctx context.Context, cfg *config.Config, dbs *Databases, log *zap.Logger, repos *RepoBundle, qd *IndexDeps, jobs *JobsBundle, voiceoverDriver jobs.VoiceoverCleanupDriver, stagingSvc staging.Store, repo detail.ArtifactStageRepository, drivePublisher delivery.Publisher, driveDeleter jobs.DriveDeleter, mediaPostgres *sql.DB) (*OutboxBundle, IOpaqueStartFunc, error) {
+func BuildOutboxBundle(ctx context.Context, cfg *config.Config, dbs *Databases, log *zap.Logger, repos *RepoBundle, qd *IndexDeps, jobs *JobsBundle, voiceoverDriver appjobs.VoiceoverCleanupDriver, stagingSvc staging.Store, repo detail.ArtifactStageRepository, drivePublisher delivery.Publisher, driveDeleter appjobs.DriveDeleter, mediaPostgres *sql.DB) (*OutboxBundle, IOpaqueStartFunc, error) {
 	return buildbundle.BuildOutboxBundle(ctx, cfg, dbs, log, repos, qd, jobs, voiceoverDriver, stagingSvc, repo, drivePublisher, driveDeleter, mediaPostgres)
 }
 
@@ -131,7 +129,7 @@ func RunAllMigrations(dbs *Databases, log *zap.Logger) error {
 
 func buildIndexDeps(cfg *config.Config) *IndexDeps { return buildbundle.BuildIndexDeps(cfg) }
 
-func newPostgresMediaAssetLister(db *sql.DB) texttrackspkg.MediaAssetLister {
+func newPostgresMediaAssetLister(db *sql.DB) texttracks.MediaAssetLister {
 	return buildbundle.NewPostgresMediaAssetLister(db)
 }
 

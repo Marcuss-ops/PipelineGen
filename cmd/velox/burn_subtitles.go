@@ -116,7 +116,7 @@ func cmdBurnSubtitles(args []string) int {
 		fmt.Fprintf(os.Stderr, "velox burn-subtitles: temp dir: %v\n", err)
 		return exitFailure
 	}
-	defer os.RemoveAll(tmpDir)
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 	assFile := filepath.Join(tmpDir, "subtitles.ass")
 	if err := atomicwrite.WriteFile(assFile, assText, 0o600); err != nil {
 		fmt.Fprintf(os.Stderr, "velox burn-subtitles: write ASS: %v\n", err)
@@ -134,7 +134,7 @@ func cmdBurnSubtitles(args []string) int {
 	}
 
 	tmpOut := absOut + ".tmp.mp4"
-	defer os.Remove(tmpOut)
+	defer func() { _ = os.Remove(tmpOut) }()
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
 	defer cancel()
 	// Run from the temp dir so the filter argument is a plain relative name:

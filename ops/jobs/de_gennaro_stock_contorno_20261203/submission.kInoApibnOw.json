@@ -1,0 +1,327 @@
+{
+  "video_id": "kInoApibnOw",
+  "job_id": "job_1796296709413054374_3ee99ab2",
+  "requested": 15,
+  "ack": {
+    "job_id": {
+      "id": "job_1796296709413054374_3ee99ab2",
+      "type": "youtube_clip.extract",
+      "status": "QUEUED",
+      "priority": 0,
+      "payload": {
+        "concurrency": 3,
+        "destination": {
+          "create_subfolder": false,
+          "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        "force_keyframes": true,
+        "keep_audio": true,
+        "segments": [
+          {
+            "category": "stock",
+            "end": "00:00:04",
+            "name": "Il Traditore deposizione 00:00:00-00:00:04",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:00",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:00-00:00:04.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:08",
+            "name": "Il Traditore deposizione 00:00:04-00:00:08",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:04",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:04-00:00:08.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:12",
+            "name": "Il Traditore deposizione 00:00:08-00:00:12",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:08",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:08-00:00:12.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:16",
+            "name": "Il Traditore deposizione 00:00:12-00:00:16",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:12",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:12-00:00:16.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:20",
+            "name": "Il Traditore deposizione 00:00:16-00:00:20",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:16",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:16-00:00:20.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:24",
+            "name": "Il Traditore deposizione 00:00:20-00:00:24",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:20",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:20-00:00:24.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:28",
+            "name": "Il Traditore deposizione 00:00:24-00:00:28",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:24",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:24-00:00:28.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:32",
+            "name": "Il Traditore deposizione 00:00:28-00:00:32",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:28",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:28-00:00:32.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:36",
+            "name": "Il Traditore deposizione 00:00:32-00:00:36",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:32",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:32-00:00:36.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:40",
+            "name": "Il Traditore deposizione 00:00:36-00:00:40",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:36",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:36-00:00:40.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:44",
+            "name": "Il Traditore deposizione 00:00:40-00:00:44",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:40",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:40-00:00:44.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:48",
+            "name": "Il Traditore deposizione 00:00:44-00:00:48",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:44",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:44-00:00:48.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:52",
+            "name": "Il Traditore deposizione 00:00:48-00:00:52",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:48",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:48-00:00:52.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:56",
+            "name": "Il Traditore deposizione 00:00:52-00:00:56",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:52",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:52-00:00:56.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:01:00",
+            "name": "Il Traditore deposizione 00:00:56-00:01:00",
+            "source_channel": "01Distribution",
+            "source_title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+            "start": "00:00:56",
+            "summary": "Clip stock da 4 secondi per montaggio: scena della deposizione di Totuccio Contorno dal film Il Traditore (IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\", 01Distribution). parte 1 (00:00:00-00:01:00), finestra 00:00:56-00:01:00.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          }
+        ],
+        "strategy": "verify",
+        "url": "https://www.youtube.com/watch?v=kInoApibnOw",
+        "write_summary": true
+      },
+      "progress": 0,
+      "retry_count": 0,
+      "max_retries": 2,
+      "revision": 0,
+      "correlation_id": "20261203-111827-15d6ffaa616c1aa8",
+      "created_at": "2026-12-03T11:18:29.412775041Z",
+      "updated_at": "2026-12-03T11:18:29.412775041Z",
+      "scheduling": {
+        "job_type": "youtube_clip.extract",
+        "available_at": "2026-12-03T11:18:29.412775041Z",
+        "priority": 0
+      },
+      "root_job_id": "job_1796296709413054374_3ee99ab2"
+    },
+    "message": "YouTube clip extraction job enqueued.",
+    "ok": true
+  }
+}

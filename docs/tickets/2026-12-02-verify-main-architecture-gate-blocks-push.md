@@ -40,3 +40,17 @@ Verifica eseguita sul working tree: `go run ./cmd/archcheck` → `passed: true`,
 0 violazioni, 72 warning; `make verify-main` → exit 0 (257 pacchetti `ok`).
 Il push non è stato eseguito in questa sessione: il gate è verde e il commit
 può essere pushato con l'hook normale abilitato.
+
+## Aggiornamento 2026-12-03
+
+Il gate è stato rieseguito sull'albero della wave di ripristino della baseline:
+`make verify-main` → exit 0, `golangci-lint` → 0 issue, `archcheck` su HEAD
+pulito → 0 violazioni. Il criterio "push con hook abilitato" resta l'unico non
+provato: non è stata eseguita alcuna push. La prova è tracciata in
+[2026-12-03-baseline-audit-closure/03-CI-PUSH-PROOF.md](2026-12-03-baseline-audit-closure/03-CI-PUSH-PROOF.md).
+
+Nota: al momento di questo aggiornamento l'albero condiviso contiene WIP non
+committato di un altro attore che rende `archcheck` rosso (media-identity
+251/250, warning budget, `pkg_size` vidrush). Non è una regressione di questo
+ticket: è tracciato in
+[2026-12-03-baseline-audit-closure/04-EXTERNAL-WIP-GATE.md](2026-12-03-baseline-audit-closure/04-EXTERNAL-WIP-GATE.md).

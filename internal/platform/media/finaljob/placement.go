@@ -53,7 +53,7 @@ func (p *SegmentPreparer) derivePlacement(ctx context.Context, request segment.V
 	if err != nil {
 		return nil, fmt.Errorf("create derived placement staging directory: %w", err)
 	}
-	defer os.RemoveAll(tmpDir)
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 	downloaded := time.Duration(0)
 	sourcePath := p.fragmentPath(reuseSHA)
 	if sourcePath == "" {

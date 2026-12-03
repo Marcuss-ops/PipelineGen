@@ -58,10 +58,15 @@ func personImageSourcePageMismatch(canonicalName, sourcePageURL string) string {
 	if err != nil || title == "" {
 		return ""
 	}
-	if strings.Contains(title, ":") && !(commons && strings.HasPrefix(strings.ToLower(title), "file:")) {
+	if strings.Contains(title, ":") && (!commons || !strings.HasPrefix(strings.ToLower(title), "file:")) {
 		return ""
 	}
 	title = strings.TrimPrefix(strings.TrimPrefix(title, "File:"), "file:")
+	// A Commons file page title always carries the media extension. Leaving it
+	// attached made the LAST name token disagree ("mori.jpg" vs "mori"), so the
+	// gate rejected the very image whose file name states the person — the
+	// zero-portrait failure this check is supposed to prevent.
+	title = trimMediaExtension(title)
 	title = strings.ReplaceAll(title, "_", " ")
 	want := strings.Fields(normalizeEntityMatch(canonicalName))
 	got := strings.Fields(normalizeEntityMatch(title))
@@ -168,6 +173,19 @@ func personImageSourceNameMismatch(canonicalName, sourceURL string) string {
 		return fmt.Sprintf("image source filename names %s %s, not requested person %s", name[0], second, canonicalName)
 	}
 	return ""
+}
+
+// trimMediaExtension removes a media suffix from a Commons file title. Only a
+// known media extension is stripped: a dotted name ("De Donno 1.2") must keep
+// the part that carries the identity.
+func trimMediaExtension(title string) string {
+	ext := strings.ToLower(path.Ext(title))
+	switch ext {
+	case ".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif", ".tiff", ".svg", ".bmp", ".jxl", ".xcf":
+		return strings.TrimSuffix(title, path.Ext(title))
+	default:
+		return title
+	}
 }
 
 func isASCIIDigits(value string) bool {

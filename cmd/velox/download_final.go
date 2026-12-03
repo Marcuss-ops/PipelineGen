@@ -288,9 +288,7 @@ func artifactBearerCandidates() []string {
 	for _, key := range []string{"VELOX_MASTER_ADMIN_TOKEN", "VELOX_ARTIFACT_TOKEN", "VELOX_FINAL_JOB_M2M_SECRET"} {
 		candidates = append(candidates, "env:"+key)
 	}
-	for _, path := range artifactBearerCandidateFiles() {
-		candidates = append(candidates, path)
-	}
+	candidates = append(candidates, artifactBearerCandidateFiles()...)
 	return candidates
 }
 

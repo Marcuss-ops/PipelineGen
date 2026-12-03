@@ -56,6 +56,38 @@ func TestScriptAssetPreflightGateProjectsCanonicalLocationsBeforeLegacyMetadata(
 	}
 }
 
+func TestScriptAssetPreflightGateDerivesDriveLinkFromCanonicalColumn(t *testing.T) {
+	// Gratteri r7 false positive: the drive location row exists but carries no
+	// web_view_link/external_id, and metadata has no drive_file_id. The
+	// canonical media_assets.drive_file_id must still produce a link.
+	inspection := &operator.AssetInspection{
+		AssetInventoryItem: operator.AssetInventoryItem{ID: "clip-1", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 14_000, HasDriveFile: true},
+		DriveFileID:        "drive-column-123",
+		Locations:          []*asset.Location{{LocationKind: asset.LocationKindDrive, URI: "", ExternalID: ""}},
+	}
+	fact, found, err := (scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
+	if err != nil || !found {
+		t.Fatalf("PreflightAssetFacts = found %v, err %v", found, err)
+	}
+	if want := "https://drive.google.com/file/d/drive-column-123/view"; fact.DriveLink != want {
+		t.Fatalf("DriveLink = %q, want the canonical-column URL %q", fact.DriveLink, want)
+	}
+}
+
+func TestScriptAssetPreflightGateDriveLocationProjectsDownloadURL(t *testing.T) {
+	inspection := &operator.AssetInspection{
+		AssetInventoryItem: operator.AssetInventoryItem{ID: "clip-1", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 14_000, HasDriveFile: true},
+		Locations:          []*asset.Location{{LocationKind: asset.LocationKindDrive, DownloadURL: "https://drive.example/download/clip-1"}},
+	}
+	fact, found, err := (scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
+	if err != nil || !found {
+		t.Fatalf("PreflightAssetFacts = found %v, err %v", found, err)
+	}
+	if want := "https://drive.example/download/clip-1"; fact.DriveLink != want {
+		t.Fatalf("DriveLink = %q, want the download URL %q", fact.DriveLink, want)
+	}
+}
+
 func TestScriptAssetPreflightGateDriveLocationUsesAccessURLWithoutMetadata(t *testing.T) {
 	inspection := &operator.AssetInspection{
 		AssetInventoryItem: operator.AssetInventoryItem{ID: "clip-1", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 14_000, HasDriveFile: true},

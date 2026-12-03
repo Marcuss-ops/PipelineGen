@@ -118,7 +118,7 @@ type Runner struct {
 	overlayCanvas OverlayCanvasSpec
 
 	// overlayRegistry is the canonical entity type→template registry used
-	// by the EntityOverlayPlanner. Nil means overlay intent planning is
+	// by the overlay intent planner. Nil means overlay intent planning is
 	// skipped (no overlay intents created).
 	overlayRegistry *capmodel.ChrononOverlayRegistry
 

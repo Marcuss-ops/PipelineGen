@@ -204,7 +204,7 @@ func TestSubmitUsesSerialWhenTheSplitReplayWasNotSent(t *testing.T) {
 		prepareErr:  fmt.Errorf("%w: no capability", ErrFinalJobSplitPrepareNotSent),
 		finalizeErr: nil,
 	}
-	submitter.stubFinalJobAttacher.stubFinalJobSubmitter.result = RemoteFinalJobResult{JobID: "master-serial", Status: "SUCCEEDED"}
+	submitter.result = RemoteFinalJobResult{JobID: "master-serial", Status: "SUCCEEDED"}
 	result := &GenerateResult{
 		AudioOutput:    AudioOutput{FinalAudio: certifiedFinalAudio(1000)},
 		RemoteFinalJob: &RemoteFinalJobResult{Status: "PREPARE_INTENT", Attempt: 1, Split: true},

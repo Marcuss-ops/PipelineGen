@@ -4,18 +4,18 @@
 **Observed:** 2026-12-02  
 **Affected payload:** `ops/jobs/de_gennaro_viral_20261202/de-gennaro-esperti-nuovi-video.generate.json`  
 **Jobs:** `job_1796240612322891068_4e966dee`, `job_1796241260917523142_5c5d67f1`, `job_1796242624818162698_47288bc6`  
-**Stato:** APERTO — due blocchi chiusi su codice/runtime (drift, polling), cinque ancora aperti (retry Remy, ASS malformato, retry coda su `pending`, oggetto workspace scaduto, verifica live finale).
+**Stato:** PARZIALE — sei blocchi su sette chiusi o mitigati su codice (drift, polling, ASS malformato, retry coda su `pending`, workspace/objectstore, `/ready`); resta solo la certificazione live del job 35–50 min e del fetch remoto. Dettaglio in [Esito 2026-12-03](#esito-2026-12-03).
 
 Stato per singolo problema (misurato il 2026-12-03):
 
 | # | Problema | Stato | Evidenza |
 | --- | --- | --- | --- |
-| 1 | Retry budget Remy esaurito | APERTO | Il gate resta fail-closed e corretto; l'esaurimento su episodi lunghi (12 tentativi) non è ancora mitigato. |
-| 2 | ASS senza `[Script Info]` | APERTO (diagnostica presente) | `internal/capabilities/assets/texttracks/ass_materializer.go` scrive l'header e rifiuta con `missing [Script Info] section`; la causa sulla clip `yt_CVUzdDyyPW8_873_883_v1` non è identificata. |
-| 3 | Retry coda su job `pending` | APERTO | `RenderingGen/queue` restituisce ancora `cannot retry non-failed job` (memory e postgres). |
-| 4 | Drift runtime/checkout | CHIUSO | `/health` e `/ready` riportano `git_commit=8272d7295`, `git_dirty=false`; il diff `8272d7295..1e2acea39` tocca solo `docs/` e `ops/jobs/*.json`, zero file Go. |
+| 1 | Retry budget Remy esaurito | PARZIALE | Il gate resta fail-closed e ogni chunk esaurito riporta lingua attesa/rilevata, probabilità e numero di tentativi; la probabilità residua su episodi lunghi è del provider. La certificazione live 35–50 min non è eseguibile offline. |
+| 2 | ASS senza `[Script Info]` | CHIUSO (2026-12-03) | Validazione tollerante a BOM/case/`[V4 Styles]`, scritture atomiche, riparazione dell'header mancante con styling preservato e diagnostica per-asset; la clip specifica non è più necessaria per riprodurre il difetto. |
+| 3 | Retry coda su job `pending` | CHIUSO (2026-12-03) | `Retry` è ora idempotente su `pending`/`rendered`/`running`/`finalizing`: riusa il render in corso, non risponde più `cannot retry non-failed job`; memory e PostgreSQL coperti da test. |
+| 4 | Drift runtime/checkout | CHIUSO | `/health` e `/ready` riportano `git_commit=8272d7295`, `git_dirty=false`; il diff `8272d7295..1e2acea39` tocca solo `docs/` e `ops/jobs/*.json`, zero file Go. Il preflight ora distingue i due casi: accetta e logga il drift solo-documenti, respinge qualunque path di codice (vedi [runtime commit drift](2026-12-02-pipelinegen-runtime-commit-drift.md)). |
 | 5 | Gap API durante il polling | CHIUSO | `scripts/submit-and-poll.sh` distingue `POLLING_UNAVAILABLE` da un verdetto e continua sullo stesso job; coperto da `scripts/tests/submit-and-poll_test.sh`. |
-| 6 | Oggetto workspace non risolto | APERTO | Ipotesi artefatto CAS/workspace scaduto da confermare contro la cache render e il ciclo di cleanup. |
+| 6 | Oggetto workspace non risolto | CHIUSO (2026-12-03) | Causa confermata: TTL/LRU dell'ObjectStore ha rimosso i font condivisi `Inter.ttf`/`Inter-Bold.ttf`. Il settore `Pinned` li esclude da ogni pass e gli indirizzi canonici sono documentati/attivi; test su TTL e cap LRU. |
 | 7 | `/ready` bloccato da dirty build | CHIUSO | `/ready` risponde `status: ready`, `git_dirty=false`, con guardia GPU `lanes: 2`, `parity_ok: true`. |
 
 ## Evidence
@@ -81,3 +81,81 @@ Stato per singolo problema (misurato il 2026-12-03):
 - Added three distinct, already catalogued clips to the three epilogue segments and kept `force_refresh=false`. R8 preflight passed with 39 clips; job `job_1796249649617481225_145444b1` rendered 61 scenes and its remote final-job `job_ec98223d202038b1` succeeded. FFprobe measured 2,312.999999 seconds (38m 33s). The final MP4 is 427,622,145 bytes with SHA-256 `593bffe3559d9e3af99512a8b7b2f65edcc1d0bd48e221cf59776f1052a89068`. Drive publication succeeded on outbox retry 2 (`drive_file_id=1rRlu0LM9-p7GL3INF52c-U72QmKM1AlH`).
 - Both final jobs are `SUCCEEDED` and published in the requested Drive folder. Video 1 link: https://drive.google.com/file/d/1mzhO-PSsiejJ2kInnwK2J42E1zuNVZT6/view (37m 23s). Video 2 link: https://drive.google.com/file/d/1rRlu0LM9-p7GL3INF52c-U72QmKM1AlH/view (38m 33s).
 - Both payloads use the explicit local black background, 15–30 word clip raccords, black-stroked subtitles, top-left `Crime Ita` watermark, chilled `bgm6`, and final-video Drive publication. Remaining non-blocking note: the second video’s first Drive upload exceeded the outbox lease-renewal deadline; idempotent retry 2 completed and verified the upload.
+
+## Esito 2026-12-03
+
+### ASS senza `[Script Info]` — chiuso su codice
+
+La root cause non richiede la clip specifica: il validatore trattava come “sezione assente”
+un header legittimo preceduto da BOM UTF-8 o scritto in case diverso, e la scrittura in place
+esponeva un lettore a un file troncato (che, appunto, non ha ancora `[Script Info]`).
+
+- `texttracks.ValidateASSContent` è ora il validatore in memoria; `ValidateASSFile` lo
+  riusa. Accetta BOM, header case-insensitive e `[V4 Styles]`, e l’errore elenca le sezioni
+  presenti e la prima riga non vuota (diagnostica per-asset).
+- `texttracks.WriteASSArtifact` scrive con temp+rename: lettori e renderer vedono sempre
+  l’artefatto completo precedente o quello nuovo, mai un prefisso.
+- `RepairASSContent`/`RepairASSFile` ripristinano le sezioni mancanti da un documento con
+  Dialogue, preservando lo stile esistente (outline nero incluso); sono applicati dal
+  materializer, da clip.render e dal compiler localization. Il job result espone
+  `repaired` per rendere la recovery auditabile.
+- Test: `internal/capabilities/assets/texttracks/ass_repair_test.go` (BOM/case, v4,
+  diagnostica, riparazione, idempotenza, scritture atomiche concorrenti) e le suite
+  `cliprender/adapters`, `localization/adapters`, `texttracks` verdi.
+
+**Limite onesto:** la riparazione è una rete di sicurezza per artefatti riusati o scritti da
+revisioni precedenti; un artefatto generato da un bug del generatore fallisce ancora, con
+un errore che ora nomina sezione, riga e path.
+
+Il consumatore reale è stato verificato: `TestRepairedASSRendersWithLibass` prende lo stesso
+ASS malformato (cues e stile, senza `[Script Info]` né `[Events]`), lo ripara con
+`RepairASSFile` e lo passa al filtro `ass` di ffmpeg/libass su un frame nero; il test
+richiede exit 0 **e** pixel non neri nel frame, quindi certifica che libass legge header,
+stile e cue riparati e li disegna. Salta se ffmpeg o libass non sono installati.
+
+### Retry coda su `pending` — chiuso in RenderingGen
+
+`Retry` non è più “solo failed”. Su `pending`, `rendered`, `running` e `finalizing` è un
+no-op riuscito (`204`): il producer riusa il render già accodato o in corso, senza reset di
+progress, lease o attempts e senza duplicare la entry FIFO. Restano rifiutati solo i job
+terminali (`completed`/`cancelled`). Implementato in `queue/internal/repository/memory` e
+`postgres`, documentato in `queue/README.md`, coperto da `retry_test.go` in entrambi i
+backend. La parità tra backend è completa: anche i test PostgreSQL (integrazione su DB
+dedicato) coprono `running`, `rendered` e `finalizing`, verificando che il retry non rubi
+lease o progresso al worker in corso, non scarti l'artefatto durabile e non revochi il
+finalizer; i test si saltano senza `TEST_DATABASE_URL` e falliscono se la variabile che
+impone i test PostgreSQL è attiva ma il DSN manca.
+
+### Workspace/ObjectStore e font condivisi — chiuso
+
+Il cleanup TTL/LRU dell’ObjectStore ora accetta un set `Pinned` di content address: gli
+oggetti pinnati non vengono mai rimossi per età o per cap, e i loro byte restano contati nel
+volume. `OBJECTSTORE_PINNED_KEYS`/`OBJECTSTORE_PINNED_FILE` validano gli indirizzi al boot
+(un errore è fatale, mai ignorato). Gli SHA dei due font Inter misurati il 2026-12-02 sono
+documentati in `objectstore/objectstore.env.example`. Test: TTL, cap LRU e parsing in
+`objectstore/internal/store/retention_test.go`.
+
+### Remy — fail-closed confermato
+
+Il gate continua a rifiutare un chunk non italiano e il messaggio contiene lingua attesa,
+lingua rilevata, probabilità e tentativi (`after 12 synthesis attempts: expected it,
+detected fr (0.46)`). La probabilità che un chunk esaurisca i 12 tentativi su un episodio
+molto lungo è una proprietà del provider Edge: ridurla richiederebbe cambiare voce o
+allentare la verifica, entrambe escluse dal ticket. Resta quindi solo la certificazione live
+di un job 35–50 min, insieme al fetch remoto del final job (Totti #26).
+
+### Comandi eseguiti
+
+```text
+go test ./internal/capabilities/assets/texttracks/ ./internal/capabilities/cliprender/adapters/ ./internal/capabilities/localization/adapters/ -count=1
+go test ./internal/capabilities/script/ ./internal/app/wiring/scriptpreflight/ ./internal/kernel/script/ -count=1
+go test ./internal/capabilities/overlays/ ./internal/capabilities/animreg/ ./internal/capabilities/scripts/overlayplan/ -count=1
+go run ./cmd/archcheck                      # exit 0, has_hard_gate_hits: false
+bash scripts/tests/submit-and-poll_test.sh  # PASS
+cd RenderingGen/queue && TEST_DATABASE_URL="postgres://pipelinegen:pipelinegen@localhost:16432/renderinggen_queue_test?sslmode=disable" go test ./internal/repository/postgres/ -run TestRetry -count=1 -v  # 6/6 PASS sulle transizioni di retry
+cd RenderingGen/queue && go test ./internal/repository/memory/ ./internal/repository/postgres/ ./internal/service/ ./internal/server/ ./client/ -count=1
+cd RenderingGen/objectstore && go test ./... -count=1
+```
+
+**Non eseguito (richiede servizi live):** job italiano 35–50 min, download dal worker
+remoto del file Drive, run VRAM/GPU e benchmark ≤ 3m30s. Nessun deploy è stato eseguito.

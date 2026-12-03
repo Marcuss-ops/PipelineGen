@@ -138,13 +138,13 @@ func validateOverlayGroupSFX(policies map[string]GroupSFXPolicy, ref string) []s
 	if len(policies) == 0 {
 		return nil
 	}
-	allowedGroups := map[string]struct{}{"default": {}, "images": {}, "phrases": {}, "dates": {}, "numbers": {}, "maps": {}, "entities": {}, "charts": {}, "clips": {}}
-	allowedFamilies := map[string]struct{}{"foley": {}, "photo": {}, "transition": {}, "ui": {}}
 	var details []string
 	for group, policy := range policies {
 		prefix := ref + ": audio.overlay_group_sfx." + group
-		if _, ok := allowedGroups[group]; !ok {
-			details = append(details, prefix+": unsupported group (allowed: default, images, phrases, dates, numbers, maps, entities, charts, clips)")
+		// ONE vocabulary: the groups the projection emits and the keys this
+		// validator accepts are the same list (sfx_vocabulary.go).
+		if !IsKnownSFXGroup(group) {
+			details = append(details, prefix+": unsupported group (allowed: "+SFXGroupList()+")")
 			continue
 		}
 		switch policy.Mode {
@@ -157,8 +157,8 @@ func validateOverlayGroupSFX(policies map[string]GroupSFXPolicy, ref string) []s
 				details = append(details, prefix+": asset_id is only valid with mode fixed")
 			}
 			if family := strings.ToLower(strings.TrimSpace(policy.Family)); family != "" {
-				if _, ok := allowedFamilies[family]; !ok {
-					details = append(details, prefix+": family must be foley, photo, transition, or ui")
+				if !IsKnownSFXFamily(family) {
+					details = append(details, prefix+": family must be "+SFXFamilyList())
 				}
 			}
 		case "fixed":

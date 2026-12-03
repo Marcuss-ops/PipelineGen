@@ -121,7 +121,7 @@ func TestNonDefaultLogsEveryOverride(t *testing.T) {
 
 	// A knob back at its default is silent.
 	t.Setenv("VELOX_FINAL_JOB_ATTACH_SECONDS", "3000")
-	core, observed = observer.New(zap.InfoLevel)
+	core, _ = observer.New(zap.InfoLevel)
 	LogNonDefault(zap.New(core))
 	for _, setting := range NonDefault() {
 		if setting.Name == "VELOX_FINAL_JOB_ATTACH_SECONDS" {

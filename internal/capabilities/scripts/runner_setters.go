@@ -73,7 +73,7 @@ func (r *Runner) SetOverlayCanvas(canvas OverlayCanvasSpec) {
 }
 
 // SetOverlayRegistry wires the canonical entity type→template registry used
-// by the EntityOverlayPlanner. Nil-safe; nil means overlay intent planning
+// by the overlay intent planner. Nil-safe; nil means overlay intent planning
 // is skipped.
 func (r *Runner) SetOverlayRegistry(registry *capmodel.ChrononOverlayRegistry) {
 	if r != nil {

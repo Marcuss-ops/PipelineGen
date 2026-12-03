@@ -39,13 +39,18 @@ type ClipMediaReachability struct {
 // when the segment allows it), so the run would fail minutes later. That case
 // is fatal and names the path the resolver expects.
 //
-// A clip whose local media is missing but which still has a Drive copy is NOT
-// fatal: the Drive-only path can still resolve it. It is reported as a warning
-// so the operator sees the degradation before the render, not as a false green.
+// A clip whose local media is missing but which resolves to a Drive copy is
+// NOT a failure and NOT a warning: clip materialization supports the Drive
+// lane, so a resolved Drive location is a usable location. The preflight only
+// speaks up when neither lane is usable — either a Drive row that has no
+// usable link at all (rehydration needed) or no location whatsoever (the clip
+// cannot render). This is what removed the Gratteri r7 false positives.
 func ClipMediaProblems(f ClipMediaReachability) (problems, warnings []string) {
 	localPath := strings.TrimSpace(f.LocalPath)
-	localUsable := f.HasLocalFile && localPath != ""
-	if localUsable {
+	if f.HasLocalFile && localPath != "" {
+		return nil, nil
+	}
+	if strings.TrimSpace(f.DriveLink) != "" {
 		return nil, nil
 	}
 
@@ -59,17 +64,11 @@ func ClipMediaProblems(f ClipMediaReachability) (problems, warnings []string) {
 		reason = "atteso " + localPath + " (file assente o illeggibile)"
 	}
 
-	driveLink := strings.TrimSpace(f.DriveLink)
-	switch {
-	case driveLink != "":
-		warnings = append(warnings, fmt.Sprintf(
-			"%s: media locale non risolvibile — %s; copia Drive disponibile: %s (il render procede solo per i segmenti drive-only)",
-			f.ClipID, reason, driveLink))
-	case f.HasDriveFile:
+	if f.HasDriveFile {
 		warnings = append(warnings, fmt.Sprintf(
 			"%s: media locale non risolvibile — %s; copia Drive registrata ma senza drive_link (drive_file_id presente): reidratare il link prima del render",
 			f.ClipID, reason))
-	default:
+	} else {
 		problems = append(problems, fmt.Sprintf(
 			"%s: media locale non risolvibile — %s; nessun drive_link né drive_file_id nel catalogo: il clip non è reidratabile",
 			f.ClipID, reason))

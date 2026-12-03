@@ -1,6 +1,7 @@
 package renderinggen
 
 import (
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -31,7 +32,11 @@ func TestMain(m *testing.M) {
 			w.WriteHeader(http.StatusNotFound)
 		}
 	}))
-	os.Setenv("RENDERINGGEN_STORE_URL", store.URL)
+	if err := os.Setenv("RENDERINGGEN_STORE_URL", store.URL); err != nil {
+		store.Close()
+		fmt.Fprintf(os.Stderr, "renderinggen TestMain: set RENDERINGGEN_STORE_URL: %v\n", err)
+		os.Exit(1)
+	}
 	code := m.Run()
 	store.Close()
 	os.Exit(code)

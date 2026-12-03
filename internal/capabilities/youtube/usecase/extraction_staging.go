@@ -43,6 +43,7 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"go.uber.org/zap"
@@ -258,10 +259,17 @@ func (s *ExtractionService) stageSectionBlocks(ctx context.Context, req *youtube
 	sem := make(chan struct{}, concurrency)
 	staged := make([]*stagedSection, len(blocks))
 	var wg sync.WaitGroup
+	// Count finished blocks (successful or not) so the broker job shows the
+	// download phase moving instead of a frozen 5%.
+	var stagedBlocks atomic.Int64
 	for i, block := range blocks {
 		i, block := i, block
 		wg.Add(1)
 		go func() {
+			defer func() {
+				counted := stagedBlocks.Add(1)
+				youtubetypes.ReportProgress(ctx, youtubetypes.ProgressStageStaging, int(counted), len(blocks))
+			}()
 			defer wg.Done()
 			select {
 			case sem <- struct{}{}:

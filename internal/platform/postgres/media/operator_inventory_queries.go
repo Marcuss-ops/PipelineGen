@@ -20,6 +20,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strings"
 
@@ -399,11 +400,20 @@ func (r *OperatorInventoryReader) get(ctx context.Context, assetID string) (*ope
 			item.EmbeddingVersion = vectors[0].ModelID
 		}
 	}
+	// The detail projection carries the canonical Drive identity next to the
+	// location rows. A legacy asset_locations row can be registered with the
+	// Drive kind while all of its link fields are empty; preflight then needs
+	// media_assets.drive_file_id to synthesize the viewer URL.
+	var driveFileID string
+	if err := r.db.QueryRowContext(ctx, `SELECT COALESCE(drive_file_id, '') FROM media_assets WHERE id = $1`, assetID).Scan(&driveFileID); err != nil && !errors.Is(err, sql.ErrNoRows) {
+		return nil, fmt.Errorf("operatorinventory.get drive_file_id: %w", err)
+	}
 
 	return &operator.AssetInspection{
 		AssetInventoryItem: *item,
 		Metadata:           metadata,
 		Locations:          locations,
+		DriveFileID:        strings.TrimSpace(driveFileID),
 		Processing:         processing,
 		OutboxEvents:       outboxEvents,
 		TextTracks:         textTracks,

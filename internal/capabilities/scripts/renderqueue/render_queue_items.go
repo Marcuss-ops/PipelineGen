@@ -273,6 +273,12 @@ func separateOverlayItemPlan(parent capmodel.OverlayPlan, source capmodel.Overla
 	child.Items[0].StartMs = 0
 	child.Items[0].EndMs = child.DurationMS
 	child.Items[0].RenderKey = ""
+	// A folded date/metric reaches the plan only as item params; the renderer
+	// lowers attachments from the editorial sidecar. Project it onto the child
+	// clip (time zero, this item's window) so the value is actually drawn.
+	if err := appendEntityAttachmentComposition(&parent, &child, source, targetUS); err != nil {
+		return capmodel.OverlayPlan{}, nil, fmt.Errorf("build child plan for %q: %w", source.ID, err)
+	}
 	if err := child.Validate(); err != nil {
 		return capmodel.OverlayPlan{}, nil, fmt.Errorf("build child plan for %q: %w", source.ID, err)
 	}

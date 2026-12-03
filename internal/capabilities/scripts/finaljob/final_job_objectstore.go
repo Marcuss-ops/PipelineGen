@@ -100,10 +100,10 @@ func ensureFinalJobObjectStored(ctx context.Context, sha string, expectedSize in
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("Objectstore has no object %s (HEAD returned %d)", sha, resp.StatusCode)
+		return fmt.Errorf("objectstore has no object %s (HEAD returned %d)", sha, resp.StatusCode)
 	}
 	if resp.ContentLength != expectedSize {
-		return fmt.Errorf("Objectstore object %s has size %d, expected %d", sha, resp.ContentLength, expectedSize)
+		return fmt.Errorf("objectstore object %s has size %d, expected %d", sha, resp.ContentLength, expectedSize)
 	}
 	return nil
 }
@@ -111,7 +111,7 @@ func ensureFinalJobObjectStored(ctx context.Context, sha string, expectedSize in
 func publishFinalJobLocalObject(ctx context.Context, path, sha string, sizeBytes int64) error {
 	path = strings.TrimSpace(path)
 	if path == "" {
-		return fmt.Errorf("Creator-local asset path is required for direct Objectstore publication")
+		return fmt.Errorf("creator-local asset path is required for direct objectstore publication")
 	}
 	// The object is addressed by its SHA-256: if that address already holds
 	// exactly these bytes, the remote will fetch THOSE bytes and re-reading the
@@ -126,7 +126,7 @@ func publishFinalJobLocalObject(ctx context.Context, path, sha string, sizeBytes
 		return fmt.Errorf("hash Creator-local asset: %w", err)
 	}
 	if !strings.EqualFold(actualSHA, strings.TrimSpace(sha)) || actualSize != sizeBytes {
-		return fmt.Errorf("Creator-local asset does not match certified hash/size")
+		return fmt.Errorf("creator-local asset does not match certified hash/size")
 	}
 	// The availability probe above already missed (otherwise this function
 	// returned), so the upload must not repeat the same HEAD before the PUT.
@@ -168,11 +168,11 @@ func publishFinalJobVerifiedObjectAfterMiss(ctx context.Context, path, sha strin
 	}
 	resp, err := finalJobObjectStoreUploadClient.Do(req)
 	if err != nil {
-		return fmt.Errorf("upload Creator-local asset to Objectstore: %w", err)
+		return fmt.Errorf("upload creator-local asset to objectstore: %w", err)
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusCreated && resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("Objectstore rejected Creator-local asset upload with status %d", resp.StatusCode)
+		return fmt.Errorf("objectstore rejected creator-local asset upload with status %d", resp.StatusCode)
 	}
 	return ensureFinalJobObjectStored(ctx, strings.ToLower(sha), sizeBytes)
 }

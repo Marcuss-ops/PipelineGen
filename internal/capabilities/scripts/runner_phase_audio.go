@@ -10,6 +10,7 @@ import (
 	capcheckpoint "github.com/Marcuss-ops/PipelineGen/internal/capabilities/checkpoint"
 	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	media "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	"go.uber.org/zap"
 )
@@ -154,7 +155,9 @@ func (r *Runner) runAudioCompilePhase(ctx context.Context, runID string, req con
 					return false
 				}
 				audioInput := audioCompileInput(result, req)
-				canonicalTimeline, compiledAudioPlan, audioAssets, compileTimings, err = CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(ctx, audioInput, audioLanguage, capabilityaudio.DefaultAudioProfile(), audioSource, policy, req.BackgroundMusic, req.SoundEffects, req.ClipStartSoundEffects, req.RandomSFXOnClipStart, req.OverlayGroupSFX, r.soundEffectPool(ctx, runID), r.soundEffectFamilyPools(ctx, runID))
+				// ONE listing serves both the flat pool and the family pools.
+				sfxPool, sfxFamilyPools := r.soundEffectPools(ctx, runID)
+				canonicalTimeline, compiledAudioPlan, audioAssets, compileTimings, err = CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(ctx, audioInput, audioLanguage, capabilityaudio.DefaultAudioProfile(), audioSource, policy, req.BackgroundMusic, req.SoundEffects, req.ClipStartSoundEffects, req.RandomSFXOnClipStart, req.OverlayGroupSFX, sfxPool, sfxFamilyPools)
 			} else {
 				audioInput := audioCompileInput(result, req)
 				canonicalTimeline, compiledAudioPlan, audioAssets, compileTimings, err = CompileCanonicalAudioPlanAudioOnly(audioInput, audioLanguage, capabilityaudio.DefaultAudioProfile())
@@ -180,7 +183,10 @@ func (r *Runner) runAudioCompilePhase(ctx context.Context, runID string, req con
 				r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
 				return false
 			}
-			if out != nil && out.OnPlanReady != nil {
+			// The projection and the SFX seal run for EVERY CombinedTimeline
+			// caller, not only for the overlap fork: the render below is the
+			// only place a cue is mixed, so a cue sealed after it is lost.
+			if mode == capabilityaudio.AudioModeCombinedTimeline {
 				result.CanonicalTimeline = &canonicalTimeline
 				result.AudioPlan = &compiledAudioPlan
 				var planProjected bool
@@ -204,7 +210,7 @@ func (r *Runner) runAudioCompilePhase(ctx context.Context, runID string, req con
 				}
 				compiledAudioPlan, audioAssets = extendedPlan, extendedAssets
 				result.AudioPlan = &compiledAudioPlan
-				if !out.OnPlanReady(result) {
+				if out != nil && out.OnPlanReady != nil && !out.OnPlanReady(result) {
 					return false
 				}
 				overlayPrepared = true
@@ -225,19 +231,8 @@ func (r *Runner) runAudioCompilePhase(ctx context.Context, runID string, req con
 		if !r.projectAudioOverlayPlan(ctx, runID, req, exec, payloadStep, result, planBranch, overlayPrepared) {
 			return false
 		}
-		// Serial callers project the overlay plan here (the overlap path already
-		// did it before its render fork), so extend the master in the same place.
-		if !overlayPrepared && mode == capabilityaudio.AudioModeCombinedTimeline {
-			extendedPlan, extendedAssets, sfxErr := r.extendAudioPlanWithOverlaySFX(ctx, runID, req, result, canonicalTimeline, compiledAudioPlan, audioAssets)
-			if sfxErr != nil {
-				cause := fmt.Errorf("overlay SFX projection into master audio: %w", sfxErr)
-				r.failExecutionStepBestEffort(ctx, exec, payloadStep, cause)
-				r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
-				return false
-			}
-			compiledAudioPlan, audioAssets = extendedPlan, extendedAssets
-			result.AudioPlan = &compiledAudioPlan
-		}
+		// Every CombinedTimeline caller sealed its overlay SFX before the
+		// render above, so no cue may be projected after it here.
 		r.logLocationOverlayPlan(req, result)
 	}
 	if out != nil {
@@ -551,7 +546,10 @@ func (r *Runner) validateAudioCompileSceneIdentity(ctx context.Context, runID st
 // grid. The renderer appends silence to the master, so every spoken sample is
 // preserved while the AAC stream matches the copy-only video packet boundary.
 func (r *Runner) alignFinalJobAudioMaster(ctx context.Context, runID string, exec ExecutionContext, step ExecutionStep, timeline capabilityaudio.CanonicalTimeline, plan *capabilityaudio.CompiledAudioPlan) bool {
-	frameResolver, err := capabilityaudio.NewFrameResolver(capabilityaudio.IntegerFrameRate(24))
+	// The audio master is rounded to the delivery frame grid from the
+	// media-constants contract: a literal here would drift the moment the
+	// grid moves, and every spoken frame would leave lip-sync.
+	frameResolver, err := capabilityaudio.NewFrameResolver(capabilityaudio.IntegerFrameRate(media.CanonicalFPSNum))
 	if err == nil {
 		plan.MasterDurationUS, err = frameResolver.FrameAlignedDurationUS(timeline.DurationUS)
 	}

@@ -83,7 +83,7 @@ func (r *MultiplexedPersistentRunner) Run(ctx context.Context, binary string, in
 	if len(input) == 0 {
 		return nil, nil, fmt.Errorf("multiplexed Rust request is empty")
 	}
-	if bytes.IndexAny(input, "\r\n") >= 0 {
+	if bytes.ContainsAny(input, "\r\n") {
 		return nil, nil, fmt.Errorf("multiplexed Rust request must contain exactly one NDJSON line")
 	}
 	if err := ctx.Err(); err != nil {

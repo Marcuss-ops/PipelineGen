@@ -61,7 +61,7 @@ func main() {
 		if err != nil {
 			fail("open media PostgreSQL: %v", err)
 		}
-		defer db.Close()
+		defer func() { _ = db.Close() }()
 		pingCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
 		if err := db.PingContext(pingCtx); err != nil {
 			cancel()
@@ -114,7 +114,7 @@ func loadActiveResumeRefs(ctx context.Context, path string) (map[string]struct{}
 	if err != nil {
 		return nil, fmt.Errorf("open jobs DB: %w", err)
 	}
-	defer db.Close()
+	defer func() { _ = db.Close() }()
 	pingCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
 	if err := db.PingContext(pingCtx); err != nil {
@@ -128,7 +128,7 @@ func loadActiveResumeRefs(ctx context.Context, path string) (map[string]struct{}
 	if err != nil {
 		return nil, fmt.Errorf("query active jobs: %w", err)
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	var payloads []string
 	for rows.Next() {
 		var payload string

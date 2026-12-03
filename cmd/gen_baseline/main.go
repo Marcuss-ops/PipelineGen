@@ -64,11 +64,11 @@ func main() {
 		planeFiles[pb.filename] = true
 	}
 	incrementalDir := corpusWithoutPlaneBaselines(targetDir, planeFiles)
-	defer os.RemoveAll(incrementalDir)
+	defer func() { _ = os.RemoveAll(incrementalDir) }()
 
 	covers := maxMigrationVersion(targetDir)
 	tmpDir, _ := os.MkdirTemp("", "baseline-gen-*")
-	defer os.RemoveAll(tmpDir)
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	for _, pb := range planeBaselines {
 		dbPath := filepath.Join(tmpDir, pb.plane+".db")

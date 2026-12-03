@@ -1,0 +1,432 @@
+{
+  "schema": "entity_image_review.v1",
+  "entities": {
+    "Antonio Ingroia": {
+      "canonical_entity_id": "person:antonio-ingroia",
+      "article": "Antonio Ingroia",
+      "requested": 3,
+      "candidates": [
+        {
+          "file_title": "File:Antonio_Ingroia_cropped.JPG",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Antonio_Ingroia_cropped.JPG",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Antonio_Ingroia_cropped.JPG",
+          "width": 824,
+          "height": 1128,
+          "lead": true,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "8963b173390670f71003d323c8776ce37099cee3abf62711b28849722608c883",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/antonio-ingroia/01-Antonio_Ingroia_cropped.JPG"
+          },
+          "approved": true
+        }
+      ]
+    },
+    "Attilio Bolzoni": {
+      "canonical_entity_id": "person:attilio-bolzoni",
+      "article": "Attilio Bolzoni",
+      "requested": 3,
+      "candidates": [
+        {
+          "file_title": "File:Attilio_Bolzoni.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Attilio_Bolzoni.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Attilio_Bolzoni.jpg",
+          "width": 531,
+          "height": 800,
+          "lead": true,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "68178a381d96054800525cf8cbab0d790ddcc613ee253b3ceb7738220f71e7fb",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/attilio-bolzoni/01-Attilio_Bolzoni.jpg"
+          },
+          "approved": true
+        }
+      ]
+    },
+    "Bruno Contrada": {
+      "canonical_entity_id": "person:bruno-contrada",
+      "article": "Bruno Contrada",
+      "requested": 3,
+      "candidates": [
+        {
+          "file_title": "File:Bruno Contrada carcere.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bruno_Contrada_carcere.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Bruno%20Contrada%20carcere.jpg",
+          "width": 839,
+          "height": 697,
+          "lead": false,
+          "name_match": true,
+          "name_leading": true,
+          "approved": false
+        }
+      ]
+    },
+    "Giancarlo Caselli": {
+      "canonical_entity_id": "person:giancarlo-caselli",
+      "article": "Gian Carlo Caselli",
+      "requested": 3,
+      "candidates": [
+        {
+          "file_title": "File:Gian_Carlo_Caselli_-_IJF_2012_-_photo_Cecilia_Dubla.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Gian_Carlo_Caselli_-_IJF_2012_-_photo_Cecilia_Dubla.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Gian_Carlo_Caselli_-_IJF_2012_-_photo_Cecilia_Dubla.jpg",
+          "width": 643,
+          "height": 960,
+          "lead": true,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "c7e324f99e40f72272fcb5fcff58ed4cdc34fa2000ec5fafee8b6af509def5bb",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/giancarlo-caselli/01-Gian_Carlo_Caselli_-_IJF_2012_-_photo_Cecilia_Dubla.jpg"
+          },
+          "approved": true
+        }
+      ]
+    },
+    "Gianni De Gennaro": {
+      "canonical_entity_id": "person:gianni-de-gennaro",
+      "article": "Gianni De Gennaro",
+      "requested": 3,
+      "candidates": null
+    },
+    "Giovanni Falcone": {
+      "canonical_entity_id": "person:giovanni-falcone",
+      "article": "Giovanni Falcone",
+      "requested": 3,
+      "candidates": [
+        {
+          "file_title": "File:Resti dell'automobile della scorta di Giovanni Falcone (2).jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Resti_dell%27automobile_della_scorta_di_Giovanni_Falcone_%282%29.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Resti%20dell%27automobile%20della%20scorta%20di%20Giovanni%20Falcone%20%282%29.jpg",
+          "width": 4028,
+          "height": 3120,
+          "lead": false,
+          "name_match": true,
+          "name_leading": false,
+          "sha256": "38b9d1c733aa2e3de1646f90f20cc217040f67df0bb6f1c3028a8e2088e9e08c",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/giovanni-falcone/01-Resti-dell-automobile-della-scorta-di-Giovanni-Falcone--2-.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Giovanni Falcone memorial tree.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Giovanni_Falcone_memorial_tree.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Giovanni%20Falcone%20memorial%20tree.jpg",
+          "width": 1944,
+          "height": 2592,
+          "lead": false,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "2753847417182fc3a1b641e2a345fd46c37d484b75537ddbcd892726affdcb78",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/giovanni-falcone/02-Giovanni-Falcone-memorial-tree.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Lapide nel luogo di nascita di Giovanni Falcone.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Lapide_nel_luogo_di_nascita_di_Giovanni_Falcone.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Lapide%20nel%20luogo%20di%20nascita%20di%20Giovanni%20Falcone.jpg",
+          "width": 768,
+          "height": 960,
+          "lead": false,
+          "name_match": true,
+          "name_leading": false,
+          "sha256": "17d24bd5f2c1f61472e10480e2ae96f68d04d66d67a5f3aa90939ba14ef7075a",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/giovanni-falcone/01-Lapide-nel-luogo-di-nascita-di-Giovanni-Falcone.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Andò con Falcone e Martelli.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/And%C3%B2_con_Falcone_e_Martelli.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:And%C3%B2%20con%20Falcone%20e%20Martelli.jpg",
+          "width": 5922,
+          "height": 4782,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "32057ccada9669178664ff3970058a48913a77dcb85503eb4275abaea79794d6",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/giovanni-falcone/04-And--con-Falcone-e-Martelli.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:San Domenico Tomba Falcone.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/San_Domenico_Tomba_Falcone.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:San%20Domenico%20Tomba%20Falcone.jpg",
+          "width": 5152,
+          "height": 3864,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "be48b2498a1da7b80e7d3a03ee8a9046aad4da1a966e0e0f91690583d01adf3b",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/giovanni-falcone/05-San-Domenico-Tomba-Falcone.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:STRAGE-DI-CAPACI.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/STRAGE-DI-CAPACI.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:STRAGE-DI-CAPACI.jpg",
+          "width": 4032,
+          "height": 3024,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "41e1eb77654a27f6830745305eca361dd18caa7027788a943e6da82b6aa55531",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/giovanni-falcone/06-STRAGE-DI-CAPACI.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Palazzo di Giustizia ridotto (Palermo).jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Palazzo_di_Giustizia_ridotto_%28Palermo%29.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Palazzo%20di%20Giustizia%20ridotto%20%28Palermo%29.jpg",
+          "width": 3641,
+          "height": 1050,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "a7b7ecc6e6b36f91efffa0862b4f3f81b9957766b380e01991c02b4b5ec06912",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/giovanni-falcone/07-Palazzo-di-Giustizia-ridotto--Palermo-.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Arvulu Falcone.JPG",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Arvulu_Falcone.JPG",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Arvulu%20Falcone.JPG",
+          "width": 960,
+          "height": 1280,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "4fd221852b3d367d12cf1ee312b65b56a94308e0352f9157124c5ef71b0b23a8",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/giovanni-falcone/08-Arvulu-Falcone.JPG"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Falcone Denkmal.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Falcone_Denkmal.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Falcone%20Denkmal.jpg",
+          "width": 983,
+          "height": 1246,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "approved": false
+        },
+        {
+          "file_title": "File:Maria Falcone Presidente Fondazione Falcone.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Maria_Falcone_Presidente_Fondazione_Falcone.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Maria%20Falcone%20Presidente%20Fondazione%20Falcone.jpg",
+          "width": 768,
+          "height": 1024,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "approved": false
+        },
+        {
+          "file_title": "File:MaxiprocessoPalermo.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/MaxiprocessoPalermo.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:MaxiprocessoPalermo.jpg",
+          "width": 841,
+          "height": 577,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "approved": false
+        }
+      ]
+    },
+    "Luciano Violante": {
+      "canonical_entity_id": "person:luciano-violante",
+      "article": "Luciano Violante",
+      "requested": 3,
+      "candidates": [
+        {
+          "file_title": "File:Luciano Violante.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Luciano_Violante.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Luciano%20Violante.jpg",
+          "width": 2704,
+          "height": 3824,
+          "lead": false,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "7f0d994114bda0a42ccf6fb1af701135583d9c671f5bf709af6e7f4f5a02950c",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/luciano-violante/01-Luciano-Violante.jpg"
+          },
+          "approved": true
+        }
+      ]
+    },
+    "Mario Mori": {
+      "canonical_entity_id": "person:mario-mori",
+      "article": "Mario Mori",
+      "requested": 3,
+      "candidates": [
+        {
+          "file_title": "File:Mario_Mori.JPG",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Mario_Mori.JPG",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Mario_Mori.JPG",
+          "width": 3648,
+          "height": 2736,
+          "lead": true,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "5e94ecb0f185a842f8fc37d2db62a83de4b9aa72560477c1c19cde36d6c1f964",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/mario-mori/01-Mario_Mori.JPG"
+          },
+          "approved": true
+        }
+      ]
+    },
+    "Nicola Gratteri": {
+      "canonical_entity_id": "person:nicola-gratteri",
+      "article": "Nicola Gratteri",
+      "requested": 3,
+      "candidates": [
+        {
+          "file_title": "File:Festival_di_Open_2024_46.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Festival_di_Open_2024_46.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Festival_di_Open_2024_46.jpg",
+          "width": 2173,
+          "height": 1449,
+          "lead": true,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "5789f0e020ff91f225a1914d276fbf2603f835a9bd80cd804a941ce74b2b7390",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/nicola-gratteri/01-Festival_di_Open_2024_46.jpg"
+          },
+          "approved": true
+        }
+      ]
+    },
+    "Paolo Borsellino": {
+      "canonical_entity_id": "person:paolo-borsellino",
+      "article": "Paolo Borsellino",
+      "requested": 3,
+      "candidates": [
+        {
+          "file_title": "File:Paolo Borsellino.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Paolo_Borsellino.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Paolo%20Borsellino.jpg",
+          "width": 2528,
+          "height": 2544,
+          "lead": false,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "f69068b8556998d5d93ebc6b66c2895932acf60f5e7f57edd804fe94cf99dfc3",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/paolo-borsellino/01-Paolo-Borsellino.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Paolo Borsellino tree.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Paolo_Borsellino_tree.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Paolo%20Borsellino%20tree.jpg",
+          "width": 1944,
+          "height": 2592,
+          "lead": false,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "ca8ef6ac82f97623adac9537bf04490ea6d68e620a2a7c4d74bf7aa2033f2356",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/paolo-borsellino/02-Paolo-Borsellino-tree.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Inscription Paolo Borsellino.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Inscription_Paolo_Borsellino.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Inscription%20Paolo%20Borsellino.jpg",
+          "width": 2048,
+          "height": 1536,
+          "lead": false,
+          "name_match": true,
+          "name_leading": false,
+          "sha256": "12921facea59a2779e538db29a001063ac14aba2023458a2fc58b0f62ee8aba2",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/paolo-borsellino/03-Inscription-Paolo-Borsellino.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Casa di Falcone e Borsellino all'Asinara.JPG",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Casa_di_Falcone_e_Borsellino_all%27Asinara.JPG",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Casa%20di%20Falcone%20e%20Borsellino%20all%27Asinara.JPG",
+          "width": 1600,
+          "height": 1200,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "approved": false
+        },
+        {
+          "file_title": "File:Famiglia Borsellino.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Famiglia_Borsellino.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Famiglia%20Borsellino.jpg",
+          "width": 800,
+          "height": 677,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "approved": false
+        }
+      ]
+    },
+    "Salvatore Contorno": {
+      "canonical_entity_id": "person:salvatore-contorno",
+      "article": "Salvatore Contorno",
+      "requested": 3,
+      "candidates": [
+        {
+          "file_title": "File:M9-pistolet.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/M9-pistolet.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:M9-pistolet.jpg",
+          "width": 1173,
+          "height": 786,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "65ae7bd4e91a02e91455037f2c4d4a175977a062d29dbb16c3f494d1118ffacb",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/salvatore-contorno/01-M9-pistolet.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Digitální ověřování ve virtuálním prostředí.png",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Digit%C3%A1ln%C3%AD_ov%C4%9B%C5%99ov%C3%A1n%C3%AD_ve_virtu%C3%A1ln%C3%ADm_prost%C5%99ed%C3%AD.png",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Digit%C3%A1ln%C3%AD%20ov%C4%9B%C5%99ov%C3%A1n%C3%AD%20ve%20virtu%C3%A1ln%C3%ADm%20prost%C5%99ed%C3%AD.png",
+          "width": 1184,
+          "height": 593,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "8731b29da03187d2e7bd3046b927f9d230cac997471a9bedf7df847bb2110ff2",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/salvatore-contorno/02-Digit-ln--ov--ov-n--ve-virtu-ln-m-prost-ed-.png"
+          },
+          "approved": false
+        }
+      ]
+    }
+  }
+}

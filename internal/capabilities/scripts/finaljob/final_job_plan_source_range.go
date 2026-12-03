@@ -363,7 +363,6 @@ func finalJobCompleteVideoFrameCoverageWithStockAssets(segments []FinalJobPlanSe
 			return nil, fmt.Errorf("final_job V2 trailing segment %q frame completion exceeds source %q duration", segment.SegmentID, segment.AssetID)
 		}
 		missing -= extend
-		endFrame += extend
 	}
 	if missing == 0 {
 		return segments, nil

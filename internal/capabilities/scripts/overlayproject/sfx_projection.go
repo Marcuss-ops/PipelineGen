@@ -25,13 +25,25 @@ import (
 	capoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 const (
-	OverlaySFXCueDurationMS = int64(250)
-	OverlaySFXCueGainDB     = -18.0
+	// OverlaySFXCueDurationMS is the default cue length. A 250 ms cue was
+	// inaudible under a voiceover plus the -30 dB BGM bed, and it truncated
+	// the indexed whoosh files (600–1100 ms) to their attack. The default now
+	// keeps the natural length; the runner further clamps it to the resolved
+	// file's own duration and to the item's visible window, and the payload
+	// (overlay_group_sfx / overlay_images.sound_effect) still overrides it.
+	OverlaySFXCueDurationMS = int64(900)
+	// OverlaySFXCueGainDB IS the kernel's canonical SFX level, referenced
+	// instead of restated: one mixer policy, one number, so a change to the
+	// canonical level cannot leave an overlay cue on the old one. -18 dB was
+	// inaudible under the voiceover; the payload still overrides it per cue
+	// and per group.
+	OverlaySFXCueGainDB = kernelaudio.SoundEffectGainDB
 )
 
 // overlaySFXCueWindow is one visible window inside an overlay item, relative
@@ -76,21 +88,22 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 		if group == "" {
 			continue
 		}
-		isImage := group == "images"
+		isImage := group == string(scriptpkg.SFXGroupImages)
+		isPhrase := group == string(scriptpkg.SFXGroupPhrases)
 		phraseWindows := []overlaySFXCueWindow(nil)
 		policy, configured := req.OverlayGroupSFX[group]
 		if !configured {
-			policy, configured = req.OverlayGroupSFX["default"]
+			policy, configured = req.OverlayGroupSFX[string(scriptpkg.SFXGroupDefault)]
 		}
-		legacyRandom := !configured && ((group == "images" && req.RandomSFXOnImageOverlay) || (group == "phrases" && req.RandomSFXOnPhraseOverlay))
-		if group == "phrases" && ((configured && policy.Mode != "none") || legacyRandom) {
+		legacyRandom := !configured && ((isImage && req.RandomSFXOnImageOverlay) || (isPhrase && req.RandomSFXOnPhraseOverlay))
+		if isPhrase && ((configured && policy.Mode != "none") || legacyRandom) {
 			phraseWindows = phraseSFXCueWindows(*item)
 		}
-		if group == "phrases" && len(phraseWindows) == 0 {
+		if isPhrase && len(phraseWindows) == 0 {
 			continue
 		}
 		windows := []overlaySFXCueWindow{{durationMS: item.EndMs - item.StartMs}}
-		if group == "phrases" {
+		if isPhrase {
 			windows = phraseWindows
 		}
 		if isImage {
@@ -166,31 +179,34 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 }
 
 func overlaySFXGroup(item capmodel.OverlayItem) string {
+	// Every group returned here is one of the kernel's SFXGroup values, so the
+	// payload validation and this projection cannot disagree about the
+	// vocabulary (kernel/script/sfx_vocabulary.go).
 	if capoverlay.IsImageOverlayItem(item) {
-		return "images"
+		return string(scriptpkg.SFXGroupImages)
 	}
 	kind := strings.ToLower(strings.TrimSpace(item.Kind))
 	template := strings.ToUpper(strings.TrimSpace(item.TemplateID))
 	if isPhraseSFXItem(item) {
-		return "phrases"
+		return string(scriptpkg.SFXGroupPhrases)
 	}
 	if strings.Contains(template, "DATE") || strings.Contains(kind, "date") {
-		return "dates"
+		return string(scriptpkg.SFXGroupDates)
 	}
 	if strings.Contains(template, "METRIC") || strings.Contains(template, "NUMBER") || strings.Contains(kind, "number") || strings.Contains(kind, "metric") {
-		return "numbers"
+		return string(scriptpkg.SFXGroupNumbers)
 	}
 	if item.Params["chart_card"] == true || item.Params["chart_bar"] == true || strings.TrimSpace(stringValue(item.Params["chart_group_id"])) != "" {
-		return "charts"
+		return string(scriptpkg.SFXGroupCharts)
 	}
 	if strings.Contains(kind, "map") || strings.Contains(template, "MAP") {
-		return "maps"
+		return string(scriptpkg.SFXGroupMaps)
 	}
 	if strings.Contains(template, "CHART") || strings.Contains(kind, "chart") {
-		return "charts"
+		return string(scriptpkg.SFXGroupCharts)
 	}
 	if strings.Contains(kind, "entity") || strings.Contains(kind, "location") || strings.Contains(kind, "organization") || strings.Contains(kind, "person") {
-		return "entities"
+		return string(scriptpkg.SFXGroupEntities)
 	}
 	return ""
 }
@@ -200,7 +216,7 @@ func isPhraseSFXItem(item capmodel.OverlayItem) bool {
 		return true
 	}
 	switch strings.ToLower(strings.TrimSpace(item.Kind)) {
-	case "text_phrase", "important_phrase", "phrase", "phrase_chain", "mixed_chain", "quote", "keyword", "brand_text":
+	case "text_phrase", "important_phrase", "phrase", capmodel.KindPhraseChain, capmodel.KindMixedChain, "quote", "keyword", "brand_text":
 		return true
 	default:
 		return false
@@ -212,7 +228,7 @@ func phraseSFXCueWindows(item capmodel.OverlayItem) []overlaySFXCueWindow {
 	if duration <= 0 {
 		return nil
 	}
-	if item.Kind != "phrase_chain" && item.Kind != "mixed_chain" {
+	if item.Kind != capmodel.KindPhraseChain && item.Kind != capmodel.KindMixedChain {
 		return []overlaySFXCueWindow{{durationMS: duration}}
 	}
 	segments, ok := item.Params["chain_segments"].([]any)

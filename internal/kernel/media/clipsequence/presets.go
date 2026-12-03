@@ -31,6 +31,7 @@ import (
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/color"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media/mediaconstants"
 )
 
 // Preset is a certified fast transition between two clips.
@@ -62,16 +63,16 @@ const (
 const (
 	// MinTransitionMS is the shortest transition the contract accepts: below
 	// this the cut is a hard cut with a glitch frame, not a transition.
-	MinTransitionMS int64 = 80
+	MinTransitionMS int64 = mediaconstants.MinTransitionMS
 	// MaxFastTransitionMS is the ceiling for this catalogue. Every preset here
 	// is a *fast* transition — the editorial lane these presets exist for — so
 	// the contract stops at 300 ms: a longer dissolve belongs to the slow lane
 	// and is rejected here instead of silently accepted as a quick cut.
-	MaxFastTransitionMS int64 = 300
+	MaxFastTransitionMS int64 = mediaconstants.MaxFastTransitionMS
 	// MaxTransitionFractionPercent caps one transition at 40% of either
 	// neighbour. Beyond that the transition swallows the clip and the result
 	// reads as neither clip.
-	MaxTransitionFractionPercent int64 = 40
+	MaxTransitionFractionPercent int64 = mediaconstants.MaxTransitionFractionPercent
 )
 
 // LeakSpec is the local light-leak program: a warm band that sweeps across the
@@ -184,45 +185,45 @@ type PresetSpec struct {
 var presetCatalog = map[Preset]PresetSpec{
 	PresetFlashWhite: {
 		Preset: PresetFlashWhite, ChrononKind: "Flash", Xfade: "fadewhite",
-		DefaultDurationMS: 180, Description: "white flash over the cut",
+		DefaultDurationMS: mediaconstants.DefaultDurationFlashWhiteMS, Description: "white flash over the cut",
 	},
 	PresetLightLeakSoft: {
 		Preset: PresetLightLeakSoft, ChrononKind: "LightLeak",
 		Leak:              &LeakSpec{Color: "#FFD9A0", PeakAlpha: 0.60, BandWidth: 0.26, Direction: "right"},
-		DefaultDurationMS: 260, Description: "soft diagonal light leak",
+		DefaultDurationMS: mediaconstants.DefaultDurationLightLeakSoftMS, Description: "soft diagonal light leak",
 	},
 	PresetLightLeakHard: {
 		Preset: PresetLightLeakHard, ChrononKind: "LightLeak",
 		Leak:              &LeakSpec{Color: "#FFC070", PeakAlpha: 0.85, BandWidth: 0.16, Direction: "right"},
-		DefaultDurationMS: 200, Description: "hard light-leak hit",
+		DefaultDurationMS: mediaconstants.DefaultDurationLightLeakHardMS, Description: "hard light-leak hit",
 	},
 	PresetShakeLight: {
 		Preset: PresetShakeLight, ChrononKind: "Shake",
-		DefaultDurationMS: 200, Description: "light shake across the cut",
+		DefaultDurationMS: mediaconstants.DefaultDurationShakeLightMS, Description: "light shake across the cut",
 	},
 	PresetShakeStrong: {
 		Preset: PresetShakeStrong, ChrononKind: "Shake",
-		DefaultDurationMS: 240, Description: "strong shake across the cut",
+		DefaultDurationMS: mediaconstants.DefaultDurationShakeStrongMS, Description: "strong shake across the cut",
 	},
 	PresetWhipLeft: {
 		Preset: PresetWhipLeft, ChrononKind: "Slide", Xfade: "slideleft",
-		DefaultDurationMS: 160, Description: "fast whip out to the left",
+		DefaultDurationMS: mediaconstants.DefaultDurationWhipLeftMS, Description: "fast whip out to the left",
 	},
 	PresetWhipRight: {
 		Preset: PresetWhipRight, ChrononKind: "Slide", Xfade: "slideright",
-		DefaultDurationMS: 160, Description: "fast whip out to the right",
+		DefaultDurationMS: mediaconstants.DefaultDurationWhipRightMS, Description: "fast whip out to the right",
 	},
 	PresetZoomPunch: {
 		Preset: PresetZoomPunch, ChrononKind: "Zoom", Xfade: "zoomin",
-		DefaultDurationMS: 180, Description: "punch into the next clip",
+		DefaultDurationMS: mediaconstants.DefaultDurationZoomPunchMS, Description: "punch into the next clip",
 	},
 	PresetCrossfadeFast: {
 		Preset: PresetCrossfadeFast, ChrononKind: "Dissolve", Xfade: "fade",
-		DefaultDurationMS: 150, Description: "short editorial dissolve",
+		DefaultDurationMS: mediaconstants.DefaultDurationCrossfadeFastMS, Description: "short editorial dissolve",
 	},
 	PresetSqueezeIn: {
 		Preset: PresetSqueezeIn, ChrononKind: "Zoom", Xfade: "squeezeh",
-		DefaultDurationMS: 180, Description: "squeeze the outgoing frame away",
+		DefaultDurationMS: mediaconstants.DefaultDurationSqueezeInMS, Description: "squeeze the outgoing frame away",
 	},
 }
 

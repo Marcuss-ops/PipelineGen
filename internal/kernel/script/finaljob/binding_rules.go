@@ -153,15 +153,6 @@ func frameDurationViolation(segmentID string, trackIndex, segmentIndex int, segm
 	)
 }
 
-// framesCoveringUS rounds a microsecond window UP onto the output frame grid.
-func framesCoveringUS(durationUS, fpsNum, fpsDen int64) int64 {
-	if durationUS <= 0 || fpsNum <= 0 || fpsDen <= 0 {
-		return 0
-	}
-	denominator := int64(1_000_000) * fpsDen
-	return (durationUS*fpsNum + denominator - 1) / denominator
-}
-
 // finalJobSourceRangeViolation mirrors the Master's source_range_out_of_bounds
 // admission rule. It is the local half of the r36/r37 fix: a plan whose segment
 // asks for more source than the asset certifies must die in this process, with

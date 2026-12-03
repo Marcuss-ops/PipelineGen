@@ -20,9 +20,23 @@ type Databases struct {
 	// Jobs is the execution-plane handle when the canonical split is enabled;
 	// it remains nil only for explicit rollback/staged deployments.
 	Jobs *storage.SQLiteDB
+
+	// doctorCancel/doctorDone own the asynchronous DB-08 boot check started by
+	// runBootDoctor. Close cancels and joins it BEFORE closing any handle so the
+	// check can never query or log against a database that is already gone.
+	doctorCancel context.CancelFunc
+	doctorDone   chan struct{}
 }
 
 func (d *Databases) Close() {
+	// Stop and join the boot doctor first: it reads every plane and logs its
+	// findings, both of which are unsafe once the handles below are closed.
+	if d.doctorCancel != nil {
+		d.doctorCancel()
+	}
+	if d.doctorDone != nil {
+		<-d.doctorDone
+	}
 	// Close the compatibility adapter before DatabaseSet. Attached adapters do
 	// not own the primary handle; DatabaseSet remains the sole owner.
 	if d.DualPool != nil {

@@ -136,10 +136,7 @@ func metricsFromChrononMetrics(n map[string]float64, frameCount int, durationUS 
 		m.SetEngineRenderFPS(v)
 	}
 	setFloat(&m.TotalFPS, "chronon_summary_end_to_end_fps")
-	setFloat(&m.RealtimeFactor, "chronon_summary_realtime_factor")
-	if m.RealtimeFactor != 0 {
-		m.SpeedFactor = m.RealtimeFactor
-	}
+	setFloat(&m.SpeedFactor, "chronon_summary_realtime_factor")
 	// ProcessingXRT is deliberately NOT derived here: RenderWallMS is owned
 	// by the clip.render worker (filled after Render returns), so the XRT of
 	// the render wall is computed in Compute once that wall exists.

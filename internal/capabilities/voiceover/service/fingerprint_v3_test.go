@@ -84,8 +84,8 @@ func TestBuildVoiceoverContentFingerprintV4_SeparatesRateAndSilencePolicy(t *tes
 	if fingerprint(base) == fingerprint(differentGap) {
 		t.Fatal("a different minimum silence must change the cache fingerprint")
 	}
-	if fingerprint(base) != fingerprint(base) {
-		t.Fatal("the same policy tuple must stay byte-stable")
+	if first, second := fingerprint(base), fingerprint(base); first != second {
+		t.Fatalf("the same policy tuple must stay byte-stable: %q != %q", first, second)
 	}
 }
 

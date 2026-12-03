@@ -110,11 +110,11 @@ func Parse(r io.Reader) ([]Row, error) {
 	for sc.Scan() {
 		lineNo++
 		line := strings.TrimSpace(sc.Text())
-		switch {
-		case line == beginMarker:
+		switch line {
+		case beginMarker:
 			inSection, seenBegin = true, true
 			continue
-		case line == endMarker:
+		case endMarker:
 			inSection = false
 			continue
 		}

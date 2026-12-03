@@ -106,8 +106,10 @@ func TestApplyRequestTimings_EndToEndAsync(t *testing.T) {
 	// The realtime factor is derived from the end-to-end wall, not the settle
 	// wall: 60 s of media over 660 s is ~0.09×, not 60/565.
 	m.Compute(60)
-	if m.RealtimeFactor <= 0 || m.RealtimeFactor > 0.1 {
-		t.Fatalf("realtime factor = %f, want ~0.09 from the end-to-end wall", m.RealtimeFactor)
+	// RealtimeFactor is the compatibility spelling that Compute still fills on
+	// the async end-to-end path; the assertion pins that legacy projection.
+	if m.RealtimeFactor <= 0 || m.RealtimeFactor > 0.1 { //nolint:staticcheck // compatibility-alias contract
+		t.Fatalf("realtime factor = %f, want ~0.09 from the end-to-end wall", m.RealtimeFactor) //nolint:staticcheck // compatibility-alias contract
 	}
 }
 

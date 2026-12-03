@@ -64,6 +64,7 @@ verify-rust-contract: verify-release-pin
 	 "$$tmp/venv/bin/pip" install --quiet -r "$$tmp/brainrust/contract/mediaexec.v2/requirements.txt" && \
 	 "$$tmp/venv/bin/python" "$$tmp/brainrust/contract/mediaexec.v2/validate.py" && \
 	 bash "$$tmp/brainrust/contract/mediaexec.v2/check_consumer_copy.sh" testdata/mediaexec/v2 && \
+	 diff -u "$$tmp/brainrust/contract/media-ranker/v1/fixtures.json" testdata/media-ranker/v1/fixtures.json && \
 	 go test ./internal/platform/media/rustexec -run 'TestMediaexecV2SharedGoldens' -count=1
 
 # verify-repository-integrity — fail-closed repository metadata checks.

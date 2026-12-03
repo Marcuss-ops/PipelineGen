@@ -1,0 +1,145 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=THUUsopcG8Q",
+  "video_id": "THUUsopcG8Q",
+  "title": "De Gennaro fra Contorno e La Barbera | De Gennaro 2 parte",
+  "hooks_max_15s": [
+    {
+      "hook_id": 1,
+      "start": "00:00:45",
+      "end": "00:00:59",
+      "topic": "Lettera d'addio di Gianni De Gennaro",
+      "vector_description": "Gianni De Gennaro suicidio Maremma lettera addio procuratore depistaggio mafia colpo pistola",
+      "summary": "Le ultime parole scritte a mano da Gianni De Gennaro nella sua tenuta prima della morte, indirizzate al procuratore che lo accusava di depistaggio."
+    },
+    {
+      "hook_id": 2,
+      "start": "00:01:07",
+      "end": "00:01:22",
+      "topic": "Il mandato di morte di Cosa Nostra e l'ultima frase",
+      "vector_description": "Cosa Nostra 1989 Banda della Magliana omicidio De Gennaro obbedito ordini lettera finale",
+      "summary": "Nel 1989 Cosa Nostra chiese alla Banda della Magliana di ucciderlo; 37 anni dopo, nella sua ultima lettera, scrive di aver sempre obbedito agli ordini."
+    },
+    {
+      "hook_id": 3,
+      "start": "00:37:24",
+      "end": "00:37:39",
+      "topic": "La telefonata misteriosa a Paolo Borsellino",
+      "vector_description": "Paolo Borsellino 1 luglio 1992 interrogatorio Gaspare Mutolo telefonata ministro Viminale",
+      "summary": "Durante l'interrogatorio top-secret di Gaspare Mutolo, Paolo Borsellino riceve una telefonata improvvisa dal Ministro e si allontana per due ore."
+    },
+    {
+      "hook_id": 4,
+      "start": "00:47:50",
+      "end": "00:48:04",
+      "topic": "La sparizione dell'Agenda Rossa",
+      "vector_description": "19 luglio 1992 Via D'Amelio borsa Paolo Borsellino agenda rossa scomparsa depistaggio",
+      "summary": "Tra le lamiere di Via D'Amelio viene recuperata la borsa di Paolo Borsellino, ma al suo interno manca un solo oggetto: l'agenda rossa."
+    },
+    {
+      "hook_id": 5,
+      "start": "00:51:14",
+      "end": "00:51:28",
+      "topic": "L'intercettazione della famiglia La Barbera su De Gennaro",
+      "vector_description": "Serena La Barbera Arnaldo La Barbera intercettazione ambientale De Gennaro delirio depistaggio",
+      "summary": "Intercettate in auto, la figlia e la moglie di Arnaldo La Barbera rivelano che su Gianni De Gennaro uscirà il delirio una volta morto."
+    },
+    {
+      "hook_id": 6,
+      "start": "00:55:49",
+      "end": "00:56:03",
+      "topic": "La distruzione dei documenti intercettata dal ROS",
+      "vector_description": "ROS microspia Gianni De Gennaro Donatella Peruzzi dossier Contorno La Barbera bruciati",
+      "summary": "Catturato da una microspia del ROS, De Gennaro confessa alla sua collaboratrice di aver bruciato il dossier su Contorno e distrutto le carte su La Barbera."
+    }
+  ],
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:00:10",
+      "end": "00:01:07",
+      "topic": "La morte di Gianni De Gennaro e la lettera al procuratore",
+      "vector_description": "Gianni De Gennaro autopsia Careggi Firenze RIS Carabinieri tenuta Fonte Blanda Grosseto lettera procuratore depistaggio",
+      "summary": "Ricostruzione delle prime ore dopo la morte dell'ex capo della polizia Gianni De Gennaro nella sua tenuta toscana e il ritrovamento della lettera d'addio."
+    },
+    {
+      "clip_id": 2,
+      "start": "00:11:49",
+      "end": "00:12:48",
+      "topic": "Il patto Cosa Nostra - Banda della Magliana per ucciderlo",
+      "vector_description": "Gianni De Gennaro bersaglio omicidio pedinamento Marcello Colafigli Vittorio Carnovale Totò Riina",
+      "summary": "Il pentito Vittorio Carnovale svela che l'obiettivo indicato da Cosa Nostra alla Banda della Magliana nel 1989 a Roma era proprio Gianni De Gennaro."
+    },
+    {
+      "clip_id": 3,
+      "start": "00:24:11",
+      "end": "00:25:10",
+      "topic": "L'arresto anomalo di Salvatore Contorno a San Nicola l'Arena",
+      "vector_description": "26 maggio 1989 San Nicola l'Arena Arnaldo La Barbera squadra mobile Salvatore Contorno Gaetano Grado Sica",
+      "summary": "Rientrato segretamente in Sicilia con la consapevolezza di De Gennaro, Contorno viene arrestato all'alba dagli uomini di La Barbera invocando i vertici della polizia."
+    },
+    {
+      "clip_id": 4,
+      "start": "00:37:24",
+      "end": "00:38:23",
+      "topic": "La chiamata del Ministro e l'incontro Borsellino - Contrada",
+      "vector_description": "1 luglio 1992 Paolo Borsellino telefonata ministro Viminale Bruno Contrada Gaspare Mutolo",
+      "summary": "Interrotto da una chiamata del Ministro durante l'interrogatorio di Mutolo, Borsellino si assenta e rientra sconvolto riferendo di aver incontrato Bruno Contrada."
+    },
+    {
+      "clip_id": 5,
+      "start": "00:43:12",
+      "end": "00:44:11",
+      "topic": "Le chiamate in entrata di Borsellino sparite per 34 anni",
+      "vector_description": "cellulare Paolo Borsellino tabulati chiamate in entrata 20 luglio 1992 appunto DIA De Gennaro",
+      "summary": "Spuntano dopo 34 anni i tabulati delle chiamate in entrata sul cellulare di Borsellino che attestano contatti con De Gennaro mai emersi prima della strage."
+    },
+    {
+      "clip_id": 6,
+      "start": "00:45:27",
+      "end": "00:46:26",
+      "topic": "Il palazzo dei fratelli Graziano ignorato a Via D'Amelio",
+      "vector_description": "palazzo grigio costruzione attico Via D'Amelio fratelli Graziano Bruno Contrada Mario Ravidà",
+      "summary": "Un ispettore individua un palazzo in costruzione con visuale diretta su Via D'Amelio trovando all'interno i fratelli Graziano, costruttori legati a Bruno Contrada."
+    },
+    {
+      "clip_id": 7,
+      "start": "00:47:50",
+      "end": "00:48:49",
+      "topic": "Il giallo della borsa di Borsellino e il verbale falso",
+      "vector_description": "borsa Paolo Borsellino agenda rossa Arnaldo La Barbera Giovanni Tinebra Pietro Visconti verbale falso",
+      "summary": "La borsa di Borsellino finisce nell'ufficio di La Barbera senza verbale mentre viene fabbricato un falso appunto di consegna al procuratore Tinebra."
+    },
+    {
+      "clip_id": 8,
+      "start": "00:51:04",
+      "end": "00:52:03",
+      "topic": "Le intercettazioni delle famiglie La Barbera e De Gennaro",
+      "vector_description": "22 aprile 2023 Serena La Barbera DIS assunzione Giuseppe Venaruzzo Donatella Peruzzi biologia",
+      "summary": "Le microspie registrano i timori della famiglia La Barbera sul coinvolgimento di De Gennaro e la cinica battuta di quest'ultimo sulla morte del collega."
+    },
+    {
+      "clip_id": 9,
+      "start": "00:54:05",
+      "end": "00:55:04",
+      "topic": "Il furto della borsa segreta di De Gennaro a Roma",
+      "vector_description": "13 ottobre 2024 Maurizio Marchesani Donatella Peruzzi furto borsa acquedotto Neroniano Roma",
+      "summary": "Una borsa contenente atti riservati di De Gennaro viene rubata dall'auto del marito della sua collaboratrice e ritrovata tra i rifiuti a Roma."
+    },
+    {
+      "clip_id": 10,
+      "start": "00:55:35",
+      "end": "00:56:34",
+      "topic": "Le microspie del ROS: documenti bruciati e hard disk",
+      "vector_description": "microspia ROS Centro Studi Americani Gianni De Gennaro Donatella Peruzzi hard disk Massimo Carnicelli",
+      "summary": "Intercettato nel suo studio romano, De Gennaro ammette di aver bruciato carte su Contorno e La Barbera e di aver nascosto due hard disk."
+    },
+    {
+      "clip_id": 11,
+      "start": "00:57:42",
+      "end": "00:58:46",
+      "topic": "I favori a Contorno, il viaggio in Maremma e le ultime parole",
+      "vector_description": "Francesco Pacetto Alessandro Pansa 420000 euro Agenzia Entrate tenuta Maremma Buscetta coscienza",
+      "summary": "Le intercettazioni svelano i benefici economici ottenuti da Contorno, una sua visita nella tenuta maremmana di De Gennaro e gli ultimi sfoghi prima dell'epilogo."
+    }
+  ]
+}

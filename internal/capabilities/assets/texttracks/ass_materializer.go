@@ -2,9 +2,11 @@ package texttracks
 
 import (
 	"bufio"
+	"bytes"
 	"fmt"
 	"html"
 	"os"
+	"path/filepath"
 	"strings"
 	"unicode/utf8"
 
@@ -153,24 +155,9 @@ func CompileASSContent(cues []detail.TimedCue, styleID string) (string, error) {
 	if styleID == "" {
 		styleID = "vidrush-default"
 	}
-	preset := ResolveFontPreset(styleID)
 	var sb strings.Builder
-	sb.WriteString("[Script Info]\n")
-	sb.WriteString("Title: PipelineGen Auto Subtitles\n")
-	sb.WriteString("ScriptType: v4.00+\n")
-	sb.WriteString("WrapStyle: 0\n")
-	sb.WriteString("PlayResX: 1920\n")
-	sb.WriteString("PlayResY: 1080\n\n")
-
-	sb.WriteString("[V4+ Styles]\n")
-	sb.WriteString("Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n")
-	alignment := 2 // bottom-center: the existing default for short-form clips.
-	if strings.Contains(strings.ToLower(strings.TrimSpace(styleID)), "center") {
-		alignment = 5 // true screen center, requested by the centered-subtitles preset.
-	}
-	fmt.Fprintf(&sb, "Style: %s,%s,%d,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,%d,0,0,0,100,100,0,0,1,%.1f,%d,%d,10,10,%d,1\n\n",
-		styleID, preset.FontName, preset.FontSize, preset.Bold, preset.Outline, preset.Shadow, alignment, preset.MarginV)
-
+	writeASSHeaderBlock(&sb)
+	writeASSStyleBlock(&sb, styleID)
 	sb.WriteString("[Events]\n")
 	sb.WriteString("Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
 
@@ -203,6 +190,38 @@ func CompileASSContent(cues []detail.TimedCue, styleID string) (string, error) {
 	}
 
 	return sb.String(), nil
+}
+
+// writeASSHeaderBlock writes the canonical [Script Info] section. One owner:
+// CompileASSContent and RepairASSContent both use it, so a repaired artifact
+// declares exactly the same playback resolution and script type as a generated
+// one.
+func writeASSHeaderBlock(sb *strings.Builder) {
+	sb.WriteString("[Script Info]\n")
+	sb.WriteString("Title: PipelineGen Auto Subtitles\n")
+	sb.WriteString("ScriptType: v4.00+\n")
+	sb.WriteString("WrapStyle: 0\n")
+	sb.WriteString("PlayResX: 1920\n")
+	sb.WriteString("PlayResY: 1080\n\n")
+}
+
+// writeASSStyleBlock writes the canonical [V4+ Styles] section for one style
+// id. OutlineColour is black and Outline is the preset's positive width, so a
+// repaired subtitle keeps the requested black-outline styling instead of
+// silently losing it.
+func writeASSStyleBlock(sb *strings.Builder, styleID string) {
+	if styleID == "" {
+		styleID = "vidrush-default"
+	}
+	preset := ResolveFontPreset(styleID)
+	sb.WriteString("[V4+ Styles]\n")
+	sb.WriteString("Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n")
+	alignment := 2 // bottom-center: the existing default for short-form clips.
+	if strings.Contains(strings.ToLower(strings.TrimSpace(styleID)), "center") {
+		alignment = 5 // true screen center, requested by the centered-subtitles preset.
+	}
+	fmt.Fprintf(sb, "Style: %s,%s,%d,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,%d,0,0,0,100,100,0,0,1,%.1f,%d,%d,10,10,%d,1\n\n",
+		styleID, preset.FontName, preset.FontSize, preset.Bold, preset.Outline, preset.Shadow, alignment, preset.MarginV)
 }
 
 func wrapASSText(text string, maxRunes int) string {
@@ -245,16 +264,6 @@ func wrapASSText(text string, maxRunes int) string {
 	return strings.Join(lines, `\N`)
 }
 
-// generateASSContent is the materializer's private convenience wrapper over
-// the canonical generator (kept for call-site symmetry with the old API).
-func (m *SubtitleArtifactMaterializer) generateASSContent(cues []detail.TimedCue, styleID string) string {
-	content, err := CompileASSContent(cues, styleID)
-	if err != nil {
-		return ""
-	}
-	return content
-}
-
 // normalizeASSWindow accounts for ASS's centisecond timestamp precision.
 // Very short source cues can otherwise round to the same timestamp and
 // produce an invalid Dialogue line. The one-centisecond minimum keeps the
@@ -289,102 +298,318 @@ func formatASSTime(ms int64) string {
 // clip.render's subtitle compiler validates its scratch artifact through
 // this before sealing the plan — the plan never references an invalid ASS.
 func ValidateASSFile(path string, clipDurationMs int64) error {
-	return validateASSFile(path, clipDurationMs)
-}
-
-func validateASSFile(path string, clipDurationMs int64) error {
-	f, err := os.Open(path)
+	content, err := os.ReadFile(path)
 	if err != nil {
 		return err
 	}
-	defer func() { _ = f.Close() }()
+	if err := ValidateASSContent(content, clipDurationMs); err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
+	return nil
+}
 
-	hasScriptInfo := false
-	hasStyles := false
-	hasEvents := false
-	hasDialogue := false
+// ValidateASSContent is the in-memory form of the canonical ASS validator.
+// Callers that generate content validate the bytes BEFORE writing them, so a
+// malformed artifact is reported against the actual section/dialogue problem
+// instead of failing later with a truncated-file symptom.
+//
+// Section headers are matched case-insensitively and a leading UTF-8 BOM is
+// ignored: both are valid ASS spellings written by other tools, and treating
+// them as "missing [Script Info]" produced a false asset-level failure on
+// clips whose ASS was otherwise well-formed. [V4 Styles] is accepted as the
+// legitimate ASS v4 spelling of [V4+ Styles].
+func ValidateASSContent(content []byte, clipDurationMs int64) error {
+	report, err := scanASS(content)
+	if err != nil {
+		return err
+	}
+	if !report.hasScriptInfo {
+		return fmt.Errorf("missing [Script Info] section (%s; first non-empty line: %q)", report.describeSections(), report.firstLine)
+	}
+	if !report.hasStyles {
+		return fmt.Errorf("missing [V4+ Styles] section (%s; first non-empty line: %q)", report.describeSections(), report.firstLine)
+	}
+	if !report.hasEvents {
+		return fmt.Errorf("missing [Events] section (%s; first non-empty line: %q)", report.describeSections(), report.firstLine)
+	}
+	if !report.hasDialogue {
+		return fmt.Errorf("missing Dialogue lines (%s)", report.describeSections())
+	}
+	if clipDurationMs > 0 && report.lastEndMs > clipDurationMs+250 {
+		return fmt.Errorf("last cue end (%d ms) exceeds clip duration (%d ms + 250ms tolerance)", report.lastEndMs, clipDurationMs)
+	}
+	return nil
+}
 
-	scanner := bufio.NewScanner(f)
-	var lastEndMs int64 = -1
+type assSectionReport struct {
+	hasScriptInfo bool
+	hasStyles     bool
+	hasEvents     bool
+	hasDialogue   bool
+	firstLine     string
+	lastEndMs     int64
+	sections      []string
+}
+
+func (r assSectionReport) describeSections() string {
+	if len(r.sections) == 0 {
+		return "no ASS sections found"
+	}
+	return "sections present: " + strings.Join(r.sections, ", ")
+}
+
+func (r *assSectionReport) addSection(name string) {
+	for _, existing := range r.sections {
+		if existing == name {
+			return
+		}
+	}
+	r.sections = append(r.sections, name)
+}
+
+// scanASS is the single structural scan shared by validation and repair. It
+// reads section headers case-insensitively (ASS is not case-sensitive about
+// them) and strips a UTF-8 BOM from every trimmed line, which in practice only
+// affects the first one.
+func scanASS(content []byte) (assSectionReport, error) {
+	report := assSectionReport{lastEndMs: -1}
+	scanner := bufio.NewScanner(bytes.NewReader(content))
+	maxTokenSize := len(content)
+	if maxTokenSize < 64*1024 {
+		maxTokenSize = 64 * 1024
+	}
+	scanner.Buffer(make([]byte, 64*1024), maxTokenSize)
 	lineNum := 0
-
 	for scanner.Scan() {
 		lineNum++
-		line := strings.TrimSpace(scanner.Text())
+		line := stripASSBOM(strings.TrimSpace(scanner.Text()))
 		if line == "" {
 			continue
 		}
-
-		// Check UTF-8 validity
-		if !utf8.ValidString(line) {
-			return fmt.Errorf("invalid UTF-8 at line %d", lineNum)
+		if report.firstLine == "" {
+			report.firstLine = line
 		}
-
-		if line == "[Script Info]" {
-			hasScriptInfo = true
-		} else if line == "[V4+ Styles]" {
-			hasStyles = true
-		} else if line == "[Events]" {
-			hasEvents = true
-		} else if strings.HasPrefix(line, "Dialogue:") {
-			hasDialogue = true
-			// Validate Dialogue structure
-			parts := strings.SplitN(line, ",", 10)
+		if !utf8.ValidString(line) {
+			return report, fmt.Errorf("invalid UTF-8 at line %d", lineNum)
+		}
+		switch {
+		case strings.EqualFold(line, "[Script Info]"):
+			report.hasScriptInfo = true
+			report.addSection("[Script Info]")
+		case strings.EqualFold(line, "[V4+ Styles]"), strings.EqualFold(line, "[V4 Styles]"):
+			report.hasStyles = true
+			report.addSection("[V4+ Styles]")
+		case strings.EqualFold(line, "[Events]"):
+			report.hasEvents = true
+			report.addSection("[Events]")
+		default:
+			payload, ok := assRowPayload(line, "Dialogue")
+			if !ok {
+				continue
+			}
+			report.hasDialogue = true
+			parts := strings.SplitN(payload, ",", 10)
 			if len(parts) < 10 {
-				return fmt.Errorf("malformed Dialogue line at %d", lineNum)
+				return report, fmt.Errorf("malformed Dialogue line at %d", lineNum)
 			}
 			startStr := parts[1]
 			endStr := parts[2]
 			text := parts[9]
-
 			if strings.TrimSpace(text) == "" {
-				return fmt.Errorf("empty Dialogue text at line %d", lineNum)
+				return report, fmt.Errorf("empty Dialogue text at line %d", lineNum)
 			}
-
 			startMs, err := parseASSTime(startStr)
 			if err != nil {
-				return fmt.Errorf("invalid start time %q at line %d: %w", startStr, lineNum, err)
+				return report, fmt.Errorf("invalid start time %q at line %d: %w", startStr, lineNum, err)
 			}
 			endMs, err := parseASSTime(endStr)
 			if err != nil {
-				return fmt.Errorf("invalid end time %q at line %d: %w", endStr, lineNum, err)
+				return report, fmt.Errorf("invalid end time %q at line %d: %w", endStr, lineNum, err)
 			}
-
 			if startMs < 0 || endMs < 0 {
-				return fmt.Errorf("negative timestamp at line %d", lineNum)
+				return report, fmt.Errorf("negative timestamp at line %d", lineNum)
 			}
 			if startMs >= endMs {
-				return fmt.Errorf("start time >= end time at line %d", lineNum)
+				return report, fmt.Errorf("start time >= end time at line %d", lineNum)
 			}
-			if startMs < lastEndMs {
-				return fmt.Errorf("cues not sorted or overlap at line %d", lineNum)
+			if startMs < report.lastEndMs {
+				return report, fmt.Errorf("cues not sorted or overlap at line %d", lineNum)
 			}
-			lastEndMs = endMs
+			report.lastEndMs = endMs
 		}
 	}
-
 	if err := scanner.Err(); err != nil {
+		return report, err
+	}
+	return report, nil
+}
+
+func stripASSBOM(line string) string {
+	return strings.TrimPrefix(line, "\ufeff")
+}
+
+// assRowPayload returns the text after "<key>:" for an ASS event row. The
+// prefix is matched case-insensitively because ASS writers are not consistent
+// about the key casing.
+func assRowPayload(line, key string) (string, bool) {
+	colon := strings.IndexByte(line, ':')
+	if colon < 0 || !strings.EqualFold(strings.TrimSpace(line[:colon]), key) {
+		return "", false
+	}
+	return strings.TrimSpace(line[colon+1:]), true
+}
+
+// RepairASSContent prepends the canonical missing sections to an ASS document
+// that already carries Dialogue rows, preserving the existing style and cue
+// text. It returns repaired=false when the document is already structurally
+// complete or has no cues to preserve. The repair is deliberately limited to
+// missing sections: it never rewrites an existing style, so a caller's black
+// outline and font size survive.
+func RepairASSContent(content []byte, styleID string) ([]byte, bool) {
+	report, err := scanASS(content)
+	if err != nil || !report.hasDialogue {
+		return content, false
+	}
+	needHeader := !report.hasScriptInfo
+	needStyles := !report.hasStyles
+	needEvents := !report.hasEvents
+	if !needHeader && !needStyles && !needEvents {
+		return content, false
+	}
+
+	body := bytes.TrimPrefix(content, []byte{0xEF, 0xBB, 0xBF})
+	// Insert each missing section at its own boundary instead of prepending
+	// everything: Events must sit immediately before the first Dialogue, and a
+	// style block must follow [Script Info], otherwise a repaired document can
+	// pass the structural check but still be read in the wrong section.
+	if needEvents {
+		body = insertBeforeFirstDialogue(body, "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
+	}
+	if needStyles {
+		var styles strings.Builder
+		writeASSStyleBlock(&styles, styleID)
+		body = insertAfterScriptInfo(body, styles.String())
+	}
+	if needHeader {
+		var out strings.Builder
+		writeASSHeaderBlock(&out)
+		out.Write(body)
+		body = []byte(out.String())
+	}
+	if len(body) > 0 && body[len(body)-1] != '\n' {
+		body = append(body, '\n')
+	}
+	return body, true
+}
+
+// insertAfterScriptInfo places block after the [Script Info] section's last
+// line. With no [Script Info] section it inserts at the top; the caller then
+// prepends the header, which yields header→styles→rest.
+func insertAfterScriptInfo(body []byte, block string) []byte {
+	lines := strings.SplitAfter(string(body), "\n")
+	insertAt := 0
+	scriptIdx := -1
+	for i, line := range lines {
+		if strings.EqualFold(strings.TrimSpace(stripASSBOM(line)), "[Script Info]") {
+			scriptIdx = i
+			break
+		}
+	}
+	if scriptIdx >= 0 {
+		insertAt = scriptIdx + 1
+		for insertAt < len(lines) {
+			trimmed := strings.TrimSpace(stripASSBOM(lines[insertAt]))
+			if strings.HasPrefix(trimmed, "[") && strings.HasSuffix(trimmed, "]") {
+				break
+			}
+			insertAt++
+		}
+	}
+	var out strings.Builder
+	out.WriteString(strings.Join(lines[:insertAt], ""))
+	out.WriteString(block)
+	out.WriteString(strings.Join(lines[insertAt:], ""))
+	return []byte(out.String())
+}
+
+// insertBeforeFirstDialogue places block immediately before the first
+// Dialogue row (or at the end when there is none; callers only repair a
+// document that has cues).
+func insertBeforeFirstDialogue(body []byte, block string) []byte {
+	lines := strings.SplitAfter(string(body), "\n")
+	insertAt := len(lines)
+	for i, line := range lines {
+		if _, ok := assRowPayload(strings.TrimSpace(stripASSBOM(line)), "Dialogue"); ok {
+			insertAt = i
+			break
+		}
+	}
+	var out strings.Builder
+	out.WriteString(strings.Join(lines[:insertAt], ""))
+	out.WriteString(block)
+	out.WriteString(strings.Join(lines[insertAt:], ""))
+	return []byte(out.String())
+}
+
+// RepairASSFile repairs path in place and re-validates it. It is the safety
+// net for a reused subtitle artifact that predates the canonical generator.
+func RepairASSFile(path, styleID string, clipDurationMs int64) (bool, error) {
+	content, err := os.ReadFile(path)
+	if err != nil {
+		return false, err
+	}
+	repaired, changed := RepairASSContent(content, styleID)
+	if !changed {
+		return false, nil
+	}
+	if err := WriteASSArtifact(path, repaired); err != nil {
+		return false, err
+	}
+	if err := ValidateASSFile(path, clipDurationMs); err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
+// WriteASSArtifact atomically replaces path with content. Subtitles are
+// compiled concurrently for different clips, and an output directory can be
+// reused by a retry; writing in place exposed a reader to a truncated file
+// (a partial write has no [Script Info] header yet). A temp file in the same
+// directory plus rename makes every reader observe either the old complete
+// artifact or the new complete one, never a prefix.
+func WriteASSArtifact(path string, content []byte) error {
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-
-	if !hasScriptInfo {
-		return fmt.Errorf("missing [Script Info] section")
+	tmp, err := os.CreateTemp(dir, ".ass-*.tmp")
+	if err != nil {
+		return err
 	}
-	if !hasStyles {
-		return fmt.Errorf("missing [V4+ Styles] section")
+	tmpName := tmp.Name()
+	cleanup := func() { _ = os.Remove(tmpName) }
+	if _, err := tmp.Write(content); err != nil {
+		_ = tmp.Close()
+		cleanup()
+		return err
 	}
-	if !hasEvents {
-		return fmt.Errorf("missing [Events] section")
+	if err := tmp.Sync(); err != nil {
+		_ = tmp.Close()
+		cleanup()
+		return err
 	}
-	if !hasDialogue {
-		return fmt.Errorf("missing Dialogue lines")
+	if err := tmp.Close(); err != nil {
+		cleanup()
+		return err
 	}
-
-	// Validate last End <= duration + 250 ms
-	if clipDurationMs > 0 && lastEndMs > clipDurationMs+250 {
-		return fmt.Errorf("last cue end (%d ms) exceeds clip duration (%d ms + 250ms tolerance)", lastEndMs, clipDurationMs)
+	if err := os.Chmod(tmpName, 0o644); err != nil {
+		cleanup()
+		return err
 	}
-
+	if err := os.Rename(tmpName, path); err != nil {
+		cleanup()
+		return err
+	}
 	return nil
 }
 

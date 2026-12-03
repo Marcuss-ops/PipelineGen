@@ -1,6 +1,7 @@
 package mediamemory
 
 import (
+	"context"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -12,8 +13,16 @@ import (
 
 // TICKET-16 parity gate: the Rust mediasampler ranker must reproduce the Go
 // decision helpers exactly. The fixtures are GENERATED from this package (the
-// Go side is the oracle), committed under `BrainRust/contract/media-ranker/v1`,
-// and asserted by `mediasampler/src/rank_parity.rs` on the other side.
+// Go side is the oracle), committed as a consumer copy under
+// `testdata/media-ranker/v1/fixtures.json`, and asserted by
+// `mediasampler/src/rank_parity.rs` on the other side of the contract.
+//
+// The copy is repository-local on purpose: `make verify-main` runs on a clean
+// checkout without the sibling BrainRust tree, so reading
+// `../../../../BrainRust/...` made the gate unconditionally fail in CI.
+// `make verify-rust-contract` diffs this copy against the PUBLISHED BrainRust
+// revision pinned in architecture/releases.json, so the local copy can never
+// silently drift from the upstream contract.
 //
 // Regenerate with:
 //
@@ -116,8 +125,8 @@ func mediaRankerFixturePath(t *testing.T) string {
 		t.Fatal("cannot locate the fixture test source")
 	}
 	return filepath.Clean(filepath.Join(
-		filepath.Dir(source), "..", "..", "..", "..",
-		"BrainRust", "contract", "media-ranker", "v1", "fixtures.json",
+		filepath.Dir(source), "..", "..", "..",
+		"testdata", "media-ranker", "v1", "fixtures.json",
 	))
 }
 
@@ -170,8 +179,8 @@ func runMediaRankerFixture(t *testing.T, in mediaRankerFixtureInput) mediaRanker
 	scene := SceneSpec{ID: "scene-fixture", DurationMs: in.SceneDurationMs, Slots: []media.SlotKind{slot}}
 	ranker := NewDefaultRanker(nil, nil)
 
-	filters := buildFilterFlags(nil, fixtureCandidates(in.Candidates), nil, scene, slot)
-	filtered, err := ranker.Filter(nil, filters)
+	filters := buildFilterFlags(context.TODO(), fixtureCandidates(in.Candidates), nil, scene, slot)
+	filtered, err := ranker.Filter(context.TODO(), filters)
 	if err != nil {
 		t.Fatalf("filter: %v", err)
 	}
@@ -188,7 +197,7 @@ func runMediaRankerFixture(t *testing.T, in mediaRankerFixtureInput) mediaRanker
 
 	scored := make([]rankedCandidate, 0, len(inputs))
 	for _, rankingInput := range inputs {
-		score, scoreErr := ranker.Score(nil, rankingInput)
+		score, scoreErr := ranker.Score(context.TODO(), rankingInput)
 		if scoreErr != nil {
 			t.Fatalf("score: %v", scoreErr)
 		}

@@ -513,7 +513,6 @@ func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.Ge
 	var audioRef map[string]any
 	stockBoundWindowsMS := builder.stockBoundWindowsMS
 	clipOrdinal := builder.clipOrdinal
-	plannedDurationMS := builder.plannedDurationMS
 	scriptText := builder.scriptText
 	consumedPhraseOverlays := builder.consumedPhraseOverlays
 	if clipOrdinal == 0 {
@@ -522,7 +521,7 @@ func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.Ge
 	if err := EnforceFinalJobMinimumSceneDuration(remoteScenes, 100); err != nil {
 		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, err
 	}
-	plannedDurationMS = FinalJobSceneDurationMS(remoteScenes)
+	plannedDurationMS := FinalJobSceneDurationMS(remoteScenes)
 	if hasFinalAudio {
 		if delta := plannedDurationMS - result.FinalAudio.DurationMS; delta < -capabilityaudio.FinalAudioDurationToleranceMS || delta > capabilityaudio.FinalAudioDurationToleranceMS {
 			return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, fmt.Errorf("final_job scene duration %dms does not match certified final audio %dms (tolerance %dms)", plannedDurationMS, result.FinalAudio.DurationMS, capabilityaudio.FinalAudioDurationToleranceMS)
@@ -644,14 +643,4 @@ func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.Ge
 	// second copy under /tmp made a temporary path look authoritative and
 	// lost the evidence whenever the host cleaned it up.
 	return prepare, finalize, nil
-}
-
-// finalJobFinalizePayload adapts the typed envelope to the deployed Master
-// map contract for the callers that still carry the split handoff documents.
-func finalJobFinalizePayload(ctx context.Context, runID string, req contract.GenerateRequest, result *contract.GenerateResult, builder *finalJobSceneBuilder, preparers []FinalJobVideoSegmentPreparer, hasFinalAudio, imageRequested bool) (map[string]any, map[string]any, error) {
-	prepare, finalize, err := finalJobFinalizeEnvelope(ctx, runID, req, result, builder, preparers, hasFinalAudio, imageRequested)
-	if err != nil {
-		return nil, nil, err
-	}
-	return finaljob.MasterPayloadsOf(prepare, finalize)
 }

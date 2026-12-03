@@ -41,40 +41,40 @@ func run(args []string, stdout, stderr io.Writer, probe durationProbe) int {
 		return 2
 	}
 	if *sourcePath == "" || *transcriptPath == "" || *audioPath == "" || flags.NArg() != 0 {
-		fmt.Fprintln(stderr, "usage: verbatimcheck -source narration.txt -transcript words.vtt -audio final_audio.m4a")
+		_, _ = fmt.Fprintln(stderr, "usage: verbatimcheck -source narration.txt -transcript words.vtt -audio final_audio.m4a")
 		return 2
 	}
 	source, err := os.ReadFile(*sourcePath)
 	if err != nil {
-		fmt.Fprintf(stderr, "read source: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "read source: %v\n", err)
 		return 2
 	}
 	transcript, err := os.Open(*transcriptPath)
 	if err != nil {
-		fmt.Fprintf(stderr, "open transcript: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "open transcript: %v\n", err)
 		return 2
 	}
 	cues, parseErr := verbatimcheck.ParseVTT(transcript)
 	closeErr := transcript.Close()
 	if parseErr != nil {
-		fmt.Fprintf(stderr, "parse transcript: %v\n", parseErr)
+		_, _ = fmt.Fprintf(stderr, "parse transcript: %v\n", parseErr)
 		return 2
 	}
 	if closeErr != nil {
-		fmt.Fprintf(stderr, "close transcript: %v\n", closeErr)
+		_, _ = fmt.Fprintf(stderr, "close transcript: %v\n", closeErr)
 		return 2
 	}
 	duration, err := probe(*audioPath)
 	if err != nil {
-		fmt.Fprintf(stderr, "probe audio: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "probe audio: %v\n", err)
 		return 2
 	}
 	report := verbatimcheck.Check(string(source), cues, duration)
 	if err := json.NewEncoder(stdout).Encode(report); err != nil {
-		fmt.Fprintf(stderr, "write report: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "write report: %v\n", err)
 		return 2
 	}
-	fmt.Fprintln(stderr, report.Summary())
+	_, _ = fmt.Fprintln(stderr, report.Summary())
 	if !report.OK() {
 		return 1
 	}

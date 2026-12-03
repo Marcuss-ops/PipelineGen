@@ -65,8 +65,6 @@ import (
 	"context"
 	"errors"
 
-	"go.uber.org/zap"
-
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 )
@@ -180,44 +178,3 @@ type VisualSummaryRepositoryWriter interface {
 	Upsert(ctx context.Context, summary detail.VisualSummary) error
 	Get(ctx context.Context, assetID string) (*detail.VisualSummary, error)
 }
-
-// ── VisualSummaryService (orchestrator) ───────────────────────────
-
-// VisualSummaryService orchestrates the frame-sampler + VLM pass +
-// upsert. It is the production seam between the reindex CLI and the
-// VisualSummaryRepository.
-//
-// godlike/07 NO-FAKE-AVAILABILITY: every failure surfaces a typed
-// error; the supersede gate silently skips the upsert when the
-// prospective SourceHash matches the existing row's SourceHash
-// (no DB write, no external vector store side effect, the previous row remains
-// canonical).
-type VisualSummaryService struct {
-	sampler FrameSampler
-	vlm     VLMClient
-	repo    VisualSummaryRepositoryWriter
-	tempDir string
-	log     *zap.Logger
-}
-
-// NewVisualSummaryService wires the orchestrator. nil log →
-// zap.NewNop() (the canonical log-not-required pattern).
-
-// RunJob executes one VLM pass over one asset's local_path.
-//
-// Flow (godlike/07 fail-closed):
-//  1. Apply audit-stable defaults for unset optional fields.
-//  2. Read existing row via repo.Get — supersede-gate pre-compute.
-//  3. Extract frames via the FrameSampler port (frame_sampler.go).
-//  4. For each frame, call vlm.Infer (or skip if cfg.SkipVLMCall).
-//  5. Aggregate responses (vlm_aggregator.go).
-//  6. Build detail.VisualSummary + compute SourceHash via
-//     detail.ComputeSourceHash (canonical owner).
-//  7. Supersede gate: existing row's SourceHash matches prospective
-//     SourceHash → return existing row, skip upsert.
-//  8. Upsert via repo.Upsert.
-//
-// All-upsert path is enforced by godlike/07: a missing AssetID
-// or LocalPath surfaces ErrVLMJobConfigAssetIDRequired /
-// ErrVLMJobConfigLocalPathRequired BEFORE any ffmpeg / HTTP / DB
-// call.

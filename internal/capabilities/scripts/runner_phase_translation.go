@@ -133,7 +133,7 @@ func (r *Runner) runTranslationPhase(ctx context.Context, runID string, req cont
 			recordCheckpointFlush()
 			func() {
 				defer applier.gate.complete()
-				r.checkpoint(ctx, runID, snapshot)
+				_ = r.checkpoint(ctx, runID, snapshot)
 			}()
 		}
 		if err != nil {

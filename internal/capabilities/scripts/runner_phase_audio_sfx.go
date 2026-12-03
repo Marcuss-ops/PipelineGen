@@ -15,6 +15,7 @@ import (
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"go.uber.org/zap"
 )
 
@@ -34,7 +35,8 @@ func (r *Runner) extendAudioPlanWithOverlaySFX(
 	if result == nil {
 		return plan, assets, nil
 	}
-	intents, err := overlaySFXGroupIntentsForPlan(req, result.OverlayPlan, r.soundEffectPool(ctx, runID), r.soundEffectFamilyPools(ctx, runID))
+	pool, familyPools := r.soundEffectPools(ctx, runID)
+	intents, err := overlaySFXGroupIntentsForPlan(req, result.OverlayPlan, pool, familyPools)
 	if err != nil {
 		return plan, assets, err
 	}
@@ -54,6 +56,10 @@ func (r *Runner) extendAudioPlanWithOverlaySFX(
 		known[asset.AssetID] = struct{}{}
 	}
 	resolvedByID := make(map[string]struct{}, len(intents))
+	// naturalDurationUS is the probed length of each resolved cue file. A cue
+	// may never outlive the file it plays, so the layer is clamped to it
+	// instead of reading past the end into silence.
+	naturalDurationUS := make(map[string]int64, len(intents))
 	layers := make([]capabilityaudio.AudioLayer, 0, len(intents))
 	for _, intent := range intents {
 		startUS := intent.AtMS * 1000
@@ -84,11 +90,15 @@ func (r *Runner) extendAudioPlanWithOverlaySFX(
 			// The plan references the caller-visible alias, exactly like the
 			// audio intent resolver: the registry identity stays physical.
 			resolved.AssetID = publicID
+			naturalDurationUS[publicID] = resolved.DurationUS
 			if _, exists := known[publicID]; !exists {
 				merged = append(merged, resolved)
 				known[publicID] = struct{}{}
 			}
 			resolvedByID[publicID] = struct{}{}
+		}
+		if natural := naturalDurationUS[publicID]; natural > 0 && durationUS > natural {
+			durationUS = natural
 		}
 		layers = append(layers, capabilityaudio.AudioLayer{
 			AssetID:         publicID,
@@ -103,39 +113,19 @@ func (r *Runner) extendAudioPlanWithOverlaySFX(
 	return plan, merged, nil
 }
 
-func (r *Runner) soundEffectFamilyPools(ctx context.Context, runID string) map[string][]string {
+// soundEffectPools resolves the indexed one-shots ONCE per run and returns
+// both views of that one listing: the flat pool and the per-family pools.
+// They used to be two separate queries (four per run across both callers), so
+// the selection could receive two candidate sets that disagree while paying
+// for the listing twice. The families come from the kernel vocabulary, never
+// from a local list.
+func (r *Runner) soundEffectPools(ctx context.Context, runID string) ([]string, map[string][]string) {
 	if r == nil || r.audioAssetSource == nil {
-		return nil
+		return nil, nil
 	}
 	source, ok := r.audioAssetSource.(scriptaudio.SoundEffectPoolSource)
 	if !ok {
-		return nil
-	}
-	candidates, err := source.ListSoundEffectCandidates(ctx)
-	if err != nil {
-		if r.log != nil {
-			r.log.Warn("sound-effect family pools unavailable", zap.String("run_id", runID), zap.Error(err))
-		}
-		return nil
-	}
-	out := make(map[string][]string, 4)
-	for _, family := range []string{"foley", "photo", "transition", "ui"} {
-		out[family] = scriptaudio.FilterSoundEffectCandidatesByFamily(candidates, family)
-	}
-	return out
-}
-
-// soundEffectPool adapts the runner's audio source to the audio package's
-// selection filter. It stays here because it is the only part that needs the
-// Runner's narrow AudioAssetSource field; the filtering itself belongs to the
-// audio target package.
-func (r *Runner) soundEffectPool(ctx context.Context, runID string) []string {
-	if r == nil || r.audioAssetSource == nil {
-		return nil
-	}
-	source, ok := r.audioAssetSource.(scriptaudio.SoundEffectPoolSource)
-	if !ok {
-		return nil
+		return nil, nil
 	}
 	candidates, err := source.ListSoundEffectCandidates(ctx)
 	if err != nil {
@@ -143,7 +133,21 @@ func (r *Runner) soundEffectPool(ctx context.Context, runID string) []string {
 			r.log.Warn("sound-effect pool unavailable; falling back to built-in whoosh aliases",
 				zap.String("run_id", runID), zap.Error(err))
 		}
-		return nil
+		return nil, nil
 	}
-	return scriptaudio.FilterSoundEffectCandidates(candidates)
+	familyPools := make(map[string][]string, len(scriptpkg.SFXFamilyNames()))
+	for _, family := range scriptpkg.SFXFamilyNames() {
+		familyPools[family] = scriptaudio.FilterSoundEffectCandidatesByFamily(candidates, family)
+	}
+	return scriptaudio.FilterSoundEffectCandidates(candidates), familyPools
+}
+
+// soundEffectPool is the host's flat-pool accessor. It shares the single
+// listing above instead of repeating the query, so the host and the compile
+// always see the same candidates. It stays here because it is the only part
+// that needs the Runner's narrow AudioAssetSource field; the filtering itself
+// belongs to the audio target package.
+func (r *Runner) soundEffectPool(ctx context.Context, runID string) []string {
+	pool, _ := r.soundEffectPools(ctx, runID)
+	return pool
 }

@@ -280,7 +280,7 @@ func buildImageSearchResolver(imageSvc *images.Service, imageRepo *imagesrepo.Im
 	if len(listRepos) == 0 {
 		return nil, fmt.Errorf("images.NewImageSearchResolver: no image list repository — media PostgreSQL and repos.ImageRepo are both unavailable")
 	}
-	var listRepo images.ImageListRepository = listRepos[0]
+	listRepo := listRepos[0]
 	if len(listRepos) > 1 {
 		listRepo = wiringmedia.NewCompositeImageListRepository(listRepos)
 	}

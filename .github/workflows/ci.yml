@@ -231,6 +231,83 @@ jobs:
       timeout-minutes: 5
       run: make verify-no-secrets
 
+  # ── media search N+1 guard (live PostgreSQL 18 + pgvector) ─────────
+  # The hydrated media search is proven against a live database only: the
+  # searcher tests and BenchmarkMediaSearcherSearch SKIP without
+  # TEST_POSTGRES_DSN, so a regression that reintroduced one statement per
+  # admitted hit would pass every other job in this workflow (see
+  # docs/tickets/2026-12-03-baseline-audit-closure/05-POSTGRES-GUARD.md).
+  #
+  # This job runs the SAME image pin as docker-compose.test-postgres.yml
+  # (pgvector/pgvector:pg18) so the local `make test-postgres` path and the
+  # CI path certify the same pgvector major. It fails when
+  # TestMediaSearcherStatementsDoNotScaleWithPageSize reports a statement
+  # count that grows with the page size, when the hydrated search benchmark
+  # cannot return a full page, or when the guard SKIPS instead of running.
+  # NO `continue-on-error`, NO `|| true`: a skipped guard is a red gate.
+  postgres-media:
+    name: media search N+1 guard (pgvector)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        # Same pin as docker-compose.test-postgres.yml: PostgreSQL 18 +
+        # pgvector 0.8.x in one image. The media migrations require the
+        # `vector` type, so a plain postgres image would fail the suite.
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_USER: pipelinegen
+          POSTGRES_PASSWORD: pipelinegen
+          POSTGRES_DB: pipelinegen_media_test
+        ports:
+          - 16432:5432
+        options: >-
+          --health-cmd "pg_isready -U pipelinegen -d pipelinegen_media_test"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 60
+    env:
+      # The destructive media fixtures fail closed unless this DSN names a
+      # database whose name ends in `_test` (pgtest.RequireDestructive).
+      TEST_POSTGRES_DSN: postgres://pipelinegen:pipelinegen@localhost:16432/pipelinegen_media_test?sslmode=disable
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v7
+      with:
+        submodules: false
+
+    - name: Set up Go
+      uses: actions/setup-go@v6
+      with:
+        go-version: '1.26.11'
+        cache: true
+
+    - name: Verify Go toolchain contract
+      run: make go-version-check
+
+    - name: Require the pgvector extension in the test database
+      # The canonical media migration also creates it; doing it here first
+      # turns a wrong image into one clear failure instead of a migration
+      # error deep in the suite.
+      run: psql "$TEST_POSTGRES_DSN" -c 'CREATE EXTENSION IF NOT EXISTS vector'
+
+    - name: Run the media parity suite and the N+1 statement-count guard
+      # `pipefail` keeps go test's exit status through the tee, and the
+      # explicit SKIP check is the fail-closed half: without
+      # TEST_POSTGRES_DSN every DSN-gated test SKIPs, and a skip must never
+      # read as a pass.
+      run: |
+        set -euo pipefail
+        go test ./internal/platform/postgres/media \
+          -run 'TestCutover|TestHNSW|TestMediaSearcherStatementsDoNotScaleWithPageSize' \
+          -count=1 -v | tee /tmp/media-postgres.log
+        if grep -qE -- '^--- SKIP: TestMediaSearcherStatementsDoNotScaleWithPageSize' /tmp/media-postgres.log; then
+          echo "::error::the N+1 statement-count guard SKIPPED: it must run against the pgvector service"
+          exit 1
+        fi
+
+    - name: Smoke the hydrated search benchmark
+      run: go test ./internal/platform/postgres/media -run '^$' -bench BenchmarkMediaSearcherSearch -benchtime=1x -benchmem
+
   # ── mediaexec.v2 consumer contract (no local Rust checkout) ───────
   # BrainRust owns the schema and canonical goldens. The consumer gate fetches
   # the contract at the same pinned release tag used by `make rust-fetch`.

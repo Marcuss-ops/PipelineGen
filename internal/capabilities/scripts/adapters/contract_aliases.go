@@ -45,8 +45,7 @@ var (
 	ProcessorNamesToStrings   = contract.ProcessorNamesToStrings
 	ProcessorNamesFromStrings = contract.ProcessorNamesFromStrings
 
-	SceneImageDriveLink    = contract.SceneImageDriveLink
-	CloneSceneBindings     = contract.CloneSceneBindings
-	cloneSpecSceneOutput   = contract.CloneSpecSceneOutput
-	cloneAnnotatedEntities = contract.CloneAnnotatedEntities
+	SceneImageDriveLink  = contract.SceneImageDriveLink
+	CloneSceneBindings   = contract.CloneSceneBindings
+	cloneSpecSceneOutput = contract.CloneSpecSceneOutput
 )

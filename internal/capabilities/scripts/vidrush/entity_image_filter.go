@@ -237,10 +237,11 @@ func personImageEncyclopediaPageMismatch(canonicalName, sourcePageURL string) st
 	if err != nil || title == "" {
 		return ""
 	}
-	if strings.Contains(title, ":") && !(commons && strings.HasPrefix(strings.ToLower(title), "file:")) {
+	if strings.Contains(title, ":") && (!commons || !strings.HasPrefix(strings.ToLower(title), "file:")) {
 		return ""
 	}
 	title = strings.TrimPrefix(strings.TrimPrefix(title, "File:"), "file:")
+	title = trimMediaExtension(title)
 	title = strings.ReplaceAll(title, "_", " ")
 	want := strings.Fields(normalizeEntityMatch(canonicalName))
 	got := strings.Fields(normalizeEntityMatch(title))
@@ -322,6 +323,17 @@ func personQueryContainsCanonicalName(query, canonicalName string) bool {
 	return false
 }
 
+// trimMediaExtension mirrors the shared gate in internal/kernel/script/imageverify:
+// a Commons file title's media extension must not become an identity token.
+func trimMediaExtension(title string) string {
+	ext := path.Ext(title)
+	switch strings.ToLower(ext) {
+	case ".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif", ".tiff", ".svg", ".bmp", ".jxl", ".xcf":
+		return strings.TrimSuffix(title, ext)
+	}
+	return title
+}
+
 func normalizeInternetImageCatalogResults(results []scriptpkg.SegmentAssetCandidate, query string) []scriptpkg.SegmentAssetCandidate {
 	out := make([]scriptpkg.SegmentAssetCandidate, 0, len(results))
 	for _, result := range results {
@@ -384,47 +396,9 @@ func personCatalogIdentityForSegmentQuery(segment scriptpkg.VidRushSegmentResult
 		return entitycatalog.PersonIdentity{}, false, nil
 	}
 	aliasGraph := segmentPersonAliasGraph(segment)
-	// Resolve against the segment's actual PERSON mentions before consulting
-	// aliases produced by retrieval planning. A provider query can be shortened
-	// ("Floyd Mayweather") while VisualNER extracted the unambiguous full name
-	// ("Floyd Mayweather Jr"). Using the retrieval alias as the catalog key
-	// created a second PERSON pool that the annotation binder could never join.
-	var exactEntityName string
-	exactEntityWords := 0
-	for _, entity := range segment.Insights.Entities {
-		if normalizeAnnotationType(entity.Type) != entitycatalog.EntityTypePerson {
-			continue
-		}
-		if !personQueryIsIdentityFocused(query, entity.Value) {
-			continue
-		}
-		words := personQueryIdentityMatchWords(query, entity.Value)
-		if words > exactEntityWords || (words == exactEntityWords && words > 0 && strings.ToLower(entity.Value) < strings.ToLower(exactEntityName)) {
-			exactEntityName, exactEntityWords = entity.Value, words
-		}
-	}
+	exactEntityName := segmentPersonIdentityMatch(query, segment)
 	if exactEntityName == "" {
-		// A query may itself be the shorter alias. Promote it to a longer
-		// extracted identity only when that match is unique in this segment.
-		// Ambiguous surnames are left unresolved rather than guessed.
-		var aliasEntityName string
-		aliasEntityWords := 0
-		ambiguous := false
-		for _, entity := range segment.Insights.Entities {
-			if normalizeAnnotationType(entity.Type) != entitycatalog.EntityTypePerson ||
-				personQueryIdentityMatchWords(entity.Value, query) == 0 {
-				continue
-			}
-			words := len(strings.Fields(normalizeEntityMatch(entity.Value)))
-			if words > aliasEntityWords {
-				aliasEntityName, aliasEntityWords, ambiguous = entity.Value, words, false
-			} else if words == aliasEntityWords && !strings.EqualFold(aliasEntityName, entity.Value) {
-				ambiguous = true
-			}
-		}
-		if aliasEntityName != "" && !ambiguous {
-			exactEntityName = aliasEntityName
-		}
+		exactEntityName = segmentUniqueAliasIdentity(query, segment)
 	}
 	if exactEntityName != "" {
 		if len(strings.Fields(exactEntityName)) < 2 {
@@ -600,4 +574,42 @@ func personCatalogIdentityForQuery(spec scriptpkg.SpecSceneOutput, idx sceneIden
 	// is the Kaufmann r15 gap: 28 provider candidates were found, but the
 	// query was not catalog-eligible and the durable pool stayed empty.
 	return personCatalogIdentityForSegmentQuery(segment, query)
+}
+
+// segmentPersonIdentityMatch joins a shortened provider query ("Floyd
+// Mayweather") to the extracted full name ("Floyd Mayweather Jr") instead of
+// opening a second PERSON pool the annotation binder can never join.
+func segmentPersonIdentityMatch(query string, segment scriptpkg.VidRushSegmentResult) string {
+	name, words := "", 0
+	for _, entity := range segment.Insights.Entities {
+		if normalizeAnnotationType(entity.Type) != entitycatalog.EntityTypePerson || !personQueryIsIdentityFocused(query, entity.Value) {
+			continue
+		}
+		matched := personQueryIdentityMatchWords(query, entity.Value)
+		if matched > words || (matched == words && matched > 0 && strings.ToLower(entity.Value) < strings.ToLower(name)) {
+			name, words = entity.Value, matched
+		}
+	}
+	return name
+}
+
+// segmentUniqueAliasIdentity promotes the query to a longer extracted identity
+// only when it is unique here: an ambiguous surname stays unresolved.
+func segmentUniqueAliasIdentity(query string, segment scriptpkg.VidRushSegmentResult) string {
+	name, words, ambiguous := "", 0, false
+	for _, entity := range segment.Insights.Entities {
+		if normalizeAnnotationType(entity.Type) != entitycatalog.EntityTypePerson || personQueryIdentityMatchWords(entity.Value, query) == 0 {
+			continue
+		}
+		matched := len(strings.Fields(normalizeEntityMatch(entity.Value)))
+		if matched > words {
+			name, words, ambiguous = entity.Value, matched, false
+		} else if matched == words && !strings.EqualFold(name, entity.Value) {
+			ambiguous = true
+		}
+	}
+	if name == "" || ambiguous {
+		return ""
+	}
+	return name
 }

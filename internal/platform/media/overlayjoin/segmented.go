@@ -67,7 +67,7 @@ func runSegmented(ctx context.Context, spec Spec, ffmpeg string) (Result, error)
 		return Result{}, fmt.Errorf("overlayjoin: create parts dir: %w", err)
 	}
 	if os.Getenv("OVERLAYJOIN_KEEP_PARTS") == "" {
-		defer os.RemoveAll(workDir)
+		defer func() { _ = os.RemoveAll(workDir) }()
 	} else {
 		fmt.Fprintf(os.Stderr, "overlayjoin: parts kept in %s\n", workDir)
 	}

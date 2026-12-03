@@ -271,7 +271,7 @@ func TestCheckpointRecordsAttemptWriteAndDuration(t *testing.T) {
 	writesBefore := testutil.ToFloat64(observability.ScriptCheckpointWriteTotal)
 	secondsBefore := histogramSampleTotal(t, observability.ScriptCheckpointSeconds)
 
-	runner.checkpoint(context.Background(), runID, &GenerateResult{Scenes: []Scene{{ID: "s1", Index: 0}}})
+	require.NoError(t, runner.checkpoint(context.Background(), runID, &GenerateResult{Scenes: []Scene{{ID: "s1", Index: 0}}}))
 
 	require.Equal(t, attemptsBefore+1, testutil.ToFloat64(observability.ScriptCheckpointAttemptTotal),
 		"every checkpoint call is an attempt, persisted or not")
@@ -292,7 +292,7 @@ func TestCheckpointAttemptAndWriteDivergeOnFailure(t *testing.T) {
 	attemptsBefore := testutil.ToFloat64(observability.ScriptCheckpointAttemptTotal)
 	writesBefore := testutil.ToFloat64(observability.ScriptCheckpointWriteTotal)
 
-	runner.checkpoint(context.Background(), "run-missing", &GenerateResult{})
+	require.Error(t, runner.checkpoint(context.Background(), "run-missing", &GenerateResult{}))
 
 	require.Equal(t, attemptsBefore+1, testutil.ToFloat64(observability.ScriptCheckpointAttemptTotal))
 	require.Equal(t, writesBefore, testutil.ToFloat64(observability.ScriptCheckpointWriteTotal),

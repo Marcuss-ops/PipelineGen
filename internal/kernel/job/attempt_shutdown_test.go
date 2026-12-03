@@ -11,7 +11,7 @@ import (
 func TestWorkerStoppedRequiresAnInstalledProbe(t *testing.T) {
 	t.Parallel()
 
-	if WorkerStopped(nil) {
+	if WorkerStopped(nil) { //nolint:staticcheck // the nil-context contract is exactly what this test pins
 		t.Fatal("a nil context must not report a worker shutdown")
 	}
 	if WorkerStopped(context.Background()) {
@@ -39,7 +39,7 @@ func TestWorkerStoppedFollowsTheLiveProbe(t *testing.T) {
 func TestWithWorkerStopProbeIgnoresNilInputs(t *testing.T) {
 	t.Parallel()
 
-	if got := WithWorkerStopProbe(nil, func() bool { return true }); got != nil {
+	if got := WithWorkerStopProbe(nil, func() bool { return true }); got != nil { //nolint:staticcheck // nil input must stay nil
 		t.Fatal("a nil context must stay nil")
 	}
 	base := context.Background()

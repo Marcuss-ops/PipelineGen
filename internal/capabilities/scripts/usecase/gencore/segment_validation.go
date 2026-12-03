@@ -211,6 +211,80 @@ func shouldBatchSegments(plan *scriptpkg.ResolvedGenerationPlan) bool {
 	return plan.ClipEvidence == nil && plan.ResearchEvidence == nil && len(plan.Segments) > 1
 }
 
+// scopeSegmentPlan narrows the run plan to the single segment this worker
+// owns: a narration-only segment becomes a text plan without clip evidence,
+// and a clip segment carries only its own clip evidence.
+func scopeSegmentPlan(segmentPlan *scriptpkg.ResolvedGenerationPlan, plan *scriptpkg.ResolvedGenerationPlan, segment scriptpkg.ScriptSegment, index int) {
+	if len(segment.ClipIDs) == 0 {
+		// A narration-only segment inside a clip-source run is a text
+		// plan: it owns no clip evidence, so it must not inherit the
+		// clip-native identity and fail the engine's evidence gate.
+		segmentPlan.ClipEvidence = nil
+		segmentPlan.SourceKind = string(scriptpkg.SourceText)
+		segmentPlan.Mode = scriptpkg.ModeForSource(scriptpkg.SourceText)
+		if text := cleanSegmentSourceText(segment.SourceText); text != "" {
+			segmentPlan.SourceText = text
+		}
+		return
+	}
+	if plan.ClipEvidence == nil {
+		return
+	}
+	scoped := scriptpkg.NewClipEvidence(*plan.ClipEvidence)
+	var owned scriptpkg.SegmentClipEvidence
+	found := false
+	if id := strings.TrimSpace(segment.ID); id != "" {
+		for _, candidate := range plan.ClipEvidence.SegmentEvidence {
+			if strings.TrimSpace(candidate.SegmentID) == id {
+				owned = candidate
+				found = true
+				break
+			}
+		}
+	}
+	if !found && index < len(plan.ClipEvidence.SegmentEvidence) {
+		owned = plan.ClipEvidence.SegmentEvidence[index]
+		found = true
+	}
+	if found {
+		scoped.SegmentEvidence = []scriptpkg.SegmentClipEvidence{owned}
+	}
+	scoped.AcceptedClipIDs = append([]string(nil), segment.ClipIDs...)
+	scoped.ClipCount = len(segment.ClipIDs)
+	segmentPlan.ClipEvidence = scoped
+}
+
+// repairTargetFor is the expanded aim of a repair: 100 words above the
+// target, capped 25 words below the maximum and never below the requested
+// minimum.
+func repairTargetFor(budget segmentBudget) int {
+	repairTarget := budget.Target + 100
+	if budget.Max > 0 && repairTarget > budget.Max-25 {
+		repairTarget = budget.Max - 25
+	}
+	if repairTarget < budget.RequestedMin {
+		repairTarget = budget.RequestedMin
+	}
+	return repairTarget
+}
+
+// segmentRepairSuffix builds the single targeted repair instruction. A draft
+// that is already at least half of the requested minimum is expanded in place;
+// otherwise a fresh paragraph is requested inside the budget.
+func segmentRepairSuffix(budget segmentBudget, draft string, actualWords, missingWords int) string {
+	if draft != "" && actualWords >= budget.RequestedMin/2 && actualWords < budget.RequestedMin {
+		maxInstruction := "There is no maximum word count."
+		if budget.Max > 0 {
+			maxInstruction = fmt.Sprintf("Do not exceed %d words.", budget.Max)
+		}
+		return fmt.Sprintf("\n\nThe previous draft has %d words and is short by %d words. Expand and improve this existing draft into one paragraph of at least %d words (aim for about %d so the finished scene clears the minimum), preserving its accurate content. Add only supported context from the scene and global source; do not invent facts, repeat ideas, or add filler. %s Return only the completed paragraph, with no heading or second paragraph.\n\nExisting draft to continue:\n%s", actualWords, missingWords, budget.RequestedMin, repairTargetFor(budget), maxInstruction, draft)
+	}
+	if budget.Max > 0 {
+		return fmt.Sprintf("\n\nThe previous attempt produced %d words and is short by %d words. Regenerate only this segment as one paragraph with at least %d words (aim for about %d so the finished scene clears the minimum) and no more than %d words. Use only supported source facts; do not invent, repeat, or add filler. Do not add headings or a second paragraph.", actualWords, missingWords, budget.RequestedMin, repairTargetFor(budget), budget.Max)
+	}
+	return fmt.Sprintf("\n\nThe previous attempt produced %d words and is short by %d words. Regenerate only this segment as one paragraph with at least %d words (target about %d). There is no maximum word count. Use only supported source facts; do not invent, repeat, or add filler. Do not add headings or a second paragraph.", actualWords, missingWords, budget.RequestedMin, budget.Target)
+}
+
 // generateSegment builds and runs the isolated generation plan for one
 // segment. The body is the previous inline worker closure; the only change is
 // that the accepted text is returned instead of written into the shared texts
@@ -231,40 +305,7 @@ func (e *Engine) generateSegment(
 	segmentPlan.Segments = []scriptpkg.ScriptSegment{segment}
 	segmentPlan.TargetWords = segmentBudgetFor(plan, index, settings.segmentTolerancePercent).Target
 	segmentPlan.SegmentWords = 0
-	if len(segment.ClipIDs) == 0 {
-		// A narration-only segment inside a clip-source run is a text
-		// plan: it owns no clip evidence, so it must not inherit the
-		// clip-native identity and fail the engine's evidence gate.
-		segmentPlan.ClipEvidence = nil
-		segmentPlan.SourceKind = string(scriptpkg.SourceText)
-		segmentPlan.Mode = scriptpkg.ModeForSource(scriptpkg.SourceText)
-		if text := cleanSegmentSourceText(segment.SourceText); text != "" {
-			segmentPlan.SourceText = text
-		}
-	} else if plan.ClipEvidence != nil {
-		scoped := scriptpkg.NewClipEvidence(*plan.ClipEvidence)
-		var owned scriptpkg.SegmentClipEvidence
-		found := false
-		if id := strings.TrimSpace(segment.ID); id != "" {
-			for _, candidate := range plan.ClipEvidence.SegmentEvidence {
-				if strings.TrimSpace(candidate.SegmentID) == id {
-					owned = candidate
-					found = true
-					break
-				}
-			}
-		}
-		if !found && index < len(plan.ClipEvidence.SegmentEvidence) {
-			owned = plan.ClipEvidence.SegmentEvidence[index]
-			found = true
-		}
-		if found {
-			scoped.SegmentEvidence = []scriptpkg.SegmentClipEvidence{owned}
-		}
-		scoped.AcceptedClipIDs = append([]string(nil), segment.ClipIDs...)
-		scoped.ClipCount = len(segment.ClipIDs)
-		segmentPlan.ClipEvidence = scoped
-	}
+	scopeSegmentPlan(&segmentPlan, plan, segment, index)
 	segmentReq := req
 	// Layout and opening scope are composed by one pure helper so the
 	// fan-out and its tests share exactly one prompt contract. The
@@ -403,32 +444,7 @@ func (e *Engine) generateSegment(
 		if missingWords < 0 {
 			missingWords = 0
 		}
-		var repairSuffix string
-		if draft != "" && actualWords >= budget.RequestedMin/2 && actualWords < budget.RequestedMin {
-			maxInstruction := "There is no maximum word count."
-			if budget.Max > 0 {
-				maxInstruction = fmt.Sprintf("Do not exceed %d words.", budget.Max)
-			}
-			repairTarget := budget.Target + 100
-			if budget.Max > 0 && repairTarget > budget.Max-25 {
-				repairTarget = budget.Max - 25
-			}
-			if repairTarget < budget.RequestedMin {
-				repairTarget = budget.RequestedMin
-			}
-			repairSuffix = fmt.Sprintf("\n\nThe previous draft has %d words and is short by %d words. Expand and improve this existing draft into one paragraph of at least %d words (aim for about %d so the finished scene clears the minimum), preserving its accurate content. Add only supported context from the scene and global source; do not invent facts, repeat ideas, or add filler. %s Return only the completed paragraph, with no heading or second paragraph.\n\nExisting draft to continue:\n%s", actualWords, missingWords, budget.RequestedMin, repairTarget, maxInstruction, draft)
-		} else if budget.Max > 0 {
-			repairTarget := budget.Target + 100
-			if repairTarget > budget.Max-25 {
-				repairTarget = budget.Max - 25
-			}
-			if repairTarget < budget.RequestedMin {
-				repairTarget = budget.RequestedMin
-			}
-			repairSuffix = fmt.Sprintf("\n\nThe previous attempt produced %d words and is short by %d words. Regenerate only this segment as one paragraph with at least %d words (aim for about %d so the finished scene clears the minimum) and no more than %d words. Use only supported source facts; do not invent, repeat, or add filler. Do not add headings or a second paragraph.", actualWords, missingWords, budget.RequestedMin, repairTarget, budget.Max)
-		} else {
-			repairSuffix = fmt.Sprintf("\n\nThe previous attempt produced %d words and is short by %d words. Regenerate only this segment as one paragraph with at least %d words (target about %d). There is no maximum word count. Use only supported source facts; do not invent, repeat, or add filler. Do not add headings or a second paragraph.", actualWords, missingWords, budget.RequestedMin, budget.Target)
-		}
+		repairSuffix := segmentRepairSuffix(budget, draft, actualWords, missingWords)
 		if useSharedPrefix {
 			segmentReq.SegmentAssignment = baseRepairAssignment + repairSuffix
 		} else {

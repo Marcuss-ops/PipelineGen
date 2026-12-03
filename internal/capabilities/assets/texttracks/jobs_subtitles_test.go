@@ -18,6 +18,7 @@ package texttracks
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"testing"
 	"time"
 
@@ -26,6 +27,7 @@ import (
 	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 )
 
 // clipsListerStub answers the canonical asset lookup the handler performs
@@ -143,6 +145,101 @@ func TestMaterializeJobHandler_FastPathDeliversPerLanguageSubtitles(t *testing.T
 	}
 	if cues.calls != 0 {
 		t.Fatalf("the fast path must not write cues (that is the acquisition branch's job); calls = %d", cues.calls)
+	}
+}
+
+// failingSubtitlePublisher refuses every publish, so the delivery reports a
+// per-language failure instead of an artifact.
+type failingSubtitlePublisher struct{}
+
+func (failingSubtitlePublisher) Publish(context.Context, delivery.PublishRequest) (*delivery.PublishResult, error) {
+	return nil, errors.New("drive publish unavailable")
+}
+
+func (failingSubtitlePublisher) ResolveFolder(context.Context, delivery.PublishRequest) (string, error) {
+	return "", nil
+}
+
+// newSubtitleDeliveryFixture builds the minimal real delivery wiring used by
+// the two failure-mode tests below: a source+translated asset with timed cues,
+// a Drive publisher under caller control, and the real BackfillService.
+func newSubtitleDeliveryFixture(t *testing.T, pub delivery.Publisher) (*MaterializeJobHandler, MaterializeJobPayload) {
+	t.Helper()
+	repo := newFakeRepo()
+	tr := &fakeTranslator{}
+	ob := &fakeOutbox{}
+
+	const clipID = "yt_clip_delivery_modes"
+	const srcText = "hello world from the committed clip"
+	srcHash := seedFullyTranslatedAssetFor(repo, clipID, srcText)
+	repo.cues[key(clipID, "en", detail.TextTrackTranscript)] = []detail.TimedCue{{StartMs: 0, EndMs: 1200, Text: "hello world"}}
+	repo.cues[key(clipID, "it", detail.TextTrackTranscript)] = []detail.TimedCue{{StartMs: 0, EndMs: 1200, Text: "ciao mondo"}}
+
+	m := newTestMaterializer(t, repo, tr, ob, "en", []string{"en", "it"}, "model-v1", "prompt-v1")
+	backfill := &BackfillService{
+		clips: &clipsListerStub{item: &asset.Asset{
+			ID:       clipID,
+			Source:   asset.Source("youtube"),
+			Filename: clipID + ".mp4",
+			Duration: 30 * time.Second,
+		}},
+		repo:            repo,
+		cues:            &cueWriterStub{},
+		subArtRepo:      &subtitleArtifactRepoRecorder{},
+		subMaterializer: NewSubtitleArtifactMaterializer(&subtitleArtifactRepoRecorder{}, t.TempDir(), pub),
+		driveFolderID:   "drive-folder-live",
+		log:             zap.NewNop(),
+	}
+	handler := NewMaterializeJobHandler(m, zap.NewNop()).WithBackfill(backfill)
+	return handler, MaterializeJobPayload{
+		AssetID:        clipID,
+		SourceLanguage: "en",
+		SourceTextHash: srcHash,
+		TextKinds:      []string{string(detail.TextTrackTranscript)},
+	}
+}
+
+// TestMaterializeJobHandler_DeliverySurvivesHandlerCancellation is the
+// regression for the 2026-12-03 production run: a worker restart canceled the
+// handler ctx mid-delivery, all ten languages failed with "context canceled",
+// and the job still reported SUCCEEDED with zero subtitle artifacts.
+func TestMaterializeJobHandler_DeliverySurvivesHandlerCancellation(t *testing.T) {
+	pub := &subtitlePublisherRecorder{}
+	handler, cmd := newSubtitleDeliveryFixture(t, pub)
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel() // the handler ctx is already done, as it is during a shutdown
+
+	rep, err := handler.deliverSubtitleArtifacts(ctx, cmd)
+	if err != nil {
+		t.Fatalf("deliverSubtitleArtifacts on a canceled handler ctx: %v", err)
+	}
+	if rep == nil {
+		t.Fatal("delivery must be attempted even when the handler ctx is canceled")
+	}
+	if rep.Delivered != 2 {
+		t.Fatalf("delivered = %d, want 2 — delivery must run detached from the handler ctx", rep.Delivered)
+	}
+	if len(rep.Failed) != 0 {
+		t.Fatalf("unexpected per-language failures: %v", rep.Failed)
+	}
+	if len(pub.requests) != 2 {
+		t.Fatalf("Drive publishes = %d, want 2", len(pub.requests))
+	}
+}
+
+// TestMaterializeJobHandler_TotalDeliveryFailureIsNotSilentSuccess pins the
+// other half: a delivery that produced no artifact at all must not be recorded
+// as a clean success, or the clip keeps no subtitles and nothing retries.
+func TestMaterializeJobHandler_TotalDeliveryFailureIsNotSilentSuccess(t *testing.T) {
+	handler, cmd := newSubtitleDeliveryFixture(t, failingSubtitlePublisher{})
+
+	rep, err := handler.deliverSubtitleArtifacts(context.Background(), cmd)
+	if err == nil {
+		t.Fatal("a delivery with 0 artifacts and per-language failures MUST return an error")
+	}
+	if rep == nil || rep.Delivered != 0 {
+		t.Fatalf("report = %+v, want a report with delivered=0", rep)
 	}
 }
 

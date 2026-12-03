@@ -82,6 +82,8 @@ type MetadataKeySpec struct {
 // SCANNER-RELEVANT: each entry MUST be on a SINGLE LINE so
 // the percheck_metadata_key_registry regex can parse the
 // slice. See the conventions block at the top of this file.
+//
+//nolint:unused // data surface parsed textually by archcheck percheck_metadata_key_registry
 var allowedMetadataKeys = []MetadataKeySpec{
 	{
 		Key:   "youtube.channel_id",

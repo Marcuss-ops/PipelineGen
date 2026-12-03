@@ -212,7 +212,7 @@ func (c *PostgresRenderCache) GetMany(ctx context.Context, fingerprints []string
 	if err != nil {
 		return nil, fmt.Errorf("clip.render cache: get many: %w", err)
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	for rows.Next() {
 		var r kernelmedia.RenderCacheRecord
 		var backend string

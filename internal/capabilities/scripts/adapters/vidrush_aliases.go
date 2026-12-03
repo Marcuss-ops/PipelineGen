@@ -12,7 +12,6 @@ var (
 	cloneSpecSceneSlice           = vidrush.CloneSpecSceneSlice
 	readyVidRushCandidate         = vidrush.ReadyVidRushCandidate
 	sceneIsFixedMedia             = vidrush.SceneIsFixedMedia
-	sceneIndex                    = vidrush.SceneIndex
 	resolveEntityVisualCandidates = vidrush.ResolveEntityVisualCandidates
 	isPlaceholderImageReference   = vidrush.IsPlaceholderImageReference
 )

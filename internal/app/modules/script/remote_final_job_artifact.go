@@ -274,7 +274,7 @@ func probeArtifact(ctx context.Context, client *http.Client, rawURL, token strin
 	if err != nil {
 		return 0, false, fmt.Errorf("probe artifact range: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	switch resp.StatusCode {
 	case http.StatusPartialContent:
 		total := parseContentRangeTotal(resp.Header.Get("Content-Range"))
@@ -328,7 +328,7 @@ func downloadArtifactSequential(ctx context.Context, client *http.Client, rawURL
 	if err != nil {
 		return fmt.Errorf("GET %s: %w", rawURL, err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	switch resp.StatusCode {
 	case http.StatusRequestedRangeNotSatisfiable:
 		// The part already covers the whole artifact; verification decides
@@ -393,7 +393,7 @@ func downloadArtifactParallel(ctx context.Context, client *http.Client, rawURL, 
 				cancel()
 				return
 			}
-			defer resp.Body.Close()
+			defer func() { _ = resp.Body.Close() }()
 			if resp.StatusCode != http.StatusPartialContent {
 				snippet, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
 				errCh <- fmt.Errorf("range bytes=%d-%d: %s: %s", start, end, resp.Status, strings.TrimSpace(string(snippet)))

@@ -17,3 +17,31 @@ The asset detail endpoint returns the Drive locations for all four. The mismatch
 ## Required outcome
 
 Before r7 rendering, make sure these assets resolve to a usable local or Drive path through the normal clip materialization flow. Preflight should either report the resolved location or identify a truly missing asset, without a stale `drive_link` warning.
+
+## Esito — CHIUSO (2026-12-03)
+
+La proiezione del preflight ora usa la stessa identità del catalogo che il flusso di
+materializzazione legge:
+
+- `operator.AssetInspection` espone `drive_file_id` dalla colonna canonica
+  `media_assets.drive_file_id` (query dedicata nel reader di dettaglio). Il gate lo usa
+  quando le righe `asset_locations` esistono ma `web_view_link`/`external_id`/`uri` sono
+  vuoti; il link viene sintetizzato con `urlutil.DriveFileURL`.
+- `resolveInspectionLocations` considera anche `download_url` e un id nudo in `uri`, quindi
+  una riga legacy con sola identità Drive produce comunque una location utilizzabile.
+- `ClipMediaProblems` non emette più il warning “copia Drive disponibile … solo drive-only”
+  quando la location Drive è risolta: la lane Drive è supportata dalla materializzazione.
+  Resta un warning solo quando il catalogo dichiara una copia Drive ma nessun link è
+  proiettabile (reidratazione necessaria), e un problema fatale quando non esiste né locale
+  né Drive.
+
+Test:
+
+```text
+go test ./internal/app/wiring/scriptpreflight/ ./internal/kernel/script/ ./internal/capabilities/script/ -count=1
+```
+
+Coprono i quattro casi: link dalla colonna canonica, `download_url`, Drive-only senza
+warning e clip davvero irraggiungibile. **Limite:** il rerun live r7 non è stato eseguito in
+questo checkout; la correzione è verificata sulla proiezione pura e sui test del preflight,
+non su una nuova submission.

@@ -108,7 +108,7 @@ func assertDriftIsReported(t *testing.T, dbPath, migrationsRelPath, scope, table
 			// A fresh DB applies only the baseline sentinel. The numbered
 			// migrations it covers are still the declarers an operator can act
 			// on, so include them when attributing the missing table.
-			if !(baselineIsApplied && m.version > 0 && m.version <= baselineThreshold) {
+			if !baselineIsApplied || m.version <= 0 || m.version > baselineThreshold {
 				continue
 			}
 		}

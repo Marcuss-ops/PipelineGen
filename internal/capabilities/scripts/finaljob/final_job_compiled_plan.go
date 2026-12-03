@@ -10,7 +10,6 @@ import (
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 )
 
@@ -18,12 +17,12 @@ import (
 // the Master. Keep field order and omission rules aligned with
 // velox-shared/contract.CompiledRenderPlanV2: the Master verifies canonical
 // JSON byte-for-byte before dispatching the plan to worker 51.
-type FinalJobCompiledPlan = finaljob.CompiledPlanV2
-type finalJobPlanOutput = finaljob.PlanOutput
-type FinalJobPlanAudio = finaljob.PlanAudio
-type FinalJobPlanVideoTrack = finaljob.PlanVideoTrack
-type FinalJobPlanSegment = finaljob.PlanSegment
-type FinalJobPlanAsset = finaljob.PlanAsset
+type FinalJobCompiledPlan = kerneljob.CompiledPlanV2
+type finalJobPlanOutput = kerneljob.PlanOutput
+type FinalJobPlanAudio = kerneljob.PlanAudio
+type FinalJobPlanVideoTrack = kerneljob.PlanVideoTrack
+type FinalJobPlanSegment = kerneljob.PlanSegment
+type FinalJobPlanAsset = kerneljob.PlanAsset
 
 type FinalJobBaseSegment struct {
 	StartUS, EndUS   int64
@@ -36,7 +35,7 @@ type FinalJobBaseSegment struct {
 }
 
 func ValidateFinalJobPlanBindingRules(plan FinalJobCompiledPlan) error {
-	return finaljob.ValidatePlanBindingRules(plan)
+	return kerneljob.ValidatePlanBindingRules(plan)
 }
 
 type FinalJobOverlayWindow struct {
@@ -164,7 +163,7 @@ func buildFinalJobCompiledPlanTyped(scenes []FinalJobRemoteScene, overlayRows []
 		Assets:      assets.sorted(),
 	}
 	if stockPoolFolderID = strings.TrimSpace(stockPoolFolderID); stockPoolFolderID != "" {
-		plan.StockPool = &finaljob.PlanStockPool{SourceKind: "drive", DriveFolderID: stockPoolFolderID, Selection: "shuffle"}
+		plan.StockPool = &kerneljob.PlanStockPool{SourceKind: "drive", DriveFolderID: stockPoolFolderID, Selection: "shuffle"}
 	}
 	return &plan, stockAssetIDs, nil
 }
@@ -295,7 +294,6 @@ func finalJobOverlayWindows(overlayManifest *kerneljob.OverlayManifestV1, overla
 				continue
 			}
 			if endUS > timelineDurationUS {
-				artifactOutUS -= endUS - timelineDurationUS
 				endUS = timelineDurationUS
 			}
 			// The Master validates every projected window against the certified
@@ -304,7 +302,6 @@ func finalJobOverlayWindows(overlayManifest *kerneljob.OverlayManifestV1, overla
 				if endUS-startUS <= clipUS {
 					continue
 				}
-				artifactOutUS -= clipUS
 				endUS -= clipUS
 			}
 			if endUS > startUS {
@@ -504,7 +501,7 @@ func FinalJobComposePlanSegments(base []FinalJobBaseSegment, overlays []FinalJob
 		}
 		cursorUS = overlay.EndUS
 	}
-	segments, nextFrame, err = finalJobAppendBaseSegments(base, cursorUS, durationUS, segments, nextFrame, fpsNum, fpsDen)
+	segments, _, err = finalJobAppendBaseSegments(base, cursorUS, durationUS, segments, nextFrame, fpsNum, fpsDen)
 	if err != nil {
 		return nil, err
 	}

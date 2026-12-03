@@ -144,7 +144,7 @@ func (n *Nominatim) Geocode(ctx context.Context, request capgeocoding.Request) (
 	if ok && noResult {
 		return capgeocoding.Result{}, fmt.Errorf("nominatim: cached no-result for %q: %w", req.Query, capgeocoding.ErrNoResult)
 	}
-	if ok && (cached.Scope != "" || classified) && !(cached.Scope == "city" && strings.TrimSpace(cached.AdminRegion) == "") {
+	if ok && (cached.Scope != "" || classified) && (cached.Scope != "city" || strings.TrimSpace(cached.AdminRegion) != "") {
 		// A cached answer that contradicts the grounded country is a stale
 		// homonym ("Pavia" cached as the Stockholm locality in an Italian
 		// scene). Treat it as a miss and re-resolve instead of pinning the
@@ -323,7 +323,7 @@ func isRetryableNominatimError(err error) bool {
 	}
 	var netErr net.Error
 	if errors.As(err, &netErr) {
-		return netErr.Timeout() || netErr.Temporary()
+		return netErr.Timeout()
 	}
 	return false
 }
@@ -386,149 +386,33 @@ const (
 // the grounded one, there is no namesake to choose between, so the sole
 // region is the answer instead of a refusal that would drop the place.
 func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (searchHit, float64, string, bool) {
-	type scored struct {
-		hit         searchHit
-		score       float64
-		matched     string
-		ctxDecided  bool
-		cityLevel   bool
-		regionExact bool
-		regionMatch bool
-		region      string
-	}
 	wantRegion := normalizePlaceToken(ctx.Region)
-	scoredHits := make([]scored, 0, len(hits))
-	for _, hit := range hits {
-		// The country code is grounded context, not a ranking hint: a single
-		// foreign namesake (Pavia, Sweden in an Italian scene) must be
-		// refused, never accepted just because it is the only provider hit.
-		if contextCountryContradicts(ctx, hit.Address["country_code"]) {
-			continue
-		}
-		// A candidate that does not carry the queried name is not a match at
-		// all. Grounded context may choose between namesakes (Paris, Texas vs
-		// Paris, France); it must never turn a different place into the pin.
-		// Live failure: "Roma" scoped by a scene that also mentions Libia was
-		// accepted as a Tripoli street whose Arabic name transliterates to
-		// Roma, because the country-context bonus alone cleared the threshold
-		// and there was no runner-up.
-		if !nameMatches(query, hit) {
-			continue
-		}
-		s := scored{hit: hit, score: baseScore}
-		s.score += nameMatchScore
-		s.matched = "name"
-		s.region = normalizePlaceToken(firstNonBlank(hit.Address["state"], hit.Address["region"], hit.Address["province"]))
-		s.regionMatch = wantRegion != "" && s.region == wantRegion
-		queryPlace := normalizePlaceToken(strings.Split(query, ",")[0])
-		s.regionExact = s.region != "" && s.region == queryPlace &&
-			(strings.EqualFold(hit.Addresstype, "state") || strings.EqualFold(hit.Addresstype, "region"))
-		// Nominatim often returns both a city's administrative boundary and a
-		// same-name county. Prefer the city-level result when the requested
-		// name exactly matches it; this is a structural specificity signal,
-		// not a guess based on provider ordering or importance alone.
-		if strings.EqualFold(hit.Addresstype, "city") ||
-			strings.EqualFold(hit.Addresstype, "town") ||
-			strings.EqualFold(hit.Addresstype, "municipality") {
-			s.score += cityLevelScore
-			s.cityLevel = true
-		}
-		if contextMatchesCountry(ctx, hit) {
-			s.score += countryMatchScore
-			s.ctxDecided = true
-		}
-		if contextMatchesRegion(ctx, hit) {
-			s.score += regionMatchScore
-			s.ctxDecided = true
-		}
-		if hit.Importance > 0 {
-			importance := hit.Importance
-			if importance > 1 {
-				importance = 1
-			}
-			s.score += importanceScore * importance
-		}
-		// Lower Nominatim place_rank values represent broader, more prominent
-		// place identities. Rank 15 identifies the Italian capital; rank 16
-		// includes town-level namesakes such as Roma, Texas. Keep the bands
-		// separate enough that the actual Roma response is not rejected as a
-		// near-tie, while candidates within the same rank still need context or
-		// a meaningful importance lead.
-		if hit.PlaceRank > 0 && hit.PlaceRank <= 15 {
-			s.score += 0.30
-		} else if hit.PlaceRank <= 16 && hit.PlaceRank > 0 {
-			s.score += 0.15
-		} else if hit.PlaceRank <= 18 && hit.PlaceRank > 0 {
-			s.score += 0.05
-		}
-		scoredHits = append(scoredHits, s)
-	}
+	scoredHits := scoreCandidateHits(query, ctx, hits, wantRegion)
 	if len(scoredHits) == 0 {
 		return searchHit{}, 0, "", false
 	}
-	// A same-name municipality in a different state can outrank a state
-	// boundary by Nominatim importance (Indiana, PA vs Indiana, US). When the
-	// query itself names that state, prefer its regional result. Cities within
-	// their own state (New York, NY) retain the normal city preference.
-	hasCrossRegionCityNamesake := false
-	for _, candidate := range scoredHits {
-		if !candidate.cityLevel || candidate.region == "" {
-			continue
-		}
-		for _, regional := range scoredHits {
-			if regional.regionExact && candidate.region != regional.region {
-				hasCrossRegionCityNamesake = true
-				break
-			}
-		}
-	}
-	if hasCrossRegionCityNamesake {
+	namesake := hasCrossRegionCityNamesake(scoredHits)
+	if namesake {
+		// A same-name municipality in a different state can outrank a state
+		// boundary by provider importance (Indiana, PA vs Indiana, US). When
+		// the query itself names that state, prefer its regional result;
+		// cities within their own state (New York, NY) keep the normal city
+		// preference.
 		for i := range scoredHits {
 			if scoredHits[i].regionExact {
-				scoredHits[i].score += 0.20
+				scoredHits[i].score += crossRegionExactBoost
 			}
 		}
 	}
-	if wantRegion != "" {
-		inRegion := make([]scored, 0, len(scoredHits))
-		for _, candidate := range scoredHits {
-			if candidate.regionMatch {
-				inRegion = append(inRegion, candidate)
-			}
-		}
-		if len(inRegion) > 0 {
-			// The grounded region says which namesake the scene means.
-			scoredHits = inRegion
-		} else {
-			regions := make(map[string]struct{}, len(scoredHits))
-			for _, candidate := range scoredHits {
-				if candidate.region != "" {
-					regions[candidate.region] = struct{}{}
-				}
-			}
-			if len(regions) > 1 {
-				// Same-name places in several other regions and none in the
-				// grounded one: a genuine homonym, so refuse rather than pick.
-				return searchHit{}, 0, "", false
-			}
-			// Every candidate agrees on one other region: that region is the
-			// only place with this name, so it must not be vetoed.
-		}
+	narrowed, decided := narrowScoredByGroundedRegion(scoredHits, wantRegion)
+	if !decided {
+		return searchHit{}, 0, "", false
 	}
+	scoredHits = narrowed
 	// Stable ranking: ties keep provider order, so the decision is
 	// deterministic for identical responses.
 	sort.SliceStable(scoredHits, func(i, j int) bool {
-		if scoredHits[i].score != scoredHits[j].score {
-			return scoredHits[i].score > scoredHits[j].score
-		}
-		if hasCrossRegionCityNamesake && scoredHits[i].regionExact != scoredHits[j].regionExact {
-			return scoredHits[i].regionExact
-		}
-		// Equal scores: the city boundary of a name is strictly more specific
-		// than the county/province of the same name. Without this tie-break the
-		// clamp at 1.0 leaves provider order to decide (Pavia county precedes
-		// Pavia city), and the ambiguity rule then refuses a place we can pin.
-		return scoredHits[i].cityLevel && !scoredHits[j].cityLevel
+		return scoredHitSortLess(scoredHits[i], scoredHits[j], namesake)
 	})
 	top := scoredHits[0]
 	if top.score < acceptanceScore {
@@ -537,13 +421,7 @@ func selectCandidate(query string, ctx capgeocoding.Context, hits []searchHit) (
 	margin := 0.0
 	if len(scoredHits) > 1 {
 		margin = top.score - scoredHits[1].score
-		// A clear lead decides; otherwise grounded context or a more specific
-		// city-level result may decide. Two equally specific namesakes with no
-		// context are refused.
-		if margin < ambiguityMargin &&
-			(!top.ctxDecided || scoredHits[1].ctxDecided) &&
-			(!top.cityLevel || scoredHits[1].cityLevel) &&
-			(!hasCrossRegionCityNamesake || !top.regionExact || scoredHits[1].regionExact) {
+		if ambiguousRunnerUp(top, scoredHits[1], margin, namesake) {
 			return searchHit{}, 0, "", false
 		}
 	}

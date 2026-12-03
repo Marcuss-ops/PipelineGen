@@ -73,9 +73,12 @@ func TestComposition_NilObligatory_NewComposition(t *testing.T) {
 
 	dbs, err := InitDatabases(context.Background(), cfg, log)
 	require.NoError(t, err, "initDatabases")
+	// Close the whole set: the observability/cache planes and the DB-08 boot
+	// doctor also hold the fixture open, so closing only the primary handle
+	// races TempDir removal and the zaptest logger's lifetime.
 	t.Cleanup(func() {
-		if dbs != nil && dbs.Main != nil {
-			_ = dbs.Main.Close()
+		if dbs != nil {
+			dbs.Close()
 		}
 	})
 
@@ -198,9 +201,12 @@ func TestComposition_NilObligatory_BuildRepoBundle(t *testing.T) {
 
 	dbs, err := InitDatabases(context.Background(), cfg, log)
 	require.NoError(t, err)
+	// Close the whole set: the observability/cache planes and the DB-08 boot
+	// doctor also hold the fixture open, so closing only the primary handle
+	// races TempDir removal and the zaptest logger's lifetime.
 	t.Cleanup(func() {
-		if dbs != nil && dbs.Main != nil {
-			_ = dbs.Main.Close()
+		if dbs != nil {
+			dbs.Close()
 		}
 	})
 
@@ -228,9 +234,12 @@ func TestComposition_NilObligatory_BuildSearchBundle(t *testing.T) {
 
 	dbs, err := InitDatabases(context.Background(), cfg, log)
 	require.NoError(t, err)
+	// Close the whole set: the observability/cache planes and the DB-08 boot
+	// doctor also hold the fixture open, so closing only the primary handle
+	// races TempDir removal and the zaptest logger's lifetime.
 	t.Cleanup(func() {
-		if dbs != nil && dbs.Main != nil {
-			_ = dbs.Main.Close()
+		if dbs != nil {
+			dbs.Close()
 		}
 	})
 

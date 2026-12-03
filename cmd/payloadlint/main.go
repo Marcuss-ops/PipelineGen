@@ -65,36 +65,36 @@ func run(args []string, stdout, stderr io.Writer) int {
 	case 1:
 		*dir = fs.Arg(0)
 	default:
-		fmt.Fprintln(stderr, "payloadlint: expected at most one directory argument")
+		_, _ = fmt.Fprintln(stderr, "payloadlint: expected at most one directory argument")
 		return exitUsage
 	}
 	report, err := lintDirWithOptions(*dir, *strict)
 	if err != nil {
-		fmt.Fprintf(stderr, "payloadlint: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "payloadlint: %v\n", err)
 		return exitUsage
 	}
 	if *asJSON {
 		encoded, err := json.MarshalIndent(report, "", "  ")
 		if err != nil {
-			fmt.Fprintf(stderr, "payloadlint: %v\n", err)
+			_, _ = fmt.Fprintf(stderr, "payloadlint: %v\n", err)
 			return exitUsage
 		}
-		fmt.Fprintln(stdout, string(encoded))
+		_, _ = fmt.Fprintln(stdout, string(encoded))
 	} else if report.OK {
-		fmt.Fprintf(stdout, "payloadlint: ok — %d envelope(s) checked in %s (%d non-envelope files skipped)\n", report.Checked, report.Dir, report.Skipped)
+		_, _ = fmt.Fprintf(stdout, "payloadlint: ok — %d envelope(s) checked in %s (%d non-envelope files skipped)\n", report.Checked, report.Dir, report.Skipped)
 		for _, payload := range report.Payloads {
 			for _, warning := range payload.Warnings {
-				fmt.Fprintf(stdout, "  - %s: warning: %s\n", payload.File, warning)
+				_, _ = fmt.Fprintf(stdout, "  - %s: warning: %s\n", payload.File, warning)
 			}
 		}
 	} else {
-		fmt.Fprintf(stderr, "payloadlint: FAIL — %d of %d envelope(s) in %s\n", report.Failed, report.Checked, report.Dir)
+		_, _ = fmt.Fprintf(stderr, "payloadlint: FAIL — %d of %d envelope(s) in %s\n", report.Failed, report.Checked, report.Dir)
 		for _, payload := range report.Payloads {
 			for _, problem := range payload.Errors {
-				fmt.Fprintf(stderr, "  - %s: %s\n", payload.File, problem)
+				_, _ = fmt.Fprintf(stderr, "  - %s: %s\n", payload.File, problem)
 			}
 			for _, warning := range payload.Warnings {
-				fmt.Fprintf(stderr, "  - %s: warning: %s\n", payload.File, warning)
+				_, _ = fmt.Fprintf(stderr, "  - %s: warning: %s\n", payload.File, warning)
 			}
 		}
 	}

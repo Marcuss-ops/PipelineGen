@@ -677,7 +677,7 @@ var stockProjectBoilerplateTokens = map[string]struct{}{
 
 func stockProjectTokens(project string) []string {
 	fields := strings.FieldsFunc(strings.ToLower(project), func(r rune) bool {
-		return !((r >= 'a' && r <= 'z') || (r >= '0' && r <= '9'))
+		return (r < 'a' || r > 'z') && (r < '0' || r > '9')
 	})
 	tokens := make([]string, 0, len(fields))
 	for _, field := range fields {

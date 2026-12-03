@@ -53,7 +53,6 @@ import (
 	youtubewiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/youtube"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/artifacts"
 
-	imgservice "github.com/Marcuss-ops/PipelineGen/internal/capabilities/images"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/transcripts"
 
 	capyoutubeusecase "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/usecase"
@@ -62,7 +61,6 @@ import (
 	artifactsinfra "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/artifacts"
 
 	youtubeinfra "github.com/Marcuss-ops/PipelineGen/internal/platform/youtube"
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/ytdlp"
 )
 
 func BuildRepoBundle(ctx context.Context, cfg *config.Config, dbs *Databases, log *zap.Logger, mediaPostgres ...*sql.DB) (*RepoBundle, error) {
@@ -475,7 +473,7 @@ func buildDomainScriptServices(
 	process *ProcessBundle,
 	ai *AIBundle,
 	bundle *DomainBundle,
-	imageSvc *imgservice.Service,
+	imageSvc *images.Service,
 	mediaPostgres *sql.DB,
 ) error {
 	artifactBlobStore, err := artifacts.NewLocalBlobStore(cfg.Storage.DataDir)
@@ -506,7 +504,7 @@ func buildDomainScriptServices(
 	extractSubtitleSource := transcripts.NewCachingTranscriptProvider(
 		youtubeinfra.NewYTDLPSubtitleAdapter(youtubeinfra.Deps{
 			Ytdlp:      extractDl,
-			CmdBuilder: ytdlp.NewCommandBuilder(cfg),
+			CmdBuilder: ytdlpinfra.NewCommandBuilder(cfg),
 			UseCookies: cfg.External.ResolveYouTubeCookiesPath() != "",
 			Log:        log,
 		}),

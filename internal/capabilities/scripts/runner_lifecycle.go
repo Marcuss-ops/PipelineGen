@@ -41,7 +41,7 @@ func (r *Runner) settleFinalJob(ctx context.Context, runID string, result *contr
 			receipt.Yields = yields + 1
 			result.RemoteFinalJob = &receipt
 			recordFinalJobReport(ctx, &receipt)
-			r.checkpoint(ctx, runID, result)
+			_ = r.checkpoint(ctx, runID, result)
 			if r.log != nil {
 				r.log.Info("remote final job still rendering; handing the wait back to a later attempt",
 					zap.String("run_id", runID), zap.String("remote_job_id", receipt.JobID),
@@ -90,7 +90,7 @@ func (r *Runner) settleFinalJob(ctx context.Context, runID string, result *contr
 	}
 	result.RemoteFinalJob = &remote
 	recordFinalJobReport(ctx, &remote)
-	r.checkpoint(ctx, runID, result)
+	_ = r.checkpoint(ctx, runID, result)
 	if r.log != nil {
 		fields := []zap.Field{zap.String("run_id", runID), zap.String("remote_job_id", remote.JobID), zap.String("worker_id", remote.WorkerID)}
 		if timing := remote.Timing; timing != nil {

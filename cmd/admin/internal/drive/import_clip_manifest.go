@@ -232,7 +232,7 @@ func externalManifestCandidates(manifest externalClipManifest, files []drive.Dri
 			continue
 		}
 		if prior, exists := byName[name]; exists && prior.ID != file.ID {
-			return nil, fmt.Errorf("Drive folder contains duplicate filenames %q (%s, %s)", name, prior.ID, file.ID)
+			return nil, fmt.Errorf("drive folder contains duplicate filenames %q (%s, %s)", name, prior.ID, file.ID)
 		}
 		byName[name] = file
 	}
@@ -256,10 +256,10 @@ func externalManifestCandidates(manifest externalClipManifest, files []drive.Dri
 			continue
 		}
 		if file.ID == "" || file.Size <= 0 {
-			return nil, fmt.Errorf("Drive file %q has no file id or positive size", clip.Filename)
+			return nil, fmt.Errorf("drive file %q has no file id or positive size", clip.Filename)
 		}
 		if _, duplicate := seenDriveIDs[file.ID]; duplicate {
-			return nil, fmt.Errorf("Drive file %s maps to more than one manifest clip", file.ID)
+			return nil, fmt.Errorf("drive file %s maps to more than one manifest clip", file.ID)
 		}
 		seenDriveIDs[file.ID] = struct{}{}
 		startMS, err := parseManifestTimestamp(clip.SourceTime.Start)

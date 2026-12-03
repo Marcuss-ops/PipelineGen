@@ -218,7 +218,7 @@ func finalJobCopyWindowsEnabled() bool {
 	}
 }
 
-func NewSegmentPreparer(ffmpeg string, policy kernelmedia.EncoderPolicy, cacheDir string, lanes int, publishers ...ObjectPublisher) *SegmentPreparer {
+func NewSegmentPreparer(ffmpeg string, _ kernelmedia.EncoderPolicy, cacheDir string, lanes int, publishers ...ObjectPublisher) *SegmentPreparer {
 	if lanes < 1 {
 		lanes = 1
 	}
@@ -226,7 +226,7 @@ func NewSegmentPreparer(ffmpeg string, policy kernelmedia.EncoderPolicy, cacheDi
 	// must never inherit the user-facing renderer policy: production may select
 	// h264_nvenc, which cannot emit those parameter sets. Pinning here keeps a
 	// configuration change from turning every handoff into a late failure.
-	policy = kernelmedia.EncoderPolicy{
+	policy := kernelmedia.EncoderPolicy{
 		Codec:  kernelmedia.CanonicalVideoCodec,
 		Preset: kernelmedia.CanonicalVideoPreset,
 		CRF:    kernelmedia.CanonicalVideoCRF,
@@ -362,7 +362,7 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 	if err != nil {
 		return nil, fmt.Errorf("create fragment staging directory: %w", err)
 	}
-	defer os.RemoveAll(tmpDir)
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 	sourcePath, downloaded, err := p.stagedSource(ctx, sourceURL, inputSHA, inputSize, tmpDir)
 	if err != nil {
 		return nil, err

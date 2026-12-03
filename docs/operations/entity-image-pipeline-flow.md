@@ -34,6 +34,36 @@ a bound image; the shared policy fixture now lives in
 `internal/capabilities/images/entitycatalog/testdata/catalog_policy_contract_rust.json`
 and the Go contract test is the single policy gate.
 
+## Operator seeding of the durable catalog
+
+`admin entity-images-import` is the sanctioned entry point for filling the
+catalog outside a `script.generate` job. It runs in two explicit steps because
+identity is not decidable from a file name:
+
+```bash
+# 1. propose: resolve <lang>.wikipedia.org/<person>, archive the article images,
+#    write the review document. Nothing is catalogued.
+admin entity-images-import --review ops/entity-image-review.json \
+  --entities "Mario Mori,Paolo Borsellino"
+# 2. apply: catalogue ONLY the candidates an operator marked "approved": true.
+admin entity-images-import --apply --review ops/entity-image-review.json
+```
+
+An approved candidate is written with `semantic_status=accepted`, the current
+`verifier_version`, and `quality_reason="manual visual identity review
+confirmed"` — one of the provenance reasons `IsUsableCandidateQuality` accepts.
+Proposal deliberately does not pre-filter identity: an article about Giovanni
+Falcone also shows the plaque at his birthplace, the wreck of his escort car and
+a memorial tree, all named after him, while a real portrait is often named after
+the event ("Festival di Open 2024 46.jpg"). The operator's visual check is the
+gate, and a homonym file (`Paolo Borsellino.jpg` on Commons is a drawing of a
+different man) is only caught there.
+
+The command shares one identity gate with the runtime: the Commons file page
+check in `internal/kernel/script/imageverify` (and its VidRush copy) now ignores
+the media extension, so `File:Mario_Mori.JPG` is recognised as "Mario Mori"
+instead of being rejected on the last token.
+
 ## State contract
 
 | State | Owner | Meaning | May bind? |

@@ -151,6 +151,7 @@ func applyRenderedSubtitles(result job.Result, subtitleArtifact *SubtitleArtifac
 		"mode":               subtitleArtifact.Mode,
 		"content_cache_hit":  cacheFacts.ContentCacheHit,
 		"artifact_cache_hit": cacheFacts.ArtifactCacheHit,
+		"repaired":           cacheFacts.Repaired,
 	}
 	if !cacheFacts.Measured {
 		delete(subtitles, "content_cache_hit")
@@ -283,7 +284,12 @@ func applyRenderedPublication(result job.Result, published *RenderPublishResult)
 type SubtitleCacheFacts struct {
 	ContentCacheHit  bool
 	ArtifactCacheHit bool
-	Measured         bool
+	// Repaired reports that the materialized ASS needed its missing
+	// [Script Info]/[V4+ Styles]/[Events] sections restored before it could be
+	// used. It is recorded in the job result so a repaired clip is visible
+	// without re-reading the artifact.
+	Repaired bool
+	Measured bool
 }
 
 // subtitleCacheFacts is the run-local registry keyed by the materialized ASS

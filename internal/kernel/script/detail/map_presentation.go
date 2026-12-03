@@ -151,17 +151,7 @@ const DefaultMaxPinsPerGroup = 5
 // without explicit ids — never on absence (an absent spec means the legacy
 // map_* fields stand).
 func (s *MapPresentationSpec) Normalize() (MapPresentation, error) {
-	resolved := MapPresentation{
-		Enabled:           true,
-		Mode:              "auto",
-		GroupNearbyPlaces: true,
-		MaxPinsPerGroup:   DefaultMaxPinsPerGroup,
-		Style:             "esri_topo",
-		Animation:         "random",
-		Camera:            "auto",
-		AllowRoute:        true,
-		SelectionMode:     "auto",
-	}
+	resolved := defaultMapPresentation()
 	if s == nil {
 		resolved.Enabled = false
 		return resolved, nil
@@ -189,51 +179,20 @@ func (s *MapPresentationSpec) Normalize() (MapPresentation, error) {
 	if s.AllowRoute != nil {
 		resolved.AllowRoute = *s.AllowRoute
 	}
-	if s.MaxPinsPerGroup != 0 {
-		if s.MaxPinsPerGroup < 1 || s.MaxPinsPerGroup > DefaultMaxPinsPerGroup {
-			return MapPresentation{}, fmt.Errorf("map_presentation.max_pins_per_group %d outside [1,%d]", s.MaxPinsPerGroup, DefaultMaxPinsPerGroup)
-		}
-		resolved.MaxPinsPerGroup = s.MaxPinsPerGroup
+	if err := applyMaxPinsPerGroup(&resolved, s.MaxPinsPerGroup); err != nil {
+		return MapPresentation{}, err
 	}
-	if mode := strings.ToLower(strings.TrimSpace(s.Mode)); mode != "" {
-		if mode != "auto" && mode != "manual" {
-			return MapPresentation{}, fmt.Errorf("map_presentation.mode %q is unsupported; choose auto or manual", s.Mode)
-		}
-		resolved.Mode = mode
+	if err := applyMapMode(&resolved, s.Mode); err != nil {
+		return MapPresentation{}, err
 	}
-	if selection := strings.ToLower(strings.TrimSpace(s.SelectionMode)); selection != "" {
-		if selection != "auto" && selection != "exact" {
-			return MapPresentation{}, fmt.Errorf("map_presentation.selection_mode %q is unsupported; choose auto or exact", s.SelectionMode)
-		}
-		resolved.SelectionMode = selection
+	if err := applySelectionMode(&resolved, s.SelectionMode); err != nil {
+		return MapPresentation{}, err
 	}
-	if style := strings.TrimSpace(s.Style); style != "" {
-		switch strings.ToLower(style) {
-		case "classic", "chronon_editorial", "chronon", "editorial":
-			resolved.Style = "chronon_editorial"
-		case "modern_map_1", "modernmap1", "modern", "topo", "terrain", "esri_topo":
-			resolved.Style = "esri_topo"
-		case "satellite", "esri_sat":
-			resolved.Style = "esri_sat"
-		case "random":
-			resolved.Style = "random"
-		case "roadmap", "esri_light":
-			return MapPresentation{}, fmt.Errorf("map_presentation.style %q is not available natively; choose classic (editorial vector) or modern_map_1 (Esri World Topo)", s.Style)
-		default:
-			return MapPresentation{}, fmt.Errorf("map_presentation.style %q is unsupported; choose classic or modern_map_1", s.Style)
-		}
+	if err := applyMapStyle(&resolved, s.Style); err != nil {
+		return MapPresentation{}, err
 	}
-	if level := strings.ToLower(strings.TrimSpace(s.Level)); level != "" {
-		switch level {
-		case "continent", "country", "region", "municipality":
-			resolved.Level = level
-		case "comune":
-			resolved.Level = "municipality"
-		case "auto":
-			resolved.Level = ""
-		default:
-			return MapPresentation{}, fmt.Errorf("map_presentation.level %q is unsupported; choose continent, country, region or municipality", s.Level)
-		}
+	if err := applyMapLevel(&resolved, s.Level); err != nil {
+		return MapPresentation{}, err
 	}
 	if animation := strings.TrimSpace(s.Animation); animation != "" {
 		resolved.Animation = animation
@@ -242,27 +201,140 @@ func (s *MapPresentationSpec) Normalize() (MapPresentation, error) {
 		resolved.Style = "chronon_editorial"
 	}
 	if camera := strings.TrimSpace(s.Camera); camera != "" {
-		switch strings.ToLower(camera) {
-		case "auto":
-			resolved.Camera = "auto"
-		case "random":
-			resolved.Camera = "random"
-		default:
-			resolved.Camera = camera
-		}
+		resolved.Camera = normalizeMapCamera(camera)
 	}
+	if err := validateExactMapSelection(resolved); err != nil {
+		return MapPresentation{}, err
+	}
+	return resolved, nil
+}
+
+// defaultMapPresentation is the resolved default a nil or partial spec starts
+// from. It is the single owner of the defaults the validation passes below
+// then refine.
+func defaultMapPresentation() MapPresentation {
+	return MapPresentation{
+		Enabled:           true,
+		Mode:              "auto",
+		GroupNearbyPlaces: true,
+		MaxPinsPerGroup:   DefaultMaxPinsPerGroup,
+		Style:             "esri_topo",
+		Animation:         "random",
+		Camera:            "auto",
+		AllowRoute:        true,
+		SelectionMode:     "auto",
+	}
+}
+
+func applyMaxPinsPerGroup(resolved *MapPresentation, maxPins int) error {
+	if maxPins == 0 {
+		return nil
+	}
+	if maxPins < 1 || maxPins > DefaultMaxPinsPerGroup {
+		return fmt.Errorf("map_presentation.max_pins_per_group %d outside [1,%d]", maxPins, DefaultMaxPinsPerGroup)
+	}
+	resolved.MaxPinsPerGroup = maxPins
+	return nil
+}
+
+func applyMapMode(resolved *MapPresentation, raw string) error {
+	mode := strings.ToLower(strings.TrimSpace(raw))
+	if mode == "" {
+		return nil
+	}
+	if mode != "auto" && mode != "manual" {
+		return fmt.Errorf("map_presentation.mode %q is unsupported; choose auto or manual", raw)
+	}
+	resolved.Mode = mode
+	return nil
+}
+
+func applySelectionMode(resolved *MapPresentation, raw string) error {
+	selection := strings.ToLower(strings.TrimSpace(raw))
+	if selection == "" {
+		return nil
+	}
+	if selection != "auto" && selection != "exact" {
+		return fmt.Errorf("map_presentation.selection_mode %q is unsupported; choose auto or exact", raw)
+	}
+	resolved.SelectionMode = selection
+	return nil
+}
+
+func applyMapStyle(resolved *MapPresentation, raw string) error {
+	style := strings.TrimSpace(raw)
+	if style == "" {
+		return nil
+	}
+	name, err := normalizeMapStyleName(style)
+	if err != nil {
+		return err
+	}
+	resolved.Style = name
+	return nil
+}
+
+// normalizeMapStyleName maps a style alias onto the natively renderable
+// styles and refuses one the renderer cannot produce.
+func normalizeMapStyleName(style string) (string, error) {
+	switch strings.ToLower(style) {
+	case "classic", "chronon_editorial", "chronon", "editorial":
+		return "chronon_editorial", nil
+	case "modern_map_1", "modernmap1", "modern", "topo", "terrain", "esri_topo":
+		return "esri_topo", nil
+	case "satellite", "esri_sat":
+		return "esri_sat", nil
+	case "random":
+		return "random", nil
+	case "roadmap", "esri_light":
+		return "", fmt.Errorf("map_presentation.style %q is not available natively; choose classic (editorial vector) or modern_map_1 (Esri World Topo)", style)
+	default:
+		return "", fmt.Errorf("map_presentation.style %q is unsupported; choose classic or modern_map_1", style)
+	}
+}
+
+func applyMapLevel(resolved *MapPresentation, raw string) error {
+	switch level := strings.ToLower(strings.TrimSpace(raw)); level {
+	case "":
+		return nil
+	case "continent", "country", "region", "municipality":
+		resolved.Level = level
+	case "comune":
+		resolved.Level = "municipality"
+	case "auto":
+		resolved.Level = ""
+	default:
+		return fmt.Errorf("map_presentation.level %q is unsupported; choose continent, country, region or municipality", raw)
+	}
+	return nil
+}
+
+func normalizeMapCamera(camera string) string {
+	switch strings.ToLower(camera) {
+	case "auto":
+		return "auto"
+	case "random":
+		return "random"
+	default:
+		return camera
+	}
+}
+
+// validateExactMapSelection enforces the exact-selection promise: the render
+// must receive exactly what was named, so a random or absent animation (and a
+// random style) is refused instead of silently substituted. A manual mode
+// carries the same promise for the animation id.
+func validateExactMapSelection(resolved MapPresentation) error {
 	if resolved.SelectionMode == "exact" {
-		// Exact selection is a promise to render exactly what was named; a
-		// random/auto placeholder would silently break it.
 		if strings.EqualFold(resolved.Animation, "random") || strings.TrimSpace(resolved.Animation) == "" {
-			return MapPresentation{}, fmt.Errorf("map_presentation.selection_mode=exact requires an explicit animation id")
+			return fmt.Errorf("map_presentation.selection_mode=exact requires an explicit animation id")
 		}
 		if resolved.Style == "random" {
-			return MapPresentation{}, fmt.Errorf("map_presentation.selection_mode=exact forbids style=random")
+			return fmt.Errorf("map_presentation.selection_mode=exact forbids style=random")
 		}
 	}
 	if resolved.Mode == "manual" && (strings.EqualFold(resolved.Animation, "random") || strings.TrimSpace(resolved.Animation) == "") {
-		return MapPresentation{}, fmt.Errorf("map_presentation.mode=manual requires an explicit animation id")
+		return fmt.Errorf("map_presentation.mode=manual requires an explicit animation id")
 	}
-	return resolved, nil
+	return nil
 }

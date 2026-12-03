@@ -349,12 +349,7 @@ func renderClipEffects(in []scriptpkg.VideoClipEffectSpec) []cliprender.ClipEffe
 	}
 	out := make([]cliprender.ClipEffectSpec, len(in))
 	for i, effect := range in {
-		out[i] = cliprender.ClipEffectSpec{
-			Type: effect.Type, Amount: effect.Amount, Radius: effect.Radius, Softness: effect.Softness,
-			BlockSize: effect.BlockSize, Size: effect.Size, Angle: effect.Angle, Intensity: effect.Intensity,
-			Amplitude: effect.Amplitude, Wavelength: effect.Wavelength, Seed: effect.Seed, Animated: effect.Animated,
-			Curvature: effect.Curvature, Scale: effect.Scale, Threshold: effect.Threshold, Speed: effect.Speed,
-		}
+		out[i] = cliprender.ClipEffectSpec(effect)
 	}
 	return out
 }

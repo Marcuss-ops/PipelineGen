@@ -15,12 +15,20 @@ import (
 // `admin db doctor`/nightly); FK and ledger drift are still checked and logged,
 // and every finding is projected onto db_health_findings so an operator can
 // alert on it.
+//
+// The goroutine handle is stored on dbs so Close can cancel it and wait for it
+// to return before tearing the databases down: an unowned background check
+// could otherwise log into a closed handle (or a test logger) after shutdown.
 func runBootDoctor(log *zap.Logger, dbs *Databases) {
 	if dbs == nil || dbs.Set == nil || log == nil {
 		return
 	}
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	done := make(chan struct{})
+	dbs.doctorCancel = cancel
+	dbs.doctorDone = done
 	go func() {
-		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+		defer close(done)
 		defer cancel()
 
 		planes := []struct {
@@ -34,6 +42,9 @@ func runBootDoctor(log *zap.Logger, dbs *Databases) {
 			{"jobs", dbs.Set.Jobs, "migrations/sqlite_jobs"},
 		}
 		for _, p := range planes {
+			if ctx.Err() != nil {
+				return
+			}
 			if p.db == nil || p.db.DB == nil {
 				continue
 			}

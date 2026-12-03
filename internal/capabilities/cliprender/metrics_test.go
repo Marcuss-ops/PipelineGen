@@ -1,3 +1,6 @@
+// compatibility spellings stay byte-identical to their canonical replacements.
+//
+//nolint:staticcheck // compatibility contract: this suite asserts the deprecated
 package cliprender
 
 // metrics_test.go — unit tests for the canonical V2 execution report

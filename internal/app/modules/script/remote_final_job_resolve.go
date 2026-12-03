@@ -236,7 +236,7 @@ func driveStockDownloadURL(id string) string {
 // FinalJobPublishedFileSize is retained for the capability port's legacy
 // shape, but direct HTTPS delivery never resolves sizes through Drive.
 func (a *RemoteFinalJobAdapter) FinalJobPublishedFileSize(context.Context, string) (int64, error) {
-	return 0, fmt.Errorf("Drive file metadata is disabled for final-job delivery; use Objectstore HTTPS references")
+	return 0, fmt.Errorf("drive file metadata is disabled for final-job delivery; use Objectstore HTTPS references")
 }
 
 func (a *RemoteFinalJobAdapter) ListFinalJobStockFolder(ctx context.Context, folderID string) ([]scriptgen.FinalJobStockFile, error) {

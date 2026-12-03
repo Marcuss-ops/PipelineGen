@@ -46,7 +46,6 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/search"
 	"go.uber.org/zap"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
@@ -297,7 +296,7 @@ var _ scriptgen.SegmentMaterializer = (*adapters.VidRushMaterializationProcessor
 func registerAIBackedProcessors(
 	ppReg *adapters.PostProcessorRegistry,
 	root *ComposeRoot,
-	searchFanOut search.SearchFanOut,
+	searchFanOut assetsearch.SearchFanOut,
 	vidRushProviders *adapters.VidRushAssetProviderRegistry,
 	vidRushCache ports.VidRushCachePort,
 	cfg *config.Config,

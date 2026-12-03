@@ -206,10 +206,6 @@ func buildBulkClipID(cand clipCandidate, hash string) string {
 	return BuildBulkClipID(cand.DisplayName(), cand.Name, hash)
 }
 
-func sanitiseDriveName(s string) string {
-	return SanitiseDriveName(s)
-}
-
 func buildBulkDriveDescription(cand clipCandidate, hash string, payload appjobs.BulkUploadYouTubeClipsPayload) string {
 	return BuildBulkDriveDescription(cand.DisplayName(), cand.Subdir, hash, cand.Manifest, payload)
 }

@@ -31,7 +31,20 @@ func (m *SubtitleArtifactMaterializer) Materialize(ctx context.Context, in Subti
 		return nil, err
 	}
 
-	vErr := validateASSFile(localPath, in.ClipDurationMs)
+	vErr := ValidateASSFile(localPath, in.ClipDurationMs)
+	if vErr != nil {
+		// Safety net for an artifact written by an older revision or modified
+		// outside this process: restore the missing sections, then revalidate
+		// and hash what is actually on disk.
+		if repaired, repairErr := RepairASSFile(localPath, in.SubtitleStyleID, in.ClipDurationMs); repairErr == nil && repaired {
+			vErr = ValidateASSFile(localPath, in.ClipDurationMs)
+			if vErr == nil {
+				if repairedHash, _, hashErr := digest.SHA256File(localPath); hashErr == nil {
+					fileHash = repairedHash
+				}
+			}
+		}
+	}
 	validationErrorStr := ""
 	status := detail.SubtitleStatusReady
 	if vErr != nil {
@@ -128,11 +141,20 @@ func (m *SubtitleArtifactMaterializer) writeSubtitleFile(in SubtitleMaterializer
 		return "", "", fmt.Errorf("ass_materializer: mkdir: %w", err)
 	}
 	localPath := filepath.Join(localDir, fmt.Sprintf("%s.ass", cuesHash))
-	assContent := m.generateASSContent(in.TimedCues, in.SubtitleStyleID)
-	if err := os.WriteFile(localPath, []byte(assContent), 0644); err != nil {
+	assContent, err := CompileASSContent(in.TimedCues, in.SubtitleStyleID)
+	if err != nil {
+		return "", "", fmt.Errorf("ass_materializer: compile ASS: %w", err)
+	}
+	content := []byte(assContent)
+	if err := ValidateASSContent(content, in.ClipDurationMs); err != nil {
+		return "", "", fmt.Errorf("ass_materializer: invalid generated ASS: %w", err)
+	}
+	// Atomic replace: a concurrent retry or reader never observes a truncated
+	// artifact (which reads as "missing [Script Info]").
+	if err := WriteASSArtifact(localPath, content); err != nil {
 		return "", "", fmt.Errorf("ass_materializer: write file: %w", err)
 	}
-	return localPath, digest.SHA256Bytes([]byte(assContent)), nil
+	return localPath, digest.SHA256Bytes(content), nil
 }
 
 func buildSubtitleOutput(in SubtitleMaterializerInput, localPath, fileHash, cuesHashBytes, textHash, validationError string) *SubtitleMaterializerOutput {

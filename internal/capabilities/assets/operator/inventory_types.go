@@ -103,6 +103,16 @@ type AssetInspection struct {
 	// Locations are all known physical locations for this asset.
 	Locations []*asset.Location `json:"locations,omitempty"`
 
+	// DriveFileID is the canonical media_assets.drive_file_id for this asset.
+	// asset_locations carries the same identity for current rows, but a legacy
+	// location can exist with no web_view_link/external_id; the column is the
+	// fallback a preflight needs to project a usable drive_link.
+	//
+	// Process-local on purpose (archcheck media-identity invariant): identity
+	// stays the AssetID, the wire carries the projected drive_link, and this
+	// value never becomes a second source of truth across a boundary.
+	DriveFileID string `json:"-"`
+
 	// Processing contains the latest processing records per step.
 	Processing []asset.ProcessingRecord `json:"processing,omitempty"`
 

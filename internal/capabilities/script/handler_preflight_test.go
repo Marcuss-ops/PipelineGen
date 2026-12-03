@@ -252,11 +252,11 @@ func TestScriptPreflightMissingMediaWithoutDriveIsFatal(t *testing.T) {
 	}
 }
 
-// TestScriptPreflightDriveOnlyClipIsAWarning pins the other half of the
-// distinction: local media missing but a Drive copy registered is a degraded
-// path, reported as a warning that never turns the verdict green and never
-// blocks the submit.
-func TestScriptPreflightDriveOnlyClipIsAWarning(t *testing.T) {
+// TestScriptPreflightDriveOnlyClipIsResolvedWithoutWarning pins the Gratteri
+// r7 contract: local media missing but a resolvable Drive copy registered is a
+// supported location through the normal materialization flow. It is neither a
+// failure nor a stale warning.
+func TestScriptPreflightDriveOnlyClipIsResolvedWithoutWarning(t *testing.T) {
 	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
 		"clip-ok": {ClipID: "clip-ok", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 12000, TextTracks: 1,
 			LocalPath: "data/media/clips/general/yt_video_0_58_v1.mp4",
@@ -269,14 +269,11 @@ func TestScriptPreflightDriveOnlyClipIsAWarning(t *testing.T) {
 		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
-	for _, want := range []string{
-		`"ok":true`,
-		`"warnings":`,
-		"copia Drive disponibile: https://drive.google.com/file/d/abc/view",
-	} {
-		if !strings.Contains(body, want) {
-			t.Fatalf("body missing %q: %s", want, body)
-		}
+	if !strings.Contains(body, `"ok":true`) {
+		t.Fatalf("body is not ok: %s", body)
+	}
+	if strings.Contains(body, "copia Drive disponibile") || strings.Contains(body, `"warnings":`) {
+		t.Fatalf("a resolved Drive clip must not emit a location warning: %s", body)
 	}
 }
 

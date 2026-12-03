@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	script "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
-	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // ruleImageFanout certifies the image target policy. Query counts are
@@ -217,7 +216,7 @@ func ruleStockIsolation(spec Spec, result MediaResult) CheckResult {
 		}
 		for _, candidate := range seg.Assets.Candidates {
 			if stockBoundEntityOverlayCandidate(seg, candidate) ||
-				(exp.AllowEntityImageCandidates && strings.EqualFold(strings.TrimSpace(candidate.Provider), scriptpkg.VidRushProviderInternetImages) && strings.TrimSpace(candidate.Entity) != "") {
+				(exp.AllowEntityImageCandidates && strings.EqualFold(strings.TrimSpace(candidate.Provider), script.VidRushProviderInternetImages) && strings.TrimSpace(candidate.Entity) != "") {
 				continue
 			}
 			violations = append(violations, Violation{
@@ -241,9 +240,9 @@ func ruleStockIsolation(spec Spec, result MediaResult) CheckResult {
 // Accept only internet-image candidates whose entity name is present among
 // the segment's imageable semantic entities; all other provider candidates
 // remain a stock-isolation violation.
-func stockBoundEntityOverlayCandidate(seg ResultSegment, candidate scriptpkg.SegmentAssetCandidate) bool {
+func stockBoundEntityOverlayCandidate(seg ResultSegment, candidate script.SegmentAssetCandidate) bool {
 	provider := strings.ToLower(strings.TrimSpace(candidate.Provider))
-	if provider != scriptpkg.VidRushProviderInternetImages && provider != "media_manifest" {
+	if provider != script.VidRushProviderInternetImages && provider != "media_manifest" {
 		return false
 	}
 	entityName := strings.ToLower(strings.Join(strings.Fields(strings.TrimSpace(candidate.Entity)), " "))
@@ -264,7 +263,7 @@ func stockBoundEntityOverlayCandidate(seg ResultSegment, candidate scriptpkg.Seg
 		}
 	}
 	for _, entity := range seg.Insights.Entities {
-		if !scriptpkg.IsAnnotationEntityKind(scriptpkg.NormalizeAnnotationType(entity.Type)) {
+		if !script.IsAnnotationEntityKind(script.NormalizeAnnotationType(entity.Type)) {
 			continue
 		}
 		entityID := strings.TrimSpace(candidate.EntityID)

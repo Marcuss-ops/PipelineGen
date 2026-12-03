@@ -46,7 +46,7 @@ func (r *Runner) startFinalJobSplitPrepare(ctx context.Context, runID string, re
 		if finalJobPreparedID(receipt) != "" || finalJobReceiptSucceeded(receipt) || finalJobReceiptTerminal(receipt) {
 			return nil
 		}
-		if !(strings.EqualFold(strings.TrimSpace(receipt.Status), "PREPARE_INTENT") && receipt.Split) {
+		if !strings.EqualFold(strings.TrimSpace(receipt.Status), "PREPARE_INTENT") || !receipt.Split {
 			return nil
 		}
 	}
@@ -60,7 +60,9 @@ func (r *Runner) startFinalJobSplitPrepare(ctx context.Context, runID string, re
 		// guessing whether a PREPARE ever left this host.
 		intent := RemoteFinalJobResult{Status: "PREPARE_INTENT", Attempt: 1, Split: true}
 		result.RemoteFinalJob = &intent
-		r.checkpoint(ctx, runID, result)
+		// The checkpoint logs a failed save; the split path continues from the
+		// previous durable state instead of aborting the render.
+		_ = r.checkpoint(ctx, runID, result)
 	}
 	outcome := make(chan finalJobSplitOutcome, 1)
 	started := time.Now()
@@ -98,7 +100,7 @@ func (r *Runner) applyFinalJobSplitPrepare(ctx context.Context, runID string, re
 				// so the serial handoff owns this attempt without replaying it.
 				if receipt := result.RemoteFinalJob; receipt != nil && receipt.Split && strings.EqualFold(strings.TrimSpace(receipt.Status), "PREPARE_INTENT") {
 					result.RemoteFinalJob = nil
-					r.checkpoint(ctx, runID, result)
+					_ = r.checkpoint(ctx, runID, result)
 				}
 				return
 			}
@@ -138,7 +140,7 @@ func (r *Runner) applyFinalJobSplitPrepare(ctx context.Context, runID string, re
 	receipt.Timing.SplitOverlapMS = overlap.Milliseconds()
 	result.RemoteFinalJob = &receipt
 	recordFinalJobReport(ctx, &receipt)
-	r.checkpoint(ctx, runID, result)
+	_ = r.checkpoint(ctx, runID, result)
 	if r.log != nil {
 		r.log.Info("final_job split PREPARE accepted",
 			zap.String("run_id", runID),

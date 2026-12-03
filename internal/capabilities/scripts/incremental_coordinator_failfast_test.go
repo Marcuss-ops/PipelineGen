@@ -5,7 +5,6 @@ package scriptgeneration
 
 import (
 	"context"
-	"sync"
 	"testing"
 	"time"
 
@@ -20,7 +19,6 @@ import (
 // hold one nominated scene so the test can prove the barrier does not wait for
 // every enrichment after the early failure.
 type zeroImageEnricher struct {
-	mu           sync.Mutex
 	blockSceneID string
 	release      chan struct{}
 	entered      chan struct{}

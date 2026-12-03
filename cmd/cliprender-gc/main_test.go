@@ -20,7 +20,7 @@ func TestLoadActiveResumeRefsReadsJobPayloads(t *testing.T) {
 	if err != nil {
 		t.Fatalf("open sqlite: %v", err)
 	}
-	defer db.Close()
+	defer func() { _ = db.Close() }()
 	for _, ddl := range []string{
 		`CREATE TABLE jobs (id TEXT PRIMARY KEY, status TEXT NOT NULL)`,
 		`CREATE TABLE job_payloads (job_id TEXT PRIMARY KEY, payload TEXT NOT NULL)`,

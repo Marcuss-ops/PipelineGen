@@ -342,7 +342,7 @@ func TestLiveImageRetrievalJobPersistsAndReusesAssets(t *testing.T) {
 	// image count from the durable catalog without another provider request.
 	resetEntityImageCatalogCaches()
 	db = openPersistentEntityImageCatalog(t, dbPath)
-	defer db.Close()
+	defer func() { _ = db.Close() }()
 	repo = sqliteinfra.NewSQLiteEntityImageCatalogAdapter(db)
 	replayInput := liveJobInput(segmentID+"-replay", identity.CanonicalName)
 	replayInput.VidRushSegments[0].Text = identity.CanonicalName + " and related events"

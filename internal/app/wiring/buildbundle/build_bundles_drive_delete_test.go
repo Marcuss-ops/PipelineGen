@@ -43,8 +43,8 @@ func TestBuildOutboxBundle_WiresDriveDeleteHandler(t *testing.T) {
 	dbs, err := InitDatabases(context.Background(), cfg, log)
 	require.NoError(t, err, "initDatabases")
 	t.Cleanup(func() {
-		if dbs != nil && dbs.Main != nil {
-			_ = dbs.Main.Close()
+		if dbs != nil {
+			dbs.Close()
 		}
 	})
 

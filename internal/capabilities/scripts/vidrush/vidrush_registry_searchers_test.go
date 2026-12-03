@@ -184,10 +184,11 @@ func TestVidRushRegistryMediaResolverRunsConcurrentRequestsInParallel(t *testing
 			seen[query] = true
 		case <-timeout.C:
 			close(provider.release)
+			var drainErr error
 			for i := 0; i < 5; i++ {
-				<-done
+				drainErr = <-done
 			}
-			t.Fatalf("only %d/5 concurrent requests entered before release; searches are not parallel", len(seen))
+			t.Fatalf("only %d/5 concurrent requests entered before release; searches are not parallel: %v", len(seen), drainErr)
 		}
 	}
 	close(provider.release)

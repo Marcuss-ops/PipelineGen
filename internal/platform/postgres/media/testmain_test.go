@@ -39,17 +39,6 @@ func requireDestructiveTestDatabase(t *testing.T) {
 	pgtest.RequireDestructive(t)
 }
 
-// databaseNameFromDSN extracts the database component of a libpq-style DSN.
-func databaseNameFromDSN(dsn string) string {
-	return pgtest.DatabaseNameFromDSN(dsn)
-}
-
-// applyMediaMigrations applies the canonical ordered media migration sequence
-// through its checksum-verified ledger.
-func applyMediaMigrations(db *sql.DB) error {
-	return pgtest.ApplyMigrations(db)
-}
-
 // openMediaDB opens the live test database with the canonical media DDL
 // applied (no truncation), for tests that need a bespoke handle.
 func openMediaDB(t *testing.T, dsn string) (*sql.DB, error) {

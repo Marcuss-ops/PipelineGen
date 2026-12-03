@@ -310,11 +310,6 @@ const (
 	overlayGroupLocations        = "locations"
 	OverlayGroupImages           = "images"
 	overlayGroupBullets          = "bullets"
-	// overlayGroupDates caps the number/date card lane. Date cards are easy to
-	// extract and otherwise crowd out the entity/image lanes an editorial run
-	// actually asked for. The group is opt-in: an absent key preserves the
-	// historical per-scene MaxNumbers behavior.
-	overlayGroupDates = "dates"
 )
 
 // CloneOverlayGroupLimits copies the payload's per-group caps. The caps are

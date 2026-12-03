@@ -44,7 +44,7 @@ func (a *ScriptGeneratorAdapter) CheckHealth(ctx context.Context) error {
 	probeCtx, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
 	if !a.generator.GetClient().CheckHealth(probeCtx) {
-		return fmt.Errorf("Ollama is unavailable")
+		return fmt.Errorf("ollama is unavailable")
 	}
 	return nil
 }

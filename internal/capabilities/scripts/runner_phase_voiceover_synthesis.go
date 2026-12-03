@@ -171,7 +171,7 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 		if snapshot != nil {
 			func() {
 				defer checkpointDue.complete()
-				r.checkpoint(ctx, runID, snapshot)
+				_ = r.checkpoint(ctx, runID, snapshot)
 			}()
 		}
 

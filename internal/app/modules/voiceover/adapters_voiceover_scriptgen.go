@@ -68,10 +68,6 @@ const (
 	voiceoverTTSMaxAttempts    = 3
 	voiceoverTTSInitialBackoff = 250 * time.Millisecond
 	voiceoverTTSMaxBackoff     = 2 * time.Second
-
-	// defaultScriptgenTTSRate keeps unspecified narration at natural speed.
-	// Slower or faster delivery must be requested through output.tts_rate.
-	defaultScriptgenTTSRate = kernelaudio.DefaultTTSRate
 )
 
 // isRetryableVoiceoverTTS honors the per-item pipeline's own retryability

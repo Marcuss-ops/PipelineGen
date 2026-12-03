@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media/mediaconstants"
 )
 
 // AssemblyMediaContract is the SSOT for the technical stream identity.
@@ -41,8 +42,11 @@ const (
 	// restating the literals in its own package.
 	CanonicalWidth  = 1920
 	CanonicalHeight = 1080
-	CanonicalFPSNum = 24
-	CanonicalFPSDen = 1
+	// The frame grid comes from the media-constants contract, because
+	// BrainRust caps its inserts with the same numbers: a 25 fps audio
+	// master against a 24 fps video grid is a lip-sync break.
+	CanonicalFPSNum = mediaconstants.CanonicalFPSNum
+	CanonicalFPSDen = mediaconstants.CanonicalFPSDen
 
 	// V1 remains frozen for compatibility with existing assets.
 	AssemblyMediaContractID      = "VELOX_ASSEMBLY_READY_V1"

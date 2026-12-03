@@ -1,0 +1,1467 @@
+{
+  "video_id": "h3DQGJ1AfR0",
+  "job_id": "job_1796298941777253470_4a5a1056",
+  "requested": 75,
+  "ack": {
+    "job_id": {
+      "id": "job_1796298941777253470_4a5a1056",
+      "type": "youtube_clip.extract",
+      "status": "QUEUED",
+      "priority": 0,
+      "payload": {
+        "concurrency": 3,
+        "destination": {
+          "create_subfolder": false,
+          "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        "force_keyframes": true,
+        "keep_audio": true,
+        "segments": [
+          {
+            "category": "stock",
+            "end": "00:00:04",
+            "name": "Contorno intervista 00:00:00-00:00:04",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:00",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:00-00:00:04.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:08",
+            "name": "Contorno intervista 00:00:04-00:00:08",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:04",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:04-00:00:08.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:12",
+            "name": "Contorno intervista 00:00:08-00:00:12",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:08",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:08-00:00:12.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:16",
+            "name": "Contorno intervista 00:00:12-00:00:16",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:12",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:12-00:00:16.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:20",
+            "name": "Contorno intervista 00:00:16-00:00:20",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:16",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:16-00:00:20.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:24",
+            "name": "Contorno intervista 00:00:20-00:00:24",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:20",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:20-00:00:24.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:28",
+            "name": "Contorno intervista 00:00:24-00:00:28",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:24",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:24-00:00:28.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:32",
+            "name": "Contorno intervista 00:00:28-00:00:32",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:28",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:28-00:00:32.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:36",
+            "name": "Contorno intervista 00:00:32-00:00:36",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:32",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:32-00:00:36.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:40",
+            "name": "Contorno intervista 00:00:36-00:00:40",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:36",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:36-00:00:40.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:44",
+            "name": "Contorno intervista 00:00:40-00:00:44",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:40",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:40-00:00:44.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:48",
+            "name": "Contorno intervista 00:00:44-00:00:48",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:44",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:44-00:00:48.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:52",
+            "name": "Contorno intervista 00:00:48-00:00:52",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:48",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:48-00:00:52.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:00:56",
+            "name": "Contorno intervista 00:00:52-00:00:56",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:52",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:52-00:00:56.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:01:00",
+            "name": "Contorno intervista 00:00:56-00:01:00",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:00:56",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 1 (00:00:00-00:01:00), finestra 00:00:56-00:01:00.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 1 (00:00:00-00:01:00)",
+              "minuto 0"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:04",
+            "name": "Contorno intervista 00:10:00-00:10:04",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:00",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:00-00:10:04.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:08",
+            "name": "Contorno intervista 00:10:04-00:10:08",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:04",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:04-00:10:08.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:12",
+            "name": "Contorno intervista 00:10:08-00:10:12",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:08",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:08-00:10:12.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:16",
+            "name": "Contorno intervista 00:10:12-00:10:16",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:12",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:12-00:10:16.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:20",
+            "name": "Contorno intervista 00:10:16-00:10:20",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:16",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:16-00:10:20.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:24",
+            "name": "Contorno intervista 00:10:20-00:10:24",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:20",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:20-00:10:24.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:28",
+            "name": "Contorno intervista 00:10:24-00:10:28",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:24",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:24-00:10:28.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:32",
+            "name": "Contorno intervista 00:10:28-00:10:32",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:28",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:28-00:10:32.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:36",
+            "name": "Contorno intervista 00:10:32-00:10:36",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:32",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:32-00:10:36.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:40",
+            "name": "Contorno intervista 00:10:36-00:10:40",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:36",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:36-00:10:40.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:44",
+            "name": "Contorno intervista 00:10:40-00:10:44",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:40",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:40-00:10:44.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:48",
+            "name": "Contorno intervista 00:10:44-00:10:48",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:44",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:44-00:10:48.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:52",
+            "name": "Contorno intervista 00:10:48-00:10:52",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:48",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:48-00:10:52.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:10:56",
+            "name": "Contorno intervista 00:10:52-00:10:56",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:52",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:52-00:10:56.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:11:00",
+            "name": "Contorno intervista 00:10:56-00:11:00",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:10:56",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 2 (00:10:00-00:11:00), finestra 00:10:56-00:11:00.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 2 (00:10:00-00:11:00)",
+              "minuto 10"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:04",
+            "name": "Contorno intervista 00:20:00-00:20:04",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:00",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:00-00:20:04.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:08",
+            "name": "Contorno intervista 00:20:04-00:20:08",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:04",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:04-00:20:08.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:12",
+            "name": "Contorno intervista 00:20:08-00:20:12",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:08",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:08-00:20:12.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:16",
+            "name": "Contorno intervista 00:20:12-00:20:16",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:12",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:12-00:20:16.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:20",
+            "name": "Contorno intervista 00:20:16-00:20:20",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:16",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:16-00:20:20.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:24",
+            "name": "Contorno intervista 00:20:20-00:20:24",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:20",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:20-00:20:24.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:28",
+            "name": "Contorno intervista 00:20:24-00:20:28",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:24",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:24-00:20:28.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:32",
+            "name": "Contorno intervista 00:20:28-00:20:32",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:28",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:28-00:20:32.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:36",
+            "name": "Contorno intervista 00:20:32-00:20:36",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:32",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:32-00:20:36.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:40",
+            "name": "Contorno intervista 00:20:36-00:20:40",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:36",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:36-00:20:40.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:44",
+            "name": "Contorno intervista 00:20:40-00:20:44",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:40",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:40-00:20:44.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:48",
+            "name": "Contorno intervista 00:20:44-00:20:48",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:44",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:44-00:20:48.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:52",
+            "name": "Contorno intervista 00:20:48-00:20:52",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:48",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:48-00:20:52.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:20:56",
+            "name": "Contorno intervista 00:20:52-00:20:56",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:52",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:52-00:20:56.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:21:00",
+            "name": "Contorno intervista 00:20:56-00:21:00",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:20:56",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 3 (00:20:00-00:21:00), finestra 00:20:56-00:21:00.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 3 (00:20:00-00:21:00)",
+              "minuto 20"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:04",
+            "name": "Contorno intervista 00:30:00-00:30:04",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:00",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:00-00:30:04.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:08",
+            "name": "Contorno intervista 00:30:04-00:30:08",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:04",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:04-00:30:08.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:12",
+            "name": "Contorno intervista 00:30:08-00:30:12",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:08",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:08-00:30:12.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:16",
+            "name": "Contorno intervista 00:30:12-00:30:16",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:12",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:12-00:30:16.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:20",
+            "name": "Contorno intervista 00:30:16-00:30:20",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:16",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:16-00:30:20.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:24",
+            "name": "Contorno intervista 00:30:20-00:30:24",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:20",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:20-00:30:24.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:28",
+            "name": "Contorno intervista 00:30:24-00:30:28",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:24",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:24-00:30:28.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:32",
+            "name": "Contorno intervista 00:30:28-00:30:32",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:28",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:28-00:30:32.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:36",
+            "name": "Contorno intervista 00:30:32-00:30:36",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:32",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:32-00:30:36.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:40",
+            "name": "Contorno intervista 00:30:36-00:30:40",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:36",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:36-00:30:40.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:44",
+            "name": "Contorno intervista 00:30:40-00:30:44",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:40",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:40-00:30:44.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:48",
+            "name": "Contorno intervista 00:30:44-00:30:48",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:44",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:44-00:30:48.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:52",
+            "name": "Contorno intervista 00:30:48-00:30:52",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:48",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:48-00:30:52.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:30:56",
+            "name": "Contorno intervista 00:30:52-00:30:56",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:52",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:52-00:30:56.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:31:00",
+            "name": "Contorno intervista 00:30:56-00:31:00",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:30:56",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 4 (00:30:00-00:31:00), finestra 00:30:56-00:31:00.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 4 (00:30:00-00:31:00)",
+              "minuto 30"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:04",
+            "name": "Contorno intervista 00:40:00-00:40:04",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:00",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:00-00:40:04.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:08",
+            "name": "Contorno intervista 00:40:04-00:40:08",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:04",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:04-00:40:08.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:12",
+            "name": "Contorno intervista 00:40:08-00:40:12",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:08",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:08-00:40:12.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:16",
+            "name": "Contorno intervista 00:40:12-00:40:16",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:12",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:12-00:40:16.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:20",
+            "name": "Contorno intervista 00:40:16-00:40:20",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:16",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:16-00:40:20.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:24",
+            "name": "Contorno intervista 00:40:20-00:40:24",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:20",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:20-00:40:24.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:28",
+            "name": "Contorno intervista 00:40:24-00:40:28",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:24",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:24-00:40:28.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:32",
+            "name": "Contorno intervista 00:40:28-00:40:32",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:28",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:28-00:40:32.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:36",
+            "name": "Contorno intervista 00:40:32-00:40:36",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:32",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:32-00:40:36.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:40",
+            "name": "Contorno intervista 00:40:36-00:40:40",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:36",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:36-00:40:40.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:44",
+            "name": "Contorno intervista 00:40:40-00:40:44",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:40",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:40-00:40:44.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:48",
+            "name": "Contorno intervista 00:40:44-00:40:48",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:44",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:44-00:40:48.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:52",
+            "name": "Contorno intervista 00:40:48-00:40:52",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:48",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:48-00:40:52.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:40:56",
+            "name": "Contorno intervista 00:40:52-00:40:56",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:52",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:52-00:40:56.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          },
+          {
+            "category": "stock",
+            "end": "00:41:00",
+            "name": "Contorno intervista 00:40:56-00:41:00",
+            "source_channel": "MaxiProcesso",
+            "source_title": "intervista di Salvatore Totuccio Contorno",
+            "start": "00:40:56",
+            "summary": "Clip stock da 4 secondi per montaggio: intervista integrale a Salvatore Totuccio Contorno (intervista di Salvatore Totuccio Contorno, MaxiProcesso). parte 5 (00:40:00-00:41:00), finestra 00:40:56-00:41:00.",
+            "topics": [
+              "Totuccio Contorno",
+              "Salvatore Contorno",
+              "maxiprocesso",
+              "De Gennaro",
+              "mafia",
+              "depistaggio",
+              "parte 5 (00:40:00-00:41:00)",
+              "minuto 40"
+            ]
+          }
+        ],
+        "strategy": "verify",
+        "url": "https://www.youtube.com/watch?v=h3DQGJ1AfR0",
+        "write_summary": true
+      },
+      "progress": 0,
+      "retry_count": 0,
+      "max_retries": 2,
+      "revision": 0,
+      "correlation_id": "20261203-115541-d0cc1133385f5c57",
+      "created_at": "2026-12-03T11:55:41.776595675Z",
+      "updated_at": "2026-12-03T11:55:41.776595675Z",
+      "scheduling": {
+        "job_type": "youtube_clip.extract",
+        "available_at": "2026-12-03T11:55:41.776595675Z",
+        "priority": 0
+      },
+      "root_job_id": "job_1796298941777253470_4a5a1056"
+    },
+    "message": "YouTube clip extraction job enqueued.",
+    "ok": true
+  }
+}

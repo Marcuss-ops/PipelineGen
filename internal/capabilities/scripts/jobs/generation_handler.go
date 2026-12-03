@@ -152,6 +152,65 @@ func checkPipelineCtx(ctx context.Context, logger *zap.Logger, phase string) err
 	return nil
 }
 
+// loadRunForJob resolves the canonical run for this job through the run
+// ledger, repairs the job_id correlation when a fast worker claimed the job
+// before the submission transaction persisted it, and advances a fresh run to
+// the running stage. A nil repo returns nil: the ledger is optional here.
+func (h *GenerateJobHandler) loadRunForJob(ctx context.Context, j *job.Job) *scriptgen.GenerationRun {
+	if h.runRepo == nil {
+		return nil
+	}
+	run, lookupErr := h.runRepo.GetByJobID(ctx, j.ID)
+	noteRunLedgerFailure(h.log, "get_by_job_id", j.ID, lookupErr)
+	if run == nil && j != nil && j.CorrelationID != "" {
+		run = h.recoverRunByIdempotencyKey(ctx, j)
+	}
+	// The HTTP starter creates the run before the job is committed; the
+	// worker is the owner of the execution lifecycle thereafter. Only a fresh
+	// run starts at scene generation. On retries, preserve the durable stage:
+	// replacing CORE_READY (or a failed-stage checkpoint) here makes
+	// ExecuteWithContext replay completed work, including voiceover and overlay
+	// rendering.
+	if run != nil && run.Status == scriptgen.RunStatusPending && h.runRepo != nil {
+		noteRunLedgerFailure(h.log, "stage_running", run.ID,
+			h.runRepo.UpdateStage(ctx, run.ID, scriptgen.RunStatusRunning, scriptgen.StageGeneratingSceneText))
+	}
+	return run
+}
+
+// recoverRunByIdempotencyKey resolves the run by the durable Idempotency-Key
+// correlation. The submission transaction commits the job before the HTTP
+// handler can persist the canonical run job_id, so a fast worker may claim
+// this job in the small correlation window; the submission service mirrors
+// Idempotency-Key into job.CorrelationID, which is the deterministic
+// fallback instead of bypassing the canonical run ledger.
+func (h *GenerateJobHandler) recoverRunByIdempotencyKey(ctx context.Context, j *job.Job) *scriptgen.GenerationRun {
+	finder, ok := h.runRepo.(interface {
+		GetByIdempotencyKey(context.Context, string) (*scriptgen.GenerationRun, error)
+	})
+	if !ok {
+		return nil
+	}
+	run, idemErr := finder.GetByIdempotencyKey(ctx, j.CorrelationID)
+	noteRunLedgerFailure(h.log, "get_by_idempotency_key", j.CorrelationID, idemErr)
+	if run == nil || run.JobID != "" {
+		return run
+	}
+	setter, ok := h.runRepo.(interface {
+		SetJobID(context.Context, string, string) error
+	})
+	if !ok {
+		return run
+	}
+	// Best-effort self-healing: the worker already has the authoritative job
+	// ID, so close the race for retries and GET /full without changing
+	// execution semantics. The write is still surfaced when it fails: a lost
+	// correlation is a searchable defect, not an unknown one.
+	noteRunLedgerFailure(h.log, "set_job_id", run.ID, setter.SetJobID(ctx, run.ID, j.ID))
+	run.JobID = j.ID
+	return run
+}
+
 // Handle is the queue-worker entry point. It decodes the envelope
 // and delegates to the GenerationDispatcher. The dispatcher routes
 // single-item envelopes to the SingleGenerationExecutor and
@@ -167,50 +226,7 @@ func (h *GenerateJobHandler) Handle(
 	if err := checkPipelineCtx(ctx, h.log, "handler-entry"); err != nil {
 		return nil, err
 	}
-	var run *scriptgen.GenerationRun
-	if h.runRepo != nil {
-		var lookupErr error
-		run, lookupErr = h.runRepo.GetByJobID(ctx, j.ID)
-		noteRunLedgerFailure(h.log, "get_by_job_id", j.ID, lookupErr)
-		// The submission transaction commits the job before the HTTP handler
-		// can persist the canonical run job_id. A fast worker may therefore claim
-		// this job in the small correlation window. The submission service
-		// mirrors Idempotency-Key into job.CorrelationID, so use that durable
-		// identity as the deterministic fallback instead of bypassing the
-		// canonical run ledger.
-		if run == nil && j != nil && j.CorrelationID != "" {
-			if finder, ok := h.runRepo.(interface {
-				GetByIdempotencyKey(context.Context, string) (*scriptgen.GenerationRun, error)
-			}); ok {
-				var idemErr error
-				run, idemErr = finder.GetByIdempotencyKey(ctx, j.CorrelationID)
-				noteRunLedgerFailure(h.log, "get_by_idempotency_key", j.CorrelationID, idemErr)
-				if run != nil && run.JobID == "" {
-					if setter, ok := h.runRepo.(interface {
-						SetJobID(context.Context, string, string) error
-					}); ok {
-						// Best-effort self-healing: the worker already has the
-						// authoritative job ID, so close the race for retries and
-						// GET /full without changing execution semantics. The write is
-						// still surfaced when it fails: a lost correlation is a
-						// searchable defect, not an unknown one.
-						noteRunLedgerFailure(h.log, "set_job_id", run.ID, setter.SetJobID(ctx, run.ID, j.ID))
-						run.JobID = j.ID
-					}
-				}
-			}
-		}
-		if run != nil && run.Status == scriptgen.RunStatusPending {
-			// The HTTP starter creates the run before the job is committed;
-			// the worker is the owner of the execution lifecycle thereafter.
-			// Only a fresh run starts at scene generation. On retries, preserve
-			// the durable stage: replacing CORE_READY (or a failed-stage
-			// checkpoint) here makes ExecuteWithContext replay completed work,
-			// including voiceover and overlay rendering.
-			noteRunLedgerFailure(h.log, "stage_running", run.ID,
-				h.runRepo.UpdateStage(ctx, run.ID, scriptgen.RunStatusRunning, scriptgen.StageGeneratingSceneText))
-		}
-	}
+	run := h.loadRunForJob(ctx, j)
 
 	env, err := domainScript.DecodeEnvelopeV2(j.Payload)
 	if err != nil {

@@ -160,10 +160,14 @@ func (a *translationApplier) apply(ctx context.Context, item translationWork, va
 	// workers may apply their completed values while SQLite persists this
 	// immutable snapshot.
 	if snapshot != nil {
+		var envelopeErr error
 		func() {
 			defer a.gate.complete()
-			a.runner.saveTranslationUnitEnvelope(ctx, a.runID, snapshot)
+			envelopeErr = a.runner.saveTranslationUnitEnvelope(ctx, a.runID, snapshot)
 		}()
+		if envelopeErr != nil {
+			return fmt.Errorf("save translation unit envelope: %w", envelopeErr)
+		}
 	}
 	return nil
 }

@@ -40,72 +40,104 @@ func StyleParams(style *scriptpkg.OverlayStyleSpec) map[string]any {
 		return nil
 	}
 	params := map[string]any{}
-	if len(style.Color) > 0 {
-		fill := rgbaHex(style.Color)
-		params["color"] = append([]float64(nil), style.Color...)
-		params["fill"] = fill
-		params["style"] = map[string]any{"fill": fill}
-	}
-	if style.Size != nil {
-		if style.Size.Width != nil {
-			params["box_width"] = *style.Size.Width
-			params["width"] = *style.Size.Width
-		}
-		if style.Size.Height != nil {
-			params["box_height"] = *style.Size.Height
-			params["height"] = *style.Size.Height
-		}
-		if style.Size.FontSize != nil {
-			params["style"] = mergeStyleParam(params["style"], map[string]any{"font_size": *style.Size.FontSize})
-			params["font_size_px"] = *style.Size.FontSize
-		}
-	}
+	applyStyleColor(params, style.Color)
+	applyStyleSize(params, style.Size)
 	if style.FontFamily != "" {
 		params["font_family"] = style.FontFamily
 	}
-	if background := style.CardBackground; background != nil {
-		plate := map[string]any{"color": background.Color}
-		if background.Opacity != nil {
-			plate["opacity"] = *background.Opacity
-		}
-		if background.Radius != nil {
-			plate["radius"] = *background.Radius
-		}
-		if len(background.Padding) > 0 {
-			plate["padding"] = append([]float64(nil), background.Padding...)
-		}
-		if background.Stroke != nil {
-			plate["stroke"] = map[string]any{
-				"color": background.Stroke.Color,
-				"width": background.Stroke.Width,
-			}
-		}
-		if background.Shadow != nil {
-			shadow := map[string]any{}
-			if background.Shadow.Color != "" {
-				shadow["color"] = background.Shadow.Color
-			}
-			if background.Shadow.Opacity != nil {
-				shadow["opacity"] = *background.Shadow.Opacity
-			}
-			if background.Shadow.Blur != nil {
-				shadow["blur"] = *background.Shadow.Blur
-			}
-			if len(background.Shadow.Offset) == 2 {
-				shadow["offset"] = append([]float64(nil), background.Shadow.Offset...)
-			}
-			plate["shadow"] = shadow
-		}
-		if len(background.Motions) > 0 {
-			plate["motions"] = append([]string(nil), background.Motions...)
-		}
-		params["style"] = mergeStyleParam(params["style"], map[string]any{"background": plate})
+	applyCardBackground(params, style.CardBackground)
+	applyGlowParams(params, style)
+	applyCursorParams(params, style.Cursor)
+	applyTransitionParams(params, style.TransitionIn)
+	applyImageParams(params, style.Image)
+	applyTextShadowParams(params, style.Shadow)
+	return params
+}
+
+func applyStyleColor(params map[string]any, color []float64) {
+	if len(color) == 0 {
+		return
 	}
-	// Explicit zero disables the effect. The renderer consumes the zero in
-	// applyTextRuntimeOverrides and clears the preset/role effect there; omitting
-	// the key instead would let the phrase preset's glow (42) and stroke (3.5)
-	// survive a payload that asked for neither. GlowColor is independent of the
-	// radius: a color-only override recolors an existing motion/preset glow.
+	fill := rgbaHex(color)
+	params["color"] = append([]float64(nil), color...)
+	params["fill"] = fill
+	params["style"] = map[string]any{"fill": fill}
+}
+
+func applyStyleSize(params map[string]any, size *scriptpkg.OverlaySizeSpec) {
+	if size == nil {
+		return
+	}
+	if size.Width != nil {
+		params["box_width"] = *size.Width
+		params["width"] = *size.Width
+	}
+	if size.Height != nil {
+		params["box_height"] = *size.Height
+		params["height"] = *size.Height
+	}
+	if size.FontSize != nil {
+		params["style"] = mergeStyleParam(params["style"], map[string]any{"font_size": *size.FontSize})
+		params["font_size_px"] = *size.FontSize
+	}
+}
+
+func applyCardBackground(params map[string]any, background *scriptpkg.OverlayCardBackgroundSpec) {
+	if background == nil {
+		return
+	}
+	plate := map[string]any{"color": background.Color}
+	if background.Opacity != nil {
+		plate["opacity"] = *background.Opacity
+	}
+	if background.Radius != nil {
+		plate["radius"] = *background.Radius
+	}
+	if len(background.Padding) > 0 {
+		plate["padding"] = append([]float64(nil), background.Padding...)
+	}
+	if background.Stroke != nil {
+		plate["stroke"] = map[string]any{
+			"color": background.Stroke.Color,
+			"width": background.Stroke.Width,
+		}
+	}
+	if shadow := cardBackgroundShadow(background.Shadow); shadow != nil {
+		plate["shadow"] = shadow
+	}
+	if len(background.Motions) > 0 {
+		plate["motions"] = append([]string(nil), background.Motions...)
+	}
+	params["style"] = mergeStyleParam(params["style"], map[string]any{"background": plate})
+}
+
+func cardBackgroundShadow(spec *scriptpkg.OverlayCardBackgroundShadowSpec) map[string]any {
+	if spec == nil {
+		return nil
+	}
+	shadow := map[string]any{}
+	if spec.Color != "" {
+		shadow["color"] = spec.Color
+	}
+	if spec.Opacity != nil {
+		shadow["opacity"] = *spec.Opacity
+	}
+	if spec.Blur != nil {
+		shadow["blur"] = *spec.Blur
+	}
+	if len(spec.Offset) == 2 {
+		shadow["offset"] = append([]float64(nil), spec.Offset...)
+	}
+	return shadow
+}
+
+// applyGlowParams projects the glow, tracking and stroke sizes. An explicit
+// zero disables the effect: the renderer consumes the zero in
+// applyTextRuntimeOverrides and clears the preset/role effect there, while
+// omitting the key would let the phrase preset's glow (42) and stroke (3.5)
+// survive a payload that asked for neither. GlowColor is independent of the
+// radius: a color-only override recolors an existing motion/preset glow.
+func applyGlowParams(params map[string]any, style *scriptpkg.OverlayStyleSpec) {
 	if style.GlowSize != nil {
 		params["glow_size"] = *style.GlowSize
 	}
@@ -126,128 +158,167 @@ func StyleParams(style *scriptpkg.OverlayStyleSpec) map[string]any {
 	if style.StrokeSize != nil {
 		params["stroke_size"] = *style.StrokeSize
 	}
-	if cursor := style.Cursor; cursor != nil {
-		if cursor.Color != "" {
-			params["cursor_color"] = cursor.Color
-		}
-		if cursor.Width != nil {
-			params["cursor_width_px"] = *cursor.Width
-		}
-		if cursor.Height != nil {
-			params["cursor_height_px"] = *cursor.Height
-		}
-		if cursor.Blink != nil {
-			params["cursor_blink"] = *cursor.Blink
-		}
+}
+
+func applyCursorParams(params map[string]any, cursor *scriptpkg.OverlayCursorStyleSpec) {
+	if cursor == nil {
+		return
 	}
-	if style.TransitionIn != nil && strings.TrimSpace(style.TransitionIn.Preset) != "" {
-		animation := map[string]any{"preset": style.TransitionIn.Preset}
-		if style.TransitionIn.DurationFrames > 0 {
-			animation["enter"] = map[string]any{"duration_frames": style.TransitionIn.DurationFrames}
-		}
-		params["animation"] = animation
+	if cursor.Color != "" {
+		params["cursor_color"] = cursor.Color
 	}
-	if image := style.Image; image != nil {
-		if image.Width != nil {
-			params["image_width"] = *image.Width
-		}
-		if image.Height != nil {
-			params["image_height"] = *image.Height
-		}
-		if image.PositionX != nil {
-			params["image_position_x"] = *image.PositionX
-		}
-		if image.PositionY != nil {
-			params["image_position_y"] = *image.PositionY
-		}
-		if image.Radius != nil {
-			params["image_radius"] = *image.Radius
-		}
-		if image.Bounded != nil {
-			params["image_bounded"] = *image.Bounded
-		}
-		if image.Fit != "" {
-			params["image_fit"] = image.Fit
-		}
-		if image.Glow != nil {
-			radius, intensity, color := 24.0, 0.25, "#FFFFFF"
-			if image.Glow.Radius != nil {
-				radius = *image.Glow.Radius
-			}
-			if image.Glow.Intensity != nil {
-				intensity = *image.Glow.Intensity
-			}
-			if image.Glow.Color != "" {
-				color = image.Glow.Color
-			}
-			if radius > 0 && intensity > 0 {
-				params["image_glow_radius"] = radius
-				params["image_glow_intensity"] = intensity
-				params["image_glow_color"] = color
-			}
-		}
-		if image.Border != nil {
-			params["image_border_width"] = image.Border.Width
-			if image.Border.Color != "" {
-				params["image_border_color"] = image.Border.Color
-			}
-			if image.Border.Radius != nil {
-				params["image_border_radius"] = *image.Border.Radius
-			}
-		}
-		if image.Stroke != nil {
-			params["image_stroke_width"] = image.Stroke.Width
-			if image.Stroke.Color != "" {
-				params["image_stroke_color"] = image.Stroke.Color
-			}
-		}
-		if image.Shadow != nil {
-			params["image_shadow_enabled"] = image.Shadow.Enabled
-			if image.Shadow.Color != "" {
-				params["image_shadow_color"] = image.Shadow.Color
-			}
-			if image.Shadow.Opacity != nil {
-				params["image_shadow_opacity"] = *image.Shadow.Opacity
-			}
-			if image.Shadow.Blur != nil {
-				// Keep the flat override inside the same native GPU range as the
-				// capped Frame; frameFromImageParams would otherwise overwrite
-				// the 10 px Frame value with the larger flat one.
-				params["image_shadow_blur"] = *image.Shadow.Blur
-			}
-			if len(image.Shadow.Offset) >= 1 {
-				params["image_shadow_offset_x"] = image.Shadow.Offset[0]
-			}
-			if len(image.Shadow.Offset) >= 2 {
-				params["image_shadow_offset_y"] = image.Shadow.Offset[1]
-			}
-		}
+	if cursor.Width != nil {
+		params["cursor_width_px"] = *cursor.Width
 	}
-	if style.Shadow != nil {
-		opacity, blur, offsetX, offsetY := 0.7, 8.0, 0.0, 4.0
-		if !style.Shadow.Enabled {
-			opacity, blur, offsetX, offsetY = 0, 0, 0, 0
-		}
-		if style.Shadow.Opacity != nil {
-			opacity = *style.Shadow.Opacity
-		}
-		if style.Shadow.Blur != nil {
-			blur = *style.Shadow.Blur
-		}
-		if len(style.Shadow.Offset) >= 2 {
-			offsetX, offsetY = style.Shadow.Offset[0], style.Shadow.Offset[1]
-		}
-		shadow := map[string]any{}
-		if style.Shadow.Color != "" {
-			shadow["color"] = style.Shadow.Color
-		}
-		shadow["opacity"], shadow["blur"] = opacity, blur
-		shadow["offset"] = []float64{offsetX, offsetY}
-		params["style"] = mergeStyleParam(params["style"], map[string]any{"shadow": shadow})
-		params["shadow_opacity"], params["shadow_blur_px"] = opacity, blur
-		params["shadow_offset_x_px"], params["shadow_offset_y_px"] = offsetX, offsetY
+	if cursor.Height != nil {
+		params["cursor_height_px"] = *cursor.Height
 	}
-	return params
+	if cursor.Blink != nil {
+		params["cursor_blink"] = *cursor.Blink
+	}
+}
+
+func applyTransitionParams(params map[string]any, transition *scriptpkg.OverlayTransitionSpec) {
+	if transition == nil || strings.TrimSpace(transition.Preset) == "" {
+		return
+	}
+	animation := map[string]any{"preset": transition.Preset}
+	if transition.DurationFrames > 0 {
+		animation["enter"] = map[string]any{"duration_frames": transition.DurationFrames}
+	}
+	params["animation"] = animation
+}
+
+func applyImageParams(params map[string]any, image *scriptpkg.OverlayImageStyleSpec) {
+	if image == nil {
+		return
+	}
+	applyImageGeometry(params, image)
+	applyImageGlow(params, image.Glow)
+	applyImageBorder(params, image.Border)
+	applyImageStroke(params, image.Stroke)
+	applyImageShadow(params, image.Shadow)
+}
+
+func applyImageGeometry(params map[string]any, image *scriptpkg.OverlayImageStyleSpec) {
+	if image.Width != nil {
+		params["image_width"] = *image.Width
+	}
+	if image.Height != nil {
+		params["image_height"] = *image.Height
+	}
+	if image.PositionX != nil {
+		params["image_position_x"] = *image.PositionX
+	}
+	if image.PositionY != nil {
+		params["image_position_y"] = *image.PositionY
+	}
+	if image.Radius != nil {
+		params["image_radius"] = *image.Radius
+	}
+	if image.Bounded != nil {
+		params["image_bounded"] = *image.Bounded
+	}
+	if image.Fit != "" {
+		params["image_fit"] = image.Fit
+	}
+}
+
+func applyImageGlow(params map[string]any, glow *scriptpkg.OverlayImageGlowSpec) {
+	if glow == nil {
+		return
+	}
+	radius, intensity, color := 24.0, 0.25, "#FFFFFF"
+	if glow.Radius != nil {
+		radius = *glow.Radius
+	}
+	if glow.Intensity != nil {
+		intensity = *glow.Intensity
+	}
+	if glow.Color != "" {
+		color = glow.Color
+	}
+	if radius > 0 && intensity > 0 {
+		params["image_glow_radius"] = radius
+		params["image_glow_intensity"] = intensity
+		params["image_glow_color"] = color
+	}
+}
+
+func applyImageBorder(params map[string]any, border *scriptpkg.OverlayImageBorder) {
+	if border == nil {
+		return
+	}
+	params["image_border_width"] = border.Width
+	if border.Color != "" {
+		params["image_border_color"] = border.Color
+	}
+	if border.Radius != nil {
+		params["image_border_radius"] = *border.Radius
+	}
+}
+
+func applyImageStroke(params map[string]any, stroke *scriptpkg.OverlayImageStroke) {
+	if stroke == nil {
+		return
+	}
+	params["image_stroke_width"] = stroke.Width
+	if stroke.Color != "" {
+		params["image_stroke_color"] = stroke.Color
+	}
+}
+
+func applyImageShadow(params map[string]any, shadow *scriptpkg.OverlayShadowSpec) {
+	if shadow == nil {
+		return
+	}
+	params["image_shadow_enabled"] = shadow.Enabled
+	if shadow.Color != "" {
+		params["image_shadow_color"] = shadow.Color
+	}
+	if shadow.Opacity != nil {
+		params["image_shadow_opacity"] = *shadow.Opacity
+	}
+	if shadow.Blur != nil {
+		// Keep the flat override inside the same native GPU range as the
+		// capped Frame; frameFromImageParams would otherwise overwrite the
+		// 10 px Frame value with the larger flat one.
+		params["image_shadow_blur"] = *shadow.Blur
+	}
+	if len(shadow.Offset) >= 1 {
+		params["image_shadow_offset_x"] = shadow.Offset[0]
+	}
+	if len(shadow.Offset) >= 2 {
+		params["image_shadow_offset_y"] = shadow.Offset[1]
+	}
+}
+
+func applyTextShadowParams(params map[string]any, shadow *scriptpkg.OverlayShadowSpec) {
+	if shadow == nil {
+		return
+	}
+	opacity, blur, offsetX, offsetY := 0.7, 8.0, 0.0, 4.0
+	if !shadow.Enabled {
+		opacity, blur, offsetX, offsetY = 0, 0, 0, 0
+	}
+	if shadow.Opacity != nil {
+		opacity = *shadow.Opacity
+	}
+	if shadow.Blur != nil {
+		blur = *shadow.Blur
+	}
+	if len(shadow.Offset) >= 2 {
+		offsetX, offsetY = shadow.Offset[0], shadow.Offset[1]
+	}
+	resolved := map[string]any{}
+	if shadow.Color != "" {
+		resolved["color"] = shadow.Color
+	}
+	resolved["opacity"], resolved["blur"] = opacity, blur
+	resolved["offset"] = []float64{offsetX, offsetY}
+	params["style"] = mergeStyleParam(params["style"], map[string]any{"shadow": resolved})
+	params["shadow_opacity"], params["shadow_blur_px"] = opacity, blur
+	params["shadow_offset_x_px"], params["shadow_offset_y_px"] = offsetX, offsetY
 }
 
 // ImageFrame projects border, stroke, shadow and radius styling to a plan item.

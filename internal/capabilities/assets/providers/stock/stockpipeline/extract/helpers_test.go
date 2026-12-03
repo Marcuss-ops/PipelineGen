@@ -11,7 +11,6 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/acquisition"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/core"
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/plan"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
 )
 
@@ -141,19 +140,6 @@ func newRealishFakeLocalFS() *fakeLocalFS {
 	}
 }
 
-type mockCutter struct {
-	lastReq core.CutRequest
-	res     core.CutBatchResult
-	err     error
-	called  int
-}
-
-func (m *mockCutter) Cut(ctx context.Context, req core.CutRequest) (core.CutBatchResult, error) {
-	m.called++
-	m.lastReq = req
-	return m.res, m.err
-}
-
 type fakeStepRunner struct {
 	runInput *core.RunInput
 	cfg      core.OrchestratorConfig
@@ -181,28 +167,6 @@ func (f *fakeStepRunner) Log() *zap.Logger                                      
 func (f *fakeStepRunner) LocalFS() core.LocalFSPort                                    { return newRealishFakeLocalFS() }
 func (f *fakeStepRunner) State() *core.RunState                                        { return f.state }
 func (f *fakeStepRunner) BatchRepository() core.StockBatchRepository                   { return nil }
-
-// newFakeRunner builds a fakeStepRunner with the given clips,
-// clip duration, and policy version. The planner is the
-// deterministic planner (never called when clips are present,
-// but required for interface satisfaction).
-func newFakeRunner(clips []core.ClipSpec, clipDur int, policyVer string) *fakeStepRunner {
-	if policyVer == "" {
-		policyVer = "test-policy-v1"
-	}
-	return &fakeStepRunner{
-		runInput: &core.RunInput{
-			Clips:        clips,
-			ClipDuration: clipDur,
-			TotalMinutes: 1,
-		},
-		cfg: core.OrchestratorConfig{
-			PolicyVersion: policyVer,
-		},
-		state:   &core.RunState{},
-		planner: plan.NewDeterministicPlanner(),
-	}
-}
 
 type recordingArtifactPreparation struct {
 	artifacts []finalization.VerifiedArtifact

@@ -22,6 +22,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	"go.uber.org/zap"
 
@@ -92,10 +93,18 @@ func (s *ExtractionService) extractFanOut(
 	_ = kernobs.MeasureStage(ctx, kernobs.StageYouTubeFanout, func(fanoutCtx context.Context) error {
 		sem = make(chan struct{}, s.maxConcurrentVideos)
 		results = make([]youtubetypes.ProcessSegmentResult, len(segments))
+		// Progress counter for the segments this fan-out actually finishes
+		// (panic-recovered ones included): the job used to sit at 5% while
+		// clips were being published one by one.
+		var completedSegments atomic.Int64
 		for i, seg := range segments {
 			i, seg := i, seg
 			wg.Add(1)
 			go func() {
+				defer func() {
+					counted := completedSegments.Add(1)
+					youtubetypes.ReportProgress(fanoutCtx, youtubetypes.ProgressStageCut, int(counted), len(segments))
+				}()
 				defer wg.Done()
 				defer func() {
 					if r := recover(); r != nil {

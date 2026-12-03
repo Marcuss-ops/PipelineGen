@@ -94,10 +94,6 @@ func (k SlotKind) SupportsTimeRange() bool {
 	}
 }
 
-// IsKnownSlotKind reports whether k is a supported slot kind.
-//
-// Deprecated: use k.IsValid() instead. Kept for backward compatibility
-// until all callers are migrated.
 // IsMediaTypeAllowed reports whether the given media type is
 // compatible with the slot. It is the canonical SSOT for the
 // slot ↔ media type mapping used by the planner, ranker, and

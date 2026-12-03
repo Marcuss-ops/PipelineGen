@@ -61,7 +61,7 @@ func canonicalizeFinalJobRenderedClipTimeBase(ctx context.Context, path string) 
 	// temporary path must not already exist so the atomic rename cannot leave
 	// a half-written artifact behind on failure.
 	_ = os.Remove(tmpPath)
-	defer os.Remove(tmpPath)
+	defer func() { _ = os.Remove(tmpPath) }()
 
 	args := []string{
 		"-hide_banner", "-loglevel", "error", "-y",

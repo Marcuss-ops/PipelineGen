@@ -17,7 +17,6 @@ import (
 	mediasub "github.com/Marcuss-ops/PipelineGen/internal/app/modules/media"
 	assetfinalizer "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/finalizer"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providerassets"
 	delivery "github.com/Marcuss-ops/PipelineGen/internal/capabilities/delivery"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
 	imagesapp "github.com/Marcuss-ops/PipelineGen/internal/capabilities/images"
@@ -57,9 +56,8 @@ func BuildVidRushCache(cacheDB *sql.DB, log *zap.Logger) scriptports.VidRushCach
 // max_struct_deps=8 budget. Dependency inversion: this sub-package never
 // imports the root wiring package.
 type VidRushDeliveryPorts struct {
-	Publisher      delivery.Publisher
-	EventsRepo     *outboxevents.Repository
-	ProviderAssets *providerassets.Registry
+	Publisher  delivery.Publisher
+	EventsRepo *outboxevents.Repository
 }
 
 // VidRushMaterializationDeps carries the composed surfaces the VidRush

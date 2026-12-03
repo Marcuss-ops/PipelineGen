@@ -55,23 +55,6 @@ func TestRecoverNumericSuffix(t *testing.T) {
 	assert.Equal(t, "", recoverNumericSuffix(text, "", []scriptpkg.AnnotationSpan{mention}))
 }
 
-func rescueScene() Scene {
-	text := "Il partito raggiunge il 42% dei consensi, mentre la forza avversaria fatica a superare sull'18% dei voti espressi dagli elettori presenti."
-	return Scene{
-		ID:   "s1",
-		Text: map[Language]string{"it": text},
-		Annotations: &scriptpkg.SceneAnnotations{
-			Version: 1, Language: "it",
-			SecondaryEntities: []scriptpkg.AnnotatedEntity{
-				{CanonicalName: "42%", Type: "PERCENT", Confidence: 0.9,
-					Mentions: []scriptpkg.AnnotationSpan{{Text: "42%", StartRune: 24, EndRune: 27}}},
-				{CanonicalName: "si attesta sull'18", Type: "NUMBER", Confidence: 0.7,
-					Mentions: []scriptpkg.AnnotationSpan{{Text: "si attesta sull'18", StartRune: 0, EndRune: 1}}},
-			},
-		},
-	}
-}
-
 // Live M1 regression: VisualNER mirrors the dirty NLP surface ("dove si
 // registra solamente l'18") and the strict parser refused it, so a scene
 // with two spoken percentages produced no chart at all. The candidate must

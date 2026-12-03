@@ -197,7 +197,8 @@ func (h *MaterializeJobHandler) HandleJob(
 	// This path carries a committed source hash, so it never re-enters
 	// ProcessAsset — without this call a freshly extracted clip would get its
 	// language rows and none of the subtitle files. nil when not applicable.
-	if subtitles := h.deliverSubtitleArtifacts(ctx, cmd); subtitles != nil {
+	subtitles, subtitleErr := h.deliverSubtitleArtifacts(ctx, cmd)
+	if subtitles != nil {
 		result["subtitles"] = subtitles
 		result["subtitles_delivered"] = subtitles.Delivered
 		// STATE SURFACE (Sept 2026): a language that has TEXT but no TIMED
@@ -218,6 +219,13 @@ func (h *MaterializeJobHandler) HandleJob(
 		zap.Int("languages_untimed", len(result["languages_untimed"].(map[string]string))),
 		zap.Int64("total_duration_ms", result["total_duration_ms"].(int64)),
 	)
+	if subtitleErr != nil {
+		// The language rows ARE durable; only the artifact delivery failed.
+		// Returning the typed error keeps the job from being recorded as a
+		// clean success whose Drive folder has no subtitles, and lets the
+		// per-job retry re-run the idempotent delivery.
+		return result, h.classifyError(subtitleErr)
+	}
 	return result, nil
 }
 

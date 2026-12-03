@@ -337,24 +337,29 @@ func writeASS(w io.Writer, cues []subtitleCue, style assStyle) error {
 	if style.FontSize <= 0 {
 		style.FontSize = 64
 	}
-	fmt.Fprint(w, "[Script Info]\n")
-	fmt.Fprint(w, "ScriptType: v4.00+\n")
-	fmt.Fprint(w, "PlayResX: 1920\n")
-	fmt.Fprint(w, "PlayResY: 1080\n")
-	fmt.Fprint(w, "WrapStyle: 2\n")
-	fmt.Fprint(w, "ScaledBorderAndShadow: yes\n")
-	fmt.Fprint(w, "\n[V4+ Styles]\n")
-	fmt.Fprint(w, "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n")
-	fmt.Fprintf(w, "Style: Default,%s,%d,%s,&H000000FF,%s,%s,0,0,0,0,100,100,0,0,1,%g,%g,%d,%d,%d,%d,1\n",
+	// Assemble the whole document before touching w: a single io.WriteString
+	// surfaces a short write or a closed pipe as an error instead of a series of
+	// dropped fmt.Fprint calls that still returned nil.
+	var sb strings.Builder
+	sb.WriteString("[Script Info]\n")
+	sb.WriteString("ScriptType: v4.00+\n")
+	sb.WriteString("PlayResX: 1920\n")
+	sb.WriteString("PlayResY: 1080\n")
+	sb.WriteString("WrapStyle: 2\n")
+	sb.WriteString("ScaledBorderAndShadow: yes\n")
+	sb.WriteString("\n[V4+ Styles]\n")
+	sb.WriteString("Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n")
+	_, _ = fmt.Fprintf(&sb, "Style: Default,%s,%d,%s,&H000000FF,%s,%s,0,0,0,0,100,100,0,0,1,%g,%g,%d,%d,%d,%d,1\n",
 		style.Font, style.FontSize, primary, outline, back,
 		style.OutlineW, style.Shadow, style.Alignment, style.MarginL, style.MarginR, style.MarginV)
-	fmt.Fprint(w, "\n[Events]\n")
-	fmt.Fprint(w, "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
+	sb.WriteString("\n[Events]\n")
+	sb.WriteString("Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
 	for _, cue := range cues {
-		fmt.Fprintf(w, "Dialogue: 0,%s,%s,Default,,0,0,0,,%s\n",
+		_, _ = fmt.Fprintf(&sb, "Dialogue: 0,%s,%s,Default,,0,0,0,,%s\n",
 			assTimestamp(cue.Start), assTimestamp(cue.End), assEscape(splitCaption(cue.Text)))
 	}
-	return nil
+	_, err = io.WriteString(w, sb.String())
+	return err
 }
 
 func assTimestamp(seconds float64) string {

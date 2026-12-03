@@ -1,5 +1,5 @@
 // Package overlays — intent.go owns the OverlayIntent type and the
-// EntityOverlayPlanner: the deterministic pre-timing binding of an entity
+// Overlay intent planning: the deterministic pre-timing binding of an entity
 // occurrence to its resolved template. OverlayIntents are created IMMEDIATELY
 // after entity extraction — before TTS, before CanonicalTimeline, before any
 // timing is available — so the overlay.prepare path can start template
@@ -7,7 +7,7 @@
 //
 // Ownership split:
 //
-//	PipelineGen (EntityOverlayPlanner) → owns the intent (what + which template)
+//	PipelineGen (overlay intent planner) → owns the intent (what + which template)
 //	Chronon                           → owns the pixels (how to render)
 //	Timing                            → owns the when (start_us / duration_us)
 //
@@ -176,7 +176,7 @@ func (i OverlayIntent) Fingerprint() string {
 	return h
 }
 
-// ── EntityOverlayPlanner ────────────────────────────────────────────
+// ── Overlay intent planning ─────────────────────────────────────────
 
 // EntityOverlayInput is one neutral entity occurrence the planner consumes.
 // It is the caller's projection of a domain entity (AnnotatedEntity,
@@ -368,7 +368,7 @@ func EntityTypeToKind(entityType string) OverlayKind {
 // TemplateResolver resolves an entity's NLP type to its canonical
 // template_id through the single entity-type → kind → template chain
 // (EntityTypeToKind + ChrononOverlayRegistry). It is the deterministic
-// surface the EntityOverlayPlanner uses, so the template_id bound to an
+// surface the overlay intent planner uses, so the template_id bound to an
 // OverlayIntent is always the registry's canonical template — never a
 // hard-coded switch.
 type TemplateResolver struct {
@@ -392,15 +392,6 @@ func (t *TemplateResolver) ResolveEntry(entityType string) (OverlayEntry, error)
 	}
 	kind := EntityTypeToKind(entityType)
 	return t.registry.Resolve(string(kind))
-}
-
-// EntityOverlayPlanner is the deterministic pre-timing binding of per-scene
-// entities to their resolved templates. It owns OverlayIntent creation;
-// Chronon owns the pixels; timing owns the when. The template_id is always
-// resolved through the TemplateResolver (single registry owner) so the same
-// entity type always binds to the same template — never duplicated switches.
-type EntityOverlayPlanner struct {
-	resolver *TemplateResolver
 }
 
 // bindEntityIntent resolves one entity occurrence to its canonical template

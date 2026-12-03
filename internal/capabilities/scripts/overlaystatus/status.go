@@ -179,9 +179,9 @@ func Update(runID string, mutate func(*Status)) {
 		return
 	}
 	tmpName := tmp.Name()
-	defer os.Remove(tmpName)
+	defer func() { _ = os.Remove(tmpName) }()
 	if _, err := tmp.Write(data); err != nil {
-		tmp.Close()
+		_ = tmp.Close()
 		zap.L().Warn("overlay status: write temp failed", zap.String("path", tmpName), zap.Error(err))
 		return
 	}

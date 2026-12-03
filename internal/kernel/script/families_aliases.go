@@ -276,7 +276,6 @@ var (
 	isKnownSourceType       = spec.IsKnownSourceType
 	isValidGroundingPolicy  = spec.IsValidGroundingPolicy
 	isValidFallbackPolicy   = spec.IsValidFallbackPolicy
-	knownSourceTypes        = spec.KnownSourceTypes
 	builtInCanonicalAliases = spec.BuiltInCanonicalAliases
 	builtInCompatAliases    = spec.BuiltInCompatAliases
 )

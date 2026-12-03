@@ -78,8 +78,8 @@ func TestOverlayManifestEntryRetryKeyBindsContentNotPlacement(t *testing.T) {
 	if base.RetryKey() == reIDed.RetryKey() {
 		t.Fatalf("changed item_id must change the retry identity")
 	}
-	if base.RetryKey() != base.RetryKey() {
-		t.Fatalf("retry identity must be stable across calls")
+	if first, second := base.RetryKey(), base.RetryKey(); first != second {
+		t.Fatalf("retry identity must be stable across calls: %q != %q", first, second)
 	}
 }
 

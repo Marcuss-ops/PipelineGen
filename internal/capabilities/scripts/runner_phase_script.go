@@ -254,7 +254,7 @@ func (r *Runner) finishSceneTextPhase(ctx context.Context, runID string, req con
 			recordRenderStageFailure(result, failure)
 		}
 	}
-	r.checkpoint(ctx, runID, result)
+	_ = r.checkpoint(ctx, runID, result)
 	if !streamed {
 		hb.setOp("emit_scene_commits")
 		var emitErr error

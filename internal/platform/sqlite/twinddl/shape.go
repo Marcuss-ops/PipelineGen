@@ -150,10 +150,7 @@ func removeSpaceAroundParens(s string) string {
 // parentheses are stripped, then the expression is normalised.
 func normalizeDefault(s string) string {
 	s = normalizeWS(s)
-	for {
-		if !strings.HasPrefix(s, "(") || !strings.HasSuffix(s, ")") {
-			break
-		}
+	for strings.HasPrefix(s, "(") && strings.HasSuffix(s, ")") {
 		depth := 0
 		balanced := true
 		for i := 0; i < len(s); i++ {

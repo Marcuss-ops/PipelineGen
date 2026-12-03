@@ -1,7 +1,6 @@
 package renderqueue
 
 import (
-	"context"
 	"os"
 	"path/filepath"
 	"testing"
@@ -10,15 +9,6 @@ import (
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
-
-// fakeDynamicMapGPUGate is the shared RenderingGen GPU admission double: it
-// always grants and counts acquisitions so tests can pin the admission path.
-type fakeDynamicMapGPUGate struct{ acquired int }
-
-func (g *fakeDynamicMapGPUGate) Acquire(context.Context) (func(), error) {
-	g.acquired++
-	return func() {}, nil
-}
 
 func TestDynamicMapVideoCacheRoundTripAndRejectsCorruption(t *testing.T) {
 	root := t.TempDir()

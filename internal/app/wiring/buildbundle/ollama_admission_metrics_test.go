@@ -24,10 +24,13 @@ func TestOllamaAdmissionObserverPublishesCollectors(t *testing.T) {
 		t.Fatalf("in-flight gauge = %v, want 2", got)
 	}
 
+	// The deferred counter is a process-wide monotonic vector: assert the delta
+	// so a repeated run (-count=N) or a sibling test cannot skew the check.
+	before := testutil.ToFloat64(observability.OllamaAdmissionDeferredTotal.WithLabelValues(endpoint))
 	observer.AdmissionDeferred(endpoint)
 	observer.AdmissionDeferred(endpoint)
-	if got := testutil.ToFloat64(observability.OllamaAdmissionDeferredTotal.WithLabelValues(endpoint)); got != 2 {
-		t.Fatalf("deferred counter = %v, want 2", got)
+	if got := testutil.ToFloat64(observability.OllamaAdmissionDeferredTotal.WithLabelValues(endpoint)) - before; got != 2 {
+		t.Fatalf("deferred counter delta = %v, want 2", got)
 	}
 
 	// Draining must be visible: the gauge tracks down as well as up.

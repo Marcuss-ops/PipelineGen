@@ -331,3 +331,16 @@ regen-current-yaml:
 # `> architecture/routes.yaml` redirect truncated the canonical manifest
 # on a partial failure, leaving the C2-E gate with an empty file and
 # no error signal.
+
+# gen-media-constants — re-emits the Go and BrainRust media constants from
+# contracts/media-constants-v1/media-constants.json. Both generated files are
+# committed; TestGeneratedFilesAreCurrent fails when either is hand-edited.
+#
+#   make gen-media-constants        # write both files
+#   make gen-media-constants-check  # CI: exit 1 when either file is stale
+.PHONY: gen-media-constants gen-media-constants-check
+gen-media-constants:
+	@$(GO) run ./cmd/gen_media_constants
+
+gen-media-constants-check:
+	@$(GO) run ./cmd/gen_media_constants --check

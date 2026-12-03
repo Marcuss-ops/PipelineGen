@@ -54,6 +54,10 @@ type SubtitleAsset struct {
 	SHA256    string
 	StyleHash string
 	TrackID   int64
+	// Repaired reports that a missing ASS header/style/events section was
+	// restored before the artifact was returned. The artifact remains valid
+	// and keeps the requested styling; the flag makes the recovery auditable.
+	Repaired bool
 }
 
 // SubtitleCompileInput is the resolved input for the ASS compiler. Cues come

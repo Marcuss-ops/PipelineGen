@@ -109,6 +109,14 @@ func (c *ClipRenderSubtitleCompiler) Compile(ctx context.Context, in cliprender.
 		content = generated
 		assContentCache.Put(key, content)
 	}
+	contentBytes := []byte(content)
+	// Validate the bytes BEFORE they reach the filesystem. If the generator
+	// ever emits a malformed document, the failure names the section/dialogue
+	// problem and the asset, instead of surfacing later as a truncated-file
+	// read on one clip.
+	if err := texttracks.ValidateASSContent(contentBytes, in.ClipDurationMS); err != nil {
+		return nil, fmt.Errorf("%w: invalid ASS content for asset %q before write: %v", cliprender.ErrSubtitleCompileUnavailable, in.AssetID, err)
+	}
 	if err := os.MkdirAll(in.OutputDir, 0o755); err != nil {
 		return nil, fmt.Errorf("create subtitle output dir %q: %w", in.OutputDir, err)
 	}
@@ -116,12 +124,13 @@ func (c *ClipRenderSubtitleCompiler) Compile(ctx context.Context, in cliprender.
 	sha := digest.SHA256String(content)
 	artifactCacheHit := false
 	if existing, err := os.ReadFile(localPath); err == nil && string(existing) == content {
-		artifactCacheHit = true
-		if err := texttracks.ValidateASSFile(localPath, in.ClipDurationMS); err != nil {
-			return nil, fmt.Errorf("%w: invalid existing ASS: %v", cliprender.ErrSubtitleCompileUnavailable, err)
+		if err := texttracks.ValidateASSFile(localPath, in.ClipDurationMS); err == nil {
+			cliprender.RecordSubtitleCacheFacts(localPath, cliprender.SubtitleCacheFacts{ContentCacheHit: contentCacheHit, ArtifactCacheHit: true, Measured: true})
+			return &cliprender.SubtitleArtifact{LocalPath: localPath, SHA256: sha, Mode: in.Mode, StyleID: in.StyleID}, nil
 		}
-		cliprender.RecordSubtitleCacheFacts(localPath, cliprender.SubtitleCacheFacts{ContentCacheHit: contentCacheHit, ArtifactCacheHit: artifactCacheHit, Measured: true})
-		return &cliprender.SubtitleArtifact{LocalPath: localPath, SHA256: sha, Mode: in.Mode, StyleID: in.StyleID}, nil
+		// Equal bytes that do not validate can only be a legacy/partial
+		// artifact from an older writer. Fall through and replace it with the
+		// already-validated content instead of failing the whole clip.
 	}
 	cacheDir := filepath.Join(filepath.Dir(filepath.Dir(in.OutputDir)), "subtitle-cache")
 	cachePath := filepath.Join(cacheDir, sha+".ass")
@@ -131,21 +140,32 @@ func (c *ClipRenderSubtitleCompiler) Compile(ctx context.Context, in cliprender.
 	if _, err := os.Stat(cachePath); err == nil {
 		artifactCacheHit = true
 	} else if os.IsNotExist(err) {
-		if err := os.WriteFile(cachePath, []byte(content), 0o644); err != nil {
+		if err := texttracks.WriteASSArtifact(cachePath, contentBytes); err != nil {
 			return nil, fmt.Errorf("write cached ASS artifact %q: %w", cachePath, err)
 		}
 	} else if err != nil {
 		return nil, fmt.Errorf("stat cached ASS artifact %q: %w", cachePath, err)
 	}
-	if err := os.Link(cachePath, localPath); err != nil {
-		if copyErr := os.WriteFile(localPath, []byte(content), 0o644); copyErr != nil {
-			return nil, fmt.Errorf("link/copy ASS artifact %q: link=%v copy=%w", localPath, err, copyErr)
+	// Atomic replace instead of link/copy: a concurrent compile or a retry can
+	// no longer expose a reader to a half-written subtitles.ass.
+	if err := texttracks.WriteASSArtifact(localPath, contentBytes); err != nil {
+		return nil, fmt.Errorf("write ASS artifact %q: %w", localPath, err)
+	}
+	repaired := false
+	if err := texttracks.ValidateASSFile(localPath, in.ClipDurationMS); err != nil {
+		repaired, err = texttracks.RepairASSFile(localPath, in.StyleID, in.ClipDurationMS)
+		if err != nil {
+			return nil, fmt.Errorf("%w: invalid ASS for asset %q at %s: %v", cliprender.ErrSubtitleCompileUnavailable, in.AssetID, localPath, err)
 		}
 	}
-	if err := texttracks.ValidateASSFile(localPath, in.ClipDurationMS); err != nil {
-		return nil, fmt.Errorf("%w: invalid generated ASS: %v", cliprender.ErrSubtitleCompileUnavailable, err)
+	if repaired {
+		// The repair preserves the dialogue/style but can change the bytes;
+		// the artifact hash must describe what is on disk.
+		if repairedSHA, _, hashErr := digest.SHA256File(localPath); hashErr == nil {
+			sha = repairedSHA
+		}
 	}
-	cliprender.RecordSubtitleCacheFacts(localPath, cliprender.SubtitleCacheFacts{ContentCacheHit: contentCacheHit, ArtifactCacheHit: artifactCacheHit, Measured: true})
+	cliprender.RecordSubtitleCacheFacts(localPath, cliprender.SubtitleCacheFacts{ContentCacheHit: contentCacheHit, ArtifactCacheHit: artifactCacheHit, Repaired: repaired, Measured: true})
 	return &cliprender.SubtitleArtifact{LocalPath: localPath, SHA256: sha, Mode: in.Mode, StyleID: in.StyleID}, nil
 }
 

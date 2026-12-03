@@ -45,24 +45,8 @@ func ScheduleFinalJobOverlayFrames(result *contract.GenerateResult, item capmode
 	if fpsNum <= 0 || fpsDen <= 0 || endFrame <= startFrame {
 		return 0, 0, fmt.Errorf("final_job overlay %q has an invalid frame window [%d,%d)", item.ID, startFrame, endFrame)
 	}
-	sceneStartUS, sceneEndUS := int64(-1), int64(-1)
-	if result != nil {
-		if result.CanonicalTimeline != nil {
-			for _, scene := range result.CanonicalTimeline.Segments {
-				if scene.ID == item.SceneID {
-					sceneStartUS, sceneEndUS = scene.TimelineStartUS, scene.TimelineStartUS+scene.DurationUS
-					break
-				}
-			}
-		}
-		for _, scene := range result.ResolvedScenes {
-			if scene.ID == item.SceneID {
-				sceneStartUS, sceneEndUS = scene.TimelineStartUS, scene.TimelineStartUS+scene.DurationUS
-				break
-			}
-		}
-	}
-	if sceneStartUS < 0 || sceneEndUS <= sceneStartUS {
+	sceneStartUS, sceneEndUS, sceneOK := finalJobSceneWindow(result, item.SceneID)
+	if !sceneOK {
 		return 0, 0, fmt.Errorf("final_job overlay %q overlaps another overlay but scene %q has no valid timeline window", item.ID, item.SceneID)
 	}
 	fpsNumerator := int64(fpsNum)
@@ -79,12 +63,7 @@ func ScheduleFinalJobOverlayFrames(result *contract.GenerateResult, item capmode
 		candidate = sceneStartFrame
 	}
 	for candidate+duration <= sceneEndFrame {
-		conflictEnd := candidate
-		for _, prior := range occupied {
-			if prior.SceneID == item.SceneID && candidate < prior.End && prior.Start < candidate+duration && prior.End > conflictEnd {
-				conflictEnd = prior.End
-			}
-		}
+		conflictEnd := finalJobConflictEnd(occupied, item.SceneID, candidate, duration)
 		if conflictEnd == candidate {
 			return candidate, candidate + duration, nil
 		}
@@ -178,6 +157,43 @@ func ScheduleFinalJobOverlayFrames(result *contract.GenerateResult, item capmode
 		return 0, 0, fmt.Errorf("%w: chain %q in scene %q", ErrFinalJobOptionalOverlayNoFreeGap, item.ID, item.SceneID)
 	}
 	return 0, 0, fmt.Errorf("final_job overlay %q cannot fit a non-overlapping %d-frame window in scene %q (scene frames [%d,%d), occupied: %s)", item.ID, duration, item.SceneID, sceneStartFrame, sceneEndFrame, finalJobSceneOccupancy(occupied, item.SceneID, sceneStartFrame, sceneEndFrame))
+}
+
+// finalJobSceneWindow resolves the scene's certified timeline window: the
+// canonical timeline first, the resolved scenes as the fallback. A scene with
+// no resolvable window reports ok=false and the caller fails closed.
+func finalJobSceneWindow(result *contract.GenerateResult, sceneID string) (int64, int64, bool) {
+	startUS, endUS := int64(-1), int64(-1)
+	if result == nil {
+		return startUS, endUS, false
+	}
+	if result.CanonicalTimeline != nil {
+		for _, scene := range result.CanonicalTimeline.Segments {
+			if scene.ID == sceneID {
+				startUS, endUS = scene.TimelineStartUS, scene.TimelineStartUS+scene.DurationUS
+				break
+			}
+		}
+	}
+	for _, scene := range result.ResolvedScenes {
+		if scene.ID == sceneID {
+			startUS, endUS = scene.TimelineStartUS, scene.TimelineStartUS+scene.DurationUS
+			break
+		}
+	}
+	return startUS, endUS, startUS >= 0 && endUS > startUS
+}
+
+// finalJobConflictEnd returns the end of the occupied window that blocks the
+// candidate, or the candidate itself when nothing in its scene overlaps it.
+func finalJobConflictEnd(occupied map[string]FinalJobFrameWindow, sceneID string, candidate, duration int64) int64 {
+	conflictEnd := candidate
+	for _, prior := range occupied {
+		if prior.SceneID == sceneID && candidate < prior.End && prior.Start < candidate+duration && prior.End > conflictEnd {
+			conflictEnd = prior.End
+		}
+	}
+	return conflictEnd
 }
 
 // finalJobSceneOccupancy renders the admitted windows of one scene for the

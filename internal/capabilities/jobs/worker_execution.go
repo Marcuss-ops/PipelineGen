@@ -180,7 +180,7 @@ func (w *Worker) runJob(parent context.Context, j *job.Job) {
 	w.reportCalendar(j.ID, j.Type, "RUNNING", "worker_started", &initialProgress, nil)
 	tools := w.jobTools(jobCtx, j)
 
-	result, dispatchErr, writerCompletedAt := w.dispatchJob(jobCtx, j, tools)
+	result, writerCompletedAt, dispatchErr := w.dispatchJob(jobCtx, j, tools)
 	finalizationCtx, finalCancel, canonicalAssetIDs := w.finalizeRun(jobCtx, j, result, dispatchErr, run, writerCompletedAt, renewCount.Load(), claimAt)
 	defer finalCancel()
 
@@ -348,7 +348,7 @@ func (w *Worker) recordHandlerEvent(jobCtx context.Context, j *job.Job, eventTyp
 // into a deferral. Shutdown is a WAIT, not a verdict: the handler died with the
 // process, so its error describes the worker's exit, and finalising it as a
 // failure dead-lettered healthy runs on restart and spent a retry per restart.
-func (w *Worker) dispatchJob(jobCtx context.Context, j *job.Job, tools *JobTools) (Result, error, time.Time) {
+func (w *Worker) dispatchJob(jobCtx context.Context, j *job.Job, tools *JobTools) (Result, time.Time, error) {
 	result, dispatchErr := w.dispatcher.Dispatch(jobCtx, j, tools)
 	writerCompletedAt := time.Now().UTC()
 	if interruption := workerShutdownInterruption(jobCtx, dispatchErr); interruption != nil {
@@ -358,7 +358,7 @@ func (w *Worker) dispatchJob(jobCtx context.Context, j *job.Job, tools *JobTools
 			zap.Error(dispatchErr))
 		dispatchErr = interruption
 	}
-	return result, dispatchErr, writerCompletedAt
+	return result, writerCompletedAt, dispatchErr
 }
 
 // finalizeRun builds the allowlisted finalizationCtx, runs finalizeJob and

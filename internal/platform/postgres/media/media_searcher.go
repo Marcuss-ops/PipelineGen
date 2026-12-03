@@ -170,13 +170,14 @@ func (s *MediaSearcher) Search(ctx context.Context, req appsearch.VectorSearchRe
 	limitPlaceholder := vecPlaceholder + 1
 	query := fmt.Sprintf(`
 		SELECT e.asset_id,
-		       1 - (e.embedding::vector(%d) <=> $%d::vector) AS similarity
+		       1 - (e.embedding::vector(%[1]d) <=> $%[2]d::vector) AS similarity,
+		       %[3]s
 		FROM media_embeddings e
 		JOIN media_assets a ON a.id = e.asset_id
-		%s
-		ORDER BY e.embedding::vector(%d) <=> $%d::vector
-		LIMIT $%d
-	`, family.dim, vecPlaceholder, where, family.dim, vecPlaceholder, limitPlaceholder)
+		%[4]s
+		ORDER BY e.embedding::vector(%[1]d) <=> $%[2]d::vector
+		LIMIT $%[5]d
+	`, family.dim, vecPlaceholder, mediaSearcherHydrationColumns, where, limitPlaceholder)
 	args = append(args, vec, limit)
 
 	return s.runANNQuery(ctx, query, args, req.MinScore)
@@ -261,16 +262,20 @@ func (s *MediaSearcher) HybridSearch(ctx context.Context, req appsearch.HybridSe
 		    LIMIT $%[3]d
 		),
 		fused AS (
-		    SELECT asset_id, 1.0 / (1 + rank) AS score FROM dense
-		    UNION ALL
-		    SELECT asset_id, 1.0 / (1 + rank) AS score FROM lexical
+		    SELECT asset_id, SUM(score) AS similarity
+		    FROM (
+		        SELECT asset_id, 1.0 / (1 + rank) AS score FROM dense
+		        UNION ALL
+		        SELECT asset_id, 1.0 / (1 + rank) AS score FROM lexical
+		    ) scored
+		    GROUP BY asset_id
 		)
-		SELECT f.asset_id, SUM(f.score) AS similarity
+		SELECT f.asset_id, f.similarity, %[8]s
 		FROM fused f
-		GROUP BY f.asset_id
-		ORDER BY similarity DESC
+		JOIN media_assets a ON a.id = f.asset_id
+		ORDER BY f.similarity DESC
 		LIMIT $%[3]d
-	`, vecPh, denseWhere, limitPh, sparsePh, sparsePh, family.dim, where)
+	`, vecPh, denseWhere, limitPh, sparsePh, sparsePh, family.dim, where, mediaSearcherHydrationColumns)
 	args = append(args, vec, limit, req.SparseText)
 
 	var out []appsearch.VectorSearchResult
@@ -347,10 +352,35 @@ func (s *MediaSearcher) withANNQuery(ctx context.Context, fn func(*sql.Tx) error
 	return nil
 }
 
-// queryResults executes a (asset_id, similarity) query and hydrates the
-// full result surface from media_assets — the same PostgreSQL SSOT.
-// Rows below MinScore are dropped; missing rows cannot occur (the join
-// is in-query) but are skipped defensively.
+// mediaSearcherHydrationColumns is the media_assets projection the search scan
+// expects, in assetRow field order. It is alias-qualified because both ranking
+// queries already join media_assets AS a, which lets hydration happen in the
+// SAME statement as the ranking: one query, one snapshot, and the workspace /
+// lifecycle predicates that admitted the hit also apply to the hydrated row.
+const mediaSearcherHydrationColumns = `
+	a.id, a.name, a.title, a.source, a.media_type, a.category, a.language,
+	a.tags, a.search_text, a.duration_ms, a.lifecycle_state,
+	a.youtube_video_id, a.youtube_url, a.start_time, a.end_time, a.style`
+
+// scanTargets returns the scan destinations for the hydration projection, in
+// the exact order declared by mediaSearcherHydrationColumns.
+func (a *assetRow) scanTargets() []any {
+	return []any{
+		&a.ID, &a.Name, &a.Title, &a.Source, &a.MediaType, &a.Category, &a.Language,
+		&a.Tags, &a.SearchText, &a.DurationMs, &a.LifecycleState,
+		&a.YouTubeVideoID, &a.YouTubeURL, &a.StartTime, &a.EndTime, &a.Style,
+	}
+}
+
+// queryResults executes an (asset_id, similarity, hydration columns) query and
+// returns the ranked, fully hydrated results.
+//
+// Hydration is part of the ranking statement instead of a per-hit follow-up
+// query. The previous shape ran one fetchAsset per admitted row (N+1: 101
+// statements for a 100-result page) and re-read the asset WITHOUT repeating the
+// workspace/lifecycle predicates, so a concurrently retired asset could still
+// be returned. Both problems disappear when the row is projected by the query
+// that admitted it. Rows below MinScore are dropped after the scan.
 func (s *MediaSearcher) queryResults(ctx context.Context, q mediaQueryer, minScore float64, query string, args ...any) ([]appsearch.VectorSearchResult, error) {
 	rows, err := q.QueryContext(ctx, query, args...)
 	if err != nil {
@@ -358,60 +388,26 @@ func (s *MediaSearcher) queryResults(ctx context.Context, q mediaQueryer, minSco
 	}
 	defer func() { _ = rows.Close() }()
 
-	type hit struct {
-		assetID string
-		score   float64
-	}
-	hits := make([]hit, 0, 32)
+	out := make([]appsearch.VectorSearchResult, 0, 32)
 	for rows.Next() {
-		var h hit
-		if err := rows.Scan(&h.assetID, &h.score); err != nil {
+		var asset assetRow
+		var assetID string
+		var score float64
+		dest := append([]any{&assetID, &score}, asset.scanTargets()...)
+		if err := rows.Scan(dest...); err != nil {
 			return nil, fmt.Errorf("pgvector search: scan: %w", err)
 		}
-		hits = append(hits, h)
+		if minScore > 0 && score < minScore {
+			continue
+		}
+		result := assetToVectorSearchResult(&asset)
+		result.Score = score
+		out = append(out, result)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, fmt.Errorf("pgvector search: iterate: %w", err)
 	}
-	if len(hits) == 0 {
-		return []appsearch.VectorSearchResult{}, nil
-	}
-
-	out := make([]appsearch.VectorSearchResult, 0, len(hits))
-	for _, h := range hits {
-		if minScore > 0 && h.score < minScore {
-			continue
-		}
-		asset, err := s.fetchAsset(ctx, q, h.assetID)
-		if err != nil {
-			if errors.Is(err, sql.ErrNoRows) {
-				continue
-			}
-			return nil, fmt.Errorf("pgvector search: hydrate asset %q: %w", h.assetID, err)
-		}
-		result := assetToVectorSearchResult(asset)
-		result.Score = h.score
-		out = append(out, result)
-	}
 	return out, nil
-}
-
-// fetchAsset hydrates one asset from media_assets inside the same SSOT.
-func (s *MediaSearcher) fetchAsset(ctx context.Context, q mediaQueryer, assetID string) (*assetRow, error) {
-	row := q.QueryRowContext(ctx, `
-		SELECT id, name, title, source, media_type, category, language,
-		       tags, search_text, duration_ms, lifecycle_state,
-		       youtube_video_id, youtube_url, start_time, end_time, style
-		FROM media_assets
-		WHERE id = $1
-	`, assetID)
-	var a assetRow
-	if err := row.Scan(&a.ID, &a.Name, &a.Title, &a.Source, &a.MediaType, &a.Category, &a.Language,
-		&a.Tags, &a.SearchText, &a.DurationMs, &a.LifecycleState,
-		&a.YouTubeVideoID, &a.YouTubeURL, &a.StartTime, &a.EndTime, &a.Style); err != nil {
-		return nil, err
-	}
-	return &a, nil
 }
 
 // assetRow is the hydration projection of media_assets.

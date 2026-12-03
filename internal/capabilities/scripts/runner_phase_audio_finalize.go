@@ -48,7 +48,7 @@ func (r *Runner) runAudioFinalizePhase(ctx context.Context, runID string, exec E
 			zap.String("audio_mode", string(result.AudioMode)),
 		)
 	}
-	r.checkpoint(ctx, runID, result)
+	_ = r.checkpoint(ctx, runID, result)
 	if err := r.completeExecutionStep(ctx, exec, state.Step); err != nil {
 		r.failExecutionStepBestEffort(ctx, exec, state.Step, err)
 		r.failRunWithRetry(ctx, runID, StageCompilingAudio, err)

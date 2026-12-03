@@ -70,9 +70,10 @@ func (e *Execution) measure(stage kernobs.StageName, fn func(context.Context) bo
 
 // checkpoint persists the current durable partial result (best-effort). It is
 // the single owner of checkpoint boundaries; phases never save partial state
-// ad hoc.
+// ad hoc. The host implementation logs a failed save, so the run continues from
+// the last durable state instead of failing a phase that already completed.
 func (e *Execution) checkpoint() {
-	e.host.Checkpoint(e.ctx, e.runID, e.result)
+	_ = e.host.Checkpoint(e.ctx, e.runID, e.result)
 }
 
 // fail classifies a terminal error and stops the run. It is the single owner
@@ -573,13 +574,10 @@ func recordPublicationDrainWait(ctx context.Context, started time.Time) {
 // persist stores the canonical script. The local final-video join runs here;
 // a remote final render (forced or used as fallback) runs after persistence.
 func (e *Execution) persist() bool {
-	if !e.measure(kernobs.StageName(kernobs.StageRunPersistence), func(c context.Context) bool {
+	return e.measure(kernobs.StageName(kernobs.StageRunPersistence), func(c context.Context) bool {
 		e.checkpoint()
 		return e.host.PersistScript(c, e.runID, e.req, e.exec, e.resumeIdx, e.result)
-	}) {
-		return false
-	}
-	return true
+	})
 }
 
 // complete finalizes a successful run (render-set certification, critical-path

@@ -370,7 +370,7 @@ func (a *SQLiteEntityImageCatalogAdapter) ListMaterializationAttempts(ctx contex
 	if err != nil {
 		return nil, fmt.Errorf("entity image catalog: list materialization attempts: %w", err)
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	var out []capentity.MaterializationAttempt
 	for rows.Next() {
 		var attempt capentity.MaterializationAttempt

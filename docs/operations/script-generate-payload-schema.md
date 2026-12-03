@@ -726,8 +726,10 @@ Historical plans that already carry the legacy wire remain readable by
 RenderingGen.
 
 `random_light_leak_on_clip_start: true` adds a short certified light-leak
-overlay at the beginning of each real video clip (synthetic freeze tails are
-skipped). Light leaks on image overlays can be selected with an `image` motion
+overlay centred on each real video cut (synthetic freeze tails are skipped), so
+half of it plays over the outgoing clip's last frames and half over the
+incoming clip's first frames. The overlay is an insert: the timeline duration
+is unchanged, so no spoken frame moves. Light leaks on image overlays can be selected with an `image` motion
 directive and a `lightleak_*` motion ID. Pair clip-start accents with
 `audio.random_sfx_on_clip_start` for a deterministic random cue at every real
 clip start, or pin a chosen effect per clip with
@@ -768,23 +770,29 @@ re-deriving the same plan replays the same decorations.
 For per-animation-group control, use `audio.overlay_group_sfx`. Supported groups
 are `images`, `phrases`, `dates`, `numbers`, `maps`, `entities`, `charts`, and
 `clips`; `default` supplies the fallback policy for groups omitted from the
-object. If no group/default policy is supplied, the existing random image,
+object. This list is not restated per reader: it is the single vocabulary in
+`internal/kernel/script/sfx_vocabulary.go` (`SFXGroup`), which both the payload
+validation and the overlay projection read, so a group cannot be accepted here
+and silently dropped there. If no group/default policy is supplied, the existing random image,
 phrase, and clip-start flags remain the fallback. An explicit `none` disables
 that group. Group policies take precedence over the legacy flags, while an
 individual `overlay_images[].sound_effect` or `clip_start_sound_effects` pin
 takes precedence over its group policy.
 
 `mode` is `none`, `random`, or `fixed`. Random selection is deterministic and
-may be restricted to `foley`, `photo`, `transition`, or `ui`. Fixed mode
-requires `asset_id`. `gain_db` and `duration_ms` are optional; overlay cues
-default to -18 dB / 250 ms and clip-start cues to -6 dB / 250 ms.
+may be restricted to `foley`, `photo`, `transition`, or `ui` (the `SFXFamily`
+vocabulary in the same file). Fixed mode requires `asset_id`. `gain_db` and
+`duration_ms` are optional; an overlay cue defaults to the canonical SFX level
+(-10 dB, the kernel's `SoundEffectGainDB`) and to its natural length (900 ms),
+clamped to the item's visible window and to the resolved file's own duration; a
+clip-start cue defaults to -6 dB / 250 ms.
 
 ```json
 "audio": {
   "overlay_group_sfx": {
     "default": {"mode": "none"},
-    "images": {"mode": "fixed", "asset_id": "sfx_asset_id", "gain_db": -16, "duration_ms": 250},
-    "phrases": {"mode": "random", "family": "transition", "gain_db": -18}
+    "images": {"mode": "fixed", "asset_id": "sfx_asset_id", "gain_db": -16, "duration_ms": 400},
+    "phrases": {"mode": "random", "family": "transition", "gain_db": -10}
   }
 }
 ```

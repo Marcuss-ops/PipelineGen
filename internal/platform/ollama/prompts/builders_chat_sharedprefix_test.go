@@ -89,7 +89,7 @@ func TestBuildChatMessages_LegacyLayoutUnchanged(t *testing.T) {
 	if strings.Contains(user, "## CURRENT SEGMENT ASSIGNMENT") {
 		t.Fatalf("legacy layout must not emit an assignment block")
 	}
-	if strings.Index(user, "LEGACY BRIEF") > strings.Index(user, "TASK: Write a true NARRATIVE DOCUMENTARY") {
+	if strings.Index(user, "LEGACY BRIEF") > strings.Index(user, "TASK: Write a spoken narrative documentary") {
 		t.Fatalf("legacy prompt must stay ABOVE the task template")
 	}
 }

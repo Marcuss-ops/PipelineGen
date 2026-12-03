@@ -1,3 +1,6 @@
+// stays identical to the canonical SpeedFactor spelling.
+//
+//nolint:staticcheck // compatibility contract: this suite asserts RealtimeFactor
 package renderinggen
 
 import (

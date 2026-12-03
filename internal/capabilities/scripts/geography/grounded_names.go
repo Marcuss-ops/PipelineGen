@@ -3,7 +3,6 @@ package geography
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"regexp"
 	"strings"
@@ -168,179 +167,21 @@ func geocodeGroundedPlaceNames(ctx context.Context, geocoder capabilitygeocoding
 	if err != nil {
 		return fmt.Errorf("load map candidate exclusion lexicon: %w", err)
 	}
-	ignored := exclusions.Words
-	seen := make(map[string]struct{})
-	entityIndexes := make(map[string]int)
-	for _, entity := range append(append([]scriptpkg.AnnotatedEntity(nil), annotation.PrimaryEntities...), annotation.SecondaryEntities...) {
-		canonical := strings.ToLower(strings.TrimSpace(entity.CanonicalName))
-		// Keep unresolved named places eligible for a context-aware retry below:
-		// their first annotation lookup may have run before the country entity.
-		if entity.Geo != nil || !isPlaceEntityType(entity.Type) || isGenericPlaceLabel(entity.CanonicalName, language) {
-			seen[canonical] = struct{}{}
-			seen[strings.ToLower(normalizeGeocodePlaceQuery(entity.CanonicalName, language))] = struct{}{}
+	seen, entityIndexes := groundedNameSeeds(annotation, language)
+	queries := groundedCandidateQueries(groundedCandidateRequest{
+		text:                         text,
+		documentText:                 documentText,
+		language:                     language,
+		allowSentenceInitialFallback: allowSentenceInitialFallback,
+	}, annotation, state, exclusions, personTokens, seen)
+	for _, name := range queries {
+		stop, geocodeErr := geocodeGroundedCandidate(ctx, geocoder, state, annotation, name, documentText, language, level, sceneIndex, geoContext, personTokens, entityIndexes)
+		if geocodeErr != nil {
+			return geocodeErr
 		}
-		if entity.Geo != nil && (entity.Geo.Scope == "continent" || entity.Geo.Scope == "country" || entity.Geo.Scope == "region" || entity.Geo.Scope == "city") {
-			seen[canonical] = struct{}{}
-		}
-	}
-	for index, entity := range annotation.PrimaryEntities {
-		entityIndexes[strings.ToLower(normalizeGeocodePlaceQuery(entity.CanonicalName, language))] = index
-	}
-	queries := make([]string, 0, 8)
-	for _, span := range capitalizedNameRE.FindAllStringIndex(text, -1) {
-		match := text[span[0]:span[1]]
-		name := match
-		if !strings.EqualFold(strings.SplitN(strings.TrimSpace(language), "-", 2)[0], "pl") || hasExactPlaceEntity(annotation, match) {
-			name = normalizeGeocodePlaceQuery(match, language)
-		}
-		key := strings.ToLower(name)
-		if name == "" || isGenericPlaceLabel(name, language) {
-			continue
-		}
-		if isKnownNonGeographicName(name, language) {
-			continue
-		}
-		if state.nameRefused(name) {
-			continue
-		}
-		if _, ok := ignored[key]; ok {
-			continue
-		}
-		// A map lookup needs semantic grounding or a nearby spatial cue. A
-		// requested map can send multiword sentence-initial names through the
-		// geocoder classifier; lone sentence-initial words require a recognized
-		// place entity or locative cue. Curated administrative regions remain
-		// valid without a locative preposition.
-		// Exclusions and person-name evidence below still apply before lookup.
-		if fixedNonPlaceFragment(text, span[0], span[1]) {
-			continue
-		}
-		knownRegion := isKnownAdministrativeRegion(name, language)
-		// German capitalizes every noun, so a locative preposition in front of a
-		// capitalized span is not geographic evidence ("in Erscheinung", "im
-		// Programm"). In noun-capitalizing languages a single-token candidate
-		// must already be a semantic place entity or a curated country/region;
-		// multiword proper names still reach the geocoder classifier below.
-		if requiresSemanticGroundingForCapitalizedCandidates(language) {
-			words := strings.Fields(name)
-			if len(words) > 1 && isGermanArticle(words[0]) {
-				words = words[1:]
-			}
-			if len(words) == 1 && !knownRegion && !hasRecognizedPlaceEntity(annotation, name, language) {
-				continue
-			}
-		}
-		sentenceInitial := allowSentenceInitialFallback && isSentenceInitial(span[0], text)
-		// Sentence capitalization is punctuation, not geographic evidence. A
-		// lone token at the start of a sentence can use the map-request fallback
-		// only when semantic extraction already identified that exact token as a
-		// place. Multiword proper names still go through the geocoder's place
-		// classifier, and single-token cities still qualify with a locative cue.
-		if sentenceInitial && len(strings.Fields(name)) == 1 && !hasRecognizedPlaceEntity(annotation, name, language) {
-			sentenceInitial = false
-		}
-		// The geocoder is the final place classifier, so grounded multiword
-		// names can be recovered too. A name needs a locative cue, an explicit
-		// map-request sentence start, a curated region identity, or a clear
-		// coordination with a place already introduced by a locative cue.
-		if !hasGeographicCueBefore(text, span[0], language) && explicitFollowingPlaceName(documentText, name) == "" && !sentenceInitial && !knownRegion && !hasKnownGeoAnchorBefore(text, span[0], language) && !hasCoordinatedGeographicCue(text, span[0], language) {
-			continue
-		}
-		// Very short sentence-initial words are especially likely to be prose.
-		if len(strings.Fields(name)) == 1 && utf8.RuneCountInString(name) < 3 {
-			continue
-		}
-		// Capitalization alone is weak evidence: sentence-initial adverbs
-		// ("Infine") and uppercase organizations ("ANSA") must not become
-		// map pins merely because a geocoder happens to know a homonymous town.
-		if len(name) > 1 && name == strings.ToUpper(name) {
-			continue
-		}
-		personTokenConflict := personNameToken(personTokens, name) && !hasExplicitGeographicUse(text, name, language)
-		if IgnoredMapCandidate(exclusions, name, language) || groundedPersonName(annotation, name) || personTokenConflict {
-			continue
-		}
-		if _, ok := seen[key]; ok {
-			continue
-		}
-		seen[key] = struct{}{}
-		queries = append(queries, name)
-		if len(queries) >= 8 {
+		if stop {
 			break
 		}
-	}
-	for _, name := range queries {
-		// Keep explicit source context local to this candidate. The context may
-		// not appear in the scene annotation (for example, Nevada is mislabeled
-		// as an organization while United States is omitted entirely).
-		lookupFrame := capabilitygeocoding.Context{}
-		if geoContext != nil {
-			lookupFrame = *geoContext
-		}
-		if contextName := explicitFollowingPlaceName(documentText, name); contextName != "" {
-			grounded, err := resolveExplicitPlaceContext(ctx, geocoder, state, contextName, name, language, sceneIndex, lookupFrame, personTokens)
-			if err != nil {
-				return err
-			}
-			if grounded != nil {
-				AdoptGeoContext(&lookupFrame, grounded)
-			}
-		}
-		lookupContext := placeLookupContext(name, language, &lookupFrame)
-		cacheKey := GeocodeCacheKey(language, name, lookupContext)
-		if state.refused(cacheKey) {
-			continue
-		}
-		result, ok := state.resolved[cacheKey]
-		if !ok {
-			if !state.tryLookup() {
-				break
-			}
-			var err error
-			result, err = geocoder.Geocode(ctx, capabilitygeocoding.Request{Query: name, Language: language, Context: lookupContext, Level: level})
-			if errors.Is(err, capabilitygeocoding.ErrNoResult) {
-				// The same normalized span appears in every scene that names the
-				// place; refuse the key for the rest of the run instead of asking
-				// the provider once per scene.
-				state.refuse(cacheKey)
-				continue
-			}
-			if err != nil {
-				return fmt.Errorf("geocode named map candidate %q in scene %d: %w", name, sceneIndex, err)
-			}
-			if err := result.Validate(); err != nil {
-				return fmt.Errorf("geocode named map candidate %q returned invalid coordinates: %w", name, err)
-			}
-			state.resolved[cacheKey] = result
-		}
-		if result.Scope != "continent" && result.Scope != "country" && result.Scope != "region" && result.Scope != "city" {
-			continue
-		}
-		// The requested level decides what this map may pin. A provider that
-		// ignores the hint (or a cached answer from before the level existed)
-		// must not slip a city onto a country-level plate here either.
-		if !capabilitygeocoding.ScopeFitsLevel(result.Scope, level) {
-			state.refuse(cacheKey)
-			continue
-		}
-		geo := &scriptpkg.GeoCoordinate{
-			Latitude: result.Latitude, Longitude: result.Longitude,
-			DisplayName: result.DisplayName, Scope: result.Scope,
-			Country: result.Country, CountryCode: result.CountryCode,
-			AdminRegion: result.AdminRegion,
-		}
-		if index, exists := entityIndexes[strings.ToLower(name)]; exists {
-			annotation.PrimaryEntities[index].Geo = geo
-			// Keep the source form and entity type. The normalized name is
-			// only a geocoder query; changing "Rzymem" to "Rzym" here breaks
-			// the later source-to-audio occurrence match used to build map pins.
-			continue
-		}
-		annotation.PrimaryEntities = append(annotation.PrimaryEntities, scriptpkg.AnnotatedEntity{
-			ID:   "map-place-" + strings.ToLower(strings.ReplaceAll(strings.Fields(name)[0], "'", "")),
-			Text: name, CanonicalName: name, Type: "LOCATION", Confidence: 0.85,
-			Geo: geo,
-		})
 	}
 	// Keep every grounded scope. A city, its region and its country are
 	// distinct map candidates; collapsing them here silently lost regional

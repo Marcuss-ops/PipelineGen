@@ -87,8 +87,8 @@ func TestPrepareClipAudioAssetsResolvesIndependentClipsConcurrently(t *testing.T
 		case <-started:
 		case <-time.After(2 * time.Second):
 			close(release)
-			<-done
-			t.Fatalf("only %d of %d clip resolutions started; clip preparation is still serial", i, clipCount)
+			err := <-done
+			t.Fatalf("only %d of %d clip resolutions started; clip preparation is still serial: %v", i, clipCount, err)
 		}
 	}
 	close(release)

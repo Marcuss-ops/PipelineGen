@@ -162,7 +162,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 			r.log.Warn("voiceover final checkpoint snapshot failed", zap.String("run_id", runID), zap.Error(snapshotErr))
 		} else if snapshot != nil {
 			recordCheckpointFlush()
-			r.checkpoint(ctx, runID, snapshot)
+			_ = r.checkpoint(ctx, runID, snapshot)
 		}
 	case <-ctx.Done():
 		r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, ctx.Err())

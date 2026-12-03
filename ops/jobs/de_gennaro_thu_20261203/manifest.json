@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "project": "De Gennaro",
+  "video_id": "THUUsopcG8Q",
+  "video_url": "https://www.youtube.com/watch?v=THUUsopcG8Q",
+  "title": "De Gennaro fra Contorno e La Barbera | De Gennaro 2 parte",
+  "requested": 17,
+  "editorial_count": 11,
+  "hook_count": 6,
+  "processed": 17,
+  "skipped": 0,
+  "failed": 0,
+  "with_drive_file": 17,
+  "job_id": "job_1796290823803156953_0dc96df6",
+  "job_status": "SUCCEEDED",
+  "destination_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+  "local_dir": "data/media/clips/general/yt_THUUsopcG8Q",
+  "results_manifest": "results-manifest.json",
+  "payload": "payload.THUUsopcG8Q.json",
+  "plan": "plan.THUUsopcG8Q.json",
+  "idempotency_key": "de-gennaro-thu-20261203-v1"
+}

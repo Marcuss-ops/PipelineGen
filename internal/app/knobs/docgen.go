@@ -69,9 +69,9 @@ func RenderRunbook() string {
 	b.WriteString("| Knob | Kind | Default | Owner | Safe in production | Description |\n")
 	b.WriteString("| --- | --- | --- | --- | --- | --- |\n")
 	for _, knob := range deploymentKnobs() {
-		b.WriteString(fmt.Sprintf("| `%s` | %s | %s | `%s` | %s | %s |\n",
+		_, _ = fmt.Fprintf(&b, "| `%s` | %s | %s | `%s` | %s | %s |\n",
 			knob.Name, knob.Kind, markdownCell(knob.Default), knob.Owner,
-			markdownCell(knob.SafeProduction), markdownCell(knob.Description)))
+			markdownCell(knob.SafeProduction), markdownCell(knob.Description))
 	}
 	b.WriteString("\n## Inventory-only names\n\n")
 	b.WriteString("These look like knobs but are not deployment configuration; they are kept in\n")
@@ -82,8 +82,8 @@ func RenderRunbook() string {
 		if knob.Kind != KindMarker && knob.Kind != KindTestOnly {
 			continue
 		}
-		b.WriteString(fmt.Sprintf("| `%s` | %s | `%s` | %s |\n",
-			knob.Name, knob.Kind, knob.Owner, markdownCell(knob.Description)))
+		_, _ = fmt.Fprintf(&b, "| `%s` | %s | `%s` | %s |\n",
+			knob.Name, knob.Kind, knob.Owner, markdownCell(knob.Description))
 	}
 	return b.String()
 }

@@ -28,12 +28,12 @@ func HasPanelGridCollageImage(img image.Image) bool {
 		return true
 	}
 	if panelGridDividers(vertical, bounds.Dx()) &&
-		!(len(vertical) == 2 && singlePhotoWithBlurredExtension(img, vertical, true)) {
+		(len(vertical) != 2 || !singlePhotoWithBlurredExtension(img, vertical, true)) {
 		return true
 	}
 	horizontal := alignedPanelSeams(img, false)
 	return panelGridDividers(horizontal, bounds.Dy()) &&
-		!(len(horizontal) == 2 && singlePhotoWithBlurredExtension(img, horizontal, false))
+		(len(horizontal) != 2 || !singlePhotoWithBlurredExtension(img, horizontal, false))
 }
 
 // panelGridDividers reports whether the long edges fall where equal panels

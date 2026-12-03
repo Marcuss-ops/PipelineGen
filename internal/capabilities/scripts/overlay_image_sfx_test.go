@@ -86,8 +86,10 @@ func TestOverlaySFXIntentsRandomEmitsOneCueAtClipStart(t *testing.T) {
 	if intent.AtMS != 1000 {
 		t.Fatalf("cue at %dms, want the item start 1000ms", intent.AtMS)
 	}
+	// One cue on a 3s window keeps the audible default gain and the full
+	// natural cue length: nothing truncates it to 250ms anymore.
 	if intent.DurationMS != overlaySFXCueDurationMS || intent.GainDB != overlaySFXCueGainDB {
-		t.Fatalf("cue = %+v, want the editorial 250ms/-18dB cue", intent)
+		t.Fatalf("cue = %+v, want the -10dB cue at its natural length", intent)
 	}
 	if !isBuiltInWhoosh(intent.AssetID) {
 		t.Fatalf("asset %q is not a bound whoosh alias", intent.AssetID)
@@ -121,8 +123,11 @@ func TestOverlaySFXIntentsRandomUsesIndexedPool(t *testing.T) {
 		if _, ok := allowed[intent.AssetID]; !ok {
 			t.Fatalf("intent %d asset %q is not in the supplied indexed pool", i, intent.AssetID)
 		}
-		if intent.DurationMS != overlaySFXCueDurationMS || intent.GainDB != overlaySFXCueGainDB {
-			t.Fatalf("intent %d = %+v, want the editorial 250ms/-18dB cue", i, intent)
+		// The fixture's image windows are 800ms, so the natural default
+		// length is clamped to the visible window rather than truncated to
+		// a fixed 250ms.
+		if intent.DurationMS != 800 || intent.GainDB != overlaySFXCueGainDB {
+			t.Fatalf("intent %d = %+v, want the -10dB cue clamped to the 800ms window", i, intent)
 		}
 	}
 }
@@ -330,6 +335,18 @@ func TestExtendAudioPlanWithOverlaySFXAddsCuesAndAssets(t *testing.T) {
 	}
 	if sfx != 2 || len(starts) != 2 || starts[0] != 1_000_000 || starts[1] != 2_000_000 {
 		t.Fatalf("sfx events = %d at %v, want the two image windows at 1s and 2s", sfx, starts)
+	}
+	// The sealed cue carries the AUDIBLE default (-10dB, not -18dB) and the
+	// natural length clamped to the 800ms window, not the 250ms truncation.
+	for _, track := range extended.Tracks {
+		if track.Role != capabilityaudio.TrackSFX {
+			continue
+		}
+		for _, event := range track.Events {
+			if event.GainDB != overlaySFXCueGainDB || event.DurationUS != 800_000 {
+				t.Fatalf("sealed cue %+v, want %.1fdB and the 800ms window", event, overlaySFXCueGainDB)
+			}
+		}
 	}
 	if extended.PlanSHA256 == before {
 		t.Fatal("the extended master plan must be re-sealed")

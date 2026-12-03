@@ -80,6 +80,24 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *job.Job, tools *jobtool
 
 	if tools.Progress != nil {
 		tools.Progress(5, "Job started, preparing extraction")
+		// The extraction reports its own counters; map them onto this job's
+		// single percentage. Staging is the download phase (5→25), the cut
+		// fan-out the rest (25→95), 100 is the terminal write below. Without
+		// this the job stayed at 5% for an entire 17-minute extraction.
+		ctx = youtubetypes.WithProgressReporter(ctx, func(stage string, completed, total int) {
+			if total <= 0 {
+				return
+			}
+			if completed > total {
+				completed = total
+			}
+			switch stage {
+			case youtubetypes.ProgressStageStaging:
+				tools.Progress(5+20*completed/total, fmt.Sprintf("Downloading source sections: %d/%d blocks", completed, total))
+			case youtubetypes.ProgressStageCut:
+				tools.Progress(25+70*completed/total, fmt.Sprintf("Extracting clips: %d/%d segments done", completed, total))
+			}
+		})
 	}
 
 	resp, err := h.svc.Extract(ctx, &req)

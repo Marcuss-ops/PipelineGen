@@ -176,13 +176,6 @@ func (r *barrierAudioRenderer) Render(ctx context.Context, plan capabilityaudio.
 	return ref, metrics, err
 }
 
-type observingFinalAudioPublisher struct{ called chan FinalAudioReference }
-
-func (p *observingFinalAudioPublisher) PublishFinalAudio(_ context.Context, _ string, _ Language, ref FinalAudioReference, _ string) (FinalAudioPublishResult, error) {
-	p.called <- ref
-	return FinalAudioPublishResult{AssetID: "audio-asset", DriveFileID: "drive-audio", DriveLink: "https://drive.google.com/file/d/drive-audio"}, nil
-}
-
 type barrierOverlayRenderer struct {
 	started, release, drained chan struct{}
 	err                       error

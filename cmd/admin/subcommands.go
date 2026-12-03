@@ -13,6 +13,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cleanup"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/database"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/drive"
+	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/entityimages"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/maintenance"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/rendering"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/soundeffects"
@@ -81,6 +82,7 @@ var commandRegistry = map[string]commandHandler{
 	"drive-mv":                       drive.RunDriveMV,
 	"drive-rename":                   drive.RunDriveRename,
 	"export-sound-effects-metadata":  soundeffects.RunExportSoundEffectsMetadata,
+	"entity-images-import":           withTimeout(entityimages.RunEntityImagesImport, 60*time.Minute),
 	"folder-path-backfill":           backfill.RunFolderPathBackfill,
 	"gen-api-docs":                   rendering.RunGenAPIDocs,
 	"index-drive-clip":               drive.RunIndexDriveClip,

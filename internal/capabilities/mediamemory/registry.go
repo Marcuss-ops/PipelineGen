@@ -27,10 +27,7 @@
 // returns is a programming error.
 package mediamemory
 
-import (
-	"errors"
-	"sync"
-)
+import "errors"
 
 // ── Typed error envelope (godlike/07) ──────────────────────────────
 
@@ -95,44 +92,3 @@ type RankingStrategy interface {
 	// slice. MUST NOT mutate the input.
 	Rank(in []Layer) ([]Layer, error)
 }
-
-// ── StrategyRegistry ───────────────────────────────────────────────
-
-// StrategyRegistry is the canonical in-process, freezeable registry
-// of mediamemory strategies. Locking contract (parallel of
-// search.BackendRegistry):
-//
-//   - Register         acquires mu.Lock()  and releases via defer.
-//   - Lookup / All     acquire mu.RLock()   and release via defer.
-//   - Freeze           acquires mu.Lock()  (write lock so a concurrent
-//     Register blocks until
-//     the writer observes the
-//     frozen bit).
-type StrategyRegistry struct {
-	mu      sync.RWMutex
-	entries map[string]Strategy
-	frozen  bool
-}
-
-// NewStrategyRegistry returns an empty, mutable registry.
-
-// Register adds a strategy under its Name().
-// Returns:
-//   - ErrNilStrategy         if s is the zero Strategy value or a
-//     typed-nil pointer.
-//   - ErrEmptyName           if s.Name() returns "".
-//   - ErrFrozen              if the registry is already frozen.
-//   - ErrAlreadyRegistered   if a strategy with the same Name exists.
-
-// Freeze locks the registry. Idempotent.
-
-// IsFrozen reports whether the registry has been frozen.
-
-// All returns every strategy, sorted by Name() for determinism.
-
-// Lookup returns the strategy under `name`. ErrStrategyNotFound is
-// wrapped so callers branch via errors.Is.
-
-// EligibleFor returns the subset of strategies whose
-// ConceptTypes() intersect c.ConceptType. Wildcards
-// (ConceptTypes() == nil) are always eligible.

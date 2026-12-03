@@ -46,6 +46,13 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 	if localPath == "" {
 		localPath = metadataString(inspection.Metadata, "local_path")
 	}
+	// The canonical column is the last identity fallback: a legacy
+	// asset_locations drive row can exist with no web_view_link/external_id,
+	// while media_assets.drive_file_id still names the file. Reading it here is
+	// what turns a stale "no drive_link" warning into a resolved location.
+	if driveLink == "" {
+		driveLink = urlutil.DriveFileURL(strings.TrimSpace(inspection.DriveFileID))
+	}
 	if driveLink == "" {
 		driveLink = metadataString(inspection.Metadata, "drive_link")
 		if driveLink == "" {
@@ -86,17 +93,25 @@ func resolveInspectionLocations(inspection *operator.AssetInspection) (localPath
 		case "drive":
 			if driveLink == "" {
 				driveLink = strings.TrimSpace(location.AccessURL)
-				if driveLink == "" {
-					driveLink = urlutil.DriveFileURL(location.ExternalID)
+			}
+			if driveLink == "" {
+				driveLink = urlutil.DriveFileURL(strings.TrimSpace(location.ExternalID))
+			}
+			if driveLink == "" {
+				uri := strings.TrimSpace(location.URI)
+				if strings.HasPrefix(strings.ToLower(uri), "drive://") {
+					driveLink = urlutil.DriveFileURL(strings.TrimPrefix(uri, "drive://"))
+				} else if uri != "" && !strings.Contains(uri, "://") {
+					// A bare id in uri is still a Drive identity, not a link.
+					driveLink = urlutil.DriveFileURL(uri)
+				} else if uri != "" {
+					driveLink = uri
 				}
-				if driveLink == "" {
-					uri := strings.TrimSpace(location.URI)
-					if strings.HasPrefix(strings.ToLower(uri), "drive://") {
-						driveLink = urlutil.DriveFileURL(strings.TrimPrefix(uri, "drive://"))
-					} else {
-						driveLink = uri
-					}
-				}
+			}
+			if driveLink == "" {
+				// A download URL is a usable location even when no viewer link
+				// was recorded for this legacy row.
+				driveLink = strings.TrimSpace(location.DownloadURL)
 			}
 		}
 	}

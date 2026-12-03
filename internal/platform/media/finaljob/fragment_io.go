@@ -398,7 +398,7 @@ func (p *SegmentPreparer) downloadAndVerify(ctx context.Context, sourceURL, expe
 	if err != nil {
 		return fmt.Errorf("download source fragment over HTTPS: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("HTTPS source returned status %d", resp.StatusCode)
 	}
@@ -452,7 +452,7 @@ func (p *SegmentPreparer) downloadReusedFragment(ctx context.Context, sourceURL,
 	if err != nil {
 		return fmt.Errorf("download certified fragment over HTTPS: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("certified fragment returned status %d", resp.StatusCode)
 	}

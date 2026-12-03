@@ -67,12 +67,8 @@ func BuildFinalJobSplitEnvelopeV1(runID string, source FinalJobSourceHandoff, fi
 		SchemaVersion: finaljob.EnvelopeSchemaV1,
 		RunID:         runID,
 		Prepare:       source.Prepare,
-		Finalize: finaljob.FinalizeV1{
-			IdempotencyKey: finalize.IdempotencyKey,
-			RuntimeAssets:  finalize.RuntimeAssets,
-			RuntimePayload: finalize.RuntimePayload,
-		},
-		Plan: plan,
+		Finalize:      finaljob.FinalizeV1(finalize),
+		Plan:          plan,
 	}
 	if err := envelope.Validate(); err != nil {
 		return FinalJobEnvelopeV1{}, err

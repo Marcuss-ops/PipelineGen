@@ -1,0 +1,280 @@
+{
+  "url": "https://www.youtube.com/watch?v=hgLYUlIUM8Y",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "destination": {
+    "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:00:00",
+      "end": "00:00:04",
+      "name": "Contorno trasferito 00:00:00-00:00:04",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:00-00:00:04.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:04",
+      "end": "00:00:08",
+      "name": "Contorno trasferito 00:00:04-00:00:08",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:04-00:00:08.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:08",
+      "end": "00:00:12",
+      "name": "Contorno trasferito 00:00:08-00:00:12",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:08-00:00:12.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:12",
+      "end": "00:00:16",
+      "name": "Contorno trasferito 00:00:12-00:00:16",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:12-00:00:16.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:16",
+      "end": "00:00:20",
+      "name": "Contorno trasferito 00:00:16-00:00:20",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:16-00:00:20.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:20",
+      "end": "00:00:24",
+      "name": "Contorno trasferito 00:00:20-00:00:24",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:20-00:00:24.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:24",
+      "end": "00:00:28",
+      "name": "Contorno trasferito 00:00:24-00:00:28",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:24-00:00:28.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:28",
+      "end": "00:00:32",
+      "name": "Contorno trasferito 00:00:28-00:00:32",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:28-00:00:32.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:32",
+      "end": "00:00:36",
+      "name": "Contorno trasferito 00:00:32-00:00:36",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:32-00:00:36.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:36",
+      "end": "00:00:40",
+      "name": "Contorno trasferito 00:00:36-00:00:40",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:36-00:00:40.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:40",
+      "end": "00:00:44",
+      "name": "Contorno trasferito 00:00:40-00:00:44",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:40-00:00:44.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:44",
+      "end": "00:00:48",
+      "name": "Contorno trasferito 00:00:44-00:00:48",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:44-00:00:48.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:48",
+      "end": "00:00:52",
+      "name": "Contorno trasferito 00:00:48-00:00:52",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:48-00:00:52.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    },
+    {
+      "start": "00:00:52",
+      "end": "00:00:56",
+      "name": "Contorno trasferito 00:00:52-00:00:56",
+      "category": "stock",
+      "summary": "Clip stock da 4 secondi per montaggio: servizio sul trasferimento in località segreta dell'ex pentito Totuccio Contorno (Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega, TrmWeb Sicilia). parte 1 (00:00:00-00:00:56), finestra 00:00:52-00:00:56.",
+      "topics": [
+        "Totuccio Contorno",
+        "Salvatore Contorno",
+        "maxiprocesso",
+        "De Gennaro",
+        "mafia",
+        "depistaggio",
+        "parte 1 (00:00:00-00:00:56)",
+        "minuto 0"
+      ],
+      "source_title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "source_channel": "TrmWeb Sicilia"
+    }
+  ]
+}

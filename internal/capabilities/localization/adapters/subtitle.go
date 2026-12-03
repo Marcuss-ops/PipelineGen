@@ -110,6 +110,10 @@ func (c *SubtitleCompiler) Compile(_ context.Context, in localization.SubtitleCo
 	if err != nil {
 		return nil, fmt.Errorf("localization: subtitle compile: %w", err)
 	}
+	contentBytes := []byte(content)
+	if err := texttracks.ValidateASSContent(contentBytes, in.ClipDurationMS); err != nil {
+		return nil, fmt.Errorf("localization: subtitle compile: invalid ASS content for %q before write: %w", in.ClipID, err)
+	}
 
 	outDir := strings.TrimSpace(in.OutputDir)
 	if outDir == "" {
@@ -125,18 +129,31 @@ func (c *SubtitleCompiler) Compile(_ context.Context, in localization.SubtitleCo
 	// Deterministic per-(clip, language) filename: re-compiling the same plan
 	// idempotently overwrites the same artifact (no hash-in-name churn).
 	localPath := filepath.Join(outDir, fmt.Sprintf("%s.%s.ass", in.ClipID, lang))
-	if err := os.WriteFile(localPath, []byte(content), 0o644); err != nil {
+	// Atomic replace: a retry or a concurrent compile can never expose a
+	// truncated .ass (which reads as "missing [Script Info]") to the validator
+	// or to the renderer.
+	if err := texttracks.WriteASSArtifact(localPath, contentBytes); err != nil {
 		return nil, fmt.Errorf("localization: subtitle compile: write ASS %q: %w", localPath, err)
 	}
-	sha := digest.SHA256Bytes([]byte(content))
+	sha := digest.SHA256Bytes(contentBytes)
+	repaired := false
 	if err := texttracks.ValidateASSFile(localPath, in.ClipDurationMS); err != nil {
-		return nil, fmt.Errorf("localization: subtitle compile: invalid generated ASS for %q: %w", in.ClipID, err)
+		repaired, err = texttracks.RepairASSFile(localPath, in.StyleHash, in.ClipDurationMS)
+		if err != nil {
+			return nil, fmt.Errorf("localization: subtitle compile: invalid ASS for %q at %s: %w", in.ClipID, localPath, err)
+		}
+		if repaired {
+			if repairedSHA, _, hashErr := digest.SHA256File(localPath); hashErr == nil {
+				sha = repairedSHA
+			}
+		}
 	}
 	return &localization.SubtitleAsset{
 		LocalPath: localPath,
 		SHA256:    sha,
 		StyleHash: in.StyleHash,
 		TrackID:   in.TrackID,
+		Repaired:  repaired,
 	}, nil
 }
 

@@ -95,9 +95,7 @@ func (p *VisualPlanningProcessor) Process(ctx context.Context, plan *scriptpkg.R
 		if err != nil {
 			return &PostProcessResult{Warnings: []string{fmt.Sprintf("visual planning: %v", err)}}, nil
 		}
-		for _, v := range resolved.Plans {
-			plans = append(plans, v)
-		}
+		plans = append(plans, resolved.Plans...)
 	}
 
 	p.materializeLayers(ctx, plans)

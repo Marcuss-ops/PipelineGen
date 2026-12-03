@@ -85,11 +85,12 @@ func projectDiscourseReferences(
 		if reference.Status != "resolved" && len(reference.TargetEntityIDs) != 0 {
 			return nil, nil, counts, fmt.Errorf("unresolved discourse reference %q carries a target", reference.ID)
 		}
-		if reference.Status == "resolved" {
+		switch reference.Status {
+		case "resolved":
 			counts.Resolved++
-		} else if reference.Status == "ambiguous" {
+		case "ambiguous":
 			counts.Ambiguous++
-		} else {
+		default:
 			counts.Unresolved++
 		}
 		projected = append(projected, semanticscript.SemanticDiscourseReference{

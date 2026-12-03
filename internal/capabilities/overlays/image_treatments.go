@@ -184,12 +184,7 @@ func ValidateImageTreatments(style *scriptpkg.OverlayImageStyleSpec) error {
 				}
 				continue
 			}
-			specs = append(specs, cliprender.ClipEffectSpec{
-				Type: effect.Type, Amount: effect.Amount, Radius: effect.Radius, Softness: effect.Softness,
-				BlockSize: effect.BlockSize, Size: effect.Size, Angle: effect.Angle, Intensity: effect.Intensity,
-				Amplitude: effect.Amplitude, Wavelength: effect.Wavelength, Seed: effect.Seed, Animated: effect.Animated,
-				Curvature: effect.Curvature, Scale: effect.Scale, Threshold: effect.Threshold, Speed: effect.Speed,
-			})
+			specs = append(specs, cliprender.ClipEffectSpec(effect))
 		}
 		if len(specs) == 0 {
 			return nil

@@ -14,19 +14,6 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
 )
 
-type mockCutter struct {
-	lastReq core.CutRequest
-	res     core.CutBatchResult
-	err     error
-	called  int
-}
-
-func (m *mockCutter) Cut(ctx context.Context, req core.CutRequest) (core.CutBatchResult, error) {
-	m.called++
-	m.lastReq = req
-	return m.res, m.err
-}
-
 type fakeStepRunner struct {
 	runInput *core.RunInput
 	cfg      core.OrchestratorConfig

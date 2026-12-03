@@ -80,8 +80,8 @@ func (p *liveCommonsSearch) Search(ctx context.Context, req semanticplan.Semanti
 		if !strings.HasPrefix(page.Key, "File:") {
 			continue
 		}
-		if !(strings.HasSuffix(lower, ".jpg") || strings.HasSuffix(lower, ".jpeg") ||
-			strings.HasSuffix(lower, ".png") || strings.HasSuffix(lower, ".webp")) {
+		if !strings.HasSuffix(lower, ".jpg") && !strings.HasSuffix(lower, ".jpeg") &&
+			!strings.HasSuffix(lower, ".png") && !strings.HasSuffix(lower, ".webp") {
 			continue
 		}
 		response.Hits = append(response.Hits, semanticplan.SemanticAssetHit{
