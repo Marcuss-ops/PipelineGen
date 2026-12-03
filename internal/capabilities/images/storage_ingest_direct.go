@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	persistence "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
+	imageingest "github.com/Marcuss-ops/PipelineGen/internal/capabilities/images/ingest"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	coreembedding "github.com/Marcuss-ops/PipelineGen/internal/kernel/embedding"
 	textutil "github.com/Marcuss-ops/PipelineGen/pkg/textutil"
@@ -34,7 +35,7 @@ func (s *ImageStorageService) ingestDirect(ctx context.Context, slug, style, gen
 		return nil, err
 	}
 
-	localPath, relativePath, err := s.placeIngestFile(ctx, slug, source, filename, content)
+	localPath, relativePath, err := s.placeIngestFile(ctx, slug, source, filename, content, hash)
 	if err != nil {
 		return nil, err
 	}
@@ -155,12 +156,12 @@ func (s *ImageStorageService) ensureIngestSubject(ctx context.Context, slug stri
 	return nil
 }
 
-func (s *ImageStorageService) placeIngestFile(ctx context.Context, slug, source, filename string, content []byte) (string, string, error) {
+func (s *ImageStorageService) placeIngestFile(ctx context.Context, slug, source, filename string, content []byte, hash string) (string, string, error) {
 	ext := filepath.Ext(filename)
 	if ext == "" {
 		ext = ".jpg"
 	}
-	localPath, relativePath := LocalPathFor(s.imagesDir, slug, ingestPathSource(ctx, source), ext)
+	localPath, relativePath := imageingest.LocalPathForContent(s.imagesDir, slug, ingestPathSource(ctx, source), ext, hash)
 	if err := persistImageBytes(localPath, content); err != nil {
 		return "", "", err
 	}
@@ -248,6 +249,7 @@ func buildIngestMetadata(metaResult *SemanticWriteResult, slug, description, sty
 	// Keep the subject slug in metadata_json so ListImagesBySubject can find
 	// cached images by subject_id.
 	metaJSON = detail.AppendImageMetadataField(metaJSON, "subject_id", slug)
+	metaJSON = detail.AppendImageMetadataField(metaJSON, "search_text", composeImageSearchText(description, slug, "", tags))
 	return []byte(metaJSON), tags, origin, builtProvider
 }
 
@@ -256,6 +258,7 @@ func buildIngestMetadata(metaResult *SemanticWriteResult, slug, description, sty
 // aggregate_id == hash wire identity (the downstream dedup contract).
 func (s *ImageStorageService) newImageCommitRequest(in imageCommitInput) persistence.CommitRequest {
 	initLifecycle, initIndex := asset.NewIndexableAssetState()
+	searchText := composeImageSearchText(in.desc, in.slug, filepath.Base(in.filename), in.tags)
 	return persistence.CommitRequest{
 		AssetID:        in.hash,
 		Source:         "image",
@@ -267,6 +270,7 @@ func (s *ImageStorageService) newImageCommitRequest(in imageCommitInput) persist
 		LocalPath:      in.localPath,
 		FolderID:       s.driveFolderID,
 		Title:          textutil.Truncate(in.desc, 500),
+		SearchText:     searchText,
 		Description:    in.desc,
 		SourceURL:      in.source,
 		Metadata: persistence.TypedMetadata{
@@ -284,6 +288,7 @@ func (s *ImageStorageService) newImageCommitRequest(in imageCommitInput) persist
 			// width + height live in Extra because TypedMetadata has no typed
 			// slots for them: mirror the JSON keys produced above.
 			Extra: map[string]any{
+				"search_text":              searchText,
 				"path_rel":                 in.rel,
 				"width":                    in.width,
 				"height":                   in.height,
@@ -304,6 +309,15 @@ func (s *ImageStorageService) newImageCommitRequest(in imageCommitInput) persist
 		Locations:      buildImageIngestLocations(in.localPath, in.driveFileID, s.FormatDriveLink(in.driveFileID), in.hash, in.sizeBytes),
 		EmitIndexEvent: true,
 	}
+}
+
+func composeImageSearchText(description, slug, filename string, tags []string) string {
+	return strings.Join(strings.Fields(strings.Join([]string{
+		description,
+		strings.ReplaceAll(slug, "-", " "),
+		filename,
+		strings.Join(tags, " "),
+	}, " ")), " ")
 }
 
 func imageDriveDeliveryEvent(in imageDeliveryInput) (persistence.OutboxEvent, error) {

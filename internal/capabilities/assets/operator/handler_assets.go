@@ -275,7 +275,7 @@ func (h *Handler) handleReindex(c *gin.Context) {
 	if _, err := h.committer.CommitAndIndex(ctx, persistence.CommitRequest{
 		AssetID: a.ID, Source: string(a.Source), Name: a.Name, Filename: a.Filename,
 		MediaType: string(a.MediaType), ContentHash: contentHash, LifecycleState: string(a.LifecycleState),
-		IndexState: a.GetMetadataString("index_state"), EmitIndexEvent: true,
+		IndexState: a.GetMetadataString("index_state"), SearchText: assetSearchText(a), EmitIndexEvent: true,
 	}); err != nil {
 		h.log.Error("failed to enqueue reindex", zap.String("id", id), zap.Error(err))
 		apiutil.InternalError(c, err)
@@ -286,6 +286,20 @@ func (h *Handler) handleReindex(c *gin.Context) {
 		"asset_id": id,
 		"queued":   true,
 	})
+}
+
+func assetSearchText(a *asset.Asset) string {
+	if a == nil {
+		return ""
+	}
+	return strings.Join(strings.Fields(strings.Join([]string{
+		a.Name,
+		a.Filename,
+		a.Category,
+		strings.Join(a.Tags, " "),
+		a.GetMetadataString("description"),
+		a.GetMetadataString("search_text"),
+	}, " ")), " ")
 }
 
 // isAllowedPath checks if a file path is under one of the allowed roots.

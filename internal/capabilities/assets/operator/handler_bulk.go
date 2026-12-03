@@ -252,7 +252,7 @@ func (h *Handler) reindexAsset(ctx context.Context, a *asset.Asset, before, afte
 	if _, err := h.committer.CommitAndIndex(ctx, persistence.AssetCommitRequest{
 		AssetID: a.ID, Source: string(a.Source), Name: a.Name, Filename: a.Filename,
 		MediaType: string(a.MediaType), ContentHash: contentHash, LifecycleState: string(a.LifecycleState),
-		IndexState: a.GetMetadataString("index_state"), EmitIndexEvent: true,
+		IndexState: a.GetMetadataString("index_state"), SearchText: assetSearchText(a), EmitIndexEvent: true,
 	}); err != nil {
 		return bulkChange{AssetID: a.ID, Status: "error", Message: err.Error(), Before: before, After: after}
 	}
