@@ -3,7 +3,7 @@
 **Type:** localized video render / visual quality defect  
 **Observed:** 2026-12-02  
 **Affected render:** Gratteri longform, revision r5  
-**Status:** corrected and visually checked in revision r6 (`job_1796227148282603684_b1170d46`)
+**Status:** CLOSED (2026-12-02) — corrected and visually checked in revision r6 (`job_1796227148282603684_b1170d46`)
 
 ## Problem
 
