@@ -294,7 +294,10 @@ func wireLateBindings(cfg *config.Config, sync *SyncBundle, domains *DomainBundl
 	}
 	WireTextTracksFanOut(textTracks, jobs.Service, log)
 	if textTracks.FanOut != nil {
-		textTracks.FanOut.SetDefaultSourceLanguage(ActiveMultilingualConfig(cfg).SourceLanguage)
+		multilingualCfg := ActiveMultilingualConfig(cfg)
+		textTracks.FanOut.SetDefaultSourceLanguage(multilingualCfg.SourceLanguage)
+		// Optional ingest-fan-out subset. Empty keeps every enabled language.
+		textTracks.FanOut.SetTargetLanguages(multilingualCfg.MaterializeLanguages)
 	}
 	// POSTGRES-MEDIA-CUTOVER follow-up (September 2026): give the direct
 	// Stock / generic paths reach it through their finalizers; YouTube commits

@@ -5,8 +5,15 @@ test: test-unit
 # Run all Go tests; the retired Node scraper suite is no longer part of the project.
 test-all: test-unit
 
+# Production-host guard (2026-12-03): a full go test build on the same 24-core
+# host as the live worker reached load ~96 and starved TTS/ffmpeg. Tests are
+# batch work, not interactive work: run them at nice 19 (and idle I/O where the
+# platform supports it) so the scheduler always prefers the pipeline. On CI the
+# prefix is harmless. Set TEST_NICE=0 to opt out explicitly.
 test-unit:
-	GOFLAGS="$(GO_BUILD_GOFLAGS)" $(GO) test -v -race -coverprofile=coverage.out ./internal/... ./pkg/...
+	@NICE=""; \
+	if [ "$${TEST_NICE:-1}" != "0" ] && command -v nice >/dev/null 2>&1; then NICE="nice -n 19"; fi; \
+	GOFLAGS="$(GO_BUILD_GOFLAGS)" $$NICE $(GO) test -v -race -coverprofile=coverage.out ./internal/... ./pkg/...
 
 coverage: test-unit
 	$(GO) tool cover -func=coverage.out

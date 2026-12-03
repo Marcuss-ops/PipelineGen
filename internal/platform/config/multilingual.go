@@ -142,6 +142,18 @@ type MultilingualConfig struct {
 	// documented sequential rollback — FanoutConcurrency); the composition
 	// root clamps the upper bound at 16.
 	TextTracksFanout int `yaml:"texttracks_fanout" env:"PIPELINEGEN_TEXTTRACKS_FANOUT" default:"10"`
+
+	// MaterializeLanguages optionally limits the post-commit
+	// `asset.text.materialize` fan-out to this ordered subset of languages.
+	// Empty (the default) keeps the historical full expansion: every enabled
+	// language is translated and its subtitle artifact delivered at ingest.
+	// A subset cuts the ingest fan-out (measured 2026-12-03: 168 jobs/day,
+	// ~126 s each, nine languages per clip) while a localized render still
+	// materializes a requested language on demand through
+	// BackfillService.EnsureTranslatedSubtitleTrack. The source language is
+	// always excluded from the target set. Comma-separated env form:
+	// PIPELINEGEN_TEXTTRACKS_MATERIALIZE_LANGUAGES=it,en.
+	MaterializeLanguages []string `yaml:"materialize_languages" env:"PIPELINEGEN_TEXTTRACKS_MATERIALIZE_LANGUAGES"`
 }
 
 // FanoutConcurrency returns the clamped translation fan-out: values <1

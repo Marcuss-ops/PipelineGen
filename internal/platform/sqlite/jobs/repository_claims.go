@@ -21,6 +21,27 @@ import (
 // allowing the claim indexes to provide rows in order.
 const claimOrderClause = `ORDER BY claim_effective_priority DESC, created_at ASC, id ASC`
 
+// backgroundClaimDeferralSQL keeps the low-priority background jobs that share
+// the CPU/Ollama/translator pools (asset.text.materialize, system.cleanup) out
+// of the claim window while an interactive script.generate is RUNNING on this
+// host. Measured on 2026-12-03: 177 materialize jobs (9-language fan-out each)
+// ran beside a generate and stretched its TTS/scene_ready_wait to 6-14 min.
+//
+// The 45-minute bound is a starvation guard, not a policy: a generate that has
+// been RUNNING for longer than a full long-form run no longer holds the
+// background lanes hostage. The comparison uses julianday() so the RFC3339
+// timestamps (with or without sub-second digits) are parsed, not string-sorted.
+const backgroundClaimDeferralSQL = ` AND (
+		type NOT IN ('asset.text.materialize', 'system.cleanup')
+		OR NOT EXISTS (
+			SELECT 1 FROM jobs AS active
+			WHERE active.status = 'RUNNING'
+			  AND active.type IN ('script.generate', 'script.generate_item')
+			  AND (active.started_at IS NULL
+			       OR julianday(active.started_at) >= julianday('now', '-45 minutes'))
+		)
+	)`
+
 // ClaimNext atomically claims the best currently available queued job under
 // the canonical persisted aging ordering, transitioning it to running (via
 // Start). Returns (nil, nil) on empty queue. Implements Store.ClaimNext.
@@ -54,7 +75,11 @@ func (r *SQLiteStore) ClaimNext(ctx context.Context, workerID string, leaseTTL t
 		}
 		query = `SELECT ` + jobColumns + ` FROM jobs
 			WHERE status = 'QUEUED' AND (available_at IS NULL OR available_at <= ?) AND type IN (` + strings.Join(placeholders, ",") + `)
-			` + claimOrderClause + ` LIMIT 1`
+			` + backgroundClaimDeferralSQL + claimOrderClause + ` LIMIT 1`
+	} else {
+		query = `SELECT ` + jobColumns + ` FROM jobs
+			WHERE status = 'QUEUED' AND (available_at IS NULL OR available_at <= ?)` +
+			backgroundClaimDeferralSQL + claimOrderClause + ` LIMIT 1`
 	}
 	row := r.db.QueryRowContext(ctx, query, args...)
 	j := &job.Job{}
@@ -127,7 +152,7 @@ func (r *SQLiteStore) claimNextScoped(ctx context.Context, workerID string, leas
 	query := `WITH queued AS (SELECT ` + jobColumns + `,
 		claim_effective_priority AS claim_effective_priority,
 		created_at AS claim_cursor_created_at FROM jobs WHERE status = 'QUEUED'
-		AND (available_at IS NULL OR available_at <= ?)`
+		AND (available_at IS NULL OR available_at <= ?)` + backgroundClaimDeferralSQL
 	args := []any{timeutil.FormatRFC3339(now.UTC())}
 	if len(types) > 0 {
 		placeholders := make([]string, len(types))

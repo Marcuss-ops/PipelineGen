@@ -526,6 +526,56 @@ func TestFanOut_DistinctAssetsGetDistinctChildCorrelationIDs(t *testing.T) {
 	}
 }
 
+// ── target-language subset (on-demand ingest fan-out) ──────────────
+
+// TestFanOut_TargetLanguageSubset pins the configuration lever added for the
+// 2026-12-03 ingest fan-out: an operator can materialize only the languages
+// they need now; a localized render still repairs a missing target on demand.
+func TestFanOut_TargetLanguageSubset(t *testing.T) {
+	stub := &stubEnqueuer{}
+	f := NewMaterializeFanOut(stub, nil)
+	f.SetTargetLanguages([]string{" it ", "en", "IT", "", "de"})
+
+	if err := f.EnqueueMaterializeOne(
+		context.Background(), "asset-targets", "it", "hash-targets",
+		[]detail.TextTrackKind{detail.TextTrackTranscript},
+	); err != nil {
+		t.Fatalf("EnqueueMaterializeOne: %v", err)
+	}
+
+	ps, ok := stub.last().Payload.(MaterializeJobPayload)
+	if !ok {
+		t.Fatalf("Payload type = %T, want MaterializeJobPayload", stub.last().Payload)
+	}
+	// Trimmed, case-insensitively de-duplicated, source language removed.
+	if got := strings.Join(ps.TargetLanguages, ","); got != "en,de" {
+		t.Fatalf("TargetLanguages = %q, want %q", got, "en,de")
+	}
+}
+
+// TestFanOut_EmptyTargetLanguagesKeepsFullExpansion pins backward
+// compatibility: the default (no subset configured) still asks the materializer
+// for every enabled language.
+func TestFanOut_EmptyTargetLanguagesKeepsFullExpansion(t *testing.T) {
+	stub := &stubEnqueuer{}
+	f := NewMaterializeFanOut(stub, nil)
+
+	if err := f.EnqueueMaterializeOne(
+		context.Background(), "asset-all", "it", "hash-all",
+		[]detail.TextTrackKind{detail.TextTrackTranscript},
+	); err != nil {
+		t.Fatalf("EnqueueMaterializeOne: %v", err)
+	}
+
+	ps, ok := stub.last().Payload.(MaterializeJobPayload)
+	if !ok {
+		t.Fatalf("Payload type = %T, want MaterializeJobPayload", stub.last().Payload)
+	}
+	if len(ps.TargetLanguages) != 0 {
+		t.Fatalf("TargetLanguages = %v, want nil (full expansion)", ps.TargetLanguages)
+	}
+}
+
 // ── helpers ────────────────────────────────────────────────────────
 
 func safeIndex(s []string, i int) string {

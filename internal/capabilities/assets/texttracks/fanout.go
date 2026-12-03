@@ -34,6 +34,7 @@ import (
 	"errors"
 	"fmt"
 	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
@@ -88,6 +89,13 @@ type MaterializeFanOut struct {
 	jobs                  MaterializeEnqueuer
 	log                   *zap.Logger
 	defaultSourceLanguage string
+	// targetLanguages is the optional post-commit translation subset
+	// (multilingual.materialize_languages). Nil/empty preserves the
+	// historical all-enabled expansion; a subset trades eager
+	// multilingual search + subtitle delivery for a smaller ingest
+	// fan-out. Requested languages remain available on demand through
+	// BackfillService.EnsureTranslatedSubtitleTrack.
+	targetLanguages []string
 }
 
 func (f *MaterializeFanOut) SetDefaultSourceLanguage(language string) {
@@ -101,6 +109,62 @@ func (f *MaterializeFanOut) DefaultSourceLanguage() string {
 		return ""
 	}
 	return f.defaultSourceLanguage
+}
+
+// SetTargetLanguages limits the post-commit fan-out to this ordered set of
+// target languages. Empty keeps the historical all-enabled expansion. Values
+// are trimmed, de-duplicated case-insensitively, and the source language is
+// never a target.
+func (f *MaterializeFanOut) SetTargetLanguages(languages []string) {
+	if f == nil {
+		return
+	}
+	f.targetLanguages = normalizeMaterializeTargets(languages)
+}
+
+// TargetLanguages returns the configured subset (defensive copy).
+func (f *MaterializeFanOut) TargetLanguages() []string {
+	if f == nil || len(f.targetLanguages) == 0 {
+		return nil
+	}
+	return append([]string(nil), f.targetLanguages...)
+}
+
+func normalizeMaterializeTargets(languages []string) []string {
+	if len(languages) == 0 {
+		return nil
+	}
+	seen := make(map[string]struct{}, len(languages))
+	out := make([]string, 0, len(languages))
+	for _, language := range languages {
+		language = strings.TrimSpace(language)
+		if language == "" {
+			continue
+		}
+		key := strings.ToLower(language)
+		if _, duplicate := seen[key]; duplicate {
+			continue
+		}
+		seen[key] = struct{}{}
+		out = append(out, language)
+	}
+	return out
+}
+
+// effectiveTargets drops the source language: the materializer translates
+// FROM the source, so a target equal to it is not a translation.
+func (f *MaterializeFanOut) effectiveTargets(sourceLanguage string) []string {
+	if f == nil || len(f.targetLanguages) == 0 {
+		return nil
+	}
+	out := make([]string, 0, len(f.targetLanguages))
+	for _, language := range f.targetLanguages {
+		if strings.EqualFold(language, sourceLanguage) {
+			continue
+		}
+		out = append(out, language)
+	}
+	return out
 }
 
 // NewMaterializeFanOut constructs the helper. The enqueuer is
@@ -182,10 +246,11 @@ func (f *MaterializeFanOut) EnqueueMaterializeOne(
 	}
 
 	payload := MaterializeJobPayload{
-		AssetID:        assetID,
-		SourceLanguage: sourceLanguage,
-		SourceTextHash: sourceTextHash,
-		TextKinds:      make([]string, 0, len(kinds)),
+		AssetID:         assetID,
+		SourceLanguage:  sourceLanguage,
+		SourceTextHash:  sourceTextHash,
+		TargetLanguages: f.effectiveTargets(sourceLanguage),
+		TextKinds:       make([]string, 0, len(kinds)),
 	}
 	for _, k := range kinds {
 		payload.TextKinds = append(payload.TextKinds, string(k))
@@ -203,6 +268,7 @@ func (f *MaterializeFanOut) EnqueueMaterializeOne(
 		zap.String("source_language", sourceLanguage),
 		zap.String("source_text_hash", sourceTextHash),
 		zap.Strings("text_kinds", payload.TextKinds),
+		zap.Strings("target_languages", payload.TargetLanguages),
 		zap.String("active_key", activeKey),
 	)
 
