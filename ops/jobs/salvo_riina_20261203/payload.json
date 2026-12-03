@@ -1,0 +1,416 @@
+{
+  "url": "https://www.youtube.com/watch?v=M-_6kuwXKZ4",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "destination": {
+    "folder_id": "1IkHIBXh5sQIFF1z4SQs1_37-_v23xnCZ",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:14",
+      "end": "00:27",
+      "name": "Hook: L'omicidio Di Matteo e i valori paterni",
+      "category": "hook",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina condanna l'uccisione del piccolo Giuseppe Di Matteo e rivendica gli insegnamenti morali ricevuti dal padre.",
+      "topics": [
+        "Salvo Riina",
+        "Totò Riina",
+        "omicidio Giuseppe Di Matteo",
+        "valori familiari",
+        "rispetto",
+        "educazione"
+      ]
+    },
+    {
+      "start": "05:35",
+      "end": "05:47",
+      "name": "Hook: La bomba che uccise il padre e il fratello di Riina",
+      "category": "hook",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "A 14 anni Totò Riina resta orfano di padre e perde il fratellino per l'esplosione di un ordigno bellico inesploso.",
+      "topics": [
+        "Totò Riina",
+        "14 anni",
+        "orfano",
+        "zio Francesco",
+        "bomba Seconda Guerra Mondiale",
+        "aereo americano",
+        "Corleone"
+      ]
+    },
+    {
+      "start": "10:09",
+      "end": "10:20",
+      "name": "Hook: Il duello a fuoco a 18 anni",
+      "category": "hook",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "A diciotto anni Totò Riina resta gravemente ferito in uno scontro a fuoco con un coetaneo dopo una lite.",
+      "topics": [
+        "Totò Riina",
+        "18 anni",
+        "rissa",
+        "pistola",
+        "sparatoria reciproca",
+        "ferimento",
+        "primo omicidio"
+      ]
+    },
+    {
+      "start": "34:08",
+      "end": "34:20",
+      "name": "Hook: Registrati all'anagrafe col vero cognome durante la latitanza",
+      "category": "hook",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Da latitante a Palermo, Totò Riina registra tutti i figli all'anagrafe con il loro vero nome e cognome.",
+      "topics": [
+        "Latitanza Totò Riina",
+        "Palermo",
+        "Clinica Noto",
+        "registrazione anagrafe",
+        "nome cognome reale",
+        "figli"
+      ]
+    },
+    {
+      "start": "35:50",
+      "end": "36:05",
+      "name": "Hook: La notizia dell'arresto in sala giochi a 14 anni",
+      "category": "hook",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina rievoca l'istante in cui apprese dell'arresto del padre mentre era in sala giochi con amici ignari.",
+      "topics": [
+        "Arresto Totò Riina",
+        "15 gennaio 1993",
+        "sala giochi",
+        "Palermo",
+        "14 anni",
+        "Salvo Riina",
+        "Giovanni Riina"
+      ]
+    },
+    {
+      "start": "41:08",
+      "end": "41:18",
+      "name": "Hook: Ninetta Bagarella come unico vero eroe",
+      "category": "hook",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina dichiara che il suo unico vero eroe non è mai stato il padre, bensì sua madre Ninetta Bagarella.",
+      "topics": [
+        "Antonina Ninetta Bagarella",
+        "madre",
+        "eroe",
+        "Salvo Riina",
+        "Totò Riina",
+        "famiglia"
+      ]
+    },
+    {
+      "start": "47:58",
+      "end": "48:13",
+      "name": "Hook: L'attacco all'Antimafia moderna",
+      "category": "hook",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina definisce l'antimafia contemporanea un carrozzone politico-giudiziario ormai privo di senso.",
+      "topics": [
+        "Antimafia",
+        "carrozzone politico giudiziario",
+        "magistratura",
+        "politica",
+        "Salvo Riina"
+      ]
+    },
+    {
+      "start": "51:26",
+      "end": "51:37",
+      "name": "Hook: L'estraneità del padre al delitto Di Matteo",
+      "category": "hook",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina sostiene che il padre, già detenuto da anni, non possa aver ordinato l'uccisione del piccolo Di Matteo.",
+      "topics": [
+        "Omicidio Giuseppe Di Matteo",
+        "Giovanni Brusca",
+        "Totò Riina",
+        "carcere",
+        "detenzione",
+        "estraneità"
+      ]
+    },
+    {
+      "start": "67:07",
+      "end": "67:22",
+      "name": "Hook: Il rispetto per Falcone e Borsellino",
+      "category": "hook",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina elogia la serietà di Falcone e Borsellino definendoli magistrati dei fatti e non delle passerelle.",
+      "topics": [
+        "Giovanni Falcone",
+        "Paolo Borsellino",
+        "magistrati",
+        "antimafia",
+        "stragi 1992"
+      ]
+    },
+    {
+      "start": "71:58",
+      "end": "72:12",
+      "name": "Hook: La consegna della mafia militare per coprire i colletti bianchi",
+      "category": "hook",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Secondo Salvo Riina, l'arresto del padre servì a consegnare un colpevole all'opinione pubblica coprendo i poteri occulti.",
+      "topics": [
+        "Totò Riina",
+        "mafia militare",
+        "colletti bianchi",
+        "potere occulto",
+        "arresto",
+        "stato mafia"
+      ]
+    },
+    {
+      "start": "05:35",
+      "end": "06:29",
+      "name": "La tragedia della bomba inesplosa a Corleone",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Il nonno di Salvo Riina tentò di aprire con martello e scalpello un ordigno bellico inesploso per ricavarne ferro da aratro, causando la strage familiare.",
+      "topics": [
+        "Totò Riina",
+        "14 anni",
+        "padre",
+        "zio Francesco",
+        "bomba Seconda Guerra Mondiale",
+        "aereo americano",
+        "ferro",
+        "vomere",
+        "Corleone"
+      ]
+    },
+    {
+      "start": "10:01",
+      "end": "10:51",
+      "name": "La sparatoria a 18 anni e la prima condanna a 9 anni",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "A 18 anni Totò Riina sopravvive per miracolo a una ferita all'inguine in uno scontro a fuoco dopo una lite, scontando poi quasi nove anni di carcere.",
+      "topics": [
+        "Totò Riina",
+        "18 anni",
+        "gioco bocce",
+        "rissa",
+        "pistola",
+        "arteria femorale inguine",
+        "morte coetaneo",
+        "arresto",
+        "9 anni carcere"
+      ]
+    },
+    {
+      "start": "15:08",
+      "end": "16:07",
+      "name": "La mafia rurale di Corleone che ispirò Il Padrino",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina spiega come i quotidiani fatti di sangue nella Corleone degli anni '60 ispirarono a Mario Puzo il nome di Don Vito Corleone.",
+      "topics": [
+        "Corleone",
+        "anni 60",
+        "mafia campestre",
+        "Mario Puzo",
+        "Il Padrino",
+        "Vito Corleone",
+        "cronaca nera Palermo"
+      ]
+    },
+    {
+      "start": "24:44",
+      "end": "25:42",
+      "name": "La teoria sull'arresto dei boss quando diventano scomodi",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Secondo Salvo Riina, i capi visibili di Cosa Nostra vengono fatti arrestare dal sistema occulto quando diventano ingestibili o malati.",
+      "topics": [
+        "Totò Riina",
+        "Bernardo Provenzano",
+        "Matteo Messina Denaro",
+        "stragi 1992",
+        "arresto boss",
+        "potere occulto",
+        "Cosa Nostra"
+      ]
+    },
+    {
+      "start": "33:54",
+      "end": "34:39",
+      "name": "Nati in latitanza e registrati col vero cognome a Palermo",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Durante la latitanza, tutti i figli di Totò Riina nacquero in una nota clinica di Palermo venendo registrati all'anagrafe con le loro vere generalità.",
+      "topics": [
+        "Latitanza Totò Riina",
+        "Palermo",
+        "Clinica Noto",
+        "stato civile",
+        "figli Riina",
+        "controlli polizia"
+      ]
+    },
+    {
+      "start": "35:26",
+      "end": "36:15",
+      "name": "Il 15 gennaio 1993: scoprire l'arresto del padre in sala giochi",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina racconta la mattina dell'arresto del padre, appreso casualmente in sala giochi accanto a coetanei che ignoravano la sua vera identità.",
+      "topics": [
+        "15 gennaio 1993",
+        "arresto Totò Riina",
+        "Salvo Riina",
+        "Giovanni Riina",
+        "sala giochi",
+        "Palermo",
+        "doppia vita"
+      ]
+    },
+    {
+      "start": "41:02",
+      "end": "41:57",
+      "name": "Ninetta Bagarella: 'Il mio unico vero eroe'",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina ritrae la madre Ninetta Bagarella come una donna colta, diplomata al liceo classico e autentico pilastro morale della famiglia.",
+      "topics": [
+        "Antonina Ninetta Bagarella",
+        "madre",
+        "liceo classico Corleone",
+        "insegnante",
+        "devozione",
+        "Salvo Riina"
+      ]
+    },
+    {
+      "start": "44:45",
+      "end": "45:36",
+      "name": "La risposta sui segreti e sul presunto tesoro di Totò Riina",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina replica ai giornalisti che gli chiedono del presunto tesoro nascosto del padre, ricordando che aveva solo 14 anni al momento dell'arresto.",
+      "topics": [
+        "Tesoro Totò Riina",
+        "giornalisti",
+        "41-bis",
+        "isolamento carcere",
+        "14 anni",
+        "beni nascosti",
+        "Salvo Riina"
+      ]
+    },
+    {
+      "start": "47:58",
+      "end": "48:58",
+      "name": "L'attacco al 'carrozzone' dell'Antimafia moderna",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina critica duramente l'antimafia contemporanea, accusandola di essersi trasformata in un sistema autoreferenziale per mantenere visibilità.",
+      "topics": [
+        "Antimafia",
+        "carrozzone politico giudiziario",
+        "scandali",
+        "Salvo Riina",
+        "mafia"
+      ]
+    },
+    {
+      "start": "51:26",
+      "end": "52:13",
+      "name": "La difesa del padre sul delitto Di Matteo e il Rapido 904",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina contesta le accuse al padre per l'omicidio Di Matteo, avvenuto anni dopo la sua cattura, e ricorda l'assoluzione per la strage del Rapido 904.",
+      "topics": [
+        "Giuseppe Di Matteo",
+        "Giovanni Brusca",
+        "strage Rapido 904",
+        "assoluzione Totò Riina",
+        "detenzione 1993",
+        "mistificazione"
+      ]
+    },
+    {
+      "start": "65:18",
+      "end": "66:16",
+      "name": "I mandanti esterni e l'inchiesta di Falcone sul riciclaggio",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Secondo Salvo Riina, l'uccisione di Falcone servì a fermare le sue indagini sui flussi finanziari e sui mandanti esterni delle stragi.",
+      "topics": [
+        "Giovanni Falcone",
+        "mandanti esterni",
+        "stragi 1992",
+        "maxiprocesso",
+        "riciclaggio denaro",
+        "'segui i soldi'"
+      ]
+    },
+    {
+      "start": "67:07",
+      "end": "67:44",
+      "name": "Il giudizio su Giovanni Falcone e Paolo Borsellino",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina esprime stima professionale per Falcone e Borsellino, distinguendoli dai magistrati in cerca di esposizione mediatica.",
+      "topics": [
+        "Giovanni Falcone",
+        "Paolo Borsellino",
+        "magistratura antimafia",
+        "stragi 1992",
+        "rigore professionale",
+        "Salvo Riina"
+      ]
+    },
+    {
+      "start": "71:23",
+      "end": "72:19",
+      "name": "Mafia-appalti, colletti bianchi e la consegna della mafia militare",
+      "category": "podcast",
+      "source_title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+      "source_channel": "Lo Sperone Podcast",
+      "summary": "Salvo Riina sostiene che la mafia militare fu consegnata allo Stato per salvaguardare gli affari occulti dei colletti bianchi e della politica.",
+      "topics": [
+        "Mafia-appalti",
+        "colletti bianchi",
+        "Giovanni Falcone",
+        "mafia militare",
+        "Totò Riina",
+        "patto potere"
+      ]
+    }
+  ]
+}

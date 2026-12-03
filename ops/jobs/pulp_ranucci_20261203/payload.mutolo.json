@@ -1,0 +1,444 @@
+{
+  "url": "https://www.youtube.com/watch?v=eBbnEeqUz9s",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "destination": {
+    "folder_id": "1h4C4ldJ_qdqRLar-nNgY5QZEhe1zJ4tD",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "00:10",
+      "name": "Hook: La confessione dei 29 omicidi",
+      "category": "hook",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Gaspare Mutolo ammette di aver commesso personalmente tra i 28 e i 29 omicidi, oltre ad altri in concorso.",
+      "topics": [
+        "Gaspare Mutolo",
+        "confessione omicidi",
+        "29 vittime",
+        "sicario Cosa Nostra",
+        "Totò Riina"
+      ]
+    },
+    {
+      "start": "00:10",
+      "end": "00:24",
+      "name": "Hook: L'ordine di Totò Riina sui giubbotti antiproiettile a Napoli",
+      "category": "hook",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo riferisce l'ordine spietato di Totò Riina di sparare al petto per uccidere sul colpo durante la faida napoletana.",
+      "topics": [
+        "Totò Riina",
+        "Napoli",
+        "camorra",
+        "giubbotti antiproiettile",
+        "ordini esecuzione",
+        "spari al petto"
+      ]
+    },
+    {
+      "start": "00:27",
+      "end": "00:41",
+      "name": "Hook: Il sequestro di Silvio Berlusconi fermato nel garage",
+      "category": "hook",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Gaspare Mutolo rivela di essere stato già appostato in un garage pronto a rapire Silvio Berlusconi prima dello stop improvviso.",
+      "topics": [
+        "Sequestro Silvio Berlusconi",
+        "Milano 2",
+        "Gaspare Mutolo",
+        "Ninni Badalamenti",
+        "garage",
+        "rapimento annullato"
+      ]
+    },
+    {
+      "start": "05:36",
+      "end": "05:50",
+      "name": "Hook: La testata all'Ucciardone per difendere Totò Riina",
+      "category": "hook",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo racconta di aver colpito con una testata un detenuto che aveva litigato con Totò Riina durante l'ora d'aria.",
+      "topics": [
+        "Carcere Ucciardone",
+        "Palermo",
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "rissa ora d'aria",
+        "testata",
+        "fedeltà"
+      ]
+    },
+    {
+      "start": "12:52",
+      "end": "13:06",
+      "name": "Hook: Il giuramento con la santina e il codice sulle donne",
+      "category": "hook",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Durante la pungitura a Marano di Napoli, a Mutolo viene spiegato che mancare di rispetto a una donna comporta lo strangolamento.",
+      "topics": [
+        "Affiliazione Cosa Nostra",
+        "santina bruciata",
+        "Marano di Napoli",
+        "Lorenzo Nuvoletta",
+        "codice d'onore",
+        "donne"
+      ]
+    },
+    {
+      "start": "34:17",
+      "end": "34:31",
+      "name": "Hook: Il rifiuto di tradire Rosario Riccobono davanti a Riina",
+      "category": "hook",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo riferisce di aver detto a Riina di essere pronto a buttarsi a mare pur di non tradire il suo capo Rosario Riccobono.",
+      "topics": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Rosario Riccobono",
+        "Partanna Mondello",
+        "tradimento",
+        "fedeltà mafiosa"
+      ]
+    },
+    {
+      "start": "48:15",
+      "end": "48:28",
+      "name": "Hook: L'accordo tra Marcello Dell'Utri e la mafia per salvare Berlusconi",
+      "category": "hook",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Secondo Mutolo, il sequestro di Silvio Berlusconi saltò perché Marcello Dell'Utri scese a patti con i boss siciliani.",
+      "topics": [
+        "Marcello Dell'Utri",
+        "Silvio Berlusconi",
+        "patto mafia",
+        "sequestro annullato",
+        "Cosa Nostra",
+        "Milano"
+      ]
+    },
+    {
+      "start": "63:04",
+      "end": "63:18",
+      "name": "Hook: Perché Gaspare Mutolo decise di pentirsi",
+      "category": "hook",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Gaspare Mutolo spiega di aver iniziato a collaborare con Falcone e Borsellino dopo aver capito che la mafia aveva perso ogni umanità.",
+      "topics": [
+        "Gaspare Mutolo",
+        "collaboratore di giustizia",
+        "Giovanni Falcone",
+        "Paolo Borsellino",
+        "pentimento",
+        "disumanità mafia"
+      ]
+    },
+    {
+      "start": "105:36",
+      "end": "105:49",
+      "name": "Hook: La scomparsa dei fascicoli processuali in Cassazione",
+      "category": "hook",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Gaspare Mutolo denuncia la sparizione pilotata di fascicoli processuali negli uffici della Cassazione a Roma.",
+      "topics": [
+        "Corte di Cassazione",
+        "Roma",
+        "processi scomparsi",
+        "cancellieri corrotti",
+        "mafia",
+        "magistratura"
+      ]
+    },
+    {
+      "start": "109:24",
+      "end": "109:38",
+      "name": "Hook: Il rimprovero della figlia sulle bambole dal carcere",
+      "category": "hook",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo commuove Fedez raccontando la frase della figlia che avrebbe preferito avere un padre presente piuttosto che tante bambole dal carcere.",
+      "topics": [
+        "Gaspare Mutolo",
+        "figlia",
+        "carcere",
+        "paternità",
+        "regali",
+        "Fedez",
+        "pentimento familiare"
+      ]
+    },
+    {
+      "start": "03:57",
+      "end": "04:55",
+      "name": "L'ingresso nella cella di Totò Riina all'Ucciardone",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Grazie alla fama di detenuto omertoso, Mutolo viene accolto nella cella di Totò Riina restando immediatamente colpito dal suo carisma.",
+      "topics": [
+        "Carcere Ucciardone",
+        "Totò Riina",
+        "Rocco Semilia Testa di Ferro",
+        "Gaspare Mutolo",
+        "carisma mafioso",
+        "detenzione"
+      ]
+    },
+    {
+      "start": "05:08",
+      "end": "06:05",
+      "name": "La difesa di Totò Riina durante l'ora d'aria e l'isolamento",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Dopo aver visto Riina in difficoltà in un alterco verbale, Mutolo aggredisce l'avversario finendo in isolamento e guadagnandosi la fiducia del boss.",
+      "topics": [
+        "Totò Riina",
+        "Gaspare Mutolo",
+        "Ucciardone",
+        "rissa passeggio",
+        "testata",
+        "isolamento",
+        "celle di punizione"
+      ]
+    },
+    {
+      "start": "12:52",
+      "end": "13:46",
+      "name": "Il rito della pungitura a Marano e l'alleanza con Michele Zaza",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo descrive il suo rito di affiliazione a Marano di Napoli e la nascita dell'asse tra i corleonesi e i contrabbandieri napoletani.",
+      "topics": [
+        "Affiliazione Cosa Nostra",
+        "santina",
+        "Marano di Napoli",
+        "Salvatore Zaza",
+        "Michele Zaza",
+        "Lorenzo Nuvoletta",
+        "codice d'onore"
+      ]
+    },
+    {
+      "start": "13:55",
+      "end": "14:48",
+      "name": "Gli omicidi a Napoli e gli ordini spietati di Totò Riina",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo racconta le missioni di fuoco a Napoli e le istruzioni di Riina di sparare al petto e alla testa per uccidere sul colpo.",
+      "topics": [
+        "Omicidi Napoli",
+        "Totò Riina",
+        "Stefano Giaconia",
+        "giubbotti antiproiettile",
+        "esecuzioni mafiose",
+        "camorra"
+      ]
+    },
+    {
+      "start": "22:45",
+      "end": "23:43",
+      "name": "La grazia concessa al vecchio boss Vincenzo Nicoletti",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo rievoca l'episodio in cui lui e Riccobono decisero di risparmiare l'anziano boss ferito Vincenzo Nicoletti fuori da un bar di Pallavicino.",
+      "topics": [
+        "Vincenzo Nicoletti",
+        "Pallavicino",
+        "Rosario Riccobono",
+        "codice d'onore",
+        "agguato risparmiato",
+        "vecchia mafia"
+      ]
+    },
+    {
+      "start": "24:06",
+      "end": "25:00",
+      "name": "Il conteggio delle 29 vittime e il primo omicidio",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo quantifica in 29 gli omicidi commessi personalmente e descrive il primo delitto eseguito insieme a Salvatore Lo Piccolo.",
+      "topics": [
+        "29 omicidi",
+        "Gioacchino Mansueto",
+        "Salvatore Lo Piccolo",
+        "Ucciardone",
+        "vendetta",
+        "esecuzione mafiosa"
+      ]
+    },
+    {
+      "start": "33:56",
+      "end": "34:53",
+      "name": "Il rifiuto di tradire Rosario Riccobono",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Invitato da Riina a prendere le distanze da Riccobono, Mutolo si rifiuta nettamente dichiarandosi pronto a morire piuttosto che tradirlo.",
+      "topics": [
+        "Gaspare Mutolo",
+        "Rosario Riccobono",
+        "Totò Riina",
+        "latitanza",
+        "lealtà",
+        "Partanna Mondello"
+      ]
+    },
+    {
+      "start": "39:13",
+      "end": "40:12",
+      "name": "Il Papello, il 41-bis e le stragi del 1993",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Spiegazione delle richieste contenute nel Papello di Riina per abolire il 41-bis e i sequestri patrimoniali, sfociate negli attentati del 1993.",
+      "topics": [
+        "Papello",
+        "trattativa Stato-mafia",
+        "articolo 41-bis",
+        "legge Rognoni-La Torre",
+        "stragi 1993",
+        "via dei Georgofili"
+      ]
+    },
+    {
+      "start": "46:55",
+      "end": "47:51",
+      "name": "L'organizzazione del sequestro di Silvio Berlusconi a Milano 2",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo racconta i preparativi operativi a Milano per rapire Silvio Berlusconi su mandato di Stefano Bontate e Gaetano Badalamenti.",
+      "topics": [
+        "Sequestro Silvio Berlusconi",
+        "Milano 2",
+        "Stefano Bontate",
+        "Gaetano Badalamenti",
+        "Gaspare Mutolo",
+        "gruppo fuoco"
+      ]
+    },
+    {
+      "start": "48:06",
+      "end": "49:04",
+      "name": "Lo stop al rapimento dopo l'accordo con Marcello Dell'Utri",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Dopo otto giorni di appostamento, l'ordine di sequestro viene revocato grazie all'intesa raggiunta tramite Marcello Dell'Utri.",
+      "topics": [
+        "Ninni Badalamenti",
+        "Silvio Berlusconi",
+        "Marcello Dell'Utri",
+        "Vito Ciancimino",
+        "Palermo",
+        "accordo mafia imprenditoria"
+      ]
+    },
+    {
+      "start": "50:55",
+      "end": "51:54",
+      "name": "Da Sicilia Libera a Forza Italia: il nuovo referente politico dei clan",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Dopo la fine della DC e l'omicidio di Salvo Lima, i boss abbandonano il progetto separatista di Bagarella per convogliare i voti su Forza Italia.",
+      "topics": [
+        "Forza Italia",
+        "Sicilia Libera",
+        "Leoluca Bagarella",
+        "Marcello Dell'Utri",
+        "Salvo Lima",
+        "cugini Salvo",
+        "Prima Repubblica"
+      ]
+    },
+    {
+      "start": "59:47",
+      "end": "60:41",
+      "name": "Il Maxiprocesso di Palermo e la fiducia nella Cassazione di Carnevale",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo spiega perché i boss affrontarono serenamente il primo grado del Maxiprocesso, confidando nell'annullamento in Cassazione da parte di Corrado Carnevale.",
+      "topics": [
+        "Maxiprocesso Palermo",
+        "Alfonso Giordano",
+        "Corrado Carnevale ammazzasentenze",
+        "Corte di Cassazione",
+        "condanne mafia"
+      ]
+    },
+    {
+      "start": "63:04",
+      "end": "63:55",
+      "name": "La decisione di collaborare con Falcone e Borsellino",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo respinge l'accusa di essersi pentito per paura del carcere, spiegando di aver rotto con Cosa Nostra per il disgusto verso le stragi interne.",
+      "topics": [
+        "Gaspare Mutolo",
+        "Giovanni Falcone",
+        "Paolo Borsellino",
+        "pentimento",
+        "confronto Totò Riina",
+        "disumanità Cosa Nostra"
+      ]
+    },
+    {
+      "start": "82:03",
+      "end": "82:59",
+      "name": "La massoneria siciliana e il sequestro di Luciano Cassina",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "Mutolo definisce i massoni come i mediatori tra mafia e istituzioni, ricordando il sequestro di Luciano Cassina organizzato da Riina nel 1971.",
+      "topics": [
+        "Massoneria Sicilia",
+        "Cavalieri del Santo Sepolcro",
+        "conte Arturo Cassina",
+        "Luciano Cassina",
+        "sequestro 1971",
+        "Totò Riina"
+      ]
+    },
+    {
+      "start": "108:49",
+      "end": "109:43",
+      "name": "Il messaggio a Fedez sulla paternità e il ricordo della figlia",
+      "category": "podcast",
+      "source_title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "source_channel": "Pulp Podcast",
+      "summary": "In chiusura di puntata, Mutolo condivide con Fedez un consiglio intimo sulla presenza paterna ripensando alle parole della propria figlia.",
+      "topics": [
+        "Gaspare Mutolo",
+        "Fedez",
+        "paternità",
+        "figlia",
+        "detenzione",
+        "famiglia",
+        "separazione"
+      ]
+    }
+  ]
+}

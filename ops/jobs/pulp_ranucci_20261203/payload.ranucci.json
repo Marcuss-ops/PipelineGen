@@ -1,0 +1,603 @@
+{
+  "url": "https://www.youtube.com/watch?v=8mJGpfxSrPM",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "destination": {
+    "folder_id": "1D7-ku5KfYSjyb7YWRNw_dpjZLciZ7Udz",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:13",
+      "end": "00:27",
+      "name": "Hook: L'attentato contro Ranucci per fermare un'inchiesta",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Sigfrido Ranucci rivela che gli sviluppi investigativi collegano l'ordigno esploso sotto casa sua al tentativo di fermare un'inchiesta.",
+      "topics": [
+        "Sigfrido Ranucci",
+        "attentato",
+        "bomba",
+        "indagini",
+        "inchiesta Report",
+        "camorra",
+        "interessi imprenditoriali"
+      ]
+    },
+    {
+      "start": "02:20",
+      "end": "02:35",
+      "name": "Hook: L'invidia di Ranucci per l'intervista a Giorgia Meloni",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci ammette di provare invidia per l'intervista ottenuta dal podcast con Giorgia Meloni, che evita invece le domande di Report.",
+      "topics": [
+        "Sigfrido Ranucci",
+        "Giorgia Meloni",
+        "intervista Pulp Podcast",
+        "Report",
+        "giornalismo",
+        "Palazzo Chigi"
+      ]
+    },
+    {
+      "start": "12:38",
+      "end": "12:51",
+      "name": "Hook: Il record delle 240 querele subite da Ranucci",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci dichiara di aver accumulato fino a 240 tra querele e atti di citazione, superando i procedimenti lamentati da Berlusconi.",
+      "topics": [
+        "Sigfrido Ranucci",
+        "240 querele",
+        "atti di citazione",
+        "Silvio Berlusconi",
+        "libertà di stampa",
+        "processi"
+      ]
+    },
+    {
+      "start": "14:37",
+      "end": "14:51",
+      "name": "Hook: Il record europeo di minacce ai giornalisti in Italia",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Citando il rapporto Ossigeno, Ranucci denuncia il primato europeo dell'Italia con 716 episodi di minacce contro i cronisti.",
+      "topics": [
+        "Ossigeno per l'Informazione",
+        "716 minacce",
+        "giornalisti italiani",
+        "record europeo",
+        "intimidazioni",
+        "libertà di stampa"
+      ]
+    },
+    {
+      "start": "19:42",
+      "end": "19:56",
+      "name": "Hook: La pensionata di Riccione che scatenò la fake news sul Covid",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci svela che la diffusione virale del vecchio servizio RAI sul coronavirus di Wuhan partì da una donna di 76 anni di Riccione.",
+      "topics": [
+        "Fake news Covid-19",
+        "laboratorio Wuhan",
+        "TG Leonardo RAI",
+        "Riccione",
+        "disinformazione social",
+        "paziente zero"
+      ]
+    },
+    {
+      "start": "27:33",
+      "end": "27:48",
+      "name": "Hook: Chi c'è davvero dietro la pagina social Esperia",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci rivela gli assetti societari schermati da una fiduciaria dietro la pagina Esperia, tra ex uomini di Casaleggio e staff governativo.",
+      "topics": [
+        "Esperia",
+        "Pietro Dettori",
+        "Davide Casaleggio",
+        "fiduciaria Milano",
+        "Zavalani",
+        "Palazzo Chigi",
+        "proprietà media"
+      ]
+    },
+    {
+      "start": "32:48",
+      "end": "33:02",
+      "name": "Hook: Il Mossad e il caso Eternit nei file Epstein",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Dalle email collegate ai file Epstein emerge il coinvolgimento del Mossad da parte dei vertici Eternit per evitare la condanna in Cassazione.",
+      "topics": [
+        "Epstein Files",
+        "Mossad",
+        "strage Eternit",
+        "Casale Monferrato",
+        "Stephan Schmidheiny",
+        "Cassazione",
+        "amianto"
+      ]
+    },
+    {
+      "start": "35:18",
+      "end": "35:32",
+      "name": "Hook: Fedez racconta di essere stato spiato dal Mossad",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Fedez rivela di essere stato intercettato tramite servizi legati al Mossad durante la sua battaglia contro il monopolio della SIAE.",
+      "topics": [
+        "Fedez",
+        "Mossad",
+        "intercettazioni",
+        "SIAE",
+        "Soundreef",
+        "spionaggio",
+        "diritto d'autore"
+      ]
+    },
+    {
+      "start": "48:17",
+      "end": "48:31",
+      "name": "Hook: La morte improvvisa di Carmine Gallo prima del processo",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Fedez e Ranucci discutono della morte improvvisa dell'ex superpoliziotto Carmine Gallo una settimana prima di testimoniare.",
+      "topics": [
+        "Carmine Gallo",
+        "Equalize",
+        "Protocollo Farfalla",
+        "Falange Armata",
+        "morte sospetta",
+        "servizi segreti",
+        "dossieraggio"
+      ]
+    },
+    {
+      "start": "51:01",
+      "end": "51:15",
+      "name": "Hook: Fedez scopre in diretta di essere nei dossier di Equalize",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Sigfrido Ranucci conferma in diretta a Fedez che anche il suo nome compare negli archivi violati dal gruppo Equalize.",
+      "topics": [
+        "Equalize",
+        "Carmine Pazzali",
+        "accessi abusivi banche dati",
+        "Fedez",
+        "dossieraggio",
+        "spionaggio Milano"
+      ]
+    },
+    {
+      "start": "63:04",
+      "end": "63:18",
+      "name": "Hook: L'eugenetica dell'operaio nei magazzini Amazon di Bezos",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci descrive il sistema di sorveglianza e competizione algoritmica imposto agli operai nei centri logistici di Jeff Bezos.",
+      "topics": [
+        "Jeff Bezos",
+        "Amazon",
+        "controllo lavoratori",
+        "gamification",
+        "telecamere magazzini",
+        "diritti sindacali"
+      ]
+    },
+    {
+      "start": "70:13",
+      "end": "70:28",
+      "name": "Hook: L'esplosione della bomba sotto casa di Sigfrido Ranucci",
+      "category": "hook",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Sigfrido Ranucci rievoca gli istanti in cui un ordigno esplose davanti al cancello di casa sua distruggendo due automobili.",
+      "topics": [
+        "Sigfrido Ranucci",
+        "16 ottobre",
+        "ordigno esplosivo",
+        "attentato casa",
+        "auto distrutte",
+        "Roma"
+      ]
+    },
+    {
+      "start": "02:20",
+      "end": "03:17",
+      "name": "L'intervista a Giorgia Meloni e l'inchiesta sul padre",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci commenta l'intervista di Fedez a Giorgia Meloni, sottolineando come la Premier sfugga alle domande di Report anche sulle vicende legate al padre.",
+      "topics": [
+        "Sigfrido Ranucci",
+        "Giorgia Meloni",
+        "Franco Meloni",
+        "clan Senese",
+        "narcotraffico",
+        "intervista Pulp Podcast",
+        "referendum"
+      ]
+    },
+    {
+      "start": "05:34",
+      "end": "06:27",
+      "name": "Da Tangentopoli alle riforme sulla giustizia di Berlusconi",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ricostruzione storica della reazione della classe politica dopo Tangentopoli, dal veto di Scalfaro su Previti alle riforme per depotenziare i magistrati.",
+      "topics": [
+        "Tangentopoli",
+        "Bettino Craxi",
+        "Silvio Berlusconi",
+        "Cesare Previti",
+        "Oscar Luigi Scalfaro",
+        "riforma Castelli",
+        "leggi ad personam"
+      ]
+    },
+    {
+      "start": "08:03",
+      "end": "08:59",
+      "name": "Gli effetti della Riforma Cartabia: improcedibilità e anonimato",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci analizza le conseguenze dell'improcedibilità introdotta dalla legge Cartabia, che estingue i processi oltre i termini garantendo l'anonimato agli imputati.",
+      "topics": [
+        "Riforma Cartabia",
+        "improcedibilità",
+        "Corte d'Appello",
+        "Corte di Cassazione",
+        "oblio giudiziario",
+        "prescrizione processuale"
+      ]
+    },
+    {
+      "start": "12:38",
+      "end": "13:31",
+      "name": "Le 240 querele temerarie e il processo con Giancarlo Giorgetti",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Con 240 procedimenti subiti e la fedina penale ancora pulita, Ranucci cita il processo a Varese nato dalla denuncia del ministro Giorgetti.",
+      "topics": [
+        "Sigfrido Ranucci",
+        "240 querele",
+        "querele temerarie",
+        "Tribunale Varese",
+        "Giancarlo Giorgetti",
+        "Attilio Fontana",
+        "RAI"
+      ]
+    },
+    {
+      "start": "14:01",
+      "end": "14:56",
+      "name": "I 30 giornalisti uccisi in Italia e il record di intimidazioni",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Bilancio drammatico sulla libertà di informazione in Italia: 30 cronisti assassinati dal dopoguerra, 29 sotto scorta e il primato europeo per minacce.",
+      "topics": [
+        "Giornalisti uccisi Italia",
+        "Ilaria Alpi",
+        "Miran Hrovatin",
+        "scorta giornalisti",
+        "rapporto Ossigeno",
+        "716 minacce",
+        "libertà di stampa"
+      ]
+    },
+    {
+      "start": "19:42",
+      "end": "20:36",
+      "name": "Come nacque a Riccione la bufala sul laboratorio di Wuhan",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "L'inchiesta di Report sul 'paziente zero' della fake news sul coronavirus cinese: una pensionata di Riccione che condivise un vecchio servizio RAI del 2015.",
+      "topics": [
+        "Disinformazione Covid-19",
+        "laboratorio Wuhan",
+        "TG Leonardo 2015",
+        "Riccione",
+        "Mark Zuckerberg",
+        "algoritmi social"
+      ]
+    },
+    {
+      "start": "22:03",
+      "end": "22:57",
+      "name": "I finanziamenti dell'oligarca russo Malofeev alle destre europee",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci spiega come l'oligarca russo Malofeev aggirò l'embargo dopo la Crimea triangolando fondi attraverso fondazioni americane verso movimenti sovranisti europei.",
+      "topics": [
+        "Konstantin Malofeev",
+        "oligarca russo",
+        "Vladimir Putin",
+        "embargo Crimea",
+        "fondazioni ultracristiane USA",
+        "Giorgio Mottola",
+        "estrema destra Europa"
+      ]
+    },
+    {
+      "start": "27:17",
+      "end": "28:09",
+      "name": "La proprietà schermata della pagina social Esperia",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "L'indagine sull'assetto proprietario di Esperia rivela quote intestate tramite fiduciaria a Pietro Dettori, Zavalani e alla compagna del social media manager di Palazzo Chigi.",
+      "topics": [
+        "Esperia",
+        "fiduciaria Milano",
+        "Grande Oriente d'Italia",
+        "Pietro Dettori",
+        "Davide Casaleggio",
+        "Zavalani",
+        "Palazzo Chigi",
+        "Wired"
+      ]
+    },
+    {
+      "start": "30:42",
+      "end": "31:38",
+      "name": "Chi è Peter Thiel: Palantir, sorveglianza e cattura di Bin Laden",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ritratto di Peter Thiel, fondatore di Palantir e pioniere dell'analisi predittiva dei dati usata dalle polizie e dall'intelligence americana.",
+      "topics": [
+        "Peter Thiel",
+        "Palantir",
+        "sorveglianza digitale",
+        "intelligence USA",
+        "Osama Bin Laden",
+        "LinkedIn",
+        "PayPal",
+        "tracciamento dati"
+      ]
+    },
+    {
+      "start": "32:48",
+      "end": "33:42",
+      "name": "I file Epstein e il ruolo del Mossad nel processo Eternit",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Dalle carte legate a Jeffrey Epstein emerge l'intervento dei servizi israeliani del Mossad per evitare la condanna definitiva del magnate Eternit in Cassazione.",
+      "topics": [
+        "Epstein Files",
+        "Mossad",
+        "caso Eternit",
+        "Casale Monferrato",
+        "Stephan Schmidheiny",
+        "Corte di Cassazione",
+        "risarcimenti amianto"
+      ]
+    },
+    {
+      "start": "35:04",
+      "end": "35:49",
+      "name": "Fedez racconta lo spionaggio del Mossad ai tempi della SIAE",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Fedez rievoca lo scandalo emerso da un'inchiesta dell'Espresso in cui i vertici SIAE ammisero di aver incaricato il Mossad di spiare lui e i fondatori di Soundreef.",
+      "topics": [
+        "Fedez",
+        "SIAE",
+        "Soundreef",
+        "inchiesta L'Espresso",
+        "Mossad",
+        "intercettazioni illegali",
+        "diritto d'autore"
+      ]
+    },
+    {
+      "start": "40:47",
+      "end": "41:44",
+      "name": "Il consorzio mafioso lombardo nel caso Hydra e i subappalti",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci analizza il modello imprenditoriale delle mafie unite nel processo Hydra in Lombardia e l'impatto devastante su appalti e sicurezza sul lavoro.",
+      "topics": [
+        "Processo Hydra",
+        "Lombardia",
+        "consorzio mafioso",
+        "ATI criminale",
+        "subappalti",
+        "morti sul lavoro",
+        "concorrenza sleale"
+      ]
+    },
+    {
+      "start": "43:32",
+      "end": "44:23",
+      "name": "Il pentito di Hydra Gioacchino Amico e i contatti politici",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Tommaso Ricciardelli e Ranucci citano le rivelazioni del pentito Gioacchino Amico sui tentativi di avvicinare collaboratrici di esponenti di Fratelli d'Italia.",
+      "topics": [
+        "Gioacchino Amico",
+        "collaboratore di giustizia",
+        "processo Hydra",
+        "clan Senese",
+        "Fratelli d'Italia",
+        "inchiesta Report"
+      ]
+    },
+    {
+      "start": "48:17",
+      "end": "49:16",
+      "name": "La morte di Carmine Gallo tra Equalize e Falange Armata",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Approfondimento sulla tempistica sospetta della morte di Carmine Gallo, avvenuta pochi giorni prima della sua deposizione sui legami tra servizi segreti e Falange Armata.",
+      "topics": [
+        "Carmine Gallo",
+        "Equalize",
+        "Falange Armata",
+        "Protocollo Farfalla",
+        "servizi segreti",
+        "testimone chiave",
+        "decesso"
+      ]
+    },
+    {
+      "start": "50:52",
+      "end": "51:43",
+      "name": "I dossier illegali di Equalize su Fedez e il caso Tavaroli",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci conferma a Fedez la presenza del suo nome negli archivi violati da Equalize, paragonando il sistema allo scandalo Telecom-Tavaroli.",
+      "topics": [
+        "Equalize",
+        "accessi abusivi banche dati",
+        "Fedez",
+        "dossieraggio",
+        "Giuliano Tavaroli",
+        "Telecom Pirelli",
+        "Marco Tronchetti Provera"
+      ]
+    },
+    {
+      "start": "57:04",
+      "end": "57:55",
+      "name": "La dipendenza tecnologica europea: il caso Albanese e gli F-35",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci illustra la sudditanza tecnologica e finanziaria dell'Europa verso gli USA attraverso le sanzioni subite da Francesca Albanese e i limiti operativi degli F-35.",
+      "topics": [
+        "Francesca Albanese",
+        "ONU",
+        "Gaza",
+        "Donald Trump",
+        "blocco carte credito",
+        "caccia F-35",
+        "Groenlandia",
+        "NATO",
+        "sovranità tecnologica"
+      ]
+    },
+    {
+      "start": "63:04",
+      "end": "63:54",
+      "name": "Jeff Bezos e il controllo algoritmico sugli operai Amazon",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ritratto critico del modello lavorativo di Amazon, basato su telecamere, gamification competitiva, monitoraggio delle pause e sostituzione robotica.",
+      "topics": [
+        "Jeff Bezos",
+        "Amazon",
+        "controllo dipendenti",
+        "gamification",
+        "telecamere",
+        "dossieraggio sindacale",
+        "automazione robot"
+      ]
+    },
+    {
+      "start": "65:52",
+      "end": "66:45",
+      "name": "La svolta del Washington Post di Bezos sotto Donald Trump",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci racconta il cambio di linea del Washington Post dopo gli accordi tra Bezos e Trump, tra censure editoriali, licenziamenti e articoli scritti con l'IA.",
+      "topics": [
+        "Jeff Bezos",
+        "Washington Post",
+        "Donald Trump",
+        "Arabia Saudita",
+        "censura vignetta Pulitzer",
+        "licenziamenti giornalisti",
+        "intelligenza artificiale"
+      ]
+    },
+    {
+      "start": "70:13",
+      "end": "71:10",
+      "name": "Il racconto dell'attentato con ordigno davanti casa di Ranucci",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "La cronaca dettagliata dell'esplosione avvenuta il 16 ottobre davanti all'abitazione di Ranucci e il rischio sfiorato per la presenza di due auto a gas.",
+      "topics": [
+        "Sigfrido Ranucci",
+        "16 ottobre",
+        "ordigno esplosivo",
+        "Roma",
+        "auto GPL",
+        "attentato casa",
+        "figlia Ranucci"
+      ]
+    },
+    {
+      "start": "74:54",
+      "end": "75:50",
+      "name": "La pista investigativa dietro la bomba: camorra, politica e deep state",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Ranucci spiega che gli ultimi sviluppi investigativi collegano l'attentato al tentativo di bloccare un'inchiesta su intrecci tra camorra, politica e deep state.",
+      "topics": [
+        "Attentato Ranucci",
+        "Procura di Roma",
+        "camorra",
+        "deep state",
+        "inchiesta Report",
+        "intimidazione mafiosa"
+      ]
+    },
+    {
+      "start": "78:40",
+      "end": "79:33",
+      "name": "Fedez risponde alla causa milionaria di Paolo Zampolli",
+      "category": "podcast",
+      "source_title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "source_channel": "Pulp Podcast",
+      "summary": "Nella scena post-credit Fedez replica duramente alla causa milionaria intentata da Paolo Zampolli dopo la puntata dedicata ai suoi legami negli Epstein Files.",
+      "topics": [
+        "Fedez",
+        "Paolo Zampolli",
+        "Epstein Files",
+        "New York Times",
+        "ICE",
+        "causa milionaria",
+        "Cipriani Milano",
+        "Pulp Podcast"
+      ]
+    }
+  ]
+}

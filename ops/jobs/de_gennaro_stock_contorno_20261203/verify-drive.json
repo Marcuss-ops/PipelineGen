@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03",
+  "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+  "folder_entries": 439,
+  "expected": 131,
+  "verified": 131,
+  "missing_or_mismatched": 0,
+  "per_source": {
+    "Qjvt-waE_go": {
+      "expected": 12,
+      "verified": 12
+    },
+    "h3DQGJ1AfR0": {
+      "expected": 75,
+      "verified": 75
+    },
+    "hgLYUlIUM8Y": {
+      "expected": 14,
+      "verified": 14
+    },
+    "kInoApibnOw": {
+      "expected": 15,
+      "verified": 15
+    },
+    "pR91fQFxIy8": {
+      "expected": 15,
+      "verified": 15
+    }
+  },
+  "problems": []
+}

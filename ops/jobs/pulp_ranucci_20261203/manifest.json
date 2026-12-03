@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-03",
+  "project": "Ranucci",
+  "kind": "youtube_clip.extract",
+  "destination_folder_id": "18NBP_I8weV1Fd6zaHC4P7F7GSzxS5PnF",
+  "destination_folder_name": "Ranucci",
+  "sources": [
+    {
+      "slug": "mutolo",
+      "video_id": "eBbnEeqUz9s",
+      "title": "Cosa Nostra con l’ex Sicario di Totò Riina Gaspare Mutolo | Pulp Podcast #29",
+      "url": "https://www.youtube.com/watch?v=eBbnEeqUz9s",
+      "destination_folder_id": "1h4C4ldJ_qdqRLar-nNgY5QZEhe1zJ4tD",
+      "destination_folder_name": "eBbnEeqUz9s - Gaspare Mutolo (Pulp 29)",
+      "hook_segments": 10,
+      "clip_segments": 15,
+      "requested": null,
+      "processed": null,
+      "failed": null,
+      "with_drive_file": null,
+      "job_id": null,
+      "job_status": null
+    },
+    {
+      "slug": "ranucci",
+      "video_id": "8mJGpfxSrPM",
+      "title": "Chi sono i “padroni”? con Sigfrido Ranucci | Pulp Podcast #53",
+      "url": "https://www.youtube.com/watch?v=8mJGpfxSrPM",
+      "destination_folder_id": "1D7-ku5KfYSjyb7YWRNw_dpjZLciZ7Udz",
+      "destination_folder_name": "8mJGpfxSrPM - Sigfrido Ranucci (Pulp 53)",
+      "hook_segments": 12,
+      "clip_segments": 21,
+      "requested": null,
+      "processed": null,
+      "failed": null,
+      "with_drive_file": null,
+      "job_id": null,
+      "job_status": null
+    }
+  ],
+  "requested": 0,
+  "processed": 0,
+  "failed": 0,
+  "with_drive_file": 0
+}

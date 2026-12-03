@@ -57,4 +57,5 @@ regexes = [
   "gratteri-20261126-r2-c68ad729ff15c6421d02c0975e138495",  # ops/jobs/gratteri_20261126/jobs_all.tsv:3 — deterministic job idempotency key in an ops job listing, not a credential
   "gratteri-20261126-r2-5118cfac951ce4e02c580c922de6256b",  # ops/jobs/gratteri_20261126/jobs_all.tsv:10 — deterministic job idempotency key in an ops job listing, not a credential
   "gratteri-20261126-r2-f77dbd2f47ecd51e0d7c4a12091e5486",  # ops/jobs/gratteri_20261126/jobs_all.tsv:17 — deterministic job idempotency key in an ops job listing, not a credential
+  "salvo-riina-20261203-M-_6kuwXKZ4-v1",  # ops/jobs/salvo_riina_20261203/manifest.json:21 — deterministic job idempotency key in an ops job manifest, not a credential
 ]

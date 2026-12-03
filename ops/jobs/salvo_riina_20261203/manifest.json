@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-03",
+  "project": "Salvo Riina",
+  "kind": "youtube_clip.extract",
+  "video_id": "M-_6kuwXKZ4",
+  "video_url": "https://www.youtube.com/watch?v=M-_6kuwXKZ4",
+  "title": "Totò Riina, La Sua “Verità”, La Storia Del Capo Dei Capi con SALVO RIINA | Lo Sperone Podcast EP.17",
+  "job_id": "job_1796299728912675809_aeea856b",
+  "job_status": "SUCCEEDED",
+  "destination_folder_id": "1IkHIBXh5sQIFF1z4SQs1_37-_v23xnCZ",
+  "destination_folder_name": "Salvo Riina",
+  "segments": {
+    "hook": 10,
+    "podcast": 13
+  },
+  "requested": 23,
+  "processed": 23,
+  "failed": 0,
+  "with_drive_file": 23,
+  "local_dir": "data/media/clips/general/yt_M-_6kuwXKZ4",
+  "idempotency_key": "salvo-riina-20261203-M-_6kuwXKZ4-v1",
+  "assets": [
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_14_27_v1",
+      "start": "00:14",
+      "end": "00:27",
+      "duration_seconds": 13,
+      "drive_file_id": "1FyKAhKJiXcLqdrMocYSja3JMY5dM0ltS",
+      "size_bytes": 3080226
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_335_347_v1",
+      "start": "05:35",
+      "end": "05:47",
+      "duration_seconds": 12,
+      "drive_file_id": "1b-XnYNoyp5sXInvsyA7tCARO6B0OfdaK",
+      "size_bytes": 2274181
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_609_620_v1",
+      "start": "10:09",
+      "end": "10:20",
+      "duration_seconds": 11,
+      "drive_file_id": "10b_ONVt2IOBeRtadbcfYjVMpM3KSz40v",
+      "size_bytes": 2280001
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_2048_2060_v1",
+      "start": "34:08",
+      "end": "34:20",
+      "duration_seconds": 12,
+      "drive_file_id": "1_V8mepPG-USZ2UdHLDxc_RqbzU5ESi14",
+      "size_bytes": 2694413
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_2150_2165_v1",
+      "start": "35:50",
+      "end": "36:05",
+      "duration_seconds": 15,
+      "drive_file_id": "10S_teckMuwTJPqwB8Wcp8cn-qsDPLLH7",
+      "size_bytes": 2862419
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_2468_2478_v1",
+      "start": "41:08",
+      "end": "41:18",
+      "duration_seconds": 10,
+      "drive_file_id": "12KrkBcDc5j8WsjIPPJkQr20H-P8cVTaC",
+      "size_bytes": 2555925
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_2878_2893_v1",
+      "start": "47:58",
+      "end": "48:13",
+      "duration_seconds": 15,
+      "drive_file_id": "1Rjg4zPwjRAJl53rIatSIuZTBJHOm3IZr",
+      "size_bytes": 3277719
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_3086_3097_v1",
+      "start": "51:26",
+      "end": "51:37",
+      "duration_seconds": 11,
+      "drive_file_id": "1EdwBi7eHNK4v_k7XxdAeIEmduYR1nL2U",
+      "size_bytes": 2024925
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_4027_4042_v1",
+      "start": "67:07",
+      "end": "67:22",
+      "duration_seconds": 15,
+      "drive_file_id": "1ltSNNxA7bCLYOS-yajGkOCG1mW1Ga0Oq",
+      "size_bytes": 3546293
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_4318_4332_v1",
+      "start": "71:58",
+      "end": "72:12",
+      "duration_seconds": 14,
+      "drive_file_id": "12QFM-hpzgbLKUOlGSQ5-aAA1nxnnizLS",
+      "size_bytes": 3138238
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_335_389_v1",
+      "start": "05:35",
+      "end": "06:29",
+      "duration_seconds": 54,
+      "drive_file_id": "1K4x4BQXkX8wAG_t9ORa2JoQQ_jbZXFYd",
+      "size_bytes": 10901519
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_601_651_v1",
+      "start": "10:01",
+      "end": "10:51",
+      "duration_seconds": 50,
+      "drive_file_id": "1rz81Uswcc8KTYaN9oqPV16UduniNc7L7",
+      "size_bytes": 9839492
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_908_967_v1",
+      "start": "15:08",
+      "end": "16:07",
+      "duration_seconds": 59,
+      "drive_file_id": "1-jlA76Pu3456584y9BtZWTkNyLPPXNyD",
+      "size_bytes": 12972113
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_1484_1542_v1",
+      "start": "24:44",
+      "end": "25:42",
+      "duration_seconds": 58,
+      "drive_file_id": "1ALrNWJfEnuA3Orh28hTsTMpuhtPgZiSx",
+      "size_bytes": 12315230
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_2034_2079_v1",
+      "start": "33:54",
+      "end": "34:39",
+      "duration_seconds": 45,
+      "drive_file_id": "11BEULygV-No_PsWd4K_dYBZyvECudo7Z",
+      "size_bytes": 9757383
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_2126_2175_v1",
+      "start": "35:26",
+      "end": "36:15",
+      "duration_seconds": 49,
+      "drive_file_id": "10i1e7H3ORJO8F7yHRq7x5CfvBOMJ-hrF",
+      "size_bytes": 9998702
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_2462_2517_v1",
+      "start": "41:02",
+      "end": "41:57",
+      "duration_seconds": 55,
+      "drive_file_id": "1PccGra1OwEBtvz23sYYQUSWiWP3t7CMv",
+      "size_bytes": 11767551
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_2685_2736_v1",
+      "start": "44:45",
+      "end": "45:36",
+      "duration_seconds": 51,
+      "drive_file_id": "1sQILra2k-ifYyG-E-r3aXj5bai0U1lw1",
+      "size_bytes": 10868348
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_2878_2938_v1",
+      "start": "47:58",
+      "end": "48:58",
+      "duration_seconds": 60,
+      "drive_file_id": "14Hm_ls0MHx5lhJNg4Ibhf_8U8obnbBz2",
+      "size_bytes": 12735723
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_3086_3133_v1",
+      "start": "51:26",
+      "end": "52:13",
+      "duration_seconds": 47,
+      "drive_file_id": "1iAA22zSSPcqKmCv4ndSNezy1GZAiaMxU",
+      "size_bytes": 9675801
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_3918_3976_v1",
+      "start": "65:18",
+      "end": "66:16",
+      "duration_seconds": 58,
+      "drive_file_id": "1wh6Ne6bf4kvdtxt4AKoXi4Z60KVPA9w3",
+      "size_bytes": 11506518
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_4027_4064_v1",
+      "start": "67:07",
+      "end": "67:44",
+      "duration_seconds": 37,
+      "drive_file_id": "1BbCfmEzCWd0udIPI0gtk_Dlyw39T6aRn",
+      "size_bytes": 7904802
+    },
+    {
+      "asset_id": "yt_M-_6kuwXKZ4_4283_4339_v1",
+      "start": "71:23",
+      "end": "72:19",
+      "duration_seconds": 56,
+      "drive_file_id": "1lZh0S-gev3Z726IgIDpx5eRwWRW4Hd1p",
+      "size_bytes": 12669323
+    }
+  ]
+}

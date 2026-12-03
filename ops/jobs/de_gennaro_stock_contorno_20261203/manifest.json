@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-03",
+  "project": "De Gennaro",
+  "kind": "stock_4s",
+  "destination_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+  "clip_seconds": 4,
+  "sources": [
+    {
+      "video_id": "kInoApibnOw",
+      "title": "IL TRADITORE - Clip \"Deposizione di Totuccio Contorno\"",
+      "url": "https://www.youtube.com/watch?v=kInoApibnOw",
+      "windows": [
+        "00:00:00-00:01:00"
+      ],
+      "requested": 15,
+      "processed": 15,
+      "failed": 0,
+      "with_drive_file": 15,
+      "job_id": "job_1796296709413054374_3ee99ab2",
+      "job_status": "SUCCEEDED"
+    },
+    {
+      "video_id": "pR91fQFxIy8",
+      "title": "Maxiprocesso V - Le parole di Contorno",
+      "url": "https://www.youtube.com/watch?v=pR91fQFxIy8",
+      "windows": [
+        "00:00:00-00:01:00"
+      ],
+      "requested": 15,
+      "processed": 15,
+      "failed": 0,
+      "with_drive_file": 15,
+      "job_id": "job_1796297240723868153_06fd9cd6",
+      "job_status": "SUCCEEDED"
+    },
+    {
+      "video_id": "Qjvt-waE_go",
+      "title": "L'interrogatorio di Totuccio Contorno",
+      "url": "https://www.youtube.com/watch?v=Qjvt-waE_go",
+      "windows": [
+        "00:00:00-00:00:48"
+      ],
+      "requested": 12,
+      "processed": 12,
+      "failed": 0,
+      "with_drive_file": 12,
+      "job_id": "job_1796297933720411314_bd3c76b5",
+      "job_status": "SUCCEEDED"
+    },
+    {
+      "video_id": "hgLYUlIUM8Y",
+      "title": "Roma - L'ex pentito Totuccio Contorno trasferito in località segreta. Il legale nega",
+      "url": "https://www.youtube.com/watch?v=hgLYUlIUM8Y",
+      "windows": [
+        "00:00:00-00:00:56"
+      ],
+      "requested": 14,
+      "processed": 14,
+      "failed": 0,
+      "with_drive_file": 14,
+      "job_id": "job_1796298400274229764_4ee27558",
+      "job_status": "SUCCEEDED"
+    },
+    {
+      "video_id": "h3DQGJ1AfR0",
+      "title": "intervista di Salvatore Totuccio Contorno",
+      "url": "https://www.youtube.com/watch?v=h3DQGJ1AfR0",
+      "windows": [
+        "00:00:00-00:01:00",
+        "00:10:00-00:11:00",
+        "00:20:00-00:21:00",
+        "00:30:00-00:31:00",
+        "00:40:00-00:41:00"
+      ],
+      "requested": 75,
+      "processed": 75,
+      "failed": 0,
+      "with_drive_file": 75,
+      "job_id": "job_1796298941777253470_4a5a1056",
+      "job_status": "SUCCEEDED"
+    }
+  ],
+  "requested": 131,
+  "processed": 131,
+  "failed": 0,
+  "with_drive_file": 131
+}
