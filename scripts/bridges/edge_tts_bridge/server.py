@@ -40,6 +40,7 @@ import argparse
 import asyncio
 import json
 import os
+import queue
 import socket
 import sys
 import tempfile
@@ -63,30 +64,69 @@ from .language_gate import (
 from .request import SynthesizeRequest, SynthesizeRequestError, edge_boundary_mode
 from .voice_resolver import VoiceResolutionError, resolve_voice
 
-_LANGUAGE_MODEL = None
-_LANGUAGE_MODEL_LOCK = threading.Lock()
+# Cross-locale voice validation runs one faster-whisper tiny pass per
+# synthesis attempt. A single module-wide model guarded by one lock serialized
+# EVERY concurrent TTS request behind the slowest CPU-bound ASR pass: on
+# 2026-12-03 the Italian jobs held that lock for minutes at a time. The pool
+# keeps the memory bound (models are ~int8 tiny) while allowing the configured
+# number of detections to overlap. Values are clamped: one slot is the
+# sequential rollback, eight is the ceiling a single sidecar should own.
+_LANGUAGE_MODEL_POOL_SIZE = max(
+    1, min(int(os.environ.get("VELOX_TTS_LANGUAGE_MODEL_POOL", "2") or 2), 8)
+)
+_LANGUAGE_MODEL_POOL: "queue.LifoQueue[object]" = queue.LifoQueue()
+_LANGUAGE_MODEL_SLOTS = threading.BoundedSemaphore(_LANGUAGE_MODEL_POOL_SIZE)
+_LANGUAGE_MODEL_CREATE_LOCK = threading.Lock()
+
+
+def _new_language_model():
+    """Construct one faster-whisper tiny model without downloading weights."""
+    from faster_whisper import WhisperModel
+
+    return WhisperModel(
+        "tiny",
+        device="cpu",
+        compute_type="int8",
+        local_files_only=True,
+    )
+
+
+def _borrow_language_model():
+    """Take a pooled model, or build one when the pool is still cold."""
+    try:
+        return _LANGUAGE_MODEL_POOL.get_nowait()
+    except queue.Empty:
+        with _LANGUAGE_MODEL_CREATE_LOCK:
+            return _new_language_model()
+
+
+def _return_language_model(model) -> None:
+    _LANGUAGE_MODEL_POOL.put(model)
 
 
 def _detect_audio_language(audio_path: str) -> dict:
-    """Detect language with the local faster-whisper tiny model, without downloads."""
-    global _LANGUAGE_MODEL
-    with _LANGUAGE_MODEL_LOCK:
-        if _LANGUAGE_MODEL is None:
-            from faster_whisper import WhisperModel
+    """Detect language with the local faster-whisper tiny model, without downloads.
 
-            _LANGUAGE_MODEL = WhisperModel(
-                "tiny",
-                device="cpu",
-                compute_type="int8",
-                local_files_only=True,
-            )
-        segments, info = _LANGUAGE_MODEL.transcribe(audio_path, beam_size=1)
+    Concurrency is bounded by ``_LANGUAGE_MODEL_SLOTS`` (env
+    ``VELOX_TTS_LANGUAGE_MODEL_POOL``, default 2), not by a single global
+    lock. Each slot owns at most one model instance, so peak memory stays
+    proportional to the slot count.
+    """
+    _LANGUAGE_MODEL_SLOTS.acquire()
+    model = None
+    try:
+        model = _borrow_language_model()
+        segments, info = model.transcribe(audio_path, beam_size=1)
         # Materialize the first segment so faster-whisper performs detection.
         next(iter(segments), None)
-    return {
-        "language": info.language,
-        "probability": float(info.language_probability),
-    }
+        return {
+            "language": info.language,
+            "probability": float(info.language_probability),
+        }
+    finally:
+        if model is not None:
+            _return_language_model(model)
+        _LANGUAGE_MODEL_SLOTS.release()
 
 
 async def handle_synthesize(request: web.Request) -> web.Response:

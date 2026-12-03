@@ -2,11 +2,14 @@
 
 import asyncio
 import json
+import queue
+import sys
 import tempfile
+import threading
+import types
 import unittest
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
-import sys
 
 BRIDGES_DIR = Path(__file__).resolve().parents[1]
 if str(BRIDGES_DIR) not in sys.path:
@@ -61,7 +64,10 @@ class EdgeLanguageGateTests(unittest.TestCase):
         )
 
     def test_retry_budget_is_bounded(self):
-        self.assertEqual(MAX_SYNTHESIS_ATTEMPTS, 12)
+        # A deterministic cross-locale mismatch must not be retried twelve
+        # times per chunk: that multiplied one bad voice into minutes of
+        # serialized synthesis+ASR work (2026-12-03 TTS starvation).
+        self.assertEqual(MAX_SYNTHESIS_ATTEMPTS, 3)
 
 
 class EdgeSynthesisLanguageRetryTests(unittest.TestCase):
@@ -131,9 +137,79 @@ class EdgeSynthesisLanguageRetryTests(unittest.TestCase):
 
             payload = json.loads(response.body.decode("utf-8"))
             self.assertEqual(response.status, 422)
-            self.assertIn("after 12 synthesis attempts", payload["error"])
-            self.assertEqual(detector.call_count, 12)
+            self.assertIn("after 3 synthesis attempts", payload["error"])
+            self.assertEqual(detector.call_count, 3)
             self.assertFalse(output.exists())
+
+
+class EdgeLanguageModelPoolTests(unittest.TestCase):
+    """The cross-locale ASR gate must overlap detections instead of serializing.
+
+    The 2026-12-03 starvation was a single module-wide model behind one lock:
+    every concurrent TTS chunk queued behind the slowest CPU-bound pass.
+    """
+
+    class FakeModel:
+        instances = []
+        barrier = None
+
+        def __init__(self, *args, **kwargs):
+            type(self).instances.append(self)
+
+        def transcribe(self, _path, beam_size=1):
+            if type(self).barrier is not None:
+                # Two slots means two holders must be able to meet here. A
+                # serialized implementation times out and fails the test.
+                type(self).barrier.wait(timeout=3)
+            return iter([object()]), types.SimpleNamespace(
+                language="it", language_probability=0.99
+            )
+
+    def setUp(self):
+        self._saved_pool = server._LANGUAGE_MODEL_POOL
+        self._saved_slots = server._LANGUAGE_MODEL_SLOTS
+        self._saved_create_lock = server._LANGUAGE_MODEL_CREATE_LOCK
+        server._LANGUAGE_MODEL_POOL = queue.LifoQueue()
+        server._LANGUAGE_MODEL_SLOTS = threading.BoundedSemaphore(2)
+        server._LANGUAGE_MODEL_CREATE_LOCK = threading.Lock()
+        self.FakeModel.instances = []
+        self.FakeModel.barrier = threading.Barrier(2, timeout=3)
+        fake_module = types.ModuleType("faster_whisper")
+        fake_module.WhisperModel = self.FakeModel
+        self._saved_module = sys.modules.get("faster_whisper")
+        sys.modules["faster_whisper"] = fake_module
+
+    def tearDown(self):
+        server._LANGUAGE_MODEL_POOL = self._saved_pool
+        server._LANGUAGE_MODEL_SLOTS = self._saved_slots
+        server._LANGUAGE_MODEL_CREATE_LOCK = self._saved_create_lock
+        if self._saved_module is None:
+            sys.modules.pop("faster_whisper", None)
+        else:
+            sys.modules["faster_whisper"] = self._saved_module
+
+    def test_detections_overlap_and_pool_stays_bounded(self):
+        results = []
+        errors = []
+
+        def run():
+            try:
+                results.append(server._detect_audio_language("chunk.mp3"))
+            except Exception as exc:  # pragma: no cover - reported below
+                errors.append(exc)
+
+        threads = [threading.Thread(target=run, daemon=True) for _ in range(4)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(6)
+
+        self.assertFalse(errors, "concurrent detection failed: %r" % (errors,))
+        self.assertEqual(len(results), 4)
+        self.assertTrue(all(not thread.is_alive() for thread in threads))
+        self.assertTrue(all(result["language"] == "it" for result in results))
+        # Four concurrent detections, two slots: at most two models exist.
+        self.assertLessEqual(len(self.FakeModel.instances), 2)
 
 
 if __name__ == "__main__":
