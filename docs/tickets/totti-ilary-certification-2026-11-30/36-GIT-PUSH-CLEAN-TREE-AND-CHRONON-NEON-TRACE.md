@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P2 — igiene rilascio e prevenzione regressioni GPU
-**Stato:** PARZIALE — igiene Git chiusa e verificata il 2026-12-03; resta `image_neon_trace` e il deploy del binario Chronon3d
+**Stato:** PARZIALE — igiene Git chiusa il 2026-12-03 e `image_neon_trace` quarantenato dai pool automatici; resta il deploy del binario Chronon3d e la certificazione VRAM live
 
 ## Evidenza
 
@@ -39,6 +39,17 @@ Misura eseguita sui quattro repository con `git rev-list --left-right --count or
 | `RenderingGen` | `e899708` | 0 | 0 / 0 |
 | `BrainRust` | `78be68d` | 0 | 0 / 0 |
 
-- Il criterio "`git status` pulito su tutti e 4 i repository e `origin/main` allineato" è **soddisfatto**: nessun commit locale residuo e nessuna cartella di payload `totti-ilary-*.generate.json` untracked in `refactored/ops/jobs`.
+- Il criterio "`git status` pulito su tutti e 4 i repository e `origin/main` allineato" era **soddisfatto alla misura** (2026-12-03, HEAD `refactored` `1e2acea39`); il successivo riallineamento documentale `59c395650` è ancora locale e va pushato, quindi il criterio torna vero solo dopo quel push. Alla misura non restavano commit locali né cartelle di payload `totti-ilary-*.generate.json` untracked in `refactored/ops/jobs`.
 - Il fix `verify-main` è atterrato in `c3299240c`; i sei finding architetturali sono chiusi senza alzare budget o allowlist (vedi [../2026-12-02-verify-main-architecture-gate-blocks-push.md](../2026-12-02-verify-main-architecture-gate-blocks-push.md)).
-- **Restano fuori da questo esito:** (a) `image_neon_trace` non è né certificato né escluso dai pool di produzione; (b) il retirement Vulkan `ed8ccdb7b` non è deployato — `/usr/local/bin/chronon3d_cli` è ancora del 2026-12-01, quindi l'allineamento Git non implica l'allineamento dei binari live.
+- **Restano fuori da questo esito:** (a) il retirement Vulkan `ed8ccdb7b` non è deployato — `/usr/local/bin/chronon3d_cli` è ancora del **2026-12-01 17:41 UTC** (`chronon3d_cli --version` → `Chronon3d 0.1.0`) sul **Producer 77** (`YOutube`, `77.93.152.122`), non sul Master 51: l'allineamento Git non implica l'allineamento dei binari live; (b) la certificazione VRAM (5 run sequenziali) richiede il deploy e run live.
+
+## Quarantena `image_neon_trace` — 2026-12-03
+
+La scelta è la quarantena, non la certificazione: il fix richiede il daemon Vulkan e 5 run live, mentre l'esclusione è verificabile nel repository e arresta il danno (`VK_ERROR_DEVICE_LOST` al frame 2 fa fallire l'intero job).
+
+- `internal/capabilities/animreg/animation_registry.go`: `image_neon_trace` entra in `retiredAutomaticMotions`, quindi `AnimationAutomaticallySelectable` restituisce `false`. Resta `status: active` e `renderer_supported: true`, e resta risolvibile: una `ChannelProfile` o un piano salvato che lo nomina continua a renderizzarlo.
+- `internal/capabilities/overlays/preset_image_selection.go`: nuova `AutomaticSingleImageMotions()`, cioè l'inventario certificato meno i motion quarantenati. `CertifiedSingleImageMotions()` resta completo perché è anche l'allowlist degli override espliciti (`channelprofile/validate.go`).
+- `internal/capabilities/scripts/overlayplan/overlay_plan_v2_envelope.go`: il pool di default inviato al planner usa la variante automatica, quindi un piano generato non può più sceglierlo.
+- Test: `TestImageNeonTraceIsQuarantinedFromAutomaticImagePools` verifica che il motion resti renderer-supported e selezionabile esplicitamente, che compaia nell'inventario certificato e che **non** compaia nel pool automatico. `go test ./internal/capabilities/overlays/ ./internal/capabilities/animreg/ ./internal/capabilities/scripts/overlayplan/` verde.
+
+Il criterio di accettazione ammetteva entrambe le strade ("certificato senza `VK_ERROR_DEVICE_LOST` **oppure** escluso esplicitamente dai pool di produzione"): la seconda è ora soddisfatta e registrata qui.

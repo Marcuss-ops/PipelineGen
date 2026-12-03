@@ -86,10 +86,18 @@ var automaticFamilyGroupExclusions = map[string]map[string]struct{}{
 }
 
 // retiredAutomaticMotions are certified motions that RenderingGen removed from
-// its automatic picker because another motion performs the same visual move or
-// the recipe draws no promised shape. They stay explicit-only; the producer
-// filters them from every automatic caption rotation.
+// its automatic picker because another motion performs the same visual move,
+// the recipe draws no promised shape, or the motion is not render-safe on the
+// deployed compositor. They stay explicit-only; the producer filters them from
+// every automatic pool it samples on its own.
+//
+// image_neon_trace is quarantined, not retired: on the Vulkan daemon it ends in
+// `VK_ERROR_DEVICE_LOST` at frame 2, which takes the whole render job down. It
+// keeps rendering for a plan that names it explicitly (the same contract as the
+// date-motion exclusions), but no automatic picker may select it until the GPU
+// path is certified.
 var retiredAutomaticMotions = map[string]struct{}{
+	"image_neon_trace":           {},
 	"entity_yaw_caption":         {},
 	"entity_parallax_caption":    {},
 	"entity_name_underline":      {},

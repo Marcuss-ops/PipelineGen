@@ -17,8 +17,28 @@ func ImagePresetCandidates() []string {
 // CertifiedSingleImageMotions returns the complete certified single-image
 // catalog, including the recipe families whose recipe lowers on one image.
 // Multi-image stacks stay in the group lane and are not part of this pool.
+//
+// This is the inventory, not the automatic pool: it is also the allowlist for
+// explicit ChannelProfile overrides, so a motion quarantined from automatic
+// selection must still appear here.
 func CertifiedSingleImageMotions() []string {
 	return uniqueMotionPool(append(append([]string(nil), renderSafeImageMotions...), imageRecipeMotionCandidates...))
+}
+
+// AutomaticSingleImageMotions is the subset of the certified inventory that a
+// planner may choose from by itself. Motions retired from the automatic picker
+// (see animreg.retiredAutomaticMotions) are removed here and not from
+// CertifiedSingleImageMotions, so an explicit override still renders while no
+// generated plan picks a motion that is not render-safe on the live compositor.
+func AutomaticSingleImageMotions() []string {
+	certified := CertifiedSingleImageMotions()
+	out := make([]string, 0, len(certified))
+	for _, id := range certified {
+		if AnimationAutomaticallySelectable(id) {
+			out = append(out, id)
+		}
+	}
+	return out
 }
 
 // ImageMotionOffsetForSeed returns a stable pool rotation for one immutable

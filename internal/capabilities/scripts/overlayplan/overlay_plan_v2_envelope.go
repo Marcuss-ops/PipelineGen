@@ -86,9 +86,13 @@ func OverlayPlanCanvas(canvas OverlayCanvasSpec) (overlayplan.Canvas, error) {
 	// omitted pool means "rotate the certified catalog", not "use one fallback
 	// entrance for every still". Without this the planner saw an empty pool and
 	// stamped image_focus_reveal on 12/12 images (ITCLOSE-06).
+	// The default is the *automatic* subset: motions quarantined from automatic
+	// selection stay renderable through an explicit ChannelProfile, but a
+	// generated plan must not pick them (image_neon_trace crashes the Vulkan
+	// daemon with VK_ERROR_DEVICE_LOST).
 	imageMotions := append([]string(nil), canvas.ImageMotions...)
 	if len(imageMotions) == 0 {
-		imageMotions = capabilityoverlay.CertifiedSingleImageMotions()
+		imageMotions = capabilityoverlay.AutomaticSingleImageMotions()
 	}
 	// The entity lanes follow the same rule. A verified portrait admitted by
 	// the planner requires a non-empty pool; an omitted pool must inherit the
