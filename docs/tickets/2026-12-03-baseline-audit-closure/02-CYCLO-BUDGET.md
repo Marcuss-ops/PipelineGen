@@ -100,3 +100,16 @@ $ go test ./internal/capabilities/scripts/vidrush/ -count=1           → ok  1.
 2. [x] Nessuna nuova entry aggiunta alla baseline (7 rimosse, nessun valore
        alzato — confronto programmatico in §3).
 3. [x] `go build ./...` e test dei package toccati verdi.
+
+## 6. Riesame nella wave di chiusura (2026-12-03)
+
+Il gate è stato rieseguito sull'albero condiviso, dopo la sweep dead-code e
+senza toccare la baseline:
+
+```text
+$ go run ./cmd/cyclo-budget -check
+✅ cyclo budget passed: 30 functions above 40, 30 baseline entries   → exit 0
+```
+
+La misura coincide con §3 (30 entry, nessun valore alzato, nessuna entry
+aggiunta): il ratchet resta chiuso.

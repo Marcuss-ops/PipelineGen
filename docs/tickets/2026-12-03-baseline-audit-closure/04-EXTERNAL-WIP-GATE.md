@@ -2,7 +2,8 @@
 
 **Data:** 2026-12-03 (riesaminata 2026-12-03, wave di chiusura)
 **Priorità:** P1 (blocca `make verify-architecture` e `make verify-main`)
-**Stato:** **ESTERNO** — non va corretto abbassando i budget né allentando i gate
+**Stato:** **CHIUSO** (2026-12-03) — il WIP esterno è stato committato e il
+gate è verde senza alzare budget; restano 2 residui tracciati (§1.3)
 **Area:** `internal/gen/mediacontracts`, `cmd/gen_media_constants`,
 `internal/platform/ollama/prompts`, `ops/jobs/de_gennaro_thu_20261203`
 
@@ -48,6 +49,39 @@ portato il package a **11.898 / 11.889** (+9 righe): il gate ha funzionato e mi
 ha fermato. I due helper sono stati compattati (doc di 4 righe invece di 10,
 `||` invece di `continue` annidati) e il package è rientrato: la violazione
 `pkg_size` vidrush **non compare più** nell'albero.
+
+### 1.3 Chiusura (2026-12-03, wave di chiusura)
+
+Il WIP esterno è stato committato in `2e9f4a63a` (`cmd/gen_media_constants`
+è tracciato, `internal/gen/mediacontracts` non esiste più) e i due file nuovi
+di §1 non sono più nell'albero; `ollama/prompts/builders_chat.go` non ha più
+le due `fmt.Sprintf` rosse (`go vet` sul package è pulito). Il gate è verde:
+
+```text
+$ go run ./cmd/archcheck --strict                     → exit 0
+  passed=true  total_violations=0  has_hard_gate_hits=false  warnings=70
+$ make verify-architecture                            → ✅ Architecture verification passed (exit 0)
+$ go test ./cmd/archcheck/... ./internal/platform/health/... -count=1 → tutti ok
+$ go build ./...                                      → exit 0
+$ go vet ./cmd/archcheck/... ./internal/platform/health/... → exit 0
+$ gofmt -l cmd/archcheck internal/platform/health      → nessun output
+```
+
+Due residui della registry sono stati chiusi qui, senza allentare il gate:
+
+| Residuo | Causa | Correzione |
+|---|---|---|
+| `percheck_brain_single_impl` — falso zero-impl su `CandidateRanker` | l'entry puntava a `internal/app/wiring` + `NewMediaMemoryRankerAdapter`, ma `2e9f4a63a` ha spostato l'adapter in `internal/app/wiring/ranking` e lo ha rinominato `NewRankerAdapter` | entry aggiornata al path e al costruttore reali: il gate ora conta 1 implementazione e sorveglia davvero i duplicati |
+| `percheck_deprecation_registry` — `PR-JOB-STATUS-DEFENSIVE` scaduto | `livenessQuery` leggeva ancora `LOWER(status) IN ('running','leased','pending')`, cioè un fold di compatibilità verso scrittori lowercase che non esistono: `internal/kernel/job` scrive gli status canonici UPPERCASE (`StatusQueued="QUEUED"`, …) e `066_job_status_uppercase.sql` è la migrazione finale | fold rimosso (`status IN ('RUNNING','LEASED','QUEUED')`), fixture dei test portate ai valori canonici, record rimosso dal shard con `index.yaml`/`audit.yaml` riallineati |
+
+Resta **un** warning di debito reale: `MONITOR-YOUTUBE-DIRECT-IMPORT` è
+scaduto (`removal_date 2026-08`) e il debito esiste ancora — l'alias pin
+`type ExtractionSegment = ytdomain.Segment` vive in
+`internal/capabilities/assets/monitor/ports_enqueuer.go:20`. Il record è stato
+riallineato al path vivo (prima puntava a `internal/application/...`, ritirato
+dalla migrazione di capability di agosto); chiuderlo richiede una casa neutra
+per il tipo segment, non un cambio di data: spostare la `removal_date`
+sarebbe debito spostato, non pagato.
 
 ## 2. Perché non si chiude qui
 
@@ -112,12 +146,14 @@ $ TEST_POSTGRES_DSN=… go test ./internal/platform/postgres/media -count=1 → 
 
 ## 5. Acceptance
 
-1. [ ] `go run ./cmd/archcheck` → `passed: true`, `total_violations: 0`
-       — **non raggiunto**: 2 violazioni, entrambe in file non committati di
-       un altro attore (§1).
+1. [x] `go run ./cmd/archcheck` → `passed: true`, `total_violations: 0`,
+       `has_hard_gate_hits: false` — raggiunto in §1.3 (`--strict` exit 0),
+       stesso esito del gate `verify-architecture` di CI.
 2. [x] Nessun budget alzato e nessuna allowlist aggiunta — anzi, il `pkg_size`
        vidrush che avevo sforato è stato rientrato (§1.2).
 3. [ ] `make verify-main` verde sull'albero definitivo — **non raggiungibile
-       ora**: si ferma su `verify-no-secrets` per un file non committato di un
-       altro attore (§3), e `verify-static`/`verify-architecture` sono rossi
-       per lo stesso WIP.
+   ora**, ma non più per `archcheck`: `verify-architecture` è verde e
+   `ollama/prompts` è pulito (§1.3). Si ferma su `verify-no-secrets`
+   (1 leak in `ops/jobs/salvo_riina_20261203/manifest.json:21`, file non
+   tracciato di un altro attore) e, più avanti nella catena, su `verify-deadcode`
+   (258 > 214, ticket [01](01-DEADCODE-RATCHET.md) aperto).
