@@ -48,7 +48,7 @@
     "Bruno Contrada": {
       "canonical_entity_id": "person:bruno-contrada",
       "article": "Bruno Contrada",
-      "requested": 3,
+      "requested": 1,
       "candidates": [
         {
           "file_title": "File:Bruno Contrada carcere.jpg",
@@ -59,7 +59,11 @@
           "lead": false,
           "name_match": true,
           "name_leading": true,
-          "approved": false
+          "approved": true,
+          "sha256": "a51115412ecf383dde4bf10275089b5b6972fbd0564d28d305568fd040e34ddd",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/bruno-contrada/01-Bruno-Contrada-carcere.jpg"
+          }
         }
       ]
     },
@@ -88,13 +92,29 @@
     "Gianni De Gennaro": {
       "canonical_entity_id": "person:gianni-de-gennaro",
       "article": "Gianni De Gennaro",
-      "requested": 3,
-      "candidates": null
+      "requested": 1,
+      "candidates": [
+        {
+          "file_title": "File:2june2006 029.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/2june2006_029.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:2june2006_029.jpg",
+          "width": 1200,
+          "height": 1600,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "6cc366e9ba8029227e8f55b73fe2b826e844dda54eb2d34fb338588a34c61be4",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/gianni-de-gennaro/01-2june2006-029.jpg"
+          },
+          "approved": true
+        }
+      ]
     },
     "Giovanni Falcone": {
       "canonical_entity_id": "person:giovanni-falcone",
       "article": "Giovanni Falcone",
-      "requested": 3,
+      "requested": 1,
       "candidates": [
         {
           "file_title": "File:Resti dell'automobile della scorta di Giovanni Falcone (2).jpg",
@@ -152,9 +172,9 @@
           "name_leading": false,
           "sha256": "32057ccada9669178664ff3970058a48913a77dcb85503eb4275abaea79794d6",
           "archive": {
-            "local_path": "../ops/assets-store/entities/giovanni-falcone/04-And--con-Falcone-e-Martelli.jpg"
+            "local_path": "../ops/assets-store/entities/giovanni-falcone/03-Ando-con-Falcone-e-Martelli.jpg"
           },
-          "approved": false
+          "approved": true
         },
         {
           "file_title": "File:San Domenico Tomba Falcone.jpg",
@@ -320,7 +340,7 @@
     "Paolo Borsellino": {
       "canonical_entity_id": "person:paolo-borsellino",
       "article": "Paolo Borsellino",
-      "requested": 3,
+      "requested": 1,
       "candidates": [
         {
           "file_title": "File:Paolo Borsellino.jpg",
@@ -388,6 +408,21 @@
           "name_match": false,
           "name_leading": false,
           "approved": false
+        },
+        {
+          "file_title": "File:Caponnetto Falcone Borsellino.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Caponnetto_Falcone_Borsellino.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Caponnetto%20Falcone%20Borsellino.jpg",
+          "width": 900,
+          "height": 507,
+          "lead": false,
+          "name_match": true,
+          "name_leading": false,
+          "sha256": "d9b53582b22d06d7f95f85c65feedd17ef7194e80f11afcc029bd514970026ce",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/paolo-borsellino/04-Caponnetto-Falcone-Borsellino.jpg"
+          },
+          "approved": true
         }
       ]
     },
@@ -425,6 +460,110 @@
             "local_path": "../ops/assets-store/entities/salvatore-contorno/02-Digit-ln--ov--ov-n--ve-virtu-ln-m-prost-ed-.png"
           },
           "approved": false
+        }
+      ]
+    },
+    "Nino Di Matteo": {
+      "canonical_entity_id": "person:nino-di-matteo",
+      "article": "Nino Di Matteo",
+      "requested": 1,
+      "candidates": [
+        {
+          "file_title": "File:Nino Di Matteo.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Nino_Di_Matteo.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Nino_Di_Matteo.jpg",
+          "width": 1504,
+          "height": 1935,
+          "lead": true,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "127884ea3fa358ff39621bf11f16fc1470b0b96ea906f2f078a39adab88a3165",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/nino-di-matteo/01-Nino-Di-Matteo.jpg"
+          },
+          "approved": true
+        }
+      ]
+    },
+    "Roberto Saviano": {
+      "canonical_entity_id": "person:roberto-saviano",
+      "article": "Roberto Saviano",
+      "requested": 5,
+      "candidates": [
+        {
+          "file_title": "File:MJK_38800_Roberto_Saviano_(Berlinale_2019).jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/MJK_38800_Roberto_Saviano_%28Berlinale_2019%29.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:MJK_38800_Roberto_Saviano_%28Berlinale_2019%29.jpg",
+          "width": 2560,
+          "height": 3413,
+          "lead": true,
+          "name_match": true,
+          "name_leading": false,
+          "sha256": "73053ecfa84203abb8d6ce875ba61b423e22991d51f4448813a5b12294f4b093",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/roberto-saviano/01-MJK_38800_Roberto_Saviano_-Berlinale_2019-.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Roberto Saviano.JPG",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Roberto_Saviano.JPG",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Roberto%20Saviano.JPG",
+          "width": 1185,
+          "height": 1197,
+          "lead": false,
+          "name_match": true,
+          "name_leading": false,
+          "sha256": "d86fa938b0310510138bc215743dc72265f374f39c95e88af78d0d4db9d070d6",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/roberto-saviano/02-Roberto-Saviano.JPG"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Roberto Saviano 2013.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Roberto_Saviano_2013.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Roberto%20Saviano%202013.jpg",
+          "width": 3456,
+          "height": 4608,
+          "lead": false,
+          "name_match": true,
+          "name_leading": false,
+          "sha256": "6aa58f68dd2ae918aae224d33bb7edcc685a14012859ca487709ad1e36f8ccb4",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/roberto-saviano/05-Roberto-Saviano-2013.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Roberto Saviano.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Roberto_Saviano.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Roberto%20Saviano.jpg",
+          "width": 2670,
+          "height": 2519,
+          "lead": false,
+          "name_match": true,
+          "name_leading": false,
+          "sha256": "ce129e9347d79508f9232f4cebe4580bd4805a759b6d306da1a82e5dad884b46",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/roberto-saviano/06-Roberto-Saviano.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Roberto Saviano, 2024.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Roberto_Saviano%2C_2024.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Roberto%20Saviano%2C%202024.jpg",
+          "width": 2138,
+          "height": 2339,
+          "lead": false,
+          "name_match": true,
+          "name_leading": false,
+          "sha256": "2ba6d8f3e7ff9c42d6e810f9adbbbb0d9760ea014ce13ca0054f260fdbf19d73",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/roberto-saviano/07-Roberto-Saviano-2024.jpg"
+          },
+          "approved": true
         }
       ]
     }
