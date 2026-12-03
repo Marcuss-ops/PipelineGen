@@ -1,0 +1,717 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "gratteri-nuovi-video-longform-20261202-r9",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "gratteri-nuovi-video-longform-r7",
+      "project": "gratteri_nuovi_video_de_gennaro_longform_20261202",
+      "title": "Gratteri e il caso De Gennaro: cinque nuovi estratti e un quadro più ampio",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, coinvolgente, sobrio e verificabile",
+      "style": "Italiano naturale da longform. Aprire con esattamente sei estratti brevi di Nicola Gratteri, poi alternare un breve contesto attribuito alla fonte e la clip integrale con audio originale. Il titolo e la narrazione non devono affermare che Gratteri mostri in diretta filmati inediti di De Gennaro: gli estratti di Gratteri sono interviste su temi generali e non costituiscono prove sul caso. Le clip giornalistiche sul caso sono state selezionate dall’archivio catalogato; non definirle virali o inedite senza una fonte. Attribuire ogni interpretazione a chi la esprime; distinguere fatti riportati, ipotesi investigative e opinioni; nessuna accusa va presentata come sentenza. Usare circa 150 parole per ciascun breve contesto e chiudere con un epilogo documentaristico lungo in tre parti. Aggiornare il quadro procedurale solo secondo il testo fonte del 2 dicembre 2026.",
+      "intro": {
+        "clip_ids": [
+          "yt_3uoTS-45gSg_3112_3127_v1",
+          "yt_3uoTS-45gSg_3201_3216_v1",
+          "yt_3uoTS-45gSg_3219_3232_v1",
+          "yt_3uoTS-45gSg_2243_2258_v1",
+          "yt_3uoTS-45gSg_2836_2849_v1",
+          "yt_n1TEpMfGDPw_1401_1415_v1"
+        ],
+        "title": "Apertura — sei clip",
+        "playback": {
+          "audio_mode": "original_clip"
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Gratteri e il caso De Gennaro: cinque nuovi estratti e un quadro più ampio",
+        "source_text": "Longform costruito con estratti di Nicola Gratteri su mafie, politica e potere, affiancati a clip giornalistiche con più voci sul caso De Gennaro e Contorno. Le clip di Gratteri non sono filmati di De Gennaro né prove sul procedimento. Non affermare che le clip siano nuove, inedite o virali se non è documentato. Contesto aggiornato al 2 dicembre 2026: una cronaca locale riferisce che la Procura di Caltanissetta ha depositato al Tribunale del Riesame una dichiarazione di improcedibilità per morte dell’indagato nel procedimento cautelare relativo a De Gennaro; la stessa cronaca indica il 17 dicembre per l’udienza sulle posizioni degli altri quattro indagati. Attribuire questo aggiornamento alla cronaca e non dedurre colpevolezze o esiti ulteriori. Riferimento: https://www.grandangoloagrigento.it/giudiziaria/de-gennaro-depositata-dalla-procura-di-caltanissetta-la-dichiarazione-di-improcedibilita-per-morte.",
+        "clip_ids": [
+          "yt_3uoTS-45gSg_76_105_v1",
+          "yt_3uoTS-45gSg_1862_1915_v1",
+          "yt_3uoTS-45gSg_2816_2873_v1",
+          "yt_3uoTS-45gSg_3109_3162_v1",
+          "yt_3uoTS-45gSg_2236_2290_v1",
+          "yt_3uoTS-45gSg_3172_3232_v1",
+          "yt_n1TEpMfGDPw_1393_1430_v1",
+          "yt_n1TEpMfGDPw_2882_2920_v1",
+          "yt_Jt2DzyqVTw0_637_693_v1",
+          "yt_Jt2DzyqVTw0_1528_1584_v1",
+          "yt_LBvbbmm1aKI_0_75_v1",
+          "yt_LBvbbmm1aKI_101_115_v1",
+          "yt_LBvbbmm1aKI_216_296_v1",
+          "yt_JnW4YHHGGEo_97_171_v1",
+          "yt_1qjQUuvJAYE_390_403_v1",
+          "yt_1qjQUuvJAYE_348_362_v1",
+          "yt_JnW4YHHGGEo_414_429_v1",
+          "yt_JnW4YHHGGEo_273_344_v1",
+          "Ex1UOVTg8jE_main_03_part01",
+          "yt_4IpB8dN6p9Y_164_176_v1",
+          "vuqdEtl_gd0_main_02_part01",
+          "7BVZlFKYz3k_main_05_part01",
+          "yt_R4cvKf7y3e8_1850_1901_v1"
+        ],
+        "num_clips": 23,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1635,
+        "min_words": 1400,
+        "segment_words": 290,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Il mutuo soccorso tra mafiosi, istituzioni e politica",
+            "source_text": "Clip di Gratteri sulla rete di relazioni tra criminalità, istituzioni e politica. Riportare la sua tesi come interpretazione generale e precisare che non identifica da sola responsabilità nel caso De Gennaro. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_76_105_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Il mutuo soccorso tra mafiosi, istituzioni e politica",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_76_105_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Piattaforme criptate e ritardo tecnologico",
+            "source_text": "Gratteri descrive sistemi criptati usati dalle mafie e un ritardo tecnologico delle forze pubbliche. Non presentare dettagli tecnici o episodi specifici che la clip non documenta. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_1862_1915_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Piattaforme criptate e ritardo tecnologico",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_1862_1915_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Separazione delle carriere e indipendenza del pubblico ministero",
+            "source_text": "Gratteri espone la sua preoccupazione sugli effetti della separazione delle carriere e sul possibile controllo politico del PM. Trattarla come posizione dell'intervistato e distinguere l'argomento politico dagli effetti normativi accertati. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_2816_2873_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Separazione delle carriere e indipendenza del pubblico ministero",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_2816_2873_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Logge deviate e rapporti con le mafie",
+            "source_text": "Gratteri distingue la massoneria legale dalle logge deviate e parla di possibili alleanze con le mafie. Non generalizzare alla massoneria nel suo complesso. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3109_3162_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Logge deviate e rapporti con le mafie",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3109_3162_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Hacker e sicurezza del Ministero della Giustizia",
+            "source_text": "La clip tratta intrusioni informatiche e falle di sicurezza. Riportare solo ciò che afferma Gratteri, evitando di legare l'episodio a De Gennaro senza un riscontro diretto. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_2236_2290_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Hacker e sicurezza del Ministero della Giustizia",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_2236_2290_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Doppia affiliazione e potere",
+            "source_text": "Gratteri parla del santista della 'ndrangheta e della doppia affiliazione. Contestualizzare il tema con cautela, senza attribuire appartenenze a persone non nominate. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3172_3232_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Doppia affiliazione e potere",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3172_3232_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "La zona grigia e il manovratore",
+            "source_text": "Gratteri formula una critica alle riforme e alla protezione della cosiddetta zona grigia. Evidenziare che è la sua lettura politica e non una prova giudiziaria relativa al caso specifico. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_1393_1430_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "La zona grigia e il manovratore",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_1393_1430_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Pubblica amministrazione e centri di potere",
+            "source_text": "Gratteri parla di centri di potere e di parti della pubblica amministrazione in vendita. Mantenere il passaggio attribuito e non nominare funzionari non citati nella clip. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_2882_2920_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Pubblica amministrazione e centri di potere",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_2882_2920_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "La pista mafia-appalti nel racconto di Attilio Bolzoni",
+            "source_text": "Questo estratto è di Bolzoni, non di Gratteri. Usarlo per spiegare perché il caso è tornato al centro del dibattito, distinguendo la ricostruzione giornalistica dalle conclusioni giudiziarie. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_637_693_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "La pista mafia-appalti nel racconto di Attilio Bolzoni",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_637_693_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Mori, De Donno e i servizi: cosa dice la clip",
+            "source_text": "Questo estratto appartiene all'intervista di Bolzoni. Descrivere i soggetti e i ruoli come li presenta la fonte, senza farlo passare per un video inedito mostrato da Gratteri. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1528_1584_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "Mori, De Donno e i servizi: cosa dice la clip",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1528_1584_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "epilogo-finale-1",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 1 di 3",
+            "source_text": "Epilogo 1: ricapitolare cosa mostrano realmente le clip: opinioni di Gratteri su fenomeni generali e ricostruzioni di Bolzoni sul caso. Scrivi in italiano circa 433 parole di epilogo, con tono rispettoso, preciso e non sensazionalistico. Mantieni la distinzione tra fatto, accusa e ipotesi. Non ripetere le scene precedenti e non formulare accuse non documentate.",
+            "target_words": 430,
+            "min_words": 360,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-2",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 2 di 3",
+            "source_text": "Epilogo 2: spiegare la differenza tra una clip d'intervista, un documento investigativo e una prova sottoposta al contraddittorio. Scrivi in italiano circa 433 parole di epilogo, con tono rispettoso, preciso e non sensazionalistico. Mantieni la distinzione tra fatto, accusa e ipotesi. Non ripetere le scene precedenti e non formulare accuse non documentate.",
+            "target_words": 430,
+            "min_words": 360,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-3",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 3 di 3",
+            "source_text": "Epilogo 3: chiudere con le domande ancora aperte nel dibattito pubblico, senza anticipare colpe o attribuire a Gratteri filmati che non ha mostrato. Scrivi in italiano circa 433 parole di epilogo, con tono rispettoso, preciso e non sensazionalistico. Mantieni la distinzione tra fatto, accusa e ipotesi. Non ripetere le scene precedenti e non formulare accuse non documentate. Aggiornamento al 2 dicembre 2026: secondo la cronaca citata nelle note del progetto, la Procura ha depositato la dichiarazione di improcedibilità per morte nel procedimento cautelare su De Gennaro; l’udienza del 17 dicembre riguarda gli altri quattro indagati. Presentare il dato come aggiornamento riportato, senza anticipare esiti.",
+            "target_words": 430,
+            "min_words": 360,
+            "max_words": 500
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Peter Gomez: il rientro di Salvatore Contorno",
+            "source_text": "Estratto giornalistico di Peter Gomez sul rientro di Salvatore Contorno. Ricostruire solo quanto viene raccontato nella clip e attribuire a Gomez ogni elemento non presentato come documento o decisione giudiziaria. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_0_75_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-11",
+            "kind": "clip",
+            "topic": "Peter Gomez: il rientro di Salvatore Contorno",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_0_75_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Clip originale integrale senza voce fuori campo."
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "L’intercettazione della cabina telefonica",
+            "source_text": "La clip descrive un’intercettazione in cui Contorno parla con Gianni De Gennaro. Limitarsi al contenuto riportato dal servizio; non inventare parole o significati ulteriori e ricordare che un estratto non sostituisce il verbale integrale. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_101_115_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-12",
+            "kind": "clip",
+            "topic": "L’intercettazione della cabina telefonica",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_101_115_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Clip originale integrale senza voce fuori campo."
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Le interpretazioni sulla catena di comando",
+            "source_text": "Il servizio propone una ricostruzione del rientro di Contorno e dei ruoli attribuiti a Vincenzo Parisi, Federico Umberto D’Amato e Antonio Gava. Presentarla come ricostruzione giornalistica; tenere distinti contesto storico, ipotesi e accertamenti. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_216_296_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-13",
+            "kind": "clip",
+            "topic": "Le interpretazioni sulla catena di comando",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_216_296_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Clip originale integrale senza voce fuori campo."
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Le contestazioni della Procura e la decisione del GIP",
+            "source_text": "La clip riassume l’indagine della Procura di Caltanissetta e il rigetto della richiesta cautelare da parte del GIP. Attribuire le accuse ai magistrati e la decisione al giudice; un rigetto cautelare non equivale a una sentenza di merito. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_97_171_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-14",
+            "kind": "clip",
+            "topic": "Le contestazioni della Procura e la decisione del GIP",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_97_171_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Clip originale integrale senza voce fuori campo."
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Giancarlo Caselli e il trasferimento a Palermo",
+            "source_text": "Estratto sul giudizio attribuito a Giancarlo Caselli circa l’ipotesi di mandare De Gennaro a Palermo. Attribuire il giudizio a Caselli e descriverne il contesto senza trasformarlo in prova di una regia o di un reato. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_390_403_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-15",
+            "kind": "clip",
+            "topic": "Giancarlo Caselli e il trasferimento a Palermo",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_390_403_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Clip originale integrale senza voce fuori campo."
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "La guida della DIA e la decisione politica del 1994",
+            "source_text": "Il servizio ricostruisce il tentativo attribuito a Berlusconi e Previti di rimuovere De Gennaro dalla DIA. Attribuire l’informazione alla fonte giornalistica e distinguere la cronologia riportata dalle interpretazioni sulle motivazioni. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_348_362_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "La guida della DIA e la decisione politica del 1994",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_348_362_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Clip originale integrale senza voce fuori campo."
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "Il tema degli incarichi e della retribuzione",
+            "source_text": "La clip pone una domanda sugli incarichi ricoperti da De Gennaro e sulla sua retribuzione. Presentarla come domanda o interpretazione del servizio, non come prova di un movente personale. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_414_429_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "Il tema degli incarichi e della retribuzione",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_414_429_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Clip originale integrale senza voce fuori campo."
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "La lettera e la frase sugli ordini ricevuti",
+            "source_text": "L’estratto analizza una frase della lettera in cui De Gennaro scrive di avere eseguito ordini anche contro la propria volontà. Separare il testo della lettera dal commento giornalistico e non identificare ordini o mandanti che la clip non documenta. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_273_344_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "La lettera e la frase sugli ordini ricevuti",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_273_344_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Clip originale integrale senza voce fuori campo."
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "Il resoconto da Caltanissetta e i capi d’accusa",
+            "source_text": "Estratto giornalistico di Fulvio Viviano: riferisce il no comment del procuratore De Luca e riepiloga le contestazioni riportate dalla Procura. Distingui il resoconto giornalistico dall’accertamento dei fatti; le contestazioni restano ipotesi e non sentenze. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_03_part01"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Il resoconto da Caltanissetta e i capi d’accusa",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_03_part01"
+            ]
+          },
+          {
+            "id": "contesto-20",
+            "kind": "narration",
+            "topic": "La domanda investigativa sul possibile condizionamento",
+            "source_text": "Questa breve clip formula il sospetto al centro dell’indagine: un possibile condizionamento di Contorno. Presentalo soltanto come ipotesi attribuita ai magistrati e chiarisci che il frammento non ne dimostra la fondatezza. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_4IpB8dN6p9Y_164_176_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "La domanda investigativa sul possibile condizionamento",
+            "clip_ids": [
+              "yt_4IpB8dN6p9Y_164_176_v1"
+            ]
+          },
+          {
+            "id": "contesto-21",
+            "kind": "narration",
+            "topic": "La carriera istituzionale di De Gennaro",
+            "source_text": "Una ricostruzione giornalistica ripercorre alcuni incarichi ricoperti da De Gennaro. Usala per chiarire il contesto pubblico e istituzionale, senza suggerire che una carriera trasversale provi un illecito o un legame con la vicenda investigata. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "vuqdEtl_gd0_main_02_part01"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "La carriera istituzionale di De Gennaro",
+            "clip_ids": [
+              "vuqdEtl_gd0_main_02_part01"
+            ]
+          },
+          {
+            "id": "contesto-22",
+            "kind": "narration",
+            "topic": "Le contestazioni dei PM e il tema dell’Agenda Rossa",
+            "source_text": "Il servizio riassume le contestazioni della Procura e richiama il tema dell’Agenda Rossa. Attribuisci le affermazioni alla fonte, distingui il materiale citato dalle conclusioni e ricorda che la clip non equivale a una decisione giudiziaria. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_05_part01"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "Le contestazioni dei PM e il tema dell’Agenda Rossa",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_05_part01"
+            ]
+          },
+          {
+            "id": "contesto-23",
+            "kind": "narration",
+            "topic": "L’ipotesi sull’imprenditoria del Nord nel racconto di Guido Longo",
+            "source_text": "Guido Longo espone una pista investigativa relativa a interessi imprenditoriali. Riportala come ipotesi discussa nella ricostruzione, non come fatto definitivamente provato e senza estenderla a persone o ambienti non nominati nella clip. Scrivi un’introduzione parlata in italiano di 15–30 parole, massimo assoluto 30. Usa una o due frasi, attribuisci chiaramente le affermazioni e non aggiungere dettagli non verificati. Presenta la clip e lascia subito spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1850_1901_v1"
+            ],
+            "target_words": 15,
+            "min_words": 15,
+            "max_words": 30
+          },
+          {
+            "id": "clip-originale-23",
+            "kind": "clip",
+            "topic": "L’ipotesi sull’imprenditoria del Nord nel racconto di Guido Longo",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1850_1901_v1"
+            ]
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "gratteri-nuovi-video-longform-35-50min-20261202-r9",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young"
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.18,
+              "wavelength": 0.025
+            }
+          ],
+          "foreground_scale_percent": 75
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ],
+  "final_job": true
+}

@@ -2,7 +2,8 @@
 
 **Type:** subtitle layout / visual quality  
 **Observed:** 2026-12-02  
-**Affected render:** Gratteri longform, revision r6 (`job_1796227148282603684_b1170d46`)
+**Affected render:** Gratteri longform, revision r6 (`job_1796227148282603684_b1170d46`)  
+**Stato:** CHIUSO (2026-12-02) — fix `14aec4b17`, verificato sui frame di r9
 
 ## Problem
 
@@ -17,6 +18,17 @@ part of the source clip.
 - The issue is visible on both single-speaker footage and a split-screen clip.
 - Burned subtitles are enabled through `output.render.subtitles` with
   `style_id: subs-young`.
+
+## R9 verification (2026-12-02)
+
+Il master r9 (`job_1796238377430963940_e846be36`, 39:47, 349.204.156 byte,
+sha256 `4cf1166b…50e3`) è stato scaricato dall'artifact finale e campionato con
+una griglia di 120 frame (uno ogni 20 s, contatto 5×6). I sottotitoli
+`subs-young`, incluse le righe lunghe su due e tre righe, restano interamente
+dentro la fascia bassa sicura: nessuna riga è tagliata dal bordo, nessun volto
+nei campioni è coperto dal testo e le scene split-screen mantengono il testo
+nella stessa area. Il fix `14aec4b17` è quindi confermato anche sul master
+successivo a r6.
 
 ## Acceptance criteria
 

@@ -36,4 +36,21 @@
 
 ## Status
 
-Mitigation is implemented locally. r7 remains to be regenerated and audited after deployment of the updated bridge and cache identity.
+**CHIUSO (2026-12-02).** Mitigation implementata e deployata; r9 è il master
+verificato dopo il gate.
+
+- **Deploy:** fix `03165f47a` / build `b581b9578`, identità cache
+  `edge-tts:it-language-gate-v1` attiva. r7, r8 e r9 sono `SUCCEEDED` con
+  render intro localizzate.
+- **Audit narrazione r9** (`job_1796238377430963940_e846be36`, audio finale
+  2.227.167 ms): 13 finestre da 20 s distribuite su tutta la durata
+  (45 s → 2.150 s) analizzate con faster-whisper `tiny`; tutte rilevate
+  `it` con probabilità 0.95–1.00. Nessuna finestra francese.
+- **Suite gate:** 7/7 test in `scripts/bridges/tests/test_tts_language_gate.py`
+  passati (retry limitato, fail-closed su detection mancante, chunk francese
+  scartato e retry italiano pubblicato).
+- **Cache identity:** test Go del router voiceover passati.
+- **Residuo:** l'esaurimento del budget di retry su episodi molto lunghi resta
+  tracciato come problema 1 del ticket
+  [de-gennaro-viral-video-generation-blockers](2026-12-02-de-gennaro-viral-video-generation-blockers.md);
+  non riguarda la correttezza della lingua, che resta fail-closed.

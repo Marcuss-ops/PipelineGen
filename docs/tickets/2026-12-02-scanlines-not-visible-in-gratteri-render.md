@@ -2,7 +2,8 @@
 
 **Type:** localized video render / visual quality defect  
 **Observed:** 2026-12-02  
-**Affected render:** Gratteri longform, revision r5
+**Affected render:** Gratteri longform, revision r5  
+**Status:** corrected and visually checked in revision r6 (`job_1796227148282603684_b1170d46`)
 
 ## Problem
 
@@ -19,8 +20,14 @@ native clip render effect stack. Keep all overlay categories disabled. Verify
 the resulting video frames for visible scanlines before treating this issue as
 resolved.
 
+## R6 verification
+
+The final 39:47 video was downloaded and representative frames at 10:00 and
+22:00 visibly show horizontal scanlines across the source image. The final job
+reports 42/42 localized renders, 0 failures, and `planned_overlay_count: 0`.
+
 ## Acceptance criteria
 
 - The render request records the scanlines effect for each localized clip.
-- Representative output frames visibly contain scanlines.
+- Representative output frames visibly contain scanlines. **Verified at 10:00 and 22:00 in R6.**
 - Overlay audit remains at zero planned overlays.

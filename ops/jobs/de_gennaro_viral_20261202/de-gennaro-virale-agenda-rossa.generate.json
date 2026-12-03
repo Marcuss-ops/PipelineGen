@@ -1,0 +1,1595 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "de-gennaro-virale-agenda-rossa-20261202-r8",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "de-gennaro-viral-agenda-rossa-20261202",
+      "project": "de_gennaro_viral_agenda_rossa_longform_20261202",
+      "title": "I video di Gianni De Gennaro circolati prima della morte: le carte e l’Agenda Rossa",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, coinvolgente, sobrio e verificabile",
+      "style": "Video longform in italiano progettato per 35–50 minuti. Aprire con quattro clip incisive di Nicola Gratteri, poi alternare narrazione originale e clip integrali già indicizzate. Gratteri esprime un contesto generale sulle mafie e non commenta direttamente i filmati di De Gennaro. Distinguere fatti documentati, accuse, ipotesi investigative, interpretazioni e decisioni giudiziarie; attribuire ogni contestazione alla fonte e non emettere verdetti. Non definire virali o inedite le immagini senza fonte verificabile. Ogni raccordo che introduce una clip contiene 15–30 parole, mai più di 30. Chiudere con un epilogo documentaristico in tre parti, più esteso, per mantenere la durata complessiva tra 35 e 50 minuti.",
+      "source": {
+        "type": "clips",
+        "topic": "I video di Gianni De Gennaro circolati prima della morte: le carte e l’Agenda Rossa",
+        "source_text": "Video longform sul caso Gianni De Gennaro, sui filmati e sui servizi circolati prima della sua morte, sulle carte dell’Agenda Rossa e sul contesto delle indagini. Le quattro clip iniziali di Nicola Gratteri riguardano dinamiche generali tra mafie, politica e istituzioni: non sono commenti diretti ai filmati di De Gennaro. Distingui fatti documentati, contestazioni, ipotesi investigative, interpretazioni e decisioni giudiziarie. Non affermare che le immagini siano virali o inedite senza una fonte verificabile. Attribuire ogni affermazione alla sua fonte e mantenere l’epilogo finale.",
+        "clip_ids": [
+          "wQWJVZkNS2k_main_03_part01",
+          "FCingV0B0iE_main_01_part01",
+          "5cRQsL2cbuQ_main_06_part01",
+          "yt_Jt2DzyqVTw0_83_143_v1",
+          "yt_3By8Vxp5VXM_1528_1541_v1",
+          "yt_4IpB8dN6p9Y_164_176_v1",
+          "yt_3By8Vxp5VXM_564_705_v1",
+          "yt_Jt2DzyqVTw0_637_693_v1",
+          "7BVZlFKYz3k_main_03_part02",
+          "5cRQsL2cbuQ_main_03_part01",
+          "wQWJVZkNS2k_main_12_part01",
+          "vuqdEtl_gd0_main_02_part01",
+          "yt_dd5iRj5Ishs_180_225_v1",
+          "yt_PyWMtUvz2ZI_107_151_v1",
+          "yt_R4cvKf7y3e8_0_52_v1",
+          "Ex1UOVTg8jE_main_10_part01",
+          "yt_Jt2DzyqVTw0_300_353_v1",
+          "7BVZlFKYz3k_main_10_part02",
+          "FCingV0B0iE_main_06_part01",
+          "IT3ZbIQHg7U_main_01_part01",
+          "yt_R4cvKf7y3e8_826_902_v1",
+          "7BVZlFKYz3k_main_07_part01",
+          "5cRQsL2cbuQ_main_08_part01",
+          "yt_3By8Vxp5VXM_1419_1582_v1",
+          "yt_Jt2DzyqVTw0_1528_1584_v1",
+          "7BVZlFKYz3k_main_04_part01",
+          "yt_dd5iRj5Ishs_133_174_v1",
+          "yt_4IpB8dN6p9Y_13_25_v1",
+          "yt_R4cvKf7y3e8_1260_1313_v1",
+          "7BVZlFKYz3k_main_09_part01",
+          "yt_dd5iRj5Ishs_331_376_v1",
+          "yt_Jt2DzyqVTw0_1653_1704_v1",
+          "yt_R4cvKf7y3e8_1542_1596_v1",
+          "yt_3By8Vxp5VXM_1593_1808_v1"
+        ],
+        "num_clips": 34,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2970,
+        "min_words": 2524,
+        "segment_words": 55,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "crime-apertura-01",
+            "kind": "clip",
+            "topic": "Salvatore Borsellino contesta l’impostazione delle indagini",
+            "clip_ids": [
+              "wQWJVZkNS2k_main_03_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "crime-apertura-02",
+            "kind": "clip",
+            "topic": "Antonio Ingroia sulla Procura di Caltanissetta",
+            "clip_ids": [
+              "FCingV0B0iE_main_01_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "crime-apertura-03",
+            "kind": "clip",
+            "topic": "Violante su Falcone, De Gennaro e Borsellino",
+            "clip_ids": [
+              "5cRQsL2cbuQ_main_06_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "crime-apertura-04",
+            "kind": "clip",
+            "topic": "Bolzoni sui segreti delle stragi e i servizi",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_83_143_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "crime-apertura-05",
+            "kind": "clip",
+            "topic": "L’ipotesi di una copia dell’Agenda Rossa",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1528_1541_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "crime-apertura-06",
+            "kind": "clip",
+            "topic": "Il sospetto sul possibile condizionamento di Contorno",
+            "clip_ids": [
+              "yt_4IpB8dN6p9Y_164_176_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Addaura: cronologia e interpretazioni",
+            "source_text": "La clip riguarda addaura: cronologia e interpretazioni. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_564_705_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-01",
+            "kind": "clip",
+            "topic": "Addaura: cronologia e interpretazioni",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_564_705_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 141000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Ipotesi di depistaggio e regia esterna",
+            "source_text": "La clip riguarda ipotesi di depistaggio e regia esterna. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_637_693_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-02",
+            "kind": "clip",
+            "topic": "Ipotesi di depistaggio e regia esterna",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_637_693_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Contorno e le ricostruzioni del rientro",
+            "source_text": "La clip riguarda contorno e le ricostruzioni del rientro. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_03_part02"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-03",
+            "kind": "clip",
+            "topic": "Contorno e le ricostruzioni del rientro",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_03_part02"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 33002,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "La borsa in via D’Amelio e l’Agenda Rossa",
+            "source_text": "La clip riguarda la borsa in via d’amelio e l’agenda rossa. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "5cRQsL2cbuQ_main_03_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-04",
+            "kind": "clip",
+            "topic": "La borsa in via D’Amelio e l’Agenda Rossa",
+            "clip_ids": [
+              "5cRQsL2cbuQ_main_03_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45013,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Il Corvo e le tensioni tra forze dello Stato",
+            "source_text": "La clip riguarda il corvo e le tensioni tra forze dello stato. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "wQWJVZkNS2k_main_12_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-05",
+            "kind": "clip",
+            "topic": "Il Corvo e le tensioni tra forze dello Stato",
+            "clip_ids": [
+              "wQWJVZkNS2k_main_12_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 31018,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Il contesto storico e il percorso istituzionale di De Gennaro",
+            "source_text": "La clip riguarda il contesto storico e il percorso istituzionale di de gennaro. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "vuqdEtl_gd0_main_02_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-06",
+            "kind": "clip",
+            "topic": "Il contesto storico e il percorso istituzionale di De Gennaro",
+            "clip_ids": [
+              "vuqdEtl_gd0_main_02_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Dossieraggi e procedimenti separati",
+            "source_text": "La clip riguarda dossieraggi e procedimenti separati. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_dd5iRj5Ishs_180_225_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-07",
+            "kind": "clip",
+            "topic": "Dossieraggi e procedimenti separati",
+            "clip_ids": [
+              "yt_dd5iRj5Ishs_180_225_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "La telefonata dopo la deposizione",
+            "source_text": "La clip riguarda la telefonata dopo la deposizione. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_PyWMtUvz2ZI_107_151_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-08",
+            "kind": "clip",
+            "topic": "La telefonata dopo la deposizione",
+            "clip_ids": [
+              "yt_PyWMtUvz2ZI_107_151_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 44000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Dalla borsa alle carte ritrovate",
+            "source_text": "La clip riguarda dalla borsa alle carte ritrovate. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_0_52_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-09",
+            "kind": "clip",
+            "topic": "Dalla borsa alle carte ritrovate",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_0_52_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Le piste investigative e i procedimenti distinti",
+            "source_text": "La clip riguarda le piste investigative e i procedimenti distinti. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_10_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-10",
+            "kind": "clip",
+            "topic": "Le piste investigative e i procedimenti distinti",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_10_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Le carte sottratte e il racconto di Bolzoni",
+            "source_text": "La clip riguarda le carte sottratte e il racconto di bolzoni. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_300_353_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-11",
+            "kind": "clip",
+            "topic": "Le carte sottratte e il racconto di Bolzoni",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_300_353_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Il provvedimento del GIP",
+            "source_text": "La clip riguarda il provvedimento del gip. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_10_part02"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-12",
+            "kind": "clip",
+            "topic": "Il provvedimento del GIP",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_10_part02"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 50000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Le cautele di Ingroia sulle responsabilità non accertate",
+            "source_text": "La clip riguarda le cautele di ingroia sulle responsabilità non accertate. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "FCingV0B0iE_main_06_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "duration_ms": 59810,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "saviano-documenti-13",
+            "kind": "clip",
+            "topic": "Le cautele di Ingroia sulle responsabilità non accertate",
+            "clip_ids": [
+              "FCingV0B0iE_main_06_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Il provvedimento del GIP e le sue distinzioni",
+            "source_text": "La clip riguarda il provvedimento del gip e le sue distinzioni. Scrivi un passaggio documentaristico originale in italiano di circa 55 parole per Crime Today che introduca la fonte. Attribuisci le affermazioni, separa fatti, accuse e ipotesi, chiarisci i limiti delle ricostruzioni e non inventare dettagli o citazioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "IT3ZbIQHg7U_main_01_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "duration_ms": 47800,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "saviano-documenti-14",
+            "kind": "clip",
+            "topic": "Il provvedimento del GIP e le sue distinzioni",
+            "clip_ids": [
+              "IT3ZbIQHg7U_main_01_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-extra-01",
+            "kind": "narration",
+            "topic": "Contorno tra protezione ed esca",
+            "source_text": "La ricostruzione distingue la mancata condanna per omicidio dall’ipotesi investigativa del suo impiego come esca. Scrivi un raccordo documentaristico originale in italiano, circa 45 parole, che introduca la clip. Attribuisci ogni affermazione, distingui fatti, accuse e ipotesi, non inventare dettagli o citazioni e non anticipare conclusioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_826_902_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-extra-01",
+            "kind": "clip",
+            "topic": "Contorno tra protezione ed esca",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_826_902_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-extra-02",
+            "kind": "narration",
+            "topic": "La fuga di notizie e il contatto Pacetto",
+            "source_text": "La clip riporta la fuga di notizie attribuita a Michele Prestipino e il contatto con Pacetto. Scrivi un raccordo documentaristico originale in italiano, circa 45 parole, che introduca la clip. Attribuisci ogni affermazione, distingui fatti, accuse e ipotesi, non inventare dettagli o citazioni e non anticipare conclusioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_07_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-extra-02",
+            "kind": "clip",
+            "topic": "La fuga di notizie e il contatto Pacetto",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_07_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-extra-03",
+            "kind": "narration",
+            "topic": "La telefonata di Giammanco prima della strage",
+            "source_text": "Il racconto colloca la telefonata del procuratore Giammanco nelle ore precedenti l’attentato e ne riferisce il contenuto. Scrivi un raccordo documentaristico originale in italiano, circa 45 parole, che introduca la clip. Attribuisci ogni affermazione, distingui fatti, accuse e ipotesi, non inventare dettagli o citazioni e non anticipare conclusioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "5cRQsL2cbuQ_main_08_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-extra-03",
+            "kind": "clip",
+            "topic": "La telefonata di Giammanco prima della strage",
+            "clip_ids": [
+              "5cRQsL2cbuQ_main_08_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-extra-04",
+            "kind": "narration",
+            "topic": "Arcangioli, la borsa e l’ipotesi sull’Agenda Rossa",
+            "source_text": "La clip ripercorre la sparizione della borsa e attribuisce ai magistrati l’ipotesi di una scansione dell’Agenda in possesso di De Gennaro. Scrivi un raccordo documentaristico originale in italiano, circa 45 parole, che introduca la clip. Attribuisci ogni affermazione, distingui fatti, accuse e ipotesi, non inventare dettagli o citazioni e non anticipare conclusioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1419_1582_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-extra-04",
+            "kind": "clip",
+            "topic": "Arcangioli, la borsa e l’ipotesi sull’Agenda Rossa",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1419_1582_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-extra-05",
+            "kind": "narration",
+            "topic": "La gestione del ROS e i metodi dei servizi",
+            "source_text": "Attilio Bolzoni critica la gestione del ROS di Mori e De Donno, presentando la sua valutazione come opinione del giornalista. Scrivi un raccordo documentaristico originale in italiano, circa 45 parole, che introduca la clip. Attribuisci ogni affermazione, distingui fatti, accuse e ipotesi, non inventare dettagli o citazioni e non anticipare conclusioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1528_1584_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-extra-05",
+            "kind": "clip",
+            "topic": "La gestione del ROS e i metodi dei servizi",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1528_1584_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-extra-06",
+            "kind": "narration",
+            "topic": "Il suicidio e l’accusa di depistaggio aggravato",
+            "source_text": "La clip collega la morte di De Gennaro alle contestazioni di Caltanissetta, distinguendo accusa e accertamento. Scrivi un raccordo documentaristico originale in italiano, circa 45 parole, che introduca la clip. Attribuisci ogni affermazione, distingui fatti, accuse e ipotesi, non inventare dettagli o citazioni e non anticipare conclusioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_04_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-extra-06",
+            "kind": "clip",
+            "topic": "Il suicidio e l’accusa di depistaggio aggravato",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_04_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-extra-07",
+            "kind": "narration",
+            "topic": "Procedimenti distinti sui vertici dei servizi",
+            "source_text": "Il servizio cita procedimenti diversi che coinvolgono esponenti dell’intelligence; non fonderli in una sola vicenda. Scrivi un raccordo documentaristico originale in italiano, circa 45 parole, che introduca la clip. Attribuisci ogni affermazione, distingui fatti, accuse e ipotesi, non inventare dettagli o citazioni e non anticipare conclusioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_dd5iRj5Ishs_133_174_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-extra-07",
+            "kind": "clip",
+            "topic": "Procedimenti distinti sui vertici dei servizi",
+            "clip_ids": [
+              "yt_dd5iRj5Ishs_133_174_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 41000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-extra-08",
+            "kind": "narration",
+            "topic": "La lettera e l’obbedienza agli ordini",
+            "source_text": "La clip riferisce la posizione pubblica di De Gennaro sugli ordini ricevuti: riportarla come sua affermazione. Scrivi un raccordo documentaristico originale in italiano, circa 45 parole, che introduca la clip. Attribuisci ogni affermazione, distingui fatti, accuse e ipotesi, non inventare dettagli o citazioni e non anticipare conclusioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_4IpB8dN6p9Y_13_25_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-extra-08",
+            "kind": "clip",
+            "topic": "La lettera e l’obbedienza agli ordini",
+            "clip_ids": [
+              "yt_4IpB8dN6p9Y_13_25_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-extra-09",
+            "kind": "narration",
+            "topic": "Le intercettazioni, il rigetto del GIP e il suicidio dell’ex capo della Polizia",
+            "source_text": "La clip ricostruisce intercettazioni e la decisione del GIP di respingere la richiesta cautelare; riferisci con cautela il contesto della morte successiva. Attribuisci i passaggi alla fonte e non suggerire nessi causali non dimostrati. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_52_110_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-extra-09",
+            "kind": "clip",
+            "topic": "Le intercettazioni, il rigetto del GIP e il suicidio dell’ex capo della Polizia",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_52_110_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "contesto-extra-10",
+            "kind": "narration",
+            "topic": "La confessione intercettata e gli hard disk",
+            "source_text": "Il servizio riferisce la confessione intercettata sul rogo degli atti e il tema degli hard disk, senza aggiungere nessi non documentati. Scrivi un raccordo documentaristico originale in italiano, circa 45 parole, che introduca la clip. Attribuisci ogni affermazione, distingui fatti, accuse e ipotesi, non inventare dettagli o citazioni e non anticipare conclusioni. Scrivi un raccordo documentaristico in italiano di 15–30 parole, massimo assoluto 30; attribuisci le affermazioni alla fonte e introduci subito la clip.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_09_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 30,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "commentatore-extra-10",
+            "kind": "clip",
+            "topic": "La confessione intercettata e gli hard disk",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_09_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 31018,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale-1",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 1 di 3",
+            "source_text": "Ricostruisci in ordine la vicenda delle carte e dell’Agenda Rossa, indicando ciò che le clip documentano e ciò che è ricostruzione giornalistica. Attribuisci le fonti e non aggiungere fatti o citazioni. Scrivi circa 800 parole in italiano; questa è la prima parte dell’epilogo finale.",
+            "target_words": 800,
+            "min_words": 700,
+            "max_words": 900,
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1653_1704_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-2",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 2 di 3",
+            "source_text": "Esamina le contestazioni, le ipotesi investigative e il provvedimento del GIP nei termini riferiti dalle fonti. Distingui una decisione cautelare da una sentenza di merito; attribuisci ogni affermazione. Scrivi circa 800 parole in italiano, senza ripetere la parte precedente.",
+            "target_words": 800,
+            "min_words": 700,
+            "max_words": 900,
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-3",
+            "kind": "outro",
+            "topic": "Epilogo conclusivo, parte 3 di 3",
+            "source_text": "Concludi ricapitolando ciò che resta da chiarire e i limiti delle immagini e delle testimonianze disponibili. Non anticipare colpe né inventare nessi causali. Scrivi circa 800 parole in italiano, tono sobrio, e chiudi senza introdurre nuovi fatti.",
+            "target_words": 800,
+            "min_words": 700,
+            "max_words": 900,
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1593_1808_v1"
+            ]
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "de-gennaro-virale-agenda-rossa-35-50min-20261202",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter",
+              "font_size_px": 48,
+              "color": "#FFFFFF",
+              "stroke": {
+                "color": "#000000",
+                "width": 5
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 6,
+                "offset_y": 2
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.08,
+              "wavelength": 0.12
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ],
+          "watermark": {
+            "enabled": true,
+            "text": "Crime Ita",
+            "position": "top_left",
+            "opacity": 0.9,
+            "margin_px": 32,
+            "style": {
+              "font": "inter_bold",
+              "font_size_px": 38,
+              "color": "#FFFFFF",
+              "stroke": {
+                "color": "#000000",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.75,
+                "blur_px": 8,
+                "offset_y": 3
+              }
+            }
+          }
+        },
+        "tts_rate": "1.1x",
+        "publish_final_video_to_drive": true
+      },
+      "media_mode": null,
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "intro": {
+        "clip_ids": [
+          "yt_WdbdwtO2v0E_143_156_v1",
+          "yt_3uoTS-45gSg_85_100_v1",
+          "yt_WdbdwtO2v0E_625_636_v1",
+          "yt_3uoTS-45gSg_76_105_v1"
+        ],
+        "title": "Apertura — Gratteri su mafie, politica e istituzioni",
+        "playback": {
+          "audio_mode": "original_clip"
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "final_job": true
+}

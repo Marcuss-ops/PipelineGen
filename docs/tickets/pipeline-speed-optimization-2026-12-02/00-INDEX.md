@@ -36,7 +36,7 @@ Analisi su **25 job `script.generate` SUCCEEDED** e **35 job FAILED/CANCELLED** 
 
 | # | Ticket | Priorità | Guadagno stimato | Stato |
 |---|---|---|---|---|
-| 01 | [01-OVERLAY-RENDER-CACHE-TABLE-MISSING.md](./01-OVERLAY-RENDER-CACHE-TABLE-MISSING.md) | **P0** | **-100s / -190s** su rerun e lingue #2..#10 (cache rotta 2.548/2.548) | APERTO |
+| 01 | [01-OVERLAY-RENDER-CACHE-TABLE-MISSING.md](./01-OVERLAY-RENDER-CACHE-TABLE-MISSING.md) | **P0** | **-100s / -190s** su rerun e lingue #2..#10 (cache rotta 2.548/2.548) | RISOLTO E ATTIVO — tabella e indici presenti, `/health` `wired: true`; resta la prova live cold→warm con overlay |
 | 02 | [02-DOUBLE-SEMANTIC-ENGINE-AND-CPU-E5-EMBEDDINGS.md](./02-DOUBLE-SEMANTIC-ENGINE-AND-CPU-E5-EMBEDDINGS.md) | **P0** | **-100s / -145s** su OGNI run (doppia esecuzione `semantic-engine` + 44s E5 CPU) | RISOLTO NEL CODICE (E5 saltato quando non serve + cache run-scoped delle entità whole-script; verifica live da eseguire) |
 | 03 | [03-REMOTE-FINAL-JOB-LOCAL-DOWNLOAD-DOUBLE-HOP.md](./03-REMOTE-FINAL-JOB-LOCAL-DOWNLOAD-DOUBLE-HOP.md) | **P0** | **-75s** sul critical path (**-166s** fino a Drive, elimina download 267 MB) | APERTO |
 | 04 | [04-OLLAMA-PER-SCENE-UNLOAD-AND-BATCH-FALLBACK.md](./04-OLLAMA-PER-SCENE-UNLOAD-AND-BATCH-FALLBACK.md) | **P0** | **-44s / -57s** su streaming (4 cold reload Gemma) + **-15s / -30s** overlap | RISOLTO NEL CODICE (unload a fine fase; streaming/concurrency da verificare live) |

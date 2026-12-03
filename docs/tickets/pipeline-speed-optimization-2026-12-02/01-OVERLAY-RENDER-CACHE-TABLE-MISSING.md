@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02  
 **Priorità:** P0 — bug bloccante su cache GPU overlay  
-**Stato:** PARZIALMENTE RISOLTO NEL CODICE — deploy/cache hit da verificare  
+**Stato:** RISOLTO E ATTIVO — migrazione applicata, `/health` veritiero; prova cold→warm da eseguire  
 **Impatto stimato:** **-100s / -190s** su rerun, revisioni (`r1..r8`) e lingue successive che condividono asset immagine/entità; elimina 100% dei `lookup_error` e `store_error`.
 
 ---
@@ -119,3 +119,9 @@ CREATE INDEX IF NOT EXISTS idx_cache_overlay_render_render_key
 - Aggiunta la migrazione idempotente `309_overlay_render_cache_repair.sql` per tabella e indici mancanti quando il baseline salta la storica migrazione 278.
 - `overlayrendercache.New` verifica la tabella durante il wiring. Se manca, `/health` riporta `wired: false` e la ragione, invece di segnalare un cache adapter apparentemente attivo.
 - Restano da verificare in produzione l'applicazione della migrazione e gli hit dopo un render caldo.
+
+### Verifica live (2026-12-02)
+
+- `data/cache/cache.db.sqlite` contiene `overlay_render_cache_entries`; la tabella esiste con i tre indici della migrazione 309.
+- `/health` risponde `"render_cache": {"enabled": true, "wired": true, "table": "overlay_render_cache_entries", "reason": ""}`: lo stato non è più dichiarato a vuoto.
+- La tabella è vuota perché i job serali successivi non hanno prodotto overlay cacheabili; la certificazione `miss_store` → `hit` richiede una coppia di run con overlay e resta l'unico criterio live aperto.
