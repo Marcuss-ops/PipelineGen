@@ -3,7 +3,20 @@
 **Type:** script generation / localized rendering reliability  
 **Observed:** 2026-12-02  
 **Affected payload:** `ops/jobs/de_gennaro_viral_20261202/de-gennaro-esperti-nuovi-video.generate.json`  
-**Jobs:** `job_1796240612322891068_4e966dee`, `job_1796241260917523142_5c5d67f1`, `job_1796242624818162698_47288bc6`
+**Jobs:** `job_1796240612322891068_4e966dee`, `job_1796241260917523142_5c5d67f1`, `job_1796242624818162698_47288bc6`  
+**Stato:** APERTO — due blocchi chiusi su codice/runtime (drift, polling), cinque ancora aperti (retry Remy, ASS malformato, retry coda su `pending`, oggetto workspace scaduto, verifica live finale).
+
+Stato per singolo problema (misurato il 2026-12-03):
+
+| # | Problema | Stato | Evidenza |
+| --- | --- | --- | --- |
+| 1 | Retry budget Remy esaurito | APERTO | Il gate resta fail-closed e corretto; l'esaurimento su episodi lunghi (12 tentativi) non è ancora mitigato. |
+| 2 | ASS senza `[Script Info]` | APERTO (diagnostica presente) | `internal/capabilities/assets/texttracks/ass_materializer.go` scrive l'header e rifiuta con `missing [Script Info] section`; la causa sulla clip `yt_CVUzdDyyPW8_873_883_v1` non è identificata. |
+| 3 | Retry coda su job `pending` | APERTO | `RenderingGen/queue` restituisce ancora `cannot retry non-failed job` (memory e postgres). |
+| 4 | Drift runtime/checkout | CHIUSO | `/health` e `/ready` riportano `git_commit=8272d7295`, `git_dirty=false`; il diff `8272d7295..1e2acea39` tocca solo `docs/` e `ops/jobs/*.json`, zero file Go. |
+| 5 | Gap API durante il polling | CHIUSO | `scripts/submit-and-poll.sh` distingue `POLLING_UNAVAILABLE` da un verdetto e continua sullo stesso job; coperto da `scripts/tests/submit-and-poll_test.sh`. |
+| 6 | Oggetto workspace non risolto | APERTO | Ipotesi artefatto CAS/workspace scaduto da confermare contro la cache render e il ciclo di cleanup. |
+| 7 | `/ready` bloccato da dirty build | CHIUSO | `/ready` risponde `status: ready`, `git_dirty=false`, con guardia GPU `lanes: 2`, `parity_ok: true`. |
 
 ## Evidence
 

@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P1 — criteri di accettazione ancora non verificati end-to-end
-**Stato:** IN CORSO — ID R6 verificato visivamente; DE R6 pubblicato ma non certificabile per falso pin; zero-entità e QA complessiva ancora da fare
+**Stato:** IN CORSO — PL R7 e DE R8 sono conformi e pubblicati; restano il job E2E a 0 entità e la QA dei frame corpo delle altre lingue
 
 ## Evidenza
 
@@ -38,3 +38,9 @@
 - DE R6 (`job_1796212045820788517_12625b0e`) è `SUCCEEDED`, strict e pubblicato su Drive; 2.642 parole, TTS `513/443/584/484/562`, intro `de` localizzata.
 - DE R6 non è certificabile per il falso pin `Dauer`; il fix `Roma`→`Rom` ha funzionato e i pin `Rom`/`Curva Sud` sono italiani. Video Drive `1TZxON9UgWkZYIhMqTL2ngVSjDXTL1mcp`.
 - Restano: eliminare i falsi pin `Derby` (PL) e `Dauer` (DE), eseguire un job E2E strict con `entities: []`, e completare la QA dei frame intro/corpo per i master finali. ID R6 ha già intro e scene 1–5 controllati.
+
+### Stato al 2026-12-02 11:59 UTC
+
+- **Falsi pin chiusi:** BrainRust `bfabb9e` (esclusione `derby`/`dauer`), `78be68d` (esclusione `sportarena`), build/deploy `13a26f91b`. Nessuno di questi termini compare più nelle mappe.
+- **PL R7** (`job_1796213118825707318_4c99b86c`) e **DE R8** (`job_1796214734393528033_5dd1ef99`) sono `SUCCEEDED`, pubblicati su Drive e conformi su parole e mappe. Il blocker che impediva a DE di essere "pulito" non esiste più.
+- **Residuo reale del ticket:** (a) un job E2E dedicato con `entities: []`; (b) contact sheet intro + scene 1–5 per i master delle lingue diverse da ID. Entrambi richiedono job live sul runtime, non sono verificabili nel repository. ID R6 resta l'unica lingua con QA completa già archiviata.

@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P0 — causa timeout in generazione, crash Vulkan e violazione del requisito 400–700 parole su 5 lingue
-**Stato:** PARZIALE — handoff Ollama deployato; budget PL/RU/TR/pt-BR conforme; leak Chronon3d in test locale
+**Stato:** PARZIALE — handoff Ollama deployato e budget 400–700 certificato su tutte e 10 le lingue; resta il retirement Vulkan Chronon3d da deployare
 
 ## Evidenza
 
@@ -57,3 +57,10 @@ Evidenza storica dei timeout e dei run sotto-budget:
 - TTS DE R5: `529/473/680/496/581`; tutte le scene entro 400–700. Render mappe/overlay e gate finale ancora pending.
 - DE R5 (`job_1796211751127335930_c84fbb0b`) è fallito in `COMPILING_AUDIO`: `max_gap=28.157s` supera 25s con cap 4 frasi/scena. DE R6 (`job_1796212045820788517_12625b0e`) è stato inviato con `max_phrases_per_scene=10`, `max_phrase_overlays=50`, short=6, long=4; risultato pending.
 - DE R6 (`job_1796212045820788517_12625b0e`) ha prodotto TTS `513/443/584/484/562`, tutte entro il budget; ha completato render e gate (`SUCCEEDED`) e il video è stato pubblicato su Drive. Il problema `max_gap` è chiuso con cap 10 frasi/scena; restano soltanto i falsi pin DE `Dauer` e PL `Derby` per la certificazione mappe.
+
+### Chiusura budget — 2026-12-02 11:59 UTC
+
+- **PL R7** (`job_1796213118825707318_4c99b86c`): scene `429/427/412/436/420`, mappe `Rzymem`/`Curva Sud`/`Rzymie`, pubblicata su Drive `13x4ESpQd0hGxhzB4UJBx29_Y0MFwrNJJ`.
+- **DE R8** (`job_1796214734393528033_5dd1ef99`): scene `523/489/489/524/509`, mappe Roma/Curva Sud conformi, pubblicata su Drive `102b0J_uITEIjj4V2UfCHjAiF5XpYr4As`.
+- Con PL e DE conformi, **tutte e 10 le lingue** dispongono di una run `SUCCEEDED` con intro localizzata e ogni scena narrata in 400–700 parole. Il criterio editoriale del ticket è quindi soddisfatto.
+- **Residuo aperto:** il retirement deterministico delle superfici `JobPersistent` è nel commit `Chronon3d` `ed8ccdb7b`, pulito e allineato a `origin/main`, ma il daemon live esegue ancora il binario del 2026-12-01. La certification VRAM (5+ run sequenziali senza `CompositeNode`/framebuffer errors) richiede quindi deploy del binario e run live; non è verificabile offline.

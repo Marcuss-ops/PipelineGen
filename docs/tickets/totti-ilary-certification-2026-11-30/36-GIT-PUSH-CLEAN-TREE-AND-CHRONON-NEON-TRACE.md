@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P2 — igiene rilascio e prevenzione regressioni GPU
-**Stato:** APERTO — payload archiviati; Chronon3d fix superfici in verifica; push non tentato in questo checkpoint
+**Stato:** PARZIALE — igiene Git chiusa e verificata il 2026-12-03; resta `image_neon_trace` e il deploy del binario Chronon3d
 
 ## Evidenza
 
@@ -27,3 +27,18 @@
 - `git status` pulito su tutti e 4 i repository e `origin/main` allineato ai binari in produzione.
 - Nessuna cartella stash residua in `/var/tmp/totti-payload-*`.
 - `image_neon_trace` certificato senza `VK_ERROR_DEVICE_LOST` oppure escluso esplicitamente dai pool di produzione.
+
+## Esito igiene Git — verifica 2026-12-03
+
+Misura eseguita sui quattro repository con `git rev-list --left-right --count origin/main...HEAD`:
+
+| Repository | HEAD | File sporchi | Commit dietro / avanti |
+| --- | --- | ---: | --- |
+| `refactored` (PipelineGen) | `1e2acea39` | 0 | 0 / 0 |
+| `Chronon3d` | `ed8ccdb7b` | 0 | 0 / 0 |
+| `RenderingGen` | `e899708` | 0 | 0 / 0 |
+| `BrainRust` | `78be68d` | 0 | 0 / 0 |
+
+- Il criterio "`git status` pulito su tutti e 4 i repository e `origin/main` allineato" è **soddisfatto**: nessun commit locale residuo e nessuna cartella di payload `totti-ilary-*.generate.json` untracked in `refactored/ops/jobs`.
+- Il fix `verify-main` è atterrato in `c3299240c`; i sei finding architetturali sono chiusi senza alzare budget o allowlist (vedi [../2026-12-02-verify-main-architecture-gate-blocks-push.md](../2026-12-02-verify-main-architecture-gate-blocks-push.md)).
+- **Restano fuori da questo esito:** (a) `image_neon_trace` non è né certificato né escluso dai pool di produzione; (b) il retirement Vulkan `ed8ccdb7b` non è deployato — `/usr/local/bin/chronon3d_cli` è ancora del 2026-12-01, quindi l'allineamento Git non implica l'allineamento dei binari live.
