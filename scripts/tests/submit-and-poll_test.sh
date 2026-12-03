@@ -120,4 +120,70 @@ set -e
 [[ $code -eq 3 ]] || fail "disk preflight exit=$code, want 3; output=$out"
 grep -q 'richiesti 999999999999' <<<"$out" || fail "staging estimate not enforced: $out"
 
+# 4. Documentation-only drift: the running revision is an ancestor of HEAD and
+#    only `docs/`, `ops/jobs/` payloads and `*.md` sit between them. A live run
+#    must not require a redeploy of an identical binary.
+make_drift_repo() {
+  local dir="$1"
+  mkdir -p "$dir/scripts" "$dir/internal"
+  cp "$ROOT/scripts/submit-and-poll.sh" "$dir/scripts/"
+  chmod +x "$dir/scripts/submit-and-poll.sh"
+  git -C "$dir" init -q
+  git -C "$dir" config user.email test@example.invalid
+  git -C "$dir" config user.name test
+  printf 'package internal\n' > "$dir/internal/x.go"
+  git -C "$dir" add -A
+  git -C "$dir" commit -qm 'code base'
+  git -C "$dir" rev-parse --short=12 HEAD
+}
+
+run_preflight_only() {
+  local repo="$1" server="$2"
+  TEST_STATE="$TMP/state" \
+  VELOX_AUTH_BIN="$TMP/auth" \
+  VELOX_CURL_BIN="$TMP/bin/curl" \
+  VELOX_DF_BIN="$TMP/bin/df" \
+  VELOX_MIN_FREE_BYTES=1 \
+  VELOX_MIN_FREE_PERCENT=0 \
+  VELOX_REQUIRED_STAGING_BYTES=0 \
+  VELOX_WORKER_ROOT="$TMP" \
+  VELOX_EXPECTED_SERVER_COMMIT="$server" \
+  VELOX_PREFLIGHT_ONLY=1 \
+  "$repo/scripts/submit-and-poll.sh" "$TMP/payload.json" test key-docs 10
+}
+
+DRIFT_REPO="$TMP/drift-docs"
+server_commit="$(make_drift_repo "$DRIFT_REPO")"
+mkdir -p "$DRIFT_REPO/docs/tickets" "$DRIFT_REPO/ops/jobs/demo"
+printf '# ticket\n' > "$DRIFT_REPO/docs/tickets/t.md"
+printf '{}\n' > "$DRIFT_REPO/ops/jobs/demo/x.generate.json"
+printf '# readme\n' > "$DRIFT_REPO/README.md"
+git -C "$DRIFT_REPO" add -A
+git -C "$DRIFT_REPO" commit -qm 'docs only'
+set +e
+out="$(run_preflight_only "$DRIFT_REPO" "$server_commit" 2>&1)"
+code=$?
+set -e
+[[ $code -eq 0 ]] || fail "docs-only drift exit=$code, want 0; output=$out"
+grep -q 'drift documentale accettato' <<<"$out" || fail "docs-only drift not reported: $out"
+
+# 5. Code drift stays fatal: one non-documentation path is enough.
+git -C "$DRIFT_REPO" checkout -q main 2>/dev/null || git -C "$DRIFT_REPO" checkout -q master
+printf 'package internal // change\n' > "$DRIFT_REPO/internal/x.go"
+git -C "$DRIFT_REPO" add -A
+git -C "$DRIFT_REPO" commit -qm 'code change'
+set +e
+out="$(run_preflight_only "$DRIFT_REPO" "$server_commit" 2>&1)"
+code=$?
+set -e
+[[ $code -eq 3 ]] || fail "code drift exit=$code, want 3; output=$out"
+grep -q 'drift commit server=' <<<"$out" || fail "code drift not reported: $out"
+
+# 6. An unknown server revision (not in local history) is never accepted.
+set +e
+out="$(run_preflight_only "$DRIFT_REPO" 'deadbeefcafe' 2>&1)"
+code=$?
+set -e
+[[ $code -eq 3 ]] || fail "unknown server commit exit=$code, want 3; output=$out"
+
 echo "submit-and-poll tests: PASS"

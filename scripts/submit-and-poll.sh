@@ -39,6 +39,25 @@ AUTH_BIN="${VELOX_AUTH_BIN:-$ROOT/scripts/with-velox-auth}"
 [[ "$REQUIRED_STAGING_BYTES" =~ ^[0-9]+$ ]] || { echo "VELOX_REQUIRED_STAGING_BYTES non valido: $REQUIRED_STAGING_BYTES" >&2; exit 2; }
 [[ "$WAIT_DRIVE_PUBLISHED" == "0" || "$WAIT_DRIVE_PUBLISHED" == "1" ]] || { echo "VELOX_WAIT_DRIVE_PUBLISHED deve essere 0 o 1" >&2; exit 2; }
 
+# drift_is_documentation_only reports whether the running revision is an
+# ancestor of the checkout and the only paths between the two are docs or job
+# payloads. Paths are matched against the tree, so a rename from `docs/x.md` to
+# `internal/x.go` is still code and still fails closed.
+drift_is_documentation_only() {
+  local server_commit="$1" local_commit="$2" path
+  [[ -n "$server_commit" ]] || return 1
+  git -C "$ROOT" rev-parse --verify --quiet "${server_commit}^{commit}" >/dev/null 2>&1 || return 1
+  git -C "$ROOT" merge-base --is-ancestor "$server_commit" "$local_commit" 2>/dev/null || return 1
+  while IFS= read -r path; do
+    [[ -n "$path" ]] || continue
+    case "$path" in
+      docs/*|ops/jobs/*|*.md) continue ;;
+      *) return 1 ;;
+    esac
+  done < <(git -C "$ROOT" diff --name-only "$server_commit..$local_commit")
+  return 0
+}
+
 # Fail before the Master creates an attempt, not after the render. Both checks
 # are the failures that actually blocked the 2026-11-03 runs: a full disk
 # (`free disk space below minimum`) and a service that was not answering.
@@ -51,8 +70,17 @@ preflight() {
   server_commit=$(printf '%s' "$health_json" | jq -r '.build.git_commit // empty')
   local_commit=$(git -C "$ROOT" rev-parse --short=12 HEAD)
   if [[ -z "$server_commit" || "$local_commit" != "$server_commit"* ]]; then
-    printf 'preflight: drift commit server=%s checkout=%s; verifica con `make deploy-status`, poi esegui `scripts/deploy/pipelinegen_deploy.sh` prima del submit\n' "${server_commit:-missing}" "$local_commit" >&2
-    return 3
+    # A commit is not the same thing as a code identity: `docs/`, `ops/jobs/`
+    # payloads and any `*.md` never reach the binary, so a documentation-only
+    # commit must not force a redeploy before every live run. Accept the drift
+    # only when the running revision is an ancestor of HEAD AND every path
+    # between them is documentation or a job payload. Anything else (code,
+    # config, migrations, unknown history) stays a hard failure.
+    if ! drift_is_documentation_only "$server_commit" "$local_commit"; then
+      printf 'preflight: drift commit server=%s checkout=%s; verifica con `make deploy-status`, poi esegui `scripts/deploy/pipelinegen_deploy.sh` prima del submit\n' "${server_commit:-missing}" "$local_commit" >&2
+      return 3
+    fi
+    printf 'preflight: drift documentale accettato server=%s checkout=%s; nessun path di codice fra le due revisioni\n' "$server_commit" "$local_commit" >&2
   fi
   server_temp=$(printf '%s' "$health_json" | jq -r '.temp_dir // empty')
   if [[ -n "$server_temp" ]]; then
