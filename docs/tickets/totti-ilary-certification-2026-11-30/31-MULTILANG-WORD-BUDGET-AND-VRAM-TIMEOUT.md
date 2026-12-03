@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P0 — causa timeout in generazione, crash Vulkan e violazione del requisito 400–700 parole su 5 lingue
-**Stato:** PARZIALE — handoff Ollama deployato e budget 400–700 certificato su tutte e 10 le lingue; resta il retirement Vulkan Chronon3d da deployare
+**Stato:** PARZIALE — handoff Ollama deployato, budget 400–700 certificato su tutte e 10 le lingue e retirement Vulkan Chronon3d deployato; resta solo la certificazione VRAM live
 
 ## Evidenza
 
@@ -63,4 +63,11 @@ Evidenza storica dei timeout e dei run sotto-budget:
 - **PL R7** (`job_1796213118825707318_4c99b86c`): scene `429/427/412/436/420`, mappe `Rzymem`/`Curva Sud`/`Rzymie`, pubblicata su Drive `13x4ESpQd0hGxhzB4UJBx29_Y0MFwrNJJ`.
 - **DE R8** (`job_1796214734393528033_5dd1ef99`): scene `523/489/489/524/509`, mappe Roma/Curva Sud conformi, pubblicata su Drive `102b0J_uITEIjj4V2UfCHjAiF5XpYr4As`.
 - Con PL e DE conformi, **tutte e 10 le lingue** dispongono di una run `SUCCEEDED` con intro localizzata e ogni scena narrata in 400–700 parole. Il criterio editoriale del ticket è quindi soddisfatto.
-- **Residuo aperto:** il retirement deterministico delle superfici `JobPersistent` è nel commit `Chronon3d` `ed8ccdb7b`, pulito e allineato a `origin/main`, ma il daemon live esegue ancora il binario del 2026-12-01. La certification VRAM (5+ run sequenziali senza `CompositeNode`/framebuffer errors) richiede quindi deploy del binario e run live; non è verificabile offline.
+- **Residuo aperto:** il retirement deterministico delle superfici `JobPersistent` è nel commit `Chronon3d` `ed8ccdb7b`, pulito e allineato a `origin/main`. Il deploy sul **Producer 77** è stato eseguito il 2026-12-03 (vedi sotto); resta la certification VRAM (5+ run sequenziali senza `CompositeNode`/framebuffer errors), che richiede run live e non è verificabile offline.
+
+### Deploy del retirement Vulkan sul Producer 77 — 2026-12-03
+
+- `chronon3d_cli` ricostruito da `ed8ccdb7b` con `JOBS=6 ./build-fast.sh video-dev` (590/590 step, exit 0), `strip --strip-debug`: **231.531.552 byte**, stessa forma del binario precedente (231.531.280, `not stripped`, senza `debug_info`).
+- Backup del precedente in `/usr/local/bin/chronon3d_cli.pre-20261201-1741`; installato il nuovo in `/usr/local/bin/chronon3d_cli`, sha256 `639d746468dd0b82…` identico al file costruito.
+- `systemctl restart chronon3d` alle 09:33Z: unit `active`, probe GPU `NVIDIA RTX A4000` (interop, NVDEC, NVENC, NV12/H.264/HEVC/AV1), 52 composizioni registrate, socket `/run/chronon3d/chronon.sock` in ascolto; nessun render in corso al momento del restart (log del daemon fermo alle righe di avvio).
+- **Ancora da fare:** la certificazione VRAM vera e propria (5 run sequenziali senza `CompositeNode`/framebuffer errors). Il deploy rende la prova eseguibile, non la sostituisce.

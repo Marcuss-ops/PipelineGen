@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02
 **Priorità:** P2 — igiene rilascio e prevenzione regressioni GPU
-**Stato:** PARZIALE — igiene Git chiusa il 2026-12-03 e `image_neon_trace` quarantenato dai pool automatici; resta il deploy del binario Chronon3d e la certificazione VRAM live
+**Stato:** PARZIALE — igiene Git chiusa, `image_neon_trace` quarantenato e Chronon3d `ed8ccdb7b` deployato il 2026-12-03; resta la certificazione VRAM live
 
 ## Evidenza
 
@@ -41,7 +41,7 @@ Misura eseguita sui quattro repository con `git rev-list --left-right --count or
 
 - Il criterio "`git status` pulito su tutti e 4 i repository e `origin/main` allineato" era **soddisfatto alla misura** (2026-12-03, HEAD `refactored` `1e2acea39`); il successivo riallineamento documentale `59c395650` è ancora locale e va pushato, quindi il criterio torna vero solo dopo quel push. Alla misura non restavano commit locali né cartelle di payload `totti-ilary-*.generate.json` untracked in `refactored/ops/jobs`.
 - Il fix `verify-main` è atterrato in `c3299240c`; i sei finding architetturali sono chiusi senza alzare budget o allowlist (vedi [../2026-12-02-verify-main-architecture-gate-blocks-push.md](../2026-12-02-verify-main-architecture-gate-blocks-push.md)).
-- **Restano fuori da questo esito:** (a) il retirement Vulkan `ed8ccdb7b` non è deployato — `/usr/local/bin/chronon3d_cli` è ancora del **2026-12-01 17:41 UTC** (`chronon3d_cli --version` → `Chronon3d 0.1.0`) sul **Producer 77** (`YOutube`, `77.93.152.122`), non sul Master 51: l'allineamento Git non implica l'allineamento dei binari live; (b) la certificazione VRAM (5 run sequenziali) richiede il deploy e run live.
+- **Restano fuori da questo esito:** (a) ~~retirement Vulkan non deployato~~ **deployato il 2026-12-03 sul Producer 77** (`YOutube`, `77.93.152.122`): `ed8ccdb7b` ricostruito con `build-fast.sh video-dev`, `strip --strip-debug` (231.531.552 byte), installato in `/usr/local/bin/chronon3d_cli` (sha256 `639d7464…`), backup in `chronon3d_cli.pre-20261201-1741`, `systemctl restart chronon3d` → unit `active`, probe GPU `NVIDIA RTX A4000` verde, socket in ascolto; (b) la certificazione VRAM (5 run sequenziali senza `CompositeNode`/framebuffer errors) resta lavoro live.
 
 ## Quarantena `image_neon_trace` — 2026-12-03
 
