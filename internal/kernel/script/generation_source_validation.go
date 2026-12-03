@@ -70,6 +70,9 @@ func validateGenerationSourceClips(item GenerationItemV2, ref string) error {
 		if details := validateSegmentStockClipIDs(segment, i, ref); len(details) > 0 {
 			return &PlanInvalidError{ItemID: item.ID, Details: details}
 		}
+		if details := validateClipSegmentNarration(segment, i, ref); len(details) > 0 {
+			return &PlanInvalidError{ItemID: item.ID, Details: details}
+		}
 		if details := validateSegmentNoVoiceover(segment, i, ref); len(details) > 0 {
 			return &PlanInvalidError{ItemID: item.ID, Details: details}
 		}
@@ -175,6 +178,20 @@ func firstDuplicate(ids []string) string {
 		seen[id] = struct{}{}
 	}
 	return ""
+}
+
+// validateClipSegmentNarration prevents an editorial clip-only segment from
+// inheriting the item-level segment_words budget and being sent to Gemma/TTS.
+// Narrated clip segments must state their narration explicitly in source_text;
+// otherwise the caller must mark the segment as a silent cutaway.
+func validateClipSegmentNarration(segment ScriptSegment, index int, ref string) []string {
+	if !strings.EqualFold(strings.TrimSpace(segment.Kind), "clip") ||
+		strings.TrimSpace(segment.SourceText) != "" || segment.NoVoiceover {
+		return nil
+	}
+	return []string{
+		ref + ": segments[" + strconv.Itoa(index) + "] kind=clip without source_text must set no_voiceover=true and target_words=0",
+	}
 }
 
 // validateSegmentStockClipIDs enforces the per-clip stock marking contract:
