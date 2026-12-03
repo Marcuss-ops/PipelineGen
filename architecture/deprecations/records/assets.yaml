@@ -1,19 +1,19 @@
 deprecations:
     - id: MONITOR-YOUTUBE-DIRECT-IMPORT
-      owner_capability: internal/application/assets/monitor
+      owner_capability: internal/capabilities/assets/monitor
       exact_symbol: |
         import ytdomain "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
-        (the ytdomain import in monitor/ports.go — pins the canonical
+        (the ytdomain import in monitor/ports_enqueuer.go — pins the canonical
         ExtractionSegment type alias = ytdomain.Segment AND owns the
         ExtractionIntent.Segments typed surface for monitor.JobEnqueuer;
         the godlike/06 SSOT one-owner-per-fact contract between
         canonical youtube/dto Segment semantics and monitor's typed
         surface).
-      file: internal/application/assets/monitor/ports.go
-      file_line: 31 (ytdomain import statement in monitor/ports.go; ssot-shaped as the canonical alias-declaration pin owner per godlike/06).
+      file: internal/capabilities/assets/monitor/ports_enqueuer.go
+      file_line: 20 (ytdomain import statement in monitor/ports_enqueuer.go; ssot-shaped as the canonical alias-declaration pin owner per godlike/06).
       replacement: |
         Direct package-to-package import of
-        internal/application/youtube/adapters/monitoradapter
+        internal/capabilities/youtube/adapters/monitoradapter
         (canonical concrete adapter; *monitoradapter.ExtractionIntentAdapter
         satisfies monitor.JobEnqueuer via compile-time assertion at
         extraction_intent_adapter.go ~line 265). Pre-Fase-8 dual-import

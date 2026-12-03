@@ -422,17 +422,3 @@ func hasTurkishLocativeSuffixAt(text string, start int) bool {
 	}
 	return false
 }
-
-func groundedPlaceEntity(annotation *scriptpkg.SceneAnnotations, name string) *scriptpkg.AnnotatedEntity {
-	if annotation == nil || strings.TrimSpace(name) == "" {
-		return nil
-	}
-	for _, group := range [][]scriptpkg.AnnotatedEntity{annotation.PrimaryEntities, annotation.SecondaryEntities} {
-		for i := range group {
-			if isPlaceEntityType(group[i].Type) && strings.EqualFold(strings.TrimSpace(group[i].CanonicalName), strings.TrimSpace(name)) {
-				return &group[i]
-			}
-		}
-	}
-	return nil
-}

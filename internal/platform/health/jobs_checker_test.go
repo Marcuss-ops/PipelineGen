@@ -45,7 +45,7 @@ func TestJobsChecker_Happy(t *testing.T) {
 	db := openJobsTestDB(t)
 	ctx := context.Background()
 	_, err := db.ExecContext(ctx, `INSERT INTO jobs(id, status, updated_at) VALUES (?, ?, ?)`,
-		"j1", "running", time.Now().UTC().Format(time.RFC3339))
+		"j1", "RUNNING", time.Now().UTC().Format(time.RFC3339))
 	require.NoError(t, err)
 	c := NewJobsChecker(wrapDB(db))
 	res := c.CheckJobs(ctx)
@@ -57,7 +57,7 @@ func TestJobsChecker_NoRecentActivity(t *testing.T) {
 	db := openJobsTestDB(t)
 	ctx := context.Background()
 	_, err := db.ExecContext(ctx, `INSERT INTO jobs(id, status, updated_at) VALUES (?, ?, ?)`,
-		"j1", "running", time.Now().Add(-30*time.Minute).UTC().Format(time.RFC3339))
+		"j1", "RUNNING", time.Now().Add(-30*time.Minute).UTC().Format(time.RFC3339))
 	require.NoError(t, err)
 	c := NewJobsChecker(wrapDB(db))
 	res := c.CheckJobs(ctx)
@@ -65,14 +65,14 @@ func TestJobsChecker_NoRecentActivity(t *testing.T) {
 	require.Equal(t, 0, res["running_jobs"])
 }
 
-func TestJobsChecker_LegacyStatusCaseInsensitive(t *testing.T) {
+func TestJobsChecker_CanonicalStatusesCounted(t *testing.T) {
 	db := openJobsTestDB(t)
 	ctx := context.Background()
 	_, err := db.ExecContext(ctx, `INSERT INTO jobs(id, status, updated_at) VALUES (?, ?, ?)`,
 		"j1", "RUNNING", time.Now().UTC().Format(time.RFC3339))
 	require.NoError(t, err)
 	_, err = db.ExecContext(ctx, `INSERT INTO jobs(id, status, updated_at) VALUES (?, ?, ?)`,
-		"j2", "leased", time.Now().UTC().Format(time.RFC3339))
+		"j2", "LEASED", time.Now().UTC().Format(time.RFC3339))
 	require.NoError(t, err)
 	c := NewJobsChecker(wrapDB(db))
 	res := c.CheckJobs(ctx)
@@ -143,14 +143,14 @@ func TestJobsChecker_ZeroRows(t *testing.T) {
 	require.Equal(t, 0, res["running_jobs"])
 }
 
-func TestJobsChecker_RecentPendingRows(t *testing.T) {
+func TestJobsChecker_RecentQueuedRows(t *testing.T) {
 	db := openJobsTestDB(t)
 	ctx := context.Background()
 	_, err := db.ExecContext(ctx, `INSERT INTO jobs(id, status, updated_at) VALUES (?, ?, ?)`,
-		"j1", "pending", time.Now().UTC().Format(time.RFC3339))
+		"j1", "QUEUED", time.Now().UTC().Format(time.RFC3339))
 	require.NoError(t, err)
 	_, err = db.ExecContext(ctx, `INSERT INTO jobs(id, status, updated_at) VALUES (?, ?, ?)`,
-		"j2", "leased", time.Now().UTC().Format(time.RFC3339))
+		"j2", "LEASED", time.Now().UTC().Format(time.RFC3339))
 	require.NoError(t, err)
 	c := NewJobsChecker(wrapDB(db))
 	res := c.CheckJobs(ctx)
@@ -164,7 +164,7 @@ func TestJobsChecker_OldRowsIgnored(t *testing.T) {
 	// Insert old rows (> 5 minutes ago) — they should NOT be counted.
 	oldTime := time.Now().Add(-10 * time.Minute).UTC().Format(time.RFC3339)
 	_, err := db.ExecContext(ctx, `INSERT INTO jobs(id, status, updated_at) VALUES (?, ?, ?)`,
-		"j1", "running", oldTime)
+		"j1", "RUNNING", oldTime)
 	require.NoError(t, err)
 	c := NewJobsChecker(wrapDB(db))
 	res := c.CheckJobs(ctx)

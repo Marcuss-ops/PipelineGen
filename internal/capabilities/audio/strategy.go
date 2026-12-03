@@ -99,13 +99,3 @@ func ValidateFinalAudio(asset FinalAudioAsset, plan CompiledAudioPlan) error {
 	}
 	return nil
 }
-
-func ResolveAudioRenderStrategy(asset *FinalAudioAsset, plan CompiledAudioPlan) (AudioRenderStrategy, error) {
-	if asset != nil {
-		if err := ValidateFinalAudio(*asset, plan); err != nil {
-			return "", fmt.Errorf("final audio copy validation failed: %w", err)
-		}
-		return FinalAudioCopy, nil
-	}
-	return TimelineMix, nil
-}

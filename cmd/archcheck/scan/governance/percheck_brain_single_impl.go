@@ -6,9 +6,13 @@
 //   - PhraseNormalizer         → internal/capabilities/brain/normalizer
 //   - VisualIntentResolver     → internal/capabilities/brain/intent
 //   - CandidateRanker (port)   → internal/capabilities/brain/ranker
-//     CandidateRanker (impl)   → internal/app/wiring (composition-root
-//     wiring; the MediaMemory-backed adapter lives there to avoid the
-//     brain <-> mediamemory architectural import cycle)
+//     CandidateRanker (impl)   → internal/app/wiring/ranking
+//     (composition-root wiring; the MediaMemory-backed adapter lives
+//     there to avoid the brain <-> mediamemory architectural import
+//     cycle. The registry used to name internal/app/wiring +
+//     NewMediaMemoryRankerAdapter, which made the gate report a false
+//     zero-implementation warning after commit 2e9f4a63a renamed the
+//     adapter and moved it into the ranking subpackage.)
 //   - SceneVisualPlanner       → internal/capabilities/brain/planner
 //   - SearchFanOut             → internal/capabilities/assets/search
 //
@@ -51,7 +55,7 @@ type canonicalBrainComponent struct {
 var brainComponents = []canonicalBrainComponent{
 	{Name: "PhraseNormalizer", PkgPath: "internal/capabilities/brain/normalizer", Constructors: []string{"NewDefaultNormalizer"}},
 	{Name: "VisualIntentResolver", PkgPath: "internal/capabilities/brain/intent", Constructors: []string{"NewDefaultResolver"}},
-	{Name: "CandidateRanker", PkgPath: "internal/app/wiring", Constructors: []string{"NewMediaMemoryRankerAdapter"}},
+	{Name: "CandidateRanker", PkgPath: "internal/app/wiring/ranking", Constructors: []string{"NewRankerAdapter"}},
 	{Name: "SceneVisualPlanner", PkgPath: "internal/capabilities/brain/planner", Constructors: []string{"NewDefaultPlanner"}},
 	{Name: "SearchFanOut", PkgPath: "internal/capabilities/assets/search", Constructors: []string{"NewSearchFanOut"}},
 	// EmbeddingChannelRegistry is canonical but its production constructor

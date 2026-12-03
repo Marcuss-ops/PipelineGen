@@ -2,6 +2,7 @@ package stockplan
 
 import (
 	"encoding/json"
+	"fmt"
 	"math"
 	"testing"
 )
@@ -74,4 +75,8 @@ func TestYouTubeStockJSONRoundTripPreservesTranscriptContract(t *testing.T) {
 	if err := segment.Validate(); err == nil {
 		t.Fatal("NaN score accepted")
 	}
+}
+
+func (p PartialDownloadPlan) YTDLPSection() string {
+	return fmt.Sprintf("*%.3f-%.3f", float64(p.StartMs)/1000, float64(p.EndMs)/1000)
 }

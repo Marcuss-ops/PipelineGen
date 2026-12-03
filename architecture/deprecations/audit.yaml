@@ -22,14 +22,14 @@
 # the records they summarise.
 audit:
     manifest_version: sharded-migration-v1
-    total_records: 6
+    total_records: 5
     by_status:
         removed: 0
-        in_progress: 4
+        in_progress: 3
         keep: 1
         other: 1
     by_migration_phase:
-        BACKFILL: 2
+        BACKFILL: 1
         CONTRACT: 1
         CUTOVER: 0
         EXPAND: 2

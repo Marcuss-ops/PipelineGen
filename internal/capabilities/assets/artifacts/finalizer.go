@@ -35,16 +35,6 @@ func NewFinalizer(registry Registry, driveVerifier DriveVerifier, log *zap.Logge
 	}
 }
 
-func NewFinalizerWithAssetIndex(registry Registry, driveVerifier DriveVerifier, assetIndex AssetIndexPort, log *zap.Logger) *Finalizer {
-	return &Finalizer{
-		registry:      registry,
-		driveVerifier: driveVerifier,
-		assetIndex:    assetIndex,
-		metadata:      defaultMetadata(),
-		log:           log,
-	}
-}
-
 // NewFinalizerWithPorts constructs a finalizer with explicit projection and
 // metadata ports. The composition root uses this when concrete adapters are
 // available; tests can inject deterministic fakes.

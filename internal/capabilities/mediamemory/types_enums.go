@@ -80,16 +80,6 @@ const (
 	DiscoveryMaterialized DiscoveryStatus = "materialized"
 )
 
-func IsKnownDiscoveryStatus(s DiscoveryStatus) bool {
-	switch s {
-	case DiscoveryQueued, DiscoverySearched, DiscoveryAnalyzed,
-		DiscoveryIndexed, DiscoveryFailed, DiscoveryMaterialized:
-		return true
-	default:
-		return false
-	}
-}
-
 // ── MaterializationStatus ────────────────────────────────────────
 
 type MaterializationStatus string
@@ -101,15 +91,6 @@ const (
 	MaterializationFailed MaterializationStatus = "failed"
 )
 
-func IsKnownMaterializationStatus(s MaterializationStatus) bool {
-	switch s {
-	case MaterializationCold, MaterializationWarm, MaterializationHot, MaterializationFailed:
-		return true
-	default:
-		return false
-	}
-}
-
 // ── RightsStatus ─────────────────────────────────────────────────
 
 type RightsStatus string
@@ -120,15 +101,6 @@ const (
 	RightsDenied   RightsStatus = "denied"
 	RightsExpired  RightsStatus = "expired"
 )
-
-func IsKnownRightsStatus(r RightsStatus) bool {
-	switch r {
-	case RightsVerified, RightsUnknown, RightsDenied, RightsExpired:
-		return true
-	default:
-		return false
-	}
-}
 
 // ── BatchMode ────────────────────────────────────────────────────
 

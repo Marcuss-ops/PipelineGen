@@ -660,3 +660,7 @@ func TestVidRushProviderFanoutForceRefreshBypassesCache(t *testing.T) {
 		t.Fatalf("force-refresh cache state = %q, want a fresh search (MISS/REFRESHED)", got)
 	}
 }
+
+func (f *VidRushProviderFanout) verifyPersonImageCandidates(ctx context.Context, candidates []scriptpkg.SegmentAssetCandidate) ([]scriptpkg.SegmentAssetCandidate, error) {
+	return f.verifyPersonImageCandidatesForSegment(ctx, scriptpkg.VidRushSegmentResult{}, candidates)
+}

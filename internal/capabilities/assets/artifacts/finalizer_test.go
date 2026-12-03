@@ -839,3 +839,13 @@ func assertEqual(t *testing.T, expected, actual any) {
 		t.Errorf("expected %v, got %v", expected, actual)
 	}
 }
+
+func NewFinalizerWithAssetIndex(registry Registry, driveVerifier DriveVerifier, assetIndex AssetIndexPort, log *zap.Logger) *Finalizer {
+	return &Finalizer{
+		registry:      registry,
+		driveVerifier: driveVerifier,
+		assetIndex:    assetIndex,
+		metadata:      defaultMetadata(),
+		log:           log,
+	}
+}

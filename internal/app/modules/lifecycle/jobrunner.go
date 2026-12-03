@@ -346,29 +346,6 @@ func BuildInteractiveRunner(deps JobRunnerDeps) (*appjobs.Runner, *instaeditcale
 	return newJobRunnerPool(deps, JobRunnerPoolInteractive, cfg)
 }
 
-// buildFeederRunner constructs the DEDICATED feeder lane for the family that
-// feeds user-visible work (youtube_clip.extract + asset.text.materialize), or
-// nil when the lane is disabled (budget 0 — the documented rollback switch).
-// It claims ONLY its family, so a general backlog of cleanup/batch work can
-// starve neither the feeders nor the generation waiting on their output (the
-// measured 13.26x materialize starvation this lane exists to prevent).
-func BuildFeederRunner(deps JobRunnerDeps) (*appjobs.Runner, *instaeditcalendar.Reporter) {
-	deps = normalizeJobRunnerDeps(deps)
-	budget := FeederWorkerBudget()
-	if budget <= 0 || !jobRunnerRootReady(deps) {
-		return nil, nil
-	}
-	cfg := jobRunnerBaseConfig(deps)
-	cfg.Workers = budget
-	cfg.JobTypes = FeederJobTypes()
-	deps.Log.Info("feeder pool created",
-		zap.String("pool", JobRunnerPoolFeeder),
-		zap.Int("workers", budget),
-		zap.Strings("job_types", cfg.JobTypes),
-		zap.String("excluded_from", JobRunnerPoolGeneral))
-	return newJobRunnerPool(deps, JobRunnerPoolFeeder, cfg)
-}
-
 // BuildYouTubeExtractRunner owns extraction jobs in an independent lane so
 // materialization fan-out cannot hold new source videos behind a FIFO backlog.
 func BuildYouTubeExtractRunner(deps JobRunnerDeps) (*appjobs.Runner, *instaeditcalendar.Reporter) {

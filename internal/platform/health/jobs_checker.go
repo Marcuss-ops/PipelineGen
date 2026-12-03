@@ -41,8 +41,8 @@ type RunnerProbe func(ctx context.Context) error
 // LivenessQuery that proves the table IS read/write, schema is intact,
 // AND a recent runner heartbeat exists.
 //
-// Liveness heuristic: count rows where status in {running, leased,
-// pending} with updated_at within the last 5 minutes. The check
+// Liveness heuristic: count rows where status in {RUNNING, LEASED,
+// QUEUED} with updated_at within the last 5 minutes. The check
 // passes (ok=true) so long as the SQL executes without error AND
 // either the count is >= 0 (broker idle but reachable) — we do NOT
 // require count > 0 because a freshly-deployed system legitimately
@@ -50,11 +50,13 @@ type RunnerProbe func(ctx context.Context) error
 // (table missing, schema drift, DB unreachable), which surfaces as
 // ok=false with the original error in the response payload.
 //
-// Status matching is defensive: the codebase carries both uppercase
-// status values from migration 053_job_lifecycle_atomic.sql
-// (PENDING|LEASED|RUNNING|SUCCEEDED|FAILED|CANCELLED) and lowercase
-// legacy aliases ('running'|'failed'|'completed') from older callers,
-// and LOWER(status) keeps the comparison immune to that drift.
+// Status matching reads the canonical UPPERCASE lifecycle values the
+// repository writes (internal/kernel/job.Status*: QUEUED, LEASED,
+// RUNNING, FINALIZING, …). Migration
+// 066_job_status_uppercase.sql is the final data step, so no
+// lowercase legacy alias survives; folding case with LOWER() would
+// keep a dead compatibility read alive for a writer that no longer
+// exists (godlike/07 "Forbidden compatibility techniques").
 type JobsChecker struct {
 	db          *storage.SQLiteDB
 	RunnerProbe RunnerProbe // optional: broker goroutine liveness probe (nil → DB-only check)
@@ -72,15 +74,15 @@ func NewJobsChecker(db *storage.SQLiteDB) *JobsChecker {
 }
 
 // livenessQuery is the canonical DB/schema probe. Schema-tolerant (TEXT updated_at
-// lexicographic comparison works for ISO8601 / RFC3339 timestamps) and
-// status-tolerant (LOWER() fold for case-insensitive match).
+// lexicographic comparison works for ISO8601 / RFC3339 timestamps) and it
+// matches the canonical UPPERCASE statuses written by the repository.
 //
 // codex/health-ready-contract (June 2026): the runner liveness check is now
 // handled by the optional RunnerProbe port (see JobsChecker.RunnerProbe).
 // The livenessQuery below remains as the DB/schema tier — it verifies table
 // existence, schema integrity, and recent row activity.
 const livenessQuery = `SELECT COUNT(*) FROM jobs
-	WHERE LOWER(status) IN ('running', 'leased', 'pending')
+	WHERE status IN ('RUNNING', 'LEASED', 'QUEUED')
 	  AND julianday(updated_at) > julianday('now', '-5 minute')`
 
 func (c *JobsChecker) CheckJobs(ctx context.Context) healthport.CheckResult {

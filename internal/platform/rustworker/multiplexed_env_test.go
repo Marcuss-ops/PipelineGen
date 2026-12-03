@@ -46,3 +46,7 @@ func TestMultiplexedPersistentRunnerWithoutEnvKeepsInheriting(t *testing.T) {
 		t.Fatalf("the default runner must keep the inherited environment: %s", out)
 	}
 }
+
+func NewMultiplexedPersistentRunner(maxInFlight int) *MultiplexedPersistentRunner {
+	return NewMultiplexedPersistentRunnerWithEnv(maxInFlight, nil)
+}

@@ -1,11 +1,10 @@
-# Dead-code ratchet: 273 funzioni irraggiungibili contro MAX=214
+# Dead-code ratchet: 258 funzioni irraggiungibili contro MAX=214
 
-**Data:** 2026-12-03 (riesaminata 2026-12-03, wave di chiusura)
+**Data:** 2026-12-03 (riscritta 2026-12-03, wave di pulizia)
 **Priorità:** P2
-**Stato:** **BLOCCATO** — serve una decisione di proprietà sulla superficie
-`editorialcomposition` (42 delle 59 rimozioni necessarie) e sulle API esportate
-senza consumatori; non è chiudibile in questa sessione senza cancellare lavoro
-di un'altra wave in corso.
+**Stato:** **APERTO** — la sweep senza perdite è stata eseguita (−15), ma i 44
+residui richiedono due decisioni che non appartengono a questo ticket: la wave
+ED (viva, 42 funzioni) e il cablaggio dei moduli nati senza consumatore.
 **Area:** `scripts/ci/check-deadcode-baseline.sh`,
 `internal/kernel/overlayplan/editorialcomposition`, `internal/capabilities/*`
 
@@ -13,126 +12,155 @@ di un'altra wave in corso.
 
 ```text
 $ scripts/ci/check-deadcode-baseline.sh
-dead-code guard: 273 unreachable production functions (max 214)
-❌ dead-code regression: 273 > 214
+dead-code guard: 258 unreachable production functions (max 214)
+❌ dead-code regression: 258 > 214
 ```
 
-Il conteggio **non è cambiato** con questa wave: le estrazioni del cyclo
-([02](02-CYCLO-BUDGET.md)) e la guardia N+1 ([05](05-POSTGRES-GUARD.md)) hanno
-aggiunto solo funzioni raggiungibili dai rispettivi percorsi di produzione.
-Sul commit HEAD pulito (`15fa674`) il ticket registrava 276: l'albero condiviso
-ha già rimosso 3 funzioni per mano di altri attori.
+La baseline `MAX=214` è stata fissata dal commit `3a820d728` (2026-11-27
+12:46). La misura precedente a questa wave era **273**, cioè `+59` rispetto al
+ratchet.
 
-## 2. Perché MAX=214 non è raggiungibile qui
+### 1.1 Decomposizione fatta con il tool, non a occhio
 
-Servono **59 rimozioni** (273 → 214). La triage eseguita su tutto l'albero
-(tracked **e** untracked, per non rompere il WIP degli altri attori) misura:
+`deadcode` distingue due popolazioni a seconda delle radici:
 
-| Classe | Funzioni | Rimozione |
+```text
+$ deadcode -test=false <pkgs>   → 273   (irraggiungibili dal main)
+$ deadcode        -test=true <pkgs> →  79   (irraggiungibili anche dai test)
+```
+
+| Classe | Funzioni | Significato |
 |---|---:|---|
-| Zero riferimenti in qualunque file `.go` dell'albero | **15** | cancellazione diretta |
-| Riferite **solo** da test (`_test.go`) | **111** | spostare l'helper nel `_test.go` del package: nessun test perso |
-| Catena di produzione irraggiungibile (feature non cablata) | 105 | cablare nel composition root **o** rimuovere la feature con il suo test |
-| **Totale fuori da `editorialcomposition`** | **231** | |
+| Irraggiungibili anche includendo i test | 15 | morte reali (nessun test le usa) |
+| Irraggiungibili solo dal main | 258 | i test le usano: sono o test-support in file di produzione, o moduli mai cablati |
 
-La classe decisiva è la seconda: **111 helper di produzione sono certificati
-solo dai test**, cioè sono test-support rimasto in un file di produzione. Non
-sono superficie pubblica di produzione: spostarli nel `_test.go` dello stesso
-package li toglie dal guard (che per contratto analizza `-test=false`) **senza
-cancellare un solo test**. `15 + 111 = 126 ≥ 59`, quindi `MAX=214` è
-raggiungibile senza toccare né `editorialcomposition` né una feature viva.
+La tabella della versione precedente di questo ticket (15 zero-riferimenti,
+111 test-only, 105 catene) era misurata con un euristica sui nomi, non con il
+tool: sovrastimava le "test-only" e sottostimava le catene. La misura corretta
+è quella sopra.
 
-Restava il tempo materiale di eseguire 59 spostamenti con la verifica dei due
-`pkg_size` e del cyclo per ogni package toccato: lavoro meccanico ma ampio, e
-non eseguito qui. Questo è l'unico punto che separa il ticket dalla chiusura.
+### 1.2 Il +59 è quasi tutto una cosa sola
 
-### 2.1 Il cluster decisivo: `editorialcomposition` (42)
+`git blame` sulla riga di definizione di ognuna delle 273:
 
 ```text
-$ deadcode -test=false <pkg> | grep editorialcomposition | wc -l
-42
-$ grep -rl '"…/kernel/overlayplan/editorialcomposition"' --include='*.go' .
-./internal/capabilities/scripts/overlayplan/chapter_overlay.go        # solo ValidateChapterPolicy
+post-baseline (dopo 3a820d728): 49
+  internal/kernel/overlayplan/editorialcomposition  42   ← wave ED
+  internal/capabilities/scripts                       3
+  internal/capabilities/scripts/geography             2
+  internal/kernel/script                              2
+pre-baseline:                   224
 ```
 
-Il package è il contratto `editorial_composition.v1` della wave ED
-([`EDITORIAL-COMPOSITION-WAVE.md`](../../EDITORIAL-COMPOSITION-WAVE.md),
-ED-01…ED-27). In produzione il sidecar arriva come
-`EditorialCompositions []json.RawMessage`
+Quindi la regressione che ha sfondato `MAX=214` è, per 42/49, il package
+**`editorialcomposition`**: nato dopo la baseline, ancora in attesa del
+consumatore di produzione.
+
+## 2. La sweep eseguita (−15, nessuna copertura persa)
+
+Tutte le rimozioni sono state fatte **senza cancellare un solo test** e senza
+toccare un percorso di produzione.
+
+### 2.1 Cancellazione (1)
+
+`internal/app/modules/lifecycle/jobrunner.go`: `BuildFeederRunner` — nessun
+riferimento in nessun file dell'albero (né di produzione né di test). Era
+l'unica funzione in questa condizione.
+
+### 2.2 Test-support spostato nel `_test.go` (11)
+
+Helper senza alcun consumatore di produzione, usati **solo** da test dello
+stesso package: spostati nel `_test.go` della stessa directory, quindi ancora
+compilati e ancora eseguiti dai test.
+
+| Funzione | Da | A |
+|---|---|---|
+| `lintDir` | `cmd/payloadlint/main.go` | `main_test.go` |
+| `NewFinalizerWithAssetIndex` | `assets/artifacts/finalizer.go` | `finalizer_test.go` |
+| `PartialDownloadPlan.YTDLPSection` | `stockplan/youtube_highlights.go` | `youtube_highlights_test.go` |
+| `ResolveAudioRenderStrategy` | `audio/strategy.go` | `contract_test.go` |
+| `IsKnownDiscoveryStatus` | `mediamemory/types_enums.go` | `types_test.go` |
+| `IsKnownMaterializationStatus` | `mediamemory/types_enums.go` | `types_test.go` |
+| `IsKnownRightsStatus` | `mediamemory/types_enums.go` | `types_test.go` |
+| `NewUnavailableEntityExtractionAdapter` | `adapters/processor/processor_metadata.go` | `compat_adapters_test.go` |
+| `groundedPlaceEntity` | `geography/grounded_names.go` | `enrichment_multi_country_test.go` |
+| `VidRushProviderFanout.verifyPersonImageCandidates` | `vidrush/vidrush_registry_searchers.go` | `vidrush_registry_searchers_test.go` |
+| `NewMultiplexedPersistentRunner` | `rustworker/multiplexed.go` | `multiplexed_env_test.go` |
+
+### 2.3 Facciata ridondante rimossa, test ripuntati alla leaf (3)
+
+`internal/capabilities/scripts/semantic_production_plan_facade.go` era un
+inoltro puro verso `scripts/semanticplan`, che ha già i propri test. Rimossi
+`DefaultSemanticProductionPlanConfig`, `BuildSemanticProductionPlan`,
+`ApplyCallerImageSearches`; i due test che li usavano ora chiamano
+`semanticplan.DefaultConfig`, `semanticplan.BuildPlan`,
+`semanticplan.ApplyCallerImageSearches`. La copertura resta, e ora esercita
+l'implementazione invece dell'inoltro.
+
+### 2.4 Verifica eseguita
+
+```text
+go build ./...                     → 0
+go vet ./...                       → 0   (compila anche i package di test)
+go test (10 package toccati)       → 0, tutti ok
+gofmt -l internal cmd pkg          → vuoto
+```
+
+Nessun test cancellato, nessuna asserzione indebolita, nessuna esclusione
+aggiunta alla guardia, `MAX` invariato a 214.
+
+## 3. Cosa resta (44) e perché non è rimovibile qui
+
+### 3.1 La wave ED (42) — decisione di un'altra wave
+
+`internal/kernel/overlayplan/editorialcomposition` è il contratto
+`editorial_composition.v1` della wave ED
+([`EDITORIAL-COMPOSITION-WAVE.md`](../EDITORIAL-COMPOSITION-WAVE.md)). In
+produzione il sidecar arriva come `EditorialCompositions []json.RawMessage`
 (`internal/platform/media/rustexec/semantic_engine_editorial_plan.go`) e viene
-**inoltrato senza essere decodificato**: `Decode`, i 17 `validator.validate*`,
-`Composition.Lower`, `MarshalLayers`/`DecodeLayers` sono oggi raggiungibili solo
-dai test del package (`editorialcomposition_test.go`, `corpus_test.go`), che sono
-l'oracolo ED-01.
+inoltrato senza essere decodificato: `Decode`, i validator e
+`Composition.Lower` sono raggiungibili solo dai test del package, che sono
+l'oracolo ED-01 (12 fixture + golden).
 
-Le due sole uscite, entrambe di proprietà della wave ED e non di questa:
+Le due sole uscite, entrambe di proprietà ED:
 
-1. **Rimozione** del package (42 funzioni) — cancella la certificazione ED-01 e
-   i 12 fixture/golden; l'audit godlike/10 ("astrazioni senza consumatori
-   rimosse") lo consentirebbe, ma è una decisione sull'ED, non sulla baseline.
-2. **Wiring** di `Decode`+`Validate` nel confine `rustexec` → plan — rende
-   raggiungibili ~40 delle 42, ma **cambia quali payload BrainRust sono
-   accettati** (un sidecar non valido passerebbe da "inoltrato" a "rifiutato"):
-   richiede la certificazione dei payload emessi da BrainRust, cioè un lavoro
-   cross-repo.
+1. **Rimozione** del package: cancella l'oracolo ED-01 e i 12 fixture.
+2. **Wiring** di `Decode`+`Validate` nel confine `rustexec`: rende raggiungibili
+   ~40 delle 42, ma cambia quali sidecar BrainRust sono accettati (da
+   "inoltrato" a "rifiutato"): serve la certificazione a monte, cross-repo.
 
-Nessuna delle due è stata eseguita: la prima distrugge lavoro ED in corso, la
-seconda introduce un comportamento fail-closed non certificato a monte. In
-entrambi i casi `MAX=214` non si raggiunge senza quella decisione.
+Nessuna delle due è stata eseguita: la wave ED ha voci di log del 2026-12-03,
+è lavoro vivo, e la seconda è un cambio di comportamento fail-closed non
+certificato.
 
-### 2.2 Gli altri cluster (misurati)
+### 3.2 I moduli nati senza consumatore (2 residui + i cluster sotto)
+
+I 44-42 = 2 non bastano da soli, e i cluster restanti (≈216 non-ED) sono quasi
+tutti **moduli cablati a metà**: il difetto è il filo mancante, non il codice da
+cancellare. Esempi misurati:
 
 ```text
-     42 internal/kernel/overlayplan/editorialcomposition
-     20 internal/capabilities/scripts
-     12 internal/capabilities/voiceover/service
-      7 internal/kernel/observability
-      7 internal/capabilities/images/entitycatalog
-      6 internal/capabilities/scripts/renderqueue
-      5 internal/platform/sqlite/outboxevents
-      5 internal/platform/httpserver/middleware
+3  internal/app/modules/voiceover/final_audio_publisher.go   (file interamente morto)
+4  internal/kernel/observability/registry.go                 (file interamente morto)
+3  internal/platform/sqlite/outboxevents/envelope_decode.go  (file interamente morto)
+4  internal/platform/httpserver/module_base.go
+3  internal/platform/checksum/checksum.go      (ProviderMD5Checksum: validazione
+                                                mai chiamata in produzione)
+4  internal/capabilities/voiceover/service/upload_intent.go
 ```
 
-`internal/capabilities/voiceover/service/upload_intent.go` (9 delle 12) è un use
-case interamente non cablato (6 metodi non referenziati in nessun file); è il
-candidato più pulito dopo i 15 zero-riferimenti, ma anche qui la rimozione è una
-decisione di feature (upload intent voce), non un ratchet.
+Per ognuno la scelta è identica e non è un ratchet: o si monta il modulo nel
+composition root, o si rimuove la feature **con i suoi test**. Cancellare il
+codice lasciando fuori la decisione significa cancellare la proprietà che i
+test certificano (es. la validazione del checksum provider), quindi non è stato
+fatto.
 
-## 3. Cosa è stato fatto in questa wave
-
-- Misura rifatta sull'albero reale, con la distinzione tracked/untracked
-  (`deadcode -test=false` sulle stesse root dello script: `internal cmd pkg`,
-  escluse `pgtest|sqltest|testsupport|mutationprobe`).
-- Verificato che le estrazioni del cyclo e la guardia N+1 **non hanno aggiunto**
-  nemmeno una funzione irraggiungibile (273 → 273).
-- Triage completa delle 231 funzioni fuori da `editorialcomposition`, con la
-  classificazione della tabella §2: 15 zero-riferimenti (i candidati sicuri),
-  141 certificati solo da test, 117 catene di feature.
-- Nessuna esclusione aggiunta, nessuna soglia alzata, nessuna funzione cancellata
-  in modo opportunistico per far scendere il numero.
-
-## 4. Piano di chiusura misurato (nessuna decisione di feature richiesta)
-
-1. **Sweep 1 (15)**: cancellare i 15 zero-riferimenti già identificati —
-   `BuildFeederRunner`, `legacyCanonicalEntityID`, `verifyVerifiedAssetEntry`,
-   `verifiedAssetMediaType`, `Runner.analyzeSemanticBundles`,
-   `Runner.runTranslatedNLPWithSourceAnnotations`, i 6
-   `UploadIntentUseCase.*`, `surfaceTypeTokens`, `IsProviderMD5`,
-   `lowercaseHex`.
-2. **Sweep 2 (minimo 44, fino a 111)**: spostare gli helper certificati solo
-   dai test nel `_test.go` dello stesso package. Nessun test viene cancellato e
-   nessun percorso di produzione cambia: `deadcode -test=false` smette di
-   vederli perché sono in un file di test, che è esattamente il motivo per cui
-   la testa dello script esclude i package di test-support.
-3. **Nello stesso cambio**: abbassare `MAX` al conteggio misurato e aggiornare la
-   baseline (§ testa dello script). `MAX` non si alza mai.
-4. **Solo se serve arrivare sotto 214 con i soli passi 1–2**: la decisione ED
-   (42) — rimuovere il package o cablare `Decode`+`Validate` nel confine
-   `rustexec` con la certificazione BrainRust.
-
-## 5. Acceptance
+## 4. Acceptance
 
 1. [ ] `scripts/ci/check-deadcode-baseline.sh` exit 0 — **non raggiunto**
-       (273 > 214; servono le 59 decisioni di §4).
-2. [x] `MAX` invariato a 214, mai alzato.
+       (258 > 214; i 44 residui sono le decisioni di §3).
+2. [x] `MAX` invariato a 214, mai alzato; la baseline non è stata riscritta
+       verso l'alto.
 3. [x] Nessuna esclusione aggiunta al guard.
+4. [x] Nessun test cancellato o indebolito; la sweep è verificata da
+       `go build`, `go vet ./...` e dai test dei 10 package toccati.

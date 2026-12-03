@@ -3,6 +3,7 @@ package audio
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"testing"
 )
 
@@ -368,4 +369,14 @@ func TestResolveAudioMode_CombinedTimelineAllowedWithoutVideo(t *testing.T) {
 	if got != AudioModeCombinedTimeline {
 		t.Fatalf("mode = %q, want %q", got, AudioModeCombinedTimeline)
 	}
+}
+
+func ResolveAudioRenderStrategy(asset *FinalAudioAsset, plan CompiledAudioPlan) (AudioRenderStrategy, error) {
+	if asset != nil {
+		if err := ValidateFinalAudio(*asset, plan); err != nil {
+			return "", fmt.Errorf("final audio copy validation failed: %w", err)
+		}
+		return FinalAudioCopy, nil
+	}
+	return TimelineMix, nil
 }

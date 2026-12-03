@@ -11,8 +11,6 @@ package scriptgeneration
 import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
-
-	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
 // SemanticProductionPlanSchema versions the planner-owned execution view.
@@ -21,22 +19,7 @@ const SemanticProductionPlanSchema = semanticplan.Schema
 // SemanticProductionPlanConfig is the planner budget, owned by semanticplan.
 type SemanticProductionPlanConfig = semanticplan.Config
 
-// DefaultSemanticProductionPlanConfig returns the certified run budget.
-func DefaultSemanticProductionPlanConfig() SemanticProductionPlanConfig {
-	return semanticplan.DefaultConfig()
-}
-
 // PlanScriptProduction derives the executable plan from one analysed batch.
 func PlanScriptProduction(result *ScriptSemanticResult, configs ...SemanticProductionPlanConfig) (*contract.SemanticVisualConsolidation, *contract.SemanticProductionPlan, *contract.SemanticSearchFeedback, error) {
 	return semanticplan.PlanScriptProduction(result, configs...)
-}
-
-// BuildSemanticProductionPlan applies the run budget to the consolidated view.
-func BuildSemanticProductionPlan(consolidation *contract.SemanticVisualConsolidation, identities []contract.SemanticIdentity, config SemanticProductionPlanConfig) (*contract.SemanticProductionPlan, error) {
-	return semanticplan.BuildPlan(consolidation, identities, config)
-}
-
-// ApplyCallerImageSearches attaches caller-authored image searches to a plan.
-func ApplyCallerImageSearches(plan *contract.SemanticProductionPlan, searches []mediadomain.SegmentMediaSearch, assignments []mediadomain.SegmentMediaAssignment) int {
-	return semanticplan.ApplyCallerImageSearches(plan, searches, assignments)
 }

@@ -228,3 +228,31 @@ var _ Origin = OriginManual
 var _ DiscoveryStatus = DiscoverySearched
 var _ MaterializationStatus = MaterializationHot // canonical hot-tier pin
 var _ RightsStatus = RightsVerified
+
+func IsKnownDiscoveryStatus(s DiscoveryStatus) bool {
+	switch s {
+	case DiscoveryQueued, DiscoverySearched, DiscoveryAnalyzed,
+		DiscoveryIndexed, DiscoveryFailed, DiscoveryMaterialized:
+		return true
+	default:
+		return false
+	}
+}
+
+func IsKnownMaterializationStatus(s MaterializationStatus) bool {
+	switch s {
+	case MaterializationCold, MaterializationWarm, MaterializationHot, MaterializationFailed:
+		return true
+	default:
+		return false
+	}
+}
+
+func IsKnownRightsStatus(r RightsStatus) bool {
+	switch r {
+	case RightsVerified, RightsUnknown, RightsDenied, RightsExpired:
+		return true
+	default:
+		return false
+	}
+}

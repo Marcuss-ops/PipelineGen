@@ -53,7 +53,7 @@ func runnerSemanticBatchPlanner(t *testing.T, port semanticplan.SemanticAssetSea
 
 func runnerSemanticBatchPlan(t *testing.T, queries ...generationcontract.SemanticSearchQuery) *SemanticProductionPlan {
 	t.Helper()
-	plan, err := BuildSemanticProductionPlan(&SemanticVisualConsolidation{
+	plan, err := semanticplan.BuildPlan(&SemanticVisualConsolidation{
 		Schema: "visual_consolidation.v1",
 		ProductionCandidates: []SemanticProductionCandidate{{
 			ID:            "vc_0001",
@@ -66,7 +66,7 @@ func runnerSemanticBatchPlan(t *testing.T, queries ...generationcontract.Semanti
 			Queries:       queries,
 			Title:         "entity_search vc_0001",
 		}},
-	}, []SemanticIdentity{{ID: "person_01", CanonicalSurface: "Alberto Stasi", Kind: "PERSON"}}, DefaultSemanticProductionPlanConfig())
+	}, []SemanticIdentity{{ID: "person_01", CanonicalSurface: "Alberto Stasi", Kind: "PERSON"}}, semanticplan.DefaultConfig())
 	if err != nil {
 		t.Fatalf("plan build failed: %v", err)
 	}

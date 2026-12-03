@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	generationcontract "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contracts/generation"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 
 	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
@@ -13,7 +14,7 @@ func TestApplyCallerImageSearchesReportsLateQuery(t *testing.T) {
 		SceneID: "scene-1", RequiresMedia: true, Status: ProductionUnitPlanned,
 		SearchStatus: ProductionSearchSatisfied,
 	}}}
-	added := ApplyCallerImageSearches(plan, []mediadomain.SegmentMediaSearch{{
+	added := semanticplan.ApplyCallerImageSearches(plan, []mediadomain.SegmentMediaSearch{{
 		SegmentID: "scene-1", Slot: mediadomain.SlotSecondaryImage, Query: "courthouse exterior",
 	}}, nil)
 	if added != 0 {

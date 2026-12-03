@@ -328,10 +328,6 @@ func (f *VidRushProviderFanout) verifyTypedEntityImageCandidates(ctx context.Con
 	return filterInternetImageCandidates(deduplicateInternetImageCandidates(normalizeInternetImageCandidates(verified, "entity image"))), nil
 }
 
-func (f *VidRushProviderFanout) verifyPersonImageCandidates(ctx context.Context, candidates []scriptpkg.SegmentAssetCandidate) ([]scriptpkg.SegmentAssetCandidate, error) {
-	return f.verifyPersonImageCandidatesForSegment(ctx, scriptpkg.VidRushSegmentResult{}, candidates)
-}
-
 // verifyPersonImageCandidatesForSegment is the PERSON gate of the fan-out.
 //
 // Segment-aware is a correctness requirement, not a convenience: the segment's

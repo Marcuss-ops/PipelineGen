@@ -21,7 +21,7 @@ l'output nella scheda. Ciò che richiede una push o un ambiente esterno è
 | 7 | Baseline | Checkout pulito riproducibile: fixture mediamemory vendorizzata e validata contro il pin BrainRust | **OK** | [01](../../../make/verify.mk), `testdata/media-ranker/v1/fixtures.json` |
 | 8 | Baseline | Nessuna dipendenza implicita da `bin/mediasampler` nei test di wiring | **OK** | `internal/app/wiring/mediasampler_stub_test.go` (`TestMain`) |
 | 9 | Architettura | Un solo owner dei conteggi: `catalog.yaml` non duplica i numeri, rimanda al registry generato | **OK** | `architecture/catalog.yaml`, `architecture/current.yaml` |
-| 10 | Architettura | Astrazioni senza consumatori rimosse | **PARZIALE** | `golangci-lint` unused = 0; il ratchet conta ancora 3 catene: [01](01-DEADCODE-RATCHET.md) |
+| 10 | Architettura | Astrazioni senza consumatori rimosse | **PARZIALE** | `golangci-lint` unused = 0; sweep eseguita: 273 → 258 senza perdere un test; i 44 residui sono decisioni di cablaggio, 42 nella wave ED: [01](01-DEADCODE-RATCHET.md) |
 | 11 | Architettura | N+1 eliminato: una pagina di ricerca = una sola statement | **OK** | [06](06-MEDIA-SEARCH-NPLUS1.md) |
 | 12 | Architettura | I predicati workspace/lifecycle valgono anche per la riga idratata | **OK** | [06](06-MEDIA-SEARCH-NPLUS1.md) §3 |
 | 13 | Correttezza | Ordine, score, `minScore` e filtri della ricerca invariati | **OK** | [06](06-MEDIA-SEARCH-NPLUS1.md) §3 |
@@ -40,7 +40,8 @@ $ go vet <10 package toccati dalla wave>           → exit 0 (nessun output)
 $ gofmt -l internal cmd pkg                        → nessun output
 $ go run ./cmd/cyclo-budget -check                 → ✅ passed: 30 functions above 40, 30 baseline entries
 $ python3 scripts/regen_hotspots.py --check        → OK: hotspots fresh
-$ scripts/ci/check-deadcode-baseline.sh            → 273 unreachable (max 214): [01](01-DEADCODE-RATCHET.md)
+$ scripts/ci/check-deadcode-baseline.sh            → 258 unreachable (max 214): [01](01-DEADCODE-RATCHET.md)
+$ go test <10 package della sweep dead-code>        → exit 0, tutti ok (nessun test rimosso)
 $ go run ./cmd/archcheck                           → passed=false, 2 violazioni, hard=true: [04](04-EXTERNAL-WIP-GATE.md)
 $ golangci-lint run --timeout=10m ./...             → 2 issues (govet printf), entrambe in
                                                      internal/platform/ollama/prompts/builders_chat.go
@@ -67,7 +68,7 @@ Chiusure di questa wave, con la prova negativa quando esiste:
 | # | Problema | Stato | Scheda |
 |---|---|---|---|
 | A | CI GitHub non ancora provata: serve una push autorizzata (e il WIP esterno va chiuso prima) | **BLOCCATO** | [03](03-CI-PUSH-PROOF.md) |
-| B | Dead-code ratchet: 273 funzioni irraggiungibili contro `MAX=214` (HEAD: 276) | **APERTO** | [01](01-DEADCODE-RATCHET.md) |
+| B | Dead-code ratchet: 258 funzioni irraggiungibili contro `MAX=214` (dopo la sweep, −15) | **APERTO** | [01](01-DEADCODE-RATCHET.md) |
 | C | Cyclo budget: 10 regressioni (ticket: 2) | **CHIUSO** | [02](02-CYCLO-BUDGET.md) |
 | D | `archcheck` rosso: le 3 violazioni del ticket sono chiuse, ne restano 2 nuove di un altro attore | **ESTERNO** | [04](04-EXTERNAL-WIP-GATE.md) |
 | E | La guardia N+1 non è imposta in CI senza `TEST_POSTGRES_DSN` | **CHIUSO** | [05](05-POSTGRES-GUARD.md) |

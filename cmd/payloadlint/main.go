@@ -104,10 +104,6 @@ func run(args []string, stdout, stderr io.Writer) int {
 	return exitFailure
 }
 
-func lintDir(dir string) (lintReport, error) {
-	return lintDirWithOptions(dir, false)
-}
-
 func lintDirWithOptions(dir string, strict bool) (lintReport, error) {
 	report := lintReport{Dir: dir, Strict: strict}
 	info, err := os.Stat(dir)

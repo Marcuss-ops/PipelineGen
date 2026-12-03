@@ -152,10 +152,6 @@ type FallbackEntityExtractor struct {
 
 type unavailableEntityExtractionAdapter struct{}
 
-func NewUnavailableEntityExtractionAdapter() entityports.EntityExtractor {
-	return unavailableEntityExtractionAdapter{}
-}
-
 func (unavailableEntityExtractionAdapter) ExtractEntities(_ context.Context, _ scriptpkg.EntityExtractionRequest) (*scriptpkg.EntityResult, error) {
 	return nil, ErrEntityExtractorUnavailable
 }

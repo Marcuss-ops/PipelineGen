@@ -60,10 +60,6 @@ type multiplexedResult struct {
 	err    error
 }
 
-func NewMultiplexedPersistentRunner(maxInFlight int) *MultiplexedPersistentRunner {
-	return NewMultiplexedPersistentRunnerWithEnv(maxInFlight, nil)
-}
-
 // NewMultiplexedPersistentRunnerWithEnv starts the worker with explicit
 // KEY=VALUE overrides on top of the inherited environment. It is how a caller
 // opts a worker into a feature (for example SEMANTIC_CACHE_DIR) without

@@ -14,6 +14,7 @@ import (
 	"errors"
 	"testing"
 
+	entityports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/entities/ports"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters"
 
 	"github.com/stretchr/testify/require"
@@ -406,4 +407,8 @@ func TestMetadataProcessor_AIRequestedWithoutBackendFails(t *testing.T) {
 	)
 
 	require.Error(t, err)
+}
+
+func NewUnavailableEntityExtractionAdapter() entityports.EntityExtractor {
+	return unavailableEntityExtractionAdapter{}
 }

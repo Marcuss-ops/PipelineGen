@@ -230,3 +230,7 @@ func TestRunRequiresAnExistingDirectory(t *testing.T) {
 		t.Fatalf("stderr = %q", stderr.String())
 	}
 }
+
+func lintDir(dir string) (lintReport, error) {
+	return lintDirWithOptions(dir, false)
+}
