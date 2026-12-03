@@ -137,16 +137,7 @@ func (r *retryableTTSProvider) Synthesize(ctx context.Context, input voiceover.T
 				zap.Duration("cooldown", r.cbCooldown),
 				zap.Int64("remaining_ms", remaining.Milliseconds()),
 			)
-			timer := time.NewTimer(remaining)
-			defer timer.Stop()
-			select {
-			case <-ctx.Done():
-				return voiceover.TTSOutput{}, ctx.Err()
-			case <-timer.C:
-				// Wait out the provider cooldown before probing. Returning the
-				// open error here made the outer scene retry loop spend all its
-				// attempts in milliseconds while the breaker remained open.
-			}
+			return voiceover.TTSOutput{}, ErrTTSCircuitBreakerOpen
 		}
 		// Cooldown expired → half-open: allow one probe call.
 		r.log.Info("voiceover TTS circuit breaker half-open — probing")
