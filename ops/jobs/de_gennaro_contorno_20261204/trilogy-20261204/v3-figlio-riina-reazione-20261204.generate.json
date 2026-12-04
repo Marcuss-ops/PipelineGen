@@ -1,0 +1,730 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "figlio-riina-reazione-20261204-trilogy",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "figlio-riina-reazione-20261204",
+      "project": "figlio-riina-reazione-20261204",
+      "title": "Figlio Di Riina Reagisce Alla Morte Di De Gennaro!",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, diretto, vivido e verificabile",
+      "style": "Niente teaser o gancio narrato in apertura: il video parte direttamente dai cinque estratti intro con audio originale. Dopo l'intro alterna sempre una clip integrale con audio originale e, subito dopo, una micro-descrizione parlata in italiano di 15-35 parole. Ogni descrizione deve essere concreta, varia e aderente alla trascrizione della clip; attribuisci le tesi a chi le formula, senza aggiungere fatti. Lascia parlare le persone nelle clip. Salvo Riina ha rilasciato l'intervista usata nel video nel settembre 2025, prima della morte di De Gennaro: nel materiale disponibile non risulta una sua reazione pubblica alla morte. Il titolo è una formula editoriale; non inventare una reazione o un commento che non esista. Le sue tesi sono opinioni o ricostruzioni attribuite a lui, non fatti accertati. Dopo le clip inserisci soltanto in chiusura l'epilogo lungo, in diciotto parti consecutive, orale e senza ripetere la cronologia.",
+      "intro": {
+        "clip_ids": [
+          "yt_M-_6kuwXKZ4_14_27_v1",
+          "yt_M-_6kuwXKZ4_2150_2165_v1",
+          "yt_M-_6kuwXKZ4_2468_2478_v1",
+          "yt_M-_6kuwXKZ4_4027_4042_v1",
+          "yt_M-_6kuwXKZ4_2878_2893_v1"
+        ],
+        "title": "Apertura — Salvo Riina, le sue parole",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Figlio Di Riina Reagisce Alla Morte Di De Gennaro!",
+        "source_text": "Compilation documentaria sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, e sul rapporto tra la sua testimonianza e la morte di Gianni De Gennaro. Salvo Riina ha rilasciato l'intervista usata nel video nel settembre 2025, prima della morte di De Gennaro (21 novembre 2026); nel materiale disponibile non risulta una sua reazione pubblica alla morte. Il titolo del video è editoriale: non inventare una reazione o un commento che non esista. Le clip riportano le sue tesi sulla famiglia, sul padre, su Falcone e Borsellino, sull'antimafia e sui poteri occulti; sono opinioni o ricostruzioni attribuite a lui, non fatti accertati. Le clip di Gaspare Mutolo ricostruiscono la cella di Riina all'Ucciardone, il Papello e il 41-bis. De Gennaro è morto in circostanze descritte dalle autorità come suicidio mentre era indagato a Caltanissetta per depistaggio; le accuse non sono sentenze. Distinguere sempre fatti, dichiarazioni e ipotesi.",
+        "clip_ids": [
+          "Ex1UOVTg8jE_main_10_part01",
+          "yUlPGkr8NiE_main_04_part01",
+          "yt_M-_6kuwXKZ4_2126_2175_v1",
+          "yt_M-_6kuwXKZ4_335_389_v1",
+          "yt_M-_6kuwXKZ4_601_651_v1",
+          "yt_M-_6kuwXKZ4_908_967_v1",
+          "yt_M-_6kuwXKZ4_1484_1542_v1",
+          "yt_M-_6kuwXKZ4_2034_2079_v1",
+          "yt_M-_6kuwXKZ4_2462_2517_v1",
+          "yt_M-_6kuwXKZ4_2685_2736_v1",
+          "yt_M-_6kuwXKZ4_2878_2938_v1",
+          "yt_M-_6kuwXKZ4_3086_3133_v1",
+          "yt_M-_6kuwXKZ4_3918_3976_v1",
+          "yt_M-_6kuwXKZ4_4283_4339_v1",
+          "yt_eBbnEeqUz9s_237_295_v1",
+          "yt_eBbnEeqUz9s_2353_2412_v1"
+        ],
+        "num_clips": 16,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 3900,
+        "min_words": 2600,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Il direttore di Fanpage Francesco Cancellato evidenzia come la contrapposizione tra le tesi di mafia-appalti e Trattativa Stato-Mafia abbia avvelenato il clima istituzionale, sovrapponendo nuove opacità alle vecchie.",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_10_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Il direttore di Fanpage Francesco Cancellato evidenzia come la contrapposizione tra le tesi di mafia-appalti e Trattativa Stato-Mafia abbia avvelenato il clima istituzionale, sovrapponendo nuove opacità alle vecchie.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_10_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Scanzi ripercorre la parabola giudiziaria di De Gennaro sui fatti della scuola Diaz, sottolineando l'incongruenza tra la sua assoluzione per insufficienza di prove e la condanna del Questore Colucci per falsa testimonianza in suo favore.",
+            "clip_ids": [
+              "yUlPGkr8NiE_main_04_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Scanzi ripercorre la parabola giudiziaria di De Gennaro sui fatti della scuola Diaz, sottolineando l'incongruenza tra la sua assoluzione per insufficienza di prove e la condanna del Questore Colucci per falsa testimonianza in suo favore.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yUlPGkr8NiE_main_04_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Salvo Riina racconta la mattina dell'arresto del padre, appreso casualmente in sala giochi accanto a coetanei che ignoravano la sua vera identità.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2126_2175_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Salvo Riina racconta la mattina dell'arresto del padre, appreso casualmente in sala giochi accanto a coetanei che ignoravano la sua vera identità.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2126_2175_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Il nonno di Salvo Riina tentò di aprire con martello e scalpello un ordigno bellico inesploso per ricavarne ferro da aratro, causando la strage familiare.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_335_389_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Il nonno di Salvo Riina tentò di aprire con martello e scalpello un ordigno bellico inesploso per ricavarne ferro da aratro, causando la strage familiare.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_335_389_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "A 18 anni Totò Riina sopravvive per miracolo a una ferita all'inguine in uno scontro a fuoco dopo una lite, scontando poi quasi nove anni di carcere.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_601_651_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "A 18 anni Totò Riina sopravvive per miracolo a una ferita all'inguine in uno scontro a fuoco dopo una lite, scontando poi quasi nove anni di carcere.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_601_651_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Salvo Riina spiega come i quotidiani fatti di sangue nella Corleone degli anni '60 ispirarono a Mario Puzo il nome di Don Vito Corleone.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_908_967_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Salvo Riina spiega come i quotidiani fatti di sangue nella Corleone degli anni '60 ispirarono a Mario Puzo il nome di Don Vito Corleone.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_908_967_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Secondo Salvo Riina, i capi visibili di Cosa Nostra vengono fatti arrestare dal sistema occulto quando diventano ingestibili o malati.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_1484_1542_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Secondo Salvo Riina, i capi visibili di Cosa Nostra vengono fatti arrestare dal sistema occulto quando diventano ingestibili o malati.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_1484_1542_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Durante la latitanza, tutti i figli di Totò Riina nacquero in una nota clinica di Palermo venendo registrati all'anagrafe con le loro vere generalità.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2034_2079_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Durante la latitanza, tutti i figli di Totò Riina nacquero in una nota clinica di Palermo venendo registrati all'anagrafe con le loro vere generalità.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2034_2079_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "Salvo Riina ritrae la madre Ninetta Bagarella come una donna colta, diplomata al liceo classico e autentico pilastro morale della famiglia.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2462_2517_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Salvo Riina ritrae la madre Ninetta Bagarella come una donna colta, diplomata al liceo classico e autentico pilastro morale della famiglia.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2462_2517_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "Salvo Riina replica ai giornalisti che gli chiedono del presunto tesoro nascosto del padre, ricordando che aveva solo 14 anni al momento dell'arresto.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2685_2736_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Salvo Riina replica ai giornalisti che gli chiedono del presunto tesoro nascosto del padre, ricordando che aveva solo 14 anni al momento dell'arresto.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2685_2736_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-11",
+            "kind": "clip",
+            "topic": "Salvo Riina critica duramente l'antimafia contemporanea, accusandola di essersi trasformata in un sistema autoreferenziale per mantenere visibilità.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2878_2938_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Salvo Riina critica duramente l'antimafia contemporanea, accusandola di essersi trasformata in un sistema autoreferenziale per mantenere visibilità.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2878_2938_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-12",
+            "kind": "clip",
+            "topic": "Salvo Riina contesta le accuse al padre per l'omicidio Di Matteo, avvenuto anni dopo la sua cattura, e ricorda l'assoluzione per la strage del Rapido 904.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3086_3133_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Salvo Riina contesta le accuse al padre per l'omicidio Di Matteo, avvenuto anni dopo la sua cattura, e ricorda l'assoluzione per la strage del Rapido 904.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3086_3133_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-13",
+            "kind": "clip",
+            "topic": "Secondo Salvo Riina, l'uccisione di Falcone servì a fermare le sue indagini sui flussi finanziari e sui mandanti esterni delle stragi.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3918_3976_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Secondo Salvo Riina, l'uccisione di Falcone servì a fermare le sue indagini sui flussi finanziari e sui mandanti esterni delle stragi.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3918_3976_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-14",
+            "kind": "clip",
+            "topic": "Salvo Riina sostiene che la mafia militare fu consegnata allo Stato per salvaguardare gli affari occulti dei colletti bianchi e della politica.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Salvo Riina sostiene che la mafia militare fu consegnata allo Stato per salvaguardare gli affari occulti dei colletti bianchi e della politica.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-15",
+            "kind": "clip",
+            "topic": "Grazie alla fama di detenuto omertoso, Mutolo viene accolto nella cella di Totò Riina restando immediatamente colpito dal suo carisma.",
+            "clip_ids": [
+              "yt_eBbnEeqUz9s_237_295_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Grazie alla fama di detenuto omertoso, Mutolo viene accolto nella cella di Totò Riina restando immediatamente colpito dal suo carisma.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_eBbnEeqUz9s_237_295_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Spiegazione delle richieste contenute nel Papello di Riina per abolire il 41-bis e i sequestri patrimoniali, sfociate negli attentati del 1993.",
+            "clip_ids": [
+              "yt_eBbnEeqUz9s_2353_2412_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Spiegazione delle richieste contenute nel Papello di Riina per abolire il 41-bis e i sequestri patrimoniali, sfociate negli attentati del 1993.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_eBbnEeqUz9s_2353_2412_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "epilogo-finale-01",
+            "kind": "outro",
+            "topic": "Epilogo 1/18 — Chi è Salvo Riina",
+            "source_text": "Presenta Salvo Riina come figlio di Totò Riina e autore dell'intervista usata nel video. Non attribuirgli ruoli o reati non documentati. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-02",
+            "kind": "outro",
+            "topic": "Epilogo 2/18 — La data dell'intervista",
+            "source_text": "Spiega che l'intervista è del settembre 2025 e precede la morte di De Gennaro del novembre 2026. Questo è il fatto che rende impossibile una reazione registrata. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-03",
+            "kind": "outro",
+            "topic": "Epilogo 3/18 — Il titolo e la responsabilità editoriale",
+            "source_text": "Chiarisci che il titolo 'reagisce' è una formula editoriale e non descrive un contenuto disponibile. Spiega come il video usa le dichiarazioni precedenti. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-04",
+            "kind": "outro",
+            "topic": "Epilogo 4/18 — L'arresto del padre",
+            "source_text": "Ricostruisci il racconto di Salvo Riina sul 15 gennaio 1993 e sulla sala giochi. Attribuisci il racconto a lui. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-05",
+            "kind": "outro",
+            "topic": "Epilogo 5/18 — La madre Ninetta Bagarella",
+            "source_text": "Esponi il ritratto che Salvo Riina fa della madre. Distingui il racconto familiare dal giudizio storico. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-06",
+            "kind": "outro",
+            "topic": "Epilogo 6/18 — La teoria sui boss scomodi",
+            "source_text": "Spiega la tesi di Salvo Riina secondo cui i capi visibili vengono arrestati quando diventano scomodi. È una sua opinione. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-07",
+            "kind": "outro",
+            "topic": "Epilogo 7/18 — Corleone e Il Padrino",
+            "source_text": "Riassumi il legame che Salvo Riina propone tra la mafia rurale di Corleone e Il Padrino. Non presentarlo come ricostruzione storica accertata. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-08",
+            "kind": "outro",
+            "topic": "Epilogo 8/18 — Il giudizio su Falcone e Borsellino",
+            "source_text": "Esponi la stima professionale che Salvo Riina dichiara per Falcone e Borsellino. Attribuisci la posizione. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-09",
+            "kind": "outro",
+            "topic": "Epilogo 9/18 — I mandanti esterni",
+            "source_text": "Riassumi la tesi di Salvo Riina sui mandanti esterni e sull'inchiesta di Falcone sul riciclaggio. Distingui tesi e fatti. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-10",
+            "kind": "outro",
+            "topic": "Epilogo 10/18 — I colletti bianchi",
+            "source_text": "Spiega la tesi sulla 'consegna' della mafia militare per proteggere affari occulti. È una lettura di parte. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-11",
+            "kind": "outro",
+            "topic": "Epilogo 11/18 — La critica all'antimafia",
+            "source_text": "Esponi la critica di Salvo Riina all'antimafia contemporanea. Non trasformarla in una descrizione neutrale del movimento antimafia. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-12",
+            "kind": "outro",
+            "topic": "Epilogo 12/18 — Il delitto Di Matteo",
+            "source_text": "Riassumi la posizione di Salvo Riina sull'omicidio Di Matteo e sul Rapido 904, ricordando che si tratta di una difesa del padre. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-13",
+            "kind": "outro",
+            "topic": "Epilogo 13/18 — Mutolo e la cella di Riina",
+            "source_text": "Descrivi il racconto di Gaspare Mutolo sull'ingresso nella cella di Riina all'Ucciardone. Attribuisci il racconto. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-14",
+            "kind": "outro",
+            "topic": "Epilogo 14/18 — Il rito di affiliazione",
+            "source_text": "Spiega il rito di affiliazione raccontato da Mutolo e la gerarchia che descrive. Non aggiungere dettagli non presenti. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-15",
+            "kind": "outro",
+            "topic": "Epilogo 15/18 — Il Papello e il 41-bis",
+            "source_text": "Riassumi la spiegazione di Mutolo sul Papello, il 41-bis e le stragi del 1993. Distingui la sua testimonianza dalle sentenze. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-16",
+            "kind": "outro",
+            "topic": "Epilogo 16/18 — Il passaggio a Forza Italia",
+            "source_text": "Esponi la tesi di Mutolo sul nuovo referente politico dei clan dopo la fine della DC. Attribuiscila a lui. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-17",
+            "kind": "outro",
+            "topic": "Epilogo 17/18 — Ciò che resta non verificato",
+            "source_text": "Indica quali affermazioni restano opinioni o testimonianze non riscontrate. Non colmare le lacune. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          },
+          {
+            "id": "epilogo-finale-18",
+            "kind": "outro",
+            "topic": "Epilogo 18/18 — Conclusione",
+            "source_text": "Chiudi spiegando perché il silenzio pubblico di Salvo Riina sulla morte di De Gennaro è un fatto da registrare, senza inventare una reazione. Scrivi circa 180 parole.",
+            "target_words": 180,
+            "min_words": 120,
+            "max_words": 220
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "figlio-riina-reazione-20261204"
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "outro": {
+        "clip_ids": [
+          "yt_eBbnEeqUz9s_6564_6578_v1"
+        ],
+        "title": "Coda visiva muta — il silenzio e le domande aperte",
+        "playback": {
+          "audio_mode": "silence",
+          "source_in_ms": 0,
+          "source_out_ms": 12000
+        }
+      }
+    }
+  ]
+}

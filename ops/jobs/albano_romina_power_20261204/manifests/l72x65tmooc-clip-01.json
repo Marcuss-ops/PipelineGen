@@ -1,0 +1,29 @@
+{
+  "drive_file_id": "1Z_GJ3VRTOgG_KKYCs8_naIDs2PLE_Tgb",
+  "name": "Romina Power - L'intervista (Mauritzio Constanzo) — clip 01",
+  "description": "Clip editoriale estratto da «Romina Power - L'intervista (Mauritzio Constanzo)» (canale Anamaria, https://www.youtube.com/watch?v=L72x65TMOOc): intervista a Romina Power, clip 01 del montaggio. Materiale di repertorio su Al Bano e Romina Power per la narrazione e il montaggio.",
+  "tags": [
+    "L72x65TMOOc",
+    "al_bano_romina_power",
+    "anamaria",
+    "clip_01",
+    "clip_editoriale",
+    "intervista",
+    "romina_power"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "albano_romina_power",
+  "local_subdir": "clips/albano_romina_power/L72x65TMOOc",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "L72x65TMOOc",
+    "source_video_title": "Romina Power - L'intervista (Mauritzio Constanzo)",
+    "source_channel": "Anamaria",
+    "source_url": "https://www.youtube.com/watch?v=L72x65TMOOc",
+    "clip_index": "01",
+    "drive_folder": "Clips/Saggezza/Albano Romina Power",
+    "drive_bytes": "16853368"
+  }
+}

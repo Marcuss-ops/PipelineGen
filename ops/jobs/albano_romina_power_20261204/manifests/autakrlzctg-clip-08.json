@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "19qJEpvNB_BEroDRNgt2NOrHqApacGqEY",
+  "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 08",
+  "description": "Clip editoriale estratto da «Intervista ad Al Bano - Domenica In 28/02/2021» (canale Rai, https://www.youtube.com/watch?v=aUTaKrLZCTg): intervista ad Al Bano a Domenica In, clip 08 del montaggio. Materiale di repertorio su Al Bano e Romina Power per la narrazione e il montaggio.",
+  "tags": [
+    "aUTaKrLZCTg",
+    "al_bano",
+    "al_bano_romina_power",
+    "clip_08",
+    "clip_editoriale",
+    "domenica_in",
+    "intervista",
+    "rai"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "albano_romina_power",
+  "local_subdir": "clips/albano_romina_power/aUTaKrLZCTg",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "aUTaKrLZCTg",
+    "source_video_title": "Intervista ad Al Bano - Domenica In 28/02/2021",
+    "source_channel": "Rai",
+    "source_url": "https://www.youtube.com/watch?v=aUTaKrLZCTg",
+    "clip_index": "08",
+    "drive_folder": "Clips/Saggezza/Albano Romina Power",
+    "drive_bytes": "14838965"
+  }
+}

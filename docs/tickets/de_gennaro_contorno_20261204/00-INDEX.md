@@ -46,6 +46,10 @@ Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `
 - [32-carte-v2e-audio-window-clip-13.md](32-carte-v2e-audio-window-clip-13.md)
 - [33-carte-v2f-localized-duration-final-job.md](33-carte-v2f-localized-duration-final-job.md)
 - [34-carte-v2g-tts-fallback-timeout.md](34-carte-v2g-tts-fallback-timeout.md)
+- [35-v1-titolo-ospedale-non-supportato.md](35-v1-titolo-ospedale-non-supportato.md)
+- [36-v2-titolo-contorno-uccide-non-supportato.md](36-v2-titolo-contorno-uccide-non-supportato.md)
+- [37-v3-figlio-riina-reazione-non-esiste.md](37-v3-figlio-riina-reazione-non-esiste.md)
+- [38-trilogia-limite-50-segmenti.md](38-trilogia-limite-50-segmenti.md)
 
 ## Correzioni strutturali di codice — 2026-12-04
 
@@ -93,6 +97,17 @@ retention spenta; 18 `duration_ms` riallineati con `ffprobe` in
 
 Restano operativi (non di codice): rerun live dei job e pulizia delle
 trascrizioni ASR storiche nel DB.
+
+## Trilogia 2026-12-04 — tre nuovi video
+
+Costruita in `ops/jobs/de_gennaro_contorno_20261204/trilogy-20261204/` con tre
+payload separati: ultimi momenti di De Gennaro (V1), nuovi video/intercettazioni
+su Contorno (V2) e le parole di Salvo Riina (V3). Ogni video ha 16 clip con
+audio originale seguite da una micro-descrizione di 15–35 parole, 18 parti di
+epilogo e 5 estratti intro. Sovrapposizione clip: V1∩V2 6,2%, V1∩V3 0%,
+V2∩V3 0% (limite 30%). Stime: 38,9 / 38,0 / 39,6 minuti. `payloadlint
+-mode=compilation` e preflight live passano su tutti e tre (`ok:true`, 22 clip).
+Le avvertenze sui titoli non supportati sono nei ticket 35–38.
 
 ## Bonifica DB ASR + gate canonico — 2026-12-04
 

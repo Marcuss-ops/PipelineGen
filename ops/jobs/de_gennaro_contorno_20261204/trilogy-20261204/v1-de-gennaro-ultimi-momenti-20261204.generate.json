@@ -1,0 +1,730 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "de-gennaro-ultimi-momenti-20261204-trilogy",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "de-gennaro-ultimi-momenti-20261204",
+      "project": "de-gennaro-ultimi-momenti-20261204",
+      "title": "Nuovi video rivelano gli Ultimi Momenti di De Gennaro in Ospedale",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, diretto, vivido e verificabile",
+      "style": "Niente teaser o gancio narrato in apertura: il video parte direttamente dai cinque estratti intro con audio originale. Dopo l'intro alterna sempre una clip integrale con audio originale e, subito dopo, una micro-descrizione parlata in italiano di 15-35 parole. Ogni descrizione deve essere concreta, variata e aderente alla trascrizione della clip; attribuisci le tesi a chi le formula, senza aggiungere fatti. Lascia parlare le persone nelle clip. Le fonti collocano la morte di De Gennaro nella sua tenuta in Maremma, non in un ospedale: il titolo parla di ospedale, ma la narrazione non deve inventare un ricovero. Non affermare che Contorno abbia ucciso De Gennaro. Le accuse della Procura e le ipotesi giornalistiche non sono sentenze. Dopo le clip inserisci soltanto in chiusura l'epilogo lungo, in diciotto parti consecutive, orale e senza ripetere la cronologia.",
+      "intro": {
+        "clip_ids": [
+          "Ex1UOVTg8jE_main_05_part01",
+          "yt_THUUsopcG8Q_67_82_v1",
+          "yt_3By8Vxp5VXM_35_50_v1",
+          "yt_PyWMtUvz2ZI_189_202_v1",
+          "yt_JnW4YHHGGEo_27_42_v1"
+        ],
+        "title": "Apertura — le ultime ore e la lettera",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Nuovi video rivelano gli Ultimi Momenti di De Gennaro in Ospedale",
+        "source_text": "Compilation documentaria sulle ultime ore e sulla morte di Gianni De Gennaro, ex capo della Polizia e dei servizi. De Gennaro è morto il 21 novembre 2026 nella sua tenuta in Maremma, in circostanze descritte dalle autorità come suicidio; le fonti del progetto collocano il decesso nella tenuta, non in un ospedale. La Procura di Caltanissetta lo indagava per depistaggio aggravato in relazione alla strage di via D'Amelio; il GIP aveva respinto la richiesta di domiciliari. Il 1° dicembre 2026 la Procura ha chiesto l'improcedibilità per morte nel procedimento cautelare; l'udienza sulle posizioni degli altri quattro indagati è fissata al 17 dicembre. La lettera manoscritta, l'autopsia, la perizia calligrafica, i quattro hard disk e la perquisizione della tenuta sono al centro degli accertamenti. Le accuse della Procura non sono sentenze. Il titolo del video è editoriale: 'in Ospedale' non corrisponde a quanto attestano le fonti. Non attribuire a De Gennaro colpe non accertate e non inventare dettagli sulle ultime ore.",
+        "clip_ids": [
+          "yt_THUUsopcG8Q_10_67_v1",
+          "yt_3By8Vxp5VXM_0_56_v1",
+          "yt_PyWMtUvz2ZI_107_151_v1",
+          "yt_PyWMtUvz2ZI_184_226_v1",
+          "yt_THUUsopcG8Q_3064_3123_v1",
+          "yt_THUUsopcG8Q_3335_3394_v1",
+          "yt_THUUsopcG8Q_3462_3526_v1",
+          "yt_THUUsopcG8Q_3245_3304_v1",
+          "Ex1UOVTg8jE_main_01_part01",
+          "Ex1UOVTg8jE_main_03_part01",
+          "yt_JnW4YHHGGEo_0_97_v1",
+          "yt_JnW4YHHGGEo_171_273_v1",
+          "yt_JnW4YHHGGEo_436_535_v1",
+          "yt_Jt2DzyqVTw0_83_143_v1",
+          "yt_1qjQUuvJAYE_344_518_v1",
+          "yt_3By8Vxp5VXM_1419_1582_v1"
+        ],
+        "num_clips": 16,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2500,
+        "min_words": 1600,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Ricostruzione delle prime ore dopo la morte dell'ex capo della polizia Gianni De Gennaro nella sua tenuta toscana e il ritrovamento della lettera d'addio.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_10_67_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Ricostruzione delle prime ore dopo la morte dell'ex capo della polizia Gianni De Gennaro nella sua tenuta toscana e il ritrovamento della lettera d'addio.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_10_67_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Nota introduttiva della redazione sulla morte dell'ex capo della Polizia Gianni De Gennaro, avvenuta una settimana dopo la notizia della sua iscrizione nel registro degli indagati a Caltanissetta per il depistaggio di via D'Amelio.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_0_56_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Nota introduttiva della redazione sulla morte dell'ex capo della Polizia Gianni De Gennaro, avvenuta una settimana dopo la notizia della sua iscrizione nel registro degli indagati a Caltanissetta per il depistaggio di via D'Amelio.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_0_56_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Descrizione del forte turbamento di De Gennaro dopo l'avviso di garanzia: non sorrideva più, non mangiava ed era apparso profondamente scosso dal peso della vicenda.",
+            "clip_ids": [
+              "yt_PyWMtUvz2ZI_107_151_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Descrizione del forte turbamento di De Gennaro dopo l'avviso di garanzia: non sorrideva più, non mangiava ed era apparso profondamente scosso dal peso della vicenda.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_PyWMtUvz2ZI_107_151_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Il testimone, che vive a 200 metri, afferma di non aver sentito alcun colpo né movimenti anomali nella notte, precisando di aver visto accesa solo la luce della camera alle 21:30.",
+            "clip_ids": [
+              "yt_PyWMtUvz2ZI_184_226_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Il testimone, che vive a 200 metri, afferma di non aver sentito alcun colpo né movimenti anomali nella notte, precisando di aver visto accesa solo la luce della camera alle 21:30.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_PyWMtUvz2ZI_184_226_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Le microspie registrano i timori della famiglia La Barbera sul coinvolgimento di De Gennaro e la cinica battuta di quest'ultimo sulla morte del collega.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_3064_3123_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Le microspie registrano i timori della famiglia La Barbera sul coinvolgimento di De Gennaro e la cinica battuta di quest'ultimo sulla morte del collega.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_3064_3123_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Intercettato nel suo studio romano, De Gennaro ammette di aver bruciato carte su Contorno e La Barbera e di aver nascosto due hard disk.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_3335_3394_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Intercettato nel suo studio romano, De Gennaro ammette di aver bruciato carte su Contorno e La Barbera e di aver nascosto due hard disk.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_3335_3394_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Le intercettazioni svelano i benefici economici ottenuti da Contorno, una sua visita nella tenuta maremmana di De Gennaro e gli ultimi sfoghi prima dell'epilogo.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_3462_3526_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Le intercettazioni svelano i benefici economici ottenuti da Contorno, una sua visita nella tenuta maremmana di De Gennaro e gli ultimi sfoghi prima dell'epilogo.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_3462_3526_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Una borsa contenente atti riservati di De Gennaro viene rubata dall'auto del marito della sua collaboratrice e ritrovata tra i rifiuti a Roma.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_3245_3304_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Una borsa contenente atti riservati di De Gennaro viene rubata dall'auto del marito della sua collaboratrice e ritrovata tra i rifiuti a Roma.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_3245_3304_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "L'inviata Chiara Caleo aggiorna sugli accertamenti tecnici: autopsia fissata per venerdì, perizia calligrafica sui manoscritti, ritrovamento dell'hard disk ricercato dal ROS e video delle telecamere che riprendono il colpo di prova all'alba.",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_01_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "L'inviata Chiara Caleo aggiorna sugli accertamenti tecnici: autopsia fissata per venerdì, perizia calligrafica sui manoscritti, ritrovamento dell'hard disk ricercato dal ROS e video delle telecamere che riprendono il colpo di prova all'alba.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_01_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "Da Caltanissetta l'inviato Fulvio Viviano riferisce il no comment del procuratore De Luca e riepiloga i due capi d'accusa contestati a De Gennaro: il silenzio del pentito Contorno tramite Pacetto e la distruzione di documenti.",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_03_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Da Caltanissetta l'inviato Fulvio Viviano riferisce il no comment del procuratore De Luca e riepiloga i due capi d'accusa contestati a De Gennaro: il silenzio del pentito Contorno tramite Pacetto e la distruzione di documenti.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "Ex1UOVTg8jE_main_03_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-11",
+            "kind": "clip",
+            "topic": "Marco Travaglio commenta la lettera pubblicata dal Corriere della Sera, sostenendo che il suicidio non conferisce automaticamente patente di veridicità al testo, il quale va vagliato dai magistrati con lo stesso rigore riservato a qualsiasi documento.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_0_97_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Marco Travaglio commenta la lettera pubblicata dal Corriere della Sera, sostenendo che il suicidio non conferisce automaticamente patente di veridicità al testo, il quale va vagliato dai magistrati con lo stesso rigore riservato a qualsiasi documento.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_0_97_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-12",
+            "kind": "clip",
+            "topic": "Travaglio esprime perplessità sulle tempistiche del gesto estremo, avvenuto paradossalmente subito dopo la prima vera vittoria giudiziaria in fase cautelare dopo due anni di indagini, ipotizzando che la ragione non risieda in quel fascicolo.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_171_273_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Travaglio esprime perplessità sulle tempistiche del gesto estremo, avvenuto paradossalmente subito dopo la prima vera vittoria giudiziaria in fase cautelare dopo due anni di indagini, ipotizzando che la ragione non risieda in quel fascicolo.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_171_273_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-13",
+            "kind": "clip",
+            "topic": "Restano senza risposta gli ordini più oscuri legati alla carriera operativa di De Gennaro: dalla fuga di notizie sull'inchiesta Berlusconi-Dell'Utri nel '94 alla gestione dei pentiti Contorno e Buscetta, fino alle violenze del G8 di Genova alla Diaz e a Bolzanetto.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_436_535_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Restano senza risposta gli ordini più oscuri legati alla carriera operativa di De Gennaro: dalla fuga di notizie sull'inchiesta Berlusconi-Dell'Utri nel '94 alla gestione dei pentiti Contorno e Buscetta, fino alle violenze del G8 di Genova alla Diaz e a Bolzanetto.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_436_535_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-14",
+            "kind": "clip",
+            "topic": "Attilio Bolzoni definisce la morte di Gianni De Gennaro una tragedia di Stato, ripercorrendo i suoi segreti dagli intrecci tra Banda della Magliana e servizi segreti fino all’informativa DIA sui mandanti esterni.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_83_143_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Attilio Bolzoni definisce la morte di Gianni De Gennaro una tragedia di Stato, ripercorrendo i suoi segreti dagli intrecci tra Banda della Magliana e servizi segreti fino all’informativa DIA sui mandanti esterni.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_83_143_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-15",
+            "kind": "clip",
+            "topic": "Appena vinto nel 1994, Berlusconi e Previti tentarono di rimuovere De Gennaro dalla DIA mandandolo prefetto a Palermo, ma l'intervento di Giancarlo Caselli convinse il ministro Roberto Maroni a nominarlo invece vicecapo della Polizia.",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_344_518_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Appena vinto nel 1994, Berlusconi e Previti tentarono di rimuovere De Gennaro dalla DIA mandandolo prefetto a Palermo, ma l'intervento di Giancarlo Caselli convinse il ministro Roberto Maroni a nominarlo invece vicecapo della Polizia.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_344_518_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Ricostruzione della sparizione della borsa di Borsellino in via D'Amelio per mano del carabiniere Arcangioli e discussione dell'ipotesi investigativa secondo cui De Gennaro avrebbe posseduto una scansione dell'Agenda Rossa.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1419_1582_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Ricostruzione della sparizione della borsa di Borsellino in via D'Amelio per mano del carabiniere Arcangioli e discussione dell'ipotesi investigativa secondo cui De Gennaro avrebbe posseduto una scansione dell'Agenda Rossa.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1419_1582_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "epilogo-finale-01",
+            "kind": "outro",
+            "topic": "Epilogo 1/18 — Le ultime ore nella tenuta",
+            "source_text": "Ricostruisci soltanto ciò che le fonti attestano sulle ultime ore di De Gennaro nella tenuta in Maremma. Non collocare la morte in un ospedale e non inventare orari o presenze. Scrivi circa 120 parole in un paragrafo di italiano parlato.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-02",
+            "kind": "outro",
+            "topic": "Epilogo 2/18 — La scoperta al mattino",
+            "source_text": "Spiega come la morte fu scoperta al mattino secondo le testimonianze raccolte. Distingui ciò che il vicino riferisce da ciò che risulta dagli atti. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-03",
+            "kind": "outro",
+            "topic": "Epilogo 3/18 — La lettera manoscritta",
+            "source_text": "Descrivi la lettera lasciata da De Gennaro: a chi è indirizzata, quali temi tocca e cosa non dice. Non trasformare la lettera in una sentenza né in una confessione completa. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-04",
+            "kind": "outro",
+            "topic": "Epilogo 4/18 — Autopsia e accertamenti",
+            "source_text": "Riassumi gli accertamenti tecnici annunciati: autopsia, perizia calligrafica e ricerca degli hard disk. Usa il condizionale per ciò che è programmato e non anticipare esiti. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-05",
+            "kind": "outro",
+            "topic": "Epilogo 5/18 — Due inchieste distinte",
+            "source_text": "Chiarisci la differenza tra l'inchiesta sulla morte e il procedimento di Caltanissetta sul depistaggio. Spiega perché non vanno confuse. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-06",
+            "kind": "outro",
+            "topic": "Epilogo 6/18 — La perquisizione della tenuta",
+            "source_text": "Ricostruisci la perquisizione dei Carabinieri nella tenuta e il blocco degli accessi. Attieniti alle testimonianze e non attribuire agli inquirenti intenzioni non documentate. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-07",
+            "kind": "outro",
+            "topic": "Epilogo 7/18 — L'avviso di garanzia e lo stato d'animo",
+            "source_text": "Descrivi il cambiamento nello stato d'animo di De Gennaro dopo l'avviso di garanzia usando solo le testimonianze. Non formulare diagnosi mediche. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-08",
+            "kind": "outro",
+            "topic": "Epilogo 8/18 — Il nome di Contorno",
+            "source_text": "Spiega perché il nome di Totuccio Contorno ricorre nelle carte e nelle intercettazioni. Non affermare che Contorno abbia ucciso De Gennaro. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-09",
+            "kind": "outro",
+            "topic": "Epilogo 9/18 — Le ammissioni intercettate",
+            "source_text": "Riassumi ciò che De Gennaro ammette nelle conversazioni registrate e ciò che continua a negare. Attribuisci ogni frase alla fonte. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-10",
+            "kind": "outro",
+            "topic": "Epilogo 10/18 — Il rigetto dei domiciliari",
+            "source_text": "Descrivi la decisione del GIP che ha respinto la richiesta di arresti domiciliari. Distingui la valutazione del giudice dalle accuse della Procura. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-11",
+            "kind": "outro",
+            "topic": "Epilogo 11/18 — Improcedibilità per morte",
+            "source_text": "Riporta la richiesta di improcedibilità per morte presentata il 1° dicembre 2026 come richiesta, non come decisione. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-12",
+            "kind": "outro",
+            "topic": "Epilogo 12/18 — L'udienza del 17 dicembre",
+            "source_text": "Spiega cosa è fissato per il 17 dicembre e chi sono gli altri indagati. La data è futura: non anticipare esiti. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-13",
+            "kind": "outro",
+            "topic": "Epilogo 13/18 — La polemica sulla lettera",
+            "source_text": "Esponi la tesi di Marco Travaglio secondo cui la morte non conferisce veridicità automatica alla lettera. Attribuisci l'opinione e non presentarla come fatto. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-14",
+            "kind": "outro",
+            "topic": "Epilogo 14/18 — Il linguaggio delle autorità",
+            "source_text": "Analizza l'espressione 'suicidio apparente' e il modo in cui le autorità hanno descritto la morte. Spiega perché il linguaggio tecnico resta cauto. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-15",
+            "kind": "outro",
+            "topic": "Epilogo 15/18 — La 'tragedia di Stato'",
+            "source_text": "Esponi la lettura di Attilio Bolzoni sulla morte come tragedia di Stato e guerra tra apparati. È una tesi giornalistica, non un accertamento. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-16",
+            "kind": "outro",
+            "topic": "Epilogo 16/18 — Il titolo e i fatti",
+            "source_text": "Chiarisci che il titolo del video parla di ospedale, mentre le fonti collocano la morte nella tenuta in Maremma. Spiega la scelta editoriale senza riscrivere i fatti. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-17",
+            "kind": "outro",
+            "topic": "Epilogo 17/18 — Ciò che non è accertato",
+            "source_text": "Elenca gli elementi che restano non accertati: dinamica esatta, eventuali mandanti, retroscena. Non colmare le lacune con ipotesi. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale-18",
+            "kind": "outro",
+            "topic": "Epilogo 18/18 — Conclusione sobria",
+            "source_text": "Chiudi distinguendo fatti documentati, atti giudiziari e opinioni. Evita insinuazioni e non lanciare un nuovo gancio. Scrivi circa 120 parole.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "de-gennaro-ultimi-momenti-20261204"
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "outro": {
+        "clip_ids": [
+          "yt_THUUsopcG8Q_3074_3088_v1"
+        ],
+        "title": "Coda visiva muta — le carte e le domande aperte",
+        "playback": {
+          "audio_mode": "silence",
+          "source_in_ms": 0,
+          "source_out_ms": 12000
+        }
+      }
+    }
+  ]
+}

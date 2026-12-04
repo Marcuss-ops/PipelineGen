@@ -1,0 +1,79 @@
+{
+  "generated": "2026-12-04",
+  "segment_cap": 50,
+  "videos": [
+    {
+      "key": "v1",
+      "id": "de-gennaro-ultimi-momenti-20261204",
+      "title": "Nuovi video rivelano gli Ultimi Momenti di De Gennaro in Ospedale",
+      "payload": "v1-de-gennaro-ultimi-momenti-20261204.generate.json",
+      "segments": 50,
+      "clips": 16,
+      "intro_clips": 5,
+      "epilogue_parts": 18,
+      "epilogue_words_per_part": 120,
+      "estimate": {
+        "clip_seconds": 1253,
+        "bridge_seconds": 160,
+        "epilogue_seconds": 864,
+        "intro_seconds": 45,
+        "total_minutes_estimate": 38.9
+      }
+    },
+    {
+      "key": "v2",
+      "id": "contorno-nuovi-video-20261204",
+      "title": "Nuovi Video di Totuccio Contorno Mentre Uccide De Gennaro CAMBIANO TUTTO!",
+      "payload": "v2-contorno-nuovi-video-20261204.generate.json",
+      "segments": 50,
+      "clips": 16,
+      "intro_clips": 5,
+      "epilogue_parts": 18,
+      "epilogue_words_per_part": 120,
+      "estimate": {
+        "clip_seconds": 1199,
+        "bridge_seconds": 160,
+        "epilogue_seconds": 864,
+        "intro_seconds": 45,
+        "total_minutes_estimate": 38.0
+      }
+    },
+    {
+      "key": "v3",
+      "id": "figlio-riina-reazione-20261204",
+      "title": "Figlio Di Riina Reagisce Alla Morte Di De Gennaro!",
+      "payload": "v3-figlio-riina-reazione-20261204.generate.json",
+      "segments": 50,
+      "clips": 16,
+      "intro_clips": 5,
+      "epilogue_parts": 18,
+      "epilogue_words_per_part": 180,
+      "estimate": {
+        "clip_seconds": 862,
+        "bridge_seconds": 160,
+        "epilogue_seconds": 1296,
+        "intro_seconds": 45,
+        "total_minutes_estimate": 39.6
+      }
+    }
+  ],
+  "overlap": {
+    "v1_v2": {
+      "shared": [
+        "yt_THUUsopcG8Q_3245_3304_v1"
+      ],
+      "count": 1,
+      "pct_of_smaller": 6.2
+    },
+    "v1_v3": {
+      "shared": [],
+      "count": 0,
+      "pct_of_smaller": 0.0
+    },
+    "v2_v3": {
+      "shared": [],
+      "count": 0,
+      "pct_of_smaller": 0.0
+    }
+  }
+}
