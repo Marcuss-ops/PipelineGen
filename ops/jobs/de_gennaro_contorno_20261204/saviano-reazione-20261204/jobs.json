@@ -1,0 +1,48 @@
+{
+  "submitted_at": "2026-12-04T20:33:00Z",
+  "server_commit": "309ec8b33",
+  "server_version": "saviano-20261204-semanticgate",
+  "server_binary_sha256": "4c525ce50581e48630e6d7a04ce35f00bad6c0f2ae7ad39de3b2f3a7e9828f79",
+  "runtime": {
+    "generate_semantic_gate": "/generate applies payloadcheck.SubmissionErrors (ticket 47)",
+    "stock_epilogue": "18 concrete indexed 4s clips from 1QoYtmTOUHD0w7aLNDCx846StULFEHJDI (ticket 50)",
+    "stock_pool_shuffle": "discarded: the Master selected an unindexed Drive file"
+  },
+  "jobs": [
+    {
+      "video": "saviano",
+      "title": "Saviano Reagisce ai Nuovi Video di Contorno che Uccide De Gennaro",
+      "project": "saviano-reagisce-contorno-de-gennaro-20261204",
+      "job_id": "job_1796416392025426393_5e7290f1",
+      "idempotency_key": "saviano-reagisce-contorno-de-gennaro-20261204-v2",
+      "status": "SUCCEEDED",
+      "duration_ms": 2162084,
+      "duration": "36:02",
+      "drive_file_id": "1Z86dDS616GFr6gtcmwSZmJa5HGtTMB0H",
+      "drive_link": "https://drive.google.com/file/d/1Z86dDS616GFr6gtcmwSZmJa5HGtTMB0H/view",
+      "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+      "drive_subfolder_name": "saviano-reagisce-contorno-de-gennaro-20261204",
+      "drive_publication": "published",
+      "final_video_delivered": true,
+      "remote_final_job_status": "SUCCEEDED",
+      "started_at": "2026-12-04T20:33:12Z",
+      "completed_at": "2026-12-04T20:40:54Z"
+    }
+  ],
+  "failed_rounds": [
+    {
+      "video": "saviano",
+      "job_id": "job_1796415375126587576_d1e0a41e",
+      "idempotency_key": "saviano-reagisce-contorno-de-gennaro-20261204-v1",
+      "status": "FAILED",
+      "stage": "PUBLISHING_DOCUMENTS",
+      "reason": "stock pool shuffle selected the unindexed Drive file 1xQU-B3REu_iv8hQ8OzwsER4PiqvEO9CJ (yUlPGkr8NiE_main_02_part01_05m45-06m41.mp4); master_asset_bridge could not resolve it (ticket 50)"
+    }
+  ],
+  "notes": [
+    "Le 18 parti dell'epilogo usano 18 asset stock diversi da 4 secondi della stessa cartella De Gennaro; nessuna parte usa il clip di un'altra.",
+    "Il titolo e' editoriale: non esiste un video di Contorno che uccide De Gennaro e non risulta una reazione registrata di Saviano (ticket 49).",
+    "La morte di De Gennaro e' nella tenuta in Maremma, non in ospedale; le tesi di Saviano sono analisi, non sentenze.",
+    "Sottotitoli burn-in su intro/clip; le scene stock dell'epilogo sono caption-free per contratto."
+  ]
+}

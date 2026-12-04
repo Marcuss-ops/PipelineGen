@@ -1,0 +1,896 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "saviano-reagisce-contorno-de-gennaro-20261204-saviano",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "saviano-reagisce-contorno-de-gennaro-20261204",
+      "project": "saviano-reagisce-contorno-de-gennaro-20261204",
+      "title": "Saviano Reagisce ai Nuovi Video di Contorno che Uccide De Gennaro",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, diretto, vivido e verificabile",
+      "media_mode": "mixed",
+      "style": "Niente teaser o gancio narrato in apertura: il video parte direttamente dai cinque estratti intro con audio originale. Dopo l'intro alterna sempre una clip integrale con audio originale e, subito dopo, una micro-descrizione parlata in italiano di 15-35 parole. Ogni descrizione deve essere concreta, variata e aderente alla trascrizione della clip; attribuisci le tesi a chi le formula, senza aggiungere fatti. Lascia parlare le persone nelle clip. Non esiste un video di Contorno che uccide De Gennaro e non risulta una reazione registrata di Saviano ai 'nuovi video': il titolo è una formula editoriale. Saviano è un giornalista, non un inquirente; le sue ricostruzioni sono analisi e opinioni, non sentenze. De Gennaro è morto il 21 novembre 2026 nella tenuta in Maremma, in circostanze descritte come suicidio. Le accuse della Procura non sono prove. Dopo le clip inserisci soltanto in chiusura l'epilogo lungo, in diciotto parti consecutive, orale e senza ripetere la cronologia.",
+      "source": {
+        "type": "clips",
+        "topic": "Saviano Reagisce ai Nuovi Video di Contorno che Uccide De Gennaro",
+        "source_text": "Compilation documentaria sulle analisi di Roberto Saviano relative a Gianni De Gennaro, Totuccio Contorno e ai 'nuovi video' del caso. Il materiale disponibile di Saviano è un approfondimento sul caso De Gennaro: non è una reazione registrata ai nuovi video di Contorno, e nel catalogo non risulta una tale reazione. Non esiste alcun video che mostri Contorno uccidere De Gennaro: i 'nuovi video' richiamati dal titolo sono intercettazioni, verbali, documenti e servizi giornalistici. De Gennaro è morto il 21 novembre 2026 nella sua tenuta in Maremma, in circostanze descritte dalle autorità come suicidio; la Procura di Caltanissetta lo indagava per depistaggio aggravato in relazione alla strage di via D'Amelio e il GIP aveva respinto la richiesta di domiciliari. Contorno fu arrestato nel 1989 a San Nicola l'Arena per un covo armato, non per l'omicidio di De Gennaro. Saviano collega la vicenda a guerre tra apparati, ricatti, economia mafiosa, distruzione di carte, Prestipino, Eurolink e al conflitto tra Polizia e ROS; sono tesi giornalistiche e ricostruzioni attribuite, non sentenze. Il titolo del video è editoriale e non va presentato come un fatto accertato.",
+        "clip_ids": [
+          "yt_xZBdMoRjtKs_23_74_v1",
+          "yt_xZBdMoRjtKs_104_164_v1",
+          "yt_xZBdMoRjtKs_184_243_v1",
+          "yt_xZBdMoRjtKs_407_464_v1",
+          "yt_xZBdMoRjtKs_508_560_v1",
+          "yt_xZBdMoRjtKs_560_620_v1",
+          "yt_xZBdMoRjtKs_690_750_v1",
+          "yt_xZBdMoRjtKs_941_998_v1",
+          "yt_xZBdMoRjtKs_1130_1190_v1",
+          "yt_xZBdMoRjtKs_1467_1523_v1",
+          "yt_xZBdMoRjtKs_1645_1705_v1",
+          "yt_xZBdMoRjtKs_1817_1874_v1",
+          "7BVZlFKYz3k_main_04_part01",
+          "7BVZlFKYz3k_main_05_part01",
+          "yt_pR91fQFxIy8_1301_1424_v1",
+          "yt_3By8Vxp5VXM_1095_1392_v1"
+        ],
+        "num_clips": 16,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "intro": {
+        "clip_ids": [
+          "yt_xZBdMoRjtKs_23_38_v1",
+          "yt_xZBdMoRjtKs_407_422_v1",
+          "yt_xZBdMoRjtKs_690_705_v1",
+          "yt_xZBdMoRjtKs_941_954_v1",
+          "yt_xZBdMoRjtKs_1817_1832_v1"
+        ],
+        "title": "Apertura — Saviano e il caso De Gennaro",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "script_params": {
+        "target_words": 3100,
+        "min_words": 2000,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "I PM ipotizzano che De Gennaro abbia distrutto carte e silenziato Contorno per coprire i fatti del 1989 e i depistaggi di Via D'Amelio, ma il nesso tra l'89 e il '92 non è mai stato provato da un giudice.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_23_74_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "I PM ipotizzano che De Gennaro abbia distrutto carte e silenziato Contorno per coprire i fatti del 1989 e i depistaggi di Via D'Amelio, ma il nesso tra l'89 e il '92 non è mai stato provato da un giudice.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_23_74_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Ricostruzione della parabola di potere di De Gennaro: dal Nucleo Anticrimine e la DIA alla guida di Polizia, servizi segreti (DIS), Finmeccanica-Leonardo fino alla presidenza di Eurolink.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_104_164_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Ricostruzione della parabola di potere di De Gennaro: dal Nucleo Anticrimine e la DIA alla guida di Polizia, servizi segreti (DIS), Finmeccanica-Leonardo fino alla presidenza di Eurolink.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_104_164_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "De Gennaro conosceva il metodo del pool di Caponnetto: colpire prima la struttura militare ed economica di Cosa Nostra, lasciando sullo sfondo i difficili intrecci politici.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_184_243_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "De Gennaro conosceva il metodo del pool di Caponnetto: colpire prima la struttura militare ed economica di Cosa Nostra, lasciando sullo sfondo i difficili intrecci politici.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_184_243_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Pur uscendo assolto dai processi sui fatti della Scuola Diaz e sulle presunte pressioni all'ex questore Colucci, De Gennaro subisce una grave perdita di credibilità morale per non essersi assunto responsabilità.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_407_464_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Pur uscendo assolto dai processi sui fatti della Scuola Diaz e sulle presunte pressioni all'ex questore Colucci, De Gennaro subisce una grave perdita di credibilità morale per non essersi assunto responsabilità.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_407_464_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Dal luglio 2023 De Gennaro guida Eurolink, consorzio da 15 miliardi di euro per il Ponte sullo Stretto, un'opera già monitorata dalla Direzione Nazionale Antimafia per il rischio di infiltrazioni.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_508_560_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Dal luglio 2023 De Gennaro guida Eurolink, consorzio da 15 miliardi di euro per il Ponte sullo Stretto, un'opera già monitorata dalla Direzione Nazionale Antimafia per il rischio di infiltrazioni.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_508_560_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "De Gennaro costruisce una rete di fiducia attorno all'opera piazzando ex vertici delle istituzioni come Giovanni Salvi all'organismo di vigilanza, Francesco Gratteri alla sicurezza e contattando Guido Longo.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_560_620_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "De Gennaro costruisce una rete di fiducia attorno all'opera piazzando ex vertici delle istituzioni come Giovanni Salvi all'organismo di vigilanza, Francesco Gratteri alla sicurezza e contattando Guido Longo.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_560_620_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Durante un pranzo nell'aprile 2025, il magistrato Prestipino svela a De Gennaro e Gratteri le indagini sulle cosche calabresi interessate al Ponte; i due commentano che finirà come il processo Trattativa.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_690_750_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Durante un pranzo nell'aprile 2025, il magistrato Prestipino svela a De Gennaro e Gratteri le indagini sulle cosche calabresi interessate al Ponte; i due commentano che finirà come il processo Trattativa.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_690_750_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Le intercettazioni svelano i metodi clandestini usati da De Gennaro: documenti di Contorno bruciati, copie salvate su un PC mai connesso a internet, telefoni lasciati fuori dai terrazzi e pizzini.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_941_998_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Le intercettazioni svelano i metodi clandestini usati da De Gennaro: documenti di Contorno bruciati, copie salvate su un PC mai connesso a internet, telefoni lasciati fuori dai terrazzi e pizzini.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_941_998_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "Giornalisti come Bolzoni, l'avvocato Repici e lo stesso GIP evidenziano un vuoto probatorio: l'inchiesta non dimostra alcun nesso concreto tra De Gennaro, la gestione Contorno dell'89 e il depistaggio di Via D'Amelio.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1130_1190_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Giornalisti come Bolzoni, l'avvocato Repici e lo stesso GIP evidenziano un vuoto probatorio: l'inchiesta non dimostra alcun nesso concreto tra De Gennaro, la gestione Contorno dell'89 e il depistaggio di Via D'Amelio.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1130_1190_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "L'indagine riapre la faida mai sopita tra la Polizia di De Gennaro e i Carabinieri del ROS di Mario Mori sulla cattura di Riina, con l'ambigua figura di Pacetto che mantiene rapporti con entrambi.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1467_1523_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "L'indagine riapre la faida mai sopita tra la Polizia di De Gennaro e i Carabinieri del ROS di Mario Mori sulla cattura di Riina, con l'ambigua figura di Pacetto che mantiene rapporti con entrambi.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1467_1523_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-11",
+            "kind": "clip",
+            "topic": "De Gennaro aveva gestito per decenni i rapporti con i giornalisti orientando le narrazioni, ma con la diffusione incontrollata delle intercettazioni nel 2026 quello schermo protettivo crolla.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1645_1705_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "De Gennaro aveva gestito per decenni i rapporti con i giornalisti orientando le narrazioni, ma con la diffusione incontrollata delle intercettazioni nel 2026 quello schermo protettivo crolla.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1645_1705_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-12",
+            "kind": "clip",
+            "topic": "Nelle ultime intercettazioni, De Gennaro denuncia una costruzione accusatoria cucita a strati ('vestizione da sposa') e accusa i PM di voler riscrivere la storia d'Italia senza conoscerne i meccanismi.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1817_1874_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Nelle ultime intercettazioni, De Gennaro denuncia una costruzione accusatoria cucita a strati ('vestizione da sposa') e accusa i PM di voler riscrivere la storia d'Italia senza conoscerne i meccanismi.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1817_1874_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-13",
+            "kind": "clip",
+            "topic": "Il suicidio di De Gennaro e l'accusa di depistaggio aggravato",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_04_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Il suicidio di De Gennaro e l'accusa di depistaggio aggravato",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_04_part01"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-14",
+            "kind": "clip",
+            "topic": "Le due contestazioni dei PM e il mistero dell'Agenda Rossa",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_05_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Le due contestazioni dei PM e il mistero dell'Agenda Rossa",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_05_part01"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-15",
+            "kind": "clip",
+            "topic": "Spiegazione di come la maggioranza corleonese nella Commissione decidesse ed eseguisse gli omicidi senza nemmeno convocare o informare Stefano Bontate, con l'avallo silenzioso di Michele Greco.",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_1301_1424_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Spiegazione di come la maggioranza corleonese nella Commissione decidesse ed eseguisse gli omicidi senza nemmeno convocare o informare Stefano Bontate, con l'avallo silenzioso di Michele Greco.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_1301_1424_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Il nodo centrale dell'inchiesta: il ritorno clandestino e armato di Contorno a Palermo nel 1989 sotto la gestione di La Barbera e De Gennaro, il sospetto coinvolgimento negli omicidi contro i Corleonesi, i ricatti incrociati e il misterioso furto di un hard disk con le intercettazioni.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1095_1392_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Il nodo centrale dell'inchiesta: il ritorno clandestino e armato di Contorno a Palermo nel 1989 sotto la gestione di La Barbera e De Gennaro, il sospetto coinvolgimento negli omicidi contro i Corleonesi, i ricatti incrociati e il misterioso furto di un hard disk con le intercettazioni.",
+            "source_text": "Descrivi in 15-35 parole la clip appena vista, usando soltanto la trascrizione e le parole effettivamente pronunciate. Scrivi una frase concreta, varia e aderente all'audio; attribuisci ogni tesi o accusa a chi la formula e non aggiungere fatti esterni. Lascia parlare la clip.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1095_1392_v1"
+            ],
+            "target_words": 25,
+            "min_words": 20,
+            "max_words": 35
+          },
+          {
+            "id": "epilogo-finale-01",
+            "kind": "outro",
+            "topic": "Epilogo 1/18 — Cosa sono davvero i 'nuovi video'",
+            "source_text": "Chiarisci che non esiste alcun video di Totuccio Contorno che uccide Gianni De Gennaro: i materiali richiamati dal titolo sono atti, intercettazioni, documenti e analisi giornalistiche. Spiega perché il titolo è una formula editoriale. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-02",
+            "kind": "outro",
+            "topic": "Epilogo 2/18 — Chi è Saviano e che cosa può affermare",
+            "source_text": "Presenta Roberto Saviano come giornalista e scrittore, non come inquirente o testimone diretto. Le sue ricostruzioni sul caso De Gennaro sono analisi e opinioni, non sentenze. Attribuisci ogni tesi a lui. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-03",
+            "kind": "outro",
+            "topic": "Epilogo 3/18 — La morte di De Gennaro",
+            "source_text": "Ricostruisci soltanto ciò che le fonti attestano: De Gennaro è morto il 21 novembre 2026 nella sua tenuta in Maremma, in circostanze descritte dalle autorità come suicidio. Non collocare la morte in ospedale e non inventare dettagli. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-04",
+            "kind": "outro",
+            "topic": "Epilogo 4/18 — L'inchiesta di Caltanissetta",
+            "source_text": "Spiega il procedimento di Caltanissetta per depistaggio aggravato in relazione a via D'Amelio. Distingui le accuse della Procura dalle decisioni del GIP e dalle sentenze. Le accuse non sono prove. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-05",
+            "kind": "outro",
+            "topic": "Epilogo 5/18 — Il ruolo di Contorno",
+            "source_text": "Chiarisci chi era Salvatore Totuccio Contorno: un pentito ascoltato al maxiprocesso, arrestato nel 1989 a San Nicola l'Arena per un covo armato, non per l'omicidio di De Gennaro. Non attribuirgli un ruolo che le fonti non provano. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-06",
+            "kind": "outro",
+            "topic": "Epilogo 6/18 — Intercettazioni e documenti, non riprese",
+            "source_text": "Spiega che i 'nuovi video' sono in realtà intercettazioni ambientali, verbali, documenti e servizi giornalistici. Non sono la registrazione di un omicidio. Questa distinzione è il centro editoriale del video. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-07",
+            "kind": "outro",
+            "topic": "Epilogo 7/18 — La tesi sul deep state",
+            "source_text": "Esponi la lettura di Saviano sulle guerre tra apparati, sui ricatti e sul peso dell'economia mafiosa. È una tesi giornalistica, non un accertamento giudiziario. Attribuiscila a lui e non presentarla come fatto. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-08",
+            "kind": "outro",
+            "topic": "Epilogo 8/18 — La distruzione delle carte",
+            "source_text": "Riassumi l'ipotesi dei PM secondo cui De Gennaro avrebbe distrutto documenti e condizionato Contorno. Distingui l'ipotesi investigativa da ciò che un giudice ha accertato. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-09",
+            "kind": "outro",
+            "topic": "Epilogo 9/18 — Il pranzo con Prestipino",
+            "source_text": "Ricostruisci il pranzo dell'aprile 2025 in cui il magistrato Michele Prestipino avrebbe rivelato a De Gennaro e Gratteri le indagini riservate. Attribuisci la ricostruzione alle fonti e non aggiungere dettagli. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-10",
+            "kind": "outro",
+            "topic": "Epilogo 10/18 — La faida tra Polizia e ROS",
+            "source_text": "Spiega il contesto storico del conflitto tra la Polizia di De Gennaro e i Carabinieri del ROS di Mario Mori. È un contesto, non la prova di un complotto. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-11",
+            "kind": "outro",
+            "topic": "Epilogo 11/18 — Potere, Ponte e conflitti di interesse",
+            "source_text": "Esponi la tesi di Saviano sulla rete di potere attorno a De Gennaro, dal ruolo in Eurolink per il Ponte sullo Stretto ai rapporti con le istituzioni. Distingui analisi e accuse. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-12",
+            "kind": "outro",
+            "topic": "Epilogo 12/18 — I giornalisti e la narrazione",
+            "source_text": "Riassumi la tesi secondo cui De Gennaro avrebbe gestito per decenni i rapporti con i giornalisti orientando le narrazioni. È una ricostruzione attribuita, non una confessione. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-13",
+            "kind": "outro",
+            "topic": "Epilogo 13/18 — La parabola di De Gennaro",
+            "source_text": "Ricostruisci la carriera di De Gennaro dal Nucleo Anticrimine alla DIA, alla guida della Polizia e dei servizi, fino al G8 di Genova. Ricorda anche le assoluzioni e le ombre che restano. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-14",
+            "kind": "outro",
+            "topic": "Epilogo 14/18 — Il vuoto probatorio",
+            "source_text": "Spiega perché giornalisti, avvocati e lo stesso GIP hanno parlato di un vuoto probatorio: l'inchiesta non dimostra il nesso tra il 1989 e il 1992. Non colmare quel vuoto con ipotesi. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-15",
+            "kind": "outro",
+            "topic": "Epilogo 15/18 — Il titolo e la responsabilità editoriale",
+            "source_text": "Chiarisci che 'Saviano reagisce' è una formula editoriale: nel materiale disponibile non risulta una reazione registrata di Saviano ai nuovi video di Contorno. Spiega come il video usa invece la sua analisi del caso. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-16",
+            "kind": "outro",
+            "topic": "Epilogo 16/18 — 'Contorno che uccide': ciò che il titolo non può dire",
+            "source_text": "Ripeti con chiarezza che non esiste un video di Contorno mentre uccide De Gennaro e che nessuna fonte lo sostiene. Spiega perché il titolo è provocatorio e perché la narrazione non deve trasformarlo in un fatto. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-17",
+            "kind": "outro",
+            "topic": "Epilogo 17/18 — Ciò che resta non accertato",
+            "source_text": "Elenca gli elementi che restano non accertati: la dinamica esatta della morte, eventuali mandanti, i retroscena e il nesso con le stragi. Non riempire le lacune con congetture. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          },
+          {
+            "id": "epilogo-finale-18",
+            "kind": "outro",
+            "topic": "Epilogo 18/18 — Conclusione sobria",
+            "source_text": "Chiudi distinguendo fatti documentati, atti giudiziari, intercettazioni e opinioni giornalistiche. Evita insinuazioni e non lanciare un nuovo gancio. Scrivi circa 150 parole.",
+            "target_words": 150,
+            "min_words": 80,
+            "max_words": 200
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 16,
+            "scene_id": "epilogo-finale-01",
+            "asset_id": "yt_pR91fQFxIy8_0_4_v1",
+            "name": "Maxiprocesso V Contorno 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 17,
+            "scene_id": "epilogo-finale-02",
+            "asset_id": "yt_pR91fQFxIy8_12_16_v1",
+            "name": "Maxiprocesso V Contorno 00 00 12 00 00 16",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 18,
+            "scene_id": "epilogo-finale-03",
+            "asset_id": "yt_pR91fQFxIy8_24_28_v1",
+            "name": "Maxiprocesso V Contorno 00 00 24 00 00 28",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 19,
+            "scene_id": "epilogo-finale-04",
+            "asset_id": "yt_pR91fQFxIy8_36_40_v1",
+            "name": "Maxiprocesso V Contorno 00 00 36 00 00 40",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 20,
+            "scene_id": "epilogo-finale-05",
+            "asset_id": "yt_pR91fQFxIy8_48_52_v1",
+            "name": "Maxiprocesso V Contorno 00 00 48 00 00 52",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 21,
+            "scene_id": "epilogo-finale-06",
+            "asset_id": "yt_Qjvt-waE_go_0_4_v1",
+            "name": "Interrogatorio Contorno 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 22,
+            "scene_id": "epilogo-finale-07",
+            "asset_id": "yt_Qjvt-waE_go_12_16_v1",
+            "name": "Interrogatorio Contorno 00 00 12 00 00 16",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 23,
+            "scene_id": "epilogo-finale-08",
+            "asset_id": "yt_Qjvt-waE_go_24_28_v1",
+            "name": "Interrogatorio Contorno 00 00 24 00 00 28",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 24,
+            "scene_id": "epilogo-finale-09",
+            "asset_id": "yt_Qjvt-waE_go_36_40_v1",
+            "name": "Interrogatorio Contorno 00 00 36 00 00 40",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 25,
+            "scene_id": "epilogo-finale-10",
+            "asset_id": "yt_hgLYUlIUM8Y_0_4_v1",
+            "name": "Contorno trasferito 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 26,
+            "scene_id": "epilogo-finale-11",
+            "asset_id": "yt_hgLYUlIUM8Y_16_20_v1",
+            "name": "Contorno trasferito 00 00 16 00 00 20",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 27,
+            "scene_id": "epilogo-finale-12",
+            "asset_id": "yt_hgLYUlIUM8Y_32_36_v1",
+            "name": "Contorno trasferito 00 00 32 00 00 36",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 28,
+            "scene_id": "epilogo-finale-13",
+            "asset_id": "yt_hgLYUlIUM8Y_48_52_v1",
+            "name": "Contorno trasferito 00 00 48 00 00 52",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 29,
+            "scene_id": "epilogo-finale-14",
+            "asset_id": "yt_h3DQGJ1AfR0_0_4_v1",
+            "name": "Contorno intervista 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 30,
+            "scene_id": "epilogo-finale-15",
+            "asset_id": "yt_h3DQGJ1AfR0_600_604_v1",
+            "name": "Contorno intervista 00 10 00 00 10 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 31,
+            "scene_id": "epilogo-finale-16",
+            "asset_id": "yt_h3DQGJ1AfR0_1200_1204_v1",
+            "name": "Contorno intervista 00 20 00 00 20 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 32,
+            "scene_id": "epilogo-finale-17",
+            "asset_id": "yt_h3DQGJ1AfR0_1800_1804_v1",
+            "name": "Contorno intervista 00 30 00 00 30 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          },
+          {
+            "index": 33,
+            "scene_id": "epilogo-finale-18",
+            "asset_id": "yt_h3DQGJ1AfR0_2400_2404_v1",
+            "name": "Contorno intervista 00 40 00 00 40 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000
+          }
+        ],
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "saviano-reagisce-contorno-de-gennaro-20261204"
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "outro": {
+        "clip_ids": [
+          "yt_THUUsopcG8Q_3074_3088_v1"
+        ],
+        "title": "Coda visiva muta — le domande aperte",
+        "playback": {
+          "audio_mode": "silence",
+          "source_in_ms": 0,
+          "source_out_ms": 12000
+        }
+      }
+    }
+  ]
+}

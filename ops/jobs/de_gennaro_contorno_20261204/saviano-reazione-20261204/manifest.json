@@ -1,0 +1,22 @@
+{
+  "generated": "2026-12-04",
+  "segment_cap": 50,
+  "project": "saviano-reagisce-contorno-de-gennaro-20261204",
+  "title": "Saviano Reagisce ai Nuovi Video di Contorno che Uccide De Gennaro",
+  "payload": "saviano-reagisce-contorno-de-gennaro-20261204.generate.json",
+  "segments": 50,
+  "clips": 16,
+  "intro_clips": 5,
+  "epilogue_parts": 18,
+  "epilogue_words_per_part": 150,
+  "epilogue_stock_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+  "epilogue_stock_mode": "concrete-indexed-clips",
+  "epilogue_stock_bindings": 18,
+  "estimate": {
+    "clip_seconds": 1213,
+    "bridge_seconds": 160,
+    "epilogue_seconds": 1080,
+    "intro_seconds": 45,
+    "total_minutes_estimate": 41.8
+  }
+}
