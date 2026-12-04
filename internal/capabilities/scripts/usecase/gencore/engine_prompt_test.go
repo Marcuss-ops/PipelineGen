@@ -275,14 +275,14 @@ func TestEnginePrompt_SegmentEvidenceReachesMatchingSegmentBlock(t *testing.T) {
 					SegmentID: "segment-one",
 					ClipIDs:   []string{"clip-one"},
 					Clips: map[string]scriptpkg.ClipDetail{
-						"clip-one": {Name: "First clip", Transcript: "TRANSCRIPT_SENTINEL_ONE"},
+						"clip-one": {Name: "First clip", Transcript: "TRANSCRIPT_SENTINEL_ONE and then the witness described the meeting in detail"},
 					},
 				},
 				{
 					SegmentID: "segment-two",
 					ClipIDs:   []string{"clip-two"},
 					Clips: map[string]scriptpkg.ClipDetail{
-						"clip-two": {Name: "Second clip", Transcript: "TRANSCRIPT_SENTINEL_TWO"},
+						"clip-two": {Name: "Second clip", Transcript: "TRANSCRIPT_SENTINEL_TWO and then the witness described the meeting in detail"},
 					},
 				},
 			},

@@ -1,6 +1,6 @@
 # V11 arresto: copione finale contiene affermazioni non affidabili
 
-**Status:** FIXED IN CODE (guard incipit adiacenti) — artifact da revisionare
+**Status:** FIXED IN CODE + DB BONIFIED (2026-12-04) — artifact da revisionare
 **Priority:** P1
 **Area:** Script generation / groundedness editoriale
 **Observed:** 2026-12-04
@@ -23,3 +23,13 @@ Revisionare e verificare ogni affermazione con fonti affidabili prima di usare o
 ## Esito tecnico
 
 Rendering completato: 22/22 localized render riusciti; file pubblicato su Drive. Ticket aperto per la qualità editoriale, separato dal successo tecnico del job.
+
+## Bonifica e prevenzione (2026-12-04)
+
+- La riga `Michela Greco, capocommissione.` (confidenza 0,756, quindi sopra il
+  filtro 0,65) è stata quarantinata insieme alle altre 208 righe inaffidabili;
+  vedi `ops/jobs/de_gennaro_contorno_20261204/db-cleanup-20261204/README.md`.
+- Il gate canonico pre-prompt (`gencore/source_text_canonical.go`) blocca testi
+  strutturalmente corrotti e omette i transcript sotto 10 parole: un frammento
+  ASR non può più essere citato come fatto. La correttezza dei nomi resta
+  responsabilità editoriale (`required_facts`, revisione umana).

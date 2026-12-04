@@ -264,11 +264,15 @@ func buildSegmentBody(plan *scriptpkg.ResolvedGenerationPlan) string {
 					if detail.Name != "" {
 						fmt.Fprintf(&b, " (%s)", detail.Name)
 					}
-					if detail.Description != "" {
-						fmt.Fprintf(&b, "\n  Description: %s", clipEvidenceField(detail.Description))
+					if description := canonicalEvidenceDescription(detail.Description); description != "" {
+						fmt.Fprintf(&b, "\n  Description: %s", clipEvidenceField(description))
 					}
-					if detail.Transcript != "" {
-						fmt.Fprintf(&b, "\n  Transcript: %s", clipEvidenceField(detail.Transcript))
+					// A transcript is evidence only when it is canonical and long
+					// enough to carry a claim. Short ASR fragments are dropped
+					// here instead of being offered to the model as citable text;
+					// the description and the segment brief keep the grounding.
+					if transcript, _ := canonicalEvidenceTranscript(detail.Transcript); transcript != "" {
+						fmt.Fprintf(&b, "\n  Transcript: %s", clipEvidenceField(transcript))
 					}
 					b.WriteByte('\n')
 				}

@@ -1,6 +1,6 @@
 # V10 carte: copione finale generico e non affidabile
 
-**Status:** FIXED IN CODE (guard incipit adiacenti) — artifact da revisionare
+**Status:** FIXED IN CODE + DB BONIFIED (2026-12-04) — artifact da revisionare
 **Priority:** P1
 **Area:** Script generation / groundedness editoriale
 **Observed:** 2026-12-04
@@ -23,3 +23,16 @@ Revisione umana del copione prima di usare l'artifact. Per il prossimo tentativo
 ## Esito tecnico
 
 Rendering completato: 22/22 localized render riusciti; file pubblicato su Drive. Ticket aperto per la qualità editoriale, separato dal successo tecnico del job.
+
+## Bonifica e prevenzione (2026-12-04)
+
+- Le tracce ASR che avevano prodotto le frasi inventate sono state messe in
+  quarantena (`is_current=0`) e i loro asset riacquisiti solo in modo
+  controllato. Dettaglio, numeri e rollback in
+  `ops/jobs/de_gennaro_contorno_20261204/db-cleanup-20261204/README.md`.
+- Nuovo gate canonico prima dell'iniezione nel prompt
+  (`gencore/source_text_canonical.go`): un `source_text` con encoding rotto,
+  placeholder, marcatori di prompt o ripetizioni degeneri fallisce chiuso prima
+  di qualsiasi chiamata al modello; i transcript di evidenza sotto
+  `MinEvidenceTranscriptWords` (10) vengono omessi invece di essere offerti come
+  citazione. Test: `source_text_canonical_test.go`.

@@ -38,6 +38,9 @@ func (e *Engine) resolveGenerationInputs(plan *scriptpkg.ResolvedGenerationPlan)
 	if err != nil {
 		return nil, err
 	}
+	if err := ValidateSourceText("plan source", sourceText); err != nil {
+		return nil, err
+	}
 	in := &generationInputs{
 		title:          plan.Title,
 		topic:          plan.Topic,

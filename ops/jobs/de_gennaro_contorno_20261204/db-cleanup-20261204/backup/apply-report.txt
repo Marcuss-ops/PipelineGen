@@ -1,0 +1,140 @@
+=== BEFORE ===
+current_transcripts
+8937
+(1 row)
+current_originals
+1923
+(1 row)
+=== MANIFEST ===
+manifest_exit=0 rows=209
+=== APPLY ===
+BEGIN
+UPDATE 208
+ remaining_unreliable_current_originals 
+----------------------------------------
+                                      0
+(1 row)
+
+COMMIT
+apply_exit=0
+=== VERIFY ===
+ current_low_confidence_originals 
+----------------------------------
+                                0
+(1 row)
+
+ current_known_mis_transcriptions 
+----------------------------------
+                                1
+(1 row)
+
+ qjvt_current_transcript_rows 
+------------------------------
+                           50
+(1 row)
+
+ quarantined_rows_kept 
+-----------------------
+                    64
+(1 row)
+
+ assets_without_current_transcript 
+-----------------------------------
+                                 7
+(1 row)
+
+=== ROUND 2 BACKUP ===
+backup_exit=0 rows=1
+=== ROUND 2 MANIFEST ===
+manifest_exit=0 rows=1
+=== ROUND 2 APPLY ===
+BEGIN
+UPDATE 1
+COMMIT
+apply_exit=0
+=== VERIFY ===
+ current_low_confidence_originals 
+----------------------------------
+                                0
+(1 row)
+
+ current_known_mis_transcriptions 
+----------------------------------
+                                0
+(1 row)
+
+ total_text_tracks 
+-------------------
+             10024
+(1 row)
+
+ unreliable_assets_with_current_transcript 
+-------------------------------------------
+                                        60
+(1 row)
+
+ quarantined_by_this_cleanup 
+-----------------------------
+                         221
+(1 row)
+
+=== VERIFY (fixed) ===
+ current_low_confidence_originals 
+----------------------------------
+                                0
+(1 row)
+
+ current_known_mis_transcriptions 
+----------------------------------
+                                0
+(1 row)
+
+ total_text_tracks 
+-------------------
+             10024
+(1 row)
+
+ unreliable_assets_with_current_transcript 
+-------------------------------------------
+                                        60
+(1 row)
+
+ quarantined_transcript_rows_today 
+-----------------------------------
+                               221
+(1 row)
+
+=== ROUND 2 MANIFEST ROW ===
+id,asset_id,language_code,is_original,confidence,quarantine_reason,text_preview
+8399,yt_Qjvt-waE_go_16_20_v1,id,0,-1.0000,poisoned_translation_only,Pippo Callef 10-12 euro
+=== ROUND 1 SCOPE ===
+rows=208 assets=26
+=== ROUND 1 REASONS ===
+      4 known_mis_transcription
+     22 low_confidence
+    182 translation_of_unreliable_source
+ current_low_confidence_originals 
+----------------------------------
+                                0
+(1 row)
+
+ current_known_mis_transcriptions 
+----------------------------------
+                                0
+(1 row)
+
+ total_text_tracks 
+-------------------
+             10024
+(1 row)
+
+ unreliable_assets_with_current_transcript 
+-------------------------------------------
+                                         0
+(1 row)
+
+ quarantined_transcript_rows_today 
+-----------------------------------
+                               221
+(1 row)
+

@@ -360,6 +360,12 @@ func (e *Engine) generateSegment(
 	if segmentReq.SourceText == "" {
 		segmentReq.SourceText = cleanSegmentSourceText(req.SourceText)
 	}
+	// Canonical gate: a brief carrying encoding damage, template leftovers or
+	// prompt-control tokens is not evidence. Fail the segment before any
+	// inference call instead of teaching the model from a corrupted text.
+	if err := ValidateSourceText("segment source_text", segmentReq.SourceText); err != nil {
+		return segmentOutput{index: index, err: err}
+	}
 	segmentReq.ClipIDs = append([]string(nil), segment.ClipIDs...)
 	// P1-5 (anti-muda): repair suffix must NOT accumulate. Keep the
 	// first-attempt base so retry N renders base+suffix instead of

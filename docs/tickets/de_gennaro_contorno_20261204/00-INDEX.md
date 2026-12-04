@@ -93,3 +93,19 @@ retention spenta; 18 `duration_ms` riallineati con `ffprobe` in
 
 Restano operativi (non di codice): rerun live dei job e pulizia delle
 trascrizioni ASR storiche nel DB.
+
+## Bonifica DB ASR + gate canonico — 2026-12-04
+
+- **DB**: 209 righe di transcript inaffidabili messe in quarantena
+  (`is_current=0`, nessuna cancellazione) su 26 asset; 22 originali sotto la
+  soglia di confidenza 0,65, 4 trascrizioni errate documentate, 183 traduzioni
+  derivate. Backup CSV, manifest con motivazione, script idempotente e rollback
+  in `ops/jobs/de_gennaro_contorno_20261204/db-cleanup-20261204/`.
+  Verifica: 0 originali correnti sotto 0,65, 0 righe correnti con testo errato,
+  totale righe invariato (10.024).
+- **Codice**: gate `gencore/source_text_canonical.go` applicato prima
+  dell'iniezione nel prompt. `source_text` corrotto (UTF-8 non valido, caratteri
+  di controllo, mojibake, placeholder, marcatori `system:`/`assistant:`,
+  ripetizioni degeneri) fallisce chiuso; i transcript di evidenza sotto 10
+  parole vengono omessi. Test: `source_text_canonical_test.go` (7 test, tutti
+  verdi).
