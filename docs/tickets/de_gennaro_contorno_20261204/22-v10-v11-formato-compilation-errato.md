@@ -1,6 +1,6 @@
 # V10/V11: formato consegnato diverso dalla compilation richiesta
 
-**Status:** OPEN — rerun corretto in lavorazione
+**Status:** FIXED IN CODE (payloadlint --mode=compilation + template canonico) — rerun corretto in lavorazione
 **Priority:** P1
 **Area:** Script generation / compilazione clip / sottotitoli
 **Observed:** 2026-12-04

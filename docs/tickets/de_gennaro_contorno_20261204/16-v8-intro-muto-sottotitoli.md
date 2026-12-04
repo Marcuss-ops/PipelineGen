@@ -1,6 +1,6 @@
 # Intro con clip mute e burn-in sottotitoli: NO_SPEECH in fase di render
 
-**Status:** OPEN — blocco latente dei v8
+**Status:** FIXED IN CODE — live rerun pending
 **Priority:** P2
 **Area:** Cliprender / fixed media + sottotitoli
 **Observed:** 2026-12-04
@@ -42,7 +42,21 @@ l'errore intro è presente nei log e va risolto in modo indipendente.
   in preflight con `NO_SPEECH` prima della generazione), invece di far fallire
   l'intero job a `RENDERING_VIDEO`.
 
+## Correzione nel codice (2026-12-04)
+
+- `LocalizedRenderInput.FixedMedia` distingue intro/outro dai clip generati.
+- Per una fixed media il cui ASR completa senza parlato, il localized render
+  ora produce comunque il clip certificato con `DisableSubtitleBurn=true`
+  invece di far fallire l'intero job. I media generati restano fail-closed.
+- Il plan builder e `LocalizedClipPlan.Validate` non richiedono più tracce
+  testuali quando il burn-in è disattivato, quindi un render pulito non
+  dipende da una trascrizione che non esiste.
+- Test: `TestLocalizedRenderEnqueuer_FixedMediaNoSpeechRendersClean`,
+  `TestPlanBuilder_DisabledSubtitleBurnResolvesNoTracks`,
+  `TestValidate_AcceptsDisabledSubtitleBurnWithoutTracks`.
+
 ## Esito
 
-Nessun video finale. Il blocco è indipendente dai ticket 14/15 e va risolto
-prima di considerare concluso un rerun dei due v8.
+Nessun video finale dai v8. La correzione strutturale è pronta; resta da
+eseguire un rerun live e verificare che l'intro muta produca il frammento
+certificato.

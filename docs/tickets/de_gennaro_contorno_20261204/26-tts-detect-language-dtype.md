@@ -1,6 +1,6 @@
 # TTS Remy: verifica lingua in 503 per `detect_language` su path
 
-**Status:** CLOSED — fix attivo; v2e ha usato Remy senza fallback
+**Status:** CLOSED — fast path reale (ndarray decodificato); v2e ha usato Remy senza fallback
 **Priority:** P1
 **Area:** TTS / Edge bridge / voice language verification
 **Observed:** 2026-12-04

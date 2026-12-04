@@ -1,6 +1,6 @@
 # V10 carte: copione finale generico e non affidabile
 
-**Status:** OPEN — artifact da revisionare
+**Status:** FIXED IN CODE (guard incipit adiacenti) — artifact da revisionare
 **Priority:** P1
 **Area:** Script generation / groundedness editoriale
 **Observed:** 2026-12-04

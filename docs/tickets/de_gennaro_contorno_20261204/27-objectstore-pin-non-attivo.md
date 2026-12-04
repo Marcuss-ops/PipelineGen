@@ -1,6 +1,6 @@
 # Objectstore: pin dei font non attivo sull'immagine in esecuzione
 
-**Status:** MITIGATED — retention disabilitata a runtime; pin ancora assente
+**Status:** MITIGATED + SELF-HEAL IN CODE — pin ancora da attivare con l'immagine nuova
 **Priority:** P1
 **Area:** Objectstore / retention / font condivisi
 **Observed:** 2026-12-04

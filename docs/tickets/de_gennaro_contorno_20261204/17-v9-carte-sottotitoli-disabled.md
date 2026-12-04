@@ -1,6 +1,6 @@
 # V9 carte: localized render richiede la traccia IT anche con burn-in disattivato
 
-**Status:** OPEN — blocco render
+**Status:** FIXED IN CODE — live rerun pending
 **Priority:** P1
 **Area:** Cliprender / text tracks
 **Observed:** 2026-12-04
@@ -38,7 +38,20 @@ Nel v10 sostituire la clip con un asset verificato via API operatore: trascrizio
 - Le 6 tracce corrotte sono state marcate `is_current=0`; il v11 rigenererà
   `it` al render.
 
+## Correzione definitiva nel codice (2026-12-04)
+
+- Con `output.render.subtitles.enabled=false` il localized render non chiama
+  più `ensureDatabaseSubtitles`: niente ASR e niente materializzazione della
+  traccia tradotta per un clip che non brucia testo.
+- In modalità no-burn il plan builder non risolve alcuna traccia e
+  `LocalizedClipPlan.Validate` non le richiede.
+- Test: `TestLocalizedRenderEnqueuer_SubtitleOptOutSkipsTrackMaterialization`,
+  `TestPlanBuilder_DisabledSubtitleBurnResolvesNoTracks`,
+  `TestValidate_AcceptsDisabledSubtitleBurnWithoutTracks`.
+- I payload correnti `carte v2g/v2h` passano il preflight; il vecchio shape
+  `120/110/135` viene ora rifiutato con `SEGMENT_BOUNDS_TOO_TIGHT`.
+
 ## Esito
 
-Nessun video finale prodotto dal job. Correzione in codice pronta; v11 da
-verificare fino alla consegna.
+Nessun video finale prodotto dal v9. La correzione strutturale è pronta; resta
+il rerun live del payload carte.

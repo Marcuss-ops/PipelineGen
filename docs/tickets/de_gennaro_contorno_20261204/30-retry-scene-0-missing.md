@@ -1,6 +1,6 @@
 # Compilation carte v2d: retry senza la scena 0 dopo il timeout TTS
 
-**Status:** OPEN
+**Status:** FIXED IN CODE — replay dello snapshot pre-TTS nel coordinator; rerun live pendente
 **Priority:** P1
 **Area:** Script generation / durable run retry / scene coordinator
 **Observed:** 2026-12-04T14:42–14:43Z

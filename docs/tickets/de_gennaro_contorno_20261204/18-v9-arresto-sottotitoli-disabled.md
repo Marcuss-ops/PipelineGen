@@ -1,6 +1,6 @@
 # V9 arresto: localized render richiede la traccia IT anche con burn-in disattivato
 
-**Status:** OPEN — blocco render
+**Status:** FIXED IN CODE — live rerun pending
 **Priority:** P1
 **Area:** Cliprender / text tracks
 **Observed:** 2026-12-04
@@ -36,7 +36,18 @@ Nel v10 sostituire la clip con un asset verificato via API operatore: trascrizio
 - Le 6 tracce `es/hr/bn` sono state marcate `is_current=0`; il v11 arresto le
   sta rigenerando in `it` durante il render.
 
+## Correzione definitiva nel codice (2026-12-04)
+
+- Con `output.render.subtitles.enabled=false` il localized render non chiama
+  più `ensureDatabaseSubtitles`: niente ASR e niente materializzazione della
+  traccia tradotta per un clip che non brucia testo.
+- In modalità no-burn il plan builder non risolve alcuna traccia e
+  `LocalizedClipPlan.Validate` non le richiede.
+- Test: `TestLocalizedRenderEnqueuer_SubtitleOptOutSkipsTrackMaterialization`,
+  `TestPlanBuilder_DisabledSubtitleBurnResolvesNoTracks`,
+  `TestValidate_AcceptsDisabledSubtitleBurnWithoutTracks`.
+
 ## Esito
 
-Nessun video finale prodotto dal job. Correzione in codice pronta; v11 in
-esecuzione.
+Nessun video finale prodotto dal v9. La correzione strutturale è pronta; il
+payload arresto v2e già consegnato resta valido e passa il nuovo preflight.

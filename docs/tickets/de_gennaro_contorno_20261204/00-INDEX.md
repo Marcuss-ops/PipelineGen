@@ -45,7 +45,44 @@ Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `
 - [31-remy-language-mismatch-carte-v2e.md](31-remy-language-mismatch-carte-v2e.md)
 - [32-carte-v2e-audio-window-clip-13.md](32-carte-v2e-audio-window-clip-13.md)
 - [33-carte-v2f-localized-duration-final-job.md](33-carte-v2f-localized-duration-final-job.md)
-- [29-carte-tts-timeout.md](29-carte-tts-timeout.md)
-- [30-carte-scena-mancante-al-retry.md](30-carte-scena-mancante-al-retry.md)
-- [31-carte-audio-window-451ms.md](31-carte-audio-window-451ms.md)
-- [32-carte-localized-clip-duration.md](32-carte-localized-clip-duration.md)
+- [34-carte-v2g-tts-fallback-timeout.md](34-carte-v2g-tts-fallback-timeout.md)
+
+## Correzioni strutturali di codice — 2026-12-04
+
+I sei difetti ricorrenti sono stati corretti alla radice: i job v2e/v2h restano le
+consegne, queste patch eliminano i workaround nei payload.
+
+1. **Retry senza scena 0** (ticket 30) — `runner_scene_text_snapshot_replay.go`:
+   il retry che riusa lo snapshot pre-TTS lo ripopola nel coordinator della nuova
+   attempt (stessa preparazione di `emit`) prima di `scene_ready_wait`. Test:
+   `runner_scene_text_snapshot_replay_test.go`.
+2. **Gate lingua TTS** (26/29/31/34) — `scripts/bridges/edge_tts_bridge/server.py`
+   decodifica solo i primi 10 s a 16 kHz (`_language_sample`) e passa l'ndarray a
+   `detect_language`; il fallback legacy trascrive lo stesso campione, mai il file
+   intero. I 422 restano non-retryable lato Go (`ErrSynthesizeRejected` →
+   `PipelineError{Retryable:false}`), quindi non si moltiplica più 3×3.
+   Test: `test_tts_language_detection_sample.py`, `test_tts_language_gate.py`.
+3. **Durate clip fisse** (28/32/33) — `resolveFinalJobFixedMediaAsset` confronta la
+   durata resa con la finestra richiesta/probata (`requestedDurationMS`), non con
+   il `duration_ms` arrotondato del catalogo, e pubblica la durata certificata
+   della resa. Test: `final_job_fixed_clip_duration_test.go`.
+4. **Sottotitoli disabled / NO_SPEECH** (16/17/18) — `ensureDatabaseSubtitles` non
+   viene più chiamato quando `subtitles.enabled=false`; su fixed media un ASR
+   senza parlato produce un render pulito. Chiuso anche il seam che rendeva
+   `OnRenderReady` morto: `LocalizationService.Localize` ora propaga
+   `OnRendered`, quindi il runner vede l'artefatto RENDERED certificato prima
+   della pubblicazione. Verificato con
+   `go test ./internal/app/wiring/localizedrender ./internal/capabilities/localization`.
+5. **Font objectstore** (27) — `ensureBundledFontObjects` ri-carica dal bundle
+   locale ogni font canonico assente dal CAS, una volta per processo. Resta il
+   deploy del pin (`OBJECTSTORE_PINNED_KEYS`) con l'immagine nuova. Test:
+   `queue_asset_prefetch_font_heal_test.go`.
+6. **Groundedness e formato compilation** (20/21/22) —
+   `gencore.repeatedIncipitIndexes` rifiuta incipit identici tra scene adiacenti;
+   `payloadlint -mode=compilation` verifica cutaway `no_voiceover`, raccordi
+   15–35 parole, `subtitles.enabled: true` e grid attiva; il template canonico è
+   `ops/jobs/canonical/compilation-reference-20261204.json`.
+   Test: `segment_validation_incipit_test.go`, `cmd/payloadlint`.
+
+Restano operativi (non di codice): rerun live dei job, pin objectstore
+sull'immagine nuova, pulizia delle trascrizioni ASR storiche nel DB.

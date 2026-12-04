@@ -1,6 +1,6 @@
 # Compilation carte v2d: timeout TTS di 25 s sui chunk dell’epilogo
 
-**Status:** MITIGATED — v2e ha completato il voiceover dopo i retry
+**Status:** MITIGATED + ROOT-CAUSE FIX IN CODE — detect_language su campione decodificato di 10 s
 **Priority:** P1
 **Area:** TTS / voiceover chunking / bridge queue
 **Observed:** 2026-12-04T14:28Z
@@ -61,3 +61,7 @@ necessaria (ticket 30).
 - Correggere il retry del coordinator (ticket 30) prima di rilanciare.
 - Ridurre la concorrenza TTS, spezzare ulteriormente i chunk dell’epilogo o
   alzare il budget per tentativo.
+
+## Follow-up (2026-12-04 15:25)
+
+I retry v2d non hanno recuperato la scena mancante; i job v2e/v2g hanno avuto ulteriori timeout. Nel v2h l’epilogo è stato suddiviso in 18 paragrafi da circa 100 parole: la fase voiceover è terminata e il video è stato pubblicato. Job riuscito: `job_1796397244239700472_0b90bfa2`.

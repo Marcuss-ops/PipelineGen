@@ -971,6 +971,19 @@ preflight:
   does. (Version 2 only: version 3 rejects the key.)
 - `TARGET_WORDS_WIDE` (warning) — `target_words` is more than twice the words in
   the supplied segments.
+- `SEGMENT_BOUNDS_IMPOSSIBLE` — a segment declares `min_words > target_words`
+  or `max_words < min_words`: no generated paragraph can satisfy both.
+- `SEGMENT_BOUNDS_TOO_TIGHT` — on a small local model (`gemma` e2b/e4b) an
+  explicit minimum leaves too little room for the model's ±20–30% length
+  variance. `payloadlint` reports it as a warning for the recorded corpus;
+  `velox preflight` and `POST /api/script/preflight` refuse a NEW submission
+  when `min_words` is more than 75% of `target_words` or
+  `max_words - min_words < 25` (segments below 60 words and the contract's
+  exempt authored-intro/no-voiceover segments are skipped). The fix is to omit
+  `min_words` and let the canonical −40% floor apply, or leave at least a 30%
+  margin. A refused but otherwise valid body answers `422`, not `400`.
+- `SEGMENT_TARGET_TOO_LARGE` — the same models lose coherence above 220 words
+  in one segment; the submit boundary refuses the shape, the archive lint warns.
 
 ```bash
 go run ./cmd/payloadlint ../ops/jobs            # every recorded job envelope

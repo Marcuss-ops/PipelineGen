@@ -1,6 +1,6 @@
 # Compilation carte v2e: Remy rilevato come francese su testo italiano
 
-**Status:** OPEN — fallback Diego attivo; v2e bloccato dall’audio (ticket 32)
+**Status:** MITIGATED in v2h + ROOT-CAUSE FIX IN CODE — rilevamento su campione di 10 s
 **Priority:** P1
 **Area:** TTS / voice language verification / Remy multilingual
 **Observed:** 2026-12-04T14:45Z
@@ -50,3 +50,7 @@ la finestra della clip 13 (ticket 32).
   la verifica lingua per le voci multilingual con una soglia/allowlist.
 - Aggiungere un test con testo italiano breve che oggi viene classificato
   francese.
+
+## Follow-up (2026-12-04 15:25)
+
+Nel v2g il fallback Diego è andato in timeout dopo un nuovo rifiuto Remy. Il v2h ha completato il voiceover con paragrafi dell’epilogo più brevi e il video è stato pubblicato; il detector Remy/fr resta un problema di sistema separato.

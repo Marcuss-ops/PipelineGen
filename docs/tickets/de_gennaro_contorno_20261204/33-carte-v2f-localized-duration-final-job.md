@@ -1,6 +1,6 @@
 # Compilation carte v2f: durata clip localizzata diversa nel final job
 
-**Status:** OPEN — sostituzione clip in preparazione
+**Status:** RESOLVED — asset sostituito in v2g/v2h; confronto durata corretto nel codice
 **Priority:** P1
 **Area:** Final job / localized fixed clip / subtitle render
 **Observed:** 2026-12-04T15:00Z
@@ -49,3 +49,7 @@ la finestra e i sottotitoli restano sincronizzati.
 
 Il job v2f non ha pubblicato il video “carte”. Il video “arresto” resta
 consegnato; il job carte è in attesa del payload con la clip sostitutiva.
+
+## Esito finale (2026-12-04 15:25)
+
+La clip con durata discordante è stata sostituita con `yt_4IpB8dN6p9Y_13_25_v1`; il v2h è stato pubblicato con sottotitoli burn-in e senza accorciare la finestra canonica. Job riuscito: `job_1796397244239700472_0b90bfa2`.
