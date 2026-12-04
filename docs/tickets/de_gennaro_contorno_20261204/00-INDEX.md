@@ -1,6 +1,8 @@
 # Ticket errori job video Contorno — 2026-12-04
 
-Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `RENDERING_VIDEO` per le tracce sottotitoli; il v10 arresto è fallito a `GENERATING_SCENE_TEXT` (ticket 19). I v10/v11 hanno completato il render tecnico, ma il formato editoriale non corrisponde alla compilation richiesta (ticket 22, rerun in lavorazione); il v11 arresto ha anche un problema di groundedness (ticket 21). Le 6 clip con ASR misdetected sono state riparate in `it` (ticket 20 e 23). Script e voiceover restano riutilizzabili.
+Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `RENDERING_VIDEO` per le tracce sottotitoli; il v10 arresto è fallito a `GENERATING_SCENE_TEXT` (ticket 19). I v10/v11 hanno completato il render tecnico, ma il formato editoriale non corrispondeva alla compilation richiesta (ticket 22); il v11 arresto ha anche un problema di groundedness (ticket 21). Le 6 clip con ASR misdetected sono state riparate in `it` (ticket 20 e 23).
+
+**Consegna 2026-12-04 14:23:** il video “Totuccio Contorno — il rientro e l’arresto del 1989” è stato consegnato dal job `job_1796393655777275235_69f7167a` (v2e): [file Drive](https://drive.google.com/file/d/1-3x2a5qctIdRKG9jJAznQQF8XfDNog75/view?usp=drivesdk), 35:05, 728 MB. Il v2d era fallito per 11 ms di finestra audio (ticket 28); il v2e ha corretto il payload. Il job “carte” resta da lanciare.
 
 - [01-v1-outro-350words.md](01-v1-outro-350words.md)
 - [02-v2-narration-100words.md](02-v2-narration-100words.md)
@@ -28,3 +30,9 @@ Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `
 - [22-v10-v11-formato-compilation-errato.md](22-v10-v11-formato-compilation-errato.md)
 - [23-backfill-lingua-forzata-e-nil-source.md](23-backfill-lingua-forzata-e-nil-source.md)
 - [23-v2-epilogo-sotto-il-minimo.md](23-v2-epilogo-sotto-il-minimo.md)
+- [24-v2b-epilogo-sotto-il-minimo.md](24-v2b-epilogo-sotto-il-minimo.md)
+- [25-v2c-epilogo-sotto-il-minimo.md](25-v2c-epilogo-sotto-il-minimo.md)
+- [26-tts-detect-language-dtype.md](26-tts-detect-language-dtype.md)
+- [27-objectstore-pin-non-attivo.md](27-objectstore-pin-non-attivo.md)
+- [26-v2d-limite-segmenti.md](26-v2d-limite-segmenti.md)
+- [28-v2d-audio-window-11ms.md](28-v2d-audio-window-11ms.md)
