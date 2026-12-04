@@ -142,9 +142,22 @@ type VoiceoverConcurrencyConfig struct {
 
 	// Per-stage timeout budgets (seconds).
 
-	// TTSTimeoutSec is the per-call timeout for TTS synthesis.
-	// Default: 120 (2 min).
+	// TTSTimeoutSec is the per-unit timeout for a whole TTS synthesis unit
+	// (one scene, including its chunk fan-out and merge). Default: 120 (2 min).
 	TTSTimeoutSec int `yaml:"tts_timeout_sec" env:"VELOX_VOICEOVER_TTS_TIMEOUT_SEC" default:"120"`
+
+	// TTSChunkTimeoutSec is the per-chunk synthesis timeout. A chunk is one
+	// provider request of at most 120 words, so a healthy call completes in
+	// seconds; the budget exists to cut hung Edge websockets, which used to
+	// hold a slot for the full 120 s unit budget three times in a row.
+	// Default: 25 (seconds).
+	TTSChunkTimeoutSec int `yaml:"tts_chunk_timeout_sec" env:"VELOX_VOICEOVER_TTS_CHUNK_TIMEOUT_SEC" default:"25"`
+
+	// VoiceFallbacks maps a base language to the voice used when the primary
+	// voice fails (provider 500, hung websocket or a language-gate rejection).
+	// The fallback is per chunk, so one bad chunk no longer fails the scene or
+	// the run. Empty = the built-in default (it → it-IT-DiegoNeural).
+	VoiceFallbacks map[string]string `yaml:"voice_fallbacks"`
 
 	// DriveUploadTimeoutSec is the per-call timeout for a single Drive
 	// upload attempt (NOT the cumulative retry budget). Default: 300 (5 min).
@@ -157,9 +170,11 @@ type VoiceoverConcurrencyConfig struct {
 	TTSMaxRetries int `yaml:"tts_max_retries" env:"VELOX_VOICEOVER_TTS_MAX_RETRIES" default:"3"`
 
 	// TTSRetryBackoffMs is the initial backoff in milliseconds before
-	// the first TTS retry. Exponential backoff with factor 2.0.
-	// Default: 500 (0.5s).
-	TTSRetryBackoffMs int `yaml:"tts_retry_backoff_ms" env:"VELOX_VOICEOVER_TTS_RETRY_BACKOFF_MS" default:"500"`
+	// the first TTS retry. Exponential backoff with factor 2.0, capped at
+	// 10 s and jittered by pkg/retry. Edge TTS 500s last seconds, so the old
+	// 500 ms start spent the whole 3-attempt budget inside the outage.
+	// Default: 2000 (2s → 4s → 8s).
+	TTSRetryBackoffMs int `yaml:"tts_retry_backoff_ms" env:"VELOX_VOICEOVER_TTS_RETRY_BACKOFF_MS" default:"2000"`
 
 	// TTSCircuitBreakerThreshold is the number of consecutive TTS
 	// failures after which the circuit breaker opens and TTS calls

@@ -111,6 +111,14 @@ func (p *Processor) sendSynthesizeStream(ctx context.Context, input *AudioInput)
 	}
 
 	if resp.StatusCode != http.StatusOK {
+		// 422 (language gate) and 400 (request shape) are decided by the
+		// submitted text/voice pair: the bridge already synthesised and
+		// rejected the audio, so an identical retry cannot succeed. Mark the
+		// class explicitly so the voiceover retry loop does not pay for it.
+		if resp.StatusCode == http.StatusUnprocessableEntity || resp.StatusCode == http.StatusBadRequest {
+			return nil, fmt.Errorf("synthesize returned %d: %s: %w: %w", resp.StatusCode,
+				string(bytes.TrimSpace(respBody)), ErrSynthesizeRejected, ErrSynthesizeFailed)
+		}
 		return nil, fmt.Errorf("synthesize returned %d: %s: %w", resp.StatusCode,
 			string(bytes.TrimSpace(respBody)), ErrSynthesizeFailed)
 	}

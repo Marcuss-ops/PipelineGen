@@ -2,6 +2,7 @@ package voiceover
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -44,6 +45,11 @@ type chunkedTTSProvider struct {
 	inner       voiceover.TTSProvider
 	merger      audioChunkMerger
 	concurrency int
+	// chunkTimeout bounds ONE provider request. Zero disables the bound
+	// (tests and callers that own their own deadline). It exists because a
+	// hung Edge websocket used to sit on a 120 s unit budget three times in a
+	// row, holding a provider slot that healthy chunks needed.
+	chunkTimeout time.Duration
 }
 
 type audioChunkMerger interface {
@@ -53,7 +59,7 @@ type audioChunkMerger interface {
 func (p *chunkedTTSProvider) Synthesize(ctx context.Context, in voiceover.TTSInput) (voiceover.TTSOutput, error) {
 	chunks := splitVoiceoverWords(in.Text, voiceoverChunkMaxWords)
 	if len(chunks) <= 1 {
-		return p.inner.Synthesize(ctx, in)
+		return p.synthesizeChunk(ctx, in)
 	}
 	// Keep the configured limit immutable. This provider is shared by the
 	// voiceover service, so mutating p.concurrency to fit one request would
@@ -91,7 +97,7 @@ func (p *chunkedTTSProvider) Synthesize(ctx context.Context, in voiceover.TTSInp
 			chunkInput.Text = chunk
 			chunkInput.RemoveSilence = false
 			chunkInput.Filename = chunkFilename(in.Filename, index)
-			out, err := p.inner.Synthesize(workCtx, chunkInput)
+			out, err := p.synthesizeChunk(workCtx, chunkInput)
 			if err != nil {
 				// Stop sibling chunks promptly, while still waiting for all
 				// goroutines below so their temporary files can be cleaned up.
@@ -194,6 +200,22 @@ func (p *chunkedTTSProvider) Synthesize(ctx context.Context, in voiceover.TTSInp
 		BoundaryMode:   outputs[0].BoundaryMode,
 		WordBoundaries: mergedBoundaries,
 	}, nil
+}
+
+// synthesizeChunk applies the per-chunk budget. The deadline is scoped to the
+// single provider request (never to the merged unit), so a multi-chunk scene is
+// not killed by a slow sibling and a hung request cannot hold a slot beyond it.
+func (p *chunkedTTSProvider) synthesizeChunk(ctx context.Context, in voiceover.TTSInput) (voiceover.TTSOutput, error) {
+	if p.chunkTimeout <= 0 {
+		return p.inner.Synthesize(ctx, in)
+	}
+	chunkCtx, cancel := context.WithTimeout(ctx, p.chunkTimeout)
+	defer cancel()
+	out, err := p.inner.Synthesize(chunkCtx, in)
+	if err != nil && errors.Is(chunkCtx.Err(), context.DeadlineExceeded) && ctx.Err() == nil {
+		return out, fmt.Errorf("voiceover chunk synthesis exceeded %s: %w", p.chunkTimeout, err)
+	}
+	return out, err
 }
 
 func splitVoiceoverWords(text string, maxWords int) []string {

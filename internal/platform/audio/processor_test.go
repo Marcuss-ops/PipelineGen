@@ -327,6 +327,67 @@ func TestSendSynthesizeRequest_Non200Status(t *testing.T) {
 	}
 }
 
+// A 422 language-gate rejection is decided by the submitted text/voice pair:
+// the bridge already synthesised and rejected that audio. The error must carry
+// ErrSynthesizeRejected so the voiceover retry loop does not replay it, while
+// still satisfying the historical ErrSynthesizeFailed probe.
+func TestSendSynthesizeRequest_ContentRejectionIsNonRetryable(t *testing.T) {
+	t.Parallel()
+
+	for _, status := range []int{http.StatusUnprocessableEntity, http.StatusBadRequest} {
+		status := status
+		t.Run(http.StatusText(status), func(t *testing.T) {
+			t.Parallel()
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				w.WriteHeader(status)
+				_, _ = w.Write([]byte(`{"ok":false,"error":"voice language mismatch"}`))
+			}))
+			defer srv.Close()
+
+			p := newTestProcessor(t, srv.URL, "it", nil)
+			_, err := p.sendSynthesizeRequest(context.Background(), &AudioInput{
+				Text:      "ciao",
+				Language:  "it",
+				Filename:  "ciao_it.mp3",
+				OutputDir: t.TempDir(),
+			})
+			if err == nil {
+				t.Fatal("expected error for content rejection")
+			}
+			if !errors.Is(err, ErrSynthesizeRejected) {
+				t.Errorf("expected ErrSynthesizeRejected; got err=%v", err)
+			}
+			if !errors.Is(err, ErrSynthesizeFailed) {
+				t.Errorf("expected ErrSynthesizeFailed probe to keep working; got err=%v", err)
+			}
+		})
+	}
+}
+
+func TestSendSynthesizeRequest_ServerErrorIsNotContentRejection(t *testing.T) {
+	t.Parallel()
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusInternalServerError)
+		_, _ = w.Write([]byte(`{"ok":false,"error":"edge-tts exploded"}`))
+	}))
+	defer srv.Close()
+
+	p := newTestProcessor(t, srv.URL, "en-US", nil)
+	_, err := p.sendSynthesizeRequest(context.Background(), &AudioInput{
+		Text:      "hi",
+		Language:  "en-US",
+		Filename:  "hi_en.mp3",
+		OutputDir: t.TempDir(),
+	})
+	if err == nil {
+		t.Fatal("expected error for 500")
+	}
+	if errors.Is(err, ErrSynthesizeRejected) {
+		t.Fatalf("a 500 is infrastructure, not a content rejection: %v", err)
+	}
+}
+
 func TestSendSynthesizeRequest_OkFalse(t *testing.T) {
 	t.Parallel()
 

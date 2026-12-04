@@ -132,7 +132,7 @@ func NewRetryableTTSProvider(inner voiceover.TTSProvider, vcfg config.VoiceoverC
 	}
 	initialWait := time.Duration(vcfg.TTSRetryBackoffMs) * time.Millisecond
 	if initialWait <= 0 {
-		initialWait = 500 * time.Millisecond
+		initialWait = 2 * time.Second
 	}
 	cbThreshold := vcfg.TTSCircuitBreakerThreshold
 	if cbThreshold < 1 {

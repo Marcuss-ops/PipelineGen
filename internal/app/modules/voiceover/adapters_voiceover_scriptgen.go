@@ -65,9 +65,14 @@ const (
 	// place before the scene is failed. Three attempts keep the per-scene
 	// budget bounded while surviving the one-off Edge TTS disconnects that
 	// used to abort an entire job on scene-02.
+	//
+	// The backoff starts at 2 s and grows to a 10 s cap (pkg/retry adds 25%
+	// jitter). The former 250 ms start spent all three attempts inside an Edge
+	// TTS outage that lasts seconds: on 2026-12-03 that produced 35 chunk
+	// failures whose whole retry budget fit in 1.75 s.
 	voiceoverTTSMaxAttempts    = 3
-	voiceoverTTSInitialBackoff = 250 * time.Millisecond
-	voiceoverTTSMaxBackoff     = 2 * time.Second
+	voiceoverTTSInitialBackoff = 2 * time.Second
+	voiceoverTTSMaxBackoff     = 10 * time.Second
 )
 
 // isRetryableVoiceoverTTS honors the per-item pipeline's own retryability

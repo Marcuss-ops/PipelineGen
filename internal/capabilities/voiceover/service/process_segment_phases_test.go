@@ -414,6 +414,19 @@ func TestFailSegment(t *testing.T) {
 	assert.ErrorIs(t, pipelineErr, cause)
 }
 
+func TestTTSFailureIsRetryable(t *testing.T) {
+	// Unclassified provider failures keep the historical retryable verdict.
+	assert.True(t, ttsFailureIsRetryable(errors.New("connection reset")))
+
+	// A content rejection (422/400) carries Retryable=false from the adapter.
+	content := NewPipelineError(StageTTS, false, errors.New("voice language mismatch"))
+	assert.False(t, ttsFailureIsRetryable(content))
+
+	// An explicitly retryable verdict is preserved.
+	assert.True(t, ttsFailureIsRetryable(NewPipelineError(StageTTS, true, errors.New("timeout"))))
+	assert.False(t, ttsFailureIsRetryable(fmt.Errorf("wrapped: %w", content)))
+}
+
 func TestPublishAndClassify(t *testing.T) {
 	baseCmd := &ProcessSegmentCommand{
 		Language: "it",

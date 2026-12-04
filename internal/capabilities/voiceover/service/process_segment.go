@@ -28,10 +28,24 @@ package voiceover
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
+
+// ttsFailureIsRetryable keeps a retryability verdict already attached to the
+// TTS cause. The provider adapter marks content rejections (HTTP 422 language
+// gate, HTTP 400 request shape) non-retryable: the bridge already synthesised
+// and rejected that exact text/voice pair, so replaying it cannot change the
+// outcome. Every other TTS failure stays retryable.
+func ttsFailureIsRetryable(err error) bool {
+	var pipelineErr *PipelineError
+	if errors.As(err, &pipelineErr) {
+		return pipelineErr.Retryable
+	}
+	return true
+}
 
 func (u *ProcessSegmentUseCase) Execute(ctx context.Context, cmd *ProcessSegmentCommand) (*VoiceoverItemResult, error) {
 	out, err := u.prepareSegment(cmd)
@@ -50,7 +64,7 @@ func (u *ProcessSegmentUseCase) Execute(ctx context.Context, cmd *ProcessSegment
 	// Stage 1: TTSProvider.Synthesize.
 	ttsOut, err := u.synthesizeStage(ctx, cmd, timingPolicy, log)
 	if err != nil {
-		return out, failSegment(out, cmd, StageTTS, true, FailureTTS, err)
+		return out, failSegment(out, cmd, StageTTS, ttsFailureIsRetryable(err), FailureTTS, err)
 	}
 	applySynthesisOutput(out, ttsOut)
 

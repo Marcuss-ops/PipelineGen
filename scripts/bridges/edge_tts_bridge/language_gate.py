@@ -11,7 +11,6 @@ from typing import Any, Dict, Optional, Tuple
 # one Italian scene into several minutes of serialized CPU work and starved the
 # whole TTS bridge. Fail fast, then let the provider policy decide.
 MAX_SYNTHESIS_ATTEMPTS = 3
-MIN_LANGUAGE_PROBABILITY = 0.60
 
 
 def base_language(value: str) -> str:
@@ -33,9 +32,17 @@ def requires_language_validation(language: str, voice: str) -> bool:
 def language_detection_matches(
     expected_language: str,
     result: Dict[str, Any],
-    minimum_probability: float = MIN_LANGUAGE_PROBABILITY,
 ) -> Tuple[bool, Optional[str], float]:
-    """Fail closed unless the detector confidently identifies the requested language."""
+    """Accept the requested language, reject a different one.
+
+    The detector's *label* is the authoritative signal. Its absolute
+    probability is not calibrated on short narration chunks: on 2026-12-03
+    correct Italian was reported as ``detected it (0.43)``-``(0.46)`` and the
+    old 0.60 floor rejected it, which cost a full synthesis+ASR retry loop for
+    audio that was already right. A probability floor may therefore never veto
+    the requested language; only a different detected language fails closed.
+    The probability stays in the return value for observability.
+    """
     detected = base_language(result.get("language", "")) or None
     try:
         probability = float(result.get("probability", 0.0))
@@ -43,8 +50,7 @@ def language_detection_matches(
         probability = 0.0
     probability = max(0.0, min(1.0, probability))
     return (
-        detected == base_language(expected_language)
-        and probability >= minimum_probability,
+        detected == base_language(expected_language),
         detected,
         probability,
     )

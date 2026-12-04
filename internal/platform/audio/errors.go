@@ -55,6 +55,16 @@ var ErrWorkerHealthFailed = errors.New("audioasset: persistent TTS worker health
 // errors.As recovers the underlying cause.
 var ErrSynthesizeFailed = errors.New("audioasset: synthesize request failed")
 
+// ErrSynthesizeRejected is the canonical typed sentinel for a *content*
+// rejection: the worker synthesised audio and refused it (HTTP 422 language
+// gate) or refused the request shape (HTTP 400). These failures are decided by
+// the text/voice pair, so replaying the identical request cannot change the
+// outcome. Callers that retry TTS (voiceover job retry, per-chunk retry) MUST
+// treat it as terminal for that input.
+//
+// Wrapped together with ErrSynthesizeFailed so existing probes keep working.
+var ErrSynthesizeRejected = errors.New("audioasset: synthesize rejected (content, not infrastructure)")
+
 // ErrOutputMissing is the canonical typed sentinel for "the worker
 // reported success but the output file is missing from disk" — a
 // hard fail-closed contract. This catches the pre-DRY case where

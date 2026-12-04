@@ -11,6 +11,7 @@ package voiceover
 
 import (
 	"strings"
+	"time"
 
 	"go.uber.org/zap"
 
@@ -113,6 +114,12 @@ func BuildVoiceoverTTSProvider(
 	// after N consecutive failures across all calls.
 	ttsProvider = NewRetryableTTSProvider(ttsProvider, cfg.Voiceover, log)
 
+	// Per-chunk voice fallback (2026-12-03 TTS resilience): a chunk that the
+	// primary voice could not deliver (Edge 500, hung websocket, or the 422
+	// language gate on the cross-locale Italian voice) is re-synthesised with
+	// a language-native voice instead of failing the whole scene.
+	ttsProvider = newFallbackVoiceTTSProvider(ttsProvider, cfg.Voiceover.VoiceFallbacks, log)
+
 	// FASE 8 (July 2026): wrap adapters with bounded concurrency,
 	// per-call timeouts, and Drive-upload retry. The voiceover package
 	// stays unaware of rate-limiting; the composition root swaps the
@@ -128,10 +135,15 @@ func BuildVoiceoverTTSProvider(
 	// request slots (audioasset.Processor.requestSlots, sized by
 	// voiceover.max_concurrent_tts) — the gate bounds units in flight, the
 	// processor bounds HTTP requests in flight.
+	chunkTimeout := time.Duration(cfg.Voiceover.TTSChunkTimeoutSec) * time.Second
+	if chunkTimeout <= 0 {
+		chunkTimeout = 25 * time.Second
+	}
 	ttsProvider = &chunkedTTSProvider{
-		inner:       ttsProvider,
-		merger:      mediaProcessor,
-		concurrency: cfg.Voiceover.Defaults.ChunkConcurrency,
+		inner:        ttsProvider,
+		merger:       mediaProcessor,
+		concurrency:  cfg.Voiceover.Defaults.ChunkConcurrency,
+		chunkTimeout: chunkTimeout,
 	}
 	ttsProvider = NewRateLimitedTTSProvider(ttsProvider, cfg.Voiceover, log)
 

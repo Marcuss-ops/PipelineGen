@@ -180,6 +180,33 @@ func TestChunkedTTSProviderParallelismAndMergeOrder(t *testing.T) {
 	}
 }
 
+// pendingTTS blocks until the request context ends, modelling a hung Edge
+// websocket that never answers.
+type pendingTTS struct{}
+
+func (pendingTTS) Synthesize(ctx context.Context, _ voiceover.TTSInput) (voiceover.TTSOutput, error) {
+	<-ctx.Done()
+	return voiceover.TTSOutput{}, ctx.Err()
+}
+
+func TestChunkedTTSProviderBoundsEachChunk(t *testing.T) {
+	chunker := &chunkedTTSProvider{inner: pendingTTS{}, merger: &recordingMerger{}, concurrency: 1, chunkTimeout: 30 * time.Millisecond}
+
+	started := time.Now()
+	_, err := chunker.synthesizeChunk(context.Background(), voiceover.TTSInput{
+		Text: "Testo italiano.", Filename: "final.mp3", OutputDir: t.TempDir(), Language: "it",
+	})
+	if err == nil {
+		t.Fatal("expected the hung chunk to time out")
+	}
+	if !strings.Contains(err.Error(), "exceeded 30ms") {
+		t.Fatalf("err=%v want an exceeded-budget message", err)
+	}
+	if elapsed := time.Since(started); elapsed > 2*time.Second {
+		t.Fatalf("chunk timeout took %s, budget was 30ms", elapsed)
+	}
+}
+
 func TestChunkedTTSProviderKeepsConfiguredConcurrencyImmutable(t *testing.T) {
 	provider := &recordingTTS{delay: 5 * time.Millisecond}
 	merger := &recordingMerger{}

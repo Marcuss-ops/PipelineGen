@@ -39,28 +39,37 @@ class EdgeLanguageGateTests(unittest.TestCase):
             requires_language_validation("it", "it-IT-DiegoNeural")
         )
 
-    def test_language_match_requires_confident_detection(self):
+    def test_requested_language_is_accepted_at_any_probability(self):
+        # The label is authoritative. On 2026-12-03 correct Italian was
+        # detected as "it" with probability 0.43-0.46 and the old 0.60 floor
+        # rejected audio that was already right, paying a synthesis+ASR retry
+        # loop per chunk.
         self.assertEqual(
             language_detection_matches("it-IT", {"language": "it", "probability": 0.99}),
             (True, "it", 0.99),
+        )
+        self.assertEqual(
+            language_detection_matches("it", {"language": "it", "probability": 0.4}),
+            (True, "it", 0.4),
         )
         self.assertEqual(
             language_detection_matches("it", {"language": "fr", "probability": 0.99}),
             (False, "fr", 0.99),
         )
         self.assertEqual(
-            language_detection_matches("it", {"language": "it", "probability": 0.4}),
-            (False, "it", 0.4),
+            language_detection_matches("it", {"language": "fr", "probability": 0.2}),
+            (False, "fr", 0.2),
         )
 
-    def test_missing_or_malformed_detection_fails_closed(self):
+    def test_missing_detection_fails_closed(self):
         self.assertEqual(
             language_detection_matches("it", {"error": "model unavailable"}),
             (False, None, 0.0),
         )
+        # A malformed probability cannot veto an authoritative language label.
         self.assertEqual(
             language_detection_matches("it", {"language": "it", "probability": "bad"}),
-            (False, "it", 0.0),
+            (True, "it", 0.0),
         )
 
     def test_retry_budget_is_bounded(self):

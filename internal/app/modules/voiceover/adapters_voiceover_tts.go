@@ -23,6 +23,7 @@ import (
 	"bufio"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -88,6 +89,13 @@ func (a *useCaseTTSAdapter) Synthesize(ctx context.Context, in voiceover.TTSInpu
 
 	res, err := a.proc.Generate(ctx, input)
 	if err != nil {
+		// A content rejection (422 language gate / 400 request shape) is
+		// decided by the text/voice pair: replaying the same input cannot
+		// change the outcome. Attach the non-retryable verdict at the adapter
+		// so the per-item retry loop does not re-synthesise it three times.
+		if errors.Is(err, audioasset.ErrSynthesizeRejected) {
+			return voiceover.TTSOutput{}, voiceover.NewPipelineError(voiceover.StageTTS, false, err)
+		}
 		return voiceover.TTSOutput{}, err
 	}
 
