@@ -46,6 +46,38 @@ func TestGenerateDetailedPropagatesKeepAliveAndTiming(t *testing.T) {
 	}
 }
 
+// TestGenerateDetailedDisablesThinkingByDefault pins the production default on
+// the legacy generate path. Omitting `think` let Gemma consume the output budget
+// in its hidden reasoning channel and return an empty response, which surfaced
+// as the intermittent "segment validation failed: no segments generated" on
+// 2026-12-04. An explicit caller value must still win.
+func TestGenerateDetailedDisablesThinkingByDefault(t *testing.T) {
+	var body map[string]any
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			t.Fatalf("decode request: %v", err)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"response":"ok","done":true}`))
+	}))
+	defer server.Close()
+
+	c := NewClient(server.URL, "gemma4:e4b", 5)
+	if _, err := c.GenerateDetailed(t.Context(), "gemma4:e4b", "hello", map[string]any{"num_predict": 8}); err != nil {
+		t.Fatalf("GenerateDetailed: %v", err)
+	}
+	if got, ok := body["think"].(bool); !ok || got {
+		t.Fatalf("top-level think = %#v, want explicit false", body["think"])
+	}
+
+	if _, err := c.GenerateDetailed(t.Context(), "gemma4:e4b", "hello", map[string]any{"think": true}); err != nil {
+		t.Fatalf("GenerateDetailed explicit think: %v", err)
+	}
+	if got, ok := body["think"].(bool); !ok || !got {
+		t.Fatalf("explicit think = %#v, want true", body["think"])
+	}
+}
+
 // TestGenerateDetailedPinsSingleResidentRunnerContext pins the single-runner
 // invariant on the legacy /api/generate surface. A request without num_ctx made
 // Ollama fall back to its own default and rebuild the model the warm-up had

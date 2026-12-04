@@ -147,7 +147,7 @@ func (c *Client) GenerateDetailed(ctx context.Context, model, prompt string, opt
 // Ollama API ignores format when it is nested inside options.
 func extractGenerateControls(options map[string]any) (any, *bool, string, map[string]any) {
 	if len(options) == 0 {
-		return nil, nil, residentKeepAlive(), residentRunnerOptions(nil)
+		return nil, thinkingDisabled(), residentKeepAlive(), residentRunnerOptions(nil)
 	}
 	copyOptions := make(map[string]any, len(options))
 	var format any
@@ -172,10 +172,28 @@ func extractGenerateControls(options map[string]any) (any, *bool, string, map[st
 		}
 		copyOptions[key] = value
 	}
+	// Gemma on /api/generate has the same reasoning-channel trap as chat: when
+	// `think` is omitted Ollama may spend the whole num_predict budget in the
+	// hidden channel and return an empty `response`. The chat path already pins
+	// think=false; the legacy generation path must do it too, otherwise a
+	// segment intermittently fails with "no segments generated" (observed on
+	// 2026-12-04: 43 generated tokens, response chars=0). An explicit true is
+	// still honoured for callers that deliberately want reasoning.
+	if think == nil {
+		think = thinkingDisabled()
+	}
 	// Every legacy /api/generate request (entity extraction, important phrases,
 	// batch extraction, suggestions) inherits the resident runner bucket here,
 	// so no helper can silently invalidate the warm model.
 	return format, think, keepAlive, residentRunnerOptions(copyOptions)
+}
+
+// thinkingDisabled returns the production default for the reasoning channel.
+// A pointer is required because Ollama treats an absent `think` as "model
+// default" (reasoning on for Gemma), while false is an explicit contract.
+func thinkingDisabled() *bool {
+	disabled := false
+	return &disabled
 }
 
 // SimpleGenerate is a convenience wrapper for the common pattern of calling
