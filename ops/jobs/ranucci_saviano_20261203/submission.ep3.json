@@ -1,0 +1,320 @@
+{
+  "video_id": "cQvftrnC5fg",
+  "job_id": "job_1796315326256595469_0180ae3e",
+  "requested": 23,
+  "destination_folder_id": "1EHpms0--ayd-Sgr2B8LSYIWXC8erS7LO",
+  "ack": {
+    "job_id": {
+      "id": "job_1796315326256595469_0180ae3e",
+      "type": "youtube_clip.extract",
+      "status": "QUEUED",
+      "priority": 0,
+      "payload": {
+        "concurrency": 3,
+        "destination": {
+          "create_subfolder": false,
+          "folder_id": "1EHpms0--ayd-Sgr2B8LSYIWXC8erS7LO"
+        },
+        "force_keyframes": true,
+        "keep_audio": true,
+        "require_transcript_ready": true,
+        "segments": [
+          {
+            "category": "hook",
+            "end": "02:14",
+            "name": "La vittima indica il bersaglio al mandante",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "02:02",
+            "summary": "Ranucci invia inconsapevolmente a Lavitola l'indirizzo esatto e il dettaglio delle due auto che saranno colpite.",
+            "topics": [
+              "WhatsApp Ranucci indirizzo viale Po 91 villetta bianca due auto"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "07:30",
+            "name": "Un sondaggio da 8.000 euro per Ranucci Premier",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "07:15",
+            "summary": "Lavitola paga 8.000 euro piu' IVA per testare il potenziale elettorale di Ranucci come candidato Premier.",
+            "topics": [
+              "Lavitola sondaggio professionale 8000 euro potenziale elettorale Ranucci"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "11:20",
+            "name": "La gelatina da cava come ufficio stampa",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "11:08",
+            "summary": "Per il GIP di Roma, Lavitola ha usato la dinamite come ufficio stampa per lanciare politicamente Ranucci.",
+            "topics": [
+              "GIP attentato ufficio stampa Lavitola gelatina da cava posizionamento elettorale"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "12:30",
+            "name": "Sondaggio sospeso per sovraesposizione del candidato",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "12:16",
+            "summary": "La riga piu' surreale degli atti: il sondaggio politico fermato perche' la bomba ha dato troppa visibilita' al candidato.",
+            "topics": [
+              "Cronoprogramma 29 giugno sospensione sondaggio sovraesposizione candidato"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "17:43",
+            "name": "La difesa assurda del Guttalax",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "17:29",
+            "summary": "Lavitola intercettato: 'Mangiamo insieme tre volte al mese, se volevo ucciderlo gli mettevo il Guttalax nel piatto'.",
+            "topics": [
+              "Lavitola Ranucci cena veleno Guttalax diarrea"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "18:12",
+            "name": "Il colonnello azzecca il movente e Lavitola crolla",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "17:57",
+            "summary": "Quando il colonnello gli dice 'l'hai fatto per fargli del bene', Lavitola ammette sotto microspia: 'Cazzo, mi ha fottuto'.",
+            "topics": [
+              "Colonnello movente per fargli del bene Lavitola cazzo mi ha fottuto"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "24:20",
+            "name": "Un attentato pagato 1.000 euro",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "24:05",
+            "summary": "Lo sfogo in cella svela la cifra ridicola pagata all'autista per piazzare la bomba: appena 1.000 euro.",
+            "topics": [
+              "Pellegrino Mutone 1000 euro macchina bomba"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "31:32",
+            "name": "La confessione di Lavitola: 'Sono io il mandante'",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "31:19",
+            "summary": "Davanti ai giudici, Valter Lavitola crolla e confessa: 'Sono io il mandante dell'attentato a Ranucci'.",
+            "topics": [
+              "Interrogatorio garanzia Lavitola confessa mandante attentato Ranucci"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "37:41",
+            "name": "Il potere che ti frega con un abbraccio",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "37:29",
+            "summary": "La sintesi finale di Saviano: il potere non corrompe piu' con le bustarelle, ma ti neutralizza con un abbraccio.",
+            "topics": [
+              "Potere corruzione bustarelle affetto abbraccio delegittimazione"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "02:31",
+            "name": "Ranucci consegna inconsapevolmente l'indirizzo al mandante",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "01:35",
+            "summary": "Chiedendo un incontro a casa, Lavitola ottiene direttamente da Ranucci su WhatsApp l'indirizzo esatto e la descrizione delle due auto parcheggiate che diventeranno il bersaglio.",
+            "topics": [
+              "6 settembre 2025 WhatsApp Valter Lavitola Sigfrido Ranucci viale Po 91 Torvaianica villetta bianca due auto"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "04:28",
+            "name": "La 'staffetta della bomba' e i passaggi di consegne",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "03:36",
+            "summary": "Il GIP ricostruisce una catena a compartimenti stagni in quattro passaggi: da Ranucci a Lavitola, da Lavitola a Clesio, fino agli esecutori campani.",
+            "topics": [
+              "Cronoprogramma staffetta bomba Ranucci Lavitola Clesio Tavares Gomez esecutori rione Gescal Tecnocasa"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "08:05",
+            "name": "Il progetto 'Ranucci Premier 2027' e il sondaggio da 8.000 euro",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "07:06",
+            "summary": "Lavitola commissiona un sondaggio professionale da 8.000 euro per lanciare Ranucci come leader del centrosinistra e fa trapelare il dossier ai vertici dei giornali.",
+            "topics": [
+              "Candidatura Sigfrido Ranucci Premier 2027 sondaggio 8000 euro Valter Lavitola Stefano Cappellini Repubblica Paolo Mieli"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "11:32",
+            "name": "La gelatina da cava come strumento di posizionamento elettorale",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "10:33",
+            "summary": "Secondo il giudice, Lavitola ha usato l'esplosivo per trasformare Ranucci in un simbolo intoccabile in Rai e lanciarne la visibilita' politica.",
+            "topics": [
+              "GIP Roma attentato ufficio stampa gelatina da cava esposizione mediatica Rai Report consenso elettorale"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "13:01",
+            "name": "La sospensione del sondaggio per 'sovraesposizione' e l'estraneità di Ranucci",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "12:05",
+            "summary": "Negli atti spunta la riga surreale sullo stop al sondaggio per 'sovraesposizione del candidato', mentre il GIP certifica che Ranucci era del tutto ignaro dell'attentato.",
+            "topics": [
+              "Cronoprogramma sequestrato 29 giugno sospensione sondaggio sovraesposizione candidato GIP Ranucci estraneo manipolazione"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "16:46",
+            "name": "Il tentativo di fuga in Camerun e le microspie al ristorante",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "15:50",
+            "summary": "Fermato dalla Guardia di Finanza con le valigie pronte per volare in Camerun da Clesio, il giorno dopo Lavitola racconta tutto al ristorante sotto microspia.",
+            "topics": [
+              "4 luglio Fiumicino Addis Abeba Camerun Guardia di Finanza perquisizione Valter Lavitola microspia ristorante"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "18:26",
+            "name": "L'argomento del Guttalax e la stoccata del colonnello",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "17:29",
+            "summary": "Lavitola sostiene che se avesse voluto uccidere Ranucci gli avrebbe messo il Guttalax nel piatto, ma resta spiazzato quando il colonnello indovina il movente: 'Per fargli del bene'.",
+            "topics": [
+              "Valter Lavitola Guttalax colonnello Carabinieri movente per fargli del bene intercettazione ristorante"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "20:02",
+            "name": "La telefonata alle 4 di notte in cui Ranucci costruisce l'alibi all'amico",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "19:04",
+            "summary": "Intercettato in viva voce alle 4 del mattino, Ranucci si sforza in buona fede di giustificare i passaggi di Lavitola davanti a casa sua.",
+            "topics": [
+              "Telefonata 4 notte microspia auto alibi 15 settembre ponte crollato Torvaianica buona fede Ranucci"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "24:20",
+            "name": "La rabbia in cella e la tariffa da 1.000 euro per l'attentato",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "23:21",
+            "summary": "Abbandonati in cella senza nemmeno i soldi per le sigarette, gli esecutori rinfacciano all'autista Mutone di aver rischiato trent'anni di galera per soli 1.000 euro.",
+            "topics": [
+              "Saverio Mutone Pellegrino D'Avino cella intercettazione sigarette compenso 1000 euro autista bomba"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "26:25",
+            "name": "Gli applausi dei bombaroli in cella davanti alla TV",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "25:31",
+            "summary": "Guardando al telegiornale che Lavitola si e' avvalso della facolta' di non rispondere, i tre esecutori esplodono in applausi elogiandone l'omerta'.",
+            "topics": [
+              "8 luglio Studio Aperto cella intercettazione interrogatorio Lavitola facoltà non rispondere applausi"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "32:07",
+            "name": "La confessione di Lavitola davanti al giudice",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "31:10",
+            "summary": "Nell'interrogatorio di garanzia del 12 agosto, Lavitola cambia strategia e confessa davanti al giudice di essere il mandante dell'attentato.",
+            "topics": [
+              "12 agosto 2026 interrogatorio garanzia Valter Lavitola confessione mandante attentato avvocato Sergio Cola"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "33:14",
+            "name": "La linea difensiva: potenziare la scorta e l'ordine di sparare",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "32:18",
+            "summary": "Lavitola giustifica l'atto come un modo per far potenziare la scorta all'amico sostenendo di aver chiesto solo degli spari, ma il giudice non gli crede e lo lascia in carcere.",
+            "topics": [
+              "Movente difensivo scorta Ranucci 2 a 8 agenti spari villetta bomba GIP domiciliari respinti"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "34:44",
+            "name": "Il giallo del 'non comment' e l'estraneità di Ranucci",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "33:51",
+            "summary": "Saviano smonta le ambiguita' mediatiche sul 'no comment' dell'avvocato Cola, ribadendo che lo stesso Lavitola a verbale ha escluso qualsiasi accordo con Ranucci.",
+            "topics": [
+              "Stampa Ranucci intuito piano avvocato Cola non comment Lavitola estraneità nessuna complicità"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "37:41",
+            "name": "La trappola dell'amicizia: quando il potere corrompe con un abbraccio",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Ranucci sapeva? Il giallo dentro la confessione di Lavitola (ep. 3)",
+            "start": "36:45",
+            "summary": "Saviano chiude con una riflessione sul nuovo volto del potere: cio' che vent'anni di querele e minacce non avevano scalfito e' stato violato dalla lusinga e dall'affetto.",
+            "topics": [
+              "Giornalismo d'inchiesta Report manipolazione affettiva potere corruzione abbraccio Valter Lavitola"
+            ]
+          }
+        ],
+        "strategy": "verify",
+        "url": "https://www.youtube.com/watch?v=cQvftrnC5fg",
+        "write_summary": true
+      },
+      "progress": 0,
+      "retry_count": 0,
+      "max_retries": 2,
+      "revision": 0,
+      "correlation_id": "20261203-162846-b5e304cb81ea4fbb",
+      "created_at": "2026-12-03T16:28:46.256390375Z",
+      "updated_at": "2026-12-03T16:28:46.256390375Z",
+      "scheduling": {
+        "job_type": "youtube_clip.extract",
+        "available_at": "2026-12-03T16:28:46.256390375Z",
+        "priority": 0
+      },
+      "root_job_id": "job_1796315326256595469_0180ae3e"
+    },
+    "message": "YouTube clip extraction job enqueued.",
+    "ok": true
+  }
+}

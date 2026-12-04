@@ -698,6 +698,15 @@ func applyBackgroundMusicSelection(req *contract.GenerateRequest, policy mediare
 	if req.Audio != audiocap.AudioModeCombinedTimeline {
 		return nil
 	}
+	// mix_policy=voiceover_only means the deliverable has ONE audio layer.
+	// Injecting the policy's BGM here made applyBackgroundMusicSelection the
+	// hidden owner of a layer the mix then discarded: on de-r8-final it looped
+	// bgm3 over 19 minutes with 5 ducking ramps and cost pipelinegen-muscles
+	// 52.5s of decode/mix/re-encode. An EXPLICIT background_music[] is still
+	// honoured (the len guard above); only the implicit selection is skipped.
+	if req.MixPolicy.Normalize() == audiocap.MixVoiceoverOnly {
+		return nil
+	}
 	track, err := policy.SelectBGM(seed)
 	if err != nil {
 		return fmt.Errorf("apply editing asset policy: background music: %w", err)

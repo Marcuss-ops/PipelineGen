@@ -7,7 +7,6 @@ import (
 	"testing"
 
 	channels "github.com/Marcuss-ops/PipelineGen/internal/capabilities/channels"
-	ytdomain "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	"go.uber.org/zap"
 )
 
@@ -184,7 +183,7 @@ func TestAnalyzeVideo_SegmentsReturned(t *testing.T) {
 	stubA := &stubVideoAnalyzer{
 		analysis: Analysis{
 			Category: "Comedy",
-			Segments: []ytdomain.Segment{
+			Segments: []ExtractionSegment{
 				{Start: "00:01", End: "00:30", Name: "First Moment"},
 				{Start: "00:30", End: "01:00", Name: "Second Moment"},
 			},

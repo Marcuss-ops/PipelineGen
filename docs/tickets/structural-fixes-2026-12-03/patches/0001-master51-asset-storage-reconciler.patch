@@ -1,0 +1,1116 @@
+diff --git a/DataServer/cmd/server/bootstrap_assets.go b/DataServer/cmd/server/bootstrap_assets.go
+--- a/DataServer/cmd/server/bootstrap_assets.go	2026-12-03 19:46:10.647175894 +0000
++++ b/DataServer/cmd/server/bootstrap_assets.go	2026-12-03 19:38:10.261811440 +0000
+@@ -8,6 +8,7 @@
+ 
+ 	"velox-server/internal/artifacts"
+ 	"velox-server/internal/artifactsstore"
++	"velox-server/internal/assetreconcile"
+ 	"velox-server/internal/completion"
+ 	"velox-server/internal/config"
+ 	"velox-server/internal/deliveries"
+@@ -141,6 +142,19 @@
+ 	}
+ 	logServerf(context.Background(), logging.LevelInfo, logging.CodeServerBootstrap, "[BOOTSTRAP] artifacts.Reconciler ready (mandatory — 4 rules)")
+ 
++	// ── Asset-storage reconciler (READY/local vs filesystem) ─────────
++	// The probe is read-only and bounded; apply is the explicit
++	// `velox-admin reconcile-local-storage --apply` path.
++	assetReconciler, assetRecErr := assetreconcile.New(
++		p.SQLite.DB(),
++		assetreconcile.CanonicalAssetsDir(cfg.Runtime.StorageDir),
++		nil,
++	)
++	if assetRecErr != nil {
++		return nil, fmt.Errorf("bootstrap: asset storage reconciler init failed: %w", assetRecErr)
++	}
++	logServerf(context.Background(), logging.LevelInfo, logging.CodeServerBootstrap, "[BOOTSTRAP] assetreconcile.Ready (READY/local probe at boot; assets_dir=%s)", assetReconciler.AssetsDir())
++
+ 	// ── Outbox dispatcher ──────────────────────────────────────────
+ 	// outbox.ProductionRegistry() is called EXACTLY ONCE at bootstrap
+ 	// persistence (buildPersistence) so the single *Registry instance
+@@ -198,6 +212,7 @@
+ 		CompletionStore:       completionStore,
+ 		CompletionSQLiteStore: completionSQLiteStore,
+ 		Reconciler:            reconciler,
++		AssetReconciler:       assetReconciler,
+ 		OutboxRegistry:        p.OutboxRegistry,
+ 		OutboxDispatcher:      outboxDispatcher,
+ 		MediaProbeWorker:      probeWorker,
+diff --git a/DataServer/cmd/server/bootstrap_supervisor.go b/DataServer/cmd/server/bootstrap_supervisor.go
+--- a/DataServer/cmd/server/bootstrap_supervisor.go	2026-12-03 19:46:10.647175894 +0000
++++ b/DataServer/cmd/server/bootstrap_supervisor.go	2026-12-03 19:38:10.269811061 +0000
+@@ -10,6 +10,7 @@
+ 
+ 	"velox-server/internal/alertengine"
+ 	runtimealerts "velox-server/internal/alerts"
++	"velox-server/internal/assetreconcile"
+ 	"velox-server/internal/config"
+ 	"velox-server/internal/fleet"
+ 	"velox-server/internal/fleet/opsalerts"
+@@ -232,6 +233,20 @@
+ 			return nil, fmt.Errorf("supervisor register artifact-reconciler: %w", err)
+ 		}
+ 	}
++	if a.AssetReconciler != nil {
++		if err := sup.Register(supervisor.Runner{
++			Name:   "asset-storage-reconciler",
++			Class:  supervisor.ClassRestartable,
++			Policy: restartablePolicy,
++			Run: func(ctx context.Context) error {
++				logServerf(ctx, logging.LevelInfo, logging.CodeServerSupervisor, "[BOOTSTRAP] asset storage probe started (tick=%s)", cfg.Runtime.Scheduler.ArtifactReconcileInterval)
++				a.AssetReconciler.Run(ctx, cfg.Runtime.Scheduler.ArtifactReconcileInterval, assetreconcile.DefaultProbeSample)
++				return nil
++			},
++		}); err != nil {
++			return nil, fmt.Errorf("supervisor register asset-storage-reconciler: %w", err)
++		}
++	}
+ 	if p != nil && p.SQLite != nil {
+ 		if err := sup.Register(supervisor.Runner{
+ 			Name:   "worker-session-cleanup",
+diff --git a/DataServer/cmd/velox-admin/main.go b/DataServer/cmd/velox-admin/main.go
+--- a/DataServer/cmd/velox-admin/main.go	2026-12-03 19:46:10.647175894 +0000
++++ b/DataServer/cmd/velox-admin/main.go	2026-12-03 19:41:18.580921724 +0000
+@@ -13,6 +13,7 @@
+ 	"strings"
+ 	"time"
+ 
++	"velox-server/internal/assetreconcile"
+ 	"velox-server/internal/audittrail"
+ 	"velox-server/internal/config"
+ 	drivecleanup "velox-server/internal/drivecleanup"
+@@ -39,7 +40,8 @@
+ 		fmt.Fprintln(stderr, "usage: velox-admin duplicate-delivery-manifest --db PATH [--output PATH] [--dry-run]")
+ 		fmt.Fprintln(stderr, "       velox-admin cleanup-drive-duplicates --db PATH --manifest PATH (--dry-run|--apply) [--actor ID]")
+ 		fmt.Fprintln(stderr, "       velox-admin reconcile-stale-executions --db PATH (--dry-run|--apply) [--output PATH] [--limit N] [--actor ID]")
+-			fmt.Fprintln(stderr, "       velox-admin audit-invariants --db PATH [--output PATH]")
++		fmt.Fprintln(stderr, "       velox-admin reconcile-local-storage --db PATH (--dry-run|--apply) [--assets-dir DIR] [--output PATH] [--limit N] [--actor ID]")
++		fmt.Fprintln(stderr, "       velox-admin audit-invariants --db PATH [--output PATH]")
+ 		fmt.Fprintln(stderr, "       velox-admin doctor --db PATH --job JOB_ID [--json] [--output PATH] [--stall-after DURATION]")
+ 		fmt.Fprintln(stderr, "       velox-admin reconcile-legacy-video-dead-letters --db PATH [--apply]")
+ 		return nil
+@@ -50,6 +52,9 @@
+ 	if args[0] == "reconcile-stale-executions" {
+ 		return runStaleExecutionReconcile(args[1:], stdout, stderr)
+ 	}
++	if args[0] == "reconcile-local-storage" {
++		return runLocalStorageReconcile(args[1:], stdout, stderr)
++	}
+ 	if args[0] == "audit-invariants" {
+ 		return runInvariantAudit(args[1:], stdout, stderr)
+ 	}
+@@ -211,6 +216,71 @@
+ 	}
+ 	return nil
+ }
++
++func runLocalStorageReconcile(args []string, stdout, stderr io.Writer) error {
++	fs := flag.NewFlagSet("reconcile-local-storage", flag.ContinueOnError)
++	fs.SetOutput(stderr)
++	dbPath := fs.String("db", "", "SQLite database path")
++	assetsDir := fs.String("assets-dir", "", "asset storage directory (default: <VELOX_STORAGE_DIR>/assets)")
++	outputPath := fs.String("output", "", "write the JSON report to this path (default: stdout)")
++	dryRun := fs.Bool("dry-run", true, "scan and report without mutations (default true)")
++	apply := fs.Bool("apply", false, "retire diverged READY/local rows (explicit)")
++	limit := fs.Int("limit", 50000, "maximum findings to report")
++	actor := fs.String("actor", "velox-admin", "audit actor identifier")
++	if err := fs.Parse(args); err != nil {
++		return err
++	}
++	if strings.TrimSpace(*dbPath) == "" {
++		return fmt.Errorf("--db is required")
++	}
++	if *limit <= 0 {
++		return fmt.Errorf("--limit must be greater than zero")
++	}
++	if !*apply && !*dryRun {
++		return fmt.Errorf("--dry-run=false requires --apply")
++	}
++	if *apply {
++		*dryRun = false
++	}
++	dir := strings.TrimSpace(*assetsDir)
++	if dir == "" {
++		dir = assetreconcile.CanonicalAssetsDir(config.FromEnv().Runtime.StorageDir)
++	}
++	if dir == "" {
++		return fmt.Errorf("--assets-dir is required when VELOX_STORAGE_DIR is unset")
++	}
++
++	// Forward-only tool mode: the running master owns migrations, so this
++	// command must never apply pending schema changes to the live DB.
++	db, err := store.NewSQLiteStoreFromPath(*dbPath, false)
++	if err != nil {
++		return fmt.Errorf("open database: %w", err)
++	}
++	defer db.Close()
++
++	reconciler, err := assetreconcile.New(db.DB(), dir, nil)
++	if err != nil {
++		return err
++	}
++	report, err := reconciler.Reconcile(context.Background(), *limit, *apply, *actor)
++	if err != nil {
++		return fmt.Errorf("reconcile local asset storage: %w", err)
++	}
++	encoded, err := json.MarshalIndent(report, "", "  ")
++	if err != nil {
++		return fmt.Errorf("encode reconciliation report: %w", err)
++	}
++	encoded = append(encoded, '\n')
++	if strings.TrimSpace(*outputPath) == "" {
++		_, err = stdout.Write(encoded)
++	} else {
++		err = os.WriteFile(*outputPath, encoded, 0o600)
++	}
++	if err != nil {
++		return fmt.Errorf("write reconciliation report: %w", err)
++	}
++	return nil
++}
+ 
+ func runStaleExecutionReconcile(args []string, stdout, stderr io.Writer) error {
+ 	fs := flag.NewFlagSet("reconcile-stale-executions", flag.ContinueOnError)
+diff --git a/DataServer/internal/assetreconcile/assetreconcile.go b/DataServer/internal/assetreconcile/assetreconcile.go
+--- a/DataServer/internal/assetreconcile/assetreconcile.go	1970-01-01 00:00:00.000000000 +0000
++++ b/DataServer/internal/assetreconcile/assetreconcile.go	2026-12-03 19:37:35.755443458 +0000
+@@ -0,0 +1,508 @@
++// Package assetreconcile owns the asset-storage reconciler for the assets
++// registry. It compares READY assets registered with
++// storage_provider='local' against the physical files their storage_key
++// points at, and (with an explicit apply) retires diverged rows so the
++// planner stops selecting blobs that no longer exist.
++//
++// Drift is classified by recoverability, not by table:
++//
++//   - Ephemeral artifacts (video segments and prepared windows) are derived
++//     data. The pipeline regenerates them from the certified plan, so a
++//     missing physical file is terminal: the row is retired with
++//     status='DELETED' and deleted_at set.
++//   - Externally sourced assets (Drive, HTTPS, creator uploads, files) can
++//     be re-materialized from their source of record. A missing local file
++//     is not terminal: the row is QUARANTINED so reuse is blocked
++//     (fail-closed) while the record stays visible for re-materialization.
++//
++// The live assets schema CHECK constraint admits only STAGING, READY,
++// QUARANTINED and DELETED, so the ticket's EXPIRED/PURGED and
++// REMOTE_ONLY/DEFERRED states are mapped onto those persisted values; the
++// operator-facing report keeps the ticket categories.
++package assetreconcile
++
++import (
++	"context"
++	"crypto/sha256"
++	"database/sql"
++	"encoding/hex"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"io/fs"
++	"os"
++	"path/filepath"
++	"strings"
++	"time"
++
++	"velox-server/internal/audittrail"
++	"velox-server/internal/platform/clock"
++)
++
++// Persisted asset states admitted by the assets CHECK constraint.
++const (
++	StatusReady       = "READY"
++	StatusQuarantined = "QUARANTINED"
++	StatusDeleted     = "DELETED"
++)
++
++// Category is the stable operator-facing classification of a finding.
++type Category string
++
++const (
++	// EphemeralMissingFile — derived data (video segment / prepared
++	// window) whose physical file is gone. Retired as DELETED.
++	EphemeralMissingFile Category = "ephemeral_missing_file"
++	// ExternalMissingFile — externally sourced asset whose local copy is
++	// gone. Re-materializable from its source of record, so QUARANTINED
++	// instead of deleted.
++	ExternalMissingFile Category = "external_missing_file"
++	// SizeMismatch — the file exists but no longer matches size_bytes.
++	SizeMismatch Category = "size_mismatch"
++	// PathOutsideRoot — storage_key does not resolve inside the assets
++	// directory. Never purged; always quarantined.
++	PathOutsideRoot Category = "path_outside_root"
++)
++
++// Finding is a single READY/local asset whose physical file is missing,
++// mutated, or outside the asset directory.
++type Finding struct {
++	AssetID           string    `json:"asset_id"`
++	Kind              string    `json:"kind"`
++	StorageKey        string    `json:"storage_key"`
++	SizeBytes         int64     `json:"size_bytes"`
++	ObservedSizeBytes int64     `json:"observed_size_bytes,omitempty"`
++	SourceTypes       []string  `json:"source_types,omitempty"`
++	Category          Category  `json:"category"`
++	Ephemeral         bool      `json:"ephemeral"`
++	OldStatus         string    `json:"old_status"`
++	ProposedStatus    string    `json:"proposed_status"`
++	Reason            string    `json:"reason"`
++	ObservedAt        time.Time `json:"observed_at"`
++}
++
++// Report is the JSON document emitted by dry-run and apply.
++type Report struct {
++	GeneratedAt string         `json:"generated_at"`
++	Mode        string         `json:"mode"`
++	AssetsDir   string         `json:"assets_dir"`
++	Scanned     int            `json:"scanned"`
++	Summary     map[string]int `json:"summary"`
++	Findings    []Finding      `json:"findings"`
++	Applied     []Finding      `json:"applied,omitempty"`
++	Skipped     int            `json:"skipped,omitempty"`
++}
++
++// ScanResult is the read-only scan output: the number of READY/local rows
++// inspected plus the findings that diverged.
++type ScanResult struct {
++	Inspected int
++	Findings  []Finding
++}
++
++// Reconciler compares READY/local asset rows with the physical files they
++// reference. It only depends on database/sql, audittrail and clock so the
++// assets registry stays free of this maintenance concern.
++type Reconciler struct {
++	db        *sql.DB
++	assetsDir string
++	clock     clock.Clock
++}
++
++const pageSize = 500
++
++// New builds a Reconciler pinned to the canonical asset directory. A nil
++// clock falls back to the system clock; a nil database or empty directory
++// is a hard configuration error.
++func New(db *sql.DB, assetsDir string, c clock.Clock) (*Reconciler, error) {
++	if db == nil {
++		return nil, errors.New("assetreconcile: nil database")
++	}
++	dir := strings.TrimSpace(assetsDir)
++	if dir == "" {
++		return nil, errors.New("assetreconcile: empty assets directory")
++	}
++	if c == nil {
++		c = clock.System{}
++	}
++	return &Reconciler{db: db, assetsDir: filepath.Clean(dir), clock: c}, nil
++}
++
++// AssetsDir returns the canonical directory this reconciler verifies.
++func (r *Reconciler) AssetsDir() string { return r.assetsDir }
++
++// CanonicalAssetsDir derives <storage>/assets from the runtime storage
++// directory (VELOX_STORAGE_DIR, default <data>/storage).
++func CanonicalAssetsDir(storageDir string) string {
++	dir := strings.TrimSpace(storageDir)
++	if dir == "" {
++		return ""
++	}
++	return filepath.Join(dir, "assets")
++}
++
++// ephemeralSourceTypes are the source types the pipeline regenerates from
++// the certified plan. A row with any other source type is treated as
++// externally sourced and quarantined instead of purged.
++var ephemeralSourceTypes = map[string]struct{}{
++	"video_segment":           {},
++	"video.prepare.window.v1": {},
++}
++
++// ephemeralKinds cover rows whose sources were never recorded.
++var ephemeralKinds = map[string]struct{}{
++	"video_segment":           {},
++	"prepared_video_fragment": {},
++}
++
++type assetRow struct {
++	AssetID     string
++	Kind        string
++	StorageKey  string
++	SizeBytes   int64
++	CreatedAt   string
++	SourceTypes string
++}
++
++const selectReadyLocalAscending = `
++	SELECT a.asset_id, a.kind, a.storage_key, a.size_bytes, a.created_at,
++	       COALESCE((SELECT group_concat(DISTINCT s.source_type)
++	                   FROM asset_sources s WHERE s.asset_id = a.asset_id), '')
++	  FROM assets a
++	 WHERE a.status = 'READY'
++	   AND a.storage_provider = 'local'
++	   AND a.storage_key <> ''
++	   AND (a.created_at > ? OR (a.created_at = ? AND a.asset_id > ?))
++	 ORDER BY a.created_at ASC, a.asset_id ASC
++	 LIMIT ?`
++
++const selectReadyLocalFirstPage = `
++	SELECT a.asset_id, a.kind, a.storage_key, a.size_bytes, a.created_at,
++	       COALESCE((SELECT group_concat(DISTINCT s.source_type)
++	                   FROM asset_sources s WHERE s.asset_id = a.asset_id), '')
++	  FROM assets a
++	 WHERE a.status = 'READY'
++	   AND a.storage_provider = 'local'
++	   AND a.storage_key <> ''
++	 ORDER BY a.created_at ASC, a.asset_id ASC
++	 LIMIT ?`
++
++func (r *Reconciler) fetchPage(ctx context.Context, afterCreated, afterID string) ([]assetRow, error) {
++	var (
++		rows *sql.Rows
++		err  error
++	)
++	if afterCreated == "" {
++		rows, err = r.db.QueryContext(ctx, selectReadyLocalFirstPage, pageSize)
++	} else {
++		rows, err = r.db.QueryContext(ctx, selectReadyLocalAscending,
++			afterCreated, afterCreated, afterID, pageSize)
++	}
++	if err != nil {
++		return nil, fmt.Errorf("assetreconcile: list ready local assets: %w", err)
++	}
++	defer rows.Close()
++	page := make([]assetRow, 0, pageSize)
++	for rows.Next() {
++		var row assetRow
++		if err := rows.Scan(&row.AssetID, &row.Kind, &row.StorageKey,
++			&row.SizeBytes, &row.CreatedAt, &row.SourceTypes); err != nil {
++			return nil, fmt.Errorf("assetreconcile: scan ready local asset: %w", err)
++		}
++		page = append(page, row)
++	}
++	if err := rows.Err(); err != nil {
++		return nil, fmt.Errorf("assetreconcile: list ready local assets rows: %w", err)
++	}
++	return page, nil
++}
++
++// Scan is SELECT-only plus read-only filesystem stats. It never writes the
++// database and never mutates the storage directory.
++func (r *Reconciler) Scan(ctx context.Context, limit int) (ScanResult, error) {
++	if limit <= 0 {
++		limit = 5000
++	}
++	result := ScanResult{Findings: make([]Finding, 0)}
++	afterCreated, afterID := "", ""
++	for {
++		page, err := r.fetchPage(ctx, afterCreated, afterID)
++		if err != nil {
++			return result, err
++		}
++		if len(page) == 0 {
++			return result, nil
++		}
++		for _, row := range page {
++			result.Inspected++
++			if finding, ok := r.inspect(row); ok {
++				result.Findings = append(result.Findings, finding)
++				if len(result.Findings) >= limit {
++					return result, nil
++				}
++			}
++		}
++		last := page[len(page)-1]
++		afterCreated, afterID = last.CreatedAt, last.AssetID
++		if len(page) < pageSize {
++			return result, nil
++		}
++	}
++}
++
++func (r *Reconciler) inspect(row assetRow) (Finding, bool) {
++	now := r.clock.Now().UTC()
++	sources := splitSources(row.SourceTypes)
++	finding := Finding{
++		AssetID:        row.AssetID,
++		Kind:           row.Kind,
++		StorageKey:     row.StorageKey,
++		SizeBytes:      row.SizeBytes,
++		SourceTypes:    sources,
++		Ephemeral:      isEphemeral(row.Kind, sources),
++		OldStatus:      StatusReady,
++		ProposedStatus: StatusQuarantined,
++		ObservedAt:     now,
++	}
++	if finding.Ephemeral {
++		finding.ProposedStatus = StatusDeleted
++	}
++
++	if contained, err := r.withinAssetsDir(row.StorageKey); err != nil || !contained {
++		// A key outside the asset directory can never be purged: the row
++		// might reference a live file owned by another store, so the safe
++		// terminal state is quarantine.
++		finding.Category = PathOutsideRoot
++		finding.Ephemeral = false
++		finding.ProposedStatus = StatusQuarantined
++		finding.Reason = "storage_key does not resolve inside the asset directory"
++		if err != nil {
++			finding.Reason = "storage_key does not resolve inside the asset directory: " + err.Error()
++		}
++		return finding, true
++	}
++
++	info, statErr := os.Stat(row.StorageKey)
++	if statErr != nil {
++		if finding.Ephemeral {
++			finding.Category = EphemeralMissingFile
++		} else {
++			finding.Category = ExternalMissingFile
++		}
++		finding.Reason = "storage_key has no physical file: " + statReason(statErr)
++		return finding, true
++	}
++	if !info.Mode().IsRegular() {
++		if finding.Ephemeral {
++			finding.Category = EphemeralMissingFile
++		} else {
++			finding.Category = ExternalMissingFile
++		}
++		finding.Reason = "storage_key is not a regular file"
++		return finding, true
++	}
++
++	finding.ObservedSizeBytes = info.Size()
++	if row.SizeBytes > 0 && info.Size() != row.SizeBytes {
++		finding.Category = SizeMismatch
++		finding.Reason = fmt.Sprintf("size_bytes=%d but the file is %d bytes", row.SizeBytes, info.Size())
++		return finding, true
++	}
++	return Finding{}, false
++}
++
++func (r *Reconciler) withinAssetsDir(key string) (bool, error) {
++	clean := filepath.Clean(strings.TrimSpace(key))
++	if clean == "" || clean == "." {
++		return false, nil
++	}
++	rel, err := filepath.Rel(r.assetsDir, clean)
++	if err != nil {
++		return false, err
++	}
++	if rel == "." || rel == ".." || filepath.IsAbs(rel) ||
++		strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
++		return false, nil
++	}
++	return true, nil
++}
++
++// Reconcile runs the scan and, when apply is true, retires every finding
++// with a CAS transition and one append-only audit row per asset. Apply is
++// idempotent: a replay finds the row already terminal and skips it.
++func (r *Reconciler) Reconcile(ctx context.Context, limit int, apply bool, actor string) (Report, error) {
++	actor = strings.TrimSpace(actor)
++	if actor == "" {
++		actor = "velox-admin"
++	}
++	scan, err := r.Scan(ctx, limit)
++	if err != nil {
++		return Report{}, err
++	}
++	report := Report{
++		GeneratedAt: r.clock.Now().UTC().Format(time.RFC3339Nano),
++		Mode:        "dry-run",
++		AssetsDir:   r.assetsDir,
++		Scanned:     scan.Inspected,
++		Summary:     summarize(scan.Findings),
++		Findings:    scan.Findings,
++	}
++	if !apply {
++		return report, nil
++	}
++	report.Mode = "apply"
++	for _, finding := range scan.Findings {
++		changed, applyErr := r.applyFinding(ctx, finding, actor)
++		if applyErr != nil {
++			return report, fmt.Errorf("apply %s/%s: %w", finding.Category, finding.AssetID, applyErr)
++		}
++		if changed {
++			report.Applied = append(report.Applied, finding)
++		} else {
++			report.Skipped++
++		}
++	}
++	return report, nil
++}
++
++func (r *Reconciler) applyFinding(ctx context.Context, f Finding, actor string) (bool, error) {
++	tx, err := r.db.BeginTx(ctx, nil)
++	if err != nil {
++		return false, err
++	}
++	defer tx.Rollback()
++
++	now := r.clock.Now().UTC()
++	nowStr := now.Format(time.RFC3339Nano)
++	var result sql.Result
++	if f.ProposedStatus == StatusDeleted {
++		result, err = tx.ExecContext(ctx, `
++			UPDATE assets
++			   SET status = 'DELETED', deleted_at = ?
++			 WHERE asset_id = ? AND status = 'READY'
++			   AND storage_provider = 'local' AND storage_key = ?`,
++			nowStr, f.AssetID, f.StorageKey)
++	} else {
++		result, err = tx.ExecContext(ctx, `
++			UPDATE assets
++			   SET status = 'QUARANTINED'
++			 WHERE asset_id = ? AND status = 'READY'
++			   AND storage_provider = 'local' AND storage_key = ?`,
++			f.AssetID, f.StorageKey)
++	}
++	if err != nil {
++		return false, err
++	}
++	changed, err := rowsAffected(result)
++	if err != nil {
++		return false, err
++	}
++	if changed != 1 {
++		// A concurrent reconcile (or a lifecycle transition) already moved
++		// this row out of READY. Accept only that terminal observation.
++		return false, nil
++	}
++	if err := appendAuditTx(ctx, tx, f, actor, now); err != nil {
++		return false, err
++	}
++	if err := tx.Commit(); err != nil {
++		return false, err
++	}
++	return true, nil
++}
++
++func appendAuditTx(ctx context.Context, tx *sql.Tx, f Finding, actor string, now time.Time) error {
++	metadata, err := json.Marshal(map[string]any{
++		"category":        f.Category,
++		"reason":          f.Reason,
++		"kind":            f.Kind,
++		"storage_key":     f.StorageKey,
++		"size_bytes":      f.SizeBytes,
++		"observed_size":   f.ObservedSizeBytes,
++		"source_types":    f.SourceTypes,
++		"ephemeral":       f.Ephemeral,
++		"old_status":      f.OldStatus,
++		"proposed_status": f.ProposedStatus,
++		"observed_at":     f.ObservedAt.UTC().Format(time.RFC3339Nano),
++	})
++	if err != nil {
++		return err
++	}
++	digest := sha256.Sum256([]byte(string(f.Category) + ":" + f.AssetID + ":" + f.StorageKey + ":" + f.OldStatus))
++	_, err = tx.ExecContext(ctx, `
++		INSERT OR IGNORE INTO audit_events
++		    (id, occurred_at, actor_type, actor_id, action, resource_type, resource_id,
++		     request_id, trace_id, before_hash, after_hash, metadata_json)
++		VALUES (?, ?, 'operator', ?, 'ASSET_STORAGE_RECONCILED', 'asset', ?,
++		        '', '', ?, ?, ?)`,
++		"asset-storage-reconcile-"+hex.EncodeToString(digest[:16]),
++		now.UTC().Format(time.RFC3339Nano), actor, f.AssetID,
++		hashText(f.OldStatus), hashText(f.ProposedStatus),
++		audittrail.RedactMetadata(string(metadata)))
++	return err
++}
++
++func summarize(findings []Finding) map[string]int {
++	summary := map[string]int{
++		string(EphemeralMissingFile): 0,
++		string(ExternalMissingFile):  0,
++		string(SizeMismatch):         0,
++		string(PathOutsideRoot):      0,
++	}
++	for _, finding := range findings {
++		summary[string(finding.Category)]++
++	}
++	return summary
++}
++
++func splitSources(raw string) []string {
++	trimmed := strings.TrimSpace(raw)
++	if trimmed == "" {
++		return nil
++	}
++	parts := strings.Split(trimmed, ",")
++	out := make([]string, 0, len(parts))
++	for _, part := range parts {
++		if value := strings.TrimSpace(part); value != "" {
++			out = append(out, value)
++		}
++	}
++	return out
++}
++
++// isEphemeral returns true only when every recorded source type is
++// regenerable. A row with no recorded source falls back to its kind; an
++// unknown mixture stays externally sourced so apply quarantines instead of
++// deleting it.
++func isEphemeral(kind string, sources []string) bool {
++	if len(sources) == 0 {
++		_, ok := ephemeralKinds[strings.TrimSpace(kind)]
++		return ok
++	}
++	for _, source := range sources {
++		if _, ok := ephemeralSourceTypes[source]; !ok {
++			return false
++		}
++	}
++	return true
++}
++
++func rowsAffected(result sql.Result) (int64, error) {
++	affected, err := result.RowsAffected()
++	if err != nil {
++		return 0, fmt.Errorf("assetreconcile: rows affected: %w", err)
++	}
++	return affected, nil
++}
++
++func statReason(err error) string {
++	if errors.Is(err, fs.ErrNotExist) {
++		return "no such file"
++	}
++	return err.Error()
++}
++
++func hashText(value string) string {
++	sum := sha256.Sum256([]byte(value))
++	return hex.EncodeToString(sum[:])
++}
+diff --git a/DataServer/internal/assetreconcile/assetreconcile_probe.go b/DataServer/internal/assetreconcile/assetreconcile_probe.go
+--- a/DataServer/internal/assetreconcile/assetreconcile_probe.go	1970-01-01 00:00:00.000000000 +0000
++++ b/DataServer/internal/assetreconcile/assetreconcile_probe.go	2026-12-03 19:37:11.692582208 +0000
+@@ -0,0 +1,114 @@
++package assetreconcile
++
++import (
++	"context"
++	"fmt"
++	"log"
++	"time"
++)
++
++// DefaultProbeSample bounds the boot/periodic consistency probe so it
++// stays a light read: newest 200 READY/local rows, not the whole registry.
++const DefaultProbeSample = 200
++
++// ProbeResult is the light-weight consistency probe emitted at boot and on
++// every periodic tick. It never writes: a drifted registry is reported so
++// an operator can run the explicit apply, not silently repaired.
++type ProbeResult struct {
++	GeneratedAt     string `json:"generated_at"`
++	ReadyLocal      int    `json:"ready_local"`
++	Sampled         int    `json:"sampled"`
++	SampleMissing   int    `json:"sample_missing"`
++	SampleSizeDrift int    `json:"sample_size_mismatch"`
++	DriftDetected   bool   `json:"drift_detected"`
++}
++
++// Probe counts READY/local assets and checks the physical file of the
++// newest sample. The count is exact; the drift signal is sampled, which is
++// enough to make a silent registry/filesystem divergence visible without
++// stat'ing the whole registry on every tick.
++func (r *Reconciler) Probe(ctx context.Context, sample int) (ProbeResult, error) {
++	if sample <= 0 {
++		sample = DefaultProbeSample
++	}
++	result := ProbeResult{GeneratedAt: r.clock.Now().UTC().Format(time.RFC3339Nano)}
++	if err := r.db.QueryRowContext(ctx, `
++		SELECT COUNT(*) FROM assets
++		 WHERE status = 'READY' AND storage_provider = 'local' AND storage_key <> ''`,
++	).Scan(&result.ReadyLocal); err != nil {
++		return result, fmt.Errorf("assetreconcile: count ready local assets: %w", err)
++	}
++
++	rows, err := r.db.QueryContext(ctx, `
++		SELECT a.asset_id, a.kind, a.storage_key, a.size_bytes, a.created_at,
++		       COALESCE((SELECT group_concat(DISTINCT s.source_type)
++		                   FROM asset_sources s WHERE s.asset_id = a.asset_id), '')
++		  FROM assets a
++		 WHERE a.status = 'READY'
++		   AND a.storage_provider = 'local'
++		   AND a.storage_key <> ''
++		 ORDER BY a.created_at DESC, a.asset_id DESC
++		 LIMIT ?`, sample)
++	if err != nil {
++		return result, fmt.Errorf("assetreconcile: probe ready local assets: %w", err)
++	}
++	defer rows.Close()
++	for rows.Next() {
++		var row assetRow
++		if err := rows.Scan(&row.AssetID, &row.Kind, &row.StorageKey,
++			&row.SizeBytes, &row.CreatedAt, &row.SourceTypes); err != nil {
++			return result, fmt.Errorf("assetreconcile: probe scan: %w", err)
++		}
++		result.Sampled++
++		finding, ok := r.inspect(row)
++		if !ok {
++			continue
++		}
++		if finding.Category == SizeMismatch {
++			result.SampleSizeDrift++
++		} else {
++			result.SampleMissing++
++		}
++	}
++	if err := rows.Err(); err != nil {
++		return result, fmt.Errorf("assetreconcile: probe rows: %w", err)
++	}
++	result.DriftDetected = result.SampleMissing+result.SampleSizeDrift > 0
++	return result, nil
++}
++
++// Run executes the probe at startup and then on every interval until the
++// context is cancelled. It is deliberately read-only: the mutating path is
++// the explicit `velox-admin reconcile-local-storage --apply` command.
++func (r *Reconciler) Run(ctx context.Context, interval time.Duration, sample int) {
++	if interval <= 0 {
++		interval = 15 * time.Minute
++	}
++	probe := func(phase string) {
++		probeCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
++		defer cancel()
++		result, err := r.Probe(probeCtx, sample)
++		if err != nil {
++			log.Printf("[ASSET-RECONCILE] %s probe failed: %v", phase, err)
++			return
++		}
++		if result.DriftDetected {
++			log.Printf("[ASSET-RECONCILE] %s probe: ready_local=%d sampled=%d missing=%d size_mismatch=%d — run `velox-admin reconcile-local-storage --apply`", phase, result.ReadyLocal, result.Sampled, result.SampleMissing, result.SampleSizeDrift)
++			return
++		}
++		log.Printf("[ASSET-RECONCILE] %s probe: ready_local=%d sampled=%d no drift", phase, result.ReadyLocal, result.Sampled)
++	}
++
++	probe("startup")
++	ticker := time.NewTicker(interval)
++	defer ticker.Stop()
++	for {
++		select {
++		case <-ctx.Done():
++			log.Printf("[ASSET-RECONCILE] stopping")
++			return
++		case <-ticker.C:
++			probe("tick")
++		}
++	}
++}
+diff --git a/DataServer/internal/assetreconcile/assetreconcile_test.go b/DataServer/internal/assetreconcile/assetreconcile_test.go
+--- a/DataServer/internal/assetreconcile/assetreconcile_test.go	1970-01-01 00:00:00.000000000 +0000
++++ b/DataServer/internal/assetreconcile/assetreconcile_test.go	2026-12-03 19:37:35.783442133 +0000
+@@ -0,0 +1,308 @@
++package assetreconcile
++
++import (
++	"context"
++	"database/sql"
++	"os"
++	"path/filepath"
++	"testing"
++	"time"
++
++	_ "github.com/mattn/go-sqlite3"
++)
++
++type fixedClock struct{ now time.Time }
++
++func (c fixedClock) Now() time.Time { return c.now }
++
++const testSchema = `
++CREATE TABLE assets (
++    asset_id         TEXT PRIMARY KEY,
++    kind             TEXT NOT NULL,
++    status           TEXT NOT NULL,
++    sha256           TEXT NOT NULL,
++    mime_type        TEXT,
++    size_bytes       INTEGER NOT NULL,
++    storage_provider TEXT NOT NULL,
++    storage_key      TEXT NOT NULL,
++    metadata_json    TEXT,
++    created_at       TEXT NOT NULL,
++    verified_at      TEXT,
++    deleted_at       TEXT,
++    workspace_id     INTEGER DEFAULT NULL,
++    UNIQUE(sha256),
++    UNIQUE(storage_provider, storage_key),
++    CHECK (status IN ('STAGING','READY','QUARANTINED','DELETED'))
++);
++CREATE TABLE asset_sources (
++    source_id         TEXT PRIMARY KEY,
++    asset_id          TEXT NOT NULL,
++    source_type       TEXT NOT NULL,
++    source_reference  TEXT NOT NULL,
++    source_account_id TEXT,
++    metadata_json     TEXT,
++    created_at        TEXT NOT NULL
++);
++CREATE TABLE audit_events (
++    id            TEXT PRIMARY KEY,
++    occurred_at   TEXT NOT NULL,
++    actor_type    TEXT,
++    actor_id      TEXT,
++    action        TEXT,
++    resource_type TEXT,
++    resource_id   TEXT,
++    request_id    TEXT,
++    trace_id      TEXT,
++    before_hash   TEXT,
++    after_hash    TEXT,
++    metadata_json TEXT
++);`
++
++type fixture struct {
++	db         *sql.DB
++	assetsDir  string
++	reconciler *Reconciler
++	seq        int
++}
++
++func newFixture(t *testing.T) *fixture {
++	t.Helper()
++	db, err := sql.Open("sqlite3", filepath.Join(t.TempDir(), "assets.db"))
++	if err != nil {
++		t.Fatalf("open sqlite: %v", err)
++	}
++	t.Cleanup(func() { _ = db.Close() })
++	if _, err := db.Exec(testSchema); err != nil {
++		t.Fatalf("create schema: %v", err)
++	}
++	assetsDir := filepath.Join(t.TempDir(), "storage", "assets")
++	if err := os.MkdirAll(assetsDir, 0o755); err != nil {
++		t.Fatalf("create assets dir: %v", err)
++	}
++	clock := fixedClock{now: time.Date(2026, 12, 3, 20, 0, 0, 0, time.UTC)}
++	reconciler, err := New(db, assetsDir, clock)
++	if err != nil {
++		t.Fatalf("New: %v", err)
++	}
++	return &fixture{db: db, assetsDir: assetsDir, reconciler: reconciler}
++}
++
++func (f *fixture) insertAsset(t *testing.T, id, kind, key string, size int64) {
++	t.Helper()
++	f.seq++
++	_, err := f.db.Exec(`
++		INSERT INTO assets (asset_id, kind, status, sha256, size_bytes,
++		                     storage_provider, storage_key, created_at)
++		VALUES (?, ?, 'READY', ?, ?, 'local', ?, ?)`,
++		id, kind, "sha-"+id, size, key, time.Date(2026, 12, 1, 0, f.seq, 0, 0, time.UTC).Format(time.RFC3339Nano))
++	if err != nil {
++		t.Fatalf("insert asset %s: %v", id, err)
++	}
++}
++
++func (f *fixture) insertSource(t *testing.T, assetID, sourceType string) {
++	t.Helper()
++	f.seq++
++	_, err := f.db.Exec(`
++		INSERT INTO asset_sources (source_id, asset_id, source_type, source_reference, created_at)
++		VALUES (?, ?, ?, ?, ?)`,
++		"src-"+assetID+"-"+sourceType, assetID, sourceType, sourceType+":ref",
++		time.Date(2026, 12, 1, 0, f.seq, 0, 0, time.UTC).Format(time.RFC3339Nano))
++	if err != nil {
++		t.Fatalf("insert source %s/%s: %v", assetID, sourceType, err)
++	}
++}
++
++func (f *fixture) writeFile(t *testing.T, key string, size int) {
++	t.Helper()
++	dir := filepath.Dir(key)
++	if err := os.MkdirAll(dir, 0o755); err != nil {
++		t.Fatalf("mkdir %s: %v", dir, err)
++	}
++	if err := os.WriteFile(key, make([]byte, size), 0o644); err != nil {
++		t.Fatalf("write %s: %v", key, err)
++	}
++}
++
++func (f *fixture) key(name string) string {
++	return filepath.Join(f.assetsDir, name)
++}
++
++func (f *fixture) status(t *testing.T, assetID string) (string, string) {
++	t.Helper()
++	var status, deletedAt sql.NullString
++	if err := f.db.QueryRow(`SELECT status, deleted_at FROM assets WHERE asset_id=?`, assetID).Scan(&status, &deletedAt); err != nil {
++		t.Fatalf("read status %s: %v", assetID, err)
++	}
++	return status.String, deletedAt.String
++}
++
++func (f *fixture) auditCount(t *testing.T) int {
++	t.Helper()
++	var count int
++	if err := f.db.QueryRow(`SELECT COUNT(*) FROM audit_events WHERE action='ASSET_STORAGE_RECONCILED'`).Scan(&count); err != nil {
++		t.Fatalf("count audit events: %v", err)
++	}
++	return count
++}
++
++func TestApplyRetiresEphemeralMissingFileAsDeleted(t *testing.T) {
++	f := newFixture(t)
++	key := f.key("segment-a.mp4")
++	f.insertAsset(t, "asset-segment", "video_segment", key, 1024)
++	f.insertSource(t, "asset-segment", "video_segment")
++
++	report, err := f.reconciler.Reconcile(context.Background(), 100, true, "tester")
++	if err != nil {
++		t.Fatalf("Reconcile: %v", err)
++	}
++	if report.Mode != "apply" || report.Scanned != 1 || len(report.Applied) != 1 {
++		t.Fatalf("unexpected report: %+v", report)
++	}
++	if got := report.Applied[0].Category; got != EphemeralMissingFile {
++		t.Fatalf("category = %q, want %q", got, EphemeralMissingFile)
++	}
++	status, deletedAt := f.status(t, "asset-segment")
++	if status != StatusDeleted || deletedAt == "" {
++		t.Fatalf("status=%q deleted_at=%q, want DELETED with deleted_at", status, deletedAt)
++	}
++	if got := f.auditCount(t); got != 1 {
++		t.Fatalf("audit events = %d, want 1", got)
++	}
++}
++
++func TestApplyQuarantinesExternalMissingFile(t *testing.T) {
++	f := newFixture(t)
++	key := f.key("clip-b.mp4")
++	f.insertAsset(t, "asset-clip", "clip", key, 2048)
++	f.insertSource(t, "asset-clip", "drive_deferred")
++
++	if _, err := f.reconciler.Reconcile(context.Background(), 100, true, "tester"); err != nil {
++		t.Fatalf("Reconcile: %v", err)
++	}
++	status, deletedAt := f.status(t, "asset-clip")
++	if status != StatusQuarantined || deletedAt != "" {
++		t.Fatalf("status=%q deleted_at=%q, want QUARANTINED with no deleted_at", status, deletedAt)
++	}
++}
++
++func TestApplyQuarantinesEphemeralKindWithExternalSource(t *testing.T) {
++	f := newFixture(t)
++	key := f.key("fragment-c.mp4")
++	f.insertAsset(t, "asset-fragment", "prepared_video_fragment", key, 4096)
++	f.insertSource(t, "asset-fragment", "creator_upload")
++
++	if _, err := f.reconciler.Reconcile(context.Background(), 100, true, "tester"); err != nil {
++		t.Fatalf("Reconcile: %v", err)
++	}
++	status, deletedAt := f.status(t, "asset-fragment")
++	if status != StatusQuarantined || deletedAt != "" {
++		t.Fatalf("status=%q deleted_at=%q, want QUARANTINED (external source wins)", status, deletedAt)
++	}
++}
++
++func TestSizeMismatchIsQuarantined(t *testing.T) {
++	f := newFixture(t)
++	key := f.key("voice-d.mp4")
++	f.insertAsset(t, "asset-voice", "voiceover", key, 4096)
++	f.insertSource(t, "asset-voice", "drive_public")
++	f.writeFile(t, key, 512)
++
++	report, err := f.reconciler.Reconcile(context.Background(), 100, true, "tester")
++	if err != nil {
++		t.Fatalf("Reconcile: %v", err)
++	}
++	if len(report.Applied) != 1 || report.Applied[0].Category != SizeMismatch {
++		t.Fatalf("applied = %+v, want one size_mismatch", report.Applied)
++	}
++	if status, _ := f.status(t, "asset-voice"); status != StatusQuarantined {
++		t.Fatalf("status = %q, want QUARANTINED", status)
++	}
++}
++
++func TestPathOutsideRootIsNeverPurged(t *testing.T) {
++	f := newFixture(t)
++	outside := filepath.Join(filepath.Dir(f.assetsDir), "outside", "segment-e.mp4")
++	f.insertAsset(t, "asset-outside", "video_segment", outside, 1024)
++	f.insertSource(t, "asset-outside", "video_segment")
++	f.writeFile(t, outside, 1024)
++
++	report, err := f.reconciler.Reconcile(context.Background(), 100, true, "tester")
++	if err != nil {
++		t.Fatalf("Reconcile: %v", err)
++	}
++	if len(report.Applied) != 1 || report.Applied[0].Category != PathOutsideRoot {
++		t.Fatalf("applied = %+v, want one path_outside_root", report.Applied)
++	}
++	status, deletedAt := f.status(t, "asset-outside")
++	if status != StatusQuarantined || deletedAt != "" {
++		t.Fatalf("status=%q deleted_at=%q, want QUARANTINED", status, deletedAt)
++	}
++}
++
++func TestDryRunWritesNothing(t *testing.T) {
++	f := newFixture(t)
++	key := f.key("segment-f.mp4")
++	f.insertAsset(t, "asset-dry", "video_segment", key, 1024)
++	f.insertSource(t, "asset-dry", "video_segment")
++
++	report, err := f.reconciler.Reconcile(context.Background(), 100, false, "tester")
++	if err != nil {
++		t.Fatalf("Reconcile: %v", err)
++	}
++	if report.Mode != "dry-run" || len(report.Findings) != 1 || len(report.Applied) != 0 {
++		t.Fatalf("unexpected report: %+v", report)
++	}
++	if status, deletedAt := f.status(t, "asset-dry"); status != StatusReady || deletedAt != "" {
++		t.Fatalf("dry-run mutated the row: status=%q deleted_at=%q", status, deletedAt)
++	}
++	if got := f.auditCount(t); got != 0 {
++		t.Fatalf("dry-run wrote %d audit events", got)
++	}
++}
++
++func TestApplyIsIdempotent(t *testing.T) {
++	f := newFixture(t)
++	key := f.key("segment-g.mp4")
++	f.insertAsset(t, "asset-replay", "video_segment", key, 1024)
++	f.insertSource(t, "asset-replay", "video_segment")
++
++	if _, err := f.reconciler.Reconcile(context.Background(), 100, true, "tester"); err != nil {
++		t.Fatalf("first Reconcile: %v", err)
++	}
++	report, err := f.reconciler.Reconcile(context.Background(), 100, true, "tester")
++	if err != nil {
++		t.Fatalf("second Reconcile: %v", err)
++	}
++	if report.Scanned != 0 || len(report.Findings) != 0 || report.Skipped != 0 {
++		t.Fatalf("replay re-reported the terminal row: %+v", report)
++	}
++	if got := f.auditCount(t); got != 1 {
++		t.Fatalf("audit events = %d, want 1", got)
++	}
++}
++
++func TestProbeDetectsDriftWithoutWriting(t *testing.T) {
++	f := newFixture(t)
++	present := f.key("segment-h.mp4")
++	missing := f.key("segment-i.mp4")
++	f.insertAsset(t, "asset-present", "video_segment", present, 1024)
++	f.insertSource(t, "asset-present", "video_segment")
++	f.insertAsset(t, "asset-missing", "video_segment", missing, 1024)
++	f.insertSource(t, "asset-missing", "video_segment")
++	f.writeFile(t, present, 1024)
++
++	result, err := f.reconciler.Probe(context.Background(), 0)
++	if err != nil {
++		t.Fatalf("Probe: %v", err)
++	}
++	if result.ReadyLocal != 2 || result.Sampled != 2 || result.SampleMissing != 1 || !result.DriftDetected {
++		t.Fatalf("unexpected probe: %+v", result)
++	}
++	if status, deletedAt := f.status(t, "asset-missing"); status != StatusReady || deletedAt != "" {
++		t.Fatalf("probe mutated the row: status=%q deleted_at=%q", status, deletedAt)
++	}
++	if got := f.auditCount(t); got != 0 {
++		t.Fatalf("probe wrote %d audit events", got)
++	}
++}

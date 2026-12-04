@@ -1,0 +1,1002 @@
+diff --git a/shared/contract/placement_pin.go b/shared/contract/placement_pin.go
+--- /dev/null
++++ b/shared/contract/placement_pin.go
+@@ -0,0 +1,22 @@
++package contract
++
++// Task placement pin wire keys. The pin is an operator/runtime constraint
++// stored on the task spec payload and enforced by the placement matcher.
++const (
++	// PlacementPinWorkerIDPayloadKey pins a task to one worker_id.
++	PlacementPinWorkerIDPayloadKey = "_placement_pin_worker_id"
++	// PlacementPinOriginPayloadKey distinguishes an operator pin from a
++	// pin the Master derived from the job's PREPARE execution.
++	PlacementPinOriginPayloadKey = "_placement_pin_origin"
++	// PlacementPinOriginPrepareFinalize marks an automatic pin created after
++	// the PREPARE stage so FINALIZE lands on the worker that already holds the
++	// certified sources in its local CAS. Unlike an operator pin it may be
++	// relaxed when that worker is no longer able to execute the task.
++	PlacementPinOriginPrepareFinalize = "prepare_finalize"
++)
++
++// IsAutomaticPlacementPinOrigin reports whether the origin value denotes a
++// Master-derived (non-operator) pin that may fail open.
++func IsAutomaticPlacementPinOrigin(origin string) bool {
++	return origin == PlacementPinOriginPrepareFinalize
++}
+diff --git a/shared/dispatchable/dispatchable.go b/shared/dispatchable/dispatchable.go
+--- a/shared/dispatchable/dispatchable.go
++++ b/shared/dispatchable/dispatchable.go
+@@ -26,6 +26,8 @@
+ 	"fmt"
+ 	"strings"
+ 	"time"
++
++	"velox-shared/contract"
+ )
+ 
+ // Querier is the minimal surface this package needs. Both *sql.DB
+@@ -71,6 +73,12 @@
+ 	// Retry/failover affinity must use a separate policy and must never
+ 	// overload the semantics of a placement pin.
+ 	PlacementPinWorkerID string
++
++	// PlacementPinOrigin identifies who created the pin. Operator pins leave
++	// it empty; contract.PlacementPinOriginPrepareFinalize marks the automatic
++	// PREPARE→FINALIZE affinity, which placement may relax when the named
++	// worker can no longer execute the task.
++	PlacementPinOrigin string
+ }
+ 
+ // listQuery is the canonical SELECT. Mirror of the SQL previously
+@@ -194,11 +202,17 @@
+ 		}
+ 		if payloadStr.Valid && payloadStr.String != "" {
+ 			j.Payload = json.RawMessage(payloadStr.String)
+-			// Extract per-job placement pin from the task spec payload.
++			// Extract the per-task placement pin and its origin from the task
++			// spec payload. The origin lets the scheduler distinguish an
++			// operator pin (never relaxed) from automatic PREPARE→FINALIZE
++			// affinity (relaxed when its worker is unavailable).
+ 			var payloadMap map[string]interface{}
+ 			if json.Unmarshal(j.Payload, &payloadMap) == nil {
+-				if pin, ok := payloadMap["_placement_pin_worker_id"].(string); ok && pin != "" {
+-					j.PlacementPinWorkerID = pin
++				if pin, ok := payloadMap[contract.PlacementPinWorkerIDPayloadKey].(string); ok {
++					j.PlacementPinWorkerID = strings.TrimSpace(pin)
++				}
++				if origin, ok := payloadMap[contract.PlacementPinOriginPayloadKey].(string); ok {
++					j.PlacementPinOrigin = strings.TrimSpace(origin)
+ 				}
+ 			}
+ 		}
+diff --git a/DataServer/internal/placement/model.go b/DataServer/internal/placement/model.go
+--- a/DataServer/internal/placement/model.go
++++ b/DataServer/internal/placement/model.go
+@@ -77,6 +77,11 @@
+ 	// RequiredAssetKeys are canonical input assets referenced by the task.
+ 	// They are advisory for placement; leases remain the correctness gate.
+ 	RequiredAssetKeys []string
++	// RequiredAssetHashes are the verified SHA-256 content identities of the
++	// same inputs. Workers advertise their CAS both by canonical asset key and
++	// by sha256:<hex>; matching both identities keeps warm scoring effective
++	// when a stock asset is addressed by Drive id rather than by its digest.
++	RequiredAssetHashes []string
+ 
+ 	// PlacementPinWorkerID is the per-job worker pin extracted from
+ 	// the task spec payload (_placement_pin_worker_id). When
+@@ -84,6 +89,12 @@
+ 	// worker on the initial attempt; after a lease expires, retries may move
+ 	// to another compatible worker for recovery.
+ 	PlacementPinWorkerID string
++
++	// PlacementPinAuto is true when the pin was derived by the Master from
++	// the PREPARE worker rather than supplied by an operator. Automatic pins
++	// are relaxed by the placement handler when that worker can no longer
++	// execute the task, so a lost worker cannot strand FINALIZE forever.
++	PlacementPinAuto bool
+ }
+ 
+ // WorkerSnapshot captures the placement-relevant state of a connected
+diff --git a/DataServer/internal/placement/matcher.go b/DataServer/internal/placement/matcher.go
+--- a/DataServer/internal/placement/matcher.go
++++ b/DataServer/internal/placement/matcher.go
+@@ -62,6 +62,14 @@
+ 	m.pinWorkerID.Store(strings.TrimSpace(workerID))
+ }
+ 
++// PinnedWorker returns the current master-wide pin, or "" when no pin is
++// installed. Warm-affinity deferral must never hand a task to a peer that
++// Select would reject at its first terminal gate.
++func (m *Matcher) PinnedWorker() string {
++	pin, _ := m.pinWorkerID.Load().(string)
++	return pin
++}
++
+ // Select evaluates candidates against the worker snapshot and returns
+ // the first compatible match following priority+FIFO ordering.
+ //
+@@ -122,20 +130,29 @@
+ 		return result
+ 	}
+ 
+-	// Stable-sort candidates: priority DESC, then created_at ASC (FIFO).
++	// Stable-sort candidates: priority DESC, then warm-cache fraction DESC,
++	// then cached asset count DESC, then created_at ASC (FIFO).
+ 	ordered := append([]TaskCandidate(nil), candidates...)
++	cachedIdentities := normalizedAssetKeySet(worker.CachedAssetKeys)
++	warmScores := make([]int, len(ordered))
++	warmHits := make([]int, len(ordered))
++	for i := range ordered {
++		warmScores[i], warmHits[i] = warmCacheScore(ordered[i], cachedIdentities)
++	}
+ 
+ 	sort.SliceStable(ordered, func(i, j int) bool {
+ 		if ordered[i].Priority != ordered[j].Priority {
+ 			return ordered[i].Priority > ordered[j].Priority
+ 		}
+ 		// Within the same priority, prefer the task whose inputs are
+-		// already present on this worker. This is an advisory warm-cache
+-		// bonus; a cold worker remains fully eligible.
+-		warmI := cachedAssetCount(worker, ordered[i])
+-		warmJ := cachedAssetCount(worker, ordered[j])
+-		if warmI != warmJ {
+-			return warmI > warmJ
++		// already present on this worker. The fraction of the plan that is
++		// local (not the raw count) is the placement signal; a cold worker
++		// remains fully eligible.
++		if warmScores[i] != warmScores[j] {
++			return warmScores[i] > warmScores[j]
++		}
++		if warmHits[i] != warmHits[j] {
++			return warmHits[i] > warmHits[j]
+ 		}
+ 		return ordered[i].CreatedAt.Before(ordered[j].CreatedAt)
+ 	})
+@@ -261,15 +278,94 @@
+ 	return ""
+ }
+ 
+-func cachedAssetCount(worker WorkerSnapshot, candidate TaskCandidate) int {
+-	if len(candidate.RequiredAssetKeys) == 0 || len(worker.CachedAssetKeys) == 0 {
+-		return 0
++const warmScoreScale = 1_000_000
++
++// NormalizeAssetIdentity maps the identity forms used by the Master plan and
++// the worker CAS to one comparison key: lowercase, transport scheme removed,
++// surrounding whitespace trimmed. Plan assets are usually bare SHA-256
++// digests, while the worker cache stores content-addressed entries as
++// sha256:<digest>; comparing the raw strings silently defeated warm scoring.
++func NormalizeAssetIdentity(raw string) string {
++	key := strings.ToLower(strings.TrimSpace(raw))
++	key = strings.TrimPrefix(key, "sha256:")
++	key = strings.TrimPrefix(key, "content:")
++	key = strings.TrimPrefix(key, "velox-asset://")
++	key = strings.TrimPrefix(key, "velox-drive://")
++	return strings.TrimSpace(key)
++}
++
++func normalizedAssetKeySet(keys map[string]struct{}) map[string]struct{} {
++	if len(keys) == 0 {
++		return nil
++	}
++	out := make(map[string]struct{}, len(keys))
++	for key := range keys {
++		if normalized := NormalizeAssetIdentity(key); normalized != "" {
++			out[normalized] = struct{}{}
++		}
++	}
++	return out
++}
++
++func normalizedRequiredIdentities(candidate TaskCandidate) map[string]struct{} {
++	required := make(map[string]struct{}, len(candidate.RequiredAssetKeys)+len(candidate.RequiredAssetHashes))
++	add := func(raw string) {
++		if normalized := NormalizeAssetIdentity(raw); normalized != "" {
++			required[normalized] = struct{}{}
++		}
+ 	}
+-	count := 0
+ 	for _, key := range candidate.RequiredAssetKeys {
+-		if _, ok := worker.CachedAssetKeys[key]; ok {
+-			count++
++		add(key)
++	}
++	for _, hash := range candidate.RequiredAssetHashes {
++		add(hash)
++	}
++	return required
++}
++
++// warmCacheScore returns the fraction of the candidate's declared inputs that
++// are already materialized on the worker (scaled to parts-per-million) and the
++// absolute number of matched identities.
++func warmCacheScore(candidate TaskCandidate, cached map[string]struct{}) (int, int) {
++	if len(cached) == 0 {
++		return 0, 0
++	}
++	required := normalizedRequiredIdentities(candidate)
++	if len(required) == 0 {
++		return 0, 0
++	}
++	hits := 0
++	for identity := range required {
++		if _, ok := cached[identity]; ok {
++			hits++
++		}
++	}
++	return (hits * warmScoreScale) / len(required), hits
++}
++
++// WarmAffinityScore is the per-worker affinity of one candidate: the fraction
++// of its declared inputs already present in the worker's advertised CAS.
++func WarmAffinityScore(worker WorkerSnapshot, candidate TaskCandidate) int {
++	score, _ := warmCacheScore(candidate, normalizedAssetKeySet(worker.CachedAssetKeys))
++	return score
++}
++
++// SelectWarmestWorker returns the worker with the strongest cache affinity for
++// the task. A zero score is never a placement decision; callers must only
++// defer when the returned score is strictly positive and higher than the
++// caller's own score. Ties are broken deterministically by worker_id.
++func SelectWarmestWorker(workers []WorkerSnapshot, candidate TaskCandidate) (WorkerSnapshot, int) {
++	best := WorkerSnapshot{}
++	bestScore := 0
++	for _, worker := range workers {
++		if worker.WorkerID == "" {
++			continue
++		}
++		score := WarmAffinityScore(worker, candidate)
++		if score > bestScore || (score == bestScore && score > 0 && (best.WorkerID == "" || worker.WorkerID < best.WorkerID)) {
++			best = worker
++			bestScore = score
+ 		}
+ 	}
+-	return count
++	return best, bestScore
+ }
+diff --git a/DataServer/internal/placement/reasons.go b/DataServer/internal/placement/reasons.go
+--- a/DataServer/internal/placement/reasons.go
++++ b/DataServer/internal/placement/reasons.go
+@@ -53,6 +53,12 @@
+ 	// connects. Benchmark harnesses (sequential_bench.sh) use this
+ 	// to target specific workers without drain/resume.
+ 	RejectPlacementPinMismatch RejectionCode = "placement_pin_mismatch"
++
++	// RejectWarmAffinityDeferred — the task's input assets are already in
++	// another eligible worker's CAS, so this worker defers the claim instead
++	// of turning the warm run into a full download. This is a soft placement
++	// signal: the task remains READY and the warmest worker claims it.
++	RejectWarmAffinityDeferred RejectionCode = "warm_affinity_deferred"
+ )
+ 
+ // Rejection describes why a single candidate was skipped.
+diff --git a/DataServer/internal/placement/matcher_test.go b/DataServer/internal/placement/matcher_test.go
+--- a/DataServer/internal/placement/matcher_test.go
++++ b/DataServer/internal/placement/matcher_test.go
+@@ -1,6 +1,7 @@
+ package placement
+ 
+ import (
++	"strings"
+ 	"testing"
+ 	"time"
+ 
+@@ -377,6 +378,56 @@
+ 	}
+ }
+ 
++func TestMatcherWarmCacheMatchesWorkerSHA256Keys(t *testing.T) {
++	m := NewMatcher()
++	worker := newWorkerSnapshot(executorKeys(ExecutorKey{ID: "scene.composite.v1", Version: 1}), nil, true, false, 1, 1)
++	sha := strings.Repeat("a", 64)
++	// The worker workercache advertises content-addressed entries as
++	// sha256:<digest>; the plan declares the bare digest as its asset key.
++	worker.CachedAssetKeys = map[string]struct{}{"sha256:" + sha: {}}
++	now := time.Date(2026, 7, 1, 12, 0, 0, 0, time.UTC)
++	result := m.Select(worker, []TaskCandidate{
++		{TaskID: "cold", Priority: 10, CreatedAt: now, Executor: ExecutorKey{ID: "scene.composite.v1", Version: 1}, RequiredAssetKeys: []string{strings.Repeat("b", 64)}},
++		{TaskID: "warm", Priority: 10, CreatedAt: now.Add(time.Minute), Executor: ExecutorKey{ID: "scene.composite.v1", Version: 1}, RequiredAssetKeys: []string{sha}},
++	})
++	if result.Candidate == nil || result.Candidate.TaskID != "warm" {
++		t.Fatalf("candidate=%v; want warm-cache task matched across sha256: prefix", result.Candidate)
++	}
++}
++
++func TestMatcherWarmCacheUsesPlanSHA256ForDriveKeyedAssets(t *testing.T) {
++	m := NewMatcher()
++	worker := newWorkerSnapshot(executorKeys(ExecutorKey{ID: "video.assemble.copy.v1", Version: 1}), nil, true, false, 1, 1)
++	sha := strings.Repeat("c", 64)
++	worker.CachedAssetKeys = map[string]struct{}{"sha256:" + sha: {}}
++	now := time.Date(2026, 7, 1, 12, 0, 0, 0, time.UTC)
++	result := m.Select(worker, []TaskCandidate{
++		{TaskID: "cold", Priority: 10, CreatedAt: now, Executor: ExecutorKey{ID: "video.assemble.copy.v1", Version: 1}, RequiredAssetKeys: []string{"drive-cold"}},
++		{TaskID: "warm", Priority: 10, CreatedAt: now.Add(time.Minute), Executor: ExecutorKey{ID: "video.assemble.copy.v1", Version: 1}, RequiredAssetKeys: []string{"drive-warm"}, RequiredAssetHashes: []string{sha}},
++	})
++	if result.Candidate == nil || result.Candidate.TaskID != "warm" {
++		t.Fatalf("candidate=%v; want warm-cache task matched by plan sha256", result.Candidate)
++	}
++}
++
++func TestSelectWarmestWorkerUsesCachedFraction(t *testing.T) {
++	shaA, shaB := strings.Repeat("d", 64), strings.Repeat("e", 64)
++	cold := WorkerSnapshot{WorkerID: "w-cold"}
++	half := WorkerSnapshot{WorkerID: "w-half", CachedAssetKeys: map[string]struct{}{"sha256:" + shaA: {}}}
++	full := WorkerSnapshot{WorkerID: "w-full", CachedAssetKeys: map[string]struct{}{"sha256:" + shaA: {}, "sha256:" + shaB: {}}}
++	task := TaskCandidate{RequiredAssetHashes: []string{shaA, shaB}}
++	if got := WarmAffinityScore(cold, task); got != 0 {
++		t.Fatalf("cold score=%d, want 0", got)
++	}
++	if got := WarmAffinityScore(half, task); got != 500_000 {
++		t.Fatalf("half score=%d, want 500000", got)
++	}
++	best, score := SelectWarmestWorker([]WorkerSnapshot{cold, half, full}, task)
++	if best.WorkerID != "w-full" || score != 1_000_000 {
++		t.Fatalf("best=%+v score=%d, want w-full/1000000", best, score)
++	}
++}
++
+ func TestMatcherKeepsFIFOWithinSamePriority(t *testing.T) {
+ 	m := NewMatcher()
+ 
+@@ -709,3 +760,14 @@
+ 		t.Fatalf("expected RejectPlacementPinExcluded, got %s", result.Rejections[0].Code)
+ 	}
+ }
++
++func TestMatcherPinnedWorker(t *testing.T) {
++	m := NewMatcher()
++	if got := m.PinnedWorker(); got != "" {
++		t.Fatalf("new matcher pin=%q, want empty", got)
++	}
++	m.SetPin("  w-target  ")
++	if got := m.PinnedWorker(); got != "w-target" {
++		t.Fatalf("pin=%q, want trimmed w-target", got)
++	}
++}
+diff --git a/DataServer/internal/store/sqlite_task_query.go b/DataServer/internal/store/sqlite_task_query.go
+--- a/DataServer/internal/store/sqlite_task_query.go
++++ b/DataServer/internal/store/sqlite_task_query.go
+@@ -139,7 +139,10 @@
+ 	job.Payload = []byte(payload)
+ 	var payloadMap map[string]interface{}
+ 	if json.Unmarshal(job.Payload, &payloadMap) == nil {
+-		job.PlacementPinWorkerID, _ = payloadMap["_placement_pin_worker_id"].(string)
++		job.PlacementPinWorkerID, _ = payloadMap[contract.PlacementPinWorkerIDPayloadKey].(string)
++		job.PlacementPinWorkerID = strings.TrimSpace(job.PlacementPinWorkerID)
++		job.PlacementPinOrigin, _ = payloadMap[contract.PlacementPinOriginPayloadKey].(string)
++		job.PlacementPinOrigin = strings.TrimSpace(job.PlacementPinOrigin)
+ 	}
+ 	return taskCandidatesFromDispatchableJobs([]dispatchable.Job{job})[0], true, nil
+ }
+@@ -174,6 +177,7 @@
+ func taskCandidatesFromDispatchableJobs(jobs []dispatchable.Job) []placement.TaskCandidate {
+ 	var candidates []placement.TaskCandidate
+ 	for _, j := range jobs {
++		assetKeys, assetHashes := taskAssetAffinity(j.ExecutorID, j.ExecutorVersion, j.Payload)
+ 		candidates = append(candidates, placement.TaskCandidate{
+ 			TaskID:               j.TaskID,
+ 			JobID:                j.JobID,
+@@ -183,41 +187,59 @@
+ 			CreatedAt:            j.CreatedAt,
+ 			Executor:             placement.NormalizeExecutorKey(j.ExecutorID, j.ExecutorVersion),
+ 			RequiredCapabilities: j.RequiredCapabilities,
++			RequiredAssetKeys:    assetKeys,
++			RequiredAssetHashes:  assetHashes,
+ 			PlacementPinWorkerID: j.PlacementPinWorkerID,
+-			RequiredAssetKeys:    taskAssetKeys(j.ExecutorID, j.ExecutorVersion, j.Payload),
++			PlacementPinAuto:     contract.IsAutomaticPlacementPinOrigin(j.PlacementPinOrigin),
+ 		})
+ 	}
+ 	return candidates
+ }
+ 
+-// taskAssetKeys resolves the candidate's asset affinity from the executor
++// taskAssetAffinity resolves the candidate's asset affinity from the executor
+ // contract. A registered executor declares its own inputs, so a window
+ // preparation task carries exactly its source instead of every asset
+-// referenced elsewhere in the job. Unregistered executors keep the legacy
+-// payload scan so the migration can proceed one executor at a time.
+-func taskAssetKeys(executorID string, executorVersion int, payload []byte) []string {
++// referenced elsewhere in the job. Both the logical key and the verified
++// SHA-256 are returned: the worker advertises its CAS by canonical key and by
++// content hash, and a plan asset addressed by Drive id only matches on its
++// digest. Unregistered executors keep the legacy payload scan so the
++// migration can proceed one executor at a time.
++func taskAssetAffinity(executorID string, executorVersion int, payload []byte) ([]string, []string) {
+ 	spec, err := taskcontract.TaskInputFromJSON(executorID, executorVersion, payload)
+ 	if err != nil {
+-		return nil
++		return nil, nil
+ 	}
+ 	assets, authoritative, err := taskcontract.Default().RequiredAssets(spec)
+ 	if !authoritative {
+-		return sortedAssetKeys(payload)
++		return sortedAssetKeys(payload), nil
+ 	}
+ 	if err != nil {
+ 		// A registered executor with an invalid declaration has no
+ 		// trustworthy asset set. Returning nil is safer than falling back to
+ 		// a job-wide scan that could reintroduce unrelated dependencies.
+-		return nil
++		return nil, nil
+ 	}
+ 	keys := make([]string, 0, len(assets))
++	hashes := make([]string, 0, len(assets))
+ 	for _, asset := range assets {
+-		if asset.Key != "" {
+-			keys = append(keys, asset.Key)
++		// One canonical identity per declared input, never two: the verified
++		// digest wins over the logical key because the worker cache stores
++		// content-addressed entries as sha256:<digest>. The logical key is
++		// the fallback while the digest is still unknown.
++		identity := strings.TrimSpace(asset.SHA256)
++		if identity == "" {
++			identity = strings.TrimSpace(asset.Key)
++		}
++		if identity != "" {
++			keys = append(keys, identity)
++		}
++		if asset.SHA256 != "" {
++			hashes = append(hashes, asset.SHA256)
+ 		}
+ 	}
+ 	sort.Strings(keys)
+-	return keys
++	sort.Strings(hashes)
++	return keys, hashes
+ }
+ 
+ func sortedAssetKeys(payload []byte) []string {
+diff --git a/DataServer/internal/store/sqlite_successful_segment_timings.go b/DataServer/internal/store/sqlite_successful_segment_timings.go
+--- a/DataServer/internal/store/sqlite_successful_segment_timings.go
++++ b/DataServer/internal/store/sqlite_successful_segment_timings.go
+@@ -40,7 +40,7 @@
+ 	}
+ 	query := `
+ 		WITH successful AS (
+-			SELECT a.id AS attempt_id, a.task_id,
++			SELECT a.id AS attempt_id, a.task_id, a.worker_id,
+ 			       ROW_NUMBER() OVER (PARTITION BY a.task_id ORDER BY a.attempt_number DESC, a.completed_at DESC, a.id DESC) AS rn
+ 			FROM task_attempts a
+ 			JOIN tasks t ON t.task_id = a.task_id
+@@ -48,7 +48,7 @@
+ 			  AND t.executor_id IN ('video.prepare.window.v1', 'video.source.certify.v1')
+ 			  AND a.task_id IN (` + placeholders + `)
+ 		)
+-		SELECT s.task_id, st.attempt_id, st.segment_index,
++		SELECT s.task_id, s.worker_id, st.attempt_id, st.segment_index,
+ 		       COALESCE(st.scene_id,''), COALESCE(st.source_type,''),
+ 		       COALESCE(st.cache_key,''), COALESCE(st.source_url_hash,''),
+ 		       COALESCE(st.codec,''), COALESCE(st.preset,''),
+@@ -71,7 +71,7 @@
+ 	var out []taskattempts.SegmentTiming
+ 	for rows.Next() {
+ 		var segment taskattempts.SegmentTiming
+-		if err := rows.Scan(&segment.TaskID, &segment.AttemptID, &segment.SegmentIndex,
++		if err := rows.Scan(&segment.TaskID, &segment.WorkerID, &segment.AttemptID, &segment.SegmentIndex,
+ 			&segment.SceneID, &segment.SourceType, &segment.CacheKey, &segment.SourceURLHash,
+ 			&segment.Codec, &segment.Preset, &segment.DurationMS, &segment.AssetDownloadMS,
+ 			&segment.FfmpegEncodeMS, &segment.SourceBytes, &segment.OutputBytes,
+diff --git a/DataServer/internal/store/sqlite_task_repository_list_ready_candidates_test.go b/DataServer/internal/store/sqlite_task_repository_list_ready_candidates_test.go
+--- a/DataServer/internal/store/sqlite_task_repository_list_ready_candidates_test.go
++++ b/DataServer/internal/store/sqlite_task_repository_list_ready_candidates_test.go
+@@ -222,6 +222,39 @@
+ 	}
+ }
+ 
++func TestSQLiteTaskRepository_ListReadyCandidatesParsesAutomaticPlacementPin(t *testing.T) {
++	r, db := openCandidatesTestDB(t)
++	ctx := context.Background()
++	t0 := time.Date(2026, 12, 3, 20, 0, 0, 0, time.UTC)
++	seedCandidateTask(t, db, "T-auto", "J-auto", 10, "READY", false, "", "video.assemble.copy.v1", 1, t0)
++	seedCandidateTask(t, db, "T-operator", "J-operator", 10, "READY", false, "", "video.assemble.copy.v1", 1, t0.Add(time.Second))
++	if _, err := db.ExecContext(ctx, `INSERT INTO task_specs(task_id,payload_json) VALUES(?,?)`, "T-auto",
++		`{"_placement_pin_worker_id":"w-prep","_placement_pin_origin":"prepare_finalize"}`); err != nil {
++		t.Fatal(err)
++	}
++	if _, err := db.ExecContext(ctx, `INSERT INTO task_specs(task_id,payload_json) VALUES(?,?)`, "T-operator",
++		`{"_placement_pin_worker_id":"w-operator"}`); err != nil {
++		t.Fatal(err)
++	}
++
++	candidates, err := r.ListReadyCandidates(ctx, 100)
++	if err != nil {
++		t.Fatalf("ListReadyCandidates: %v", err)
++	}
++	if len(candidates) != 2 {
++		t.Fatalf("candidates=%d, want 2", len(candidates))
++	}
++	byID := map[string]placement.TaskCandidate{candidates[0].TaskID: candidates[0], candidates[1].TaskID: candidates[1]}
++	auto := byID["T-auto"]
++	if auto.PlacementPinWorkerID != "w-prep" || !auto.PlacementPinAuto {
++		t.Fatalf("automatic pin=%+v, want w-prep with auto origin", auto)
++	}
++	operator := byID["T-operator"]
++	if operator.PlacementPinWorkerID != "w-operator" || operator.PlacementPinAuto {
++		t.Fatalf("operator pin=%+v, want w-operator without auto origin", operator)
++	}
++}
++
+ func TestSQLiteTaskRepository_FutureTaskCandidateByJobIDIncludesPendingRuntimeAssets(t *testing.T) {
+ 	r, db := openCandidatesTestDB(t)
+ 	ctx := context.Background()
+diff --git a/DataServer/internal/handlers/server/pipeline/runtime_finalize_source_certificates.go b/DataServer/internal/handlers/server/pipeline/runtime_finalize_source_certificates.go
+--- a/DataServer/internal/handlers/server/pipeline/runtime_finalize_source_certificates.go
++++ b/DataServer/internal/handlers/server/pipeline/runtime_finalize_source_certificates.go
+@@ -9,6 +9,7 @@
+ 	"strconv"
+ 	"strings"
+ 
++	"velox-server/internal/taskattempts"
+ 	"velox-server/internal/taskgraph"
+ 	"velox-shared/contract"
+ )
+@@ -229,9 +230,86 @@
+ 	patch["runtime_assets"] = certifiedBindings
+ 	patch[runtimeSourceCertTaskIDsKey] = nil
+ 	patch[runtimeSourceCertTasksKey] = nil
++	// Automatic PREPARE→FINALIZE affinity: the worker that certified the
++	// sources already holds them in its local CAS, so the assembly task must
++	// start there. Only a Master-derived pin is replaced; an explicit operator
++	// pin is never overridden.
++	if pin := sourceCertificationPreparationWorker(taskToIdentity, segmentEvidence); applyAutomaticPreparationPin(patch, current, pin) {
++		log.Printf("[PIPELINE] runtime FINALIZE pinned to PREPARE worker job_id=%s task_id=%s worker_id=%s", candidate.JobID, candidate.TaskID, pin)
++	}
+ 	return patch, nil
+ }
+ 
++// applyAutomaticPreparationPin stores a PREPARE→FINALIZE pin in the FINALIZE
++// patch. An explicit operator pin (no automatic origin) always wins, both on
++// the durable spec and on the incoming runtime payload; a previous automatic
++// pin is replaced when the preparation evidence points at a different worker.
++func applyAutomaticPreparationPin(patch, current map[string]interface{}, pin string) bool {
++	if pin == "" {
++		return false
++	}
++	existingPin := runtimeBindingString(current, contract.PlacementPinWorkerIDPayloadKey)
++	existingOrigin := runtimeBindingString(current, contract.PlacementPinOriginPayloadKey)
++	if existingPin != "" && !contract.IsAutomaticPlacementPinOrigin(existingOrigin) {
++		return false
++	}
++	if runtimeBindingString(patch, contract.PlacementPinWorkerIDPayloadKey) != "" {
++		return false
++	}
++	patch[contract.PlacementPinWorkerIDPayloadKey] = pin
++	patch[contract.PlacementPinOriginPayloadKey] = contract.PlacementPinOriginPrepareFinalize
++	return true
++}
++
++// sourceCertificationPreparationWorker returns the worker that executed the
++// source-certification DAG for this FINALIZE, or "" when the evidence is
++// missing or split evenly enough that no single worker is the CAS holder.
++// The newest successful attempt per source task is authoritative (the
++// evidence reader already applies that rule).
++func sourceCertificationPreparationWorker(taskToIdentity map[string]string, evidence []taskattempts.SegmentTiming) string {
++	trackedTasks := make(map[string]struct{}, len(taskToIdentity))
++	for _, taskID := range taskToIdentity {
++		if taskID != "" {
++			trackedTasks[taskID] = struct{}{}
++		}
++	}
++	workerByTask := make(map[string]string, len(trackedTasks))
++	for _, segment := range evidence {
++		if _, tracked := trackedTasks[segment.TaskID]; !tracked {
++			continue
++		}
++		if segment.Status != "succeeded" || segment.SourceType != contract.VideoSourceCertificationExecutorID || segment.WorkerID == "" {
++			continue
++		}
++		if previous, seen := workerByTask[segment.TaskID]; seen && previous != segment.WorkerID {
++			// Conflicting worker evidence for one source task: never pin on
++			// ambiguity. The task itself already refuses incomplete evidence.
++			workerByTask[segment.TaskID] = ""
++			continue
++		}
++		workerByTask[segment.TaskID] = segment.WorkerID
++	}
++	counts := make(map[string]int, len(workerByTask))
++	for _, worker := range workerByTask {
++		if worker != "" {
++			counts[worker]++
++		}
++	}
++	best, bestCount, tied := "", 0, false
++	for worker, count := range counts {
++		switch {
++		case count > bestCount:
++			best, bestCount, tied = worker, count, false
++		case count == bestCount && worker != best:
++			tied = true
++		}
++	}
++	if tied {
++		return ""
++	}
++	return best
++}
++
+ func bindSourceCertificateIdentities(bindings []map[string]interface{}, tasks map[string]contract.VideoSourceCertificationTaskV1, certificates map[string]contract.VideoSourceCertificateV1) ([]map[string]interface{}, error) {
+ 	index := indexRuntimeSourceBindings(bindings)
+ 	out := make([]map[string]interface{}, len(bindings))
+diff --git a/DataServer/internal/handlers/server/pipeline/runtime_finalize_test.go b/DataServer/internal/handlers/server/pipeline/runtime_finalize_test.go
+--- a/DataServer/internal/handlers/server/pipeline/runtime_finalize_test.go
++++ b/DataServer/internal/handlers/server/pipeline/runtime_finalize_test.go
+@@ -8,6 +8,7 @@
+ 	"testing"
+ 	"time"
+ 
++	"velox-server/internal/taskattempts"
+ 	"velox-server/internal/taskgraph"
+ 	"velox-shared/contract"
+ )
+@@ -134,6 +135,95 @@
+ 	return plan, nil
+ }
+ 
++func TestSourceCertificationPreparationWorkerPinsSingleWorker(t *testing.T) {
++	tasks := map[string]string{"source:a": "task-a", "source:b": "task-b"}
++	evidence := []taskattempts.SegmentTiming{
++		{TaskID: "task-a", WorkerID: "w-prep", SourceType: contract.VideoSourceCertificationExecutorID, Status: "succeeded"},
++		{TaskID: "task-b", WorkerID: "w-prep", SourceType: contract.VideoSourceCertificationExecutorID, Status: "succeeded"},
++	}
++	if got := sourceCertificationPreparationWorker(tasks, evidence); got != "w-prep" {
++		t.Fatalf("prepare worker=%q, want w-prep", got)
++	}
++}
++
++func TestSourceCertificationPreparationWorkerUsesPlurality(t *testing.T) {
++	tasks := map[string]string{"source:a": "task-a", "source:b": "task-b", "source:c": "task-c"}
++	evidence := []taskattempts.SegmentTiming{
++		{TaskID: "task-a", WorkerID: "w-warm", SourceType: contract.VideoSourceCertificationExecutorID, Status: "succeeded"},
++		{TaskID: "task-b", WorkerID: "w-warm", SourceType: contract.VideoSourceCertificationExecutorID, Status: "succeeded"},
++		{TaskID: "task-c", WorkerID: "w-other", SourceType: contract.VideoSourceCertificationExecutorID, Status: "succeeded"},
++	}
++	if got := sourceCertificationPreparationWorker(tasks, evidence); got != "w-warm" {
++		t.Fatalf("prepare worker=%q, want plurality holder w-warm", got)
++	}
++}
++
++func TestSourceCertificationPreparationWorkerRejectsTie(t *testing.T) {
++	tasks := map[string]string{"source:a": "task-a", "source:b": "task-b"}
++	evidence := []taskattempts.SegmentTiming{
++		{TaskID: "task-a", WorkerID: "w-a", SourceType: contract.VideoSourceCertificationExecutorID, Status: "succeeded"},
++		{TaskID: "task-b", WorkerID: "w-b", SourceType: contract.VideoSourceCertificationExecutorID, Status: "succeeded"},
++	}
++	if got := sourceCertificationPreparationWorker(tasks, evidence); got != "" {
++		t.Fatalf("prepare worker=%q, want no pin when the CAS is split evenly", got)
++	}
++}
++
++func TestSourceCertificationPreparationWorkerIgnoresFailedEvidence(t *testing.T) {
++	tasks := map[string]string{"source:a": "task-a"}
++	evidence := []taskattempts.SegmentTiming{
++		{TaskID: "task-a", WorkerID: "w-failed", SourceType: contract.VideoSourceCertificationExecutorID, Status: "failed"},
++		{TaskID: "task-a", WorkerID: "w-ok", SourceType: contract.VideoSourceCertificationExecutorID, Status: "succeeded"},
++	}
++	if got := sourceCertificationPreparationWorker(tasks, evidence); got != "w-ok" {
++		t.Fatalf("prepare worker=%q, want successful attempt w-ok", got)
++	}
++}
++
++func TestApplyAutomaticPreparationPin(t *testing.T) {
++	t.Run("sets on empty spec", func(t *testing.T) {
++		patch := map[string]interface{}{}
++		if !applyAutomaticPreparationPin(patch, map[string]interface{}{}, "w-prep") {
++			t.Fatal("automatic pin was not applied")
++		}
++		if patch[contract.PlacementPinWorkerIDPayloadKey] != "w-prep" || patch[contract.PlacementPinOriginPayloadKey] != contract.PlacementPinOriginPrepareFinalize {
++			t.Fatalf("patch=%+v", patch)
++		}
++	})
++	t.Run("operator pin wins", func(t *testing.T) {
++		patch := map[string]interface{}{}
++		current := map[string]interface{}{contract.PlacementPinWorkerIDPayloadKey: "w-operator"}
++		if applyAutomaticPreparationPin(patch, current, "w-prep") {
++			t.Fatal("automatic pin overrode an operator pin")
++		}
++		if len(patch) != 0 {
++			t.Fatalf("patch=%+v", patch)
++		}
++	})
++	t.Run("incoming operator pin wins", func(t *testing.T) {
++		patch := map[string]interface{}{contract.PlacementPinWorkerIDPayloadKey: "w-operator"}
++		if applyAutomaticPreparationPin(patch, map[string]interface{}{}, "w-prep") {
++			t.Fatal("automatic pin overrode the runtime operator pin")
++		}
++		if patch[contract.PlacementPinWorkerIDPayloadKey] != "w-operator" {
++			t.Fatalf("patch=%+v", patch)
++		}
++	})
++	t.Run("previous automatic pin is refreshed", func(t *testing.T) {
++		patch := map[string]interface{}{}
++		current := map[string]interface{}{
++			contract.PlacementPinWorkerIDPayloadKey: "w-old",
++			contract.PlacementPinOriginPayloadKey:   contract.PlacementPinOriginPrepareFinalize,
++		}
++		if !applyAutomaticPreparationPin(patch, current, "w-new") {
++			t.Fatal("automatic pin was not refreshed")
++		}
++		if patch[contract.PlacementPinWorkerIDPayloadKey] != "w-new" {
++			t.Fatalf("patch=%+v", patch)
++		}
++	})
++}
++
+ func TestBindSourceCertificateIdentitiesUsesTypedBindingProjection(t *testing.T) {
+ 	sha := strings.Repeat("a", 64)
+ 	tasks := map[string]contract.VideoSourceCertificationTaskV1{
+diff --git a/DataServer/internal/grpcserver/handler_placement.go b/DataServer/internal/grpcserver/handler_placement.go
+--- a/DataServer/internal/grpcserver/handler_placement.go
++++ b/DataServer/internal/grpcserver/handler_placement.go
+@@ -163,6 +163,14 @@
+ 		cachedReservations = &reservationSnapshot
+ 	}
+ 
++	// An automatic PREPARE→FINALIZE pin is a strong cache hint, not a lease:
++	// relax it on this pass when the pinned worker disconnected, is draining,
++	// or no longer advertises the final executor. The durable pin is left in
++	// place, so a reconnecting worker regains its affinity.
++	for i := range candidates {
++		h.resolveAutoPlacementPin(ctx, workerID, &candidates[i])
++	}
++
+ 	// A READY task whose preparation gate is temporarily blocked must not
+ 	// starve a later READY task that is already prepared.  This is especially
+ 	// important after a restart, when an expired/orphaned reservation can sit
+@@ -192,6 +200,17 @@
+ 			continue
+ 		}
+ 
++		// Cache-aware worker scoring: when another eligible worker already
++		// holds a strictly larger fraction of this task's inputs in its CAS,
++		// leave the task READY for that worker instead of forcing a full
++		// download here. Preparation reservations are authoritative and are
++		// never deferred.
++		if h.deferToWarmAffinity(ctx, snapshot, *candidate, cachedReservations) {
++			remaining = withoutTaskCandidate(remaining, candidate.TaskID)
++			candidate = nil
++			continue
++		}
++
+ 		blocked := false
+ 		if gate := h.getPrepGate(); h.config.StrictPrefetchClaim && gate != nil {
+ 			decision, err := gate.EnsurePreparedWithReservations(ctx, workerID, candidate, cachedReservations)
+@@ -289,6 +308,147 @@
+ 	h.refreshFutureAssetPlan(ctx, workerID, tws.JobID)
+ }
+ 
++// resolveAutoPlacementPin clears a Master-derived placement pin for this
++// placement pass when the pinned worker can no longer execute the candidate.
++// Operator pins (PlacementPinAuto=false) are never relaxed.
++func (h *Handler) resolveAutoPlacementPin(ctx context.Context, requestingWorker string, candidate *placement.TaskCandidate) {
++	if candidate == nil || !candidate.PlacementPinAuto || candidate.PlacementPinWorkerID == "" {
++		return
++	}
++	pinWorker := candidate.PlacementPinWorkerID
++	if pinWorker == requestingWorker {
++		return
++	}
++	reason := "worker session is not active"
++	if sess := h.getSession(pinWorker); sess != nil {
++		reason = autoPlacementPinUnavailableReason(h.placementSnapshot(ctx, pinWorker, sess), candidate.Executor)
++		if reason == "" {
++			return
++		}
++	}
++	logGRPCf(ctx, logging.LevelInfo, logging.CodeGRPCPlacement,
++		"[PLACEMENT] automatic PREPARE→FINALIZE pin relaxed task=%s pinned_worker=%s requesting_worker=%s reason=%s",
++		candidate.TaskID, pinWorker, requestingWorker, reason)
++	candidate.PlacementPinWorkerID = ""
++	candidate.PlacementPinAuto = false
++}
++
++// autoPlacementPinUnavailableReason returns "" while the pinned worker can
++// still execute the task. Any non-empty value is the operator-facing reason
++// the automatic affinity is relaxed for this placement pass.
++func autoPlacementPinUnavailableReason(snapshot placement.WorkerSnapshot, executor placement.ExecutorKey) string {
++	switch {
++	case !snapshot.SessionAlive:
++		return "worker session is not active"
++	case !snapshot.Ready:
++		return "worker is not ready"
++	case snapshot.Draining:
++		return "worker is draining"
++	case !snapshot.HasExecutor(executor):
++		return "worker does not advertise the final executor"
++	case snapshot.MaxParallelJobs <= 0:
++		return "worker has no declared slots"
++	default:
++		return ""
++	}
++}
++
++// deferToWarmAffinity reports whether another live worker is a strictly
++// warmer target for the candidate. It only defers when the peer's cache score
++// is positive and higher than this worker's, so an all-cold fleet keeps its
++// normal FIFO/priority ordering.
++func (h *Handler) deferToWarmAffinity(ctx context.Context, self placement.WorkerSnapshot, candidate placement.TaskCandidate, reservations *[]taskgraph.FutureReservationWithPayload) bool {
++	if candidate.PlacementPinWorkerID != "" {
++		return false
++	}
++	// A master-wide operator pin selects exactly one worker; deferring to a
++	// peer would strand the task outside that pin.
++	if h.placementMatcher.PinnedWorker() != "" {
++		return false
++	}
++	if reservations != nil {
++		for _, reservation := range *reservations {
++			if reservation.TaskID == candidate.TaskID {
++				// The preparation lease owns placement while it is live.
++				return false
++			}
++		}
++	}
++	ownScore := placement.WarmAffinityScore(self, candidate)
++	peers := h.eligibleWarmPeers(ctx, candidate.Executor, candidate.Phase, candidate.RequiredCapabilities, self.WorkerID)
++	if len(peers) == 0 {
++		return false
++	}
++	best, bestScore := placement.SelectWarmestWorker(append([]placement.WorkerSnapshot{self}, peers...), candidate)
++	if best.WorkerID == "" || best.WorkerID == self.WorkerID || bestScore <= ownScore {
++		return false
++	}
++	h.recordPlacementRejections(self, []placement.Rejection{{
++		TaskID: candidate.TaskID,
++		Code:   placement.RejectWarmAffinityDeferred,
++		Detail: fmt.Sprintf("deferred to warmer worker %s (score=%d own=%d)", best.WorkerID, bestScore, ownScore),
++	}})
++	return true
++}
++
++// eligibleWarmPeers snapshots the live workers that could actually execute
++// the candidate right now. A busy, draining or incompatible worker never
++// causes a deferral, so warm scoring cannot starve a READY task.
++func (h *Handler) eligibleWarmPeers(ctx context.Context, executor placement.ExecutorKey, phase placement.TaskPhase, requiredCapabilities []string, exclude string) []placement.WorkerSnapshot {
++	h.mu.RLock()
++	sessions := make([]*workerSession, 0, len(h.sessions))
++	for _, sess := range h.sessions {
++		if sess != nil {
++			sessions = append(sessions, sess)
++		}
++	}
++	h.mu.RUnlock()
++	peers := make([]placement.WorkerSnapshot, 0, len(sessions))
++	for _, sess := range sessions {
++		if sess.workerID == exclude {
++			continue
++		}
++		snapshot := h.placementSnapshot(ctx, sess.workerID, sess)
++		// Peer occupancy must come from the same authoritative lease store the
++		// normal dispatch path uses; a stale heartbeat must never make a busy
++		// worker look warm-but-free and delay a READY task.
++		if h.dbStore != nil {
++			capacity, err := h.dbStore.GetWorkerPhaseCapacity(ctx, sess.workerID, time.Now().UTC().Format(time.RFC3339))
++			if err != nil {
++				continue
++			}
++			snapshot.ActiveJobs = capacity.ActiveSlots
++			if !sess.phaseOccupancyAuthoritative.Load() {
++				snapshot.ActiveRender = capacity.ActiveRender
++				snapshot.ActivePrefetch = capacity.ActivePrefetch
++				snapshot.ActivePublisher = capacity.ActivePublisher
++			}
++		}
++		if !warmPeerEligible(snapshot, executor, phase, requiredCapabilities) {
++			continue
++		}
++		peers = append(peers, snapshot)
++	}
++	return peers
++}
++
++// warmPeerEligible is the pure admission check for a warm-deferral target.
++// It mirrors everything the matcher will verify before claiming (session,
++// readiness, executor, capabilities and phase slots) so a warm but ineligible
++// peer can never strand a READY task on the current worker.
++func warmPeerEligible(snapshot placement.WorkerSnapshot, executor placement.ExecutorKey, phase placement.TaskPhase, requiredCapabilities []string) bool {
++	if !snapshot.SessionAlive || !snapshot.Ready || snapshot.Draining || !snapshot.HasExecutor(executor) {
++		return false
++	}
++	capabilities := snapshot.Capabilities.Set()
++	for _, capability := range requiredCapabilities {
++		if _, ok := capabilities[capability]; !ok {
++			return false
++		}
++	}
++	return snapshot.FreeSlotsForPhase(phase) > 0
++}
++
+ func withoutTaskCandidate(candidates []placement.TaskCandidate, taskID string) []placement.TaskCandidate {
+ 	remaining := make([]placement.TaskCandidate, 0, len(candidates)-1)
+ 	for _, candidate := range candidates {
+diff --git a/DataServer/internal/grpcserver/handler_placement_affinity_test.go b/DataServer/internal/grpcserver/handler_placement_affinity_test.go
+--- /dev/null
++++ b/DataServer/internal/grpcserver/handler_placement_affinity_test.go
+@@ -0,0 +1,86 @@
++package grpcserver
++
++import (
++	"testing"
++
++	"velox-server/internal/placement"
++	"velox-shared/controltransport"
++)
++
++func TestWarmPeerEligible(t *testing.T) {
++	executor := placement.ExecutorKey{ID: "video.assemble.copy.v1", Version: 1}
++	registry, err := controltransport.NewExecutorRegistry(controltransport.ExecutorCapability{ID: executor.ID, Version: executor.Version})
++	if err != nil {
++		t.Fatal(err)
++	}
++	base := placement.WorkerSnapshot{
++		WorkerID:         "w-peer",
++		SessionAlive:     true,
++		Ready:            true,
++		MaxParallelJobs:  2,
++		Capabilities:     controltransport.CapabilitySet{"gpu"},
++		ExecutorRegistry: registry,
++	}
++	if !warmPeerEligible(base, executor, placement.TaskPhaseRender, []string{"gpu"}) {
++		t.Fatal("eligible warm peer rejected")
++	}
++	cases := []struct {
++		name   string
++		mutate func(*placement.WorkerSnapshot)
++		caps   []string
++	}{
++		{"session inactive", func(s *placement.WorkerSnapshot) { s.SessionAlive = false }, nil},
++		{"not ready", func(s *placement.WorkerSnapshot) { s.Ready = false }, nil},
++		{"draining", func(s *placement.WorkerSnapshot) { s.Draining = true }, nil},
++		{"missing executor", func(s *placement.WorkerSnapshot) { s.ExecutorRegistry = controltransport.ExecutorRegistry{} }, nil},
++		{"missing capability", func(*placement.WorkerSnapshot) {}, []string{"nvenc"}},
++		{"no free slots", func(s *placement.WorkerSnapshot) { s.ActiveJobs = s.MaxParallelJobs }, nil},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			snapshot := base
++			tc.mutate(&snapshot)
++			if warmPeerEligible(snapshot, executor, placement.TaskPhaseRender, tc.caps) {
++				t.Fatal("ineligible warm peer accepted")
++			}
++		})
++	}
++}
++
++func TestAutoPlacementPinUnavailableReason(t *testing.T) {
++	executor := placement.ExecutorKey{ID: "video.assemble.copy.v1", Version: 1}
++	registry, err := controltransport.NewExecutorRegistry(controltransport.ExecutorCapability{ID: executor.ID, Version: executor.Version})
++	if err != nil {
++		t.Fatal(err)
++	}
++	base := placement.WorkerSnapshot{
++		WorkerID:         "w-prep",
++		SessionAlive:     true,
++		Ready:            true,
++		MaxParallelJobs:  2,
++		ExecutorRegistry: registry,
++	}
++	if reason := autoPlacementPinUnavailableReason(base, executor); reason != "" {
++		t.Fatalf("eligible prepare worker rejected: %q", reason)
++	}
++	cases := []struct {
++		name   string
++		mutate func(*placement.WorkerSnapshot)
++		want   string
++	}{
++		{"session inactive", func(s *placement.WorkerSnapshot) { s.SessionAlive = false }, "worker session is not active"},
++		{"not ready", func(s *placement.WorkerSnapshot) { s.Ready = false }, "worker is not ready"},
++		{"draining", func(s *placement.WorkerSnapshot) { s.Draining = true }, "worker is draining"},
++		{"missing executor", func(s *placement.WorkerSnapshot) { s.ExecutorRegistry = controltransport.ExecutorRegistry{} }, "worker does not advertise the final executor"},
++		{"no slots", func(s *placement.WorkerSnapshot) { s.MaxParallelJobs = 0 }, "worker has no declared slots"},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			snapshot := base
++			tc.mutate(&snapshot)
++			if reason := autoPlacementPinUnavailableReason(snapshot, executor); reason != tc.want {
++				t.Fatalf("reason=%q, want %q", reason, tc.want)
++			}
++		})
++	}
++}

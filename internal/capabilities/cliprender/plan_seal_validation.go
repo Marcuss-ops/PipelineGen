@@ -100,74 +100,24 @@ func (p ClipRenderPlanV1) Validate() error {
 		return fmt.Errorf("%w: audio contract is incomplete", ErrInvalidClipPlan)
 	}
 
-	if p.Background != nil {
-		switch p.Background.Mode {
-		case BackgroundModeNone, BackgroundModeBlurSource:
-			// No asset (and therefore no media family) is required — and a
-			// declared kind is a contradiction, not extra information.
-			if p.Background.Kind != "" {
-				return fmt.Errorf("%w: background mode=%s must not carry a kind (got %q)", ErrInvalidClipPlan, p.Background.Mode, p.Background.Kind)
-			}
-		case BackgroundModeAsset:
-			if p.Background.AssetID == "" || p.Background.Path == "" || !digest.IsCanonicalSHA256(p.Background.SHA256) {
-				return fmt.Errorf("%w: background mode=asset requires asset_id, path, and sha256", ErrInvalidClipPlan)
-			}
-			if !IsBackgroundKind(p.Background.Kind) {
-				return fmt.Errorf("%w: background mode=asset requires kind to be one of %s, %s (got %q)", ErrInvalidClipPlan, BackgroundKindImage, BackgroundKindVideo, p.Background.Kind)
-			}
-		default:
-			return fmt.Errorf("%w: invalid background mode %q", ErrInvalidClipPlan, p.Background.Mode)
-		}
-		if err := ValidateBackgroundTreatment(p.Background.Mode, p.Background.BlurPX, p.Background.Zoom); err != nil {
-			return fmt.Errorf("%w: %w", ErrInvalidClipPlan, err)
-		}
+	// The optional blocks are validated in the SAME order they were
+	// inline: background, watermark, subtitles. Each helper is a verbatim
+	// move of its block, so a plan with two defects still reports the
+	// first one in this order.
+	if err := validatePlanBackground(p.Background); err != nil {
+		return err
 	}
 
-	if p.Watermark != nil {
-		if strings.TrimSpace(p.Watermark.Text) == "" && (p.Watermark.AssetID == "" || p.Watermark.Path == "" || !digest.IsCanonicalSHA256(p.Watermark.SHA256)) {
-			return fmt.Errorf("%w: watermark requires asset_id, path, and sha256", ErrInvalidClipPlan)
-		}
-		switch p.Watermark.Position {
-		case PositionTopLeft, PositionTopRight, PositionCenter, PositionBottomLeft, PositionBottomRight:
-		default:
-			return fmt.Errorf("%w: invalid watermark position %q", ErrInvalidClipPlan, p.Watermark.Position)
-		}
-		if p.Watermark.Opacity < 0 || p.Watermark.Opacity > 1 {
-			return fmt.Errorf("%w: watermark opacity must be within [0,1]", ErrInvalidClipPlan)
-		}
-		if p.Watermark.MarginPX < 0 {
-			return fmt.Errorf("%w: watermark margin_px must be >= 0", ErrInvalidClipPlan)
-		}
+	if err := validatePlanWatermark(p.Watermark); err != nil {
+		return err
 	}
 
-	if p.Subtitles != nil {
-		switch p.Subtitles.Mode {
-		case SubtitlesModeBurn, SubtitlesModeSidecar:
-		default:
-			return fmt.Errorf("%w: invalid subtitle mode %q", ErrInvalidClipPlan, p.Subtitles.Mode)
-		}
-		if p.Subtitles.Path == "" || !digest.IsCanonicalSHA256(p.Subtitles.SHA256) {
-			return fmt.Errorf("%w: subtitles require an ASS path + sha256", ErrInvalidClipPlan)
-		}
+	if err := validatePlanSubtitles(p.Subtitles); err != nil {
+		return err
 	}
 
-	if p.Overlay != nil {
-		// A declared overlay with no segment is the single worst outcome: the
-		// plan claims an overlay and composites nothing. Fail closed.
-		if len(p.Overlay.Segments) == 0 {
-			return fmt.Errorf("%w: overlay declared with no segments", ErrInvalidClipPlan)
-		}
-		for i, seg := range p.Overlay.Segments {
-			if seg.Path == "" || !digest.IsCanonicalSHA256(seg.SHA256) {
-				return fmt.Errorf("%w: overlay segment %d requires a segment path + sha256", ErrInvalidClipPlan, i)
-			}
-			if seg.StartMS < 0 || seg.EndMS <= seg.StartMS {
-				return fmt.Errorf("%w: overlay segment %d window [%d, %d) is invalid", ErrInvalidClipPlan, i, seg.StartMS, seg.EndMS)
-			}
-			if p.DurationMS > 0 && seg.EndMS > p.DurationMS {
-				return fmt.Errorf("%w: overlay segment %d window end %dms exceeds the clip duration %dms", ErrInvalidClipPlan, i, seg.EndMS, p.DurationMS)
-			}
-		}
+	if err := validatePlanOverlay(p.Overlay, p.DurationMS); err != nil {
+		return err
 	}
 
 	expected, err := p.Hash()
@@ -176,6 +126,112 @@ func (p ClipRenderPlanV1) Validate() error {
 	}
 	if p.PlanSHA256 != expected {
 		return fmt.Errorf("%w: got %q want %q", ErrClipPlanDrift, p.PlanSHA256, expected)
+	}
+	return nil
+}
+
+// validatePlanBackground enforces the resolved background contract. A nil
+// block is no background at all, so it validates. Declaring mode=none or
+// blur_source WITH a kind is a contradiction rather than extra information,
+// and mode=asset REQUIRES the media family: a sealed plan that cannot say
+// whether the plate is an image or a video is exactly the ambiguity the
+// kind field removes.
+func validatePlanBackground(bg *PlanBackground) error {
+	if bg == nil {
+		return nil
+	}
+	switch bg.Mode {
+	case BackgroundModeNone, BackgroundModeBlurSource:
+		// No asset (and therefore no media family) is required — and a
+		// declared kind is a contradiction, not extra information.
+		if bg.Kind != "" {
+			return fmt.Errorf("%w: background mode=%s must not carry a kind (got %q)", ErrInvalidClipPlan, bg.Mode, bg.Kind)
+		}
+	case BackgroundModeAsset:
+		if bg.AssetID == "" || bg.Path == "" || !digest.IsCanonicalSHA256(bg.SHA256) {
+			return fmt.Errorf("%w: background mode=asset requires asset_id, path, and sha256", ErrInvalidClipPlan)
+		}
+		if !IsBackgroundKind(bg.Kind) {
+			return fmt.Errorf("%w: background mode=asset requires kind to be one of %s, %s (got %q)", ErrInvalidClipPlan, BackgroundKindImage, BackgroundKindVideo, bg.Kind)
+		}
+	default:
+		return fmt.Errorf("%w: invalid background mode %q", ErrInvalidClipPlan, bg.Mode)
+	}
+	if err := ValidateBackgroundTreatment(bg.Mode, bg.BlurPX, bg.Zoom); err != nil {
+		return fmt.Errorf("%w: %w", ErrInvalidClipPlan, err)
+	}
+	return nil
+}
+
+// validatePlanWatermark enforces the resolved watermark contract. Text and a
+// resolved asset are alternatives, not both-or-nothing: a text watermark
+// needs no asset, and an asset watermark needs a canonical address.
+func validatePlanWatermark(wm *PlanWatermark) error {
+	if wm == nil {
+		return nil
+	}
+	if strings.TrimSpace(wm.Text) == "" && (wm.AssetID == "" || wm.Path == "" || !digest.IsCanonicalSHA256(wm.SHA256)) {
+		return fmt.Errorf("%w: watermark requires asset_id, path, and sha256", ErrInvalidClipPlan)
+	}
+	switch wm.Position {
+	case PositionTopLeft, PositionTopRight, PositionCenter, PositionBottomLeft, PositionBottomRight:
+	default:
+		return fmt.Errorf("%w: invalid watermark position %q", ErrInvalidClipPlan, wm.Position)
+	}
+	if wm.Opacity < 0 || wm.Opacity > 1 {
+		return fmt.Errorf("%w: watermark opacity must be within [0,1]", ErrInvalidClipPlan)
+	}
+	if wm.MarginPX < 0 {
+		return fmt.Errorf("%w: watermark margin_px must be >= 0", ErrInvalidClipPlan)
+	}
+	return nil
+}
+
+// validatePlanSubtitles enforces the resolved subtitle contract: the ASS
+// artifact is already compiled and addressed, so the worker never
+// regenerates it.
+func validatePlanSubtitles(sub *PlanSubtitles) error {
+	if sub == nil {
+		return nil
+	}
+	switch sub.Mode {
+	case SubtitlesModeBurn, SubtitlesModeSidecar:
+	default:
+		return fmt.Errorf("%w: invalid subtitle mode %q", ErrInvalidClipPlan, sub.Mode)
+	}
+	if sub.Path == "" || !digest.IsCanonicalSHA256(sub.SHA256) {
+		return fmt.Errorf("%w: subtitles require an ASS path + sha256", ErrInvalidClipPlan)
+	}
+	return nil
+}
+
+// validatePlanOverlay enforces the resolved overlay contract. A declared
+// overlay with no segment is the single worst outcome — the plan claims an
+// overlay and composites nothing — so it fails closed instead of rendering a
+// clip whose overlay silently disappeared.
+//
+// Every segment must be addressed by a canonical render artifact and carry a
+// window on the clip timeline: Chronon samples the segment at
+// (frame - layer_start), so a window that is inverted or starts before zero
+// composites the wrong frames, and a window past the clip duration asks the
+// renderer for frames the source does not have.
+func validatePlanOverlay(overlay *PlanOverlay, durationMS int64) error {
+	if overlay == nil {
+		return nil
+	}
+	if len(overlay.Segments) == 0 {
+		return fmt.Errorf("%w: overlay declared with no segments", ErrInvalidClipPlan)
+	}
+	for i, seg := range overlay.Segments {
+		if seg.Path == "" || !digest.IsCanonicalSHA256(seg.SHA256) {
+			return fmt.Errorf("%w: overlay segment %d requires a segment path + sha256", ErrInvalidClipPlan, i)
+		}
+		if seg.StartMS < 0 || seg.EndMS <= seg.StartMS {
+			return fmt.Errorf("%w: overlay segment %d window [%d, %d) is invalid", ErrInvalidClipPlan, i, seg.StartMS, seg.EndMS)
+		}
+		if durationMS > 0 && seg.EndMS > durationMS {
+			return fmt.Errorf("%w: overlay segment %d window end %dms exceeds the clip duration %dms", ErrInvalidClipPlan, i, seg.EndMS, durationMS)
+		}
 	}
 	return nil
 }

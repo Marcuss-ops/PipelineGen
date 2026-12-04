@@ -8,6 +8,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
 func FinalJobRenderLanguage(req contract.GenerateRequest, result *contract.GenerateResult) (string, error) {
@@ -193,8 +194,8 @@ func RenderedClipAssetRef(ctx context.Context, resolver FinalJobAssetResolver, r
 			return nil, 0, err
 		}
 		AssetID := firstFinalJobValue(rendered.AssetID, driveID)
-		return map[string]any{"asset_id": AssetID, "drive_file_id": driveID, "url": driveFileWebLink(driveID),
-			"sha256": strings.TrimSpace(rendered.SHA256), "size_bytes": size, "duration_ms": rendered.DurationMS}, rendered.DurationMS, nil
+		return finalJobRenderedCertification(map[string]any{"asset_id": AssetID, "drive_file_id": driveID, "url": driveFileWebLink(driveID),
+			"sha256": strings.TrimSpace(rendered.SHA256), "size_bytes": size, "duration_ms": rendered.DurationMS}, rendered), rendered.DurationMS, nil
 	}
 	driveID := strings.TrimSpace(rendered.DriveFileID)
 	sha := strings.TrimSpace(rendered.SHA256)
@@ -250,7 +251,7 @@ func RenderedClipAssetRef(ctx context.Context, resolver FinalJobAssetResolver, r
 				return nil, 0, fmt.Errorf("publish final_job scene %q rendered clip to Objectstore: %w", SceneID, err)
 			}
 			asset["duration_ms"] = rendered.DurationMS
-			return asset, rendered.DurationMS, nil
+			return finalJobRenderedCertification(asset, rendered), rendered.DurationMS, nil
 		}
 		// Remote-only: RenderingGen certified the upload (storage key,
 		// SHA-256, size) and the bytes never came back to the Producer. Sign
@@ -267,7 +268,7 @@ func RenderedClipAssetRef(ctx context.Context, resolver FinalJobAssetResolver, r
 			return nil, 0, err
 		}
 		asset["duration_ms"] = rendered.DurationMS
-		return asset, rendered.DurationMS, nil
+		return finalJobRenderedCertification(asset, rendered), rendered.DurationMS, nil
 	}
 	size, err := resolver.FinalJobPublishedFileSize(ctx, driveID)
 	if err != nil {
@@ -280,8 +281,44 @@ func RenderedClipAssetRef(ctx context.Context, resolver FinalJobAssetResolver, r
 	if AssetID == "" {
 		AssetID = driveID
 	}
-	return map[string]any{
+	return finalJobRenderedCertification(map[string]any{
 		"asset_id": AssetID, "drive_file_id": driveID, "url": driveFileWebLink(driveID),
 		"sha256": sha, "size_bytes": size, "duration_ms": rendered.DurationMS,
-	}, rendered.DurationMS, nil
+	}, rendered), rendered.DurationMS, nil
+}
+
+// finalJobRenderedCertification projects the renderer's copy-readiness
+// certificate onto the runtime asset the remote scene reads. Without it the
+// final-job prepare lane can only learn an artifact's avcC and frame window by
+// downloading and probing it, so a scene-sized clip.render output — the exact
+// fragment the assembler needs — was always re-cut instead of reused.
+//
+// The projection is fail-closed: an artifact is only described as a certified
+// fragment when the renderer certified the video-only assembly profile, its
+// copy eligibility and its exact frame window. Anything less leaves the asset
+// untouched and the prepare lane takes its normal course.
+func finalJobRenderedCertification(asset map[string]any, rendered contract.LocalizedRenderResult) map[string]any {
+	if asset == nil {
+		return asset
+	}
+	if rendered.ProfileID != kernelmedia.OverlayVideoOnlyProfileID ||
+		!rendered.CopyEligible || !rendered.FirstFrameKeyframe || !rendered.ClosedGOP ||
+		rendered.FrameCount <= 0 || rendered.DurationUS <= 0 || len(strings.TrimSpace(rendered.ExtradataSHA256)) != 64 {
+		return asset
+	}
+	delivery := kernelmedia.DefaultAssemblyMediaContract()
+	asset["source_in_us"] = int64(0)
+	asset["frame_count"] = rendered.FrameCount
+	asset["duration_us"] = rendered.DurationUS
+	asset["profile_id"] = rendered.ProfileID
+	asset["extradata_sha256"] = strings.ToLower(strings.TrimSpace(rendered.ExtradataSHA256))
+	asset["copy_eligible"] = true
+	asset["first_frame_keyframe"] = true
+	asset["closed_gop"] = true
+	// The V3 profile certifies the geometry and frame rate, and the renderer
+	// refuses an artifact that does not match them; they are the profile's
+	// facts, not a second measurement taken here.
+	asset["width"], asset["height"] = delivery.Width, delivery.Height
+	asset["fps_num"], asset["fps_den"] = delivery.FPS.Num, delivery.FPS.Den
+	return asset
 }

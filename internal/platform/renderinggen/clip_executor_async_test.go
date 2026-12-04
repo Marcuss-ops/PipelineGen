@@ -32,7 +32,11 @@ func (f *asyncProbeQueue) Submit(_ context.Context, job renderqueue.RenderQueueJ
 
 func (f *asyncProbeQueue) Get(context.Context, string) (renderqueue.RenderQueueJob, error) {
 	f.getCalls++
-	return renderqueue.RenderQueueJob{State: string(f.result.State), Artifact: toScriptArtifact(f.result.Artifact)}, nil
+	artifact, err := toScriptArtifact(f.result.Artifact)
+	if err != nil {
+		return renderqueue.RenderQueueJob{}, err
+	}
+	return renderqueue.RenderQueueJob{State: string(f.result.State), Artifact: artifact}, nil
 }
 
 func (f *asyncProbeQueue) Retry(context.Context, string) error { return nil }

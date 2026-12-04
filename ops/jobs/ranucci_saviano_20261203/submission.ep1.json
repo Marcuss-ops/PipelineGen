@@ -1,0 +1,260 @@
+{
+  "video_id": "soWZQSk55Ws",
+  "job_id": "job_1796315326166640119_6fad3082",
+  "requested": 18,
+  "destination_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb",
+  "ack": {
+    "job_id": {
+      "id": "job_1796315326166640119_6fad3082",
+      "type": "youtube_clip.extract",
+      "status": "QUEUED",
+      "priority": 0,
+      "payload": {
+        "concurrency": 3,
+        "destination": {
+          "create_subfolder": false,
+          "folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        "force_keyframes": true,
+        "keep_audio": true,
+        "require_transcript_ready": true,
+        "segments": [
+          {
+            "category": "hook",
+            "end": "00:46",
+            "name": "La bomba piazzata dal migliore amico",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "00:32",
+            "summary": "Il paradosso centrale: una bomba messa sotto casa di un giornalista 'per il suo bene' dal suo migliore amico.",
+            "topics": [
+              "Procura Roma bomba giornalista per il suo bene migliore amico"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "05:47",
+            "name": "Il confine tra teatro e strage",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "05:39",
+            "summary": "Solo lo spessore della lamiera di un serbatoio GPL ha separato un'intimidazione da una strage.",
+            "topics": [
+              "Confine cattivo teatro strage spessore lamiera GPL"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "08:19",
+            "name": "Incastro da un sedicenne esperto di auto",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "08:06",
+            "summary": "L'imprevisto decisivo: un ragazzo di 16 anni riconosce al buio il modello esatto della Fiat 500X in fuga.",
+            "topics": [
+              "Testimone sedicenne Gabriele Fiat 500X Carabinieri"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "10:15",
+            "name": "Sotto le telecamere dell'Antimafia",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "10:04",
+            "summary": "Gli attentatori passano due volte sotto i lettori targa della DDA piazzati per un'inchiesta sul narcotraffico.",
+            "topics": [
+              "Attentatori telecamere Antimafia DDA andata ritorno Pontina"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "19:13",
+            "name": "Il segno della croce prima di 30 anni di cella",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "19:00",
+            "summary": "La microcamera riprende l'autista farsi il segno della croce rassegnato a scontare trent'anni di carcere.",
+            "topics": [
+              "Telecamera nascosta auto segno della croce Saverio Mutone 30 anni"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "31:58",
+            "name": "Appalto criminale al massimo ribasso",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "31:44",
+            "summary": "Il mandante chiedeva un avvertimento teatrale, ma gli esecutori dilettanti hanno innescato una roulette russa.",
+            "topics": [
+              "Mandante avvertimento teatrale esecutori strage appalto massimo ribasso roulette russa"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "32:32",
+            "name": "La confessione cinica in auto",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "32:19",
+            "summary": "Il bombarolo commenta ridendo l'esplosione ammettendo di essere stato due ore ad osservare la scena.",
+            "topics": [
+              "Passariello macchine saltate figlia Ranucci due ore a guardare"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "00:46",
+            "name": "Il paradosso del migliore amico mandante",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "00:00",
+            "summary": "Saviano apre l'inchiesta svelando il paradosso giudiziario: una bomba piazzata sotto casa di un giornalista 'per il suo bene' da chi si definisce il suo migliore amico.",
+            "topics": [
+              "Attentato giornalista Procura Roma bomba migliore amico 300 pagine atti giudiziari Onir faccendiere"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "03:23",
+            "name": "L'esplosione a Torvaianica",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "02:40",
+            "summary": "Mezz'ora dopo il rientro a casa di Ranucci e l'uscita della scorta, l'ordigno esplode devastando le due auto parcheggiate davanti al cancello.",
+            "topics": [
+              "Torvaianica viale Po 16 ottobre 2025 scorta 21:40 esplosione 22:17 Sigfrido Ranucci Opel Adam Ford Ka"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "05:47",
+            "name": "La strage sfiorata per gli impianti GPL",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "04:47",
+            "summary": "Il commando usa dinamite instabile degli anni '90 ignorando che le auto bersaglio siano a GPL: solo lo spessore della lamiera evita l'esplosione dei serbatoi.",
+            "topics": [
+              "Gelatina da cava nitroglicerina scaduta impianto GPL serbatoio gas caso fortuito giudice lamiera"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "09:05",
+            "name": "Il testimone sedicenne esperto di motori",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "08:06",
+            "summary": "Un ragazzo di 16 anni seduto su una panchina vicino al luogo dell'esplosione riconosce al buio il modello esatto dell'auto in fuga: una Fiat 500X nera.",
+            "topics": [
+              "Testimone sedicenne Gabriele Lorenzo panchina Fiat 500X nera caserma Carabinieri Torvaianica"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "10:22",
+            "name": "La trappola dei 'targatori' dell'Antimafia",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "09:25",
+            "summary": "La Fiat 500X viene immortalata all'andata e al ritorno dai lettori targa installati dalla DDA sulla Pontina per un'altra indagine sul narcotraffico.",
+            "topics": [
+              "Stradale Pontina telecamere targatori DDA Roma narcotraffico lettura targhe andata ritorno"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "13:17",
+            "name": "Il panico del noleggiatore intercettato",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "12:17",
+            "summary": "Intercettato mentre tenta di coprire il noleggio senza contratto con un prestanome, Carmine Colucci si tradisce nominando 'il padre di Pellegrino'.",
+            "topics": [
+              "Carmine Colucci Garibaldi Mandarent Baiano intercettazione DDA contratto falso padre di Pellegrino"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "16:49",
+            "name": "Antonio Passariello e i 'servizi' su commissione",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "15:49",
+            "summary": "Il bombarolo Antonio Passariello rivendica nelle intercettazioni le sue trasferte criminali a pagamento e spiega come eludere le telecamere vestendo di nero.",
+            "topics": [
+              "Antonio Passariello O Zio Cicciano intercettazione servizio su commissione Milano gambizzazione telecamere"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "19:51",
+            "name": "Il segno della croce dell'autista e la paga per il carcere",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "18:52",
+            "summary": "Ripreso da una microcamera in auto, l'autista Saverio Mutone si fa il segno della croce mettendo in conto trent'anni di cella in cambio del mantenimento per la famiglia.",
+            "topics": [
+              "Saverio Mutone autista telecamera nascosta auto segno della croce 30 anni carcere soldi sulla libertà"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "26:43",
+            "name": "La rabbia del boss per il 'lavoro a nero'",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "25:43",
+            "summary": "Il ras della droga Salvatore Cava va su tutte le furie scoprendo dai giornali l'attentato eseguito dai suoi spacciatori all'insaputa del clan.",
+            "topics": [
+              "Salvatore Cava Totore camorrista spaccio subordinazione lavoro a nero Roma DDA"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "32:52",
+            "name": "La confessione in auto con Davide Netti",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "32:01",
+            "summary": "Passariello commenta le notizie dell'attentato in auto ammettendo l'appostamento di due ore e confermando di aver agito per conto di un committente.",
+            "topics": [
+              "Antonio Passariello Davide Netti intercettazione auto Google Ranucci due ore a guardare una mano lava l'altra"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "34:04",
+            "name": "Il contatto romano tramite una relazione",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+            "start": "33:30",
+            "summary": "Guardando il servizio sull'attentato in auto con una ragazza, Passariello rivela di essere stato agganciato a Roma tramite una relazione sentimentale.",
+            "topics": [
+              "Passariello Federica RaiPlay video bomba 20 anni carcere contatto Roma relazione bella romana"
+            ]
+          }
+        ],
+        "strategy": "verify",
+        "url": "https://www.youtube.com/watch?v=soWZQSk55Ws",
+        "write_summary": true
+      },
+      "progress": 0,
+      "retry_count": 0,
+      "max_retries": 2,
+      "revision": 0,
+      "correlation_id": "20261203-162846-c3db457ef62c9881",
+      "created_at": "2026-12-03T16:28:46.166470728Z",
+      "updated_at": "2026-12-03T16:28:46.166470728Z",
+      "scheduling": {
+        "job_type": "youtube_clip.extract",
+        "available_at": "2026-12-03T16:28:46.166470728Z",
+        "priority": 0
+      },
+      "root_job_id": "job_1796315326166640119_6fad3082"
+    },
+    "message": "YouTube clip extraction job enqueued.",
+    "ok": true
+  }
+}

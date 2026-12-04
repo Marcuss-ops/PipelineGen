@@ -77,6 +77,12 @@ func isRetryableVoiceoverTTS(err error) bool {
 	if err == nil || errors.Is(err, context.Canceled) {
 		return false
 	}
+	// An open breaker is retryable BY WAIT: the error carries the remaining
+	// cooldown (pkg/retry.RetryAfterError), so the loop sleeps through the open
+	// window instead of spending all three attempts inside it.
+	if errors.Is(err, ErrTTSCircuitBreakerOpen) {
+		return true
+	}
 	var pipelineErr *voiceover.PipelineError
 	if errors.As(err, &pipelineErr) {
 		return pipelineErr.Retryable

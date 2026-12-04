@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	kernelasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"go.uber.org/zap"
 )
@@ -73,7 +74,9 @@ func TestApplySegmentNoVoiceoverUsesRuntimeClipDurationWhenOmitted(t *testing.T)
 			ID: "cutaway", NoVoiceover: true, ClipIDs: []string{"obama-clip"},
 		}}},
 	}
-	clip := &ClipReference{ID: "obama-clip", DurationUS: runtimeDurationMS * 1000}
+	// A fresh local probe is the certified physical duration a full-clip
+	// cutaway may use as its playback window.
+	clip := &ClipReference{ID: "obama-clip", DurationUS: runtimeDurationMS * 1000, DurationSource: kernelasset.DurationProbe}
 	scenes := []Scene{{ID: "cutaway", Index: 0, Clip: clip, Clips: []*ClipReference{clip}}}
 	applySegmentNoVoiceoverScenes(req, scenes)
 	if scenes[0].DurationMS != runtimeDurationMS || scenes[0].FixedPlayback == nil || scenes[0].FixedPlayback.SourceOutMS != runtimeDurationMS {

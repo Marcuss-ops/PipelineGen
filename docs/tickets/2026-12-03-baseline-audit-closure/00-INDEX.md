@@ -72,7 +72,7 @@ Chiusure di questa wave, con la prova negativa quando esiste:
 | # | Problema | Stato | Scheda |
 |---|---|---|---|
 | A | CI GitHub non ancora provata: serve una push autorizzata (e il WIP esterno va chiuso prima) | **BLOCCATO** | [03](03-CI-PUSH-PROOF.md) |
-| B | Dead-code ratchet: 258 funzioni irraggiungibili contro `MAX=214` (dopo la sweep, −15) | **APERTO** | [01](01-DEADCODE-RATCHET.md) |
+| B | Dead-code ratchet: 258 funzioni irraggiungibili contro `MAX=214` (dopo la sweep, −15) | **CHIUSO** | [01](01-DEADCODE-RATCHET.md) §5: oracolo ED in `oracle_test.go`, 211 ≤ 214, guardia exit 0 |
 | C | Cyclo budget: 10 regressioni (ticket: 2) | **CHIUSO** | [02](02-CYCLO-BUDGET.md) §6: rieseguito 2026-12-03 → `✅ 30 functions above 40, 30 baseline entries` |
 | D | `archcheck` rosso: WIP esterno committato; violazioni 0, restano 2 residui ora tracciati come warning | **CHIUSO** | [04](04-EXTERNAL-WIP-GATE.md) §1.3 |
 | E | La guardia N+1 non è imposta in CI senza `TEST_POSTGRES_DSN` | **CHIUSO** | [05](05-POSTGRES-GUARD.md) |
@@ -90,14 +90,12 @@ gate venivano misurati. Effetti osservati e registrati, non nascosti:
   righe di diff *durante* la wave e la sua complessità è rientrata da 42 a ≤40
   per mano dell'autore: la regressione `runAudioCompilePhase` si è chiusa da
   sola.
-- Restano due residui, tracciati e non nascosti: il warning di debito scaduto
-  `MONITOR-YOUTUBE-DIRECT-IMPORT`, ancora realmente presente in
-  `internal/capabilities/assets/monitor/ports_enqueuer.go:20` ([04] §1.3), e il
-  leak gitleaks in `ops/jobs/salvo_riina_20261203/manifest.json:21`, file non
-  tracciato di un altro attore: `verify-no-secrets` si ferma lì.
+- I due residui sono stati chiusi il 2026-12-03: il debito
+  `MONITOR-YOUTUBE-DIRECT-IMPORT` non esiste più (segment DTO monitor-owned,
+  traduzione esplicita in `monitoradapter`, record rimosso dal registro con
+  `index.yaml`/`audit.yaml` riallineati) e `verify-no-secrets` è pulito
+  (`gitleaks`: no leaks, 59,5 MB scansionati).
 
-`make verify-main` va quindi rieseguito quando quel WIP è chiuso o
-committato e quando il dead-code ratchet è chiuso ([01](01-DEADCODE-RATCHET.md)):
-nessuno di questi punti è stato corretto qui, perché sono file in scrittura di
-un altro attore, e nessun budget o allowlist è stato allentato per farli
-passare.
+`make verify-main` è stato rieseguito sull'albero risultante e termina con
+exit 0, `verify-architecture` inclusa. Resta non provata solo la CI sul
+commit pubblicato: richiede una push autorizzata ([03](03-CI-PUSH-PROOF.md)).

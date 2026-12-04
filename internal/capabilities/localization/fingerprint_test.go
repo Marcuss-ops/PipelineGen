@@ -152,8 +152,9 @@ func TestFingerprint_StyleDeltaChangesDigest(t *testing.T) {
 }
 
 // TestFingerprint_IgnoresIdentityAndEditorialFields verifies non-render
-// metadata (identity, source language label, track IDs, duration, priority)
-// never changes the digest.
+// metadata (identity, source language label, track IDs, priority) never changes
+// the digest. Duration is NOT in this set: it decides how much of the source
+// plays, so it is render content (see the duration test below).
 func TestFingerprint_IgnoresIdentityAndEditorialFields(t *testing.T) {
 	base := basePlan()
 	ref := Fingerprint(base)
@@ -166,11 +167,23 @@ func TestFingerprint_IgnoresIdentityAndEditorialFields(t *testing.T) {
 	mut.SourceLanguage = "fr"
 	mut.TranscriptTrackID = 999
 	mut.SubtitleTrackID = 998
-	mut.DurationMS = 1
 	mut.Priority = 99
 
 	if got := Fingerprint(mut); got != ref {
 		t.Fatalf("identity/editorial fields must not change the fingerprint:\n got %q\nwant %q", got, ref)
+	}
+}
+
+// TestFingerprint_ChangesWithDuration pins Ticket 02's cache identity: a
+// narration-bounded window and a full-length render of the same source must
+// never share a fingerprint (and therefore a plan revision / cached artifact).
+func TestFingerprint_ChangesWithDuration(t *testing.T) {
+	full := basePlan()
+	full.DurationMS = 50_000
+	bounded := full
+	bounded.DurationMS = 8_000
+	if Fingerprint(full) == Fingerprint(bounded) {
+		t.Fatal("a bounded render window must not share the full-length fingerprint")
 	}
 }
 

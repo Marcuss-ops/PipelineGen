@@ -54,7 +54,22 @@ func (r *Runner) runSceneTextPhase(ctx context.Context, runID string, req contra
 		hb.setOp("prepare_scene_text_generation")
 		path := r.prepareSceneTextGeneration(ctx, runID, req, routing, exec)
 		hb.setOp("generate_scene_text")
-		scenes, generatedTrace, streamed, genErr := r.generateSceneText(ctx, runID, req, exec, path)
+		var scenes []contract.Scene
+		var generatedTrace scriptpkg.SourceTrace
+		var streamed bool
+		var genErr error
+		if snapshot, reused := r.preTTSSceneTextSnapshot(run, req, path.ready != nil); reused {
+			// A previous attempt of this run already generated and validated
+			// these texts; regenerating them would change every text_hash and
+			// invalidate the voiceover cache those texts had populated.
+			scenes, streamed = snapshot, true
+			r.log.Info("scene_text_checkpoint_reused",
+				zap.String("run_id", runID),
+				zap.Int("scenes", len(scenes)),
+				zap.Int("attempt", run.AttemptCount))
+		} else {
+			scenes, generatedTrace, streamed, genErr = r.generateSceneText(ctx, runID, req, exec, path)
+		}
 		if genErr != nil {
 			cause := fmt.Errorf("generate scene text failed: %w", hb.annotate(genErr))
 			r.failExecutionStepBestEffort(ctx, exec, scriptStep, cause)
@@ -97,6 +112,13 @@ func (r *Runner) runSceneTextPhase(ctx context.Context, runID string, req contra
 		var streamTranslationMetrics *contract.TranslationPipelineMetrics
 		var streamAudioMetrics *contract.AudioPipelineMetrics
 		if path.ready != nil {
+			// Persist the generated texts BEFORE the translation/TTS barrier: a
+			// failure inside the barrier fails this stage, and the next attempt
+			// must replay these exact texts instead of paying for Gemma again.
+			if err := r.persistPreTTSSceneText(ctx, runID, run, scenes); err != nil {
+				r.log.Warn("pre-TTS scene text checkpoint failed",
+					zap.String("run_id", runID), zap.Error(err))
+			}
 			hb.setOp("scene_ready_wait")
 			scenes, streamTranslationMetrics, streamAudioMetrics, genErr = path.ready.wait(ctx, scenes)
 			if genErr != nil {
@@ -370,7 +392,8 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 								SourceLanguage: req.SourceLanguage, SourceText: sourceText,
 								ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,
 								ClipDurationMS: clipDurationMS, Render: sceneRenderSpec(req, scene),
-								ResumeFrom: r.stagedLocalizedRender(result, scene.ID, lang, clipID),
+								MaxDurationMS: narratedRenderUnitWindowMS(scene, len(RenderUnitsForScene(scene))),
+								ResumeFrom:    r.stagedLocalizedRender(result, scene.ID, lang, clipID),
 								OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
 									return r.recordLocalizedRenderReady(ctx, runID, exec, result, rendered)
 								},
@@ -442,7 +465,8 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 							SourceLanguage: req.SourceLanguage, SourceText: text,
 							ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,
 							ClipDurationMS: clipDurationMS, Render: sceneRenderSpec(req, scene),
-							ResumeFrom: r.stagedLocalizedRender(result, scene.ID, lang, clipID),
+							MaxDurationMS: narratedRenderUnitWindowMS(scene, len(RenderUnitsForScene(scene))),
+							ResumeFrom:    r.stagedLocalizedRender(result, scene.ID, lang, clipID),
 							OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
 								return r.recordLocalizedRenderReady(ctx, runID, exec, result, rendered)
 							},

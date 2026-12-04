@@ -5,7 +5,6 @@ import (
 	"go.uber.org/zap"
 
 	channels "github.com/Marcuss-ops/PipelineGen/internal/capabilities/channels"
-	ytdomain "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 )
 
@@ -70,5 +69,5 @@ type Analysis struct {
 	Score          int
 	MatchedKeyword string
 	Category       string
-	Segments       []ytdomain.Segment
+	Segments       []ExtractionSegment
 }

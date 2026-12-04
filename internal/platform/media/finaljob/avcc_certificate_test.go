@@ -113,14 +113,14 @@ func TestFinalJobFragmentCacheMissesNonCanonicalEntries(t *testing.T) {
 	// though its bytes hash to the recorded identity and it names the
 	// certified profile.
 	write(base)
-	if _, _, _, ok := preparer.cachedFragment(key, frames, durationUS); ok {
+	if _, _, _, ok := preparer.cachedFragment(key, frames, durationUS, kernelmedia.CanonicalVideoExtradataSHA256); ok {
 		t.Fatal("a cache entry without a decoder configuration identity must be a miss")
 	}
 
 	foreign := base
 	foreign.ExtradataSHA256 = strings.Repeat("f", 64)
 	write(foreign)
-	if _, _, _, ok := preparer.cachedFragment(key, frames, durationUS); ok {
+	if _, _, _, ok := preparer.cachedFragment(key, frames, durationUS, kernelmedia.CanonicalVideoExtradataSHA256); ok {
 		t.Fatal("a cache entry with a foreign decoder configuration must be a miss")
 	}
 }
@@ -162,7 +162,7 @@ func TestFinalJobForeignSourceRegeneratesToTheCanonicalConfiguration(t *testing.
 	if !ok {
 		t.Fatalf("census of %s failed", sourcePath)
 	}
-	if census.certified {
+	if census.certifiedFor(kernelmedia.CanonicalVideoExtradataSHA256) {
 		t.Fatalf("%s still certifies for packet copy although its avcC is not canonical", sourcePath)
 	}
 

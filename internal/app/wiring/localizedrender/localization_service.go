@@ -143,6 +143,16 @@ func NewLocalizationService(deps LocalizationDeps, cfg LocalizationConfig) (*Loc
 	return &LocalizationService{sources: deps.Sources, plans: plans, service: svc, cfg: cfg, log: zap.NewNop()}, nil
 }
 
+// boundedRenderDurationMS resolves the timeline duration of one localized
+// render. A positive max is the already-sealed scene window, and it wins over a
+// longer source; it never extends the source, and 0 means "no bound".
+func boundedRenderDurationMS(sourceMS, maxMS int64) int64 {
+	if maxMS > 0 && (sourceMS <= 0 || maxMS < sourceMS) {
+		return maxMS
+	}
+	return sourceMS
+}
+
 type LocalizeInput struct {
 	DisableSubtitleBurn bool
 	AssetID             string
@@ -181,7 +191,15 @@ type LocalizeInput struct {
 	// the final-job object-store path consumes the local bytes and never reads
 	// a Drive identity for this clip.
 	SkipDrivePublication bool
-	OnRendered           func(localization.LocalizedClipArtifact) error
+	// MaxDurationMS bounds the render window to the scene duration already
+	// sealed by the voiceover. The localization plan's DurationMS is the whole
+	// timeline, so capping here is what stops a 50s source clip from being
+	// rendered in full for a 6–8s narration beat. Zero means "play the source".
+	MaxDurationMS int64
+	// VideoOnly renders without an audio stream under the assembly profile.
+	// Final-job runs set it: their audio is a separate final mix.
+	VideoOnly  bool
+	OnRendered func(localization.LocalizedClipArtifact) error
 }
 
 func (s *LocalizationService) Localize(ctx context.Context, in LocalizeInput) (*localization.LocalizeResult, error) {
@@ -202,6 +220,9 @@ func (s *LocalizationService) Localize(ctx context.Context, in LocalizeInput) (*
 		return nil, fmt.Errorf("localization: localize: resolve source %q: %w", in.AssetID, err)
 	}
 
+	// The render window is the scene duration when the caller sealed one; the
+	// source length is the fallback, never the default for narrated units.
+	durationMS := boundedRenderDurationMS(facts.DurationMS, in.MaxDurationMS)
 	sourceInput := localization.SourceInput{
 		DisableSubtitleBurn:    in.DisableSubtitleBurn,
 		JobID:                  in.JobID,
@@ -210,7 +231,8 @@ func (s *LocalizationService) Localize(ctx context.Context, in LocalizeInput) (*
 		ClipID:                 in.ClipID,
 		SourceLanguage:         sourceLanguage,
 		SourceSHA256:           facts.SHA256,
-		DurationMS:             facts.DurationMS,
+		DurationMS:             durationMS,
+		VideoOnly:              in.VideoOnly,
 		OutputProfileHash:      s.cfg.OutputProfileHash,
 		RendererVersion:        s.cfg.RendererVersion,
 		SubtitleStyleHash:      s.resolveSubtitleStyleHash(in.SubtitlesStyle),

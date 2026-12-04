@@ -26,10 +26,22 @@ type FinalJobRuntimeAssetV1 = finaljob.RuntimeAssetV1
 type FinalJobRuntimePayloadV1 = finaljob.RuntimePayloadV1
 type FinalJobRuntimeAudioV1 = finaljob.RuntimeAudioV1
 
+// FinalVideoFilename is the canonical composite name. The artifact manifest
+// and the Master delivery plan both use it, so a directly delivered Drive file
+// carries exactly the name the run's certified artifact declares.
+func FinalVideoFilename(names ...string) string {
+	return finaljob.FinalVideoFilename(names...)
+}
+
 // The segment DTOs and the port are owned by the kernel: the platform adapter
 // implements the port without importing this business package (RA-15).
 type FinalJobVideoSegmentRequest = segmentcontract.VideoSegmentRequest
 type FinalJobVideoSegmentPreparer = segmentcontract.VideoSegmentPreparer
+
+// FinalJobVideoSegmentIdentityNegotiator is the optional half of the same port:
+// a preparer that can decide, from the source bytes, the single avcC every
+// fragment of one handoff carries.
+type FinalJobVideoSegmentIdentityNegotiator = segmentcontract.VideoSegmentIdentityNegotiator
 
 const FinalJobEnvelopeSchemaV1 = finaljob.EnvelopeSchemaV1
 

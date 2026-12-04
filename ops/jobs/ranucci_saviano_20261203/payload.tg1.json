@@ -1,0 +1,87 @@
+{
+  "url": "https://www.youtube.com/watch?v=bsxRxVJRnOI",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "destination": {
+    "folder_id": "1-aEMSxogYf7yxJ0xp-il1cnP9Tf_fSVI",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:25",
+      "end": "00:40",
+      "name": "La difesa provocatoria di Lavitola al Tg1",
+      "category": "hook",
+      "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+      "source_channel": "Roberto Saviano",
+      "summary": "La replica diretta di Lavitola alle telecamere: 'Saremmo stati due deficienti ad organizzare insieme un finto attentato'.",
+      "topics": [
+        "Lavitola imbecille deficienti finto attentato Ranucci"
+      ]
+    },
+    {
+      "start": "01:22",
+      "end": "01:33",
+      "name": "Lavitola ammette che Ranucci ha corretto il sondaggio",
+      "category": "hook",
+      "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+      "source_channel": "Roberto Saviano",
+      "summary": "Lavitola racconta come ha convinto Ranucci a rivedere le domande del sondaggio politico.",
+      "topics": [
+        "Lavitola sfida Ranucci correzione quattro domande sondaggio"
+      ]
+    },
+    {
+      "start": "01:55",
+      "end": "02:05",
+      "name": "Lo strappo sull'amicizia con Ranucci",
+      "category": "hook",
+      "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+      "source_channel": "Roberto Saviano",
+      "summary": "Lavitola critica il 'se' usato da Ranucci nelle sue dichiarazioni, mettendo in discussione il loro rapporto d'amicizia.",
+      "topics": [
+        "Ranucci dubbio amicizia Lavitola dichiarazioni"
+      ]
+    },
+    {
+      "start": "00:00",
+      "end": "00:46",
+      "name": "La smentita di Lavitola sull'attentato e sulle date del sondaggio",
+      "category": "podcast",
+      "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+      "source_channel": "Roberto Saviano",
+      "summary": "Intervistato dal Tg1, Valter Lavitola respinge l'accusa di aver organizzato l'attentato per promuovere politicamente Ranucci, sostenendo l'incompatibilita' temporale tra l'esplosione di ottobre e il sondaggio di giugno.",
+      "topics": [
+        "Valter Lavitola Tg1 smentita attentato Sigfrido Ranucci candidato Campo Largo calendario ottobre giugno"
+      ]
+    },
+    {
+      "start": "00:46",
+      "end": "01:33",
+      "name": "La versione di Lavitola sul sondaggio europeo e le correzioni di Ranucci",
+      "category": "podcast",
+      "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+      "source_channel": "Roberto Saviano",
+      "summary": "Lavitola giustifica il questionario come un sondaggio internazionale sui leader della sinistra europea, affermando di aver insistito a pranzo affinche' Ranucci correggesse quattro domande.",
+      "topics": [
+        "Sondaggio leader sinistra Europa democratici socialisti invito pranzo Sigfrido Ranucci correzione domande"
+      ]
+    },
+    {
+      "start": "01:33",
+      "end": "02:13",
+      "name": "Minacce di querela, il rientro dal Camerun e la delusione verso Ranucci",
+      "category": "podcast",
+      "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+      "source_channel": "Roberto Saviano",
+      "summary": "Lavitola minaccia querele sulle presunte mediazioni per Report, annuncia che il suo collaboratore rientrera' dal Camerun e si dice amareggiato dai dubbi espressi pubblicamente da Ranucci sulla loro amicizia.",
+      "topics": [
+        "Querela Report factotum autista Camerun rientro Sigfrido Ranucci amicizia gratitudine figlio"
+      ]
+    }
+  ]
+}

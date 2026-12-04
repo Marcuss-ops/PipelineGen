@@ -8,11 +8,11 @@
 # records simply have no shard.
 schema_version: 1
 source_directory: architecture/deprecations
-total_records: 5
+total_records: 4
 records:
     - bucket: assets
       file: records/assets.yaml
-      count: 2
+      count: 1
     - bucket: misc
       file: records/misc.yaml
       count: 3

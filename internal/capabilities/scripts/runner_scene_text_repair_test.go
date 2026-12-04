@@ -87,13 +87,16 @@ func TestRepairShortClipScenesExpandsToFloor(t *testing.T) {
 	}
 }
 
-// TestRepairShortClipScenesSkipsTextInsideTolerance pins SCRIPTBUDGET-SSOT #8:
-// a 600-word-target scene at 497 words is already inside the 40% tolerance and
-// must not trigger a repair at all.
-func TestRepairShortClipScenesSkipsTextInsideTolerance(t *testing.T) {
+// TestRepairShortClipScenesSkipsTextInsideBareTargetTolerance pins
+// SCRIPTBUDGET-SSOT: the 40% tolerance applies to a bare target. A
+// 650-word aim at 497 words is inside its 390-word floor and must not
+// trigger a repair.
+func TestRepairShortClipScenesSkipsTextInsideBareTargetTolerance(t *testing.T) {
 	gen := &repairingTextGenerator{texts: []string{repeatedWords(650)}}
 	runner := &Runner{textGen: gen}
 	req := repairTestRequest()
+	// No explicit min_words: only the bare target owns the tolerance.
+	req.ScriptParams.Segments[0].MinWords = 0
 	scenes := []Scene{{
 		ID:    "scene-1",
 		Index: 0,
@@ -103,7 +106,7 @@ func TestRepairShortClipScenesSkipsTextInsideTolerance(t *testing.T) {
 	attempts := runner.repairShortClipScenes(context.Background(), "run-repair-skip", req, scenes, nil)
 
 	if len(attempts) != 0 {
-		t.Fatalf("repair attempts = %v, want none for text inside tolerance", attempts)
+		t.Fatalf("repair attempts = %v, want none for text inside the bare-target tolerance", attempts)
 	}
 	if got := gen.calls; got != 0 {
 		t.Fatalf("repair calls = %d, want 0", got)
@@ -112,7 +115,33 @@ func TestRepairShortClipScenesSkipsTextInsideTolerance(t *testing.T) {
 		t.Fatalf("scene words = %d, want the untouched 497", got)
 	}
 	if err := clipSceneValidationError(scenes[0], req, 0, attempts); err != nil {
-		t.Fatalf("497 words is inside tolerance and must pass: %v", err)
+		t.Fatalf("497 words is inside the bare-target tolerance and must pass: %v", err)
+	}
+}
+
+// TestRepairShortClipScenesRepairsBelowExplicitMinimum is the ticket
+// regression: a 600-word explicit min_words is a hard bound, so 497 words
+// must be repaired before the verdict (and before TTS).
+func TestRepairShortClipScenesRepairsBelowExplicitMinimum(t *testing.T) {
+	gen := &repairingTextGenerator{texts: []string{repeatedWords(650)}}
+	runner := &Runner{textGen: gen}
+	req := repairTestRequest() // target 650, min_words 600
+	scenes := []Scene{{
+		ID:    "scene-1",
+		Index: 0,
+		Text:  map[Language]string{"it": repeatedWords(497)},
+	}}
+
+	attempts := runner.repairShortClipScenes(context.Background(), "run-repair-min", req, scenes, nil)
+
+	if got := attempts["scene-1"]; got != 1 {
+		t.Fatalf("repair attempts = %d, want 1 for text below the explicit minimum", got)
+	}
+	if got := gen.calls; got != 1 {
+		t.Fatalf("repair calls = %d, want 1", got)
+	}
+	if got := scriptpkg.WordCount(scenes[0].Text["it"]); got != 650 {
+		t.Fatalf("repaired words = %d, want 650", got)
 	}
 }
 
@@ -174,12 +203,49 @@ func TestRepairShortClipScenesKeepsBestCandidate(t *testing.T) {
 // TestClipSceneValidationErrorAcceptsCanonicalTolerance pins the reported
 // failure directly: target 600 / min_words 510 / 497 words must pass, while
 // the 359-word side of the boundary must fail with the effective minimum.
-func TestClipSceneValidationErrorAcceptsCanonicalTolerance(t *testing.T) {
+func TestClipSceneValidationErrorTreatsExplicitBoundsAsHard(t *testing.T) {
 	req := GenerateRequest{
 		Source:         Source{Type: SourceClips},
 		SourceLanguage: "it",
 		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{
 			ID: "scene-1", Kind: "narration", TargetWords: 600, MinWords: 510,
+		}}},
+	}
+	// An explicit min_words 510 is exact: 509 words must not be accepted,
+	// and the 497-word draft of the ticket is rejected before TTS.
+	cases := []struct {
+		words   int
+		wantErr bool
+	}{
+		{600, false},
+		{510, false},
+		{509, true},
+		{497, true},
+		{450, true},
+		{360, true},
+		{359, true},
+	}
+	for _, tc := range cases {
+		scene := Scene{ID: "scene-1", Text: map[Language]string{"it": repeatedWords(tc.words)}}
+		err := clipSceneValidationError(scene, req, 0, nil)
+		if (err != nil) != tc.wantErr {
+			t.Fatalf("words=%d: err=%v, wantErr=%v", tc.words, err, tc.wantErr)
+		}
+		if err != nil && !strings.Contains(err.Error(), "effective_minimum=510") {
+			t.Fatalf("error = %v, want effective_minimum=510", err)
+		}
+	}
+}
+
+// TestClipSceneValidationErrorKeepsBareTargetTolerance certifies the other
+// half of the contract: with no explicit min_words, the 600-word aim keeps its
+// 360-word tolerated floor.
+func TestClipSceneValidationErrorKeepsBareTargetTolerance(t *testing.T) {
+	req := GenerateRequest{
+		Source:         Source{Type: SourceClips},
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{
+			ID: "scene-1", Kind: "narration", TargetWords: 600,
 		}}},
 	}
 	cases := []struct {

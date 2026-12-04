@@ -77,6 +77,20 @@ type DeliveryPlanEntryV1 struct {
 	DestinationID string `json:"destination_id"`
 	Priority      int    `json:"priority,omitempty"`
 	RetryBudget   *int   `json:"retry_budget,omitempty"`
+	// FolderID pins the per-job Drive folder the Master must upload into. The
+	// destination alone is a global provider identity: without this the direct
+	// delivery lands in the destination root instead of the project folder the
+	// Producer's own publisher resolves, and the Producer has to fall back to
+	// downloading and re-uploading the composite (the double hop).
+	FolderID string `json:"folder_id,omitempty"`
+	// SubfolderName pins the per-job child folder under FolderID. The job's
+	// publisher creates exactly this child; naming it here keeps the direct
+	// delivery byte-for-byte equivalent to the deferred publication.
+	SubfolderName string `json:"subfolder_name,omitempty"`
+	// Filename pins the delivered file name so the Master publishes EXACTLY the
+	// name the certified artifact manifest declares. Empty lets the Master name
+	// the file itself.
+	Filename string `json:"filename,omitempty"`
 }
 
 type FinalizeV1 struct {
@@ -449,8 +463,15 @@ func (e EnvelopeV1) Validate() error {
 	if e.RunID == "" || e.Prepare.IdempotencyKey == "" || e.Finalize.IdempotencyKey == "" {
 		return fmt.Errorf("final_job run_id and both idempotency keys are required")
 	}
-	if e.Prepare.JobType != "video.render.v2" || !e.Prepare.RenderOnly {
-		return fmt.Errorf("final_job PREPARE must declare video.render.v2 render_only")
+	// A render-only PREPARE is the no-delivery mode the Master understands.
+	// The same job type may instead carry an explicit per-job delivery plan;
+	// the Master's finalizer accepts that plan only when the marker is false.
+	// Refusing it here made the per-job Drive routing unreachable.
+	if e.Prepare.JobType != "video.render.v2" {
+		return fmt.Errorf("final_job PREPARE must declare video.render.v2")
+	}
+	if !e.Prepare.RenderOnly && len(e.Prepare.DeliveryPlan) == 0 {
+		return fmt.Errorf("final_job PREPARE must be render_only or carry an explicit delivery plan")
 	}
 	if e.Prepare.VideoName == "" || e.Prepare.CompiledRenderPlanJSON == "" || e.Prepare.CompiledRenderPlanSHA256 == "" {
 		return fmt.Errorf("final_job PREPARE requires video_name and a certified compiled plan")

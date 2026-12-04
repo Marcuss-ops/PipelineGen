@@ -231,6 +231,9 @@ func buildSegmentBody(plan *scriptpkg.ResolvedGenerationPlan) string {
 		if s.MaxWords > 0 {
 			fmt.Fprintf(&b, "\nMaximum words: %d (explicitly requested)", s.MaxWords)
 		}
+		if anchors := s.Anchors(); len(anchors) > 0 {
+			fmt.Fprintf(&b, "\nRequired facts (keep every one verbatim): %s", strings.Join(anchors, "; "))
+		}
 		if strings.EqualFold(strings.TrimSpace(s.Kind), "intro") {
 			b.WriteString("\nINTRO FORMAT: write one or two short, punchy narrator sentences. Keep it playful and under 30 words; do not explain the clip or summarize its structure.")
 		}

@@ -37,7 +37,7 @@ func (p *SegmentPreparer) derivePlacement(ctx context.Context, request segment.V
 		}
 		defer unlock()
 	}
-	if cachedPath, cachedSHA, cachedSize, ok := p.cachedFragment(cacheKey, request.FrameCount, durationUS); ok {
+	if cachedPath, cachedSHA, cachedSize, ok := p.cachedFragment(cacheKey, request.FrameCount, durationUS, finalJobFragmentExtradata(request)); ok {
 		ref, publishErr := p.publishVerified(ctx, assetID, cachedPath, cachedSHA, cachedSize)
 		if publishErr == nil {
 			p.rememberFragmentPath(cachedSHA, cachedPath)
@@ -90,7 +90,7 @@ func (p *SegmentPreparer) derivePlacement(ctx context.Context, request segment.V
 		return nil, fmt.Errorf("publish derived placement to HTTPS Objectstore: %w", err)
 	}
 	published := time.Since(publishStarted)
-	p.storeFragment(cacheKey, outPath, sha, size, request.FrameCount, durationUS)
+	p.storeFragment(cacheKey, outPath, sha, size, request.FrameCount, durationUS, finalJobFragmentExtradata(request))
 	if p.cacheDir != "" {
 		p.rememberFragmentPath(sha, filepath.Join(p.cacheDir, cacheKey[:2], cacheKey+".mp4"))
 	}
@@ -115,8 +115,15 @@ func (p *SegmentPreparer) derivePlacement(ctx context.Context, request segment.V
 }
 
 func finalJobSourceIsExactPreparedFragment(source map[string]any, request segment.VideoSegmentRequest, durationUS int64) bool {
-	return strings.EqualFold(strings.TrimSpace(stringValue(source["profile_id"])), finalJobSegmentProfile) &&
-		strings.EqualFold(strings.TrimSpace(stringValue(source["extradata_sha256"])), kernelmedia.CanonicalVideoExtradataSHA256) &&
+	// Two profiles certify an assembly input: the canonical V1 lane (a
+	// libx264 encode) and the V3 video-only lane (a clip.render output
+	// certified with no audio, 1/90000 and the canonical avcC). Both are
+	// packet-copy compatible; anything else must go through prepare.
+	profile := strings.TrimSpace(stringValue(source["profile_id"]))
+	profileCertified := strings.EqualFold(profile, finalJobSegmentProfile) ||
+		strings.EqualFold(profile, kernelmedia.OverlayVideoOnlyProfileID)
+	return profileCertified &&
+		strings.EqualFold(strings.TrimSpace(stringValue(source["extradata_sha256"])), finalJobFragmentExtradata(request)) &&
 		boolFromAny(source["copy_eligible"]) && boolFromAny(source["first_frame_keyframe"]) && boolFromAny(source["closed_gop"]) &&
 		request.SourceInUS == 0 && int64Value(source["source_in_us"]) == 0 && int64Value(source["duration_us"]) == durationUS &&
 		int64Value(source["frame_count"]) == request.FrameCount &&
@@ -137,8 +144,9 @@ func finalJobPreparedRef(base map[string]any, sha string, size, durationUS int64
 	// the encoder: the remote mux pins the first copied source's SPS/PPS as the
 	// output configuration and rejects every later source that differs. Two
 	// fragments are therefore only interchangeable when their avcC is the same
-	// bytes, which is what this constant names.
-	ref["extradata_sha256"] = kernelmedia.CanonicalVideoExtradataSHA256
+	// bytes, which is the handoff identity this request carries — the canonical
+	// libx264 stream unless the whole plan was proven to be one copyable lane.
+	ref["extradata_sha256"] = finalJobFragmentExtradata(request)
 	ref["first_frame_keyframe"], ref["closed_gop"] = true, true
 	ref["width"], ref["height"] = finalJobDelivery.Width, finalJobDelivery.Height
 	ref["fps_num"], ref["fps_den"] = finalJobSegmentFPS, int64(1)
@@ -194,6 +202,16 @@ func (p finalJobFragmentProbe) needsDeliveryGeometry() bool {
 }
 
 func (p finalJobFragmentProbe) certify(frameCount int64) error {
+	return p.certifyFragment(kernelmedia.CanonicalVideoExtradataSHA256, frameCount)
+}
+
+// certifyFragment is the fragment certificate for ONE handoff identity: the
+// emitted bytes must carry that exact avcC, start at zero, cover the requested
+// frames and keep the closed fixed GOP. The identity is threaded through because
+// the remote copy-only mux compares each input against the first input's
+// decoder configuration, not against a global constant: a fragment is only
+// interchangeable with its siblings.
+func (p finalJobFragmentProbe) certifyFragment(identity string, frameCount int64) error {
 	if !p.streamOK {
 		return fmt.Errorf("prepared fragment stream does not match %s", finalJobSegmentProfile)
 	}
@@ -202,9 +220,9 @@ func (p finalJobFragmentProbe) certify(frameCount int64) error {
 	// compares exactly. A source whose profile/level/geometry match but whose
 	// SPS/PPS differ would be accepted here, cut by packet copy, and then
 	// rejected on the remote side against the segment that came before it.
-	if !strings.EqualFold(p.extradataSHA256, kernelmedia.CanonicalVideoExtradataSHA256) {
-		return fmt.Errorf("prepared fragment decoder configuration is %q, want the canonical avcC %s",
-			p.extradataSHA256, kernelmedia.CanonicalVideoExtradataSHA256)
+	if !strings.EqualFold(p.extradataSHA256, identity) {
+		return fmt.Errorf("prepared fragment decoder configuration is %q, want the handoff avcC %s",
+			p.extradataSHA256, identity)
 	}
 	if !p.startAtZero {
 		return fmt.Errorf("prepared fragment does not start at timestamp zero")
@@ -215,16 +233,44 @@ func (p finalJobFragmentProbe) certify(frameCount int64) error {
 	if expected := kernelmedia.FrameDurationUS(frameCount); p.durationUS < expected-1_000 || p.durationUS > expected+1_000 {
 		return fmt.Errorf("prepared fragment duration does not match its frame count")
 	}
-	for index := int64(0); index < frameCount; index++ {
-		shouldKey := index == 0 || index%finalJobSegmentGOP == 0
-		if p.keyframeAt[index] != shouldKey {
-			return fmt.Errorf("prepared fragment GOP is not closed and fixed at frame %d", index)
-		}
+	if !p.gopCloses(frameCount) {
+		return fmt.Errorf("prepared fragment GOP is not closed and fixed over %d frames", frameCount)
 	}
 	if p.packets != frameCount {
 		return fmt.Errorf("prepared fragment keyframe probe returned %d frames; expected %d", p.packets, frameCount)
 	}
 	return nil
+}
+
+// sourceContractCertifies reports the SOURCE-side facts a packet copy depends
+// on: one video stream that already carries the delivery geometry and the ONE
+// decoder configuration this handoff uses, a zero start, and a declared frame
+// count that agrees with the packets. It is deliberately separate from the GOP
+// cadence check so the census can answer "which fact failed" instead of one
+// opaque "not certified".
+func (p finalJobFragmentProbe) sourceContractOK() bool {
+	if !p.streamOK || !p.startAtZero {
+		return false
+	}
+	if p.declaredKnown && p.declaredCount != p.frames() {
+		return false
+	}
+	expected := kernelmedia.FrameDurationUS(p.frames())
+	return p.durationUS >= expected-1_000 && p.durationUS <= expected+1_000
+}
+
+// gopCloses reports whether the bytes carry an IDR at frame 0 and at every GOP
+// boundary through frameCount. A window that starts on a GOP boundary can then
+// be cut by packet copy without decoding: its first packet is a keyframe and no
+// later packet references a picture that was left behind.
+func (p finalJobFragmentProbe) gopCloses(frameCount int64) bool {
+	for index := int64(0); index < frameCount; index++ {
+		shouldKey := index == 0 || index%finalJobSegmentGOP == 0
+		if p.keyframeAt[index] != shouldKey {
+			return false
+		}
+	}
+	return true
 }
 
 type finalJobFragmentProbe struct {

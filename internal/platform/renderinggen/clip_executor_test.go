@@ -45,10 +45,14 @@ func (f *fakeClipQueue) Submit(_ context.Context, job renderqueue.RenderQueueJob
 }
 
 func (f *fakeClipQueue) Get(_ context.Context, _ string) (renderqueue.RenderQueueJob, error) {
+	artifact, err := toScriptArtifact(f.result.Artifact)
+	if err != nil {
+		return renderqueue.RenderQueueJob{}, err
+	}
 	return renderqueue.RenderQueueJob{
 		State:       string(f.result.State),
 		OverlaySpec: f.result.RenderPlan,
-		Artifact:    toScriptArtifact(f.result.Artifact),
+		Artifact:    artifact,
 		QueuedAt:    f.result.QueuedAt,
 		StartedAt:   f.result.StartedAt,
 		CompletedAt: f.result.CompletedAt,

@@ -68,6 +68,18 @@ type ReusedRenderArtifact struct {
 	SizeBytes int64
 	// DurationMS is the certified clip duration.
 	DurationMS int64
+	// FrameCount / DurationUS / ProfileID / CopyEligible / FirstFrameKeyframe /
+	// ClosedGOP / ExtradataSHA256 are the renderer's copy-readiness
+	// certificate, persisted with the bytes. A cache hit that drops them is
+	// useless to the final-job handoff: it would have to download and probe
+	// the very artifact the cache exists to avoid touching.
+	FrameCount         int64
+	DurationUS         int64
+	ProfileID          string
+	CopyEligible       bool
+	FirstFrameKeyframe bool
+	ClosedGOP          bool
+	ExtradataSHA256    string
 	// VideoCodec / AudioCodec / Backend are the certified media facts.
 	VideoCodec string
 	AudioCodec string
@@ -195,10 +207,20 @@ func (r *LocalizedClipRenderer) reusedArtifact(ctx context.Context, plan Localiz
 		SHA256:          strings.ToLower(cached.SHA256),
 		SizeBytes:       cached.SizeBytes,
 		DurationMS:      cached.DurationMS,
-		VideoCodec:      cached.VideoCodec,
-		AudioCodec:      cached.AudioCodec,
-		Backend:         cached.Backend,
-		Status:          LocalizedClipRendered,
+		// The copy-readiness certificate travels with the cached bytes: a hit
+		// without it forces the final-job handoff to re-download and re-probe
+		// the artifact, which is exactly the cost this cache removes.
+		FrameCount:         cached.FrameCount,
+		DurationUS:         cached.DurationUS,
+		ProfileID:          cached.ProfileID,
+		CopyEligible:       cached.CopyEligible,
+		FirstFrameKeyframe: cached.FirstFrameKeyframe,
+		ClosedGOP:          cached.ClosedGOP,
+		ExtradataSHA256:    cached.ExtradataSHA256,
+		VideoCodec:         cached.VideoCodec,
+		AudioCodec:         cached.AudioCodec,
+		Backend:            cached.Backend,
+		Status:             LocalizedClipRendered,
 		// A hit is a FACT about this artifact, not an absence of telemetry:
 		// without it a reused clip is indistinguishable from a fresh render
 		// that reported no metrics at all.
@@ -317,10 +339,20 @@ func (r *LocalizedClipRenderer) storeRendered(ctx context.Context, plan Localize
 		SHA256:      facts.SHA256,
 		SizeBytes:   facts.SizeBytes,
 		DurationMS:  facts.DurationMS,
-		VideoCodec:  facts.VideoCodec,
-		AudioCodec:  facts.AudioCodec,
-		Backend:     facts.Backend,
-		StorageKey:  facts.StorageKey,
-		ArtifactURL: facts.ArtifactURL,
+		// Persist the certificate, not just the locator: the next run's
+		// final-job handoff must be able to certify these bytes from the cache
+		// row alone.
+		FrameCount:         facts.FrameCount,
+		DurationUS:         facts.DurationUS,
+		ProfileID:          facts.ProfileID,
+		CopyEligible:       facts.CopyEligible,
+		FirstFrameKeyframe: facts.FirstFrameKeyframe,
+		ClosedGOP:          facts.ClosedGOP,
+		ExtradataSHA256:    facts.ExtradataSHA256,
+		VideoCodec:         facts.VideoCodec,
+		AudioCodec:         facts.AudioCodec,
+		Backend:            facts.Backend,
+		StorageKey:         facts.StorageKey,
+		ArtifactURL:        facts.ArtifactURL,
 	})
 }

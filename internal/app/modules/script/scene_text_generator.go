@@ -162,10 +162,8 @@ func (g *SceneTextGenerator) GenerateSceneText(
 }
 
 // RepairSceneText expands one existing scene without regenerating the other
-// scenes. The source brief is deliberately explicit about preserving facts,
-// names, dates and quotations: the repair may lengthen the narration, never
-// invent a new claim. The runner owns the bounded attempt policy and the final
-// floor validation; this adapter only performs one focused model call.
+// scenes. It is the compatibility entry point; the bidirectional contract is
+// RepairSceneTextWithinBounds.
 func (g *SceneTextGenerator) RepairSceneText(
 	ctx context.Context,
 	req scriptgen.GenerateRequest,
@@ -173,11 +171,32 @@ func (g *SceneTextGenerator) RepairSceneText(
 	minimumWords int,
 	attempt int,
 ) (scriptgen.Scene, error) {
+	return g.RepairSceneTextWithinBounds(ctx, req, scene, minimumWords, 0, nil, attempt)
+}
+
+// RepairSceneTextWithinBounds expands OR compresses one existing scene without
+// regenerating the others. The brief preserves every fact, name, date and
+// quotation: the repair may change length, never invent a new claim. A draft
+// above max_words is compressed into the declared range; a draft below
+// min_words is expanded. The runner owns the bounded attempt policy and the
+// final verdict; this adapter performs one focused model call and refuses an
+// answer outside the declared bounds.
+func (g *SceneTextGenerator) RepairSceneTextWithinBounds(
+	ctx context.Context,
+	req scriptgen.GenerateRequest,
+	scene scriptgen.Scene,
+	minimumWords, maximumWords int,
+	requiredFacts []string,
+	attempt int,
+) (scriptgen.Scene, error) {
 	if g == nil || g.Engine == nil {
 		return scriptgen.Scene{}, fmt.Errorf("scenetext: repair requires a configured engine")
 	}
 	if minimumWords < 1 {
 		minimumWords = 1
+	}
+	if maximumWords > 0 && minimumWords > maximumWords {
+		minimumWords = maximumWords
 	}
 	if attempt < 1 {
 		attempt = 1
@@ -188,6 +207,7 @@ func (g *SceneTextGenerator) RepairSceneText(
 		return scriptgen.Scene{}, fmt.Errorf("scenetext: scene %q has no source-language text to repair", scene.ID)
 	}
 	topic := strings.TrimSpace(req.Source.Topic)
+	var segmentFacts []string
 	for _, segment := range req.ScriptParams.Segments {
 		if strings.TrimSpace(segment.ID) != scene.ID {
 			continue
@@ -195,19 +215,40 @@ func (g *SceneTextGenerator) RepairSceneText(
 		if candidate := strings.TrimSpace(segment.Topic); candidate != "" {
 			topic = candidate
 		}
+		segmentFacts = segment.Anchors()
 		break
+	}
+	if len(requiredFacts) == 0 {
+		requiredFacts = segmentFacts
 	}
 	if topic == "" {
 		topic = scene.ID
 	}
-	target := minimumWords + minimumWords/10
-	if target < minimumWords+25 {
-		target = minimumWords + 25
+	currentWords := scriptpkg.WordCount(current)
+	compress := maximumWords > 0 && currentWords > maximumWords
+	target := 0
+	var brief string
+	if compress {
+		target = maximumWords
+		brief = fmt.Sprintf("Compress only the existing scene narration below from %d words into between %d and %d words. Keep every fact, name, date and quotation unchanged; remove repetition, filler and redundant phrasing; do not add new facts. Attempt %d of 2. Existing narration:\n\n%s",
+			currentWords, minimumWords, maximumWords, attempt, current)
+	} else {
+		target = minimumWords + minimumWords/10
+		if target < minimumWords+25 {
+			target = minimumWords + 25
+		}
+		if req.ScriptParams.SegmentWords > target && (maximumWords <= 0 || req.ScriptParams.SegmentWords <= maximumWords) {
+			target = req.ScriptParams.SegmentWords
+		}
+		if maximumWords > 0 && target > maximumWords {
+			target = maximumWords
+		}
+		brief = fmt.Sprintf("Expand only the existing scene narration below. Keep every fact, name, date and quotation unchanged; do not add new facts. Attempt %d of 2 must reach at least %d words and should read as natural spoken prose. Existing narration:\n\n%s",
+			attempt, minimumWords, current)
 	}
-	if req.ScriptParams.SegmentWords > target {
-		target = req.ScriptParams.SegmentWords
+	if len(requiredFacts) > 0 {
+		brief += fmt.Sprintf("\nEvery required fact must appear verbatim: %s.", strings.Join(requiredFacts, "; "))
 	}
-	brief := fmt.Sprintf("Expand only the existing scene narration below. Keep every fact, name, date and quotation unchanged; do not add new facts. Attempt %d of 2 must reach at least %d words and should read as natural spoken prose. Existing narration:\n\n%s", attempt, minimumWords, current)
 	repairReq := req
 	repairReq.Source = scriptgen.Source{Type: scriptgen.SourceText, Topic: topic, SourceText: brief}
 	repairReq.Intro = nil
@@ -243,8 +284,12 @@ func (g *SceneTextGenerator) RepairSceneText(
 	if newText == "" {
 		return scriptgen.Scene{}, fmt.Errorf("scenetext: repair scene %q returned empty text", scene.ID)
 	}
-	if words := scriptpkg.WordCount(newText); words < minimumWords {
+	words := scriptpkg.WordCount(newText)
+	if words < minimumWords {
 		return scriptgen.Scene{}, fmt.Errorf("scenetext: repair scene %q returned %d words, want at least %d", scene.ID, words, minimumWords)
+	}
+	if maximumWords > 0 && words > maximumWords {
+		return scriptgen.Scene{}, fmt.Errorf("scenetext: repair scene %q returned %d words, want at most %d", scene.ID, words, maximumWords)
 	}
 	out := scene
 	out.Text = make(map[scriptgen.Language]string, len(scene.Text)+1)

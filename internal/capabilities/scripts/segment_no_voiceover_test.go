@@ -86,7 +86,7 @@ func TestApplySegmentNoVoiceoverScenesDefersUnknownFullClipDuration(t *testing.T
 	}
 }
 
-func TestApplySegmentNoVoiceoverScenesUsesKnownClipDurationWhenEditorialDurationOmitted(t *testing.T) {
+func TestApplySegmentNoVoiceoverScenesDefersUnprovenancedClipDuration(t *testing.T) {
 	req := GenerateRequest{
 		SourceLanguage: "it",
 		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{
@@ -98,11 +98,69 @@ func TestApplySegmentNoVoiceoverScenesUsesKnownClipDurationWhenEditorialDuration
 
 	applySegmentNoVoiceoverScenes(req, scenes)
 
-	if scenes[0].FixedPlayback == nil || scenes[0].FixedPlayback.SourceOutMS != 52_000 {
-		t.Fatalf("fixed playback = %+v, want known complete clip duration 52000ms", scenes[0].FixedPlayback)
+	// A catalog DurationUS without provenance is the SOURCE length, not an
+	// editorial trim: the caller omitted duration_ms, so the playback window
+	// keeps the 0 sentinel for the media boundary to resolve.
+	if scenes[0].FixedPlayback == nil || scenes[0].FixedPlayback.SourceOutMS != 0 {
+		t.Fatalf("fixed playback = %+v, want an open end for the unresolved full clip", scenes[0].FixedPlayback)
 	}
-	if clip.SourceOutMS != 52_000 || clip.DurationUS != 52_000_000 {
-		t.Fatalf("clip = %+v, want source end and duration from catalog metadata", clip)
+	if clip.SourceOutMS != 0 {
+		t.Fatalf("clip source end = %dms, want the 0 sentinel until media resolution", clip.SourceOutMS)
+	}
+	// The known asset duration stays usable for provisional scene ordering.
+	if scenes[0].DurationMS != 52_000 {
+		t.Fatalf("provisional scene duration = %dms, want 52000ms for ordering only", scenes[0].DurationMS)
+	}
+}
+
+// TestFixedMediaUnprovenancedDurationCannotExceedPhysicalSource is the
+// regression test for the P1 fixed-media ticket: the v5 job failed in
+// COMPILING_AUDIO after asking for [0,70800]ms from a 49,002ms asset. The
+// provisional 70,800ms scene estimate must never become the playback window.
+func TestFixedMediaUnprovenancedDurationCannotExceedPhysicalSource(t *testing.T) {
+	req := GenerateRequest{
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{
+			ID: "clip-originale-21", NoVoiceover: true, ClipIDs: []string{"vuqdEtl_gd0_main_02_part01"},
+		}}},
+	}
+	// The materialized scene carried a narration/WPM estimate; the clip itself
+	// was copied from the catalog before its duration was certified.
+	clip := &ClipReference{ID: "vuqdEtl_gd0_main_02_part01", DurationUS: 70_800_000}
+	scenes := []Scene{{
+		ID: "clip-originale-21", Index: 0, DurationMS: 70_800, DurationUS: 70_800_000, Clip: clip,
+	}}
+
+	applySegmentNoVoiceoverScenes(req, scenes)
+
+	if scenes[0].FixedPlayback == nil || scenes[0].FixedPlayback.SourceOutMS != 0 {
+		t.Fatalf("fixed playback = %+v, want the 0 sentinel for the complete clip", scenes[0].FixedPlayback)
+	}
+	if err := ApplyFixedPlaybackWindow(&scenes[0], scenes[0].Clip, 49_002_000); err != nil {
+		t.Fatalf("media resolution must certify the 49,002ms source: %v", err)
+	}
+	if scenes[0].Clip.SourceOutMS != 49_002 {
+		t.Fatalf("clip source end = %dms, want the certified 49,002ms source", scenes[0].Clip.SourceOutMS)
+	}
+}
+
+func TestApplySegmentNoVoiceoverScenesUsesExplicitClipCutWindow(t *testing.T) {
+	req := GenerateRequest{
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{
+			ID: "saviano-01", NoVoiceover: true, ClipIDs: []string{"saviano-clip"},
+		}}},
+	}
+	clip := &ClipReference{ID: "saviano-clip", DurationUS: 52_000_000, SourceOutMS: 31_000}
+	scenes := []Scene{{ID: "saviano-01", Index: 0, Clip: clip}}
+
+	applySegmentNoVoiceoverScenes(req, scenes)
+
+	if scenes[0].FixedPlayback == nil || scenes[0].FixedPlayback.SourceOutMS != 31_000 {
+		t.Fatalf("fixed playback = %+v, want the clip's explicit 31,000ms cut window", scenes[0].FixedPlayback)
+	}
+	if clip.SourceOutMS != 31_000 {
+		t.Fatalf("clip source end = %dms, want the explicit 31,000ms cut window", clip.SourceOutMS)
 	}
 }
 

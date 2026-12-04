@@ -24,6 +24,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/archcheck/report"
 )
@@ -168,7 +169,113 @@ var metadataKeyEntryRe = regexp.MustCompile(
 
 // metadataKeyScannerNote is the violation Note string for unregistered
 // name-spaced keys.
-const metadataKeyScannerNote = "forbidden name-spaced Asset.Metadata key outside canonical registry (`internal/kernel/asset/detail/metadata_registry.go`); godlike/06 SSOT requires every `provider.*` style key to be declared in `allowedMetadataKeys` with `Owner` + `Type` before being written or read; bare keys (no dot) are residue-allowed for the migration window (file a follow-up PR to migrate them to the name-spaced surface via the typed-strip pipeline)"
+const metadataKeyScannerNote = "forbidden name-spaced Asset.Metadata key outside canonical registry (`internal/kernel/asset/detail/metadata_registry.go`); godlike/06 SSOT requires every `provider.*` style key to be declared in `allowedMetadataKeys` with `Owner` + `Type` before being written or read. Bare keys (no dot) are governed separately: `metadataKeyBareKeyNote`."
+
+// ── 7a. Bare-key transitional allowlist (owner + deadline) ────────────────
+//
+// The residue for bare (non-namespaced) keys is NOT a silent ratchet any
+// more. godlike/08 zero-baseline: a migration window is either being
+// closed or it is permanent debt. Every remaining bare key therefore needs
+// a dated row in this allowlist, and an unlisted one is a violation, so
+// the residue can only shrink. A row whose file no longer carries a bare
+// key is dead governance and fails closed too — the allowlist must mirror
+// the codebase exactly.
+const metadataKeyBareAllowlistFile = "docs/migrations/bare-metadata-keys-allowlist.txt"
+
+// metadataKeyBareKeyNote is the violation Note string for a bare key that
+// the transitional allowlist does not exempt.
+const metadataKeyBareKeyNote = "forbidden bare (non-namespaced) Asset.Metadata key outside the transitional allowlist (`" + metadataKeyBareAllowlistFile + "`); godlike/08 zero-baseline: the migration window is CLOSED for new bare keys, so a new one must enter through the name-spaced surface (`provider.*`) declared by the canonical registry instead. Fix: reference the name-spaced key via the typed accessors, or add a dated row (`path # owner=<owner> deadline=<YYYY-MM-DD> removal=<trigger>`) as an explicit, expiring exception."
+
+// metadataKeyBareAllowlistNote is the shared remediation text for the
+// allowlist's own integrity failures (incomplete/malformed/expired/stale).
+const metadataKeyBareAllowlistNote = "bare-key allowlist integrity (godlike/08 zero-baseline applied to the migration window): the file is the complete and dated inventory of the bare metadata-key residue, so it may not contain a row without owner+deadline+removal, a malformed deadline, an expired deadline, or a row whose file no longer has a bare key. Remove the migration, delete the stale row in the same change, or re-baseline it with a new owner+deadline — never extend the window silently."
+
+// metadataKeyBareEntry is one parsed allowlist row.
+type metadataKeyBareEntry struct {
+	Owner    string
+	Deadline time.Time
+	Removal  string
+}
+
+// metadataKeyScanState is the per-run state shared by the metadata-key
+// scanner (ScanFile) and its ratchet pass (Finalize): the canonical
+// name-spaced alphabet, the dated bare-key exemptions, and the set of
+// exempted files that actually still carry a bare key.
+type metadataKeyScanState struct {
+	namespaced  map[string]bool
+	bare        map[string]metadataKeyBareEntry
+	bareTouched map[string]bool
+}
+
+// loadMetadataKeyBareAllowlist parses and validates the transitional
+// bare-key allowlist. Every integrity failure is emitted here (config
+// time) so the walk never buries it under per-file violations. A MISSING
+// file exempts nothing — bare keys then become violations, which is the
+// fail-closed direction.
+func loadMetadataKeyBareAllowlist(root string, r *report.Report, rule *ssotRule) map[string]metadataKeyBareEntry {
+	entries := make(map[string]metadataKeyBareEntry)
+	data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(metadataKeyBareAllowlistFile)))
+	if err != nil {
+		return entries
+	}
+	today := time.Now().UTC().Truncate(24 * time.Hour)
+	for i, raw := range strings.Split(string(data), "\n") {
+		lineNo := i + 1
+		trimmed := strings.TrimSpace(raw)
+		if trimmed == "" || strings.HasPrefix(trimmed, "#") {
+			continue
+		}
+		entry, annotation := trimmed, ""
+		if cut := strings.Index(trimmed, "#"); cut >= 0 {
+			entry = strings.TrimSpace(trimmed[:cut])
+			annotation = trimmed[cut+1:]
+		}
+		if entry == "" {
+			continue
+		}
+		owner, deadlineText, removal := parseMetadataKeyBareAnnotation(annotation)
+		if owner == "" || deadlineText == "" || removal == "" {
+			ssotEmit(r, rule, metadataKeyBareAllowlistFile, lineNo, "bare_key_allowlist_entry_incomplete",
+				metadataKeyBareAllowlistNote+" | entry "+entry+" must declare owner, deadline, and removal")
+			continue
+		}
+		deadline, parseErr := time.Parse("2006-01-02", deadlineText)
+		if parseErr != nil {
+			ssotEmit(r, rule, metadataKeyBareAllowlistFile, lineNo, "bare_key_allowlist_deadline_malformed",
+				metadataKeyBareAllowlistNote+" | entry "+entry+" declares deadline "+deadlineText+", which is not YYYY-MM-DD")
+			continue
+		}
+		if deadline.Before(today) {
+			ssotEmit(r, rule, metadataKeyBareAllowlistFile, lineNo, "bare_key_allowlist_deadline_expired",
+				metadataKeyBareAllowlistNote+" | entry "+entry+" (owner="+owner+", removal="+removal+") passed its "+deadlineText+" deadline")
+			continue
+		}
+		entries[filepath.ToSlash(entry)] = metadataKeyBareEntry{Owner: owner, Deadline: deadline, Removal: removal}
+	}
+	return entries
+}
+
+// parseMetadataKeyBareAnnotation extracts the `key=value` annotation fields
+// from an allowlist row. Unknown fields are ignored so the file can carry
+// extra operator context without tripping the gate.
+func parseMetadataKeyBareAnnotation(annotation string) (owner, deadline, removal string) {
+	for _, field := range strings.Fields(annotation) {
+		key, value := "", ""
+		if cut := strings.Index(field, "="); cut >= 0 {
+			key = strings.TrimSpace(field[:cut])
+			value = strings.Trim(strings.TrimSpace(field[cut+1:]), `"'`)
+		}
+		switch key {
+		case "owner":
+			owner = value
+		case "deadline":
+			deadline = value
+		case "removal", "removal_trigger":
+			removal = value
+		}
+	}
+	return owner, deadline, removal
+}
 
 // ParseMetadataKeys opens the canonical SOLE owner of the Asset.Metadata key
 // whitelist and returns the alphabetical-sort of the parsed key strings. A
@@ -251,10 +358,16 @@ func metadataKeyHasConfigViolation(r *report.Report) bool {
 }
 
 // scanMetadataKeysRuleFile walks one file's lines and emits an
-// `unregistered_namespaced_key` violation per unknown name-spaced key. Bare
-// keys and comment-only references are residue-accounted as warnings.
+// `unregistered_namespaced_key` violation per unknown name-spaced key and an
+// `unallowlisted_bare_key` violation per bare key the dated allowlist does
+// not exempt. Comment-only references stay residue-accounted as warnings.
+// An exempted bare key is tracked (not warned) so the Finalize pass can
+// ratchet the row away once the migration lands.
 func scanMetadataKeysRuleFile(state any, path, relPath string, r *report.Report, rule *ssotRule) {
-	whitelist, _ := state.(map[string]bool)
+	scanState, _ := state.(*metadataKeyScanState)
+	if scanState == nil {
+		return
+	}
 
 	f, err := os.Open(path)
 	if err != nil {
@@ -266,7 +379,6 @@ func scanMetadataKeysRuleFile(state any, path, relPath string, r *report.Report,
 	sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
 
 	lineNo := 0
-	bareKeys := 0
 	commentOnly := 0
 	for sc.Scan() {
 		lineNo++
@@ -284,26 +396,50 @@ func scanMetadataKeysRuleFile(state any, path, relPath string, r *report.Report,
 				continue
 			}
 			if !strings.Contains(key, ".") {
-				// Bare key: residue-allowed for the migration window.
-				bareKeys++
+				// Bare key: only a dated allowlist row exempts it. An
+				// unlisted one is a hard violation, so the residue can
+				// never grow back.
+				if _, exempt := scanState.bare[relPath]; exempt {
+					scanState.bareTouched[relPath] = true
+					continue
+				}
+				ssotEmit(r, rule, relPath, lineNo, "unallowlisted_bare_key",
+					metadataKeyBareKeyNote+" | key: "+key)
 				continue
 			}
-			if whitelist[key] {
+			if scanState.namespaced[key] {
 				continue
 			}
 			ssotEmit(r, rule, relPath, lineNo, "unregistered_namespaced_key",
 				metadataKeyScannerNote+" | key: "+key)
 		}
 	}
-	if bareKeys > 0 {
-		ssotWarn(r, rule, "bare-key-residue:",
-			strconv.Itoa(bareKeys)+" non-namespaced (bare) metadata-key reference(s) in "+relPath+
-				" (legacy Asset.Metadata via typed-accessor; residue-allowed for the migration window per godlike/07)")
-	}
 	if commentOnly > 0 {
 		ssotWarn(r, rule, "commentonly-residue:",
 			strconv.Itoa(commentOnly)+" comment-only metadata-key reference(s) in "+relPath+
 				" (descriptive prose; non-fatal per godlike/07 no-fake-availability)")
+	}
+}
+
+// finalizeMetadataKeys is the ratchet pass: an allowlist row whose file no
+// longer carries a bare key is dead governance (godlike/08 zero-baseline),
+// so it fails closed instead of silently grandfathering the next one.
+func finalizeMetadataKeys(state any, r *report.Report, rule *ssotRule) {
+	scanState, _ := state.(*metadataKeyScanState)
+	if scanState == nil {
+		return
+	}
+	stale := make([]string, 0, len(scanState.bare))
+	for relPath := range scanState.bare {
+		if scanState.bareTouched[relPath] {
+			continue
+		}
+		stale = append(stale, relPath)
+	}
+	sort.Strings(stale)
+	for _, relPath := range stale {
+		ssotEmit(r, rule, metadataKeyBareAllowlistFile, 0, "bare_key_allowlist_stale",
+			metadataKeyBareAllowlistNote+" | stale row: "+relPath+" no longer carries a bare metadata key")
 	}
 }
 

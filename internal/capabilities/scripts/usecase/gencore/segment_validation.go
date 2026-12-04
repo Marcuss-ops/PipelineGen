@@ -272,6 +272,24 @@ func repairTargetFor(budget segmentBudget) int {
 // that is already at least half of the requested minimum is expanded in place;
 // otherwise a fresh paragraph is requested inside the budget.
 func segmentRepairSuffix(budget segmentBudget, draft string, actualWords, missingWords int) string {
+	// Over an explicit maximum is a compression, not a shortfall. The old
+	// suffix told the model the draft was "short by 0 words" and then printed a
+	// no-more-than bound, which is how a 36-word intro kept being regenerated
+	// instead of tightened.
+	if budget.Max > 0 && actualWords > budget.Max {
+		overBy := actualWords - budget.Max
+		lowerBound := budget.Min
+		if lowerBound <= 0 {
+			lowerBound = budget.RequestedMin
+		}
+		if lowerBound > budget.Max {
+			lowerBound = budget.Max
+		}
+		if draft != "" {
+			return fmt.Sprintf("\n\nThe previous draft has %d words and is %d over the maximum of %d. Compress this existing draft into one paragraph of %d–%d words, preserving every fact, name, date and attribution and removing repetition, filler and redundant phrasing. Do not add new claims. Return only the compressed paragraph, with no heading or second paragraph.\n\nExisting draft to compress:\n%s", actualWords, overBy, budget.Max, lowerBound, budget.Max, draft)
+		}
+		return fmt.Sprintf("\n\nThe previous attempt produced %d words and is %d over the maximum of %d. Regenerate only this segment as one paragraph of %d–%d words, preserving every fact, name, date and attribution and removing repetition and filler. Do not add new claims. Do not add headings or a second paragraph.", actualWords, overBy, budget.Max, lowerBound, budget.Max)
+	}
 	if draft != "" && actualWords >= budget.RequestedMin/2 && actualWords < budget.RequestedMin {
 		maxInstruction := "There is no maximum word count."
 		if budget.Max > 0 {
@@ -392,8 +410,9 @@ func (e *Engine) generateSegment(
 			// a non-empty answer is useful even when it misses the editorial
 			// word band or paragraph shape by a small amount. Keep only the
 			// hard safety check (empty output) and avoid a second Ollama call.
-			if (relaxedShortClipQuality(plan) || relaxedStockOnlyQuality(plan, candidate[0], budget)) && strings.TrimSpace(candidate[0]) != "" &&
-				!isRepeatedClipSource(candidate[0], segment.SourceText) {
+			if (relaxedShortClipQuality(plan) || relaxedStockOnlyQuality(plan, candidate[0], budget, index)) && strings.TrimSpace(candidate[0]) != "" &&
+				!isRepeatedClipSource(candidate[0], segment.SourceText) &&
+				len(scriptpkg.MissingRequiredFacts(candidate[0], segment.Anchors())) == 0 {
 				break
 			}
 			singleReport := validateSegmentTexts(&segmentPlan, candidate, settings)
@@ -586,15 +605,32 @@ func relaxedShortClipQuality(plan *scriptpkg.ResolvedGenerationPlan) bool {
 	if plan == nil || plan.ClipEvidence == nil || plan.TargetWords <= 0 || plan.TargetWords > 300 {
 		return false
 	}
+	// An explicit word range is a hard contract: the small-model latency
+	// relaxation must not accept a 36-word intro for max_words 24 (the
+	// context-14 regression), nor a 46-word epilogue for min_words 55.
+	for _, segment := range plan.Segments {
+		if explicitSegmentWordBounds(segment) {
+			return false
+		}
+	}
 	return strings.Contains(strings.ToLower(strings.TrimSpace(plan.Model)), "e2b")
+}
+
+// explicitSegmentWordBounds reports whether the caller pinned the segment's
+// word range. Declared bounds are authoritative for every consumer.
+func explicitSegmentWordBounds(segment scriptpkg.ScriptSegment) bool {
+	return segment.MinWords > 0 || segment.MaxWords > 0
 }
 
 // relaxedStockOnlyQuality keeps short stock-only jobs available when a small
 // local model returns a short but non-empty narration. Long-form scene targets
 // remain subject to their requested word budget. Explicit max_words remains a
 // hard safety boundary.
-func relaxedStockOnlyQuality(plan *scriptpkg.ResolvedGenerationPlan, text string, budget segmentBudget) bool {
+func relaxedStockOnlyQuality(plan *scriptpkg.ResolvedGenerationPlan, text string, budget segmentBudget, index int) bool {
 	if plan == nil || plan.MediaMode != scriptpkg.MediaModeStockOnly || budget.Target > 300 || strings.TrimSpace(text) == "" {
+		return false
+	}
+	if index >= 0 && index < len(plan.Segments) && explicitSegmentWordBounds(plan.Segments[index]) {
 		return false
 	}
 	return budget.Max <= 0 || textutil.CountWords(text) <= budget.Max

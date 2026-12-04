@@ -110,4 +110,33 @@ func TestEnvelopeV1RoundTripKeepsPlanBytesAndHash(t *testing.T) {
 	if !reflect.DeepEqual(roundTrip.Plan, plan) {
 		t.Fatalf("typed plan changed across the wire")
 	}
+
+	// The same certified job may carry an explicit delivery plan instead of
+	// the render-only marker. The Master keeps the plan only when the marker
+	// is false, so the typed envelope must allow both forms while still
+	// refusing a non-render-only PREPARE that asks for nothing.
+	envelope.Prepare.RenderOnly = false
+	envelope.Prepare.DeliveryPlan = []DeliveryPlanEntryV1{{
+		DestinationID: "drive-production",
+		FolderID:      "job-folder",
+		SubfolderName: "job-subfolder",
+		Filename:      "final.mp4",
+	}}
+	if err := envelope.Validate(); err != nil {
+		t.Fatalf("Validate with delivery plan: %v", err)
+	}
+	prepare, finalize, err = envelope.MasterPayloads()
+	if err != nil {
+		t.Fatalf("MasterPayloads with delivery plan: %v", err)
+	}
+	if renderOnly, ok := prepare["render_only"].(bool); !ok || renderOnly {
+		t.Fatalf("render_only = %#v, want false with a delivery plan", prepare["render_only"])
+	}
+	if entries, ok := prepare["delivery_plan"].([]any); !ok || len(entries) != 1 {
+		t.Fatalf("delivery_plan = %#v, want the explicit plan", prepare["delivery_plan"])
+	}
+	envelope.Prepare.DeliveryPlan = nil
+	if err := envelope.Validate(); err == nil {
+		t.Fatal("Validate accepted render_only=false without a delivery plan")
+	}
 }

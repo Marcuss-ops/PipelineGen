@@ -57,6 +57,18 @@ type RenderFacts struct {
 	StorageKey  string
 	ArtifactURL string
 	ContentType string
+	// FrameCount / DurationUS / ProfileID / CopyEligible / FirstFrameKeyframe /
+	// ClosedGOP are the renderer's copy-readiness certificate for these exact
+	// bytes. They travel to the final-job handoff so it can reuse an artifact
+	// that matches the scene window without re-probing it.
+	FrameCount         int64
+	DurationUS         int64
+	ProfileID          string
+	CopyEligible       bool
+	FirstFrameKeyframe bool
+	ClosedGOP          bool
+	// ExtradataSHA256 is the avcC (SPS/PPS) identity of the certified bytes.
+	ExtradataSHA256 string
 }
 
 // RenderPlanExecutor executes a sealed render.RenderPlan together with the
@@ -86,6 +98,8 @@ type RenderOptions struct {
 	Effects                []cliprender.ClipEffectSpec
 	Grid                   *cliprender.ClipGridSpec
 	SubtitlesStyle         *scriptpkg.VideoVisualStyleSpec
+	// VideoOnly renders without an audio stream under the V3 assembly profile.
+	VideoOnly bool
 	// Overlays carries the reused entity overlay lineages this variant
 	// composites in the SAME render pass, one per certified overlay.render
 	// artifact (a scene's phrase, entity card and keyword are three segments).
@@ -202,12 +216,18 @@ func (r *LocalizedClipRenderer) Render(ctx context.Context, plan LocalizedClipPl
 		Effects:                plan.Effects,
 		Grid:                   plan.Grid,
 		SubtitlesStyle:         plan.SubtitlesStyle,
+		VideoOnly:              plan.VideoOnly,
 		Overlays:               plan.Overlays,
 	}
 	// hasVisual selects the full-fidelity executor. The overlays belong in this
 	// set: an overlay-only clip (no watermark, no background) would otherwise
 	// take the plain Execute branch and drop the reused overlays silently.
-	hasVisual := plan.Watermark != nil ||
+	// VideoOnly is a render-shape decision the plain Execute branch cannot
+	// express (it takes no options), so a video-only plan must always reach the
+	// extended executor. Without this a bare clip rendered for a final job kept
+	// its source audio and the canonical assembly profile.
+	hasVisual := plan.VideoOnly ||
+		plan.Watermark != nil ||
 		(plan.WatermarkSpec != nil && strings.TrimSpace(plan.WatermarkSpec.Text) != "") ||
 		plan.Background != nil || plan.BackgroundMode != "" || plan.ForegroundScalePercent > 0 ||
 		plan.SourceFrame != nil ||
@@ -268,9 +288,18 @@ func (r *LocalizedClipRenderer) Render(ctx context.Context, plan LocalizedClipPl
 		ArtifactURL:    facts.ArtifactURL,
 		ContentType:    facts.ContentType,
 		DurationMS:     facts.DurationMS,
-		VideoCodec:     facts.VideoCodec,
-		AudioCodec:     facts.AudioCodec,
-		Backend:        facts.Backend, MetricsJSON: metricsJSON(facts.Metrics),
+		// Copy-readiness certificate of the exact bytes above, relayed so a
+		// final-job consumer does not have to download and probe them again.
+		FrameCount:         facts.FrameCount,
+		DurationUS:         facts.DurationUS,
+		ProfileID:          facts.ProfileID,
+		CopyEligible:       facts.CopyEligible,
+		FirstFrameKeyframe: facts.FirstFrameKeyframe,
+		ClosedGOP:          facts.ClosedGOP,
+		ExtradataSHA256:    facts.ExtradataSHA256,
+		VideoCodec:         facts.VideoCodec,
+		AudioCodec:         facts.AudioCodec,
+		Backend:            facts.Backend, MetricsJSON: metricsJSON(facts.Metrics),
 		Status: LocalizedClipRendered,
 		// Fresh bytes: name the origin so a consumer never has to guess it from
 		// the presence or absence of timing metrics.

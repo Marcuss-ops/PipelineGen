@@ -284,6 +284,16 @@ func CloneScriptSegments(in []ScriptSegment) []ScriptSegment {
 		if segment.StockClipIDs != nil {
 			out[i].StockClipIDs = slices.Clone(segment.StockClipIDs)
 		}
+		// Fold both accepted anchor spellings into the canonical field the
+		// resolved plan, the validators and the pre-TTS gate read, so a
+		// payload that declared `required_anchors` can never be accepted by
+		// the strict decoder and then enforced by nobody.
+		if anchors := segment.Anchors(); len(anchors) > 0 {
+			out[i].RequiredFacts = anchors
+		} else if segment.RequiredFacts != nil {
+			out[i].RequiredFacts = slices.Clone(segment.RequiredFacts)
+		}
+		out[i].RequiredAnchors = nil
 		out[i].OverlayCategories = CloneOverlayCategories(segment.OverlayCategories)
 	}
 	return out

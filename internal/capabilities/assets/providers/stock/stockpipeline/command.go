@@ -135,9 +135,6 @@ type StockCommand struct {
 	Progress func(percent int, message string)
 }
 
-// FromRunPayload converts the run-pipeline request body (POST /run
-// binds JSON directly to *StockRunPayload) into a StockCommand.
-
 // copySourceDurations returns a defensive copy of a caller-supplied
 // URL → seconds map so neither side of a boundary can mutate the other's
 // view (godlike/06 SSOT: every boundary takes its own copy). An empty input
@@ -454,13 +451,8 @@ type StockRunPayload struct {
 	Persist bool `json:"persist,omitempty"`
 }
 
-// StockRunPayloadMetadata mirrors ChunkMetadataInput for JSON compatibility.
-type StockRunPayloadMetadata struct {
-	Title            string            `json:"title,omitempty"`
-	Description      string            `json:"description,omitempty"`
-	BlockDescription string            `json:"block_description,omitempty"`
-	Tags             []string          `json:"tags,omitempty"`
-	Category         string            `json:"category,omitempty"`
-	Author           string            `json:"author,omitempty"`
-	Extra            map[string]string `json:"extra,omitempty"`
-}
+// StockRunPayloadMetadata is the jobs-payload spelling of the canonical
+// ChunkMetadataInput. It is an alias, not a copy: the HTTP boundary and the
+// jobs boundary decode the same metadata alphabet, so a field added to one is
+// a field added to both.
+type StockRunPayloadMetadata = ChunkMetadataInput

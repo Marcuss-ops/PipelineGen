@@ -40,9 +40,9 @@ AUTH_BIN="${VELOX_AUTH_BIN:-$ROOT/scripts/with-velox-auth}"
 [[ "$WAIT_DRIVE_PUBLISHED" == "0" || "$WAIT_DRIVE_PUBLISHED" == "1" ]] || { echo "VELOX_WAIT_DRIVE_PUBLISHED deve essere 0 o 1" >&2; exit 2; }
 
 # drift_is_documentation_only reports whether the running revision is an
-# ancestor of the checkout and the only paths between the two are docs or job
-# payloads. Paths are matched against the tree, so a rename from `docs/x.md` to
-# `internal/x.go` is still code and still fails closed.
+# ancestor of the checkout and the only paths between the two are docs, job
+# payloads, or Go test files. Paths are matched against the tree, so a rename
+# from `docs/x.md` to `internal/x.go` is still code and still fails closed.
 drift_is_documentation_only() {
   local server_commit="$1" local_commit="$2" path
   [[ -n "$server_commit" ]] || return 1
@@ -51,7 +51,7 @@ drift_is_documentation_only() {
   while IFS= read -r path; do
     [[ -n "$path" ]] || continue
     case "$path" in
-      docs/*|ops/jobs/*|*.md) continue ;;
+      docs/*|ops/jobs/*|*.md|*_test.go) continue ;;
       *) return 1 ;;
     esac
   done < <(git -C "$ROOT" diff --name-only "$server_commit..$local_commit")

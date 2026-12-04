@@ -1,0 +1,116 @@
+{
+  "video_id": "bsxRxVJRnOI",
+  "job_id": "job_1796315326273095282_37312dd5",
+  "requested": 6,
+  "destination_folder_id": "1-aEMSxogYf7yxJ0xp-il1cnP9Tf_fSVI",
+  "ack": {
+    "job_id": {
+      "id": "job_1796315326273095282_37312dd5",
+      "type": "youtube_clip.extract",
+      "status": "QUEUED",
+      "priority": 0,
+      "payload": {
+        "concurrency": 3,
+        "destination": {
+          "create_subfolder": false,
+          "folder_id": "1-aEMSxogYf7yxJ0xp-il1cnP9Tf_fSVI"
+        },
+        "force_keyframes": true,
+        "keep_audio": true,
+        "require_transcript_ready": true,
+        "segments": [
+          {
+            "category": "hook",
+            "end": "00:40",
+            "name": "La difesa provocatoria di Lavitola al Tg1",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+            "start": "00:25",
+            "summary": "La replica diretta di Lavitola alle telecamere: 'Saremmo stati due deficienti ad organizzare insieme un finto attentato'.",
+            "topics": [
+              "Lavitola imbecille deficienti finto attentato Ranucci"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "01:33",
+            "name": "Lavitola ammette che Ranucci ha corretto il sondaggio",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+            "start": "01:22",
+            "summary": "Lavitola racconta come ha convinto Ranucci a rivedere le domande del sondaggio politico.",
+            "topics": [
+              "Lavitola sfida Ranucci correzione quattro domande sondaggio"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "02:05",
+            "name": "Lo strappo sull'amicizia con Ranucci",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+            "start": "01:55",
+            "summary": "Lavitola critica il 'se' usato da Ranucci nelle sue dichiarazioni, mettendo in discussione il loro rapporto d'amicizia.",
+            "topics": [
+              "Ranucci dubbio amicizia Lavitola dichiarazioni"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "00:46",
+            "name": "La smentita di Lavitola sull'attentato e sulle date del sondaggio",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+            "start": "00:00",
+            "summary": "Intervistato dal Tg1, Valter Lavitola respinge l'accusa di aver organizzato l'attentato per promuovere politicamente Ranucci, sostenendo l'incompatibilita' temporale tra l'esplosione di ottobre e il sondaggio di giugno.",
+            "topics": [
+              "Valter Lavitola Tg1 smentita attentato Sigfrido Ranucci candidato Campo Largo calendario ottobre giugno"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "01:33",
+            "name": "La versione di Lavitola sul sondaggio europeo e le correzioni di Ranucci",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+            "start": "00:46",
+            "summary": "Lavitola giustifica il questionario come un sondaggio internazionale sui leader della sinistra europea, affermando di aver insistito a pranzo affinche' Ranucci correggesse quattro domande.",
+            "topics": [
+              "Sondaggio leader sinistra Europa democratici socialisti invito pranzo Sigfrido Ranucci correzione domande"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "02:13",
+            "name": "Minacce di querela, il rientro dal Camerun e la delusione verso Ranucci",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Lavitola al Tg1: \"Io e Ranucci saremmo stati sciocchi a organizzare un finto attentato\"",
+            "start": "01:33",
+            "summary": "Lavitola minaccia querele sulle presunte mediazioni per Report, annuncia che il suo collaboratore rientrera' dal Camerun e si dice amareggiato dai dubbi espressi pubblicamente da Ranucci sulla loro amicizia.",
+            "topics": [
+              "Querela Report factotum autista Camerun rientro Sigfrido Ranucci amicizia gratitudine figlio"
+            ]
+          }
+        ],
+        "strategy": "verify",
+        "url": "https://www.youtube.com/watch?v=bsxRxVJRnOI",
+        "write_summary": true
+      },
+      "progress": 0,
+      "retry_count": 0,
+      "max_retries": 2,
+      "revision": 0,
+      "correlation_id": "20261203-162846-9f8c6dcc24e26a10",
+      "created_at": "2026-12-03T16:28:46.272962332Z",
+      "updated_at": "2026-12-03T16:28:46.272962332Z",
+      "scheduling": {
+        "job_type": "youtube_clip.extract",
+        "available_at": "2026-12-03T16:28:46.272962332Z",
+        "priority": 0
+      },
+      "root_job_id": "job_1796315326273095282_37312dd5"
+    },
+    "message": "YouTube clip extraction job enqueued.",
+    "ok": true
+  }
+}

@@ -55,6 +55,7 @@ var (
 	finalJobPreRenderPreflight      = finaljob.FinalJobPreRenderPreflight
 	finalJobReceiptSucceeded        = finaljob.FinalJobReceiptSucceeded
 	finalJobReceiptTerminal         = finaljob.FinalJobReceiptTerminal
+	FinalVideoFilename              = finaljob.FinalVideoFilename
 	finalJobRenderLanguage          = finaljob.FinalJobRenderLanguage
 	finalJobSettleContext           = finaljob.FinalJobSettleContext
 	overlayBackgroundFromPayload    = finaljob.OverlayBackgroundFromPayload

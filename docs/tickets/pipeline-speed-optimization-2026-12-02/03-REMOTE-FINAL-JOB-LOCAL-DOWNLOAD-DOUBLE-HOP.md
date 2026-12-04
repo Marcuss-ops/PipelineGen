@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02  
 **Priorità:** P0 — puro tempo morto di rete sul critical path  
-**Stato:** APERTO *(collega e completa il punto 4 del ticket [`35-STEP4-STEP5-MULTILANG-SPEED-AND-REMOTE-WORKER.md`](../totti-ilary-certification-2026-11-30/35-STEP4-STEP5-MULTILANG-SPEED-AND-REMOTE-WORKER.md))*  
+**Stato:** CHIUSO — certificato live il 2026-12-03: consegna diretta Master 51→Drive, zero download/ri-upload sul Producer *(collega e completa il punto 4 del ticket [`35-STEP4-STEP5-MULTILANG-SPEED-AND-REMOTE-WORKER.md`](../totti-ilary-certification-2026-11-30/35-STEP4-STEP5-MULTILANG-SPEED-AND-REMOTE-WORKER.md))*
 **Impatto stimato:** **-75s** (picchi **-102s**) sul wall-time del job; **-166s** sul tempo totale fino al link Google Drive.
 
 ---
@@ -97,3 +97,26 @@ Il bypass lato Producer **è già implementato**, ma **disattivato in produzione
      - `remote_final_job` passa da **87.5s** (`12.4s exec + 74.5s download`) a **≤ 20–25s** (solo render + upload datacenter Master→Drive).
      - `artifact_download_ms == 0` in `run_observability.report_json.final_job.receipt.timing`.
      - `post_writer_finalize` scende da **6.6s** a **< 1s**, e nessun job `finalize.drive_delivery` da 85s viene eseguito per il video finale.
+
+---
+
+## Esito implementazione lato Producer (2026-12-03)
+
+- **Piano di consegna per-job:** `FinalJobDeliveryPlanEntryV1` trasporta ora `folder_id` e `filename` oltre a `destination_id`/`priority`/`retry_budget`. Il Producer li popola da `render.drive_folder_id` e dal nome certificato del composito (`FinalVideoFilename`, unico owner del nome condiviso con il manifest degli artefatti). Vale sia per il PREPARE seriale sia per lo split, incluso il replay del PREPARE dopo un crash: il Master riceve la stessa destinazione per-job invece della sola destination globale.
+- **Finalize diretto robusto:** un receipt `delivery_status="SUCCEEDED"` con `drive_file_id` + `sha256` + `size_bytes` registra ora l'artefatto pubblicato **anche senza un `artifact_url` HTTPS** (prima veniva scartato e il run finalizzava senza il video). Il `drive_link` viene derivato da `drive_file_id` quando il locator non è HTTP. Una delivery claim incompleta resta scartata (fail-closed).
+- **Nessun byte sul Producer:** `withDownloadedArtifact` salta il download e `prepublishedStagedArtifact` registra l'identità Drive (`PublishReused`) senza staging in CAS e senza accodare `finalize.drive_delivery`.
+- Test: `internal/app/modules/script/remote_final_job_delivery_test.go`, `internal/kernel/script/finaljob/final_video_filename_test.go`, `internal/capabilities/scripts/adapters/processor/artifacts/artifacts_persistence_final_video_test.go`.
+- **Residuo:** il Master 51 deve onorare `folder_id`/`filename` e popolare `delivery_status`/`drive_file_id`/`sha256`/`size_bytes` nella receipt; l'attivazione resta la `VELOX_FINAL_JOB_DRIVE_DESTINATION_ID` sul Producer. Manca solo la certificazione live (run senza folder → 0 file Drive; run con folder → unico file consegnato dal Master).
+
+---
+
+## Esito certificazione live (2026-12-03)
+
+- Run Totti/Ilary r3: Producer `job_1796324394005524403_7517bf3a` → Master `job_897ea0fbb01d7210`, entrambi SUCCEEDED.
+- Receipt: `delivery_status=SUCCEEDED`, `drive_file_id=18CDosQcdEbH3if5oRGqplHhdEu9Dk4vh`, `artifact_path` assente, `artifact_size_bytes=9222829`, `sha256=6eb85d236aa4f712f7a0f98ca6f87e345184679df960a237b9d463839e9cb164`.
+- `artifact_download_ms=0` e `artifact_download_bytes=0` (log `remote final job completed`); `drive_deliveries` assente; `0` eventi outbox `finalize.drive_delivery` per il video.
+- Consegna diretta confermata via `admin drive-ls`: file `18CDosQcdEbH3if5oRGqplHhdEu9Dk4vh` (9.222.829 byte, `video/mp4`) nella folder `totti-ilary-cert-final-direct-drive-20261203-r3` (`1YlbtiRbgyLG4kdPO_dcb6vJtoflavaFz`) sotto `1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS`.
+- `handoff_ms=8318`, `finalize_ms=206`, `execution_ms=7000`: il critical path del final job scende da ~87.5s a ~8.3s; `post_writer_finalize` < 1s.
+- `/full`: `drive_publication=published`, `final_video_delivered=true`, `render_status=rendered`.
+- Diagnosi dei run precedenti: r1 (`d5568917c`/`e630a7f31`) ha prodotto un upload locale perché il Master scartava il piano con `render_only=true`; r2 è fallito sull'envelope (`final_job PREPARE must declare video.render.v2 render_only`). `28bf24eee` ammette `render_only=false` solo con piano esplicito e r3 certifica; `0ec6336d0` proietta la consegna diretta dal manifest.
+- Commit e deploy: branch `cert/finalize-direct-drive-20261203`, binario `ae393c5b27c8b47073e5045fc106bf49b1235a191dcf32f5f8fab20443013d6e`; `/health` `git_commit=0ec6336d0`, `git_dirty=false`. Push su `main` non ancora eseguita.

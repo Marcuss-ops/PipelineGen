@@ -80,15 +80,6 @@ type imageFile struct {
 	Name string
 }
 
-func (f *imageFolder) childFolder(name string) *imageFolder {
-	for _, child := range f.Folders {
-		if child.Name == name {
-			return child
-		}
-	}
-	return nil
-}
-
 func (f *imageFolder) removeFolder(target *imageFolder) {
 	kept := f.Folders[:0]
 	for _, child := range f.Folders {

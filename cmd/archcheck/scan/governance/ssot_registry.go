@@ -111,7 +111,7 @@ var ssotRules = []ssotRule{
 		MatchedRule:      "unregistered_namespaced_key",
 		SkipDirs:         policy.SkipDirs("scripts"),
 		SkipPathPrefixes: []string{"internal/kernel/asset/"},
-		Prepare: func(root string, r *report.Report, _ *ssotRule) (any, bool) {
+		Prepare: func(root string, r *report.Report, rule *ssotRule) (any, bool) {
 			keys := parseMetadataKeys(root, r)
 			// A misconfigured canonical registry is a typed fail-closed
 			// violation; skip the walk so the report does not flood with
@@ -119,13 +119,27 @@ var ssotRules = []ssotRule{
 			if metadataKeyHasConfigViolation(r) {
 				return nil, false
 			}
+			// The bare-key allowlist is validated up front too (owner +
+			// deadline + removal trigger). A broken row is a configuration
+			// violation, and the walk is skipped for the same reason: the
+			// per-file bare-key violations would bury it.
+			beforeAllowlist := len(r.Violations)
+			bare := loadMetadataKeyBareAllowlist(root, r, rule)
+			if len(r.Violations) > beforeAllowlist {
+				return nil, false
+			}
 			whitelist := make(map[string]bool, len(keys))
 			for _, k := range keys {
 				whitelist[k] = true
 			}
-			return whitelist, true
+			return &metadataKeyScanState{
+				namespaced:  whitelist,
+				bare:        bare,
+				bareTouched: make(map[string]bool, len(bare)),
+			}, true
 		},
 		ScanFile: scanMetadataKeysRuleFile,
+		Finalize: finalizeMetadataKeys,
 	},
 	{
 		Name:        indexedStateWriterSSOTRule,

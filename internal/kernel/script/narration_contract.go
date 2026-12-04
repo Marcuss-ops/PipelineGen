@@ -15,13 +15,19 @@
 // word gates — 40% in the segment validator, an exact min_words in the runner,
 // and an independent ±25% in the final QA. ResolveWordBudget is now the single
 // place that turns target_words/requested min_words/tolerance into the hard
-// acceptance threshold every consumer uses. An explicit min_words narrows the
-// writing aim; it never removes the tolerance.
+// acceptance threshold every consumer uses.
+//
+// 2026-12-03 (WORD-BOUNDS-ARE-HARD): an explicit min_words or max_words is a
+// hard contract on every lane. The percentage tolerance applies only to a bare
+// target_words, so an explicit 15–24 intro cannot be accepted at 36 words and
+// an explicit 55-word epilogue floor cannot be lowered to 42.
 package script
 
 import (
 	"math"
 	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/pkg/textutil"
 )
 
 // MinimumClipSceneWords is the minimum number of words an authored narration
@@ -31,11 +37,10 @@ import (
 const MinimumClipSceneWords = 12
 
 // SegmentWordsTolerancePercent is the ONE percentage by which generated
-// narration may undershoot a declared target_words before it is rejected. It
-// lives here, next to the word floors, because the generator's
-// post-generation validator, the final QA and the runner's clip-scene verdict
-// must apply the same number: an explicit min_words narrows the writing
-// target, it never turns the tolerance off.
+// narration may undershoot a bare target_words before it is rejected. It is
+// applied ONLY when the caller declared no explicit min_words: an explicit
+// word bound is a hard contract, and the tolerance must never widen it
+// (a 55-word minimum is 55 words, not 60% of the 70-word aim).
 const SegmentWordsTolerancePercent = 40.0
 
 // WordBudget is the canonical resolution of one narration word contract.
@@ -82,12 +87,13 @@ func ToleranceCeilingWords(declared int, tolerancePercent float64) int {
 }
 
 // ResolveWordBudget is the ONE place that turns declared word fields into the
-// thresholds consumers compare against. The hard minimum is the lower of the
-// requested min_words and the target's tolerance floor (600 target, 510 min →
-// 360 at the canonical 40%), so an explicit minimum cannot disable tolerance.
-// When no target is declared, min_words is the base of the percentage; when
-// neither is declared there is no budget. Max is carried through unchanged:
-// only an explicit max_words may create a ceiling.
+// thresholds consumers compare against. An explicit min_words or max_words is a
+// hard bound: it is never widened by the percentage tolerance (the old formula
+// produced 70 target + 55 min → 42 floor, and a 18 target + 15 min → 10 floor,
+// which is how a 46-word epilogue and a 36-word clip intro were accepted).
+// The tolerance floor applies only when the caller declared a bare
+// target_words; with neither a target nor a min there is no budget. Max is
+// carried through unchanged: only an explicit max_words may create a ceiling.
 func ResolveWordBudget(targetWords, requestedMinWords, maxWords int, tolerancePercent float64) WordBudget {
 	if tolerancePercent <= 0 {
 		tolerancePercent = SegmentWordsTolerancePercent
@@ -100,16 +106,16 @@ func ResolveWordBudget(targetWords, requestedMinWords, maxWords int, tolerancePe
 		target = requestedMinWords
 	}
 	hardMin := 0
-	if target > 0 {
+	switch {
+	case requestedMinWords > 0:
+		// Explicit min_words: a hard floor, never relaxed by percentage.
+		hardMin = requestedMinWords
+	case target > 0:
 		hardMin = ToleranceFloorWords(target, tolerancePercent)
 	}
 	requested := requestedMinWords
 	if requested <= 0 {
 		requested = hardMin
-	} else if hardMin > requested {
-		// min_words is a requested floor, never authority to make the hard
-		// tolerance threshold stricter than the caller's own minimum.
-		hardMin = requested
 	}
 	return WordBudget{
 		Target:           target,
@@ -127,6 +133,9 @@ func NarrationWordFloor(segment ScriptSegment) int {
 	if segment.NoVoiceover {
 		return 0
 	}
+	// An authored intro carries the producer's fixed short copy; its only
+	// text surface is the footage, so it owns no narration floor even when
+	// the payload repeats a generic target on it.
 	if strings.EqualFold(strings.TrimSpace(segment.Kind), "intro") {
 		return 0
 	}
@@ -170,11 +179,10 @@ func NarrationWordBudget(segment ScriptSegment, tolerancePercent float64) (WordB
 }
 
 // NarrationAcceptanceFloor is the threshold the verdict on generated scene text
-// applies. Unlike NarrationWordFloor, which is exact for authored verbatim
-// copy, generated narration may undershoot its target by the canonical
-// tolerance: a 600-word target with an explicit min_words of 510 accepts 360
-// words. Repair attempts keep aiming at the requested minimum; only the final
-// verdict uses this relaxed threshold.
+// applies. Authored verbatim copy and any explicit min_words use the exact
+// floor; a bare target_words keeps the canonical tolerance floor (600 target
+// with no declared minimum accepts 360 words). Repair attempts keep aiming at
+// the requested minimum.
 func NarrationAcceptanceFloor(segment ScriptSegment) int {
 	budget, ok := NarrationWordBudget(segment, SegmentWordsTolerancePercent)
 	if !ok {
@@ -210,11 +218,34 @@ func NarrationBudgetForScene(segments []ScriptSegment, sceneID string, tolerance
 	return budget, true
 }
 
-// WordCount returns the narration word count used by the floor. It is the same
-// whitespace split the runner applies to scene text, kept in one place so the
-// ingress cannot disagree with the runtime about what a word is.
+// MissingRequiredFacts reports the declared anchors absent from candidate.
+// Comparison is case-insensitive and whitespace-normalized so "17 dicembre"
+// matches "17  Dicembre". An anchor is a literal editorial fact (a hearing
+// date, an attribution source), never a paraphrase, so there is no fuzzy
+// matching: the gate either finds the fact or asks the generator to add it
+// before TTS and rendering spend any work on the scene.
+func MissingRequiredFacts(candidate string, facts []string) []string {
+	normalized := strings.Join(strings.Fields(strings.ToLower(candidate)), " ")
+	var missing []string
+	for _, fact := range facts {
+		anchor := strings.Join(strings.Fields(strings.ToLower(fact)), " ")
+		if anchor == "" {
+			continue
+		}
+		if !strings.Contains(normalized, anchor) {
+			missing = append(missing, strings.TrimSpace(fact))
+		}
+	}
+	return missing
+}
+
+// WordCount returns the narration word count used by every word-budget gate:
+// the kernel,
+// the generation validator, the runner and the final QA. It delegates to
+// pkg/textutil so the generator and the runtime cannot disagree about what a
+// word is (one algorithm, one owner).
 func WordCount(text string) int {
-	return len(strings.Fields(text))
+	return textutil.CountWords(text)
 }
 
 // WordDeviationPercent is (words-target)/target*100, the single deviation

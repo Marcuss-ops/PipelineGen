@@ -1,5 +1,7 @@
 package script
 
+import "strings"
+
 // ScriptSegment is the canonical per-block payload entry
 // (PR-CS-1, July 2026). Each script is decomposed into an ordered
 // list of segments with optional per-segment source_text. DoD-driven
@@ -51,12 +53,52 @@ type ScriptSegment struct {
 	StockFolderID   string `json:"stock_folder_id,omitempty"`
 	StockFolderLink string `json:"stock_folder_link,omitempty"`
 	TargetWords     int    `json:"target_words,omitempty"`
-	// MinWords and MaxWords are optional QA bounds. Explicit MinWords keeps the
-	// configured undershoot tolerance during generated-prose validation. When
-	// MinWords is omitted, the validator derives a minimum from TargetWords and
-	// its configured tolerance. MaxWords is never inferred from TargetWords.
+	// MinWords and MaxWords are optional hard QA bounds. An explicit bound is
+	// exact: only a bare TargetWords is relaxed by the canonical tolerance.
+	// MaxWords is never inferred from TargetWords.
 	MinWords int `json:"min_words,omitempty"`
 	MaxWords int `json:"max_words,omitempty"`
+	// RequiredFacts are literal anchors the accepted narration must contain
+	// (a date such as "17 dicembre", a reported attribution, a hearing date).
+	// Prompt instructions alone do not enforce presence: the generator
+	// regenerates and the runner refuses the draft before TTS when an anchor
+	// is missing, so a short factual beat cannot be silently dropped.
+	RequiredFacts []string `json:"required_facts,omitempty"`
+	// RequiredAnchors is the published payload spelling of RequiredFacts
+	// (Ticket 06, 2026-12-03: `required_anchors: ["17 dicembre"]`). The
+	// strict decoder rejects a key no field reads, so accepting both names
+	// is what keeps the documented payload decodable; Anchors() folds them
+	// into the one list every gate consumes rather than leaving a second
+	// field the validators ignore.
+	RequiredAnchors []string `json:"required_anchors,omitempty"`
+}
+
+// Anchors returns the segment's required factual anchors from BOTH accepted
+// spellings. It is the single reader the resolvers, the prompt builder, the
+// generator and the pre-TTS gate must use: reading only RequiredFacts would
+// accept a payload that declared required_anchors and then enforce nothing.
+// Duplicates are dropped case-insensitively, so declaring the same date twice
+// does not report it twice; order follows the declaration.
+func (s ScriptSegment) Anchors() []string {
+	if len(s.RequiredAnchors) == 0 && len(s.RequiredFacts) == 0 {
+		return nil
+	}
+	out := make([]string, 0, len(s.RequiredAnchors)+len(s.RequiredFacts))
+	seen := make(map[string]struct{}, cap(out))
+	for _, group := range [][]string{s.RequiredAnchors, s.RequiredFacts} {
+		for _, anchor := range group {
+			key := strings.ToLower(strings.TrimSpace(anchor))
+			if key == "" {
+				continue
+			}
+			if _, ok := seen[key]; ok {
+				continue
+			}
+			seen[key] = struct{}{}
+			out = append(out, anchor)
+		}
+	}
+	return out
 }
 
 // ScriptSpec controls the generation behaviour: sizing, style, and

@@ -74,14 +74,13 @@ Due residui della registry sono stati chiusi qui, senza allentare il gate:
 | `percheck_brain_single_impl` — falso zero-impl su `CandidateRanker` | l'entry puntava a `internal/app/wiring` + `NewMediaMemoryRankerAdapter`, ma `2e9f4a63a` ha spostato l'adapter in `internal/app/wiring/ranking` e lo ha rinominato `NewRankerAdapter` | entry aggiornata al path e al costruttore reali: il gate ora conta 1 implementazione e sorveglia davvero i duplicati |
 | `percheck_deprecation_registry` — `PR-JOB-STATUS-DEFENSIVE` scaduto | `livenessQuery` leggeva ancora `LOWER(status) IN ('running','leased','pending')`, cioè un fold di compatibilità verso scrittori lowercase che non esistono: `internal/kernel/job` scrive gli status canonici UPPERCASE (`StatusQueued="QUEUED"`, …) e `066_job_status_uppercase.sql` è la migrazione finale | fold rimosso (`status IN ('RUNNING','LEASED','QUEUED')`), fixture dei test portate ai valori canonici, record rimosso dal shard con `index.yaml`/`audit.yaml` riallineati |
 
-Resta **un** warning di debito reale: `MONITOR-YOUTUBE-DIRECT-IMPORT` è
-scaduto (`removal_date 2026-08`) e il debito esiste ancora — l'alias pin
-`type ExtractionSegment = ytdomain.Segment` vive in
-`internal/capabilities/assets/monitor/ports_enqueuer.go:20`. Il record è stato
-riallineato al path vivo (prima puntava a `internal/application/...`, ritirato
-dalla migrazione di capability di agosto); chiuderlo richiede una casa neutra
-per il tipo segment, non un cambio di data: spostare la `removal_date`
-sarebbe debito spostato, non pagato.
+**Chiuso il 2026-12-03:** `MONITOR-YOUTUBE-DIRECT-IMPORT` non esiste più.
+`monitor.ExtractionSegment` (e `LocalizedClipText`) sono DTO monitor-owned in
+`ports_enqueuer.go`; `monitoradapter.translateSegments` fa la copia campo per
+campo verso `youtubetypes.Segment` e la traduzione annidata per `Texts`. Il
+record è stato rimosso da `records/assets.yaml` con `index.yaml` (`total_records
+4`, bucket assets `1`) e `audit.yaml` (`in_progress 2`, `EXPAND 1`) riallineati.
+`make verify-architecture` → exit 0, 0 violazioni, warning del debito assente.
 
 ## 2. Perché non si chiude qui
 
@@ -93,8 +92,10 @@ sarebbe debito spostato, non pagato.
 
 ## 3. `make verify-main` sull'albero condiviso (2026-12-03)
 
-Il gate completo **non arriva in fondo** per tre cause esterne, tutte verificate
-una per una; nessuna è nel codice di questa wave:
+**Esito serale: chiuso.** Le tre cause elencate sotto sono state risolte
+(gitleaks pulito, `verify-static` pulito, architettura verde con 0 violazioni)
+e `make verify-main` termina con **exit 0**. Il blocco che segue è la traccia
+storica della mattina.
 
 ```text
 $ make verify-main

@@ -2,9 +2,9 @@
 
 **Data:** 2026-12-03 (riscritta 2026-12-03, wave di pulizia)
 **Priorità:** P2
-**Stato:** **APERTO** — la sweep senza perdite è stata eseguita (−15), ma i 44
-residui richiedono due decisioni che non appartengono a questo ticket: la wave
-ED (viva, 42 funzioni) e il cablaggio dei moduli nati senza consumatore.
+**Stato:** **CHIUSO (2026-12-03)** — `211 ≤ 214`, guardia exit 0. L'oracolo ED
+(42 funzioni) è stato spostato in `oracle_test.go` senza cancellare test o
+fixture; tre helper test-only sono stati spostati nei rispettivi `_test.go`.
 **Area:** `scripts/ci/check-deadcode-baseline.sh`,
 `internal/kernel/overlayplan/editorialcomposition`, `internal/capabilities/*`
 
@@ -12,8 +12,8 @@ ED (viva, 42 funzioni) e il cablaggio dei moduli nati senza consumatore.
 
 ```text
 $ scripts/ci/check-deadcode-baseline.sh
-dead-code guard: 258 unreachable production functions (max 214)
-❌ dead-code regression: 258 > 214
+dead-code guard: 211 unreachable production functions (max 214)
+✅ dead-code guard passed
 ```
 
 La baseline `MAX=214` è stata fissata dal commit `3a820d728` (2026-11-27
@@ -157,10 +157,29 @@ fatto.
 
 ## 4. Acceptance
 
-1. [ ] `scripts/ci/check-deadcode-baseline.sh` exit 0 — **non raggiunto**
-       (258 > 214; i 44 residui sono le decisioni di §3).
+1. [x] `scripts/ci/check-deadcode-baseline.sh` exit 0 — **211 ≤ 214**
+       (esito §5).
 2. [x] `MAX` invariato a 214, mai alzato; la baseline non è stata riscritta
        verso l'alto.
 3. [x] Nessuna esclusione aggiunta al guard.
 4. [x] Nessun test cancellato o indebolito; la sweep è verificata da
        `go build`, `go vet ./...` e dai test dei 10 package toccati.
+
+## 5. Esito (2026-12-03)
+
+Il ratchet è chiuso senza alzare `MAX`, senza esclusioni e senza cancellare un
+solo test:
+
+- **Oracolo ED in `_test.go`:** le 42 funzioni di
+  `internal/kernel/overlayplan/editorialcomposition` raggiungibili solo dai
+  test (`Decode`, `Validate`, `Lower`, i validator, il catalogo) sono state
+  spostate in `oracle_test.go`. Tipi, costanti e i tre simboli di produzione
+  (`Chapter`, `ChapterTitle`, `ValidateChapterPolicy`) restano nei file
+  ordinari: la produzione continua a compilare solo il ramo chapter.
+- **Test-support nei `_test.go`:** `SetDefaultNowForTests` (monitor),
+  `NewTestStockPipeline` (stockpipeline) e `imageFolder.childFolder`
+  (cleanup) sono passati nei rispettivi file di test, dove erano già gli unici
+  consumatori.
+- **Misura:** `dead-code guard: 211 unreachable production functions
+  (max 214)` → exit 0. `go build ./...`, `go vet ./...` e i test dei package
+  toccati sono verdi; `make verify-main` termina con exit 0.

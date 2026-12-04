@@ -48,7 +48,7 @@ func TestToScriptArtifactKeepsSegmentCertificationIndependent(t *testing.T) {
 			FrameCount: 8, DurationUS: 800000, Width: 64, Height: 48, FirstFrameKeyframe: true,
 			OutputFacts: &queueclient.OutputFacts{Container: "mp4", VideoCodec: "h264", FPSNum: 10, FPSDen: 1},
 		}}}}
-	out := toScriptArtifact(in)
+	out := mustScriptArtifact(t, in)
 	if len(out.BatchSegments) != 1 {
 		t.Fatal("segment lost")
 	}
@@ -264,7 +264,7 @@ func TestToScriptArtifactMapsCopyCertification(t *testing.T) {
 		ClosedGOP:          true,
 		FirstFrameKeyframe: true,
 	}
-	got := toScriptArtifact(in)
+	got := mustScriptArtifact(t, in)
 	if got == nil {
 		t.Fatal("nil artifact")
 	}
@@ -274,7 +274,7 @@ func TestToScriptArtifactMapsCopyCertification(t *testing.T) {
 	// The complete fact set is relayed verbatim as raw JSON (the shape is owned
 	// by the rendering boundary), and must round-trip into the capability struct.
 	in.OutputFacts = &queueclient.OutputFacts{VideoTimeBaseNum: 1, VideoTimeBaseDen: 12288, KeyframeInterval: 48}
-	got = toScriptArtifact(in)
+	got = mustScriptArtifact(t, in)
 	if len(got.OutputFacts) == 0 {
 		t.Fatal("complete certified fact set was not relayed")
 	}
@@ -305,7 +305,7 @@ func TestToScriptArtifactRelaysImportItemIdentity(t *testing.T) {
 			ItemIDs:       []string{"map-item-1"},
 		},
 	}
-	got := toScriptArtifact(in)
+	got := mustScriptArtifact(t, in)
 	var provenance queueclient.ArtifactProvenance
 	if err := json.Unmarshal(got.Provenance, &provenance); err != nil {
 		t.Fatalf("relayed provenance is invalid JSON: %v", err)
@@ -322,7 +322,7 @@ func TestToScriptArtifactMapsAnalyticsFields(t *testing.T) {
 		DriveFileID:  "drive-file-1",
 		DriveLink:    "https://drive.google.com/file/d/drive-file-1/view",
 	}
-	got := toScriptArtifact(in)
+	got := mustScriptArtifact(t, in)
 	if got == nil {
 		t.Fatal("nil artifact")
 	}
@@ -334,7 +334,7 @@ func TestToScriptArtifactMapsAnalyticsFields(t *testing.T) {
 	}
 
 	// Absent metrics map → zeros, never a panic.
-	if none := toScriptArtifact(&queueclient.Artifact{}); none.RenderMS != 0 || none.EncodeMS != 0 || none.DriveFileID != "" {
+	if none := mustScriptArtifact(t, &queueclient.Artifact{}); none.RenderMS != 0 || none.EncodeMS != 0 || none.DriveFileID != "" {
 		t.Fatalf("empty artifact must map to zero analytics: %+v", none)
 	}
 }
@@ -353,7 +353,7 @@ func TestToScriptArtifactMapsRenderingGenPhaseTimings(t *testing.T) {
 			"drive_publish_ms":      240,
 		},
 	}
-	got := toScriptArtifact(in)
+	got := mustScriptArtifact(t, in)
 	if got == nil {
 		t.Fatal("nil artifact")
 	}
@@ -365,13 +365,13 @@ func TestToScriptArtifactMapsRenderingGenPhaseTimings(t *testing.T) {
 	}
 
 	// Millisecond keys win over microsecond keys when both are present.
-	both := toScriptArtifact(&queueclient.Artifact{Metrics: map[string]float64{"materialize_us": 500000, "materialize_ms": 999}})
+	both := mustScriptArtifact(t, &queueclient.Artifact{Metrics: map[string]float64{"materialize_us": 500000, "materialize_ms": 999}})
 	if both.MaterializeMS != 999 {
 		t.Fatalf("ms key must win over us key: got %d", both.MaterializeMS)
 	}
 
 	// Missing phase keys stay zero (a missing measurement is never faked).
-	none := toScriptArtifact(&queueclient.Artifact{Metrics: map[string]float64{"render_ms": 10}})
+	none := mustScriptArtifact(t, &queueclient.Artifact{Metrics: map[string]float64{"render_ms": 10}})
 	if none.MaterializeMS != 0 || none.PlanMS != 0 || none.ProbeMS != 0 || none.HashMS != 0 || none.UploadMS != 0 || none.DrivePublishMS != 0 {
 		t.Fatalf("absent phases must map to zero: %+v", none)
 	}
@@ -527,7 +527,7 @@ func TestToScriptJobCarriesQueueLifecycleTimestamps(t *testing.T) {
 	queuedAt := time.Date(2026, 9, 13, 19, 59, 28, 342_453_000, time.UTC)
 	startedAt := queuedAt.Add(4 * time.Second)
 	completedAt := startedAt.Add(37 * time.Second)
-	got := toScriptJob(queueclient.Job{
+	got := mustScriptJob(t, queueclient.Job{
 		ID:          "clip-1",
 		State:       queueclient.StateCompleted,
 		QueuedAt:    queuedAt,
@@ -540,7 +540,7 @@ func TestToScriptJobCarriesQueueLifecycleTimestamps(t *testing.T) {
 	}
 	// A queue that reports nothing must stay zero-valued — never a synthesized
 	// timestamp, which would fabricate a measurement out of thin air.
-	blank := toScriptJob(queueclient.Job{ID: "clip-2", State: queueclient.StatePending})
+	blank := mustScriptJob(t, queueclient.Job{ID: "clip-2", State: queueclient.StatePending})
 	if !blank.QueuedAt.IsZero() || !blank.StartedAt.IsZero() || !blank.CompletedAt.IsZero() {
 		t.Fatalf("absent timestamps became %v/%v/%v", blank.QueuedAt, blank.StartedAt, blank.CompletedAt)
 	}

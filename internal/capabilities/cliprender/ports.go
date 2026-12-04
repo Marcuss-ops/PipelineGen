@@ -83,6 +83,20 @@ type RenderOutcome struct {
 	Height      uint32
 	FPSNum      uint32
 	FPSDen      uint32
+	// FrameCount and DurationUS are the artifact's certified frame count and
+	// exact duration. They are the final-job handoff identity: a scene window
+	// is only an exact match when the frame count equals the requested one.
+	FrameCount int64
+	DurationUS int64
+	// ProfileID / CopyEligible / FirstFrameKeyframe / ClosedGOP are the
+	// copy-readiness certification of the artifact. They travel with the
+	// outcome so a final-job handoff can decide reuse from the certificate
+	// instead of downloading and re-probing bytes the renderer already
+	// certified.
+	ProfileID          string
+	CopyEligible       bool
+	FirstFrameKeyframe bool
+	ClosedGOP          bool
 	// Container, VideoCodec, VideoProfile, PixelFormat and AudioStreams are the
 	// structural facts RenderingGen certified on the artifact it produced. They
 	// are the certification owner for the dimensions the local Rust probe

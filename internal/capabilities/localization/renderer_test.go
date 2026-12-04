@@ -273,6 +273,64 @@ func TestLocalizedClipRenderer_ReplayUsesCertifiedCacheHit(t *testing.T) {
 	}
 }
 
+// TestLocalizedClipRenderer_ReplayCarriesTheCopyCertificate verifies that a
+// cache hit returns the renderer's copy-readiness certificate, not just the
+// bytes. Without it the final-job handoff must download and probe the exact
+// artifact the cache exists to avoid touching, so a warm run would pay the
+// preparation cost the cache was meant to remove.
+func TestLocalizedClipRenderer_ReplayCarriesTheCopyCertificate(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "clip-1.es.mp4")
+	payload := []byte("certified-video-only-render")
+	if err := os.WriteFile(path, payload, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	facts := validRenderFacts()
+	facts.LocalPath = path
+	facts.SHA256 = digest.SHA256String(string(payload))
+	facts.SizeBytes = int64(len(payload))
+	facts.FrameCount = 203
+	facts.DurationUS = 8_432_000
+	facts.ProfileID = "VELOX_OVERLAY_VIDEO_ONLY_V3"
+	facts.CopyEligible = true
+	facts.FirstFrameKeyframe = true
+	facts.ClosedGOP = true
+	facts.ExtradataSHA256 = strings.Repeat("a", 64)
+	cache := &memoryRenderReuseCache{}
+	executor := &fakeRenderPlanExecutor{facts: facts}
+	r := newTestRenderer(t, &fakeRendererCompiler{plan: render.RenderPlan{OutputPath: path}}, newTestWire(t, &fakeSubtitleResolver{track: matchingTrack()}, &fakeSubtitleCompiler{asset: validSubtitleAsset()}), executor).WithRenderReuseCache(cache)
+	plan := validPlan()
+
+	if _, err := r.Render(context.Background(), plan); err != nil {
+		t.Fatalf("first render: %v", err)
+	}
+	stored := cache.artifact
+	if stored == nil {
+		t.Fatal("first render stored no cache record")
+	}
+	if stored.FrameCount != facts.FrameCount || stored.DurationUS != facts.DurationUS ||
+		stored.ProfileID != facts.ProfileID || !stored.CopyEligible || !stored.FirstFrameKeyframe ||
+		!stored.ClosedGOP || stored.ExtradataSHA256 != facts.ExtradataSHA256 {
+		t.Fatalf("stored record lost the copy certificate: %+v", stored)
+	}
+
+	replayed, err := r.Render(context.Background(), plan)
+	if err != nil {
+		t.Fatalf("replay render: %v", err)
+	}
+	if executor.calls != 1 {
+		t.Fatalf("executor calls = %d, want exactly 1 (the replay must hit the cache)", executor.calls)
+	}
+	if !replayed.Reused {
+		t.Fatal("replay was not served from the reuse cache")
+	}
+	if replayed.FrameCount != facts.FrameCount || replayed.DurationUS != facts.DurationUS ||
+		replayed.ProfileID != facts.ProfileID || !replayed.CopyEligible || !replayed.FirstFrameKeyframe ||
+		!replayed.ClosedGOP || replayed.ExtradataSHA256 != facts.ExtradataSHA256 {
+		t.Fatalf("cache hit lost the copy certificate: %+v", replayed)
+	}
+}
+
 // TestLocalizedClipRenderer_HydratesDurableReuseFromObjectStore covers the
 // last CR-14 criterion: a cache row whose local file is gone is still a HIT
 // when it names a durable object-store locator. The renderer must materialize

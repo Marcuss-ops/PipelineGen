@@ -56,7 +56,11 @@ const (
 	// v10: a source whose avcC is not the canonical one is no longer packet
 	// copied, it is encoded, so the same work key now produces different bytes
 	// (the canonical SPS/PPS the remote mux requires).
-	finalJobFragmentFormatVersion = 10
+	// v11: the fragment identity is the handoff's negotiated avcC, not a global
+	// constant, so the same window can now legitimately produce either lane's
+	// bytes. Keeping them apart stops a canonical entry from answering a
+	// negotiated copy (and vice versa).
+	finalJobFragmentFormatVersion = 11
 )
 
 // finalJobDelivery is the ONE declaration of a fragment's delivery geometry.
@@ -186,6 +190,42 @@ const (
 	finalJobWindowEncode  = "encode"
 	finalJobWindowDerived = "derived"
 )
+
+// Why a window left the cheapest lane. A count of encodes answers "how much",
+// never "why": these reasons are the per-placement answer, and they are the only
+// way the residual cost of a handoff is measurable from its receipt.
+const (
+	finalJobReasonCopyDisabled     = "copy_disabled"
+	finalJobReasonCopyFailed       = "copy_failed"
+	finalJobReasonOffGOPGrid       = "off_gop_grid"
+	finalJobReasonWindowPastSource = "window_past_source"
+	finalJobReasonSourceProbe      = "source_probe_failed"
+	finalJobReasonSourceContract   = "source_stream_contract"
+	finalJobReasonSourceDecoder    = "source_decoder_configuration"
+	finalJobReasonSourceGOP        = "source_gop_not_closed"
+)
+
+// finalJobCopyMissReason names the fact that forced a window out of the copy
+// lane. It reads the same facts the gate above read, so the receipt can never
+// claim a reason the decision did not use.
+func finalJobCopyMissReason(request segment.VideoSegmentRequest, census finalJobSourceCensus, ok bool, identity string) string {
+	switch {
+	case !finalJobCopyWindowsEnabled():
+		return finalJobReasonCopyDisabled
+	case !finalJobWindowOnGOPGrid(request):
+		return finalJobReasonOffGOPGrid
+	case !ok:
+		return finalJobReasonSourceProbe
+	}
+	if reason := census.encodeReason(identity); reason != "" {
+		return reason
+	}
+	start := (request.SourceInUS / 2_000_000) * finalJobSegmentGOP
+	if start+request.FrameCount > census.frames {
+		return finalJobReasonWindowPastSource
+	}
+	return finalJobReasonCopyFailed
+}
 
 // FragmentLanes reads VELOX_FINAL_JOB_PREPARE_LANES: how many fragments
 // are prepared at once. The work is independent per fragment, so lanes only
@@ -341,7 +381,8 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 		defer unlock()
 	}
 	cacheStarted := time.Now()
-	if cachedPath, cachedSHA, cachedSize, ok := p.cachedFragment(cacheKey, request.FrameCount, durationUS); ok {
+	identity := finalJobFragmentExtradata(request)
+	if cachedPath, cachedSHA, cachedSize, ok := p.cachedFragment(cacheKey, request.FrameCount, durationUS, identity); ok {
 		// cachedFragment already obtained the identity from the kernel verifier;
 		// publishing must not read and digest the same bytes a second time.
 		if ref, publishErr := p.publishVerified(ctx, assetID, cachedPath, cachedSHA, cachedSize); publishErr == nil {
@@ -380,7 +421,7 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 	verified += time.Since(censusStarted)
 	if copyCandidate {
 		start := (request.SourceInUS / 2_000_000) * finalJobSegmentGOP
-		if censusOK && census.certified && start+request.FrameCount <= census.frames {
+		if censusOK && census.certifiedFor(identity) && start+request.FrameCount <= census.frames {
 			// The certificate of a copied window is DERIVED, never re-probed:
 			// the census already proved the closed fixed GOP, the first keyframe
 			// and the packet count of these bytes, and the window starts on a
@@ -396,7 +437,17 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 			return nil, err
 		}
 	}
+	reason := ""
 	if !copied {
+		reason = finalJobCopyMissReason(request, census, censusOK, identity)
+		// A negotiated handoff promised these bytes were packet-copyable. The
+		// local encoder can only emit the canonical libx264 stream, so encoding
+		// here would publish a fragment whose avcC contradicts the rest of the
+		// assembly. Fail with the sentinel and let the plan builder re-run the
+		// whole handoff in the canonical lane.
+		if identity != kernelmedia.CanonicalVideoExtradataSHA256 {
+			return nil, fmt.Errorf("%w: segment %q from %s (%s)", segment.ErrFragmentNotCopyable, request.SegmentID, inputSHA, reason)
+		}
 		// The delivery geometry is inspected once per source (the census above
 		// already answered it when it ran).
 		normalizeGeometry, err := p.sourceNeedsNormalization(ctx, sourcePath, inputSHA)
@@ -429,12 +480,12 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 		return nil, fmt.Errorf("publish prepared fragment to HTTPS Objectstore: %w", err)
 	}
 	published := time.Since(publishStarted)
-	// Only a fragment whose decoder configuration is canonical may enter the
-	// cache. The publish above proves the bytes were transferred intact, not
-	// that the encoder emitted the canonical SPS/PPS; storing an uncertified
-	// fragment would poison every later run and the corpus gate.
-	if probe, probeErr := probeFinalJobFragment(ctx, outPath); probeErr == nil && probe.certify(probe.frames()) == nil {
-		p.storeFragment(cacheKey, outPath, sha, size, request.FrameCount, durationUS)
+	// Only a fragment whose decoder configuration is THIS handoff's identity may
+	// enter the cache. The publish above proves the bytes were transferred
+	// intact, not which SPS/PPS they carry; storing an uncertified fragment
+	// would poison every later run and the corpus gate.
+	if probe, probeErr := probeFinalJobFragment(ctx, outPath); probeErr == nil && probe.certifyFragment(identity, probe.frames()) == nil {
+		p.storeFragment(cacheKey, outPath, sha, size, request.FrameCount, durationUS, identity)
 	}
 	if p.cacheDir != "" {
 		p.rememberFragmentPath(sha, filepath.Join(p.cacheDir, cacheKey[:2], cacheKey+".mp4"))
@@ -444,7 +495,7 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 	// the aggregate keeps one meaning per field.
 	window := finalJobSegmentWindow{
 		segmentID: request.SegmentID, sourceSHA: inputSHA, normalized: normalized, path: finalJobWindowEncode,
-		frames: request.FrameCount, downloadMS: downloaded.Milliseconds(),
+		reason: reason, frames: request.FrameCount, downloadMS: downloaded.Milliseconds(),
 		verifyMS: verified.Milliseconds(), publishMS: published.Milliseconds(), bytes: size,
 		paddedFrames: paddedFrames,
 	}
@@ -548,7 +599,10 @@ func (p *SegmentPreparer) sourceCensus(ctx context.Context, sha, path string) (f
 			return nil, err
 		}
 		result := finalJobSourceCensus{
-			frames: probe.frames(), certified: probe.certify(probe.frames()) == nil,
+			frames:             probe.frames(),
+			extradataSHA256:    strings.ToLower(strings.TrimSpace(probe.extradataSHA256)),
+			sourceOK:           probe.sourceContractOK(),
+			gopOK:              probe.gopCloses(probe.frames()),
 			needsNormalization: probe.needsDeliveryGeometry(),
 		}
 		p.certificatesMu.Lock()
@@ -569,10 +623,42 @@ func (p *SegmentPreparer) sourceCensus(ctx context.Context, sha, path string) (f
 	return census, true
 }
 
+// finalJobSourceCensus is what one ffprobe of a SOURCE established. The facts
+// are kept apart instead of collapsed into one boolean so the copy gate can
+// answer "can these bytes be cut for THIS handoff?" and the receipt can name the
+// fact that blocked it.
 type finalJobSourceCensus struct {
-	frames             int64
-	certified          bool
+	frames int64
+	// extradataSHA256 is the decoder configuration the bytes actually carry.
+	extradataSHA256 string
+	// sourceOK is the stream contract: delivery geometry and cadence, one video
+	// stream, high 4.0, no B-frames, zero start, packets agree with the header.
+	sourceOK bool
+	// gopOK is the closed fixed GOP: an IDR at frame 0 and at every boundary.
+	gopOK              bool
 	needsNormalization bool
+}
+
+// certifiedFor reports whether a window of these bytes can be packet-copied into
+// an assembly whose fragments all carry identity.
+func (c finalJobSourceCensus) certifiedFor(identity string) bool {
+	return c.sourceOK && c.gopOK && strings.EqualFold(c.extradataSHA256, identity)
+}
+
+// encodeReason names the first fact that blocks a packet copy. It is the
+// receipt's answer to "why did this placement cost an encode?", ordered by the
+// blocker an operator can act on: a foreign decoder configuration is a plan-level
+// negotiation problem, a stream-contract or GOP failure is a source problem.
+func (c finalJobSourceCensus) encodeReason(identity string) string {
+	switch {
+	case !strings.EqualFold(c.extradataSHA256, identity):
+		return finalJobReasonSourceDecoder
+	case !c.sourceOK:
+		return finalJobReasonSourceContract
+	case !c.gopOK:
+		return finalJobReasonSourceGOP
+	}
+	return ""
 }
 
 // Package-local aliases over the one final-job coercion family. Keeping them

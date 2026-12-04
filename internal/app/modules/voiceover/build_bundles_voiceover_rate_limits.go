@@ -82,6 +82,31 @@ var (
 	ErrTTSCircuitBreakerOpen = fmt.Errorf("voiceover TTS circuit breaker is open")
 )
 
+// ttsCircuitBreakerOpenError carries the REMAINING cooldown of an open breaker
+// and satisfies pkg/retry.RetryAfterError. Without it a scene retried 3 times
+// with 250ms → 500ms backoff inside a 30s cooldown burned every attempt in
+// under a second and failed permanently — the retry could never observe the
+// half-open probe it was waiting for.
+//
+// It unwraps to ErrTTSCircuitBreakerOpen so errors.Is keep working for callers
+// that only need to know the class of the failure.
+type ttsCircuitBreakerOpenError struct{ remaining time.Duration }
+
+func (e *ttsCircuitBreakerOpenError) Error() string {
+	return fmt.Sprintf("%s (retry after %s)", ErrTTSCircuitBreakerOpen, e.remaining)
+}
+
+func (e *ttsCircuitBreakerOpenError) Unwrap() error { return ErrTTSCircuitBreakerOpen }
+
+// RetryAfterDuration is the pkg/retry contract: a non-negative wait before the
+// next attempt. The retry loop takes max(computed backoff, this value).
+func (e *ttsCircuitBreakerOpenError) RetryAfterDuration() time.Duration {
+	if e.remaining < 0 {
+		return 0
+	}
+	return e.remaining
+}
+
 type retryableTTSProvider struct {
 	inner voiceover.TTSProvider
 
@@ -137,7 +162,7 @@ func (r *retryableTTSProvider) Synthesize(ctx context.Context, input voiceover.T
 				zap.Duration("cooldown", r.cbCooldown),
 				zap.Int64("remaining_ms", remaining.Milliseconds()),
 			)
-			return voiceover.TTSOutput{}, ErrTTSCircuitBreakerOpen
+			return voiceover.TTSOutput{}, &ttsCircuitBreakerOpenError{remaining: remaining}
 		}
 		// Cooldown expired → half-open: allow one probe call.
 		r.log.Info("voiceover TTS circuit breaker half-open — probing")

@@ -79,7 +79,14 @@ max_clip_ingest_pipeline_fields: 9
 # missing route descriptions are separate generator/route-surface checks,
 # not silently folded into this count.
 # Current baseline is measured from the deterministic cmd/archcheck report.
-max_warnings: 77
+# 2026-12-03: ratcheted 77 -> 69 after the metadata-residue audit. The same
+# day the 38 percheck_metadata_key_registry bare-key-residue warnings became
+# allowlisted violations (docs/migrations/bare-metadata-keys-allowlist.txt,
+# owner + deadline per row), which ratcheted 69 -> 31. The 31 are 8
+# media_assets writer residue, 7 API-deps bypass-list, and 16 other non-fatal
+# residues. The 8-unit slack the old ceiling allowed is gone: any new warning
+# now fails the gate.
+max_warnings: 31
 
 # Generic dumping-ground dirs forbidden as top-level package names
 # (per the proposal §"internal/capabilities").

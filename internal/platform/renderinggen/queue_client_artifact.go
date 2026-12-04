@@ -8,15 +8,28 @@ package renderinggen
 
 import (
 	"encoding/json"
+	"fmt"
 
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	renderqueue "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/renderqueue"
 	queueclient "github.com/Marcuss-ops/RenderingGen/queue/client"
 )
 
-func toScriptArtifact(in *queueclient.Artifact) *renderqueue.RenderArtifact {
+// toScriptArtifact projects a queue artifact onto the script capability's
+// artifact. It returns an error when a structural sidecar (provenance or
+// output facts) cannot be re-marshalled: a nil raw message means "the worker
+// sent nothing", so a marshal failure must never be reported as that absence.
+func toScriptArtifact(in *queueclient.Artifact) (*renderqueue.RenderArtifact, error) {
 	if in == nil {
-		return nil
+		return nil, nil
+	}
+	outputFacts, err := rawOutputFacts(in.OutputFacts)
+	if err != nil {
+		return nil, fmt.Errorf("project artifact %q output facts: %w", in.ID, err)
+	}
+	provenance, err := rawArtifactProvenance(in.Provenance)
+	if err != nil {
+		return nil, fmt.Errorf("project artifact %q provenance: %w", in.ID, err)
 	}
 	out := &renderqueue.RenderArtifact{
 		ID:                 in.ID,
@@ -39,8 +52,8 @@ func toScriptArtifact(in *queueclient.Artifact) *renderqueue.RenderArtifact {
 		Container:          in.Container,
 		PixelFormat:        in.PixelFormat,
 		AudioStreams:       in.AudioStreams,
-		OutputFacts:        rawOutputFacts(in.OutputFacts),
-		Provenance:         rawArtifactProvenance(in.Provenance),
+		OutputFacts:        outputFacts,
+		Provenance:         provenance,
 		ClosedGOP:          in.ClosedGOP,
 		FirstFrameKeyframe: in.FirstFrameKeyframe,
 		RenderMS:           metricMillis(in.Metrics, "render_ms"),
@@ -66,11 +79,15 @@ func toScriptArtifact(in *queueclient.Artifact) *renderqueue.RenderArtifact {
 	}
 	if in.OutputFacts != nil {
 		for _, segment := range in.OutputFacts.BatchSegments {
+			segmentFacts, err := rawOutputFacts(segment.OutputFacts)
+			if err != nil {
+				return nil, fmt.Errorf("project artifact %q batch segment %q facts: %w", in.ID, segment.ItemID, err)
+			}
 			artifact := &renderqueue.RenderArtifact{
 				Kind: "segment", StorageKey: segment.SHA256, SHA256: segment.SHA256,
 				URL: segment.ArtifactURL, MimeType: "video/mp4", SizeBytes: segment.SizeBytes,
 				Width: segment.Width, Height: segment.Height, FrameCount: segment.FrameCount,
-				DurationUS: segment.DurationUS, OutputFacts: rawOutputFacts(segment.OutputFacts),
+				DurationUS: segment.DurationUS, OutputFacts: segmentFacts,
 				FirstFrameKeyframe: segment.FirstFrameKeyframe, ClosedGOP: segment.ClosedGOP,
 				CopyEligible: segment.CopyEligible, Backend: in.Backend, ChrononVersion: in.ChrononVersion,
 			}
@@ -88,34 +105,37 @@ func toScriptArtifact(in *queueclient.Artifact) *renderqueue.RenderArtifact {
 			})
 		}
 	}
-	return out
+	return out, nil
 }
 
-func rawArtifactProvenance(provenance *queueclient.ArtifactProvenance) json.RawMessage {
+// rawArtifactProvenance relays the import-item provenance verbatim. A nil
+// provenance stays nil (the worker sent none); a marshal failure is an error.
+func rawArtifactProvenance(provenance *queueclient.ArtifactProvenance) (json.RawMessage, error) {
 	if provenance == nil {
-		return nil
+		return nil, nil
 	}
 	raw, err := json.Marshal(provenance)
 	if err != nil {
-		return nil
+		return nil, fmt.Errorf("marshal artifact provenance: %w", err)
 	}
-	return raw
+	return raw, nil
 }
 
 // rawOutputFacts relays the queue's complete structural certification verbatim.
 // The fact set is owned by the rendering boundary, so this projection must not
 // re-declare its shape: it marshals the wire object into raw JSON that the
 // consumer decodes into its own capability-local struct. A nil fact set stays
-// nil (a legacy worker), never an empty object.
-func rawOutputFacts(facts *queueclient.OutputFacts) json.RawMessage {
+// nil (a legacy worker), never an empty object; a marshal failure is an error,
+// never a nil that would masquerade as "legacy worker".
+func rawOutputFacts(facts *queueclient.OutputFacts) (json.RawMessage, error) {
 	if facts == nil {
-		return nil
+		return nil, nil
 	}
 	raw, err := json.Marshal(facts)
 	if err != nil {
-		return nil
+		return nil, fmt.Errorf("marshal output facts: %w", err)
 	}
-	return raw
+	return raw, nil
 }
 
 // decodeCertifiedFacts decodes the raw certification relayed by the script

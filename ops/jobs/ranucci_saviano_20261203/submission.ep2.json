@@ -1,0 +1,284 @@
+{
+  "video_id": "4y6l6w7pCF0",
+  "job_id": "job_1796315326188976850_412adfe4",
+  "requested": 20,
+  "destination_folder_id": "1TqBXaFOa5zqnzLJkK_UkDFpr77OGNTyn",
+  "ack": {
+    "job_id": {
+      "id": "job_1796315326188976850_412adfe4",
+      "type": "youtube_clip.extract",
+      "status": "QUEUED",
+      "priority": 0,
+      "payload": {
+        "concurrency": 3,
+        "destination": {
+          "create_subfolder": false,
+          "folder_id": "1TqBXaFOa5zqnzLJkK_UkDFpr77OGNTyn"
+        },
+        "force_keyframes": true,
+        "keep_audio": true,
+        "require_transcript_ready": true,
+        "segments": [
+          {
+            "category": "hook",
+            "end": "02:11",
+            "name": "L'autoaccusa davanti alle microspie",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "01:57",
+            "summary": "In 14 secondi di dialogo sotto microspia, tre membri della banda si tradiscono ricordando il colore dell'auto dell'attentato.",
+            "topics": [
+              "Microspie dialogo Pellegrino Marica Mutone Fiat 500 nera"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "07:01",
+            "name": "La camorra scrive al PM per vendersi il bombarolo",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "06:46",
+            "summary": "Il testo choc dell'email anonima con cui la camorra consegna ai magistrati l'autore dell'attentato.",
+            "topics": [
+              "Email PM Villani camorra vende esecutore bomba casa Ranucci"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "07:39",
+            "name": "La presa di distanza dei clan",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "07:24",
+            "summary": "La frase chiave della delazione camorristica: 'Ranucci a noi non ha fatto niente e questi sono guai che non vogliamo'.",
+            "topics": [
+              "Camorra Ranucci non ha fatto niente guai telefono"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "15:51",
+            "name": "Il patto rifiutato di 'buttare merda' su Sig",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "15:37",
+            "summary": "L'autista svela la contropartita chiesta dai mandanti per finanziare la sua fuga: screditare 'Sig'.",
+            "topics": [
+              "Mutone vacanza pagata condizione buttare merda Sigfrido"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "17:19",
+            "name": "Il messaggio dall'Africa di O'Nir",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "17:04",
+            "summary": "L'intervento dall'Africa del misterioso 'O'Nir' che impone alla banda la scelta dell'avvocato.",
+            "topics": [
+              "Messaggio Africa O'Nir il nero avvocato Cola"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "20:35",
+            "name": "Il nome di Valter Lavitola",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "20:25",
+            "summary": "Il passaggio investigativo che collega i difensori del commando a Valter Lavitola.",
+            "topics": [
+              "Avvocati Cola difensori storici Valter Lavitola"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "21:49",
+            "name": "Otto parole svelano l'organigramma",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "21:36",
+            "summary": "Durante l'arresto, un sussurro rubato dai Carabinieri rivela l'intera catena di comando.",
+            "topics": [
+              "Arresto Pellegrino sussurro avvisa Gomez quell'altro"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "28:52",
+            "name": "Il mandante è l'amico del cuore della vittima",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "28:41",
+            "summary": "Il paradosso dell'inchiesta: Valter Lavitola si definisce l'amico del cuore di Sigfrido Ranucci.",
+            "topics": [
+              "Valter Lavitola amico del cuore Sigfrido Ranucci 72 telefonate"
+            ]
+          },
+          {
+            "category": "hook",
+            "end": "31:27",
+            "name": "La confessione finale: 'L'ho fatto per il suo bene'",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "31:14",
+            "summary": "L'anticipazione del colpo di scena finale: la giustificazione del mandante per aver ordinato la bomba.",
+            "topics": [
+              "Resa dei conti cella confessione finale fatto per il suo bene"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "02:22",
+            "name": "L'autoaccusa in diretta davanti alle microspie",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "01:22",
+            "summary": "Dopo le anticipazioni TV di Massimo Giletti, le microspie in casa di Pellegrino e Marica registrano la banda che si autoaccusa ricordando il colore della Fiat 500 usata per l'attentato.",
+            "topics": [
+              "Microspie Avella Pellegrino Marica Mutone trasmissione Giletti anticipazioni Fiat 500 nera autoaccusa"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "07:20",
+            "name": "L'email 'Regalo di Pasqua' con cui la camorra fa la spia",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "06:20",
+            "summary": "Un'email anonima recapitata al PM Villani consegna nomi e dettagli degli esecutori, segnando la dissociazione formale della camorra dall'attentato a Ranucci.",
+            "topics": [
+              "6 aprile 2026 email anonima Regalo di Pasqua PM Villani camorra delazione rione Gescal Cicciano Antonio Luca"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "09:04",
+            "name": "Il doppio gioco di Davide Netti e la falsa pista del clan Moccia",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "08:06",
+            "summary": "Gli inquirenti identificano in Davide Netti l'autore della mail: un regolamento di conti per il lavoro non autorizzato che tenta pero' di depistare le indagini verso il clan Moccia.",
+            "topics": [
+              "Davide Netti delazione procura codice d'onore depistaggio clan Moccia Afragola regia occulta"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "13:11",
+            "name": "Il welfare criminale e il copione falso dell'albanese di Ostia",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "12:11",
+            "summary": "Dall'alto arriva un pacchetto di protezione completo - fuga all'estero, schede usa e getta e una falsa confessione su un albanese di Ostia - studiato per coprire i mandanti.",
+            "topics": [
+              "Welfare criminale fuga pagata Spagna 200 euro giorno schede telefoniche avvocato copione albanese Ostia"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "16:27",
+            "name": "Il rifiuto di Mutone di 'buttare merda' su Sigfrido Ranucci",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "15:30",
+            "summary": "L'autista Saverio Mutone svela di aver rifiutato la fuga pagata in Spagna perche' i mandanti pretendevano in cambio che screditasse pubblicamente 'Sig'.",
+            "topics": [
+              "Saverio Mutone intercettazione rifiuto vacanza Spagna condizione buttare merda Sigfrido Ranucci delegittimazione"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "18:02",
+            "name": "Il messaggio dall'Africa di O'Nir e la scelta dell'avvocato Cola",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "17:04",
+            "summary": "Un messaggio inviato dall'Africa da tale 'O'Nir' ordina alla banda di rivolgersi al noto penalista napoletano Sergio Cola, assicurando che la parcella verra' saldata dal livello superiore.",
+            "topics": [
+              "15 aprile messaggio Africa O'Nir il nero avvocato Sergio Cola Napoli Mario Fabrocino spese legali"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "20:44",
+            "name": "La svolta investigativa: l'avvocato Cola porta a Valter Lavitola",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "19:44",
+            "summary": "Analizzando lo studio legale indicato al commando, gli investigatori individuano il filo rosso con un cliente storico dell'avvocato Cola: il faccendiere Valter Lavitola.",
+            "topics": [
+              "Studio legale Cola San Giuseppe Vesuviano Alleanza Nazionale difensore storico Valter Lavitola collegamento mandante"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "22:23",
+            "name": "L'errore all'arresto e l'identikit di Clesio Tavares Gomez (O'Nir)",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "21:28",
+            "summary": "Mentre viene ammanettato, Pellegrino sussurra alla compagna di avvisare 'Gomez', confermando il ruolo di intermediario del camerunense Clesio Tavares Gomez.",
+            "topics": [
+              "30 giugno 2026 arresti Pellegrino D'Avino sussurro avvisa Gomez Clesio Tavares Gomez Camerun O'Nir Cicciano"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "26:25",
+            "name": "Lo sfogo della compagna di O'Nir e il ristorante Cefalù Bistrot",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "25:26",
+            "summary": "Intercettata mentre litiga con il compagno fuggito in Camerun, Gelsomina minaccia di chiamare il datore di lavoro 'Walter', portando all'utenza del ristorante Cefalù Bistrot di Lavitola.",
+            "topics": [
+              "Spyware telefono Gelsomina sfogo Walter Lavitola piantagioni mangrovie Cefalù srl Cefalù Bistrot Monteverde"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "29:00",
+            "name": "Dal carcere di Secondigliano alle 72 telefonate con Ranucci",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "28:02",
+            "summary": "Lavitola e Gomez si sono conosciuti in cella a Secondigliano nel 2015; allo stesso tempo, i tabulati documentano 72 telefonate e una stretta frequentazione tra Lavitola e Ranucci.",
+            "topics": [
+              "Carcere Secondigliano 2015 2016 Valter Lavitola Clesio Gomez factotum 72 telefonate Sigfrido Ranucci amicizia"
+            ]
+          },
+          {
+            "category": "podcast",
+            "end": "31:14",
+            "name": "La piramide dell'attentato e il progetto 'Ranucci Premier'",
+            "source_channel": "Roberto Saviano",
+            "source_title": "Bomba Ranucci, la camorra fa la spia: non siamo stati noi! (ep.2)",
+            "start": "30:18",
+            "summary": "Saviano ricompone l'intera piramide fino al miglior amico della vittima, anticipando il movente nascosto in una chat sul progetto politico 'Ranucci Premier'.",
+            "topics": [
+              "Piramide attentato manovalanza O'Nir Valter Lavitola indirizzo casa Ranucci chat progetto Ranucci Premier sondaggio"
+            ]
+          }
+        ],
+        "strategy": "verify",
+        "url": "https://www.youtube.com/watch?v=4y6l6w7pCF0",
+        "write_summary": true
+      },
+      "progress": 0,
+      "retry_count": 0,
+      "max_retries": 2,
+      "revision": 0,
+      "correlation_id": "20261203-162846-dedae373ca6bf786",
+      "created_at": "2026-12-03T16:28:46.188799857Z",
+      "updated_at": "2026-12-03T16:28:46.188799857Z",
+      "scheduling": {
+        "job_type": "youtube_clip.extract",
+        "available_at": "2026-12-03T16:28:46.188799857Z",
+        "priority": 0
+      },
+      "root_job_id": "job_1796315326188976850_412adfe4"
+    },
+    "message": "YouTube clip extraction job enqueued.",
+    "ok": true
+  }
+}

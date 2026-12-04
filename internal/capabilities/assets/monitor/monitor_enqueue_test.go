@@ -8,7 +8,6 @@ import (
 	"testing"
 
 	channels "github.com/Marcuss-ops/PipelineGen/internal/capabilities/channels"
-	ytdomain "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	"go.uber.org/zap"
 )
 
@@ -49,7 +48,7 @@ func enqueueAnalysisFixture() Analysis {
 	return Analysis{
 		Score:    85,
 		Category: "test-cat",
-		Segments: []ytdomain.Segment{
+		Segments: []ExtractionSegment{
 			{Start: "00:01", End: "00:30", Name: "Segment One"},
 			{Start: "00:30", End: "01:00", Name: "Segment Two"},
 		},

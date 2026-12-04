@@ -50,20 +50,7 @@ func buildVidRushFanoutPlan(plan *scriptpkg.ResolvedGenerationPlan, segment scri
 	case mediadomain.ImageSearchModeDisabled:
 		manualImageExclusive = false
 	}
-	imageSidecarRequested := false
-	if plan.MediaPlan.ProviderPolicy.InternetImages.AsBool() && imageSearchMode != mediadomain.ImageSearchModeDisabled {
-		switch imageSearchMode {
-		case mediadomain.ImageSearchModeExplicitOnly:
-			// A per-scene entity-image contract is a sidecar request even when
-			// the caller authored no contextual query: it must not be dismissed
-			// by the canonical-source shortcut below.
-			imageSidecarRequested = len(manualImageQueries) > 0 || perSceneImages
-		case mediadomain.ImageSearchModeAutomatic:
-			imageSidecarRequested = perSceneImages || len(segment.Insights.ImageQueries) > 0
-		default:
-			imageSidecarRequested = len(manualImageQueries) > 0 || perSceneImages || len(segment.Insights.ImageQueries) > 0
-		}
-	}
+	imageSidecarRequested := imageSidecarRequestedForSegment(plan, segment, imageSearchMode, manualImageQueries, perSceneImages)
 	contentType := "video"
 	if imageSidecarRequested {
 		contentType = "image"
@@ -158,6 +145,30 @@ func buildVidRushFanoutPlan(plan *scriptpkg.ResolvedGenerationPlan, segment scri
 		youtubeSources: youtubeSourcesForSegment(plan, segment.SegmentID), perQueryLimit: limit,
 		imagesEnabled:  effectiveProviderEnabled(plan, decision, scriptpkg.VidRushProviderInternetImages) && images != nil && len(imageQueries) > 0,
 		youtubeEnabled: effectiveProviderEnabled(plan, decision, scriptpkg.VidRushProviderYouTube) && youtube != nil,
+	}
+}
+
+// imageSidecarRequestedForSegment reports whether this segment asks a
+// provider for still images at all, which decides the provider media type
+// (`image` vs `video`) and whether the canonical-source shortcut applies.
+//
+// A per-scene entity-image contract is a sidecar request even when the
+// caller authored no contextual query: it must not be dismissed by the
+// canonical-source shortcut in the caller. Disabled means no request at all,
+// and an unknown mode is already normalised to "" (the historical policy)
+// before this predicate runs, so it takes the default branch.
+func imageSidecarRequestedForSegment(plan *scriptpkg.ResolvedGenerationPlan, segment scriptpkg.VidRushSegmentResult, imageSearchMode string, manualImageQueries []string, perSceneImages bool) bool {
+	if !plan.MediaPlan.ProviderPolicy.InternetImages.AsBool() ||
+		imageSearchMode == mediadomain.ImageSearchModeDisabled {
+		return false
+	}
+	switch imageSearchMode {
+	case mediadomain.ImageSearchModeExplicitOnly:
+		return len(manualImageQueries) > 0 || perSceneImages
+	case mediadomain.ImageSearchModeAutomatic:
+		return perSceneImages || len(segment.Insights.ImageQueries) > 0
+	default:
+		return len(manualImageQueries) > 0 || perSceneImages || len(segment.Insights.ImageQueries) > 0
 	}
 }
 

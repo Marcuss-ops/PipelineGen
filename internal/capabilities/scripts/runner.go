@@ -172,6 +172,14 @@ type Runner struct {
 	// fence (a data race on LocalizedRenders would corrupt the run record).
 	localizedRenderMu sync.Mutex
 
+	// localizedRenderCoalesce merges narrated clip renders of the same clip,
+	// language and no-burn-subtitle policy into one max-window render. The
+	// window is settable before the first enqueue (tests) and defaults to
+	// defaultLocalizedRenderCoalesceWindow. The mutex guards lazy creation.
+	localizedRenderCoalesceWindow time.Duration
+	localizedRenderCoalesceMu     sync.Mutex
+	localizedRenderCoalesce       *localizedRenderCoalescer
+
 	// geocoder resolves grounded place annotations to WGS84 when the request
 	// explicitly enables media_plan.provider_policy.geocoding. Nil with an enabled
 	// policy fails closed (geocoding.go); nil with the policy absent is the

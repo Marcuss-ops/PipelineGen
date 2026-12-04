@@ -23,6 +23,13 @@ import (
 // (400 words) stays comfortably above this value.
 const voiceoverChunkMaxWords = 120
 
+// voiceoverChunkFallbackMinBudget is the minimum ctx budget required to retry a
+// failed chunk fan-out as one whole-scene request. The fallback runs on the SAME
+// context, so starting it with seconds left guarantees a second failure — and a
+// second failure is not free: it increments the global TTS circuit breaker and
+// can open it for every healthy scene in the run.
+const voiceoverChunkFallbackMinBudget = 30 * time.Second
+
 // chunkedTTSProvider keeps each provider request below the speech service's
 // request limit AND at paragraph-level granularity (see
 // voiceoverChunkMaxWords), then joins the resulting audio in source order.
@@ -98,9 +105,13 @@ func (p *chunkedTTSProvider) Synthesize(ctx context.Context, in voiceover.TTSInp
 
 	outputs := make([]voiceover.TTSOutput, len(chunks))
 	anyChunkFailed := false
+	var firstChunkErr error
 	for r := range results {
 		if r.err != nil {
 			anyChunkFailed = true
+			if firstChunkErr == nil {
+				firstChunkErr = r.err
+			}
 			continue
 		}
 		outputs[r.index] = r.out
@@ -121,6 +132,16 @@ func (p *chunkedTTSProvider) Synthesize(ctx context.Context, in voiceover.TTSInp
 		// before retrying the whole scene so a failed fan-out cannot leak files
 		// across retries or fill the job's temporary output directory.
 		cleanupChunks()
+		// Never fall back on a dead or nearly-dead context: the whole-scene
+		// call would fail for the same reason and its failure would be counted
+		// against provider health. A cancel is the caller's decision, not a
+		// provider signal.
+		if err := ctx.Err(); err != nil {
+			return voiceover.TTSOutput{}, fmt.Errorf("voiceover chunk synthesis aborted: %w", err)
+		}
+		if deadline, ok := ctx.Deadline(); ok && time.Until(deadline) < voiceoverChunkFallbackMinBudget {
+			return voiceover.TTSOutput{}, fmt.Errorf("voiceover chunk synthesis failed (%v) with %s of budget left; skipping whole-scene fallback", firstChunkErr, time.Until(deadline).Round(time.Second))
+		}
 		return p.inner.Synthesize(ctx, in)
 	}
 	paths := make([]string, len(outputs))

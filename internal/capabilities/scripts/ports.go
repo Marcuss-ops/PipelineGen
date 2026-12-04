@@ -10,6 +10,7 @@ import (
 type (
 	TextGenerator           = portscript.TextGenerator
 	SceneTextRepairer       = portscript.SceneTextRepairer
+	SceneTextBoundsRepairer = portscript.SceneTextBoundsRepairer
 	SceneTextTraceGenerator = portscript.SceneTextTraceGenerator
 	SceneTextStreamer       = portscript.SceneTextStreamer
 	SceneTextTraceStreamer  = portscript.SceneTextTraceStreamer

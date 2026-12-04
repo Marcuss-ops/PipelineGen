@@ -23,6 +23,15 @@ type SceneTextRepairer interface {
 	RepairSceneText(ctx context.Context, request contract.GenerateRequest, scene contract.Scene, minimumWords int, attempt int) (contract.Scene, error)
 }
 
+// SceneTextBoundsRepairer is the bidirectional half of the repair port: it can
+// both expand a scene below min_words and compress one above max_words. Keeping
+// it optional lets a generator that only knows how to expand keep the
+// historical path, while the runner can select the right direction whenever the
+// implementation supports it.
+type SceneTextBoundsRepairer interface {
+	RepairSceneTextWithinBounds(ctx context.Context, request contract.GenerateRequest, scene contract.Scene, minimumWords, maximumWords int, requiredFacts []string, attempt int) (contract.Scene, error)
+}
+
 type SceneTextTraceGenerator interface {
 	TextGenerator
 	GenerateSceneTextWithTrace(context.Context, contract.GenerateRequest) ([]contract.Scene, scriptpkg.SourceTrace, error)

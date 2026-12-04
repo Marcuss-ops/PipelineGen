@@ -36,6 +36,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/archcheck/policy"
 	"github.com/Marcuss-ops/PipelineGen/cmd/archcheck/report"
@@ -147,41 +148,188 @@ func TestScanMetadataKeys_UnregisteredKeyFails(t *testing.T) {
 	}
 }
 
-// TestScanMetadataKeys_BareKeysResidue — legacy
-// bare keys do NOT trip violations (godlike/07
-// NO-FAKE-AVAILABILITY migration-window); residue is
-// reported via r.Warnings.
-//
-// LOOSE assertion intentionally: the test proves that
-// NO bare-key-unregistered_namespaced_key violation is
-// emitted (the strict guard) AND that AT LEAST ONE
-// warning is logged (the residue bucket). The exact
-// wording of the warning text is asserted in
-// a follow-up PR that tests against the bare-key-residue
-// label specifically (godlike/07 minimum-blast-radius:
-// the loose form is the EXPAND-phase implementation;
-// tight form follows in a follow-up commit).
-func TestScanMetadataKeys_BareKeysResidue(t *testing.T) {
+// writeFakeBareMetadataAllowlist writes the transitional bare-key
+// allowlist (owner + deadline + removal per row) under the canonical
+// docs/migrations path inside tempDir.
+func writeFakeBareMetadataAllowlist(t *testing.T, tempDir string, rows []string) {
+	t.Helper()
+	dir := filepath.Join(tempDir, "docs", "migrations")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatalf("mkdir bare-key allowlist dir: %v", err)
+	}
+	var b []byte
+	b = append(b, []byte("# fixture bare-key allowlist\n")...)
+	for _, row := range rows {
+		b = append(b, []byte(row+"\n")...)
+	}
+	if err := os.WriteFile(
+		filepath.Join(dir, "bare-metadata-keys-allowlist.txt"), b, 0o644,
+	); err != nil {
+		t.Fatalf("write bare-key allowlist: %v", err)
+	}
+}
+
+// bareAllowlistFutureDeadline / bareAllowlistPastDeadline keep the fixtures
+// from rotting: an allowlist deadline is enforced, so a hardcoded date would
+// turn this suite red the day it passes.
+func bareAllowlistFutureDeadline() string {
+	return time.Now().UTC().AddDate(1, 0, 0).Format("2006-01-02")
+}
+
+func bareAllowlistPastDeadline() string {
+	return time.Now().UTC().AddDate(-1, 0, 0).Format("2006-01-02")
+}
+
+// bareKeyFixtureCaller is the production-style caller used by the bare-key
+// cases: two index reads and one typed-accessor read, all bare.
+const bareKeyFixtureCaller = "package infrastructure\n\n" +
+	"import \"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset\"\n\n" +
+	"func get(a *asset.Asset) string { return a.Metadata[\"drive_file_id\"] }\n" +
+	"func set(a *asset.Asset) { a.Metadata[\"local_path\"] = \"x\" }\n" +
+	"func getPath(a *asset.Asset) string { return a.GetMetadataString(\"quality_score\") }\n"
+
+const bareKeyFixturePath = "internal/infrastructure/asset_repo.go"
+
+// TestScanMetadataKeys_UnallowlistedBareKeyFails — godlike/08
+// zero-baseline: a bare key is a HARD violation unless the dated
+// allowlist exempts its file. The residue cannot grow, and no bare-key
+// warning bucket survives to hide it.
+func TestScanMetadataKeys_UnallowlistedBareKeyFails(t *testing.T) {
 	tempDir := t.TempDir()
 	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
 		{"youtube.video_id", "internal/application/youtube/", "string"},
 	})
-	writeFakeCallerFile(t, tempDir, "internal/infrastructure/asset_repo.go",
-		"package infrastructure\n\n"+
-			"import \"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset\"\n\n"+
-			"func get(a *asset.Asset) string { return a.Metadata[\"drive_file_id\"] }\n"+
-			"func set(a *asset.Asset) { a.Metadata[\"local_path\"] = \"x\" }\n"+
-			"func getPath(a *asset.Asset) string { return a.GetMetadataString(\"quality_score\") }\n")
+	writeFakeCallerFile(t, tempDir, bareKeyFixturePath, bareKeyFixtureCaller)
 	r := freshReport()
 	ScanMetadataKeys(tempDir, &policy.Policy{}, r)
+	found := 0
 	for _, v := range r.Violations {
 		if v.Rule == metadataKeyScannerRule &&
-			v.MatchedRule == "unregistered_namespaced_key" {
-			t.Errorf("bare keys must NOT trip unregistered_namespaced_key; got %+v", v)
+			v.MatchedRule == "unallowlisted_bare_key" {
+			found++
+			if v.Severity != string(report.SeverityError) {
+				t.Errorf("bare-key violation must be error-severity; got %q", v.Severity)
+			}
 		}
 	}
-	if len(r.Warnings) == 0 {
-		t.Error("expected at least 1 bare-key residue warning (godlike/07 migration-window)")
+	if found != 3 {
+		t.Errorf("expected 3 unallowlisted_bare_key violations (one per bare key); got %d", found)
+	}
+	for _, w := range r.Warnings {
+		if containsSubHelper(w, "bare-key-residue") {
+			t.Errorf("bare-key residue must be a violation, not a warning; got %q", w)
+		}
+	}
+}
+
+// TestScanMetadataKeys_AllowlistedBareKeyExempt — a dated allowlist row
+// exempts the file: zero violations AND zero bare-key warnings, so the
+// residue is tracked debt (owner + deadline) instead of an anonymous
+// ratchet.
+func TestScanMetadataKeys_AllowlistedBareKeyExempt(t *testing.T) {
+	tempDir := t.TempDir()
+	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
+		{"youtube.video_id", "internal/application/youtube/", "string"},
+	})
+	writeFakeBareMetadataAllowlist(t, tempDir, []string{
+		bareKeyFixturePath + " # owner=internal/capabilities/clips deadline=" +
+			bareAllowlistFutureDeadline() + " removal=migrate-to-namespaced-keys",
+	})
+	writeFakeCallerFile(t, tempDir, bareKeyFixturePath, bareKeyFixtureCaller)
+	r := freshReport()
+	ScanMetadataKeys(tempDir, &policy.Policy{}, r)
+	if len(r.Violations) != 0 {
+		t.Errorf("allowlisted bare keys must not violate; got %+v", r.Violations)
+	}
+	for _, w := range r.Warnings {
+		if containsSubHelper(w, "bare-key-residue") {
+			t.Errorf("allowlisted bare keys must not warn; got %q", w)
+		}
+	}
+}
+
+// TestScanMetadataKeys_StaleBareAllowlistRowFails — the ratchet: a row
+// whose file no longer carries a bare key is dead governance and fails
+// closed, so the allowlist cannot outlive its migration.
+func TestScanMetadataKeys_StaleBareAllowlistRowFails(t *testing.T) {
+	tempDir := t.TempDir()
+	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
+		{"youtube.video_id", "internal/application/youtube/", "string"},
+	})
+	writeFakeCallerFile(t, tempDir, "internal/infrastructure/clean_repo.go",
+		"package infrastructure\n\n"+
+			"import \"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset\"\n\n"+
+			"func get(a *asset.Asset) string { return a.GetMetadataString(\"youtube.video_id\") }\n")
+	writeFakeBareMetadataAllowlist(t, tempDir, []string{
+		"internal/infrastructure/clean_repo.go # owner=internal/capabilities/clips deadline=" +
+			bareAllowlistFutureDeadline() + " removal=migrate-to-namespaced-keys",
+	})
+	r := freshReport()
+	ScanMetadataKeys(tempDir, &policy.Policy{}, r)
+	found := 0
+	for _, v := range r.Violations {
+		if v.Rule == metadataKeyScannerRule &&
+			v.MatchedRule == "bare_key_allowlist_stale" {
+			found++
+		}
+	}
+	if found != 1 {
+		t.Errorf("expected exactly 1 bare_key_allowlist_stale violation; got %d", found)
+	}
+}
+
+// TestScanMetadataKeys_ExpiredBareAllowlistDeadlineFails — the deadline
+// is enforced, not decorative: a passed date fails closed and
+// short-circuits the walk.
+func TestScanMetadataKeys_ExpiredBareAllowlistDeadlineFails(t *testing.T) {
+	tempDir := t.TempDir()
+	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
+		{"youtube.video_id", "internal/application/youtube/", "string"},
+	})
+	writeFakeBareMetadataAllowlist(t, tempDir, []string{
+		bareKeyFixturePath + " # owner=internal/capabilities/clips deadline=" +
+			bareAllowlistPastDeadline() + " removal=migrate-to-namespaced-keys",
+	})
+	writeFakeCallerFile(t, tempDir, bareKeyFixturePath, bareKeyFixtureCaller)
+	r := freshReport()
+	ScanMetadataKeys(tempDir, &policy.Policy{}, r)
+	found := 0
+	for _, v := range r.Violations {
+		if v.Rule == metadataKeyScannerRule &&
+			v.MatchedRule == "bare_key_allowlist_deadline_expired" {
+			found++
+		}
+	}
+	if found != 1 {
+		t.Errorf("expected exactly 1 bare_key_allowlist_deadline_expired violation; got %d", found)
+	}
+	if len(r.Violations) != 1 {
+		t.Errorf("an expired deadline must short-circuit the walk; got %d violations", len(r.Violations))
+	}
+}
+
+// TestScanMetadataKeys_IncompleteBareAllowlistRowFails — every row must
+// carry owner, deadline and removal; a partial row is not an exemption.
+func TestScanMetadataKeys_IncompleteBareAllowlistRowFails(t *testing.T) {
+	tempDir := t.TempDir()
+	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
+		{"youtube.video_id", "internal/application/youtube/", "string"},
+	})
+	writeFakeBareMetadataAllowlist(t, tempDir, []string{
+		bareKeyFixturePath + " # owner=internal/capabilities/clips deadline=" + bareAllowlistFutureDeadline(),
+	})
+	writeFakeCallerFile(t, tempDir, bareKeyFixturePath, bareKeyFixtureCaller)
+	r := freshReport()
+	ScanMetadataKeys(tempDir, &policy.Policy{}, r)
+	found := 0
+	for _, v := range r.Violations {
+		if v.Rule == metadataKeyScannerRule &&
+			v.MatchedRule == "bare_key_allowlist_entry_incomplete" {
+			found++
+		}
+	}
+	if found != 1 {
+		t.Errorf("expected exactly 1 bare_key_allowlist_entry_incomplete violation; got %d", found)
 	}
 }
 

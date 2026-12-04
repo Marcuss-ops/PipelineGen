@@ -85,6 +85,7 @@ func (s finalJobSegmentStats) timing() segment.SegmentPrepTiming {
 			SegmentID:    window.segmentID,
 			SourceSHA256: window.sourceSHA,
 			Normalized:   window.normalized,
+			Reason:       window.reason,
 			Path:         window.path,
 			Frames:       window.frames,
 			DownloadMS:   window.downloadMS,
@@ -197,8 +198,12 @@ type finalJobSegmentWindow struct {
 	// normalized records that the encoder rebuilt the delivery geometry for this
 	// window (resolution, frame rate, chroma). It distinguishes a slow scale from
 	// a slow cut without a second probe.
-	normalized   bool
-	path         string
+	normalized bool
+	path       string
+	// reason names the fact that blocked the cheapest lane for this window.
+	// Empty on a reused, cached, copied or derived window: those did not fall
+	// back, so there is nothing to explain.
+	reason       string
 	frames       int64
 	downloadMS   int64
 	copyMS       int64

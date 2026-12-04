@@ -43,6 +43,11 @@ type LocalizedRenderInput struct {
 	ClipAssetID    string `json:"clip_asset_id,omitempty"`
 	ClipSHA256     string `json:"clip_sha256,omitempty"`
 	ClipDurationMS int64  `json:"clip_duration_ms,omitempty"`
+	// MaxDurationMS bounds the RENDER window of a narration-covered clip to the
+	// already-sealed scene duration. Without it the worker renders the whole
+	// source clip and the excess frames are discarded later (a 50s clip used for
+	// a 6–8s context beat was rendered in full, twice). Zero means "no bound".
+	MaxDurationMS int64 `json:"max_duration_ms,omitempty"`
 
 	Render   scriptpkg.VideoRenderSpec `json:"render,omitempty"`
 	Overlays []LocalizedOverlayLineage `json:"-"`

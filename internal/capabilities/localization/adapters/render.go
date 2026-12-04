@@ -295,6 +295,14 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 	// enters the tree.
 	delivery := kernelmedia.DefaultAssemblyMediaContract()
 	delivery.ID = cliprender.OutputContractVeloxAssemblyReadyV1
+	if opts.VideoOnly {
+		// A final-job visual is an assembly input, not a deliverable: audio is
+		// mixed separately into final_audio.m4a, so the clip must be certified
+		// under the video-only copy-compatible profile (no audio track,
+		// 1/90000 timescale, canonical avcC). The plan mapper drops the audio
+		// block for this profile, so nothing of the source audio is muxed.
+		delivery.ID = kernelmedia.OverlayVideoOnlyProfileID
+	}
 	delivery.Width = a.profile.Width
 	delivery.Height = a.profile.Height
 	delivery.FPS = kernelmedia.FrameRate{Num: int(plan.FPSNumerator), Den: int(plan.FPSDenominator)}
@@ -469,6 +477,11 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 		zap.Int64("total_ms", totalMS),
 	)
 
+	certified := cliprender.RenderOutcomeFacts(outcome)
+	extradataSHA256 := ""
+	if certified != nil {
+		extradataSHA256 = certified.CodecConfigSHA256
+	}
 	return localization.RenderFacts{
 		RenderJobID: clipPlan.RunID,
 		LocalPath:   outcome.OutputPath,
@@ -478,7 +491,17 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 		VideoCodec:  contract.VideoCodec,
 		AudioCodec:  contract.AudioCodec,
 		Backend:     string(outcome.Backend),
-		Metrics:     metricsMap(outcome.Metrics),
+		// The renderer's own certificate of the bytes it just produced: the
+		// exact frame window and copy readiness, so the final-job handoff can
+		// reuse a matching scene render instead of downloading and probing it.
+		FrameCount:         outcome.FrameCount,
+		DurationUS:         outcome.DurationUS,
+		ProfileID:          outcome.ProfileID,
+		CopyEligible:       outcome.CopyEligible,
+		FirstFrameKeyframe: outcome.FirstFrameKeyframe,
+		ClosedGOP:          outcome.ClosedGOP,
+		ExtradataSHA256:    extradataSHA256,
+		Metrics:            metricsMap(outcome.Metrics),
 		// Preserve the certified durable locator the render boundary
 		// returned: a consumer that only hands the clip to another machine
 		// must not require the Producer to hold or re-stat the bytes.

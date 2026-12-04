@@ -48,7 +48,7 @@ func TestCanonicalPolicyWarningBudget(t *testing.T) {
 	if err != nil {
 		t.Fatalf("load canonical policy: %v", err)
 	}
-	if p.MaxWarnings != 77 {
-		t.Fatalf("MaxWarnings=%d, want committed budget 77", p.MaxWarnings)
+	if p.MaxWarnings != 31 {
+		t.Fatalf("MaxWarnings=%d, want committed budget 31", p.MaxWarnings)
 	}
 }

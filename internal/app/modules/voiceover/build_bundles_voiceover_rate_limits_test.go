@@ -4,6 +4,7 @@ package voiceover
 import (
 	"context"
 	"errors"
+	"fmt"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -338,6 +339,53 @@ func TestRetryableTTSProvider_CircuitBreakerHalfOpenProbeFails(t *testing.T) {
 
 // TestRetryableTTSProvider_CompileTimePin verifies the adapter satisfies
 // the voiceover.TTSProvider interface at compile time.
+// TestRetryableTTSProvider_ContentErrorsNeverOpenBreaker pins Ticket 04's
+// classification rule: a 422 language/voice mismatch is a defect of ONE text,
+// not evidence that the TTS sidecar is down. Counting ten of them must leave
+// the global breaker closed, otherwise one bad scene kills the remaining 48.
+func TestRetryableTTSProvider_ContentErrorsNeverOpenBreaker(t *testing.T) {
+	recorder := &ttsCallRecorder{fallback: ttsCallResult{err: errors.New("synthesize returned 422: voice language mismatch")}}
+	provider := NewRetryableTTSProvider(recorder, config.VoiceoverConcurrencyConfig{
+		TTSMaxRetries: 1, TTSRetryBackoffMs: 1,
+		TTSCircuitBreakerThreshold: 5, TTSCircuitBreakerCooldownMs: 30_000,
+	}, zap.NewNop())
+	for i := 0; i < 10; i++ {
+		_, _ = provider.Synthesize(context.Background(), voiceover.TTSInput{Filename: fmt.Sprintf("mismatch-%02d.mp3", i)})
+	}
+	if got := provider.openedAt.Load(); got != 0 {
+		t.Fatalf("global breaker opened at %d after content errors; want closed", got)
+	}
+}
+
+// TestTTSCircuitBreakerOpenCarriesRemainingCooldown pins Ticket 04's retry
+// contract: the open breaker error must let the caller wait for the half-open
+// probe instead of burning all three attempts inside the 30s cooldown.
+func TestTTSCircuitBreakerOpenCarriesRemainingCooldown(t *testing.T) {
+	recorder := &ttsCallRecorder{fallback: ttsCallResult{err: errors.New("connection refused")}}
+	provider := NewRetryableTTSProvider(recorder, config.VoiceoverConcurrencyConfig{
+		TTSMaxRetries: 1, TTSRetryBackoffMs: 1,
+		TTSCircuitBreakerThreshold: 1, TTSCircuitBreakerCooldownMs: 30_000,
+	}, zap.NewNop())
+	if _, err := provider.Synthesize(context.Background(), voiceover.TTSInput{Filename: "down.mp3"}); err == nil {
+		t.Fatal("infrastructure failure must open the breaker")
+	}
+
+	_, err := provider.Synthesize(context.Background(), voiceover.TTSInput{Filename: "rejected.mp3"})
+	if !errors.Is(err, ErrTTSCircuitBreakerOpen) {
+		t.Fatalf("err=%v, want ErrTTSCircuitBreakerOpen", err)
+	}
+	var after retry.RetryAfterError
+	if !errors.As(err, &after) {
+		t.Fatal("open-breaker error must implement retry.RetryAfterError")
+	}
+	if got := after.RetryAfterDuration(); got <= 0 || got > 30*time.Second {
+		t.Fatalf("retry-after=%s, want in (0, 30s]", got)
+	}
+	if !isRetryableVoiceoverTTS(err) {
+		t.Fatal("open breaker must be retryable BY WAITING, not terminal")
+	}
+}
+
 func TestRetryableTTSProvider_CompileTimePin(t *testing.T) {
 	// This test exists so the test file imports the type and the
 	// compile-time var _ pin in the production file catches drift.

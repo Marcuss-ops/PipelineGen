@@ -1,0 +1,255 @@
+{
+  "url": "https://www.youtube.com/watch?v=4F_YorXCjYA",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "destination": {
+    "folder_id": "1fxsFu42RLgKcCjdMcMAv6qNFJjCotogd",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "05:09",
+      "end": "05:24",
+      "name": "Andare a cena con Riina vs farsi manipolare",
+      "category": "hook",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "La metafora netta sul confine tra intervistare il crimine e diventarne uno strumento manipolato.",
+      "topics": [
+        "Cena Riina manipolazione fonti giornalismo"
+      ]
+    },
+    {
+      "start": "06:43",
+      "end": "06:58",
+      "name": "Ranucci costruisce l'alibi a chi gli ha messo la bomba",
+      "category": "hook",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Il paradosso umano dell'inchiesta: la vittima aiuta inconsapevolmente il mandante a crearsi un alibi.",
+      "topics": [
+        "Ranucci collabora Lavitola alibi bomba insaputa"
+      ]
+    },
+    {
+      "start": "09:11",
+      "end": "09:24",
+      "name": "Il piano di Lavitola: grande rumore, piccolo reato",
+      "category": "hook",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Il calcolo iniziale dietro l'attentato: ottenere il massimo clamore mediatico rischiando solo un'accusa minore.",
+      "topics": [
+        "Reato danneggiamento strage procura locale rumore mediatico"
+      ]
+    },
+    {
+      "start": "23:40",
+      "end": "23:55",
+      "name": "Perché la camorra ha fatto la spia",
+      "category": "hook",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Il motivo pragmatico per cui i clan hanno consegnato gli esecutori ai magistrati.",
+      "topics": [
+        "Camorra vende banda antimafia maxi blitz"
+      ]
+    },
+    {
+      "start": "33:27",
+      "end": "33:40",
+      "name": "Traditi in carcere senza nemmeno le sigarette",
+      "category": "hook",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Il crollo delle certezze del commando in cella quando scoprono di essere stati scaricati dal mandante.",
+      "topics": [
+        "Lavitola collabora bombaroli carcere sigarette"
+      ]
+    },
+    {
+      "start": "45:35",
+      "end": "45:50",
+      "name": "Un attentato low-cost da meno di 15.000 euro",
+      "category": "hook",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Il retroscena economico dell'operazione: un attentato organizzato al massimo ribasso con poche migliaia di euro.",
+      "topics": [
+        "Errore Lavitola 100000 euro attentato 15000 euro"
+      ]
+    },
+    {
+      "start": "46:04",
+      "end": "46:18",
+      "name": "Il ricatto psicologico su Ranucci",
+      "category": "hook",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "L'ultima carta giocata da Lavitola: contare sulla difesa di Ranucci per evitare l'accusa di essersi messo la bomba da solo.",
+      "topics": [
+        "Ranucci protezione Lavitola sospetto auto-attentato"
+      ]
+    },
+    {
+      "start": "04:41",
+      "end": "05:37",
+      "name": "Il confine tra rapporto con le fonti e manipolazione",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Saviano analizza il cortocircuito tra Ranucci e Lavitola: un conto e' dialogare con fonti criminali per conoscere i fatti, un altro e' subire una manipolazione che travalica i perimetri professionali.",
+      "topics": [
+        "Rapporto fonti giornalismo d'inchiesta manipolazione Riina Eichmann Valter Lavitola Sigfrido Ranucci"
+      ]
+    },
+    {
+      "start": "05:37",
+      "end": "06:35",
+      "name": "Il presunto movente di Lavitola: blindare Report e Ranucci",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Dalle carte emerge il tentativo di Lavitola di rendere Report inattaccabile e Ranucci insostituibile proprio attraverso lo shock mediatico dell'attentato.",
+      "topics": [
+        "Valter Lavitola movente attentato Report Sigfrido Ranucci inattaccabile ruolo produttore carte giudiziarie"
+      ]
+    },
+    {
+      "start": "06:35",
+      "end": "07:31",
+      "name": "Ranucci costruisce inconsapevolmente l'alibi a Lavitola",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Durante le perquisizioni, Ranucci, ignaro del ruolo dell'amico e convinto di un'ingiustizia, collabora con Lavitola aiutandolo a giustificare la sua presenza nei pressi della villetta.",
+      "topics": [
+        "Perquisizione GIP Ranucci alibi Valter Lavitola sopralluogo casa Torvaianica buona fede"
+      ]
+    },
+    {
+      "start": "08:30",
+      "end": "09:26",
+      "name": "Il calcolo giudiziario sbagliato di Lavitola sulla DDA",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Lavitola era convinto che l'attentato sarebbe stato derubricato a semplice danneggiamento presso la procura locale, evitando l'intervento dell'Antimafia.",
+      "topics": [
+        "Valter Lavitola DDA aggravante mafiosa Procura Pomezia reato danneggiamento strage"
+      ]
+    },
+    {
+      "start": "14:15",
+      "end": "15:14",
+      "name": "L'avvocato Sergio Cola e l'indizio decisivo sul mandante",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Il ricorso al celebre penalista Sergio Cola - difensore storico di Lavitola e fuori portata economica per la banda - permette agli inquirenti di risalire al livello superiore.",
+      "topics": [
+        "Avvocato Sergio Cola Mario Fabrocino Tony Colombo Valter Lavitola banda esecutori parcella"
+      ]
+    },
+    {
+      "start": "16:36",
+      "end": "17:36",
+      "name": "Come i Carabinieri hanno piazzato le microspie nel basso",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Saviano spiega le modalita' tecniche e investigative con cui i Carabinieri hanno riempito di microspie l'abitazione sorvegliata del bombarolo Antonio Passariello.",
+      "topics": [
+        "Microspie cimici Carabinieri Antonio Passariello telecamere ventose batteria infiltrazioni"
+      ]
+    },
+    {
+      "start": "23:25",
+      "end": "24:09",
+      "name": "Perché la camorra ha venduto gli attentatori ai PM",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "I clan locali hanno denunciato il commando ai magistrati per disinnescare il rischio di un maxi-blitz dell'Antimafia causato da un'azione non autorizzata.",
+      "topics": [
+        "Camorra Avellino Cava Totore delazione antimafia maxi blitz dissociazione"
+      ]
+    },
+    {
+      "start": "28:54",
+      "end": "29:54",
+      "name": "Perché i bombaroli si vantavano al bar e l'enigma della scorta",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Raccontare l'attentato serviva agli esecutori per accrescere il proprio prestigio criminale, ma resta il mistero di come non abbiano notato la scorta di Ranucci.",
+      "topics": [
+        "Vanterie bar reputazione criminale piazze spaccio scorta Sigfrido Ranucci appostamento"
+      ]
+    },
+    {
+      "start": "32:40",
+      "end": "33:40",
+      "name": "La resa dei conti nelle celle cimiciate",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Messi nella stessa cella intercettata, gli esecutori passano dall'applaudire il presunto silenzio di Lavitola al panico di essere stati traditi e abbandonati senza soldi.",
+      "topics": [
+        "Celle cimiciate intercettazioni carcere Pellegrino Valter Lavitola collaborazione sigarette"
+      ]
+    },
+    {
+      "start": "33:50",
+      "end": "34:50",
+      "name": "Il patto carcerario tra Clesio Tavares e Lavitola",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Saviano ricostruisce il debito di protezione nato in cella tra il camerunense Clesio e Lavitola, smontando le bizzarre giustificazioni rese dal faccendiere ai giudici.",
+      "topics": [
+        "Clesio Tavares Gomez Valter Lavitola carcere protezione Barcellona mitomania"
+      ]
+    },
+    {
+      "start": "37:27",
+      "end": "38:27",
+      "name": "Il doppio gioco di Lavitola: costruire Ranucci per poi venderlo",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Secondo il modus operandi storico dei faccendieri, Lavitola puntava a costruire Ranucci politicamente per ricattare il sistema e rivendersi all'occorrenza le informazioni.",
+      "topics": [
+        "Valter Lavitola manipolazione politica candidatura Ranucci Gianni Letta Berlusconi Prodi Fini"
+      ]
+    },
+    {
+      "start": "43:39",
+      "end": "44:35",
+      "name": "Perché un manipolatore esperto si è affidato a degli sprovveduti",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Lavitola non poteva contattare direttamente i sicari e si e' fidato dell'intermediario Clesio, convinto che la pista dei falsi albanesi avrebbe fermato l'indagine a Pomezia.",
+      "topics": [
+        "Valter Lavitola Clesio Tavares Gomez arroganza errore operativo Pomezia depistaggio albanesi"
+      ]
+    },
+    {
+      "start": "45:29",
+      "end": "46:20",
+      "name": "Un attentato low-cost da 15.000 euro e il ricatto morale",
+      "category": "podcast",
+      "source_title": "Attentato Ranucci: rispondo alle vostre domande in diretta",
+      "source_channel": "Roberto Saviano",
+      "summary": "Senza disporre di grandi capitali, Lavitola ha finanziato un'operazione al ribasso da meno di 15.000 euro, convinto che Ranucci lo avrebbe difeso per evitare il sospetto di auto-attentato.",
+      "topics": [
+        "Budget attentato 15000 euro arroganza Valter Lavitola ricatto morale Sigfrido Ranucci"
+      ]
+    }
+  ]
+}

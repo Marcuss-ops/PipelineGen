@@ -15,7 +15,6 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
-	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	segment "github.com/Marcuss-ops/PipelineGen/internal/kernel/media/finaljob"
 )
 
@@ -85,14 +84,17 @@ func (p *SegmentPreparer) fragmentCacheKey(request segment.VideoSegmentRequest, 
 	// The placement tag is part of the work identity: a tagged re-prepare must
 	// produce its own object, never the untagged bytes that caused the
 	// collision. Without it, the r58-r62 retry was answered by the cache and the
-	// "same bytes, another placement" guard fired every time.
-	return digest.SHA256String(fmt.Sprintf("v%d|%s|%s|%d|%d|%s|%s", finalJobFragmentFormatVersion, finalJobSegmentProfile, strings.ToLower(sourceSHA), request.SourceInUS, request.FrameCount, policy, request.PlacementTag))
+	// "same bytes, another placement" guard fired every time. The handoff avcC
+	// is part of it for the same reason: the same window produces different
+	// bytes per identity, and only a fragment carrying THIS handoff's identity
+	// can be placed in this assembly.
+	return digest.SHA256String(fmt.Sprintf("v%d|%s|%s|%d|%d|%s|%s|%s", finalJobFragmentFormatVersion, finalJobSegmentProfile, strings.ToLower(sourceSHA), request.SourceInUS, request.FrameCount, policy, request.PlacementTag, finalJobFragmentExtradata(request)))
 }
 
 // cachedFragment returns the path and certified identity of a previously
 // prepared fragment. Its first use in this process is checked against bytes;
 // later checks use the kernel verifier's size/mtime invalidation rule.
-func (p *SegmentPreparer) cachedFragment(key string, frameCount, durationUS int64) (string, string, int64, bool) {
+func (p *SegmentPreparer) cachedFragment(key string, frameCount, durationUS int64, extradata string) (string, string, int64, bool) {
 	if p.cacheDir == "" || len(key) < 2 {
 		return "", "", 0, false
 	}
@@ -109,11 +111,11 @@ func (p *SegmentPreparer) cachedFragment(key string, frameCount, durationUS int6
 		entry.FrameCount != frameCount || entry.DurationUS != durationUS {
 		return "", "", 0, false
 	}
-	// A fragment is only reusable when the bytes carry the canonical decoder
+	// A fragment is only reusable when the bytes carry THIS handoff's decoder
 	// configuration. Entries written before that identity was recorded (or by a
 	// build that accepted a packet copy of a foreign SPS/PPS) cannot answer for
 	// the contract, so they are a miss and get regenerated.
-	if !strings.EqualFold(entry.ExtradataSHA256, kernelmedia.CanonicalVideoExtradataSHA256) {
+	if !strings.EqualFold(entry.ExtradataSHA256, finalJobNormalizeExtradata(extradata)) {
 		return "", "", 0, false
 	}
 	path := base + ".mp4"
@@ -130,7 +132,7 @@ func (p *SegmentPreparer) cachedFragment(key string, frameCount, durationUS int6
 
 // storeFragment keeps a certified fragment for the next run. Failures are
 // silent: the cache is an optimization and must never fail a render.
-func (p *SegmentPreparer) storeFragment(key, path, sha string, size, frameCount, durationUS int64) {
+func (p *SegmentPreparer) storeFragment(key, path, sha string, size, frameCount, durationUS int64, extradata string) {
 	if p.cacheDir == "" || len(key) < 2 {
 		return
 	}
@@ -174,7 +176,7 @@ func (p *SegmentPreparer) storeFragment(key, path, sha string, size, frameCount,
 	}
 	payload, err := json.Marshal(finalJobFragmentCacheEntry{
 		SHA256: strings.ToLower(sha), SizeBytes: size, FrameCount: frameCount, DurationUS: durationUS, ProfileID: finalJobSegmentProfile,
-		ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+		ExtradataSHA256: finalJobNormalizeExtradata(extradata),
 	})
 	if err != nil {
 		return

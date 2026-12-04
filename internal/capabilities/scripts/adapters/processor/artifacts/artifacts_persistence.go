@@ -21,8 +21,10 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/driveurl"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	domainScript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 	filesystem "github.com/Marcuss-ops/PipelineGen/internal/platform/filesystem"
 )
 
@@ -326,28 +328,39 @@ func persistLocalFinalVideoArtifact(jobID string, result *domainScript.Generatio
 	}
 	return job.Artifact{
 		ID: jobID + ":final_video", Kind: job.ArtifactKindFinalVideo,
-		Path: videoPath, Filename: finalVideoFilename(result.Title),
+		Path: videoPath, Filename: finaljob.FinalVideoFilename(result.Title),
 		MIMEType: "video/mp4", SizeBytes: info.Size(), SHA256: videoSHA,
 		Required: true, DriveLanguage: language, ArtifactMetadata: metadata,
 	}, nil
 }
 
-// persistRemoteFinalVideoArtifact registers the downloaded composite master.
-// An empty path with a downloadable URL is a hard failure; an empty opaque URL
+// persistRemoteFinalVideoArtifact registers the composite master. An empty path
+// with a verified direct Drive delivery is the published artifact; an empty
+// path with only a downloadable URL is a hard failure; an empty opaque receipt
 // carries no artifact. The bool reports whether an artifact was produced.
 func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.GenerationResult, language string, publishToDrive bool) (job.Artifact, bool, error) {
 	remote := result.RemoteFinalVideo
 	artifactPath := strings.TrimSpace(remote.Path)
 	if artifactPath == "" {
-		if strings.EqualFold(strings.TrimSpace(remote.DeliveryStatus), "SUCCEEDED") && strings.TrimSpace(remote.DriveFileID) != "" && isHTTPArtifactURL(remote.ArtifactURL) {
-			if remote.SizeBytes <= 0 || !validSHA256(remote.SHA256) {
-				return job.Artifact{}, false, fmt.Errorf("artifacts_persistence: prepublished remote final video %s lacks verified size or sha256", remote.JobID)
+		if finalVideoPublishedDirectly(remote) {
+			// The Master delivered this exact artifact to Drive, so the Producer
+			// holds only the certified identity. The receipt's locator is not the
+			// test: a Master may report the delivery without an artifact URL, or
+			// with a Drive-scheme locator, and requiring HTTPS here silently
+			// dropped the deliverable from the manifest after a successful
+			// direct delivery.
+			driveLink := strings.TrimSpace(remote.ArtifactURL)
+			if !isDriveArtifactURL(driveLink) {
+				// A Master artifact locator is not this file's address: it is a
+				// transfer URL that expires with the job. Derive the canonical
+				// Drive link from the identity the receipt certified.
+				driveLink = driveurl.FileURLFromID(strings.TrimSpace(remote.DriveFileID))
 			}
 			metadata := map[string]any{
 				"remote_job_id":                          remote.JobID,
 				"artifact_url":                           remote.ArtifactURL,
 				"drive_file_id":                          remote.DriveFileID,
-				"drive_link":                             remote.ArtifactURL,
+				"drive_link":                             driveLink,
 				"delivery_status":                        "SUCCEEDED",
 				finalization.DrivePublicationMetadataKey: finalization.DrivePublicationPublished,
 			}
@@ -356,11 +369,14 @@ func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.Generati
 			}
 			return job.Artifact{
 				ID: jobID + ":final_video", Kind: job.ArtifactKindFinalVideo,
-				Filename: finalVideoFilename(result.Title), MIMEType: "video/mp4",
+				Filename: finaljob.FinalVideoFilename(result.Title), MIMEType: "video/mp4",
 				SizeBytes: remote.SizeBytes, SHA256: strings.ToLower(strings.TrimSpace(remote.SHA256)),
+				// Required stays false: a required artifact must carry a local
+				// path, and this one exists only on Drive. The broker recognizes
+				// the published identity instead of staging bytes.
 				Required: false, DriveLanguage: language,
-				RemoteFileID: remote.DriveFileID, RemoteWebViewLink: remote.ArtifactURL,
-				DriveFileID: remote.DriveFileID, DriveLink: remote.ArtifactURL,
+				RemoteFileID: remote.DriveFileID, RemoteWebViewLink: driveLink,
+				DriveFileID: remote.DriveFileID, DriveLink: driveLink,
 				ArtifactMetadata: metadata,
 			}, true, nil
 		}
@@ -404,10 +420,23 @@ func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.Generati
 	}
 	return job.Artifact{
 		ID: jobID + ":final_video", Kind: job.ArtifactKindFinalVideo,
-		Path: artifactPath, Filename: finalVideoFilename(result.Title),
+		Path: artifactPath, Filename: finaljob.FinalVideoFilename(result.Title),
 		MIMEType: "video/mp4", SizeBytes: info.Size(), SHA256: videoSHA,
 		Required: true, DriveLanguage: language, ArtifactMetadata: metadata,
 	}, true, nil
+}
+
+// finalVideoPublishedDirectly reports whether the receipt is a verified direct
+// Drive delivery of the composite: the Master published the exact bytes this
+// receipt certifies, and no Producer-side download/upload remains.
+func finalVideoPublishedDirectly(remote *domainScript.RemoteFinalVideoArtifact) bool {
+	if remote == nil || !strings.EqualFold(strings.TrimSpace(remote.DeliveryStatus), "SUCCEEDED") {
+		return false
+	}
+	if strings.TrimSpace(remote.DriveFileID) == "" || remote.SizeBytes <= 0 || !validSHA256(remote.SHA256) {
+		return false
+	}
+	return true
 }
 
 func validSHA256(value string) bool {
@@ -488,33 +517,20 @@ func workspaceOutputDir(tempRoot, jobID string) string {
 	return filepath.Join(tempRoot, "pipelinegen", "jobs", jobID, "output")
 }
 
+// isDriveArtifactURL reports whether a locator already IS the published Drive
+// file. Anything else (including the Master's own artifact URL) is a transfer
+// address, not a durable Drive identity.
+func isDriveArtifactURL(raw string) bool {
+	lower := strings.ToLower(strings.TrimSpace(raw))
+	return strings.Contains(lower, "//drive.google.com/") ||
+		strings.Contains(lower, "//drive.usercontent.google.com/") ||
+		strings.Contains(lower, "//docs.google.com/")
+}
+
 // isHTTPArtifactURL reports whether the Master receipt points at bytes the
 // Producer must download. Drive URLs are already published; empty or opaque
 // URLs carry no downloadable artifact.
 func isHTTPArtifactURL(raw string) bool {
 	lower := strings.ToLower(strings.TrimSpace(raw))
 	return strings.HasPrefix(lower, "https://") || strings.HasPrefix(lower, "http://")
-}
-
-// finalVideoFilename gives the composite a human-readable Drive name while
-// keeping it filesystem-safe. It falls back to output_name, then title.
-func finalVideoFilename(names ...string) string {
-	name := ""
-	for _, candidate := range names {
-		if strings.TrimSpace(candidate) != "" {
-			name = strings.TrimSpace(candidate)
-			break
-		}
-	}
-	if name == "" {
-		name = "final_video"
-	}
-	name = strings.NewReplacer(
-		"/", "-", "\\", "-", ":", "-", "*", "-", "?", "-",
-		"\"", "-", "<", "-", ">", "-", "|", "-",
-	).Replace(name)
-	if !strings.HasSuffix(strings.ToLower(name), ".mp4") {
-		name += ".mp4"
-	}
-	return name
 }

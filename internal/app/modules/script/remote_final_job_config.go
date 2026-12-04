@@ -66,7 +66,13 @@ func finalJobDriveDeliveryRequested(req scriptgen.GenerateRequest) bool {
 	return req.PublishFinalVideoToDrive || strings.TrimSpace(req.Render.DriveFolderID) != ""
 }
 
-func attachFinalJobDriveDeliveryPlan(prepare *scriptgen.FinalJobPrepareV1, requested bool) {
+// attachFinalJobDriveDeliveryPlan tells the Master WHERE to deliver the
+// composite when this job asked for a Drive copy. The destination id is the
+// deployment-wide provider identity; the folder and filename are the per-job
+// facts. Without them the Master would deposit the file in the destination root
+// instead of the folder this run's own publisher resolves, which is exactly why
+// the direct delivery could not replace the Master→Producer→Drive double hop.
+func attachFinalJobDriveDeliveryPlan(prepare *scriptgen.FinalJobPrepareV1, req scriptgen.GenerateRequest, result *scriptgen.GenerateResult, requested bool) {
 	if prepare == nil || !requested {
 		return
 	}
@@ -75,10 +81,29 @@ func attachFinalJobDriveDeliveryPlan(prepare *scriptgen.FinalJobPrepareV1, reque
 		return
 	}
 	retryBudget := 3
+	title := ""
+	if result != nil {
+		title = result.Title
+	}
+	// A render-only PREPARE makes the Master replace the whole delivery
+	// envelope with {"render_only": true}, so the plan below would never be
+	// persisted and the composite would fall back to the Producer's own
+	// publication. Attaching a plan is exactly the statement that this job
+	// has an external delivery target, so the marker must be cleared.
+	prepare.RenderOnly = false
 	prepare.DeliveryPlan = []scriptgen.FinalJobDeliveryPlanEntryV1{{
 		DestinationID: destinationID,
 		Priority:      0,
 		RetryBudget:   &retryBudget,
+		// render.drive_folder_id is the job's artifact root: the deferred
+		// publisher pins it as the video's resolved folder, so the Master must
+		// use the same one for the delivery to be equivalent.
+		FolderID:      strings.TrimSpace(req.Render.DriveFolderID),
+		SubfolderName: strings.TrimSpace(req.Render.DriveSubfolderName),
+		// The manifest and the delivery plan must name the file identically,
+		// otherwise the published Drive file cannot be matched to the run's
+		// certified artifact.
+		Filename: scriptgen.FinalVideoFilename(title, req.Title),
 	}}
 }
 

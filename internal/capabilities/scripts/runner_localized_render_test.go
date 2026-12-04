@@ -271,7 +271,14 @@ func TestRunner_LocalizedRenderFanout_SourceClipScenesDispatches(t *testing.T) {
 	final := awaitCompletion(t, repo, runID, 5*time.Second)
 	require.Equal(t, RunStatusCompleted, final.Status, final.ErrorMessage)
 
-	require.Len(t, enq.snapshot(), 3, "source-clip scenes should be rendered locally")
+	// Ticket 02 coalescing: the three narrated scenes reuse the same source
+	// clip, language and (subtitle-suppressed) render spec, so they share ONE
+	// bounded render at the largest scene window. The artifact is still fanned
+	// out to every scene, so the run records one produced video per scene.
+	require.Len(t, enq.snapshot(), 1, "same-clip no-subtitle scenes share one bounded render")
+	require.Equal(t, int64(2000), enq.snapshot()[0].MaxDurationMS, "the shared render must use the largest scene window")
+	require.NotNil(t, final.Result, "run result must be populated")
+	require.Len(t, final.Result.LocalizedRenders, 3, "every scene must still receive the shared artifact")
 }
 
 // TestRunner_LocalizedRenderFanout_RecordsLocalVideo verifies the runner

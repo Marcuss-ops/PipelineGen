@@ -13,9 +13,9 @@
 // youtubetypes. The contract tests follow the marshal site:
 //
 //   - Input shape: monitor.ExtractionIntent (monitor-package DTO).
-//     monitor.ExtractionSegment is a type alias for ytdomain.Segment
-//     (godlike/06 SSOT), so the input fixture drops the explicit
-//     ytdomain import in favour of the canonical monitor-owned alias.
+//     monitor.ExtractionSegment is the monitor-owned mirror of
+//     ytdomain.Segment; the adapter translates field by field at
+//     this boundary, so the input fixture stays inside monitor.
 //   - Output shape: youtubetypes.ExtractRequest (the marshaled
 //     payload the broker hands to the youtube_clip.extract job
 //     handler). The marshal correctness is verified by asserting on
@@ -25,8 +25,8 @@ package monitoradapter
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
-	"reflect"
 	"strings"
 	"testing"
 
@@ -139,7 +139,7 @@ func extractIntentFixture() monitor.ExtractionIntent {
 				Hook:             "test hook",
 				QualityScore:     0.92,
 				SearchVisibility: "medium",
-				Texts: []youtubetypes.LocalizedClipText{
+				Texts: []monitor.LocalizedClipText{
 					{
 						LanguageCode: "en",
 						SourceType:   "description",
@@ -262,18 +262,20 @@ func TestExtractionIntentAdapter_HappyPath_TranslationLocksAndCursorOmits(t *tes
 	if len(payload.Segments) != len(intent.Segments) {
 		t.Errorf("Payload.Segments len = %d, want %d", len(payload.Segments), len(intent.Segments))
 	}
-	// translateSegments invariant: field-by-field copy preserves
-	// every readable field on the segment (alias identity makes
-	// this trivially true today; the assert pins a future drift
-	// where ExtractionSegment and youtubetypes.Segment diverge).
-	//
-	// Uses reflect.DeepEqual instead of field-by-field assertions
-	// because both sides are the same type (type alias) — a single
-	// DeepEqual catches any field that was silently zeroed.
+	// translateSegments invariant: the boundary translation preserves every
+	// readable field. The two DTOs are deliberately distinct types now, so
+	// the comparison is on their JSON projection: identical field names and
+	// tags must produce identical bytes, and a dropped or renamed field is a
+	// mismatch even when both structs would print the same.
 	for i, seg := range intent.Segments {
-		if !reflect.DeepEqual(payload.Segments[i], seg) {
-			t.Errorf("Payload.Segments[%d] DeepEqual mismatch:\n  got:  %+v\n  want: %+v",
-				i, payload.Segments[i], seg)
+		gotJSON, gotErr := json.Marshal(payload.Segments[i])
+		wantJSON, wantErr := json.Marshal(seg)
+		if gotErr != nil || wantErr != nil {
+			t.Fatalf("Payload.Segments[%d] marshal: got err=%v want err=%v", i, gotErr, wantErr)
+		}
+		if string(gotJSON) != string(wantJSON) {
+			t.Errorf("Payload.Segments[%d] JSON mismatch:\n  got:  %s\n  want: %s",
+				i, gotJSON, wantJSON)
 		}
 	}
 	if payload.Destination == nil {

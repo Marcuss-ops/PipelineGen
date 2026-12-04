@@ -168,6 +168,14 @@ var MediaDuplicateIndexCleanupDDL string
 //go:embed 019_media_autovacuum_hot_tables.sql
 var MediaAutovacuumHotTablesDDL string
 
+// MediaLocalizedRenderReuseCopyCertificateDDL is the verbatim DDL of
+// 020_localized_render_reuse_copy_certificate.sql — the copy-readiness
+// certificate persisted beside a cached localized render, so a warm run can
+// reuse the clip without downloading and probing it again.
+//
+//go:embed 020_localized_render_reuse_copy_certificate.sql
+var MediaLocalizedRenderReuseCopyCertificateDDL string
+
 // MediaSchemaMigrationsDDL is the verbatim DDL of
 // migrations/postgres/014_media_schema_migrations.sql — the PostgreSQL media
 // migration ledger (PLANE_INVENTORY.md D2). RunMediaMigrations creates this
@@ -226,6 +234,7 @@ var MediaSelfBootstrapMigrations = []MediaMigration{
 	{Version: 17, Filename: "017_media_autovacuum.sql", DDL: MediaAutovacuumDDL},
 	{Version: 18, Filename: "018_duplicate_index_cleanup.sql", DDL: MediaDuplicateIndexCleanupDDL},
 	{Version: 19, Filename: "019_media_autovacuum_hot_tables.sql", DDL: MediaAutovacuumHotTablesDDL},
+	{Version: 20, Filename: "020_localized_render_reuse_copy_certificate.sql", DDL: MediaLocalizedRenderReuseCopyCertificateDDL},
 }
 
 // MediaSelfBootstrapDDL is the canonical ORDERED self-bootstrap sequence for

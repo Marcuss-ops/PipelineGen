@@ -338,7 +338,14 @@ func ApplyFixedPlaybackWindow(scene *contract.Scene, clip *contract.ClipReferenc
 	if sourceDurationUS <= 0 {
 		return fmt.Errorf("original audio duration is unknown")
 	}
-	playback := scene.FixedPlayback.Normalize()
+	// Do NOT call Normalize() here: it fabricates a 5s editorial window for
+	// an all-zero policy, which would silently turn the "complete source"
+	// sentinel into a 5,000ms trim and reject clips longer than that. Only
+	// the audio-mode default belongs to this resolution step.
+	playback := *scene.FixedPlayback
+	if playback.AudioMode == "" {
+		playback.AudioMode = scriptpkg.FixedPlaybackOriginalClip
+	}
 	startUS := playback.SourceInMS * 1000
 	endUS := playback.SourceOutMS * 1000
 	if endUS == 0 {

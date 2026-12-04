@@ -17,11 +17,17 @@ package localization
 //	output_profile_hash   → OutputProfileHash  (which codec/geometry)
 //	renderer_version      → RendererVersion    (which renderer behavior)
 //	contract_version      → Version            (which plan contract)
+//	duration_ms           → DurationMS         (how much of the source plays)
+//
+// DurationMS is render content, not metadata: a narration-bounded window and a
+// full-length render of the same clip composite different bytes and must never
+// share a cache identity. It used to be excluded, which would have let the
+// 6–8s `contesto-*` window collide with the 48–50s full-length artifact.
 //
 // Fields that do NOT change the rendered bytes are deliberately excluded:
-// JobID, SceneID, ClipID, SourceAssetID, SourceLanguage, the track IDs,
-// DurationMS, and Priority are identity/editorial metadata, not render
-// content. plan.Fingerprint itself is the output, never an input.
+// JobID, SceneID, ClipID, SourceAssetID, SourceLanguage, the track IDs, and
+// Priority are identity/editorial metadata, not render content.
+// plan.Fingerprint itself is the output, never an input.
 //
 // Same inputs → same fingerprint, so a re-run can skip translate/ASS/render/
 // upload when nothing changed. Parts are joined with a NUL byte so adjacent
@@ -59,6 +65,11 @@ func Fingerprint(plan LocalizedClipPlan) string {
 		clipEffectsFingerprint(plan),
 		subtitleStyleFingerprint(plan),
 		overlayFingerprint(plan),
+		fmt.Sprintf("duration-ms:%d", plan.DurationMS),
+		// A video-only final-job render has different bytes (no audio track)
+		// from the same window rendered for the local lane: it can never share
+		// a cache identity with it.
+		fmt.Sprintf("video-only:%t", plan.VideoOnly),
 		strings.TrimSpace(plan.Version),
 	}
 	return digest.Fingerprint(parts...)

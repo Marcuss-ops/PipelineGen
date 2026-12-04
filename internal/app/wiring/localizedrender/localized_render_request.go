@@ -289,7 +289,12 @@ func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.Local
 		UploadSubtitleArtifact: built.generatedSubtitles && !in.SkipDrivePublication &&
 			(in.Render.Subtitles == nil || in.Render.Subtitles.Enabled),
 		SkipDrivePublication: in.SkipDrivePublication,
-		Watermark:            built.watermark, WatermarkSpec: built.watermarkSpec,
+		MaxDurationMS:        in.MaxDurationMS,
+		// A final-job visual is an assembly input, not the deliverable: its
+		// audio is mixed separately into the final mix, so the clip is rendered
+		// video-only under the copy-compatible profile.
+		VideoOnly: in.FinalJob,
+		Watermark: built.watermark, WatermarkSpec: built.watermarkSpec,
 		Background: built.background, BackgroundMode: built.backgroundMode, BackgroundKind: built.backgroundKind,
 		BackgroundBlurPX: built.backgroundBlurPX, BackgroundZoom: built.backgroundZoom,
 		Overlays:               built.overlays,
@@ -307,8 +312,12 @@ func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.Local
 				RenderJobID: artifact.PlanRevision,
 				Reused:      artifact.Reused, RenderSource: artifact.RenderSource,
 				ClipID: artifact.ClipID, AssetID: artifact.AssetID, SHA256: artifact.SHA256, DurationMS: artifact.DurationMS,
-				DriveFolderID: artifact.DriveFolderID,
-				LocalPath:     artifact.LocalPath, Status: string(artifact.Status), Metrics: metricsMapFromJSON(artifact.MetricsJSON), StartedAt: time.Now().UTC(),
+				FrameCount: artifact.FrameCount, DurationUS: artifact.DurationUS,
+				ProfileID: artifact.ProfileID, CopyEligible: artifact.CopyEligible,
+				FirstFrameKeyframe: artifact.FirstFrameKeyframe, ClosedGOP: artifact.ClosedGOP,
+				ExtradataSHA256: artifact.ExtradataSHA256,
+				DriveFolderID:   artifact.DriveFolderID,
+				LocalPath:       artifact.LocalPath, Status: string(artifact.Status), Metrics: metricsMapFromJSON(artifact.MetricsJSON), StartedAt: time.Now().UTC(),
 			})
 		},
 	}

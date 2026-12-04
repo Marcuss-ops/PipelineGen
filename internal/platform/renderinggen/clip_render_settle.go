@@ -145,6 +145,15 @@ func (e *ClipRenderExecutor) settle(ctx context.Context, plan cliprender.ClipRen
 		Height:      uint32(a.Height),
 		FPSNum:      uint32(a.FPSNum),
 		FPSDen:      uint32(a.FPSDen),
+		// Certified copy-readiness of the exact bytes that were uploaded. A
+		// consumer that trusts this certificate skips a second download and
+		// probe; the certificate is the renderer's, not a re-derivation here.
+		FrameCount:         int64(a.FrameCount),
+		DurationUS:         int64(a.DurationUS),
+		ProfileID:          a.ProfileID,
+		CopyEligible:       a.CopyEligible,
+		FirstFrameKeyframe: a.FirstFrameKeyframe,
+		ClosedGOP:          a.ClosedGOP,
 		// Certified structural facts: the render boundary probed these on the
 		// exact bytes it uploaded, so downstream contract validation consumes
 		// them instead of guessing (the local Rust probe reports no profile).

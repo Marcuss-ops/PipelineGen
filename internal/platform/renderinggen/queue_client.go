@@ -105,7 +105,11 @@ func (c *Client) Get(ctx context.Context, id string) (renderqueue.RenderQueueJob
 	if err != nil {
 		return renderqueue.RenderQueueJob{}, fmt.Errorf("renderinggen get: %w", err)
 	}
-	return toScriptJob(job), nil
+	projected, err := toScriptJob(job)
+	if err != nil {
+		return renderqueue.RenderQueueJob{}, fmt.Errorf("renderinggen get: %w", err)
+	}
+	return projected, nil
 }
 
 func (c *Client) Children(ctx context.Context, parentID string) ([]renderqueue.RenderQueueJob, error) {
@@ -118,7 +122,11 @@ func (c *Client) Children(ctx context.Context, parentID string) ([]renderqueue.R
 	}
 	out := make([]renderqueue.RenderQueueJob, len(jobs))
 	for i := range jobs {
-		out[i] = toScriptJob(jobs[i])
+		projected, err := toScriptJob(jobs[i])
+		if err != nil {
+			return nil, fmt.Errorf("renderinggen children: job %s: %w", jobs[i].ID, err)
+		}
+		out[i] = projected
 	}
 	return out, nil
 }
@@ -136,7 +144,11 @@ func (c *Client) WaitTerminal(ctx context.Context, id string) (renderqueue.Rende
 	if err != nil {
 		return renderqueue.RenderQueueJob{}, fmt.Errorf("renderinggen wait: %w", err)
 	}
-	return toScriptJob(job), nil
+	projected, err := toScriptJob(job)
+	if err != nil {
+		return renderqueue.RenderQueueJob{}, fmt.Errorf("renderinggen wait: %w", err)
+	}
+	return projected, nil
 }
 
 // WaitProgress performs one bounded server-side long poll and returns the
@@ -151,12 +163,20 @@ func (c *Client) WaitProgress(ctx context.Context, id string) (renderqueue.Rende
 	if err != nil {
 		return renderqueue.RenderQueueJob{}, fmt.Errorf("renderinggen progress wait: %w", err)
 	}
-	return toScriptJob(job), nil
+	projected, err := toScriptJob(job)
+	if err != nil {
+		return renderqueue.RenderQueueJob{}, fmt.Errorf("renderinggen progress wait: %w", err)
+	}
+	return projected, nil
 }
 
 // toScriptJob maps a queue wire job onto the capability's typed job. It is the
 // single projection shared by Get, WaitTerminal and WaitProgress.
-func toScriptJob(job queueclient.Job) renderqueue.RenderQueueJob {
+func toScriptJob(job queueclient.Job) (renderqueue.RenderQueueJob, error) {
+	artifact, err := toScriptArtifact(job.Artifact)
+	if err != nil {
+		return renderqueue.RenderQueueJob{}, err
+	}
 	return renderqueue.RenderQueueJob{
 		ID:                    job.ID,
 		JobType:               job.JobType,
@@ -169,14 +189,14 @@ func toScriptJob(job queueclient.Job) renderqueue.RenderQueueJob {
 		RequireGPU:            job.RequireGPU,
 		State:                 string(job.State),
 		FailReason:            job.FailReason,
-		Artifact:              toScriptArtifact(job.Artifact),
+		Artifact:              artifact,
 		// Queue-owned lifecycle timestamps: the admission/service split the
 		// producer cannot observe from the artifact alone.
 		QueuedAt:    job.QueuedAt,
 		StartedAt:   job.StartedAt,
 		CompletedAt: job.CompletedAt,
 		Progress:    fromQueueProgress(job.Progress),
-	}
+	}, nil
 }
 
 // fromQueueProgress maps the queue's progress body onto the capability type.

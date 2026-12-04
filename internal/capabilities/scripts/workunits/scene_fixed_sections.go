@@ -8,6 +8,7 @@ import (
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	kernelasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -128,6 +129,10 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 			continue
 		}
 		durationMS := segment.DurationMS
+		// Only an explicit editorial duration is a playback window. An asset's
+		// total duration is the SOURCE length: promoting it here would turn an
+		// unprovenanced estimate into a caller trim and push SourceOutMS past
+		// the physical bytes (the v5 clip-originale-21 failure).
 		playbackDurationKnown := durationMS > 0
 		clips := renderunits.SceneClips(*scene)
 		if len(clips) == 0 && len(segment.ClipIDs) > 0 {
@@ -136,17 +141,32 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 			scene.Clips = []*contract.ClipReference{clip}
 			clips = scene.Clips
 		}
-		// An omitted editorial duration means the complete source asset. The
-		// canonical duration was resolved at the media boundary (probe first,
-		// provider metadata second); never invent a short playback window.
+		// An omitted editorial duration means the complete source asset. Keep
+		// the asset duration for provisional scene ordering only: the playback
+		// window stays unset (0 sentinel) so the audio compiler derives it
+		// from the certified physical duration of the probed bytes. An
+		// unprovenanced estimate (materialization WPM, generated scene) is
+		// never a trim window.
 		if durationMS <= 0 && len(clips) > 0 && clips[0] != nil {
 			if assetDuration := clips[0].AssetDuration(); assetDuration.Known() {
 				durationMS = assetDuration.DurationUS / 1000
-				playbackDurationKnown = durationMS > 0
+				// Only a fresh local probe is a certified physical duration.
+				// Provider metadata and unprovenanced values stay usable for
+				// provisional ordering but never seed a trim window.
+				playbackDurationKnown = assetDuration.Source == kernelasset.DurationProbe
 			}
 		}
 		if durationMS <= 0 {
 			durationMS = scene.DurationMS
+		}
+		// A clip record may already carry an explicit editorial cut window.
+		// That is caller data (unlike a duration estimate), so it can seed
+		// the playback window when the segment omitted duration_ms.
+		playbackInMS := int64(0)
+		if !playbackDurationKnown && len(clips) > 0 && clips[0] != nil && clips[0].SourceOutMS > clips[0].SourceInMS {
+			durationMS = clips[0].SourceOutMS
+			playbackInMS = clips[0].SourceInMS
+			playbackDurationKnown = true
 		}
 		// scene.DurationMS can be a narration/WPM estimate from materialization.
 		// When the caller omitted duration_ms and catalog metadata is not hydrated
@@ -170,7 +190,7 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 		// contract; without it the cutaway is rejected before the final render.
 		scene.FixedPlayback = &scriptpkg.FixedPlaybackPolicy{
 			AudioMode:   scriptpkg.FixedPlaybackOriginalClip,
-			SourceInMS:  0,
+			SourceInMS:  playbackInMS,
 			SourceOutMS: playbackOutMS,
 		}
 		// A cutaway must not inherit narration captions or TTS from the
@@ -183,13 +203,13 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 			if clip == nil {
 				continue
 			}
-			clip.SourceInMS = 0
-			clip.SourceOutMS = playbackOutMS
 			if playbackDurationKnown {
+				clip.SourceInMS = playbackInMS
+				clip.SourceOutMS = playbackOutMS
 				clip.DurationUS = playbackOutMS * 1000
-			}
-			if playbackDurationKnown && clip.Duration <= 0 {
-				clip.Duration = float64(durationMS) / 1000
+				if clip.Duration <= 0 {
+					clip.Duration = float64(durationMS) / 1000
+				}
 			}
 			if clipID == "" {
 				clipID = strings.TrimSpace(clip.ID)
@@ -202,10 +222,11 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 		// Preserve the clip's original audio; prepareClipAudioAssets materializes
 		// remote/Drive clip audio via ResolveClipAudioAsset before
 		// rebuildFixedMediaTiming seals the fixed-media timeline.
+		windowUS := (playbackOutMS - playbackInMS) * 1000
 		intent := capabilityaudio.AudioIntent{
 			Mode: capabilityaudio.AudioClip, ClipAssetID: clipID,
-			SourceInUS: 0, SourceDurationUS: playbackOutMS * 1000,
-			TimelineOffsetUS: 0, TimelineDurationUS: playbackOutMS * 1000,
+			SourceInUS: playbackInMS * 1000, SourceDurationUS: windowUS,
+			TimelineOffsetUS: 0, TimelineDurationUS: windowUS,
 			UseOriginalAudio: true, ProtectedOriginalAudio: true,
 		}
 		scene.Audio = intent

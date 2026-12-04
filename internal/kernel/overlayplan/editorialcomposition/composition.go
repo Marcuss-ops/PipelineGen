@@ -13,13 +13,6 @@
 // next boundary silently drops.
 package editorialcomposition
 
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"strings"
-)
-
 const (
 	// SchemaVersionV1 is the composition envelope version.
 	SchemaVersionV1 = "editorial_composition.v1"
@@ -58,11 +51,6 @@ type Window struct {
 }
 
 // EndUS returns the exclusive end of the window.
-func (w Window) EndUS() int64 { return w.StartUS + w.DurationUS }
-
-// Background modes. Inheriting the previous visual state keeps one persistent
-// photograph while new editorial content animates above it; the snapshot mode
-// is the content-addressed fallback for independent artifacts.
 const (
 	BackgroundIndependent = "independent"
 	BackgroundInherit     = "inherit_visual_state"
@@ -148,9 +136,6 @@ type MemberBase struct {
 }
 
 // Base implements Member.
-func (m *MemberBase) Base() *MemberBase { return m }
-
-// Link is the shared-choreography membership of one member.
 type Link struct {
 	GroupID string `json:"group_id"`
 	Order   int    `json:"order"`
@@ -346,98 +331,3 @@ type DateMember struct {
 // Decode strictly decodes one composition document: unknown fields and unknown
 // member kinds are errors, and the schema version is checked before any
 // semantic validation runs.
-func Decode(raw []byte) (*Composition, error) {
-	var header struct {
-		SchemaVersion string `json:"schema_version"`
-	}
-	if err := json.Unmarshal(raw, &header); err != nil {
-		return nil, fmt.Errorf("decode composition header: %w", err)
-	}
-	if header.SchemaVersion != SchemaVersionV1 {
-		return nil, &Error{Code: CodeUnsupportedSchema, Path: "schema_version", Detail: header.SchemaVersion}
-	}
-	decoder := json.NewDecoder(bytes.NewReader(raw))
-	decoder.DisallowUnknownFields()
-	var wire struct {
-		SchemaVersion string            `json:"schema_version"`
-		CompositionID string            `json:"composition_id"`
-		SceneID       string            `json:"scene_id"`
-		Window        Window            `json:"window"`
-		Background    *Background       `json:"background,omitempty"`
-		Chapter       *Chapter          `json:"chapter,omitempty"`
-		Members       []json.RawMessage `json:"members"`
-	}
-	if err := decoder.Decode(&wire); err != nil {
-		return nil, &Error{Code: CodeUnknownField, Path: "composition", Detail: err.Error()}
-	}
-	composition := &Composition{
-		SchemaVersion: wire.SchemaVersion,
-		CompositionID: wire.CompositionID,
-		SceneID:       wire.SceneID,
-		Window:        wire.Window,
-		Background:    wire.Background,
-		Chapter:       wire.Chapter,
-		Members:       make([]Member, 0, len(wire.Members)),
-	}
-	for index, memberRaw := range wire.Members {
-		member, err := decodeMember(memberRaw)
-		if err != nil {
-			return nil, fmt.Errorf("members[%d]: %w", index, err)
-		}
-		composition.Members = append(composition.Members, member)
-	}
-	return composition, nil
-}
-
-func decodeMember(raw json.RawMessage) (Member, error) {
-	var header struct {
-		Kind string `json:"kind"`
-	}
-	if err := json.Unmarshal(raw, &header); err != nil {
-		return nil, &Error{Code: CodeUnknownMemberKind, Path: "kind", Detail: err.Error()}
-	}
-	var target Member
-	switch strings.TrimSpace(header.Kind) {
-	case KindPhrase:
-		target = &PhraseMember{}
-	case KindEntity:
-		target = &EntityMember{}
-	case KindChart:
-		target = &ChartMember{}
-	case KindMap:
-		target = &MapMember{}
-	case KindSummary:
-		target = &SummaryMember{}
-	case KindDate:
-		target = &DateMember{}
-	default:
-		return nil, &Error{Code: CodeUnknownMemberKind, Path: "kind", Detail: header.Kind}
-	}
-	decoder := json.NewDecoder(bytes.NewReader(raw))
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(target); err != nil {
-		return nil, &Error{Code: CodeUnknownField, Path: "member", Detail: err.Error()}
-	}
-	return target, nil
-}
-
-// MemberByID returns the member with the given id.
-func (c *Composition) MemberByID(id string) (Member, bool) {
-	for _, member := range c.Members {
-		if member.Base().MemberID == id {
-			return member, true
-		}
-	}
-	return nil, false
-}
-
-// MembersOfKind returns every member of the given kind in wire order.
-func (c *Composition) MembersOfKind(kind string) []Member {
-	out := make([]Member, 0, len(c.Members))
-	for _, member := range c.Members {
-		if member.Base().Kind == kind {
-			out = append(out, member)
-		}
-	}
-	return out
-}

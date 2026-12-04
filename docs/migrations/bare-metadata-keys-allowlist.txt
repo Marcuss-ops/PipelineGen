@@ -1,0 +1,69 @@
+# bare (non-namespaced) Asset.Metadata key allowlist
+#
+# godlike/08 zero-baseline: the migration window for bare metadata keys is
+# CLOSED for new code. This file is the complete, dated inventory of the
+# residue that predates that decision — nothing more may be added here.
+#
+# Every row is `repo/relative/path.go # owner=<owner> deadline=<YYYY-MM-DD>
+# removal=<trigger>`. All three fields are mandatory:
+#
+#   - owner    the team/package accountable for completing the migration.
+#   - deadline the day the exemption expires. A passed deadline is a
+#              fail-closed violation (`bare_key_allowlist_deadline_expired`),
+#              not a silent grandfather.
+#   - removal  the change that deletes the row (removed in the SAME change
+#              as the last bare key in that file).
+#
+# Enforcement (cmd/archcheck/scan/governance, rule id
+# `percheck_metadata_key_registry`, a hard gate):
+#
+#   - a bare key in a file WITHOUT a row here  -> `unallowlisted_bare_key`
+#     (error: the residue cannot grow).
+#   - a row whose file no longer has a bare key -> `bare_key_allowlist_stale`
+#     (error: dead governance is deleted, not left behind).
+#   - a row missing owner/deadline/removal      -> `bare_key_allowlist_entry_incomplete`
+#   - a malformed deadline                     -> `bare_key_allowlist_deadline_malformed`
+#   - a passed deadline                        -> `bare_key_allowlist_deadline_expired`
+#
+# Migration target: the name-spaced surface (`provider.*`) declared in the
+# canonical registry `internal/kernel/asset/detail/metadata_registry.go`,
+# reached through the typed accessors and the typed-strip pipeline.
+
+internal/app/modules/script/scene_text_sources.go # owner=internal/app/modules/script deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/app/modules/rendering/handlers.go # owner=internal/app/modules/rendering deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/app/wiring/scriptpreflight/stock_gate.go # owner=internal/app/wiring/scriptpreflight deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/app/wiring/buildbundle/canonical_media_committer.go # owner=internal/app/wiring/buildbundle deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/ai/autotag/autotag.go # owner=internal/capabilities/ai/autotag deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/assets/catalogsync/sync_recursive.go # owner=internal/capabilities/assets/catalogsync deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/assets/clips/ingest_update.go # owner=internal/capabilities/assets/clips deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/assets/finalizer/asset_finalizer_committer.go # owner=internal/capabilities/assets/finalizer deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/assets/finalizer/asset_finalizer_tx.go # owner=internal/capabilities/assets/finalizer deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/assets/ingest/service.go # owner=internal/capabilities/assets/ingest deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/assets/operator/handler_assets.go # owner=internal/capabilities/assets/operator deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/assets/operator/handler_bulk.go # owner=internal/capabilities/assets/operator deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/assets/providers/stock/stockpipeline/extract/step_extract_clips_assets.go # owner=internal/capabilities/assets/providers/stock deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/assets/texttracks/backfill_acquire.go # owner=internal/capabilities/assets/texttracks deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/assets/texttracks/backfill_subtitles_delivery.go # owner=internal/capabilities/assets/texttracks deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/clips/aistock/usecase.go # owner=internal/capabilities/clips deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/clips/bulk_upload_registration.go # owner=internal/capabilities/clips deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/clips/enrich.go # owner=internal/capabilities/clips deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/clips/reprocess.go # owner=internal/capabilities/clips deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/clips/reupload_usecase.go # owner=internal/capabilities/clips deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/clips/upload/usecase.go # owner=internal/capabilities/clips/upload deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/mediacommit/adapters/canonical_committers.go # owner=internal/capabilities/mediacommit deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/capabilities/youtube/adapters/youtube_sourcing_pg_adapter.go # owner=internal/capabilities/youtube deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/kernel/job/artifact_manifest.go # owner=internal/kernel/job deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/platform/jobs/local/broker_finalize.go # owner=internal/platform/jobs/local deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/platform/postgres/media/asset_store.go # owner=internal/platform/postgres/media deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/platform/postgres/media/delete_saga.go # owner=internal/platform/postgres/media deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/platform/postgres/media/media_committer.go # owner=internal/platform/postgres/media deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/platform/renderinggen/overlay_artifact_publisher.go # owner=internal/platform/renderinggen deadline=2027-03-31 removal=migrate-to-namespaced-keys
+internal/platform/sqlite/outbox/dispatcher_index.go # owner=internal/platform/sqlite deadline=2027-03-31 removal=migrate-to-namespaced-keys
+cmd/admin/internal/backfill/backfill_media_durations.go # owner=cmd/admin/internal/backfill deadline=2027-03-31 removal=migrate-to-namespaced-keys
+cmd/admin/internal/drive/import_clip_manifest.go # owner=cmd/admin/internal/drive deadline=2027-03-31 removal=migrate-to-namespaced-keys
+cmd/admin/internal/drive/index_drive_clip.go # owner=cmd/admin/internal/drive deadline=2027-03-31 removal=migrate-to-namespaced-keys
+cmd/admin/internal/soundeffects/classify_sound_effects.go # owner=cmd/admin/internal/soundeffects deadline=2027-03-31 removal=migrate-to-namespaced-keys
+cmd/admin/internal/soundeffects/download_sound_effects.go # owner=cmd/admin/internal/soundeffects deadline=2027-03-31 removal=migrate-to-namespaced-keys
+cmd/admin/internal/soundeffects/index_provided_sound_effects.go # owner=cmd/admin/internal/soundeffects deadline=2027-03-31 removal=migrate-to-namespaced-keys
+cmd/admin/internal/soundeffects/index_sound_effects_drive.go # owner=cmd/admin/internal/soundeffects deadline=2027-03-31 removal=migrate-to-namespaced-keys
+cmd/admin/internal/soundeffects/reorganize_and_index_sfx.go # owner=cmd/admin/internal/soundeffects deadline=2027-03-31 removal=migrate-to-namespaced-keys

@@ -315,6 +315,31 @@ func scopeDriveDelivery(scope map[string]any, allowOverlayLinks bool) (string, s
 		}
 	}
 	if !allowOverlayLinks {
+		// A direct Master→Drive delivery records the certified video identity
+		// in the artifact manifest instead of the asynchronous outbox receipt.
+		// Read that evidence too: without it a delivered master would still be
+		// reported as pending because drive_deliveries is empty by design.
+		if manifest, ok := scope["__artifact_manifest"].(map[string]any); ok {
+			if artifacts, ok := manifest["artifacts"].([]any); ok {
+				for _, raw := range artifacts {
+					artifact, ok := raw.(map[string]any)
+					if !ok || !strings.EqualFold(stringAt(artifact, "kind"), "final_video") {
+						continue
+					}
+					metadata, _ := artifact["artifact_metadata"].(map[string]any)
+					if !strings.EqualFold(stringAt(metadata, "drive_publication"), "published") {
+						continue
+					}
+					id := stringAt(artifact, "drive_file_id")
+					if id == "" {
+						id = stringAt(artifact, "remote_file_id")
+					}
+					if id != "" {
+						return id, stringAt(artifact, "drive_link")
+					}
+				}
+			}
+		}
 		// A final job is delivered only when the VIDEO receipt lands; a
 		// script/audio sidecar upload must not mask a pending master.
 		return "", ""

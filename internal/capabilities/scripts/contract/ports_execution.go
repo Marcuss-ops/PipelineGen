@@ -38,6 +38,18 @@ type LocalizedRenderResult struct {
 	// the pre-upload (RENDERED) stage, which has no destination yet.
 	DriveFolderID string `json:"drive_folder_id,omitempty"`
 	DurationMS    int64  `json:"duration_ms,omitempty"`
+	// FrameCount / DurationUS / ProfileID / CopyEligible / FirstFrameKeyframe /
+	// ClosedGOP / ExtradataSHA256 are the renderer's copy-readiness
+	// certificate for these exact bytes. A final-job handoff that receives a
+	// scene-sized window can reuse them with no download and no probe; a
+	// mismatch simply falls back to the prepare lane.
+	FrameCount         int64  `json:"frame_count,omitempty"`
+	DurationUS         int64  `json:"duration_us,omitempty"`
+	ProfileID          string `json:"profile_id,omitempty"`
+	CopyEligible       bool   `json:"copy_eligible,omitempty"`
+	FirstFrameKeyframe bool   `json:"first_frame_keyframe,omitempty"`
+	ClosedGOP          bool   `json:"closed_gop,omitempty"`
+	ExtradataSHA256    string `json:"extradata_sha256,omitempty"`
 	// SizeBytes / StorageKey / ArtifactURL are the certified durable identity
 	// of the rendered MP4. They travel together so a final-job handoff can
 	// reference the bytes in the shared object store without a Producer-local

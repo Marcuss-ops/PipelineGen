@@ -26,7 +26,7 @@ func TestToScriptArtifactCarriesChrononTimingReference(t *testing.T) {
 		ChrononTimingSizeBytes:   218,
 		ChrononTimingContentType: "application/json",
 	}
-	got := toScriptArtifact(in)
+	got := mustScriptArtifact(t, in)
 	if got.ChrononTimingStorageKey != timingHash || got.ChrononTimingURL != "http://store:9000/objects/"+timingHash ||
 		got.ChrononTimingSHA256 != timingHash || got.ChrononTimingSizeBytes != 218 ||
 		got.ChrononTimingContentType != "application/json" {
@@ -52,7 +52,7 @@ func TestToScriptArtifactCarriesChrononTimingReference(t *testing.T) {
 // fail-open contract: an artifact whose sidecar was not preserved carries no
 // reference fields at all (never empty strings or a fake object).
 func TestToScriptArtifactOmitsChrononTimingWithoutPreservedSidecar(t *testing.T) {
-	got := toScriptArtifact(&queueclient.Artifact{ID: "art-1", StorageKey: "k"})
+	got := mustScriptArtifact(t, &queueclient.Artifact{ID: "art-1", StorageKey: "k"})
 	if got.ChrononTimingStorageKey != "" || got.ChrononTimingURL != "" || got.ChrononTimingSHA256 != "" ||
 		got.ChrononTimingSizeBytes != 0 || got.ChrononTimingContentType != "" {
 		t.Fatalf("artifact without preserved sidecar must carry no timing reference: %+v", got)

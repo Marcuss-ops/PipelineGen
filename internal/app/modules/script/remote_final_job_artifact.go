@@ -30,7 +30,13 @@ import (
 // and relied on the persister to reject it later; failing here makes the
 // operator see the configuration error at the boundary that owns the download,
 // before any bytes or wall time are spent.
-var ErrRemoteFinalArtifactTokenMissing = errors.New("remote final artifact: admin artifact token is not configured")
+var ErrRemoteFinalArtifactTokenMissing = errors.New("remote final artifact: artifact credential is not configured")
+
+// errArtifactUnauthorized marks a 401/403 from the artifact route. It must not
+// degrade into a sequential download retry: the same credential will be
+// rejected by GET too, and the old silent `size, ranges = 0, false` path is
+// what disguised a credential mismatch as a slow origin.
+var errArtifactUnauthorized = errors.New("artifact route rejected the credential")
 
 // artifactHTTPClient bounds every artifact transfer. There is deliberately no
 // Client.Timeout: a multi-hundred-megabyte MP4 must not be truncated by a
@@ -119,7 +125,7 @@ func (a *RemoteFinalJobAdapter) withDownloadedArtifact(ctx context.Context, rece
 	if rawURL == "" || (!strings.HasPrefix(lower, "https://") && !strings.HasPrefix(lower, "http://")) {
 		return receipt, nil
 	}
-	if strings.TrimSpace(a.artifactToken) == "" {
+	if a.artifactCredential() == "" {
 		return receipt, fmt.Errorf("receipt %s: %w", receipt.JobID, ErrRemoteFinalArtifactTokenMissing)
 	}
 	startedAt := time.Now()
@@ -159,7 +165,25 @@ func (a *RemoteFinalJobAdapter) withDownloadedArtifact(ctx context.Context, rece
 	return receipt, nil
 }
 
-// downloadFinalArtifact materializes the Master artifact with the admin bearer
+// artifactCredential is the credential that owns this job's artifact route. The
+// Master authorizes /api/v1/jobs/{id}/artifact against the M2M token that
+// submitted the job (scope jobs.submit); the separate admin bearer is a legacy
+// operator credential and is rejected there with 401 m2m_token_rejected. The
+// M2M token is therefore the primary credential, and the admin bearer survives
+// only as an explicit fallback for deployments that have not migrated.
+func (a *RemoteFinalJobAdapter) artifactCredential() string {
+	if a == nil {
+		return ""
+	}
+	if a.client != nil {
+		if token := strings.TrimSpace(a.client.Token); token != "" {
+			return token
+		}
+	}
+	return strings.TrimSpace(a.artifactToken)
+}
+
+// downloadFinalArtifact materializes the Master artifact with the job credential
 // and verifies the Master-reported SHA-256 before making the bytes visible
 // under their final name. A deterministic `.part` path makes a retry resume
 // from the bytes already transferred; when the origin advertises byte ranges
@@ -184,8 +208,15 @@ func (a *RemoteFinalJobAdapter) downloadFinalArtifact(ctx context.Context, rawUR
 	if a.client != nil && a.client.HTTP != nil {
 		client = a.client.HTTP
 	}
-	size, ranges, probeErr := probeArtifact(ctx, client, rawURL, a.artifactToken)
+	credential := a.artifactCredential()
+	size, ranges, probeErr := probeArtifact(ctx, client, rawURL, credential)
 	if probeErr != nil {
+		// A rejected credential is terminal: the same token will be rejected
+		// by GET, and hiding it here made a 401 look like an origin without
+		// Range support.
+		if errors.Is(probeErr, errArtifactUnauthorized) {
+			return "", 0, "", false, fmt.Errorf("artifact route rejected the job credential (check that the M2M token owns this job): %w", probeErr)
+		}
 		// The probe is an optimization, not a requirement: a server that
 		// rejects HEAD and Range still supports the normal full GET.
 		size, ranges = 0, false
@@ -210,7 +241,7 @@ func (a *RemoteFinalJobAdapter) downloadFinalArtifact(ctx context.Context, rawUR
 		// Parallel chunks must start from a clean file: a resumed hole would be
 		// indistinguishable from a chunk that has not been written yet.
 		_ = os.Remove(partPath)
-		if err := downloadArtifactParallel(ctx, client, rawURL, a.artifactToken, partPath, size, connections); err != nil {
+		if err := downloadArtifactParallel(ctx, client, rawURL, credential, partPath, size, connections); err != nil {
 			_ = os.Remove(partPath)
 			return "", 0, "", false, err
 		}
@@ -223,7 +254,7 @@ func (a *RemoteFinalJobAdapter) downloadFinalArtifact(ctx context.Context, rawUR
 			_ = os.Remove(partPath)
 			resume = 0
 		}
-		if err := downloadArtifactSequential(ctx, client, rawURL, a.artifactToken, partPath, resume); err != nil {
+		if err := downloadArtifactSequential(ctx, client, rawURL, credential, partPath, resume); err != nil {
 			// Keep the partial file: the next attach retry can resume it.
 			return "", 0, "", false, err
 		}
@@ -263,6 +294,9 @@ func probeArtifact(ctx context.Context, client *http.Client, rawURL, token strin
 					return size, ranges, nil
 				}
 			}
+			if resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
+				return 0, false, fmt.Errorf("%w: HEAD %s: %s", errArtifactUnauthorized, rawURL, resp.Status)
+			}
 		}
 	}
 
@@ -284,6 +318,8 @@ func probeArtifact(ctx context.Context, client *http.Client, rawURL, token strin
 		return total, true, nil
 	case http.StatusOK:
 		return resp.ContentLength, false, nil
+	case http.StatusUnauthorized, http.StatusForbidden:
+		return 0, false, fmt.Errorf("%w: probe artifact %s: %s", errArtifactUnauthorized, rawURL, resp.Status)
 	default:
 		snippet, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
 		return 0, false, fmt.Errorf("probe artifact %s: %s: %s", rawURL, resp.Status, strings.TrimSpace(string(snippet)))

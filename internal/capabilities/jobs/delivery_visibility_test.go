@@ -8,6 +8,7 @@ package jobs
 
 import (
 	"encoding/json"
+	"strings"
 	"testing"
 
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
@@ -51,6 +52,62 @@ const receiptResult = `{
     }
   }
 }`
+
+// directManifestResult is the shape produced when the Master delivers the
+// composite directly: the durable identity lives in the artifact manifest and
+// drive_deliveries stays empty because no Producer outbox event was created.
+const directManifestResult = `{
+  "output": {
+    "remote_final_job": {
+      "job_id": "job_remote_43",
+      "status": "SUCCEEDED",
+      "delivery_status": "SUCCEEDED",
+      "drive_file_id": "18CDosQ",
+      "sha256": "deadbeef",
+      "artifact_size_bytes": 9222829
+    }
+  },
+  "__artifact_manifest": {
+    "schema_version": "pipelinegen.artifacts.v1",
+    "artifacts": [
+      {
+        "id": "job:final_video",
+        "kind": "final_video",
+        "path": "",
+        "size_bytes": 9222829,
+        "sha256": "deadbeef",
+        "drive_file_id": "18CDosQ",
+        "drive_link": "https://drive.google.com/file/d/18CDosQ/view",
+        "artifact_metadata": {
+          "drive_publication": "published",
+          "delivery_status": "SUCCEEDED"
+        }
+      }
+    ]
+  }
+}`
+
+func TestExtractDeliveryVisibility_DirectManifestDelivery(t *testing.T) {
+	t.Parallel()
+
+	vis := ExtractDeliveryVisibility(json.RawMessage(realShapePayload), json.RawMessage(directManifestResult))
+	if vis.DrivePublication != DrivePublicationPublished || !vis.FinalVideoDelivered || vis.DriveFileID != "18CDosQ" {
+		t.Fatalf("direct manifest delivery not projected: %+v", vis)
+	}
+	if vis.RenderStatus != RenderStatusRendered {
+		t.Fatalf("RenderStatus = %q, want %q", vis.RenderStatus, RenderStatusRendered)
+	}
+}
+
+func TestExtractDeliveryVisibility_ManifestWithoutPublishedMetadataStaysPending(t *testing.T) {
+	t.Parallel()
+
+	result := strings.Replace(directManifestResult, `"drive_publication": "published"`, `"drive_publication": "pending"`, 1)
+	vis := ExtractDeliveryVisibility(json.RawMessage(realShapePayload), json.RawMessage(result))
+	if vis.DrivePublication == DrivePublicationPublished || vis.FinalVideoDelivered {
+		t.Fatalf("unconfirmed manifest delivery was reported as published: %+v", vis)
+	}
+}
 
 func TestExtractDeliveryVisibility_RealPayloadShape(t *testing.T) {
 	t.Parallel()

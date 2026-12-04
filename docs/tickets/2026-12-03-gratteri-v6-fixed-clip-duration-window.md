@@ -1,10 +1,10 @@
 # Fixed-media clip window exceeds the certified source duration
 
-**Status:** OPEN — mitigated in the v6 payload; runtime validation still needed  
-**Priority:** P1  
-**Area:** Script generation preflight, fixed-media clip audio  
-**Observed:** 2026-12-03  
-**Job:** `job_1796307352016719641_2f67df59` (v5, failed)  
+**Status:** OPEN — mitigated in the v6 payload; runtime validation still needed (root cause & piano strutturale completo in [`structural-fixes-2026-12-03/05-FIXED-MEDIA-PLAYBACK-DURATION-AND-PREFLIGHT.md`](structural-fixes-2026-12-03/05-FIXED-MEDIA-PLAYBACK-DURATION-AND-PREFLIGHT.md))
+**Priority:** P1
+**Area:** Script generation preflight, fixed-media clip audio
+**Observed:** 2026-12-03
+**Job:** `job_1796307352016719641_2f67df59` (v5, failed)
 **Related successful job:** `job_1796308028117439827_e657ec50` (v6)
 
 ## Problem

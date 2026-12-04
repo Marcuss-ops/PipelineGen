@@ -1,0 +1,74 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "finaljob-zero-reencode-verify-20261203",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "finaljob-zero-reencode-verify-20261203",
+      "project": "finaljob-zero-reencode-verify-20261203",
+      "title": "Verifica zero ricodifica final job",
+      "language": "it",
+      "media_mode": "clip_only",
+      "source": {
+        "type": "clips",
+        "topic": "Verifica riuso dei frammenti final job",
+        "clip_ids": [
+          "yt_J7GpwFrGsiU_168_181_v1"
+        ]
+      },
+      "script_params": {
+        "source_text_verbatim": true,
+        "target_words": 45,
+        "segments": [
+          {
+            "id": "scene-1",
+            "kind": "narration",
+            "topic": "Perche questo test misura la ricodifica",
+            "target_words": 30,
+            "min_words": 18,
+            "source_text": "Questo job esiste per misurare una cosa sola: quanti segmenti il final job riesce a riusare o copiare senza ricodificarli. Se il rendiconto riporta encode a zero e copied uguale al numero di segmenti, il percorso a pacchetti funziona dall'inizio alla fine."
+          },
+          {
+            "id": "clip-1",
+            "kind": "clip",
+            "topic": "Clip breve certificata",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_168_181_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "Clip originale breve, senza voiceover.",
+            "duration_ms": 13000
+          }
+        ]
+      },
+      "output": {
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled",
+        "stock_enabled": "disabled",
+        "generate_scene_images": "disabled",
+        "generate_metadata": "disabled",
+        "tts_rate": "0%",
+        "render": {
+          "enabled": true,
+          "subtitles": {
+            "enabled": true
+          }
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "mix_policy": "VOICEOVER_ONLY",
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -231,7 +231,48 @@ func translateSegments(in []monitor.ExtractionSegment) []youtubetypes.Segment {
 	}
 	out := make([]youtubetypes.Segment, len(in))
 	for i, s := range in {
-		out[i] = youtubetypes.Segment(s)
+		out[i] = youtubetypes.Segment{
+			Start:            s.Start,
+			End:              s.End,
+			Name:             s.Name,
+			Category:         s.Category,
+			SourceTitle:      s.SourceTitle,
+			SourceChannel:    s.SourceChannel,
+			Tags:             s.Tags,
+			Summary:          s.Summary,
+			Topics:           s.Topics,
+			Speakers:         s.Speakers,
+			MentionedPeople:  s.MentionedPeople,
+			Hook:             s.Hook,
+			QualityScore:     s.QualityScore,
+			SearchVisibility: s.SearchVisibility,
+			Texts:            translateLocalizedClipTexts(s.Texts),
+		}
+	}
+	return out
+}
+
+// translateLocalizedClipTexts is the nested half of the boundary translation:
+// monitor owns its LocalizedClipText mirror, youtube owns the canonical one.
+func translateLocalizedClipTexts(in []monitor.LocalizedClipText) []youtubetypes.LocalizedClipText {
+	if in == nil {
+		return nil
+	}
+	out := make([]youtubetypes.LocalizedClipText, len(in))
+	for i, text := range in {
+		out[i] = youtubetypes.LocalizedClipText{
+			LanguageCode:       text.LanguageCode,
+			SourceLanguageCode: text.SourceLanguageCode,
+			Transcript:         text.Transcript,
+			Description:        text.Description,
+			Summary:            text.Summary,
+			Title:              text.Title,
+			SourceType:         text.SourceType,
+			IsOriginal:         text.IsOriginal,
+			ModelName:          text.ModelName,
+			ModelVersion:       text.ModelVersion,
+			Confidence:         text.Confidence,
+		}
 	}
 	return out
 }

@@ -1,0 +1,782 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "de-gennaro-riina-figlio-carte-20261203-v1-long-coda-v2",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "de-gennaro-riina-figlio-carte-long-coda-v2",
+      "project": "figlio-riina-carte-de-gennaro_20261203_long_coda_v2",
+      "title": "Figlio di Riina: le sue parole e le carte sul caso De Gennaro",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, diretto, vivido e verificabile",
+      "style": "Niente teaser, domanda retorica o gancio narrato iniziale: il video parte subito dai clip di Salvo Riina. Dopo l’intro, una o due frasi di raccordo in italiano parlato per ciascun clip, 15–24 parole; tono diretto e umano, senza formule da telegiornale ripetute. Le affermazioni di Salvo Riina sono le sue dichiarazioni, non prove storiche né reazioni specifiche alla morte di De Gennaro. Non dire che abbia reagito a quella morte: le clip indicizzate sono un’intervista sui Riina, l’antimafia e le stragi. Collega il secondo filone alle carte sul caso De Gennaro come confronto editoriale, non come risposta del figlio. Distingui sempre dichiarazioni, sentenze e ipotesi. Solo alla fine inserisci un epilogo di tre parti, lungo, orale e coeso. In ciascuna delle tre parti dell’epilogo finale scrivi circa 750 parole, per una coda complessiva di 10–15 minuti a velocità 0,95x; resta orale, coeso e senza ripetizioni.",
+      "intro": {
+        "clip_ids": [
+          "yt_M-_6kuwXKZ4_14_27_v1",
+          "yt_M-_6kuwXKZ4_335_389_v1",
+          "yt_M-_6kuwXKZ4_601_651_v1",
+          "yt_M-_6kuwXKZ4_908_967_v1",
+          "yt_M-_6kuwXKZ4_1484_1542_v1",
+          "yt_M-_6kuwXKZ4_2034_2079_v1"
+        ],
+        "title": "Apertura — sei estratti di Salvo Riina",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 12000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Le dichiarazioni di Salvo Riina e le carte sul caso Gianni De Gennaro",
+        "source_text": "Compilation che mette a confronto le dichiarazioni pubbliche di Giuseppe Salvatore “Salvo” Riina in un’intervista con le carte e le notizie sul caso Gianni De Gennaro. L’intervista del figlio di Totò Riina riguarda ricordi familiari, Falcone e Borsellino, le accuse rivolte al padre e il giudizio sull’antimafia; non è una reazione alla morte di De Gennaro. Non attribuire a Salvo Riina commenti che non compaiono nelle clip. Il secondo filone riguarda l’inchiesta di Caltanissetta su presunti depistaggi relativi a via D’Amelio. De Gennaro è morto nel novembre 2026 in circostanze descritte come suicidio apparente; il GIP aveva respinto la richiesta di arresti domiciliari e il 1° dicembre la Procura ha chiesto improcedibilità per morte nel procedimento cautelare. L’udienza sugli altri quattro indagati è fissata al 17 dicembre. Le accuse non equivalgono a condanne. Fonti: https://www.ansa.it/sicilia/notizie/2026/12/01/de-gennaro-pm-nisseni-chiedono-improcedibilita-per-morte-indagato_a002ee1c-34e0-4da2-bd23-5ce91aa23e9c.html ; https://www.ansa.it/sito/notizie/cronaca/2026/11/21/lex-capo-della-polizia-de-gennaro-si-e-ucciso-sparandosi.-la-procura-indaga-per_5bcb2e78-76a6-4c7d-b2ba-61000e349ee9.html",
+        "clip_ids": [
+          "yt_M-_6kuwXKZ4_2126_2175_v1",
+          "yt_M-_6kuwXKZ4_3918_3976_v1",
+          "yt_M-_6kuwXKZ4_2878_2938_v1",
+          "yt_M-_6kuwXKZ4_3086_3133_v1",
+          "yt_M-_6kuwXKZ4_2462_2517_v1",
+          "yt_M-_6kuwXKZ4_2685_2736_v1",
+          "yt_M-_6kuwXKZ4_4027_4064_v1",
+          "yt_M-_6kuwXKZ4_4283_4339_v1",
+          "yt_R4cvKf7y3e8_0_52_v1",
+          "yt_R4cvKf7y3e8_52_110_v1",
+          "yt_R4cvKf7y3e8_316_379_v1",
+          "yt_R4cvKf7y3e8_428_484_v1",
+          "yt_R4cvKf7y3e8_484_531_v1",
+          "yt_R4cvKf7y3e8_902_965_v1",
+          "yt_R4cvKf7y3e8_965_1011_v1",
+          "yt_R4cvKf7y3e8_1137_1202_v1",
+          "yt_R4cvKf7y3e8_1427_1485_v1",
+          "yt_R4cvKf7y3e8_1485_1542_v1",
+          "yt_R4cvKf7y3e8_1542_1596_v1",
+          "yt_R4cvKf7y3e8_1596_1653_v1",
+          "yt_R4cvKf7y3e8_1653_1706_v1",
+          "yt_R4cvKf7y3e8_1793_1850_v1",
+          "yt_R4cvKf7y3e8_1850_1901_v1",
+          "yt_THUUsopcG8Q_2592_2651_v1",
+          "yt_JnW4YHHGGEo_97_171_v1"
+        ],
+        "num_clips": 25,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2700,
+        "min_words": 2450,
+        "segment_words": 18,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Il giorno dell’arresto di Totò Riina",
+            "source_text": "Salvo Riina racconta quando apprese dell’arresto del padre e come visse quel momento da adolescente. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2126_2175_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Il giorno dell’arresto di Totò Riina",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2126_2175_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "La lettura di Salvo Riina su Falcone",
+            "source_text": "Salvo Riina espone la propria interpretazione sull’uccisione di Giovanni Falcone; va attribuita a lui e confrontata con le sentenze. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3918_3976_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "La lettura di Salvo Riina su Falcone",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3918_3976_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "La critica all’antimafia contemporanea",
+            "source_text": "Salvo Riina critica l’antimafia contemporanea; la clip documenta il suo giudizio personale. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2878_2938_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "La critica all’antimafia contemporanea",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2878_2938_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Le affermazioni sull’omicidio Di Matteo",
+            "source_text": "Salvo Riina contesta alcune accuse rivolte al padre; la sua affermazione va separata dai fatti giudiziari accertati. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3086_3133_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Le affermazioni sull’omicidio Di Matteo",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3086_3133_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Il racconto della madre Ninetta Bagarella",
+            "source_text": "Salvo Riina descrive la madre e il ruolo che le attribuisce nella propria famiglia. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2462_2517_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Il racconto della madre Ninetta Bagarella",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2462_2517_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "La domanda sul tesoro di Riina",
+            "source_text": "Salvo Riina risponde alle domande sul presunto tesoro del padre e richiama la propria età all’epoca dell’arresto. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2685_2736_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "La domanda sul tesoro di Riina",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2685_2736_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Il giudizio di Salvo Riina su Falcone e Borsellino",
+            "source_text": "Salvo Riina esprime una valutazione personale sui magistrati Falcone e Borsellino. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4027_4064_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Il giudizio di Salvo Riina su Falcone e Borsellino",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4027_4064_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "La tesi sui poteri occulti",
+            "source_text": "Salvo Riina sostiene che la mafia militare sarebbe stata sacrificata per proteggere altri interessi; presentarla come sua tesi. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "La tesi sui poteri occulti",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Le carte ritrovate e il rapporto con Contorno",
+            "source_text": "Ricostruzione del ritrovamento di documenti e del loro collegamento con Salvatore Contorno. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_0_52_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "Le carte ritrovate e il rapporto con Contorno",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_0_52_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Il messaggio sul silenzio di Contorno",
+            "source_text": "La clip riporta un messaggio e le interpretazioni riferite nell’inchiesta; non trasformare la lettura in prova definitiva. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_52_110_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "Il messaggio sul silenzio di Contorno",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_52_110_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Il precedente arresto di Contorno",
+            "source_text": "La clip ripercorre l’arresto del 1982 e la collaborazione di Contorno con la giustizia. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_316_379_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-11",
+            "kind": "clip",
+            "topic": "Il precedente arresto di Contorno",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_316_379_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Le accuse di Giuseppe Graviano",
+            "source_text": "La clip riporta accuse di Graviano su persone vicine a Contorno; attribuire con precisione. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_428_484_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-12",
+            "kind": "clip",
+            "topic": "Le accuse di Giuseppe Graviano",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_428_484_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Il memoriale del 2020",
+            "source_text": "La clip richiama il memoriale di Giuseppe Graviano e le accuse che contiene. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_484_531_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-13",
+            "kind": "clip",
+            "topic": "Il memoriale del 2020",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_484_531_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Le lettere del Corvo",
+            "source_text": "La clip ricostruisce le lettere anonime e i loro attacchi a Falcone e De Gennaro. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_902_965_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-14",
+            "kind": "clip",
+            "topic": "Le lettere del Corvo",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_902_965_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "L’appunto su Elio Tucci",
+            "source_text": "La clip riferisce un appunto attribuito a De Gennaro e una possibile interpretazione del suo contenuto. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-15",
+            "kind": "clip",
+            "topic": "L’appunto su Elio Tucci",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Le ipotesi sul rientro di Contorno",
+            "source_text": "La clip confronta diverse spiegazioni giornalistiche del ritorno di Contorno in Sicilia. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1137_1202_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Le ipotesi sul rientro di Contorno",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1137_1202_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "L’intercettazione citata nelle carte",
+            "source_text": "La clip riassume una conversazione e le letture che ne vengono date. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1427_1485_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "L’intercettazione citata nelle carte",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1427_1485_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "Contorno e le dichiarazioni di Cancemi",
+            "source_text": "La clip collega due collaboratori di giustizia nella ricostruzione giornalistica. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1485_1542_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "Contorno e le dichiarazioni di Cancemi",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1485_1542_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "La borsa di Borsellino",
+            "source_text": "La clip affronta la borsa e l’Agenda Rossa, distinguendo le domande ancora aperte dai fatti documentati. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "La borsa di Borsellino",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-20",
+            "kind": "narration",
+            "topic": "Le revisioni del caso Scarantino",
+            "source_text": "La clip ricostruisce le revisioni processuali e le dichiarazioni successive. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1596_1653_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "Le revisioni del caso Scarantino",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1596_1653_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-21",
+            "kind": "narration",
+            "topic": "Le dichiarazioni di Spatuzza",
+            "source_text": "La clip riassume le dichiarazioni di Spatuzza e il loro ruolo nelle verifiche sul depistaggio. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1653_1706_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "Le dichiarazioni di Spatuzza",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1653_1706_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-22",
+            "kind": "narration",
+            "topic": "Via D’Amelio e le nuove verifiche",
+            "source_text": "La clip sintetizza il quadro investigativo e gli elementi che restano da chiarire. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1793_1850_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "Via D’Amelio e le nuove verifiche",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1793_1850_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-23",
+            "kind": "narration",
+            "topic": "La tesi riferita da Guido Longo",
+            "source_text": "La clip attribuisce a Guido Longo la lettura dei PM sui possibili interessi economici. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1850_1901_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-23",
+            "kind": "clip",
+            "topic": "La tesi riferita da Guido Longo",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1850_1901_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-24",
+            "kind": "narration",
+            "topic": "I tabulati delle chiamate",
+            "source_text": "La clip riferisce il ritrovamento di tabulati legati alle chiamate di Borsellino. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_2592_2651_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-24",
+            "kind": "clip",
+            "topic": "I tabulati delle chiamate",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_2592_2651_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-25",
+            "kind": "narration",
+            "topic": "La decisione del GIP",
+            "source_text": "La clip ricorda il rigetto della richiesta di arresti domiciliari e il quadro riportato nell’ordinanza. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_97_171_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-25",
+            "kind": "clip",
+            "topic": "La decisione del GIP",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_97_171_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "epilogo-finale-1",
+            "kind": "outro",
+            "topic": "Epilogo — le parole di Salvo Riina",
+            "source_text": "Chiudi la parte dedicata all’intervista chiarendo che stiamo ascoltando il punto di vista di Salvo Riina, figlio di Totò Riina, e non una ricostruzione giudiziaria indipendente. Le sue frasi su Falcone, Borsellino, l’antimafia e le accuse al padre vanno attribuite a lui e confrontate con sentenze e documenti. Non usare la sua intervista come reazione alla morte di Gianni De Gennaro: le clip non lo dimostrano. Spiega perché una dichiarazione pubblica può essere rilevante per capire il racconto di chi parla, ma non basta a provare una tesi. Circa 450 parole, voce orale, concreta, senza ripetere ogni aneddoto. Sviluppa questa parte in circa 750 parole, con ritmo orale e passaggi concreti; contribuisci a un epilogo totale di 10–15 minuti, senza ripetere la cronologia o anticipare la conclusione.",
+            "target_words": 750,
+            "min_words": 700,
+            "max_words": 850
+          },
+          {
+            "id": "epilogo-finale-2",
+            "kind": "outro",
+            "topic": "Epilogo — il confronto con il caso De Gennaro",
+            "source_text": "Passa alle carte sul caso De Gennaro senza inventare un collegamento diretto con Salvo Riina. La Procura di Caltanissetta indagava su un presunto depistaggio relativo a via D’Amelio e aveva chiesto misure cautelari; il GIP respinse la richiesta di arresti domiciliari. De Gennaro è morto nel novembre 2026, in circostanze descritte come suicidio apparente. Il 1° dicembre la Procura ha chiesto improcedibilità per morte nel procedimento cautelare che lo riguardava. Sono passaggi procedurali distinti: non c’è una condanna nel merito a suo carico. Scrivi circa 450 parole, attribuendo ogni dato e mantenendo chiara la differenza tra accusa, ordinanza e fatto accertato. Sviluppa questa parte in circa 750 parole, con ritmo orale e passaggi concreti; contribuisci a un epilogo totale di 10–15 minuti, senza ripetere la cronologia o anticipare la conclusione.",
+            "target_words": 750,
+            "min_words": 700,
+            "max_words": 850
+          },
+          {
+            "id": "epilogo-finale-3",
+            "kind": "outro",
+            "topic": "Epilogo — cosa dicono e cosa non dicono le carte",
+            "source_text": "Concludi mettendo fianco a fianco le due fonti senza fonderle: da una parte le affermazioni di Salvo Riina in un’intervista, dall’altra le contestazioni e gli atti del procedimento su De Gennaro. Non dire che il figlio di Riina abbia reagito alla morte di De Gennaro o che le sue parole confermino le ipotesi investigative. Ricorda che l’udienza del 17 dicembre riguarda gli altri quattro indagati e non anticiparne l’esito. Spiega che il confronto tra dichiarazioni e atti serve a vedere differenze, vuoti e attribuzioni, non a suggerire colpevolezze. Circa 450 parole, tono diretto, conclusione sobria e senza formule solenni. Sviluppa questa parte in circa 750 parole, con ritmo orale e passaggi concreti; contribuisci a un epilogo totale di 10–15 minuti, senza ripetere la cronologia o anticipare la conclusione.",
+            "target_words": 750,
+            "min_words": 700,
+            "max_words": 850
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "de-gennaro-riina-figlio-carte-20261203-v1-long-coda-v2",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young"
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "outro": {
+        "clip_ids": [
+          "yt_M-_6kuwXKZ4_4318_4332_v1"
+        ],
+        "title": "Coda visiva muta — carte e domande ancora aperte",
+        "playback": {
+          "audio_mode": "silence",
+          "source_in_ms": 0,
+          "source_out_ms": 12000
+        }
+      }
+    }
+  ],
+  "final_job": true
+}

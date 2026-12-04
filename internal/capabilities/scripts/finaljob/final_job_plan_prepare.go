@@ -9,6 +9,7 @@ import (
 	"sync"
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
+	segmentcontract "github.com/Marcuss-ops/PipelineGen/internal/kernel/media/finaljob"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 	"go.uber.org/zap"
 )
@@ -57,20 +58,9 @@ func prepareFinalJobVideoSegments(ctx context.Context, plan *FinalJobCompiledPla
 	if len(plan.VideoTracks) != 1 || len(plan.VideoTracks[0].Segments) == 0 {
 		return nil, fmt.Errorf("final_job segment preparation requires one non-empty video track")
 	}
-	refs := make(map[string]map[string]any, len(runtimeAssets))
-	for index, runtimeAsset := range runtimeAssets {
-		asset, err := runtimeAsset.Map()
-		if err != nil {
-			return nil, fmt.Errorf("encode final_job runtime asset %d for segment preparation: %w", index, err)
-		}
-		id := FinalJobStringValue(asset["asset_id"])
-		if id == "" {
-			continue
-		}
-		if prior := refs[id]; prior != nil && !sameFinalJobAssetIdentity(prior, asset) {
-			return nil, fmt.Errorf("final_job runtime asset %q has conflicting source references", id)
-		}
-		refs[id] = asset
+	refs, err := finalJobRuntimeRefIndex(runtimeAssets)
+	if err != nil {
+		return nil, err
 	}
 	originalAssets := make(map[string]FinalJobPlanAsset, len(plan.Assets))
 	for _, asset := range plan.Assets {
@@ -81,55 +71,41 @@ func prepareFinalJobVideoSegments(ctx context.Context, plan *FinalJobCompiledPla
 	preparedRefs := make([]finaljob.RuntimeAssetV1, 0, len(plan.VideoTracks[0].Segments)+1)
 	// Phase 1 — validate every binding and describe the work. This is cheap and
 	// sequential, and it fails before any expensive preparation starts.
-	work := make([]finalJobSegmentWork, 0, len(plan.VideoTracks[0].Segments))
 	// Concrete stock bindings stay Master-owned: the remote worker already has
 	// their canonical source identity and can fetch/cut them without uploading
-	// duplicate local fragments. Opaque stock_pool_slot refs are handled below.
-	stockBacked := make(map[int]bool, len(plan.VideoTracks[0].Segments))
-	for index := range plan.VideoTracks[0].Segments {
-		segment := &plan.VideoTracks[0].Segments[index]
-		// The stock pool is an opaque Master-owned source. It has no producer
-		// asset identity and must never enter local download, probe, trim,
-		// encode, or upload code.
-		if segment.StockPoolSlot {
-			continue
-		}
-		source := refs[segment.AssetID]
-		if source == nil {
-			return nil, fmt.Errorf("final_job segment %q has no runtime source asset %q", segment.SegmentID, segment.AssetID)
-		}
-		if strings.EqualFold(FinalJobStringValue(source["role"]), "stock") || boolValue(source["stock_pool_member"]) {
-			stockBacked[index] = true
-			continue
-		}
-		if !strings.EqualFold(FinalJobStringValue(source["sha256"]), segment.SHA256) {
-			return nil, fmt.Errorf("final_job segment %q source SHA-256 does not match the compiled plan", segment.SegmentID)
-		}
-		work = append(work, finalJobSegmentWork{
-			index:  index,
-			source: source,
-			request: FinalJobVideoSegmentRequest{
-				SegmentID: segment.SegmentID, SourceAssetID: segment.AssetID, SourceSHA256: segment.SHA256,
-				SourceInUS: segment.SourceInUS, SourceDurationUS: segment.SourceDurationUS,
-				TimelineStartFrame: segment.TimelineStartFrame, FrameCount: segment.FrameCount,
-				TimelineRevision: plan.TimelineRevision, TimelineSHA256: plan.TimelineSHA256,
-			},
-		})
+	// duplicate local fragments. Opaque stock_pool_slot refs are skipped too.
+	work, stockBacked, err := planFinalJobSegmentWork(plan, refs)
+	if err != nil {
+		return nil, err
 	}
 	// PERFLIVE-04: record why each compiled segment exists. The remote report
 	// counts encodes, but a count alone cannot answer "which of these had to be
 	// prepared and why". This summary is Producer-owned and is written before
 	// any fragment is prepared, so it survives a preparation failure.
 	reasons := finalJobSegmentReasonSummary(*plan, refs)
+	// Phase 1b — negotiate the ONE avcC this handoff will carry. The remote
+	// assembler concatenates by packet copy and writes only the first input's
+	// decoder configuration, so every fragment must agree with every other. A
+	// plan that also binds Master-owned stock is a mixed-lane assembly (the
+	// stock bytes are not ours to inspect), and only the canonical libx264 lane
+	// can serve it; a uniformly rendered plan is negotiated from the bytes.
+	identity, err := negotiateFinalJobHandoffIdentity(ctx, preparer, *plan, work, stockBacked)
+	if err != nil {
+		return nil, err
+	}
+	for index := range work {
+		work[index].request.ExtradataSHA256 = identity
+	}
 	zap.L().Info("final_job segment plan",
 		zap.Int("segments", len(plan.VideoTracks[0].Segments)),
 		zap.Int("prepared_locally", len(work)),
+		zap.String("handoff_avcc", firstNonEmptyExtradata(identity)),
 		zap.Any("reasons", reasons))
 
 	// Phase 2 — prepare the fragments. They are independent, so they run on the
 	// preparer's lanes; the result is indexed by plan position, which keeps the
 	// binding deterministic whatever the completion order is.
-	prepared, err := finalJobPrepareSegments(ctx, preparer, work)
+	prepared, err := prepareFinalJobSegmentsWithLaneFallback(ctx, preparer, work, identity)
 	if err != nil {
 		return nil, err
 	}
@@ -276,6 +252,139 @@ func prepareFinalJobVideoSegments(ctx context.Context, plan *FinalJobCompiledPla
 		return nil, err
 	}
 	return preparedRefs, nil
+}
+
+// finalJobRuntimeRefIndex maps every runtime reference by asset id, refusing
+// two references that claim the same id for different bytes. It is the cheap,
+// sequential opening phase: it fails before any expensive preparation starts.
+func finalJobRuntimeRefIndex(runtimeAssets []finaljob.RuntimeAssetV1) (map[string]map[string]any, error) {
+	refs := make(map[string]map[string]any, len(runtimeAssets))
+	for index, runtimeAsset := range runtimeAssets {
+		asset, err := runtimeAsset.Map()
+		if err != nil {
+			return nil, fmt.Errorf("encode final_job runtime asset %d for segment preparation: %w", index, err)
+		}
+		id := FinalJobStringValue(asset["asset_id"])
+		if id == "" {
+			continue
+		}
+		if prior := refs[id]; prior != nil && !sameFinalJobAssetIdentity(prior, asset) {
+			return nil, fmt.Errorf("final_job runtime asset %q has conflicting source references", id)
+		}
+		refs[id] = asset
+	}
+	return refs, nil
+}
+
+// planFinalJobSegmentWork validates every placement binding and describes the
+// fragments the Producer must prepare locally. Concrete stock bindings and
+// opaque stock-pool slots stay Master-owned and never enter local download,
+// probe, trim, encode, or upload code.
+func planFinalJobSegmentWork(plan *FinalJobCompiledPlan, refs map[string]map[string]any) ([]finalJobSegmentWork, map[int]bool, error) {
+	segments := plan.VideoTracks[0].Segments
+	work := make([]finalJobSegmentWork, 0, len(segments))
+	stockBacked := make(map[int]bool, len(segments))
+	for index := range segments {
+		segment := &segments[index]
+		if segment.StockPoolSlot {
+			continue
+		}
+		source := refs[segment.AssetID]
+		if source == nil {
+			return nil, nil, fmt.Errorf("final_job segment %q has no runtime source asset %q", segment.SegmentID, segment.AssetID)
+		}
+		if strings.EqualFold(FinalJobStringValue(source["role"]), "stock") || boolValue(source["stock_pool_member"]) {
+			stockBacked[index] = true
+			continue
+		}
+		if !strings.EqualFold(FinalJobStringValue(source["sha256"]), segment.SHA256) {
+			return nil, nil, fmt.Errorf("final_job segment %q source SHA-256 does not match the compiled plan", segment.SegmentID)
+		}
+		work = append(work, finalJobSegmentWork{
+			index:  index,
+			source: source,
+			request: FinalJobVideoSegmentRequest{
+				SegmentID: segment.SegmentID, SourceAssetID: segment.AssetID, SourceSHA256: segment.SHA256,
+				SourceInUS: segment.SourceInUS, SourceDurationUS: segment.SourceDurationUS,
+				TimelineStartFrame: segment.TimelineStartFrame, FrameCount: segment.FrameCount,
+				TimelineRevision: plan.TimelineRevision, TimelineSHA256: plan.TimelineSHA256,
+			},
+		})
+	}
+	return work, stockBacked, nil
+}
+
+// negotiateFinalJobHandoffIdentity asks the preparer for the ONE avcC this
+// handoff will carry. A plan that also binds Master-owned stock cannot be
+// negotiated (the stock bytes are not ours to inspect), so it stays in the
+// canonical libx264 lane. A failed negotiation is not fatal: the canonical
+// lane is slower, never wrong.
+func negotiateFinalJobHandoffIdentity(ctx context.Context, preparer FinalJobVideoSegmentPreparer, plan FinalJobCompiledPlan, work []finalJobSegmentWork, stockBacked map[int]bool) (string, error) {
+	negotiator, ok := preparer.(FinalJobVideoSegmentIdentityNegotiator)
+	if !ok || finalJobPlanBindsStock(plan, stockBacked) || len(work) == 0 {
+		return "", nil
+	}
+	sources := make([]finaljob.RuntimeAssetV1, 0, len(work))
+	requests := make([]FinalJobVideoSegmentRequest, 0, len(work))
+	for _, item := range work {
+		typed, err := finaljob.RuntimeAssetFromMap(item.source)
+		if err != nil {
+			return "", finalJobSegmentPrepareError(item, err)
+		}
+		sources = append(sources, typed)
+		requests = append(requests, item.request)
+	}
+	negotiated, err := negotiator.NegotiateVideoSegmentIdentity(ctx, sources, requests)
+	if err != nil {
+		zap.L().Warn("final_job segment identity negotiation failed; using the canonical libx264 lane", zap.Error(err))
+		return "", nil
+	}
+	return negotiated, nil
+}
+
+// prepareFinalJobSegmentsWithLaneFallback prepares the fragments on the
+// preparer's lanes. If the copy lane rejects a window, it re-runs the WHOLE
+// handoff in the canonical libx264 lane: one fragment cannot carry a different
+// decoder configuration from its siblings, so there is no partial fallback.
+func prepareFinalJobSegmentsWithLaneFallback(ctx context.Context, preparer FinalJobVideoSegmentPreparer, work []finalJobSegmentWork, identity string) ([]map[string]any, error) {
+	prepared, err := finalJobPrepareSegments(ctx, preparer, work)
+	if err != nil && identity != "" && identity != kernelmedia.CanonicalVideoExtradataSHA256 && errors.Is(err, segmentcontract.ErrFragmentNotCopyable) {
+		zap.L().Warn("final_job copy lane rejected a window; falling back to the canonical libx264 lane",
+			zap.String("handoff_avcc", identity), zap.Error(err))
+		for index := range work {
+			work[index].request.ExtradataSHA256 = ""
+		}
+		prepared, err = finalJobPrepareSegments(ctx, preparer, work)
+	}
+	if err != nil {
+		return nil, err
+	}
+	return prepared, nil
+}
+
+// finalJobPlanBindsStock reports whether the assembled plan contains a
+// Master-owned stock placement. Stock bytes are fetched and cut by the remote
+// worker, so the Producer cannot certify their decoder configuration; a mixed
+// plan can only be assembled in the canonical libx264 lane.
+func finalJobPlanBindsStock(plan FinalJobCompiledPlan, stockBacked map[int]bool) bool {
+	if len(plan.VideoTracks) == 0 {
+		return false
+	}
+	for index, segment := range plan.VideoTracks[0].Segments {
+		if segment.StockPoolSlot || stockBacked[index] {
+			return true
+		}
+	}
+	return false
+}
+
+// firstNonEmptyExtradata names the lane a handoff actually uses, so the plan log
+// can be read without guessing what an empty negotiation result means.
+func firstNonEmptyExtradata(identity string) string {
+	if strings.TrimSpace(identity) == "" {
+		return kernelmedia.CanonicalVideoExtradataSHA256
+	}
+	return identity
 }
 
 // finalJobPreparedSegmentRole maps the source role onto the role the Master

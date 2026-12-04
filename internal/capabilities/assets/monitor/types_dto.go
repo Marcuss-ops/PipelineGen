@@ -176,46 +176,6 @@ func resolvedDefaultNow() time.Time {
 	return time.Now()
 }
 
-// SetDefaultNowForTests replaces the lazy-default clock for
-// DateAfterFromCursor. Pass nil to restore the production default
-// (time.Now). Intended for test fixtures that need a deterministic
-// calendar day without real-time waits.
-//
-// Pair the swap with t.Cleanup(func() { SetDefaultNowForTests(nil) })
-// to avoid cross-test pollution. NOT safe to call from production code.
-func SetDefaultNowForTests(fn func() time.Time) {
-	if fn == nil {
-		defaultNowClock.Store(nil)
-		return
-	}
-	defaultNowClock.Store(&fn)
-}
-
-// DateAfterFromCursor bridges channel.LastCursor (an RFC3339
-// timestamp stored in category_channels.last_cursor) and channel.LookbackDays
-// (the channel's lookback fallback) into a YYYYMMDD string the
-// yt-dlp Downloader.ListChannelVideos port accepts in
-// ListChannelVideosQuery.DateAfter.
-//
-// Precedence (caller's intent): LastCursor wins when parseable as
-// RFC3339 (the canonical cursor format from migration 113 onward);
-// LookbackDays wins as fallback (now - LookbackDays*24h formatted as
-// YYYYMMDD). Empty LastCursor + zero LookbackDays → empty DateAfter
-// (yt-dlp's no-filter path).
-//
-// Clock injection (PR-DETERMINISTIC-CLOCK-INJECTION, 2026-07-04):
-// the now parameter is the canonical clock seam. Pass nil for the
-// lazy default (production = time.Now via defaultNowFn) or pass an
-// explicit func() time.Time for deterministic test fixtures.
-// Mirrors the pkg/retry lookupFunc/openFile struct-field precedent
-// (post PR-P2.1): tests can swap the clock at the function boundary
-// without rewriting production callers.
-//
-// Replaces the previous `sqlassets.ResolveDateAfter` import in
-// discovery.go::discoverChannelVideos. The semantics are byte-equivalent
-// to the pre-FASE-3.7 infra-side implementation (with the additional
-// contract that production callers should pass nil for the lazy
-// default rather than an explicit time.Now literal).
 func DateAfterFromCursor(lastCursorRFC3339 string, lookbackDays int, now func() time.Time) string {
 	if now == nil {
 		now = resolvedDefaultNow

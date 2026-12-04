@@ -1,0 +1,809 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "de-gennaro-contorno-carte-20261203-v1-long-coda-v4",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "de-gennaro-contorno-carte-long-coda-v4",
+      "project": "contorno-carte-de-gennaro_20261203_long_coda_v4",
+      "title": "Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, diretto, vivido e verificabile",
+      "style": "Niente teaser, domanda retorica o gancio narrato in apertura: il video parte direttamente dai clip intro selezionati. Dopo l’intro, una o due frasi di raccordo in italiano parlato per ogni clip, 15–24 parole; tono vivido, diretto, scorrevole, niente stile burocratico o formule ripetitive. Usa dettagli concreti delle clip e lascia parlare l’audio originale. Non affermare che Contorno sia stato arrestato per l’omicidio di De Gennaro: Contorno fu arrestato nel 1989 a San Nicola l’Arena; De Gennaro è morto nel 2026 in un caso descritto dalle autorità come suicidio apparente, mentre era indagato per presunto depistaggio. Attribuisci ogni accusa alla Procura, ai giornalisti o alla persona che la pronuncia. Le clip di Contorno sono testimonianze/archivio, non prova di colpevolezza di altri. Solo alla fine inserisci un epilogo finale lungo in tre parti, orale e coeso, senza ripetere tutta la cronologia. Dopo le compilation inserisci soltanto in chiusura un epilogo di sei parti consecutive, circa 425 parole ciascuna (10–15 minuti complessivi a 0,95x), orale e senza ripetizioni.",
+      "intro": {
+        "clip_ids": [
+          "yt_R4cvKf7y3e8_531_591_v1",
+          "yt_R4cvKf7y3e8_715_766_v1",
+          "yt_R4cvKf7y3e8_1011_1075_v1",
+          "yt_R4cvKf7y3e8_1075_1137_v1",
+          "yt_THUUsopcG8Q_1451_1510_v1",
+          "yt_3By8Vxp5VXM_1095_1392_v1"
+        ],
+        "title": "Apertura — sei estratti d’archivio su Totuccio Contorno",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 12000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Totuccio Contorno, l’arresto del 1989 e le carte sul caso Gianni De Gennaro",
+        "source_text": "Compilation documentaria su Salvatore Totuccio Contorno e sulle carte relative al caso Gianni De Gennaro. Contorno fu arrestato nel 1989 a San Nicola l’Arena; la vicenda riguardava il suo rientro in Sicilia, un covo armato e i rapporti con investigatori. Non fu arrestato per l’omicidio di De Gennaro. Gianni De Gennaro è morto nel novembre 2026 in circostanze descritte dalle autorità come suicidio apparente; l’inchiesta di Caltanissetta riguardava ipotesi di depistaggio sulla strage di via D’Amelio. Le accuse della Procura non sono una sentenza. Aggiornamento al 3 dicembre 2026: il 1° dicembre la Procura ha chiesto improcedibilità per morte nel procedimento cautelare relativo a De Gennaro; l’udienza sulle posizioni degli altri quattro indagati è fissata al 17 dicembre. Fonti di contesto: https://www.ansa.it/sicilia/notizie/2026/12/01/de-gennaro-pm-nisseni-chiedono-improcedibilita-per-morte-indagato_a002ee1c-34e0-4da2-bd23-5ce91aa23e9c.html ; https://www.senato.it/service/PDF/PDFServer/BGT/907394.pdf#page=4 ; https://www.rainews.it/amp/tgr/sicilia/video/2026/11/nuovi-documenti-sui-rapporti-con-la-barbera-del-pentito-contorno--2f0b6728-bd76-484a-8ae3-6006a27a8904.html",
+        "clip_ids": [
+          "yt_R4cvKf7y3e8_0_52_v1",
+          "yt_R4cvKf7y3e8_316_379_v1",
+          "yt_R4cvKf7y3e8_428_484_v1",
+          "yt_R4cvKf7y3e8_484_531_v1",
+          "yt_R4cvKf7y3e8_902_965_v1",
+          "yt_R4cvKf7y3e8_965_1011_v1",
+          "yt_R4cvKf7y3e8_1137_1202_v1",
+          "yt_R4cvKf7y3e8_1427_1485_v1",
+          "yt_R4cvKf7y3e8_1485_1542_v1",
+          "yt_R4cvKf7y3e8_1542_1596_v1",
+          "yt_R4cvKf7y3e8_1596_1653_v1",
+          "yt_R4cvKf7y3e8_1653_1706_v1",
+          "yt_R4cvKf7y3e8_1793_1850_v1",
+          "yt_R4cvKf7y3e8_1850_1901_v1",
+          "yt_THUUsopcG8Q_2592_2651_v1",
+          "yt_3By8Vxp5VXM_0_56_v1",
+          "yt_1qjQUuvJAYE_0_69_v1",
+          "yt_1qjQUuvJAYE_69_171_v1",
+          "yt_LBvbbmm1aKI_0_75_v1",
+          "yt_LBvbbmm1aKI_216_296_v1",
+          "yt_Jt2DzyqVTw0_637_693_v1",
+          "yt_Jt2DzyqVTw0_1528_1584_v1",
+          "yt_Jt2DzyqVTw0_1920_1977_v1",
+          "yt_JnW4YHHGGEo_97_171_v1",
+          "yt_4IpB8dN6p9Y_164_176_v1"
+        ],
+        "num_clips": 25,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 3000,
+        "min_words": 2750,
+        "segment_words": 18,
+        "concurrency": 1,
+        "segments": [
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Le carte ritrovate e il rapporto con Contorno",
+            "source_text": "Ricostruzione del ritrovamento di documenti e del loro collegamento con Salvatore Contorno. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_0_52_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Le carte ritrovate e il rapporto con Contorno",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_0_52_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Il primo arresto e la collaborazione",
+            "source_text": "La clip ricostruisce l’arresto di Contorno nel 1982 e il successivo ruolo di fonte confidenziale. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_316_379_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Il primo arresto e la collaborazione",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_316_379_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Il caso Graviano e le accuse attribuite",
+            "source_text": "La clip riferisce le accuse che Giuseppe Graviano ha rivolto a persone vicine a Contorno; vanno presentate come accuse. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_428_484_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Il caso Graviano e le accuse attribuite",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_428_484_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Il memoriale di Giuseppe Graviano",
+            "source_text": "La clip parla del memoriale inviato da Graviano nel 2020 e delle sue affermazioni, senza trasformarle in fatti accertati. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_484_531_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Il memoriale di Giuseppe Graviano",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_484_531_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Le lettere del Corvo e l’Addaura",
+            "source_text": "La clip collega le lettere anonime del Corvo alla stagione dell’attentato fallito all’Addaura. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_902_965_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Le lettere del Corvo e l’Addaura",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_902_965_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "L’appunto su Elio Tucci",
+            "source_text": "La clip riferisce un appunto attribuito a De Gennaro e l’ipotesi che cita Elio Tucci. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "L’appunto su Elio Tucci",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Le diverse ipotesi sul ritorno in Sicilia",
+            "source_text": "La clip mette a confronto tre interpretazioni del rientro di Contorno, che restano ricostruzioni e ipotesi. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1137_1202_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Le diverse ipotesi sul ritorno in Sicilia",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1137_1202_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Le carte e l’intercettazione",
+            "source_text": "La clip ricostruisce un’intercettazione e il modo in cui viene letta nell’inchiesta. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1427_1485_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Le carte e l’intercettazione",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1427_1485_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Le dichiarazioni di Cancemi e Contorno",
+            "source_text": "La clip richiama dichiarazioni di Salvatore Cancemi e il rapporto con Contorno, attribuendo ogni tesi alla fonte. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1485_1542_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "Le dichiarazioni di Cancemi e Contorno",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1485_1542_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "La borsa di Borsellino e l’Agenda Rossa",
+            "source_text": "La clip ricostruisce i dubbi sulla borsa di Paolo Borsellino e sull’Agenda Rossa. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "La borsa di Borsellino e l’Agenda Rossa",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Il caso Scarantino e le revisioni",
+            "source_text": "La clip ripercorre le revisioni processuali legate alle dichiarazioni di Vincenzo Scarantino. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1596_1653_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-11",
+            "kind": "clip",
+            "topic": "Il caso Scarantino e le revisioni",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1596_1653_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Le dichiarazioni di Spatuzza",
+            "source_text": "La clip affronta le dichiarazioni di Gaspare Spatuzza e le successive verifiche sul depistaggio. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1653_1706_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-12",
+            "kind": "clip",
+            "topic": "Le dichiarazioni di Spatuzza",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1653_1706_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Il quadro su via D’Amelio",
+            "source_text": "La clip riepiloga gli elementi investigativi relativi alla strage di via D’Amelio. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1793_1850_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-13",
+            "kind": "clip",
+            "topic": "Il quadro su via D’Amelio",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1793_1850_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "La tesi illustrata da Guido Longo",
+            "source_text": "La clip attribuisce a Guido Longo la lettura dei PM sui possibili interessi economici dietro il depistaggio. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1850_1901_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-14",
+            "kind": "clip",
+            "topic": "La tesi illustrata da Guido Longo",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1850_1901_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "I tabulati delle chiamate a Borsellino",
+            "source_text": "La clip riferisce il ritrovamento e l’interpretazione dei tabulati telefonici relativi a Paolo Borsellino. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_2592_2651_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-15",
+            "kind": "clip",
+            "topic": "I tabulati delle chiamate a Borsellino",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_2592_2651_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "La notizia della morte di De Gennaro",
+            "source_text": "La clip introduce la morte di Gianni De Gennaro e il contesto dell’indagine di Caltanissetta. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_0_56_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "La notizia della morte di De Gennaro",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_0_56_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "Gli ordini eseguiti contro la propria volontà",
+            "source_text": "La clip commenta alcune righe di una lettera attribuita a De Gennaro; la lettura è di Peter Gomez e Giuseppe Pipitone. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_0_69_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "Gli ordini eseguiti contro la propria volontà",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_0_69_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "La fuga di notizie del 1994",
+            "source_text": "La clip ricostruisce una fuga di notizie relativa alle dichiarazioni di Salvatore Cancemi prima delle elezioni del 1994. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_69_171_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "La fuga di notizie del 1994",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_69_171_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "Il rientro di Contorno secondo Peter Gomez",
+            "source_text": "La clip presenta la ricostruzione giornalistica del rientro di Contorno dagli Stati Uniti. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_0_75_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Il rientro di Contorno secondo Peter Gomez",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_0_75_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-20",
+            "kind": "narration",
+            "topic": "La catena di comando del 1989",
+            "source_text": "La clip esamina la catena istituzionale descritta nelle fonti e non attribuisce l’iniziativa a un solo funzionario. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_216_296_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "La catena di comando del 1989",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_216_296_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-21",
+            "kind": "narration",
+            "topic": "Mori, De Donno e i servizi",
+            "source_text": "La clip ripercorre la ricostruzione giornalistica sui rapporti tra apparati investigativi e servizi. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_637_693_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "Mori, De Donno e i servizi",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_637_693_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-22",
+            "kind": "narration",
+            "topic": "Le carte e le comunicazioni",
+            "source_text": "La clip descrive documenti e contatti citati nell’inchiesta, distinguendo i dati riferiti dalle interpretazioni. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1528_1584_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "Le carte e le comunicazioni",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1528_1584_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-23",
+            "kind": "narration",
+            "topic": "I rapporti tra mafia e apparati",
+            "source_text": "La clip affronta le ipotesi sulle relazioni tra criminalità organizzata e apparati dello Stato. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1920_1977_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-23",
+            "kind": "clip",
+            "topic": "I rapporti tra mafia e apparati",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_1920_1977_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-24",
+            "kind": "narration",
+            "topic": "L’inchiesta e la decisione del GIP",
+            "source_text": "La clip ricorda che il GIP respinse la richiesta di arresti domiciliari e riassume le ragioni riportate. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_97_171_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-24",
+            "kind": "clip",
+            "topic": "L’inchiesta e la decisione del GIP",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_97_171_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-25",
+            "kind": "narration",
+            "topic": "La domanda sul possibile condizionamento",
+            "source_text": "La clip riporta la domanda investigativa sul possibile condizionamento di Contorno; è un’ipotesi da attribuire ai magistrati. Scrivi una o due frasi in italiano parlato, 15–24 parole. Usa verbi attivi, attribuisci la tesi alla fonte e non aggiungere dettagli. Evita formule come “ascoltiamo ora” o “in questo contesto”, poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_4IpB8dN6p9Y_164_176_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-25",
+            "kind": "clip",
+            "topic": "La domanda sul possibile condizionamento",
+            "clip_ids": [
+              "yt_4IpB8dN6p9Y_164_176_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "epilogo-finale-1",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 1 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Apri la coda tornando al 26 maggio 1989 e a San Nicola l’Arena: ricostruisci ciò che le fonti attestano sull’arresto e separalo dalle ipotesi successive sul rientro di Contorno. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-2",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 2 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Approfondisci i rapporti con gli investigatori e le versioni circolate sul rientro in Sicilia. Distingui documenti, testimonianze e ricostruzioni giornalistiche; non collegare l’arresto all’omicidio di De Gennaro. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-3",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 3 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Passa al procedimento di Caltanissetta: spiega che cosa contestava la Procura a De Gennaro e che cosa decise il GIP sulla richiesta di arresti domiciliari, senza presentare l’accusa come sentenza. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-4",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 4 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Aggiorna il quadro alla richiesta di improcedibilità per morte presentata il 1° dicembre 2026 e all’udienza del 17 dicembre sulle posizioni degli altri quattro indagati. Attribuisci date e passaggi alle fonti. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-5",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 5 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Esamina con calma le domande che le carte lasciano aperte sui contatti e sugli spostamenti di Contorno. Spiega quali elementi risultano documentati e quali restano ipotesi o dichiarazioni da verificare. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-6",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 6 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Chiudi distinguendo con nettezza l’arresto storico di Contorno, le accuse del procedimento e ciò che non è stato accertato. Lascia una conclusione sobria sulle domande ancora aperte, senza insinuare colpevolezze. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "de-gennaro-contorno-carte-20261203-v1-long-coda-v4",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young"
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "outro": {
+        "clip_ids": [
+          "yt_Jt2DzyqVTw0_83_143_v1"
+        ],
+        "title": "Coda visiva muta — carte e domande ancora aperte",
+        "playback": {
+          "audio_mode": "silence",
+          "source_in_ms": 0,
+          "source_out_ms": 12000
+        }
+      }
+    }
+  ],
+  "final_job": true
+}

@@ -110,3 +110,64 @@ func TestPersistGeneratedArtifactsKeepsVerifiedDriveReferenceWithoutBytes(t *tes
 		t.Fatalf("prepublished artifact identity = %+v", final)
 	}
 }
+
+// TestPersistGeneratedArtifactsKeepsPublishedDriveReferenceWithoutArtifactURL is
+// the direct-delivery contract: a Master that published the composite reports a
+// Drive identity, not necessarily an HTTPS artifact locator. Requiring the URL
+// silently dropped the deliverable from the manifest right after a successful
+// direct delivery, so the run finalized without its video.
+func TestPersistGeneratedArtifactsKeepsPublishedDriveReferenceWithoutArtifactURL(t *testing.T) {
+	const fileID = "drive-file-direct"
+	videoSHA := strings.Repeat("b", 64)
+	wantLink := "https://drive.google.com/file/d/" + fileID
+	result := &script.GenerationResult{
+		Title: "Remote final", Language: "it",
+		RemoteFinalVideo: &script.RemoteFinalVideoArtifact{
+			JobID: "job_remote", SHA256: videoSHA, SizeBytes: 4321,
+			ArtifactURL: "velox-drive://" + fileID, DeliveryStatus: "SUCCEEDED", DriveFileID: fileID,
+		},
+	}
+	artifacts, err := PersistGeneratedArtifacts(context.Background(), t.TempDir(), "final-video-direct", result, nil)
+	if err != nil {
+		t.Fatalf("PersistGeneratedArtifacts: %v", err)
+	}
+	var final job.Artifact
+	for _, artifact := range artifacts {
+		if artifact.Kind == job.ArtifactKindFinalVideo {
+			final = artifact
+		}
+	}
+	if final.Kind != job.ArtifactKindFinalVideo {
+		t.Fatalf("directly delivered final video missing: %+v", artifacts)
+	}
+	if final.Required || final.Path != "" || final.DriveFileID != fileID || final.DriveLink != wantLink {
+		t.Fatalf("direct Delivery reference = %+v", final)
+	}
+	if final.RemoteWebViewLink != wantLink || final.ArtifactMetadata["drive_link"] != wantLink {
+		t.Fatalf("direct Delivery link = %+v / %v", final.RemoteWebViewLink, final.ArtifactMetadata["drive_link"])
+	}
+	if final.ArtifactMetadata["drive_publication"] != "published" {
+		t.Fatalf("drive_publication = %v, want published", final.ArtifactMetadata["drive_publication"])
+	}
+}
+
+// TestPersistGeneratedArtifactsRejectsIncompleteDirectDelivery keeps the bypass
+// fail-closed: a delivery claim without a certified size or sha256 is not a
+// published artifact, so no Drive identity is registered from it.
+func TestPersistGeneratedArtifactsRejectsIncompleteDirectDelivery(t *testing.T) {
+	result := &script.GenerationResult{
+		Title: "Remote final", Language: "it",
+		RemoteFinalVideo: &script.RemoteFinalVideoArtifact{
+			JobID: "job_remote", SizeBytes: 4321, DeliveryStatus: "SUCCEEDED", DriveFileID: "drive-file-direct",
+		},
+	}
+	artifacts, err := PersistGeneratedArtifacts(context.Background(), t.TempDir(), "final-video-incomplete", result, nil)
+	if err != nil {
+		t.Fatalf("PersistGeneratedArtifacts: %v", err)
+	}
+	for _, artifact := range artifacts {
+		if artifact.Kind == job.ArtifactKindFinalVideo {
+			t.Fatalf("uncertified direct delivery was registered: %+v", artifact)
+		}
+	}
+}

@@ -1,10 +1,22 @@
 # Gemma returns an epilogue below its minimum word count
 
-**Status:** OPEN  
-**Priority:** P2  
-**Area:** Gemma scene-text generation and word-budget validation  
-**Observed:** 2026-12-03  
+**Status:** OPEN (root cause `-40%` floor override & piano strutturale completo in [`structural-fixes-2026-12-03/06-GEMMA-WORD-BUDGET-SSOT-AND-REQUIRED-ANCHORS.md`](structural-fixes-2026-12-03/06-GEMMA-WORD-BUDGET-SSOT-AND-REQUIRED-ANCHORS.md))
+**Priority:** P2
+**Area:** Gemma scene-text generation and word-budget validation
+**Observed:** 2026-12-03
 **Job:** `job_1796308028117439827_e657ec50` (v6)
+
+## Reproduction on the long-coda retry (2026-12-03)
+
+- Contorno long-coda v2 (`job_1796329227693643665_877ec052`) requested 750
+  words per epilogue scene, with a requested minimum of 700. After the first
+  attempt's TTS language-gate failure, retry attempt 2 failed at
+  `epilogo-finale-1`: Gemma did not produce a valid paragraph even at the
+  validator's effective 450-word floor. The job terminated before render.
+- This confirms the model cannot be relied on to produce a 700–850-word
+  paragraph for a single epilogue scene. The editorial duration should be
+  achieved with multiple shorter scenes at the end, each with a validated
+  range the model can satisfy.
 
 ## Problem
 

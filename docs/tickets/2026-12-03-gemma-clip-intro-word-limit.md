@@ -1,9 +1,9 @@
 # Gemma exceeds the clip-introduction word limit
 
-**Status:** OPEN  
-**Priority:** P2  
-**Area:** Gemma scene-text generation and word-budget validation  
-**Observed:** 2026-12-03  
+**Status:** OPEN (root cause `Target*2` override & piano strutturale completo in [`structural-fixes-2026-12-03/06-GEMMA-WORD-BUDGET-SSOT-AND-REQUIRED-ANCHORS.md`](structural-fixes-2026-12-03/06-GEMMA-WORD-BUDGET-SSOT-AND-REQUIRED-ANCHORS.md))
+**Priority:** P2
+**Area:** Gemma scene-text generation and word-budget validation
+**Observed:** 2026-12-03
 **Job:** `job_1796308028117439827_e657ec50` (v6)
 
 ## Problem

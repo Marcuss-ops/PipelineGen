@@ -34,6 +34,18 @@ func (r *Runner) enqueueLocalizedRender(ctx context.Context, input LocalizedRend
 		return err
 	}
 	input = prepared
+	// Cross-scene coalescing: two narrated scenes on the same clip and
+	// language (no burned subtitles) share one render at the larger window.
+	// The coalescer fans the artifact out to each scene; non-coalescable
+	// requests (burn-in, fixed media, resumed units) execute directly.
+	if coalescer := r.localizedRenderCoalescer(); coalescer != nil && localizedRenderCoalescable(input) {
+		return coalescer.enqueue(ctx, input)
+	}
+	return r.enqueueLocalizedRenderDirect(ctx, input)
+}
+
+// enqueueLocalizedRenderDirect executes one render without coalescing.
+func (r *Runner) enqueueLocalizedRenderDirect(ctx context.Context, input LocalizedRenderInput) error {
 	if input.ResumeFrom != nil {
 		if recovery, ok := r.localizedRenderEnqueuer.(LocalizedRenderRecoveryEnqueuer); ok {
 			return recovery.UploadRendered(ctx, input, *input.ResumeFrom)

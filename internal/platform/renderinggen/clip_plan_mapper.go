@@ -166,7 +166,11 @@ func hashAddressedPath(assetID, filename string) string {
 // the mapper itself performs a lightweight re-check and returns an error if
 // the plan is structurally invalid.
 func MapClipPlanToOverlayPlan(plan cliprender.ClipRenderPlanV1) ([]byte, error) {
-	return mapClipPlanToOverlayPlan(plan, true)
+	// A video-only plan (the final-job assembly lane) must not declare an
+	// audio block: the profile it is certified under requires zero audio
+	// streams, and the worker would mux the source track into a container the
+	// assembler cannot copy. The profile is the single owner of that decision.
+	return mapClipPlanToOverlayPlan(plan, plan.Output.ContractID != kernelmedia.OverlayVideoOnlyProfileID)
 }
 
 // MapClipPlanToOverlayPlanVideoOnly is the CHUNK-CHILD shape of the same

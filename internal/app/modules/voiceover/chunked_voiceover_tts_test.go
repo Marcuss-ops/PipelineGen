@@ -255,6 +255,44 @@ func TestChunkedTTSProviderFallsBackToWholeSceneOnChunkFailure(t *testing.T) {
 	}
 }
 
+// TestChunkedTTSProviderSkipsFallbackWhenBudgetIsSpent pins Ticket 04's
+// fail-open guard: the whole-scene fallback runs on the SAME context, so it must
+// not start when the scene deadline is already spent — a guaranteed second
+// failure would be counted against global provider health.
+func TestChunkedTTSProviderSkipsFallbackWhenBudgetIsSpent(t *testing.T) {
+	provider := &recordingTTS{failChunk: 2}
+	chunker := &chunkedTTSProvider{inner: provider, merger: &recordingMerger{}, concurrency: 2}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	_, err := chunker.Synthesize(ctx, voiceover.TTSInput{
+		Text: voiceoverTestSentences(3, voiceoverChunkMaxWords), Filename: "final.mp3", OutputDir: t.TempDir(), Language: "it",
+	})
+	if err == nil {
+		t.Fatal("expected failed synthesis")
+	}
+	if provider.fallbackCalls != 0 {
+		t.Fatalf("fallback calls=%d, want 0 with only 5s of budget left", provider.fallbackCalls)
+	}
+}
+
+// TestChunkedTTSProviderDoesNotFallBackOnCanceledContext pins the other half of
+// the guard: a cancelled job must not be re-synthesized as a whole scene.
+func TestChunkedTTSProviderDoesNotFallBackOnCanceledContext(t *testing.T) {
+	provider := &recordingTTS{failChunk: 2}
+	chunker := &chunkedTTSProvider{inner: provider, merger: &recordingMerger{}, concurrency: 2}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	_, err := chunker.Synthesize(ctx, voiceover.TTSInput{
+		Text: voiceoverTestSentences(3, voiceoverChunkMaxWords), Filename: "final.mp3", OutputDir: t.TempDir(), Language: "it",
+	})
+	if err == nil {
+		t.Fatal("expected failure on a canceled context")
+	}
+	if provider.fallbackCalls != 0 {
+		t.Fatalf("fallback calls=%d, want 0 on cancellation", provider.fallbackCalls)
+	}
+}
+
 // TestChunkedTTSProviderMergesWordBoundariesWithOffset pins the regression
 // fix: per-chunk WordBoundaries must be merged into the merged track with a
 // global offset remap (each chunk shifts by the cumulative duration of the

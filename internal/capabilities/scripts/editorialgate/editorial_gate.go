@@ -75,6 +75,10 @@ type Config struct {
 	MaxGapMS           int64
 	MinCoveragePercent float64
 	MinCardDurationMS  int64
+	// AutoRepairedGaps is the count the deterministic pre-gate repair closed.
+	// It travels through the config so the published report can distinguish a
+	// plan that passed on its own from one that was repaired.
+	AutoRepairedGaps int
 }
 
 // Criterion is one measured rule.
@@ -97,7 +101,11 @@ type Report struct {
 	OverlapCount          int            `json:"overlap_count"`
 	Criteria              []Criterion    `json:"criteria"`
 	VisualMomentsPerScene map[string]int `json:"visual_moments_per_scene,omitempty"`
-	Violations            []string       `json:"violations,omitempty"`
+	// AutoRepairedGaps counts uncovered intervals the deterministic pre-gate
+	// repair closed. Zero means the plan passed on its own; a positive value
+	// keeps the repair auditable instead of silently changing the plan.
+	AutoRepairedGaps int      `json:"auto_repaired_gaps,omitempty"`
+	Violations       []string `json:"violations,omitempty"`
 }
 
 // OK reports whether every criterion passed.
@@ -134,7 +142,7 @@ func (cfg Config) normalized() Config {
 // Evaluate measures the sealed plan against the editorial contract.
 func Evaluate(cfg Config) Report {
 	cfg = cfg.normalized()
-	report := Report{SchemaVersion: SchemaVersion, Policy: cfg.Policy, Status: StatusPass}
+	report := Report{SchemaVersion: SchemaVersion, Policy: cfg.Policy, Status: StatusPass, AutoRepairedGaps: cfg.AutoRepairedGaps}
 
 	intervals := coverageIntervals(cfg.Items)
 	planEndMS := cfg.DurationMS
@@ -326,6 +334,14 @@ func itemWindowMS(item capmodel.OverlayItem) (int64, int64) {
 		end = start
 	}
 	return start, end
+}
+
+// CoverageIntervals is the exported projection of the gate's coverage rule.
+// The deterministic gap repair runs before Evaluate and must measure the exact
+// intervals the gate will measure; exporting this one function is what keeps a
+// repair from closing a gap the gate never saw (or vice versa).
+func CoverageIntervals(items []capmodel.OverlayItem) [][2]int64 {
+	return coverageIntervals(items)
 }
 
 func coverageIntervals(items []capmodel.OverlayItem) [][2]int64 {

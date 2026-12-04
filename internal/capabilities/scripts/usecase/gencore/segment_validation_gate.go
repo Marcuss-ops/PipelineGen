@@ -24,7 +24,7 @@ func relaxedStockOnlySegmentsQuality(plan *scriptpkg.ResolvedGenerationPlan, tex
 	}
 	for i, text := range texts {
 		budget := segmentBudgetFor(plan, i, settings.segmentTolerancePercent)
-		if !relaxedStockOnlyQuality(plan, text, budget) {
+		if !relaxedStockOnlyQuality(plan, text, budget, i) {
 			return false
 		}
 	}

@@ -327,18 +327,50 @@ func clipSceneTextClean(text string, index int) bool {
 	return lower != fmt.Sprintf("scene %d", index+1) && lower != "the"
 }
 
-// clipSceneRepairImproves keeps the best valid candidate: a repair is applied
-// only when it is structurally clean and, against an already-clean text, longer.
-// Replacing a good 497-word draft with a shorter or contaminated repair was a
-// real regression path before this guard.
-func clipSceneRepairImproves(current, candidate string, index int) bool {
+// clipSceneRepairImproves keeps the best valid candidate in EITHER direction.
+// A repair is applied only when it is structurally clean, carries every
+// declared fact, and is closer to the explicit [min, max] range than the
+// current text. The old longer-is-always-better rule could never accept a
+// compression: a 90-word draft against max_words 85 was rejected, then the
+// "improved" 95-word candidate won and the scene still failed.
+func clipSceneRepairImproves(current, candidate string, index int, budget scriptpkg.WordBudget, requiredFacts []string) bool {
 	if !clipSceneTextClean(candidate, index) {
 		return false
 	}
-	if !clipSceneTextClean(current, index) {
-		return true
+	if len(scriptpkg.MissingRequiredFacts(candidate, requiredFacts)) > 0 {
+		return false
 	}
-	return scriptpkg.WordCount(candidate) > scriptpkg.WordCount(current)
+	currentDistance := clipWordBudgetDistance(scriptpkg.WordCount(current), budget)
+	candidateDistance := clipWordBudgetDistance(scriptpkg.WordCount(candidate), budget)
+	if !clipSceneTextClean(current, index) {
+		return candidateDistance <= currentDistance
+	}
+	if candidateDistance != currentDistance {
+		return candidateDistance < currentDistance
+	}
+	// Same distance: only a tie inside the range keeps the current text. Two
+	// candidates on the same side of a bound prefer the direction of travel
+	// (longer while short, shorter while long) so repeated attempts converge.
+	if candidateDistance == 0 {
+		return false
+	}
+	currentWords, candidateWords := scriptpkg.WordCount(current), scriptpkg.WordCount(candidate)
+	if scriptpkg.WordCount(current) < budget.HardMin {
+		return candidateWords > currentWords
+	}
+	return candidateWords < currentWords
+}
+
+// clipWordBudgetDistance measures how far a word count is from the accepted
+// interval: zero inside [HardMin, Max], the shortfall below, the excess above.
+func clipWordBudgetDistance(words int, budget scriptpkg.WordBudget) int {
+	if words < budget.HardMin {
+		return budget.HardMin - words
+	}
+	if budget.Max > 0 && words > budget.Max {
+		return words - budget.Max
+	}
+	return 0
 }
 
 // repairShortClipScenes expands only the clip-backed scenes that fell below
@@ -352,7 +384,8 @@ func (r *Runner) repairShortClipScenes(ctx context.Context, runID string, req co
 		return nil
 	}
 	repairer, ok := r.textGen.(SceneTextRepairer)
-	if !ok {
+	boundsRepairer, boundsOK := r.textGen.(SceneTextBoundsRepairer)
+	if !ok && !boundsOK {
 		return nil
 	}
 	attempts := make(map[string]int)
@@ -367,6 +400,7 @@ func (r *Runner) repairShortClipScenes(ctx context.Context, runID string, req co
 		if !budgeted || minimumWords <= 0 {
 			minimumWords = 1
 		}
+		requiredFacts := sceneRequiredFacts(req, scenes[i])
 		currentText := strings.TrimSpace(scenes[i].Text[req.SourceLanguage])
 		wordsBefore := scriptpkg.WordCount(currentText)
 		if hb != nil {
@@ -374,7 +408,13 @@ func (r *Runner) repairShortClipScenes(ctx context.Context, runID string, req co
 		}
 		for attempt := 1; attempt <= maxSceneTextRepairAttempts; attempt++ {
 			attempts[scenes[i].ID] = attempt
-			repaired, err := repairer.RepairSceneText(ctx, req, scenes[i], minimumWords, attempt)
+			var repaired contract.Scene
+			var err error
+			if boundsOK {
+				repaired, err = boundsRepairer.RepairSceneTextWithinBounds(ctx, req, scenes[i], minimumWords, budget.Max, requiredFacts, attempt)
+			} else {
+				repaired, err = repairer.RepairSceneText(ctx, req, scenes[i], minimumWords, attempt)
+			}
 			if err != nil {
 				if r.log != nil {
 					r.log.Warn("scene text repair failed",
@@ -386,7 +426,7 @@ func (r *Runner) repairShortClipScenes(ctx context.Context, runID string, req co
 				continue
 			}
 			repairedText := strings.TrimSpace(repaired.Text[req.SourceLanguage])
-			if !clipSceneRepairImproves(currentText, repairedText, i) {
+			if !clipSceneRepairImproves(currentText, repairedText, i, budget, requiredFacts) {
 				// Defensive restore: a repairer that aliases the scene's text map
 				// must not smuggle a discarded candidate into the final verdict.
 				if scenes[i].Text != nil {
@@ -399,7 +439,7 @@ func (r *Runner) repairShortClipScenes(ctx context.Context, runID string, req co
 						zap.Int("attempt", attempt),
 						zap.Int("words_before", wordsBefore),
 						zap.Int("candidate_words", scriptpkg.WordCount(repairedText)),
-						zap.String("reason", "shorter or structurally invalid"))
+						zap.String("reason", "worse distance, missing fact, or structurally invalid"))
 				}
 				continue
 			}
@@ -439,18 +479,38 @@ func clipSceneNeedsRepair(scene contract.Scene, req contract.GenerateRequest, in
 	if !clipSceneTextClean(text, index) {
 		return true
 	}
+	if len(scriptpkg.MissingRequiredFacts(text, sceneRequiredFacts(req, scene))) > 0 {
+		return true
+	}
 	budget, budgeted := sceneWordBudget(req, scene)
 	if !budgeted {
 		return false
 	}
-	return scriptpkg.WordCount(text) < budget.HardMin
+	words := scriptpkg.WordCount(text)
+	return words < budget.HardMin || (budget.Max > 0 && words > budget.Max)
+}
+
+// sceneRequiredFacts resolves the declared anchors for one scene by id. A
+// scene without a matching segment owns no anchors.
+func sceneRequiredFacts(req contract.GenerateRequest, scene contract.Scene) []string {
+	id := strings.TrimSpace(scene.ID)
+	for _, segment := range req.ScriptParams.Segments {
+		if id != "" && strings.TrimSpace(segment.ID) == id {
+			// Both accepted spellings are anchors: required_anchors was
+			// decoded but enforced by no one before Anchors().
+			return segment.Anchors()
+		}
+	}
+	return nil
 }
 
 // clipSceneValidationError is the pure verdict for one clip-backed scene. The
 // caller keeps failure persistence at the execution-step boundary; tests can
-// pin the stable code and repair attempts without a repository. The word gate
-// is the kernel's tolerated floor (60% of target by default), never an exact
-// min_words, so text already inside tolerance is accepted.
+// pin the stable code and repair attempts without a repository. Both declared
+// bounds are hard: an explicit min_words is exact, an explicit max_words is a
+// ceiling, and the percentage tolerance applies only to a bare target_words.
+// The verdict runs BEFORE TTS, so an out-of-range draft never reaches the
+// scene_ready wait or the voiceover phase.
 func clipSceneValidationError(scene contract.Scene, req contract.GenerateRequest, index int, attempts map[string]int) error {
 	if scene.NativeClip || scene.ExecutionMode.IsFixedMedia() {
 		return nil
@@ -459,29 +519,35 @@ func clipSceneValidationError(scene contract.Scene, req contract.GenerateRequest
 	words := scriptpkg.WordCount(text)
 	budget, budgeted := sceneWordBudget(req, scene)
 	minimumWords := 1
+	maxWords := 0
 	target, requestedMin := 0, 0
 	if req.ScriptParams.SourceTextVerbatim {
 		minimumWords = scriptpkg.NarrationFloorForScene(req.ScriptParams.Segments, scene.ID)
 	} else if budgeted {
 		target, requestedMin = budget.Target, budget.RequestedMin
 		minimumWords = budget.HardMin
+		maxWords = budget.Max
 		if minimumWords < 1 {
 			minimumWords = 1
 		}
 	}
 	lower := strings.ToLower(text)
 	short := text == "" || words < minimumWords
+	tooLong := maxWords > 0 && words > maxWords
 	literalPlaceholder := lower == fmt.Sprintf("scene %d", index+1) || lower == "the"
 	contaminated := contaminatedClipNarration(text)
-	if !short && !literalPlaceholder && !contaminated {
+	missingFacts := scriptpkg.MissingRequiredFacts(text, sceneRequiredFacts(req, scene))
+	if !short && !tooLong && !literalPlaceholder && !contaminated && len(missingFacts) == 0 {
 		return nil
 	}
 	code := "SCRIPT_SCENE_TEXT_INVALID"
 	if contaminated {
 		code = "SCRIPT_SCENE_TEXT_CONTAMINATED"
+	} else if len(missingFacts) > 0 {
+		code = "SCRIPT_SCENE_TEXT_MISSING_FACTS"
 	}
-	cause := fmt.Errorf("%s: scene=%d words=%d deviation_percent=%.1f target=%d requested_minimum=%d effective_minimum=%d placeholder=%t",
-		code, index, words, scriptpkg.WordDeviationPercent(words, target), target, requestedMin, minimumWords, literalPlaceholder)
+	cause := fmt.Errorf("%s: scene=%d words=%d deviation_percent=%.1f target=%d requested_minimum=%d effective_minimum=%d explicit_maximum=%d missing_facts=%q placeholder=%t",
+		code, index, words, scriptpkg.WordDeviationPercent(words, target), target, requestedMin, minimumWords, maxWords, missingFacts, literalPlaceholder)
 	if attempts != nil {
 		if repaired := attempts[scene.ID]; repaired > 0 {
 			cause = fmt.Errorf("%w repair_attempts=%d", cause, repaired)

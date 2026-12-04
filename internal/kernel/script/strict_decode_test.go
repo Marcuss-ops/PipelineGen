@@ -100,6 +100,43 @@ func TestDecodeEnvelopeV2StaysStrictForNestedBlocks(t *testing.T) {
 	}
 }
 
+// Ticket 06 publishes the factual-anchor contract as `required_anchors`; the
+// strict decoder rejects any key no struct reads, so both accepted spellings
+// must decode AND reach the one gate that enforces them.
+func TestStrictDecodeAcceptsRequiredAnchorsAlias(t *testing.T) {
+	var segment ScriptSegment
+	if err := decodeStrictJSON([]byte(`{"id":"epilogo-finale-3","topic":"Epilogo","required_anchors":["17 dicembre 2026"]}`), &segment); err != nil {
+		t.Fatalf("required_anchors must decode: %v", err)
+	}
+	anchors := segment.Anchors()
+	if len(anchors) != 1 || anchors[0] != "17 dicembre 2026" {
+		t.Fatalf("Anchors() = %v, want the declared anchor", anchors)
+	}
+	folded := CloneScriptSegments([]ScriptSegment{segment})
+	if len(folded[0].RequiredFacts) != 1 || folded[0].RequiredFacts[0] != "17 dicembre 2026" {
+		t.Fatalf("CloneScriptSegments must fold the alias into RequiredFacts, got %v", folded[0].RequiredFacts)
+	}
+	if len(folded[0].RequiredAnchors) != 0 {
+		t.Fatalf("the folded segment must not keep a second anchor list, got %v", folded[0].RequiredAnchors)
+	}
+}
+
+// Both spellings name the same anchors: a duplicate declaration is reported
+// once, and a segment with neither declares nothing.
+func TestScriptSegmentAnchorsMergesBothSpellings(t *testing.T) {
+	segment := ScriptSegment{
+		RequiredAnchors: []string{"17 dicembre 2026", "  "},
+		RequiredFacts:   []string{"17 DICEMBRE 2026", "2 dicembre 2026"},
+	}
+	got := segment.Anchors()
+	if len(got) != 2 || got[0] != "17 dicembre 2026" || got[1] != "2 dicembre 2026" {
+		t.Fatalf("Anchors() = %v, want the deduplicated declaration order", got)
+	}
+	if got := (ScriptSegment{}).Anchors(); got != nil {
+		t.Fatalf("a segment with no anchors must return nil, got %v", got)
+	}
+}
+
 // The audio and media_plan decoders exist to accept legacy wire shapes. The
 // strict gate must not turn those accepted aliases into rejections.
 func TestStrictDecodeKeepsLegacyAliases(t *testing.T) {

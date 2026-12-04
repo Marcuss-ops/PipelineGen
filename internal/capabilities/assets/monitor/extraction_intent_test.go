@@ -24,10 +24,10 @@ import (
 // violation: the monitor package now has TWO intent shapes).
 var _ ExtractionIntent = EnqueueExtractRequest{}
 
-// Pin 2: ExtractionSegment is the canonical monitor-package segment alias
-// for ytdomain.Segment. Failure here means the contract drift between
-// monitor and youtube/dto.
-var _ ytdomain.Segment = ExtractionSegment{}
+// Pin 2: ExtractionSegment is the monitor-owned segment DTO. Its field and
+// JSON-tag parity with ytdomain.Segment is locked by
+// TestExtractionSegment_FieldParityWithYtdomainSegment below; the types are
+// deliberately distinct so monitor does not import the youtube package.
 
 // ── Fase 8 DTO contract lock (July 2026) ───────────────────────────────────
 //
@@ -46,18 +46,16 @@ var _ ytdomain.Segment = ExtractionSegment{}
 //       not contain a "channel" key) AND the READ-side (post-Unmarshal
 //       Channel field is zero-value) — symmetric gate.
 //
-//   (b) Field-count + JSON-tag parity: monitor.ExtractionSegment
-//       (= ytdomain.Segment via type alias) has the SAME field
-//       count + JSON tags (incl. omitempty parity) as ytdomain.Segment.
-//       Pinned to strict == 11 (overshoot of user spec >= 10) — see
-//       the inline comment on `expectedFieldCount` for rationale.
+//   (b) Field-count + JSON-tag parity: monitor.ExtractionSegment is a
+//       monitor-owned mirror of ytdomain.Segment and must keep the SAME
+//       field count + JSON tags (incl. omitempty parity). Pinned to
+//       strict == 15 — see the inline comment on `expectedFieldCount`.
 //
-//   (c) Type-alias compile + runtime resolution: package-level `var _`
-//       pins catch compile-time drift; runtime test confirms
-//       bidirectional assignment preserves field values. Uses
-//       reflect.DeepEqual instead of struct `==` because
-//       ExtractionIntent contains a slice field (Segments) which
-//       makes the struct non-comparable in Go.
+//   (c) Alias resolution: package-level `var _` pins catch compile-time
+//       drift of EnqueueExtractRequest = ExtractionIntent; runtime tests
+//       confirm field values round-trip. reflect.DeepEqual is used
+//       instead of struct `==` because ExtractionIntent contains a
+//       slice field (Segments), which makes the struct non-comparable.
 
 // (a) JSON byte-equivalence + wire-fixture shape lock +
 //
@@ -122,7 +120,7 @@ func TestExtractionIntent_JSONByteEquivalence(t *testing.T) {
 						Hook:             "test hook line",
 						QualityScore:     0.85,
 						SearchVisibility: "high",
-						Texts: []ytdomain.LocalizedClipText{
+						Texts: []LocalizedClipText{
 							{
 								LanguageCode: "en",
 								SourceType:   "transcript",

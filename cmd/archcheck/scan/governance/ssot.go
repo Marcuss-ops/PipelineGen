@@ -115,6 +115,11 @@ type ssotRule struct {
 	// cross-line state or a per-file residue bucket. Mutually exclusive with
 	// Detect.
 	ScanFile func(state any, path, relPath string, r *report.Report, rule *ssotRule)
+	// Finalize runs once after the walk with the same state Prepare
+	// produced. It is the ratchet hook: the rule compares the exemptions
+	// it was handed against what the tree actually needed, so an exemption
+	// that outlived its residue fails closed instead of grandfathering.
+	Finalize func(state any, r *report.Report, rule *ssotRule)
 	// SuppressResidueWarnings silences the rule's per-file residue-warning
 	// bucket (the asset-committer gate's operator-facing productionOnly mode).
 	SuppressResidueWarnings bool
@@ -180,6 +185,10 @@ func scanSSOTRule(root string, r *report.Report, rule ssotRule) {
 		scanSSOTFile(state, path, relSlash, r, &rule, commentPrefixes)
 		return nil
 	})
+
+	if rule.Finalize != nil {
+		rule.Finalize(state, r, &rule)
+	}
 }
 
 // scanSSOTFile emits one violation per detected line in a single .go file.

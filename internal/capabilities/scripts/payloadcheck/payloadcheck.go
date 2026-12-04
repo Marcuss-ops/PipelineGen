@@ -129,6 +129,27 @@ func itemErrors(item *scriptpkg.GenerationItemV2, index int) []string {
 		out = append(out, fmt.Sprintf("%s: IMAGES_PER_SCENE_CONFLICT: script_params.images_per_scene=%d disagrees with media_plan.planner.max_images_per_scene=%d; keep one owner", ref, imagesPerScene, plannerImages))
 	}
 
+	// A clip-bound segment that says nothing about its narration inherits
+	// script_params.segment_words, so a payload that intended an original-audio
+	// cutaway (no_voiceover) silently grows a long voiceover over the footage.
+	// The v1–v4 runs lost 5 segments per job this way (clip-originale-19..23).
+	// Declaring the intent — no_voiceover, an explicit target_words, or the
+	// source_text to narrate — is the caller's job; this gate refuses the
+	// ambiguous shape before LLM/TTS/render spend anything.
+	for _, segment := range item.ScriptParams.Segments {
+		if !strings.EqualFold(strings.TrimSpace(segment.Kind), "clip") || len(segment.ClipIDs) == 0 {
+			continue
+		}
+		if segment.NoVoiceover || segment.TargetWords > 0 || strings.TrimSpace(segment.SourceText) != "" {
+			continue
+		}
+		id := strings.TrimSpace(segment.ID)
+		if id == "" {
+			id = "<unnamed>"
+		}
+		out = append(out, fmt.Sprintf("%s: CLIP_SEGMENT_VOICEOVER_UNDECLARED: segment %q binds clip_ids but declares neither no_voiceover=true nor an explicit target_words/source_text; it would inherit segment_words and narrate over the original clip audio", ref, id))
+	}
+
 	// Per-segment target words are explicit budgets. When every segment
 	// carries one, their sum is the body target; a different run-level
 	// target_words is a contradiction (the reduced canary payloads used to

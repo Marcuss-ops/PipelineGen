@@ -1,7 +1,6 @@
 package editorialcomposition
 
 import (
-	"errors"
 	"fmt"
 )
 
@@ -94,10 +93,3 @@ func (e *Error) Error() string {
 
 // CodeOf returns the contract code of an error, or an empty string when the
 // error did not come from this contract. A wrapped rejection keeps its code.
-func CodeOf(err error) string {
-	var contractErr *Error
-	if errors.As(err, &contractErr) {
-		return contractErr.Code
-	}
-	return ""
-}

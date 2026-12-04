@@ -151,26 +151,33 @@ func validateSegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string
 		for i, text := range texts {
 			budget := segmentBudgetFor(plan, i, settings.segmentTolerancePercent)
 			actual := textutil.CountWords(text)
-			// Short clip intros may naturally exceed the nominal target.
-			// Keep a bounded relaxed ceiling at 2x target for Gemma output.
-			maxWords := budget.Max
-			if relaxedMax := budget.Target * 2; relaxedMax > maxWords {
-				maxWords = relaxedMax
-			}
-			// Clip narration must stay natural and may be shorter than the
-			// generic minimum, but it must still have a hard upper bound. A
-			// previous fast path checked only for non-empty output, allowing a
-			// small clip intro to expand into hundreds of words and making TTS
-			// and rendering disproportionately expensive.
-			if strings.TrimSpace(text) == "" || actual > maxWords {
+			// Clip introductions are narration too: an explicit min_words
+			// and max_words are hard bounds. The old 2x-target ceiling
+			// inflated max_words 24 to 36 (the context-14 regression) and
+			// the branch never enforced a declared minimum.
+			if strings.TrimSpace(text) == "" {
 				report.Valid = false
 				report.InvalidIndexes = append(report.InvalidIndexes, i)
-				if strings.TrimSpace(text) == "" {
-					report.Reasons = append(report.Reasons, fmt.Sprintf("segment[%d] produced empty clip introduction", i))
-				} else {
-					report.Reasons = append(report.Reasons,
-						fmt.Sprintf("segment[%d] clip introduction words=%d exceeds max=%d target=%d", i, actual, maxWords, budget.Target))
+				report.Reasons = append(report.Reasons, fmt.Sprintf("segment[%d] produced empty clip introduction", i))
+				continue
+			}
+			if missingFacts := scriptpkg.MissingRequiredFacts(text, plan.Segments[i].RequiredFacts); len(missingFacts) > 0 {
+				report.Valid = false
+				report.InvalidIndexes = append(report.InvalidIndexes, i)
+				report.Reasons = append(report.Reasons,
+					fmt.Sprintf("segment[%d] clip introduction is missing required facts %q", i, missingFacts))
+				continue
+			}
+			if actual < budget.Min || (budget.Max > 0 && actual > budget.Max) {
+				report.Valid = false
+				report.InvalidIndexes = append(report.InvalidIndexes, i)
+				reason := fmt.Sprintf("segment[%d] clip introduction words=%d below effective minimum=%d requested_minimum=%d target=%d",
+					i, actual, budget.Min, budget.RequestedMin, budget.Target)
+				if budget.Max > 0 && actual > budget.Max {
+					reason = fmt.Sprintf("segment[%d] clip introduction words=%d exceeds explicit maximum=%d target=%d",
+						i, actual, budget.Max, budget.Target)
 				}
+				report.Reasons = append(report.Reasons, reason)
 			}
 		}
 		return report
@@ -180,6 +187,11 @@ func validateSegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string
 	for i, text := range texts {
 		budget := segmentBudgetFor(plan, i, settings.segmentTolerancePercent)
 		actual := textutil.CountWords(text)
+		if missingFacts := scriptpkg.MissingRequiredFacts(text, plan.Segments[i].RequiredFacts); len(missingFacts) > 0 {
+			invalid[i] = struct{}{}
+			report.Reasons = append(report.Reasons,
+				fmt.Sprintf("segment[%d] narration is missing required facts %q", i, missingFacts))
+		}
 		if actual < budget.Min || (budget.Max > 0 && actual > budget.Max) {
 			invalid[i] = struct{}{}
 			reason := fmt.Sprintf("segment[%d] words=%d below effective minimum=%d (requested_minimum=%d target=%d)", i, actual, budget.Min, budget.RequestedMin, budget.Target)

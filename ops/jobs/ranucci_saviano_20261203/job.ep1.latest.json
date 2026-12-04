@@ -1,0 +1,3234 @@
+{
+  "channel_id": "",
+  "correlation_id": "20261203-162846-c3db457ef62c9881",
+  "created_at": "2026-12-03T16:28:46Z",
+  "current_attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+  "current_correlation_id": "20261203-162846-c3db457ef62c9881",
+  "current_detail": "job completed successfully",
+  "current_kind": "youtube_clip.extract",
+  "current_micro_kind": "job.complete",
+  "current_parent_run_id": "",
+  "current_payload": {},
+  "current_run_id": "run_1796315326227401036_ac13c025c836",
+  "current_sequence": 51,
+  "current_stage": "job_completed",
+  "current_status": "completed",
+  "current_step": "SUCCEEDED",
+  "current_sub_kind": "job.complete",
+  "current_trace": {
+    "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+    "correlation_id": "20261203-162846-c3db457ef62c9881",
+    "parent_run_id": "",
+    "run_id": "run_1796315326227401036_ac13c025c836",
+    "sequence": 51
+  },
+  "drive_file_id": "",
+  "drive_folder_id": "",
+  "drive_publication": "",
+  "drive_subfolder_name": "",
+  "error": "",
+  "events": [
+    {
+      "id": "evt_1796315326166470728_f0ace0",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-03T16:28:46Z"
+    },
+    {
+      "id": "evt_1796315326203573531_61532e",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796315326181362586_409fc94d",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796315326181362586_409fc94d",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_1845_2"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_1845_2"
+      },
+      "created_at": "2026-12-03T16:28:46Z"
+    },
+    {
+      "id": "evt_1796315326267481737_d64715",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_1845_2",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796315326181362586_409fc94d",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796315326181362586_409fc94d",
+          "revision": 2,
+          "worker_id": "YOutube_1845_2"
+        },
+        "revision": 2,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_1845_2"
+      },
+      "created_at": "2026-12-03T16:28:46Z"
+    },
+    {
+      "id": "evt_1796315326284152100_d4dfdd",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-03T16:28:46Z"
+    },
+    {
+      "id": "evt_1796315381630885239_bee9a6",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 1/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 1/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/11 blocks",
+        "micro_kind": "1_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/11 blocks",
+          "progress": 6
+        },
+        "progress": 6,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-03T16:29:41Z"
+    },
+    {
+      "id": "evt_1796315430897742226_a3c192",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 2/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 2/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 2/11 blocks",
+        "micro_kind": "2_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 2/11 blocks",
+          "progress": 8
+        },
+        "progress": 8,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 4,
+        "status": "running",
+        "sub_kind": "2_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 4
+        }
+      },
+      "created_at": "2026-12-03T16:30:30Z"
+    },
+    {
+      "id": "evt_1796315431086346502_0cabd0",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 3/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 3/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 3/11 blocks",
+        "micro_kind": "3_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 3/11 blocks",
+          "progress": 10
+        },
+        "progress": 10,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 5,
+        "status": "running",
+        "sub_kind": "3_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 5
+        }
+      },
+      "created_at": "2026-12-03T16:30:31Z"
+    },
+    {
+      "id": "evt_1796315474301070975_f529d6",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 4/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 4/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 4/11 blocks",
+        "micro_kind": "4_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 4/11 blocks",
+          "progress": 12
+        },
+        "progress": 12,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 6,
+        "status": "running",
+        "sub_kind": "4_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 6
+        }
+      },
+      "created_at": "2026-12-03T16:31:14Z"
+    },
+    {
+      "id": "evt_1796315625355547047_12440e",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 5/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 5/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 5/11 blocks",
+        "micro_kind": "5_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 5/11 blocks",
+          "progress": 14
+        },
+        "progress": 14,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 7,
+        "status": "running",
+        "sub_kind": "5_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 7
+        }
+      },
+      "created_at": "2026-12-03T16:33:45Z"
+    },
+    {
+      "id": "evt_1796315643653089057_6c755d",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 6/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 6/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 6/11 blocks",
+        "micro_kind": "6_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 6/11 blocks",
+          "progress": 15
+        },
+        "progress": 15,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 8,
+        "status": "running",
+        "sub_kind": "6_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 8
+        }
+      },
+      "created_at": "2026-12-03T16:34:03Z"
+    },
+    {
+      "id": "evt_1796315710002723716_7fc359",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 7/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 7/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 7/11 blocks",
+        "micro_kind": "7_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 7/11 blocks",
+          "progress": 17
+        },
+        "progress": 17,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 9,
+        "status": "running",
+        "sub_kind": "7_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 9
+        }
+      },
+      "created_at": "2026-12-03T16:35:10Z"
+    },
+    {
+      "id": "evt_1796315714921406030_786433",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 8/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 8/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 8/11 blocks",
+        "micro_kind": "8_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 8/11 blocks",
+          "progress": 19
+        },
+        "progress": 19,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 10,
+        "status": "running",
+        "sub_kind": "8_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 10
+        }
+      },
+      "created_at": "2026-12-03T16:35:14Z"
+    },
+    {
+      "id": "evt_1796315809553770454_942363",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 9/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 9/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 9/11 blocks",
+        "micro_kind": "9_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 9/11 blocks",
+          "progress": 21
+        },
+        "progress": 21,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 11,
+        "status": "running",
+        "sub_kind": "9_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 11
+        }
+      },
+      "created_at": "2026-12-03T16:36:49Z"
+    },
+    {
+      "id": "evt_1796315886536793386_5f9bd6",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 10/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 10/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 10/11 blocks",
+        "micro_kind": "10_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 10/11 blocks",
+          "progress": 23
+        },
+        "progress": 23,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 12,
+        "status": "running",
+        "sub_kind": "10_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 12
+        }
+      },
+      "created_at": "2026-12-03T16:38:06Z"
+    },
+    {
+      "id": "evt_1796315911116154201_957eb3",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 11/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 11/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 11/11 blocks",
+        "micro_kind": "11_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 11/11 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 13,
+        "status": "running",
+        "sub_kind": "11_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 13
+        }
+      },
+      "created_at": "2026-12-03T16:38:31Z"
+    },
+    {
+      "id": "evt_1796316003599626445_88127e",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 1/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 1/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/18 segments done",
+        "micro_kind": "1_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/18 segments done",
+          "progress": 28
+        },
+        "progress": 28,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 15,
+        "status": "running",
+        "sub_kind": "1_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 15
+        }
+      },
+      "created_at": "2026-12-03T16:40:03Z"
+    },
+    {
+      "id": "evt_1796316070428146960_92ddbb",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 2/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 2/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/18 segments done",
+        "micro_kind": "2_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/18 segments done",
+          "progress": 32
+        },
+        "progress": 32,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 17,
+        "status": "running",
+        "sub_kind": "2_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 17
+        }
+      },
+      "created_at": "2026-12-03T16:41:10Z"
+    },
+    {
+      "id": "evt_1796316120311084901_8af0cd",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 3/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 3/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/18 segments done",
+        "micro_kind": "3_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/18 segments done",
+          "progress": 36
+        },
+        "progress": 36,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 19,
+        "status": "running",
+        "sub_kind": "3_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 19
+        }
+      },
+      "created_at": "2026-12-03T16:42:00Z"
+    },
+    {
+      "id": "evt_1796316153311131264_857656",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 4/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 4/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/18 segments done",
+        "micro_kind": "4_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/18 segments done",
+          "progress": 40
+        },
+        "progress": 40,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 21,
+        "status": "running",
+        "sub_kind": "4_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 21
+        }
+      },
+      "created_at": "2026-12-03T16:42:33Z"
+    },
+    {
+      "id": "evt_1796316180435926216_23456d",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 5/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 5/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/18 segments done",
+        "micro_kind": "5_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/18 segments done",
+          "progress": 44
+        },
+        "progress": 44,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 23,
+        "status": "running",
+        "sub_kind": "5_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 23
+        }
+      },
+      "created_at": "2026-12-03T16:43:00Z"
+    },
+    {
+      "id": "evt_1796316240663798494_40a822",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 6/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 6/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/18 segments done",
+        "micro_kind": "6_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/18 segments done",
+          "progress": 48
+        },
+        "progress": 48,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 25,
+        "status": "running",
+        "sub_kind": "6_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 25
+        }
+      },
+      "created_at": "2026-12-03T16:44:00Z"
+    },
+    {
+      "id": "evt_1796316298417349210_9d5ab8",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 7/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 7/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/18 segments done",
+        "micro_kind": "7_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/18 segments done",
+          "progress": 52
+        },
+        "progress": 52,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 27,
+        "status": "running",
+        "sub_kind": "7_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 27
+        }
+      },
+      "created_at": "2026-12-03T16:44:58Z"
+    },
+    {
+      "id": "evt_1796316358722228014_c1ebef",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 8/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 8/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/18 segments done",
+        "micro_kind": "8_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/18 segments done",
+          "progress": 56
+        },
+        "progress": 56,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 29,
+        "status": "running",
+        "sub_kind": "8_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 29
+        }
+      },
+      "created_at": "2026-12-03T16:45:58Z"
+    },
+    {
+      "id": "evt_1796316391480617426_f8b81e",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 9/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 9/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/18 segments done",
+        "micro_kind": "9_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/18 segments done",
+          "progress": 60
+        },
+        "progress": 60,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 31,
+        "status": "running",
+        "sub_kind": "9_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 31
+        }
+      },
+      "created_at": "2026-12-03T16:46:31Z"
+    },
+    {
+      "id": "evt_1796316483823507059_d0911b",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 10/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 10/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/18 segments done",
+        "micro_kind": "10_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/18 segments done",
+          "progress": 63
+        },
+        "progress": 63,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 33,
+        "status": "running",
+        "sub_kind": "10_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 33
+        }
+      },
+      "created_at": "2026-12-03T16:48:03Z"
+    },
+    {
+      "id": "evt_1796316604657641351_f45e29",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 11/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 11/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/18 segments done",
+        "micro_kind": "11_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/18 segments done",
+          "progress": 67
+        },
+        "progress": 67,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 35,
+        "status": "running",
+        "sub_kind": "11_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 35
+        }
+      },
+      "created_at": "2026-12-03T16:50:04Z"
+    },
+    {
+      "id": "evt_1796316648760860314_0803d1",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 12/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 12/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/18 segments done",
+        "micro_kind": "12_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/18 segments done",
+          "progress": 71
+        },
+        "progress": 71,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 37,
+        "status": "running",
+        "sub_kind": "12_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 37
+        }
+      },
+      "created_at": "2026-12-03T16:50:48Z"
+    },
+    {
+      "id": "evt_1796316763941754485_6e1072",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 13/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 13/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/18 segments done",
+        "micro_kind": "13_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/18 segments done",
+          "progress": 75
+        },
+        "progress": 75,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 39,
+        "status": "running",
+        "sub_kind": "13_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 39
+        }
+      },
+      "created_at": "2026-12-03T16:52:43Z"
+    },
+    {
+      "id": "evt_1796316825110301510_ec8eb9",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 14/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 14/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/18 segments done",
+        "micro_kind": "14_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/18 segments done",
+          "progress": 79
+        },
+        "progress": 79,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 41,
+        "status": "running",
+        "sub_kind": "14_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 41
+        }
+      },
+      "created_at": "2026-12-03T16:53:45Z"
+    },
+    {
+      "id": "evt_1796316879892996944_7fe4f7",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 15/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 15/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/18 segments done",
+        "micro_kind": "15_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/18 segments done",
+          "progress": 83
+        },
+        "progress": 83,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 43,
+        "status": "running",
+        "sub_kind": "15_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 43
+        }
+      },
+      "created_at": "2026-12-03T16:54:39Z"
+    },
+    {
+      "id": "evt_1796316943852575573_608767",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 16/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 16/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 16/18 segments done",
+        "micro_kind": "16_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 16/18 segments done",
+          "progress": 87
+        },
+        "progress": 87,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 45,
+        "status": "running",
+        "sub_kind": "16_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 45
+        }
+      },
+      "created_at": "2026-12-03T16:55:43Z"
+    },
+    {
+      "id": "evt_1796316994945465625_8c7d31",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 17/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 17/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 17/18 segments done",
+        "micro_kind": "17_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 17/18 segments done",
+          "progress": 91
+        },
+        "progress": 91,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 47,
+        "status": "running",
+        "sub_kind": "17_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 47
+        }
+      },
+      "created_at": "2026-12-03T16:56:34Z"
+    },
+    {
+      "id": "evt_1796317027899335005_8ffe01",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 18/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 18/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 18/18 segments done",
+        "micro_kind": "18_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 18/18 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 49,
+        "status": "running",
+        "sub_kind": "18_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 49
+        }
+      },
+      "created_at": "2026-12-03T16:57:07Z"
+    },
+    {
+      "id": "evt_1796317027981553850_05675e",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 50,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 50
+        }
+      },
+      "created_at": "2026-12-03T16:57:07Z"
+    },
+    {
+      "id": "evt_1796317027999678609_9413d2",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 51,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 51
+        }
+      },
+      "created_at": "2026-12-03T16:57:07Z"
+    }
+  ],
+  "final_job": false,
+  "final_video_delivered": false,
+  "id": "job_1796315326166640119_6fad3082",
+  "job": {
+    "id": "job_1796315326166640119_6fad3082",
+    "type": "youtube_clip.extract",
+    "status": "SUCCEEDED",
+    "priority": 0,
+    "payload": {
+      "concurrency": 3,
+      "destination": {
+        "create_subfolder": false,
+        "folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      "force_keyframes": true,
+      "keep_audio": true,
+      "require_transcript_ready": true,
+      "segments": [
+        {
+          "category": "hook",
+          "end": "00:46",
+          "name": "La bomba piazzata dal migliore amico",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "00:32",
+          "summary": "Il paradosso centrale: una bomba messa sotto casa di un giornalista 'per il suo bene' dal suo migliore amico.",
+          "topics": [
+            "Procura Roma bomba giornalista per il suo bene migliore amico"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "05:47",
+          "name": "Il confine tra teatro e strage",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "05:39",
+          "summary": "Solo lo spessore della lamiera di un serbatoio GPL ha separato un'intimidazione da una strage.",
+          "topics": [
+            "Confine cattivo teatro strage spessore lamiera GPL"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "08:19",
+          "name": "Incastro da un sedicenne esperto di auto",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "08:06",
+          "summary": "L'imprevisto decisivo: un ragazzo di 16 anni riconosce al buio il modello esatto della Fiat 500X in fuga.",
+          "topics": [
+            "Testimone sedicenne Gabriele Fiat 500X Carabinieri"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "10:15",
+          "name": "Sotto le telecamere dell'Antimafia",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "10:04",
+          "summary": "Gli attentatori passano due volte sotto i lettori targa della DDA piazzati per un'inchiesta sul narcotraffico.",
+          "topics": [
+            "Attentatori telecamere Antimafia DDA andata ritorno Pontina"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "19:13",
+          "name": "Il segno della croce prima di 30 anni di cella",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "19:00",
+          "summary": "La microcamera riprende l'autista farsi il segno della croce rassegnato a scontare trent'anni di carcere.",
+          "topics": [
+            "Telecamera nascosta auto segno della croce Saverio Mutone 30 anni"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "31:58",
+          "name": "Appalto criminale al massimo ribasso",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "31:44",
+          "summary": "Il mandante chiedeva un avvertimento teatrale, ma gli esecutori dilettanti hanno innescato una roulette russa.",
+          "topics": [
+            "Mandante avvertimento teatrale esecutori strage appalto massimo ribasso roulette russa"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "32:32",
+          "name": "La confessione cinica in auto",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "32:19",
+          "summary": "Il bombarolo commenta ridendo l'esplosione ammettendo di essere stato due ore ad osservare la scena.",
+          "topics": [
+            "Passariello macchine saltate figlia Ranucci due ore a guardare"
+          ]
+        },
+        {
+          "category": "podcast",
+          "end": "00:46",
+          "name": "Il paradosso del migliore amico mandante",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "00:00",
+          "summary": "Saviano apre l'inchiesta svelando il paradosso giudiziario: una bomba piazzata sotto casa di un giornalista 'per il suo bene' da chi si definisce il suo migliore amico.",
+          "topics": [
+            "Attentato giornalista Procura Roma bomba migliore amico 300 pagine atti giudiziari Onir faccendiere"
+          ]
+        },
+        {
+          "category": "podcast",
+          "end": "03:23",
+          "name": "L'esplosione a Torvaianica",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "02:40",
+          "summary": "Mezz'ora dopo il rientro a casa di Ranucci e l'uscita della scorta, l'ordigno esplode devastando le due auto parcheggiate davanti al cancello.",
+          "topics": [
+            "Torvaianica viale Po 16 ottobre 2025 scorta 21:40 esplosione 22:17 Sigfrido Ranucci Opel Adam Ford Ka"
+          ]
+        },
+        {
+          "category": "podcast",
+          "end": "05:47",
+          "name": "La strage sfiorata per gli impianti GPL",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "04:47",
+          "summary": "Il commando usa dinamite instabile degli anni '90 ignorando che le auto bersaglio siano a GPL: solo lo spessore della lamiera evita l'esplosione dei serbatoi.",
+          "topics": [
+            "Gelatina da cava nitroglicerina scaduta impianto GPL serbatoio gas caso fortuito giudice lamiera"
+          ]
+        },
+        {
+          "category": "podcast",
+          "end": "09:05",
+          "name": "Il testimone sedicenne esperto di motori",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "08:06",
+          "summary": "Un ragazzo di 16 anni seduto su una panchina vicino al luogo dell'esplosione riconosce al buio il modello esatto dell'auto in fuga: una Fiat 500X nera.",
+          "topics": [
+            "Testimone sedicenne Gabriele Lorenzo panchina Fiat 500X nera caserma Carabinieri Torvaianica"
+          ]
+        },
+        {
+          "category": "podcast",
+          "end": "10:22",
+          "name": "La trappola dei 'targatori' dell'Antimafia",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "09:25",
+          "summary": "La Fiat 500X viene immortalata all'andata e al ritorno dai lettori targa installati dalla DDA sulla Pontina per un'altra indagine sul narcotraffico.",
+          "topics": [
+            "Stradale Pontina telecamere targatori DDA Roma narcotraffico lettura targhe andata ritorno"
+          ]
+        },
+        {
+          "category": "podcast",
+          "end": "13:17",
+          "name": "Il panico del noleggiatore intercettato",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "12:17",
+          "summary": "Intercettato mentre tenta di coprire il noleggio senza contratto con un prestanome, Carmine Colucci si tradisce nominando 'il padre di Pellegrino'.",
+          "topics": [
+            "Carmine Colucci Garibaldi Mandarent Baiano intercettazione DDA contratto falso padre di Pellegrino"
+          ]
+        },
+        {
+          "category": "podcast",
+          "end": "16:49",
+          "name": "Antonio Passariello e i 'servizi' su commissione",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "15:49",
+          "summary": "Il bombarolo Antonio Passariello rivendica nelle intercettazioni le sue trasferte criminali a pagamento e spiega come eludere le telecamere vestendo di nero.",
+          "topics": [
+            "Antonio Passariello O Zio Cicciano intercettazione servizio su commissione Milano gambizzazione telecamere"
+          ]
+        },
+        {
+          "category": "podcast",
+          "end": "19:51",
+          "name": "Il segno della croce dell'autista e la paga per il carcere",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "18:52",
+          "summary": "Ripreso da una microcamera in auto, l'autista Saverio Mutone si fa il segno della croce mettendo in conto trent'anni di cella in cambio del mantenimento per la famiglia.",
+          "topics": [
+            "Saverio Mutone autista telecamera nascosta auto segno della croce 30 anni carcere soldi sulla libertà"
+          ]
+        },
+        {
+          "category": "podcast",
+          "end": "26:43",
+          "name": "La rabbia del boss per il 'lavoro a nero'",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "25:43",
+          "summary": "Il ras della droga Salvatore Cava va su tutte le furie scoprendo dai giornali l'attentato eseguito dai suoi spacciatori all'insaputa del clan.",
+          "topics": [
+            "Salvatore Cava Totore camorrista spaccio subordinazione lavoro a nero Roma DDA"
+          ]
+        },
+        {
+          "category": "podcast",
+          "end": "32:52",
+          "name": "La confessione in auto con Davide Netti",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "32:01",
+          "summary": "Passariello commenta le notizie dell'attentato in auto ammettendo l'appostamento di due ore e confermando di aver agito per conto di un committente.",
+          "topics": [
+            "Antonio Passariello Davide Netti intercettazione auto Google Ranucci due ore a guardare una mano lava l'altra"
+          ]
+        },
+        {
+          "category": "podcast",
+          "end": "34:04",
+          "name": "Il contatto romano tramite una relazione",
+          "source_channel": "Roberto Saviano",
+          "source_title": "Attentato Ranucci: chi sono i 5 che hanno piazzato la bomba (Ep.1)",
+          "start": "33:30",
+          "summary": "Guardando il servizio sull'attentato in auto con una ragazza, Passariello rivela di essere stato agganciato a Roma tramite una relazione sentimentale.",
+          "topics": [
+            "Passariello Federica RaiPlay video bomba 20 anni carcere contatto Roma relazione bella romana"
+          ]
+        }
+      ],
+      "strategy": "verify",
+      "url": "https://www.youtube.com/watch?v=soWZQSk55Ws",
+      "write_summary": true
+    },
+    "result": {
+      "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb",
+      "drive_folder_path": "",
+      "folder": null,
+      "items": [
+        {
+          "id": "yt_soWZQSk55Ws_32_46_v1",
+          "name": "La bomba piazzata dal migliore amico",
+          "start": "00:32",
+          "end": "00:46",
+          "start_seconds": 32,
+          "end_seconds": 46,
+          "duration_seconds": 14,
+          "filename": "yt_soWZQSk55Ws_32_46_v1_la-bomba-piazzata-dal-migliore-amico.mp4",
+          "content_sha256": "caca3e5631bfadd42d01b641a87d809f1c5fa4184dd2df30bf90ea94ab7ceb52",
+          "size_bytes": 2216008,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_32_46_v1_la-bomba-piazzata-dal-migliore-amico.mp4",
+          "drive_link": "https://drive.google.com/file/d/10Vs2sW-qrh9kZA53lyV2Mrowa4xC6TkU/view?usp=drivesdk",
+          "drive_file_id": "10Vs2sW-qrh9kZA53lyV2Mrowa4xC6TkU",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_339_347_v1",
+          "name": "Il confine tra teatro e strage",
+          "start": "05:39",
+          "end": "05:47",
+          "start_seconds": 339,
+          "end_seconds": 347,
+          "duration_seconds": 8,
+          "filename": "yt_soWZQSk55Ws_339_347_v1_il-confine-tra-teatro-e-strage.mp4",
+          "content_sha256": "d016d0de4cffd5c89795f913ef32291ea117e6d32502e99b0776bc972c2b25d6",
+          "size_bytes": 1554413,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_339_347_v1_il-confine-tra-teatro-e-strage.mp4",
+          "drive_link": "https://drive.google.com/file/d/1O4fLl1Ttj5xVGqMblHxZ1s5grGaFhDH5/view?usp=drivesdk",
+          "drive_file_id": "1O4fLl1Ttj5xVGqMblHxZ1s5grGaFhDH5",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_486_499_v1",
+          "name": "Incastro da un sedicenne esperto di auto",
+          "start": "08:06",
+          "end": "08:19",
+          "start_seconds": 486,
+          "end_seconds": 499,
+          "duration_seconds": 13,
+          "filename": "yt_soWZQSk55Ws_486_499_v1_incastro-da-un-sedicenne-esperto-di-auto.mp4",
+          "content_sha256": "4f456484fe68434925df5dba75f1ceda7537cc2aeabda08bcc4ab66194be8188",
+          "size_bytes": 2391019,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_486_499_v1_incastro-da-un-sedicenne-esperto-di-auto.mp4",
+          "drive_link": "https://drive.google.com/file/d/1UP7r86AL_V6XhoQk8DZrXf58yRsXBuYB/view?usp=drivesdk",
+          "drive_file_id": "1UP7r86AL_V6XhoQk8DZrXf58yRsXBuYB",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_604_615_v1",
+          "name": "Sotto le telecamere dell Antimafia",
+          "start": "10:04",
+          "end": "10:15",
+          "start_seconds": 604,
+          "end_seconds": 615,
+          "duration_seconds": 11,
+          "filename": "yt_soWZQSk55Ws_604_615_v1_sotto-le-telecamere-dell-antimafia.mp4",
+          "content_sha256": "d937202daf3d180c9f7103f2dd3dcf9bab318ff0614699b9fe443ec153f580b7",
+          "size_bytes": 2100698,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_604_615_v1_sotto-le-telecamere-dell-antimafia.mp4",
+          "drive_link": "https://drive.google.com/file/d/1E2TCkad37GEb7bgIAMzzMP-SBkXfOv6G/view?usp=drivesdk",
+          "drive_file_id": "1E2TCkad37GEb7bgIAMzzMP-SBkXfOv6G",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_1140_1153_v1",
+          "name": "Il segno della croce prima di 30 anni di cella",
+          "start": "19:00",
+          "end": "19:13",
+          "start_seconds": 1140,
+          "end_seconds": 1153,
+          "duration_seconds": 13,
+          "filename": "yt_soWZQSk55Ws_1140_1153_v1_il-segno-della-croce-prima-di-30-anni-di.mp4",
+          "content_sha256": "df6047a7219fa696f187fdfe50b0f39403f355a3f3ff50921eee75198b65c4fc",
+          "size_bytes": 2480810,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1140_1153_v1_il-segno-della-croce-prima-di-30-anni-di.mp4",
+          "drive_link": "https://drive.google.com/file/d/1CIWj0NjsX6JFmpzste4MvOnk3vf276JI/view?usp=drivesdk",
+          "drive_file_id": "1CIWj0NjsX6JFmpzste4MvOnk3vf276JI",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_1904_1918_v1",
+          "name": "Appalto criminale al massimo ribasso",
+          "start": "31:44",
+          "end": "31:58",
+          "start_seconds": 1904,
+          "end_seconds": 1918,
+          "duration_seconds": 14,
+          "filename": "yt_soWZQSk55Ws_1904_1918_v1_appalto-criminale-al-massimo-ribasso.mp4",
+          "content_sha256": "4caf3486c564599ef0dbae9704d236c6aa7fd54ddfbd8ffaa84ee9329eb8b6db",
+          "size_bytes": 2845796,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1904_1918_v1_appalto-criminale-al-massimo-ribasso.mp4",
+          "drive_link": "https://drive.google.com/file/d/16CsnjKHj9x15VjvaI6avmX9IKi9KldmZ/view?usp=drivesdk",
+          "drive_file_id": "16CsnjKHj9x15VjvaI6avmX9IKi9KldmZ",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_1939_1952_v1",
+          "name": "La confessione cinica in auto",
+          "start": "32:19",
+          "end": "32:32",
+          "start_seconds": 1939,
+          "end_seconds": 1952,
+          "duration_seconds": 13,
+          "filename": "yt_soWZQSk55Ws_1939_1952_v1_la-confessione-cinica-in-auto.mp4",
+          "content_sha256": "380d3505381ac7a6d2c17326a54043eabfc41691c19756e5599d72a56ea50a2d",
+          "size_bytes": 2785975,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1939_1952_v1_la-confessione-cinica-in-auto.mp4",
+          "drive_link": "https://drive.google.com/file/d/1SrikTfzDl_OzOeKku8W0RwXELPgDcj5t/view?usp=drivesdk",
+          "drive_file_id": "1SrikTfzDl_OzOeKku8W0RwXELPgDcj5t",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_0_46_v1",
+          "name": "Il paradosso del migliore amico mandante",
+          "start": "00:00",
+          "end": "00:46",
+          "end_seconds": 46,
+          "duration_seconds": 46,
+          "filename": "yt_soWZQSk55Ws_0_46_v1_il-paradosso-del-migliore-amico-mandante.mp4",
+          "content_sha256": "c52459056fdd05499deb0c73ed0f414e2528f6ffe5338accd07570d279c76bc9",
+          "size_bytes": 7657763,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_0_46_v1_il-paradosso-del-migliore-amico-mandante.mp4",
+          "drive_link": "https://drive.google.com/file/d/1COhcE3hL6eA7RvkcTSXWYiXtqTNZsIoj/view?usp=drivesdk",
+          "drive_file_id": "1COhcE3hL6eA7RvkcTSXWYiXtqTNZsIoj",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_160_203_v1",
+          "name": "L esplosione a Torvaianica",
+          "start": "02:40",
+          "end": "03:23",
+          "start_seconds": 160,
+          "end_seconds": 203,
+          "duration_seconds": 43,
+          "filename": "yt_soWZQSk55Ws_160_203_v1_l-esplosione-a-torvaianica.mp4",
+          "content_sha256": "71777cfef09e641c3f6f4f7ac3e9da97268d3bdbecc1622b7b6114a3d7a84955",
+          "size_bytes": 7552388,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_160_203_v1_l-esplosione-a-torvaianica.mp4",
+          "drive_link": "https://drive.google.com/file/d/1T82geoj3IiMKrFcqq92-a0j7Brql3AMC/view?usp=drivesdk",
+          "drive_file_id": "1T82geoj3IiMKrFcqq92-a0j7Brql3AMC",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_287_347_v1",
+          "name": "La strage sfiorata per gli impianti GPL",
+          "start": "04:47",
+          "end": "05:47",
+          "start_seconds": 287,
+          "end_seconds": 347,
+          "duration_seconds": 60,
+          "filename": "yt_soWZQSk55Ws_287_347_v1_la-strage-sfiorata-per-gli-impianti-gpl.mp4",
+          "content_sha256": "564154966b70c8e6a494ae7401805909336ae203110ef1c33173c0031c2902f9",
+          "size_bytes": 11177457,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_287_347_v1_la-strage-sfiorata-per-gli-impianti-gpl.mp4",
+          "drive_link": "https://drive.google.com/file/d/19zXN2JhNjwfUkU99XZGVzX_RHNTKj-r5/view?usp=drivesdk",
+          "drive_file_id": "19zXN2JhNjwfUkU99XZGVzX_RHNTKj-r5",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_486_545_v1",
+          "name": "Il testimone sedicenne esperto di motori",
+          "start": "08:06",
+          "end": "09:05",
+          "start_seconds": 486,
+          "end_seconds": 545,
+          "duration_seconds": 59,
+          "filename": "yt_soWZQSk55Ws_486_545_v1_il-testimone-sedicenne-esperto-di-motori.mp4",
+          "content_sha256": "38657f6df72f0843cd7cbacd463d16241f01119fee60de3d5c5e4d6af83f1b3c",
+          "size_bytes": 11158337,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_486_545_v1_il-testimone-sedicenne-esperto-di-motori.mp4",
+          "drive_link": "https://drive.google.com/file/d/1XYMPPybVCFnpl-Gje3BOT-qBPvQyYisu/view?usp=drivesdk",
+          "drive_file_id": "1XYMPPybVCFnpl-Gje3BOT-qBPvQyYisu",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_565_622_v1",
+          "name": "La trappola dei targatori dell Antimafia",
+          "start": "09:25",
+          "end": "10:22",
+          "start_seconds": 565,
+          "end_seconds": 622,
+          "duration_seconds": 57,
+          "filename": "yt_soWZQSk55Ws_565_622_v1_la-trappola-dei-targatori-dell-antimafia.mp4",
+          "content_sha256": "45ed81d23878e33a00832b711b80d7bb426ef5cb2a53204b1282233b1f24ce2b",
+          "size_bytes": 11212251,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_565_622_v1_la-trappola-dei-targatori-dell-antimafia.mp4",
+          "drive_link": "https://drive.google.com/file/d/1h9RJQdQ8tkoMDKRdg2YcCdcD7yV26xPU/view?usp=drivesdk",
+          "drive_file_id": "1h9RJQdQ8tkoMDKRdg2YcCdcD7yV26xPU",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_737_797_v1",
+          "name": "Il panico del noleggiatore intercettato",
+          "start": "12:17",
+          "end": "13:17",
+          "start_seconds": 737,
+          "end_seconds": 797,
+          "duration_seconds": 60,
+          "filename": "yt_soWZQSk55Ws_737_797_v1_il-panico-del-noleggiatore-intercettato.mp4",
+          "content_sha256": "c1ba82a45a716239260b478d6b706d4b6c0bb0c73834b44f1a602d551aaca386",
+          "size_bytes": 12007019,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_737_797_v1_il-panico-del-noleggiatore-intercettato.mp4",
+          "drive_link": "https://drive.google.com/file/d/1GSbDd5JBdMa7A6KLKVwg_jahOSe4lgvz/view?usp=drivesdk",
+          "drive_file_id": "1GSbDd5JBdMa7A6KLKVwg_jahOSe4lgvz",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_949_1009_v1",
+          "name": "Antonio Passariello e i servizi su commissione",
+          "start": "15:49",
+          "end": "16:49",
+          "start_seconds": 949,
+          "end_seconds": 1009,
+          "duration_seconds": 60,
+          "filename": "yt_soWZQSk55Ws_949_1009_v1_antonio-passariello-e-i-servizi-su-commi.mp4",
+          "content_sha256": "1fe9941a9a4b7102dbb51fe4aac6ff7f3f692d0329b1443ab530ab5c0a2ac3fb",
+          "size_bytes": 10043116,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_949_1009_v1_antonio-passariello-e-i-servizi-su-commi.mp4",
+          "drive_link": "https://drive.google.com/file/d/1gvkGjy7aRDZd6qFI3CJOgZCCL-mN48_z/view?usp=drivesdk",
+          "drive_file_id": "1gvkGjy7aRDZd6qFI3CJOgZCCL-mN48_z",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_1132_1191_v1",
+          "name": "Il segno della croce dell autista e la paga per il carcere",
+          "start": "18:52",
+          "end": "19:51",
+          "start_seconds": 1132,
+          "end_seconds": 1191,
+          "duration_seconds": 59,
+          "filename": "yt_soWZQSk55Ws_1132_1191_v1_il-segno-della-croce-dell-autista-e-la-p.mp4",
+          "content_sha256": "66b82172d931d56bb7f651577a397a9bbd94713d5fc03bc6f3c58ff8f0fb8e66",
+          "size_bytes": 11321467,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1132_1191_v1_il-segno-della-croce-dell-autista-e-la-p.mp4",
+          "drive_link": "https://drive.google.com/file/d/1YcXSTdBVS2ashS_HqYQaIiXaPi0ObGvP/view?usp=drivesdk",
+          "drive_file_id": "1YcXSTdBVS2ashS_HqYQaIiXaPi0ObGvP",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_1543_1603_v1",
+          "name": "La rabbia del boss per il lavoro a nero",
+          "start": "25:43",
+          "end": "26:43",
+          "start_seconds": 1543,
+          "end_seconds": 1603,
+          "duration_seconds": 60,
+          "filename": "yt_soWZQSk55Ws_1543_1603_v1_la-rabbia-del-boss-per-il-lavoro-a-nero.mp4",
+          "content_sha256": "b0dca5c5b1753ea6ebd70ce0610dc2b4e77a236791e22c2d57170e6ea0d89217",
+          "size_bytes": 11804170,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1543_1603_v1_la-rabbia-del-boss-per-il-lavoro-a-nero.mp4",
+          "drive_link": "https://drive.google.com/file/d/1XjfHx6UzT55bDI6mdePzM59Qi8b2Wk2N/view?usp=drivesdk",
+          "drive_file_id": "1XjfHx6UzT55bDI6mdePzM59Qi8b2Wk2N",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_1921_1972_v1",
+          "name": "La confessione in auto con Davide Netti",
+          "start": "32:01",
+          "end": "32:52",
+          "start_seconds": 1921,
+          "end_seconds": 1972,
+          "duration_seconds": 51,
+          "filename": "yt_soWZQSk55Ws_1921_1972_v1_la-confessione-in-auto-con-davide-netti.mp4",
+          "content_sha256": "4e6a809a179c42260f03c3959f39278f9174928880e68c7916ab6bf97745cb28",
+          "size_bytes": 10669240,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1921_1972_v1_la-confessione-in-auto-con-davide-netti.mp4",
+          "drive_link": "https://drive.google.com/file/d/1XBndJIhBZeo2pBswNwXGUAiKgQSSO2vS/view?usp=drivesdk",
+          "drive_file_id": "1XBndJIhBZeo2pBswNwXGUAiKgQSSO2vS",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        },
+        {
+          "id": "yt_soWZQSk55Ws_2010_2044_v1",
+          "name": "Il contatto romano tramite una relazione",
+          "start": "33:30",
+          "end": "34:04",
+          "start_seconds": 2010,
+          "end_seconds": 2044,
+          "duration_seconds": 34,
+          "filename": "yt_soWZQSk55Ws_2010_2044_v1_il-contatto-romano-tramite-una-relazione.mp4",
+          "content_sha256": "b930b32925af4b73c4215245daffa7631fe2a75fc280e7defb39f7f10ee3c59b",
+          "size_bytes": 6595823,
+          "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_2010_2044_v1_il-contatto-romano-tramite-una-relazione.mp4",
+          "drive_link": "https://drive.google.com/file/d/1RrjUBQ5ZzoktW1No_y478e06OHZWABK6/view?usp=drivesdk",
+          "drive_file_id": "1RrjUBQ5ZzoktW1No_y478e06OHZWABK6",
+          "status": "processed",
+          "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+        }
+      ],
+      "message": "YouTube clip extraction completed",
+      "ok": true,
+      "source_url": "https://www.youtube.com/watch?v=soWZQSk55Ws",
+      "stats": {
+        "requested": 18,
+        "processed": 18,
+        "skipped": 0,
+        "failed": 0
+      },
+      "video_id": "soWZQSk55Ws"
+    },
+    "progress": 100,
+    "retry_count": 0,
+    "max_retries": 2,
+    "worker_id": "YOutube_1845_2",
+    "revision": 3,
+    "correlation_id": "20261203-162846-c3db457ef62c9881",
+    "created_at": "2026-12-03T16:28:46Z",
+    "updated_at": "2026-12-03T16:57:08.036939325Z",
+    "started_at": "2026-12-03T16:28:46.227398528Z",
+    "completed_at": "2026-12-03T16:57:08.036939325Z",
+    "scheduling": {
+      "job_type": "youtube_clip.extract",
+      "available_at": "2026-12-03T16:28:46Z",
+      "priority": 0
+    }
+  },
+  "lease_expiry": null,
+  "progress": 100,
+  "remote_final_job_id": "",
+  "remote_final_job_status": "",
+  "remote_final_job_timing": null,
+  "render_status": "",
+  "result": {
+    "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb",
+    "drive_folder_path": "",
+    "folder": null,
+    "items": [
+      {
+        "id": "yt_soWZQSk55Ws_32_46_v1",
+        "name": "La bomba piazzata dal migliore amico",
+        "start": "00:32",
+        "end": "00:46",
+        "start_seconds": 32,
+        "end_seconds": 46,
+        "duration_seconds": 14,
+        "filename": "yt_soWZQSk55Ws_32_46_v1_la-bomba-piazzata-dal-migliore-amico.mp4",
+        "content_sha256": "caca3e5631bfadd42d01b641a87d809f1c5fa4184dd2df30bf90ea94ab7ceb52",
+        "size_bytes": 2216008,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_32_46_v1_la-bomba-piazzata-dal-migliore-amico.mp4",
+        "drive_link": "https://drive.google.com/file/d/10Vs2sW-qrh9kZA53lyV2Mrowa4xC6TkU/view?usp=drivesdk",
+        "drive_file_id": "10Vs2sW-qrh9kZA53lyV2Mrowa4xC6TkU",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_339_347_v1",
+        "name": "Il confine tra teatro e strage",
+        "start": "05:39",
+        "end": "05:47",
+        "start_seconds": 339,
+        "end_seconds": 347,
+        "duration_seconds": 8,
+        "filename": "yt_soWZQSk55Ws_339_347_v1_il-confine-tra-teatro-e-strage.mp4",
+        "content_sha256": "d016d0de4cffd5c89795f913ef32291ea117e6d32502e99b0776bc972c2b25d6",
+        "size_bytes": 1554413,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_339_347_v1_il-confine-tra-teatro-e-strage.mp4",
+        "drive_link": "https://drive.google.com/file/d/1O4fLl1Ttj5xVGqMblHxZ1s5grGaFhDH5/view?usp=drivesdk",
+        "drive_file_id": "1O4fLl1Ttj5xVGqMblHxZ1s5grGaFhDH5",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_486_499_v1",
+        "name": "Incastro da un sedicenne esperto di auto",
+        "start": "08:06",
+        "end": "08:19",
+        "start_seconds": 486,
+        "end_seconds": 499,
+        "duration_seconds": 13,
+        "filename": "yt_soWZQSk55Ws_486_499_v1_incastro-da-un-sedicenne-esperto-di-auto.mp4",
+        "content_sha256": "4f456484fe68434925df5dba75f1ceda7537cc2aeabda08bcc4ab66194be8188",
+        "size_bytes": 2391019,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_486_499_v1_incastro-da-un-sedicenne-esperto-di-auto.mp4",
+        "drive_link": "https://drive.google.com/file/d/1UP7r86AL_V6XhoQk8DZrXf58yRsXBuYB/view?usp=drivesdk",
+        "drive_file_id": "1UP7r86AL_V6XhoQk8DZrXf58yRsXBuYB",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_604_615_v1",
+        "name": "Sotto le telecamere dell Antimafia",
+        "start": "10:04",
+        "end": "10:15",
+        "start_seconds": 604,
+        "end_seconds": 615,
+        "duration_seconds": 11,
+        "filename": "yt_soWZQSk55Ws_604_615_v1_sotto-le-telecamere-dell-antimafia.mp4",
+        "content_sha256": "d937202daf3d180c9f7103f2dd3dcf9bab318ff0614699b9fe443ec153f580b7",
+        "size_bytes": 2100698,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_604_615_v1_sotto-le-telecamere-dell-antimafia.mp4",
+        "drive_link": "https://drive.google.com/file/d/1E2TCkad37GEb7bgIAMzzMP-SBkXfOv6G/view?usp=drivesdk",
+        "drive_file_id": "1E2TCkad37GEb7bgIAMzzMP-SBkXfOv6G",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_1140_1153_v1",
+        "name": "Il segno della croce prima di 30 anni di cella",
+        "start": "19:00",
+        "end": "19:13",
+        "start_seconds": 1140,
+        "end_seconds": 1153,
+        "duration_seconds": 13,
+        "filename": "yt_soWZQSk55Ws_1140_1153_v1_il-segno-della-croce-prima-di-30-anni-di.mp4",
+        "content_sha256": "df6047a7219fa696f187fdfe50b0f39403f355a3f3ff50921eee75198b65c4fc",
+        "size_bytes": 2480810,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1140_1153_v1_il-segno-della-croce-prima-di-30-anni-di.mp4",
+        "drive_link": "https://drive.google.com/file/d/1CIWj0NjsX6JFmpzste4MvOnk3vf276JI/view?usp=drivesdk",
+        "drive_file_id": "1CIWj0NjsX6JFmpzste4MvOnk3vf276JI",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_1904_1918_v1",
+        "name": "Appalto criminale al massimo ribasso",
+        "start": "31:44",
+        "end": "31:58",
+        "start_seconds": 1904,
+        "end_seconds": 1918,
+        "duration_seconds": 14,
+        "filename": "yt_soWZQSk55Ws_1904_1918_v1_appalto-criminale-al-massimo-ribasso.mp4",
+        "content_sha256": "4caf3486c564599ef0dbae9704d236c6aa7fd54ddfbd8ffaa84ee9329eb8b6db",
+        "size_bytes": 2845796,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1904_1918_v1_appalto-criminale-al-massimo-ribasso.mp4",
+        "drive_link": "https://drive.google.com/file/d/16CsnjKHj9x15VjvaI6avmX9IKi9KldmZ/view?usp=drivesdk",
+        "drive_file_id": "16CsnjKHj9x15VjvaI6avmX9IKi9KldmZ",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_1939_1952_v1",
+        "name": "La confessione cinica in auto",
+        "start": "32:19",
+        "end": "32:32",
+        "start_seconds": 1939,
+        "end_seconds": 1952,
+        "duration_seconds": 13,
+        "filename": "yt_soWZQSk55Ws_1939_1952_v1_la-confessione-cinica-in-auto.mp4",
+        "content_sha256": "380d3505381ac7a6d2c17326a54043eabfc41691c19756e5599d72a56ea50a2d",
+        "size_bytes": 2785975,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1939_1952_v1_la-confessione-cinica-in-auto.mp4",
+        "drive_link": "https://drive.google.com/file/d/1SrikTfzDl_OzOeKku8W0RwXELPgDcj5t/view?usp=drivesdk",
+        "drive_file_id": "1SrikTfzDl_OzOeKku8W0RwXELPgDcj5t",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_0_46_v1",
+        "name": "Il paradosso del migliore amico mandante",
+        "start": "00:00",
+        "end": "00:46",
+        "end_seconds": 46,
+        "duration_seconds": 46,
+        "filename": "yt_soWZQSk55Ws_0_46_v1_il-paradosso-del-migliore-amico-mandante.mp4",
+        "content_sha256": "c52459056fdd05499deb0c73ed0f414e2528f6ffe5338accd07570d279c76bc9",
+        "size_bytes": 7657763,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_0_46_v1_il-paradosso-del-migliore-amico-mandante.mp4",
+        "drive_link": "https://drive.google.com/file/d/1COhcE3hL6eA7RvkcTSXWYiXtqTNZsIoj/view?usp=drivesdk",
+        "drive_file_id": "1COhcE3hL6eA7RvkcTSXWYiXtqTNZsIoj",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_160_203_v1",
+        "name": "L esplosione a Torvaianica",
+        "start": "02:40",
+        "end": "03:23",
+        "start_seconds": 160,
+        "end_seconds": 203,
+        "duration_seconds": 43,
+        "filename": "yt_soWZQSk55Ws_160_203_v1_l-esplosione-a-torvaianica.mp4",
+        "content_sha256": "71777cfef09e641c3f6f4f7ac3e9da97268d3bdbecc1622b7b6114a3d7a84955",
+        "size_bytes": 7552388,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_160_203_v1_l-esplosione-a-torvaianica.mp4",
+        "drive_link": "https://drive.google.com/file/d/1T82geoj3IiMKrFcqq92-a0j7Brql3AMC/view?usp=drivesdk",
+        "drive_file_id": "1T82geoj3IiMKrFcqq92-a0j7Brql3AMC",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_287_347_v1",
+        "name": "La strage sfiorata per gli impianti GPL",
+        "start": "04:47",
+        "end": "05:47",
+        "start_seconds": 287,
+        "end_seconds": 347,
+        "duration_seconds": 60,
+        "filename": "yt_soWZQSk55Ws_287_347_v1_la-strage-sfiorata-per-gli-impianti-gpl.mp4",
+        "content_sha256": "564154966b70c8e6a494ae7401805909336ae203110ef1c33173c0031c2902f9",
+        "size_bytes": 11177457,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_287_347_v1_la-strage-sfiorata-per-gli-impianti-gpl.mp4",
+        "drive_link": "https://drive.google.com/file/d/19zXN2JhNjwfUkU99XZGVzX_RHNTKj-r5/view?usp=drivesdk",
+        "drive_file_id": "19zXN2JhNjwfUkU99XZGVzX_RHNTKj-r5",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_486_545_v1",
+        "name": "Il testimone sedicenne esperto di motori",
+        "start": "08:06",
+        "end": "09:05",
+        "start_seconds": 486,
+        "end_seconds": 545,
+        "duration_seconds": 59,
+        "filename": "yt_soWZQSk55Ws_486_545_v1_il-testimone-sedicenne-esperto-di-motori.mp4",
+        "content_sha256": "38657f6df72f0843cd7cbacd463d16241f01119fee60de3d5c5e4d6af83f1b3c",
+        "size_bytes": 11158337,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_486_545_v1_il-testimone-sedicenne-esperto-di-motori.mp4",
+        "drive_link": "https://drive.google.com/file/d/1XYMPPybVCFnpl-Gje3BOT-qBPvQyYisu/view?usp=drivesdk",
+        "drive_file_id": "1XYMPPybVCFnpl-Gje3BOT-qBPvQyYisu",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_565_622_v1",
+        "name": "La trappola dei targatori dell Antimafia",
+        "start": "09:25",
+        "end": "10:22",
+        "start_seconds": 565,
+        "end_seconds": 622,
+        "duration_seconds": 57,
+        "filename": "yt_soWZQSk55Ws_565_622_v1_la-trappola-dei-targatori-dell-antimafia.mp4",
+        "content_sha256": "45ed81d23878e33a00832b711b80d7bb426ef5cb2a53204b1282233b1f24ce2b",
+        "size_bytes": 11212251,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_565_622_v1_la-trappola-dei-targatori-dell-antimafia.mp4",
+        "drive_link": "https://drive.google.com/file/d/1h9RJQdQ8tkoMDKRdg2YcCdcD7yV26xPU/view?usp=drivesdk",
+        "drive_file_id": "1h9RJQdQ8tkoMDKRdg2YcCdcD7yV26xPU",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_737_797_v1",
+        "name": "Il panico del noleggiatore intercettato",
+        "start": "12:17",
+        "end": "13:17",
+        "start_seconds": 737,
+        "end_seconds": 797,
+        "duration_seconds": 60,
+        "filename": "yt_soWZQSk55Ws_737_797_v1_il-panico-del-noleggiatore-intercettato.mp4",
+        "content_sha256": "c1ba82a45a716239260b478d6b706d4b6c0bb0c73834b44f1a602d551aaca386",
+        "size_bytes": 12007019,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_737_797_v1_il-panico-del-noleggiatore-intercettato.mp4",
+        "drive_link": "https://drive.google.com/file/d/1GSbDd5JBdMa7A6KLKVwg_jahOSe4lgvz/view?usp=drivesdk",
+        "drive_file_id": "1GSbDd5JBdMa7A6KLKVwg_jahOSe4lgvz",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_949_1009_v1",
+        "name": "Antonio Passariello e i servizi su commissione",
+        "start": "15:49",
+        "end": "16:49",
+        "start_seconds": 949,
+        "end_seconds": 1009,
+        "duration_seconds": 60,
+        "filename": "yt_soWZQSk55Ws_949_1009_v1_antonio-passariello-e-i-servizi-su-commi.mp4",
+        "content_sha256": "1fe9941a9a4b7102dbb51fe4aac6ff7f3f692d0329b1443ab530ab5c0a2ac3fb",
+        "size_bytes": 10043116,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_949_1009_v1_antonio-passariello-e-i-servizi-su-commi.mp4",
+        "drive_link": "https://drive.google.com/file/d/1gvkGjy7aRDZd6qFI3CJOgZCCL-mN48_z/view?usp=drivesdk",
+        "drive_file_id": "1gvkGjy7aRDZd6qFI3CJOgZCCL-mN48_z",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_1132_1191_v1",
+        "name": "Il segno della croce dell autista e la paga per il carcere",
+        "start": "18:52",
+        "end": "19:51",
+        "start_seconds": 1132,
+        "end_seconds": 1191,
+        "duration_seconds": 59,
+        "filename": "yt_soWZQSk55Ws_1132_1191_v1_il-segno-della-croce-dell-autista-e-la-p.mp4",
+        "content_sha256": "66b82172d931d56bb7f651577a397a9bbd94713d5fc03bc6f3c58ff8f0fb8e66",
+        "size_bytes": 11321467,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1132_1191_v1_il-segno-della-croce-dell-autista-e-la-p.mp4",
+        "drive_link": "https://drive.google.com/file/d/1YcXSTdBVS2ashS_HqYQaIiXaPi0ObGvP/view?usp=drivesdk",
+        "drive_file_id": "1YcXSTdBVS2ashS_HqYQaIiXaPi0ObGvP",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_1543_1603_v1",
+        "name": "La rabbia del boss per il lavoro a nero",
+        "start": "25:43",
+        "end": "26:43",
+        "start_seconds": 1543,
+        "end_seconds": 1603,
+        "duration_seconds": 60,
+        "filename": "yt_soWZQSk55Ws_1543_1603_v1_la-rabbia-del-boss-per-il-lavoro-a-nero.mp4",
+        "content_sha256": "b0dca5c5b1753ea6ebd70ce0610dc2b4e77a236791e22c2d57170e6ea0d89217",
+        "size_bytes": 11804170,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1543_1603_v1_la-rabbia-del-boss-per-il-lavoro-a-nero.mp4",
+        "drive_link": "https://drive.google.com/file/d/1XjfHx6UzT55bDI6mdePzM59Qi8b2Wk2N/view?usp=drivesdk",
+        "drive_file_id": "1XjfHx6UzT55bDI6mdePzM59Qi8b2Wk2N",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_1921_1972_v1",
+        "name": "La confessione in auto con Davide Netti",
+        "start": "32:01",
+        "end": "32:52",
+        "start_seconds": 1921,
+        "end_seconds": 1972,
+        "duration_seconds": 51,
+        "filename": "yt_soWZQSk55Ws_1921_1972_v1_la-confessione-in-auto-con-davide-netti.mp4",
+        "content_sha256": "4e6a809a179c42260f03c3959f39278f9174928880e68c7916ab6bf97745cb28",
+        "size_bytes": 10669240,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_1921_1972_v1_la-confessione-in-auto-con-davide-netti.mp4",
+        "drive_link": "https://drive.google.com/file/d/1XBndJIhBZeo2pBswNwXGUAiKgQSSO2vS/view?usp=drivesdk",
+        "drive_file_id": "1XBndJIhBZeo2pBswNwXGUAiKgQSSO2vS",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      },
+      {
+        "id": "yt_soWZQSk55Ws_2010_2044_v1",
+        "name": "Il contatto romano tramite una relazione",
+        "start": "33:30",
+        "end": "34:04",
+        "start_seconds": 2010,
+        "end_seconds": 2044,
+        "duration_seconds": 34,
+        "filename": "yt_soWZQSk55Ws_2010_2044_v1_il-contatto-romano-tramite-una-relazione.mp4",
+        "content_sha256": "b930b32925af4b73c4215245daffa7631fe2a75fc280e7defb39f7f10ee3c59b",
+        "size_bytes": 6595823,
+        "local_path": "data/media/clips/general/yt_soWZQSk55Ws/yt_soWZQSk55Ws_2010_2044_v1_il-contatto-romano-tramite-una-relazione.mp4",
+        "drive_link": "https://drive.google.com/file/d/1RrjUBQ5ZzoktW1No_y478e06OHZWABK6/view?usp=drivesdk",
+        "drive_file_id": "1RrjUBQ5ZzoktW1No_y478e06OHZWABK6",
+        "status": "processed",
+        "drive_folder_id": "1zMwbulwP0qNsV0E6ZqH2YZifs7zIEgAb"
+      }
+    ],
+    "message": "YouTube clip extraction completed",
+    "ok": true,
+    "source_url": "https://www.youtube.com/watch?v=soWZQSk55Ws",
+    "stats": {
+      "requested": 18,
+      "processed": 18,
+      "skipped": 0,
+      "failed": 0
+    },
+    "video_id": "soWZQSk55Ws"
+  },
+  "retryable": false,
+  "stages": [],
+  "started_at": "2026-12-03T16:28:46.227398528Z",
+  "status": "SUCCEEDED",
+  "timeline": [
+    {
+      "id": "evt_1796315326166470728_f0ace0",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-03T16:28:46Z"
+    },
+    {
+      "id": "evt_1796315326203573531_61532e",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796315326181362586_409fc94d",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796315326181362586_409fc94d",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_1845_2"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_1845_2"
+      },
+      "created_at": "2026-12-03T16:28:46Z"
+    },
+    {
+      "id": "evt_1796315326267481737_d64715",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_1845_2",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796315326181362586_409fc94d",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796315326181362586_409fc94d",
+          "revision": 2,
+          "worker_id": "YOutube_1845_2"
+        },
+        "revision": 2,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_1845_2"
+      },
+      "created_at": "2026-12-03T16:28:46Z"
+    },
+    {
+      "id": "evt_1796315326284152100_d4dfdd",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-03T16:28:46Z"
+    },
+    {
+      "id": "evt_1796315381630885239_bee9a6",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 1/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 1/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/11 blocks",
+        "micro_kind": "1_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/11 blocks",
+          "progress": 6
+        },
+        "progress": 6,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-03T16:29:41Z"
+    },
+    {
+      "id": "evt_1796315430897742226_a3c192",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 2/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 2/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 2/11 blocks",
+        "micro_kind": "2_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 2/11 blocks",
+          "progress": 8
+        },
+        "progress": 8,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 4,
+        "status": "running",
+        "sub_kind": "2_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 4
+        }
+      },
+      "created_at": "2026-12-03T16:30:30Z"
+    },
+    {
+      "id": "evt_1796315431086346502_0cabd0",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 3/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 3/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 3/11 blocks",
+        "micro_kind": "3_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 3/11 blocks",
+          "progress": 10
+        },
+        "progress": 10,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 5,
+        "status": "running",
+        "sub_kind": "3_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 5
+        }
+      },
+      "created_at": "2026-12-03T16:30:31Z"
+    },
+    {
+      "id": "evt_1796315474301070975_f529d6",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 4/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 4/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 4/11 blocks",
+        "micro_kind": "4_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 4/11 blocks",
+          "progress": 12
+        },
+        "progress": 12,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 6,
+        "status": "running",
+        "sub_kind": "4_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 6
+        }
+      },
+      "created_at": "2026-12-03T16:31:14Z"
+    },
+    {
+      "id": "evt_1796315625355547047_12440e",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 5/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 5/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 5/11 blocks",
+        "micro_kind": "5_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 5/11 blocks",
+          "progress": 14
+        },
+        "progress": 14,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 7,
+        "status": "running",
+        "sub_kind": "5_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 7
+        }
+      },
+      "created_at": "2026-12-03T16:33:45Z"
+    },
+    {
+      "id": "evt_1796315643653089057_6c755d",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 6/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 6/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 6/11 blocks",
+        "micro_kind": "6_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 6/11 blocks",
+          "progress": 15
+        },
+        "progress": 15,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 8,
+        "status": "running",
+        "sub_kind": "6_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 8
+        }
+      },
+      "created_at": "2026-12-03T16:34:03Z"
+    },
+    {
+      "id": "evt_1796315710002723716_7fc359",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 7/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 7/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 7/11 blocks",
+        "micro_kind": "7_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 7/11 blocks",
+          "progress": 17
+        },
+        "progress": 17,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 9,
+        "status": "running",
+        "sub_kind": "7_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 9
+        }
+      },
+      "created_at": "2026-12-03T16:35:10Z"
+    },
+    {
+      "id": "evt_1796315714921406030_786433",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 8/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 8/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 8/11 blocks",
+        "micro_kind": "8_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 8/11 blocks",
+          "progress": 19
+        },
+        "progress": 19,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 10,
+        "status": "running",
+        "sub_kind": "8_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 10
+        }
+      },
+      "created_at": "2026-12-03T16:35:14Z"
+    },
+    {
+      "id": "evt_1796315809553770454_942363",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 9/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 9/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 9/11 blocks",
+        "micro_kind": "9_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 9/11 blocks",
+          "progress": 21
+        },
+        "progress": 21,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 11,
+        "status": "running",
+        "sub_kind": "9_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 11
+        }
+      },
+      "created_at": "2026-12-03T16:36:49Z"
+    },
+    {
+      "id": "evt_1796315886536793386_5f9bd6",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 10/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 10/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 10/11 blocks",
+        "micro_kind": "10_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 10/11 blocks",
+          "progress": 23
+        },
+        "progress": 23,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 12,
+        "status": "running",
+        "sub_kind": "10_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 12
+        }
+      },
+      "created_at": "2026-12-03T16:38:06Z"
+    },
+    {
+      "id": "evt_1796315911116154201_957eb3",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Downloading source sections: 11/11 blocks",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Downloading source sections: 11/11 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 11/11 blocks",
+        "micro_kind": "11_11",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 11/11 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 13,
+        "status": "running",
+        "sub_kind": "11_11",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 13
+        }
+      },
+      "created_at": "2026-12-03T16:38:31Z"
+    },
+    {
+      "id": "evt_1796316003599626445_88127e",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 1/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 1/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/18 segments done",
+        "micro_kind": "1_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/18 segments done",
+          "progress": 28
+        },
+        "progress": 28,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 15,
+        "status": "running",
+        "sub_kind": "1_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 15
+        }
+      },
+      "created_at": "2026-12-03T16:40:03Z"
+    },
+    {
+      "id": "evt_1796316070428146960_92ddbb",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 2/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 2/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/18 segments done",
+        "micro_kind": "2_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/18 segments done",
+          "progress": 32
+        },
+        "progress": 32,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 17,
+        "status": "running",
+        "sub_kind": "2_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 17
+        }
+      },
+      "created_at": "2026-12-03T16:41:10Z"
+    },
+    {
+      "id": "evt_1796316120311084901_8af0cd",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 3/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 3/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/18 segments done",
+        "micro_kind": "3_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/18 segments done",
+          "progress": 36
+        },
+        "progress": 36,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 19,
+        "status": "running",
+        "sub_kind": "3_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 19
+        }
+      },
+      "created_at": "2026-12-03T16:42:00Z"
+    },
+    {
+      "id": "evt_1796316153311131264_857656",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 4/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 4/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/18 segments done",
+        "micro_kind": "4_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/18 segments done",
+          "progress": 40
+        },
+        "progress": 40,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 21,
+        "status": "running",
+        "sub_kind": "4_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 21
+        }
+      },
+      "created_at": "2026-12-03T16:42:33Z"
+    },
+    {
+      "id": "evt_1796316180435926216_23456d",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 5/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 5/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/18 segments done",
+        "micro_kind": "5_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/18 segments done",
+          "progress": 44
+        },
+        "progress": 44,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 23,
+        "status": "running",
+        "sub_kind": "5_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 23
+        }
+      },
+      "created_at": "2026-12-03T16:43:00Z"
+    },
+    {
+      "id": "evt_1796316240663798494_40a822",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 6/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 6/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/18 segments done",
+        "micro_kind": "6_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/18 segments done",
+          "progress": 48
+        },
+        "progress": 48,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 25,
+        "status": "running",
+        "sub_kind": "6_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 25
+        }
+      },
+      "created_at": "2026-12-03T16:44:00Z"
+    },
+    {
+      "id": "evt_1796316298417349210_9d5ab8",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 7/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 7/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/18 segments done",
+        "micro_kind": "7_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/18 segments done",
+          "progress": 52
+        },
+        "progress": 52,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 27,
+        "status": "running",
+        "sub_kind": "7_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 27
+        }
+      },
+      "created_at": "2026-12-03T16:44:58Z"
+    },
+    {
+      "id": "evt_1796316358722228014_c1ebef",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 8/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 8/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/18 segments done",
+        "micro_kind": "8_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/18 segments done",
+          "progress": 56
+        },
+        "progress": 56,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 29,
+        "status": "running",
+        "sub_kind": "8_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 29
+        }
+      },
+      "created_at": "2026-12-03T16:45:58Z"
+    },
+    {
+      "id": "evt_1796316391480617426_f8b81e",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 9/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 9/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/18 segments done",
+        "micro_kind": "9_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/18 segments done",
+          "progress": 60
+        },
+        "progress": 60,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 31,
+        "status": "running",
+        "sub_kind": "9_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 31
+        }
+      },
+      "created_at": "2026-12-03T16:46:31Z"
+    },
+    {
+      "id": "evt_1796316483823507059_d0911b",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 10/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 10/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/18 segments done",
+        "micro_kind": "10_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/18 segments done",
+          "progress": 63
+        },
+        "progress": 63,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 33,
+        "status": "running",
+        "sub_kind": "10_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 33
+        }
+      },
+      "created_at": "2026-12-03T16:48:03Z"
+    },
+    {
+      "id": "evt_1796316604657641351_f45e29",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 11/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 11/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/18 segments done",
+        "micro_kind": "11_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/18 segments done",
+          "progress": 67
+        },
+        "progress": 67,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 35,
+        "status": "running",
+        "sub_kind": "11_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 35
+        }
+      },
+      "created_at": "2026-12-03T16:50:04Z"
+    },
+    {
+      "id": "evt_1796316648760860314_0803d1",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 12/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 12/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/18 segments done",
+        "micro_kind": "12_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/18 segments done",
+          "progress": 71
+        },
+        "progress": 71,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 37,
+        "status": "running",
+        "sub_kind": "12_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 37
+        }
+      },
+      "created_at": "2026-12-03T16:50:48Z"
+    },
+    {
+      "id": "evt_1796316763941754485_6e1072",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 13/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 13/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/18 segments done",
+        "micro_kind": "13_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/18 segments done",
+          "progress": 75
+        },
+        "progress": 75,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 39,
+        "status": "running",
+        "sub_kind": "13_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 39
+        }
+      },
+      "created_at": "2026-12-03T16:52:43Z"
+    },
+    {
+      "id": "evt_1796316825110301510_ec8eb9",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 14/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 14/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/18 segments done",
+        "micro_kind": "14_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/18 segments done",
+          "progress": 79
+        },
+        "progress": 79,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 41,
+        "status": "running",
+        "sub_kind": "14_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 41
+        }
+      },
+      "created_at": "2026-12-03T16:53:45Z"
+    },
+    {
+      "id": "evt_1796316879892996944_7fe4f7",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 15/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 15/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/18 segments done",
+        "micro_kind": "15_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/18 segments done",
+          "progress": 83
+        },
+        "progress": 83,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 43,
+        "status": "running",
+        "sub_kind": "15_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 43
+        }
+      },
+      "created_at": "2026-12-03T16:54:39Z"
+    },
+    {
+      "id": "evt_1796316943852575573_608767",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 16/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 16/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 16/18 segments done",
+        "micro_kind": "16_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 16/18 segments done",
+          "progress": 87
+        },
+        "progress": 87,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 45,
+        "status": "running",
+        "sub_kind": "16_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 45
+        }
+      },
+      "created_at": "2026-12-03T16:55:43Z"
+    },
+    {
+      "id": "evt_1796316994945465625_8c7d31",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 17/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 17/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 17/18 segments done",
+        "micro_kind": "17_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 17/18 segments done",
+          "progress": 91
+        },
+        "progress": 91,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 47,
+        "status": "running",
+        "sub_kind": "17_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 47
+        }
+      },
+      "created_at": "2026-12-03T16:56:34Z"
+    },
+    {
+      "id": "evt_1796317027899335005_8ffe01",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "Extracting clips: 18/18 segments done",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "Extracting clips: 18/18 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 18/18 segments done",
+        "micro_kind": "18_18",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 18/18 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 49,
+        "status": "running",
+        "sub_kind": "18_18",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 49
+        }
+      },
+      "created_at": "2026-12-03T16:57:07Z"
+    },
+    {
+      "id": "evt_1796317027981553850_05675e",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 50,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 50
+        }
+      },
+      "created_at": "2026-12-03T16:57:07Z"
+    },
+    {
+      "id": "evt_1796317027999678609_9413d2",
+      "job_id": "job_1796315326166640119_6fad3082",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+        "correlation_id": "20261203-162846-c3db457ef62c9881",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796315326227401036_ac13c025c836",
+        "sequence": 51,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796315326227148240_26fee9f004074872",
+          "correlation_id": "20261203-162846-c3db457ef62c9881",
+          "parent_run_id": "",
+          "run_id": "run_1796315326227401036_ac13c025c836",
+          "sequence": 51
+        }
+      },
+      "created_at": "2026-12-03T16:57:07Z"
+    }
+  ],
+  "timing": {
+    "wall_ms": 1701791,
+    "execution_wall_ms": 1701791,
+    "attributed_ms": 1699828,
+    "unattributed_ms": 1963,
+    "unattributed_percent": 0.11534906460311518,
+    "overlapped_ms": 0,
+    "bottleneck_stage": "youtube.segment_fanout",
+    "bottleneck_percent": 66.03407821524499,
+    "critical_path": [
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 576044,
+        "percent": 33.84927996446097,
+        "anchored": true,
+        "start_offset_ms": 1863,
+        "end_offset_ms": 577908,
+        "gap_before_ms": 1863
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 1123762,
+        "percent": 66.03407821524499,
+        "anchored": true,
+        "start_offset_ms": 577909,
+        "end_offset_ms": 1701671,
+        "gap_before_ms": 1
+      },
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 20,
+        "percent": 0.00117523244628747,
+        "anchored": true,
+        "start_offset_ms": 1701767,
+        "end_offset_ms": 1701788,
+        "gap_before_ms": 96
+      }
+    ],
+    "stages": [
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 20
+      },
+      {
+        "name": "youtube.commit",
+        "duration_ms": 912
+      },
+      {
+        "name": "youtube.cut",
+        "duration_ms": 461833
+      },
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 576044
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 1123762
+      },
+      {
+        "name": "youtube.transcript",
+        "duration_ms": 308117
+      },
+      {
+        "name": "youtube.upload",
+        "duration_ms": 66174
+      }
+    ],
+    "run_mode": "warm",
+    "force_refresh": false
+  },
+  "type": "youtube_clip.extract",
+  "updated_at": "2026-12-03T16:57:08.036939325Z",
+  "warnings": [],
+  "worker_id": "YOutube_1845_2"
+}

@@ -2,7 +2,9 @@
 
 **Data:** 2026-12-03 (riesaminata 2026-12-03)
 **Priorità:** P0 (unico criterio dell'audit non raggiungibile in locale)
-**Stato:** **BLOCCATO** — richiede una push autorizzata
+**Stato:** **BLOCCATO SOLO SULLA PUSH** — tutti i gate locali sono verdi
+(2026-12-03 sera: `make verify-main` exit 0); manca la push autorizzata e la
+run CI.
 **Area:** `.github/workflows/`, `.github/actions/`
 
 ## 1. Cosa è provato in locale
@@ -32,12 +34,12 @@ questo albero. Il criterio "CI verde" non è deducibile dai gate locali:
 
 - la CI esegue anche job che dipendono da rete e runner (checkout BrainRust al
   pin di release, `queue-module-check`, cache Go);
-- `make verify-main` **non è verde nemmeno in locale** in questo momento, per
-  tre cause esterne documentate in [04](04-EXTERNAL-WIP-GATE.md) §3
-  (`verify-no-secrets` su un manifest non committato, `verify-static` su
-  `ollama/prompts/builders_chat.go`, `verify-architecture` su
-  `internal/gen/mediacontracts`). Pushare ora produrrebbe un run rosso su
-  codice che non è di questa wave.
+- `make verify-main` era rosso per tre cause esterne documentate in
+  [04](04-EXTERNAL-WIP-GATE.md) §3; sono state chiuse il 2026-12-03 e il gate
+  ora termina con **exit 0**, `verify-architecture` inclusa.
+
+Il codice locale è quindi pronto per la push, ma la prova CI resta
+irriproducibile finché la push non viene autorizzata.
 
 ## 3. Procedura di chiusura (invariata)
 

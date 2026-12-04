@@ -99,6 +99,13 @@ type LocalizedClipPlan struct {
 	// render window and the post-render drift tolerance reference.
 	DurationMS int64 `json:"duration_ms"`
 
+	// VideoOnly renders the clip as an assembly input: no audio stream in the
+	// container and the VELOX_OVERLAY_VIDEO_ONLY_V3 profile (1/90000 timescale,
+	// canonical avcC, closed GOP). It is set for final-job renders, whose audio
+	// is mixed separately into final_audio.m4a; a local-lane render keeps the
+	// source audio because it is the deliverable itself.
+	VideoOnly bool `json:"video_only,omitempty"`
+
 	// ── Render contract ──────────────────────────────────────────
 	// OutputProfileHash identifies the canonical render output profile
 	// (codec/pixel/resolution). It is a fingerprint input.

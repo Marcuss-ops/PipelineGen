@@ -72,6 +72,13 @@ func (a *localizedRenderEnqueuerAdapter) UploadRendered(ctx context.Context, in 
 		AssetID:      staged.AssetID, LocalPath: staged.LocalPath, SHA256: staged.SHA256,
 		SizeBytes: staged.SizeBytes, StorageKey: staged.StorageKey, ArtifactURL: staged.ArtifactURL,
 		DurationMS: staged.DurationMS, Status: localization.LocalizedClipRendered,
+		// The crash lost only the upload, not the certificate: relay the
+		// renderer's copy-readiness facts so the final-job handoff still sees
+		// the same artifact identity after recovery.
+		FrameCount: staged.FrameCount, DurationUS: staged.DurationUS,
+		ProfileID: staged.ProfileID, CopyEligible: staged.CopyEligible,
+		FirstFrameKeyframe: staged.FirstFrameKeyframe, ClosedGOP: staged.ClosedGOP,
+		ExtradataSHA256: staged.ExtradataSHA256,
 	}
 	uploader, ok := a.svc.(localizedArtifactUploader)
 	if !ok {
@@ -89,7 +96,11 @@ func (a *localizedRenderEnqueuerAdapter) UploadRendered(ctx context.Context, in 
 			ClipID: published.ClipID, AssetID: published.AssetID, SHA256: published.SHA256,
 			DriveFileID: published.DriveFileID, DriveLink: published.DriveLink, DriveFolderID: published.DriveFolderID,
 			DurationMS: published.DurationMS, SizeBytes: published.SizeBytes,
-			StorageKey: published.StorageKey, ArtifactURL: published.ArtifactURL,
+			FrameCount: published.FrameCount, DurationUS: published.DurationUS,
+			ProfileID: published.ProfileID, CopyEligible: published.CopyEligible,
+			FirstFrameKeyframe: published.FirstFrameKeyframe, ClosedGOP: published.ClosedGOP,
+			ExtradataSHA256: published.ExtradataSHA256,
+			StorageKey:      published.StorageKey, ArtifactURL: published.ArtifactURL,
 			LocalPath: published.LocalPath, Status: string(published.Status), Backend: published.Backend, Metrics: metricsMapFromJSON(published.MetricsJSON), StartedAt: staged.StartedAt,
 			FinishedAt: time.Now().UTC(),
 		})

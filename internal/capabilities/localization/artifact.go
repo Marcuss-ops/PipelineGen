@@ -111,6 +111,20 @@ type LocalizedClipArtifact struct {
 	ContentType string `json:"content_type,omitempty"`
 	// DurationMS is the rendered clip duration in milliseconds.
 	DurationMS int64 `json:"duration_ms"`
+	// FrameCount / DurationUS are the certified frame count and exact duration
+	// of the rendered bytes (not a re-derivation from DurationMS).
+	FrameCount int64 `json:"frame_count,omitempty"`
+	DurationUS int64 `json:"duration_us,omitempty"`
+	// ProfileID / CopyEligible / FirstFrameKeyframe / ClosedGOP are the
+	// renderer's copy-readiness certificate. A final-job handoff reuses an
+	// artifact whose window matches the scene only when this certificate says
+	// the bytes are assembly-compatible.
+	ProfileID          string `json:"profile_id,omitempty"`
+	CopyEligible       bool   `json:"copy_eligible,omitempty"`
+	FirstFrameKeyframe bool   `json:"first_frame_keyframe,omitempty"`
+	ClosedGOP          bool   `json:"closed_gop,omitempty"`
+	// ExtradataSHA256 is the avcC (SPS/PPS) identity of the rendered stream.
+	ExtradataSHA256 string `json:"extradata_sha256,omitempty"`
 
 	// ── Media facts (from ffprobe) ───────────────────────────────
 	// VideoCodec is the video codec of the rendered stream (e.g. "h264").

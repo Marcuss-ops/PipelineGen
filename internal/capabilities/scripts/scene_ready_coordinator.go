@@ -378,6 +378,10 @@ func (c *sceneReadyCoordinator) dispatchSceneLocalizedRender(scene contract.Scen
 	clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderClipFields(scene)
 	renderSpec := sceneRenderSpec(c.req, scene)
 	sceneID, sceneIndex := scene.ID, scene.Index
+	// The voiceover is already sealed here: render exactly its window instead
+	// of the whole source clip (contesto-* used 6–8s of a 48–50s clip and the
+	// worker rendered every frame).
+	maxDurationMS := narratedRenderWindowMS(scene)
 	c.renderWg.Add(1)
 	go func() {
 		defer c.renderWg.Done()
@@ -386,7 +390,8 @@ func (c *sceneReadyCoordinator) dispatchSceneLocalizedRender(scene contract.Scen
 			SceneID: sceneID, SceneIndex: sceneIndex, Language: lang, Text: renderText,
 			Voiceover: audioRef, SourceLanguage: c.req.SourceLanguage, SourceText: renderSourceText,
 			ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256, ClipDurationMS: clipDurationMS,
-			Render: renderSpec,
+			MaxDurationMS: maxDurationMS,
+			Render:        renderSpec,
 			OnRendered: func(rendered contract.LocalizedRenderResult) error {
 				c.mu.Lock()
 				c.rendered = append(c.rendered, rendered)

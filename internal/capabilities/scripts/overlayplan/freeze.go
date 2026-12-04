@@ -21,6 +21,7 @@ package overlayplan
 import (
 	"context"
 	"fmt"
+	"log"
 	"os"
 	"strings"
 
@@ -94,7 +95,34 @@ func CompileResultOverlayPlan(ctx context.Context, result *contract.GenerateResu
 		overlaystatus.Update(planID, func(status *overlaystatus.Status) {
 			status.Plan = overlayStatusPlanSummary(plan)
 		})
-		gateReport := editorialgate.Evaluate(editorialGateConfig(result, language, canvas, plan))
+		// Strict mode gets one deterministic repair attempt before it is
+		// allowed to fail the run: verified stills the per-scene budget did not
+		// admit are offered back into uncovered intervals. Warn mode never
+		// changes the plan. A repair that would violate the plan contract is a
+		// real error and fails closed.
+		gateConfig := editorialGateConfig(result, language, canvas, plan)
+		var repair GapRepairReport
+		if gateConfig.Policy == editorialgate.PolicyStrict {
+			repaired, repairErr := RepairOverlayPlanGaps(result, plan, language, gateConfig.MaxGapMS)
+			if repairErr != nil {
+				overlaystatus.Update(planID, func(status *overlaystatus.Status) {
+					status.Stage = "editorial_gate_failed"
+					status.Error = repairErr.Error()
+				})
+				return repairErr
+			}
+			repair = repaired
+			if len(repair.AddedItems) > 0 {
+				gateConfig = editorialGateConfig(result, language, canvas, plan)
+				gateConfig.AutoRepairedGaps = repair.AutoRepairedGaps
+				if plan.Intake != nil {
+					plan.Intake.Finish(plan.Items)
+				}
+				log.Printf("overlay plan: auto-repaired %d gap(s) with %d verified still(s) plan_id=%s",
+					repair.AutoRepairedGaps, len(repair.AddedItems), planID)
+			}
+		}
+		gateReport := editorialgate.Evaluate(gateConfig)
 		result.EditorialQualityGate = &gateReport
 		overlaystatus.Update(planID, func(status *overlaystatus.Status) {
 			status.QualityGate = &gateReport

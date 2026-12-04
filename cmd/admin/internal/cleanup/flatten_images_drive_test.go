@@ -748,3 +748,12 @@ func TestFlattenPlanSummariesAreExact(t *testing.T) {
 		t.Fatalf("describePlan = %#v", got)
 	}
 }
+
+func (f *imageFolder) childFolder(name string) *imageFolder {
+	for _, child := range f.Folders {
+		if child.Name == name {
+			return child
+		}
+	}
+	return nil
+}
