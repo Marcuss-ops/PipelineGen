@@ -1,0 +1,33 @@
+{
+  "submitted_at": "2026-12-04T17:02:00Z",
+  "server_commit": "7addd0c25",
+  "jobs": [
+    {
+      "video": "v1",
+      "title": "Nuovi video rivelano gli Ultimi Momenti di De Gennaro in Ospedale",
+      "project": "de-gennaro-ultimi-momenti-20261204",
+      "job_id": "job_1796403360911876426_ff973d51",
+      "idempotency_key": "de-gennaro-ultimi-momenti-20261204-v1",
+      "submit_status": "QUEUED",
+      "submit_stage": "NORMALIZING"
+    },
+    {
+      "video": "v2",
+      "title": "Nuovi Video di Totuccio Contorno Mentre Uccide De Gennaro CAMBIANO TUTTO!",
+      "project": "contorno-nuovi-video-20261204",
+      "job_id": "job_1796403423209928711_67799fba",
+      "idempotency_key": "contorno-nuovi-video-20261204-v1",
+      "submit_status": "QUEUED",
+      "submit_stage": "NORMALIZING"
+    },
+    {
+      "video": "v3",
+      "title": "Figlio Di Riina Reagisce Alla Morte Di De Gennaro!",
+      "project": "figlio-riina-reazione-20261204",
+      "job_id": "job_1796403487681950406_afb1c273",
+      "idempotency_key": "figlio-riina-reazione-20261204-v1",
+      "submit_status": "QUEUED",
+      "submit_stage": "NORMALIZING"
+    }
+  ]
+}

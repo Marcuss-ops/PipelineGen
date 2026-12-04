@@ -87,11 +87,17 @@ background: il job vive sul server anche se il comando locale termina.
 
 ## Job ID
 
-| Video | Job ID | Stato |
+| Video | Job ID | Stato al submit |
 |---|---|---|
-| V1 | _(da compilare al submit)_ | — |
-| V2 | _(da compilare al submit)_ | — |
-| V3 | _(da compilare al submit)_ | — |
+| V1 | `job_1796403360911876426_ff973d51` | QUEUED / NORMALIZING |
+| V2 | `job_1796403423209928711_67799fba` | QUEUED / NORMALIZING |
+| V3 | `job_1796403487681950406_afb1c273` | QUEUED / NORMALIZING |
+
+Dettagli e idempotency key in `jobs.json`. I job sono stati inviati dal
+worktree temporaneo `.submit-7addd0c25` (stesso commit del server,
+`7addd0c25`): il gate di drift del submit script non è stato aggirato, è stato
+soddisfatto con un checkout identico al binario in esecuzione. Il worktree è
+stato rimosso dopo l'invio.
 
 ## Avvertenze editoriali
 
