@@ -116,12 +116,24 @@ func softFloorAcceptable(plan *scriptpkg.ResolvedGenerationPlan, budget segmentB
 	if deficit <= 0 || deficit > limit {
 		return false
 	}
-	if len(plan.Segments) == 0 || plan.TargetWords <= 0 || plan.MinWords <= 0 {
+	if len(plan.Segments) == 0 {
 		return false
 	}
-	slack := plan.TargetWords - plan.MinWords
-	if slack <= 0 || deficit > slack/len(plan.Segments) {
-		return false
+	// A single-scene/streaming plan has no aggregate slack to spend: the
+	// segment budget is the whole plan, and its target/min are already the
+	// scene's own values. Applying the aggregate check here rejected a
+	// 86-word epilogue against an explicit 90-word minimum even though the
+	// deficit was inside the bounded soft floor. Multi-scene plans still
+	// have to leave enough aggregate slack for the same deficit on every
+	// scene.
+	if len(plan.Segments) > 1 {
+		if plan.TargetWords <= 0 || plan.MinWords <= 0 {
+			return false
+		}
+		slack := plan.TargetWords - plan.MinWords
+		if slack <= 0 || deficit > slack/len(plan.Segments) {
+			return false
+		}
 	}
 	if len(reasons) == 0 {
 		return false

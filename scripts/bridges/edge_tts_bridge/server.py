@@ -119,7 +119,11 @@ def _detect_language_from_model(model, audio_path: str) -> dict:
     if callable(detect):
         try:
             detected = detect(audio_path)
-        except (TypeError, ValueError):
+        except (AttributeError, TypeError, ValueError):
+            # Some faster-whisper versions implement detect_language over a
+            # decoded ndarray even though transcribe() accepts a path. Passing
+            # the path raises "'str' object has no attribute 'dtype'"; fall
+            # back to the proven transcribe path instead of serving a 503.
             detected = None
         if detected is not None:
             if isinstance(detected, (tuple, list)):

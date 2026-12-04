@@ -550,6 +550,14 @@ func TestSoftFloorAcceptable(t *testing.T) {
 		want    bool
 	}{
 		{"small model within ten percent", plan("gemma4:e4b", 7125, 5000, 50), budget, 100, wordReasons, true},
+		{"single scene 86 against 90", plan("gemma4:e4b", 150, 150, 1), segmentBudget{Target: 150, Min: 90, RequestedMin: 90, Max: 225}, 86, []string{
+			"segment[0] words=86 below effective minimum=90 (requested_minimum=90 target=150)",
+			"total words=86 below minimum=90 target=150",
+		}, true},
+		{"epilogue 86 against 90 with aggregate slack", plan("gemma4:e4b", 2275, 1600, 50), segmentBudget{Target: 150, Min: 90, RequestedMin: 90, Max: 225}, 86, []string{
+			"segment[0] words=86 below effective minimum=90 (requested_minimum=90 target=150)",
+			"total words=86 below minimum=90 target=150",
+		}, true},
 		{"shortfall beyond ten percent", plan("gemma4:e4b", 7125, 5000, 50), budget, 95, wordReasons, false},
 		{"non small model", plan("gpt-4", 7125, 5000, 50), budget, 100, wordReasons, false},
 		{"other validation reason", plan("gemma4:e4b", 7125, 5000, 50), budget, 100, []string{"segment[0] narration is missing required facts"}, false},
