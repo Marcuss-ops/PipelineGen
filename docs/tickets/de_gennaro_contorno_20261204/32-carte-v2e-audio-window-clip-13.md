@@ -1,0 +1,51 @@
+# Compilation carte v2e: finestra audio oltre la durata per la clip 13
+
+**Status:** FIXED in v2f — job `job_1796396080808814768_39300fee` in corso
+**Priority:** P1
+**Area:** Clip rendering / original audio duration
+**Observed:** 2026-12-04T14:53Z
+**Job:** `job_1796395466480460823_bf0f301d`
+**Payload:** `contorno-compilation-carte-de-gennaro-v2e-20261204.generate.json`
+
+## Errore
+
+Il job ha completato script, voiceover e i 38 render, poi è fallito in
+`COMPILING_AUDIO`:
+
+```text
+prepare original clip audio failed:
+scene clip-originale-13 clip yt_1qjQUuvJAYE_518_624_v1
+fixed playback validation failed:
+source window [0,106000]ms exceeds original audio duration 105549ms
+```
+
+Lo scarto è di 451 ms, molto più degli 11 ms del caso arresto (ticket 28).
+
+## Causa
+
+Il payload v2e non imposta `duration_ms` sul segmento `clip-originale-13`;
+il motore usa la durata canonica arrotondata di 106 s, mentre la traccia audio
+reale dura 105.549 s. La validazione della finestra fissa rifiuta la clip e
+blocca l’intera compilation.
+
+## Correzione
+
+Nel payload v2f:
+
+- impostare `duration_ms: 105549` sul segmento `clip-originale-13`;
+- verificare allo stesso modo ogni clip con finestra a 106 s;
+- a livello di codice, valutare un clamp con tolleranza per gli arrotondamenti
+  di container, senza mascherare scarti grandi.
+
+## Correzione applicata (2026-12-04 14:54)
+
+Il payload
+`contorno-compilation-carte-de-gennaro-v2f-20261204.generate.json` imposta
+`duration_ms: 105549` sul segmento `clip-originale-13`; il job
+`job_1796396080808814768_39300fee` è in esecuzione. Al momento del controllo:
+script 29/44, nessun errore.
+
+## Esito
+
+Il job v2e non ha pubblicato il video “carte”. Il video “arresto” resta
+consegnato; il job v2f sta riutilizzando le cache con la finestra corretta.

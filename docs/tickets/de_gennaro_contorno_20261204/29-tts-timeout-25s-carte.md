@@ -1,6 +1,6 @@
 # Compilation carte v2d: timeout TTS di 25 s sui chunk dell’epilogo
 
-**Status:** FAILED — timeout TTS; retry rotto (ticket 30)
+**Status:** MITIGATED — v2e ha completato il voiceover dopo i retry
 **Priority:** P1
 **Area:** TTS / voiceover chunking / bridge queue
 **Observed:** 2026-12-04T14:28Z
@@ -47,6 +47,14 @@ su `contesto-15` ed `epilogo-finale-01/02/03` (retry 1). Il job usa le cache
 testuali e audio già prodotte dal v2d, ma il carico TTS resta saturo. Il nuovo
 run evita il checkpoint difettoso del v2d; per il mismatch lingua vedere il
 ticket 31.
+
+## Esito v2e (2026-12-04 14:49)
+
+Il job `job_1796395466480460823_bf0f301d` ha superato `scene_ready_wait` e
+completato il voiceover dopo i retry; i timeout non hanno più bloccato la
+fase. Il job è poi fallito in `COMPILING_AUDIO` per la finestra della clip 13
+(ticket 32), non per il TTS. La correzione del retry del coordinator resta
+necessaria (ticket 30).
 
 ## Prossimi passi
 

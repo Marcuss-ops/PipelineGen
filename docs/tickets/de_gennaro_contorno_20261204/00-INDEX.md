@@ -6,7 +6,7 @@ Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `
 
 **Infrastruttura:** il binario attivo è `dda5ea95b` (build 14:12:41, `git_dirty:false`). Il fix TTS Remy è attivo e usato dal v2e (ticket 26 chiuso). La retention objectstore è disabilitata a runtime per proteggere i font; il pin resta da attivare con l’immagine nuova (ticket 27).
 
-**Carte:** il job v2d è fallito per timeout TTS e retry senza scena 0 (ticket 29/30); il job v2e è in corso e usa il fallback Diego sulle scene classificate francesi (ticket 31).
+**Carte:** il job v2d è fallito per timeout TTS e retry senza scena 0 (ticket 29/30); il job v2e ha superato il voiceover con il fallback Diego (ticket 31), ma è fallito in `COMPILING_AUDIO` sulla finestra della clip 13 (ticket 32). Serve un payload v2f con `duration_ms: 105549`.
 
 - [01-v1-outro-350words.md](01-v1-outro-350words.md)
 - [02-v2-narration-100words.md](02-v2-narration-100words.md)
@@ -43,5 +43,7 @@ Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `
 - [29-tts-timeout-25s-carte.md](29-tts-timeout-25s-carte.md)
 - [30-retry-scene-0-missing.md](30-retry-scene-0-missing.md)
 - [31-remy-language-mismatch-carte-v2e.md](31-remy-language-mismatch-carte-v2e.md)
+- [32-carte-v2e-audio-window-clip-13.md](32-carte-v2e-audio-window-clip-13.md)
 - [29-carte-tts-timeout.md](29-carte-tts-timeout.md)
 - [30-carte-scena-mancante-al-retry.md](30-carte-scena-mancante-al-retry.md)
+- [31-carte-audio-window-451ms.md](31-carte-audio-window-451ms.md)

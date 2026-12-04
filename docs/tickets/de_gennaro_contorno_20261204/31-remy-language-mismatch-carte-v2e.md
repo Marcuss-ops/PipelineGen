@@ -1,6 +1,6 @@
 # Compilation carte v2e: Remy rilevato come francese su testo italiano
 
-**Status:** OPEN — job v2e in corso; fallback Diego attivo
+**Status:** OPEN — fallback Diego attivo; v2e bloccato dall’audio (ticket 32)
 **Priority:** P1
 **Area:** TTS / voice language verification / Remy multilingual
 **Observed:** 2026-12-04T14:45Z
@@ -37,10 +37,15 @@ o ambiguo; `RemyMultilingualNeural` è una voce multilingue e il detector non
 ha abbastanza segnale. Il controllo è più severo della sintesi: rifiuta una
 voce che pronuncia correttamente l’italiano.
 
+## Esito parziale (2026-12-04 14:53)
+
+Il job v2e ha completato il voiceover usando il fallback Diego sulle scene
+classificate francesi; non è fallito per lingua, ma in `COMPILING_AUDIO` per
+la finestra della clip 13 (ticket 32).
+
 ## Prossimi passi
 
-- Monitorare il job v2e fino allo stato terminale e verificare quante scene
-  usano Diego.
+- Verificare quante scene usano Diego nel payload v2f.
 - Per i contesti brevi usare direttamente una voce italiana, oppure allentare
   la verifica lingua per le voci multilingual con una soglia/allowlist.
 - Aggiungere un test con testo italiano breve che oggi viene classificato
