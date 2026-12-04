@@ -265,6 +265,17 @@ func (r *ReadyChecker) runClipsPathCheck(resp *HealthResponse) {
 		return
 	}
 	start := time.Now()
+	// The probe is also the repair: an empty/missing clips directory (for
+	// example after an operator cleanup removed data/media) must not turn a
+	// healthy server into a permanent 503. The app owns this output path, so
+	// recreating it here is the same contract as any other writable temp dir.
+	if err := os.MkdirAll(r.clipsPath, 0o755); err != nil {
+		elapsed := time.Since(start).Milliseconds()
+		resp.Checks["clips_path"] = CheckResult{"ok": false, "duration_ms": elapsed, "error": "clips path not writable: " + err.Error()}
+		resp.OK = false
+		resp.Status = "unhealthy"
+		return
+	}
 	now := time.Now()
 	tmpFile := r.clipsPath + "/.readiness-probe-" + now.Format("20060102-150405") + "-" + formatNanos(now.Nanosecond())
 	elapsed := time.Since(start).Milliseconds()

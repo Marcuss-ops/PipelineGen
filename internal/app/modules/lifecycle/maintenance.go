@@ -5,6 +5,7 @@ package lifecycle
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/ai/autotag"
@@ -121,9 +122,15 @@ func maintenanceSchedulerSteps(deps MaintenanceDeps) []StartupStep {
 						case <-time.After(2 * time.Minute):
 						}
 						for {
+							// A restart must not enqueue a second copy of a cleanup that
+							// already ran in this interval. The correlation id is bucketed by
+							// the interval, and the queue dedups (type, correlation_id)
+							// regardless of status, so a restart inside the same window
+							// returns the previous job instead of duplicating it.
 							_, err := jsvc.Enqueue(startCtx, &job.EnqueueRequest{
-								Type:     "system.cleanup",
-								Priority: 5,
+								Type:          "system.cleanup",
+								Priority:      5,
+								CorrelationID: maintenanceWindowCorrelation(label, interval, time.Now()),
 								Payload: map[string]any{
 									"label":  label,
 									"source": "scheduled",
@@ -156,6 +163,19 @@ func maintenanceSchedulerSteps(deps MaintenanceDeps) []StartupStep {
 		deps.Log.Warn("jobs service not available, skipping scheduled maintenance/backup")
 	}
 	return steps
+}
+
+// maintenanceWindowCorrelation returns the deterministic correlation id for one
+// scheduled-cleanup interval window. The queue resolves (type, correlation_id)
+// across every status, so two starts inside the same window reuse the first job
+// even after it completed; the next window gets a fresh id. This is the
+// restart-safe dedup the old in-memory ticker lacked (Ticket 09).
+func maintenanceWindowCorrelation(label string, interval time.Duration, now time.Time) string {
+	seconds := int64(interval / time.Second)
+	if seconds < 1 {
+		seconds = 1
+	}
+	return fmt.Sprintf("system.cleanup:scheduled:%s:%d", label, now.UTC().Unix()/seconds)
 }
 
 func maintenanceCatalogSteps(deps MaintenanceDeps) []StartupStep {

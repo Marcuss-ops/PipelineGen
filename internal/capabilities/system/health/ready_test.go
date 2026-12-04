@@ -2,6 +2,8 @@ package system
 
 import (
 	"context"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -23,6 +25,23 @@ func TestReadyChecker_RequiredSet(t *testing.T) {
 	for _, name := range []string{"db", "drive", "jobs", "tools", "clips_path", "drive_canary", "handlers", "temp", "tts", "drive_root", "ollama", "outbox", "drive_credentials", "drive_folder", "publisher", "destination_clip", "script_generate", "ytdlp_health"} {
 		require.Contains(t, resp.Checks, name, "ready missing %s", name)
 	}
+}
+
+// TestRunClipsPathCheckCreatesMissingDirectory pins the repair half of the
+// readiness probe: a missing clips directory is created before the write probe,
+// so a cleanup that removed data/media cannot leave /ready at 503 forever.
+func TestRunClipsPathCheckCreatesMissingDirectory(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "media", "clips")
+	r := &ReadyChecker{clipsPath: dir}
+	resp := &HealthResponse{OK: true, Status: "ready", Checks: map[string]CheckResult{}}
+
+	r.runClipsPathCheck(resp)
+
+	require.True(t, resp.OK, "missing clips dir must be repaired, got %+v", resp.Checks["clips_path"])
+	require.True(t, resp.Checks["clips_path"]["ok"].(bool))
+	info, err := os.Stat(dir)
+	require.NoError(t, err)
+	require.True(t, info.IsDir())
 }
 
 // TestReadyChecker_NilService does not panic.

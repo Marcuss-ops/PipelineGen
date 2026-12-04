@@ -3,6 +3,7 @@ package lifecycle
 import (
 	"context"
 	"testing"
+	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/ai/autotag"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
@@ -51,6 +52,27 @@ func hasStep(steps []StartupStep, name string) bool {
 		}
 	}
 	return false
+}
+
+// TestMaintenanceWindowCorrelationIsStableWithinTheWindow pins the restart-safe
+// dedup identity: every start inside one interval produces the same correlation
+// id, and the next interval produces a different one.
+func TestMaintenanceWindowCorrelationIsStableWithinTheWindow(t *testing.T) {
+	base := time.Date(2026, 12, 4, 6, 0, 0, 0, time.UTC)
+	first := maintenanceWindowCorrelation("backup", 6*time.Hour, base)
+	sameWindow := maintenanceWindowCorrelation("backup", 6*time.Hour, base.Add(5*time.Hour+59*time.Minute))
+	nextWindow := maintenanceWindowCorrelation("backup", 6*time.Hour, base.Add(6*time.Hour))
+	otherLabel := maintenanceWindowCorrelation("maintenance", 6*time.Hour, base)
+
+	if first != sameWindow {
+		t.Fatalf("same window correlation = %q, want %q", sameWindow, first)
+	}
+	if first == nextWindow {
+		t.Fatalf("next window reused correlation %q", first)
+	}
+	if first == otherLabel {
+		t.Fatalf("different labels shared correlation %q", first)
+	}
 }
 
 func TestBuildMaintenanceStepsKeepsSchedulersDeferred(t *testing.T) {
