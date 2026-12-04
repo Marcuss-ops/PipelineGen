@@ -109,6 +109,7 @@ func cmdPreflight(args []string) int {
 	// oversized phrase budget). Apply the same semantic gate payloadlint
 	// uses, before any Stage 0 asset work.
 	report.Errors = append(report.Errors, payloadcheck.SemanticErrors(env)...)
+	report.Warnings = append(report.Warnings, payloadcheck.SemanticWarnings(env)...)
 	report.structural = len(report.Errors) > 0
 	if len(report.Errors) == 0 {
 		// Stage 0: the body is admissible, now prove the run has what it needs

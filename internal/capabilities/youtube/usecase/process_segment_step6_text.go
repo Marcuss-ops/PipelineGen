@@ -18,6 +18,29 @@ import (
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 )
 
+// isVisualOnlyClip reports whether this segment is a silent visual
+// placement. Such a clip still needs its cut, upload and commit, but it has no
+// transcript obligation, so ASR, synchronous LLM analysis and translation
+// fan-out have no consumer. Stock/B-roll callers declare
+// segment.category="stock" (and may still keep the source audio for the
+// editor); older callers signal a mute clip with keep_audio=false. The global
+// RequireTranscriptReady policy still wins: an operator that requires text for
+// every clip never gets the silent fast path.
+func (u *ProcessYouTubeSegmentUseCase) isVisualOnlyClip(cmd youtubetypes.ProcessSegmentCommand) bool {
+	stockPlacement := strings.EqualFold(strings.TrimSpace(cmd.Segment.Category), "stock")
+	if !stockPlacement && (cmd.KeepAudio == nil || *cmd.KeepAudio) {
+		return false
+	}
+	requireTranscript := false
+	if u != nil {
+		requireTranscript = u.observability.RequireTranscriptReady
+	}
+	if cmd.RequireTranscriptReady != nil {
+		requireTranscript = *cmd.RequireTranscriptReady
+	}
+	return !requireTranscript
+}
+
 // acquireSegmentText runs the canonical acquisition chain with the
 // configured multilingual language policy.
 //

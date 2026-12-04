@@ -275,6 +275,10 @@ type BackfillAssetResult struct {
 	SkippedLangs   []string `json:"skipped_languages,omitempty"`
 	Retranslated   []string `json:"retranslated_languages,omitempty"`
 	FailedLangs    []string `json:"failed_languages,omitempty"`
+	// FailedReasons carries the per-language materialization error, so the
+	// renderer can report WHY a target track is missing instead of only that
+	// the post-write re-read found nothing.
+	FailedReasons map[string]string `json:"failed_reasons,omitempty"`
 	// IndexRepaired reports that the multilingual search_text repair ran
 	// for this asset. It is true even when nothing was translated: an
 	// asset whose translations were written before the July-2026 fix is

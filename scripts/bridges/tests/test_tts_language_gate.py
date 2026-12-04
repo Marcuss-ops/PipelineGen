@@ -79,6 +79,46 @@ class EdgeLanguageGateTests(unittest.TestCase):
         self.assertEqual(MAX_SYNTHESIS_ATTEMPTS, 3)
 
 
+class EdgeFastLanguageDetectionTests(unittest.TestCase):
+    """The gate must never decode a transcript when the model can classify.
+
+    On 2026-12-03 every cross-locale chunk paid a full faster-whisper
+    transcription of its first segment just to read the language label. The
+    encoder + language head is the only work the gate needs.
+    """
+
+    class FastModel:
+        def __init__(self):
+            self.transcribe_calls = 0
+
+        def detect_language(self, _path):
+            return "it", 0.93, [("it", 0.93)]
+
+        def transcribe(self, *_args, **_kwargs):
+            self.transcribe_calls += 1
+            raise AssertionError("transcribe must not run when detect_language is available")
+
+    class LegacyModel:
+        def transcribe(self, _path, beam_size=1):
+            return iter([object()]), types.SimpleNamespace(
+                language="it", language_probability=0.51
+            )
+
+    def test_detect_language_is_used_without_transcription(self):
+        model = self.FastModel()
+        self.assertEqual(
+            server._detect_language_from_model(model, "chunk.mp3"),
+            {"language": "it", "probability": 0.93},
+        )
+        self.assertEqual(model.transcribe_calls, 0)
+
+    def test_legacy_model_keeps_the_transcript_fallback(self):
+        self.assertEqual(
+            server._detect_language_from_model(self.LegacyModel(), "chunk.mp3"),
+            {"language": "it", "probability": 0.51},
+        )
+
+
 class EdgeSynthesisLanguageRetryTests(unittest.TestCase):
     class Request:
         def __init__(self, payload):

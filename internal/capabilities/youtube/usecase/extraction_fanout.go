@@ -91,7 +91,7 @@ func (s *ExtractionService) extractFanOut(
 		wg      sync.WaitGroup
 	)
 	_ = kernobs.MeasureStage(ctx, kernobs.StageYouTubeFanout, func(fanoutCtx context.Context) error {
-		sem = make(chan struct{}, s.maxConcurrentVideos)
+		sem = make(chan struct{}, s.fanOutConcurrency(req))
 		results = make([]youtubetypes.ProcessSegmentResult, len(segments))
 		// Progress counter for the segments this fan-out actually finishes
 		// (panic-recovered ones included): the job used to sit at 5% while
@@ -147,6 +147,22 @@ func (s *ExtractionService) extractFanOut(
 		resp.Error = "one or more segments failed"
 	}
 	return resp, nil
+}
+
+// fanOutConcurrency is the effective width of one extraction fan-out. The
+// service limit is the operator's host budget; a request that carries its own
+// smaller concurrency narrows the fan-out further but can never widen it. A
+// request value of 0 means "use the service default" (the historical wire
+// behaviour), not "unbounded".
+func (s *ExtractionService) fanOutConcurrency(req *youtubetypes.ExtractRequest) int {
+	limit := s.maxConcurrentVideos
+	if limit < 1 {
+		limit = 1
+	}
+	if req != nil && req.Concurrency > 0 && req.Concurrency < limit {
+		limit = req.Concurrency
+	}
+	return limit
 }
 
 // buildSegmentCommand constructs the ProcessSegmentCommand envelope from

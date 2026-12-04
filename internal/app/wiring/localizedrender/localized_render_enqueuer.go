@@ -379,7 +379,7 @@ func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguage(ctx con
 	if err != nil {
 		return "", fmt.Errorf("localized render: find source subtitles for %q: %w", assetID, err)
 	}
-	requestedUsable := track != nil && len(cues) > 0 && !invalidSubtitleText(track.TextContent, cues)
+	requestedUsable := track != nil && len(cues) > 0 && !invalidSubtitleText(track.TextContent, cues) && reliableSubtitleSource(track)
 	if requestedUsable && authoritativeSubtitleSource(track) {
 		return requested, nil
 	}
@@ -395,7 +395,7 @@ func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguage(ctx con
 	sourceLanguages := make(map[string]struct{})
 	for _, candidate := range tracks {
 		language := strings.TrimSpace(candidate.LanguageCode)
-		if candidate.TextKind == detail.TextTrackTranscript && candidate.Status == detail.TextTrackReady && candidate.IsCurrent && authoritativeSubtitleSource(&candidate) {
+		if candidate.TextKind == detail.TextTrackTranscript && candidate.Status == detail.TextTrackReady && candidate.IsCurrent && authoritativeSubtitleSource(&candidate) && reliableSubtitleSource(&candidate) {
 			if language != "" {
 				sourceLanguages[language] = struct{}{}
 			}
@@ -489,6 +489,22 @@ func authoritativeSubtitleSource(track *detail.TextTrack) bool {
 	return track.SourceType != detail.TextSourceTranslation && (sourceLanguage == "" || sourceLanguage == language)
 }
 
+// minSubtitleSourceConfidence is the floor below which an ASR track is not
+// trusted as the clip's source language. Short dialect clips are regularly
+// misdetected as es/hr/bn with confidence 0.19–0.59; treating those rows as
+// authoritative forces a translation from a language the audio is not in and
+// fails the render after script and TTS. When the requested language track is
+// missing, a low-confidence foreign track is ignored and the caller generates
+// a transcript in the language the job actually declares.
+const minSubtitleSourceConfidence = 0.65
+
+func reliableSubtitleSource(track *detail.TextTrack) bool {
+	if track == nil || track.Confidence == nil {
+		return true
+	}
+	return *track.Confidence >= minSubtitleSourceConfidence
+}
+
 func (a *localizedRenderEnqueuerAdapter) ensureDatabaseSubtitles(ctx context.Context, assetID, sourceLang, targetLang string, in scriptgeneration.LocalizedRenderInput) (bool, error) {
 	// Localization plans always require a timed source transcript, even when
 	// the final burn-in is disabled. Ensure the source track and requested
@@ -516,6 +532,11 @@ func (a *localizedRenderEnqueuerAdapter) ensureDatabaseSubtitles(ctx context.Con
 		return false, fmt.Errorf("localized render: find source subtitles for %q: %w", assetID, err)
 	}
 	generated := false
+	if track != nil && !reliableSubtitleSource(track) {
+		// A low-confidence row must be regenerated, not reused: reusing it
+		// would burn the misdetected text and skip the correction entirely.
+		track, cues = nil, nil
+	}
 	if track != nil && invalidSubtitleText(track.TextContent, cues) {
 		// Older runs incorrectly persisted the scene brief as transcript.
 		// Treat it as a cache miss so the canonical clip transcriber replaces
@@ -579,7 +600,7 @@ func (a *localizedRenderEnqueuerAdapter) ensureTargetSubtitleTrack(ctx context.C
 	if err != nil {
 		return fmt.Errorf("localized render: find translated subtitles for %q/%q: %w", assetID, targetLang, err)
 	}
-	if track != nil && len(cues) > 0 {
+	if track != nil && len(cues) > 0 && reliableSubtitleSource(track) {
 		return nil
 	}
 	if a.backfill == nil {

@@ -48,6 +48,14 @@ type ClipPreflighter interface {
 	ProbeClip(ctx context.Context, clipID string) error
 }
 
+// ClipSubtitleProber verifies that a clip can produce timed subtitles in the
+// requested language before any generation work is spent. A missing track or a
+// low-confidence, misdetected source language (short dialect clips are often
+// labelled es/hr/bn) is a pre-generation failure, not a render-time surprise.
+type ClipSubtitleProber interface {
+	ProbeClipSubtitle(ctx context.Context, clipID, language string) error
+}
+
 // ImageProviderHealthProbe verifies that at least one image-retrieval provider
 // is healthy BEFORE the run spends generation work. The per-provider
 // Diagnostics() surface (/api/system/doctor) already reported this state, but
@@ -88,6 +96,11 @@ type MediaPreflightInput struct {
 	FixedClips        []FixedClipPreflight
 	FixedSections     []FixedSectionPreflight
 	ClipProber        ClipPreflighter
+	// SubtitlesEnabled/SubtitleLanguages arm the timed-subtitle gate. A run
+	// that does not burn subtitles leaves both empty and pays no extra probe.
+	SubtitlesEnabled  bool
+	SubtitleLanguages []string
+	ClipSubtitleProber ClipSubtitleProber
 	ClipAudioSource   contract.ClipAudioAssetSource
 	MixPolicy         capabilityaudio.AudioMixPolicy
 	BGMIDs            []string
@@ -133,6 +146,7 @@ func RunMediaPreflight(ctx context.Context, in MediaPreflightInput) PreflightRes
 	}
 
 	probeClipExistence(ctx, in, collector)
+	probeClipSubtitles(ctx, in, collector)
 	probeOriginalAudio(ctx, in, collector)
 
 	// Resolve each canonical audio asset once. An effect may intentionally be
@@ -244,6 +258,47 @@ func probeClipExistence(ctx context.Context, in MediaPreflightInput, collector *
 				})
 			}
 		})
+	}
+}
+
+// probeClipSubtitles verifies every clip that will carry burned subtitles. It
+// probes each (clip, language) pair once. A nil prober is a fail-closed
+// configuration error: the run cannot prove the render will have readable
+// subtitles, and discovering that at RENDERING_VIDEO wastes the whole script
+// and TTS prefix.
+func probeClipSubtitles(ctx context.Context, in MediaPreflightInput, collector *preflightCollector) {
+	if !in.SubtitlesEnabled || len(in.SubtitleLanguages) == 0 {
+		return
+	}
+	seen := make(map[string]struct{}, len(in.ClipIDs)*len(in.SubtitleLanguages))
+	for _, id := range uniqueClipProbeIDs(in.ClipIDs) {
+		for _, rawLanguage := range in.SubtitleLanguages {
+			language := strings.TrimSpace(rawLanguage)
+			if language == "" {
+				continue
+			}
+			key := id + "\x00" + language
+			if _, ok := seen[key]; ok {
+				continue
+			}
+			seen[key] = struct{}{}
+			id, language := id, language
+			if in.ClipSubtitleProber == nil {
+				collector.fail(PreflightFailure{
+					Category: "clip_subtitles", AssetID: id,
+					Detail: fmt.Sprintf("subtitle prober not wired — cannot verify timed %q subtitles", language),
+				})
+				continue
+			}
+			collector.goRun(func() {
+				if err := in.ClipSubtitleProber.ProbeClipSubtitle(ctx, id, language); err != nil {
+					collector.fail(PreflightFailure{
+						Category: "clip_subtitles", AssetID: id,
+						Detail: fmt.Sprintf("no burnable %q subtitles: %v", language, err),
+					})
+				}
+			})
+		}
 	}
 }
 

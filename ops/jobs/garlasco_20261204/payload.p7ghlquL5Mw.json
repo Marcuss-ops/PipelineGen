@@ -1,0 +1,135 @@
+{
+  "url": "https://www.youtube.com/watch?v=p7ghlquL5Mw",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "destination": {
+    "folder_id": "1L9l9sWowco4c1vWcFBL4Xuzqaz8zcVWP",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:08",
+      "end": "00:22",
+      "name": "Hook: In tribunale non è successo nulla",
+      "category": "hook",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "Saviano apre smontando il clamore mediatico su Garlasco: non c'è alcuna revisione del processo né alcun nuovo arresto.",
+      "topics": ["Delitto Garlasco", "revisione processo", "nuovo colpevole", "arresto", "tribunale", "Roberto Saviano"]
+    },
+    {
+      "start": "00:28",
+      "end": "00:43",
+      "name": "Hook: Il True Crime vende brividi per verità",
+      "category": "hook",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "L'autore definisce il True Crime una fabbrica di suggestioni che consegna un brivido spacciandolo per verità.",
+      "topics": ["True Crime", "congettura", "brivido", "verità", "informazione", "spettacoli", "podcast"]
+    },
+    {
+      "start": "03:07",
+      "end": "03:22",
+      "name": "Hook: L'illusione di rendere giustizia",
+      "category": "hook",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "Saviano attacca l'equivoco di fondo del genere, sottolineando che il True Crime non rende giustizia né fa luce sui casi irrisolti.",
+      "topics": ["True Crime", "giustizia", "casi irrisolti", "intrattenimento", "informazione", "Roberto Saviano"]
+    },
+    {
+      "start": "08:51",
+      "end": "09:06",
+      "name": "Hook: Più se ne parla, meno avanza la giustizia",
+      "category": "hook",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "Viene formulata una regola netta: il True Crime cresce in ragione inversa alla giustizia, inquinandola con il chiacchiericcio.",
+      "topics": ["True Crime", "giustizia", "inquinamento mediatico", "incompetenza", "caso Garlasco"]
+    },
+    {
+      "start": "10:48",
+      "end": "11:04",
+      "name": "Hook: Perché il True Crime è peggio del porno",
+      "category": "hook",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "Con una provocazione netta, Saviano afferma che chiamare il True Crime pornografia del dolore è un'offesa alla pornografia, che almeno dichiara apertamente il proprio scopo.",
+      "topics": ["pornografia del dolore", "True Crime", "patto con lo spettatore", "ipocrisia", "Roberto Saviano"]
+    },
+    {
+      "start": "01:13",
+      "end": "02:08",
+      "name": "Il derby mediatico e l'incompetenza su Garlasco",
+      "category": "clip",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "Saviano critica la trasformazione del caso Garlasco in un tifo da stadio tra innocentisti e colpevolisti basato su congetture superficiali e zero competenze.",
+      "topics": ["caso Garlasco", "derby mediatico", "innocentisti", "colpevolisti", "incompetenza", "cronaca nera", "Wikipedia"]
+    },
+    {
+      "start": "02:51",
+      "end": "03:53",
+      "name": "Il True Crime come arma di distrazione politica",
+      "category": "clip",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "Il dibattito ossessivo su Garlasco funge da valvola di sfogo che distrae l'opinione pubblica dai veri problemi politici e criminali, come mafie e stragi.",
+      "topics": ["True Crime", "distrazione politica", "Cosa Nostra", "strage di Cutro", "Sudan", "Garlasco"]
+    },
+    {
+      "start": "05:16",
+      "end": "06:16",
+      "name": "La fine dei filtri redazionali e la lusinga della mediocrità",
+      "category": "clip",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "L'assenza di filtri editoriali sul web permette a chiunque di improvvisarsi esperto, creando uno specchio in cui la mediocrità del pubblico si sente legittimata.",
+      "topics": ["web", "social media", "filtri redazionali", "opinionisti", "mediocrità", "competenza", "True Crime"]
+    },
+    {
+      "start": "06:30",
+      "end": "07:28",
+      "name": "La lezione dei grandi maestri: Capote, Buzzati e Sciascia",
+      "category": "clip",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "Saviano cita Capote, Buzzati e Sciascia come esempi di chi raccontava i delitti per indagare la società e il mistero del male, non per additare un colpevole.",
+      "topics": ["Truman Capote", "A sangue freddo", "Dino Buzzati", "Leonardo Sciascia", "André Gide", "racconto giudiziario"]
+    },
+    {
+      "start": "08:02",
+      "end": "08:58",
+      "name": "Cosa sta succedendo davvero in tribunale su Andrea Sempio",
+      "category": "clip",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "Saviano distingue il piano mediatico da quello giudiziario: Stasi ha una condanna definitiva e l'indagine su Andrea Sempio è solo un atto istruttorio, non una revisione avviata.",
+      "topics": ["Alberto Stasi", "condanna definitiva 2015", "Procura Pavia", "Andrea Sempio", "atto istruttorio", "revisione"]
+    },
+    {
+      "start": "11:11",
+      "end": "12:08",
+      "name": "L'ipocrisia morale del consumare il dolore altrui",
+      "category": "clip",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "Citando La Rochefoucauld, Saviano smaschera l'ipocrisia del True Crime, che vende intrattenimento macabro sotto l'etichetta nobile della ricerca della verità.",
+      "topics": ["La Rochefoucauld", "ipocrisia", "vizio e virtù", "consumo del dolore", "potere criminale"]
+    },
+    {
+      "start": "13:37",
+      "end": "14:26",
+      "name": "Come il True Crime ha ucciso il racconto delle mafie",
+      "category": "clip",
+      "source_title": "Il grande inganno di Garlasco: smetti di abboccare al True Crime",
+      "source_channel": "Roberto Saviano",
+      "summary": "In chiusura, Saviano denuncia che l'intrattenimento sui delitti domestici ha sostituito il racconto delle mafie e della corruzione perché non richiede di prendere posizione contro il potere.",
+      "topics": ["mafie", "sistema", "corruzione", "potere criminale", "cronaca giudiziaria", "dolore"]
+    }
+  ]
+}

@@ -38,6 +38,14 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 )
 
+// minAcquiredSourceConfidence is the floor below which a detected language
+// must not be persisted as the clip's original transcript. Short dialect
+// clips are regularly misdetected as es/hr/bn with confidence 0.19–0.59;
+// saving those rows creates a poisoned source that forces a wrong-language
+// translation later. The caller asked for a specific source language, so a
+// low-confidence mismatch is a refusal, not a new "original".
+const minAcquiredSourceConfidence = 0.65
+
 // tryAcquire is the Fase 5 helper: runs the AcquireService chain
 // (priorities 2-5) and saves the result as a READY source track.
 // Returns (result, nil) on success; (nil, err) when acquisition
@@ -89,6 +97,18 @@ func (s *BackfillService) tryAcquire(
 		})
 		if err != nil {
 			return nil, err
+		}
+	}
+	if acqResult != nil {
+		detected := strings.TrimSpace(acqResult.LanguageCode)
+		requested := strings.TrimSpace(opts.SourceLanguage)
+		if detected != "" && requested != "" && !strings.EqualFold(detected, requested) &&
+			(acqResult.Confidence == nil || *acqResult.Confidence < minAcquiredSourceConfidence) {
+			confidence := 0.0
+			if acqResult.Confidence != nil {
+				confidence = *acqResult.Confidence
+			}
+			return nil, fmt.Errorf("backfill: acquisition detected %q (confidence %.2f) while requested source is %q; refusing to persist a misdetected source track", detected, confidence, requested)
 		}
 	}
 	// Save the acquired text as a READY source track. Uses

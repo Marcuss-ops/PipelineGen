@@ -1,0 +1,395 @@
+{
+  "url": "https://www.youtube.com/watch?v=ub_tFfgLZ7Y",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "strategy": "verify",
+  "segments": [
+    {
+      "start": "02:21",
+      "end": "02:35",
+      "name": "Hook: Alberto Stasi è uscito dal carcere",
+      "category": "hook",
+      "summary": "Alessandro De Giuseppe annuncia che Alberto Stasi è in affidamento in prova ed è finalmente uscito dal carcere di Bollate.",
+      "topics": [
+        "Alberto",
+        "Stasi",
+        "affidamento",
+        "in",
+        "prova",
+        "carcere",
+        "Bollate",
+        "libertà",
+        "Alessandro",
+        "De",
+        "Giuseppe"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "04:00",
+      "end": "04:14",
+      "name": "Hook: Con gli indizi di Sempio, Stasi avrebbe preso l'ergastolo",
+      "category": "hook",
+      "summary": "L'inviato de Le Iene afferma che se nel 2007 ci fossero stati contro Stasi gli stessi indizi oggi a carico di Sempio, gli avrebbero dato l'ergastolo.",
+      "topics": [
+        "Andrea",
+        "Sempio",
+        "indizi",
+        "Procura",
+        "Pavia",
+        "Alberto",
+        "Stasi",
+        "ergastolo",
+        "confronto",
+        "2007"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "13:19",
+      "end": "13:32",
+      "name": "Hook: La certezza assoluta dell'innocenza di Stasi",
+      "category": "hook",
+      "summary": "De Giuseppe dichiara che l'unica certezza assoluta emersa dalle carte è che Alberto Stasi non ha ucciso Chiara Poggi.",
+      "topics": [
+        "Alberto",
+        "Stasi",
+        "innocenza",
+        "Chiara",
+        "Poggi",
+        "omicidio",
+        "Garlasco",
+        "atti",
+        "processuali"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "51:43",
+      "end": "51:58",
+      "name": "Hook: Il DNA comparso magicamente sui pedali",
+      "category": "hook",
+      "summary": "Viene sollevato il sospetto sui 2,78 nanogrammi di DNA pulito comparsi sui pedali di Stasi dopo una telefonata, a fronte di analisi iniziali negative.",
+      "topics": [
+        "Pedali",
+        "bicicletta",
+        "Alberto",
+        "Stasi",
+        "DNA",
+        "nanogrammi",
+        "picogrammi",
+        "professor",
+        "Avato",
+        "Fabbri"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "55:31",
+      "end": "55:44",
+      "name": "Hook: Anche l'accusa in Cassazione chiese di non condannarlo",
+      "category": "hook",
+      "summary": "De Giuseppe ricorda che nel quinto grado di giudizio lo stesso procuratore generale Cedrangolo disse che mancavano gli elementi per condannare Stasi.",
+      "topics": [
+        "Procuratore",
+        "generale",
+        "Oscar",
+        "Cedrangolo",
+        "Cassazione",
+        "Alberto",
+        "Stasi",
+        "requisitoria",
+        "assoluzione"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "03:05",
+      "end": "03:56",
+      "name": "La posizione difficile di Andrea Sempio e le indagini a Garlasco",
+      "category": "clip",
+      "summary": "Sottolineando la gravità degli elementi raccolti dal procuratore Napoleone contro Andrea Sempio, De Giuseppe rivela che a Garlasco ci sono ancora persone informate che non hanno parlato.",
+      "topics": [
+        "Andrea",
+        "Sempio",
+        "processo",
+        "Procura",
+        "Pavia",
+        "procuratore",
+        "Napoleone",
+        "indagini",
+        "Garlasco",
+        "Le",
+        "Iene"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "05:30",
+      "end": "06:26",
+      "name": "La lettera dal carcere del 2016 e il primo incontro a Bollate",
+      "category": "clip",
+      "summary": "Il giornalista ripercorre l'inizio dell'inchiesta de Le Iene nel 2016 dopo una lettera di Stasi e il primo incontro avvenuto nel carcere di Bollate nel maggio 2022.",
+      "topics": [
+        "Lettera",
+        "Alberto",
+        "Stasi",
+        "2016",
+        "carcere",
+        "Bollate",
+        "Le",
+        "Iene",
+        "intervista",
+        "2022",
+        "Alessandro",
+        "De",
+        "Giuseppe"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "10:22",
+      "end": "11:19",
+      "name": "Come Alberto Stasi ha affrontato il carcere da innocente",
+      "category": "clip",
+      "summary": "De Giuseppe racconta come Stasi abbia vissuto la condanna paragonandola a una grave diagnosi clinica, trovando nella propria innocenza la forza interiore per resistere.",
+      "topics": [
+        "Alberto",
+        "Stasi",
+        "carcere",
+        "Bollate",
+        "accettazione",
+        "innocenza",
+        "psicologia",
+        "detenuto"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "12:17",
+      "end": "13:19",
+      "name": "Il ricordo di Chiara Poggi e il rispetto per i suoi genitori",
+      "category": "clip",
+      "summary": "Durante una cena nel giorno in cui Chiara avrebbe compiuto 45 anni, Stasi ha ribadito il rispetto per il dolore dei coniugi Poggi e il desiderio che emerga la verità.",
+      "topics": [
+        "Alberto",
+        "Stasi",
+        "compleanno",
+        "Chiara",
+        "Poggi",
+        "genitori",
+        "famiglia",
+        "Poggi",
+        "ricerca",
+        "verità"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "21:22",
+      "end": "22:13",
+      "name": "La risposta agli esposti e alle polemiche sulle intercettazioni",
+      "category": "clip",
+      "summary": "Interpellato sulle polemiche e sugli esposti legati ad alcune telefonate intercettate, De Giuseppe si dice sereno e pronto a chiarire tutto nelle sedi competenti.",
+      "topics": [
+        "Esposto",
+        "intercettazioni",
+        "telefoniche",
+        "Alessandro",
+        "De",
+        "Giuseppe",
+        "avvocato",
+        "De",
+        "Rensis",
+        "polemiche"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "24:06",
+      "end": "25:19",
+      "name": "La proroga delle indagini fino al 28 settembre",
+      "category": "clip",
+      "summary": "La prosecuzione dell'inchiesta fino al 28 settembre viene interpretata come un segnale positivo del lavoro approfondito svolto da Napoleone, Civardi e dai carabinieri di via Moscova.",
+      "topics": [
+        "Procura",
+        "Pavia",
+        "proroga",
+        "indagini",
+        "28",
+        "settembre",
+        "procuratore",
+        "Napoleone",
+        "Civardi",
+        "Carabinieri",
+        "Moscova"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "28:36",
+      "end": "29:47",
+      "name": "L'impronta 33 ignorata nel 2007 e la caccia al bersaglio",
+      "category": "clip",
+      "summary": "De Giuseppe ricorda come nel 2007 gli inquirenti accantonarono l'impronta 33 appena Stasi negò di aver appoggiato la mano destra al muro, concentrandosi esclusivamente contro di lui.",
+      "topics": [
+        "Impronta",
+        "33",
+        "muro",
+        "scale",
+        "dottoressa",
+        "Muscio",
+        "2007",
+        "ingegnere",
+        "Gabriele",
+        "Bardazza",
+        "Alberto",
+        "Stasi"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "34:41",
+      "end": "36:06",
+      "name": "Rivelazioni riservate su quanto accaduto dopo l'assoluzione in appello",
+      "category": "clip",
+      "summary": "Il giornalista confida di aver ricevuto da un avvocato informazioni inquietanti su manovre avvenute dopo la seconda assoluzione di Stasi, scegliendo per ora di non pubblicarle.",
+      "topics": [
+        "Assoluzione",
+        "secondo",
+        "grado",
+        "Cassazione",
+        "appello",
+        "bis",
+        "avvocato",
+        "rivelazioni",
+        "deontologia"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "45:43",
+      "end": "46:31",
+      "name": "L'incontro con il padre di Chiara Poggi fuori dal bar Commercio",
+      "category": "clip",
+      "summary": "De Giuseppe racconta l'unico breve scambio avuto a Garlasco con il padre di Chiara Poggi, esprimendo il rammarico per non poter chiarire di persona il senso del proprio lavoro.",
+      "topics": [
+        "Giuseppe",
+        "Poggi",
+        "Rita",
+        "Poggi",
+        "bar",
+        "Commercio",
+        "Garlasco",
+        "Alessandro",
+        "De",
+        "Giuseppe"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "51:13",
+      "end": "52:16",
+      "name": "L'anomalia genetica sui pedali della bicicletta di Stasi",
+      "category": "clip",
+      "summary": "Ricostruendo il colloquio con i periti Avato e Fabbri, si evidenzia l'assurdità quantitativa e qualitativa del DNA apparso sui pedali dopo un primo esame completamente negativo.",
+      "topics": [
+        "Pedali",
+        "bicicletta",
+        "Alberto",
+        "Stasi",
+        "professor",
+        "Avato",
+        "professor",
+        "Fabbri",
+        "DNA",
+        "emoglobina",
+        "RIS"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "52:43",
+      "end": "53:18",
+      "name": "Una sentenza di condanna costruita per sottrazione",
+      "category": "clip",
+      "summary": "Viene criticata l'impostazione logica della condanna, fondata su un ragionamento per sottrazione anziché sulla valorizzazione delle tracce effettivamente presenti sulla scena.",
+      "topics": [
+        "Perizia",
+        "Roberto",
+        "Testi",
+        "sentenza",
+        "condanna",
+        "per",
+        "sottrazione",
+        "impronte",
+        "Alberto",
+        "Stasi"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "64:03",
+      "end": "65:00",
+      "name": "Il 90% delle carte d'indagine è ancora segreto",
+      "category": "clip",
+      "summary": "Secondo De Giuseppe, l'opinione pubblica conosce appena il 5-10% del lavoro svolto dalla Procura di Pavia tra intercettazioni e nuove testimonianze ancora coperte da segreto.",
+      "topics": [
+        "Procura",
+        "Pavia",
+        "indagini",
+        "tradizionali",
+        "intercettazioni",
+        "testimonianze",
+        "atti",
+        "segreti",
+        "Garlasco"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    },
+    {
+      "start": "65:39",
+      "end": "66:25",
+      "name": "L'ipotesi del concorso di persone e le piste sospese",
+      "category": "clip",
+      "summary": "Il giornalista osserva che l'iniziale ipotesi di concorso con terzi è stata momentaneamente accantonata per concentrarsi su Sempio, lasciando però aperti diversi interrogativi su cucina e bicicletta.",
+      "topics": [
+        "Andrea",
+        "Sempio",
+        "concorso",
+        "omicidio",
+        "terzi",
+        "bicicletta",
+        "cucina",
+        "Procura",
+        "Pavia"
+      ],
+      "source_title": "Intervista esclusiva con Alessandro de Giuseppe. #garlasco #sergiospinnato",
+      "source_channel": "Le Iene"
+    }
+  ],
+  "destination": {
+    "folder_id": "1ZTdEvV3421WgkMy1TI1ERgUndiZzL4Pn",
+    "create_subfolder": false
+  }
+}

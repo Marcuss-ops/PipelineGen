@@ -2,9 +2,12 @@ package finaljob
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"strings"
+	"sync"
+	"time"
 
 	kerneldigest "github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
@@ -97,10 +100,129 @@ func finalJobNegotiateIdentity(sources []finalJobSourceIdentity, requests []segm
 	return shared
 }
 
-// NegotiateVideoSegmentIdentity probes the SOURCE BYTES of one handoff and
-// returns the single avcC its fragments will carry. It downloads each source
-// once (the same staging the fragment lane reuses immediately afterwards), so
-// negotiating costs one probe per source and no extra transfer.
+// finalJobNegotiationProbe is one UNCERTIFIED source that must be inspected
+// before the handoff identity can be negotiated. Certified render artifacts
+// never enter this list: their certificate already answers every question the
+// probe would ask.
+type finalJobNegotiationProbe struct {
+	sha       string
+	url       string
+	localPath string
+	size      int64
+}
+
+// finalJobCertifiedSourceIdentity reads the certificate a rendered artifact
+// already carries instead of re-deriving it from bytes. A clip.render output
+// certifies its profile, avcC, frame count, closed GOP and first keyframe; the
+// final-job lane used to download and ffprobe that same file anyway, which was
+// the dominant cost of negotiating a longform handoff.
+//
+// The projection is fail-closed: the profile must be one the renderer
+// certifies, every copy fact must be true, the avcC must be a canonical digest,
+// and any optional fact that IS present must agree with the delivery contract.
+// A declaration that contradicts the contract falls back to the byte probe,
+// never into a packet copy.
+func finalJobCertifiedSourceIdentity(source scriptfinaljob.RuntimeAssetV1) (finalJobSourceIdentity, bool) {
+	sha := strings.ToLower(strings.TrimSpace(source.SHA256))
+	if len(sha) != 64 {
+		return finalJobSourceIdentity{}, false
+	}
+	profile := finalJobAdditionalString(source, "profile_id")
+	if !strings.EqualFold(profile, kernelmedia.AssemblyMediaContractID) &&
+		!strings.EqualFold(profile, kernelmedia.OverlayVideoOnlyProfileID) {
+		return finalJobSourceIdentity{}, false
+	}
+	if !finalJobAdditionalBool(source, "copy_eligible") ||
+		!finalJobAdditionalBool(source, "first_frame_keyframe") ||
+		!finalJobAdditionalBool(source, "closed_gop") {
+		return finalJobSourceIdentity{}, false
+	}
+	extradata := strings.ToLower(strings.TrimSpace(finalJobAdditionalString(source, "extradata_sha256")))
+	if !kerneldigest.IsCanonicalSHA256(extradata) {
+		return finalJobSourceIdentity{}, false
+	}
+	frames := finalJobAdditionalInt64(source, "frame_count")
+	if frames <= 0 {
+		return finalJobSourceIdentity{}, false
+	}
+	if durationUS := finalJobAdditionalInt64(source, "duration_us"); durationUS > 0 && durationUS != kernelmedia.FrameDurationUS(frames) {
+		return finalJobSourceIdentity{}, false
+	}
+	if width := finalJobAdditionalInt64(source, "width"); width != 0 && width != int64(finalJobDelivery.Width) {
+		return finalJobSourceIdentity{}, false
+	}
+	if height := finalJobAdditionalInt64(source, "height"); height != 0 && height != int64(finalJobDelivery.Height) {
+		return finalJobSourceIdentity{}, false
+	}
+	if fpsNum := finalJobAdditionalInt64(source, "fps_num"); fpsNum != 0 && fpsNum != finalJobSegmentFPS {
+		return finalJobSourceIdentity{}, false
+	}
+	if fpsDen := finalJobAdditionalInt64(source, "fps_den"); fpsDen != 0 && fpsDen != int64(finalJobDelivery.FPS.Den) {
+		return finalJobSourceIdentity{}, false
+	}
+	if sourceInUS := finalJobAdditionalInt64(source, "source_in_us"); sourceInUS != 0 {
+		return finalJobSourceIdentity{}, false
+	}
+	return finalJobSourceIdentity{SHA256: sha, Extradata: extradata, Frames: frames, Copyable: true}, true
+}
+
+func finalJobAdditionalString(source scriptfinaljob.RuntimeAssetV1, key string) string {
+	raw, ok := source.Additional[key]
+	if !ok {
+		return ""
+	}
+	var value string
+	if err := json.Unmarshal(raw, &value); err != nil {
+		return ""
+	}
+	return strings.TrimSpace(value)
+}
+
+func finalJobAdditionalBool(source scriptfinaljob.RuntimeAssetV1, key string) bool {
+	raw, ok := source.Additional[key]
+	if !ok {
+		return false
+	}
+	var value bool
+	if err := json.Unmarshal(raw, &value); err != nil {
+		return false
+	}
+	return value
+}
+
+func finalJobAdditionalInt64(source scriptfinaljob.RuntimeAssetV1, key string) int64 {
+	raw, ok := source.Additional[key]
+	if !ok {
+		return 0
+	}
+	var value int64
+	if err := json.Unmarshal(raw, &value); err != nil {
+		return 0
+	}
+	return value
+}
+
+// stagedSourceLocalFirst reuses bytes this host already owns before it pays the
+// network. The digest and the declared size are both authorities, so a stale or
+// truncated local file falls back to the HTTPS stage instead of entering the
+// census. This is what lets an uncertified clip be probed without downloading
+// bytes the producer just wrote.
+func (p *SegmentPreparer) stagedSourceLocalFirst(ctx context.Context, sourceURL, expectedSHA string, expectedSize int64, localPath, workDir string) (string, time.Duration, error) {
+	if path := strings.TrimSpace(localPath); path != "" {
+		if info, err := os.Stat(path); err == nil && info.Mode().IsRegular() && info.Size() == expectedSize {
+			if sha, size, verifyErr := p.verifyLocalFile(path); verifyErr == nil && size == expectedSize && strings.EqualFold(sha, expectedSHA) {
+				return path, 0, nil
+			}
+		}
+	}
+	return p.stagedSource(ctx, sourceURL, expectedSHA, expectedSize, workDir)
+}
+
+// NegotiateVideoSegmentIdentity resolves the single avcC one handoff will
+// carry. A source that already presents a render certificate is accepted from
+// that certificate; every other source is staged ONCE and inspected by the byte
+// census. Uncapped by the old serial loop, the probes run on the preparer's
+// lanes, and each one prefers local_path/CAS over HTTPS.
 //
 // It returns the canonical identity — never an error — for anything it cannot
 // prove, because that path is always executable: the local encoder emits the
@@ -122,43 +244,91 @@ func (p *SegmentPreparer) NegotiateVideoSegmentIdentity(ctx context.Context, sou
 			return canonical, nil
 		}
 	}
+	identities := make([]finalJobSourceIdentity, 0, len(sources))
+	pending := make([]finalJobNegotiationProbe, 0, len(sources))
+	seen := make(map[string]bool, len(sources))
+	for index := range sources {
+		source := sources[index]
+		sha := strings.ToLower(strings.TrimSpace(source.SHA256))
+		if seen[sha] {
+			continue
+		}
+		url := strings.TrimSpace(source.SourceURI)
+		if url == "" {
+			url = strings.TrimSpace(source.URL)
+		}
+		size := source.SizeBytes
+		if len(sha) != 64 || size <= 0 || !strings.HasPrefix(strings.ToLower(url), "https://") {
+			return canonical, nil
+		}
+		seen[sha] = true
+		if identity, ok := finalJobCertifiedSourceIdentity(source); ok {
+			identities = append(identities, identity)
+			continue
+		}
+		pending = append(pending, finalJobNegotiationProbe{
+			sha: sha, url: url, size: size,
+			localPath: finalJobAdditionalString(source, "local_path"),
+		})
+	}
+	if len(pending) == 0 {
+		return finalJobNegotiateIdentity(identities, requests), nil
+	}
 	staging, err := os.MkdirTemp("", "velox-final-negotiate-")
 	if err != nil {
 		return canonical, fmt.Errorf("create identity negotiation staging directory: %w", err)
 	}
 	defer func() { _ = os.RemoveAll(staging) }()
-	identities := make([]finalJobSourceIdentity, 0, len(sources))
-	seen := make(map[string]bool, len(sources))
-	for index := range sources {
-		source, err := sources[index].Map()
-		if err != nil {
-			return canonical, fmt.Errorf("decode negotiation source %d: %w", index, err)
-		}
-		sha := strings.ToLower(strings.TrimSpace(stringValue(source["sha256"])))
-		if seen[sha] {
-			continue
-		}
-		url := strings.TrimSpace(stringValue(source["source_uri"]))
-		if url == "" {
-			url = strings.TrimSpace(stringValue(source["url"]))
-		}
-		size := int64Value(source["size_bytes"])
-		if len(sha) != 64 || size <= 0 || !strings.HasPrefix(strings.ToLower(url), "https://") {
-			return canonical, nil
-		}
-		seen[sha] = true
-		path, _, err := p.stagedSource(ctx, url, sha, size, staging)
-		if err != nil {
-			return canonical, fmt.Errorf("stage source %s for identity negotiation: %w", sha, err)
-		}
-		census, ok := p.sourceCensus(ctx, sha, path)
-		if !ok {
-			return canonical, nil
-		}
-		identities = append(identities, finalJobSourceIdentity{
-			SHA256: sha, Extradata: census.extradataSHA256, Frames: census.frames,
-			Copyable: census.sourceOK && census.gopOK,
-		})
+	lanes := p.Parallelism()
+	if lanes > len(pending) {
+		lanes = len(pending)
 	}
+	sem := make(chan struct{}, lanes)
+	var wg sync.WaitGroup
+	var mu sync.Mutex
+	var fatal error
+	probed := make([]finalJobSourceIdentity, 0, len(pending))
+	for _, item := range pending {
+		item := item
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			select {
+			case sem <- struct{}{}:
+			case <-ctx.Done():
+				mu.Lock()
+				if fatal == nil {
+					fatal = ctx.Err()
+				}
+				mu.Unlock()
+				return
+			}
+			defer func() { <-sem }()
+			path, _, stageErr := p.stagedSourceLocalFirst(ctx, item.url, item.sha, item.size, item.localPath, staging)
+			if stageErr != nil {
+				mu.Lock()
+				if fatal == nil {
+					fatal = fmt.Errorf("stage source %s for identity negotiation: %w", item.sha, stageErr)
+				}
+				mu.Unlock()
+				return
+			}
+			census, ok := p.sourceCensus(ctx, item.sha, path)
+			identity := finalJobSourceIdentity{SHA256: item.sha}
+			if ok {
+				identity.Extradata = census.extradataSHA256
+				identity.Frames = census.frames
+				identity.Copyable = census.sourceOK && census.gopOK
+			}
+			mu.Lock()
+			probed = append(probed, identity)
+			mu.Unlock()
+		}()
+	}
+	wg.Wait()
+	if fatal != nil {
+		return canonical, fatal
+	}
+	identities = append(identities, probed...)
 	return finalJobNegotiateIdentity(identities, requests), nil
 }

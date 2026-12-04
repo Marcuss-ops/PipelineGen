@@ -10,6 +10,7 @@ import (
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -27,6 +28,7 @@ func NewPreflight(deps PreflightDeps) scriptgen.MediaPreflight {
 	return &preflightAdapter{
 		providerAvailability: deps.ProviderAvailability,
 		clipProber:           &assetServiceClipProber{assets: deps.Assets},
+		subtitleProber:       &assetSubtitleProber{tracks: deps.SubtitleTracks},
 		audioAssetSource:     deps.AudioAssetSource,
 		clipAudioAssetSource: deps.ClipAudioAssetSource,
 		imageProviderHealth:  deps.ImageProviderHealth,
@@ -35,6 +37,7 @@ func NewPreflight(deps PreflightDeps) scriptgen.MediaPreflight {
 
 type preflightAdapter struct {
 	clipProber           scriptgen.ClipPreflighter
+	subtitleProber       scriptgen.ClipSubtitleProber
 	audioAssetSource     scriptgen.AudioAssetSource
 	clipAudioAssetSource scriptgen.ClipAudioAssetSource
 	imageProviderHealth  scriptgen.ImageProviderHealthProbe
@@ -181,11 +184,18 @@ func (a *preflightAdapter) Run(ctx context.Context, req scriptgen.GenerateReques
 		backgroundID = req.Render.Background.AssetID
 	}
 
+	subtitleLanguages := make([]string, 0, len(req.Languages))
+	for _, language := range req.Languages {
+		subtitleLanguages = append(subtitleLanguages, string(language))
+	}
 	in := scriptgen.MediaPreflightInput{
 		ClipIDs:            clipIDs,
 		FixedClips:         fixedClips,
 		FixedSections:      fixedSections,
 		ClipProber:         a.clipProber,
+		SubtitlesEnabled:   req.Render.Subtitles == nil || req.Render.Subtitles.Enabled,
+		SubtitleLanguages:  subtitleLanguages,
+		ClipSubtitleProber: a.subtitleProber,
 		ClipAudioSource:    a.clipAudioAssetSource,
 		MixPolicy:          req.MixPolicy,
 		BGMIDs:             bgmIDs,
@@ -216,6 +226,81 @@ func requestNeedsImageProviders(req scriptgen.GenerateRequest) bool {
 
 type assetServiceClipProber struct {
 	assets AssetDetailsLookup
+}
+
+// SubtitleTrackLookup is the narrow text-track read surface the preflight
+// needs. *pgmedia.TextTrackRepositoryPG (the media SSOT) satisfies it.
+type SubtitleTrackLookup interface {
+	FindReady(ctx context.Context, assetID, language string, kind detail.TextTrackKind) (*detail.TextTrack, []detail.TimedCue, error)
+	ListByAsset(ctx context.Context, assetID string) ([]detail.TextTrack, error)
+}
+
+type assetSubtitleProber struct {
+	tracks SubtitleTrackLookup
+}
+
+var _ scriptgen.ClipSubtitleProber = (*assetSubtitleProber)(nil)
+
+func (p *assetSubtitleProber) ProbeClipSubtitle(ctx context.Context, clipID, language string) error {
+	if p == nil || p.tracks == nil {
+		return fmt.Errorf("subtitle track lookup not wired — cannot verify clip %q", clipID)
+	}
+	track, cues, err := p.tracks.FindReady(ctx, clipID, language, detail.TextTrackTranscript)
+	if err != nil {
+		return fmt.Errorf("clip %q/%q: %w", clipID, language, err)
+	}
+	if track != nil && len(cues) > 0 && reliableProbeTrack(track) {
+		return nil
+	}
+	tracks, err := p.tracks.ListByAsset(ctx, clipID)
+	if err != nil {
+		return fmt.Errorf("clip %q/%q: list text tracks: %w", clipID, language, err)
+	}
+	if len(tracks) == 0 {
+		// No stored transcript yet: the canonical transcript resolver can still
+		// acquire one in the declared source language. Failing here would block
+		// every job whose clips have not been ingested yet.
+		return nil
+	}
+	var unreliable []string
+	for _, candidate := range tracks {
+		if candidate.TextKind != detail.TextTrackTranscript || candidate.Status != detail.TextTrackReady || !candidate.IsCurrent || !authoritativeProbeTrack(candidate) {
+			continue
+		}
+		if !reliableProbeTrack(&candidate) {
+			if candidate.Confidence != nil {
+				unreliable = append(unreliable, fmt.Sprintf("%s(%.2f)", candidate.LanguageCode, *candidate.Confidence))
+			} else {
+				unreliable = append(unreliable, candidate.LanguageCode)
+			}
+			continue
+		}
+		_, sourceCues, findErr := p.tracks.FindReady(ctx, clipID, candidate.LanguageCode, detail.TextTrackTranscript)
+		if findErr != nil {
+			return fmt.Errorf("clip %q/%q: find source %q: %w", clipID, language, candidate.LanguageCode, findErr)
+		}
+		if len(sourceCues) > 0 {
+			return nil
+		}
+	}
+	if len(unreliable) > 0 {
+		return fmt.Errorf("no READY timed %q subtitles; unreliable source track(s): %s", language, strings.Join(unreliable, ", "))
+	}
+	return fmt.Errorf("no READY timed %q subtitles and no usable source transcript", language)
+}
+
+func reliableProbeTrack(track *detail.TextTrack) bool {
+	if track == nil || track.Confidence == nil {
+		return true
+	}
+	return *track.Confidence >= 0.65
+}
+
+func authoritativeProbeTrack(track detail.TextTrack) bool {
+	if track.IsOriginal {
+		return true
+	}
+	return track.SourceType != detail.TextSourceTranslation && (track.SourceLanguageCode == "" || track.SourceLanguageCode == track.LanguageCode)
 }
 
 var _ scriptgen.ClipPreflighter = (*assetServiceClipProber)(nil)

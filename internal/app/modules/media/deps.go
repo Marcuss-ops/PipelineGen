@@ -21,6 +21,7 @@ import (
 // the two probes are optional surfaces (nil keeps that check a no-op).
 type PreflightDeps struct {
 	Assets               AssetDetailsLookup
+	SubtitleTracks       SubtitleTrackLookup
 	AudioAssetSource     scriptgen.AudioAssetSource
 	ClipAudioAssetSource scriptgen.ClipAudioAssetSource
 	ImageProviderHealth  scriptgen.ImageProviderHealthProbe

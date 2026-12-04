@@ -65,6 +65,16 @@ func (u *ProcessYouTubeSegmentUseCase) prepareCommitMetadata(
 		return clipAsset, "", nil
 	}
 
+	// A silent visual placement has no transcript to analyze and no consumer
+	// for the analyzer's output: skipping the LLM keeps gemma4:e4b free for
+	// script.generate instead of contending with a job whose clip is only a
+	// picture track.
+	if u.isVisualOnlyClip(cmd) {
+		u.core.Log.Debug("visual-only clip: skipping metadata analysis",
+			zap.String("clip_id", clipID))
+		return clipAsset, "", nil
+	}
+
 	if isAsyncEnrichmentEnabled() {
 		payload, mErr := json.Marshal(buildClipMetadataInput(cmd, clipID, startSec, endSec, bundle))
 		if mErr != nil {
@@ -145,6 +155,13 @@ func (u *ProcessYouTubeSegmentUseCase) commitLocalizedClip(
 	if cmd.RequireTranscriptReady != nil {
 		requireTranscript = *cmd.RequireTranscriptReady
 	}
+	if u.isVisualOnlyClip(cmd) {
+		// A visual-only clip is not a subtitle deliverable: the text policy
+		// gates cannot make it fail, and finalizeLocalizedClip skips the
+		// translation fan-out.
+		requireAllLanguages = false
+		requireTranscript = false
+	}
 
 	superCmd := localized.CommitLocalizedClipCommand{
 		Clip:                           clipAsset,
@@ -176,8 +193,11 @@ func (u *ProcessYouTubeSegmentUseCase) commitLocalizedClip(
 				zap.String("clip_id", clipID),
 				zap.Error(wErr))
 			// The clip + tracks ARE durable, so the multilingual fan-out is
-			// still owed (see materialize_fanout.go).
-			u.enqueueMaterializeFanOut(ctx, clipID, bundle)
+			// still owed for a text-bearing clip (see materialize_fanout.go).
+			// A visual-only clip has no translation work.
+			if !u.isVisualOnlyClip(cmd) {
+				u.enqueueMaterializeFanOut(ctx, clipID, bundle)
+			}
 			return "", len(tracks), true, nil
 		}
 		// godlike/07 typed-error contract: a policy violation
@@ -367,12 +387,13 @@ func (u *ProcessYouTubeSegmentUseCase) applyVideoUploadResult(out *youtubetypes.
 
 // finalizeLocalizedClip records the commit outcome, flags a committed clip
 // with no text track, and schedules the multilingual materialization.
-func (u *ProcessYouTubeSegmentUseCase) finalizeLocalizedClip(ctx context.Context, out *youtubetypes.ProcessSegmentResult, bundle *detail.ResolvedTextBundle, clipID, eventID string, trackCount int) {
+func (u *ProcessYouTubeSegmentUseCase) finalizeLocalizedClip(ctx context.Context, out *youtubetypes.ProcessSegmentResult, bundle *detail.ResolvedTextBundle, clipID, eventID string, trackCount int, visualOnly bool) {
 	out.IndexedRequestID = eventID
 	// STATE SEMANTICS (Sept 2026): a clip committed with ZERO text tracks
 	// is NOT a completed subtitle pipeline. The clip itself is durable, so
-	// this is a distinct, explicit outcome rather than a failure.
-	if trackCount == 0 {
+	// this is a distinct, explicit outcome rather than a failure. A
+	// visual-only clip never had a text obligation, so it stays "processed".
+	if trackCount == 0 && !visualOnly {
 		out.Item.Status = "processed_but_text_missing"
 		out.Status = "processed_but_text_missing"
 		u.core.Log.Warn("clip committed with NO text track: transcript acquisition exhausted; translations and subtitle artifacts are NOT produced",
@@ -380,7 +401,9 @@ func (u *ProcessYouTubeSegmentUseCase) finalizeLocalizedClip(ctx context.Context
 	}
 
 	// POSTGRES-MEDIA-CUTOVER follow-up (September 2026): schedule the
-	// canonical multilingual materialization for the clip we just
-	// committed.
-	u.enqueueMaterializeFanOut(ctx, clipID, bundle)
+	// canonical multilingual materialization for a text-bearing clip we just
+	// committed. Visual-only clips have nothing to translate.
+	if !visualOnly {
+		u.enqueueMaterializeFanOut(ctx, clipID, bundle)
+	}
 }

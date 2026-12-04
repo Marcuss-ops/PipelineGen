@@ -1,0 +1,645 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "contorno-carte-caso-de-gennaro-v6-20261204",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "contorno-carte-caso-de-gennaro-v6-20261204",
+      "project": "contorno-carte-caso-de-gennaro-v6-20261204",
+      "title": "Le carte di Contorno e il caso De Gennaro: fatti e ipotesi",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri direttamente con l’archivio. Narrazione in italiano parlato, lunga ma scorrevole, con capitoli distinti e raccordi non ripetitivi. Usa gli estratti come immagini e testimonianze d’archivio: non attribuire loro parole non udibili e non affermare che provino fatti che non documentano. Correggi esplicitamente la falsa associazione tra l’arresto di Contorno e l’omicidio di De Gennaro: l’arresto del 1989 riguardò il covo armato; il caso investigativo successivo è distinto. Attribuisci ogni ipotesi alla Procura, ai testimoni o ai giornalisti. Mantieni date, procedimenti e assoluzioni/condanne distinti. Durata complessiva richiesta: 35–50 minuti, intro breve, capitoli e coda documentaria coesa. Per ogni scena scrivi il testo richiesto dal suo tema usando il brief globale e le fonti del materiale; produci davvero il numero di parole indicato, senza ripetere le istruzioni come testo.",
+      "intro": {
+        "clip_ids": [
+          "yt_hgLYUlIUM8Y_48_52_v1",
+          "yt_h3DQGJ1AfR0_28_32_v1",
+          "yt_h3DQGJ1AfR0_32_36_v1",
+          "yt_h3DQGJ1AfR0_36_40_v1",
+          "yt_h3DQGJ1AfR0_40_44_v1",
+          "yt_h3DQGJ1AfR0_44_48_v1"
+        ],
+        "title": "Le carte di Contorno e il caso De Gennaro: fatti e ipotesi",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 4000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Le carte su Contorno e l’inchiesta di Caltanissetta",
+        "source_text": "Ricostruzione documentaria delle carte su Salvatore Totuccio Contorno e dell’inchiesta di Caltanissetta sui presunti depistaggi legati alla strage di via D’Amelio. Non presentare Contorno come arrestato per l’omicidio di Gianni De Gennaro: l’arresto a San Nicola l’Arena avvenne nel maggio 1989, decenni prima, e riguardò un covo armato. Non trasformare le ipotesi della Procura in fatti accertati. Al 4 dicembre 2026, dopo la morte di De Gennaro il 21 novembre, la Procura ha chiesto l’improcedibilità per morte nel procedimento cautelare personale; l’udienza sulle altre posizioni, tra cui Contorno, è fissata al 17 dicembre. Fonti: ANSA 1 dicembre 2026 https://www.ansa.it/sicilia/notizie/2026/12/01/de-gennaro-pm-nisseni-chiedono-improcedibilita-per-morte-indagato_a002ee1c-34e0-4da2-bd23-5ce91aa23e9c.html ; RaiNews 24 novembre 2026 https://www.rainews.it/video/2026/11/totuccio-contorno-e-gianni-de-gennaro-i-retroscena-di-inchiesta-caltanissetta-30cadb6a-7115-4af6-83fc-1fbffd3bba88.html",
+        "clip_ids": [
+          "yt_Qjvt-waE_go_24_28_v1",
+          "yt_Qjvt-waE_go_28_32_v1",
+          "yt_Qjvt-waE_go_32_36_v1",
+          "yt_Qjvt-waE_go_36_40_v1",
+          "yt_Qjvt-waE_go_40_44_v1",
+          "yt_Qjvt-waE_go_44_48_v1",
+          "yt_LBvbbmm1aKI_296_428_v1",
+          "yt_pR91fQFxIy8_28_32_v1",
+          "yt_pR91fQFxIy8_32_36_v1",
+          "yt_pR91fQFxIy8_36_40_v1",
+          "yt_pR91fQFxIy8_40_44_v1",
+          "yt_pR91fQFxIy8_44_48_v1",
+          "yt_kInoApibnOw_32_36_v1",
+          "yt_kInoApibnOw_36_40_v1",
+          "yt_kInoApibnOw_40_44_v1"
+        ],
+        "num_clips": 15,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 5250,
+        "min_words": 5000,
+        "segments": [
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Le carte ritrovate",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_24_28_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "La borsa e i documenti",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_28_32_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Il rapporto sulle armi",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_32_36_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Le annotazioni nei faldoni",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_36_40_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "L’intercettazione telefonica",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_40_44_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "I contatti ricostruiti",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_44_48_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "La catena di comando nel 1989",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_296_428_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Il ruolo di La Barbera",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_28_32_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "La Commissione Antimafia",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_32_36_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Le lettere del Corvo",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_36_40_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "La stagione dell’Addaura",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_40_44_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Le dichiarazioni pubbliche",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_44_48_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "L’indagine di Caltanissetta",
+            "clip_ids": [
+              "yt_kInoApibnOw_32_36_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Le ipotesi di depistaggio",
+            "clip_ids": [
+              "yt_kInoApibnOw_36_40_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Il vaglio del GIP",
+            "clip_ids": [
+              "yt_kInoApibnOw_40_44_v1"
+            ],
+            "target_words": 70,
+            "min_words": 65,
+            "max_words": 80
+          },
+          {
+            "id": "approfondimento-01-1",
+            "kind": "narration",
+            "topic": "Le carte ritrovate: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-01-2",
+            "kind": "narration",
+            "topic": "Le carte ritrovate: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-02-1",
+            "kind": "narration",
+            "topic": "La borsa e i documenti: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-02-2",
+            "kind": "narration",
+            "topic": "La borsa e i documenti: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-03-1",
+            "kind": "narration",
+            "topic": "Il rapporto sulle armi: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-03-2",
+            "kind": "narration",
+            "topic": "Il rapporto sulle armi: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-04-1",
+            "kind": "narration",
+            "topic": "Le annotazioni nei faldoni: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-04-2",
+            "kind": "narration",
+            "topic": "Le annotazioni nei faldoni: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-05-1",
+            "kind": "narration",
+            "topic": "L’intercettazione telefonica: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-05-2",
+            "kind": "narration",
+            "topic": "L’intercettazione telefonica: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-06-1",
+            "kind": "narration",
+            "topic": "I contatti ricostruiti: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-06-2",
+            "kind": "narration",
+            "topic": "I contatti ricostruiti: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-07-1",
+            "kind": "narration",
+            "topic": "La catena di comando nel 1989: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-07-2",
+            "kind": "narration",
+            "topic": "La catena di comando nel 1989: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-08-1",
+            "kind": "narration",
+            "topic": "Il ruolo di La Barbera: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-08-2",
+            "kind": "narration",
+            "topic": "Il ruolo di La Barbera: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-09-1",
+            "kind": "narration",
+            "topic": "La Commissione Antimafia: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-09-2",
+            "kind": "narration",
+            "topic": "La Commissione Antimafia: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-10-1",
+            "kind": "narration",
+            "topic": "Le lettere del Corvo: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-10-2",
+            "kind": "narration",
+            "topic": "Le lettere del Corvo: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-11-1",
+            "kind": "narration",
+            "topic": "La stagione dell’Addaura: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-11-2",
+            "kind": "narration",
+            "topic": "La stagione dell’Addaura: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-12-1",
+            "kind": "narration",
+            "topic": "Le dichiarazioni pubbliche: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-12-2",
+            "kind": "narration",
+            "topic": "Le dichiarazioni pubbliche: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-13-1",
+            "kind": "narration",
+            "topic": "L’indagine di Caltanissetta: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-13-2",
+            "kind": "narration",
+            "topic": "L’indagine di Caltanissetta: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-14-1",
+            "kind": "narration",
+            "topic": "Le ipotesi di depistaggio: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-14-2",
+            "kind": "narration",
+            "topic": "Le ipotesi di depistaggio: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-15-1",
+            "kind": "narration",
+            "topic": "Il vaglio del GIP: ricostruzione e contesto",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-15-2",
+            "kind": "narration",
+            "topic": "Il vaglio del GIP: fonti, passaggi e limiti documentari",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-16-1",
+            "kind": "narration",
+            "topic": "Le accuse e le difese: quadro documentario e conseguenze",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-17-1",
+            "kind": "narration",
+            "topic": "La morte di De Gennaro: quadro documentario e conseguenze",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-18-1",
+            "kind": "narration",
+            "topic": "La richiesta di improcedibilità: quadro documentario e conseguenze",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-19-1",
+            "kind": "narration",
+            "topic": "L’udienza del 17 dicembre: quadro documentario e conseguenze",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          },
+          {
+            "id": "approfondimento-20-1",
+            "kind": "narration",
+            "topic": "La posizione di Contorno: quadro documentario e conseguenze",
+            "target_words": 120,
+            "min_words": 110,
+            "max_words": 135
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "de-gennaro-contorno-longform-20261204",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young"
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          }
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "outro": {
+        "clip_ids": [
+          "yt_h3DQGJ1AfR0_52_56_v1"
+        ],
+        "title": "Coda visiva muta — carte e domande ancora aperte",
+        "playback": {
+          "audio_mode": "silence",
+          "source_in_ms": 0,
+          "source_out_ms": 4000
+        }
+      }
+    }
+  ],
+  "final_job": true
+}

@@ -51,6 +51,17 @@ func SemanticWarnings(env *scriptpkg.GenerationEnvelopeV2) []string {
 	return out
 }
 
+// Runtime pool defaults a payload pin can silently narrow. They mirror
+// config.yaml (scripts.script_generation_concurrency) and the OutputSpec
+// normalizer (a missing or invalid render_concurrency becomes 2). A payload
+// that restates one of these knobs BELOW the default replaces the operator's
+// configured width with a narrower one, which is how the 2026-12-03 jobs kept
+// generating and rendering serially while the config said 3/2.
+const (
+	defaultScriptGenerationConcurrency = 3
+	defaultRenderConcurrency           = 2
+)
+
 func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefresh bool) []string {
 	if item == nil {
 		return nil
@@ -60,6 +71,12 @@ func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefr
 		ref = fmt.Sprintf("items[%d]", index)
 	}
 	var out []string
+	if concurrency := item.ScriptParams.Concurrency; concurrency > 0 && concurrency < defaultScriptGenerationConcurrency {
+		out = append(out, fmt.Sprintf("%s: CONCURRENCY_PIN_BELOW_DEFAULT: script_params.concurrency=%d is below the runtime default %d; omit the pin to inherit scripts.script_generation_concurrency", ref, concurrency, defaultScriptGenerationConcurrency))
+	}
+	if concurrency := item.Output.Render.RenderConcurrency; concurrency > 0 && concurrency < defaultRenderConcurrency {
+		out = append(out, fmt.Sprintf("%s: CONCURRENCY_PIN_BELOW_DEFAULT: output.render.render_concurrency=%d is below the runtime default %d; omit the pin to inherit the configured render width", ref, concurrency, defaultRenderConcurrency))
+	}
 	if item.ScriptParams.ForceRefresh && !envelopeForceRefresh {
 		out = append(out, ref+": FORCE_REFRESH_DUPLICATE: script_params.force_refresh does not bypass the idempotency store; set the envelope-level force_refresh instead")
 	}
@@ -72,7 +89,50 @@ func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefr
 			out = append(out, fmt.Sprintf("%s: TARGET_WORDS_WIDE: target_words=%d is more than twice the %d supplied segment words", ref, item.ScriptParams.TargetWords, words))
 		}
 	}
+	out = append(out, segmentBudgetWarnings(ref, item.Model, item.ScriptParams.Segments)...)
 	return out
+}
+
+// segmentBudgetWarnings flags budgets that are legal but statistically fragile
+// for the small local models used by the long-form jobs. A 70/65/80 scene
+// leaves five words of margin, and 165/120 leaves seven: with ±20–30% model
+// variance and only a couple of repairs, one short scene out of fifty fails the
+// whole run (the 2026-12-04 v4–v7 jobs). These stay warnings, not errors,
+// because the recorded corpus contains many valid historical payloads with the
+// same shape; the operator sees the risk before submit without the linter
+// rejecting the archive.
+func segmentBudgetWarnings(ref, model string, segments []scriptpkg.ScriptSegment) []string {
+	if !isSmallLocalModel(model) {
+		return nil
+	}
+	var out []string
+	for _, segment := range segments {
+		target := segment.TargetWords
+		if target < 60 {
+			continue
+		}
+		id := strings.TrimSpace(segment.ID)
+		if id == "" {
+			id = "<unnamed>"
+		}
+		if segment.MinWords > 0 {
+			ratio := float64(segment.MinWords) / float64(target)
+			narrow := segment.MaxWords > 0 && segment.MaxWords-segment.MinWords < 25
+			tight := ratio >= 0.80 || (target >= 120 && ratio >= 0.70)
+			if tight || narrow {
+				out = append(out, fmt.Sprintf("%s: SEGMENT_BOUNDS_TOO_TIGHT: segment %q target=%d min=%d max=%d (min=%.0f%% of target); leave at least a 30%% margin or omit min_words", ref, id, target, segment.MinWords, segment.MaxWords, ratio*100))
+			}
+		}
+		if target > 220 {
+			out = append(out, fmt.Sprintf("%s: SEGMENT_TARGET_TOO_LARGE: segment %q target=%d exceeds the small-model comfort ceiling 220", ref, id, target))
+		}
+	}
+	return out
+}
+
+func isSmallLocalModel(model string) bool {
+	m := strings.ToLower(strings.TrimSpace(model))
+	return strings.Contains(m, "gemma") && (strings.Contains(m, "e2b") || strings.Contains(m, "e4b"))
 }
 
 func itemErrors(item *scriptpkg.GenerationItemV2, index int) []string {
@@ -137,15 +197,21 @@ func itemErrors(item *scriptpkg.GenerationItemV2, index int) []string {
 	// source_text to narrate — is the caller's job; this gate refuses the
 	// ambiguous shape before LLM/TTS/render spend anything.
 	for _, segment := range item.ScriptParams.Segments {
+		id := strings.TrimSpace(segment.ID)
+		if id == "" {
+			id = "<unnamed>"
+		}
+		if segment.TargetWords > 0 && segment.MinWords > segment.TargetWords {
+			out = append(out, fmt.Sprintf("%s: SEGMENT_BOUNDS_IMPOSSIBLE: segment %q min_words=%d exceeds target_words=%d", ref, id, segment.MinWords, segment.TargetWords))
+		}
+		if segment.MinWords > 0 && segment.MaxWords > 0 && segment.MaxWords < segment.MinWords {
+			out = append(out, fmt.Sprintf("%s: SEGMENT_BOUNDS_IMPOSSIBLE: segment %q max_words=%d is below min_words=%d", ref, id, segment.MaxWords, segment.MinWords))
+		}
 		if !strings.EqualFold(strings.TrimSpace(segment.Kind), "clip") || len(segment.ClipIDs) == 0 {
 			continue
 		}
 		if segment.NoVoiceover || segment.TargetWords > 0 || strings.TrimSpace(segment.SourceText) != "" {
 			continue
-		}
-		id := strings.TrimSpace(segment.ID)
-		if id == "" {
-			id = "<unnamed>"
 		}
 		out = append(out, fmt.Sprintf("%s: CLIP_SEGMENT_VOICEOVER_UNDECLARED: segment %q binds clip_ids but declares neither no_voiceover=true nor an explicit target_words/source_text; it would inherit segment_words and narrate over the original clip audio", ref, id))
 	}

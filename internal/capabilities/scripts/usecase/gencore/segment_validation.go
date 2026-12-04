@@ -363,6 +363,9 @@ func (e *Engine) generateSegment(
 	})
 	var result *ports.GenerationResult
 	var lastErr error
+	var lastReasons []string
+	lastCandidate := ""
+	lastWords := 0
 	acceptedText := ""
 	validationExhausted := false
 	attemptLimit := settings.maxRegenerationAttempts
@@ -406,6 +409,8 @@ func (e *Engine) generateSegment(
 			draft = candidate[0]
 			actualWords = textutil.CountWords(draft)
 			acceptedText = candidate[0]
+			lastCandidate = candidate[0]
+			lastWords = actualWords
 			// Short clip narrations on e2b are intentionally latency-first:
 			// a non-empty answer is useful even when it misses the editorial
 			// word band or paragraph shape by a small amount. Keep only the
@@ -436,6 +441,7 @@ func (e *Engine) generateSegment(
 				}
 				break
 			}
+			lastReasons = append([]string(nil), singleReport.Reasons...)
 			if e.log != nil {
 				fields := []zap.Field{
 					zap.String("segment_id", segmentIdentity(segment, index)),
@@ -450,7 +456,24 @@ func (e *Engine) generateSegment(
 			}
 		}
 		if attempt == attemptLimit {
-			lastErr = fmt.Errorf("%w: segment[%d] did not produce one valid paragraph (target=%d words, minimum=%d, requested_minimum=%d, maximum=%d)", scriptpkg.ErrSegmentValidationFailed, index, budget.Target, budget.Min, budget.RequestedMin, budget.Max)
+			if softFloorAcceptable(plan, budget, lastWords, lastReasons) {
+				acceptedText = lastCandidate
+				if e.log != nil {
+					e.log.Warn("segment accepted bounded word soft floor",
+						zap.String("segment_id", segmentIdentity(segment, index)),
+						zap.Int("actual_words", lastWords),
+						zap.Int("effective_min_words", budget.Min),
+						zap.Int("requested_min_words", budget.RequestedMin),
+						zap.Int("deficit_words", budget.RequestedMin-lastWords),
+						zap.String("model", plan.Model))
+				}
+				break
+			}
+			reasons := "none"
+			if len(lastReasons) > 0 {
+				reasons = strings.Join(lastReasons, "; ")
+			}
+			lastErr = fmt.Errorf("%w: segment[%d] did not produce one valid paragraph (target=%d words, minimum=%d, requested_minimum=%d, maximum=%d; reasons=%s)", scriptpkg.ErrSegmentValidationFailed, index, budget.Target, budget.Min, budget.RequestedMin, budget.Max, reasons)
 			validationExhausted = true
 			break
 		}

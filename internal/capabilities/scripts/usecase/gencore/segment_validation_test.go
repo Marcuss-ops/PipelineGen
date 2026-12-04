@@ -201,8 +201,8 @@ func TestDefaultSegmentValidationAllowsFortyPercentUndershoot(t *testing.T) {
 	if settings.segmentTolerancePercent != 40 || settings.totalTolerancePercent != 40 {
 		t.Fatalf("default tolerances = segment %.1f%% / total %.1f%%, want 40%% / 40%%", settings.segmentTolerancePercent, settings.totalTolerancePercent)
 	}
-	if settings.maxRegenerationAttempts != 2 {
-		t.Fatalf("default regeneration attempts = %d, want 2", settings.maxRegenerationAttempts)
+	if settings.maxRegenerationAttempts != 3 {
+		t.Fatalf("default regeneration attempts = %d, want 3", settings.maxRegenerationAttempts)
 	}
 	plan := &scriptpkg.ResolvedGenerationPlan{
 		TargetWords: 1000,
@@ -526,5 +526,41 @@ func TestGenerateSegments_WarmFailureIsBestEffort(t *testing.T) {
 	}
 	if len(gen.prompts) != 1 {
 		t.Fatalf("generate calls = %d, want 1 (the segment fan-out must run)", len(gen.prompts))
+	}
+}
+
+func TestSoftFloorAcceptable(t *testing.T) {
+	plan := func(model string, target, minimum, segments int) *scriptpkg.ResolvedGenerationPlan {
+		return &scriptpkg.ResolvedGenerationPlan{
+			Model: model, TargetWords: target, MinWords: minimum,
+			Segments: make([]scriptpkg.ScriptSegment, segments),
+		}
+	}
+	budget := segmentBudget{Target: 165, Min: 110, RequestedMin: 110, Max: 195}
+	wordReasons := []string{
+		"segment[0] words=100 below effective minimum=110 (requested_minimum=110 target=165)",
+		"total words=100 below minimum=110 target=165",
+	}
+	cases := []struct {
+		name    string
+		plan    *scriptpkg.ResolvedGenerationPlan
+		budget  segmentBudget
+		actual  int
+		reasons []string
+		want    bool
+	}{
+		{"small model within ten percent", plan("gemma4:e4b", 7125, 5000, 50), budget, 100, wordReasons, true},
+		{"shortfall beyond ten percent", plan("gemma4:e4b", 7125, 5000, 50), budget, 95, wordReasons, false},
+		{"non small model", plan("gpt-4", 7125, 5000, 50), budget, 100, wordReasons, false},
+		{"other validation reason", plan("gemma4:e4b", 7125, 5000, 50), budget, 100, []string{"segment[0] narration is missing required facts"}, false},
+		{"explicit maximum exceeded", plan("gemma4:e4b", 7125, 5000, 50), segmentBudget{Target: 165, Min: 110, RequestedMin: 110, Max: 90}, 100, wordReasons, false},
+		{"no aggregate slack", plan("gemma4:e4b", 5000, 5000, 50), budget, 100, wordReasons, false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := softFloorAcceptable(tc.plan, tc.budget, tc.actual, tc.reasons); got != tc.want {
+				t.Fatalf("softFloorAcceptable() = %v, want %v", got, tc.want)
+			}
+		})
 	}
 }

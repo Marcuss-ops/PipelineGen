@@ -1,0 +1,419 @@
+{
+  "url": "https://www.youtube.com/watch?v=8Ihn75nfdKs",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "strategy": "verify",
+  "segments": [
+    {
+      "start": "05:36",
+      "end": "05:51",
+      "name": "Hook: Garlasco ha una regia occulta",
+      "category": "hook",
+      "summary": "Roberta Bruzzone sostiene che dietro l'ondata mediatica contro la famiglia Poggi e gli esperti ci sia una regia precisa.",
+      "topics": [
+        "Caso",
+        "Garlasco",
+        "campagna",
+        "mediatica",
+        "regia",
+        "famiglia",
+        "Poggi",
+        "Roberta",
+        "Bruzzone",
+        "Selvaggia",
+        "Lucarelli"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "09:41",
+      "end": "09:55",
+      "name": "Hook: Il DNA nella spazzatura era di Stasi",
+      "category": "hook",
+      "summary": "Dopo mesi di clamore sulla 'colazione dell'assassino', le analisi sulla spazzatura hanno rivelato solo il DNA di Chiara Poggi e di Alberto Stasi.",
+      "topics": [
+        "Spazzatura",
+        "villetta",
+        "Garlasco",
+        "DNA",
+        "Chiara",
+        "Poggi",
+        "Alberto",
+        "Stasi",
+        "Estathè",
+        "incidente",
+        "probatorio"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "15:32",
+      "end": "15:47",
+      "name": "Hook: Sulla scena c'era un solo assassino",
+      "category": "hook",
+      "summary": "Bruzzone esclude categoricamente la presenza di complici sulla scena del crimine, affermando che i rilievi dimostrano l'azione di una sola persona.",
+      "topics": [
+        "Scena",
+        "crimine",
+        "Garlasco",
+        "assassino",
+        "singolo",
+        "sentenza",
+        "definitiva",
+        "concorso",
+        "Roberta",
+        "Bruzzone"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "34:31",
+      "end": "34:47",
+      "name": "Hook: La prova granitica delle scarpe Lacoste",
+      "category": "hook",
+      "summary": "L'elemento insuperabile contro Stasi resta l'assenza di tracce delle sue scarpe Lacoste sul pavimento insanguinato descritto al ritrovamento.",
+      "topics": [
+        "Scarpe",
+        "Lacoste",
+        "Alberto",
+        "Stasi",
+        "camminata",
+        "assenza",
+        "tracce",
+        "sangue",
+        "Garlasco"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "04:33",
+      "end": "05:20",
+      "name": "L'avvocato De Rensis e i 12 giorni consecutivi in TV",
+      "category": "clip",
+      "summary": "Selvaggia Lucarelli calcola che da marzo l'avvocato di Stasi, Antonio De Rensis, ha accumulato l'equivalente di circa 12 giorni consecutivi di presenza televisiva.",
+      "topics": [
+        "Avvocato",
+        "Antonio",
+        "De",
+        "Rensis",
+        "presenze",
+        "televisive",
+        "caso",
+        "Garlasco",
+        "processo",
+        "mediatico"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "07:44",
+      "end": "08:36",
+      "name": "Il verdetto scientifico sul DNA attribuito a Sempio",
+      "category": "clip",
+      "summary": "Bruzzone chiarisce che il verbale dell'incidente probatorio definisce il profilo genetico non attribuibile e potenzialmente un artefatto, smentendo chi lo spaccia per il DNA di Sempio.",
+      "topics": [
+        "Incidente",
+        "probatorio",
+        "DNA",
+        "unghie",
+        "Chiara",
+        "Poggi",
+        "Andrea",
+        "Sempio",
+        "artefatto",
+        "dato",
+        "neutro"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "10:20",
+      "end": "11:11",
+      "name": "Il paradosso della spazzatura non richiesta nel 2007",
+      "category": "clip",
+      "summary": "Viene ricordato che nel 2007 la difesa di Stasi aveva potuto osservare la spazzatura in casa Poggi senza mai presentare istanza formale per farla analizzare.",
+      "topics": [
+        "Spazzatura",
+        "casa",
+        "Poggi",
+        "2007",
+        "difesa",
+        "Alberto",
+        "Stasi",
+        "collonello",
+        "Cassese",
+        "istanza",
+        "rilievi"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "16:19",
+      "end": "17:10",
+      "name": "Il corto circuito giuridico tra sentenza definitiva e Sempio",
+      "category": "clip",
+      "summary": "Poiché la sentenza definitiva esclude complici, la criminologa sottolinea che non è giuridicamente possibile mandare a processo Andrea Sempio senza prima scagionare Stasi con una revisione.",
+      "topics": [
+        "Procura",
+        "Pavia",
+        "Andrea",
+        "Sempio",
+        "concorso",
+        "reato",
+        "revisione",
+        "condanna",
+        "definitiva",
+        "Alberto",
+        "Stasi"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "19:37",
+      "end": "20:23",
+      "name": "L'accusa infamante sui genitori di Chiara Poggi",
+      "category": "clip",
+      "summary": "Bruzzone annuncia le querele della famiglia Poggi contro chi sostiene che le foto della vacanza in Trentino siano false, insinuando che i genitori coprano il figlio.",
+      "topics": [
+        "Marco",
+        "Poggi",
+        "foto",
+        "Trentino",
+        "false",
+        "genitori",
+        "Chiara",
+        "Poggi",
+        "querela",
+        "diffamazione"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "21:10",
+      "end": "22:20",
+      "name": "Come funziona la macchina dei profili fake su Garlasco",
+      "category": "clip",
+      "summary": "Viene descritto il meccanismo ciclico con cui reti coordinate di profili fake lanciano bufale sempre nuove per alimentare costantemente il dubbio sul web.",
+      "topics": [
+        "Regia",
+        "occulta",
+        "profili",
+        "fake",
+        "social",
+        "media",
+        "ciclo",
+        "bufale",
+        "caso",
+        "Garlasco"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "29:03",
+      "end": "30:06",
+      "name": "Il flop mediatico di Ignoto 3 sulla garza dell'autopsia",
+      "category": "clip",
+      "summary": "Bruzzone ricorda come il presunto DNA del complice sulla garza si sia rivelato una semplice contaminazione dovuta a un'altra salma esaminata nella stessa sala settoria.",
+      "topics": [
+        "Ignoto",
+        "3",
+        "garza",
+        "sala",
+        "settoria",
+        "autopsia",
+        "Chiara",
+        "Poggi",
+        "contaminazione",
+        "salma"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "35:30",
+      "end": "36:33",
+      "name": "La perizia Testi e l'assenza di sangue sui tappetini",
+      "category": "clip",
+      "summary": "Le simulazioni eseguite dal perito Testi sulle piastrelle di casa Poggi dimostrano che Stasi avrebbe inevitabilmente sporcato di sangue le suole e i tappetini dell'auto.",
+      "topics": [
+        "Perizia",
+        "Roberto",
+        "Testi",
+        "tappetini",
+        "auto",
+        "Alberto",
+        "Stasi",
+        "piastrelle",
+        "sangue",
+        "simulazione"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "37:23",
+      "end": "38:18",
+      "name": "L'analisi psicologica dello spostamento del corpo sulle scale",
+      "category": "clip",
+      "summary": "Lo spostamento del corpo di Chiara sulle scale viene interpretato come un meccanismo psicologico di 'undoing' tipico di chi ha un legame affettivo con la vittima.",
+      "topics": [
+        "Undoing",
+        "psicologia",
+        "criminologica",
+        "scale",
+        "villetta",
+        "Garlasco",
+        "occultamento",
+        "Chiara",
+        "Poggi"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "43:04",
+      "end": "44:09",
+      "name": "La telefonata al 118 e la definizione di 'quella persona'",
+      "category": "clip",
+      "summary": "Bruzzone evidenzia il distanziamento emotivo nella chiamata al 118 in cui Stasi indica la fidanzata in una pozza di sangue come 'una persona'.",
+      "topics": [
+        "Telefonata",
+        "118",
+        "Alberto",
+        "Stasi",
+        "persona",
+        "a",
+        "terra",
+        "distanziamento",
+        "emotivo",
+        "comportamento",
+        "linguistico"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "55:48",
+      "end": "56:47",
+      "name": "L'opposizione della difesa al nuovo esame del PC di Stasi",
+      "category": "clip",
+      "summary": "Viene sottolineata la contraddizione della difesa di Stasi, che si oppone a una nuova perizia informatica sul computer nonostante i software moderni possano fare chiarezza.",
+      "topics": [
+        "Avvocato",
+        "Giada",
+        "Bocellari",
+        "computer",
+        "Alberto",
+        "Stasi",
+        "incidente",
+        "probatorio",
+        "recupero",
+        "file"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "64:55",
+      "end": "66:04",
+      "name": "La verità processuale sul super testimone Muschitta",
+      "category": "clip",
+      "summary": "Lucarelli ricorda che nel processo per diffamazione contro Le Iene, Muschitta e suo padre davanti al giudice si sono trincerati dietro una raffica di 'non ricordo'.",
+      "topics": [
+        "Marco",
+        "Muschitta",
+        "testimonianza",
+        "Le",
+        "Iene",
+        "Stefania",
+        "Cappa",
+        "processo",
+        "diffamazione"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "69:01",
+      "end": "70:08",
+      "name": "L'intercettazione tra Stasi e la madre sui capelli di Chiara",
+      "category": "clip",
+      "summary": "Viene analizzata l'intercettazione in cui Stasi auspica con tono ritenuto artificiale che i capelli trovati nella mano di Chiara appartengano a una delle cugine Cappa.",
+      "topics": [
+        "Intercettazione",
+        "Alberto",
+        "Stasi",
+        "madre",
+        "capelli",
+        "Chiara",
+        "Poggi",
+        "sorelle",
+        "Cappa"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "76:00",
+      "end": "76:55",
+      "name": "Solo Alberto Stasi sapeva che Chiara era in casa da sola",
+      "category": "clip",
+      "summary": "Chi è entrato in casa Poggi quella mattina sapeva con certezza di trovare Chiara da sola, un'informazione di cui disponeva soltanto Alberto Stasi.",
+      "topics": [
+        "Chiara",
+        "Poggi",
+        "sola",
+        "in",
+        "casa",
+        "Garlasco",
+        "Andrea",
+        "Sempio",
+        "Alberto",
+        "Stasi",
+        "accesso",
+        "villetta"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    },
+    {
+      "start": "95:39",
+      "end": "96:47",
+      "name": "Perché Roberta Bruzzone ha lasciato il programma di Milo Infante",
+      "category": "clip",
+      "summary": "Bruzzone spiega di aver lasciato la trasmissione di Milo Infante perché non condivideva più il taglio editoriale e il ruolo polemico che le veniva cucito addosso.",
+      "topics": [
+        "Roberta",
+        "Bruzzone",
+        "Milo",
+        "Infante",
+        "Ore",
+        "14",
+        "Rai",
+        "2",
+        "addio",
+        "trasmissione",
+        "Garlasco"
+      ],
+      "source_title": "Burnout ep. 16 - Garlasco ha una regia. Con Roberta Bruzzone",
+      "source_channel": "Burnout"
+    }
+  ],
+  "destination": {
+    "folder_id": "1LxRcWNu4Ls2QLpmYibcFx5pzEMKVw4eI",
+    "create_subfolder": false
+  }
+}

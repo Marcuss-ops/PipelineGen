@@ -77,7 +77,6 @@
         "target_words": 3000,
         "min_words": 2750,
         "segment_words": 18,
-        "concurrency": 1,
         "segments": [
           {
             "id": "contesto-01",

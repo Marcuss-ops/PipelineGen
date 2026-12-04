@@ -190,8 +190,12 @@ func recordBackfillReport(res *BackfillAssetResult, report *MaterializationRepor
 	res.CreatedLangs = append(res.CreatedLangs, report.CreatedLanguages...)
 	res.SkippedLangs = append(res.SkippedLangs, report.SkippedLanguages...)
 	res.Retranslated = append(res.Retranslated, report.RetranslatedLanguages...)
-	for lang := range report.FailedLanguages {
+	for lang, reason := range report.FailedLanguages {
 		res.FailedLangs = append(res.FailedLangs, lang)
+		if res.FailedReasons == nil {
+			res.FailedReasons = make(map[string]string, len(report.FailedLanguages))
+		}
+		res.FailedReasons[lang] = reason
 	}
 	res.IndexRepaired = report.IndexInputRebuilt
 	res.ReindexRequested = report.ReindexRequested

@@ -25,6 +25,8 @@ package usecase
 import (
 	"context"
 
+	"go.uber.org/zap"
+
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 )
@@ -69,9 +71,20 @@ func (u *ProcessYouTubeSegmentUseCase) step6to9_SubtitlesDriveWriter(
 	// (godlike/06 forward-pointer: PR-CLIPINDEXER-TRANSCRIPT-TYPED-PORT).
 	txtPath := sidecarPath(localPath)
 
-	bundle, err := u.acquireSegmentText(ctx, cmd, clipID, startSec, endSec, localPath, txtPath)
-	if err != nil {
-		return nil, u.transcriptSidecarFailure(out, txtPath, err)
+	visualOnly := u.isVisualOnlyClip(cmd)
+	var bundle *detail.ResolvedTextBundle
+	if visualOnly {
+		// A silent visual placement has no audio and no transcript consumer.
+		// Skipping the chain avoids a Whisper run (and the synchronous Ollama
+		// analysis below) whose output nothing downstream can use.
+		u.core.Log.Debug("visual-only clip: skipping transcript acquisition",
+			zap.String("clip_id", clipID))
+	} else {
+		var err error
+		bundle, err = u.acquireSegmentText(ctx, cmd, clipID, startSec, endSec, localPath, txtPath)
+		if err != nil {
+			return nil, u.transcriptSidecarFailure(out, txtPath, err)
+		}
 	}
 
 	// A configured subtitle root is an explicit persistence contract.
@@ -109,6 +122,6 @@ func (u *ProcessYouTubeSegmentUseCase) step6to9_SubtitlesDriveWriter(
 		return bundle, nil
 	}
 
-	u.finalizeLocalizedClip(ctx, out, bundle, clipID, eventID, trackCount)
+	u.finalizeLocalizedClip(ctx, out, bundle, clipID, eventID, trackCount, visualOnly)
 	return bundle, nil
 }

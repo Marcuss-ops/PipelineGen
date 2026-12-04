@@ -49,6 +49,37 @@ type reconcileResult struct {
 	Error    string // empty on success
 }
 
+// rootFolderAliases maps the folder names that actually exist under the
+// production media root to their canonical namespace. The Drive layout
+// predates the canonical lowercase namespaces ("Clips" vs "clips",
+// "Voiceover" vs "voiceovers", "Sfx" vs "sound_effects"), so an
+// exact-name lookup alone would discover folders but catalog none of
+// them. Aliases never override an exact canonical name; unmapped
+// folders (Tmp, Tokens, Backgrounds, VideoYoutube, Asset Thumbnail)
+// stay discovery-only because they have no canonical destination.
+var rootFolderAliases = map[string]string{
+	"Clips":     "clips",
+	"Stock":     "stock",
+	"Voiceover": "voiceovers",
+	"Sfx":       "sound_effects",
+}
+
+// rootDestinationForFolder resolves a media-root child name to its
+// canonical (destination, namespace). An exact canonical namespace wins;
+// otherwise a known production alias is used. Empty strings mean the
+// folder has no canonical destination and must not be cataloged.
+func rootDestinationForFolder(name string, namespaceSet map[string]string) (dest, namespace string) {
+	if d, ok := namespaceSet[name]; ok {
+		return d, name
+	}
+	if aliasNamespace, ok := rootFolderAliases[name]; ok {
+		if d, ok := namespaceSet[aliasNamespace]; ok {
+			return d, aliasNamespace
+		}
+	}
+	return "", ""
+}
+
 func RunDriveReconcile(args []string) error {
 	fs := flag.NewFlagSet("drive-reconcile", flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
@@ -219,10 +250,7 @@ func reconcileFolder(
 		namespace := ""
 
 		if isRoot {
-			if d, ok := env.NamespaceSet[f.Name]; ok {
-				dest = d
-				namespace = f.Name
-			}
+			dest, namespace = rootDestinationForFolder(f.Name, env.NamespaceSet)
 		} else {
 			namespace = parentNamespace
 			if namespace != "" {

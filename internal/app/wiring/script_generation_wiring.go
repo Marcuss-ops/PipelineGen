@@ -176,8 +176,16 @@ func wireScriptGenerationMediaPreflight(runner *scriptgen.Runner, cfg *config.Co
 	if vidRushProviders != nil {
 		providerAvailability = mediasub.NewVidRushProviderAvailabilityProbe(vidRushProviders)
 	}
+	// The subtitle gate is armed by the request (subtitles.enabled), but the
+	// lookup itself is a composition dependency: a missing repo must fail
+	// closed instead of silently skipping the check in production.
+	var subtitleTracks mediasub.SubtitleTrackLookup
+	if root.Repos != nil && root.Repos.TextTrackRepo != nil {
+		subtitleTracks = root.Repos.TextTrackRepo
+	}
 	runner.SetMediaPreflight(mediasub.NewPreflight(mediasub.PreflightDeps{
 		Assets:               assetLookup,
+		SubtitleTracks:       subtitleTracks,
 		ImageProviderHealth:  imageProviderHealth,
 		ProviderAvailability: providerAvailability,
 	}))
@@ -211,6 +219,7 @@ func wireScriptGenerationMediaPreflight(runner *scriptgen.Runner, cfg *config.Co
 		// changing its unconditional provider-availability check.
 		runner.SetMediaPreflight(mediasub.NewPreflight(mediasub.PreflightDeps{
 			Assets:               assetLookup,
+			SubtitleTracks:       subtitleTracks,
 			AudioAssetSource:     audioAdapter,
 			ClipAudioAssetSource: audioAdapter,
 			ImageProviderHealth:  imageProviderHealth,

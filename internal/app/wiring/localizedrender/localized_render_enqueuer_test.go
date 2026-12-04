@@ -410,6 +410,32 @@ func TestLocalizedRenderEnqueuer_UsesOriginalTranscriptInsteadOfAlphabeticalTran
 	}
 }
 
+// TestLocalizedRenderEnqueuer_IgnoresLowConfidenceMisdetectedSource pins the
+// 2026-12-04 Contorno failure: an Italian 4-second clip was persisted as `es`
+// with confidence 0.43. That row must not become the translation source; the
+// renderer keeps the requested `it` and regenerates the transcript with the
+// declared language instead of failing after script and TTS.
+func TestLocalizedRenderEnqueuer_IgnoresLowConfidenceMisdetectedSource(t *testing.T) {
+	confidence := 0.43
+	repo := &recordingTrackRepo{
+		listed: []detail.TextTrack{{
+			LanguageCode: "es", SourceLanguageCode: "es", TextKind: detail.TextTrackTranscript,
+			Status: detail.TextTrackReady, IsCurrent: true, IsOriginal: true, Confidence: &confidence,
+		}},
+	}
+	adapter := newTestEnqueuerAdapter(&recordingLocalizer{}, repo, &recordingCueWriter{})
+	// The shared harness seeds en/es/it; this scenario is exactly the one where
+	// no requested `it` track exists and only a low-confidence `es` row does.
+	repo.ready = map[string][]detail.TimedCue{"es": {{StartMs: 0, EndMs: 1200, Text: "No, inmediatamente"}}}
+	got, err := adapter.resolveExistingSubtitleLanguage(context.Background(), "clip-1", "it")
+	if err != nil {
+		t.Fatalf("resolve source: %v", err)
+	}
+	if got != "" {
+		t.Fatalf("source language = %q, want empty so the caller generates the requested it track", got)
+	}
+}
+
 func TestLocalizedRenderEnqueuer_RejectsMissingRequestedSubtitleLanguage(t *testing.T) {
 	l := &recordingLocalizer{}
 	tr := &recordingTrackRepo{ready: map[string][]detail.TimedCue{

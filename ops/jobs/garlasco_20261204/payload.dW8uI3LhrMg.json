@@ -1,0 +1,268 @@
+{
+  "url": "https://www.youtube.com/watch?v=dW8uI3LhrMg",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "strategy": "verify",
+  "segments": [
+    {
+      "start": "01:31",
+      "end": "01:48",
+      "name": "Hook: Un caso unico che farà scuola",
+      "category": "hook",
+      "summary": "L'avvocato Bocellari definisce Garlasco un caso unico nella storia giudiziaria: un condannato in carcere mentre si indaga su un altro soggetto per lo stesso omicidio.",
+      "topics": [
+        "Delitto",
+        "Garlasco",
+        "Alberto",
+        "Stasi",
+        "unicum",
+        "giudiziario",
+        "riapertura",
+        "indagini",
+        "avvocato",
+        "Giada",
+        "Bocellari"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    },
+    {
+      "start": "02:05",
+      "end": "02:23",
+      "name": "Hook: Lo Stato che verifica se stesso",
+      "category": "hook",
+      "summary": "La penalista sottolinea il valore positivo della riapertura delle indagini, descrivendola come un esempio di giustizia in cui lo Stato verifica se stesso.",
+      "topics": [
+        "Procura",
+        "Pavia",
+        "Procura",
+        "Brescia",
+        "giustizia",
+        "verifica",
+        "elementi",
+        "nuovi",
+        "Giada",
+        "Bocellari"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    },
+    {
+      "start": "07:19",
+      "end": "07:36",
+      "name": "Hook: Il rischio psicologico della scarcerazione anticipata",
+      "category": "hook",
+      "summary": "Chiedere la sospensione della pena espone Stasi al trauma di dover tornare in carcere qualora la richiesta di revisione venisse rigettata.",
+      "topics": [
+        "Sospensione",
+        "esecuzione",
+        "pena",
+        "Alberto",
+        "Stasi",
+        "Corte",
+        "Appello",
+        "Brescia",
+        "revisione"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    },
+    {
+      "start": "09:49",
+      "end": "10:04",
+      "name": "Hook: Oggi il caso si sarebbe risolto in 10 giorni",
+      "category": "hook",
+      "summary": "Secondo Bocellari, se il delitto fosse avvenuto oggi con le moderne tecniche investigative e senza errori, si sarebbe risolto in dieci giorni.",
+      "topics": [
+        "Indagini",
+        "Garlasco",
+        "2007",
+        "tecniche",
+        "investigative",
+        "moderne",
+        "Alberto",
+        "Stasi",
+        "errori"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    },
+    {
+      "start": "10:22",
+      "end": "10:36",
+      "name": "Hook: Al vaglio eventuali responsabilità sulle vecchie indagini",
+      "category": "hook",
+      "summary": "L'avvocato conferma che la difesa sta valutando eventuali responsabilità emerse dagli atti di Pavia e Brescia per agire nelle sedi opportune.",
+      "topics": [
+        "Procura",
+        "Pavia",
+        "Procura",
+        "Brescia",
+        "responsabilità",
+        "indagini",
+        "2007",
+        "difesa",
+        "Alberto",
+        "Stasi"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    },
+    {
+      "start": "00:08",
+      "end": "01:07",
+      "name": "La preparazione della richiesta di revisione e lo stato d'animo di Stasi",
+      "category": "clip",
+      "summary": "Bocellari spiega che la difesa e lo stesso Stasi stanno studiando attentamente gli atti di Pavia e Brescia per calibrare al meglio la complessa istanza di revisione.",
+      "topics": [
+        "Richiesta",
+        "revisione",
+        "Alberto",
+        "Stasi",
+        "atti",
+        "indagine",
+        "Procura",
+        "Pavia",
+        "Procura",
+        "Brescia",
+        "Andrea",
+        "Sempio"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    },
+    {
+      "start": "03:20",
+      "end": "04:16",
+      "name": "Perché Alberto Stasi resta in carcere nonostante le nuove indagini",
+      "category": "clip",
+      "summary": "Viene chiarito perché Stasi non possa essere liberato subito: per tutelare la certezza del giudicato, l'ordinamento consente di chiedere la sospensione della pena solo contestualmente all'istanza di revisione.",
+      "topics": [
+        "Ordinamento",
+        "italiano",
+        "giudicato",
+        "sospensione",
+        "pena",
+        "richiesta",
+        "revisione",
+        "Alberto",
+        "Stasi"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    },
+    {
+      "start": "05:05",
+      "end": "05:59",
+      "name": "Le due assoluzioni passate e il principio del ragionevole dubbio",
+      "category": "clip",
+      "summary": "L'avvocato riflette sul paradosso delle due assoluzioni in primo e secondo grado ribaltate dalla Cassazione, ricordando come in altri ordinamenti l'assoluzione non sia appellabile dall'accusa.",
+      "topics": [
+        "Ragionevole",
+        "dubbio",
+        "due",
+        "assoluzioni",
+        "Corte",
+        "Cassazione",
+        "legge",
+        "Pecorella",
+        "Alberto",
+        "Stasi"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    },
+    {
+      "start": "06:32",
+      "end": "07:36",
+      "name": "Il dilemma sulla richiesta di sospensione della pena",
+      "category": "clip",
+      "summary": "I legali De Rensis e Bocellari stanno bilanciando la solidità delle nuove prove con la tenuta psicologica di Stasi, che dopo quasi 11 anni di carcere rischierebbe di rientrarvi in caso di rigetto.",
+      "topics": [
+        "Antonio",
+        "De",
+        "Rensis",
+        "Giada",
+        "Bocellari",
+        "sospensione",
+        "esecuzione",
+        "pena",
+        "iter",
+        "giudiziario",
+        "Alberto",
+        "Stasi"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    },
+    {
+      "start": "08:16",
+      "end": "08:45",
+      "name": "Il ruolo della Corte d'Appello di Brescia e la semilibertà",
+      "category": "clip",
+      "summary": "Spetterà alla Corte d'Appello di Brescia decidere sull'eventuale sospensione, una scelta delicata considerando che Stasi è ormai a fine pena e beneficia della semilibertà.",
+      "topics": [
+        "Corte",
+        "Appello",
+        "Brescia",
+        "semilibertà",
+        "fine",
+        "pena",
+        "Alberto",
+        "Stasi",
+        "decisione",
+        "sospensiva"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    },
+    {
+      "start": "09:11",
+      "end": "10:04",
+      "name": "Gli errori investigativi del 2007 e il confronto con le tecniche attuali",
+      "category": "clip",
+      "summary": "Pur escludendo il dolo, Bocellari evidenzia come i molteplici errori metodologici sulla scena del crimine nel 2007 abbiano compromesso un caso che oggi sarebbe stato risolto in pochi giorni.",
+      "topics": [
+        "Scena",
+        "crimine",
+        "Garlasco",
+        "2007",
+        "errori",
+        "metodologici",
+        "tecniche",
+        "forensi",
+        "moderne"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    },
+    {
+      "start": "10:10",
+      "end": "11:19",
+      "name": "Possibili azioni legali sulle responsabilità e la difficoltà di chiedere scusa",
+      "category": "clip",
+      "summary": "La difesa sta vagliando eventuali profili di responsabilità legati alle indagini passate, mentre l'avvocato dubita che chi ha sbagliato abbia l'umiltà di chiedere scusa.",
+      "topics": [
+        "Responsabilità",
+        "inquirenti",
+        "Procura",
+        "Pavia",
+        "Brescia",
+        "azioni",
+        "legali",
+        "scuse",
+        "Alberto",
+        "Stasi"
+      ],
+      "source_title": "Garlasco, intervista a Giada Bocellari: l’avvocato storico di Alberto Stasi",
+      "source_channel": "Garlasco"
+    }
+  ],
+  "destination": {
+    "folder_id": "1dLKKTJ89MfeZiId_DB7W9_hQbQi4DmaQ",
+    "create_subfolder": false
+  }
+}

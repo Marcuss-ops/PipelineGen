@@ -114,13 +114,16 @@ type VoiceoverConcurrencyConfig struct {
 	MaxConcurrentDriveUploads int `yaml:"max_concurrent_drive_uploads" env:"VELOX_VOICEOVER_MAX_CONCURRENT_DRIVE_UPLOADS" default:"3"`
 
 	// MaxConcurrentTTS limits parallel text-to-speech synthesis calls sent
-	// to the persistent Edge TTS worker. The measured throughput plateau
-	// starts at 4; lower it for I/O-constrained hosts or raise it only after
-	// validating provider throttling and queue p95. Default: 4.
-	// Certification (September 2026): an 8-slot pool on the live 5-scene
-	// docs job regressed wall time 51.2s → 58.2s (provider contention),
-	// confirming 4 as the certified optimum.
-	MaxConcurrentTTS int `yaml:"max_concurrent_tts" env:"VELOX_VOICEOVER_MAX_CONCURRENT_TTS" default:"4"`
+	// to the persistent Edge TTS worker. Default: 8 (2026-12-04 A/B first
+	// step). Certification (September 2026): an 8-slot pool on the live
+	// 5-scene docs job regressed wall time 51.2s → 58.2s (provider
+	// contention); that measurement predates the pooled language gate and
+	// remains the reason 12 still needs a fresh A/B. The CPU gate itself is
+	// no longer a reason to stay at 4: it borrows from a pooled model set
+	// (VELOX_TTS_LANGUAGE_MODEL_POOL, default 6) and uses detect_language
+	// instead of a full transcription. Revert to 4 with
+	// VELOX_VOICEOVER_MAX_CONCURRENT_TTS=4 if 429s or p95 regress.
+	MaxConcurrentTTS int `yaml:"max_concurrent_tts" env:"VELOX_VOICEOVER_MAX_CONCURRENT_TTS" default:"8"`
 
 	// LocalTTS selects the English-only local TTS pilot. Disabled by
 	// default: every language keeps using the Edge bridge. When enabled,

@@ -1,0 +1,711 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "contorno-carte-caso-de-gennaro-v2d-20261204",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "contorno-carte-caso-de-gennaro-v2d-20261204",
+      "project": "contorno-carte-caso-de-gennaro-v2d-20261204",
+      "title": "Le carte di Contorno e il caso De Gennaro: fatti e ipotesi",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri direttamente con l’archivio. Narrazione in italiano parlato, lunga ma scorrevole, con capitoli distinti e raccordi non ripetitivi. Usa gli estratti come immagini e testimonianze d’archivio: non attribuire loro parole non udibili e non affermare che provino fatti che non documentano. Correggi esplicitamente la falsa associazione tra l’arresto di Contorno e l’omicidio di De Gennaro: l’arresto del 1989 riguardò il covo armato; il caso investigativo successivo è distinto. Attribuisci ogni ipotesi alla Procura, ai testimoni o ai giornalisti. Mantieni date, procedimenti e assoluzioni/condanne distinti. Durata complessiva richiesta: 35–50 minuti, intro breve, capitoli e coda documentaria coesa.",
+      "intro": {
+        "clip_ids": [
+          "yt_hgLYUlIUM8Y_48_52_v1",
+          "yt_h3DQGJ1AfR0_28_32_v1",
+          "yt_h3DQGJ1AfR0_32_36_v1",
+          "yt_h3DQGJ1AfR0_36_40_v1",
+          "yt_h3DQGJ1AfR0_40_44_v1",
+          "yt_h3DQGJ1AfR0_44_48_v1"
+        ],
+        "title": "Le carte di Contorno e il caso De Gennaro: fatti e ipotesi",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 4000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Le carte su Contorno e l’inchiesta di Caltanissetta",
+        "source_text": "Ricostruzione documentaria delle carte su Salvatore Totuccio Contorno e dell’inchiesta di Caltanissetta sui presunti depistaggi legati alla strage di via D’Amelio. Non presentare Contorno come arrestato per l’omicidio di Gianni De Gennaro: l’arresto a San Nicola l’Arena avvenne nel maggio 1989, decenni prima, e riguardò un covo armato. Non trasformare le ipotesi della Procura in fatti accertati. Al 4 dicembre 2026, dopo la morte di De Gennaro il 21 novembre, la Procura ha chiesto l’improcedibilità per morte nel procedimento cautelare personale; l’udienza sulle altre posizioni, tra cui Contorno, è fissata al 17 dicembre. Fonti: ANSA 1 dicembre 2026 https://www.ansa.it/sicilia/notizie/2026/12/01/de-gennaro-pm-nisseni-chiedono-improcedibilita-per-morte-indagato_a002ee1c-34e0-4da2-bd23-5ce91aa23e9c.html ; RaiNews 24 novembre 2026 https://www.rainews.it/video/2026/11/totuccio-contorno-e-gianni-de-gennaro-i-retroscena-di-inchiesta-caltanissetta-30cadb6a-7115-4af6-83fc-1fbffd3bba88.html",
+        "clip_ids": [
+          "yt_Qjvt-waE_go_24_28_v1",
+          "yt_Qjvt-waE_go_28_32_v1",
+          "yt_Qjvt-waE_go_32_36_v1",
+          "yt_Qjvt-waE_go_36_40_v1",
+          "yt_Qjvt-waE_go_40_44_v1",
+          "yt_Qjvt-waE_go_44_48_v1",
+          "yt_LBvbbmm1aKI_296_428_v1",
+          "yt_pR91fQFxIy8_28_32_v1",
+          "yt_pR91fQFxIy8_32_36_v1",
+          "yt_pR91fQFxIy8_36_40_v1",
+          "yt_pR91fQFxIy8_40_44_v1",
+          "yt_pR91fQFxIy8_44_48_v1",
+          "yt_kInoApibnOw_32_36_v1",
+          "yt_kInoApibnOw_36_40_v1",
+          "yt_kInoApibnOw_40_44_v1"
+        ],
+        "num_clips": 15,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 5270,
+        "min_words": 5000,
+        "segment_words": 18,
+        "segments": [
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Le carte ritrovate",
+            "source_text": "Sviluppa «Le carte ritrovate» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_24_28_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Le carte ritrovate",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_24_28_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "La borsa e i documenti",
+            "source_text": "Sviluppa «La borsa e i documenti» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_28_32_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "La borsa e i documenti",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_28_32_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Il rapporto sulle armi",
+            "source_text": "Sviluppa «Il rapporto sulle armi» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_32_36_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Il rapporto sulle armi",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_32_36_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Le annotazioni nei faldoni",
+            "source_text": "Sviluppa «Le annotazioni nei faldoni» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_36_40_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Le annotazioni nei faldoni",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_36_40_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "L’intercettazione telefonica",
+            "source_text": "Sviluppa «L’intercettazione telefonica» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_40_44_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "L’intercettazione telefonica",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_40_44_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "I contatti ricostruiti",
+            "source_text": "Sviluppa «I contatti ricostruiti» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_44_48_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "I contatti ricostruiti",
+            "clip_ids": [
+              "yt_Qjvt-waE_go_44_48_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "La catena di comando nel 1989",
+            "source_text": "Sviluppa «La catena di comando nel 1989» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_296_428_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "La catena di comando nel 1989",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_296_428_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Il ruolo di La Barbera",
+            "source_text": "Sviluppa «Il ruolo di La Barbera» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_28_32_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Il ruolo di La Barbera",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_28_32_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "La Commissione Antimafia",
+            "source_text": "Sviluppa «La Commissione Antimafia» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_32_36_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "La Commissione Antimafia",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_32_36_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Le lettere del Corvo",
+            "source_text": "Sviluppa «Le lettere del Corvo» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_36_40_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "Le lettere del Corvo",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_36_40_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "La stagione dell’Addaura",
+            "source_text": "Sviluppa «La stagione dell’Addaura» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_40_44_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-11",
+            "kind": "clip",
+            "topic": "La stagione dell’Addaura",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_40_44_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Le dichiarazioni pubbliche",
+            "source_text": "Sviluppa «Le dichiarazioni pubbliche» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_44_48_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-12",
+            "kind": "clip",
+            "topic": "Le dichiarazioni pubbliche",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_44_48_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "L’indagine di Caltanissetta",
+            "source_text": "Sviluppa «L’indagine di Caltanissetta» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_kInoApibnOw_32_36_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-13",
+            "kind": "clip",
+            "topic": "L’indagine di Caltanissetta",
+            "clip_ids": [
+              "yt_kInoApibnOw_32_36_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Le ipotesi di depistaggio",
+            "source_text": "Sviluppa «Le ipotesi di depistaggio» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_kInoApibnOw_36_40_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-14",
+            "kind": "clip",
+            "topic": "Le ipotesi di depistaggio",
+            "clip_ids": [
+              "yt_kInoApibnOw_36_40_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Il vaglio del GIP",
+            "source_text": "Sviluppa «Il vaglio del GIP» in una o due frasi, 15–24 parole, in italiano parlato. Attribuisci le ipotesi; il frammento d’archivio successivo non è prova autonoma.",
+            "clip_ids": [
+              "yt_kInoApibnOw_40_44_v1"
+            ],
+            "target_words": 18,
+            "min_words": 15,
+            "max_words": 24
+          },
+          {
+            "id": "clip-originale-15",
+            "kind": "clip",
+            "topic": "Il vaglio del GIP",
+            "clip_ids": [
+              "yt_kInoApibnOw_40_44_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "epilogo-finale-01",
+            "kind": "outro",
+            "topic": "Le carte ritrovate",
+            "source_text": "Apri la coda tornando a «Le carte ritrovate» e separa i fatti documentati dalle ipotesi successive. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-02",
+            "kind": "outro",
+            "topic": "La borsa e i documenti",
+            "source_text": "Approfondisci «La borsa e i documenti» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-03",
+            "kind": "outro",
+            "topic": "Il rapporto sulle armi",
+            "source_text": "Approfondisci «Il rapporto sulle armi» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-04",
+            "kind": "outro",
+            "topic": "Le annotazioni nei faldoni",
+            "source_text": "Approfondisci «Le annotazioni nei faldoni» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-05",
+            "kind": "outro",
+            "topic": "L’intercettazione telefonica",
+            "source_text": "Approfondisci «L’intercettazione telefonica» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-06",
+            "kind": "outro",
+            "topic": "I contatti ricostruiti",
+            "source_text": "Approfondisci «I contatti ricostruiti» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-07",
+            "kind": "outro",
+            "topic": "La catena di comando nel 1989",
+            "source_text": "Approfondisci «La catena di comando nel 1989» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-08",
+            "kind": "outro",
+            "topic": "Il ruolo di La Barbera",
+            "source_text": "Approfondisci «Il ruolo di La Barbera» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-09",
+            "kind": "outro",
+            "topic": "La Commissione Antimafia",
+            "source_text": "Approfondisci «La Commissione Antimafia» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-10",
+            "kind": "outro",
+            "topic": "Le lettere del Corvo",
+            "source_text": "Approfondisci «Le lettere del Corvo» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-11",
+            "kind": "outro",
+            "topic": "La stagione dell’Addaura",
+            "source_text": "Approfondisci «La stagione dell’Addaura» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-12",
+            "kind": "outro",
+            "topic": "Le dichiarazioni pubbliche",
+            "source_text": "Approfondisci «Le dichiarazioni pubbliche» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-13",
+            "kind": "outro",
+            "topic": "L’indagine di Caltanissetta",
+            "source_text": "Approfondisci «L’indagine di Caltanissetta» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-14",
+            "kind": "outro",
+            "topic": "Le ipotesi di depistaggio",
+            "source_text": "Approfondisci «Le ipotesi di depistaggio» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-15",
+            "kind": "outro",
+            "topic": "Il vaglio del GIP",
+            "source_text": "Approfondisci «Il vaglio del GIP» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-16",
+            "kind": "outro",
+            "topic": "Le accuse e le difese",
+            "source_text": "Approfondisci «Le accuse e le difese» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-17",
+            "kind": "outro",
+            "topic": "La morte di De Gennaro",
+            "source_text": "Approfondisci «La morte di De Gennaro» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-18",
+            "kind": "outro",
+            "topic": "La richiesta di improcedibilità",
+            "source_text": "Approfondisci «La richiesta di improcedibilità» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-19",
+            "kind": "outro",
+            "topic": "L’udienza del 17 dicembre",
+            "source_text": "Approfondisci «L’udienza del 17 dicembre» con le fonti disponibili, distinguendo documenti, testimonianze e ricostruzioni giornalistiche. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          },
+          {
+            "id": "epilogo-finale-20",
+            "kind": "outro",
+            "topic": "La posizione di Contorno",
+            "source_text": "Chiudi su «La posizione di Contorno», distinguendo con nettezza ciò che è accertato e ciò che non è stato provato. Scrivi circa 250 parole in un unico paragrafo di italiano parlato, con ritmo naturale e frasi di lunghezza variata. Questa è una delle venti parti consecutive della coda documentaria: sviluppa solo il fuoco indicato, attribuisci ogni accusa e non aggiungere fatti. Niente teaser o domanda retorica.",
+            "target_words": 250,
+            "min_words": 230,
+            "max_words": 270
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "de-gennaro-contorno-longform-20261204",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young"
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          }
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "outro": {
+        "clip_ids": [
+          "yt_h3DQGJ1AfR0_52_56_v1"
+        ],
+        "title": "Coda visiva muta — carte e domande ancora aperte",
+        "playback": {
+          "audio_mode": "silence",
+          "source_in_ms": 0,
+          "source_out_ms": 4000
+        }
+      }
+    }
+  ],
+  "final_job": true
+}

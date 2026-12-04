@@ -74,6 +74,9 @@ func (s *BackfillService) EnsureTranslatedSubtitleTrack(ctx context.Context, ass
 	if result.Err != "" {
 		return fmt.Errorf("texttracks.EnsureTranslatedSubtitleTrack: materialize %q/%q: %s", assetID, targetLang, result.Err)
 	}
+	if reason := result.FailedReasons[targetLang]; reason != "" {
+		return fmt.Errorf("texttracks.EnsureTranslatedSubtitleTrack: materialize %q/%q failed: %s", assetID, targetLang, reason)
+	}
 
 	track, cues, err := s.repo.FindReady(ctx, assetID, targetLang, detail.TextTrackTranscript)
 	if err != nil {

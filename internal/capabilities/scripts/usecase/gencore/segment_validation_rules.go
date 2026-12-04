@@ -14,6 +14,7 @@ package gencore
 import (
 	"errors"
 	"fmt"
+	"math"
 	"sort"
 	"strings"
 
@@ -36,10 +37,11 @@ const (
 	defaultSegmentWordsTolerancePercent = scriptpkg.SegmentWordsTolerancePercent
 	defaultTotalWordsTolerancePercent   = scriptpkg.SegmentWordsTolerancePercent
 	// Small local Ollama models have noticeably variable completion lengths.
-	// Keep regeneration bounded while allowing enough attempts to reach the
-	// requested writing target; the final verdict applies the shared tolerance
-	// floor instead of rejecting a paragraph just below min_words.
-	defaultMaxSegmentRegeneration = 2
+	// Three attempts (initial + two repairs) cover the observed ±20–30% band
+	// without turning one short scene into an unbounded retry loop. The final
+	// verdict still applies the shared tolerance floor instead of rejecting a
+	// paragraph just below min_words.
+	defaultMaxSegmentRegeneration = 3
 )
 
 type segmentValidationSettings struct {
@@ -84,6 +86,56 @@ type segmentBudget struct {
 	Min          int
 	RequestedMin int
 	Max          int
+}
+
+// softFloorDeficitPercent is the only tolerated shortfall after every bounded
+// repair failed. It is deliberately narrower than the 40% bare-target
+// tolerance: an explicit min_words remains authoritative, and this accepts a
+// small miss (for example 100 words against 110) instead of discarding an
+// otherwise complete long-form script.
+const softFloorDeficitPercent = 10
+
+// softFloorAcceptable reports whether an exhausted segment may be kept as a
+// bounded soft floor. It is intentionally limited to the small local Gemma
+// models, requires the shortfall to be word-count-only, and requires the
+// plan's total target to leave enough slack that the same deficit could be
+// repeated on every segment without breaking the aggregate minimum.
+func softFloorAcceptable(plan *scriptpkg.ResolvedGenerationPlan, budget segmentBudget, actual int, reasons []string) bool {
+	if plan == nil || actual <= 0 || budget.RequestedMin <= 0 || actual >= budget.Min {
+		return false
+	}
+	if budget.Max > 0 && actual > budget.Max {
+		return false
+	}
+	model := strings.ToLower(strings.TrimSpace(plan.Model))
+	if !strings.Contains(model, "e2b") && !strings.Contains(model, "e4b") {
+		return false
+	}
+	deficit := budget.RequestedMin - actual
+	limit := int(math.Ceil(float64(budget.RequestedMin) * softFloorDeficitPercent / 100))
+	if deficit <= 0 || deficit > limit {
+		return false
+	}
+	if len(plan.Segments) == 0 || plan.TargetWords <= 0 || plan.MinWords <= 0 {
+		return false
+	}
+	slack := plan.TargetWords - plan.MinWords
+	if slack <= 0 || deficit > slack/len(plan.Segments) {
+		return false
+	}
+	if len(reasons) == 0 {
+		return false
+	}
+	for _, reason := range reasons {
+		if strings.Contains(reason, "below effective minimum") {
+			continue
+		}
+		if strings.Contains(reason, "total words=") && strings.Contains(reason, "below minimum=") {
+			continue
+		}
+		return false
+	}
+	return true
 }
 
 func segmentBudgetFor(plan *scriptpkg.ResolvedGenerationPlan, index int, tolerancePercent float64) segmentBudget {

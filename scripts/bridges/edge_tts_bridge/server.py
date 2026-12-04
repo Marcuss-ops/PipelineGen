@@ -72,7 +72,7 @@ from .voice_resolver import VoiceResolutionError, resolve_voice
 # number of detections to overlap. Values are clamped: one slot is the
 # sequential rollback, eight is the ceiling a single sidecar should own.
 _LANGUAGE_MODEL_POOL_SIZE = max(
-    1, min(int(os.environ.get("VELOX_TTS_LANGUAGE_MODEL_POOL", "2") or 2), 8)
+    1, min(int(os.environ.get("VELOX_TTS_LANGUAGE_MODEL_POOL", "6") or 6), 8)
 )
 _LANGUAGE_MODEL_POOL: "queue.LifoQueue[object]" = queue.LifoQueue()
 _LANGUAGE_MODEL_SLOTS = threading.BoundedSemaphore(_LANGUAGE_MODEL_POOL_SIZE)
@@ -104,11 +104,48 @@ def _return_language_model(model) -> None:
     _LANGUAGE_MODEL_POOL.put(model)
 
 
+def _detect_language_from_model(model, audio_path: str) -> dict:
+    """Detect the language without decoding a transcript when the model can.
+
+    faster-whisper >= 1.0 exposes ``detect_language``, which runs the encoder
+    and the language head only. The previous ``transcribe`` call decoded the
+    whole first segment autoregressively on CPU just to read its label; on the
+    Ivy Bridge host that made the cross-locale gate the dominant TTS cost.
+
+    Older models fall back to the previous transcript path, so the gate keeps
+    working on every pinned runtime.
+    """
+    detect = getattr(model, "detect_language", None)
+    if callable(detect):
+        try:
+            detected = detect(audio_path)
+        except (TypeError, ValueError):
+            detected = None
+        if detected is not None:
+            if isinstance(detected, (tuple, list)):
+                language = detected[0] if detected else ""
+                probability = detected[1] if len(detected) > 1 else 0.0
+            else:
+                language, probability = detected, 0.0
+            return {
+                "language": language,
+                "probability": float(probability),
+            }
+
+    segments, info = model.transcribe(audio_path, beam_size=1)
+    # Materialize the first segment so a legacy model performs detection.
+    next(iter(segments), None)
+    return {
+        "language": info.language,
+        "probability": float(info.language_probability),
+    }
+
+
 def _detect_audio_language(audio_path: str) -> dict:
     """Detect language with the local faster-whisper tiny model, without downloads.
 
     Concurrency is bounded by ``_LANGUAGE_MODEL_SLOTS`` (env
-    ``VELOX_TTS_LANGUAGE_MODEL_POOL``, default 2), not by a single global
+    ``VELOX_TTS_LANGUAGE_MODEL_POOL``, default 6), not by a single global
     lock. Each slot owns at most one model instance, so peak memory stays
     proportional to the slot count.
     """
@@ -116,13 +153,7 @@ def _detect_audio_language(audio_path: str) -> dict:
     model = None
     try:
         model = _borrow_language_model()
-        segments, info = model.transcribe(audio_path, beam_size=1)
-        # Materialize the first segment so faster-whisper performs detection.
-        next(iter(segments), None)
-        return {
-            "language": info.language,
-            "probability": float(info.language_probability),
-        }
+        return _detect_language_from_model(model, audio_path)
     finally:
         if model is not None:
             _return_language_model(model)

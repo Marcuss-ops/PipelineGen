@@ -404,7 +404,11 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 		return nil, fmt.Errorf("create fragment staging directory: %w", err)
 	}
 	defer func() { _ = os.RemoveAll(tmpDir) }()
-	sourcePath, downloaded, err := p.stagedSource(ctx, sourceURL, inputSHA, inputSize, tmpDir)
+	// The producer just wrote this source on the same host: prefer its
+	// local_path when digest and size match instead of paying an HTTPS
+	// round-trip for bytes we already own. A stale local file falls back to
+	// the network inside stagedSourceLocalFirst.
+	sourcePath, downloaded, err := p.stagedSourceLocalFirst(ctx, sourceURL, inputSHA, inputSize, stringValue(source["local_path"]), tmpDir)
 	if err != nil {
 		return nil, err
 	}

@@ -32,6 +32,13 @@ type finalJobSplitOutcome struct {
 // adapter without the split contract, no overlay sibling to overlap, a
 // non-replayable receipt, or a missing result.
 func (r *Runner) startFinalJobSplitPrepare(ctx context.Context, runID string, req GenerateRequest, result *GenerateResult) chan finalJobSplitOutcome {
+	// The certified final audio is a hard PREPARE input, not a FINALIZE-only
+	// fact: finalJobFinalizeEnvelope refuses to build the base plan without it
+	// because the Master muxes that exact mix at video time zero. Launching the
+	// split before renderAndCertifyFinalAudio would therefore ship an invalid
+	// base job. The earliest safe launch is immediately after audio
+	// certification — the current call site — and it overlaps the overlay
+	// render for as long as that sibling is still running.
 	if r == nil || !req.FinalJob || result == nil || result.FinalAudio == nil {
 		return nil
 	}
