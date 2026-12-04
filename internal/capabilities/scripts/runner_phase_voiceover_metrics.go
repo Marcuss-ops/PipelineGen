@@ -94,6 +94,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 						Voiceover: audioRef, SourceLanguage: req.SourceLanguage, SourceText: sourceText,
 						ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,
 						ClipDurationMS: clipDurationMS, Render: renderSpec,
+						FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
 						MaxDurationMS: narratedRenderWindowMS(*scene),
 						ResumeFrom:    r.stagedLocalizedRender(result, sceneID, lang, clipID),
 						OnRenderReady: func(rendered contract.LocalizedRenderResult) error {

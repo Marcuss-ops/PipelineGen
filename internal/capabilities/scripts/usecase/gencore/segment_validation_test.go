@@ -572,3 +572,20 @@ func TestSoftFloorAcceptable(t *testing.T) {
 		})
 	}
 }
+
+// TestSegmentRepairTemperatureLadder pins the bounded warming ladder: repairs
+// get progressively warmer (0.5 → 0.7 → 0.85) and stay at the warmest step
+// beyond the third repair instead of growing without limit.
+func TestSegmentRepairTemperatureLadder(t *testing.T) {
+	cases := []struct {
+		attempt int
+		want    float64
+	}{
+		{-1, 0.5}, {0, 0.5}, {1, 0.7}, {2, 0.85}, {3, 0.85}, {99, 0.85},
+	}
+	for _, tc := range cases {
+		if got := segmentRepairTemperature(tc.attempt); got != tc.want {
+			t.Errorf("segmentRepairTemperature(%d) = %v, want %v", tc.attempt, got, tc.want)
+		}
+	}
+}

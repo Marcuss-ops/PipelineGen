@@ -145,11 +145,25 @@ func clipSceneRuntimeAsset(ctx context.Context, resolver FinalJobAssetResolver, 
 	return RenderedClipAssetRef(ctx, resolver, rendered[0], SceneID)
 }
 
+// finalJobFixedClipDurationToleranceMS absorbs the container padding a
+// subtitle render necessarily adds: AAC packets and H.264 frame boundaries
+// round a track to a frame/packet length, so a certified render is never
+// byte-exactly the requested millisecond window.
+const finalJobFixedClipDurationToleranceMS = 50
+
 // resolveFinalJobFixedMediaAsset uses a localized subtitle render only for the
 // exact fixed-media clip and language. The output is still one complete clip;
 // source duration is retained in the final timeline and stock never reaches
 // this path.
-func resolveFinalJobFixedMediaAsset(ctx context.Context, resolver FinalJobAssetResolver, result *contract.GenerateResult, SceneID, clipID, renderLanguage string) (map[string]any, error) {
+//
+// requestedDurationMS is the playback window the scene actually asks for (the
+// fixed-playback source window, or the post-segment clip duration); 0 means
+// "the complete physical clip". The duration assertion compares the render
+// against THAT window, never against the catalog's whole-asset duration_ms:
+// the catalog value is a rounded estimate (106000ms for a 105541ms file), so
+// asserting against it rejected every honest subtitle render of a trimmed
+// clip (ticket 33, carte v2f).
+func resolveFinalJobFixedMediaAsset(ctx context.Context, resolver FinalJobAssetResolver, result *contract.GenerateResult, SceneID, clipID, renderLanguage string, requestedDurationMS int64) (map[string]any, error) {
 	source, err := resolveFinalJobAsset(ctx, resolver, clipID)
 	if err != nil {
 		return nil, err
@@ -162,20 +176,31 @@ func resolveFinalJobFixedMediaAsset(ctx context.Context, resolver FinalJobAssetR
 	if !ok {
 		return source, nil
 	}
-	if sourceDurationMS <= 0 {
-		return nil, fmt.Errorf("final_job fixed clip %q has no certified source duration", clipID)
+	// The requested window is authoritative. The catalog duration is only a
+	// last resort for callers that carry no window at all (a complete-clip
+	// fixed section); it is an uncertified estimate and never overrides a
+	// measured window.
+	expectedDurationMS := requestedDurationMS
+	if expectedDurationMS <= 0 {
+		expectedDurationMS = sourceDurationMS
+	}
+	if expectedDurationMS <= 0 {
+		return nil, fmt.Errorf("final_job fixed clip %q has no certified source duration and no requested playback window", clipID)
 	}
 	asset, renderedDurationMS, err := RenderedClipAssetRef(ctx, resolver, rendered, SceneID)
 	if err != nil {
 		return nil, err
 	}
-	// Container probes can round to a frame boundary. Reject a render that
-	// actually shortened or extended the protected clip by more than 50 ms.
-	delta := renderedDurationMS - sourceDurationMS
-	if delta < -50 || delta > 50 {
-		return nil, fmt.Errorf("final_job localized fixed clip %q changed duration from %dms to %dms; refusing a trimmed or extended subtitle render", clipID, sourceDurationMS, renderedDurationMS)
+	// Reject a render that actually shortened or extended the requested
+	// window. The comparison target is the requested/probed window, so
+	// container rounding cannot masquerade as a trim.
+	delta := renderedDurationMS - expectedDurationMS
+	if delta < -finalJobFixedClipDurationToleranceMS || delta > finalJobFixedClipDurationToleranceMS {
+		return nil, fmt.Errorf("final_job localized fixed clip %q changed the requested %dms window to %dms; refusing a trimmed or extended subtitle render", clipID, expectedDurationMS, renderedDurationMS)
 	}
-	asset["duration_ms"] = sourceDurationMS
+	// The certified render's own probed duration is what the timeline must
+	// use: it describes the bytes being copied, not the catalog estimate.
+	asset["duration_ms"] = renderedDurationMS
 	return asset, nil
 }
 

@@ -2,6 +2,7 @@ package localizedrender
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -31,6 +32,10 @@ type localizedRenderRequest struct {
 	overlays           []cliprender.OverlayRefSpec
 	destinationFolder  string
 	subtitleFolder     string
+	// disableSubtitleBurn is the effective per-render opt-out. It is true when
+	// the caller disabled subtitles, or when a fixed-media clip proved to have
+	// no speech and must render clean instead of failing the whole job.
+	disableSubtitleBurn bool
 }
 
 func (a *localizedRenderEnqueuerAdapter) buildLocalizedRenderRequest(ctx context.Context, in scriptgeneration.LocalizedRenderInput) (localizedRenderRequest, error) {
@@ -52,9 +57,32 @@ func (a *localizedRenderEnqueuerAdapter) buildLocalizedRenderRequest(ctx context
 	if err != nil {
 		return localizedRenderRequest{}, err
 	}
-	generated, err := a.ensureDatabaseSubtitles(ctx, identity.assetID, identity.sourceLang, identity.targetLang, in)
-	if err != nil {
-		return localizedRenderRequest{}, err
+	// A render that burns no text must not materialize subtitles at all. The
+	// opt-out used to stop at the ASS wire, so the enqueuer still ran ASR and
+	// demanded a translated track for a clean clip; that failed the v9 jobs at
+	// RENDERING_VIDEO even with subtitles.enabled=false.
+	subtitlesRequested := in.Render.Subtitles == nil || in.Render.Subtitles.Enabled
+	disableSubtitleBurn := !subtitlesRequested
+	var generated bool
+	if subtitlesRequested {
+		generated, err = a.ensureDatabaseSubtitles(ctx, identity.assetID, identity.sourceLang, identity.targetLang, in)
+		if err != nil {
+			// A fixed-media clip whose ASR completed with no speech is a mute
+			// montage, not a broken pipeline. Fail the clip closed only for
+			// generated media; an intro/outro still has to produce its clean
+			// certified render, otherwise one silent beat kills the whole job.
+			if !in.FixedMedia || !errors.Is(err, cliprender.ErrNoSpeech) {
+				return localizedRenderRequest{}, err
+			}
+			if a.log != nil {
+				a.log.Warn("localized render: fixed media has no speech; rendering without subtitle burn",
+					zap.String("scene_id", in.SceneID),
+					zap.String("asset_id", identity.assetID),
+					zap.Error(err))
+			}
+			disableSubtitleBurn = true
+			generated = false
+		}
 	}
 	watermark, watermarkSpec, err := a.resolveWatermark(ctx, in)
 	if err != nil {
@@ -85,8 +113,10 @@ func (a *localizedRenderEnqueuerAdapter) buildLocalizedRenderRequest(ctx context
 		watermark: watermark, watermarkSpec: watermarkSpec, background: background,
 		backgroundMode: backgroundMode, backgroundKind: backgroundKind,
 		backgroundBlurPX: backgroundBlurPX, backgroundZoom: backgroundZoom,
-		overlays:          overlays,
-		destinationFolder: destination, subtitleFolder: subtitle,
+		overlays:            overlays,
+		destinationFolder:   destination,
+		subtitleFolder:      subtitle,
+		disableSubtitleBurn: disableSubtitleBurn,
 	}, nil
 }
 
@@ -282,7 +312,7 @@ func (a *localizedRenderEnqueuerAdapter) resolveFolder(ctx context.Context, key,
 
 func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.LocalizedRenderInput, built localizedRenderRequest) LocalizeInput {
 	return LocalizeInput{
-		DisableSubtitleBurn: in.Render.Subtitles != nil && !in.Render.Subtitles.Enabled,
+		DisableSubtitleBurn: built.disableSubtitleBurn || (in.Render.Subtitles != nil && !in.Render.Subtitles.Enabled),
 		AssetID:             built.identity.assetID, JobID: in.RunID, SceneID: in.SceneID,
 		ClipID: built.identity.clipID, SourceLanguage: built.identity.sourceLang,
 		Request: built.request, FolderID: built.destinationFolder, SubtitleFolderID: built.subtitleFolder,

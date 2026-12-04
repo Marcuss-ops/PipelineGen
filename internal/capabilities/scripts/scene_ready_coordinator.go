@@ -392,6 +392,7 @@ func (c *sceneReadyCoordinator) dispatchSceneLocalizedRender(scene contract.Scen
 			ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256, ClipDurationMS: clipDurationMS,
 			MaxDurationMS: maxDurationMS,
 			Render:        renderSpec,
+			FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
 			OnRendered: func(rendered contract.LocalizedRenderResult) error {
 				c.mu.Lock()
 				c.rendered = append(c.rendered, rendered)

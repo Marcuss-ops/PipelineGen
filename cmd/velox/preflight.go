@@ -59,6 +59,10 @@ type preflightReport struct {
 	// (HTTP 400) or Stage 0 asset/disk failures (the body is fine, the run is
 	// not). The closing hint must not claim a 400 the server would not send.
 	structural bool
+	// policy records that the body is structurally valid but the submit-time
+	// preflight would refuse it (HTTP 422) — for example a tight small-model
+	// word budget. It is distinct from an ingress 400 on purpose.
+	policy bool
 
 	// Offline records that the catalog was deliberately not consulted. The
 	// success line must then say "non verificati": claiming verified clips
@@ -98,19 +102,25 @@ func cmdPreflight(args []string) int {
 		return emitPreflight(preflightReport{Payload: payloadPath, Bytes: len(payload), Errors: []string{"invalid payload: " + err.Error()}}, fs.has("json"))
 	}
 	report := preflightReport{Payload: payloadPath, Bytes: len(payload), Items: len(env.Items), FinalJob: env.FinalJob}
-	report.Errors = envelopeErrors(env)
+	structuralErrors := envelopeErrors(env)
+	report.Errors = append(report.Errors, structuralErrors...)
 	// Version 3 refuses the V2-only duplicate spellings, exactly as the
 	// ingress does; version 2 keeps them readable for the recorded corpus.
 	if reason := scriptpkg.RetiredContractFieldReason(payload, env.Version); reason != "" {
 		report.Errors = append(report.Errors, reason)
+		structuralErrors = append(structuralErrors, reason)
 	}
 	// Structural validation cannot see two blocks disagreeing with each
 	// other (explicit_only + entity images, two audio.mode owners, an
 	// oversized phrase budget). Apply the same semantic gate payloadlint
-	// uses, before any Stage 0 asset work.
-	report.Errors = append(report.Errors, payloadcheck.SemanticErrors(env)...)
-	report.Warnings = append(report.Warnings, payloadcheck.SemanticWarnings(env)...)
-	report.structural = len(report.Errors) > 0
+	// uses, before any Stage 0 asset work. Submission also refuses the
+	// statistically impossible small-model budgets that the archive lint
+	// keeps as warnings.
+	submissionErrors := payloadcheck.SubmissionErrors(env)
+	report.Errors = append(report.Errors, submissionErrors...)
+	report.Warnings = append(report.Warnings, payloadcheck.SubmissionWarnings(env)...)
+	report.structural = len(structuralErrors) > 0
+	report.policy = len(submissionErrors) > 0
 	if len(report.Errors) == 0 {
 		// Stage 0: the body is admissible, now prove the run has what it needs
 		// (an active, ready, spoken clip per binding and a disk with room).
@@ -259,6 +269,8 @@ func emitPreflight(report preflightReport, asJSON bool) int {
 	}
 	if report.structural {
 		fmt.Fprintln(os.Stderr, "preflight: the server would reject this payload with HTTP 400; fix it before submitting.")
+	} else if report.policy {
+		fmt.Fprintln(os.Stderr, "preflight: the server preflight would reject this payload with HTTP 422; fix the findings above before submitting.")
 	} else {
 		fmt.Fprintln(os.Stderr, "preflight: the envelope is valid but the run would fail on the items above; fix them before submitting.")
 	}

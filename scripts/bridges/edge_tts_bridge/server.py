@@ -104,6 +104,35 @@ def _return_language_model(model) -> None:
     _LANGUAGE_MODEL_POOL.put(model)
 
 
+# Language identification needs a phoneme distribution, not a transcript:
+# ten seconds at Whisper's native rate is ample for a language label, while
+# decoding a whole chunk was the CPU cost that starved the whole bridge.
+_LANGUAGE_SAMPLE_RATE = 16000
+_LANGUAGE_SAMPLE_MAX_SECONDS = 10.0
+
+
+def _language_sample(audio_path: str):
+    """Decode only the head of the clip into the ndarray the model expects.
+
+    ``model.detect_language`` and ``model.transcribe`` both consume a decoded
+    float32 array; passing the path string raised
+    ``'str' object has no attribute 'dtype'``. Decoding here (and capping the
+    length) keeps the gate memory-bounded and independent of clip duration.
+    Returns None when the runtime cannot decode, so the caller can still fall
+    back to a path-based transcribe on legacy installations.
+    """
+    try:
+        from faster_whisper.audio import decode_audio  # pylint: disable=import-outside-toplevel
+
+        samples = decode_audio(audio_path, sampling_rate=_LANGUAGE_SAMPLE_RATE)
+    except Exception:  # pylint: disable=broad-except
+        return None
+    limit = int(_LANGUAGE_SAMPLE_RATE * _LANGUAGE_SAMPLE_MAX_SECONDS)
+    if len(samples) > limit:
+        samples = samples[:limit]
+    return samples
+
+
 def _detect_language_from_model(model, audio_path: str) -> dict:
     """Detect the language without decoding a transcript when the model can.
 
@@ -112,18 +141,18 @@ def _detect_language_from_model(model, audio_path: str) -> dict:
     whole first segment autoregressively on CPU just to read its label; on the
     Ivy Bridge host that made the cross-locale gate the dominant TTS cost.
 
-    Older models fall back to the previous transcript path, so the gate keeps
-    working on every pinned runtime.
+    Both fast paths consume a decoded ndarray, never the path string: passing a
+    path is what produced ``'str' object has no attribute 'dtype'`` and forced
+    the expensive transcript fallback on every single chunk (tickets 26/29).
     """
+    sample = _language_sample(audio_path)
     detect = getattr(model, "detect_language", None)
-    if callable(detect):
+    if callable(detect) and sample is not None:
         try:
-            detected = detect(audio_path)
+            detected = detect(sample)
         except (AttributeError, TypeError, ValueError):
-            # Some faster-whisper versions implement detect_language over a
-            # decoded ndarray even though transcribe() accepts a path. Passing
-            # the path raises "'str' object has no attribute 'dtype'"; fall
-            # back to the proven transcribe path instead of serving a 503.
+            # A runtime whose detect_language rejects ndarray input keeps
+            # working through the bounded transcribe fallback below.
             detected = None
         if detected is not None:
             if isinstance(detected, (tuple, list)):
@@ -136,7 +165,16 @@ def _detect_language_from_model(model, audio_path: str) -> dict:
                 "probability": float(probability),
             }
 
-    segments, info = model.transcribe(audio_path, beam_size=1)
+    # Legacy path: transcribe the DECODED HEAD, never the whole file. A
+    # legacy model that still refuses the array gets the path as a last
+    # resort so the gate keeps working on every pinned runtime.
+    if sample is not None:
+        try:
+            segments, info = model.transcribe(sample, beam_size=1)
+        except (AttributeError, TypeError, ValueError):
+            segments, info = model.transcribe(audio_path, beam_size=1)
+    else:
+        segments, info = model.transcribe(audio_path, beam_size=1)
     # Materialize the first segment so a legacy model performs detection.
     next(iter(segments), None)
     return {

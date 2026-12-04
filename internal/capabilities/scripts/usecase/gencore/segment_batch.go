@@ -189,7 +189,7 @@ func (e *Engine) generateSegmentBatch(
 		} else {
 			batchReq.Prompt = basePrompt + repairSuffix
 		}
-		batchReq.Temperature = 0.7
+		batchReq.Temperature = segmentRepairTemperature(attempt)
 		batchReq.Seed = 0
 		if batchReq.Options != nil {
 			delete(batchReq.Options, "seed")

@@ -16,6 +16,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -144,6 +145,14 @@ func objectStoreTransport() *http.Transport {
 func NewHTTPAssetPrefetcher(storeURL string) *AssetPrefetcher {
 	storeURL = strings.TrimRight(strings.TrimSpace(storeURL), "/")
 	return NewAssetPrefetcher(func(ctx context.Context, assets []renderqueue.RenderQueueAsset) error {
+		// Heal the shared font fleet before staging this job's own assets. The
+		// store's retention can evict fonts that no single job manifest
+		// references, and a missing font then fails EVERY localized render with
+		// "workspace: resolve <sha>: object not found" (ticket 27). The bundled
+		// bytes are the producer's, so the producer is the only actor that can
+		// restore them without operator intervention. Best-effort on purpose: a
+		// store that is genuinely down is reported by the per-asset stage below.
+		_ = ensureBundledFontObjects(ctx, storeURL)
 		var group errgroup.Group
 		group.SetLimit(4)
 		seen := make(map[string]struct{}, len(assets))
@@ -324,6 +333,58 @@ func objectStored(ctx context.Context, store, key string) (bool, error) {
 	default:
 		return false, fmt.Errorf("head %s: HTTP %d", key, resp.StatusCode)
 	}
+}
+
+// bundledFontsEnsured memoizes the canonical font fleet per object store. Font
+// bytes are immutable and content-addressed, so one successful pass per process
+// is enough; a failed pass evicts its entry so the next job retries the heal
+// instead of trusting a half-restored fleet.
+var bundledFontsEnsured sync.Map
+
+// ensureBundledFontObjects re-uploads every canonical bundled font the object
+// store no longer holds. It is the self-healing half of the font contract: the
+// local asset bundle is the source of truth, and the object store is only a
+// cache of it, so a retention sweep that drops a font cannot permanently break
+// renders.
+func ensureBundledFontObjects(ctx context.Context, storeURL string) error {
+	storeURL = strings.TrimRight(strings.TrimSpace(storeURL), "/")
+	if storeURL == "" {
+		return nil
+	}
+	once, _ := bundledFontsEnsured.LoadOrStore(storeURL, &sync.Once{})
+	var healErr error
+	once.(*sync.Once).Do(func() {
+		ids := make([]string, 0, len(canonicalFonts))
+		for id := range canonicalFonts {
+			ids = append(ids, id)
+		}
+		// Deterministic order: the same fleet, the same request sequence, in
+		// every process (diagnostics must not depend on map iteration).
+		sort.Strings(ids)
+		for _, id := range ids {
+			font, err := ResolveFontAsset(id)
+			if err != nil {
+				healErr = fmt.Errorf("resolve bundled font %s: %w", id, err)
+				return
+			}
+			present, err := objectStored(ctx, storeURL, font.Hash)
+			if err != nil {
+				healErr = err
+				return
+			}
+			if present {
+				continue
+			}
+			if err := streamPutFile(ctx, storeURL, font.Hash, font.LocalPath); err != nil {
+				healErr = prefetchStageError(font.Hash, "bundled:"+font.LocalPath, err)
+				return
+			}
+		}
+	})
+	if healErr != nil {
+		bundledFontsEnsured.Delete(storeURL)
+	}
+	return healErr
 }
 
 // errPrefetchStagingMismatch means the staging server hashed the local bytes

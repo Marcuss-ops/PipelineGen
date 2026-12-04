@@ -7,14 +7,20 @@ package localizedrender
 import (
 	"context"
 	"errors"
+	"fmt"
 	"strings"
 	"sync"
 	"testing"
 
+	"go.uber.org/zap"
+
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/localization"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/render"
+	scriptgeneration "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 )
 
@@ -309,6 +315,150 @@ func TestLocalizationConfigFromConfig_ProfileChangeBumpsHash(t *testing.T) {
 	changed := LocalizationConfigFromConfig(cfg)
 	if base.OutputProfileHash == changed.OutputProfileHash {
 		t.Fatal("profile change must bump the output profile hash")
+	}
+}
+
+// ── end-to-end: mute intro through the real fan-out ─────────────────
+
+// mustNotResolveTrack is the plan builder's text-track seam. A no-burn plan
+// resolves no track at all, so any call here means the mute intro was still
+// being asked to prove a transcript it never burns.
+type mustNotResolveTrack struct{ t *testing.T }
+
+func (f mustNotResolveTrack) ResolveTrack(context.Context, string, string, detail.TextTrackKind) (*localization.TrackRef, error) {
+	f.t.Error("a clean plan resolved a text track; a mute intro must not demand subtitles")
+	return nil, errors.New("unexpected text-track resolution")
+}
+
+// mustNotResolveSubtitle is the subtitle wire's seam: with burn disabled the
+// renderer must not resolve, compile or hash an ASS artifact.
+type mustNotResolveSubtitle struct{ t *testing.T }
+
+func (f mustNotResolveSubtitle) ResolveSubtitleTrack(context.Context, int64, string) (*localization.ResolvedSubtitleTrack, error) {
+	f.t.Error("a clean render resolved a subtitle track; the ASS wire must not run")
+	return nil, errors.New("unexpected subtitle resolution")
+}
+
+// cleanClipExecutor is the render boundary of the end-to-end mute-intro test.
+// It records the exact render plan + subtitle asset the renderer handed it and
+// returns a complete certified fact set. A non-nil subtitle asset fails the
+// render, because a certified clean clip has no burned text.
+type cleanClipExecutor struct {
+	plans          []render.RenderPlan
+	subtitleAssets []*localization.SubtitleAsset
+}
+
+func (f *cleanClipExecutor) Execute(_ context.Context, plan render.RenderPlan, subtitle *localization.SubtitleAsset) (localization.RenderFacts, error) {
+	f.plans = append(f.plans, plan)
+	f.subtitleAssets = append(f.subtitleAssets, subtitle)
+	if subtitle != nil {
+		return localization.RenderFacts{}, fmt.Errorf("clean render received subtitle asset %q", subtitle.LocalPath)
+	}
+	return localization.RenderFacts{
+		LocalPath:          plan.OutputPath,
+		SHA256:             strings.Repeat("c", 64),
+		SizeBytes:          4096,
+		DurationMS:         6500,
+		VideoCodec:         "h264",
+		AudioCodec:         "aac",
+		FrameCount:         195,
+		DurationUS:         6_500_000,
+		ProfileID:          "VELOX_CLEAN_V1",
+		CopyEligible:       true,
+		FirstFrameKeyframe: true,
+		ClosedGOP:          true,
+		ExtradataSHA256:    strings.Repeat("d", 64),
+	}, nil
+}
+
+// TestLocalizedRender_MuteIntroRendersCertifiedCleanClipEvenWithSubtitlesEnabled
+// is the end-to-end mute-intro contract: a fixed-media intro whose ASR found no
+// speech must flow through the REAL composition root (plan builder → renderer →
+// sealed render plan → scheduler → publisher) and produce a certified clip with
+// subtitles ENABLED in the payload. The clip is clean, not failed: no text track
+// is resolved, no ASS is wired, the executor receives no subtitle asset, and the
+// certified artifact reaches the runner as UPLOADED with the renderer's full
+// copy-readiness certificate.
+func TestLocalizedRender_MuteIntroRendersCertifiedCleanClipEvenWithSubtitlesEnabled(t *testing.T) {
+	executor := &cleanClipExecutor{}
+	uploader := &fakeServiceUploader{}
+	cfg := testServiceConfig()
+	cfg.WorkDir = t.TempDir()
+	svc, err := NewLocalizationService(LocalizationDeps{
+		Sources: fakeServiceSourceResolver{facts: localization.SourceFacts{
+			AssetID:    "clip-1",
+			LocalPath:  "/media/clip-1.mp4",
+			SHA256:     strings.Repeat("a", 64),
+			DurationMS: 6500,
+			FrameRate:  audio.IntegerFrameRate(30),
+		}},
+		TrackResolver:    mustNotResolveTrack{t: t},
+		SubtitleResolver: mustNotResolveSubtitle{t: t},
+		SubtitleCompiler: fakeServiceSubtitleCompiler{},
+		Executor:         executor,
+		Uploader:         uploader,
+	}, cfg)
+	if err != nil {
+		t.Fatalf("NewLocalizationService: %v", err)
+	}
+
+	tracks := &recordingTrackRepo{ready: map[string][]detail.TimedCue{}}
+	a := newLocalizedRenderEnqueuerAdapter(svc, tracks, &recordingCueWriter{}, LocalizedRenderEnqueuerConfig{
+		SourceLanguage: "en",
+		FolderID:       "folder-1",
+		FolderAdmin:    &localizedRenderFolderAdmin{},
+	}, zap.NewNop(),
+		&fakeClipAssets{resolved: map[string]cliprender.AssetRef{
+			"clip-1": {AssetID: "clip-1", MediaType: "video", LocalPath: "/media/clip-1.mp4"},
+		}},
+		&fakeClipMaterializer{},
+		noSpeechTranscript{},
+		nil, nil)
+
+	var published scriptgeneration.LocalizedRenderResult
+	in := testEnqueuerInput()
+	in.FixedMedia = true // an intro card: fixed bytes, no narration
+	in.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
+	in.OnRendered = func(rendered scriptgeneration.LocalizedRenderResult) error {
+		published = rendered
+		return nil
+	}
+
+	if err := a.EnqueueLocalizedRender(context.Background(), in); err != nil {
+		t.Fatalf("a mute fixed-media intro must render clean even with subtitles enabled, got: %v", err)
+	}
+
+	if len(executor.plans) != 1 {
+		t.Fatalf("render calls = %d, want exactly 1 clean render", len(executor.plans))
+	}
+	if executor.subtitleAssets[0] != nil {
+		t.Fatalf("the clean render reached the executor with a subtitle asset: %+v", executor.subtitleAssets[0])
+	}
+	if published.Status != string(localization.LocalizedClipUploaded) {
+		t.Fatalf("final status = %q, want UPLOADED (a certified, delivered clip)", published.Status)
+	}
+	if published.RenderSource != localization.RenderSourceFreshGPU || published.Reused {
+		t.Fatalf("render source = %q (reused=%v), want a fresh certified render", published.RenderSource, published.Reused)
+	}
+	if published.SHA256 != strings.Repeat("c", 64) || published.SizeBytes != 4096 || published.DurationMS != 6500 {
+		t.Fatalf("certified facts were not projected to the runner: %+v", published)
+	}
+	if !published.CopyEligible || !published.FirstFrameKeyframe || !published.ClosedGOP ||
+		published.ProfileID != "VELOX_CLEAN_V1" || published.ExtradataSHA256 != strings.Repeat("d", 64) {
+		t.Fatalf("copy-readiness certificate lost: %+v", published)
+	}
+	if published.DriveFolderID != "folder-1/es" {
+		t.Fatalf("destination folder = %q, want the per-language clips folder", published.DriveFolderID)
+	}
+
+	uploader.mu.Lock()
+	uploads := append([]localization.DriveUploadInput(nil), uploader.got...)
+	uploader.mu.Unlock()
+	if len(uploads) != 1 {
+		t.Fatalf("uploads = %d, want 1 (the clean clip)", len(uploads))
+	}
+	if uploads[0].Language != "es" || uploads[0].FolderID != "folder-1/es" || uploads[0].ContentHash != strings.Repeat("c", 64) {
+		t.Fatalf("uploaded artifact = %+v, want the certified es clip in its language folder", uploads[0])
 	}
 }
 

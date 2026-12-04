@@ -146,12 +146,20 @@ func (b *LocalizationPlanBuilder) Build(ctx context.Context, source SourceInput,
 		return nil, fmt.Errorf("localization: plan builder: languages is required")
 	}
 
-	transcript, err := b.tracks.ResolveTrack(ctx, source.AssetID, source.SourceLanguage, detail.TextTrackTranscript)
-	if err != nil {
-		return nil, fmt.Errorf("localization: plan builder: resolve source transcript (%s/%s): %w", source.AssetID, source.SourceLanguage, err)
-	}
-	if transcript == nil || transcript.TrackID <= 0 || strings.TrimSpace(transcript.SHA256) == "" {
-		return nil, fmt.Errorf("localization: plan builder: source transcript (%s/%s) is unresolved", source.AssetID, source.SourceLanguage)
+	// A clean clip burns no text: resolving a transcript/target track here
+	// would still demand ASR and a translation for pixels that are never
+	// produced, and a silent fixed clip would fail NO_SPEECH before it could
+	// render. DisableSubtitleBurn therefore owns "no track references at all".
+	var transcript *TrackRef
+	if !source.DisableSubtitleBurn {
+		resolved, resolveErr := b.tracks.ResolveTrack(ctx, source.AssetID, source.SourceLanguage, detail.TextTrackTranscript)
+		if resolveErr != nil {
+			return nil, fmt.Errorf("localization: plan builder: resolve source transcript (%s/%s): %w", source.AssetID, source.SourceLanguage, resolveErr)
+		}
+		if resolved == nil || resolved.TrackID <= 0 || strings.TrimSpace(resolved.SHA256) == "" {
+			return nil, fmt.Errorf("localization: plan builder: source transcript (%s/%s) is unresolved", source.AssetID, source.SourceLanguage)
+		}
+		transcript = resolved
 	}
 
 	jobID := strings.TrimSpace(source.JobID)
@@ -168,16 +176,26 @@ func (b *LocalizationPlanBuilder) Build(ctx context.Context, source SourceInput,
 		lang := strings.TrimSpace(lr.Language)
 
 		// The source language burns its own transcript; every target burns its
-		// translated transcript track.
+		// translated transcript track. A no-burn plan resolves neither.
 		subtitle := transcript
-		if !sameLanguage(lang, source.SourceLanguage) {
-			subtitle, err = b.tracks.ResolveTrack(ctx, source.AssetID, lang, detail.TextTrackTranscript)
-			if err != nil {
-				return nil, fmt.Errorf("localization: plan builder: resolve subtitle track (%s/%s): %w", source.AssetID, lang, err)
+		if !source.DisableSubtitleBurn && !sameLanguage(lang, source.SourceLanguage) {
+			resolved, resolveErr := b.tracks.ResolveTrack(ctx, source.AssetID, lang, detail.TextTrackTranscript)
+			if resolveErr != nil {
+				return nil, fmt.Errorf("localization: plan builder: resolve subtitle track (%s/%s): %w", source.AssetID, lang, resolveErr)
 			}
-			if subtitle == nil || subtitle.TrackID <= 0 || strings.TrimSpace(subtitle.SHA256) == "" {
+			if resolved == nil || resolved.TrackID <= 0 || strings.TrimSpace(resolved.SHA256) == "" {
 				return nil, fmt.Errorf("localization: plan builder: subtitle track (%s/%s) is unresolved", source.AssetID, lang)
 			}
+			subtitle = resolved
+		}
+		var transcriptTrackID, subtitleTrackID int64
+		var transcriptSHA256, subtitleSHA256 string
+		if transcript != nil {
+			transcriptTrackID, transcriptSHA256 = transcript.TrackID, transcript.SHA256
+			subtitleTrackID, subtitleSHA256 = transcript.TrackID, transcript.SHA256
+		}
+		if subtitle != nil {
+			subtitleTrackID, subtitleSHA256 = subtitle.TrackID, subtitle.SHA256
 		}
 
 		// The preset font must be able to render THIS language's script: a font
@@ -207,10 +225,10 @@ func (b *LocalizationPlanBuilder) Build(ctx context.Context, source SourceInput,
 			SourceSHA256:           source.SourceSHA256,
 			SourceLanguage:         source.SourceLanguage,
 			TargetLanguage:         lang,
-			TranscriptTrackID:      transcript.TrackID,
-			TranscriptSHA256:       transcript.SHA256,
-			SubtitleTrackID:        subtitle.TrackID,
-			SubtitleSHA256:         subtitle.SHA256,
+			TranscriptTrackID:      transcriptTrackID,
+			TranscriptSHA256:       transcriptSHA256,
+			SubtitleTrackID:        subtitleTrackID,
+			SubtitleSHA256:         subtitleSHA256,
 			DisableSubtitleBurn:    source.DisableSubtitleBurn,
 			SubtitleStyleHash:      subtitleStyleHash,
 			DurationMS:             source.DurationMS,

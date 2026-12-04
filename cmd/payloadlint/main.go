@@ -19,6 +19,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/usecase/gencore"
@@ -40,6 +41,7 @@ type payloadIssue struct {
 type lintReport struct {
 	OK       bool           `json:"ok"`
 	Strict   bool           `json:"strict,omitempty"`
+	Mode     string         `json:"mode,omitempty"`
 	Dir      string         `json:"dir"`
 	Checked  int            `json:"checked"`
 	Failed   int            `json:"failed"`
@@ -57,7 +59,12 @@ func run(args []string, stdout, stderr io.Writer) int {
 	dir := fs.String("dir", "ops/jobs", "directory to scan recursively")
 	asJSON := fs.Bool("json", false, "emit a machine-readable report")
 	strict := fs.Bool("strict", false, "treat semantic warnings as failures")
+	mode := fs.String("mode", lintModeDefault, "payload contract to enforce: default | compilation")
 	if err := fs.Parse(args); err != nil {
+		return exitUsage
+	}
+	if *mode != lintModeDefault && *mode != lintModeCompilation {
+		_, _ = fmt.Fprintf(stderr, "payloadlint: unknown mode %q (want %s or %s)\n", *mode, lintModeDefault, lintModeCompilation)
 		return exitUsage
 	}
 	switch fs.NArg() {
@@ -68,7 +75,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		_, _ = fmt.Fprintln(stderr, "payloadlint: expected at most one directory argument")
 		return exitUsage
 	}
-	report, err := lintDirWithOptions(*dir, *strict)
+	report, err := lintDirWithOptions(*dir, *strict, *mode)
 	if err != nil {
 		_, _ = fmt.Fprintf(stderr, "payloadlint: %v\n", err)
 		return exitUsage
@@ -104,8 +111,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	return exitFailure
 }
 
-func lintDirWithOptions(dir string, strict bool) (lintReport, error) {
-	report := lintReport{Dir: dir, Strict: strict}
+func lintDirWithOptions(dir string, strict bool, mode string) (lintReport, error) {
+	report := lintReport{Dir: dir, Strict: strict, Mode: mode}
 	info, err := os.Stat(dir)
 	if err != nil {
 		return report, fmt.Errorf("read %s: %w", dir, err)
@@ -140,7 +147,7 @@ func lintDirWithOptions(dir string, strict bool) (lintReport, error) {
 			continue
 		}
 		report.Checked++
-		problems, warnings := checkEnvelope(raw)
+		problems, warnings := checkEnvelope(raw, mode)
 		if len(problems) == 0 && len(warnings) == 0 {
 			continue
 		}
@@ -167,7 +174,7 @@ func looksLikeEnvelope(raw []byte) bool {
 	return hasVersion && hasItems
 }
 
-func checkEnvelope(raw []byte) (problems, warnings []string) {
+func checkEnvelope(raw []byte, mode string) (problems, warnings []string) {
 	env, err := scriptpkg.DecodeGenerationEnvelopeStrict(raw)
 	if err != nil {
 		return []string{err.Error()}, nil
@@ -187,5 +194,74 @@ func checkEnvelope(raw []byte) (problems, warnings []string) {
 	}
 	problems = append(problems, payloadcheck.SemanticErrors(env)...)
 	warnings = append(warnings, payloadcheck.SemanticWarnings(env)...)
+	if mode == lintModeCompilation {
+		problems = append(problems, compilationErrors(env)...)
+	}
 	return problems, warnings
+}
+
+const (
+	lintModeDefault     = "default"
+	lintModeCompilation = "compilation"
+
+	// A compilation bridge is the short narration that connects two
+	// original-audio beats. The band is the editorial contract the delivered
+	// compilation used (target 25 / min 15 / max 35).
+	compilationBridgeMinWords = 15
+	compilationBridgeMaxWords = 35
+)
+
+// compilationErrors enforces the editorial COMPILATION contract before submit.
+//
+// A compilation is not a narrated documentary with illustrations: it is a
+// montage of original-audio archive clips (no_voiceover) interleaved with short
+// bridge narration, delivered with burned subtitles and the native grid
+// treatment. Two delivered jobs (v10/v11) were technically valid payloads that
+// produced the wrong FORMAT because none of that was checked before submit
+// (ticket 22); the run only revealed the mismatch after paying for LLM, TTS and
+// renders.
+func compilationErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
+	if env == nil {
+		return nil
+	}
+	var out []string
+	for i := range env.Items {
+		item := &env.Items[i]
+		ref := strings.TrimSpace(item.ID)
+		if ref == "" {
+			ref = fmt.Sprintf("items[%d]", i)
+		}
+		cutaways, bridges := 0, 0
+		for _, segment := range item.ScriptParams.Segments {
+			if segment.NoVoiceover {
+				cutaways++
+				if len(segment.ClipIDs) == 0 {
+					out = append(out, fmt.Sprintf("%s: COMPILATION_CUTAWAY_WITHOUT_CLIP: segment %q sets no_voiceover but binds no clip_ids", ref, segment.ID))
+				}
+				continue
+			}
+			// A short-form band is a bridge: the narration that connects two
+			// original-audio beats. Its declared window must stay 15–35 words.
+			if segment.MaxWords > 0 && segment.MaxWords <= compilationBridgeMaxWords {
+				bridges++
+				if segment.MinWords > 0 && segment.MinWords < compilationBridgeMinWords {
+					out = append(out, fmt.Sprintf("%s: COMPILATION_BRIDGE_TOO_SHORT: segment %q declares min_words=%d max_words=%d; a bridge must stay %d–%d words", ref, segment.ID, segment.MinWords, segment.MaxWords, compilationBridgeMinWords, compilationBridgeMaxWords))
+				}
+			}
+		}
+		if cutaways == 0 {
+			out = append(out, fmt.Sprintf("%s: COMPILATION_NO_CUTAWAY: no segment sets no_voiceover=true; a compilation must carry original-audio archive beats", ref))
+		}
+		if bridges == 0 {
+			out = append(out, fmt.Sprintf("%s: COMPILATION_NO_BRIDGE: no narration segment declares a %d–%d word band; a compilation needs short bridges between cutaways", ref, compilationBridgeMinWords, compilationBridgeMaxWords))
+		}
+		subtitles := item.Output.Render.Subtitles
+		if subtitles == nil || !subtitles.Enabled {
+			out = append(out, fmt.Sprintf("%s: COMPILATION_SUBTITLES_DISABLED: output.render.subtitles.enabled must be true (the v9/v11 defect burned no captions)", ref))
+		}
+		if item.Output.Render.Grid == nil {
+			out = append(out, fmt.Sprintf("%s: COMPILATION_NO_GRID: output.render.grid must be active for the compilation treatment", ref))
+		}
+	}
+	return out
 }

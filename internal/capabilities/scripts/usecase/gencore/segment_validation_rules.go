@@ -175,6 +175,55 @@ func segmentBudgetFor(plan *scriptpkg.ResolvedGenerationPlan, index int, toleran
 	return segmentBudget{Target: budget.Target, Min: budget.HardMin, RequestedMin: budget.RequestedMin, Max: budget.Max}
 }
 
+// repeatedIncipitWords is the opening window compared between adjacent
+// scenes. Six words is long enough to identify a restated sentence opener
+// ("Nel 1989, la Commissione ...") and short enough to stay insensitive to a
+// legitimate change of subject.
+const repeatedIncipitWords = 6
+
+// repeatedIncipitMinSegments is the plan size below which adjacency is not
+// meaningful. Unit fixtures with two or three scenes often reuse a paragraph
+// verbatim on purpose; a real long-form script never has a reason to.
+const repeatedIncipitMinSegments = 5
+
+// repeatedIncipitIndexes returns the indexes of scenes whose opening repeats
+// the previous scene's opening. The LATER scene is the one flagged, so the
+// already-valid earlier text stays frozen and the repair surface is minimal.
+// Fully identical adjacent texts are deliberately not classified here: they
+// are a different defect (duplication) with its own budget/evidence gates.
+func repeatedIncipitIndexes(texts []string) []int {
+	var out []int
+	previousKey, previousText := "", ""
+	for i, text := range texts {
+		key := incipitKey(text)
+		normalized := strings.Join(strings.Fields(strings.ToLower(text)), " ")
+		if i > 0 && key != "" && key == previousKey && normalized != previousText {
+			out = append(out, i)
+		}
+		previousKey, previousText = key, normalized
+	}
+	return out
+}
+
+// incipitKey normalizes the first repeatedIncipitWords words of a scene so
+// punctuation and case cannot hide a repeated opening.
+func incipitKey(text string) string {
+	fields := strings.Fields(strings.ToLower(text))
+	if len(fields) < repeatedIncipitWords {
+		return ""
+	}
+	words := make([]string, 0, repeatedIncipitWords)
+	for _, field := range fields[:repeatedIncipitWords] {
+		if cleaned := strings.Trim(field, `.,;:!?()[]{}"'“”‘’«»‹›—–-`); cleaned != "" {
+			words = append(words, cleaned)
+		}
+	}
+	if len(words) < repeatedIncipitWords {
+		return ""
+	}
+	return strings.Join(words, " ")
+}
+
 type segmentValidationReport struct {
 	Valid          bool
 	InvalidIndexes []int
@@ -263,6 +312,20 @@ func validateSegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string
 				reason = fmt.Sprintf("segment[%d] words=%d exceeds explicit maximum=%d target=%d", i, actual, budget.Max, budget.Target)
 			}
 			report.Reasons = append(report.Reasons, reason)
+		}
+	}
+
+	// A long-form script that keeps opening its scenes with the same
+	// sentence is not grounded narration: the model had no distinct fact per
+	// scene and restated the previous incipit (tickets 20/21). The opening is
+	// the editorial promise of a scene, so a repeated one is a validation
+	// failure, not a stylistic quirk. Short fixtures (fewer than five scenes)
+	// are excluded: adjacency is only meaningful in a real multi-scene script.
+	if len(plan.Segments) >= repeatedIncipitMinSegments {
+		for _, i := range repeatedIncipitIndexes(texts) {
+			invalid[i] = struct{}{}
+			report.Reasons = append(report.Reasons,
+				fmt.Sprintf("segment[%d] opens with the same %d words as segment[%d]; adjacent scenes must advance the story instead of restating the previous incipit", i, repeatedIncipitWords, i-1))
 		}
 	}
 

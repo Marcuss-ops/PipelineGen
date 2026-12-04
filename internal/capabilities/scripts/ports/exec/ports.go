@@ -52,6 +52,12 @@ type LocalizedRenderInput struct {
 	Render   scriptpkg.VideoRenderSpec `json:"render,omitempty"`
 	Overlays []LocalizedOverlayLineage `json:"-"`
 
+	// FixedMedia marks an intro/outro fixed clip. Such a clip is a montage of
+	// library footage and may legitimately carry no speech: a NO_SPEECH ASR
+	// result must produce a clean certified render instead of failing the job.
+	// Generated media keeps the fail-closed behaviour.
+	FixedMedia bool `json:"-"`
+
 	OnRendered           func(contract.LocalizedRenderResult) error  `json:"-"`
 	OnRenderReady        func(contract.LocalizedRenderResult) error  `json:"-"`
 	FinalJob             bool                                        `json:"-"`

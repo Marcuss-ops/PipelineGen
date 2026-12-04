@@ -68,6 +68,7 @@ func (r *Runner) ensureFinalJobFixedMediaSubtitles(ctx context.Context, runID st
 			ClipSHA256:     job.ClipSHA256,
 			ClipDurationMS: job.ClipDurationMS,
 			Render:         sceneRenderSpec(req, job.Scene),
+			FixedMedia:     true,
 		}
 		input.OnRendered = func(rendered LocalizedRenderResult) error {
 			return r.recordFinalJobFixedMediaRender(ctx, runID, result, rendered)

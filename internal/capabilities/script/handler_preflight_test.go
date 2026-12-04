@@ -37,7 +37,7 @@ const preflightRoutePayload = `{
     "script_params": {
       "target_words": 150,
       "segments": [
-        {"id": "scene-1", "kind": "clip", "topic": "preflight", "clip_ids": ["clip-ok"]},
+        {"id": "scene-1", "kind": "clip", "topic": "preflight", "clip_ids": ["clip-ok"], "target_words": 40},
         {"id": "scene-2", "kind": "clip", "topic": "preflight", "clip_ids": ["clip-mute"], "no_voiceover": true}
       ]
     },
@@ -117,6 +117,20 @@ func TestScriptPreflightReportsEffectiveTTSRate(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// TestScriptPreflightRejectsTightSmallModelBudget pins the submit boundary:
+// the archive lint warns about a 70/65/80 scene, but a NEW submission must be
+// refused with 422 before it reaches the LLM/TTS/render pipeline.
+func TestScriptPreflightRejectsTightSmallModelBudget(t *testing.T) {
+	body := `{"version":2,"items":[{"id":"item-budget","model":"gemma4:e4b","language":"it","script_params":{"target_words":70,"segments":[{"id":"s1","kind":"text","topic":"budget","target_words":70,"min_words":65,"max_words":80}]},"source":{"type":"text","source_text":"testo"}}]}`
+	rec := postPreflight(t, fakeAssetReader{}, body)
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s, want 422 for a tight small-model budget", rec.Code, rec.Body.String())
+	}
+	if !strings.Contains(rec.Body.String(), "SEGMENT_BOUNDS_TOO_TIGHT") {
+		t.Fatalf("body must name the blocked budget, got %s", rec.Body.String())
 	}
 }
 

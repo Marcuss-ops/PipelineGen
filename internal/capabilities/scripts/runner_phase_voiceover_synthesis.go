@@ -209,6 +209,7 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 					ClipDurationMS: clipDurationMS,
 					MaxDurationMS:  sceneRenderWindowMS(item.scene),
 					Render:         renderSpec,
+					FixedMedia:     item.scene.ExecutionMode.IsFixedMedia(),
 					ResumeFrom:     r.stagedLocalizedRender(result, item.sceneID, item.lang, clipID),
 					OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
 						return r.recordLocalizedRenderReady(ctx, runID, exec, result, rendered)

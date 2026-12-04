@@ -51,6 +51,51 @@ func SemanticWarnings(env *scriptpkg.GenerationEnvelopeV2) []string {
 	return out
 }
 
+// SubmissionErrors returns every finding that must block a NEW submission.
+// It is SemanticErrors plus the small-model segment budgets the archive lint
+// only warns about: a 70/65/80 scene or a 240-word paragraph on gemma e2b/e4b
+// is statistically guaranteed to burn the whole run, so /api/script/preflight
+// and `velox preflight` refuse it before any LLM/TTS/render spend instead of
+// leaving the operator to discover it at GENERATING_SCENE_TEXT.
+//
+// The archive linter deliberately keeps using SemanticWarnings: historical
+// payloads with those shapes are still readable and must not make a corpus
+// scan fail. Submission is the boundary where the risk is no longer advisory.
+func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
+	if env == nil {
+		return nil
+	}
+	var out []string
+	for i := range env.Items {
+		item := &env.Items[i]
+		out = append(out, itemErrors(item, i)...)
+		ref := strings.TrimSpace(item.ID)
+		if ref == "" {
+			ref = fmt.Sprintf("items[%d]", i)
+		}
+		out = append(out, segmentBudgetFindings(ref, item.Model, item.ScriptParams.Segments, true)...)
+	}
+	return out
+}
+
+// SubmissionWarnings is SemanticWarnings minus the findings SubmissionErrors
+// already blocks, so a new submission reports one verdict per problem instead
+// of the same budget as both an error and a warning.
+func SubmissionWarnings(env *scriptpkg.GenerationEnvelopeV2) []string {
+	blocked := make(map[string]struct{})
+	for _, finding := range SubmissionErrors(env) {
+		blocked[finding] = struct{}{}
+	}
+	var out []string
+	for _, warning := range SemanticWarnings(env) {
+		if _, ok := blocked[warning]; ok {
+			continue
+		}
+		out = append(out, warning)
+	}
+	return out
+}
+
 // Runtime pool defaults a payload pin can silently narrow. They mirror
 // config.yaml (scripts.script_generation_concurrency) and the OutputSpec
 // normalizer (a missing or invalid render_concurrency becomes 2). A payload
@@ -102,11 +147,25 @@ func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefr
 // same shape; the operator sees the risk before submit without the linter
 // rejecting the archive.
 func segmentBudgetWarnings(ref, model string, segments []scriptpkg.ScriptSegment) []string {
+	return segmentBudgetFindings(ref, model, segments, false)
+}
+
+// segmentBudgetFindings is the ONE budget check. submission=false is the
+// archive advisory band (min/target >= 0.80, or >= 0.70 above 120 words, or a
+// window narrower than 25 words). submission=true is the narrower hard gate:
+// min/target > 0.75 and a window narrower than 25 words are refused outright.
+// Both bands share the 220-word comfort ceiling and the target < 60 exemption;
+// submission additionally skips the contract's exempt segments (authored intro
+// copy and no-voiceover cutaways), which own no narration budget at all.
+func segmentBudgetFindings(ref, model string, segments []scriptpkg.ScriptSegment, submission bool) []string {
 	if !isSmallLocalModel(model) {
 		return nil
 	}
 	var out []string
 	for _, segment := range segments {
+		if submission && (segment.NoVoiceover || strings.EqualFold(strings.TrimSpace(segment.Kind), "intro")) {
+			continue
+		}
 		target := segment.TargetWords
 		if target < 60 {
 			continue
@@ -119,7 +178,13 @@ func segmentBudgetWarnings(ref, model string, segments []scriptpkg.ScriptSegment
 			ratio := float64(segment.MinWords) / float64(target)
 			narrow := segment.MaxWords > 0 && segment.MaxWords-segment.MinWords < 25
 			tight := ratio >= 0.80 || (target >= 120 && ratio >= 0.70)
-			if tight || narrow {
+			if submission {
+				// Impossible bounds are owned by SEGMENT_BOUNDS_IMPOSSIBLE;
+				// reporting them twice would make one defect look like two.
+				impossible := segment.MinWords > target || (segment.MaxWords > 0 && segment.MaxWords < segment.MinWords)
+				tight = !impossible && (ratio > 0.75 || narrow)
+			}
+			if tight || (!submission && narrow) {
 				out = append(out, fmt.Sprintf("%s: SEGMENT_BOUNDS_TOO_TIGHT: segment %q target=%d min=%d max=%d (min=%.0f%% of target); leave at least a 30%% margin or omit min_words", ref, id, target, segment.MinWords, segment.MaxWords, ratio*100))
 			}
 		}

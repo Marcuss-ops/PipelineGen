@@ -68,6 +68,7 @@ func (r *Runner) launchFixedMediaRenders(
 					SourceLanguage: req.SourceLanguage, SourceText: sourceText,
 					ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,
 					ClipDurationMS: clipDurationMS, Render: sceneRenderSpec(req, unit.Scene),
+					FixedMedia: true,
 					OnRendered: sink.OnRendered,
 					OnFailed:   sink.OnFailed,
 				}); err != nil {

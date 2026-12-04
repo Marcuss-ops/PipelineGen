@@ -276,6 +276,12 @@ func (s *LocalizationService) Localize(ctx context.Context, in LocalizeInput) (*
 		UploadSubtitleArtifact: in.UploadSubtitleArtifact,
 		SkipDrivePublication:   in.SkipDrivePublication,
 		Plans:                  plans,
+		// The pre-publication callback is the ONLY place a caller observes a
+		// certified RENDERED artifact (local bytes, SHA-256, copy certificate)
+		// before the upload rewrites its status. Dropping it here made the
+		// enqueuer's OnRenderReady a dead seam: the runner could not record a
+		// staged render, and a mute fixed clip looked like it never rendered.
+		OnRendered: in.OnRendered,
 	})
 }
 

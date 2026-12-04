@@ -90,8 +90,12 @@ class EdgeFastLanguageDetectionTests(unittest.TestCase):
     class FastModel:
         def __init__(self):
             self.transcribe_calls = 0
+            self.detect_inputs = []
 
-        def detect_language(self, _path):
+        def detect_language(self, audio):
+            # faster-whisper consumes a decoded ndarray, never a path string
+            # ("'str' object has no attribute 'dtype'").
+            self.detect_inputs.append(audio)
             return "it", 0.93, [("it", 0.93)]
 
         def transcribe(self, *_args, **_kwargs):
@@ -99,24 +103,36 @@ class EdgeFastLanguageDetectionTests(unittest.TestCase):
             raise AssertionError("transcribe must not run when detect_language is available")
 
     class LegacyModel:
-        def transcribe(self, _path, beam_size=1):
+        def __init__(self):
+            self.transcribe_inputs = []
+
+        def transcribe(self, audio, beam_size=1):
+            self.transcribe_inputs.append(audio)
             return iter([object()]), types.SimpleNamespace(
                 language="it", language_probability=0.51
             )
 
     def test_detect_language_is_used_without_transcription(self):
         model = self.FastModel()
-        self.assertEqual(
-            server._detect_language_from_model(model, "chunk.mp3"),
-            {"language": "it", "probability": 0.93},
-        )
+        sample = [0.0] * 16
+        with patch.object(server, "_language_sample", return_value=sample):
+            self.assertEqual(
+                server._detect_language_from_model(model, "chunk.mp3"),
+                {"language": "it", "probability": 0.93},
+            )
+        self.assertEqual(model.detect_inputs, [sample])
         self.assertEqual(model.transcribe_calls, 0)
 
     def test_legacy_model_keeps_the_transcript_fallback(self):
-        self.assertEqual(
-            server._detect_language_from_model(self.LegacyModel(), "chunk.mp3"),
-            {"language": "it", "probability": 0.51},
-        )
+        model = self.LegacyModel()
+        sample = [0.0] * 16
+        with patch.object(server, "_language_sample", return_value=sample):
+            self.assertEqual(
+                server._detect_language_from_model(model, "chunk.mp3"),
+                {"language": "it", "probability": 0.51},
+            )
+        # The fallback must decode the bounded sample, never the whole chunk.
+        self.assertEqual(model.transcribe_inputs, [sample])
 
 
 class EdgeSynthesisLanguageRetryTests(unittest.TestCase):

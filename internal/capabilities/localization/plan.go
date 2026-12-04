@@ -84,8 +84,9 @@ type LocalizedClipPlan struct {
 	// detail.TextTrack, not duplicated into the plan.
 	SubtitleTrackID int64  `json:"subtitle_track_id"`
 	SubtitleSHA256  string `json:"subtitle_sha256"`
-	// DisableSubtitleBurn keeps the transcript references for provenance but
-	// instructs the renderer to produce a clean clip without subtitle pixels.
+	// DisableSubtitleBurn instructs the renderer to produce a clean clip without
+	// subtitle pixels. A no-burn plan is not REQUIRED to carry text-track
+	// references; when present they stay provenance/fingerprint inputs only.
 	DisableSubtitleBurn bool `json:"disable_subtitle_burn,omitempty"`
 
 	// ── Subtitle style ───────────────────────────────────────────
@@ -205,8 +206,8 @@ var ErrLocalizedClipPlanFingerprintMismatch = errors.New("localized clip plan fi
 //	JobID, ClipID, SourceAssetID present
 //	SourceSHA256 is a 64-hex SHA-256
 //	TargetLanguage is a valid BCP-47 tag (not "und")
-//	TranscriptTrackID > 0, TranscriptSHA256 present
-//	SubtitleTrackID > 0, SubtitleSHA256 present
+//	TranscriptTrackID > 0, TranscriptSHA256 present (unless DisableSubtitleBurn)
+//	SubtitleTrackID > 0, SubtitleSHA256 present (unless DisableSubtitleBurn)
 //	DurationMS > 0
 //	RendererVersion, OutputProfileHash present
 //	Fingerprint == Fingerprint(plan) (recomputed)
@@ -234,17 +235,24 @@ func (p LocalizedClipPlan) Validate() error {
 	if err := validateBCP47(p.TargetLanguage); err != nil {
 		return fmt.Errorf("%w: target_language %v", ErrInvalidLocalizedClipPlan, err)
 	}
-	if p.TranscriptTrackID <= 0 {
-		return fmt.Errorf("%w: transcript_track_id must be > 0 (got %d)", ErrInvalidLocalizedClipPlan, p.TranscriptTrackID)
-	}
-	if strings.TrimSpace(p.TranscriptSHA256) == "" {
-		return fmt.Errorf("%w: transcript_sha256 is required", ErrInvalidLocalizedClipPlan)
-	}
-	if p.SubtitleTrackID <= 0 {
-		return fmt.Errorf("%w: subtitle_track_id must be > 0 (got %d)", ErrInvalidLocalizedClipPlan, p.SubtitleTrackID)
-	}
-	if strings.TrimSpace(p.SubtitleSHA256) == "" {
-		return fmt.Errorf("%w: subtitle_sha256 is required", ErrInvalidLocalizedClipPlan)
+	// A no-burn plan produces no subtitle pixels, so it does not REQUIRE text
+	// track references: the builder resolves none, and a silent fixed clip has
+	// no transcript to name. References that are present stay legal (they are
+	// provenance and a fingerprint input), which keeps previously sealed plans
+	// readable.
+	if !p.DisableSubtitleBurn {
+		if p.TranscriptTrackID <= 0 {
+			return fmt.Errorf("%w: transcript_track_id must be > 0 (got %d)", ErrInvalidLocalizedClipPlan, p.TranscriptTrackID)
+		}
+		if strings.TrimSpace(p.TranscriptSHA256) == "" {
+			return fmt.Errorf("%w: transcript_sha256 is required", ErrInvalidLocalizedClipPlan)
+		}
+		if p.SubtitleTrackID <= 0 {
+			return fmt.Errorf("%w: subtitle_track_id must be > 0 (got %d)", ErrInvalidLocalizedClipPlan, p.SubtitleTrackID)
+		}
+		if strings.TrimSpace(p.SubtitleSHA256) == "" {
+			return fmt.Errorf("%w: subtitle_sha256 is required", ErrInvalidLocalizedClipPlan)
+		}
 	}
 	if p.DurationMS <= 0 {
 		return fmt.Errorf("%w: duration_ms must be > 0 (got %d)", ErrInvalidLocalizedClipPlan, p.DurationMS)

@@ -58,7 +58,9 @@ func (r *Runner) runSceneTextPhase(ctx context.Context, runID string, req contra
 		var generatedTrace scriptpkg.SourceTrace
 		var streamed bool
 		var genErr error
+		reusedSnapshot := false
 		if snapshot, reused := r.preTTSSceneTextSnapshot(run, req, path.ready != nil); reused {
+			reusedSnapshot = true
 			// A previous attempt of this run already generated and validated
 			// these texts; regenerating them would change every text_hash and
 			// invalidate the voiceover cache those texts had populated.
@@ -112,6 +114,20 @@ func (r *Runner) runSceneTextPhase(ctx context.Context, runID string, req contra
 		var streamTranslationMetrics *contract.TranslationPipelineMetrics
 		var streamAudioMetrics *contract.AudioPipelineMetrics
 		if path.ready != nil {
+			// A retry that reuses the checkpoint never re-enters the streaming
+			// generator, so this attempt's coordinator has received no scene at
+			// all. Replay the persisted scenes into it before the barrier;
+			// otherwise scene_ready_wait fails instantly with "missing scene 0"
+			// and every attempt is spent without synthesizing anything.
+			if reusedSnapshot {
+				hb.setOp("scene_ready_replay")
+				if err := r.replayPreTTSSceneTextSnapshot(ctx, runID, req, exec, scenes, path.ready); err != nil {
+					cause := fmt.Errorf("replay pre-TTS scene text snapshot: %w", hb.annotate(err))
+					r.failExecutionStepBestEffort(ctx, exec, scriptStep, cause)
+					r.failRunWithRetry(ctx, runID, StageGeneratingSceneText, cause)
+					return result, false
+				}
+			}
 			// Persist the generated texts BEFORE the translation/TTS barrier: a
 			// failure inside the barrier fails this stage, and the next attempt
 			// must replay these exact texts instead of paying for Gemma again.
@@ -465,6 +481,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 							SourceLanguage: req.SourceLanguage, SourceText: text,
 							ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,
 							ClipDurationMS: clipDurationMS, Render: sceneRenderSpec(req, scene),
+							FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
 							MaxDurationMS: narratedRenderUnitWindowMS(scene, len(RenderUnitsForScene(scene))),
 							ResumeFrom:    r.stagedLocalizedRender(result, scene.ID, lang, clipID),
 							OnRenderReady: func(rendered contract.LocalizedRenderResult) error {

@@ -141,7 +141,7 @@ func (b *finalJobSceneBuilder) resolvePostSegmentClips(segmentID string) ([]fina
 			if assetID == "" {
 				return nil, 0, fmt.Errorf("final_job post_segments for scene %q contains a clip without asset_id", segmentID)
 			}
-			asset, err := resolveFinalJobFixedMediaAsset(b.ctx, b.resolver, b.result, segmentID, assetID, b.renderLanguage)
+			asset, err := resolveFinalJobFixedMediaAsset(b.ctx, b.resolver, b.result, segmentID, assetID, b.renderLanguage, clip.DurationMs)
 			if err != nil {
 				return nil, 0, fmt.Errorf("resolve post_segment clip %q for scene %q: %w", assetID, segmentID, err)
 			}
@@ -258,7 +258,15 @@ func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.Timeli
 		if remainingMS <= 0 {
 			break
 		}
-		asset, err := resolveFinalJobFixedMediaAsset(b.ctx, b.resolver, b.result, segment.ID, fixed.AssetID, b.renderLanguage)
+		// The requested playback window is the scene's own audio intent. It is
+		// the only honest comparison target for the localized render; 0 keeps
+		// the complete-clip sentinel for a clip that carries no explicit
+		// window.
+		requestedWindowMS := int64(0)
+		if fixed.DurationUS > 0 {
+			requestedWindowMS = (fixed.DurationUS + 999) / 1000
+		}
+		asset, err := resolveFinalJobFixedMediaAsset(b.ctx, b.resolver, b.result, segment.ID, fixed.AssetID, b.renderLanguage, requestedWindowMS)
 		if err != nil {
 			return fmt.Errorf("resolve intro clip %s: %w", fixed.AssetID, err)
 		}

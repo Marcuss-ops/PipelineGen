@@ -303,6 +303,24 @@ func segmentRepairSuffix(budget segmentBudget, draft string, actualWords, missin
 	return fmt.Sprintf("\n\nThe previous attempt produced %d words and is short by %d words. Regenerate only this segment as one paragraph with at least %d words (target about %d). There is no maximum word count. Use only supported source facts; do not invent, repeat, or add filler. Do not add headings or a second paragraph.", actualWords, missingWords, budget.RequestedMin, budget.Target)
 }
 
+// segmentRepairTemperatures is the bounded warming ladder for segment repairs.
+// The first repair re-samples at the historical 0.5, then 0.7 and 0.85. It is
+// deliberately finite: an exhausted segment falls through to the bounded soft
+// floor or the typed validation error, never to an unbounded creative loop.
+var segmentRepairTemperatures = [...]float64{0.5, 0.7, 0.85}
+
+// segmentRepairTemperature maps the zero-based attempt ordinal to its repair
+// temperature. Attempts beyond the ladder stay at its warmest step.
+func segmentRepairTemperature(attempt int) float64 {
+	if attempt < 0 {
+		attempt = 0
+	}
+	if attempt >= len(segmentRepairTemperatures) {
+		attempt = len(segmentRepairTemperatures) - 1
+	}
+	return segmentRepairTemperatures[attempt]
+}
+
 // generateSegment builds and runs the isolated generation plan for one
 // segment. The body is the previous inline worker closure; the only change is
 // that the accepted text is returned instead of written into the shared texts
@@ -493,9 +511,11 @@ func (e *Engine) generateSegment(
 			segmentReq.Prompt = baseRepairPrompt + repairSuffix
 		}
 		// Vary the sample on repair: same prompt + same seed reprints
-		// the same rejection (~20s wasted). A warmer, unpinned sample
-		// gives the retry a chance to actually differ.
-		segmentReq.Temperature = 0.7
+		// the same rejection (~20s wasted). The warming ladder gives each
+		// retry progressively more freedom instead of repeating one fixed
+		// temperature, so a model that keeps reprinting a short paragraph is
+		// pushed out of that basin without becoming unbounded.
+		segmentReq.Temperature = segmentRepairTemperature(attempt)
 		segmentReq.Seed = 0
 		if segmentReq.Options != nil {
 			delete(segmentReq.Options, "seed")

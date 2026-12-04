@@ -131,6 +131,22 @@ func TestValidate_RejectsEachViolation(t *testing.T) {
 	}
 }
 
+// TestValidate_AcceptsDisabledSubtitleBurnWithoutTracks certifies the clean
+// clip: no text-track references are required when no subtitle pixels are
+// produced, and the canonical fingerprint still seals the plan.
+func TestValidate_AcceptsDisabledSubtitleBurnWithoutTracks(t *testing.T) {
+	p := validPlan()
+	p.DisableSubtitleBurn = true
+	p.TranscriptTrackID = 0
+	p.TranscriptSHA256 = ""
+	p.SubtitleTrackID = 0
+	p.SubtitleSHA256 = ""
+	p.Fingerprint = Fingerprint(p)
+	if err := p.Validate(); err != nil {
+		t.Fatalf("a no-burn plan must validate without text tracks: %v", err)
+	}
+}
+
 // TestValidate_AcceptsBlurSourceTreatment certifies the treatment the payload
 // documents: a blur_source plate with an in-bounds radius and zoom seals.
 func TestValidate_AcceptsBlurSourceTreatment(t *testing.T) {

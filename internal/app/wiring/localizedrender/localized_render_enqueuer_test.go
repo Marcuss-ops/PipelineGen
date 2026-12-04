@@ -1336,6 +1336,68 @@ func TestLocalizedRenderEnqueuer_NoSpeechIsClassified(t *testing.T) {
 	}
 }
 
+// TestLocalizedRenderEnqueuer_SubtitleOptOutSkipsTrackMaterialization pins the
+// v9 failure: subtitles.enabled=false turns the ASS wire off but used to keep
+// requiring the target transcript, so a clip with only a foreign-language track
+// failed at RENDERING_VIDEO after script and TTS. A clean render must ask for
+// no transcript and no translated track at all.
+func TestLocalizedRenderEnqueuer_SubtitleOptOutSkipsTrackMaterialization(t *testing.T) {
+	l := &recordingLocalizer{}
+	tr := &recordingTrackRepo{ready: map[string][]detail.TimedCue{}}
+	a := newLocalizedRenderEnqueuerAdapter(l, tr, &recordingCueWriter{}, LocalizedRenderEnqueuerConfig{
+		SourceLanguage: "en",
+		FolderID:       "folder-1",
+		FolderAdmin:    &localizedRenderFolderAdmin{},
+	}, zap.NewNop())
+	materializer := &recordingSubtitleMaterializer{repo: tr}
+	a.SetSubtitleMaterializer(materializer)
+
+	in := testEnqueuerInput()
+	in.Language = "it"
+	in.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: false}
+	if err := a.EnqueueLocalizedRender(context.Background(), in); err != nil {
+		t.Fatalf("EnqueueLocalizedRender: %v", err)
+	}
+	if len(materializer.calls) != 0 {
+		t.Fatalf("subtitle materialization calls = %v, want none when subtitles are disabled", materializer.calls)
+	}
+	got := l.snapshot()
+	if len(got) != 1 {
+		t.Fatalf("Localize calls = %d, want 1", len(got))
+	}
+	if !got[0].DisableSubtitleBurn {
+		t.Fatal("the clean render must reach the localization service with DisableSubtitleBurn=true")
+	}
+}
+
+// TestLocalizedRenderEnqueuer_FixedMediaNoSpeechRendersClean pins the mute
+// intro/outro beat: a fixed-media clip whose ASR completed with no speech must
+// still produce its certified clean render instead of failing the whole job.
+func TestLocalizedRenderEnqueuer_FixedMediaNoSpeechRendersClean(t *testing.T) {
+	l := &recordingLocalizer{}
+	a := newTestEnqueuerAdapter(l, &recordingTrackRepo{}, &recordingCueWriter{})
+	a.tracks.(*recordingTrackRepo).ready = map[string][]detail.TimedCue{}
+	a.assets = &fakeClipAssets{resolved: map[string]cliprender.AssetRef{
+		"clip-1": {AssetID: "clip-1", MediaType: "video", LocalPath: "/local/clip-1.mp4"},
+	}}
+	a.material = &fakeClipMaterializer{}
+	a.transcript = noSpeechTranscript{}
+
+	in := testEnqueuerInput()
+	in.FixedMedia = true
+	in.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
+	if err := a.EnqueueLocalizedRender(context.Background(), in); err != nil {
+		t.Fatalf("a silent fixed-media clip must render clean, got: %v", err)
+	}
+	got := l.snapshot()
+	if len(got) != 1 {
+		t.Fatalf("Localize calls = %d, want 1", len(got))
+	}
+	if !got[0].DisableSubtitleBurn {
+		t.Fatal("a no-speech fixed clip must reach Localize with subtitle burn disabled")
+	}
+}
+
 func folderIDs(inputs []LocalizeInput) []string {
 	out := make([]string, 0, len(inputs))
 	for _, in := range inputs {

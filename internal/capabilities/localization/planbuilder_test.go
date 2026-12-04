@@ -212,6 +212,38 @@ func TestPlanBuilder_CanonicalSourceLanguageStillBurnsItsTranscript(t *testing.T
 // contract: a target with no READY track produces NO plans at all. A partially
 // built fan-out would render some languages and silently drop the rest — the
 // failure mode where a job reports success and a language is simply missing.
+// TestPlanBuilder_DisabledSubtitleBurnResolvesNoTracks pins the clean-clip
+// contract: when subtitle burn is off, the builder must not ask for a source
+// transcript or a translated target track at all. A silent fixed clip has
+// neither, and the old unconditional resolution failed it before rendering.
+func TestPlanBuilder_DisabledSubtitleBurnResolvesNoTracks(t *testing.T) {
+	store := newLanguageTrackStore() // deliberately empty: no track may be required
+	source := dollySourceInput()
+	source.DisableSubtitleBurn = true
+	plans, err := mustDollyPlanBuilder(t, store).Build(context.Background(), source, dollyLanguageRequests([]string{"it", "es"}))
+	if err != nil {
+		t.Fatalf("Build: %v", err)
+	}
+	if len(plans) != 2 {
+		t.Fatalf("plans = %d, want one per language", len(plans))
+	}
+	for _, plan := range plans {
+		if !plan.DisableSubtitleBurn {
+			t.Fatalf("%s: DisableSubtitleBurn was lost", plan.TargetLanguage)
+		}
+		if plan.TranscriptTrackID != 0 || plan.TranscriptSHA256 != "" || plan.SubtitleTrackID != 0 || plan.SubtitleSHA256 != "" {
+			t.Fatalf("%s: no-burn plan must carry no text tracks, got transcript=(%d,%q) subtitle=(%d,%q)",
+				plan.TargetLanguage, plan.TranscriptTrackID, plan.TranscriptSHA256, plan.SubtitleTrackID, plan.SubtitleSHA256)
+		}
+		if err := plan.Validate(); err != nil {
+			t.Fatalf("%s: no-burn plan must validate: %v", plan.TargetLanguage, err)
+		}
+	}
+	if len(store.order) != 0 {
+		t.Fatalf("no-burn build resolved %d text track(s), want 0", len(store.order))
+	}
+}
+
 func TestPlanBuilder_MissingTargetTrackAbortsTheWholeFanOut(t *testing.T) {
 	store := newLanguageTrackStore("en", "it", "es") // "de" missing
 	plans, err := mustDollyPlanBuilder(t, store).Build(context.Background(), dollySourceInput(), dollyLanguageRequests([]string{"it", "es", "de"}))

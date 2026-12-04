@@ -44,6 +44,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
 	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -268,6 +269,11 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	h.collectPreflightAssets(ctx, reqs, &report)
 	h.collectPreflightStock(ctx, env, &report)
 	collectStockSubtitleWarnings(env, &report)
+	// The submit path is the boundary where a statistically impossible
+	// small-model budget stops being advisory: refuse it with 422 before the
+	// run spends LLM/TTS/render time. payloadlint keeps the advisory band.
+	report.Errors = append(report.Errors, payloadcheck.SubmissionErrors(env)...)
+	report.Warnings = append(report.Warnings, payloadcheck.SubmissionWarnings(env)...)
 	report.OK = len(report.Errors) == 0 && !report.Unverified
 	report.Verified = !report.Unverified
 	return report
