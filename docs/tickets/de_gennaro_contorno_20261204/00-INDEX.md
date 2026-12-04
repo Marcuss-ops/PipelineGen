@@ -4,7 +4,7 @@ Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `
 
 **Consegna 2026-12-04 14:23:** il video “Totuccio Contorno — il rientro e l’arresto del 1989” è stato consegnato dal job `job_1796393655777275235_69f7167a` (v2e): [file Drive](https://drive.google.com/file/d/1-3x2a5qctIdRKG9jJAznQQF8XfDNog75/view?usp=drivesdk), 35:05, 728 MB. Il v2d era fallito per 11 ms di finestra audio (ticket 28); il v2e ha corretto il payload. Il job “carte” resta da lanciare.
 
-**Infrastruttura:** il binario attivo è `dda5ea95b` (build 14:12:41, `git_dirty:false`). Il fix TTS Remy è attivo e usato dal v2e (ticket 26 chiuso). La retention objectstore è disabilitata a runtime per proteggere i font; il pin resta da attivare con l’immagine nuova (ticket 27).
+**Infrastruttura:** il binario attivo è `7addd0c25` (sha256 `f695d4d9…`, `git_dirty:false`, riavviato 2026-12-04 16:32): contiene tutte le correzioni sotto. La retention objectstore è disattivata in modo **persistente** in `/etc/pipelinegen/objectstore.env` e il container è stato ricreato dai soli compose versionati (ticket 27); il pin resta opzionale con l’immagine nuova.
 
 **Carte:** il job v2d è fallito per timeout TTS e retry senza scena 0 (ticket 29/30); il v2e ha superato il voiceover con il fallback Diego (ticket 31), ma è fallito in `COMPILING_AUDIO` sulla clip 13 (ticket 32). Il v2f ha corretto l’audio ma è stato rifiutato in `PUBLISHING_DOCUMENTS` perché la clip localizzata dura 105541 ms contro 106000 ms del final job (ticket 33). Serve un payload allineato.
 
@@ -74,9 +74,10 @@ consegne, queste patch eliminano i workaround nei payload.
    della pubblicazione. Verificato con
    `go test ./internal/app/wiring/localizedrender ./internal/capabilities/localization`.
 5. **Font objectstore** (27) — `ensureBundledFontObjects` ri-carica dal bundle
-   locale ogni font canonico assente dal CAS, una volta per processo. Resta il
-   deploy del pin (`OBJECTSTORE_PINNED_KEYS`) con l'immagine nuova. Test:
-   `queue_asset_prefetch_font_heal_test.go`.
+   locale ogni font canonico assente dal CAS, una volta per processo. In più la
+   retention è stata spenta in modo persistente e il container ricreato senza
+   l'override in `/tmp`; il pin (`OBJECTSTORE_PINNED_KEYS`) resta opzionale con
+   l'immagine nuova. Test: `queue_asset_prefetch_font_heal_test.go`.
 6. **Groundedness e formato compilation** (20/21/22) —
    `gencore.repeatedIncipitIndexes` rifiuta incipit identici tra scene adiacenti;
    `payloadlint -mode=compilation` verifica cutaway `no_voiceover`, raccordi
@@ -84,5 +85,11 @@ consegne, queste patch eliminano i workaround nei payload.
    `ops/jobs/canonical/compilation-reference-20261204.json`.
    Test: `segment_validation_incipit_test.go`, `cmd/payloadlint`.
 
-Restano operativi (non di codice): rerun live dei job, pin objectstore
-sull'immagine nuova, pulizia delle trascrizioni ASR storiche nel DB.
+**Deploy e dati (2026-12-04 16:31–16:35):** binario ricostruito da albero pulito
+(`make build-server`) e servizio riavviato con identità verificata
+(`sha256(/proc/<pid>/exe) == sha256(bin/pipelinegen)`); objectstore ricreato con
+retention spenta; 18 `duration_ms` riallineati con `ffprobe` in
+`pipelinegen_media.media_assets` (script e rollback in `data/maintenance/`).
+
+Restano operativi (non di codice): rerun live dei job e pulizia delle
+trascrizioni ASR storiche nel DB.

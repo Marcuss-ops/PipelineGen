@@ -1,6 +1,6 @@
 # Compilation carte v2f: durata clip localizzata diversa nel final job
 
-**Status:** RESOLVED — asset sostituito in v2g/v2h; confronto durata corretto nel codice
+**Status:** RESOLVED — asset sostituito in v2g/v2h; confronto durata corretto nel codice e durate del catalogo realignate
 **Priority:** P1
 **Area:** Final job / localized fixed clip / subtitle render
 **Observed:** 2026-12-04T15:00Z
@@ -53,3 +53,20 @@ consegnato; il job carte è in attesa del payload con la clip sostitutiva.
 ## Esito finale (2026-12-04 15:25)
 
 La clip con durata discordante è stata sostituita con `yt_4IpB8dN6p9Y_13_25_v1`; il v2h è stato pubblicato con sottotitoli burn-in e senza accorciare la finestra canonica. Job riuscito: `job_1796397244239700472_0b90bfa2`.
+
+## Riallineamento DB (2026-12-04 16:35)
+
+Le durate del catalogo PostgreSQL (`pipelinegen_media.media_assets`) sono state
+riallineate ai byte reali con `ffprobe`:
+
+- 155 asset video/audio hanno un file locale; 155 probe riusciti;
+- 18 righe aggiornate (17 clip/planner con delta 0–583 ms, più il voiceover
+  `vo_5829f41332f00b63` che aveva `duration_ms=0` e dura 48.888 ms);
+- nessun aggiornamento oltre 2.000 ms di delta, per non sovrascrivere una
+  durata quando il path punta a un file diverso;
+- la clip 13 (`yt_1qjQUuvJAYE_518_624_v1`) non ha byte locali, quindi il suo
+  `106000` resta nel catalogo: il codice non lo usa più come termine di
+  confronto (vedi `resolveFinalJobFixedMediaAsset`).
+
+Script applicato e rollback: `refactored/data/maintenance/duration-realign-20261204.sql`
+e `duration-rollback-20261204.sql` (directory `data/` ignorata da git).

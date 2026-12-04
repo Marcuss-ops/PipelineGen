@@ -1,6 +1,6 @@
 # Objectstore: pin dei font non attivo sull'immagine in esecuzione
 
-**Status:** MITIGATED + SELF-HEAL IN CODE — pin ancora da attivare con l'immagine nuova
+**Status:** MITIGATED — retention disattivata in modo persistente; self-heal nel codice; pin opzionale con l'immagine nuova
 **Priority:** P1
 **Area:** Objectstore / retention / font condivisi
 **Observed:** 2026-12-04
@@ -70,3 +70,24 @@ Il rollback persistente richiede root su `/etc/pipelinegen/objectstore.env`
 (commentare le due variabili) oppure il deploy dell'immagine nuova con
 `OBJECTSTORE_REFERENCED`. Il pin `OBJECTSTORE_PINNED_KEYS` resta ignorato
 dall'immagine vecchia.
+
+## Rollback persistente applicato (2026-12-04 16:31)
+
+Con il sudo disponibile la mitigazione è diventata permanente, senza dipendere
+da un file in `/tmp`:
+
+- backup `/etc/pipelinegen/objectstore.env.bak-20261204-no-retention`;
+- commentate `OBJECTSTORE_MAX_AGE` e `OBJECTSTORE_MAX_BYTES` nel file di
+  ambiente;
+- container ricreato con i soli compose versionati
+  (`docker-compose.yaml` + `docker-compose.objectstore-public.yaml`), quindi
+  il label `config_files` non cita più `/tmp/objectstore-no-retention.yaml`;
+- log di avvio: `object store retention: disabled`; nessuna variabile
+  `OBJECTSTORE_MAX_*` nell'ambiente del container;
+- i due font Inter/Inter-Bold rispondono `200` su `HEAD /objects/<sha>` e il
+  volume non è stato toccato.
+
+La retention è quindi spenta in modo durevole; il pin resta inattivo finché
+non si distribuisce l'immagine nuova con `OBJECTSTORE_REFERENCED` e il ledger,
+ma non è più necessario per proteggere i font. Il self-heal nel codice
+(`renderinggen.ensureBundledFontObjects`) resta la seconda difesa.
