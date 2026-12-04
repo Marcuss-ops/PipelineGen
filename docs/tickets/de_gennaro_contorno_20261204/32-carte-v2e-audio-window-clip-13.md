@@ -1,6 +1,6 @@
 # Compilation carte v2e: finestra audio oltre la durata per la clip 13
 
-**Status:** FIXED in v2f — job `job_1796396080808814768_39300fee` in corso
+**Status:** FAILED in v2f — audio superato, final job rifiuta la durata (ticket 33)
 **Priority:** P1
 **Area:** Clip rendering / original audio duration
 **Observed:** 2026-12-04T14:53Z
@@ -47,5 +47,7 @@ script 29/44, nessun errore.
 
 ## Esito
 
-Il job v2e non ha pubblicato il video “carte”. Il video “arresto” resta
-consegnato; il job v2f sta riutilizzando le cache con la finestra corretta.
+Il job v2f ha superato `COMPILING_AUDIO` con `duration_ms: 105549`, ma è
+fallito in `PUBLISHING_DOCUMENTS`: la clip localizzata dura 105541 ms e il
+final job la confronta con la finestra fissa da 106000 ms (ticket 33). Il video
+“carte” non è stato pubblicato; il video “arresto” resta consegnato.
