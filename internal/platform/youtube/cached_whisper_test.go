@@ -78,6 +78,60 @@ func (w *countingWhisper) TranscribeAudioWithDetection(context.Context, string) 
 	return detail.TranscriptResult{Text: "cached transcript", DetectedLanguage: "en"}, nil
 }
 
+type forcedCountingWhisper struct {
+	countingWhisper
+	forcedCalls int
+	language    string
+}
+
+func (w *forcedCountingWhisper) TranscribeAudioWithLanguage(_ context.Context, _, language string) (detail.TranscriptResult, error) {
+	w.forcedCalls++
+	w.language = language
+	return detail.TranscriptResult{Text: "ciao a tutti", DetectedLanguage: language}, nil
+}
+
+// TestCachedWhisperForcedLanguageIsADistinctArtifact pins two requirements at
+// once: the decorator forwards the forced decode, and the language is part of
+// the cache identity so a forced Italian result can never be served from the
+// old auto-detected Spanish cache entry for the same bytes.
+func TestCachedWhisperForcedLanguageIsADistinctArtifact(t *testing.T) {
+	source := filepath.Join(t.TempDir(), "clip.mp4")
+	if err := os.WriteFile(source, []byte("dialect source bytes"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	inner := &forcedCountingWhisper{}
+	cache := &fakeWhisperCache{entries: map[string][]byte{}}
+	decorated, err := NewCachedWhisperTranscriber(inner, cache, "whisper/bridge-v1", zap.NewNop())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for i := 0; i < 2; i++ {
+		result, err := decorated.TranscribeAudioWithLanguage(context.Background(), source, "it")
+		if err != nil {
+			t.Fatalf("attempt %d: %v", i, err)
+		}
+		if result.DetectedLanguage != "it" {
+			t.Fatalf("attempt %d language = %q, want it", i, result.DetectedLanguage)
+		}
+	}
+	if inner.forcedCalls != 1 || inner.language != "it" {
+		t.Fatalf("forced calls=%d language=%q, want 1/it", inner.forcedCalls, inner.language)
+	}
+
+	// Auto-detect on the same bytes is a different language contract and
+	// must not read the forced entry.
+	if _, err := decorated.TranscribeAudioWithDetection(context.Background(), source); err != nil {
+		t.Fatal(err)
+	}
+	if inner.calls != 1 {
+		t.Fatalf("auto-detect must miss the forced-entry cache: calls=%d, want 1", inner.calls)
+	}
+	if inner.forcedCalls != 1 {
+		t.Fatalf("auto-detect must not invoke the forced branch: forcedCalls=%d, want 1", inner.forcedCalls)
+	}
+}
+
 // TestCachedWhisperDoesNotCacheEmptyTranscript pins the poisoned-cache fix: an
 // ASR run that legitimately found no speech must stay a success, but the empty
 // answer must not become a READY artifact that answers every later attempt.
@@ -113,7 +167,7 @@ func TestCachedWhisperHealsPoisonedEmptyEntry(t *testing.T) {
 	if err := os.WriteFile(source, []byte("poisoned source bytes"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	key, ok := whisperCacheKey(source, "whisper/bridge-v1")
+	key, ok := whisperCacheKey(source, "whisper/bridge-v1", "")
 	if !ok {
 		t.Fatal("test source is not cacheable")
 	}

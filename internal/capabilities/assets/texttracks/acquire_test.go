@@ -11,6 +11,7 @@ package texttracks
 
 import (
 	"context"
+	"io"
 	"os"
 	"path/filepath"
 	"testing"
@@ -140,6 +141,29 @@ func (s *stubWhisper) TranscribeAudioWithDetection(_ context.Context, _ string) 
 	return s.result, s.err
 }
 
+// stubWhisperForced records the forced-language branch: the AcquireService
+// must use it whenever the caller declared a source language, so a short
+// dialect clip is never re-guessed as a foreign language.
+type stubWhisperForced struct {
+	stubWhisper
+	forcedLanguage string
+	forcedCalls    int
+}
+
+func (s *stubWhisperForced) TranscribeAudioWithLanguage(_ context.Context, _, language string) (detail.TranscriptResult, error) {
+	s.forcedCalls++
+	s.forcedLanguage = language
+	return s.result, s.err
+}
+
+// stubDrive returns a local file for the Drive fallback path (priority 2.5).
+type stubDrive struct{ path string }
+
+func (d *stubDrive) DownloadFile(_ context.Context, _ string) (io.ReadCloser, string, error) {
+	f, err := os.Open(d.path)
+	return f, "", err
+}
+
 // writeVTTFile writes a minimal VTT file to a temp path and
 // returns the path. Used by the priority-2 local-file test.
 
@@ -264,6 +288,77 @@ func TestAcquireService_Priority5_Whisper(t *testing.T) {
 
 	assert.Equal(t, 1, subs.calls, "subtitles called once (returned nil)")
 	assert.Equal(t, 1, whisp.calls, "whisper called once")
+}
+
+// TestAcquireService_Priority5_ForcesRequestedLanguage verifies that a
+// language-capable Whisper port receives the declared source language and
+// that its decode language, not an auto-detected guess, becomes the result.
+func TestAcquireService_Priority5_ForcesRequestedLanguage(t *testing.T) {
+	dir := t.TempDir()
+	clipPath := filepath.Join(dir, "clip.mp4")
+	require.NoError(t, os.WriteFile(clipPath, []byte("fake"), 0o644))
+
+	subs := &stubSubtitles{bundle: nil}
+	whisp := &stubWhisperForced{stubWhisper: stubWhisper{
+		result: detail.TranscriptResult{
+			Text:             "ciao a tutti",
+			DetectedLanguage: "it",
+			Cues:             []detail.TimedCue{{StartMs: 0, EndMs: 1000, Text: "ciao a tutti"}},
+		},
+	}}
+	svc, err := NewAcquireService(subs, whisp, zap.NewNop())
+	require.NoError(t, err)
+
+	result, err := svc.Acquire(context.Background(), AcquireCommand{
+		AssetID:   "yt_test_forced",
+		VideoID:   "vid-forced",
+		LocalPath: clipPath,
+		Language:  "it",
+	})
+	require.NoError(t, err)
+	require.NotNil(t, result)
+
+	assert.Equal(t, 5, result.Priority)
+	assert.Equal(t, "it", result.LanguageCode)
+	assert.Equal(t, 1, whisp.forcedCalls, "the forced-language branch must be used")
+	assert.Equal(t, "it", whisp.forcedLanguage)
+	assert.Equal(t, 0, whisp.calls, "auto-detect must not run when a language is declared")
+	require.Len(t, result.Cues, 1)
+}
+
+// TestAcquireService_DriveFallback_ForcesRequestedLanguage pins the priority
+// 2.5 branch: the Drive copy is transcribed locally, so it must receive the
+// same forced-language treatment as the priority-5 local path. Without this,
+// the repair run still saves the old es/hr/bn auto-detection.
+func TestAcquireService_DriveFallback_ForcesRequestedLanguage(t *testing.T) {
+	dir := t.TempDir()
+	drivePath := filepath.Join(dir, "drive-clip.mp4")
+	require.NoError(t, os.WriteFile(drivePath, []byte("fake"), 0o644))
+
+	whisp := &stubWhisperForced{stubWhisper: stubWhisper{
+		result: detail.TranscriptResult{
+			Text:             "ciao a tutti",
+			DetectedLanguage: "it",
+			Cues:             []detail.TimedCue{{StartMs: 0, EndMs: 1000, Text: "ciao a tutti"}},
+		},
+	}}
+	svc, err := NewAcquireService(nil, whisp, zap.NewNop())
+	require.NoError(t, err)
+	svc.WithDrive(&stubDrive{path: drivePath})
+
+	result, err := svc.Acquire(context.Background(), AcquireCommand{
+		AssetID:     "yt_test_drive_forced",
+		DriveFileID: "drive-file-1",
+		Language:    "it",
+	})
+	require.NoError(t, err)
+	require.NotNil(t, result)
+
+	assert.Equal(t, 25, result.Priority)
+	assert.Equal(t, "it", result.LanguageCode)
+	assert.Equal(t, 1, whisp.forcedCalls, "the Drive fallback must use the forced-language branch")
+	assert.Equal(t, "it", whisp.forcedLanguage)
+	assert.Equal(t, 0, whisp.calls, "auto-detect must not run when a language is declared")
 }
 
 // TestAcquireService_AllFail verifies that when all 5 priorities

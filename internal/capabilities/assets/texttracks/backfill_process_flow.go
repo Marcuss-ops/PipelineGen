@@ -41,6 +41,19 @@ func (s *BackfillService) ProcessAsset(
 	if done {
 		return res, err
 	}
+	if source == nil {
+		// A successful acquisition must always be re-readable. Returning a
+		// nil track here used to dereference source.TextHash and crash the
+		// whole batch; fail this asset closed instead, with the operator
+		// context needed to diagnose the repository read.
+		res.Err = "source_track_missing_after_lookup"
+		res.DurationMs = time.Since(start).Milliseconds()
+		s.log.Error("backfill: source lookup returned nil without an error",
+			zap.String("asset_id", assetItem.ID),
+			zap.String("source_language", opts.SourceLanguage),
+			zap.String("text_kind", string(opts.TextKind)))
+		return res, fmt.Errorf("texttracks.BackfillService.ProcessAsset: source track is nil after lookup for %s/%s", assetItem.ID, opts.SourceLanguage)
+	}
 	res.SourceReady = true
 
 	report, err := s.materializer.Materialize(
@@ -78,10 +91,14 @@ func (s *BackfillService) lookupBackfillSource(
 		var notReady *ErrTrackNotReady
 		switch {
 		case errors.As(err, &noSrc):
-			source, done, acqErr := s.acquireMissingSource(ctx, assetItem, opts, resolver, res, start)
+			acquiredSource, done, acqErr := s.acquireMissingSource(ctx, assetItem, opts, resolver, res, start)
 			if done || acqErr != nil {
-				return source, done, acqErr
+				return acquiredSource, done, acqErr
 			}
+			// ``:=`` above shadows the outer source. Keep the acquired
+			// track: the previous code fell through with the original nil
+			// and dereferenced it in ProcessAsset after a successful save.
+			source = acquiredSource
 		case errors.As(err, &notReady):
 			res.Err = "source_track_not_ready"
 			res.SourceReady = false
@@ -121,6 +138,9 @@ func (s *BackfillService) acquireMissingSource(
 	}
 
 	acquired, acqErr := s.tryAcquire(ctx, assetItem, opts)
+	if acqErr == nil && acquired == nil {
+		acqErr = fmt.Errorf("backfill: acquisition returned no result for %s/%s", assetItem.ID, opts.SourceLanguage)
+	}
 	if acqErr != nil {
 		s.log.Warn("backfill: acquisition failed; clip will be skipped",
 			zap.String("asset_id", assetItem.ID),
@@ -160,11 +180,19 @@ func (s *BackfillService) repairUntimedSource(
 	res *BackfillAssetResult,
 	start time.Time,
 ) (*detail.TextTrack, bool, error) {
+	if source == nil {
+		res.Err = "source_track_missing_after_lookup"
+		res.DurationMs = time.Since(start).Milliseconds()
+		return nil, true, fmt.Errorf("texttracks.BackfillService.repairUntimedSource: source track is nil for %s/%s", assetItem.ID, opts.SourceLanguage)
+	}
 	var rereadErr error
 	if opts.TextKind == detail.TextTrackTranscript && s.acquirer != nil {
 		_, timedCues, cueErr := s.repo.FindReady(ctx, assetItem.ID, opts.SourceLanguage, opts.TextKind)
 		if cueErr == nil && len(timedCues) == 0 {
 			acquired, acqErr := s.tryAcquire(ctx, assetItem, opts)
+			if acqErr == nil && acquired == nil {
+				acqErr = fmt.Errorf("backfill: acquisition returned no result for %s/%s", assetItem.ID, opts.SourceLanguage)
+			}
 			if acqErr == nil {
 				res.SourceAcquired = true
 				res.AcquiredFrom = acquiredFromLabel(acquired.SourceType)

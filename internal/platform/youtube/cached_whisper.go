@@ -54,10 +54,22 @@ func (w *CachedWhisperTranscriber) TranscribeAudio(ctx context.Context, localPat
 }
 
 func (w *CachedWhisperTranscriber) TranscribeAudioWithDetection(ctx context.Context, localPath string) (detail.TranscriptResult, error) {
+	return w.transcribe(ctx, localPath, "")
+}
+
+// TranscribeAudioWithLanguage forces the decode language through the cache
+// decorator. The language is part of the cache key: a forced Italian decode
+// and the old auto-detected Spanish transcript of the same bytes are different
+// artifacts and must never alias.
+func (w *CachedWhisperTranscriber) TranscribeAudioWithLanguage(ctx context.Context, localPath, language string) (detail.TranscriptResult, error) {
+	return w.transcribe(ctx, localPath, language)
+}
+
+func (w *CachedWhisperTranscriber) transcribe(ctx context.Context, localPath, language string) (detail.TranscriptResult, error) {
 	if w == nil || w.inner == nil {
 		return detail.TranscriptResult{}, fmt.Errorf("cached whisper: not wired")
 	}
-	key, ok := whisperCacheKey(localPath, w.version)
+	key, ok := whisperCacheKey(localPath, w.version, language)
 	claimed := false
 	leaseID := ""
 	if ok {
@@ -109,7 +121,17 @@ func (w *CachedWhisperTranscriber) TranscribeAudioWithDetection(ctx context.Cont
 		}
 	}
 
-	result, err := w.inner.TranscribeAudioWithDetection(ctx, localPath)
+	var result detail.TranscriptResult
+	var err error
+	if language != "" {
+		if forced, supportsLanguage := w.inner.(whisperLanguageTranscriber); supportsLanguage {
+			result, err = forced.TranscribeAudioWithLanguage(ctx, localPath, language)
+		} else {
+			result, err = w.inner.TranscribeAudioWithDetection(ctx, localPath)
+		}
+	} else {
+		result, err = w.inner.TranscribeAudioWithDetection(ctx, localPath)
+	}
 	if err != nil {
 		// Release an abandoned build lease by invalidating the BUILDING
 		// row. Without this, a transient Whisper failure would make all
@@ -195,7 +217,14 @@ func (w *CachedWhisperTranscriber) readCached(ctx context.Context, entry *capcac
 	return result, nil
 }
 
-func whisperCacheKey(localPath, version string) (capcache.Key, bool) {
+// whisperLanguageTranscriber is the optional forced-decode capability of the
+// concrete adapter. The cache decorator forwards it when available; ports that
+// only implement detection keep working unchanged.
+type whisperLanguageTranscriber interface {
+	TranscribeAudioWithLanguage(ctx context.Context, localPath, language string) (detail.TranscriptResult, error)
+}
+
+func whisperCacheKey(localPath, version, language string) (capcache.Key, bool) {
 	file, err := os.Open(localPath)
 	if err != nil {
 		return capcache.Key{}, false
@@ -205,9 +234,17 @@ func whisperCacheKey(localPath, version string) (capcache.Key, bool) {
 	if _, err := io.Copy(hash, file); err != nil {
 		return capcache.Key{}, false
 	}
+	language = strings.TrimSpace(language)
+	if language == "" {
+		language = "auto"
+	}
+	params, err := json.Marshal(map[string]string{"format": "transcript_result", "language": language})
+	if err != nil {
+		return capcache.Key{}, false
+	}
 	return capcache.Key{
 		SourceSHA256: hex.EncodeToString(hash.Sum(nil)),
-		Operation:    "whisper", ParametersJSON: `{"format":"transcript_result"}`,
+		Operation:    "whisper", ParametersJSON: string(params),
 		ProcessorVersion: version,
 	}, true
 }

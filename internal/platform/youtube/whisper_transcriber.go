@@ -42,6 +42,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"strings"
 	"time"
 
 	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
@@ -139,6 +140,33 @@ func (a *WhisperTranscriberAdapter) TranscribeAudio(ctx context.Context, localPa
 // caller (AcquireService priority 5) checks `det.Text != ""`
 // before accepting the result.
 func (a *WhisperTranscriberAdapter) TranscribeAudioWithDetection(ctx context.Context, localPath string) (detail.TranscriptResult, error) {
+	return a.transcribe(ctx, localPath, "")
+}
+
+// TranscribeAudioWithLanguage forces the decode language instead of
+// relying on Whisper's auto-detection. It is the acquisition path's
+// repair tool for short dialect clips that auto-detect as a foreign
+// language: the caller states the language it knows the audio is in,
+// and the bridge passes `--language <tag>` to the helper.
+//
+// The returned DetectedLanguage is the language actually used to
+// decode (the forced tag), because that is the language of the text.
+// Confidence is nil for a forced decode: the helper's probability is
+// the unforced detection's, so publishing it as this track's language
+// confidence would re-introduce the very guess the caller overrode.
+func (a *WhisperTranscriberAdapter) TranscribeAudioWithLanguage(ctx context.Context, localPath, language string) (detail.TranscriptResult, error) {
+	language = strings.TrimSpace(language)
+	if language == "" {
+		return a.TranscribeAudioWithDetection(ctx, localPath)
+	}
+	normalized, err := asset.Normalize(language)
+	if err != nil {
+		return detail.TranscriptResult{}, fmt.Errorf("whisper.TranscribeAudioWithLanguage: invalid language %q: %w", language, err)
+	}
+	return a.transcribe(ctx, localPath, normalized)
+}
+
+func (a *WhisperTranscriberAdapter) transcribe(ctx context.Context, localPath, forcedLanguage string) (detail.TranscriptResult, error) {
 	if localPath == "" {
 		return detail.TranscriptResult{}, fmt.Errorf("whisper.TranscribeAudioWithDetection: localPath is empty")
 	}
@@ -149,7 +177,11 @@ func (a *WhisperTranscriberAdapter) TranscribeAudioWithDetection(ctx context.Con
 	execCtx, cancel := context.WithTimeout(ctx, a.defaultTimeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(execCtx, a.pythonBin, a.scriptPath, localPath)
+	args := []string{a.scriptPath, localPath}
+	if forcedLanguage != "" {
+		args = append(args, "--language", forcedLanguage)
+	}
+	cmd := exec.CommandContext(execCtx, a.pythonBin, args...)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
@@ -164,8 +196,11 @@ func (a *WhisperTranscriberAdapter) TranscribeAudioWithDetection(ctx context.Con
 
 	var res struct {
 		Text             string  `json:"text"`
+		Language         string  `json:"language"`
 		DetectedLanguage string  `json:"detected_language"`
+		LanguageForced   bool    `json:"language_forced"`
 		Confidence       float64 `json:"confidence"`
+		LanguageProb     float64 `json:"language_probability"`
 		DurationMs       int64   `json:"duration_ms"`
 		Cues             []struct {
 			StartMs int64  `json:"start_ms"`
@@ -181,11 +216,15 @@ func (a *WhisperTranscriberAdapter) TranscribeAudioWithDetection(ctx context.Con
 		return detail.TranscriptResult{}, fmt.Errorf("whisper: script error: %s", res.Error)
 	}
 
-	// Normalize the detected language. Empty input collapses
-	// to "und" via the canonical bcp47.Normalize helper
-	// (godlike/07 no-fake-availability: never silently
-	// substitute "en").
-	lang, nErr := asset.Normalize(res.DetectedLanguage)
+	// The language OF THE TEXT is `language` (the forced decode tag when
+	// one was requested, otherwise the detection). `detected_language` is
+	// the unforced guess and must never override the language the helper
+	// actually decoded with.
+	decodeLanguage := strings.TrimSpace(res.Language)
+	if decodeLanguage == "" {
+		decodeLanguage = res.DetectedLanguage
+	}
+	lang, nErr := asset.Normalize(decodeLanguage)
 	if nErr != nil {
 		lang = "und"
 	}
@@ -194,6 +233,20 @@ func (a *WhisperTranscriberAdapter) TranscribeAudioWithDetection(ctx context.Con
 	if res.Confidence > 0 {
 		c := res.Confidence
 		confPtr = &c
+	}
+	if forcedLanguage != "" || res.LanguageForced {
+		// A forced language is a caller assertion, not a detection. The
+		// helper still reports the unforced guess separately; keep it in
+		// the log but do not publish its probability as this track's
+		// language confidence.
+		if detected := strings.TrimSpace(res.DetectedLanguage); detected != "" && !strings.EqualFold(detected, lang) {
+			a.log.Warn("whisper: forced language differs from unforced detection",
+				zap.String("local_path", localPath),
+				zap.String("forced_language", lang),
+				zap.String("detected_language", detected),
+				zap.Float64("detected_probability", res.LanguageProb))
+		}
+		confPtr = nil
 	}
 
 	cues := make([]detail.TimedCue, len(res.Cues))

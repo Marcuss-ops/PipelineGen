@@ -156,6 +156,54 @@ print(json.dumps({"text": "", "detected_language": "und", "confidence": 0.0}))
 	}
 }
 
+func TestWhisperTranscriberAdapter_ForcedLanguagePassesFlagAndUsesDecodeLanguage(t *testing.T) {
+	// The stub asserts the adapter really passes --language; a silent drop
+	// would leave the backfill on auto-detect and recreate the poisoned
+	// es/hr/bn tracks this path exists to repair.
+	script := writeStubScript(t, `
+import json, sys
+argv = sys.argv[1:]
+assert "--language" in argv, argv
+assert argv[argv.index("--language") + 1] == "it", argv
+print(json.dumps({
+    "text": "ciao a tutti",
+    "language": "it",
+    "detected_language": "es",
+    "language_forced": True,
+    "confidence": 0.42,
+    "language_probability": 0.42,
+    "duration_ms": 4000,
+    "cues": [{"start_ms": 0, "end_ms": 1000, "text": "ciao a tutti"}],
+}))
+`)
+	adapter, err := NewWhisperTranscriberAdapter(WhisperTranscriberConfig{
+		PythonBin:  "python3",
+		ScriptPath: script,
+	}, zap.NewNop())
+	if err != nil {
+		t.Fatalf("NewWhisperTranscriberAdapter: %v", err)
+	}
+
+	tmpFile := filepath.Join(t.TempDir(), "clip.mp4")
+	if err := os.WriteFile(tmpFile, []byte("fake"), 0o644); err != nil {
+		t.Fatalf("write tmp file: %v", err)
+	}
+
+	res, err := adapter.TranscribeAudioWithLanguage(context.Background(), tmpFile, "it")
+	if err != nil {
+		t.Fatalf("expected nil error, got: %v", err)
+	}
+	if res.Text != "Ciao a tutti" {
+		t.Fatalf("expected Italian sentence-cased text, got: %q", res.Text)
+	}
+	if res.DetectedLanguage != "it" {
+		t.Fatalf("DetectedLanguage = %q, want the forced decode language 'it'", res.DetectedLanguage)
+	}
+	if res.Confidence != nil {
+		t.Fatalf("Confidence = %v, want nil: a forced language is not a detection", *res.Confidence)
+	}
+}
+
 func TestWhisperTranscriberAdapter_EmptyLocalPath(t *testing.T) {
 	log := zap.NewNop()
 	script := writeStubScript(t, `

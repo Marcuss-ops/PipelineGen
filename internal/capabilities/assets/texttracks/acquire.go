@@ -76,6 +76,15 @@ type WhisperPort interface {
 	TranscribeAudioWithDetection(ctx context.Context, localPath string) (detail.TranscriptResult, error)
 }
 
+// WhisperLanguagePort is the optional capability of a WhisperPort that can
+// force the decode language. It exists because auto-detect is not reliable on
+// short dialect clips: the backfill knows the source language it needs, and a
+// low-confidence foreign guess must not become the clip's original track.
+// Ports that do not implement it keep the historical auto-detect behaviour.
+type WhisperLanguagePort interface {
+	TranscribeAudioWithLanguage(ctx context.Context, localPath, language string) (detail.TranscriptResult, error)
+}
+
 // DrivePort is the narrow Drive read surface used only when the registered
 // local artifact is unavailable or unreadable.
 type DrivePort interface {
@@ -253,7 +262,7 @@ func (s *AcquireService) Acquire(ctx context.Context, cmd AcquireCommand) (*Acqu
 	// fails OR the returned text is empty, the chain is
 	// exhausted.
 	if s.whisper != nil && cmd.LocalPath != "" {
-		det, err := s.whisper.TranscribeAudioWithDetection(ctx, cmd.LocalPath)
+		det, forced, err := s.transcribeWhisper(ctx, cmd.LocalPath, cmd.Language)
 		if err != nil {
 			// godlike/07 diagnostics: wrap the inner error
 			// with %w (not %v) so operators can distinguish a
@@ -279,6 +288,7 @@ func (s *AcquireService) Acquire(ctx context.Context, cmd AcquireCommand) (*Acqu
 				zap.String("asset_id", cmd.AssetID),
 				zap.String("local_path", cmd.LocalPath),
 				zap.String("language", lang),
+				zap.Bool("language_forced", forced),
 				zap.Float64("confidence", confidenceValue(det.Confidence)))
 			return &AcquireResult{
 				AssetID:      cmd.AssetID,
@@ -299,6 +309,23 @@ func (s *AcquireService) Acquire(ctx context.Context, cmd AcquireCommand) (*Acqu
 		zap.String("local_path", cmd.LocalPath),
 		zap.String("video_id", cmd.VideoID))
 	return nil, ErrNoSourceAcquired
+}
+
+// transcribeWhisper is the single Whisper invocation point for acquisition.
+// When the caller declared a source language and the concrete port supports
+// it, the decode language is forced instead of auto-detected. The second
+// return value records which branch ran so logs never claim a forced decode
+// that did not happen.
+func (s *AcquireService) transcribeWhisper(ctx context.Context, localPath, language string) (detail.TranscriptResult, bool, error) {
+	language = strings.TrimSpace(language)
+	if language != "" {
+		if languagePort, ok := s.whisper.(WhisperLanguagePort); ok {
+			res, err := languagePort.TranscribeAudioWithLanguage(ctx, localPath, language)
+			return res, true, err
+		}
+	}
+	res, err := s.whisper.TranscribeAudioWithDetection(ctx, localPath)
+	return res, false, err
 }
 
 // confidenceValue safely dereferences a *float64 confidence

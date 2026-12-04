@@ -1,0 +1,599 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "contorno-compilation-carte-de-gennaro-v2-20261204",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "contorno-compilation-carte-de-gennaro-v2-20261204",
+      "project": "contorno-compilation-carte-de-gennaro-v2-20261204",
+      "title": "Le carte su Contorno e l’inchiesta De Gennaro: fatti e ipotesi",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, diretto, vivido e verificabile",
+      "style": "Niente teaser o gancio narrato in apertura: il video parte direttamente dai clip intro selezionati. Dopo l’intro alterna sempre una breve descrizione parlata in italiano e la clip integrale con audio originale. Ogni descrizione deve essere di 15–35 parole, concreta, variata e aderente alla trascrizione della clip; attribuisci le tesi a chi le formula, senza aggiungere fatti. Mantieni il ritmo della compilation e lascia parlare le persone nelle clip. Non affermare che Contorno fu arrestato per l’omicidio di De Gennaro: l’arresto del 1989 a San Nicola l’Arena riguardò un covo armato; la vicenda investigativa successiva è distinta. Le accuse della Procura e le ipotesi giornalistiche non sono sentenze. Dopo le compilation inserisci soltanto in chiusura l’epilogo lungo, in sei parti consecutive, orale e senza ripetere la cronologia.",
+      "intro": {
+        "clip_ids": [
+          "Ex1UOVTg8jE_main_01_part01",
+          "yt_3By8Vxp5VXM_564_705_v1",
+          "5cRQsL2cbuQ_main_04_part01",
+          "5cRQsL2cbuQ_main_06_part01",
+          "FCingV0B0iE_main_06_part01"
+        ],
+        "title": "Apertura — 5 estratti d’archivio su Totuccio Contorno",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 12000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Le carte su Contorno e l’inchiesta De Gennaro: fatti e ipotesi",
+        "source_text": "Compilation di estratti sulle carte, le testimonianze e l’inchiesta di Caltanissetta. L’arresto di Contorno del 1989 è una vicenda distinta dalle successive ipotesi di depistaggio. Le accuse della Procura e le letture giornalistiche non sono sentenze.\n\nCompilation documentaria su Salvatore Totuccio Contorno e sulle carte relative al caso Gianni De Gennaro. Contorno fu arrestato nel 1989 a San Nicola l’Arena; la vicenda riguardava il suo rientro in Sicilia, un covo armato e i rapporti con investigatori. Non fu arrestato per l’omicidio di De Gennaro. Gianni De Gennaro è morto nel novembre 2026 in circostanze descritte dalle autorità come suicidio apparente; l’inchiesta di Caltanissetta riguardava ipotesi di depistaggio sulla strage di via D’Amelio. Le accuse della Procura non sono una sentenza. Aggiornamento al 3 dicembre 2026: il 1° dicembre la Procura ha chiesto improcedibilità per morte nel procedimento cautelare relativo a De Gennaro; l’udienza sulle posizioni degli altri quattro indagati è fissata al 17 dicembre. Fonti di contesto: https://www.ansa.it/sicilia/notizie/2026/12/01/de-gennaro-pm-nisseni-chiedono-improcedibilita-per-morte-indagato_a002ee1c-34e0-4da2-bd23-5ce91aa23e9c.html ; https://www.senato.it/service/PDF/PDFServer/BGT/907394.pdf#page=4 ; https://www.rainews.it/amp/tgr/sicilia/video/2026/11/nuovi-documenti-sui-rapporti-con-la-barbera-del-pentito-contorno--2f0b6728-bd76-484a-8ae3-6006a27a8904.html",
+        "clip_ids": [
+          "yt_THUUsopcG8Q_3245_3304_v1",
+          "7BVZlFKYz3k_main_02_part01",
+          "7BVZlFKYz3k_main_04_part01",
+          "7BVZlFKYz3k_main_05_part01",
+          "7BVZlFKYz3k_main_07_part01",
+          "7BVZlFKYz3k_main_08_part01",
+          "7BVZlFKYz3k_main_10_part01",
+          "yt_JnW4YHHGGEo_0_97_v1",
+          "yt_JnW4YHHGGEo_171_273_v1",
+          "yt_JnW4YHHGGEo_273_344_v1",
+          "yt_JnW4YHHGGEo_344_436_v1",
+          "yt_1qjQUuvJAYE_344_518_v1",
+          "yt_1qjQUuvJAYE_518_624_v1",
+          "yt_3By8Vxp5VXM_1419_1582_v1",
+          "yt_Jt2DzyqVTw0_300_353_v1"
+        ],
+        "num_clips": 25,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2925,
+        "min_words": 2750,
+        "segments": [
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Estratto 01: Una borsa contenente atti riservati di De Gennaro viene rubata dall'auto del marito della sua collaboratr",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_3245_3304_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Estratto 01: Una borsa contenente atti riservati di De Gennaro viene rubata dall'auto del marito della sua collaboratr",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_3245_3304_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Estratto 02: L'intercettazione di Donatella Peruzzi e le carte nascoste",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_02_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Estratto 02: L'intercettazione di Donatella Peruzzi e le carte nascoste",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_02_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Estratto 03: Il suicidio di De Gennaro e l'accusa di depistaggio aggravato",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_04_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Estratto 03: Il suicidio di De Gennaro e l'accusa di depistaggio aggravato",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_04_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Estratto 04: Le due contestazioni dei PM e il mistero dell'Agenda Rossa",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_05_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Estratto 04: Le due contestazioni dei PM e il mistero dell'Agenda Rossa",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_05_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Estratto 05: La fuga di notizie attribuita a Michele Prestipino e il contatto Pacetto",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_07_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Estratto 05: La fuga di notizie attribuita a Michele Prestipino e il contatto Pacetto",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_07_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Estratto 06: La telefonata dei gamberoni tra Contorno e Pacetto prima dell'interrogatorio",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_08_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Estratto 06: La telefonata dei gamberoni tra Contorno e Pacetto prima dell'interrogatorio",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_08_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Estratto 07: L'ordinanza del GIP di Caltanissetta: rigetto dei domiciliari e cabina di regia",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_10_part01"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Estratto 07: L'ordinanza del GIP di Caltanissetta: rigetto dei domiciliari e cabina di regia",
+            "clip_ids": [
+              "7BVZlFKYz3k_main_10_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Estratto 08: Marco Travaglio commenta la lettera pubblicata dal Corriere della Sera, sostenendo che il suicidio non co",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_0_97_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Estratto 08: Marco Travaglio commenta la lettera pubblicata dal Corriere della Sera, sostenendo che il suicidio non co",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_0_97_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Estratto 09: Travaglio esprime perplessità sulle tempistiche del gesto estremo, avvenuto paradossalmente subito dopo l",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_171_273_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "Estratto 09: Travaglio esprime perplessità sulle tempistiche del gesto estremo, avvenuto paradossalmente subito dopo l",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_171_273_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Estratto 10: Analizzando il passaggio in cui De Gennaro afferma di aver obbedito a ordini anche contro la propria volo",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_273_344_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "Estratto 10: Analizzando il passaggio in cui De Gennaro afferma di aver obbedito a ordini anche contro la propria volo",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_273_344_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Estratto 11: La lettera elenca solo incarichi prestigiosi (Eurolink, Banca Popolare di Bari, Leonardo-Finmeccanica) ch",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_344_436_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-11",
+            "kind": "clip",
+            "topic": "Estratto 11: La lettera elenca solo incarichi prestigiosi (Eurolink, Banca Popolare di Bari, Leonardo-Finmeccanica) ch",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_344_436_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Estratto 12: Appena vinto nel 1994, Berlusconi e Previti tentarono di rimuovere De Gennaro dalla DIA mandandolo prefet",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_344_518_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-12",
+            "kind": "clip",
+            "topic": "Estratto 12: Appena vinto nel 1994, Berlusconi e Previti tentarono di rimuovere De Gennaro dalla DIA mandandolo prefet",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_344_518_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Estratto 13: Dopo essere sopravvissuto al governo Berlusconi grazie alle dimissioni di Scajola sul caso Biagi ed esser",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_518_624_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-13",
+            "kind": "clip",
+            "topic": "Estratto 13: Dopo essere sopravvissuto al governo Berlusconi grazie alle dimissioni di Scajola sul caso Biagi ed esser",
+            "clip_ids": [
+              "yt_1qjQUuvJAYE_518_624_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Estratto 14: Ricostruzione della sparizione della borsa di Borsellino in via D'Amelio per mano del carabiniere Arcangi",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1419_1582_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-14",
+            "kind": "clip",
+            "topic": "Estratto 14: Ricostruzione della sparizione della borsa di Borsellino in via D'Amelio per mano del carabiniere Arcangi",
+            "clip_ids": [
+              "yt_3By8Vxp5VXM_1419_1582_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Estratto 15: Bolzoni analizza lo strano furto di un borsone di documenti attribuito a “ladri molto particolari e infor",
+            "source_text": "Descrivi il contenuto di questo estratto usando solo la trascrizione e le parole effettivamente pronunciate. Scrivi una frase di 15–35 parole, varia e concreta; attribuisci con chiarezza ogni opinione o accusa alla persona che parla. Non aggiungere fatti o parole altrui e poi lascia spazio all’audio originale.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_300_353_v1"
+            ],
+            "target_words": 25,
+            "min_words": 15,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-15",
+            "kind": "clip",
+            "topic": "Estratto 15: Bolzoni analizza lo strano furto di un borsone di documenti attribuito a “ladri molto particolari e infor",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_300_353_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "epilogo-finale-1",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 1 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Apri la coda tornando al 26 maggio 1989 e a San Nicola l’Arena: ricostruisci ciò che le fonti attestano sull’arresto e separalo dalle ipotesi successive sul rientro di Contorno. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-2",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 2 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Approfondisci i rapporti con gli investigatori e le versioni circolate sul rientro in Sicilia. Distingui documenti, testimonianze e ricostruzioni giornalistiche; non collegare l’arresto all’omicidio di De Gennaro. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-3",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 3 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Passa al procedimento di Caltanissetta: spiega che cosa contestava la Procura a De Gennaro e che cosa decise il GIP sulla richiesta di arresti domiciliari, senza presentare l’accusa come sentenza. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-4",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 4 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Aggiorna il quadro alla richiesta di improcedibilità per morte presentata il 1° dicembre 2026 e all’udienza del 17 dicembre sulle posizioni degli altri quattro indagati. Attribuisci date e passaggi alle fonti. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-5",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 5 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Esamina con calma le domande che le carte lasciano aperte sui contatti e sugli spostamenti di Contorno. Spiega quali elementi risultano documentati e quali restano ipotesi o dichiarazioni da verificare. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          },
+          {
+            "id": "epilogo-finale-6",
+            "kind": "outro",
+            "topic": "Epilogo finale, parte 6 di 6 — Totuccio Contorno: l’arresto del 1989 e le carte sul caso De Gennaro",
+            "source_text": "Chiudi distinguendo con nettezza l’arresto storico di Contorno, le accuse del procedimento e ciò che non è stato accertato. Lascia una conclusione sobria sulle domande ancora aperte, senza insinuare colpevolezze. Scrivi circa 425 parole in un unico paragrafo di italiano parlato, ritmo naturale e frasi di lunghezza variata. Questa è una delle sei parti consecutive dell’epilogo finale: sviluppa solo il fuoco indicato, non ripetere la cronologia già narrata, attribuisci ogni accusa e non aggiungere fatti. Niente teaser, domanda retorica o nuovo gancio: il video è già alla sua conclusione.",
+            "target_words": 425,
+            "min_words": 400,
+            "max_words": 500
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "de-gennaro-contorno-carte-compilation-v2-20261204",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          }
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "outro": {
+        "clip_ids": [
+          "yt_pR91fQFxIy8_1582_1654_v1"
+        ],
+        "title": "Coda visiva muta — carte e domande ancora aperte",
+        "playback": {
+          "audio_mode": "silence",
+          "source_in_ms": 0,
+          "source_out_ms": 12000
+        }
+      }
+    }
+  ],
+  "final_job": true
+}

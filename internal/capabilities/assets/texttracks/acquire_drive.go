@@ -6,6 +6,8 @@ import (
 	detail "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	"io"
 	"os"
+
+	"go.uber.org/zap"
 )
 
 func (s *AcquireService) acquireFromDrive(ctx context.Context, cmd AcquireCommand) (*AcquireResult, error) {
@@ -27,13 +29,18 @@ func (s *AcquireService) acquireFromDrive(ctx context.Context, cmd AcquireComman
 	if err := f.Close(); err != nil {
 		return nil, fmt.Errorf("close Drive temp file: %w", err)
 	}
-	transcript, err := s.whisper.TranscribeAudioWithDetection(ctx, path)
+	transcript, forced, err := s.transcribeWhisper(ctx, path, cmd.Language)
 	if err != nil {
 		return nil, fmt.Errorf("transcribe Drive clip: %w", err)
 	}
 	if transcript.Text == "" {
 		return nil, ErrNoSourceAcquired
 	}
+	s.log.Info("acquire: Drive Whisper (priority 2.5)",
+		zap.String("asset_id", cmd.AssetID),
+		zap.String("language", transcript.DetectedLanguage),
+		zap.Bool("language_forced", forced),
+		zap.Int("cues", len(transcript.Cues)))
 	return &AcquireResult{
 		AssetID:      cmd.AssetID,
 		PlainText:    transcript.Text,

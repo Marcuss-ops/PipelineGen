@@ -1,6 +1,6 @@
 # Ticket errori job video Contorno — 2026-12-04
 
-Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `RENDERING_VIDEO` per le tracce sottotitoli; il v10 arresto è fallito a `GENERATING_SCENE_TEXT` (ticket 19). Il v11 arresto è in esecuzione e il v11 carte è pronto; i fix strutturali sono descritti nei ticket 14–20. Script e voiceover sono riutilizzabili.
+Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `RENDERING_VIDEO` per le tracce sottotitoli; il v10 arresto è fallito a `GENERATING_SCENE_TEXT` (ticket 19). I v10/v11 hanno completato il render tecnico, ma il formato editoriale non corrisponde alla compilation richiesta (ticket 22, rerun in lavorazione); il v11 arresto ha anche un problema di groundedness (ticket 21). Le 6 clip con ASR misdetected sono state riparate in `it` (ticket 20 e 23). Script e voiceover restano riutilizzabili.
 
 - [01-v1-outro-350words.md](01-v1-outro-350words.md)
 - [02-v2-narration-100words.md](02-v2-narration-100words.md)
@@ -25,3 +25,6 @@ Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `
 - [20-backfill-lingua-rilevata.md](20-backfill-lingua-rilevata.md)
 - [20-v10-carte-narrazione-ripetitiva.md](20-v10-carte-narrazione-ripetitiva.md)
 - [21-v11-arresto-narrazione-non-affidabile.md](21-v11-arresto-narrazione-non-affidabile.md)
+- [22-v10-v11-formato-compilation-errato.md](22-v10-v11-formato-compilation-errato.md)
+- [23-backfill-lingua-forzata-e-nil-source.md](23-backfill-lingua-forzata-e-nil-source.md)
+- [23-v2-epilogo-sotto-il-minimo.md](23-v2-epilogo-sotto-il-minimo.md)

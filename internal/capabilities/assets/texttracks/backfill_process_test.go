@@ -171,6 +171,41 @@ func TestProcessAsset_ReadyTranscriptWithoutCuesReacquires(t *testing.T) {
 	}
 }
 
+// TestProcessAsset_AcquiredSourceIsPropagatedToMaterialize pins the regression
+// where lookupBackfillSource shadowed the acquired track and fell through with
+// the original nil: the save succeeded, then ProcessAsset dereferenced nil.
+func TestProcessAsset_AcquiredSourceIsPropagatedToMaterialize(t *testing.T) {
+	ctx := context.Background()
+	repo := newFakeRepo()
+	ob := &fakeOutbox{}
+
+	m := newTestMaterializer(t, repo, &fakeTranslator{}, ob, "en", []string{"en", "it"}, "model-v1", "prompt-v1")
+	subs := &stubSubtitles{}
+	whisp := &stubWhisper{result: detail.TranscriptResult{
+		Text:             "acquired text",
+		DetectedLanguage: "en",
+		Cues:             []detail.TimedCue{{StartMs: 0, EndMs: 1000, Text: "acquired text"}},
+	}}
+	svc := newProcessAssetService(t, repo, m, subs, whisp)
+
+	res, err := svc.ProcessAsset(ctx, processAssetItem(), processAssetOptions())
+	if err != nil {
+		t.Fatalf("ProcessAsset: %v", err)
+	}
+	if res.Err != "" {
+		t.Fatalf("an acquired source must be usable; got err=%q", res.Err)
+	}
+	if !res.SourceAcquired {
+		t.Fatal("SourceAcquired must be true when the Whisper chain filled the gap")
+	}
+	if !res.SourceReady {
+		t.Fatal("the acquired source must be reported READY")
+	}
+	if len(res.CreatedLangs) == 0 {
+		t.Fatal("the acquired source must reach the materializer and produce the target language")
+	}
+}
+
 // TestProcessAsset_NoSourceUsesTheChainAndReportsFailure pins the third shape:
 // no track at all, and a failing chain, must be reported as no-source rather
 // than silently succeeding.
