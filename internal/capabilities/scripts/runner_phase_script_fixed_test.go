@@ -448,6 +448,15 @@ func TestLaunchFixedMediaRenders_DispatchesEveryClipPerLanguage(t *testing.T) {
 	if len(inputs) != 6 {
 		t.Fatalf("dispatched %d fixed renders, want 6 (3 clips x 2 languages)", len(inputs))
 	}
+	// Every fixed-media unit must carry its own playback window. Without
+	// MaxDurationMS the worker renders the whole source clip and the
+	// final-job duration check rejects the certified render (V1 intro:
+	// 9 s requested, 46 s produced).
+	for _, in := range inputs {
+		if in.MaxDurationMS != 5_000 {
+			t.Fatalf("fixed render %q/%s window = %dms, want the 5000ms clip playback window", in.ClipID, in.Language, in.MaxDurationMS)
+		}
+	}
 }
 
 // TestExpectedRenderUnitsCountsFixedMultilingualFanout certifies the

@@ -400,6 +400,18 @@ func RebuildFixedMediaTiming(scene *contract.Scene) error {
 			return fmt.Errorf("clip %s has no resolved source window", clip.ID)
 		}
 		windowUS := (clip.SourceOutMS - clip.SourceInMS) * 1000
+		// A silent fixed section carries no audio intent, so the clip window
+		// may still be the whole physical asset (or be re-hydrated from the
+		// catalog at full length). The authored source_out_ms is authoritative:
+		// without this clamp the outro can claim a 53s canonical duration while
+		// the render is bounded to its 12s window, and the final job rejects
+		// the mismatch. A zero source_out_ms keeps the complete-clip sentinel,
+		// so only an explicit window is applied here.
+		if scene.FixedPlayback != nil && scene.FixedPlayback.SourceOutMS > scene.FixedPlayback.SourceInMS {
+			if policyUS := (scene.FixedPlayback.SourceOutMS - scene.FixedPlayback.SourceInMS) * 1000; policyUS > 0 && policyUS < windowUS {
+				windowUS = policyUS
+			}
+		}
 		if !silent {
 			matched := false
 			for i := range scene.AudioIntents {

@@ -68,9 +68,15 @@ func (r *Runner) launchFixedMediaRenders(
 					SourceLanguage: req.SourceLanguage, SourceText: sourceText,
 					ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,
 					ClipDurationMS: clipDurationMS, Render: sceneRenderSpec(req, unit.Scene),
-					FixedMedia: true,
-					OnRendered: sink.OnRendered,
-					OnFailed:   sink.OnFailed,
+					// A fixed section carries its own playback window (source_in_ms /
+					// source_out_ms). Bound the worker to THAT window: without it
+					// the worker renders the whole source clip and the final-job
+					// duration check rejects the certified render (V1 intro: 9 s
+					// requested, 46 s produced).
+					MaxDurationMS: clipDurationMS,
+					FixedMedia:    true,
+					OnRendered:    sink.OnRendered,
+					OnFailed:      sink.OnFailed,
 				}); err != nil {
 					// A fixed-media unit that cannot even be enqueued is a failed
 					// unit, never a silently missing render: report it through the

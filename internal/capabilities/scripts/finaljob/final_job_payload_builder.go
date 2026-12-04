@@ -251,10 +251,27 @@ func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.Timeli
 		return fmt.Errorf("fixed scene %q has no clip assets", segment.ID)
 	}
 	remainingMS := (segment.DurationUS + 999) / 1000
+	// The compiled timeline can still carry the whole physical asset for a
+	// silent fixed section (no audio intent to clamp it), while the local
+	// scene owns its authored playback window. That policy is the sealed
+	// authority (it is what the localized render was bounded to): never
+	// request more fixed video than the authored cut, or a 12s outro asks for
+	// the 53s source asset and the final job rejects the certified render.
+	// The policy window applies per bound clip, so the section total is the
+	// window times the number of clips.
+	authoredWindowMS := finalJobFixedPlaybackWindowMS(localScene)
+	if authoredWindowMS > 0 {
+		if authoredTotalMS := authoredWindowMS * int64(len(fixedClips)); authoredTotalMS > 0 && authoredTotalMS < remainingMS {
+			remainingMS = authoredTotalMS
+		}
+	}
+	if localScene.ExecutionMode.IsFixedMedia() && localScene.DurationMS > 0 && localScene.DurationMS < remainingMS {
+		remainingMS = localScene.DurationMS
+	}
 	if remainingMS <= 0 {
 		return fmt.Errorf("fixed scene %q has no positive canonical duration", segment.ID)
 	}
-	for _, fixed := range fixedClips {
+	for i, fixed := range fixedClips {
 		if remainingMS <= 0 {
 			break
 		}
@@ -266,6 +283,12 @@ func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.Timeli
 		if fixed.DurationUS > 0 {
 			requestedWindowMS = (fixed.DurationUS + 999) / 1000
 		}
+		if authoredWindowMS > 0 && (requestedWindowMS <= 0 || requestedWindowMS > authoredWindowMS) {
+			requestedWindowMS = authoredWindowMS
+		}
+		if requestedWindowMS > remainingMS {
+			requestedWindowMS = remainingMS
+		}
 		asset, err := resolveFinalJobFixedMediaAsset(b.ctx, b.resolver, b.result, segment.ID, fixed.AssetID, b.renderLanguage, requestedWindowMS)
 		if err != nil {
 			return fmt.Errorf("resolve intro clip %s: %w", fixed.AssetID, err)
@@ -275,9 +298,19 @@ func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.Timeli
 			return fmt.Errorf("fixed intro/outro clip %q has no certified physical duration", fixed.AssetID)
 		}
 		sceneMS := min(durationMS, remainingMS)
-		if fixed.DurationUS > 0 {
-			requestedMS := (fixed.DurationUS + 999) / 1000
-			sceneMS = min(sceneMS, requestedMS)
+		if requestedWindowMS > 0 {
+			sceneMS = min(sceneMS, requestedWindowMS)
+		}
+		// A localized render is frame/packet rounded: a clip whose physical
+		// duration is a few ms short of its requested window still belongs to
+		// that window. Extend the LAST fixed clip to the canonical remainder
+		// (within the same 50 ms tolerance the fixed-media asset check uses)
+		// instead of failing the final job; otherwise the video would
+		// accumulate a shortfall against the canonical audio timeline.
+		if i == len(fixedClips)-1 {
+			if shortfall := remainingMS - sceneMS; shortfall > 0 && shortfall <= finalJobFixedClipDurationToleranceMS {
+				sceneMS = remainingMS
+			}
 		}
 		if fixed.SourceInUS > 0 {
 			asset["source_in_ms"] = fixed.SourceInUS / 1000
@@ -300,6 +333,21 @@ func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.Timeli
 		return fmt.Errorf("fixed scene %q clips are %dms shorter than its canonical duration", segment.ID, remainingMS)
 	}
 	return nil
+}
+
+// finalJobFixedPlaybackWindowMS returns the authored per-clip playback window
+// of a protected fixed-media scene. The physical asset can be much longer than
+// the authored cut (a 12s outro pulled from a 53s source), so the policy — not
+// the catalog duration — is the honest target for the certified localized
+// render. A zero window keeps the complete-clip sentinel.
+func finalJobFixedPlaybackWindowMS(scene contract.Scene) int64 {
+	if scene.FixedPlayback != nil && scene.FixedPlayback.SourceOutMS > scene.FixedPlayback.SourceInMS {
+		return scene.FixedPlayback.SourceOutMS - scene.FixedPlayback.SourceInMS
+	}
+	if scene.Clip != nil && scene.Clip.SourceOutMS > scene.Clip.SourceInMS {
+		return scene.Clip.SourceOutMS - scene.Clip.SourceInMS
+	}
+	return 0
 }
 
 func (b *finalJobSceneBuilder) appendStockPoolScene(segment capabilityaudio.TimelineSegment, localScene contract.Scene, appendText bool) error {
