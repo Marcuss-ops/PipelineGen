@@ -1,6 +1,6 @@
 # Objectstore: pin dei font non attivo sull'immagine in esecuzione
 
-**Status:** IN PROGRESS — rollback retention da applicare senza job attivi
+**Status:** MITIGATED — retention disabilitata a runtime; pin ancora assente
 **Priority:** P1
 **Area:** Objectstore / retention / font condivisi
 **Observed:** 2026-12-04
@@ -56,3 +56,17 @@ Scegliere una delle due strade, dopo la consegna del job v2d:
    pin e la retention referenced sono realmente attivi.
 
 Nessun riavvio dell'objectstore è stato fatto durante il job v2d.
+
+## Mitigazione runtime applicata (2026-12-04 14:26)
+
+Non essendo disponibile `sudo` senza password, `/etc/pipelinegen/objectstore.env`
+non è stato modificato. Il container è stato ricreato con un override compose
+temporaneo (`/tmp/objectstore-no-retention.yaml`) che imposta a vuoto
+`OBJECTSTORE_MAX_AGE` e `OBJECTSTORE_MAX_BYTES`. Il log di avvio riporta
+`retention: disabled`; `/health` risponde 200 e il volume è preservato.
+
+Questa mitigazione vale finché il container non viene ricreato senza l'override.
+Il rollback persistente richiede root su `/etc/pipelinegen/objectstore.env`
+(commentare le due variabili) oppure il deploy dell'immagine nuova con
+`OBJECTSTORE_REFERENCED`. Il pin `OBJECTSTORE_PINNED_KEYS` resta ignorato
+dall'immagine vecchia.

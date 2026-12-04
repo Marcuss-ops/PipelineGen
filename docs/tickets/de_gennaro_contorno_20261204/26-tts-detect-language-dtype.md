@@ -1,6 +1,6 @@
 # TTS Remy: verifica lingua in 503 per `detect_language` su path
 
-**Status:** FIXED in codice (`dda5ea95b`) — deploy post-consegna v2e
+**Status:** CLOSED — fix attivo; v2e ha usato Remy senza fallback
 **Priority:** P1
 **Area:** TTS / Edge bridge / voice language verification
 **Observed:** 2026-12-04
@@ -41,8 +41,8 @@ prima dell'ottimizzazione. Verificato con un modello finto che solleva
 l'eccezione reale: il fallback restituisce `{"language": "it",
 "probability": 0.91}`. La suite `gencore` e `go build ./...` restano verdi.
 
-## Limite operativo
+## Esito (2026-12-04 14:23)
 
-Il job v2d è in esecuzione sul processo bridge avviato prima del fix: continuerà
-a usare il fallback Diego. Il fix diventa attivo al prossimo riavvio del
-servizio, dopo la consegna del job, per non interrompere la sintesi in corso.
+Il servizio è stato riavviato con il binario `dda5ea95b` alle 14:13:20. Il job
+v2e ha sintetizzato tutte le scene con `fr-FR-RemyMultilingualNeural`, senza
+503 e senza fallback Diego; la consegna è riuscita.

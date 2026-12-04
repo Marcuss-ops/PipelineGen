@@ -4,6 +4,8 @@ Ogni job fallito ha un ticket Markdown individuale. I job v8/v9 sono falliti a `
 
 **Consegna 2026-12-04 14:23:** il video “Totuccio Contorno — il rientro e l’arresto del 1989” è stato consegnato dal job `job_1796393655777275235_69f7167a` (v2e): [file Drive](https://drive.google.com/file/d/1-3x2a5qctIdRKG9jJAznQQF8XfDNog75/view?usp=drivesdk), 35:05, 728 MB. Il v2d era fallito per 11 ms di finestra audio (ticket 28); il v2e ha corretto il payload. Il job “carte” resta da lanciare.
 
+**Infrastruttura:** il binario attivo è `dda5ea95b` (build 14:12:41, `git_dirty:false`). Il fix TTS Remy è attivo e usato dal v2e (ticket 26 chiuso). La retention objectstore è disabilitata a runtime per proteggere i font; il pin resta da attivare con l’immagine nuova (ticket 27).
+
 - [01-v1-outro-350words.md](01-v1-outro-350words.md)
 - [02-v2-narration-100words.md](02-v2-narration-100words.md)
 - [03-v2b-outro-500words.md](03-v2b-outro-500words.md)
