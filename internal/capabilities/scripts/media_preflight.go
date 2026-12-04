@@ -92,23 +92,23 @@ type FixedSectionPreflight struct {
 }
 
 type MediaPreflightInput struct {
-	ClipIDs           []string
-	FixedClips        []FixedClipPreflight
-	FixedSections     []FixedSectionPreflight
-	ClipProber        ClipPreflighter
+	ClipIDs       []string
+	FixedClips    []FixedClipPreflight
+	FixedSections []FixedSectionPreflight
+	ClipProber    ClipPreflighter
 	// SubtitlesEnabled/SubtitleLanguages arm the timed-subtitle gate. A run
 	// that does not burn subtitles leaves both empty and pays no extra probe.
-	SubtitlesEnabled  bool
-	SubtitleLanguages []string
+	SubtitlesEnabled   bool
+	SubtitleLanguages  []string
 	ClipSubtitleProber ClipSubtitleProber
-	ClipAudioSource   contract.ClipAudioAssetSource
-	MixPolicy         capabilityaudio.AudioMixPolicy
-	BGMIDs            []string
-	SFXIDs            []string
-	AudioAssetSource  contract.AudioAssetSource
-	RenderEnabled     bool
-	WatermarkAssetID  string
-	WatermarkResolver ClipPreflighter
+	ClipAudioSource    contract.ClipAudioAssetSource
+	MixPolicy          capabilityaudio.AudioMixPolicy
+	BGMIDs             []string
+	SFXIDs             []string
+	AudioAssetSource   contract.AudioAssetSource
+	RenderEnabled      bool
+	WatermarkAssetID   string
+	WatermarkResolver  ClipPreflighter
 	// BackgroundAssetID is probed only when background.mode=asset — the
 	// materialized background layer is a render requirement like the
 	// watermark, so a missing asset fails the run before any LLM/TTS work.
