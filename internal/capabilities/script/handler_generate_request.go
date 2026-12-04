@@ -46,6 +46,7 @@ import (
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/submission"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/usecase/gencore"
 )
@@ -254,6 +255,37 @@ func validateIdempotencyKey(c *gin.Context) (string, bool) {
 	return idempotencyKey, true
 }
 
+// bindGenerateEnvelopeForSubmit is the submit-path counterpart of the
+// preflight semantic gate. The preflight collects payloadcheck findings in its
+// 422 report; /generate used to accept the same envelope because it only ran
+// the structural validator. Applying the same findings here closes that seam
+// before any LLM/TTS/render spend.
+//
+// It is deliberately separate from bindGenerateEnvelope: preflight must build
+// its full report (including the per-clip asset checks) instead of failing at
+// the binding boundary.
+func bindGenerateEnvelopeForSubmit(c *gin.Context, validator *gencore.PayloadValidator) (*scriptpkg.GenerationEnvelopeV2, bool) {
+	env, ok := bindGenerateEnvelope(c, validator)
+	if !ok {
+		return nil, false
+	}
+	findings := payloadcheck.SubmissionErrors(env)
+	if len(findings) == 0 {
+		return env, true
+	}
+	c.JSON(http.StatusUnprocessableEntity, gin.H{
+		"ok": false,
+		"error": gin.H{
+			"code":      "SEMANTIC_VALIDATION_FAILED",
+			"message":   strings.Join(findings, "; "),
+			"stage":     "request.validation",
+			"retryable": false,
+			"extra":     gin.H{"errors": findings},
+		},
+	})
+	return nil, false
+}
+
 // buildGenerateCommand binds the envelope, runs the validator, and
 // validates the idempotency header. It returns a submission command
 // and an success flag. On failure it writes the canonical HTTP error
@@ -267,8 +299,9 @@ func buildGenerateCommand(
 	c *gin.Context,
 	validator *gencore.PayloadValidator,
 ) (submission.GenerateCommand, bool) {
-	// Step 1: bind envelope + run validator (writes its own errors).
-	env, ok := bindGenerateEnvelope(c, validator)
+	// Step 1: bind envelope + run validator + apply the submission semantic
+	// gate (writes its own errors).
+	env, ok := bindGenerateEnvelopeForSubmit(c, validator)
 	if !ok {
 		return submission.GenerateCommand{}, false
 	}
