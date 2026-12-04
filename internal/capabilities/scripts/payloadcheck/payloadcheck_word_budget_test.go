@@ -125,6 +125,31 @@ func TestSubmissionWarningsDropsBlockedBudget(t *testing.T) {
 	}
 }
 
+// TestSubmissionErrorsPinsTheSmallModelTargetCeiling pins the 220-word comfort
+// ceiling that refused the V3 trilogy payload. The delivered epilogue shape
+// uses exactly 220 words and must pass; one word more is refused before the
+// run, on both the archive lint and the submit gate.
+func TestSubmissionErrorsPinsTheSmallModelTargetCeiling(t *testing.T) {
+	trilogy := func(target int) *scriptpkg.GenerationEnvelopeV2 {
+		return wordBudgetEnvelope("gemma4:e4b", scriptpkg.ScriptSegment{
+			ID: "epilogo-finale-01", Kind: "narration",
+			TargetWords: target, MinWords: 130, MaxWords: 270,
+		})
+	}
+	if errs := SubmissionErrors(trilogy(220)); len(errs) != 0 {
+		t.Fatalf("the delivered 220-word V3 epilogue must pass the submit gate: %v", errs)
+	}
+	for _, target := range []int{221, 240} {
+		errs := SubmissionErrors(trilogy(target))
+		if len(errs) != 1 || !strings.Contains(errs[0], "SEGMENT_TARGET_TOO_LARGE") || !strings.Contains(errs[0], "ceiling 220") {
+			t.Fatalf("target %d = %v, want SEGMENT_TARGET_TOO_LARGE naming the 220 ceiling", target, errs)
+		}
+		if warnings := SemanticWarnings(trilogy(target)); len(warnings) != 1 || !strings.Contains(warnings[0], "SEGMENT_TARGET_TOO_LARGE") {
+			t.Fatalf("archive lint target %d = %v, want SEGMENT_TARGET_TOO_LARGE", target, warnings)
+		}
+	}
+}
+
 func TestSemanticWarningsIgnoresNonSmallModel(t *testing.T) {
 	env := wordBudgetEnvelope("qwen2.5:32b",
 		scriptpkg.ScriptSegment{ID: "contesto-01", TargetWords: 70, MinWords: 65, MaxWords: 80},
