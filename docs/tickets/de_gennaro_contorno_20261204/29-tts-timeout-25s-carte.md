@@ -40,10 +40,16 @@ falliti con `scene ready coordinator missing scene 0` (ticket 30) e il job è
 finito in dead letter. La causa root resta il timeout del chunk; il retry non
 ha potuto ritentarlo.
 
+## Recidiva job v2e (2026-12-04 14:46)
+
+Il nuovo job `job_1796395466480460823_bf0f301d` ha riprodotto lo stesso timeout
+su `contesto-15` ed `epilogo-finale-01/02/03` (retry 1). Il job usa le cache
+testuali e audio già prodotte dal v2d, ma il carico TTS resta saturo. Il nuovo
+run evita il checkpoint difettoso del v2d; per il mismatch lingua vedere il
+ticket 31.
+
 ## Prossimi passi
 
 - Correggere il retry del coordinator (ticket 30) prima di rilanciare.
 - Ridurre la concorrenza TTS, spezzare ulteriormente i chunk dell’epilogo o
   alzare il budget per tentativo.
-- Il job carte v2e è già in corso; per il nuovo errore lingua vedere il
-  ticket 31.

@@ -29,6 +29,12 @@ Il retry riparte da `scene_ready_wait` senza ricostruire lo stato del
 coordinator delle scene; la scena 0 non è presente e il controllo fallisce
 subito. Il job consuma i retry senza eseguire una nuova generazione.
 
+## Azione nel job v2e
+
+Il payload v2e avvia un nuovo run mantenendo clip e struttura, così il
+checkpoint difettoso del v2d non viene riutilizzato. Questa è una mitigazione
+operativa, non la correzione del retry.
+
 ## Prossimi passi
 
 - Ricostruire/resetare lo stato del coordinator prima di rientrare in

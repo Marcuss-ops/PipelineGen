@@ -18,8 +18,8 @@ voice language mismatch after 3 synthesis attempts:
 expected it, detected fr (0.99)
 ```
 
-Scene osservate: `contesto-01` (fr 0.99) e `contesto-09` (fr 0.97). Dopo tre
-tentativi il provider usa il fallback:
+Scene osservate: `contesto-01` (fr 0.99), `contesto-09` (fr 0.97) e
+`contesto-14` (fr 0.99). Dopo tre tentativi il provider usa il fallback:
 
 ```text
 voiceover TTS primary voice failed; fallback voice succeeded
