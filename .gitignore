@@ -157,6 +157,9 @@ server.log
 # Generated Assets / Scratch
 # ============================================
 tmp_asset_read/
+# Local copy the submit script builds next to the worktree; it carries its own
+# .git, so without this rule the verify fingerprint tries to sha256 a directory.
+.submit-*/
 Crociata/
 Epica Medievale/
 Notte Gotica/
