@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Vince McMahon — Scene 4 — editorial reenactment",
+  "filename": "vince-mcmahon-scene-04-live-show.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:vince-mcmahon:scene-4",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/vince-mcmahon-scene-04-live-show.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Vince McMahon",
+    "person:vince-mcmahon",
+    "scene-4",
+    "vince-mcmahon",
+    "professional wrestling live show; stadium audience; ring; WWE entertainment history",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-4",
+    "title": "Vince McMahon — Scene 4 — editorial reenactment",
+    "description": "WWE as live entertainment and family performance. Editorial reenactment, not archival.",
+    "category": "professional wrestling live show; stadium audience; ring; WWE entertainment history",
+    "detected_entities": [
+      "Vince McMahon",
+      "person:vince-mcmahon"
+    ],
+    "canonical_entity_id": "person:vince-mcmahon",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic first-person POV from the stadium audience at a huge professional wrestling event, a brightly lit ring beneath a dramatic entrance ramp, fans cheering, theatrical spectacle, no identifiable wrestlers, no WWE marks, no readable banners, realistic live-event photography, not a specific broadcast frame.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

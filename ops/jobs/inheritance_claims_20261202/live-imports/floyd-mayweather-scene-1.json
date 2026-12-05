@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Floyd Mayweather — Scene 1 — editorial reenactment",
+  "filename": "floyd-mayweather-scene-01-olympic-amateur.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:floyd-mayweather:scene-1",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/floyd-mayweather-scene-01-olympic-amateur.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Floyd Mayweather",
+    "person:floyd-mayweather",
+    "scene-1",
+    "floyd-mayweather",
+    "Mayweather family boxing history; 1996 Atlanta Olympics; Olympic bronze; professional debut and titles",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-1",
+    "title": "Floyd Mayweather — Scene 1 — editorial reenactment",
+    "description": "Mayweather at the 1996 Atlanta Olympics and his amateur boxing roots. Editorial reenactment, not archival.",
+    "category": "Mayweather family boxing history; 1996 Atlanta Olympics; Olympic bronze; professional debut and titles",
+    "detected_entities": [
+      "Floyd Mayweather",
+      "person:floyd-mayweather"
+    ],
+    "canonical_entity_id": "person:floyd-mayweather",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic historical editorial reenactment, 16:9. A young Black American amateur boxer at the 1996 Atlanta Olympics, seen from behind near the ropes before a bout, plain red-white-blue amateur boxing uniform with no logos, coach in the corner, arena lights and blurred crowd, period-accurate mid-1990s details, grounded sports photography. Inspired by Floyd Mayweather but not a documentary likeness. No readable text or scoreboards, no archival claim.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

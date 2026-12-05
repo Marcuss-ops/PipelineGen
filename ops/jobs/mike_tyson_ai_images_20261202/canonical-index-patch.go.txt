@@ -1,0 +1,54 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"time"
+
+	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cli"
+	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
+)
+
+type item struct {
+	AssetID string   `json:"asset_id"`
+	Source  string   `json:"source"`
+	SHA256  string   `json:"sha256"`
+	SceneID string   `json:"scene_id"`
+	Name    string   `json:"name"`
+	Category string  `json:"category"`
+	Text    string   `json:"search_text"`
+	Tags    []string `json:"tags"`
+	Metadata map[string]any `json:"metadata"`
+}
+
+func main() {
+	input := flag.String("input", "", "JSON array of canonical image metadata patches")
+	flag.Parse()
+	if *input == "" { fatal("--input is required") }
+	raw, err := os.ReadFile(*input); if err != nil { fatal("read input: %v", err) }
+	var items []item; if err := json.Unmarshal(raw, &items); err != nil { fatal("decode input: %v", err) }
+	cfg, log, cleanup, err := cli.AppLogger(); if err != nil { fatal("config: %v", err) }; defer cleanup()
+	root, _, rootCleanup, err := wiring.InitComposition(cfg, log); if err != nil { fatal("init composition: %v", err) }; defer rootCleanup()
+	writer := root.CanonicalAssetWriter; if writer == nil { fatal("canonical asset writer unavailable") }
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute); defer cancel()
+	for _, it := range items {
+		tags, _ := json.Marshal(it.Tags)
+		meta, _ := json.Marshal(it.Metadata)
+		updated := time.Now().UTC().Format(time.RFC3339Nano)
+		patch := persistence.AssetPatch{
+			AssetID: it.AssetID, Name: &it.Name, Category: &it.Category,
+			Tags: ptr(string(tags)), SearchText: &it.Text, MetadataPatchJSON: ptr(string(meta)), UpdatedAt: &updated,
+			RequestIndex: true, Source: it.Source, MediaType: "image", SourceVersion: it.SHA256,
+			EventKeySuffix: ":mike-tyson-ai-images-20261202:metadata-v2",
+		}
+		if err := writer.PatchAsset(ctx, patch); err != nil { fatal("patch %s: %v", it.AssetID, err) }
+		fmt.Printf("queued %s %s\n", it.SceneID, it.AssetID)
+	}
+}
+
+func ptr(s string) *string { return &s }
+func fatal(format string, args ...any) { fmt.Fprintf(os.Stderr, format+"\n", args...); os.Exit(1) }

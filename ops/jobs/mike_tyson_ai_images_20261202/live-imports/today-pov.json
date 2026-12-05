@@ -1,0 +1,39 @@
+{
+  "kind": "image",
+  "name": "Mike Tyson — scene-5 — today-pov reenactment",
+  "filename": "mike-tyson-scene-05-today-pov.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:mike-tyson:scene-5:today-pov",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-mike-tyson-ai-images-20261202/ops/jobs/mike_tyson_ai_images_20261202/assets/mike-tyson-scene-05-today-pov.png",
+  "group": "mike-tyson-ai-images-20261202",
+  "tags": [
+    "Mike Tyson",
+    "person:mike-tyson",
+    "scene-5",
+    "Mike Tyson age 58",
+    "Jake Paul",
+    "2024 exhibition boxing",
+    "first person POV",
+    "AI-generated reenactment",
+    "not archival",
+    "mike-tyson-ai-images-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-5",
+    "title": "Mike Tyson — scene-5 — today-pov reenactment",
+    "description": "First-person view from 58-year-old Mike Tyson in a 2024 exhibition ring facing a younger opponent, gloves in foreground, arena lights. Non-graphic editorial reenactment, not archival.",
+    "category": "Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; first person POV",
+    "detected_entities": [
+      "Mike Tyson",
+      "person:mike-tyson"
+    ],
+    "canonical_entity_id": "person:mike-tyson",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "First-person view from 58-year-old Mike Tyson in a 2024 exhibition ring facing a younger opponent, gloves in foreground, arena lights. Non-graphic editorial reenactment, not archival.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

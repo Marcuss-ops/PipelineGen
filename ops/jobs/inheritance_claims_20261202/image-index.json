@@ -1,0 +1,918 @@
+{
+  "schema_version": "image-index.v2",
+  "job_id": "inheritance-claims-20261202",
+  "created_date": "2026-12-02",
+  "purpose": "AI-generated scene illustrations for four five-scene scripts; live indexed, not bound to a render job.",
+  "entities": [
+    {
+      "id": "person:floyd-mayweather",
+      "name": "Floyd Mayweather",
+      "link_status": "project-local; not independently verified as a global entity link"
+    },
+    {
+      "id": "person:michael-jackson",
+      "name": "Michael Jackson",
+      "link_status": "project-local; not independently verified as a global entity link"
+    },
+    {
+      "id": "person:warren-buffett",
+      "name": "Warren Buffett",
+      "link_status": "project-local; not independently verified as a global entity link"
+    },
+    {
+      "id": "person:vince-mcmahon",
+      "name": "Vince McMahon",
+      "link_status": "project-local; not independently verified as a global entity link"
+    }
+  ],
+  "counts": {
+    "scripts": 4,
+    "scenes": 20,
+    "images": 20,
+    "indexed": 20,
+    "with_embeddings": 20,
+    "with_drive_copies": 20
+  },
+  "assets": [
+    {
+      "asset_id": "image:10848c73b9795a5593bb0aa5f5e91747",
+      "story_id": "floyd-mayweather",
+      "script_title": "Floyd Mayweather's son inherited $100 million!",
+      "scene_id": "scene-1",
+      "scene_title": "The champion becomes Money",
+      "file": "assets/floyd-mayweather-scene-01-olympic-amateur.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "6b641519ba128dd3ccc1899bc8b689d706643145f33ecfe1a54b8450108e383a",
+      "indexed_content_hash": "6b641519ba128dd3ccc1899bc8b689d706643145f33ecfe1a54b8450108e383a",
+      "catalog_name": "Floyd Mayweather — Scene 1 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:floyd-mayweather:scene-1",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:floyd-mayweather",
+      "entity_provenance": {
+        "surface_key": "Floyd Mayweather",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "13B5Wg7_JP6hm8lC89fb6acRABrDlXvU9",
+      "drive_url": "https://drive.google.com/file/d/13B5Wg7_JP6hm8lC89fb6acRABrDlXvU9/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic historical editorial reenactment, 16:9. A young Black American amateur boxer at the 1996 Atlanta Olympics, seen from behind near the ropes before a bout, plain red-white-blue amateur boxing uniform with no logos, coach in the corner, arena lights and blurred crowd, period-accurate mid-1990s details, grounded sports photography. Inspired by Floyd Mayweather but not a documentary likeness. No readable text or scoreboards, no archival claim."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:ade0728742da5797ec6c343f8176bca5",
+      "story_id": "floyd-mayweather",
+      "script_title": "Floyd Mayweather's son inherited $100 million!",
+      "scene_id": "scene-2",
+      "scene_title": "The hundred-million-dollar night",
+      "file": "assets/floyd-mayweather-scene-02-pacquiao-fight.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "bf22e74123c29fe31080fa225b368a5619c5abec1c0413aee2c307082ffd8eef",
+      "indexed_content_hash": "bf22e74123c29fe31080fa225b368a5619c5abec1c0413aee2c307082ffd8eef",
+      "catalog_name": "Floyd Mayweather — Scene 2 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:floyd-mayweather:scene-2",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:floyd-mayweather",
+      "entity_provenance": {
+        "surface_key": "Floyd Mayweather",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1JPI1Papne50x3ee0507fuLY2XEmOfL2O",
+      "drive_url": "https://drive.google.com/file/d/1JPI1Papne50x3ee0507fuLY2XEmOfL2O/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial reenactment of a championship boxing ring in Las Vegas in 2015, two elite adult welterweight boxers facing off under bright arena lights, one defensive counterpunching Black American champion inspired by Floyd Mayweather, ringside viewpoint with crowd and camera flashes, realistic gloves and ropes, celebratory high-stakes sports atmosphere, no visible logos, no readable signs or check, not documentary footage."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:a6753dc643fa896b4ff0589ebcc2b54f",
+      "story_id": "floyd-mayweather",
+      "script_title": "Floyd Mayweather's son inherited $100 million!",
+      "scene_id": "scene-3",
+      "scene_title": "Building a brand outside the ring",
+      "file": "assets/floyd-mayweather-scene-03-promotion.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "52491639f61b4497c79b632f13edf16c13fc16b13b6d15a537c255ba5033a2ab",
+      "indexed_content_hash": "52491639f61b4497c79b632f13edf16c13fc16b13b6d15a537c255ba5033a2ab",
+      "catalog_name": "Floyd Mayweather — Scene 3 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:floyd-mayweather:scene-3",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:floyd-mayweather",
+      "entity_provenance": {
+        "surface_key": "Floyd Mayweather",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1wLgKJQyHThALbCDwr6PhWZtqpsu7mjis",
+      "drive_url": "https://drive.google.com/file/d/1wLgKJQyHThALbCDwr6PhWZtqpsu7mjis/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial reenactment of a confident Black American champion boxer at a crowded press conference, seen from the side at eye level behind microphones and camera flashes, tailored dark suit, security and blurred reporters, modern boxing promotion atmosphere, no actual company logos, no readable text, no cash display, cinematic natural skin detail, not a specific documented press event."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:c62a84c89baca9c0842273bada02c1c4",
+      "story_id": "floyd-mayweather",
+      "script_title": "Floyd Mayweather's son inherited $100 million!",
+      "scene_id": "scene-4",
+      "scene_title": "Children growing up in public",
+      "file": "assets/floyd-mayweather-scene-04-mentorship.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "63273d17df7e7ced1dfd41c83cdf70709a464820d817e2197bf52b8f36b9c7b5",
+      "indexed_content_hash": "63273d17df7e7ced1dfd41c83cdf70709a464820d817e2197bf52b8f36b9c7b5",
+      "catalog_name": "Floyd Mayweather — Scene 4 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:floyd-mayweather:scene-4",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:floyd-mayweather",
+      "entity_provenance": {
+        "surface_key": "Floyd Mayweather",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1qkU8-bFU_5BxKYi1bgBwrZdEQChxUH9E",
+      "drive_url": "https://drive.google.com/file/d/1qkU8-bFU_5BxKYi1bgBwrZdEQChxUH9E/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic first-person POV from an adult father in a quiet boxing gym, his gloved hands demonstrating a defensive guard to an adult son across the ring, ropes framing the scene, morning light, respectful family mentorship, faces not clearly identifiable, realistic but unbranded gym, no readable text, no implied real private event."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:03aa88fc62d0b0f80d1c0e1dd4ab3f51",
+      "story_id": "floyd-mayweather",
+      "script_title": "Floyd Mayweather's son inherited $100 million!",
+      "scene_id": "scene-5",
+      "scene_title": "What a legacy can look like",
+      "file": "assets/floyd-mayweather-scene-05-legacy.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "f50773fd111e40f798d14b547e2bcf9042aa05860657f1c1dff1e3f38726ab4d",
+      "indexed_content_hash": "f50773fd111e40f798d14b547e2bcf9042aa05860657f1c1dff1e3f38726ab4d",
+      "catalog_name": "Floyd Mayweather — Scene 5 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:floyd-mayweather:scene-5",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:floyd-mayweather",
+      "entity_provenance": {
+        "surface_key": "Floyd Mayweather",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1O4XIxke1Z4Zu-hnarfD0yPg31qoUMrhN",
+      "drive_url": "https://drive.google.com/file/d/1O4XIxke1Z4Zu-hnarfD0yPg31qoUMrhN/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial image of an empty championship boxing arena after the event, ring lights fading while a father and adult child are seen from behind in the lower aisle looking toward the ring, reflective mood, realistic arena scale, no logos or readable text, no recognizable faces, cinematic documentary photography."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:9f11431997b22d604d1db16356cfde31",
+      "story_id": "michael-jackson",
+      "script_title": "Michael Jackson's niece inherited $100 million!",
+      "scene_id": "scene-1",
+      "scene_title": "A family legacy with a long afterlife",
+      "file": "assets/michael-jackson-scene-01-concert-legacy.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "e3fea13bef24faa2a5ef54d9c23c50dce7bacaf510d9376d95638f3bc7d4e6c4",
+      "indexed_content_hash": "e3fea13bef24faa2a5ef54d9c23c50dce7bacaf510d9376d95638f3bc7d4e6c4",
+      "catalog_name": "Michael Jackson — Scene 1 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:michael-jackson:scene-1",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:michael-jackson",
+      "entity_provenance": {
+        "surface_key": "Michael Jackson",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1_-HMM_DVcFqZ8iMz98ko7HYzslBmkoJF",
+      "drive_url": "https://drive.google.com/file/d/1_-HMM_DVcFqZ8iMz98ko7HYzslBmkoJF/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial reenactment of a world-famous pop concert stage after the music has begun, a solitary male performer in a classic black fedora and tailored stage outfit seen as a distant silhouette, audience hands raised, luminous stage beams, celebratory music legacy, respectful, not depicting a specific performance, no logos, no readable text, not archival."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:ffccb3c31753e02abbed0e28fe71d046",
+      "story_id": "michael-jackson",
+      "script_title": "Michael Jackson's niece inherited $100 million!",
+      "scene_id": "scene-2",
+      "scene_title": "The will and the family trust",
+      "file": "assets/michael-jackson-scene-02-trust-documents.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "7ed8efbab79634bd9dfd9b38082edbd1b189107eea5cf0941831708cc671784b",
+      "indexed_content_hash": "7ed8efbab79634bd9dfd9b38082edbd1b189107eea5cf0941831708cc671784b",
+      "catalog_name": "Michael Jackson — Scene 2 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:michael-jackson:scene-2",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:michael-jackson",
+      "entity_provenance": {
+        "surface_key": "Michael Jackson",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1gFMmvs3ohx3Y5_TOjZuiypYuIToI_Zt-",
+      "drive_url": "https://drive.google.com/file/d/1gFMmvs3ohx3Y5_TOjZuiypYuIToI_Zt-/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic first-person POV of hands reviewing a carefully organized estate folder and trust papers on a dark oak desk, reading glasses, pen, soft Los Angeles daylight, music records blurred in background, serious but calm legal-administration mood, all paper text fully illegible and no official court seals or real signatures, no logos."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:298d02a82b5e74badf176cbe0021daed",
+      "story_id": "michael-jackson",
+      "script_title": "Michael Jackson's niece inherited $100 million!",
+      "scene_id": "scene-3",
+      "scene_title": "When a number keeps changing",
+      "file": "assets/michael-jackson-scene-03-catalogue.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "71bc022bd57c1ef618a5afadac5ec1560b483deed0bff4f52df6c29d2bea911c",
+      "indexed_content_hash": "71bc022bd57c1ef618a5afadac5ec1560b483deed0bff4f52df6c29d2bea911c",
+      "catalog_name": "Michael Jackson — Scene 3 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:michael-jackson:scene-3",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:michael-jackson",
+      "entity_provenance": {
+        "surface_key": "Michael Jackson",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1wRB5HkOENzUaW0GpcHvtWH1V9720h71K",
+      "drive_url": "https://drive.google.com/file/d/1wRB5HkOENzUaW0GpcHvtWH1V9720h71K/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial still life of music master tapes, headphones, royalty ledgers, and legal folders arranged in a recording archive, a studio console softly glowing in the background, subtle contrast of art and business, all labels blank or illegible, no artist portrait, no logos, no fabricated document figures, cinematic documentary lighting."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:408a902c84eacaa4ee304e1c79e77e52",
+      "story_id": "michael-jackson",
+      "script_title": "Michael Jackson's niece inherited $100 million!",
+      "scene_id": "scene-4",
+      "scene_title": "Paris, Prince, Bigi, and a new court chapter",
+      "file": "assets/michael-jackson-scene-04-courthouse.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "cd23e83ac89020e804ca56006d884b8904df6eb017744af3776741f215805fe4",
+      "indexed_content_hash": "cd23e83ac89020e804ca56006d884b8904df6eb017744af3776741f215805fe4",
+      "catalog_name": "Michael Jackson — Scene 4 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:michael-jackson:scene-4",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:michael-jackson",
+      "entity_provenance": {
+        "surface_key": "Michael Jackson",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1fKRjIfAG1vLQcYeuF-2AB3kWwPH6fipT",
+      "drive_url": "https://drive.google.com/file/d/1fKRjIfAG1vLQcYeuF-2AB3kWwPH6fipT/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial reenactment outside a Los Angeles courthouse, an adult woman with long dark hair seen from behind carrying a plain legal folder up the steps, a sibling figure beside her, calm press cameras in the distance, contemporary daylight, no readable names or signs, no courtroom action, no identifiable likeness, illustrative not documentary."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:01941094d992f7e80ad247150449ebe5",
+      "story_id": "michael-jackson",
+      "script_title": "Michael Jackson's niece inherited $100 million!",
+      "scene_id": "scene-5",
+      "scene_title": "The music lives on through the family",
+      "file": "assets/michael-jackson-scene-05-music-legacy.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "5f33e35e20ac336bfb3e8336c62f2be714e7410733e72ba40d4aaaed71aaa3e8",
+      "indexed_content_hash": "5f33e35e20ac336bfb3e8336c62f2be714e7410733e72ba40d4aaaed71aaa3e8",
+      "catalog_name": "Michael Jackson — Scene 5 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:michael-jackson:scene-5",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:michael-jackson",
+      "entity_provenance": {
+        "surface_key": "Michael Jackson",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "105QizZlog7G7yzcBn7RadNhAsykycKhp",
+      "drive_url": "https://drive.google.com/file/d/105QizZlog7G7yzcBn7RadNhAsykycKhp/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial view from the back of a concert hall toward a warmly lit stage with a performer silhouette and audience, a subtle music-note motif created by stage lights, a small charity-program display in the lobby foreground with all text blank, hopeful and respectful, no logos, no identifiable real event, not archival."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:c00280b6a475067bf58e7493681c9260",
+      "story_id": "warren-buffett",
+      "script_title": "Warren Buffett's son inherited $200 billion!",
+      "scene_id": "scene-1",
+      "scene_title": "The Omaha investor and the fortune he built",
+      "file": "assets/warren-buffett-scene-01-omaha-roots.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "5ba3cb868cb53ec6bed83f5a8383a2f871c7cc1a194dfe20adbe5bb8306fdf75",
+      "indexed_content_hash": "5ba3cb868cb53ec6bed83f5a8383a2f871c7cc1a194dfe20adbe5bb8306fdf75",
+      "catalog_name": "Warren Buffett — Scene 1 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:warren-buffett:scene-1",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:warren-buffett",
+      "entity_provenance": {
+        "surface_key": "Warren Buffett",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "15DOIvd2sAHaljnND48ix5oxQALRBxcRO",
+      "drive_url": "https://drive.google.com/file/d/15DOIvd2sAHaljnND48ix5oxQALRBxcRO/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic historical editorial reenactment of a modest Omaha home study in the 1940s, a young boy seated at a table examining coins and a simple paper stock chart, viewed over his shoulder, warm window light, period-accurate furniture, no legible financial figures, no recognizable face, no claim to be an actual Buffett photograph."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:9bda447d4e16eb476a8770648972aecf",
+      "story_id": "warren-buffett",
+      "script_title": "Warren Buffett's son inherited $200 billion!",
+      "scene_id": "scene-2",
+      "scene_title": "A promise to give most of it away",
+      "file": "assets/warren-buffett-scene-02-philanthropy-plan.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "ae9c4442e8253e3499fb9c7d1ef9020be79a98afcad1cd61d84be45830bca712",
+      "indexed_content_hash": "ae9c4442e8253e3499fb9c7d1ef9020be79a98afcad1cd61d84be45830bca712",
+      "catalog_name": "Warren Buffett — Scene 2 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:warren-buffett:scene-2",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:warren-buffett",
+      "entity_provenance": {
+        "surface_key": "Warren Buffett",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "18YuFndNT1vxcybccWSvipMQv6I4VSf3x",
+      "drive_url": "https://drive.google.com/file/d/18YuFndNT1vxcybccWSvipMQv6I4VSf3x/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic first-person POV from a philanthropist reviewing charitable foundation papers and a share certificate at a simple Omaha office desk, handwritten notes blurred and unreadable, four folders suggesting separate foundations, natural light, understated setting, no company logos, no readable figures or signatures, illustrative editorial reenactment."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:6cde9c54c766a9680070747fce0c0caf",
+      "story_id": "warren-buffett",
+      "script_title": "Warren Buffett's son inherited $200 billion!",
+      "scene_id": "scene-3",
+      "scene_title": "The three children and four foundations",
+      "file": "assets/warren-buffett-scene-03-foundations.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "7c02502c46e1c48b2425107905cd72e10316b2163213a78be56e000015b0ccdb",
+      "indexed_content_hash": "7c02502c46e1c48b2425107905cd72e10316b2163213a78be56e000015b0ccdb",
+      "catalog_name": "Warren Buffett — Scene 3 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:warren-buffett:scene-3",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:warren-buffett",
+      "entity_provenance": {
+        "surface_key": "Warren Buffett",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1FMfpPEsfrNhoeY3K_iF6VpOrb-SG7gfi",
+      "drive_url": "https://drive.google.com/file/d/1FMfpPEsfrNhoeY3K_iF6VpOrb-SG7gfi/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial reenactment of three adult siblings seated around a conference table reviewing maps and grant proposals for food security, education, and conservation, hands pointing to a community map, faces soft and unidentifiable, bright modest foundation office, no readable text, no logos, no staged cheque handover."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:9b6ea820c8153696e0d396913b965b9f",
+      "story_id": "warren-buffett",
+      "script_title": "Warren Buffett's son inherited $200 billion!",
+      "scene_id": "scene-4",
+      "scene_title": "What a billion-dollar estimate means",
+      "file": "assets/warren-buffett-scene-04-market-value.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "dba6ec4c0f706900df51932c064242550c6e745ba40f37ac5b94aba70b1436b0",
+      "indexed_content_hash": "dba6ec4c0f706900df51932c064242550c6e745ba40f37ac5b94aba70b1436b0",
+      "catalog_name": "Warren Buffett — Scene 4 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:warren-buffett:scene-4",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:warren-buffett",
+      "entity_provenance": {
+        "surface_key": "Warren Buffett",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1NrfEntV15vNT4d1Kupgxn2CaNrsluCfK",
+      "drive_url": "https://drive.google.com/file/d/1NrfEntV15vNT4d1Kupgxn2CaNrsluCfK/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic first-person POV of an investor at a desk looking at a laptop with an abstract non-readable market chart and a stack of share reports, Omaha skyline through the window, daylight, calm analytical mood, no brand logos, no legible prices, no invented account balance."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:31f2a274b887686dbb87babee007368f",
+      "story_id": "warren-buffett",
+      "script_title": "Warren Buffett's son inherited $200 billion!",
+      "scene_id": "scene-5",
+      "scene_title": "The next chapter of the Buffett legacy",
+      "file": "assets/warren-buffett-scene-05-charitable-grants.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "e1797ae1296cb3ce3ab7abd3bfe155a580097b76e18d2e95eaa1f8e60f7d114f",
+      "indexed_content_hash": "e1797ae1296cb3ce3ab7abd3bfe155a580097b76e18d2e95eaa1f8e60f7d114f",
+      "catalog_name": "Warren Buffett — Scene 5 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:warren-buffett:scene-5",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:warren-buffett",
+      "entity_provenance": {
+        "surface_key": "Warren Buffett",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1pgNP8tc5DUxLP1ug2aw_6XQtH9l6wHiX",
+      "drive_url": "https://drive.google.com/file/d/1pgNP8tc5DUxLP1ug2aw_6XQtH9l6wHiX/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial image of a community food program volunteers unloading fresh produce beside a neighborhood learning center, a mature Midwestern town in the background, warm morning light, documentary realism, conveying charitable grants reaching communities, no identifiable beneficiaries, no logos, no staged billionaire visit."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:6397dde8410c0bff995ce0e928ff2c53",
+      "story_id": "vince-mcmahon",
+      "script_title": "Vince McMahon's niece inherited $500 million!",
+      "scene_id": "scene-1",
+      "scene_title": "From family promotion to global wrestling",
+      "file": "assets/vince-mcmahon-scene-01-wrestling-promotion.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "5a29779d733ddc0138d7f3805523146ed53229f11787d958c4f5dce80b5c47d3",
+      "indexed_content_hash": "5a29779d733ddc0138d7f3805523146ed53229f11787d958c4f5dce80b5c47d3",
+      "catalog_name": "Vince McMahon — Scene 1 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:vince-mcmahon:scene-1",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:vince-mcmahon",
+      "entity_provenance": {
+        "surface_key": "Vince McMahon",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1pObr435zIJhhQGXw8Nh4qUzC39Dc9Oh0",
+      "drive_url": "https://drive.google.com/file/d/1pObr435zIJhhQGXw8Nh4qUzC39Dc9Oh0/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic historical editorial reenactment of a 1980s professional wrestling arena from ringside, a suited promoter seen from behind near the entrance ramp, packed crowd, ring lights and analog television cameras, energetic but grounded, period accurate, no WWE logos, no readable signs, no claim to depict a specific event."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:2f30670991043c74911b5736a79bad0b",
+      "story_id": "vince-mcmahon",
+      "script_title": "Vince McMahon's niece inherited $500 million!",
+      "scene_id": "scene-2",
+      "scene_title": "Linda, Stephanie, and Shane",
+      "file": "assets/vince-mcmahon-scene-02-family-business.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "d72b7bfd5dc85deca2e601f6989a683f4563240ad2c8e03051e94d9ed58d463c",
+      "indexed_content_hash": "d72b7bfd5dc85deca2e601f6989a683f4563240ad2c8e03051e94d9ed58d463c",
+      "catalog_name": "Vince McMahon — Scene 2 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:vince-mcmahon:scene-2",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:vince-mcmahon",
+      "entity_provenance": {
+        "surface_key": "Vince McMahon",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1fkmHIPCikq-XBzZjptpznf0HaMzhozeU",
+      "drive_url": "https://drive.google.com/file/d/1fkmHIPCikq-XBzZjptpznf0HaMzhozeU/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial reenactment of a wrestling-family business backstage corridor, three adults in silhouette—an executive woman, a younger woman with a headset, and a male performer in a jacket—looking toward the illuminated arena entrance, respectful family-business atmosphere, no recognizable faces, no logos, no readable text, not a real event."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:593999cb37b05292b543baa58e04810c",
+      "story_id": "vince-mcmahon",
+      "script_title": "Vince McMahon's niece inherited $500 million!",
+      "scene_id": "scene-3",
+      "scene_title": "WWE becomes part of TKO",
+      "file": "assets/vince-mcmahon-scene-03-tko-transition.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "7a0415d967e146219231c669d70f6efca4deec25dce2f6610bbb722024247eb6",
+      "indexed_content_hash": "7a0415d967e146219231c669d70f6efca4deec25dce2f6610bbb722024247eb6",
+      "catalog_name": "Vince McMahon — Scene 3 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:vince-mcmahon:scene-3",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:vince-mcmahon",
+      "entity_provenance": {
+        "surface_key": "Vince McMahon",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1AUuYm4PvcFvn5Zsi9S0ClUb2Ftp8xtbY",
+      "drive_url": "https://drive.google.com/file/d/1AUuYm4PvcFvn5Zsi9S0ClUb2Ftp8xtbY/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial still life of a corporate merger meeting overlooking a modern arena, generic businesspeople in silhouette, unbranded folders and share documents on a table, the wrestling ring visible through glass, clean natural light, all writing illegible, no logos, no fake signatures, no specific real meeting depicted."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:e856e52c18cd55a9a9ecbff1c74c6fe5",
+      "story_id": "vince-mcmahon",
+      "script_title": "Vince McMahon's niece inherited $500 million!",
+      "scene_id": "scene-4",
+      "scene_title": "A family name that became part of the show",
+      "file": "assets/vince-mcmahon-scene-04-live-show.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "6db9e135bd4218e9c79fa89ca38d9ec16dab4cc345aa4fc0b07382a30ab01df5",
+      "indexed_content_hash": "6db9e135bd4218e9c79fa89ca38d9ec16dab4cc345aa4fc0b07382a30ab01df5",
+      "catalog_name": "Vince McMahon — Scene 4 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:vince-mcmahon:scene-4",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:vince-mcmahon",
+      "entity_provenance": {
+        "surface_key": "Vince McMahon",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1CBzGNiJSrfHAG9fa-pUuJXKxDQ21oMBR",
+      "drive_url": "https://drive.google.com/file/d/1CBzGNiJSrfHAG9fa-pUuJXKxDQ21oMBR/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic first-person POV from the stadium audience at a huge professional wrestling event, a brightly lit ring beneath a dramatic entrance ramp, fans cheering, theatrical spectacle, no identifiable wrestlers, no WWE marks, no readable banners, realistic live-event photography, not a specific broadcast frame."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    },
+    {
+      "asset_id": "image:23600cf3e14da49c2df4b162bc8f1b3a",
+      "story_id": "vince-mcmahon",
+      "script_title": "Vince McMahon's niece inherited $500 million!",
+      "scene_id": "scene-5",
+      "scene_title": "What the McMahon legacy leaves behind",
+      "file": "assets/vince-mcmahon-scene-05-legacy.png",
+      "mime_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "sha256": "0654ef4f4555609de59f82915455856e422131209db3068dc893bcc73b75ab17",
+      "indexed_content_hash": "0654ef4f4555609de59f82915455856e422131209db3068dc893bcc73b75ab17",
+      "catalog_name": "Vince McMahon — Scene 5 — editorial reenactment",
+      "catalog_source_id": "openai-imagegen:inheritance-claims:vince-mcmahon:scene-5",
+      "catalog_source": "generated_image",
+      "canonical_entity_id": "person:vince-mcmahon",
+      "entity_provenance": {
+        "surface_key": "Vince McMahon",
+        "link_status": "project-local ID; not independently verified as a global entity link"
+      },
+      "drive_file_id": "1LAsRI5vKE4WJVBMzu-1BZOa3KGKcadCp",
+      "drive_url": "https://drive.google.com/file/d/1LAsRI5vKE4WJVBMzu-1BZOa3KGKcadCp/view?usp=drivesdk",
+      "index": {
+        "state": "INDEXED",
+        "has_embedding": true,
+        "embedding_version": "intfloat/multilingual-e5-base",
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0
+      },
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "generator": "OpenAI image generation",
+        "archival": false,
+        "prompt": "Photorealistic editorial image of an arena being prepared for the next wrestling show, crew members setting lights and checking ropes while the empty ring waits, a family of adults seen indistinctly in the high seats, hopeful generational transition, no logos, no readable text, no real private moment."
+      },
+      "review": {
+        "visual_review": "not individually reviewed",
+        "identity_review": "not independently verified",
+        "file_integrity": "sha256 and dimensions verified"
+      },
+      "render_binding": false
+    }
+  ]
+}

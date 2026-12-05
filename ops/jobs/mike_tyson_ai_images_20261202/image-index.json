@@ -1,0 +1,613 @@
+{
+  "schema_version": "velox.project-image-index.v2",
+  "job_id": "mike_tyson_ai_images_20261202",
+  "indexed_at": "2026-12-02T13:37:23.350488+00:00",
+  "entity_map": {
+    "person:mike-tyson": "Mike Tyson"
+  },
+  "assets": [
+    {
+      "project_asset_id": "aiimg:sha256:8eaf25e93cf3a1b6f11c51a95e50e9d0185a8cc59ee67a962daf110f2fdc193b",
+      "catalog_asset_id": "image:10e36e9705241b20f02479dbb0f2eaab",
+      "scene_id": "scene-1",
+      "scene_title": "The Boy Who Became a Champion",
+      "file": "assets/mike-tyson-scene-01-mentor-gym.png",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "aspect_ratio": 1.77683,
+      "size_bytes": 2372201,
+      "sha256": "8eaf25e93cf3a1b6f11c51a95e50e9d0185a8cc59ee67a962daf110f2fdc193b",
+      "entity_ids": [
+        "person:mike-tyson"
+      ],
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-1",
+        "Cus D’Amato",
+        "Brooklyn boxing gym",
+        "mentorship",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ],
+      "editorial_anchor": "Mike Tyson boxing career; Cus D’Amato; Brooklyn gym; mentorship",
+      "search_text": "Mike Tyson — Scene 1 — Cus D’Amato gym reenactment Mike Tyson boxing career; Cus D’Amato; Brooklyn gym; mentorship Mike Tyson person:mike-tyson scene-1 Cus D’Amato Brooklyn boxing gym mentorship AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "provider": "OpenAI image generation",
+        "archival": false,
+        "source_text": "source-scenes.json"
+      },
+      "catalog": {
+        "registered": true,
+        "source": "ai-generated",
+        "origin": "generated",
+        "provider": "openai-imagegen",
+        "index_state": "INDEXED",
+        "index_health": "INDEXED",
+        "has_embedding": true,
+        "content_sha256": "8eaf25e93cf3a1b6f11c51a95e50e9d0185a8cc59ee67a962daf110f2fdc193b",
+        "drive_file_id": "1YGcfTKLdH8MYOCOVAfXdI6V6r72Er3JN",
+        "drive_link": "https://drive.google.com/file/d/1YGcfTKLdH8MYOCOVAfXdI6V6r72Er3JN/view?usp=drivesdk",
+        "local_media_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/images/mike-tyson-ai-images-20261202/10e36e9705241b20f02479dbb0f2eaab.png",
+        "bindable_for_render": false,
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0,
+        "indexed_content_sha256": "8eaf25e93cf3a1b6f11c51a95e50e9d0185a8cc59ee67a962daf110f2fdc193b",
+        "embedding_version": "intfloat/multilingual-e5-base"
+      },
+      "review": {
+        "local_png_integrity": "sha256 verified",
+        "dimensions": "decoded successfully",
+        "visual_review": "not individually reviewed after generation",
+        "identity_verification": "not independently verified"
+      }
+    },
+    {
+      "project_asset_id": "aiimg:sha256:2f45f9f7d214c8530a46017e53f93f5edb5984e66dddc4aaa8c4bdfd6fa7eba9",
+      "catalog_asset_id": "image:2099318cf1384e697e0740140f7fd57f",
+      "scene_id": "scene-2",
+      "scene_title": "Fame, Fortune, and Excess",
+      "file": "assets/mike-tyson-scene-02-press.png",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "aspect_ratio": 1.77683,
+      "size_bytes": 2266641,
+      "sha256": "2f45f9f7d214c8530a46017e53f93f5edb5984e66dddc4aaa8c4bdfd6fa7eba9",
+      "entity_ids": [
+        "person:mike-tyson"
+      ],
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-2",
+        "boxing",
+        "late-1980s press",
+        "celebrity",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ],
+      "editorial_anchor": "Mike Tyson boxing fame; late-1980s press; celebrity",
+      "search_text": "Mike Tyson — Scene 2 — Press and fame reenactment Mike Tyson boxing fame; late-1980s press; celebrity Mike Tyson person:mike-tyson scene-2 boxing late-1980s press celebrity AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "provider": "OpenAI image generation",
+        "archival": false,
+        "source_text": "source-scenes.json"
+      },
+      "catalog": {
+        "registered": true,
+        "source": "generated_image",
+        "origin": "generated",
+        "provider": "openai-imagegen",
+        "index_state": "INDEXED",
+        "index_health": "INDEXED",
+        "has_embedding": true,
+        "content_sha256": "2f45f9f7d214c8530a46017e53f93f5edb5984e66dddc4aaa8c4bdfd6fa7eba9",
+        "drive_file_id": "1k0fz1PVbm80AEOGC5usHoH6lFHCD4GPU",
+        "drive_link": "https://drive.google.com/file/d/1k0fz1PVbm80AEOGC5usHoH6lFHCD4GPU/view?usp=drivesdk",
+        "local_media_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/images/mike-tyson-ai-images-20261202/2099318cf1384e697e0740140f7fd57f.png",
+        "bindable_for_render": false,
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0,
+        "indexed_content_sha256": "2f45f9f7d214c8530a46017e53f93f5edb5984e66dddc4aaa8c4bdfd6fa7eba9",
+        "embedding_version": "intfloat/multilingual-e5-base"
+      },
+      "review": {
+        "local_png_integrity": "sha256 verified",
+        "dimensions": "decoded successfully",
+        "visual_review": "not individually reviewed after generation",
+        "identity_verification": "not independently verified"
+      }
+    },
+    {
+      "project_asset_id": "aiimg:sha256:e812bb12b964ba640d8ae888ff466e9001b0b168dd0967080ebe9b415a5019f4",
+      "catalog_asset_id": "image:5c30aab9f04c825be20c36c04733af33",
+      "scene_id": "scene-3",
+      "scene_title": "Bankruptcy",
+      "file": "assets/mike-tyson-scene-03-financial-reflection.png",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "aspect_ratio": 1.77683,
+      "size_bytes": 1957790,
+      "sha256": "e812bb12b964ba640d8ae888ff466e9001b0b168dd0967080ebe9b415a5019f4",
+      "entity_ids": [
+        "person:mike-tyson"
+      ],
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-3",
+        "bankruptcy",
+        "Chapter 11",
+        "2003",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ],
+      "editorial_anchor": "Mike Tyson bankruptcy; Chapter 11; 2003 financial hardship",
+      "search_text": "Mike Tyson — Scene 3 — Financial reflection reenactment Mike Tyson bankruptcy; Chapter 11; 2003 financial hardship Mike Tyson person:mike-tyson scene-3 bankruptcy Chapter 11 2003 AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "provider": "OpenAI image generation",
+        "archival": false,
+        "source_text": "source-scenes.json"
+      },
+      "catalog": {
+        "registered": true,
+        "source": "generated_image",
+        "origin": "generated",
+        "provider": "openai-imagegen",
+        "index_state": "INDEXED",
+        "index_health": "INDEXED",
+        "has_embedding": true,
+        "content_sha256": "e812bb12b964ba640d8ae888ff466e9001b0b168dd0967080ebe9b415a5019f4",
+        "drive_file_id": "1V8-y2rvXkFjvxnqFAdpCf3mRDbOWuiI3",
+        "drive_link": "https://drive.google.com/file/d/1V8-y2rvXkFjvxnqFAdpCf3mRDbOWuiI3/view?usp=drivesdk",
+        "local_media_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/images/mike-tyson-ai-images-20261202/5c30aab9f04c825be20c36c04733af33.png",
+        "bindable_for_render": false,
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0,
+        "indexed_content_sha256": "e812bb12b964ba640d8ae888ff466e9001b0b168dd0967080ebe9b415a5019f4",
+        "embedding_version": "intfloat/multilingual-e5-base"
+      },
+      "review": {
+        "local_png_integrity": "sha256 verified",
+        "dimensions": "decoded successfully",
+        "visual_review": "not individually reviewed after generation",
+        "identity_verification": "not independently verified"
+      }
+    },
+    {
+      "project_asset_id": "aiimg:sha256:344e8289fc8484fce1d64bde8056c3a946790d6243cc01359d411a173e9d18bb",
+      "catalog_asset_id": "image:b6043ad0b2c8d8c907867e676aa98ec9",
+      "scene_id": "scene-1",
+      "scene_title": "The Boy Who Became a Champion",
+      "file": "assets/mike-tyson-scene-01-champion-pov.png",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "aspect_ratio": 1.77683,
+      "size_bytes": 2143319,
+      "sha256": "344e8289fc8484fce1d64bde8056c3a946790d6243cc01359d411a173e9d18bb",
+      "entity_ids": [
+        "person:mike-tyson"
+      ],
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-1",
+        "1986 WBC heavyweight title",
+        "Trevor Berbick",
+        "boxing championship",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ],
+      "editorial_anchor": "1986 WBC heavyweight title; Trevor Berbick; boxing championship",
+      "search_text": "Mike Tyson — scene-1 — champion reenactment 1986 WBC heavyweight title; Trevor Berbick; boxing championship Mike Tyson person:mike-tyson scene-1 1986 WBC heavyweight title Trevor Berbick boxing championship AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "provider": "OpenAI image generation",
+        "archival": false,
+        "source_text": "source-scenes.json"
+      },
+      "catalog": {
+        "registered": true,
+        "source": "generated_image",
+        "origin": "generated",
+        "provider": "openai-imagegen",
+        "index_state": "INDEXED",
+        "index_health": "INDEXED",
+        "has_embedding": true,
+        "content_sha256": "344e8289fc8484fce1d64bde8056c3a946790d6243cc01359d411a173e9d18bb",
+        "drive_file_id": "1Wk6QdcprO84I_MphuKbG0ibM3BIze-cO",
+        "drive_link": "https://drive.google.com/file/d/1Wk6QdcprO84I_MphuKbG0ibM3BIze-cO/view?usp=drivesdk",
+        "local_media_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/images/mike-tyson-ai-images-20261202/b6043ad0b2c8d8c907867e676aa98ec9.png",
+        "bindable_for_render": false,
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0,
+        "indexed_content_sha256": "344e8289fc8484fce1d64bde8056c3a946790d6243cc01359d411a173e9d18bb",
+        "embedding_version": "intfloat/multilingual-e5-base"
+      },
+      "review": {
+        "local_png_integrity": "sha256 verified",
+        "dimensions": "decoded successfully",
+        "visual_review": "previewed in conversation",
+        "identity_verification": "not independently verified"
+      }
+    },
+    {
+      "project_asset_id": "aiimg:sha256:85fae81fc50f25938c788203e83a09f8e9d8db12e8684c2e37bc1c6358bcc0eb",
+      "catalog_asset_id": "image:18a06e50686e754c1ef192c33733ab80",
+      "scene_id": "scene-2",
+      "scene_title": "Fame, Fortune, and Excess",
+      "file": "assets/mike-tyson-scene-02-fame-fortune.png",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "aspect_ratio": 1.77683,
+      "size_bytes": 2223245,
+      "sha256": "85fae81fc50f25938c788203e83a09f8e9d8db12e8684c2e37bc1c6358bcc0eb",
+      "entity_ids": [
+        "person:mike-tyson"
+      ],
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-2",
+        "Mike Tyson celebrity",
+        "luxury lifestyle",
+        "late 1980s and 1990s",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ],
+      "editorial_anchor": "Mike Tyson celebrity; luxury lifestyle; late 1980s and 1990s",
+      "search_text": "Mike Tyson — scene-2 — luxury reenactment Mike Tyson celebrity; luxury lifestyle; late 1980s and 1990s Mike Tyson person:mike-tyson scene-2 Mike Tyson celebrity luxury lifestyle late 1980s and 1990s AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "provider": "OpenAI image generation",
+        "archival": false,
+        "source_text": "source-scenes.json"
+      },
+      "catalog": {
+        "registered": true,
+        "source": "generated_image",
+        "origin": "generated",
+        "provider": "openai-imagegen",
+        "index_state": "INDEXED",
+        "index_health": "INDEXED",
+        "has_embedding": true,
+        "content_sha256": "85fae81fc50f25938c788203e83a09f8e9d8db12e8684c2e37bc1c6358bcc0eb",
+        "drive_file_id": "1imuTY6POkC8LNHQwsvtypmGTfHXC2h_Q",
+        "drive_link": "https://drive.google.com/file/d/1imuTY6POkC8LNHQwsvtypmGTfHXC2h_Q/view?usp=drivesdk",
+        "local_media_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/images/mike-tyson-ai-images-20261202/18a06e50686e754c1ef192c33733ab80.png",
+        "bindable_for_render": false,
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0,
+        "indexed_content_sha256": "85fae81fc50f25938c788203e83a09f8e9d8db12e8684c2e37bc1c6358bcc0eb",
+        "embedding_version": "intfloat/multilingual-e5-base"
+      },
+      "review": {
+        "local_png_integrity": "sha256 verified",
+        "dimensions": "decoded successfully",
+        "visual_review": "previewed in conversation",
+        "identity_verification": "not independently verified"
+      }
+    },
+    {
+      "project_asset_id": "aiimg:sha256:3082e72842b90d7cef4864b254ff10352fd042c5af6c584006b33dc8d249263c",
+      "catalog_asset_id": "image:35f5c4cad141eb9c81b3881c8783b200",
+      "scene_id": "scene-3",
+      "scene_title": "Bankruptcy",
+      "file": "assets/mike-tyson-scene-03-bankruptcy-pov.png",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "aspect_ratio": 1.77683,
+      "size_bytes": 2098342,
+      "sha256": "3082e72842b90d7cef4864b254ff10352fd042c5af6c584006b33dc8d249263c",
+      "entity_ids": [
+        "person:mike-tyson"
+      ],
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-3",
+        "Mike Tyson bankruptcy",
+        "Chapter 11",
+        "financial hardship",
+        "2003",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ],
+      "editorial_anchor": "Mike Tyson bankruptcy; Chapter 11; financial hardship; 2003",
+      "search_text": "Mike Tyson — scene-3 — bankruptcy reenactment Mike Tyson bankruptcy; Chapter 11; financial hardship; 2003 Mike Tyson person:mike-tyson scene-3 Mike Tyson bankruptcy Chapter 11 financial hardship 2003 AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "provider": "OpenAI image generation",
+        "archival": false,
+        "source_text": "source-scenes.json"
+      },
+      "catalog": {
+        "registered": true,
+        "source": "generated_image",
+        "origin": "generated",
+        "provider": "openai-imagegen",
+        "index_state": "INDEXED",
+        "index_health": "INDEXED",
+        "has_embedding": true,
+        "content_sha256": "3082e72842b90d7cef4864b254ff10352fd042c5af6c584006b33dc8d249263c",
+        "drive_file_id": "1UNaANOvHSJpuiDwPW2kQ70D3b8BdmTzZ",
+        "drive_link": "https://drive.google.com/file/d/1UNaANOvHSJpuiDwPW2kQ70D3b8BdmTzZ/view?usp=drivesdk",
+        "local_media_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/images/mike-tyson-ai-images-20261202/35f5c4cad141eb9c81b3881c8783b200.png",
+        "bindable_for_render": false,
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0,
+        "indexed_content_sha256": "3082e72842b90d7cef4864b254ff10352fd042c5af6c584006b33dc8d249263c",
+        "embedding_version": "intfloat/multilingual-e5-base"
+      },
+      "review": {
+        "local_png_integrity": "sha256 verified",
+        "dimensions": "decoded successfully",
+        "visual_review": "previewed in conversation",
+        "identity_verification": "not independently verified"
+      }
+    },
+    {
+      "project_asset_id": "aiimg:sha256:8adf7ac01d07f2c3c80ae3ccafdd9f7354fcf5d8eb0d13ac997ca3cdd7bae540",
+      "catalog_asset_id": "image:82e88016bc8208f1d23c977393ea9f27",
+      "scene_id": "scene-4",
+      "scene_title": "Rebuilding a Life After Boxing",
+      "file": "assets/mike-tyson-scene-04-rebuilding.png",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "aspect_ratio": 1.77683,
+      "size_bytes": 2109481,
+      "sha256": "8adf7ac01d07f2c3c80ae3ccafdd9f7354fcf5d8eb0d13ac997ca3cdd7bae540",
+      "entity_ids": [
+        "person:mike-tyson"
+      ],
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-4",
+        "Mike Tyson Undisputed Truth",
+        "Spike Lee",
+        "spoken word theater stage",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ],
+      "editorial_anchor": "Mike Tyson Undisputed Truth; Spike Lee; spoken word theater stage",
+      "search_text": "Mike Tyson — scene-4 — stage reenactment Mike Tyson Undisputed Truth; Spike Lee; spoken word theater stage Mike Tyson person:mike-tyson scene-4 Mike Tyson Undisputed Truth Spike Lee spoken word theater stage AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "provider": "OpenAI image generation",
+        "archival": false,
+        "source_text": "source-scenes.json"
+      },
+      "catalog": {
+        "registered": true,
+        "source": "generated_image",
+        "origin": "generated",
+        "provider": "openai-imagegen",
+        "index_state": "INDEXED",
+        "index_health": "INDEXED",
+        "has_embedding": true,
+        "content_sha256": "8adf7ac01d07f2c3c80ae3ccafdd9f7354fcf5d8eb0d13ac997ca3cdd7bae540",
+        "drive_file_id": "1vOGBk7i1aSnNghgHOd9Kdp9AK7pbaUnm",
+        "drive_link": "https://drive.google.com/file/d/1vOGBk7i1aSnNghgHOd9Kdp9AK7pbaUnm/view?usp=drivesdk",
+        "local_media_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/images/mike-tyson-ai-images-20261202/82e88016bc8208f1d23c977393ea9f27.png",
+        "bindable_for_render": false,
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0,
+        "indexed_content_sha256": "8adf7ac01d07f2c3c80ae3ccafdd9f7354fcf5d8eb0d13ac997ca3cdd7bae540",
+        "embedding_version": "intfloat/multilingual-e5-base"
+      },
+      "review": {
+        "local_png_integrity": "sha256 verified",
+        "dimensions": "decoded successfully",
+        "visual_review": "previewed in conversation",
+        "identity_verification": "not independently verified"
+      }
+    },
+    {
+      "project_asset_id": "aiimg:sha256:42285823bb734bcf2f133dcf36833f4a76102d6e25d3ee01e68970404254f21f",
+      "catalog_asset_id": "image:6ae9f5eb99cf7fdd842622ca184b9d7b",
+      "scene_id": "scene-4",
+      "scene_title": "Rebuilding a Life After Boxing",
+      "file": "assets/mike-tyson-scene-04-podcast.png",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "aspect_ratio": 1.77683,
+      "size_bytes": 2100061,
+      "sha256": "42285823bb734bcf2f133dcf36833f4a76102d6e25d3ee01e68970404254f21f",
+      "entity_ids": [
+        "person:mike-tyson"
+      ],
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-4",
+        "Mike Tyson podcast",
+        "Hotboxin",
+        "media conversation",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ],
+      "editorial_anchor": "Mike Tyson podcast; Hotboxin; media conversation",
+      "search_text": "Mike Tyson — scene-4 — podcast reenactment Mike Tyson podcast; Hotboxin; media conversation Mike Tyson person:mike-tyson scene-4 Mike Tyson podcast Hotboxin media conversation AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "provider": "OpenAI image generation",
+        "archival": false,
+        "source_text": "source-scenes.json"
+      },
+      "catalog": {
+        "registered": true,
+        "source": "generated_image",
+        "origin": "generated",
+        "provider": "openai-imagegen",
+        "index_state": "INDEXED",
+        "index_health": "INDEXED",
+        "has_embedding": true,
+        "content_sha256": "42285823bb734bcf2f133dcf36833f4a76102d6e25d3ee01e68970404254f21f",
+        "drive_file_id": "1W7A4nQ7oVfpN6GyCglSKAieZb6XRbVE7",
+        "drive_link": "https://drive.google.com/file/d/1W7A4nQ7oVfpN6GyCglSKAieZb6XRbVE7/view?usp=drivesdk",
+        "local_media_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/images/mike-tyson-ai-images-20261202/6ae9f5eb99cf7fdd842622ca184b9d7b.png",
+        "bindable_for_render": false,
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0,
+        "indexed_content_sha256": "42285823bb734bcf2f133dcf36833f4a76102d6e25d3ee01e68970404254f21f",
+        "embedding_version": "intfloat/multilingual-e5-base"
+      },
+      "review": {
+        "local_png_integrity": "sha256 verified",
+        "dimensions": "decoded successfully",
+        "visual_review": "not individually reviewed after generation",
+        "identity_verification": "not independently verified"
+      }
+    },
+    {
+      "project_asset_id": "aiimg:sha256:5256e5a0865288fab98083110384cd1d85f5dac7b5cdc915f1556fb0370bd9cf",
+      "catalog_asset_id": "image:671e1840bb457fb3e6702e86bbdbb55c",
+      "scene_id": "scene-5",
+      "scene_title": "Mike Tyson Today",
+      "file": "assets/mike-tyson-scene-05-today-pov.png",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "aspect_ratio": 1.77683,
+      "size_bytes": 2271562,
+      "sha256": "5256e5a0865288fab98083110384cd1d85f5dac7b5cdc915f1556fb0370bd9cf",
+      "entity_ids": [
+        "person:mike-tyson"
+      ],
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-5",
+        "Mike Tyson age 58",
+        "Jake Paul",
+        "2024 exhibition boxing",
+        "first person POV",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ],
+      "editorial_anchor": "Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; first person POV",
+      "search_text": "Mike Tyson — scene-5 — today-pov reenactment Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; first person POV Mike Tyson person:mike-tyson scene-5 Mike Tyson age 58 Jake Paul 2024 exhibition boxing first person POV AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "provider": "OpenAI image generation",
+        "archival": false,
+        "source_text": "source-scenes.json"
+      },
+      "catalog": {
+        "registered": true,
+        "source": "generated_image",
+        "origin": "generated",
+        "provider": "openai-imagegen",
+        "index_state": "INDEXED",
+        "index_health": "INDEXED",
+        "has_embedding": true,
+        "content_sha256": "5256e5a0865288fab98083110384cd1d85f5dac7b5cdc915f1556fb0370bd9cf",
+        "drive_file_id": "1rb638slhRI8BHfE6Rx6ayVIcIKNyzfuR",
+        "drive_link": "https://drive.google.com/file/d/1rb638slhRI8BHfE6Rx6ayVIcIKNyzfuR/view?usp=drivesdk",
+        "local_media_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/images/mike-tyson-ai-images-20261202/671e1840bb457fb3e6702e86bbdbb55c.png",
+        "bindable_for_render": false,
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0,
+        "indexed_content_sha256": "5256e5a0865288fab98083110384cd1d85f5dac7b5cdc915f1556fb0370bd9cf",
+        "embedding_version": "intfloat/multilingual-e5-base"
+      },
+      "review": {
+        "local_png_integrity": "sha256 verified",
+        "dimensions": "decoded successfully",
+        "visual_review": "previewed in conversation",
+        "identity_verification": "not independently verified"
+      }
+    },
+    {
+      "project_asset_id": "aiimg:sha256:3e71dd6b1d4eef7fab192386d4ac62892cd39f894e6fdf8a45a9c01a45e19151",
+      "catalog_asset_id": "image:aac319cd0ec09aa2fbf165376a2e853b",
+      "scene_id": "scene-5",
+      "scene_title": "Mike Tyson Today",
+      "file": "assets/mike-tyson-scene-05-exhibition-ring.png",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "aspect_ratio": 1.77683,
+      "size_bytes": 2211154,
+      "sha256": "3e71dd6b1d4eef7fab192386d4ac62892cd39f894e6fdf8a45a9c01a45e19151",
+      "entity_ids": [
+        "person:mike-tyson"
+      ],
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-5",
+        "Mike Tyson age 58",
+        "Jake Paul",
+        "2024 exhibition boxing",
+        "ringside",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ],
+      "editorial_anchor": "Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; ringside",
+      "search_text": "Mike Tyson — scene-5 — ringside reenactment Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; ringside Mike Tyson person:mike-tyson scene-5 Mike Tyson age 58 Jake Paul 2024 exhibition boxing ringside AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "provenance": {
+        "kind": "ai_generated_reenactment",
+        "provider": "OpenAI image generation",
+        "archival": false,
+        "source_text": "source-scenes.json"
+      },
+      "catalog": {
+        "registered": true,
+        "source": "generated_image",
+        "origin": "generated",
+        "provider": "openai-imagegen",
+        "index_state": "INDEXED",
+        "index_health": "INDEXED",
+        "has_embedding": true,
+        "content_sha256": "3e71dd6b1d4eef7fab192386d4ac62892cd39f894e6fdf8a45a9c01a45e19151",
+        "drive_file_id": "1s9r-JYluOkPmHQ57Tql05p0dkgorG86q",
+        "drive_link": "https://drive.google.com/file/d/1s9r-JYluOkPmHQ57Tql05p0dkgorG86q/view?usp=drivesdk",
+        "local_media_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/images/mike-tyson-ai-images-20261202/aac319cd0ec09aa2fbf165376a2e853b.png",
+        "bindable_for_render": false,
+        "has_drive_file": true,
+        "has_local_file": true,
+        "pending_outbox_events": 0,
+        "indexed_content_sha256": "3e71dd6b1d4eef7fab192386d4ac62892cd39f894e6fdf8a45a9c01a45e19151",
+        "embedding_version": "intfloat/multilingual-e5-base"
+      },
+      "review": {
+        "local_png_integrity": "sha256 verified",
+        "dimensions": "decoded successfully",
+        "visual_review": "not individually reviewed after generation",
+        "identity_verification": "not independently verified"
+      }
+    }
+  ]
+}

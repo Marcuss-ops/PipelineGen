@@ -86,11 +86,19 @@ Scelta l'opzione 1 per la consegna (il video 36:02 resta valido: 18 parti,
 dentro 35–50 minuti) e implementata la spinta editoriale per i prossimi giri,
 senza alzare `min_words`:
 
-1. **Background nel prefisso condiviso.** `planBackgroundSource` in
-   `engine_prompt.go` porta il brief di piano (182 parole per il Saviano) nel
-   blocco `Factual background for the whole script` dell'header, che è
-   KV-cache residente tra le chiamate. Prima ogni parte vedeva solo il proprio
-   micro-brief: non aveva materiale per arrivare a 150 parole.
+1. **Background fattuale nell'header di segmento.** `planBackgroundSource` in
+   `engine_prompt.go` porta la fonte di piano (182 parole per il Saviano) nel
+   blocco `Factual background for the whole script`. Nel fan-out batch
+   l'header è il prefisso condiviso (KV-cache residente); nel percorso
+   **streaming** del runner (`GenerateSceneTextStreamWithTrace`), che è quello
+   usato dai job con segmenti espliciti, `scopeSegmentPlan` sostituisce
+   `SourceText` col brief per isolare la singola chiamata: la fonte di piano
+   viaggia quindi in `ResolvedGenerationPlan.PlanBackground`
+   (`internal/kernel/script/resolved_plan.go`), valorizzato in
+   `scene_text_generator.go` e consumato con precedenza da
+   `planBackgroundSource`. Senza quel campo il background non arrivava al
+   modello proprio nel percorso di produzione: prima ogni parte vedeva solo il
+   proprio micro-brief e non aveva materiale per arrivare a 150 parole.
 2. **Un solo tentativo di espansione.** `needsSoftTargetExpansion`
    (`segment_validation_rules.go`) scatta quando un draft GIÀ VALIDO è sotto il
    75% del target; `segmentSoftTargetSuffix` chiede di arricchire il draft
@@ -102,6 +110,10 @@ senza alzare `min_words`:
    `style` (ticket 53).
 
 Test: `segment_soft_target_test.go` (espansione, fallback, nessuna espansione
-vicino al target), `segment_meta_commentary_test.go` (background nei prompt).
+vicino al target), `segment_meta_commentary_test.go` (background nel prompt e
+precedenza di `PlanBackground`), `scene_text_generator_test.go`
+(`TestSceneTextGeneratorStreamsPlanBackgroundIntoEverySegmentPrompt`: il
+prompt reale del percorso streaming contiene il background, mentre
+`input.SourceText` resta il brief isolato).
 Limite dichiarato: la verifica live richiede un rerun del job; non è stato
 eseguito in questa sede per non spendere LLM/TTS/render senza richiesta.

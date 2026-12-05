@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Warren Buffett — Scene 5 — editorial reenactment",
+  "filename": "warren-buffett-scene-05-charitable-grants.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:warren-buffett:scene-5",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/warren-buffett-scene-05-charitable-grants.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Warren Buffett",
+    "person:warren-buffett",
+    "scene-5",
+    "warren-buffett",
+    "charitable grants; community food program; education; conservation; philanthropy",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-5",
+    "title": "Warren Buffett — Scene 5 — editorial reenactment",
+    "description": "business succession and charitable foundations carrying forward. Editorial reenactment, not archival.",
+    "category": "charitable grants; community food program; education; conservation; philanthropy",
+    "detected_entities": [
+      "Warren Buffett",
+      "person:warren-buffett"
+    ],
+    "canonical_entity_id": "person:warren-buffett",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic editorial image of a community food program volunteers unloading fresh produce beside a neighborhood learning center, a mature Midwestern town in the background, warm morning light, documentary realism, conveying charitable grants reaching communities, no identifiable beneficiaries, no logos, no staged billionaire visit.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

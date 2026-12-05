@@ -128,9 +128,18 @@ main() {
   [[ -f "${LOG}" ]] || : > "${LOG}"
   log "start queue (dest Clips/Saggezza/Mafia 1OL17zOidQ-2o0WLXfXyEVBn_uGrsKp99)"
   python3 "${JOBDIR}/build_payloads.py" | tee -a "${LOG}"
+  if [[ -f "${JOBDIR}/build_payloads_batch2.py" ]]; then
+    python3 "${JOBDIR}/build_payloads_batch2.py" | tee -a "${LOG}"
+  fi
 
+  # Con argomenti processa solo quelli; senza argomenti rifà il primo batch
+  # (i marker verified.* saltano comunque i video già completati).
+  local videos=("$@")
+  if [[ ${#videos[@]} -eq 0 ]]; then
+    videos=(0hQRF2jXjOA qzVsTXQveN8 w83j2bzCZ0Q zFwhy16WEDg)
+  fi
   # Shortest first: fail fast on tooling before the long interviews.
-  for video_id in 0hQRF2jXjOA qzVsTXQveN8 w83j2bzCZ0Q zFwhy16WEDg; do
+  for video_id in "${videos[@]}"; do
     process_video "${video_id}"
   done
   log "queue completed"

@@ -1,0 +1,38 @@
+{
+  "kind": "image",
+  "name": "Mike Tyson — scene-4 — stage reenactment",
+  "filename": "mike-tyson-scene-04-rebuilding.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:mike-tyson:scene-4:stage",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-mike-tyson-ai-images-20261202/ops/jobs/mike_tyson_ai_images_20261202/assets/mike-tyson-scene-04-rebuilding.png",
+  "group": "mike-tyson-ai-images-20261202",
+  "tags": [
+    "Mike Tyson",
+    "person:mike-tyson",
+    "scene-4",
+    "Mike Tyson Undisputed Truth",
+    "Spike Lee",
+    "spoken word theater stage",
+    "AI-generated reenactment",
+    "not archival",
+    "mike-tyson-ai-images-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-4",
+    "title": "Mike Tyson — scene-4 — stage reenactment",
+    "description": "Mike Tyson speaking into a microphone on a theater stage in a reflective one-man performance, audience softly out of focus. No invented venue or signage. Editorial reenactment, not archival.",
+    "category": "Mike Tyson Undisputed Truth; Spike Lee; spoken word theater stage",
+    "detected_entities": [
+      "Mike Tyson",
+      "person:mike-tyson"
+    ],
+    "canonical_entity_id": "person:mike-tyson",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Mike Tyson speaking into a microphone on a theater stage in a reflective one-man performance, audience softly out of focus. No invented venue or signage. Editorial reenactment, not archival.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

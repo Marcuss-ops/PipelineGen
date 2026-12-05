@@ -1,0 +1,164 @@
+{
+  "url": "https://www.youtube.com/watch?v=LBvbbmm1aKI",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "destination": {
+    "create_subfolder": false,
+    "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+  },
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "01:15",
+      "name": "Il ritorno segreto di Salvatore Contorno in Sicilia nel 1989",
+      "category": "inchiesta",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "Peter Gomez ricostruisce il rientro clandestino dagli Stati Uniti del pentito Salvatore Contorno nella primavera del 1989, ospitato dal cugino Gaetano Grado mentre in Sicilia scoppia una scia di omicidi contro i corleonesi.",
+      "topics": [
+        "Il ritorno segreto di Salvatore Contorno in Sicilia nel 1989",
+        "Gianni De Gennaro Salvatore Contorno Prima Luce pentito mafia Stati Uniti Tommaso Buscetta Gaetano Grado Sicilia 1989 omicidi corleonesi Stefano Bontade"
+      ]
+    },
+    {
+      "start": "01:15",
+      "end": "03:36",
+      "name": "L'intercettazione in cabina e la sabbiatura delle armi di Contorno",
+      "category": "inchiesta",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "Una cabina telefonica intercettata da Gioacchino Genchi svela i contatti tra Contorno e De Gennaro; dopo il blitz, Arnaldo La Barbera fa sabbiare le armi trovate nella roulotte per impedirne la perizia balistica e salvare la carriera di De Gennaro.",
+      "topics": [
+        "L'intercettazione in cabina e la sabbiatura delle armi di Contorno",
+        "Gioacchino Genchi Arnaldo La Barbera intercettazione cabina telefonica Gianni De Gennaro Salvatore Contorno blitz roulotte armi sabbiate perizia balistica Gaetano Grado Coriolano della Foresta Leoluca Bagarella"
+      ]
+    },
+    {
+      "start": "03:36",
+      "end": "04:56",
+      "name": "La catena di comando nel 1989: Parisi, D'Amato e Gava",
+      "category": "inchiesta",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "Il ritorno operativo di Contorno non fu un'iniziativa autonoma di De Gennaro, ma rispondeva a una catena di comando guidata dal capo della Polizia Vincenzo Parisi, legato a Federico Umberto D'Amato, e dal ministro dell'Interno Antonio Gava.",
+      "topics": [
+        "La catena di comando nel 1989: Parisi, D'Amato e Gava",
+        "utilizzo dinamico pentiti Gianni De Gennaro Vincenzo Parisi capo Polizia Federico Umberto D'Amato P2 depistaggi Antonio Gava Ministro Interno sequestro Cirillo Raffaele Cutolo"
+      ]
+    },
+    {
+      "start": "04:56",
+      "end": "07:08",
+      "name": "Le lettere del Corvo di Palermo e il fallito attentato dell'Addaura",
+      "category": "inchiesta",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "Quattro giorni dopo l'arresto di Contorno compaiono le lettere del Corvo che accusano Falcone e De Gennaro di usarlo come killer di Stato, avvelenando il clima poco prima del fallito attentato dell'Addaura definito da Falcone opera di 'menti raffinatissime'.",
+      "topics": [
+        "Le lettere del Corvo di Palermo e il fallito attentato dell'Addaura",
+        "Corvo di Palermo lettere anonime Giovanni Falcone Gianni De Gennaro killer di Stato attentato Addaura 58 candelotti esplosivo Carla Del Ponte riciclaggio Svizzera Cosa Nostra menti raffinatissime"
+      ]
+    },
+    {
+      "start": "07:08",
+      "end": "08:39",
+      "name": "La trappola del caffè di Sica e l'assoluzione di Alberto Di Pisa",
+      "category": "inchiesta",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "L'Alto Commissario Domenico Sica incastra il magistrato Alberto Di Pisa prelevandogli le impronte da una tazzina di caffè, ma la natura irripetibile degli accertamenti svolti dai servizi segreti porta infine alla sua assoluzione.",
+      "topics": [
+        "La trappola del caffè di Sica e l'assoluzione di Alberto Di Pisa",
+        "Domenico Sica Alto Commissariato Antimafia caffè impronte digitali Alberto Di Pisa Procura Palermo mafia appalti servizi segreti analisi irripetibile assoluzione Corvo"
+      ]
+    },
+    {
+      "start": "08:39",
+      "end": "10:25",
+      "name": "De Gennaro ai vertici della DIA e il gelo con Giovanni Falcone",
+      "category": "inchiesta",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "Superate le polemiche, De Gennaro diventa il punto di riferimento dell'antimafia ai vertici della DIA, mentre resta aperto l'interrogativo sul raffreddamento dei suoi rapporti con Giovanni Falcone prima che quest'ultimo lasciasse Palermo per il Ministero con Claudio Martelli.",
+      "topics": [
+        "De Gennaro ai vertici della DIA e il gelo con Giovanni Falcone",
+        "Gianni De Gennaro vicedirettore DIA generale Tavormina attentato Rino Germanà Giovanni Falcone rapporti raffreddati CSM Ministero Giustizia Claudio Martelli"
+      ]
+    },
+    {
+      "start": "01:41",
+      "end": "01:55",
+      "name": "Hook: L'intercettazione segreta tra Contorno e De Gennaro",
+      "category": "hook_15s",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "Il momento in cui gli investigatori intercettano in una cabina telefonica il pentito Contorno mentre parla in codice con Gianni De Gennaro.",
+      "topics": [
+        "Hook: L'intercettazione segreta tra Contorno e De Gennaro",
+        "intercettazione cabina telefonica Salvatore Contorno Gianni De Gennaro"
+      ],
+      "hook": "Il momento in cui gli investigatori intercettano in una cabina telefonica il pentito Contorno mentre parla in codice con Gianni De Gennaro."
+    },
+    {
+      "start": "02:13",
+      "end": "02:27",
+      "name": "Hook: Le armi sabbiate per coprire lo scandalo",
+      "category": "hook_15s",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "Il racconto di Gioacchino Genchi sulle armi trovate nella roulotte di Contorno fatte sabbiare da La Barbera per bloccare le perizie balistiche.",
+      "topics": [
+        "Hook: Le armi sabbiate per coprire lo scandalo",
+        "Gioacchino Genchi Arnaldo La Barbera armi sabbiate roulotte Contorno"
+      ],
+      "hook": "Il racconto di Gioacchino Genchi sulle armi trovate nella roulotte di Contorno fatte sabbiare da La Barbera per bloccare le perizie balistiche."
+    },
+    {
+      "start": "03:45",
+      "end": "03:58",
+      "name": "Hook: De Gennaro non agì di sua iniziativa",
+      "category": "hook_15s",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "Affermazione diretta sul fatto che il rientro clandestino di Contorno in Sicilia non fu un'iniziativa personale di De Gennaro.",
+      "topics": [
+        "Hook: De Gennaro non agì di sua iniziativa",
+        "Gianni De Gennaro ritorno Contorno ordini superiori"
+      ],
+      "hook": "Affermazione diretta sul fatto che il rientro clandestino di Contorno in Sicilia non fu un'iniziativa personale di De Gennaro."
+    },
+    {
+      "start": "05:29",
+      "end": "05:43",
+      "name": "Hook: Falcone e De Gennaro accusati di usare un killer di Stato",
+      "category": "hook_15s",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "Sintesi delle accuse velenose del Corvo di Palermo contro Falcone e De Gennaro sulla gestione occulta di Contorno.",
+      "topics": [
+        "Hook: Falcone e De Gennaro accusati di usare un killer di Stato",
+        "Corvo Palermo Giovanni Falcone Gianni De Gennaro Salvatore Contorno killer di Stato"
+      ],
+      "hook": "Sintesi delle accuse velenose del Corvo di Palermo contro Falcone e De Gennaro sulla gestione occulta di Contorno."
+    },
+    {
+      "start": "07:45",
+      "end": "07:59",
+      "name": "Hook: Il trucco del caffè per incastrare il Corvo",
+      "category": "hook_15s",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "Come l'Alto Commissario Domenico Sica prelevò di nascosto le impronte digitali al magistrato Alberto Di Pisa offrendogli un caffè.",
+      "topics": [
+        "Hook: Il trucco del caffè per incastrare il Corvo",
+        "Domenico Sica Alberto Di Pisa caffè impronte digitali Corvo"
+      ],
+      "hook": "Come l'Alto Commissario Domenico Sica prelevò di nascosto le impronte digitali al magistrato Alberto Di Pisa offrendogli un caffè."
+    },
+    {
+      "start": "09:39",
+      "end": "09:53",
+      "name": "Hook: Si ruppero i rapporti tra Falcone e De Gennaro?",
+      "category": "hook_15s",
+      "source_title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "summary": "Il dubbio chiave sollevato da Peter Gomez sul raffreddamento dei rapporti tra De Gennaro e Falcone dopo la vicenda del Corvo.",
+      "topics": [
+        "Hook: Si ruppero i rapporti tra Falcone e De Gennaro?",
+        "rapporti Gianni De Gennaro Giovanni Falcone Corvo Palermo"
+      ],
+      "hook": "Il dubbio chiave sollevato da Peter Gomez sul raffreddamento dei rapporti tra De Gennaro e Falcone dopo la vicenda del Corvo."
+    }
+  ]
+}

@@ -1,0 +1,822 @@
+[
+  {
+    "asset_id": "image:10848c73b9795a5593bb0aa5f5e91747",
+    "source": "generated_image",
+    "sha256": "6b641519ba128dd3ccc1899bc8b689d706643145f33ecfe1a54b8450108e383a",
+    "scene_id": "scene-1",
+    "name": "Floyd Mayweather — Scene 1 — editorial reenactment",
+    "category": "Mayweather family boxing history; 1996 Atlanta Olympics; Olympic bronze; professional debut and titles",
+    "search_text": "Floyd Mayweather — Scene 1 — editorial reenactment Mayweather family boxing history; 1996 Atlanta Olympics; Olympic bronze; professional debut and titles Floyd Mayweather person:floyd-mayweather scene-1 floyd-mayweather Mayweather family boxing history; 1996 Atlanta Olympics; Olympic bronze; professional debut and titles AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Floyd Mayweather",
+      "person:floyd-mayweather",
+      "scene-1",
+      "floyd-mayweather",
+      "Mayweather family boxing history; 1996 Atlanta Olympics; Olympic bronze; professional debut and titles",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-1",
+      "title": "Floyd Mayweather — Scene 1 — editorial reenactment",
+      "description": "Mayweather at the 1996 Atlanta Olympics and his amateur boxing roots. Editorial reenactment, not archival.",
+      "category": "Mayweather family boxing history; 1996 Atlanta Olympics; Olympic bronze; professional debut and titles",
+      "detected_entities": [
+        "Floyd Mayweather",
+        "person:floyd-mayweather"
+      ],
+      "canonical_entity_id": "person:floyd-mayweather",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic historical editorial reenactment, 16:9. A young Black American amateur boxer at the 1996 Atlanta Olympics, seen from behind near the ropes before a bout, plain red-white-blue amateur boxing uniform with no logos, coach in the corner, arena lights and blurred crowd, period-accurate mid-1990s details, grounded sports photography. Inspired by Floyd Mayweather but not a documentary likeness. No readable text or scoreboards, no archival claim.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "6b641519ba128dd3ccc1899bc8b689d706643145f33ecfe1a54b8450108e383a",
+      "search_text": "Floyd Mayweather — Scene 1 — editorial reenactment Mayweather family boxing history; 1996 Atlanta Olympics; Olympic bronze; professional debut and titles Floyd Mayweather person:floyd-mayweather scene-1 floyd-mayweather Mayweather family boxing history; 1996 Atlanta Olympics; Olympic bronze; professional debut and titles AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:ade0728742da5797ec6c343f8176bca5",
+    "source": "generated_image",
+    "sha256": "bf22e74123c29fe31080fa225b368a5619c5abec1c0413aee2c307082ffd8eef",
+    "scene_id": "scene-2",
+    "name": "Floyd Mayweather — Scene 2 — editorial reenactment",
+    "category": "Manny Pacquiao; 2015 Las Vegas boxing match; reported 100 million dollar check; fight purse",
+    "search_text": "Floyd Mayweather — Scene 2 — editorial reenactment Manny Pacquiao; 2015 Las Vegas boxing match; reported 100 million dollar check; fight purse Floyd Mayweather person:floyd-mayweather scene-2 floyd-mayweather Manny Pacquiao; 2015 Las Vegas boxing match; reported 100 million dollar check; fight purse AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Floyd Mayweather",
+      "person:floyd-mayweather",
+      "scene-2",
+      "floyd-mayweather",
+      "Manny Pacquiao; 2015 Las Vegas boxing match; reported 100 million dollar check; fight purse",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-2",
+      "title": "Floyd Mayweather — Scene 2 — editorial reenactment",
+      "description": "the 2015 Mayweather–Pacquiao fight and the reported $100m check. Editorial reenactment, not archival.",
+      "category": "Manny Pacquiao; 2015 Las Vegas boxing match; reported 100 million dollar check; fight purse",
+      "detected_entities": [
+        "Floyd Mayweather",
+        "person:floyd-mayweather"
+      ],
+      "canonical_entity_id": "person:floyd-mayweather",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial reenactment of a championship boxing ring in Las Vegas in 2015, two elite adult welterweight boxers facing off under bright arena lights, one defensive counterpunching Black American champion inspired by Floyd Mayweather, ringside viewpoint with crowd and camera flashes, realistic gloves and ropes, celebratory high-stakes sports atmosphere, no visible logos, no readable signs or check, not documentary footage.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "bf22e74123c29fe31080fa225b368a5619c5abec1c0413aee2c307082ffd8eef",
+      "search_text": "Floyd Mayweather — Scene 2 — editorial reenactment Manny Pacquiao; 2015 Las Vegas boxing match; reported 100 million dollar check; fight purse Floyd Mayweather person:floyd-mayweather scene-2 floyd-mayweather Manny Pacquiao; 2015 Las Vegas boxing match; reported 100 million dollar check; fight purse AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:a6753dc643fa896b4ff0589ebcc2b54f",
+    "source": "generated_image",
+    "sha256": "52491639f61b4497c79b632f13edf16c13fc16b13b6d15a537c255ba5033a2ab",
+    "scene_id": "scene-3",
+    "name": "Floyd Mayweather — Scene 3 — editorial reenactment",
+    "category": "boxing promotion; press conference; athlete branding; business ventures; fight-night promotion",
+    "search_text": "Floyd Mayweather — Scene 3 — editorial reenactment boxing promotion; press conference; athlete branding; business ventures; fight-night promotion Floyd Mayweather person:floyd-mayweather scene-3 floyd-mayweather boxing promotion; press conference; athlete branding; business ventures; fight-night promotion AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Floyd Mayweather",
+      "person:floyd-mayweather",
+      "scene-3",
+      "floyd-mayweather",
+      "boxing promotion; press conference; athlete branding; business ventures; fight-night promotion",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-3",
+      "title": "Floyd Mayweather — Scene 3 — editorial reenactment",
+      "description": "building a promotional brand around a boxing career. Editorial reenactment, not archival.",
+      "category": "boxing promotion; press conference; athlete branding; business ventures; fight-night promotion",
+      "detected_entities": [
+        "Floyd Mayweather",
+        "person:floyd-mayweather"
+      ],
+      "canonical_entity_id": "person:floyd-mayweather",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial reenactment of a confident Black American champion boxer at a crowded press conference, seen from the side at eye level behind microphones and camera flashes, tailored dark suit, security and blurred reporters, modern boxing promotion atmosphere, no actual company logos, no readable text, no cash display, cinematic natural skin detail, not a specific documented press event.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "52491639f61b4497c79b632f13edf16c13fc16b13b6d15a537c255ba5033a2ab",
+      "search_text": "Floyd Mayweather — Scene 3 — editorial reenactment boxing promotion; press conference; athlete branding; business ventures; fight-night promotion Floyd Mayweather person:floyd-mayweather scene-3 floyd-mayweather boxing promotion; press conference; athlete branding; business ventures; fight-night promotion AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:c62a84c89baca9c0842273bada02c1c4",
+    "source": "generated_image",
+    "sha256": "63273d17df7e7ced1dfd41c83cdf70709a464820d817e2197bf52b8f36b9c7b5",
+    "scene_id": "scene-4",
+    "name": "Floyd Mayweather — Scene 4 — editorial reenactment",
+    "category": "father and adult son; boxing mentorship; children and grandchildren; family legacy",
+    "search_text": "Floyd Mayweather — Scene 4 — editorial reenactment father and adult son; boxing mentorship; children and grandchildren; family legacy Floyd Mayweather person:floyd-mayweather scene-4 floyd-mayweather father and adult son; boxing mentorship; children and grandchildren; family legacy AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Floyd Mayweather",
+      "person:floyd-mayweather",
+      "scene-4",
+      "floyd-mayweather",
+      "father and adult son; boxing mentorship; children and grandchildren; family legacy",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-4",
+      "title": "Floyd Mayweather — Scene 4 — editorial reenactment",
+      "description": "a father sharing boxing knowledge with the next generation. Editorial reenactment, not archival.",
+      "category": "father and adult son; boxing mentorship; children and grandchildren; family legacy",
+      "detected_entities": [
+        "Floyd Mayweather",
+        "person:floyd-mayweather"
+      ],
+      "canonical_entity_id": "person:floyd-mayweather",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic first-person POV from an adult father in a quiet boxing gym, his gloved hands demonstrating a defensive guard to an adult son across the ring, ropes framing the scene, morning light, respectful family mentorship, faces not clearly identifiable, realistic but unbranded gym, no readable text, no implied real private event.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "63273d17df7e7ced1dfd41c83cdf70709a464820d817e2197bf52b8f36b9c7b5",
+      "search_text": "Floyd Mayweather — Scene 4 — editorial reenactment father and adult son; boxing mentorship; children and grandchildren; family legacy Floyd Mayweather person:floyd-mayweather scene-4 floyd-mayweather father and adult son; boxing mentorship; children and grandchildren; family legacy AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:03aa88fc62d0b0f80d1c0e1dd4ab3f51",
+    "source": "generated_image",
+    "sha256": "f50773fd111e40f798d14b547e2bcf9042aa05860657f1c1dff1e3f38726ab4d",
+    "scene_id": "scene-5",
+    "name": "Floyd Mayweather — Scene 5 — editorial reenactment",
+    "category": "boxing legacy; championship arena; next generation; career beyond the ring",
+    "search_text": "Floyd Mayweather — Scene 5 — editorial reenactment boxing legacy; championship arena; next generation; career beyond the ring Floyd Mayweather person:floyd-mayweather scene-5 floyd-mayweather boxing legacy; championship arena; next generation; career beyond the ring AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Floyd Mayweather",
+      "person:floyd-mayweather",
+      "scene-5",
+      "floyd-mayweather",
+      "boxing legacy; championship arena; next generation; career beyond the ring",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-5",
+      "title": "Floyd Mayweather — Scene 5 — editorial reenactment",
+      "description": "a legacy extending beyond the ring. Editorial reenactment, not archival.",
+      "category": "boxing legacy; championship arena; next generation; career beyond the ring",
+      "detected_entities": [
+        "Floyd Mayweather",
+        "person:floyd-mayweather"
+      ],
+      "canonical_entity_id": "person:floyd-mayweather",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial image of an empty championship boxing arena after the event, ring lights fading while a father and adult child are seen from behind in the lower aisle looking toward the ring, reflective mood, realistic arena scale, no logos or readable text, no recognizable faces, cinematic documentary photography.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "f50773fd111e40f798d14b547e2bcf9042aa05860657f1c1dff1e3f38726ab4d",
+      "search_text": "Floyd Mayweather — Scene 5 — editorial reenactment boxing legacy; championship arena; next generation; career beyond the ring Floyd Mayweather person:floyd-mayweather scene-5 floyd-mayweather boxing legacy; championship arena; next generation; career beyond the ring AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:9f11431997b22d604d1db16356cfde31",
+    "source": "generated_image",
+    "sha256": "e3fea13bef24faa2a5ef54d9c23c50dce7bacaf510d9376d95638f3bc7d4e6c4",
+    "scene_id": "scene-1",
+    "name": "Michael Jackson — Scene 1 — editorial reenactment",
+    "category": "music legacy; estate; family; Michael Jackson; concert stage",
+    "search_text": "Michael Jackson — Scene 1 — editorial reenactment music legacy; estate; family; Michael Jackson; concert stage Michael Jackson person:michael-jackson scene-1 michael-jackson music legacy; estate; family; Michael Jackson; concert stage AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Michael Jackson",
+      "person:michael-jackson",
+      "scene-1",
+      "michael-jackson",
+      "music legacy; estate; family; Michael Jackson; concert stage",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-1",
+      "title": "Michael Jackson — Scene 1 — editorial reenactment",
+      "description": "music and estate continuing after the artist's death. Editorial reenactment, not archival.",
+      "category": "music legacy; estate; family; Michael Jackson; concert stage",
+      "detected_entities": [
+        "Michael Jackson",
+        "person:michael-jackson"
+      ],
+      "canonical_entity_id": "person:michael-jackson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial reenactment of a world-famous pop concert stage after the music has begun, a solitary male performer in a classic black fedora and tailored stage outfit seen as a distant silhouette, audience hands raised, luminous stage beams, celebratory music legacy, respectful, not depicting a specific performance, no logos, no readable text, not archival.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "e3fea13bef24faa2a5ef54d9c23c50dce7bacaf510d9376d95638f3bc7d4e6c4",
+      "search_text": "Michael Jackson — Scene 1 — editorial reenactment music legacy; estate; family; Michael Jackson; concert stage Michael Jackson person:michael-jackson scene-1 michael-jackson music legacy; estate; family; Michael Jackson; concert stage AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:ffccb3c31753e02abbed0e28fe71d046",
+    "source": "generated_image",
+    "sha256": "7ed8efbab79634bd9dfd9b38082edbd1b189107eea5cf0941831708cc671784b",
+    "scene_id": "scene-2",
+    "name": "Michael Jackson — Scene 2 — editorial reenactment",
+    "category": "Michael Jackson will 2002; family trust; estate documents; Katherine Jackson; children",
+    "search_text": "Michael Jackson — Scene 2 — editorial reenactment Michael Jackson will 2002; family trust; estate documents; Katherine Jackson; children Michael Jackson person:michael-jackson scene-2 michael-jackson Michael Jackson will 2002; family trust; estate documents; Katherine Jackson; children AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Michael Jackson",
+      "person:michael-jackson",
+      "scene-2",
+      "michael-jackson",
+      "Michael Jackson will 2002; family trust; estate documents; Katherine Jackson; children",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-2",
+      "title": "Michael Jackson — Scene 2 — editorial reenactment",
+      "description": "the will and family trust documents. Editorial reenactment, not archival.",
+      "category": "Michael Jackson will 2002; family trust; estate documents; Katherine Jackson; children",
+      "detected_entities": [
+        "Michael Jackson",
+        "person:michael-jackson"
+      ],
+      "canonical_entity_id": "person:michael-jackson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic first-person POV of hands reviewing a carefully organized estate folder and trust papers on a dark oak desk, reading glasses, pen, soft Los Angeles daylight, music records blurred in background, serious but calm legal-administration mood, all paper text fully illegible and no official court seals or real signatures, no logos.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "7ed8efbab79634bd9dfd9b38082edbd1b189107eea5cf0941831708cc671784b",
+      "search_text": "Michael Jackson — Scene 2 — editorial reenactment Michael Jackson will 2002; family trust; estate documents; Katherine Jackson; children Michael Jackson person:michael-jackson scene-2 michael-jackson Michael Jackson will 2002; family trust; estate documents; Katherine Jackson; children AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:298d02a82b5e74badf176cbe0021daed",
+    "source": "generated_image",
+    "sha256": "71bc022bd57c1ef618a5afadac5ec1560b483deed0bff4f52df6c29d2bea911c",
+    "scene_id": "scene-3",
+    "name": "Michael Jackson — Scene 3 — editorial reenactment",
+    "category": "music catalogue; recording archive; estate revenue; legal administration; master tapes",
+    "search_text": "Michael Jackson — Scene 3 — editorial reenactment music catalogue; recording archive; estate revenue; legal administration; master tapes Michael Jackson person:michael-jackson scene-3 michael-jackson music catalogue; recording archive; estate revenue; legal administration; master tapes AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Michael Jackson",
+      "person:michael-jackson",
+      "scene-3",
+      "michael-jackson",
+      "music catalogue; recording archive; estate revenue; legal administration; master tapes",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-3",
+      "title": "Michael Jackson — Scene 3 — editorial reenactment",
+      "description": "an estate catalogue whose value evolves over time. Editorial reenactment, not archival.",
+      "category": "music catalogue; recording archive; estate revenue; legal administration; master tapes",
+      "detected_entities": [
+        "Michael Jackson",
+        "person:michael-jackson"
+      ],
+      "canonical_entity_id": "person:michael-jackson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial still life of music master tapes, headphones, royalty ledgers, and legal folders arranged in a recording archive, a studio console softly glowing in the background, subtle contrast of art and business, all labels blank or illegible, no artist portrait, no logos, no fabricated document figures, cinematic documentary lighting.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "71bc022bd57c1ef618a5afadac5ec1560b483deed0bff4f52df6c29d2bea911c",
+      "search_text": "Michael Jackson — Scene 3 — editorial reenactment music catalogue; recording archive; estate revenue; legal administration; master tapes Michael Jackson person:michael-jackson scene-3 michael-jackson music catalogue; recording archive; estate revenue; legal administration; master tapes AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:408a902c84eacaa4ee304e1c79e77e52",
+    "source": "generated_image",
+    "sha256": "cd23e83ac89020e804ca56006d884b8904df6eb017744af3776741f215805fe4",
+    "scene_id": "scene-4",
+    "name": "Michael Jackson — Scene 4 — editorial reenactment",
+    "category": "Paris Jackson; Prince Jackson; Bigi Jackson; 2026 court filing; family trust; Los Angeles courthouse",
+    "search_text": "Michael Jackson — Scene 4 — editorial reenactment Paris Jackson; Prince Jackson; Bigi Jackson; 2026 court filing; family trust; Los Angeles courthouse Michael Jackson person:michael-jackson scene-4 michael-jackson Paris Jackson; Prince Jackson; Bigi Jackson; 2026 court filing; family trust; Los Angeles courthouse AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Michael Jackson",
+      "person:michael-jackson",
+      "scene-4",
+      "michael-jackson",
+      "Paris Jackson; Prince Jackson; Bigi Jackson; 2026 court filing; family trust; Los Angeles courthouse",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-4",
+      "title": "Michael Jackson — Scene 4 — editorial reenactment",
+      "description": "Paris Jackson's 2026 court filing concerning the family trust. Editorial reenactment, not archival.",
+      "category": "Paris Jackson; Prince Jackson; Bigi Jackson; 2026 court filing; family trust; Los Angeles courthouse",
+      "detected_entities": [
+        "Michael Jackson",
+        "person:michael-jackson"
+      ],
+      "canonical_entity_id": "person:michael-jackson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial reenactment outside a Los Angeles courthouse, an adult woman with long dark hair seen from behind carrying a plain legal folder up the steps, a sibling figure beside her, calm press cameras in the distance, contemporary daylight, no readable names or signs, no courtroom action, no identifiable likeness, illustrative not documentary.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "cd23e83ac89020e804ca56006d884b8904df6eb017744af3776741f215805fe4",
+      "search_text": "Michael Jackson — Scene 4 — editorial reenactment Paris Jackson; Prince Jackson; Bigi Jackson; 2026 court filing; family trust; Los Angeles courthouse Michael Jackson person:michael-jackson scene-4 michael-jackson Paris Jackson; Prince Jackson; Bigi Jackson; 2026 court filing; family trust; Los Angeles courthouse AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:01941094d992f7e80ad247150449ebe5",
+    "source": "generated_image",
+    "sha256": "5f33e35e20ac336bfb3e8336c62f2be714e7410733e72ba40d4aaaed71aaa3e8",
+    "scene_id": "scene-5",
+    "name": "Michael Jackson — Scene 5 — editorial reenactment",
+    "category": "music; family legacy; charity; estate trust; concert audience",
+    "search_text": "Michael Jackson — Scene 5 — editorial reenactment music; family legacy; charity; estate trust; concert audience Michael Jackson person:michael-jackson scene-5 michael-jackson music; family legacy; charity; estate trust; concert audience AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Michael Jackson",
+      "person:michael-jackson",
+      "scene-5",
+      "michael-jackson",
+      "music; family legacy; charity; estate trust; concert audience",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-5",
+      "title": "Michael Jackson — Scene 5 — editorial reenactment",
+      "description": "music, family, and charitable legacy. Editorial reenactment, not archival.",
+      "category": "music; family legacy; charity; estate trust; concert audience",
+      "detected_entities": [
+        "Michael Jackson",
+        "person:michael-jackson"
+      ],
+      "canonical_entity_id": "person:michael-jackson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial view from the back of a concert hall toward a warmly lit stage with a performer silhouette and audience, a subtle music-note motif created by stage lights, a small charity-program display in the lobby foreground with all text blank, hopeful and respectful, no logos, no identifiable real event, not archival.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "5f33e35e20ac336bfb3e8336c62f2be714e7410733e72ba40d4aaaed71aaa3e8",
+      "search_text": "Michael Jackson — Scene 5 — editorial reenactment music; family legacy; charity; estate trust; concert audience Michael Jackson person:michael-jackson scene-5 michael-jackson music; family legacy; charity; estate trust; concert audience AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:6397dde8410c0bff995ce0e928ff2c53",
+    "source": "generated_image",
+    "sha256": "5a29779d733ddc0138d7f3805523146ed53229f11787d958c4f5dce80b5c47d3",
+    "scene_id": "scene-1",
+    "name": "Vince McMahon — Scene 1 — editorial reenactment",
+    "category": "Vince McMahon; Jess McMahon; Vincent J McMahon; wrestling promotion; 1980s arena",
+    "search_text": "Vince McMahon — Scene 1 — editorial reenactment Vince McMahon; Jess McMahon; Vincent J McMahon; wrestling promotion; 1980s arena Vince McMahon person:vince-mcmahon scene-1 vince-mcmahon Vince McMahon; Jess McMahon; Vincent J McMahon; wrestling promotion; 1980s arena AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Vince McMahon",
+      "person:vince-mcmahon",
+      "scene-1",
+      "vince-mcmahon",
+      "Vince McMahon; Jess McMahon; Vincent J McMahon; wrestling promotion; 1980s arena",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-1",
+      "title": "Vince McMahon — Scene 1 — editorial reenactment",
+      "description": "a regional wrestling promotion becoming a national spectacle. Editorial reenactment, not archival.",
+      "category": "Vince McMahon; Jess McMahon; Vincent J McMahon; wrestling promotion; 1980s arena",
+      "detected_entities": [
+        "Vince McMahon",
+        "person:vince-mcmahon"
+      ],
+      "canonical_entity_id": "person:vince-mcmahon",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic historical editorial reenactment of a 1980s professional wrestling arena from ringside, a suited promoter seen from behind near the entrance ramp, packed crowd, ring lights and analog television cameras, energetic but grounded, period accurate, no WWE logos, no readable signs, no claim to depict a specific event.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "5a29779d733ddc0138d7f3805523146ed53229f11787d958c4f5dce80b5c47d3",
+      "search_text": "Vince McMahon — Scene 1 — editorial reenactment Vince McMahon; Jess McMahon; Vincent J McMahon; wrestling promotion; 1980s arena Vince McMahon person:vince-mcmahon scene-1 vince-mcmahon Vince McMahon; Jess McMahon; Vincent J McMahon; wrestling promotion; 1980s arena AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:2f30670991043c74911b5736a79bad0b",
+    "source": "generated_image",
+    "sha256": "d72b7bfd5dc85deca2e601f6989a683f4563240ad2c8e03051e94d9ed58d463c",
+    "scene_id": "scene-2",
+    "name": "Vince McMahon — Scene 2 — editorial reenactment",
+    "category": "Linda McMahon; Stephanie McMahon; Shane McMahon; WWE family business; backstage",
+    "search_text": "Vince McMahon — Scene 2 — editorial reenactment Linda McMahon; Stephanie McMahon; Shane McMahon; WWE family business; backstage Vince McMahon person:vince-mcmahon scene-2 vince-mcmahon Linda McMahon; Stephanie McMahon; Shane McMahon; WWE family business; backstage AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Vince McMahon",
+      "person:vince-mcmahon",
+      "scene-2",
+      "vince-mcmahon",
+      "Linda McMahon; Stephanie McMahon; Shane McMahon; WWE family business; backstage",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-2",
+      "title": "Vince McMahon — Scene 2 — editorial reenactment",
+      "description": "Linda, Stephanie, and Shane in different WWE roles. Editorial reenactment, not archival.",
+      "category": "Linda McMahon; Stephanie McMahon; Shane McMahon; WWE family business; backstage",
+      "detected_entities": [
+        "Vince McMahon",
+        "person:vince-mcmahon"
+      ],
+      "canonical_entity_id": "person:vince-mcmahon",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial reenactment of a wrestling-family business backstage corridor, three adults in silhouette—an executive woman, a younger woman with a headset, and a male performer in a jacket—looking toward the illuminated arena entrance, respectful family-business atmosphere, no recognizable faces, no logos, no readable text, not a real event.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "d72b7bfd5dc85deca2e601f6989a683f4563240ad2c8e03051e94d9ed58d463c",
+      "search_text": "Vince McMahon — Scene 2 — editorial reenactment Linda McMahon; Stephanie McMahon; Shane McMahon; WWE family business; backstage Vince McMahon person:vince-mcmahon scene-2 vince-mcmahon Linda McMahon; Stephanie McMahon; Shane McMahon; WWE family business; backstage AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:593999cb37b05292b543baa58e04810c",
+    "source": "generated_image",
+    "sha256": "7a0415d967e146219231c669d70f6efca4deec25dce2f6610bbb722024247eb6",
+    "scene_id": "scene-3",
+    "name": "Vince McMahon — Scene 3 — editorial reenactment",
+    "category": "WWE; TKO Group Holdings; Endeavor; corporate merger; wrestling arena; share documents",
+    "search_text": "Vince McMahon — Scene 3 — editorial reenactment WWE; TKO Group Holdings; Endeavor; corporate merger; wrestling arena; share documents Vince McMahon person:vince-mcmahon scene-3 vince-mcmahon WWE; TKO Group Holdings; Endeavor; corporate merger; wrestling arena; share documents AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Vince McMahon",
+      "person:vince-mcmahon",
+      "scene-3",
+      "vince-mcmahon",
+      "WWE; TKO Group Holdings; Endeavor; corporate merger; wrestling arena; share documents",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-3",
+      "title": "Vince McMahon — Scene 3 — editorial reenactment",
+      "description": "WWE joining TKO and the corporate transition. Editorial reenactment, not archival.",
+      "category": "WWE; TKO Group Holdings; Endeavor; corporate merger; wrestling arena; share documents",
+      "detected_entities": [
+        "Vince McMahon",
+        "person:vince-mcmahon"
+      ],
+      "canonical_entity_id": "person:vince-mcmahon",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial still life of a corporate merger meeting overlooking a modern arena, generic businesspeople in silhouette, unbranded folders and share documents on a table, the wrestling ring visible through glass, clean natural light, all writing illegible, no logos, no fake signatures, no specific real meeting depicted.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "7a0415d967e146219231c669d70f6efca4deec25dce2f6610bbb722024247eb6",
+      "search_text": "Vince McMahon — Scene 3 — editorial reenactment WWE; TKO Group Holdings; Endeavor; corporate merger; wrestling arena; share documents Vince McMahon person:vince-mcmahon scene-3 vince-mcmahon WWE; TKO Group Holdings; Endeavor; corporate merger; wrestling arena; share documents AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:e856e52c18cd55a9a9ecbff1c74c6fe5",
+    "source": "generated_image",
+    "sha256": "6db9e135bd4218e9c79fa89ca38d9ec16dab4cc345aa4fc0b07382a30ab01df5",
+    "scene_id": "scene-4",
+    "name": "Vince McMahon — Scene 4 — editorial reenactment",
+    "category": "professional wrestling live show; stadium audience; ring; WWE entertainment history",
+    "search_text": "Vince McMahon — Scene 4 — editorial reenactment professional wrestling live show; stadium audience; ring; WWE entertainment history Vince McMahon person:vince-mcmahon scene-4 vince-mcmahon professional wrestling live show; stadium audience; ring; WWE entertainment history AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Vince McMahon",
+      "person:vince-mcmahon",
+      "scene-4",
+      "vince-mcmahon",
+      "professional wrestling live show; stadium audience; ring; WWE entertainment history",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-4",
+      "title": "Vince McMahon — Scene 4 — editorial reenactment",
+      "description": "WWE as live entertainment and family performance. Editorial reenactment, not archival.",
+      "category": "professional wrestling live show; stadium audience; ring; WWE entertainment history",
+      "detected_entities": [
+        "Vince McMahon",
+        "person:vince-mcmahon"
+      ],
+      "canonical_entity_id": "person:vince-mcmahon",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic first-person POV from the stadium audience at a huge professional wrestling event, a brightly lit ring beneath a dramatic entrance ramp, fans cheering, theatrical spectacle, no identifiable wrestlers, no WWE marks, no readable banners, realistic live-event photography, not a specific broadcast frame.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "6db9e135bd4218e9c79fa89ca38d9ec16dab4cc345aa4fc0b07382a30ab01df5",
+      "search_text": "Vince McMahon — Scene 4 — editorial reenactment professional wrestling live show; stadium audience; ring; WWE entertainment history Vince McMahon person:vince-mcmahon scene-4 vince-mcmahon professional wrestling live show; stadium audience; ring; WWE entertainment history AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:23600cf3e14da49c2df4b162bc8f1b3a",
+    "source": "generated_image",
+    "sha256": "0654ef4f4555609de59f82915455856e422131209db3068dc893bcc73b75ab17",
+    "scene_id": "scene-5",
+    "name": "Vince McMahon — Scene 5 — editorial reenactment",
+    "category": "wrestling legacy; arena production crew; next generation; WWE history",
+    "search_text": "Vince McMahon — Scene 5 — editorial reenactment wrestling legacy; arena production crew; next generation; WWE history Vince McMahon person:vince-mcmahon scene-5 vince-mcmahon wrestling legacy; arena production crew; next generation; WWE history AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Vince McMahon",
+      "person:vince-mcmahon",
+      "scene-5",
+      "vince-mcmahon",
+      "wrestling legacy; arena production crew; next generation; WWE history",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-5",
+      "title": "Vince McMahon — Scene 5 — editorial reenactment",
+      "description": "the company continuing beyond its founder. Editorial reenactment, not archival.",
+      "category": "wrestling legacy; arena production crew; next generation; WWE history",
+      "detected_entities": [
+        "Vince McMahon",
+        "person:vince-mcmahon"
+      ],
+      "canonical_entity_id": "person:vince-mcmahon",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial image of an arena being prepared for the next wrestling show, crew members setting lights and checking ropes while the empty ring waits, a family of adults seen indistinctly in the high seats, hopeful generational transition, no logos, no readable text, no real private moment.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "0654ef4f4555609de59f82915455856e422131209db3068dc893bcc73b75ab17",
+      "search_text": "Vince McMahon — Scene 5 — editorial reenactment wrestling legacy; arena production crew; next generation; WWE history Vince McMahon person:vince-mcmahon scene-5 vince-mcmahon wrestling legacy; arena production crew; next generation; WWE history AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:c00280b6a475067bf58e7493681c9260",
+    "source": "generated_image",
+    "sha256": "5ba3cb868cb53ec6bed83f5a8383a2f871c7cc1a194dfe20adbe5bb8306fdf75",
+    "scene_id": "scene-1",
+    "name": "Warren Buffett — Scene 1 — editorial reenactment",
+    "category": "Warren Buffett; Omaha Nebraska; childhood investing; Berkshire Hathaway; early stock market",
+    "search_text": "Warren Buffett — Scene 1 — editorial reenactment Warren Buffett; Omaha Nebraska; childhood investing; Berkshire Hathaway; early stock market Warren Buffett person:warren-buffett scene-1 warren-buffett Warren Buffett; Omaha Nebraska; childhood investing; Berkshire Hathaway; early stock market AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Warren Buffett",
+      "person:warren-buffett",
+      "scene-1",
+      "warren-buffett",
+      "Warren Buffett; Omaha Nebraska; childhood investing; Berkshire Hathaway; early stock market",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-1",
+      "title": "Warren Buffett — Scene 1 — editorial reenactment",
+      "description": "Buffett's investing roots in Omaha. Editorial reenactment, not archival.",
+      "category": "Warren Buffett; Omaha Nebraska; childhood investing; Berkshire Hathaway; early stock market",
+      "detected_entities": [
+        "Warren Buffett",
+        "person:warren-buffett"
+      ],
+      "canonical_entity_id": "person:warren-buffett",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic historical editorial reenactment of a modest Omaha home study in the 1940s, a young boy seated at a table examining coins and a simple paper stock chart, viewed over his shoulder, warm window light, period-accurate furniture, no legible financial figures, no recognizable face, no claim to be an actual Buffett photograph.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "5ba3cb868cb53ec6bed83f5a8383a2f871c7cc1a194dfe20adbe5bb8306fdf75",
+      "search_text": "Warren Buffett — Scene 1 — editorial reenactment Warren Buffett; Omaha Nebraska; childhood investing; Berkshire Hathaway; early stock market Warren Buffett person:warren-buffett scene-1 warren-buffett Warren Buffett; Omaha Nebraska; childhood investing; Berkshire Hathaway; early stock market AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:9bda447d4e16eb476a8770648972aecf",
+    "source": "generated_image",
+    "sha256": "ae9c4442e8253e3499fb9c7d1ef9020be79a98afcad1cd61d84be45830bca712",
+    "scene_id": "scene-2",
+    "name": "Warren Buffett — Scene 2 — editorial reenactment",
+    "category": "Warren Buffett philanthropy; charitable foundations; Berkshire shares; donation plan; 2034",
+    "search_text": "Warren Buffett — Scene 2 — editorial reenactment Warren Buffett philanthropy; charitable foundations; Berkshire shares; donation plan; 2034 Warren Buffett person:warren-buffett scene-2 warren-buffett Warren Buffett philanthropy; charitable foundations; Berkshire shares; donation plan; 2034 AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Warren Buffett",
+      "person:warren-buffett",
+      "scene-2",
+      "warren-buffett",
+      "Warren Buffett philanthropy; charitable foundations; Berkshire shares; donation plan; 2034",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-2",
+      "title": "Warren Buffett — Scene 2 — editorial reenactment",
+      "description": "long-term philanthropy and planned share donations. Editorial reenactment, not archival.",
+      "category": "Warren Buffett philanthropy; charitable foundations; Berkshire shares; donation plan; 2034",
+      "detected_entities": [
+        "Warren Buffett",
+        "person:warren-buffett"
+      ],
+      "canonical_entity_id": "person:warren-buffett",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic first-person POV from a philanthropist reviewing charitable foundation papers and a share certificate at a simple Omaha office desk, handwritten notes blurred and unreadable, four folders suggesting separate foundations, natural light, understated setting, no company logos, no readable figures or signatures, illustrative editorial reenactment.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "ae9c4442e8253e3499fb9c7d1ef9020be79a98afcad1cd61d84be45830bca712",
+      "search_text": "Warren Buffett — Scene 2 — editorial reenactment Warren Buffett philanthropy; charitable foundations; Berkshire shares; donation plan; 2034 Warren Buffett person:warren-buffett scene-2 warren-buffett Warren Buffett philanthropy; charitable foundations; Berkshire shares; donation plan; 2034 AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:6cde9c54c766a9680070747fce0c0caf",
+    "source": "generated_image",
+    "sha256": "7c02502c46e1c48b2425107905cd72e10316b2163213a78be56e000015b0ccdb",
+    "scene_id": "scene-3",
+    "name": "Warren Buffett — Scene 3 — editorial reenactment",
+    "category": "Susan Alice Buffett; Howard Buffett; Peter Buffett; charitable grants; family foundations",
+    "search_text": "Warren Buffett — Scene 3 — editorial reenactment Susan Alice Buffett; Howard Buffett; Peter Buffett; charitable grants; family foundations Warren Buffett person:warren-buffett scene-3 warren-buffett Susan Alice Buffett; Howard Buffett; Peter Buffett; charitable grants; family foundations AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Warren Buffett",
+      "person:warren-buffett",
+      "scene-3",
+      "warren-buffett",
+      "Susan Alice Buffett; Howard Buffett; Peter Buffett; charitable grants; family foundations",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-3",
+      "title": "Warren Buffett — Scene 3 — editorial reenactment",
+      "description": "three adult children directing charitable grants through foundations. Editorial reenactment, not archival.",
+      "category": "Susan Alice Buffett; Howard Buffett; Peter Buffett; charitable grants; family foundations",
+      "detected_entities": [
+        "Warren Buffett",
+        "person:warren-buffett"
+      ],
+      "canonical_entity_id": "person:warren-buffett",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial reenactment of three adult siblings seated around a conference table reviewing maps and grant proposals for food security, education, and conservation, hands pointing to a community map, faces soft and unidentifiable, bright modest foundation office, no readable text, no logos, no staged cheque handover.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "7c02502c46e1c48b2425107905cd72e10316b2163213a78be56e000015b0ccdb",
+      "search_text": "Warren Buffett — Scene 3 — editorial reenactment Susan Alice Buffett; Howard Buffett; Peter Buffett; charitable grants; family foundations Warren Buffett person:warren-buffett scene-3 warren-buffett Susan Alice Buffett; Howard Buffett; Peter Buffett; charitable grants; family foundations AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:9b6ea820c8153696e0d396913b965b9f",
+    "source": "generated_image",
+    "sha256": "dba6ec4c0f706900df51932c064242550c6e745ba40f37ac5b94aba70b1436b0",
+    "scene_id": "scene-4",
+    "name": "Warren Buffett — Scene 4 — editorial reenactment",
+    "category": "Berkshire Hathaway stock; market valuation; share price; Omaha; investment analysis",
+    "search_text": "Warren Buffett — Scene 4 — editorial reenactment Berkshire Hathaway stock; market valuation; share price; Omaha; investment analysis Warren Buffett person:warren-buffett scene-4 warren-buffett Berkshire Hathaway stock; market valuation; share price; Omaha; investment analysis AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Warren Buffett",
+      "person:warren-buffett",
+      "scene-4",
+      "warren-buffett",
+      "Berkshire Hathaway stock; market valuation; share price; Omaha; investment analysis",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-4",
+      "title": "Warren Buffett — Scene 4 — editorial reenactment",
+      "description": "market value changing with Berkshire share prices. Editorial reenactment, not archival.",
+      "category": "Berkshire Hathaway stock; market valuation; share price; Omaha; investment analysis",
+      "detected_entities": [
+        "Warren Buffett",
+        "person:warren-buffett"
+      ],
+      "canonical_entity_id": "person:warren-buffett",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic first-person POV of an investor at a desk looking at a laptop with an abstract non-readable market chart and a stack of share reports, Omaha skyline through the window, daylight, calm analytical mood, no brand logos, no legible prices, no invented account balance.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "dba6ec4c0f706900df51932c064242550c6e745ba40f37ac5b94aba70b1436b0",
+      "search_text": "Warren Buffett — Scene 4 — editorial reenactment Berkshire Hathaway stock; market valuation; share price; Omaha; investment analysis Warren Buffett person:warren-buffett scene-4 warren-buffett Berkshire Hathaway stock; market valuation; share price; Omaha; investment analysis AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  },
+  {
+    "asset_id": "image:31f2a274b887686dbb87babee007368f",
+    "source": "generated_image",
+    "sha256": "e1797ae1296cb3ce3ab7abd3bfe155a580097b76e18d2e95eaa1f8e60f7d114f",
+    "scene_id": "scene-5",
+    "name": "Warren Buffett — Scene 5 — editorial reenactment",
+    "category": "charitable grants; community food program; education; conservation; philanthropy",
+    "search_text": "Warren Buffett — Scene 5 — editorial reenactment charitable grants; community food program; education; conservation; philanthropy Warren Buffett person:warren-buffett scene-5 warren-buffett charitable grants; community food program; education; conservation; philanthropy AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+    "tags": [
+      "Warren Buffett",
+      "person:warren-buffett",
+      "scene-5",
+      "warren-buffett",
+      "charitable grants; community food program; education; conservation; philanthropy",
+      "AI-generated reenactment",
+      "not archival",
+      "inheritance-claims-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-5",
+      "title": "Warren Buffett — Scene 5 — editorial reenactment",
+      "description": "business succession and charitable foundations carrying forward. Editorial reenactment, not archival.",
+      "category": "charitable grants; community food program; education; conservation; philanthropy",
+      "detected_entities": [
+        "Warren Buffett",
+        "person:warren-buffett"
+      ],
+      "canonical_entity_id": "person:warren-buffett",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Photorealistic editorial image of a community food program volunteers unloading fresh produce beside a neighborhood learning center, a mature Midwestern town in the background, warm morning light, documentary realism, conveying charitable grants reaching communities, no identifiable beneficiaries, no logos, no staged billionaire visit.",
+      "style": "photorealistic editorial reenactment",
+      "job_id": "inheritance-claims-20261202",
+      "local_sha256": "e1797ae1296cb3ce3ab7abd3bfe155a580097b76e18d2e95eaa1f8e60f7d114f",
+      "search_text": "Warren Buffett — Scene 5 — editorial reenactment charitable grants; community food program; education; conservation; philanthropy Warren Buffett person:warren-buffett scene-5 warren-buffett charitable grants; community food program; education; conservation; philanthropy AI-generated reenactment not archival inheritance-claims-20261202 inheritance-claims-20261202",
+      "image_indexed_by": "canonical AssetMutator"
+    }
+  }
+]

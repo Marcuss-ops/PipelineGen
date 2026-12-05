@@ -1,0 +1,102 @@
+{
+  "video": "xqUHX9QWUeI",
+  "tolerance_sec": 60,
+  "blocks": 11,
+  "ok": 10,
+  "failed": 1,
+  "wall_sec": 613.933893676,
+  "sum_block_sec": 2206.193147268,
+  "bytes": 193298141,
+  "source_seconds": 1186,
+  "items": [
+    {
+      "section": "*00:00:00-00:01:57",
+      "start_sec": 0,
+      "end_sec": 117,
+      "source_seconds": 117,
+      "bytes": 16621726,
+      "elapsed_sec": 260.081691632
+    },
+    {
+      "section": "*00:04:40-00:07:38",
+      "start_sec": 280,
+      "end_sec": 458,
+      "source_seconds": 178,
+      "bytes": 32034751,
+      "elapsed_sec": 257.94701226
+    },
+    {
+      "section": "*00:09:41-00:10:41",
+      "start_sec": 581,
+      "end_sec": 641,
+      "source_seconds": 60,
+      "bytes": 10279630,
+      "elapsed_sec": 115.102220623
+    },
+    {
+      "section": "*00:12:09-00:14:59",
+      "start_sec": 729,
+      "end_sec": 899,
+      "source_seconds": 170,
+      "bytes": 26755916,
+      "elapsed_sec": 236.660429421
+    },
+    {
+      "section": "*00:17:16-00:18:16",
+      "start_sec": 1036,
+      "end_sec": 1096,
+      "source_seconds": 60,
+      "bytes": 11197333,
+      "elapsed_sec": 210.156528077
+    },
+    {
+      "section": "*00:19:26-00:21:39",
+      "start_sec": 1166,
+      "end_sec": 1299,
+      "source_seconds": 133,
+      "bytes": 22932814,
+      "elapsed_sec": 264.774105513
+    },
+    {
+      "section": "*00:22:48-00:23:48",
+      "start_sec": 1368,
+      "end_sec": 1428,
+      "source_seconds": 60,
+      "bytes": 0,
+      "elapsed_sec": 129.009287357,
+      "error": "acquisition: Prepare failed (network or filesystem layer): fetch closed with error: command /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/scripts/yt-dlp-pipeline failed: exit status 1 (output: Deprecated Feature: Support for Python version 3.10 has been deprecated. Please update to Python 3.11 or above\n[youtube] Extracting URL: https://www.youtube.com/watch?v=xqUHX9QWUeI\n[youtube] xqUHX9QWUeI: Downloading webpage\n[youtube] xqUHX9QWUeI: Downloading web creator player API JSON\nERROR: [youtube] xqUHX9QWUeI: Please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https:[REDACTED]#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n)"
+    },
+    {
+      "section": "*00:25:22-00:26:21",
+      "start_sec": 1522,
+      "end_sec": 1581,
+      "source_seconds": 59,
+      "bytes": 10597561,
+      "elapsed_sec": 108.578655686
+    },
+    {
+      "section": "*00:27:32-00:28:28",
+      "start_sec": 1652,
+      "end_sec": 1708,
+      "source_seconds": 56,
+      "bytes": 10132628,
+      "elapsed_sec": 236.735986786
+    },
+    {
+      "section": "*00:30:54-00:33:05",
+      "start_sec": 1854,
+      "end_sec": 1985,
+      "source_seconds": 131,
+      "bytes": 22532195,
+      "elapsed_sec": 138.977268889
+    },
+    {
+      "section": "*00:36:00-00:38:42",
+      "start_sec": 2160,
+      "end_sec": 2322,
+      "source_seconds": 162,
+      "bytes": 30213587,
+      "elapsed_sec": 248.169961024
+    }
+  ]
+}

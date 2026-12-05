@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Warren Buffett — Scene 4 — editorial reenactment",
+  "filename": "warren-buffett-scene-04-market-value.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:warren-buffett:scene-4",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/warren-buffett-scene-04-market-value.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Warren Buffett",
+    "person:warren-buffett",
+    "scene-4",
+    "warren-buffett",
+    "Berkshire Hathaway stock; market valuation; share price; Omaha; investment analysis",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-4",
+    "title": "Warren Buffett — Scene 4 — editorial reenactment",
+    "description": "market value changing with Berkshire share prices. Editorial reenactment, not archival.",
+    "category": "Berkshire Hathaway stock; market valuation; share price; Omaha; investment analysis",
+    "detected_entities": [
+      "Warren Buffett",
+      "person:warren-buffett"
+    ],
+    "canonical_entity_id": "person:warren-buffett",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic first-person POV of an investor at a desk looking at a laptop with an abstract non-readable market chart and a stack of share reports, Omaha skyline through the window, daylight, calm analytical mood, no brand logos, no legible prices, no invented account balance.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

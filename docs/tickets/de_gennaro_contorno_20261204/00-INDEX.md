@@ -308,7 +308,7 @@ codice e di payload sono stati corretti e coperti da test.
 | Pool stock fail-closed su preflight e `/generate` | `internal/app/wiring/scriptpreflight/stock_gate.go`, `internal/capabilities/script/handler_preflight.go`, `handler_generate_handler.go`, `internal/platform/postgres/media/asset_store.go` | `handler_preflight_pool_test.go`, `handler_generate_stock_gate_test.go`, `stock_gate_pool_test.go` | 50, 54 |
 | Istruzioni/meta-commentary fuori dal parlato | `usecase/gencore/segment_meta_commentary.go`, `engine_prompt.go`, `segment_validation.go` | `segment_meta_commentary_test.go` | 53 |
 | Espansione soft-target con fallback | `usecase/gencore/segment_validation.go`, `segment_validation_rules.go` | `segment_soft_target_test.go` | 51 |
-| Background fattuale nel prefisso condiviso | `usecase/gencore/engine_prompt.go` | `segment_meta_commentary_test.go` | 51, 53 |
+| Background fattuale nell'header (batch e streaming) | `usecase/gencore/engine_prompt.go`, `internal/kernel/script/resolved_plan.go` (`PlanBackground`), `internal/app/modules/script/scene_text_generator.go` | `segment_meta_commentary_test.go`, `scene_text_generator_test.go` | 51, 53 |
 | Default TTS chunk timeout | `internal/platform/config/types.go`, `config.yaml` | `go test ./internal/platform/config` | 39 |
 
 Note di design:
@@ -325,6 +325,12 @@ Note di design:
 - L'espansione soft-target è limitata ai modelli `gemma*e2b/e4b`, scatta solo su
   un draft già valido sotto il 75% del target e non può mai trasformare un job
   valido in un fallimento: in caso di regressione pubblica l'ultimo draft valido.
+- Il background segue entrambi i percorsi: nel fan-out batch è il prefisso
+  condiviso, mentre nello streaming per-segmento (quello dei job con segmenti
+  espliciti) la fonte di piano non può stare in `SourceText` — sostituito dal
+  brief — e viaggia in `PlanBackground`, altrimenti l'header perderebbe
+  l'unico contesto fattuale. Il prompt resta isolato sul brief
+  (`input.SourceText`), il background è contesto aggiuntivo.
 
 ### Payload
 

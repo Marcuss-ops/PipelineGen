@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Mike Tyson — Scene 2 — Press and fame reenactment",
+  "filename": "mike-tyson-scene-02-press.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:mike-tyson:scene-2:press",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-mike-tyson-ai-images-20261202/ops/jobs/mike_tyson_ai_images_20261202/assets/mike-tyson-scene-02-press.png",
+  "group": "mike-tyson-ai-images-20261202",
+  "tags": [
+    "Mike Tyson",
+    "person:mike-tyson",
+    "scene-2",
+    "boxing",
+    "press",
+    "celebrity",
+    "AI-generated reenactment",
+    "not archival"
+  ],
+  "metadata": {
+    "scene_id": "scene-2",
+    "title": "Mike Tyson — Scene 2 — Press and fame reenactment",
+    "description": "AI-generated editorial reenactment of Mike Tyson arriving at a major late-1980s boxing event in a tailored suit, surrounded by press photographers and flashbulbs. Scene 2: fame, fortune, and excess. Photorealistic, not archival.",
+    "search_text": "AI-generated editorial reenactment of Mike Tyson arriving at a major late-1980s boxing event in a tailored suit, surrounded by press photographers and flashbulbs. Scene 2: fame, fortune, and excess. Photorealistic, not archival. Mike Tyson person:mike-tyson scene-2 boxing fame celebrity press late-1980s",
+    "detected_entities": [
+      "Mike Tyson",
+      "person:mike-tyson"
+    ],
+    "canonical_entity_id": "person:mike-tyson",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "AI-generated editorial reenactment of Mike Tyson arriving at a major late-1980s boxing event in a tailored suit, surrounded by press photographers and flashbulbs. Scene 2: fame, fortune, and excess. Photorealistic, not archival.",
+    "style": "professional-doc"
+  }
+}

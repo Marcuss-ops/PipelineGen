@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Michael Jackson — Scene 3 — editorial reenactment",
+  "filename": "michael-jackson-scene-03-catalogue.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:michael-jackson:scene-3",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/michael-jackson-scene-03-catalogue.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Michael Jackson",
+    "person:michael-jackson",
+    "scene-3",
+    "michael-jackson",
+    "music catalogue; recording archive; estate revenue; legal administration; master tapes",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-3",
+    "title": "Michael Jackson — Scene 3 — editorial reenactment",
+    "description": "an estate catalogue whose value evolves over time. Editorial reenactment, not archival.",
+    "category": "music catalogue; recording archive; estate revenue; legal administration; master tapes",
+    "detected_entities": [
+      "Michael Jackson",
+      "person:michael-jackson"
+    ],
+    "canonical_entity_id": "person:michael-jackson",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic editorial still life of music master tapes, headphones, royalty ledgers, and legal folders arranged in a recording archive, a studio console softly glowing in the background, subtle contrast of art and business, all labels blank or illegible, no artist portrait, no logos, no fabricated document figures, cinematic documentary lighting.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Michael Jackson — Scene 4 — editorial reenactment",
+  "filename": "michael-jackson-scene-04-courthouse.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:michael-jackson:scene-4",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/michael-jackson-scene-04-courthouse.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Michael Jackson",
+    "person:michael-jackson",
+    "scene-4",
+    "michael-jackson",
+    "Paris Jackson; Prince Jackson; Bigi Jackson; 2026 court filing; family trust; Los Angeles courthouse",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-4",
+    "title": "Michael Jackson — Scene 4 — editorial reenactment",
+    "description": "Paris Jackson's 2026 court filing concerning the family trust. Editorial reenactment, not archival.",
+    "category": "Paris Jackson; Prince Jackson; Bigi Jackson; 2026 court filing; family trust; Los Angeles courthouse",
+    "detected_entities": [
+      "Michael Jackson",
+      "person:michael-jackson"
+    ],
+    "canonical_entity_id": "person:michael-jackson",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic editorial reenactment outside a Los Angeles courthouse, an adult woman with long dark hair seen from behind carrying a plain legal folder up the steps, a sibling figure beside her, calm press cameras in the distance, contemporary daylight, no readable names or signs, no courtroom action, no identifiable likeness, illustrative not documentary.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

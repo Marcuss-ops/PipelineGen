@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Warren Buffett — Scene 2 — editorial reenactment",
+  "filename": "warren-buffett-scene-02-philanthropy-plan.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:warren-buffett:scene-2",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/warren-buffett-scene-02-philanthropy-plan.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Warren Buffett",
+    "person:warren-buffett",
+    "scene-2",
+    "warren-buffett",
+    "Warren Buffett philanthropy; charitable foundations; Berkshire shares; donation plan; 2034",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-2",
+    "title": "Warren Buffett — Scene 2 — editorial reenactment",
+    "description": "long-term philanthropy and planned share donations. Editorial reenactment, not archival.",
+    "category": "Warren Buffett philanthropy; charitable foundations; Berkshire shares; donation plan; 2034",
+    "detected_entities": [
+      "Warren Buffett",
+      "person:warren-buffett"
+    ],
+    "canonical_entity_id": "person:warren-buffett",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic first-person POV from a philanthropist reviewing charitable foundation papers and a share certificate at a simple Omaha office desk, handwritten notes blurred and unreadable, four folders suggesting separate foundations, natural light, understated setting, no company logos, no readable figures or signatures, illustrative editorial reenactment.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

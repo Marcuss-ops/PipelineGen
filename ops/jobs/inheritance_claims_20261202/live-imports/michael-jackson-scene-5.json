@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Michael Jackson — Scene 5 — editorial reenactment",
+  "filename": "michael-jackson-scene-05-music-legacy.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:michael-jackson:scene-5",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/michael-jackson-scene-05-music-legacy.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Michael Jackson",
+    "person:michael-jackson",
+    "scene-5",
+    "michael-jackson",
+    "music; family legacy; charity; estate trust; concert audience",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-5",
+    "title": "Michael Jackson — Scene 5 — editorial reenactment",
+    "description": "music, family, and charitable legacy. Editorial reenactment, not archival.",
+    "category": "music; family legacy; charity; estate trust; concert audience",
+    "detected_entities": [
+      "Michael Jackson",
+      "person:michael-jackson"
+    ],
+    "canonical_entity_id": "person:michael-jackson",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic editorial view from the back of a concert hall toward a warmly lit stage with a performer silhouette and audience, a subtle music-note motif created by stage lights, a small charity-program display in the lobby foreground with all text blank, hopeful and respectful, no logos, no identifiable real event, not archival.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

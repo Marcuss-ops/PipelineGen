@@ -1,0 +1,137 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "cumulative-chain-totti-20261205-r2",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "cumulative-chain-totti-20261205-r2",
+      "project": "cumulative_chain_totti_20261205_r2",
+      "title": "Canary chain cumulativa — retry con frase singola",
+      "language": "it",
+      "source": {
+        "type": "text",
+        "topic": "Francesco Totti e Ilary Blasi: immagini e date in una chain cumulativa",
+        "source_text": "Francesco Totti è nato a Roma nel 1976 e ha iniziato la carriera nella Roma. Nel 1992 il giovane Totti era già nel percorso sportivo del club. La relazione tra Francesco Totti e Ilary Blasi è diventata pubblica nel 2002 e i due si sono sposati a Roma nel 2005. Ha avuto una relazione con Ilary Blasi. Le immagini e le date devono seguire l'ordine dei fatti, con una fotografia di Totti, la data 1992, la frase sulla relazione, un'immagine del matrimonio di Totti e Ilary e la data 2005."
+      },
+      "script_params": {
+        "source_text_verbatim": true,
+        "target_words": 90,
+        "segments": [
+          {
+            "id": "scene-1",
+            "kind": "narration",
+            "topic": "Totti: immagine, data e relazione pubblica",
+            "target_words": 90,
+            "min_words": 70,
+            "source_text": "Francesco Totti è nato a Roma nel 1976 e ha iniziato la carriera nella Roma. Nel 1992 il giovane Totti era già nel percorso sportivo del club. La relazione tra Francesco Totti e Ilary Blasi è diventata pubblica nel 2002 e i due si sono sposati a Roma nel 2005. Ha avuto una relazione con Ilary Blasi. Le immagini e le date devono seguire l'ordine dei fatti, con una fotografia di Totti, la data 1992, la frase sulla relazione, un'immagine del matrimonio di Totti e Ilary e la data 2005."
+          }
+        ]
+      },
+      "max_image_overlays": 8,
+      "max_overlays_per_scene": 12,
+      "animation_counts": {
+        "chain_enabled": 1,
+        "chain_mode_cumulative": 1,
+        "chain_gap_ms": 5000,
+        "chain_max_segments": 5,
+        "chain_handoff_ms": 0,
+        "images": 8,
+        "images_with_text": 8,
+        "entities": 5,
+        "entity_caption": 5,
+        "dates": 5,
+        "important_phrase": 1,
+        "short_important_phrase": 1
+      },
+      "overlay_categories": {
+        "images": "enabled",
+        "maps": "disabled",
+        "phrases": "enabled",
+        "numbers": "enabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled"
+      },
+      "output": {
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": false,
+        "extract_entities": "enabled",
+        "voiceover_enabled": "enabled",
+        "render": {
+          "enabled": true,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          }
+        },
+        "tts_rate": "0%"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json"
+          ]
+        },
+        "mix_policy": "VOICEOVER_ONLY"
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "artlist": "disabled",
+          "youtube": "disabled",
+          "internet_images": "enabled",
+          "image_generation": "disabled",
+          "geocoding": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 24,
+          "max_images_per_scene": 8
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities",
+            "important_phrases"
+          ],
+          "max_entities_per_segment": 10,
+          "max_important_phrases_per_segment": 1,
+          "image_search_mode": "automatic",
+          "important_phrases": [
+            "Ha avuto una relazione con Ilary Blasi"
+          ],
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 2,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        }
+      },
+      "max_phrase_overlays": 1
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "url": "https://www.youtube.com/watch?v=JnW4YHHGGEo",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "destination": {
+    "create_subfolder": false,
+    "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+  },
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "01:37",
+      "name": "Analisi critica della lettera-testamento di Gianni De Gennaro",
+      "category": "inchiesta",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "Marco Travaglio commenta la lettera pubblicata dal Corriere della Sera, sostenendo che il suicidio non conferisce automaticamente patente di veridicità al testo, il quale va vagliato dai magistrati con lo stesso rigore riservato a qualsiasi documento.",
+      "topics": [
+        "Analisi critica della lettera-testamento di Gianni De Gennaro",
+        "Gianni De Gennaro lettera testamento morale Corriere della Sera suicidio patente veridicità magistrati vaglio critico condannato a morte pena di morte investigatore"
+      ]
+    },
+    {
+      "start": "01:37",
+      "end": "02:51",
+      "name": "L'indagine della Procura di Caltanissetta e il rigetto del GIP",
+      "category": "inchiesta",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "Viene ricostruita l'inchiesta della Procura di Caltanissetta sul presunto depistaggio per la strage di via D'Amelio, evidenziando come il GIP avesse appena respinto la richiesta di arresti domiciliari per mancanza di prove e gravi indizi.",
+      "topics": [
+        "L'indagine della Procura di Caltanissetta e il rigetto del GIP",
+        "Procura Caltanissetta Gianni De Gennaro depistaggio strage via D'Amelio Paolo Borsellino scorta PM GIP richiesta arresti domiciliari rigetto assenza gravi indizi colpevolezza"
+      ]
+    },
+    {
+      "start": "02:51",
+      "end": "04:33",
+      "name": "Il paradosso temporale del suicidio dopo la svolta favorevole",
+      "category": "inchiesta",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "Travaglio esprime perplessità sulle tempistiche del gesto estremo, avvenuto paradossalmente subito dopo la prima vera vittoria giudiziaria in fase cautelare dopo due anni di indagini, ipotizzando che la ragione non risieda in quel fascicolo.",
+      "topics": [
+        "Il paradosso temporale del suicidio dopo la svolta favorevole",
+        "Gianni De Gennaro intercettazioni perquisizioni fase cautelare vittoria GIP suicidio tempistiche dubbio riapertura indagini omicidio Pierpaolo Pasolini strage Ustica DC9"
+      ]
+    },
+    {
+      "start": "04:33",
+      "end": "05:44",
+      "name": "Obbedienza agli ordini: istituzioni contro rappresentanti pro tempore",
+      "category": "inchiesta",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "Analizzando il passaggio in cui De Gennaro afferma di aver obbedito a ordini anche contro la propria volontà, Travaglio distingue tra fedeltà alle istituzioni e sudditanza verso i detentori pro tempore del potere politico.",
+      "topics": [
+        "Obbedienza agli ordini: istituzioni contro rappresentanti pro tempore",
+        "Gianni De Gennaro obbedienza ordini contro volontà uomo istituzioni uomo potere Polizia DIA servizi segreti Quirinale governo Parlamento rappresentanti pro tempore"
+      ]
+    },
+    {
+      "start": "05:44",
+      "end": "07:16",
+      "name": "La collezione di incarichi pubblici e privati e l'ipotesi del silenzio retribuito",
+      "category": "inchiesta",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "La lettera elenca solo incarichi prestigiosi (Eurolink, Banca Popolare di Bari, Leonardo-Finmeccanica) che De Gennaro sostiene di aver accettato obtorto collo, sollevando il dubbio che quelle poltrone servissero a garantirne il silenzio sui segreti appresi.",
+      "topics": [
+        "La collezione di incarichi pubblici e privati e l'ipotesi del silenzio retribuito",
+        "Eurolink ponte sullo Stretto Banca Popolare di Bari Finmeccanica Leonardo colosso armi Enrico Letta Giuseppe Conte poltrone retribuite segreti di Stato silenzio"
+      ]
+    },
+    {
+      "start": "07:16",
+      "end": "08:55",
+      "name": "Gli interrogativi irrisolti sui segreti di Stato: dal 1994 al G8 di Genova",
+      "category": "inchiesta",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "Restano senza risposta gli ordini più oscuri legati alla carriera operativa di De Gennaro: dalla fuga di notizie sull'inchiesta Berlusconi-Dell'Utri nel '94 alla gestione dei pentiti Contorno e Buscetta, fino alle violenze del G8 di Genova alla Diaz e a Bolzanetto.",
+      "topics": [
+        "Gli interrogativi irrisolti sui segreti di Stato: dal 1994 al G8 di Genova",
+        "capo Polizia SISDE DIS fuga notizie inchiesta 1994 Silvio Berlusconi Marcello Dell'Utri Totuccio Contorno Cancemi G8 Genova scuola Diaz caserma Bolzanetto Giovanni Falcone Tommaso Buscetta"
+      ]
+    },
+    {
+      "start": "00:27",
+      "end": "00:42",
+      "name": "Hook: La morte non rende vero un testamento",
+      "category": "hook_15s",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "Dichiarazione d'apertura ad alto impatto: morire suicida non conferisce automaticamente una patente di veridicità a ciò che si scrive.",
+      "topics": [
+        "Hook: La morte non rende vero un testamento",
+        "Gianni De Gennaro suicidio verità patente veridicità lettera testamento"
+      ],
+      "hook": "Dichiarazione d'apertura ad alto impatto: morire suicida non conferisce automaticamente una patente di veridicità a ciò che si scrive."
+    },
+    {
+      "start": "01:11",
+      "end": "01:24",
+      "name": "Hook: Condannato a morte da se stesso",
+      "category": "hook_15s",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "Replica secca alla retorica del 'condannato a morte' contenuta nella lettera: in Italia non esiste la pena di morte e nessuno lo aveva condannato.",
+      "topics": [
+        "Hook: Condannato a morte da se stesso",
+        "condannato a morte pena di morte indagini magistratura Gianni De Gennaro"
+      ],
+      "hook": "Replica secca alla retorica del 'condannato a morte' contenuta nella lettera: in Italia non esiste la pena di morte e nessuno lo aveva condannato."
+    },
+    {
+      "start": "03:09",
+      "end": "03:20",
+      "name": "Hook: Si è sparato dopo aver vinto",
+      "category": "hook_15s",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "Sintesi fulminea del paradosso giudiziario: De Gennaro si è tolto la vita proprio dopo che il GIP aveva respinto il suo arresto per mancanza di prove.",
+      "topics": [
+        "Hook: Si è sparato dopo aver vinto",
+        "GIP rigetto arresto Gianni De Gennaro vittoria indagine suicidio paradosso"
+      ],
+      "hook": "Sintesi fulminea del paradosso giudiziario: De Gennaro si è tolto la vita proprio dopo che il GIP aveva respinto il suo arresto per mancanza di prove."
+    },
+    {
+      "start": "04:37",
+      "end": "04:52",
+      "name": "Hook: Ordini eseguiti contro la propria volontà",
+      "category": "hook_15s",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "Lettura della frase chiave del testamento sull'aver obbedito a ordini anche contro la propria volontà, introducendo il bivio tra istituzioni e potere.",
+      "topics": [
+        "Hook: Ordini eseguiti contro la propria volontà",
+        "Gianni De Gennaro ordini contro volontà istituzioni potere"
+      ],
+      "hook": "Lettura della frase chiave del testamento sull'aver obbedito a ordini anche contro la propria volontà, introducendo il bivio tra istituzioni e potere."
+    },
+    {
+      "start": "06:54",
+      "end": "07:09",
+      "name": "Hook: Perché non poteva restare senza poltrona?",
+      "category": "hook_15s",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "Domanda provocatoria sul motivo per cui De Gennaro non potesse restare senza un incarico ben retribuito nemmeno per un nanosecondo.",
+      "topics": [
+        "Hook: Perché non poteva restare senza poltrona?",
+        "Gianni De Gennaro poltrone incarichi retribuiti segreti silenzio"
+      ],
+      "hook": "Domanda provocatoria sul motivo per cui De Gennaro non potesse restare senza un incarico ben retribuito nemmeno per un nanosecondo."
+    },
+    {
+      "start": "07:48",
+      "end": "08:02",
+      "name": "Hook: I segreti del '94 su Berlusconi e Dell'Utri",
+      "category": "hook_15s",
+      "source_title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "summary": "Elenco rapido delle ipotesi sugli ordini inconfessabili: la fuga di notizie sull'inchiesta Berlusconi-Dell'Utri del 1994 e il silenziamento di Totuccio Contorno.",
+      "topics": [
+        "Hook: I segreti del '94 su Berlusconi e Dell'Utri",
+        "fuga notizie 1994 Berlusconi Dell'Utri Totuccio Contorno Cancemi depistaggio"
+      ],
+      "hook": "Elenco rapido delle ipotesi sugli ordini inconfessabili: la fuga di notizie sull'inchiesta Berlusconi-Dell'Utri del 1994 e il silenziamento di Totuccio Contorno."
+    }
+  ]
+}

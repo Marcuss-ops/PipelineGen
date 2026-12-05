@@ -1,0 +1,510 @@
+[
+  {
+    "asset_id": "image:10e36e9705241b20f02479dbb0f2eaab",
+    "source": "ai-generated",
+    "sha256": "8eaf25e93cf3a1b6f11c51a95e50e9d0185a8cc59ee67a962daf110f2fdc193b",
+    "scene_id": "scene-1",
+    "name": "Mike Tyson — Scene 1 — Cus D’Amato gym reenactment",
+    "category": "Mike Tyson boxing career; Cus D’Amato; Brooklyn gym; mentorship",
+    "search_text": "Mike Tyson — Scene 1 — Cus D’Amato gym reenactment Mike Tyson boxing career; Cus D’Amato; Brooklyn gym; mentorship Mike Tyson person:mike-tyson scene-1 Cus D’Amato Brooklyn boxing gym mentorship AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+    "tags": [
+      "Mike Tyson",
+      "person:mike-tyson",
+      "scene-1",
+      "Cus D’Amato",
+      "Brooklyn boxing gym",
+      "mentorship",
+      "AI-generated reenactment",
+      "not archival",
+      "mike-tyson-ai-images-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-1",
+      "title": "Mike Tyson — Scene 1 — Cus D’Amato gym reenactment",
+      "description": "Editorial reenactment of young Mike Tyson training with mentor Cus D’Amato in a late-1970s Brooklyn boxing gym.",
+      "search_text": "Mike Tyson — Scene 1 — Cus D’Amato gym reenactment Mike Tyson boxing career; Cus D’Amato; Brooklyn gym; mentorship Mike Tyson person:mike-tyson scene-1 Cus D’Amato Brooklyn boxing gym mentorship AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "detected_entities": [
+        "Mike Tyson",
+        "Cus D’Amato",
+        "person:mike-tyson"
+      ],
+      "canonical_entity_id": "person:mike-tyson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "style": "photorealistic editorial reenactment",
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-1",
+        "Cus D’Amato",
+        "Brooklyn boxing gym",
+        "mentorship",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ]
+    }
+  },
+  {
+    "asset_id": "image:2099318cf1384e697e0740140f7fd57f",
+    "source": "generated_image",
+    "sha256": "2f45f9f7d214c8530a46017e53f93f5edb5984e66dddc4aaa8c4bdfd6fa7eba9",
+    "scene_id": "scene-2",
+    "name": "Mike Tyson — Scene 2 — Press and fame reenactment",
+    "category": "Mike Tyson boxing fame; late-1980s press; celebrity",
+    "search_text": "Mike Tyson — Scene 2 — Press and fame reenactment Mike Tyson boxing fame; late-1980s press; celebrity Mike Tyson person:mike-tyson scene-2 boxing late-1980s press celebrity AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+    "tags": [
+      "Mike Tyson",
+      "person:mike-tyson",
+      "scene-2",
+      "boxing",
+      "late-1980s press",
+      "celebrity",
+      "AI-generated reenactment",
+      "not archival",
+      "mike-tyson-ai-images-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-2",
+      "title": "Mike Tyson — Scene 2 — Press and fame reenactment",
+      "description": "Editorial reenactment of young Mike Tyson arriving at a major late-1980s boxing event, surrounded by press photographers.",
+      "search_text": "Mike Tyson — Scene 2 — Press and fame reenactment Mike Tyson boxing fame; late-1980s press; celebrity Mike Tyson person:mike-tyson scene-2 boxing late-1980s press celebrity AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "detected_entities": [
+        "Mike Tyson",
+        "person:mike-tyson"
+      ],
+      "canonical_entity_id": "person:mike-tyson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "style": "photorealistic editorial reenactment",
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-2",
+        "boxing",
+        "late-1980s press",
+        "celebrity",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ]
+    }
+  },
+  {
+    "asset_id": "image:5c30aab9f04c825be20c36c04733af33",
+    "source": "generated_image",
+    "sha256": "e812bb12b964ba640d8ae888ff466e9001b0b168dd0967080ebe9b415a5019f4",
+    "scene_id": "scene-3",
+    "name": "Mike Tyson — Scene 3 — Financial reflection reenactment",
+    "category": "Mike Tyson bankruptcy; Chapter 11; 2003 financial hardship",
+    "search_text": "Mike Tyson — Scene 3 — Financial reflection reenactment Mike Tyson bankruptcy; Chapter 11; 2003 financial hardship Mike Tyson person:mike-tyson scene-3 bankruptcy Chapter 11 2003 AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+    "tags": [
+      "Mike Tyson",
+      "person:mike-tyson",
+      "scene-3",
+      "bankruptcy",
+      "Chapter 11",
+      "2003",
+      "AI-generated reenactment",
+      "not archival",
+      "mike-tyson-ai-images-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-3",
+      "title": "Mike Tyson — Scene 3 — Financial reflection reenactment",
+      "description": "Editorial reenactment of Mike Tyson reflecting on his 2003 Chapter 11 bankruptcy filing.",
+      "search_text": "Mike Tyson — Scene 3 — Financial reflection reenactment Mike Tyson bankruptcy; Chapter 11; 2003 financial hardship Mike Tyson person:mike-tyson scene-3 bankruptcy Chapter 11 2003 AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "detected_entities": [
+        "Mike Tyson",
+        "person:mike-tyson"
+      ],
+      "canonical_entity_id": "person:mike-tyson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "style": "photorealistic editorial reenactment",
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-3",
+        "bankruptcy",
+        "Chapter 11",
+        "2003",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ]
+    }
+  },
+  {
+    "asset_id": "image:b6043ad0b2c8d8c907867e676aa98ec9",
+    "source": "generated_image",
+    "sha256": "344e8289fc8484fce1d64bde8056c3a946790d6243cc01359d411a173e9d18bb",
+    "scene_id": "scene-1",
+    "name": "Mike Tyson — scene-1 — champion reenactment",
+    "category": "1986 WBC heavyweight title; Trevor Berbick; boxing championship",
+    "search_text": "Mike Tyson — scene-1 — champion reenactment 1986 WBC heavyweight title; Trevor Berbick; boxing championship Mike Tyson person:mike-tyson scene-1 1986 WBC heavyweight title Trevor Berbick boxing championship AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+    "tags": [
+      "Mike Tyson",
+      "person:mike-tyson",
+      "scene-1",
+      "1986 WBC heavyweight title",
+      "Trevor Berbick",
+      "boxing championship",
+      "AI-generated reenactment",
+      "not archival",
+      "mike-tyson-ai-images-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-1",
+      "title": "Mike Tyson — scene-1 — champion reenactment",
+      "description": "First-person view from Mike Tyson during the November 1986 heavyweight title fight, gloves in foreground and opponent across the ring. Editorial reenactment, not archival.",
+      "category": "1986 WBC heavyweight title; Trevor Berbick; boxing championship",
+      "detected_entities": [
+        "Mike Tyson",
+        "person:mike-tyson"
+      ],
+      "canonical_entity_id": "person:mike-tyson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "First-person view from Mike Tyson during the November 1986 heavyweight title fight, gloves in foreground and opponent across the ring. Editorial reenactment, not archival.",
+      "style": "photorealistic editorial reenactment",
+      "source_text": "source-scenes.json",
+      "search_text": "Mike Tyson — scene-1 — champion reenactment 1986 WBC heavyweight title; Trevor Berbick; boxing championship Mike Tyson person:mike-tyson scene-1 1986 WBC heavyweight title Trevor Berbick boxing championship AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-1",
+        "1986 WBC heavyweight title",
+        "Trevor Berbick",
+        "boxing championship",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ]
+    }
+  },
+  {
+    "asset_id": "image:18a06e50686e754c1ef192c33733ab80",
+    "source": "generated_image",
+    "sha256": "85fae81fc50f25938c788203e83a09f8e9d8db12e8684c2e37bc1c6358bcc0eb",
+    "scene_id": "scene-2",
+    "name": "Mike Tyson — scene-2 — luxury reenactment",
+    "category": "Mike Tyson celebrity; luxury lifestyle; late 1980s and 1990s",
+    "search_text": "Mike Tyson — scene-2 — luxury reenactment Mike Tyson celebrity; luxury lifestyle; late 1980s and 1990s Mike Tyson person:mike-tyson scene-2 Mike Tyson celebrity luxury lifestyle late 1980s and 1990s AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+    "tags": [
+      "Mike Tyson",
+      "person:mike-tyson",
+      "scene-2",
+      "Mike Tyson celebrity",
+      "luxury lifestyle",
+      "late 1980s and 1990s",
+      "AI-generated reenactment",
+      "not archival",
+      "mike-tyson-ai-images-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-2",
+      "title": "Mike Tyson — scene-2 — luxury reenactment",
+      "description": "Editorial reenactment of young Mike Tyson in a lavish late-1980s or 1990s setting, conveying sudden fame and expensive lifestyle without claiming a specific real residence. Not archival.",
+      "category": "Mike Tyson celebrity; luxury lifestyle; late 1980s and 1990s",
+      "detected_entities": [
+        "Mike Tyson",
+        "person:mike-tyson"
+      ],
+      "canonical_entity_id": "person:mike-tyson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Editorial reenactment of young Mike Tyson in a lavish late-1980s or 1990s setting, conveying sudden fame and expensive lifestyle without claiming a specific real residence. Not archival.",
+      "style": "photorealistic editorial reenactment",
+      "source_text": "source-scenes.json",
+      "search_text": "Mike Tyson — scene-2 — luxury reenactment Mike Tyson celebrity; luxury lifestyle; late 1980s and 1990s Mike Tyson person:mike-tyson scene-2 Mike Tyson celebrity luxury lifestyle late 1980s and 1990s AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-2",
+        "Mike Tyson celebrity",
+        "luxury lifestyle",
+        "late 1980s and 1990s",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ]
+    }
+  },
+  {
+    "asset_id": "image:35f5c4cad141eb9c81b3881c8783b200",
+    "source": "generated_image",
+    "sha256": "3082e72842b90d7cef4864b254ff10352fd042c5af6c584006b33dc8d249263c",
+    "scene_id": "scene-3",
+    "name": "Mike Tyson — scene-3 — bankruptcy reenactment",
+    "category": "Mike Tyson bankruptcy; Chapter 11; financial hardship; 2003",
+    "search_text": "Mike Tyson — scene-3 — bankruptcy reenactment Mike Tyson bankruptcy; Chapter 11; financial hardship; 2003 Mike Tyson person:mike-tyson scene-3 Mike Tyson bankruptcy Chapter 11 financial hardship 2003 AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+    "tags": [
+      "Mike Tyson",
+      "person:mike-tyson",
+      "scene-3",
+      "Mike Tyson bankruptcy",
+      "Chapter 11",
+      "financial hardship",
+      "2003",
+      "AI-generated reenactment",
+      "not archival",
+      "mike-tyson-ai-images-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-3",
+      "title": "Mike Tyson — scene-3 — bankruptcy reenactment",
+      "description": "First-person desk view from Mike Tyson with boxing gloves and generic financial papers, reflecting the 2003 Chapter 11 bankruptcy. Papers blank or illegible, no court seals. Editorial reenactment, not archival.",
+      "category": "Mike Tyson bankruptcy; Chapter 11; financial hardship; 2003",
+      "detected_entities": [
+        "Mike Tyson",
+        "person:mike-tyson"
+      ],
+      "canonical_entity_id": "person:mike-tyson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "First-person desk view from Mike Tyson with boxing gloves and generic financial papers, reflecting the 2003 Chapter 11 bankruptcy. Papers blank or illegible, no court seals. Editorial reenactment, not archival.",
+      "style": "photorealistic editorial reenactment",
+      "source_text": "source-scenes.json",
+      "search_text": "Mike Tyson — scene-3 — bankruptcy reenactment Mike Tyson bankruptcy; Chapter 11; financial hardship; 2003 Mike Tyson person:mike-tyson scene-3 Mike Tyson bankruptcy Chapter 11 financial hardship 2003 AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-3",
+        "Mike Tyson bankruptcy",
+        "Chapter 11",
+        "financial hardship",
+        "2003",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ]
+    }
+  },
+  {
+    "asset_id": "image:82e88016bc8208f1d23c977393ea9f27",
+    "source": "generated_image",
+    "sha256": "8adf7ac01d07f2c3c80ae3ccafdd9f7354fcf5d8eb0d13ac997ca3cdd7bae540",
+    "scene_id": "scene-4",
+    "name": "Mike Tyson — scene-4 — stage reenactment",
+    "category": "Mike Tyson Undisputed Truth; Spike Lee; spoken word theater stage",
+    "search_text": "Mike Tyson — scene-4 — stage reenactment Mike Tyson Undisputed Truth; Spike Lee; spoken word theater stage Mike Tyson person:mike-tyson scene-4 Mike Tyson Undisputed Truth Spike Lee spoken word theater stage AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+    "tags": [
+      "Mike Tyson",
+      "person:mike-tyson",
+      "scene-4",
+      "Mike Tyson Undisputed Truth",
+      "Spike Lee",
+      "spoken word theater stage",
+      "AI-generated reenactment",
+      "not archival",
+      "mike-tyson-ai-images-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-4",
+      "title": "Mike Tyson — scene-4 — stage reenactment",
+      "description": "Mike Tyson speaking into a microphone on a theater stage in a reflective one-man performance, audience softly out of focus. No invented venue or signage. Editorial reenactment, not archival.",
+      "category": "Mike Tyson Undisputed Truth; Spike Lee; spoken word theater stage",
+      "detected_entities": [
+        "Mike Tyson",
+        "person:mike-tyson"
+      ],
+      "canonical_entity_id": "person:mike-tyson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Mike Tyson speaking into a microphone on a theater stage in a reflective one-man performance, audience softly out of focus. No invented venue or signage. Editorial reenactment, not archival.",
+      "style": "photorealistic editorial reenactment",
+      "source_text": "source-scenes.json",
+      "search_text": "Mike Tyson — scene-4 — stage reenactment Mike Tyson Undisputed Truth; Spike Lee; spoken word theater stage Mike Tyson person:mike-tyson scene-4 Mike Tyson Undisputed Truth Spike Lee spoken word theater stage AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-4",
+        "Mike Tyson Undisputed Truth",
+        "Spike Lee",
+        "spoken word theater stage",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ]
+    }
+  },
+  {
+    "asset_id": "image:6ae9f5eb99cf7fdd842622ca184b9d7b",
+    "source": "generated_image",
+    "sha256": "42285823bb734bcf2f133dcf36833f4a76102d6e25d3ee01e68970404254f21f",
+    "scene_id": "scene-4",
+    "name": "Mike Tyson — scene-4 — podcast reenactment",
+    "category": "Mike Tyson podcast; Hotboxin; media conversation",
+    "search_text": "Mike Tyson — scene-4 — podcast reenactment Mike Tyson podcast; Hotboxin; media conversation Mike Tyson person:mike-tyson scene-4 Mike Tyson podcast Hotboxin media conversation AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+    "tags": [
+      "Mike Tyson",
+      "person:mike-tyson",
+      "scene-4",
+      "Mike Tyson podcast",
+      "Hotboxin",
+      "media conversation",
+      "AI-generated reenactment",
+      "not archival",
+      "mike-tyson-ai-images-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-4",
+      "title": "Mike Tyson — scene-4 — podcast reenactment",
+      "description": "Mike Tyson recording a reflective podcast conversation in a modern studio, headphones and microphone, no show branding or readable text. Editorial reenactment, not archival.",
+      "category": "Mike Tyson podcast; Hotboxin; media conversation",
+      "detected_entities": [
+        "Mike Tyson",
+        "person:mike-tyson"
+      ],
+      "canonical_entity_id": "person:mike-tyson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Mike Tyson recording a reflective podcast conversation in a modern studio, headphones and microphone, no show branding or readable text. Editorial reenactment, not archival.",
+      "style": "photorealistic editorial reenactment",
+      "source_text": "source-scenes.json",
+      "search_text": "Mike Tyson — scene-4 — podcast reenactment Mike Tyson podcast; Hotboxin; media conversation Mike Tyson person:mike-tyson scene-4 Mike Tyson podcast Hotboxin media conversation AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-4",
+        "Mike Tyson podcast",
+        "Hotboxin",
+        "media conversation",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ]
+    }
+  },
+  {
+    "asset_id": "image:671e1840bb457fb3e6702e86bbdbb55c",
+    "source": "generated_image",
+    "sha256": "5256e5a0865288fab98083110384cd1d85f5dac7b5cdc915f1556fb0370bd9cf",
+    "scene_id": "scene-5",
+    "name": "Mike Tyson — scene-5 — today-pov reenactment",
+    "category": "Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; first person POV",
+    "search_text": "Mike Tyson — scene-5 — today-pov reenactment Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; first person POV Mike Tyson person:mike-tyson scene-5 Mike Tyson age 58 Jake Paul 2024 exhibition boxing first person POV AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+    "tags": [
+      "Mike Tyson",
+      "person:mike-tyson",
+      "scene-5",
+      "Mike Tyson age 58",
+      "Jake Paul",
+      "2024 exhibition boxing",
+      "first person POV",
+      "AI-generated reenactment",
+      "not archival",
+      "mike-tyson-ai-images-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-5",
+      "title": "Mike Tyson — scene-5 — today-pov reenactment",
+      "description": "First-person view from 58-year-old Mike Tyson in a 2024 exhibition ring facing a younger opponent, gloves in foreground, arena lights. Non-graphic editorial reenactment, not archival.",
+      "category": "Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; first person POV",
+      "detected_entities": [
+        "Mike Tyson",
+        "person:mike-tyson"
+      ],
+      "canonical_entity_id": "person:mike-tyson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "First-person view from 58-year-old Mike Tyson in a 2024 exhibition ring facing a younger opponent, gloves in foreground, arena lights. Non-graphic editorial reenactment, not archival.",
+      "style": "photorealistic editorial reenactment",
+      "source_text": "source-scenes.json",
+      "search_text": "Mike Tyson — scene-5 — today-pov reenactment Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; first person POV Mike Tyson person:mike-tyson scene-5 Mike Tyson age 58 Jake Paul 2024 exhibition boxing first person POV AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-5",
+        "Mike Tyson age 58",
+        "Jake Paul",
+        "2024 exhibition boxing",
+        "first person POV",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ]
+    }
+  },
+  {
+    "asset_id": "image:aac319cd0ec09aa2fbf165376a2e853b",
+    "source": "generated_image",
+    "sha256": "3e71dd6b1d4eef7fab192386d4ac62892cd39f894e6fdf8a45a9c01a45e19151",
+    "scene_id": "scene-5",
+    "name": "Mike Tyson — scene-5 — ringside reenactment",
+    "category": "Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; ringside",
+    "search_text": "Mike Tyson — scene-5 — ringside reenactment Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; ringside Mike Tyson person:mike-tyson scene-5 Mike Tyson age 58 Jake Paul 2024 exhibition boxing ringside AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+    "tags": [
+      "Mike Tyson",
+      "person:mike-tyson",
+      "scene-5",
+      "Mike Tyson age 58",
+      "Jake Paul",
+      "2024 exhibition boxing",
+      "ringside",
+      "AI-generated reenactment",
+      "not archival",
+      "mike-tyson-ai-images-20261202"
+    ],
+    "metadata": {
+      "scene_id": "scene-5",
+      "title": "Mike Tyson — scene-5 — ringside reenactment",
+      "description": "Older Mike Tyson at age 58 in a 2024 exhibition ring, wide ringside view before action, younger opponent across the ring and crowd under arena lights. Non-graphic editorial reenactment, not archival.",
+      "category": "Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; ringside",
+      "detected_entities": [
+        "Mike Tyson",
+        "person:mike-tyson"
+      ],
+      "canonical_entity_id": "person:mike-tyson",
+      "provenance_kind": "ai_generated_reenactment",
+      "generator": "OpenAI image generation",
+      "origin": "generated",
+      "provider": "openai-imagegen",
+      "archival": false,
+      "prompt_original": "Older Mike Tyson at age 58 in a 2024 exhibition ring, wide ringside view before action, younger opponent across the ring and crowd under arena lights. Non-graphic editorial reenactment, not archival.",
+      "style": "photorealistic editorial reenactment",
+      "source_text": "source-scenes.json",
+      "search_text": "Mike Tyson — scene-5 — ringside reenactment Mike Tyson age 58; Jake Paul; 2024 exhibition boxing; ringside Mike Tyson person:mike-tyson scene-5 Mike Tyson age 58 Jake Paul 2024 exhibition boxing ringside AI-generated reenactment not archival mike-tyson-ai-images-20261202",
+      "tags": [
+        "Mike Tyson",
+        "person:mike-tyson",
+        "scene-5",
+        "Mike Tyson age 58",
+        "Jake Paul",
+        "2024 exhibition boxing",
+        "ringside",
+        "AI-generated reenactment",
+        "not archival",
+        "mike-tyson-ai-images-20261202"
+      ]
+    }
+  }
+]

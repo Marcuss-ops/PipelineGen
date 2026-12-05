@@ -1,0 +1,39 @@
+{
+  "kind": "image",
+  "name": "Mike Tyson — scene-3 — bankruptcy reenactment",
+  "filename": "mike-tyson-scene-03-bankruptcy-pov.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:mike-tyson:scene-3:bankruptcy",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-mike-tyson-ai-images-20261202/ops/jobs/mike_tyson_ai_images_20261202/assets/mike-tyson-scene-03-bankruptcy-pov.png",
+  "group": "mike-tyson-ai-images-20261202",
+  "tags": [
+    "Mike Tyson",
+    "person:mike-tyson",
+    "scene-3",
+    "Mike Tyson bankruptcy",
+    "Chapter 11",
+    "financial hardship",
+    "2003",
+    "AI-generated reenactment",
+    "not archival",
+    "mike-tyson-ai-images-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-3",
+    "title": "Mike Tyson — scene-3 — bankruptcy reenactment",
+    "description": "First-person desk view from Mike Tyson with boxing gloves and generic financial papers, reflecting the 2003 Chapter 11 bankruptcy. Papers blank or illegible, no court seals. Editorial reenactment, not archival.",
+    "category": "Mike Tyson bankruptcy; Chapter 11; financial hardship; 2003",
+    "detected_entities": [
+      "Mike Tyson",
+      "person:mike-tyson"
+    ],
+    "canonical_entity_id": "person:mike-tyson",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "First-person desk view from Mike Tyson with boxing gloves and generic financial papers, reflecting the 2003 Chapter 11 bankruptcy. Papers blank or illegible, no court seals. Editorial reenactment, not archival.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

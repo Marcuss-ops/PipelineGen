@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Vince McMahon — Scene 3 — editorial reenactment",
+  "filename": "vince-mcmahon-scene-03-tko-transition.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:vince-mcmahon:scene-3",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/vince-mcmahon-scene-03-tko-transition.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Vince McMahon",
+    "person:vince-mcmahon",
+    "scene-3",
+    "vince-mcmahon",
+    "WWE; TKO Group Holdings; Endeavor; corporate merger; wrestling arena; share documents",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-3",
+    "title": "Vince McMahon — Scene 3 — editorial reenactment",
+    "description": "WWE joining TKO and the corporate transition. Editorial reenactment, not archival.",
+    "category": "WWE; TKO Group Holdings; Endeavor; corporate merger; wrestling arena; share documents",
+    "detected_entities": [
+      "Vince McMahon",
+      "person:vince-mcmahon"
+    ],
+    "canonical_entity_id": "person:vince-mcmahon",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic editorial still life of a corporate merger meeting overlooking a modern arena, generic businesspeople in silhouette, unbranded folders and share documents on a table, the wrestling ring visible through glass, clean natural light, all writing illegible, no logos, no fake signatures, no specific real meeting depicted.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

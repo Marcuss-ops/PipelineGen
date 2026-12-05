@@ -1,0 +1,194 @@
+[
+  {
+    "job": "floyd-mayweather",
+    "schema_version": "semantic_manifest.v3",
+    "fingerprint": "be4d675a297852e6",
+    "completeness": {
+      "rejected_scenes": 0,
+      "rejections": [],
+      "status": "complete"
+    },
+    "scene_summary": [
+      {
+        "scene_id": "scene-1",
+        "status": "valid",
+        "entities": 20,
+        "important_segments": 74,
+        "visual_proposals": 55
+      },
+      {
+        "scene_id": "scene-2",
+        "status": "valid",
+        "entities": 22,
+        "important_segments": 86,
+        "visual_proposals": 44
+      },
+      {
+        "scene_id": "scene-3",
+        "status": "valid",
+        "entities": 8,
+        "important_segments": 76,
+        "visual_proposals": 41
+      },
+      {
+        "scene_id": "scene-4",
+        "status": "valid",
+        "entities": 8,
+        "important_segments": 50,
+        "visual_proposals": 40
+      },
+      {
+        "scene_id": "scene-5",
+        "status": "valid",
+        "entities": 7,
+        "important_segments": 62,
+        "visual_proposals": 35
+      }
+    ],
+    "response_bytes": 754224
+  },
+  {
+    "job": "michael-jackson",
+    "schema_version": "semantic_manifest.v3",
+    "fingerprint": "651b62660359f0c5",
+    "completeness": {
+      "rejected_scenes": 0,
+      "rejections": [],
+      "status": "complete"
+    },
+    "scene_summary": [
+      {
+        "scene_id": "scene-1",
+        "status": "valid",
+        "entities": 12,
+        "important_segments": 44,
+        "visual_proposals": 39
+      },
+      {
+        "scene_id": "scene-2",
+        "status": "valid",
+        "entities": 17,
+        "important_segments": 62,
+        "visual_proposals": 46
+      },
+      {
+        "scene_id": "scene-3",
+        "status": "valid",
+        "entities": 14,
+        "important_segments": 50,
+        "visual_proposals": 40
+      },
+      {
+        "scene_id": "scene-4",
+        "status": "valid",
+        "entities": 22,
+        "important_segments": 79,
+        "visual_proposals": 44
+      },
+      {
+        "scene_id": "scene-5",
+        "status": "valid",
+        "entities": 6,
+        "important_segments": 50,
+        "visual_proposals": 47
+      }
+    ],
+    "response_bytes": 705596
+  },
+  {
+    "job": "warren-buffett",
+    "schema_version": "semantic_manifest.v3",
+    "fingerprint": "795f36c8272fc23f",
+    "completeness": {
+      "rejected_scenes": 0,
+      "rejections": [],
+      "status": "complete"
+    },
+    "scene_summary": [
+      {
+        "scene_id": "scene-1",
+        "status": "valid",
+        "entities": 24,
+        "important_segments": 81,
+        "visual_proposals": 51
+      },
+      {
+        "scene_id": "scene-2",
+        "status": "valid",
+        "entities": 30,
+        "important_segments": 83,
+        "visual_proposals": 48
+      },
+      {
+        "scene_id": "scene-3",
+        "status": "valid",
+        "entities": 16,
+        "important_segments": 66,
+        "visual_proposals": 47
+      },
+      {
+        "scene_id": "scene-4",
+        "status": "valid",
+        "entities": 19,
+        "important_segments": 84,
+        "visual_proposals": 56
+      },
+      {
+        "scene_id": "scene-5",
+        "status": "valid",
+        "entities": 28,
+        "important_segments": 80,
+        "visual_proposals": 42
+      }
+    ],
+    "response_bytes": 896340
+  },
+  {
+    "job": "vince-mcmahon",
+    "schema_version": "semantic_manifest.v3",
+    "fingerprint": "645819f891c08b4b",
+    "completeness": {
+      "rejected_scenes": 0,
+      "rejections": [],
+      "status": "complete"
+    },
+    "scene_summary": [
+      {
+        "scene_id": "scene-1",
+        "status": "valid",
+        "entities": 24,
+        "important_segments": 84,
+        "visual_proposals": 61
+      },
+      {
+        "scene_id": "scene-2",
+        "status": "valid",
+        "entities": 23,
+        "important_segments": 76,
+        "visual_proposals": 51
+      },
+      {
+        "scene_id": "scene-3",
+        "status": "valid",
+        "entities": 28,
+        "important_segments": 73,
+        "visual_proposals": 71
+      },
+      {
+        "scene_id": "scene-4",
+        "status": "valid",
+        "entities": 16,
+        "important_segments": 82,
+        "visual_proposals": 53
+      },
+      {
+        "scene_id": "scene-5",
+        "status": "valid",
+        "entities": 15,
+        "important_segments": 50,
+        "visual_proposals": 61
+      }
+    ],
+    "response_bytes": 930892
+  }
+]

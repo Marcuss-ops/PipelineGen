@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Vince McMahon — Scene 1 — editorial reenactment",
+  "filename": "vince-mcmahon-scene-01-wrestling-promotion.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:vince-mcmahon:scene-1",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/vince-mcmahon-scene-01-wrestling-promotion.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Vince McMahon",
+    "person:vince-mcmahon",
+    "scene-1",
+    "vince-mcmahon",
+    "Vince McMahon; Jess McMahon; Vincent J McMahon; wrestling promotion; 1980s arena",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-1",
+    "title": "Vince McMahon — Scene 1 — editorial reenactment",
+    "description": "a regional wrestling promotion becoming a national spectacle. Editorial reenactment, not archival.",
+    "category": "Vince McMahon; Jess McMahon; Vincent J McMahon; wrestling promotion; 1980s arena",
+    "detected_entities": [
+      "Vince McMahon",
+      "person:vince-mcmahon"
+    ],
+    "canonical_entity_id": "person:vince-mcmahon",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic historical editorial reenactment of a 1980s professional wrestling arena from ringside, a suited promoter seen from behind near the entrance ramp, packed crowd, ring lights and analog television cameras, energetic but grounded, period accurate, no WWE logos, no readable signs, no claim to depict a specific event.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

@@ -84,7 +84,9 @@ Applicati i punti 1, 2, 3 e 4 della correzione proposta:
    Il filtro gira prima della validazione del budget: se il testo scende sotto
    il minimo, parte il repair esistente.
 3. **Regola nel prompt.** `buildSegmentHeader` aggiunge «Narration rule: write
-   only the story. Never mention the narration…».
+   only the story. Never mention the narration…». La regola arriva anche al
+   percorso streaming per-segmento (verificato dal prompt catturato in
+   `scene_text_generator_test.go`).
 4. **Test.** `segment_meta_commentary_test.go` copre brief italiani/inglesi,
    frasi meta, falsi positivi e background; il test canonico del brief corrotto
    resta verde (il gate `ValidateSourceText` gira sul testo grezzo, prima del

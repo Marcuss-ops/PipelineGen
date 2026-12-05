@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Floyd Mayweather — Scene 2 — editorial reenactment",
+  "filename": "floyd-mayweather-scene-02-pacquiao-fight.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:floyd-mayweather:scene-2",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/floyd-mayweather-scene-02-pacquiao-fight.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Floyd Mayweather",
+    "person:floyd-mayweather",
+    "scene-2",
+    "floyd-mayweather",
+    "Manny Pacquiao; 2015 Las Vegas boxing match; reported 100 million dollar check; fight purse",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-2",
+    "title": "Floyd Mayweather — Scene 2 — editorial reenactment",
+    "description": "the 2015 Mayweather–Pacquiao fight and the reported $100m check. Editorial reenactment, not archival.",
+    "category": "Manny Pacquiao; 2015 Las Vegas boxing match; reported 100 million dollar check; fight purse",
+    "detected_entities": [
+      "Floyd Mayweather",
+      "person:floyd-mayweather"
+    ],
+    "canonical_entity_id": "person:floyd-mayweather",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic editorial reenactment of a championship boxing ring in Las Vegas in 2015, two elite adult welterweight boxers facing off under bright arena lights, one defensive counterpunching Black American champion inspired by Floyd Mayweather, ringside viewpoint with crowd and camera flashes, realistic gloves and ropes, celebratory high-stakes sports atmosphere, no visible logos, no readable signs or check, not documentary footage.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

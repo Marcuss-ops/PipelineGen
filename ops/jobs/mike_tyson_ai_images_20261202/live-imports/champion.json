@@ -1,0 +1,38 @@
+{
+  "kind": "image",
+  "name": "Mike Tyson — scene-1 — champion reenactment",
+  "filename": "mike-tyson-scene-01-champion-pov.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:mike-tyson:scene-1:champion",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-mike-tyson-ai-images-20261202/ops/jobs/mike_tyson_ai_images_20261202/assets/mike-tyson-scene-01-champion-pov.png",
+  "group": "mike-tyson-ai-images-20261202",
+  "tags": [
+    "Mike Tyson",
+    "person:mike-tyson",
+    "scene-1",
+    "1986 WBC heavyweight title",
+    "Trevor Berbick",
+    "boxing championship",
+    "AI-generated reenactment",
+    "not archival",
+    "mike-tyson-ai-images-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-1",
+    "title": "Mike Tyson — scene-1 — champion reenactment",
+    "description": "First-person view from Mike Tyson during the November 1986 heavyweight title fight, gloves in foreground and opponent across the ring. Editorial reenactment, not archival.",
+    "category": "1986 WBC heavyweight title; Trevor Berbick; boxing championship",
+    "detected_entities": [
+      "Mike Tyson",
+      "person:mike-tyson"
+    ],
+    "canonical_entity_id": "person:mike-tyson",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "First-person view from Mike Tyson during the November 1986 heavyweight title fight, gloves in foreground and opponent across the ring. Editorial reenactment, not archival.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Michael Jackson — Scene 2 — editorial reenactment",
+  "filename": "michael-jackson-scene-02-trust-documents.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:michael-jackson:scene-2",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/michael-jackson-scene-02-trust-documents.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Michael Jackson",
+    "person:michael-jackson",
+    "scene-2",
+    "michael-jackson",
+    "Michael Jackson will 2002; family trust; estate documents; Katherine Jackson; children",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-2",
+    "title": "Michael Jackson — Scene 2 — editorial reenactment",
+    "description": "the will and family trust documents. Editorial reenactment, not archival.",
+    "category": "Michael Jackson will 2002; family trust; estate documents; Katherine Jackson; children",
+    "detected_entities": [
+      "Michael Jackson",
+      "person:michael-jackson"
+    ],
+    "canonical_entity_id": "person:michael-jackson",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic first-person POV of hands reviewing a carefully organized estate folder and trust papers on a dark oak desk, reading glasses, pen, soft Los Angeles daylight, music records blurred in background, serious but calm legal-administration mood, all paper text fully illegible and no official court seals or real signatures, no logos.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

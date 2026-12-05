@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-02",
+  "videos": [
+    {
+      "video_id": "LBvbbmm1aKI",
+      "title": "De Gennaro e Falcone, Gomez solleva il dubbio: \"Dopo il Corvo i rapporti si raffreddarono?\"",
+      "payload": "payload.LBvbbmm1aKI.json",
+      "segment_count": 12,
+      "editorial_count": 6,
+      "hook_count": 6,
+      "job_id": "job_1796213111403040563_17360ed2",
+      "job_status": "SUCCEEDED",
+      "processed": 12,
+      "skipped": 0,
+      "failed": 0
+    },
+    {
+      "video_id": "1qjQUuvJAYE",
+      "title": "De Gennaro, Gomez ricostruisce il caso: \"Berlusconi e Previti volevano mandarlo a Palermo\"",
+      "payload": "payload.1qjQUuvJAYE.json",
+      "segment_count": 11,
+      "editorial_count": 5,
+      "hook_count": 6,
+      "job_id": "job_1796213111422207324_2c96f970",
+      "job_status": "SUCCEEDED",
+      "processed": 11,
+      "skipped": 0,
+      "failed": 0
+    },
+    {
+      "video_id": "JnW4YHHGGEo",
+      "title": "De Gennaro, Travaglio: “La morte non è una patente di veridicità per la sua lettera”",
+      "payload": "payload.JnW4YHHGGEo.json",
+      "segment_count": 12,
+      "editorial_count": 6,
+      "hook_count": 6,
+      "job_id": "job_1796213111442960369_57aa8034",
+      "job_status": "SUCCEEDED",
+      "processed": 12,
+      "skipped": 0,
+      "failed": 0
+    }
+  ],
+  "totals": {
+    "requested": 35,
+    "processed": 35,
+    "skipped": 0,
+    "failed": 0,
+    "with_drive_file": 35
+  },
+  "results_manifest": "results-manifest.json"
+}

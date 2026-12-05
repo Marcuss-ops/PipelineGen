@@ -1,0 +1,304 @@
+{
+ "url": "https://www.youtube.com/watch?v=xqUHX9QWUeI",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "write_summary": true,
+ "strategy": "verify",
+ "require_transcript_ready": false,
+ "require_all_languages_before_video": false,
+ "segments": [
+  {
+   "start": "00:02:00",
+   "end": "00:02:50",
+   "name": "Bench Whisper4 - clip 01",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 1 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 01"
+  },
+  {
+   "start": "00:03:20",
+   "end": "00:04:10",
+   "name": "Bench Whisper4 - clip 02",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 2 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 02"
+  },
+  {
+   "start": "00:05:50",
+   "end": "00:06:40",
+   "name": "Bench Whisper4 - clip 03",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 3 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 03"
+  },
+  {
+   "start": "00:07:50",
+   "end": "00:08:40",
+   "name": "Bench Whisper4 - clip 04",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 4 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 04"
+  },
+  {
+   "start": "00:11:00",
+   "end": "00:11:50",
+   "name": "Bench Whisper4 - clip 05",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 5 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 05"
+  },
+  {
+   "start": "00:13:20",
+   "end": "00:14:10",
+   "name": "Bench Whisper4 - clip 06",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 6 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 06"
+  },
+  {
+   "start": "00:15:30",
+   "end": "00:16:20",
+   "name": "Bench Whisper4 - clip 07",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 7 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 07"
+  },
+  {
+   "start": "00:18:30",
+   "end": "00:19:20",
+   "name": "Bench Whisper4 - clip 08",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 8 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 08"
+  },
+  {
+   "start": "00:20:40",
+   "end": "00:21:30",
+   "name": "Bench Whisper4 - clip 09",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 9 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 09"
+  },
+  {
+   "start": "00:24:00",
+   "end": "00:24:50",
+   "name": "Bench Whisper4 - clip 10",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 10 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 10"
+  },
+  {
+   "start": "00:26:40",
+   "end": "00:27:30",
+   "name": "Bench Whisper4 - clip 11",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 11 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 11"
+  },
+  {
+   "start": "00:29:00",
+   "end": "00:29:50",
+   "name": "Bench Whisper4 - clip 12",
+   "category": "Saggezza",
+   "summary": "Finestra di benchmark 12 per misurare staging mirror e fan-out Whisper 4.",
+   "topics": [
+    "benchmark",
+    "whisper4",
+    "staging",
+    "mirror"
+   ],
+   "tags": [
+    "bench",
+    "whisper4",
+    "mirror"
+   ],
+   "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+   "source_channel": "ANTIMAFIADuemila TV",
+   "speakers": [
+    "Roberto Scarpinato"
+   ],
+   "hook": "bench 12"
+  }
+ ],
+ "destination": {
+  "folder_id": "15CViufK__xpSxYsXOyGD3u2Uqh14CEvD",
+  "create_subfolder": false
+ }
+}

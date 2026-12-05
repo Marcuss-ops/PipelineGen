@@ -1,0 +1,599 @@
+{
+  "url": "https://www.youtube.com/watch?v=mItO0UrNnSM",
+  "concurrency": 4,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "strategy": "verify",
+  "require_transcript_ready": false,
+  "require_all_languages_before_video": false,
+  "segments": [
+    {
+      "start": "01:45",
+      "end": "02:00",
+      "name": "Hook - Il presunto vecchio codice d'onore sui bambini e sulle donne",
+      "category": "Saggezza",
+      "summary": "Gaspare Mutolo accusa Totò Riina di aver tradito le regole tradizionali della mafia, secondo cui donne e bambini non andavano mai uccisi.",
+      "topics": [
+        "Gaspare",
+        "Mutolo",
+        "Totò",
+        "Riina",
+        "Beati",
+        "Paoli",
+        "codice",
+        "d'onore",
+        "donne",
+        "bambini",
+        "moralità",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": "Il presunto vecchio codice d'onore sui bambini e sulle donne"
+    },
+    {
+      "start": "08:18",
+      "end": "08:32",
+      "name": "Hook - Come i boss si fingevano pazzi in carcere",
+      "category": "Saggezza",
+      "summary": "Il pentito spiega le tecniche estreme usate dai mafiosi detenuti per ingannare i periti psichiatrici e ottenere la seminfermità mentale.",
+      "topics": [
+        "Gaspare",
+        "Mutolo",
+        "simulazione",
+        "follia",
+        "manicomio",
+        "giudiziario",
+        "perizia",
+        "psichiatrica",
+        "riduzione",
+        "pena",
+        "carcere"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": "Come i boss si fingevano pazzi in carcere"
+    },
+    {
+      "start": "12:44",
+      "end": "12:58",
+      "name": "Hook - La linea difensiva di Totò Riina: negare tutto",
+      "category": "Saggezza",
+      "summary": "Di fronte alle accuse dettagliate di Giuseppe Marchese, Totò Riina nega categoricamente di conoscere lui e tutta la sua famiglia.",
+      "topics": [
+        "Totò",
+        "Riina",
+        "confronto",
+        "aula",
+        "Giuseppe",
+        "Marchese",
+        "negazione",
+        "conoscenza",
+        "omertà",
+        "processo",
+        "mafia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": "La linea difensiva di Totò Riina: negare tutto"
+    },
+    {
+      "start": "17:01",
+      "end": "17:15",
+      "name": "Hook - Il banchetto mafioso subito dopo un omicidio",
+      "category": "Saggezza",
+      "summary": "Giuseppe Marchese racconta di essere andato a fare una tavolata insieme a Giovanni Brusca e Balduccio Di Maggio subito dopo un delitto.",
+      "topics": [
+        "Giuseppe",
+        "Marchese",
+        "Giovanni",
+        "Brusca",
+        "Balduccio",
+        "Di",
+        "Maggio",
+        "omicidio",
+        "festeggiamento",
+        "tavolata",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": "Il banchetto mafioso subito dopo un omicidio"
+    },
+    {
+      "start": "22:36",
+      "end": "22:50",
+      "name": "Hook - La carta d'identità falsa di Mazara del Vallo",
+      "category": "Saggezza",
+      "summary": "Il Pubblico Ministero incalza Totò Riina chiedendogli conto del documento falso intestato a Mazara del Vallo trovato al momento dell'arresto.",
+      "topics": [
+        "Totò",
+        "Riina",
+        "arresto",
+        "carta",
+        "identità",
+        "falsa",
+        "Mazara",
+        "del",
+        "Vallo",
+        "latitanza",
+        "riscontro",
+        "probatorio"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": "La carta d'identità falsa di Mazara del Vallo"
+    },
+    {
+      "start": "00:11",
+      "end": "01:10",
+      "name": "Il confronto diretto tra Gaspare Mutolo e Totò Riina",
+      "category": "Saggezza",
+      "summary": "Gaspare Mutolo affronta frontalmente Totò Riina in aula, rinfacciandogli l'aiuto economico ricevuto in carcere e il piano per fargli fare la fine di Rosario Riccobono.",
+      "topics": [
+        "Gaspare",
+        "Mutolo",
+        "Totò",
+        "Riina",
+        "Rosario",
+        "Riccobono",
+        "confronto",
+        "aula",
+        "processo",
+        "mafia",
+        "carcere",
+        "tradimento"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "01:45",
+      "end": "02:34",
+      "name": "La degenerazione stragista dei Corleonesi",
+      "category": "Saggezza",
+      "summary": "Mutolo contrappone la vecchia mafia dotata di un codice d'onore alla ferocia dei Corleonesi di Riina, colpevoli di aver iniziato a uccidere anche donne e bambini.",
+      "topics": [
+        "Gaspare",
+        "Mutolo",
+        "Corleonesi",
+        "Totò",
+        "Riina",
+        "codice",
+        "d'onore",
+        "Beati",
+        "Paoli",
+        "omicidio",
+        "donne",
+        "bambini"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "04:18",
+      "end": "05:18",
+      "name": "Lo stratagemma dei manicomi giudiziari per evitare l'ergastolo",
+      "category": "Saggezza",
+      "summary": "Mutolo illustra il meccanismo legale con cui gli uomini d'onore simulavano la follia per commutare l'ergastolo in pochi anni di internamento psichiatrico.",
+      "topics": [
+        "manicomio",
+        "giudiziario",
+        "Montelupo",
+        "Fiorentino",
+        "perizia",
+        "psichiatrica",
+        "seminfermità",
+        "mentale",
+        "riduzione",
+        "pena",
+        "Gaspare",
+        "Mutolo"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "07:37",
+      "end": "08:37",
+      "name": "Corruzione e messa in scena negli ospedali psichiatrici",
+      "category": "Saggezza",
+      "summary": "Dettagli sul sistema di favori, pressioni sui periti e mesi di privazioni fisiche necessari ai detenuti mafiosi per ottenere diagnosi di infermità mentale.",
+      "topics": [
+        "Barcellona",
+        "Pozzo",
+        "di",
+        "Gotto",
+        "professore",
+        "Madia",
+        "direttore",
+        "Mirabile",
+        "perizia",
+        "psichiatrica",
+        "simulazione",
+        "follia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "11:05",
+      "end": "12:05",
+      "name": "Giuseppe Marchese svela il fidanzamento di Leoluca Bagarella",
+      "category": "Saggezza",
+      "summary": "Giuseppe Marchese dimostra la stretta frequentazione con Riina descrivendo il fidanzamento di Leoluca Bagarella a casa sua e gli spostamenti nei covi.",
+      "topics": [
+        "Giuseppe",
+        "Marchese",
+        "Leoluca",
+        "Bagarella",
+        "via",
+        "Michele",
+        "Cipolla",
+        "San",
+        "Giuseppe",
+        "Jato",
+        "Mazara",
+        "del",
+        "Vallo",
+        "covi",
+        "latitanza"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "12:44",
+      "end": "13:37",
+      "name": "Totò Riina nega ogni conoscenza di Marchese",
+      "category": "Saggezza",
+      "summary": "Riina respinge in blocco le rivelazioni di Marchese sostenendo di non averlo mai visto né conosciuto e sfidandolo a indicare le ville della latitanza.",
+      "topics": [
+        "Totò",
+        "Riina",
+        "Giuseppe",
+        "Marchese",
+        "Leoluca",
+        "Bagarella",
+        "negazione",
+        "sopralluogo",
+        "covi",
+        "latitanza"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "16:26",
+      "end": "17:26",
+      "name": "Un agguato con Giovanni Brusca e Balduccio Di Maggio",
+      "category": "Saggezza",
+      "summary": "Marchese ricostruisce la partecipazione a un omicidio insieme a Giovanni Brusca e Balduccio Di Maggio, culminato in un festeggiamento in campagna.",
+      "topics": [
+        "Giuseppe",
+        "Marchese",
+        "Giovanni",
+        "Brusca",
+        "Balduccio",
+        "Di",
+        "Maggio",
+        "San",
+        "Giuseppe",
+        "Jato",
+        "esecuzione",
+        "mafiosa",
+        "banchetto"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "18:55",
+      "end": "19:54",
+      "name": "La latitanza in famiglia nella villa di Mazara del Vallo",
+      "category": "Saggezza",
+      "summary": "Il collaboratore elenca i nomi dei figli di Riina e dei familiari presenti durante gli incontri nella villa di Mazara del Vallo, citando anche l'inchiesta di Paolo Borsellino.",
+      "topics": [
+        "Mazara",
+        "del",
+        "Vallo",
+        "Totò",
+        "Riina",
+        "figli",
+        "Totò",
+        "Francesco",
+        "Lucia",
+        "Leoluca",
+        "Bagarella",
+        "Paolo",
+        "Borsellino"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "22:25",
+      "end": "23:24",
+      "name": "L'intervento del PM sui riscontri contro Riina",
+      "category": "Saggezza",
+      "summary": "Il Pubblico Ministero conferma che le ville descritte da Marchese sono state individuate dagli inquirenti e contesta a Riina il possesso di un documento falso di Mazara.",
+      "topics": [
+        "Pubblico",
+        "Ministero",
+        "riscontri",
+        "indagini",
+        "carta",
+        "identità",
+        "falsa",
+        "Mazara",
+        "del",
+        "Vallo",
+        "Balduccio",
+        "Di",
+        "Maggio"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "25:33",
+      "end": "26:33",
+      "name": "Il brindisi a Monreale dopo l'omicidio",
+      "category": "Saggezza",
+      "summary": "Marchese rievoca una riunione in una villa di Monreale con Riina e Brusca, in cui il boss brindò per celebrare un omicidio appena compiuto.",
+      "topics": [
+        "Monreale",
+        "Totò",
+        "Riina",
+        "Giovanni",
+        "Brusca",
+        "Giuseppe",
+        "Marchese",
+        "brindisi",
+        "bicchierata",
+        "omicidio"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "29:35",
+      "end": "30:35",
+      "name": "L'alleanza con i Nuvoletta per il manicomio di Aversa",
+      "category": "Saggezza",
+      "summary": "Il pentito svela come l'intervento del clan camorristico dei Nuvoletta e il pagamento di dieci milioni di lire gli garantirono una perizia favorevole ad Aversa.",
+      "topics": [
+        "manicomio",
+        "giudiziario",
+        "Aversa",
+        "clan",
+        "Nuvoletta",
+        "Raffaele",
+        "Ferrara",
+        "mazzetta",
+        "perizia",
+        "psichiatrica",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "43:29",
+      "end": "43:45",
+      "name": "La richiesta d'indagine della Procura sui manicomi giudiziari",
+      "category": "Saggezza",
+      "summary": "A chiusura dell'udienza, il Pubblico Ministero chiede la trasmissione dei verbali per avviare nuove indagini sul sistema corrotto dei manicomi giudiziari.",
+      "topics": [
+        "Pubblico",
+        "Ministero",
+        "trasmissione",
+        "verbali",
+        "indagine",
+        "manicomi",
+        "giudiziari",
+        "Gaspare",
+        "Mutolo",
+        "Giuseppe",
+        "Marchese"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Mafia: il duro scontro tra i boss di Cosa nostra Totò Riina, Gaspare Mutolo e Giuseppe Marchese",
+      "source_channel": "Gianfrancesco Coppo - Scena Criminis",
+      "speakers": [
+        "Gaspare Mutolo",
+        "Totò Riina",
+        "Giuseppe Marchese"
+      ],
+      "hook": ""
+    }
+  ],
+  "destination": {
+    "folder_id": "1OL17zOidQ-2o0WLXfXyEVBn_uGrsKp99",
+    "create_subfolder": false
+  }
+}

@@ -1,0 +1,54 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"time"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
+	"go.uber.org/zap"
+)
+
+type item struct {
+	AssetID string `json:"asset_id"`
+	Source string `json:"source"`
+	SHA256 string `json:"sha256"`
+	SceneID string `json:"scene_id"`
+	Name string `json:"name"`
+	Category string `json:"category"`
+	SearchText string `json:"search_text"`
+	Tags []string `json:"tags"`
+	Metadata map[string]any `json:"metadata"`
+}
+
+func main() {
+	input := flag.String("input", "", "JSON array of canonical asset metadata patches")
+	flag.Parse()
+	if *input == "" { fatal("--input is required") }
+	raw, err := os.ReadFile(*input); if err != nil { fatal("read input: %v", err) }
+	var items []item; if err := json.Unmarshal(raw, &items); err != nil { fatal("decode input: %v", err) }
+	cfg, err := config.GetFromPath("/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/config.yaml"); if err != nil { fatal("config: %v", err) }
+	log, err := zap.NewProduction(); if err != nil { fatal("logger: %v", err) }; defer log.Sync()
+	root, _, cleanup, err := wiring.InitComposition(cfg, log); if err != nil { fatal("init composition: %v", err) }; defer cleanup()
+	writer := root.CanonicalAssetWriter; if writer == nil { fatal("canonical asset writer unavailable") }
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute); defer cancel()
+	for _, it := range items {
+		tags, _ := json.Marshal(it.Tags); meta, _ := json.Marshal(it.Metadata)
+		updated := time.Now().UTC().Format(time.RFC3339Nano)
+		patch := persistence.AssetPatch{
+			AssetID: it.AssetID, Name: &it.Name, Category: &it.Category,
+			Tags: ptr(string(tags)), SearchText: &it.SearchText, MetadataPatchJSON: ptr(string(meta)), UpdatedAt: &updated,
+			RequestIndex: true, Source: it.Source, MediaType: "image", SourceVersion: it.SHA256,
+			EventKeySuffix: ":inheritance-claims-20261202:metadata-v1",
+		}
+		if err := writer.PatchAsset(ctx, patch); err != nil { fatal("patch %s: %v", it.AssetID, err) }
+		fmt.Printf("queued %s %s\n", it.SceneID, it.AssetID)
+	}
+}
+func ptr(s string) *string { return &s }
+func fatal(format string, args ...any) { fmt.Fprintf(os.Stderr, format+"\n", args...); os.Exit(1) }

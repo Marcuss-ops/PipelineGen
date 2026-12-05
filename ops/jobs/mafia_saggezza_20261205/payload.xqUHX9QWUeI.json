@@ -1,0 +1,655 @@
+{
+  "url": "https://www.youtube.com/watch?v=xqUHX9QWUeI",
+  "concurrency": 4,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "strategy": "verify",
+  "require_transcript_ready": false,
+  "require_all_languages_before_video": false,
+  "segments": [
+    {
+      "start": "01:43",
+      "end": "01:57",
+      "name": "Hook - Gli armadi della vergogna e i segreti di Stato",
+      "category": "Saggezza",
+      "summary": "Roberto Scarpinato denuncia come la storia italiana sia segnata da metaforici armadi della vergogna che nascondono i mandanti delle stragi.",
+      "topics": [
+        "Roberto",
+        "Scarpinato",
+        "armadio",
+        "della",
+        "vergogna",
+        "segreti",
+        "di",
+        "Stato",
+        "mandanti",
+        "eccellenti",
+        "stragi",
+        "italiane",
+        "dopoguerra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": "Gli armadi della vergogna e i segreti di Stato"
+    },
+    {
+      "start": "06:28",
+      "end": "06:42",
+      "name": "Hook - Testimoni silenziati in carcere fino al 2026",
+      "category": "Saggezza",
+      "summary": "L'ex procuratore generale collega le morti sospette dei testimoni del passato a un caso del marzo 2026 legato ai segreti di Matteo Messina Denaro.",
+      "topics": [
+        "testimoni",
+        "uccisi",
+        "in",
+        "carcere",
+        "Bernardo",
+        "Pace",
+        "Matteo",
+        "Messina",
+        "Denaro",
+        "collaboratore",
+        "giustizia",
+        "silenziato"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": "Testimoni silenziati in carcere fino al 2026"
+    },
+    {
+      "start": "14:41",
+      "end": "14:59",
+      "name": "Hook - La scoperta di Falcone su neofascisti e mafiosi",
+      "category": "Saggezza",
+      "summary": "Scarpinato sintetizza l'intuizione di Giovanni Falcone: al Nord operavano i neofascisti e al Sud i mafiosi, ma agli ordini degli stessi registi.",
+      "topics": [
+        "Giovanni",
+        "Falcone",
+        "strategia",
+        "della",
+        "tensione",
+        "neofascisti",
+        "mafiosi",
+        "registi",
+        "occulti",
+        "stragi"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": "La scoperta di Falcone su neofascisti e mafiosi"
+    },
+    {
+      "start": "21:25",
+      "end": "21:39",
+      "name": "Hook - Quando Falcone toccò la coda del serpente",
+      "category": "Saggezza",
+      "summary": "Nel 1989, indagando su Licio Gelli e sulla pista nera per il delitto Mattarella, Falcone toccò i centri di potere che ne decretarono la fine.",
+      "topics": [
+        "Giovanni",
+        "Falcone",
+        "pista",
+        "nera",
+        "Licio",
+        "Gelli",
+        "P2",
+        "strage",
+        "di",
+        "Capaci",
+        "mandanti",
+        "occulti"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": "Quando Falcone toccò la coda del serpente"
+    },
+    {
+      "start": "32:50",
+      "end": "33:05",
+      "name": "Hook - Perché le stragi del 1992-93 non furono solo mafia",
+      "category": "Saggezza",
+      "summary": "La tesi delle stragi esclusivamente mafiose viene definita falsa perché non riesce a spiegare i depistaggi e la presenza di soggetti esterni.",
+      "topics": [
+        "stragi",
+        "1992",
+        "1993",
+        "depistaggi",
+        "servizi",
+        "segreti",
+        "soggetti",
+        "esterni",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": "Perché le stragi del 1992-93 non furono solo mafia"
+    },
+    {
+      "start": "00:00",
+      "end": "00:59",
+      "name": "La scoperta dell'Armadio della Vergogna nel 1994",
+      "category": "Saggezza",
+      "summary": "Ricostruzione del ritrovamento nel 1994 di 695 fascicoli occultati per cinquant'anni sulle stragi nazifasciste, assurto a simbolo dell'impunità dei mandanti.",
+      "topics": [
+        "Armadio",
+        "della",
+        "Vergogna",
+        "Procura",
+        "Generale",
+        "Militare",
+        "Roma",
+        "1994",
+        "695",
+        "fascicoli",
+        "Fosse",
+        "Ardeatine",
+        "Marzabotto",
+        "Sant'Anna",
+        "di",
+        "Stazzema",
+        "Cefalonia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "04:40",
+      "end": "05:38",
+      "name": "I testimoni eliminati prima di poter parlare",
+      "category": "Saggezza",
+      "summary": "Elenco dei testimoni e collaboratori uccisi prima di svelare i legami tra mafia e apparati statali, da Gaspare Pisciotta fino a Luigi Ilardo e Antonino Gioè.",
+      "topics": [
+        "Luigi",
+        "Ilardo",
+        "Pietro",
+        "Rampulla",
+        "strage",
+        "di",
+        "Capaci",
+        "Gaspare",
+        "Pisciotta",
+        "Antonino",
+        "Gioè",
+        "carcere",
+        "Ucciardone",
+        "silenziamento"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "06:38",
+      "end": "07:38",
+      "name": "Il caso di Bernardo Pace e i segreti di Messina Denaro",
+      "category": "Saggezza",
+      "summary": "Denuncia della morte in cella nel marzo 2026 di Bernardo Pace, colletto bianco legato a Matteo Messina Denaro che aveva appena iniziato a collaborare con i magistrati.",
+      "topics": [
+        "Bernardo",
+        "Pace",
+        "marzo",
+        "2026",
+        "Lombardia",
+        "Matteo",
+        "Messina",
+        "Denaro",
+        "colletto",
+        "bianco",
+        "carcere",
+        "morte",
+        "sospetta"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "09:41",
+      "end": "10:41",
+      "name": "Falcone e la pista nera sull'omicidio Mattarella",
+      "category": "Saggezza",
+      "summary": "Nel 1989 Falcone chiede l'arresto dei terroristi neri Fioravanti e Cavallini per il delitto Mattarella, scoprendo una copertura mafiosa su mandati politici.",
+      "topics": [
+        "Piersanti",
+        "Mattarella",
+        "Giovanni",
+        "Falcone",
+        "Valerio",
+        "Fioravanti",
+        "Gilberto",
+        "Cavallini",
+        "Nuclei",
+        "Armati",
+        "Rivoluzionari",
+        "P2",
+        "1989"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "12:09",
+      "end": "13:09",
+      "name": "Il movente politico del delitto Mattarella: il Moro bis",
+      "category": "Saggezza",
+      "summary": "Falcone ricostruisce la causale politica dell'assassinio di Piersanti Mattarella, destinato a rilanciare la linea del compromesso storico di Aldo Moro avversata dalla P2.",
+      "topics": [
+        "Piersanti",
+        "Mattarella",
+        "Aldo",
+        "Moro",
+        "compromesso",
+        "storico",
+        "Democrazia",
+        "Cristiana",
+        "P2",
+        "Licio",
+        "Gelli",
+        "6",
+        "gennaio",
+        "1980"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "13:39",
+      "end": "14:39",
+      "name": "Il filo rosso tra Golpe Borghese, Mattarella e strage di Bologna",
+      "category": "Saggezza",
+      "summary": "Audizione segretata di Falcone del 1989 in cui il magistrato collega il Golpe Borghese, Sindona, il delitto Mattarella e la strage di Bologna in un'unica regia.",
+      "topics": [
+        "strage",
+        "di",
+        "Bologna",
+        "2",
+        "agosto",
+        "1980",
+        "Golpe",
+        "Borghese",
+        "Michele",
+        "Sindona",
+        "treno",
+        "904",
+        "Valerio",
+        "Fioravanti",
+        "Gilberto",
+        "Cavallini"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "17:16",
+      "end": "18:16",
+      "name": "Le sentenze su Bologna: Gelli, Ortolani e Federico Umberto D'Amato",
+      "category": "Saggezza",
+      "summary": "Le sentenze definitive della Corte d'Assise di Bologna confermano l'analisi di Falcone individuando nei vertici della P2 e dei servizi segreti i mandanti della strage.",
+      "topics": [
+        "Corte",
+        "d'Assise",
+        "Bologna",
+        "Paolo",
+        "Bellini",
+        "Licio",
+        "Gelli",
+        "Umberto",
+        "Ortolani",
+        "Federico",
+        "Umberto",
+        "D'Amato",
+        "Ufficio",
+        "Affari",
+        "Riservati",
+        "P2"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "19:26",
+      "end": "20:26",
+      "name": "Paolo Bellini e il ponte tra Bologna e le stragi del 1992-93",
+      "category": "Saggezza",
+      "summary": "La figura di Paolo Bellini collega materialmente la strage di Bologna alle stragi del 1992-93, attraverso i suoi incontri in Sicilia con il mafioso Antonino Gioè.",
+      "topics": [
+        "Paolo",
+        "Bellini",
+        "Avanguardia",
+        "Nazionale",
+        "Stefano",
+        "Delle",
+        "Chiaie",
+        "Antonino",
+        "Gioè",
+        "strage",
+        "di",
+        "Capaci",
+        "attentati",
+        "patrimonio",
+        "artistico"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "22:48",
+      "end": "23:48",
+      "name": "L'attentato dell'Addaura e il doppio ruolo di Arnaldo La Barbera",
+      "category": "Saggezza",
+      "summary": "Dall'attentato dell'Addaura alla missione in Inghilterra dal boss Francesco Di Carlo, emerge il doppio ruolo di Arnaldo La Barbera come dirigente di polizia e agente dei servizi.",
+      "topics": [
+        "attentato",
+        "Addaura",
+        "Francesco",
+        "Di",
+        "Carlo",
+        "Arnaldo",
+        "La",
+        "Barbera",
+        "Rutilius",
+        "servizi",
+        "segreti",
+        "depistaggio",
+        "Vincenzo",
+        "Scarantino"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "25:22",
+      "end": "26:21",
+      "name": "Gli ostacoli alle indagini su Gladio e i diari di Falcone",
+      "category": "Saggezza",
+      "summary": "Scarpinato ricorda l'ostruzionismo subito da Falcone alla Procura di Palermo quando tentò di indagare sull'articolazione trapanese di Gladio e sui mandanti esterni.",
+      "topics": [
+        "Gladio",
+        "Trapani",
+        "procuratore",
+        "Pietro",
+        "Giammanco",
+        "CSM",
+        "diari",
+        "Giovanni",
+        "Falcone",
+        "Claudio",
+        "Martelli"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "27:32",
+      "end": "28:28",
+      "name": "La nuova pista sull'omicidio di Pio La Torre e i missili a Comiso",
+      "category": "Saggezza",
+      "summary": "Falcone intendeva riaprire l'indagine sul delitto di Pio La Torre, collegandolo non alla legge antimafia ma alla sua battaglia contro i missili nucleari a Comiso.",
+      "topics": [
+        "Pio",
+        "La",
+        "Torre",
+        "missili",
+        "Cruise",
+        "Comiso",
+        "Gladio",
+        "CIA",
+        "sequestro",
+        "beni",
+        "mafiosi",
+        "Giovanni",
+        "Falcone"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "30:54",
+      "end": "31:54",
+      "name": "Il piano stragista del 1992-93 per cambiare gli equilibri politici",
+      "category": "Saggezza",
+      "summary": "Secondo le dichiarazioni dei pentiti, le stragi del 1992-93 furono pianificate con registi esterni per eliminare i vecchi referenti della Prima Repubblica e favorire nuovi assetti politici.",
+      "topics": [
+        "stragi",
+        "1992",
+        "1993",
+        "strategia",
+        "della",
+        "tensione",
+        "Salvo",
+        "Lima",
+        "Claudio",
+        "Martelli",
+        "Calogero",
+        "Mannino",
+        "nuovi",
+        "referenti",
+        "politici"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "36:00",
+      "end": "37:00",
+      "name": "Lo scontro in Commissione Antimafia sulla memoria di Scarpinato",
+      "category": "Saggezza",
+      "summary": "Scarpinato denuncia il blocco delle audizioni sui mandanti esterni in Commissione Antimafia e le iniziative legislative per escludere lui e Cafiero De Raho.",
+      "topics": [
+        "Commissione",
+        "Parlamentare",
+        "Antimafia",
+        "Federico",
+        "Cafiero",
+        "De",
+        "Raho",
+        "Roberto",
+        "Scarpinato",
+        "memoria",
+        "57",
+        "pagine",
+        "depistaggi"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "37:42",
+      "end": "38:42",
+      "name": "Lo scontro tra Procura e GIP di Caltanissetta sul dossier mafia-appalti",
+      "category": "Saggezza",
+      "summary": "Ricostruzione dello scontro giudiziario a Caltanissetta tra la Procura, allineata alla tesi mafia-appalti, e il GIP che ha imposto 43 nuove indagini definendo miope l'archiviazione.",
+      "topics": [
+        "Procura",
+        "di",
+        "Caltanissetta",
+        "GIP",
+        "Mario",
+        "Mori",
+        "dossier",
+        "mafia",
+        "appalti",
+        "43",
+        "indagini",
+        "severa",
+        "miopia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Scarpinato: “Falcone capì che i registi di neofascisti e mafiosi erano gli stessi”",
+      "source_channel": "ANTIMAFIADuemila TV",
+      "speakers": [
+        "Roberto Scarpinato"
+      ],
+      "hook": ""
+    }
+  ],
+  "destination": {
+    "folder_id": "1OL17zOidQ-2o0WLXfXyEVBn_uGrsKp99",
+    "create_subfolder": false
+  }
+}

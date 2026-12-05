@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Warren Buffett — Scene 1 — editorial reenactment",
+  "filename": "warren-buffett-scene-01-omaha-roots.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:warren-buffett:scene-1",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/warren-buffett-scene-01-omaha-roots.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Warren Buffett",
+    "person:warren-buffett",
+    "scene-1",
+    "warren-buffett",
+    "Warren Buffett; Omaha Nebraska; childhood investing; Berkshire Hathaway; early stock market",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-1",
+    "title": "Warren Buffett — Scene 1 — editorial reenactment",
+    "description": "Buffett's investing roots in Omaha. Editorial reenactment, not archival.",
+    "category": "Warren Buffett; Omaha Nebraska; childhood investing; Berkshire Hathaway; early stock market",
+    "detected_entities": [
+      "Warren Buffett",
+      "person:warren-buffett"
+    ],
+    "canonical_entity_id": "person:warren-buffett",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic historical editorial reenactment of a modest Omaha home study in the 1940s, a young boy seated at a table examining coins and a simple paper stock chart, viewed over his shoulder, warm window light, period-accurate furniture, no legible financial figures, no recognizable face, no claim to be an actual Buffett photograph.",
+    "style": "photorealistic editorial reenactment"
+  }
+}

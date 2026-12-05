@@ -1,0 +1,1654 @@
+{
+  "schema_version": "semantic_manifest.v3",
+  "language": "en",
+  "fingerprint": "7ba14ec37005db38",
+  "cached": false,
+  "completeness": {
+    "rejected_scenes": 0,
+    "rejections": [],
+    "status": "complete"
+  },
+  "analyzers": {
+    "visualner": "visualner.v2.additive_types",
+    "semantic_core": "0.1.0",
+    "phrase_impact": "phrase_impact+editorial-selection-v3+image-query-fanout-v3+chart-gate-v1",
+    "lexicon": "lexicon.v8",
+    "entity_index": "entity_index.v1",
+    "linker": "entity_linker.v4+sha256:61e679ca6d46f9d18e7f03d16b4dd9a5a884935c56ae8e47cb7b9d03b292d454",
+    "numbers": "number_words.v1",
+    "dates": "relative_time.v1",
+    "quantities": "typed_quantities.v3.chart_meta_series",
+    "roles": "person_roles.v4.all_11",
+    "age_facts": "person_age_facts.v2.localized_dated_age",
+    "person_relations": "person_relations.seed11.v2",
+    "places": "place_index.v3.multilingual_labels",
+    "routes": "place_routes.v3.cross_scene_hops",
+    "events": "event_frames.v4.documentary_taxonomy",
+    "discourse": "discourse.v7.role_nominal_basis",
+    "person_attributes": "person_attributes.v1.grounded_person_card"
+  },
+  "scenes": [
+    {
+      "scene_id": "scene-1",
+      "title": "The Boy Who Became a Champion",
+      "status": "valid",
+      "entity_occurrences": 30,
+      "unique_entities": [
+        {
+          "text": "Mike Tyson",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Cus D’Amato",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Trevor Berbick",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Tyson",
+          "type": "PERSON",
+          "score": 0.8,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Iron Mike",
+          "type": "WORK",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "train",
+          "type": "OBJECT",
+          "score": 0.45000002,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Brooklyn",
+          "type": "LOCATION",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "November 1986",
+          "type": "DATE",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "late 1980s",
+          "type": "NUMBER",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1966",
+          "type": "DATE",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1966",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1985",
+          "type": "DATE",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1985",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "eighteen",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1986",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "twenty",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1980",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "D’Amato",
+          "type": "PERSON",
+          "score": 0.9,
+          "provenance": "visualner"
+        },
+        {
+          "text": "WBA",
+          "type": "ORG",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "IBF",
+          "type": "ORG",
+          "score": 0.3,
+          "provenance": "visualner"
+        }
+      ],
+      "phrase_candidates_ranked": [
+        {
+          "text": "In November 1986, Tyson defeated Trevor Berbick to win the WBC heavyweight championship.",
+          "score": 0.86,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Mike Tyson was born in Brooklyn, New York, in 1966.",
+          "score": 0.76000005,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson turned professional in 1985, at only eighteen.",
+          "score": 0.68,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "By the late 1980s, Tyson’s fame reached far beyond boxing fans.",
+          "score": 0.68,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "As a teenager, Tyson met Cus D’Amato, an experienced boxing trainer who saw more than raw power in him.",
+          "score": 0.66,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "He went on to win the WBA and IBF titles, unifying the heavyweight championship and dominating a division that had long been the center of boxing.",
+          "score": 0.66,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Yet Tyson was still very young.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "D’Amato became his mentor and legal guardian.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson’s name became a valuable part of the boxing business.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "He taught Tyson how to move, defend himself, and attack with purpose.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "He knew how to train for a fight, but the skills needed to manage a fortune were different.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "His image was intense and intimidating, and the nickname “Iron Mike” suited the fighter people saw in the ring.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "The biggest fights offered enormous purses, and Tyson’s popularity helped sell tickets and television broadcasts.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "He could earn millions for a single fight, a remarkable amount for a young athlete who had only recently been a teenager from Brooklyn.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Their relationship mattered beyond the gym: D’Amato gave the young boxer a sense of structure and a belief that he could become a champion.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        }
+      ],
+      "important_segment_candidates": [
+        {
+          "id": "segment_49",
+          "kind": "important_segment",
+          "sentence_index_start": 16,
+          "sentence_index_end": 17,
+          "evidence": "Tyson’s name became a valuable part of the boxing business.\n\nIn November 1986, Tyson defeated Trevor Berbick to win the WBC heavyweight championship.",
+          "start_byte": 1223,
+          "end_byte": 1374,
+          "score": 0.67,
+          "visual_mentions": 3,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_53",
+          "kind": "important_segment",
+          "sentence_index_start": 17,
+          "sentence_index_end": 18,
+          "evidence": "In November 1986, Tyson defeated Trevor Berbick to win the WBC heavyweight championship. At twenty, he became the youngest heavyweight champion in history.",
+          "start_byte": 1286,
+          "end_byte": 1441,
+          "score": 0.63,
+          "visual_mentions": 2,
+          "measurement_mentions": 3
+        },
+        {
+          "id": "segment_50",
+          "kind": "important_segment",
+          "sentence_index_start": 16,
+          "sentence_index_end": 18,
+          "evidence": "Tyson’s name became a valuable part of the boxing business.\n\nIn November 1986, Tyson defeated Trevor Berbick to win the WBC heavyweight championship. At twenty, he became the youngest heavyweight champion in history.",
+          "start_byte": 1223,
+          "end_byte": 1441,
+          "score": 0.58,
+          "visual_mentions": 3,
+          "measurement_mentions": 3
+        },
+        {
+          "id": "segment_31",
+          "kind": "important_segment",
+          "sentence_index_start": 9,
+          "sentence_index_end": 10,
+          "evidence": "Their relationship mattered beyond the gym: D’Amato gave the young boxer a sense of structure and a belief that he could become a champion.\n\nTyson turned professional in 1985, at only eighteen.",
+          "start_byte": 681,
+          "end_byte": 876,
+          "score": 0.58,
+          "visual_mentions": 2,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_84",
+          "kind": "important_segment",
+          "sentence_index_start": 25,
+          "sentence_index_end": 26,
+          "evidence": "He could earn millions for a single fight, a remarkable amount for a young athlete who had only recently been a teenager from Brooklyn.\n\nBy the late 1980s, Tyson’s fame reached far beyond boxing fans.",
+          "start_byte": 2010,
+          "end_byte": 2212,
+          "score": 0.58,
+          "visual_mentions": 2,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_15",
+          "kind": "important_segment",
+          "sentence_index_start": 5,
+          "sentence_index_end": 6,
+          "evidence": "As a teenager, Tyson met Cus D’Amato, an experienced boxing trainer who saw more than raw power in him. D’Amato became his mentor and legal guardian.",
+          "start_byte": 420,
+          "end_byte": 573,
+          "score": 0.57,
+          "visual_mentions": 3,
+          "measurement_mentions": 0
+        },
+        {
+          "id": "segment_16",
+          "kind": "important_segment",
+          "sentence_index_start": 5,
+          "sentence_index_end": 7,
+          "evidence": "As a teenager, Tyson met Cus D’Amato, an experienced boxing trainer who saw more than raw power in him. D’Amato became his mentor and legal guardian. He taught Tyson how to move, defend himself, and attack with purpose.",
+          "start_byte": 420,
+          "end_byte": 643,
+          "score": 0.54,
+          "visual_mentions": 4,
+          "measurement_mentions": 0
+        },
+        {
+          "id": "segment_52",
+          "kind": "important_segment",
+          "sentence_index_start": 16,
+          "sentence_index_end": 20,
+          "evidence": "Tyson’s name became a valuable part of the boxing business.\n\nIn November 1986, Tyson defeated Trevor Berbick to win the WBC heavyweight championship. At twenty, he became the youngest heavyweight champion in history. The achievement transformed him from a promising young fighter into a global sports star. He went on to win the WBA and IBF titles, unifying the heavyweight championship and dominating a division that had long been the center of boxing.",
+          "start_byte": 1223,
+          "end_byte": 1678,
+          "score": 0.48000002,
+          "visual_mentions": 5,
+          "measurement_mentions": 3
+        },
+        {
+          "id": "segment_55",
+          "kind": "important_segment",
+          "sentence_index_start": 17,
+          "sentence_index_end": 20,
+          "evidence": "In November 1986, Tyson defeated Trevor Berbick to win the WBC heavyweight championship. At twenty, he became the youngest heavyweight champion in history. The achievement transformed him from a promising young fighter into a global sports star. He went on to win the WBA and IBF titles, unifying the heavyweight championship and dominating a division that had long been the center of boxing.",
+          "start_byte": 1286,
+          "end_byte": 1678,
+          "score": 0.48000002,
+          "visual_mentions": 4,
+          "measurement_mentions": 3
+        },
+        {
+          "id": "segment_19",
+          "kind": "important_segment",
+          "sentence_index_start": 6,
+          "sentence_index_end": 7,
+          "evidence": "D’Amato became his mentor and legal guardian. He taught Tyson how to move, defend himself, and attack with purpose.",
+          "start_byte": 526,
+          "end_byte": 643,
+          "score": 0.48,
+          "visual_mentions": 2,
+          "measurement_mentions": 0
+        },
+        {
+          "id": "segment_46",
+          "kind": "important_segment",
+          "sentence_index_start": 15,
+          "sentence_index_end": 17,
+          "evidence": "Promoters saw a fighter who could fill arenas and attract television viewers. Tyson’s name became a valuable part of the boxing business.\n\nIn November 1986, Tyson defeated Trevor Berbick to win the WBC heavyweight championship.",
+          "start_byte": 1145,
+          "end_byte": 1374,
+          "score": 0.4466667,
+          "visual_mentions": 3,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_47",
+          "kind": "important_segment",
+          "sentence_index_start": 15,
+          "sentence_index_end": 18,
+          "evidence": "Promoters saw a fighter who could fill arenas and attract television viewers. Tyson’s name became a valuable part of the boxing business.\n\nIn November 1986, Tyson defeated Trevor Berbick to win the WBC heavyweight championship. At twenty, he became the youngest heavyweight champion in history.",
+          "start_byte": 1145,
+          "end_byte": 1441,
+          "score": 0.435,
+          "visual_mentions": 3,
+          "measurement_mentions": 3
+        }
+      ],
+      "visual_proposals": {
+        "count": 50,
+        "types": [
+          "entity_card",
+          "entity_search",
+          "multiple_entities",
+          "timeline"
+        ],
+        "statuses": [
+          "requires_semantic_validation"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-2",
+      "title": "Fame, Fortune, and Excess",
+      "status": "valid",
+      "entity_occurrences": 25,
+      "unique_entities": [
+        {
+          "text": "Mike Tyson",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Buster Douglas",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Evander Holyfield",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Tyson",
+          "type": "PERSON",
+          "score": 0.8,
+          "provenance": "visualner"
+        },
+        {
+          "text": "cars",
+          "type": "OBJECT",
+          "score": 0.45000002,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1997 rematch",
+          "type": "NUMBER",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "$300 million",
+          "type": "MONEY",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "300 million",
+          "type": "NUMBER",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1990",
+          "type": "DATE",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1990",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1992",
+          "type": "DATE",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1992",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1995",
+          "type": "DATE",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1995",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "1997",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "The Guardian",
+          "type": "ORG",
+          "score": 0.5,
+          "provenance": "visualner"
+        }
+      ],
+      "phrase_candidates_ranked": [
+        {
+          "text": "His 1997 rematch with Holyfield ended when Tyson was disqualified for biting his opponent’s ear.",
+          "score": 0.68,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "At the time he filed for bankruptcy, The Guardian reported an estimate of about $300 million earned over his career, alongside substantial debts.",
+          "score": 0.68,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "After his release, Tyson returned to boxing in 1995.",
+          "score": 0.58,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "In 1992, Tyson was convicted of rape and sentenced to prison.",
+          "score": 0.58,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "In 1990, he lost his heavyweight title to Buster Douglas in one of boxing’s biggest upsets.",
+          "score": 0.58,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "In the ring, Tyson appeared to control every moment.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "At the same time, Tyson’s boxing career became less steady.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson earned money in huge bursts, especially when he fought.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "He bought luxury homes, cars, jewelry, and other signs of success.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson’s career continued to be marked by controversy and setbacks.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "As Mike Tyson became one of the most famous athletes in the world, his life grew more expensive.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Homes needed maintenance, cars needed to be paid for, and the people around him expected support.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Reports about Tyson’s total career earnings vary, partly because sources count different kinds of income.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "He quickly regained world titles and earned major sums from later fights, including his bouts with Evander Holyfield.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        }
+      ],
+      "important_segment_candidates": [
+        {
+          "id": "segment_56",
+          "kind": "important_segment",
+          "sentence_index_start": 17,
+          "sentence_index_end": 18,
+          "evidence": "In 1990, he lost his heavyweight title to Buster Douglas in one of boxing’s biggest upsets. In 1992, Tyson was convicted of rape and sentenced to prison.",
+          "start_byte": 1443,
+          "end_byte": 1598,
+          "score": 0.58,
+          "visual_mentions": 2,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_83",
+          "kind": "important_segment",
+          "sentence_index_start": 24,
+          "sentence_index_end": 25,
+          "evidence": "Tyson’s career continued to be marked by controversy and setbacks. His 1997 rematch with Holyfield ended when Tyson was disqualified for biting his opponent’s ear.",
+          "start_byte": 2065,
+          "end_byte": 2232,
+          "score": 0.58,
+          "visual_mentions": 2,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_95",
+          "kind": "important_segment",
+          "sentence_index_start": 27,
+          "sentence_index_end": 28,
+          "evidence": "Reports about Tyson’s total career earnings vary, partly because sources count different kinds of income. At the time he filed for bankruptcy, The Guardian reported an estimate of about $300 million earned over his career, alongside substantial debts.",
+          "start_byte": 2345,
+          "end_byte": 2598,
+          "score": 0.58,
+          "visual_mentions": 2,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_53",
+          "kind": "important_segment",
+          "sentence_index_start": 16,
+          "sentence_index_end": 18,
+          "evidence": "At the same time, Tyson’s boxing career became less steady. In 1990, he lost his heavyweight title to Buster Douglas in one of boxing’s biggest upsets. In 1992, Tyson was convicted of rape and sentenced to prison.",
+          "start_byte": 1381,
+          "end_byte": 1598,
+          "score": 0.5466666,
+          "visual_mentions": 3,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_52",
+          "kind": "important_segment",
+          "sentence_index_start": 16,
+          "sentence_index_end": 17,
+          "evidence": "At the same time, Tyson’s boxing career became less steady. In 1990, he lost his heavyweight title to Buster Douglas in one of boxing’s biggest upsets.",
+          "start_byte": 1381,
+          "end_byte": 1536,
+          "score": 0.53,
+          "visual_mentions": 2,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_71",
+          "kind": "important_segment",
+          "sentence_index_start": 21,
+          "sentence_index_end": 22,
+          "evidence": "After his release, Tyson returned to boxing in 1995. He quickly regained world titles and earned major sums from later fights, including his bouts with Evander Holyfield.",
+          "start_byte": 1804,
+          "end_byte": 1974,
+          "score": 0.53,
+          "visual_mentions": 2,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_01",
+          "kind": "important_segment",
+          "sentence_index_start": 0,
+          "sentence_index_end": 1,
+          "evidence": "As Mike Tyson became one of the most famous athletes in the world, his life grew more expensive. He bought luxury homes, cars, jewelry, and other signs of success.",
+          "start_byte": 0,
+          "end_byte": 163,
+          "score": 0.48,
+          "visual_mentions": 2,
+          "measurement_mentions": 0
+        },
+        {
+          "id": "segment_86",
+          "kind": "important_segment",
+          "sentence_index_start": 24,
+          "sentence_index_end": 28,
+          "evidence": "Tyson’s career continued to be marked by controversy and setbacks. His 1997 rematch with Holyfield ended when Tyson was disqualified for biting his opponent’s ear. The incident became one of the most famous moments in boxing history and further complicated his public image.\n\nReports about Tyson’s total career earnings vary, partly because sources count different kinds of income. At the time he filed for bankruptcy, The Guardian reported an estimate of about $300 million earned over his career, alongside substantial debts.",
+          "start_byte": 2065,
+          "end_byte": 2598,
+          "score": 0.464,
+          "visual_mentions": 4,
+          "measurement_mentions": 4
+        },
+        {
+          "id": "segment_89",
+          "kind": "important_segment",
+          "sentence_index_start": 25,
+          "sentence_index_end": 28,
+          "evidence": "His 1997 rematch with Holyfield ended when Tyson was disqualified for biting his opponent’s ear. The incident became one of the most famous moments in boxing history and further complicated his public image.\n\nReports about Tyson’s total career earnings vary, partly because sources count different kinds of income. At the time he filed for bankruptcy, The Guardian reported an estimate of about $300 million earned over his career, alongside substantial debts.",
+          "start_byte": 2134,
+          "end_byte": 2598,
+          "score": 0.45999998,
+          "visual_mentions": 3,
+          "measurement_mentions": 4
+        },
+        {
+          "id": "segment_74",
+          "kind": "important_segment",
+          "sentence_index_start": 21,
+          "sentence_index_end": 25,
+          "evidence": "After his release, Tyson returned to boxing in 1995. He quickly regained world titles and earned major sums from later fights, including his bouts with Evander Holyfield. The money was substantial, but new earnings could not automatically solve older problems. Tyson’s career continued to be marked by controversy and setbacks. His 1997 rematch with Holyfield ended when Tyson was disqualified for biting his opponent’s ear.",
+          "start_byte": 1804,
+          "end_byte": 2232,
+          "score": 0.444,
+          "visual_mentions": 4,
+          "measurement_mentions": 3
+        },
+        {
+          "id": "segment_77",
+          "kind": "important_segment",
+          "sentence_index_start": 22,
+          "sentence_index_end": 25,
+          "evidence": "He quickly regained world titles and earned major sums from later fights, including his bouts with Evander Holyfield. The money was substantial, but new earnings could not automatically solve older problems. Tyson’s career continued to be marked by controversy and setbacks. His 1997 rematch with Holyfield ended when Tyson was disqualified for biting his opponent’s ear.",
+          "start_byte": 1857,
+          "end_byte": 2232,
+          "score": 0.41,
+          "visual_mentions": 3,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_85",
+          "kind": "important_segment",
+          "sentence_index_start": 24,
+          "sentence_index_end": 27,
+          "evidence": "Tyson’s career continued to be marked by controversy and setbacks. His 1997 rematch with Holyfield ended when Tyson was disqualified for biting his opponent’s ear. The incident became one of the most famous moments in boxing history and further complicated his public image.\n\nReports about Tyson’s total career earnings vary, partly because sources count different kinds of income.",
+          "start_byte": 2065,
+          "end_byte": 2452,
+          "score": 0.41,
+          "visual_mentions": 3,
+          "measurement_mentions": 2
+        }
+      ],
+      "visual_proposals": {
+        "count": 49,
+        "types": [
+          "entity_card",
+          "entity_search",
+          "timeline"
+        ],
+        "statuses": [
+          "requires_semantic_validation"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-3",
+      "title": "Bankruptcy",
+      "status": "valid",
+      "entity_occurrences": 27,
+      "unique_entities": [
+        {
+          "text": "Kevin McBride",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Tyson",
+          "type": "PERSON",
+          "score": 0.8,
+          "provenance": "visualner"
+        },
+        {
+          "text": "United States",
+          "type": "LOCATION",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "cars",
+          "type": "OBJECT",
+          "score": 0.45000002,
+          "provenance": "visualner"
+        },
+        {
+          "text": "11 bankruptcy protection",
+          "type": "NUMBER",
+          "score": 0.70000005,
+          "provenance": "visualner"
+        },
+        {
+          "text": "early 2000s",
+          "type": "NUMBER",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "$23 million",
+          "type": "MONEY",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "23 million",
+          "type": "NUMBER",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2000",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2003",
+          "type": "DATE",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2003",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "11",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "dollars",
+          "type": "MONEY",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2005",
+          "type": "DATE",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2005",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        }
+      ],
+      "phrase_candidates_ranked": [
+        {
+          "text": "In 2003, Tyson filed for Chapter 11 bankruptcy protection in the United States.",
+          "score": 0.86,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "In 2005, Tyson lost to Kevin McBride and stopped competing professionally.",
+          "score": 0.76000005,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "By the early 2000s, the difference between Tyson’s public image and his financial reality had become difficult to hide.",
+          "score": 0.68,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "The filing made public a startling contrast: Tyson had earned hundreds of millions of dollars during his career, yet he was reported to owe about $23 million.",
+          "score": 0.68,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson had spent heavily on homes, cars, jewelry, gifts, and an expensive way of life.",
+          "score": 0.66,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson had been presented as a symbol of power and wealth.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "The filing forced Tyson to confront the consequences of years of financial strain.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson continued to look for ways to earn money, including returning to the ring for several fights after the filing.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson’s return to boxing after prison had brought in huge sums, but those earnings had to cover existing debts and expenses as well as new spending.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        }
+      ],
+      "important_segment_candidates": [
+        {
+          "id": "segment_14",
+          "kind": "important_segment",
+          "sentence_index_start": 4,
+          "sentence_index_end": 5,
+          "evidence": "In 2003, Tyson filed for Chapter 11 bankruptcy protection in the United States. Chapter 11 is a legal process that allows a person or company to reorganize debts while trying to continue operating and earning.",
+          "start_byte": 431,
+          "end_byte": 640,
+          "score": 0.63,
+          "visual_mentions": 2,
+          "measurement_mentions": 4
+        },
+        {
+          "id": "segment_16",
+          "kind": "important_segment",
+          "sentence_index_start": 4,
+          "sentence_index_end": 7,
+          "evidence": "In 2003, Tyson filed for Chapter 11 bankruptcy protection in the United States. Chapter 11 is a legal process that allows a person or company to reorganize debts while trying to continue operating and earning. It was an attempt to bring order to a financial situation that had become unmanageable. The filing made public a startling contrast: Tyson had earned hundreds of millions of dollars during his career, yet he was reported to owe about $23 million.",
+          "start_byte": 431,
+          "end_byte": 887,
+          "score": 0.485,
+          "visual_mentions": 3,
+          "measurement_mentions": 7
+        },
+        {
+          "id": "segment_10",
+          "kind": "important_segment",
+          "sentence_index_start": 3,
+          "sentence_index_end": 4,
+          "evidence": "The money that had seemed limitless was running out.\n\nIn 2003, Tyson filed for Chapter 11 bankruptcy protection in the United States.",
+          "start_byte": 377,
+          "end_byte": 510,
+          "score": 0.43,
+          "visual_mentions": 2,
+          "measurement_mentions": 3
+        },
+        {
+          "id": "segment_11",
+          "kind": "important_segment",
+          "sentence_index_start": 3,
+          "sentence_index_end": 5,
+          "evidence": "The money that had seemed limitless was running out.\n\nIn 2003, Tyson filed for Chapter 11 bankruptcy protection in the United States. Chapter 11 is a legal process that allows a person or company to reorganize debts while trying to continue operating and earning.",
+          "start_byte": 377,
+          "end_byte": 640,
+          "score": 0.42,
+          "visual_mentions": 2,
+          "measurement_mentions": 4
+        },
+        {
+          "id": "segment_15",
+          "kind": "important_segment",
+          "sentence_index_start": 4,
+          "sentence_index_end": 6,
+          "evidence": "In 2003, Tyson filed for Chapter 11 bankruptcy protection in the United States. Chapter 11 is a legal process that allows a person or company to reorganize debts while trying to continue operating and earning. It was an attempt to bring order to a financial situation that had become unmanageable.",
+          "start_byte": 431,
+          "end_byte": 728,
+          "score": 0.42,
+          "visual_mentions": 2,
+          "measurement_mentions": 4
+        },
+        {
+          "id": "segment_75",
+          "kind": "important_segment",
+          "sentence_index_start": 21,
+          "sentence_index_end": 23,
+          "evidence": "Tyson continued to look for ways to earn money, including returning to the ring for several fights after the filing. Those bouts helped him bring in income, but they could not recreate the career he had enjoyed in his prime.\n\nIn 2005, Tyson lost to Kevin McBride and stopped competing professionally.",
+          "start_byte": 2127,
+          "end_byte": 2427,
+          "score": 0.41333333,
+          "visual_mentions": 3,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_13",
+          "kind": "important_segment",
+          "sentence_index_start": 3,
+          "sentence_index_end": 7,
+          "evidence": "The money that had seemed limitless was running out.\n\nIn 2003, Tyson filed for Chapter 11 bankruptcy protection in the United States. Chapter 11 is a legal process that allows a person or company to reorganize debts while trying to continue operating and earning. It was an attempt to bring order to a financial situation that had become unmanageable. The filing made public a startling contrast: Tyson had earned hundreds of millions of dollars during his career, yet he was reported to owe about $23 million.",
+          "start_byte": 377,
+          "end_byte": 887,
+          "score": 0.388,
+          "visual_mentions": 3,
+          "measurement_mentions": 7
+        },
+        {
+          "id": "segment_17",
+          "kind": "important_segment",
+          "sentence_index_start": 4,
+          "sentence_index_end": 8,
+          "evidence": "In 2003, Tyson filed for Chapter 11 bankruptcy protection in the United States. Chapter 11 is a legal process that allows a person or company to reorganize debts while trying to continue operating and earning. It was an attempt to bring order to a financial situation that had become unmanageable. The filing made public a startling contrast: Tyson had earned hundreds of millions of dollars during his career, yet he was reported to owe about $23 million.\n\nThere was no single event that explained the collapse.",
+          "start_byte": 431,
+          "end_byte": 943,
+          "score": 0.388,
+          "visual_mentions": 3,
+          "measurement_mentions": 7
+        },
+        {
+          "id": "segment_78",
+          "kind": "important_segment",
+          "sentence_index_start": 22,
+          "sentence_index_end": 23,
+          "evidence": "Those bouts helped him bring in income, but they could not recreate the career he had enjoyed in his prime.\n\nIn 2005, Tyson lost to Kevin McBride and stopped competing professionally.",
+          "start_byte": 2244,
+          "end_byte": 2427,
+          "score": 0.38000003,
+          "visual_mentions": 2,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_82",
+          "kind": "important_segment",
+          "sentence_index_start": 23,
+          "sentence_index_end": 24,
+          "evidence": "In 2005, Tyson lost to Kevin McBride and stopped competing professionally. The ring had once been the engine of his fortune, but his body and career could no longer guarantee the huge purses he had earned as a champion.",
+          "start_byte": 2353,
+          "end_byte": 2572,
+          "score": 0.38000003,
+          "visual_mentions": 2,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_19",
+          "kind": "important_segment",
+          "sentence_index_start": 5,
+          "sentence_index_end": 7,
+          "evidence": "Chapter 11 is a legal process that allows a person or company to reorganize debts while trying to continue operating and earning. It was an attempt to bring order to a financial situation that had become unmanageable. The filing made public a startling contrast: Tyson had earned hundreds of millions of dollars during his career, yet he was reported to owe about $23 million.",
+          "start_byte": 511,
+          "end_byte": 887,
+          "score": 0.36,
+          "visual_mentions": 1,
+          "measurement_mentions": 4
+        },
+        {
+          "id": "segment_01",
+          "kind": "important_segment",
+          "sentence_index_start": 0,
+          "sentence_index_end": 1,
+          "evidence": "By the early 2000s, the difference between Tyson’s public image and his financial reality had become difficult to hide. He remained one of the most recognizable names in boxing, but his career was no longer producing the steady stream of enormous purses that had once supported his lifestyle.",
+          "start_byte": 0,
+          "end_byte": 294,
+          "score": 0.34,
+          "visual_mentions": 1,
+          "measurement_mentions": 2
+        }
+      ],
+      "visual_proposals": {
+        "count": 46,
+        "types": [
+          "entity_card",
+          "entity_search",
+          "multiple_entities",
+          "timeline"
+        ],
+        "statuses": [
+          "requires_semantic_validation"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-4",
+      "title": "Rebuilding a Life After Boxing",
+      "status": "valid",
+      "entity_occurrences": 23,
+      "unique_entities": [
+        {
+          "text": "Mike Tyson",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Spike Lee",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Cus D’Amato",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Tyson Pro",
+          "type": "BRAND",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Jake Paul",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Hotboxin’ with Mike Tyson",
+          "type": "WORK",
+          "score": 0.90000004,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Tyson 2.0",
+          "type": "PRODUCT",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Texas",
+          "type": "LOCATION",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2019",
+          "type": "DATE",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2019",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2.0",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2024",
+          "type": "DATE",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2024",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "fifty-eight",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Tyson",
+          "type": "PERSON",
+          "score": 0.9,
+          "provenance": "visualner"
+        },
+        {
+          "text": "platform",
+          "type": "TECHNOLOGY",
+          "score": 0.3,
+          "provenance": "visualner"
+        }
+      ],
+      "phrase_candidates_ranked": [
+        {
+          "text": "Tyson also performed in Mike Tyson: Undisputed Truth, a one-man stage show directed by Spike Lee.",
+          "score": 0.84000003,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "At age fifty-eight, he fought Jake Paul in a widely watched event in Texas.",
+          "score": 0.76000005,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson’s name has been associated with cannabis products and lifestyle branding, including Tyson 2.0.",
+          "score": 0.76000005,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "The podcast expanded his audience beyond boxing fans and gave Tyson a platform where he could guide the discussion himself.",
+          "score": 0.66,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "In 2019, he launched Hotboxin’ with Mike Tyson, a podcast where he spoke with guests from sports, entertainment, and other fields.",
+          "score": 0.58,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "He has also been connected to Tyson Pro, a boxing equipment brand.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "For much of his career, Tyson’s public image had been built around danger and intensity.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson’s later career was built partly from the same history that had brought him fame and difficulty.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Still, it introduced Tyson to a new generation of viewers and reminded older fans of the powerful figure he had once been.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "However, the existence of a brand does not reveal the size of Tyson’s personal wealth or prove how much profit he receives.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "After leaving professional boxing, Tyson had to find a way to earn money without relying on the sport that had made him famous.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "In it, he told stories about growing up, meeting Cus D’Amato, becoming champion, going to prison, losing money, and struggling with addiction and personal problems.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        }
+      ],
+      "important_segment_candidates": [
+        {
+          "id": "segment_28",
+          "kind": "important_segment",
+          "sentence_index_start": 9,
+          "sentence_index_end": 10,
+          "evidence": "Tyson also performed in Mike Tyson: Undisputed Truth, a one-man stage show directed by Spike Lee. In it, he told stories about growing up, meeting Cus D’Amato, becoming champion, going to prison, losing money, and struggling with addiction and personal problems.",
+          "start_byte": 957,
+          "end_byte": 1221,
+          "score": 0.66,
+          "visual_mentions": 4,
+          "measurement_mentions": 0
+        },
+        {
+          "id": "segment_62",
+          "kind": "important_segment",
+          "sentence_index_start": 18,
+          "sentence_index_end": 19,
+          "evidence": "Tyson’s name has been associated with cannabis products and lifestyle branding, including Tyson 2.0. He has also been connected to Tyson Pro, a boxing equipment brand.",
+          "start_byte": 1915,
+          "end_byte": 2084,
+          "score": 0.62,
+          "visual_mentions": 3,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_81",
+          "kind": "important_segment",
+          "sentence_index_start": 23,
+          "sentence_index_end": 24,
+          "evidence": "His return to a boxing ring in 2024 showed how much attention his name could still attract. At age fifty-eight, he fought Jake Paul in a widely watched event in Texas.",
+          "start_byte": 2392,
+          "end_byte": 2559,
+          "score": 0.58000004,
+          "visual_mentions": 2,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_78",
+          "kind": "important_segment",
+          "sentence_index_start": 22,
+          "sentence_index_end": 24,
+          "evidence": "However, the existence of a brand does not reveal the size of Tyson’s personal wealth or prove how much profit he receives.\n\nHis return to a boxing ring in 2024 showed how much attention his name could still attract. At age fifty-eight, he fought Jake Paul in a widely watched event in Texas.",
+          "start_byte": 2265,
+          "end_byte": 2559,
+          "score": 0.5466667,
+          "visual_mentions": 3,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_25",
+          "kind": "important_segment",
+          "sentence_index_start": 8,
+          "sentence_index_end": 10,
+          "evidence": "He could use the contrast between his fearsome reputation and his comic timing to make a memorable impression.\n\nTyson also performed in Mike Tyson: Undisputed Truth, a one-man stage show directed by Spike Lee. In it, he told stories about growing up, meeting Cus D’Amato, becoming champion, going to prison, losing money, and struggling with addiction and personal problems.",
+          "start_byte": 845,
+          "end_byte": 1221,
+          "score": 0.44000003,
+          "visual_mentions": 4,
+          "measurement_mentions": 0
+        },
+        {
+          "id": "segment_29",
+          "kind": "important_segment",
+          "sentence_index_start": 9,
+          "sentence_index_end": 11,
+          "evidence": "Tyson also performed in Mike Tyson: Undisputed Truth, a one-man stage show directed by Spike Lee. In it, he told stories about growing up, meeting Cus D’Amato, becoming champion, going to prison, losing money, and struggling with addiction and personal problems. The show gave him a new way to reach an audience.",
+          "start_byte": 957,
+          "end_byte": 1271,
+          "score": 0.44000003,
+          "visual_mentions": 4,
+          "measurement_mentions": 0
+        },
+        {
+          "id": "segment_77",
+          "kind": "important_segment",
+          "sentence_index_start": 22,
+          "sentence_index_end": 23,
+          "evidence": "However, the existence of a brand does not reveal the size of Tyson’s personal wealth or prove how much profit he receives.\n\nHis return to a boxing ring in 2024 showed how much attention his name could still attract.",
+          "start_byte": 2265,
+          "end_byte": 2483,
+          "score": 0.44,
+          "visual_mentions": 1,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_24",
+          "kind": "important_segment",
+          "sentence_index_start": 8,
+          "sentence_index_end": 9,
+          "evidence": "He could use the contrast between his fearsome reputation and his comic timing to make a memorable impression.\n\nTyson also performed in Mike Tyson: Undisputed Truth, a one-man stage show directed by Spike Lee.",
+          "start_byte": 845,
+          "end_byte": 1054,
+          "score": 0.42000002,
+          "visual_mentions": 3,
+          "measurement_mentions": 0
+        },
+        {
+          "id": "segment_44",
+          "kind": "important_segment",
+          "sentence_index_start": 13,
+          "sentence_index_end": 15,
+          "evidence": "In 2019, he launched Hotboxin’ with Mike Tyson, a podcast where he spoke with guests from sports, entertainment, and other fields. The conversations often covered fame, ambition, mistakes, and personal change. The podcast expanded his audience beyond boxing fans and gave Tyson a platform where he could guide the discussion himself.",
+          "start_byte": 1385,
+          "end_byte": 1720,
+          "score": 0.41333333,
+          "visual_mentions": 3,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_59",
+          "kind": "important_segment",
+          "sentence_index_start": 17,
+          "sentence_index_end": 19,
+          "evidence": "Business became another part of his working life. Tyson’s name has been associated with cannabis products and lifestyle branding, including Tyson 2.0. He has also been connected to Tyson Pro, a boxing equipment brand.",
+          "start_byte": 1865,
+          "end_byte": 2084,
+          "score": 0.41333333,
+          "visual_mentions": 3,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_63",
+          "kind": "important_segment",
+          "sentence_index_start": 18,
+          "sentence_index_end": 20,
+          "evidence": "Tyson’s name has been associated with cannabis products and lifestyle branding, including Tyson 2.0. He has also been connected to Tyson Pro, a boxing equipment brand. These projects used his fame and history in new ways.",
+          "start_byte": 1915,
+          "end_byte": 2138,
+          "score": 0.41333333,
+          "visual_mentions": 3,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_75",
+          "kind": "important_segment",
+          "sentence_index_start": 21,
+          "sentence_index_end": 24,
+          "evidence": "They suggested that his identity could support commercial ventures even when he was no longer an active professional fighter. However, the existence of a brand does not reveal the size of Tyson’s personal wealth or prove how much profit he receives.\n\nHis return to a boxing ring in 2024 showed how much attention his name could still attract. At age fifty-eight, he fought Jake Paul in a widely watched event in Texas.",
+          "start_byte": 2139,
+          "end_byte": 2559,
+          "score": 0.41000003,
+          "visual_mentions": 3,
+          "measurement_mentions": 2
+        }
+      ],
+      "visual_proposals": {
+        "count": 59,
+        "types": [
+          "entity_card",
+          "entity_search"
+        ],
+        "statuses": [
+          "requires_semantic_validation"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-5",
+      "title": "Mike Tyson Today",
+      "status": "valid",
+      "entity_occurrences": 21,
+      "unique_entities": [
+        {
+          "text": "Mike Tyson",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Jake Paul",
+          "type": "PERSON",
+          "score": 1.0,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Tyson",
+          "type": "PERSON",
+          "score": 0.8,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Tyson 2.0",
+          "type": "WORK",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Tyson Pro",
+          "type": "WORK",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "documented",
+          "type": "OBJECT",
+          "score": 0.45000002,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2024 fight",
+          "type": "NUMBER",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2003 bankruptcy",
+          "type": "NUMBER",
+          "score": 0.5,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2025",
+          "type": "DATE",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2025",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2024",
+          "type": "DATE",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "fifty-eight",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "2003",
+          "type": "NUMBER",
+          "score": 0.3,
+          "provenance": "visualner"
+        },
+        {
+          "text": "Seminole Hard Rock",
+          "type": "ORG",
+          "score": 0.70000005,
+          "provenance": "visualner"
+        },
+        {
+          "text": "lasting appeal",
+          "type": "COURT_CASE",
+          "score": 0.5,
+          "provenance": "visualner"
+        }
+      ],
+      "phrase_candidates_ranked": [
+        {
+          "text": "The 2024 fight with Jake Paul became one of the clearest examples of Tyson’s lasting appeal.",
+          "score": 1.0,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "In 2025, the Seminole Hard Rock announced a Return of the Mike live tour and described his work in entertainment and business, including Tyson 2.0 and Tyson Pro.",
+          "score": 0.94000006,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson’s 2003 bankruptcy is well documented, and his later work has provided new sources of income.",
+          "score": 0.86,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson was fifty-eight, and the bout was arranged under special rules.",
+          "score": 0.58,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson’s public personality has also changed.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson’s recent work has included business, media, and public appearances.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Today, Mike Tyson is no longer the young heavyweight who could overwhelm an opponent in the opening seconds.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson still carries the consequences of his choices, and his history includes serious personal and legal failures.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        },
+        {
+          "text": "Tyson earned a fortune, lost control of much of it, faced severe consequences, and then found different ways to make a living.",
+          "score": 0.48,
+          "provenance": "semantic_core_sentence_segmenter"
+        }
+      ],
+      "important_segment_candidates": [
+        {
+          "id": "segment_26",
+          "kind": "important_segment",
+          "sentence_index_start": 7,
+          "sentence_index_end": 9,
+          "evidence": "In 2025, the Seminole Hard Rock announced a Return of the Mike live tour and described his work in entertainment and business, including Tyson 2.0 and Tyson Pro. These projects show how his career has moved beyond the ring, although they do not reveal exactly how much money he earns from them.\n\nThe 2024 fight with Jake Paul became one of the clearest examples of Tyson’s lasting appeal.",
+          "start_byte": 717,
+          "end_byte": 1107,
+          "score": 0.6466667,
+          "visual_mentions": 6,
+          "measurement_mentions": 3
+        },
+        {
+          "id": "segment_34",
+          "kind": "important_segment",
+          "sentence_index_start": 9,
+          "sentence_index_end": 11,
+          "evidence": "The 2024 fight with Jake Paul became one of the clearest examples of Tyson’s lasting appeal. The event brought together boxing history, internet celebrity, and a huge modern audience. Tyson was fifty-eight, and the bout was arranged under special rules.",
+          "start_byte": 1013,
+          "end_byte": 1268,
+          "score": 0.52666664,
+          "visual_mentions": 4,
+          "measurement_mentions": 3
+        },
+        {
+          "id": "segment_28",
+          "kind": "important_segment",
+          "sentence_index_start": 7,
+          "sentence_index_end": 11,
+          "evidence": "In 2025, the Seminole Hard Rock announced a Return of the Mike live tour and described his work in entertainment and business, including Tyson 2.0 and Tyson Pro. These projects show how his career has moved beyond the ring, although they do not reveal exactly how much money he earns from them.\n\nThe 2024 fight with Jake Paul became one of the clearest examples of Tyson’s lasting appeal. The event brought together boxing history, internet celebrity, and a huge modern audience. Tyson was fifty-eight, and the bout was arranged under special rules.",
+          "start_byte": 717,
+          "end_byte": 1268,
+          "score": 0.504,
+          "visual_mentions": 7,
+          "measurement_mentions": 4
+        },
+        {
+          "id": "segment_29",
+          "kind": "important_segment",
+          "sentence_index_start": 8,
+          "sentence_index_end": 9,
+          "evidence": "These projects show how his career has moved beyond the ring, although they do not reveal exactly how much money he earns from them.\n\nThe 2024 fight with Jake Paul became one of the clearest examples of Tyson’s lasting appeal.",
+          "start_byte": 879,
+          "end_byte": 1107,
+          "score": 0.5,
+          "visual_mentions": 3,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_33",
+          "kind": "important_segment",
+          "sentence_index_start": 9,
+          "sentence_index_end": 10,
+          "evidence": "The 2024 fight with Jake Paul became one of the clearest examples of Tyson’s lasting appeal. The event brought together boxing history, internet celebrity, and a huge modern audience.",
+          "start_byte": 1013,
+          "end_byte": 1198,
+          "score": 0.5,
+          "visual_mentions": 3,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_23",
+          "kind": "important_segment",
+          "sentence_index_start": 6,
+          "sentence_index_end": 9,
+          "evidence": "He has also appeared at live events. In 2025, the Seminole Hard Rock announced a Return of the Mike live tour and described his work in entertainment and business, including Tyson 2.0 and Tyson Pro. These projects show how his career has moved beyond the ring, although they do not reveal exactly how much money he earns from them.\n\nThe 2024 fight with Jake Paul became one of the clearest examples of Tyson’s lasting appeal.",
+          "start_byte": 680,
+          "end_byte": 1107,
+          "score": 0.485,
+          "visual_mentions": 6,
+          "measurement_mentions": 3
+        },
+        {
+          "id": "segment_27",
+          "kind": "important_segment",
+          "sentence_index_start": 7,
+          "sentence_index_end": 10,
+          "evidence": "In 2025, the Seminole Hard Rock announced a Return of the Mike live tour and described his work in entertainment and business, including Tyson 2.0 and Tyson Pro. These projects show how his career has moved beyond the ring, although they do not reveal exactly how much money he earns from them.\n\nThe 2024 fight with Jake Paul became one of the clearest examples of Tyson’s lasting appeal. The event brought together boxing history, internet celebrity, and a huge modern audience.",
+          "start_byte": 717,
+          "end_byte": 1198,
+          "score": 0.485,
+          "visual_mentions": 6,
+          "measurement_mentions": 3
+        },
+        {
+          "id": "segment_21",
+          "kind": "important_segment",
+          "sentence_index_start": 6,
+          "sentence_index_end": 7,
+          "evidence": "He has also appeared at live events. In 2025, the Seminole Hard Rock announced a Return of the Mike live tour and described his work in entertainment and business, including Tyson 2.0 and Tyson Pro.",
+          "start_byte": 680,
+          "end_byte": 878,
+          "score": 0.47000003,
+          "visual_mentions": 3,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_25",
+          "kind": "important_segment",
+          "sentence_index_start": 7,
+          "sentence_index_end": 8,
+          "evidence": "In 2025, the Seminole Hard Rock announced a Return of the Mike live tour and described his work in entertainment and business, including Tyson 2.0 and Tyson Pro. These projects show how his career has moved beyond the ring, although they do not reveal exactly how much money he earns from them.",
+          "start_byte": 717,
+          "end_byte": 1011,
+          "score": 0.47000003,
+          "visual_mentions": 3,
+          "measurement_mentions": 1
+        },
+        {
+          "id": "segment_51",
+          "kind": "important_segment",
+          "sentence_index_start": 16,
+          "sentence_index_end": 17,
+          "evidence": "Public estimates of celebrity wealth often disagree, and a company’s reported revenue is not the same as an individual’s personal income or savings. Tyson’s 2003 bankruptcy is well documented, and his later work has provided new sources of income.",
+          "start_byte": 1612,
+          "end_byte": 1865,
+          "score": 0.43,
+          "visual_mentions": 2,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_55",
+          "kind": "important_segment",
+          "sentence_index_start": 17,
+          "sentence_index_end": 18,
+          "evidence": "Tyson’s 2003 bankruptcy is well documented, and his later work has provided new sources of income. But without reliable, detailed financial records, a precise figure for his wealth today should be treated cautiously.",
+          "start_byte": 1765,
+          "end_byte": 1983,
+          "score": 0.43,
+          "visual_mentions": 2,
+          "measurement_mentions": 2
+        },
+        {
+          "id": "segment_31",
+          "kind": "important_segment",
+          "sentence_index_start": 8,
+          "sentence_index_end": 11,
+          "evidence": "These projects show how his career has moved beyond the ring, although they do not reveal exactly how much money he earns from them.\n\nThe 2024 fight with Jake Paul became one of the clearest examples of Tyson’s lasting appeal. The event brought together boxing history, internet celebrity, and a huge modern audience. Tyson was fifty-eight, and the bout was arranged under special rules.",
+          "start_byte": 879,
+          "end_byte": 1268,
+          "score": 0.39499998,
+          "visual_mentions": 4,
+          "measurement_mentions": 3
+        }
+      ],
+      "visual_proposals": {
+        "count": 71,
+        "types": [
+          "entity_card",
+          "entity_search"
+        ],
+        "statuses": [
+          "requires_semantic_validation"
+        ]
+      }
+    }
+  ]
+}

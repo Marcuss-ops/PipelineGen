@@ -1,0 +1,37 @@
+{
+  "kind": "image",
+  "name": "Floyd Mayweather — Scene 4 — editorial reenactment",
+  "filename": "floyd-mayweather-scene-04-mentorship.png",
+  "source": "generated_image",
+  "source_id": "openai-imagegen:inheritance-claims:floyd-mayweather:scene-4",
+  "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored-inheritance-claims-20261202/ops/jobs/inheritance_claims_20261202/assets/floyd-mayweather-scene-04-mentorship.png",
+  "group": "inheritance-claims-20261202",
+  "tags": [
+    "Floyd Mayweather",
+    "person:floyd-mayweather",
+    "scene-4",
+    "floyd-mayweather",
+    "father and adult son; boxing mentorship; children and grandchildren; family legacy",
+    "AI-generated reenactment",
+    "not archival",
+    "inheritance-claims-20261202"
+  ],
+  "metadata": {
+    "scene_id": "scene-4",
+    "title": "Floyd Mayweather — Scene 4 — editorial reenactment",
+    "description": "a father sharing boxing knowledge with the next generation. Editorial reenactment, not archival.",
+    "category": "father and adult son; boxing mentorship; children and grandchildren; family legacy",
+    "detected_entities": [
+      "Floyd Mayweather",
+      "person:floyd-mayweather"
+    ],
+    "canonical_entity_id": "person:floyd-mayweather",
+    "provenance_kind": "ai_generated_reenactment",
+    "generator": "OpenAI image generation",
+    "origin": "generated",
+    "provider": "openai-imagegen",
+    "archival": false,
+    "prompt_original": "Photorealistic first-person POV from an adult father in a quiet boxing gym, his gloved hands demonstrating a defensive guard to an adult son across the ring, ropes framing the scene, morning light, respectful family mentorship, faces not clearly identifiable, realistic but unbranded gym, no readable text, no implied real private event.",
+    "style": "photorealistic editorial reenactment"
+  }
+}
