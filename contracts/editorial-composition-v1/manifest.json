@@ -84,7 +84,7 @@
       "source": "contracts/editorial-composition-v1/fixtures/non-chain-capable-motion.json",
       "expect": "rejected",
       "code": "motion_not_chain_capable",
-      "error_contains": "short_phrase_burst"
+      "error_contains": "short_phrase_editorial_claude_terminal_focus"
     }
   ]
 }

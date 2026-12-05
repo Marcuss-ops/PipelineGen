@@ -1,0 +1,26 @@
+{
+  "drive_file_id": "128NYNSZ_KzUdNKaUZrcdpGJDm1v_anX4",
+  "name": "L'uomo dei misteri Gianni de Gennaro è morto - Speciale — Clip 01 (01:17–02:15)",
+  "description": "Clip editoriale main 01 dal video «L'uomo dei misteri Gianni de Gennaro è morto - Speciale» (wQWJVZkNS2k), finestra 01:17–02:15.",
+  "tags": [
+    "de-gennaro",
+    "saggezza",
+    "clip_editoriale",
+    "main",
+    "wQWJVZkNS2k"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "de-gennaro",
+  "local_subdir": "clips/saggezza/de-gennaro",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "main",
+    "source_video": "wQWJVZkNS2k",
+    "clip_start": "01:17",
+    "clip_end": "02:15",
+    "drive_folder": "Clips/Saggezza/De Gennaro",
+    "drive_bytes": "24396177",
+    "metadata_source": "filename_window"
+  }
+}

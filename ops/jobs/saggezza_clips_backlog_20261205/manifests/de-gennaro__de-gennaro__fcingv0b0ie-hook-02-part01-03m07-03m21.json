@@ -1,0 +1,26 @@
+{
+  "drive_file_id": "1mVj7ZOTsX30ntejYAkyUuh116alr6cYX",
+  "name": "De Gennaro: intervista al'ex magistrato Antonio Ingroia — Hook 02 (03:07–03:21)",
+  "description": "Clip editoriale hook 02 dal video «De Gennaro: intervista al'ex magistrato Antonio Ingroia» (FCingV0B0iE), finestra 03:07–03:21.",
+  "tags": [
+    "de-gennaro",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "FCingV0B0iE"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "de-gennaro",
+  "local_subdir": "clips/saggezza/de-gennaro",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "FCingV0B0iE",
+    "clip_start": "03:07",
+    "clip_end": "03:21",
+    "drive_folder": "Clips/Saggezza/De Gennaro",
+    "drive_bytes": "1332486",
+    "metadata_source": "filename_window"
+  }
+}

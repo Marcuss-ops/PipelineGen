@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1wySXNxtj0E5iSlK7NX4LoOhKc_ewtScM",
+  "name": "Il tradimento di think different",
+  "description": "Clip editoriale «Il tradimento di think different» dal video «Luca Sommi intervista Paolo Crepet» (eFvWKqU7KL4), finestra 52:10–53:06.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "eFvWKqU7KL4",
+    "tradimento",
+    "think",
+    "different"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "eFvWKqU7KL4",
+    "clip_start": "52:10",
+    "clip_end": "53:06",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "40510522",
+    "metadata_source": "filename_slug",
+    "filename_slug": "il-tradimento-di-think-different"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1lHcJVLAnNYXoh-OFjrZ9kbxAqnfLdPke",
+  "name": "Le carte norvegesi mario lodi e l eremit",
+  "description": "Clip editoriale «Le carte norvegesi mario lodi e l eremit» dal video «PAOLO CREPET: DALLA CASA NEL BOSCO ALL’INTELLIGENZA ARTIFICIALE» (cHCQTHdAkOM), finestra 37:30–47:30.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "cHCQTHdAkOM",
+    "carte",
+    "norvegesi",
+    "mario",
+    "lodi",
+    "eremit"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "cHCQTHdAkOM",
+    "clip_start": "37:30",
+    "clip_end": "47:30",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "291757217",
+    "metadata_source": "filename_slug",
+    "filename_slug": "le-carte-norvegesi-mario-lodi-e-l-eremit"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "drive_file_id": "159seguaW0w8BG9PjZORJFpfq0kkc_tWX",
+  "name": "Rifiutò Strehler per allattare",
+  "description": "Racconta di aver rifiutato una proposta di lavoro di Giorgio Strehler perché doveva allattare il figlio appena nato. Clip editoriale «Rifiutò Strehler per allattare» estratto dal video «Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4» (Mara Venier), finestra 17:16–17:31. Argomento: Lavoro e maternità.",
+  "tags": [
+    "mara-venier",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "lavoro",
+    "maternità",
+    "mara",
+    "venier",
+    "giorgio",
+    "strehler",
+    "proposta"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "mara-venier",
+  "local_subdir": "clips/saggezza/mara-venier/mara-venier",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Mara Venier",
+    "source_video": "Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4",
+    "clip_index": "10",
+    "clip_start": "17:16",
+    "clip_end": "17:31",
+    "topic": "Lavoro e maternità",
+    "vector_description": "Mara Venier; Giorgio Strehler; proposta di lavoro; figlio Paolo; allattamento; scelta familiare",
+    "drive_folder": "Clips/Saggezza/Mara Venier",
+    "drive_bytes": "20381915",
+    "drive_created": "2026-12-05T10:28:57.267Z",
+    "indice_file": "Mara Venier/indice_clip.txt"
+  }
+}

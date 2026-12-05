@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1i29NpTFHOIC33txFRJhtBMD-Y1kCmbS4",
+  "name": "La scuola non deve essere un parcheggio",
+  "description": "Clip editoriale «La scuola non deve essere un parcheggio» dal video «La SCUOLA del generale VANNACCI» (ecN7BXbw_VQ), finestra 08:01–09:01.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-06-alessandro-de-concini-adc",
+    "ecN7BXbw_VQ",
+    "scuola",
+    "deve",
+    "parcheggio"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-06-alessandro-de-concini-adc",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "ecN7BXbw_VQ",
+    "clip_start": "08:01",
+    "clip_end": "09:01",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 06 - Alessandro de Concini - ADC",
+    "drive_bytes": "38993888",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-scuola-non-deve-essere-un-parcheggio"
+  }
+}

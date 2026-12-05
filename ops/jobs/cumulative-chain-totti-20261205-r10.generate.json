@@ -1,0 +1,151 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "cumulative-chain-totti-20261205-r10",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "cumulative-chain-totti-20261205-r10",
+      "project": "cumulative_chain_totti_20261205_r10",
+      "title": "Canary cumulative image-date-phrase r10",
+      "language": "it",
+      "source": {
+        "type": "text",
+        "topic": "Francesco Totti: debutto 1992 e relazione con Ilary Blasi",
+        "source_text": "Il 1992 segna l inizio del percorso di Francesco Totti con la Roma. Ha avuto una relazione con Ilary Blasi."
+      },
+      "script_params": {
+        "source_text_verbatim": true,
+        "target_words": 36,
+        "segments": [
+          {
+            "id": "scene-1",
+            "kind": "narration",
+            "topic": "Totti data 1992 e relazione con Ilary Blasi",
+            "target_words": 36,
+            "min_words": 10,
+            "source_text": "Il 1992 segna l inizio del percorso di Francesco Totti con la Roma. Ha avuto una relazione con Ilary Blasi."
+          }
+        ]
+      },
+      "max_image_overlays": 2,
+      "max_overlays_per_scene": 8,
+      "animation_counts": {
+        "chain_enabled": 1,
+        "chain_mode_cumulative": 1,
+        "chain_gap_ms": 5000,
+        "chain_max_segments": 4,
+        "chain_handoff_ms": 0,
+        "images": 2,
+        "images_with_text": 0,
+        "entities": 2,
+        "entity_caption": 2,
+        "dates": 5,
+        "important_phrase": 1,
+        "short_important_phrase": 1,
+        "entity_images": 2
+      },
+      "overlay_categories": {
+        "images": "enabled",
+        "maps": "disabled",
+        "phrases": "enabled",
+        "numbers": "enabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled"
+      },
+      "output": {
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": false,
+        "extract_entities": "enabled",
+        "voiceover_enabled": "enabled",
+        "render": {
+          "enabled": true,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          }
+        },
+        "tts_rate": "0%",
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 0,
+            "segment_id": "scene-1",
+            "asset_id": "yt_J7GpwFrGsiU_105_157_v1",
+            "name": "Clip Totti — origini e carriera a Roma",
+            "source": "youtube",
+            "start_ms": 0,
+            "end_ms": 5000
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json"
+          ]
+        },
+        "mix_policy": "VOICEOVER_ONLY"
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "artlist": "disabled",
+          "youtube": "disabled",
+          "internet_images": "enabled",
+          "image_generation": "disabled",
+          "geocoding": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 24,
+          "max_images_per_scene": 2
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities",
+            "important_phrases"
+          ],
+          "max_entities_per_segment": 2,
+          "max_important_phrases_per_segment": 1,
+          "image_search_mode": "automatic",
+          "important_phrases": [
+            "Ha avuto una relazione con Ilary Blasi"
+          ],
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 1,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        }
+      },
+      "max_phrase_overlays": 1,
+      "media_mode": "stock_only"
+    }
+  ]
+}

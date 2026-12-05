@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1qEKKmIVmJ34GjNOVTQY1vHiMIHC1gpO2",
+  "name": "Io non sono filo russo sono pro italiano",
+  "description": "Clip editoriale «Io non sono filo russo sono pro italiano» dal video «VANNACCI A CARTABIANCA L’INTERVISTA COMPLETA AL GENERALE» (oMNPlX0RYDU), finestra 04:03–05:02.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-09-politica-semplice",
+    "oMNPlX0RYDU",
+    "sono",
+    "filo",
+    "russo",
+    "italiano"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-09-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "oMNPlX0RYDU",
+    "clip_start": "04:03",
+    "clip_end": "05:02",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 09 - politica semplice",
+    "drive_bytes": "30604794",
+    "metadata_source": "filename_slug",
+    "filename_slug": "io-non-sono-filo-russo-sono-pro-italiano"
+  }
+}

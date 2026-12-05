@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1i_4zHxQOUDpy0Zx-8_i5fuMThR-XLgu6",
+  "name": "Cittadinanza e dichiarazione di assimila",
+  "description": "Clip editoriale «Cittadinanza e dichiarazione di assimila» dal video «VANNACCI A CARTABIANCA L’INTERVISTA COMPLETA AL GENERALE» (oMNPlX0RYDU), finestra 20:00–30:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-09-politica-semplice-lungo",
+    "oMNPlX0RYDU",
+    "cittadinanza",
+    "dichiarazione",
+    "assimila"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-09-politica-semplice-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "oMNPlX0RYDU",
+    "clip_start": "20:00",
+    "clip_end": "30:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 09 - politica semplice - lungo",
+    "drive_bytes": "321231292",
+    "metadata_source": "filename_slug",
+    "filename_slug": "cittadinanza-e-dichiarazione-di-assimila"
+  }
+}

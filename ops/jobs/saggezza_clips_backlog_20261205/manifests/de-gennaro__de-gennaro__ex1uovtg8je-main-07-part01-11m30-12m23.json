@@ -1,0 +1,26 @@
+{
+  "drive_file_id": "1hiRw8sX2IhVSCZV3-7nGb0OJ78OlpUCT",
+  "name": "video Ex1UOVTg8jE — Clip 07 (11:30–12:23)",
+  "description": "Clip editoriale main 07 dal video video YouTube Ex1UOVTg8jE, finestra 11:30–12:23.",
+  "tags": [
+    "de-gennaro",
+    "saggezza",
+    "clip_editoriale",
+    "main",
+    "Ex1UOVTg8jE"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "de-gennaro",
+  "local_subdir": "clips/saggezza/de-gennaro",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "main",
+    "source_video": "Ex1UOVTg8jE",
+    "clip_start": "11:30",
+    "clip_end": "12:23",
+    "drive_folder": "Clips/Saggezza/De Gennaro",
+    "drive_bytes": "15214561",
+    "metadata_source": "filename_window"
+  }
+}

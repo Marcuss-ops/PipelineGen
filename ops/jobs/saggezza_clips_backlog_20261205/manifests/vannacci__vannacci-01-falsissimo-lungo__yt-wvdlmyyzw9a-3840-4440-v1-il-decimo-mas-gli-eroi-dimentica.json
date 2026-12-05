@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1DhCWjhSQVPH8Tkha_uETZ-IiPiDGLoFx",
+  "name": "Il decimo mas gli eroi dimenticati e l a",
+  "description": "Clip editoriale «Il decimo mas gli eroi dimenticati e l a» dal video «FALSISSIMO EP 28 - \"IL VERO GENERALE\" PARTE UNO» (WvDLMyYZW9A), finestra 64:00–74:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-01-falsissimo-lungo",
+    "WvDLMyYZW9A",
+    "decimo",
+    "eroi",
+    "dimenticati"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-01-falsissimo-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "WvDLMyYZW9A",
+    "clip_start": "64:00",
+    "clip_end": "74:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 01 - Falsissimo - lungo",
+    "drive_bytes": "390516823",
+    "metadata_source": "filename_slug",
+    "filename_slug": "il-decimo-mas-gli-eroi-dimenticati-e-l-a"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1rFvZCuZy94AucWspBefNGTHgvxlFy0cr",
+  "name": "Hook se usiamo l esercito in citt siamo",
+  "description": "Clip editoriale «Hook se usiamo l esercito in citt siamo» dal video «ROBERTO VANNACCI, Generale e Presidente di Futuro Nazionale ospite di Roberto Rasia a CLOSE UP» (8IJBRlAJTW4), finestra 24:31–24:45.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-08-close-up-by-telenord",
+    "8IJBRlAJTW4",
+    "usiamo",
+    "esercito",
+    "citt",
+    "siamo"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-08-close-up-by-telenord",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "8IJBRlAJTW4",
+    "clip_start": "24:31",
+    "clip_end": "24:45",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 08 - CLOSE UP by Telenord",
+    "drive_bytes": "6022196",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-se-usiamo-l-esercito-in-citt-siamo"
+  }
+}

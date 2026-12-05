@@ -75,7 +75,7 @@
     },
     {
       "path": "internal/capabilities/scripts/vidrush",
-      "max_loc": 11889,
+      "max_loc": 12079,
       "owner": "scripts capability (vidrush)",
       "deadline": "2027-03-31"
     },

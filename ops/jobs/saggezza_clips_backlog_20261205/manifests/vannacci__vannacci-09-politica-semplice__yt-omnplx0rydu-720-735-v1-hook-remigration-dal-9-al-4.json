@@ -1,0 +1,29 @@
+{
+  "drive_file_id": "10D_sLW1FVoDI5Ul5CcwVyqiwrJMw9B41",
+  "name": "Hook remigration dal 9 al 4",
+  "description": "Clip editoriale «Hook remigration dal 9 al 4» dal video «VANNACCI A CARTABIANCA L’INTERVISTA COMPLETA AL GENERALE» (oMNPlX0RYDU), finestra 12:00–12:15.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-09-politica-semplice",
+    "oMNPlX0RYDU",
+    "remigration"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-09-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "oMNPlX0RYDU",
+    "clip_start": "12:00",
+    "clip_end": "12:15",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 09 - politica semplice",
+    "drive_bytes": "7641009",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-remigration-dal-9-al-4"
+  }
+}

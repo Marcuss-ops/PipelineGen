@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1xxkENwU4yc54pYZQCqI_mYEO3M35Ie06",
+  "name": "Hook una brutta pace meglio di una bru",
+  "description": "Clip editoriale «Hook una brutta pace meglio di una bru» dal video «VANNACCI A PORTA A PORTA: L’INTERVISTA COMPLETA CON BRUNO VESPA» (iRceplkQe2s), finestra 15:30–15:45.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-05-politica-semplice",
+    "iRceplkQe2s",
+    "brutta",
+    "pace",
+    "meglio"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-05-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "iRceplkQe2s",
+    "clip_start": "15:30",
+    "clip_end": "15:45",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 05 - politica semplice",
+    "drive_bytes": "9155925",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-una-brutta-pace--meglio-di-una-bru"
+  }
+}

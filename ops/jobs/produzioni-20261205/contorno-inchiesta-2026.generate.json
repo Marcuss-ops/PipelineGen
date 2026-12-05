@@ -1,0 +1,479 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "contorno-inchiesta-2026-20261205",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "contorno-inchiesta-2026",
+      "project": "contorno-inchiesta-2026",
+      "title": "Contorno e De Gennaro: l’inchiesta di Caltanissetta e i limiti delle prove",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri direttamente con cinque estratti brevi con audio originale. Poi alterna sempre una clip originale integrale con una spiegazione parlata di circa 450 parole che descriva e contestualizzi l’estratto. Non inventare parole, fatti o reazioni; attribuisci tesi e accuse a chi le formula. Epilogo finale sobrio di circa 300 parole, simile per struttura agli altri episodi, seguito dal filmato stock generico della città di notte. Grid foreground leggero applicato alle clip. Durata richiesta 35–50 minuti.",
+      "intro": {
+        "clip_ids": [
+          "yt_xZBdMoRjtKs_0_14_v1",
+          "yt_xZBdMoRjtKs_23_38_v1",
+          "yt_xZBdMoRjtKs_407_422_v1",
+          "yt_xZBdMoRjtKs_690_705_v1",
+          "yt_xZBdMoRjtKs_941_954_v1"
+        ],
+        "title": "Apertura — cinque estratti d’archivio",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Le ipotesi d’indagine su Contorno e De Gennaro, gli atti e i limiti probatori",
+        "source_text": "Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+        "clip_ids": [
+          "yt_R4cvKf7y3e8_965_1011_v1",
+          "yt_R4cvKf7y3e8_52_110_v1",
+          "yt_xZBdMoRjtKs_23_74_v1",
+          "yt_-poVLlkTLZk_109_169_v1",
+          "yt_YoeiECE9uxA_686_746_v1",
+          "yt_6nsjy5zkLds_1034_1085_v1",
+          "yt_R4cvKf7y3e8_715_766_v1",
+          "yt_R4cvKf7y3e8_1542_1596_v1"
+        ],
+        "num_clips": 8,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 3900,
+        "min_words": 3400,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "La tesi investigativa attribuita alla Procura: illustrarla come ipotesi e non come accertamento.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 46000
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "La tesi investigativa attribuita alla Procura: illustrarla come ipotesi e non come accertamento.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "La tesi investigativa attribuita alla Procura: illustrarla come ipotesi e non come accertamento.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "La tesi investigativa attribuita alla Procura: illustrarla come ipotesi e non come accertamento.",
+            "source_text": "Indica in modo concreto il limite di ciò che questo estratto può dimostrare. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Le intercettazioni e la decisione del GIP secondo la ricostruzione giornalistica disponibile.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_52_110_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Le intercettazioni e la decisione del GIP secondo la ricostruzione giornalistica disponibile.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_52_110_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Le intercettazioni e la decisione del GIP secondo la ricostruzione giornalistica disponibile.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_52_110_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Cosa è e cosa non è sostenuto dagli elementi citati: il limite probatorio è parte della storia.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_23_74_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Cosa è e cosa non è sostenuto dagli elementi citati: il limite probatorio è parte della storia.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_23_74_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Cosa è e cosa non è sostenuto dagli elementi citati: il limite probatorio è parte della storia.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_23_74_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Le zone d’ombra ricostruite dagli inquirenti e il contesto della strage di via D’Amelio.",
+            "clip_ids": [
+              "yt_-poVLlkTLZk_109_169_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Le zone d’ombra ricostruite dagli inquirenti e il contesto della strage di via D’Amelio.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_-poVLlkTLZk_109_169_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Le zone d’ombra ricostruite dagli inquirenti e il contesto della strage di via D’Amelio.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_-poVLlkTLZk_109_169_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Il rapporto tra le vicende del G8 di Genova e il vuoto investigativo evocato nel servizio.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_686_746_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Il rapporto tra le vicende del G8 di Genova e il vuoto investigativo evocato nel servizio.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_686_746_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Il rapporto tra le vicende del G8 di Genova e il vuoto investigativo evocato nel servizio.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_686_746_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "L’interrogatorio di Contorno: distinguere le parole dell’intervistato dalla cornice giornalistica.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1034_1085_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "L’interrogatorio di Contorno: distinguere le parole dell’intervistato dalla cornice giornalistica.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1034_1085_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "L’interrogatorio di Contorno: distinguere le parole dell’intervistato dalla cornice giornalistica.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1034_1085_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "La cornice storica dell’arresto del 1989, tenuta distinta dall’indagine recente.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_715_766_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "La cornice storica dell’arresto del 1989, tenuta distinta dall’indagine recente.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_715_766_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "La cornice storica dell’arresto del 1989, tenuta distinta dall’indagine recente.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_715_766_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "La posizione processuale dopo la morte di De Gennaro e le domande che restano aperte.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "La posizione processuale dopo la morte di De Gennaro e le domande che restano aperte.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "La posizione processuale dopo la morte di De Gennaro e le domande che restano aperte.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 220
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "outro",
+            "topic": "Epilogo — fatti, versioni e domande aperte",
+            "source_text": "Concludi l’episodio in circa 160 parole: riassumi il filo centrale senza ripetere la cronologia, distingui fatti verificati da testimonianze e opinioni, ricorda i limiti degli estratti e chiudi con una domanda aperta senza insinuazioni.",
+            "target_words": 160
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "contorno-inchiesta-2026-20261205"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 21,
+            "segment_id": "epilogo-finale",
+            "scene_id": "epilogo-finale",
+            "name": "Existing stock end card — clip_081",
+            "source": "drive",
+            "drive_link": "https://drive.google.com/file/d/1tju70LYQGn1tMp96-hH-z966RusG5oAf/view?usp=drivesdk",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 5000,
+            "stock_pool_slot": false
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "drive_file_id": "1JJzHOCSLxjg11zpWcNZrm5Aplyf-MsO8",
+  "name": "Le strane lettere di De Gennaro - Zuppa di Porro — Clip 04 (05:35–05:58)",
+  "description": "Clip editoriale main 04 dal video «Le strane lettere di De Gennaro - Zuppa di Porro» (HYtJ7rfw10s), finestra 05:35–05:58.",
+  "tags": [
+    "de-gennaro",
+    "saggezza",
+    "clip_editoriale",
+    "main",
+    "HYtJ7rfw10s"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "de-gennaro",
+  "local_subdir": "clips/saggezza/de-gennaro",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "main",
+    "source_video": "HYtJ7rfw10s",
+    "clip_start": "05:35",
+    "clip_end": "05:58",
+    "drive_folder": "Clips/Saggezza/De Gennaro",
+    "drive_bytes": "5243457",
+    "metadata_source": "filename_window"
+  }
+}

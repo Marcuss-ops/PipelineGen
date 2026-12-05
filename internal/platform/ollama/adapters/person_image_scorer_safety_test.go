@@ -35,7 +35,7 @@ func TestOllamaPersonImageScorerMalformedVerdictIsRetryable(t *testing.T) {
 	}
 }
 
-func TestOllamaPersonImageScorerAcceptsContextualIdentityMatch(t *testing.T) {
+func TestOllamaPersonImageScorerRejectsGroupOrSiblingIdentityMatch(t *testing.T) {
 	client := &personImageScorerFakeClient{responses: []string{
 		`{"identity_match":true,"single_person_headshot":false,"split_panel_or_collage":false,"confidence":0.91}`,
 	}}
@@ -52,11 +52,11 @@ func TestOllamaPersonImageScorerAcceptsContextualIdentityMatch(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got[0].SemanticStatus != "accepted" {
-		t.Fatalf("contextual identity match status = %q, want accepted", got[0].SemanticStatus)
+	if got[0].SemanticStatus != "rejected" {
+		t.Fatalf("group identity match status = %q, want rejected", got[0].SemanticStatus)
 	}
-	if !strings.Contains(got[0].QualityReason, "single_subject_layout=false") {
-		t.Fatalf("layout was not reported separately: %q", got[0].QualityReason)
+	if !strings.Contains(got[0].QualityReason, "group, sibling, or multi-subject") {
+		t.Fatalf("group layout was not the rejection reason: %q", got[0].QualityReason)
 	}
 }
 
@@ -115,4 +115,29 @@ func jpegWithDeclaredSize(t *testing.T, data []byte, width, height int) []byte {
 	}
 	t.Fatal("JPEG SOF0 marker not found")
 	return nil
+}
+
+func TestOllamaPersonImageScorerRejectsTextDominatedThumbnail(t *testing.T) {
+	client := &personImageScorerFakeClient{responses: []string{
+		`{"identity_match":true,"single_person_headshot":true,"split_panel_or_collage":false,"text_heavily_overlaid":true,"confidence":0.94}`,
+	}}
+	scorer := NewOllamaPersonImageScorer(client)
+	scorer.download = func(context.Context, scriptpkg.SegmentAssetCandidate) ([]byte, string, error) {
+		return testPersonScorerJPEG(t), "image/jpeg", nil
+	}
+	candidates := []scriptpkg.SegmentAssetCandidate{{
+		Provider:  scriptpkg.VidRushProviderInternetImages,
+		Entity:    "Ylenia Carrisi",
+		SourceURL: "https://images.example/portrait.jpg",
+	}}
+	got, err := scorer.ScoreImageCandidates(context.Background(), "Ylenia Carrisi", candidates)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got[0].SemanticStatus != "rejected" {
+		t.Fatalf("text-dominated thumbnail status = %q, want rejected", got[0].SemanticStatus)
+	}
+	if !strings.Contains(got[0].QualityReason, "text-dominated thumbnail") {
+		t.Fatalf("text-heavy layout was not the rejection reason: %q", got[0].QualityReason)
+	}
 }

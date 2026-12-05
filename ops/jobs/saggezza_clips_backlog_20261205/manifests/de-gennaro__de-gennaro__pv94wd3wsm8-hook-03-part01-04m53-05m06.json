@@ -1,0 +1,26 @@
+{
+  "drive_file_id": "1sHEe4EVy8b14cXr-QuGT2aagBHgCZz5p",
+  "name": "Travaglio: “Sulla morte di Gianni De Gennaro” | Accordi e Disaccordi — Hook 03 (04:53–05:06)",
+  "description": "Clip editoriale hook 03 dal video «Travaglio: “Sulla morte di Gianni De Gennaro” | Accordi e Disaccordi» (pv94WD3WSm8), finestra 04:53–05:06.",
+  "tags": [
+    "de-gennaro",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "pv94WD3WSm8"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "de-gennaro",
+  "local_subdir": "clips/saggezza/de-gennaro",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "pv94WD3WSm8",
+    "clip_start": "04:53",
+    "clip_end": "05:06",
+    "drive_folder": "Clips/Saggezza/De Gennaro",
+    "drive_bytes": "3811425",
+    "metadata_source": "filename_window"
+  }
+}

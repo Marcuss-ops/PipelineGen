@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1RLTebykb33hVl5ugzwP9bxOX0cA98kq-",
+  "name": "Badati qualcosa andato storto e la tro",
+  "description": "Clip editoriale «Badati qualcosa andato storto e la tro» dal video «RISVEGLIARE LE COSCIENZE! PAOLO CREPET passa dal BSMT!» (wg--mrIqCXo), finestra 26:40–36:40.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "wg--mrIqCXo",
+    "badati",
+    "qualcosa",
+    "andato",
+    "storto"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "wg--mrIqCXo",
+    "clip_start": "26:40",
+    "clip_end": "36:40",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "195366566",
+    "metadata_source": "filename_slug",
+    "filename_slug": "badati-qualcosa--andato-storto-e-la-tro"
+  }
+}

@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	semantic "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/semantic"
 )
 
 const semanticSceneOne = "Marco Rossi founded the studio. Revenue grew 25% against 18% in 2024."
@@ -570,5 +571,54 @@ func TestSemanticGroupMembersAreGroundedAgainstTheirOwnScene(t *testing.T) {
 	}})
 	if err == nil || !strings.Contains(err.Error(), "unrequested scene") {
 		t.Fatalf("unrequested group scene must fail closed, got %v", err)
+	}
+}
+
+func TestLinkedPersonCanonicalIDUsesCatalogJoinKeyAcrossAliases(t *testing.T) {
+	// Two surfaces linked to the same KB entry must share the person:<slug>
+	// join key the image catalog and the overlay plan address. Keeping the raw
+	// KB id made every linked person unaddressable, and keeping the surface
+	// slug minted one pool per alias.
+	alBano := linkedCanonicalEntityID(semantic.SemanticIdentity{
+		ID: "person_01", CanonicalSurface: "Al Bano", CanonicalName: "Al Bano",
+		Kind: "PERSON", CanonicalID: "wd:Q263621", LinkStatus: "linked",
+	}, "local:person:al-bano")
+	albanoCarrisi := linkedCanonicalEntityID(semantic.SemanticIdentity{
+		ID: "person_02", CanonicalSurface: "Albano Carrisi", CanonicalName: "Al Bano",
+		Kind: "PERSON", CanonicalID: "wd:Q263621", LinkStatus: "linked",
+	}, "local:person:albano-carrisi")
+	if alBano != "person:al-bano" || albanoCarrisi != alBano {
+		t.Fatalf("alias identities = %q / %q, want one person:al-bano join key", alBano, albanoCarrisi)
+	}
+	// Non-person linked identities keep their KB id: the catalog is PERSON-only
+	// and places/orgs are addressed by the KB projection.
+	if got := linkedCanonicalEntityID(semantic.SemanticIdentity{
+		Kind: "ORG", CanonicalName: "Nike", CanonicalID: "wd:Q42262",
+	}, "local:org:nike"); got != "wd:Q42262" {
+		t.Fatalf("linked ORG canonical id = %q, want the KB id", got)
+	}
+	// An unlinked identity keeps the stable local fallback.
+	if got := linkedCanonicalEntityID(semantic.SemanticIdentity{Kind: "PERSON"}, "local:person:yari"); got != "local:person:yari" {
+		t.Fatalf("unlinked fallback = %q", got)
+	}
+}
+
+func TestStableLocalCanonicalIDDoesNotDependOnSceneFingerprint(t *testing.T) {
+	entity := semantic.SemanticEntityCandidate{
+		SemanticTextCandidate: semantic.SemanticTextCandidate{Text: "Al Bano", Kind: "PERSON"},
+		IdentityID:            "person_01",
+	}
+	identity := semantic.SemanticIdentity{
+		ID:               "person_01",
+		CanonicalSurface: "Al Bano",
+		Kind:             "PERSON",
+	}
+	first := stableLocalCanonicalID("scene-fingerprint-a", entity, identity)
+	second := stableLocalCanonicalID("scene-fingerprint-b", entity, identity)
+	if first != second {
+		t.Fatalf("same unlinked person must keep one canonical id across scenes: %q != %q", first, second)
+	}
+	if first != "local:person:al-bano" {
+		t.Fatalf("local canonical id must be derived from type and surface, got %q", first)
 	}
 }

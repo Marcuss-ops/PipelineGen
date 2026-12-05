@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1iP3vB6E2I5fE2tHh2kWweP3ZW5ZlNIVW",
+  "name": "Nato europa e russia non subalterni",
+  "description": "Clip editoriale «Nato europa e russia non subalterni» dal video «VANNACCI A PORTA A PORTA: L’INTERVISTA COMPLETA CON BRUNO VESPA» (iRceplkQe2s), finestra 07:00–08:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-05-politica-semplice",
+    "iRceplkQe2s",
+    "nato",
+    "europa",
+    "russia",
+    "subalterni"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-05-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "iRceplkQe2s",
+    "clip_start": "07:00",
+    "clip_end": "08:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 05 - politica semplice",
+    "drive_bytes": "38996170",
+    "metadata_source": "filename_slug",
+    "filename_slug": "nato-europa-e-russia-non-subalterni"
+  }
+}

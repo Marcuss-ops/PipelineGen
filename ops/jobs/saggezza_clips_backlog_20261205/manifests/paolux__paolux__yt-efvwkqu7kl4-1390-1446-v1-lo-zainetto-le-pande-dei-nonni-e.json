@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1wLpdasPsWToZoY9vsEEyCa9N4j8MkC_j",
+  "name": "Lo zainetto le pande dei nonni e il diri",
+  "description": "Clip editoriale «Lo zainetto le pande dei nonni e il diri» dal video «Luca Sommi intervista Paolo Crepet» (eFvWKqU7KL4), finestra 23:10–24:06.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "eFvWKqU7KL4",
+    "zainetto",
+    "pande",
+    "nonni",
+    "diri"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "eFvWKqU7KL4",
+    "clip_start": "23:10",
+    "clip_end": "24:06",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "38986066",
+    "metadata_source": "filename_slug",
+    "filename_slug": "lo-zainetto-le-pande-dei-nonni-e-il-diri"
+  }
+}

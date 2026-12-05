@@ -186,11 +186,14 @@ func (p *MediaResolverImageStage) resolveInternetImageSegmentQueries(ctx context
 		return updated, warnings, err
 	}
 	warnings = append(warnings, queryWarnings...)
-	allCacheHits, providerSearches := internetImageQueryCacheSummary(queryResults, mapErr == nil)
+	allCacheHits, providerSearches, catalogHits := internetImageQueryCacheSummary(queryResults, mapErr == nil)
 	updated.Cache.InternetImages = "MISS"
-	if plan.MediaPlan.ForceRefreshAssets {
+	switch {
+	case plan.MediaPlan.ForceRefreshAssets:
 		updated.Cache.InternetImages = "REFRESHED"
-	} else if allCacheHits {
+	case catalogHits > 0 && providerSearches == 0:
+		updated.Cache.InternetImages = "HIT_CATALOG"
+	case allCacheHits:
 		updated.Cache.InternetImages = "HIT_EXACT"
 	}
 	updated.Cache.InternetImagesProviderSearches = providerSearches
@@ -262,17 +265,21 @@ func (p *MediaResolverImageStage) finalizeInternetImageSegmentQueries(ctx contex
 	return candidates, warnings, nil
 }
 
-func internetImageQueryCacheSummary(results []internetImageQueryResult, complete bool) (bool, int) {
+func internetImageQueryCacheSummary(results []internetImageQueryResult, complete bool) (bool, int, int) {
 	allCacheHits := complete && len(results) > 0
 	providerSearches := 0
+	catalogHits := 0
 	for _, result := range results {
+		if result.fromCatalog {
+			catalogHits++
+		}
 		if result.fromCache {
 			continue
 		}
 		allCacheHits = false
 		providerSearches++
 	}
-	return allCacheHits, providerSearches
+	return allCacheHits, providerSearches, catalogHits
 }
 
 // internetImageQueryResult is one query's fan-out outcome. It is package-level
@@ -281,7 +288,10 @@ type internetImageQueryResult struct {
 	candidates []scriptpkg.SegmentAssetCandidate
 	query      string
 	fromCache  bool
-	err        error
+	// fromCatalog marks reuse served by the durable entity catalog, which is
+	// distinct from a discovery-cache replay.
+	fromCatalog bool
+	err         error
 }
 
 // resolveInternetImageQuery resolves one query of a segment's image fan-out:
@@ -363,7 +373,7 @@ func (p *MediaResolverImageStage) resolveInternetImageQueryPhase(
 	catalogFallback = resolution.CatalogFallback
 	catalogRefreshRequired = resolution.CatalogRefreshRequired
 	if resolution.FromCache {
-		return internetImageQueryResult{candidates: resolution.Candidates, query: query, fromCache: true}, nil
+		return internetImageQueryResult{candidates: resolution.Candidates, query: query, fromCache: true, fromCatalog: resolution.FromCatalog}, nil
 	}
 	return p.searchAndCacheInternetImageQuery(ctx, plan, updated, query, queryCount, queryCandidateLimit, entityImagesEnabled, entityCacheKey, catalogIdentity, catalogEligible, catalogRefreshRequired, catalogFallback, catalogMetrics, personIdentityQuery)
 }

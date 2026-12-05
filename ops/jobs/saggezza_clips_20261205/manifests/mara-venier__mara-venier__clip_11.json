@@ -1,0 +1,37 @@
+{
+  "drive_file_id": "1spZ5Oi--snfcET_DCnBFMZSmSwmqr5ji",
+  "name": "Cartomanti e fondi di caffè",
+  "description": "Ammette di essersi affidata a cartomanti e sensitive durante un periodo di solitudine, cercando conforto. Clip editoriale «Cartomanti e fondi di caffè» estratto dal video «Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4» (Mara Venier), finestra 28:00–28:15. Argomento: Solitudine e credulità.",
+  "tags": [
+    "mara-venier",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "solitudine",
+    "credulità",
+    "mara",
+    "venier",
+    "infelicità",
+    "cartomanti",
+    "sensitive"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "mara-venier",
+  "local_subdir": "clips/saggezza/mara-venier/mara-venier",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Mara Venier",
+    "source_video": "Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4",
+    "clip_index": "11",
+    "clip_start": "28:00",
+    "clip_end": "28:15",
+    "topic": "Solitudine e credulità",
+    "vector_description": "Mara Venier; infelicità; solitudine; cartomanti; sensitive; tarocchi; fondi di caffè",
+    "drive_folder": "Clips/Saggezza/Mara Venier",
+    "drive_bytes": "18095900",
+    "drive_created": "2026-12-05T10:29:22.481Z",
+    "indice_file": "Mara Venier/indice_clip.txt"
+  }
+}

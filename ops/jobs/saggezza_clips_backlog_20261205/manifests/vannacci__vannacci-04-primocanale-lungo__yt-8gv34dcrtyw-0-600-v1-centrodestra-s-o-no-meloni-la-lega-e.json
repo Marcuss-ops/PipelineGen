@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1LZ0iO-u1wkwAc6NCtqUebEySUJU4VX5F",
+  "name": "Centrodestra s o no meloni la lega e la",
+  "description": "Clip editoriale «Centrodestra s o no meloni la lega e la» dal video «Intervista a Roberto Vannacci del 04-10-2026» (8gv34dcRtyw), finestra 00:00–10:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-04-primocanale-lungo",
+    "8gv34dcRtyw",
+    "centrodestra",
+    "meloni",
+    "lega"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-04-primocanale-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "8gv34dcRtyw",
+    "clip_start": "00:00",
+    "clip_end": "10:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 04 - Primocanale - lungo",
+    "drive_bytes": "420122407",
+    "metadata_source": "filename_slug",
+    "filename_slug": "centrodestra-s-o-no-meloni-la-lega-e-la"
+  }
+}

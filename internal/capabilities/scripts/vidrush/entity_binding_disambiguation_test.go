@@ -52,6 +52,48 @@ func TestEntityImageSearchQueryDoesNotTrustLocalSingleTokenID(t *testing.T) {
 	}
 }
 
+func TestHydrateScriptWidePersonAliasHandlesMultiTokenSurface(t *testing.T) {
+	spec := scriptpkg.SpecSceneOutput{Scenes: []scriptpkg.SpecScene{{
+		ID: "scene-1",
+		Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{
+			Type: "PERSON", Text: "Al Bano", CanonicalName: "Al Bano", CanonicalEntityID: "local:person:al-bano",
+		}}},
+	}}}
+	segment := scriptpkg.VidRushSegmentResult{Insights: scriptpkg.SegmentInsights{Entities: []scriptpkg.ExtractedEntity{{
+		Type: "PERSON", Value: "Al Bano", CanonicalID: "local:person:al-bano",
+	}}}}
+	hydrateScriptWidePersonAliases(spec, &segment)
+	if got := segment.Insights.Entities[0].CanonicalID; got != "person:al-bano" {
+		t.Fatalf("multi-token canonical id = %q, want person:al-bano", got)
+	}
+	if got := segment.Insights.ImageEntityCanonicalIDs["Al Bano"]; got != "person:al-bano" {
+		t.Fatalf("multi-token alias id = %q, want person:al-bano", got)
+	}
+}
+
+func TestCanonicalizeScriptPersonAliasUpgradesMultiTokenName(t *testing.T) {
+	entity := scriptpkg.AnnotatedEntity{
+		Type: "PERSON", Text: "Romina Power", CanonicalName: "Romina Power",
+		CanonicalEntityID: "local:person:romina-power",
+	}
+	canonicalizeScriptPersonAlias(&entity, []string{"Romina Power"})
+	if entity.CanonicalEntityID != "person:romina-power" {
+		t.Fatalf("canonical id = %q, want person:romina-power", entity.CanonicalEntityID)
+	}
+}
+
+func TestGlobalPersonCanonicalIDStripsOnlyTheLocalScope(t *testing.T) {
+	if got := scriptpkg.GlobalPersonCanonicalID("local:person:al-bano"); got != "person:al-bano" {
+		t.Fatalf("global id = %q, want person:al-bano", got)
+	}
+	if got := scriptpkg.GlobalPersonCanonicalID("local:fingerprint:person_01"); got != "local:fingerprint:person_01" {
+		t.Fatalf("scene-local object id must stay untouched, got %q", got)
+	}
+	if got := scriptpkg.GlobalPersonCanonicalID("person:al-bano"); got != "person:al-bano" {
+		t.Fatalf("already-global id changed to %q", got)
+	}
+}
+
 func TestHydrateScriptWidePersonAliasUsesUniqueFullNameAcrossScenes(t *testing.T) {
 	spec := scriptpkg.SpecSceneOutput{Scenes: []scriptpkg.SpecScene{{
 		ID: "scene-1",

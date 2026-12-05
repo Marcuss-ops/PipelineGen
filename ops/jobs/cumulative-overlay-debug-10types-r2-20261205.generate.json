@@ -1,0 +1,169 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "cumulative-overlay-debug-10types-r2-20261205",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "cumulative-overlay-debug-10types-r2-20261205",
+      "project": "cumulative_overlay_debug_10types_r2_20261205",
+      "title": "Canary assurdo cumulative chain 10 overlay types r2 (pinned image)",
+      "language": "it",
+      "source": {
+        "type": "text",
+        "topic": "Storia assurda di test: la pizzeria interplanetaria di Totti",
+        "source_text": "Questo è un racconto assurdo e dichiaratamente inventato per il test visivo: Francesco Totti viene nominato capitano della Pizzeria Interplanetaria. Il primo cartello è un titolo: Missione Margherita su Marte. Nel 1992, per una gag temporale, il tabellone segna anche il numero 42 e una data impossibile per la missione. Una frase importante annuncia: il basilico è arrivato da Saturno. Totti legge una citazione: «La gravità non ferma una buona pizza». Il marchio fittizio si chiama Forno Galattico. La scheda dell'organizzazione presenta il Consorzio dei Gatti Astronauti, mentre la scheda del luogo indica il cratere della mozzarella. Un cartellino inferiore presenta il professor Micio, direttore delle orbite. Un secondo numero mostra 900 pizze al minuto. La data conclusiva è il 2099 e un'altra frase importante dichiara che il razzo ha parcheggiato in doppia fila. La didascalia finale dice: nessun gatto è stato lanciato nello spazio; è soltanto una prova tecnica di dieci overlay consecutivi."
+      },
+      "script_params": {
+        "source_text_verbatim": true,
+        "target_words": 120,
+        "segments": [
+          {
+            "id": "scene-1",
+            "kind": "narration",
+            "topic": "La pizzeria interplanetaria (storia inventata per il debug)",
+            "target_words": 120,
+            "min_words": 90,
+            "source_text": "Questo è un racconto assurdo e dichiaratamente inventato per il test visivo: Francesco Totti viene nominato capitano della Pizzeria Interplanetaria. Il primo cartello è un titolo: Missione Margherita su Marte. Nel 1992, per una gag temporale, il tabellone segna anche il numero 42 e una data impossibile per la missione. Una frase importante annuncia: il basilico è arrivato da Saturno. Totti legge una citazione: «La gravità non ferma una buona pizza». Il marchio fittizio si chiama Forno Galattico. La scheda dell'organizzazione presenta il Consorzio dei Gatti Astronauti, mentre la scheda del luogo indica il cratere della mozzarella. Un cartellino inferiore presenta il professor Micio, direttore delle orbite. Un secondo numero mostra 900 pizze al minuto. La data conclusiva è il 2099 e un'altra frase importante dichiara che il razzo ha parcheggiato in doppia fila. La didascalia finale dice: nessun gatto è stato lanciato nello spazio; è soltanto una prova tecnica di dieci overlay consecutivi."
+          }
+        ]
+      },
+      "max_image_overlays": 1,
+      "max_overlays_per_scene": 20,
+      "animation_counts": {
+        "chain_enabled": 1,
+        "chain_mode_cumulative": 1,
+        "chain_gap_ms": 5000,
+        "chain_max_segments": 10,
+        "chain_handoff_ms": 0,
+        "images": 2,
+        "images_with_text": 0,
+        "entities": 10,
+        "entity_caption": 4,
+        "dates": 10,
+        "important_phrase": 6,
+        "short_important_phrase": 6,
+        "entity_images": 1,
+        "quotes": 4,
+        "brand_text": 3,
+        "numbers": 5,
+        "titles": 3,
+        "bullets": 3
+      },
+      "overlay_categories": {
+        "images": "enabled",
+        "maps": "disabled",
+        "phrases": "enabled",
+        "numbers": "enabled",
+        "quotes": "enabled",
+        "brand_text": "enabled",
+        "charts": "disabled",
+        "recaps": "enabled",
+        "titles": "enabled",
+        "bullets": "enabled"
+      },
+      "output": {
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": false,
+        "extract_entities": "enabled",
+        "voiceover_enabled": "enabled",
+        "render": {
+          "enabled": true,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          },
+          "require_gpu": true
+        },
+        "tts_rate": "0%",
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 0,
+            "segment_id": "scene-1",
+            "asset_id": "yt_J7GpwFrGsiU_105_157_v1",
+            "name": "Clip Totti — origini e carriera a Roma",
+            "source": "youtube",
+            "start_ms": 0,
+            "end_ms": 5000
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json"
+          ]
+        },
+        "mix_policy": "VOICEOVER_ONLY"
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "artlist": "disabled",
+          "youtube": "disabled",
+          "internet_images": "enabled",
+          "image_generation": "disabled",
+          "geocoding": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 24,
+          "max_images_per_scene": 2
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities",
+            "important_phrases"
+          ],
+          "max_entities_per_segment": 20,
+          "max_important_phrases_per_segment": 6,
+          "image_search_mode": "automatic",
+          "important_phrases": [
+            "Missione Margherita su Marte",
+            "il basilico è arrivato da Saturno",
+            "La gravità non ferma una buona pizza",
+            "il razzo ha parcheggiato in doppia fila",
+            "nessun gatto è stato lanciato nello spazio"
+          ],
+          "entity_images": {
+            "enabled": false
+          }
+        }
+      },
+      "max_phrase_overlays": 6,
+      "media_mode": "stock_only",
+      "overlay_background": {
+        "kind": "video",
+        "asset_id": "yt_J7GpwFrGsiU_105_157_v1",
+        "fit": "cover",
+        "loop": true
+      },
+      "overlay_images": [
+        {
+          "scene_id": "scene-1",
+          "asset_id": "totti-canary-still-r17",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/cumulative-overlay-debug-10types-20261205/totti-debug-still.jpg",
+          "sha256": "0d9046f765eab756c147e4ead55fd82424f979f8986dc4c06b1c0ebf8b675756",
+          "mime_type": "image/jpeg"
+        }
+      ]
+    }
+  ]
+}

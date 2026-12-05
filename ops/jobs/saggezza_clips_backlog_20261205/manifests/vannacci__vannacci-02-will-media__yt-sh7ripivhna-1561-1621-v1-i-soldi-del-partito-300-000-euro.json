@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1WVnTe8VGrdPqjz0j4jjfNycovUQykjsc",
+  "name": "I soldi del partito 300 000 euro in cinq",
+  "description": "Clip editoriale «I soldi del partito 300 000 euro in cinq» dal video «ROBERTO VANNACCI: perché la DESTRA ha iniziato ad avere PAURA di lui» (Sh7RIPIVhnA), finestra 26:01–27:01.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-02-will-media",
+    "Sh7RIPIVhnA",
+    "soldi",
+    "partito",
+    "euro",
+    "cinq"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-02-will-media",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "Sh7RIPIVhnA",
+    "clip_start": "26:01",
+    "clip_end": "27:01",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 02 - Will Media",
+    "drive_bytes": "40816090",
+    "metadata_source": "filename_slug",
+    "filename_slug": "i-soldi-del-partito-300-000-euro-in-cinq"
+  }
+}

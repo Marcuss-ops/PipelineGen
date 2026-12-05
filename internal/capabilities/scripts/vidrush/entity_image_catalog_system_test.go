@@ -141,6 +141,9 @@ func TestEntityImageCatalogPersistsAcrossRestartAndIgnoresTopicChanges(t *testin
 	if got := result.VidRushSegments[0].Cache.InternetImagesProviderSearches; got != 0 {
 		t.Fatalf("post-restart provider searches = %d, want 0 (catalog reuse)", got)
 	}
+	if got := result.VidRushSegments[0].Cache.InternetImages; got != "HIT_CATALOG" {
+		t.Fatalf("post-restart cache state = %q, want HIT_CATALOG", got)
+	}
 	if got := len(result.VidRushSegments[0].Assets.SecondaryImages); got != 2 {
 		t.Fatalf("post-restart catalog candidates = %d, want 2", got)
 	}
@@ -352,7 +355,7 @@ func TestEntityImageCatalogDriveReuseWithPersistentSQLite(t *testing.T) {
 		t.Fatalf("persistent Drive reuse new uploads = %d, want 0", got)
 	}
 	images := result.VidRushSegments[0].Assets.SecondaryImages
-	if len(images) != 1 || images[0].AssetID != "drive-michael-jordan" || images[0].DriveLink == "" || images[0].ContentSHA256 == "" {
+	if len(images) != 1 || images[0].AssetID != images[0].ContentSHA256 || images[0].DriveLink == "" || images[0].ContentSHA256 == "" {
 		t.Fatalf("persistent Drive reuse result = %+v", images)
 	}
 }

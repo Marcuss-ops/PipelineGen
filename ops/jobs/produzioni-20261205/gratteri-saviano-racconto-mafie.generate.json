@@ -1,0 +1,479 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "gratteri-saviano-racconto-mafie-20261205",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "gratteri-saviano-racconto-mafie",
+      "project": "gratteri-saviano-racconto-mafie",
+      "title": "Gratteri e Saviano: come raccontare le mafie senza semplificarle",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri direttamente con cinque estratti brevi con audio originale. Poi alterna sempre una clip originale integrale con una spiegazione parlata di circa 450 parole che descriva e contestualizzi l’estratto. Non inventare parole, fatti o reazioni; attribuisci tesi e accuse a chi le formula. Epilogo finale sobrio di circa 300 parole, simile per struttura agli altri episodi, seguito dal filmato stock generico della città di notte. Grid foreground leggero applicato alle clip. Durata richiesta 35–50 minuti.",
+      "intro": {
+        "clip_ids": [
+          "yt_CVUzdDyyPW8_873_883_v1",
+          "yt_3uoTS-45gSg_3219_3232_v1",
+          "yt_xZBdMoRjtKs_690_705_v1",
+          "yt_qzVsTXQveN8_891_906_v1",
+          "yt_p7ghlquL5Mw_187_202_v1"
+        ],
+        "title": "Apertura — cinque estratti d’archivio",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Il racconto delle mafie, il true crime e ciò che resta fuori campo",
+        "source_text": "Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+        "clip_ids": [
+          "yt_qzVsTXQveN8_255_315_v1",
+          "yt_qzVsTXQveN8_1304_1364_v1",
+          "yt_3uoTS-45gSg_1862_1915_v1",
+          "yt_w83j2bzCZ0Q_212_270_v1",
+          "yt_xZBdMoRjtKs_1575_1621_v1",
+          "yt_qzVsTXQveN8_705_754_v1",
+          "yt_6nsjy5zkLds_1085_1143_v1",
+          "yt_n1TEpMfGDPw_2894_2920_v1"
+        ],
+        "num_clips": 8,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 3450,
+        "min_words": 3150,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Saviano sul true crime e sul rischio di oscurare le strutture criminali dietro la cronaca nera.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_255_315_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Saviano sul true crime e sul rischio di oscurare le strutture criminali dietro la cronaca nera.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_255_315_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Saviano sul true crime e sul rischio di oscurare le strutture criminali dietro la cronaca nera.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_255_315_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Saviano sul true crime e sul rischio di oscurare le strutture criminali dietro la cronaca nera.",
+            "source_text": "Indica in modo concreto il limite di ciò che questo estratto può dimostrare. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_255_315_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Saviano contesta la formula secondo cui la mafia sarebbe l’antistato: esporre la sua tesi.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1304_1364_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Saviano contesta la formula secondo cui la mafia sarebbe l’antistato: esporre la sua tesi.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1304_1364_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Saviano contesta la formula secondo cui la mafia sarebbe l’antistato: esporre la sua tesi.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1304_1364_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Gratteri sui sistemi di comunicazione criptata e sull’evoluzione tecnologica delle organizzazioni.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_1862_1915_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Gratteri sui sistemi di comunicazione criptata e sull’evoluzione tecnologica delle organizzazioni.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_1862_1915_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Gratteri sui sistemi di comunicazione criptata e sull’evoluzione tecnologica delle organizzazioni.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_1862_1915_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Saviano spiega il metodo dell’intervista ai mafiosi e l’importanza del contraddittorio.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Saviano spiega il metodo dell’intervista ai mafiosi e l’importanza del contraddittorio.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Saviano spiega il metodo dell’intervista ai mafiosi e l’importanza del contraddittorio.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Gratteri sui rapporti tra potere, affiliazioni e istituzioni; attribuire ogni passaggio.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1575_1621_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 46000
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Gratteri sui rapporti tra potere, affiliazioni e istituzioni; attribuire ogni passaggio.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1575_1621_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Gratteri sui rapporti tra potere, affiliazioni e istituzioni; attribuire ogni passaggio.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1575_1621_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Ritornare al tema del true crime e chiedersi cosa rimane fuori da un racconto centrato sul delitto.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_705_754_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Ritornare al tema del true crime e chiedersi cosa rimane fuori da un racconto centrato sul delitto.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_705_754_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Ritornare al tema del true crime e chiedersi cosa rimane fuori da un racconto centrato sul delitto.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_705_754_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Gratteri descrive la relazione tra mafie e classe dirigente come questione sistemica.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1085_1143_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Gratteri descrive la relazione tra mafie e classe dirigente come questione sistemica.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1085_1143_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Gratteri descrive la relazione tra mafie e classe dirigente come questione sistemica.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1085_1143_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Chiudere l’analisi ricordando come Gratteri descrive i centri di potere economico.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_2894_2920_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 26000
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Chiudere l’analisi ricordando come Gratteri descrive i centri di potere economico.",
+            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_2894_2920_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "Chiudere l’analisi ricordando come Gratteri descrive i centri di potere economico.",
+            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 190 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_2894_2920_v1"
+            ],
+            "target_words": 190
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "outro",
+            "topic": "Epilogo — fatti, versioni e domande aperte",
+            "source_text": "Concludi l’episodio con un epilogo autonomo di circa 300 parole: sviluppa una riflessione finale sul tema centrale, separa i fatti verificati dalle testimonianze e dalle opinioni, riconosci i limiti delle fonti e chiudi con una domanda aperta. Non riassumere né descrivere le clip precedenti. Questa è la scena conclusiva parlata; dopo di essa compare soltanto il breve cartello finale già disponibile.",
+            "target_words": 220
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "render_concurrency": 1,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "gratteri-saviano-racconto-mafie-20261205"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 21,
+            "segment_id": "epilogo-finale",
+            "scene_id": "epilogo-finale",
+            "name": "Existing stock end card — clip_081",
+            "source": "drive",
+            "drive_link": "https://drive.google.com/file/d/1tju70LYQGn1tMp96-hH-z966RusG5oAf/view?usp=drivesdk",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 5000,
+            "stock_pool_slot": false
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ]
+}

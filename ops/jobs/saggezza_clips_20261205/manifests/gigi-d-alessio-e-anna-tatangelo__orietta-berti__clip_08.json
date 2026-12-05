@@ -1,0 +1,37 @@
+{
+  "drive_file_id": "1RFa3dJrRr6TsIxZFb93XyiucsEROsPsh",
+  "name": "Il peperoncino le salvò la voce",
+  "description": "Ricorda che assaggiò il peperoncino durante un concerto e riuscì a recuperare la voce. Clip editoriale «Il peperoncino le salvò la voce» estratto dal video «Belve 9 - Orietta Berti - Video - RaiPlay.mp4» (Orietta Berti), finestra 08:10–08:25. Argomento: Voce e peperoncino.",
+  "tags": [
+    "orietta-berti",
+    "gigi-d-alessio-e-anna-tatangelo",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "voce",
+    "peperoncino",
+    "orietta",
+    "berti",
+    "canto",
+    "concerto"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "gigi-d-alessio-e-anna-tatangelo",
+  "local_subdir": "clips/saggezza/gigi-d-alessio-e-anna-tatangelo/orietta-berti",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Orietta Berti",
+    "source_video": "Belve 9 - Orietta Berti - Video - RaiPlay.mp4",
+    "clip_index": "08",
+    "clip_start": "08:10",
+    "clip_end": "08:25",
+    "topic": "Voce e peperoncino",
+    "vector_description": "Orietta Berti peperoncino voce canto concerto Sicilia rimedio aneddoto",
+    "drive_folder": "Clips/Saggezza/Gigi D_Alessio e Anna Tatangelo/Orietta Berti/clips",
+    "drive_bytes": "22833976",
+    "drive_created": "2026-12-05T14:12:59.774Z",
+    "indice_file": "Gigi D_Alessio e Anna Tatangelo/Orietta Berti/clips/indice_clip.txt"
+  }
+}

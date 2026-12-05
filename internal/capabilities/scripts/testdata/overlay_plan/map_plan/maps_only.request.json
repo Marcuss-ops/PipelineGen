@@ -4082,8 +4082,8 @@
         "motion_id": "short_phrase_burst",
         "family": "other",
         "target": "phrase",
-        "supports_chain": false,
-        "supports_shared_canvas": false,
+        "supports_chain": true,
+        "supports_shared_canvas": true,
         "supports_persistent_hold": false
       },
       {

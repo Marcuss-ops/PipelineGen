@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1kNIeE1TjLYAff7QgzuTZNvXIQZW7NXuE",
+  "name": "La normalit secondo il vocabolario",
+  "description": "Clip editoriale «La normalit secondo il vocabolario» dal video «INTERVISTA AL GENERALE VANNACCI A DRITTO E ROVESCIO | Le sue parole e il suo punto di vista» (1yZ8qsfPgiY), finestra 16:01–17:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-03-politica-semplice",
+    "1yZ8qsfPgiY",
+    "normalit",
+    "secondo",
+    "vocabolario"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-03-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "1yZ8qsfPgiY",
+    "clip_start": "16:01",
+    "clip_end": "17:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 03 - politica semplice",
+    "drive_bytes": "37466918",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-normalit-secondo-il-vocabolario"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1pIusA4OxUB8vumxup5wcUIGvc9svBOSv",
+  "name": "Ci ha pensato la mamma l iperaccudimento",
+  "description": "Clip editoriale «Ci ha pensato la mamma l iperaccudimento» dal video «PAOLO CREPET: DALLA CASA NEL BOSCO ALL’INTELLIGENZA ARTIFICIALE» (cHCQTHdAkOM), finestra 00:10–01:06.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "cHCQTHdAkOM",
+    "pensato",
+    "mamma",
+    "iperaccudimento"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "cHCQTHdAkOM",
+    "clip_start": "00:10",
+    "clip_end": "01:06",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "29931023",
+    "metadata_source": "filename_slug",
+    "filename_slug": "ci-ha-pensato-la-mamma-l-iperaccudimento"
+  }
+}

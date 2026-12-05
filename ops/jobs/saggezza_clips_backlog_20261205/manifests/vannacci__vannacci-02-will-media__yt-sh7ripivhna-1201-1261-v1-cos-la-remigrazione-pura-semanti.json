@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1oDuSFjmBOSpZs2Wws1d24XgS1W8FHKSf",
+  "name": "Cos la remigrazione pura semantica",
+  "description": "Clip editoriale «Cos la remigrazione pura semantica» dal video «ROBERTO VANNACCI: perché la DESTRA ha iniziato ad avere PAURA di lui» (Sh7RIPIVhnA), finestra 20:01–21:01.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-02-will-media",
+    "Sh7RIPIVhnA",
+    "remigrazione",
+    "pura",
+    "semantica"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-02-will-media",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "Sh7RIPIVhnA",
+    "clip_start": "20:01",
+    "clip_end": "21:01",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 02 - Will Media",
+    "drive_bytes": "43459757",
+    "metadata_source": "filename_slug",
+    "filename_slug": "cos--la-remigrazione-pura-semantica"
+  }
+}

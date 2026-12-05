@@ -1,0 +1,38 @@
+{
+  "drive_file_id": "1aZSlKT6S8J4mCVtyBPtHsx3sTsjmAHOi",
+  "name": "L’addio è stato doloroso",
+  "description": "Racconta il dolore legato all’addio alla Roma e alla conclusione del rapporto con il club. Clip editoriale «L’addio è stato doloroso» estratto dal video «Belve 11 - Francesco Totti - Video - RaiPlay.mp4» (Francesco Totti), finestra 37:52–38:07. Argomento: L’uscita dalla Roma.",
+  "tags": [
+    "francesco-totti",
+    "ilary-blasi",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "uscita",
+    "roma",
+    "francesco",
+    "totti",
+    "addio",
+    "fine",
+    "carriera"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "ilary-blasi",
+  "local_subdir": "clips/saggezza/ilary-blasi/francesco-totti",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Francesco Totti",
+    "source_video": "Belve 11 - Francesco Totti - Video - RaiPlay.mp4",
+    "clip_index": "11",
+    "clip_start": "37:52",
+    "clip_end": "38:07",
+    "topic": "L’uscita dalla Roma",
+    "vector_description": "Francesco Totti; addio; AS Roma; fine carriera; dolore; società; tifosi",
+    "drive_folder": "Clips/Saggezza/Ilary Blasi/TottiBelveInterview",
+    "drive_bytes": "17469996",
+    "drive_created": "2026-12-05T10:25:18.233Z",
+    "indice_file": "Ilary Blasi/TottiBelveInterview/indice_clip.txt"
+  }
+}

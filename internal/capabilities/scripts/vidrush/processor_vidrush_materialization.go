@@ -393,6 +393,7 @@ func (p *VidRushMaterializationProcessor) hydrateEntityCatalogMaterialization(ct
 			if matErr != nil && !errors.Is(matErr, entitycatalog.ErrCandidateNotFound) {
 				return candidate, matErr
 			}
+			materialization = p.reconcileMaterializationDriveFileID(ctx, materialization)
 			if hydrated, ok := applyEntityImageCatalogMaterialization(candidate, materialization, p.contentStore); ok {
 				return hydrated, nil
 			}
@@ -421,11 +422,32 @@ func (p *VidRushMaterializationProcessor) hydrateEntityCatalogMaterialization(ct
 		if matErr != nil {
 			return candidate, matErr
 		}
+		materialization = p.reconcileMaterializationDriveFileID(ctx, materialization)
 		if hydrated, ok := applyEntityImageCatalogMaterialization(candidate, materialization, p.contentStore); ok {
 			return hydrated, nil
 		}
 	}
 	return candidate, nil
+}
+
+// reconcileMaterializationDriveFileID backfills the stable Drive file id for
+// rows written before it was persisted. The link is the only source, so an
+// empty or non-Drive link leaves the row untouched.
+func (p *VidRushMaterializationProcessor) reconcileMaterializationDriveFileID(ctx context.Context, materialization *entitycatalog.Materialization) *entitycatalog.Materialization {
+	if p == nil || p.catalog == nil || materialization == nil || strings.TrimSpace(materialization.DriveFileID) != "" {
+		return materialization
+	}
+	fileID := driveFileIDFromLink(materialization.DriveLink)
+	if fileID == "" {
+		return materialization
+	}
+	materialization.DriveFileID = fileID
+	if err := p.catalog.UpsertMaterialization(ctx, *materialization); err != nil {
+		if p.log != nil {
+			p.log.Warn("entity image catalog: drive_file_id backfill failed", zap.Error(err))
+		}
+	}
+	return materialization
 }
 
 // entityImageCatalogStatusFailureFatal distinguishes an optional catalog
@@ -470,10 +492,14 @@ func (p *VidRushMaterializationProcessor) persistEntityCatalogMaterialization(ct
 		return fmt.Errorf("entity image catalog: materialized candidate %d is missing asset_id, content_sha256, or a durable location", candidateID)
 	}
 	now := time.Now().UTC()
+	// The catalog projection keys the asset by its content address, the same
+	// identity the job result and the audit expose. The media asset row keeps
+	// its descriptive id; this row is a join key, not a filename.
 	if err := p.catalog.UpsertMaterialization(ctx, entitycatalog.Materialization{
-		CandidateID: candidateID, AssetID: persisted.AssetID, ContentSHA256: persisted.ContentSHA256,
-		DriveLink: persisted.DriveLink,
-		Status:    entitycatalog.MaterializationStatusMaterialized,
+		CandidateID: candidateID, AssetID: withStableImageAssetID(persisted).AssetID, ContentSHA256: persisted.ContentSHA256,
+		DriveFileID: driveFileIDFromLink(persisted.DriveLink),
+		DriveLink:   persisted.DriveLink,
+		Status:      entitycatalog.MaterializationStatusMaterialized,
 		// No local path is recorded: the row is durable media metadata, and a
 		// filesystem path is not durable media metadata.
 		MaterializedAt: now, LastVerifiedAt: now,

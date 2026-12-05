@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1gV_rxh9p1ISW9St-Mlo69VMDpddOPO2y",
+  "name": "La remigrazione e la moglie rumena",
+  "description": "Clip editoriale «La remigrazione e la moglie rumena» dal video «FALSISSIMO EP 28 - \"IL VERO GENERALE\" PARTE UNO» (WvDLMyYZW9A), finestra 75:00–76:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-01-falsissimo-ep-28",
+    "WvDLMyYZW9A",
+    "remigrazione",
+    "moglie",
+    "rumena"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-01-falsissimo-ep-28",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "WvDLMyYZW9A",
+    "clip_start": "75:00",
+    "clip_end": "76:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 01 - FALSISSIMO EP 28",
+    "drive_bytes": "39763070",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-remigrazione-e-la-moglie-rumena"
+  }
+}

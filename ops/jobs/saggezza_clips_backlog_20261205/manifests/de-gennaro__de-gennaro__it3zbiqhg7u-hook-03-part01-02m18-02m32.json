@@ -1,0 +1,26 @@
+{
+  "drive_file_id": "1uAO_B2p_acNPtW6o0xr5BCR3X6ipNmAq",
+  "name": "Il suicidio di De Gennaro: intervista a Simonetta Matone — Hook 03 (02:18–02:32)",
+  "description": "Clip editoriale hook 03 dal video «Il suicidio di De Gennaro: intervista a Simonetta Matone» (IT3ZbIQHg7U), finestra 02:18–02:32.",
+  "tags": [
+    "de-gennaro",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "IT3ZbIQHg7U"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "de-gennaro",
+  "local_subdir": "clips/saggezza/de-gennaro",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "IT3ZbIQHg7U",
+    "clip_start": "02:18",
+    "clip_end": "02:32",
+    "drive_folder": "Clips/Saggezza/De Gennaro",
+    "drive_bytes": "4826471",
+    "metadata_source": "filename_window"
+  }
+}

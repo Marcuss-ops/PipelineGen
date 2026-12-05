@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1ZzH-imWMrey_psMHHAEhsRZw8mD5Nwre",
+  "name": "Badati la parola che cambia la vita",
+  "description": "Clip editoriale «Badati la parola che cambia la vita» dal video «RISVEGLIARE LE COSCIENZE! PAOLO CREPET passa dal BSMT!» (wg--mrIqCXo), finestra 27:10–28:06.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "wg--mrIqCXo",
+    "badati",
+    "parola",
+    "cambia",
+    "vita"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "wg--mrIqCXo",
+    "clip_start": "27:10",
+    "clip_end": "28:06",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "18320285",
+    "metadata_source": "filename_slug",
+    "filename_slug": "badati-la-parola-che-cambia-la-vita"
+  }
+}

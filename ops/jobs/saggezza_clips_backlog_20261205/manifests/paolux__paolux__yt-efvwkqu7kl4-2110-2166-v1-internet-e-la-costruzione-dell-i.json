@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "17iSyAw3Q0gxtXMEhD05NVtjmxXDsZiUp",
+  "name": "Internet e la costruzione dell indiffere",
+  "description": "Clip editoriale «Internet e la costruzione dell indiffere» dal video «Luca Sommi intervista Paolo Crepet» (eFvWKqU7KL4), finestra 35:10–36:06.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "eFvWKqU7KL4",
+    "internet",
+    "costruzione",
+    "dell",
+    "indiffere"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "eFvWKqU7KL4",
+    "clip_start": "35:10",
+    "clip_end": "36:06",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "34788932",
+    "metadata_source": "filename_slug",
+    "filename_slug": "internet-e-la-costruzione-dell-indiffere"
+  }
+}

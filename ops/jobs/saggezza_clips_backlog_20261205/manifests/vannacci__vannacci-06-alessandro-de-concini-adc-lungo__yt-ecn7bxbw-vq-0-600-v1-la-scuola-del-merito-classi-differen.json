@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1xiPXCSXbxCnfZt4RE0Z2jDwpwjyBlEhV",
+  "name": "La scuola del merito classi differenziat",
+  "description": "Clip editoriale «La scuola del merito classi differenziat» dal video «La SCUOLA del generale VANNACCI» (ecN7BXbw_VQ), finestra 00:00–10:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-06-alessandro-de-concini-adc-lungo",
+    "ecN7BXbw_VQ",
+    "scuola",
+    "merito",
+    "classi",
+    "differenziat"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-06-alessandro-de-concini-adc-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "ecN7BXbw_VQ",
+    "clip_start": "00:00",
+    "clip_end": "10:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 06 - Alessandro de Concini - ADC - lungo",
+    "drive_bytes": "342200216",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-scuola-del-merito-classi-differenziat"
+  }
+}

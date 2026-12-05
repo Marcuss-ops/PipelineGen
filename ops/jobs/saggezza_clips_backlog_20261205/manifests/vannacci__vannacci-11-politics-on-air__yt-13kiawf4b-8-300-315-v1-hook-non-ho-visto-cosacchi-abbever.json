@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1tt0fiXMbmB8aqlXaYwUvYxtxV3t8FJb0",
+  "name": "Hook non ho visto cosacchi abbeverare i",
+  "description": "Clip editoriale «Hook non ho visto cosacchi abbeverare i» dal video «🔴IL GENERALE VANNACCI AL VERSILIANA FESTIVAL 2025. INTERVISTA DI ALESSANDRO SALLUSTI» (13KIAWf4B_8), finestra 05:00–05:15.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-11-politics-on-air",
+    "13KIAWf4B_8",
+    "visto",
+    "cosacchi",
+    "abbeverare"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-11-politics-on-air",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "13KIAWf4B_8",
+    "clip_start": "05:00",
+    "clip_end": "05:15",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 11 - Politics On Air",
+    "drive_bytes": "11474059",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-non-ho-visto-cosacchi-abbeverare-i"
+  }
+}

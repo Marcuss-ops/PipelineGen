@@ -621,17 +621,30 @@ func (s VidRushSegmentResult) ResolverCanonicalID(canonical, value string) strin
 		}
 		if strings.EqualFold(strings.TrimSpace(entity.Value), strings.TrimSpace(canonical)) ||
 			strings.EqualFold(strings.TrimSpace(entity.Value), strings.TrimSpace(value)) {
-			return entity.CanonicalID
+			return GlobalPersonCanonicalID(entity.CanonicalID)
 		}
 	}
 	ids := s.Insights.ImageEntityCanonicalIDs
 	if id := ids[strings.ToLower(strings.TrimSpace(canonical))]; id != "" {
-		return id
+		return GlobalPersonCanonicalID(id)
 	}
 	if id := ids[strings.ToLower(strings.TrimSpace(value))]; id != "" {
-		return id
+		return GlobalPersonCanonicalID(id)
 	}
 	return ""
+}
+
+// GlobalPersonCanonicalID upgrades the script-local projection of a named
+// person ("local:person:al-bano") to the catalog join key ("person:al-bano").
+// The local: prefix is a transport scope, not part of the identity, and keeping
+// it made the catalog refuse the row and mint one pool per scene. Other local
+// concepts (places, unlinked objects) keep their document-scoped id.
+func GlobalPersonCanonicalID(canonicalID string) string {
+	id := strings.TrimSpace(canonicalID)
+	if len(id) > len("local:person:") && strings.EqualFold(id[:len("local:person:")], "local:person:") {
+		return "person:" + id[len("local:person:"):]
+	}
+	return id
 }
 
 func weightedKeywordsFromStrings(values []string) []WeightedKeyword {

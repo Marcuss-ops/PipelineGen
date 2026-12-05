@@ -1,0 +1,38 @@
+{
+  "drive_file_id": "15Me19D2dvuMUzSyrf8fWS4B_eKdzrepV",
+  "name": "L’unica paura",
+  "description": "Risponde a una domanda sulla paura più grande e ne spiega il peso nella sua vita. Clip editoriale «L’unica paura» estratto dal video «Belve 11 - Francesco Totti - Video - RaiPlay.mp4» (Francesco Totti), finestra 62:59–63:14. Argomento: Paure e salute.",
+  "tags": [
+    "francesco-totti",
+    "ilary-blasi",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "paure",
+    "salute",
+    "francesco",
+    "totti",
+    "paura",
+    "famiglia",
+    "vulnerabilità"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "ilary-blasi",
+  "local_subdir": "clips/saggezza/ilary-blasi/francesco-totti",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Francesco Totti",
+    "source_video": "Belve 11 - Francesco Totti - Video - RaiPlay.mp4",
+    "clip_index": "15",
+    "clip_start": "62:59",
+    "clip_end": "63:14",
+    "topic": "Paure e salute",
+    "vector_description": "Francesco Totti; paura; salute; famiglia; vulnerabilità; futuro",
+    "drive_folder": "Clips/Saggezza/Ilary Blasi/TottiBelveInterview",
+    "drive_bytes": "15208004",
+    "drive_created": "2026-12-05T10:23:58.552Z",
+    "indice_file": "Ilary Blasi/TottiBelveInterview/indice_clip.txt"
+  }
+}

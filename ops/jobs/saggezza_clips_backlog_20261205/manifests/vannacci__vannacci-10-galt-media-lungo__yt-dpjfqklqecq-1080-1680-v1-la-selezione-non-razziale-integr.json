@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1JEVklQUgyvZiEjD9PwmSLIl3GsVQxsh7",
+  "name": "La selezione non razziale integrazione",
+  "description": "Clip editoriale «La selezione non razziale integrazione» dal video «Vannacci: la remigrazione fa paura alla sinistra? | La politica al contrario - Ep.14» (DPjFqKlQecQ), finestra 18:00–28:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-10-galt-media-lungo",
+    "DPjFqKlQecQ",
+    "selezione",
+    "razziale",
+    "integrazione"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-10-galt-media-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "DPjFqKlQecQ",
+    "clip_start": "18:00",
+    "clip_end": "28:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 10 - Galt Media - lungo",
+    "drive_bytes": "249885223",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-selezione-non--razziale-integrazione"
+  }
+}

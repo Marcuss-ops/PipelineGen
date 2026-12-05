@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1Ojj3zPzQ72SM8Qtzctf3zFqRAIj5mye-",
+  "name": "Hook sono io il primo degli anormali",
+  "description": "Clip editoriale «Hook sono io il primo degli anormali» dal video «INTERVISTA AL GENERALE VANNACCI A DRITTO E ROVESCIO | Le sue parole e il suo punto di vista» (1yZ8qsfPgiY), finestra 17:00–17:15.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-03-politica-semplice",
+    "1yZ8qsfPgiY",
+    "sono",
+    "primo",
+    "anormali"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-03-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "1yZ8qsfPgiY",
+    "clip_start": "17:00",
+    "clip_end": "17:15",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 03 - politica semplice",
+    "drive_bytes": "9330161",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-sono-io-il-primo-degli-anormali"
+  }
+}

@@ -3,12 +3,14 @@ package script
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
 	imagesrouting "github.com/Marcuss-ops/PipelineGen/internal/capabilities/images"
 	adapters "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters"
 	detail "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 func TestImageSearchCacheSeparatesQueryClasses(t *testing.T) {
@@ -20,6 +22,40 @@ func TestImageSearchCacheSeparatesQueryClasses(t *testing.T) {
 	personAlias := imageSearchCacheKey(adapters.InternetImageSearchRequest{Entity: "Jordan", Query: "Jordan photo", QueryClass: "PERSON", Language: "en", Limit: 10})
 	if person != personAlias {
 		t.Fatal("the canonical person query and its retrieval-only photo suffix should share results")
+	}
+}
+
+func TestInternetImageCandidateUsesStableAssetIdentity(t *testing.T) {
+	req := adapters.InternetImageSearchRequest{Query: "Al Bano", Entity: "Al Bano"}
+	title := "Al Bano was one of Hollywood's most popular heartthrobs, but his ..."
+	first := internetImageCandidate(req, imagesrouting.ImageSearchResult{
+		AssetID:    title,
+		PreviewURL: "https://images.example/al-bano.jpg",
+		Width:      1200,
+		Height:     1200,
+	})
+	if first.AssetID != digest.SHA256Bytes([]byte("https://images.example/al-bano.jpg")) {
+		t.Fatalf("asset id = %q, want the URL-derived stable id", first.AssetID)
+	}
+	second := internetImageCandidate(req, imagesrouting.ImageSearchResult{
+		AssetID:    "another mutable page title",
+		PreviewURL: "https://images.example/al-bano.jpg",
+		Width:      1200,
+		Height:     1200,
+	})
+	if second.AssetID != first.AssetID {
+		t.Fatalf("same bytes under a different title changed asset id: %q vs %q", first.AssetID, second.AssetID)
+	}
+	contentHash := strings.Repeat("a", 64)
+	withHash := internetImageCandidate(req, imagesrouting.ImageSearchResult{
+		AssetID:       "page title",
+		PreviewURL:    "https://images.example/al-bano.jpg",
+		ContentSHA256: strings.ToUpper(contentHash),
+		Width:         1200,
+		Height:        1200,
+	})
+	if withHash.AssetID != contentHash {
+		t.Fatalf("asset id = %q, want the content SHA-256 %q", withHash.AssetID, contentHash)
 	}
 }
 

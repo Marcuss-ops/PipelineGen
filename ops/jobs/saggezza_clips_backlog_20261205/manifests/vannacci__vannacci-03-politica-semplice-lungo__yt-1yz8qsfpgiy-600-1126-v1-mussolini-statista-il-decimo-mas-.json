@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1e89op3-rIgeLN8UYemWAjTWUwzfmDDrk",
+  "name": "Mussolini statista il decimo mas e la no",
+  "description": "Clip editoriale «Mussolini statista il decimo mas e la no» dal video «INTERVISTA AL GENERALE VANNACCI A DRITTO E ROVESCIO | Le sue parole e il suo punto di vista» (1yZ8qsfPgiY), finestra 10:00–18:46.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-03-politica-semplice-lungo",
+    "1yZ8qsfPgiY",
+    "mussolini",
+    "statista",
+    "decimo"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-03-politica-semplice-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "1yZ8qsfPgiY",
+    "clip_start": "10:00",
+    "clip_end": "18:46",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 03 - politica semplice - lungo",
+    "drive_bytes": "357886044",
+    "metadata_source": "filename_slug",
+    "filename_slug": "mussolini-statista-il-decimo-mas-e-la-no"
+  }
+}

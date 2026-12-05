@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "15cq9hVN2Ya104NaMwJl6cfqY7sJ21yGq",
+  "name": "La cura quotidiana come rispetto di s",
+  "description": "Clip editoriale «La cura quotidiana come rispetto di s» dal video «La Potente Ragione per Cui Devi Curarti Ogni Giorno | Paolo Crepet» (PD9X7oDwdYQ), finestra 00:00–08:00.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "PD9X7oDwdYQ",
+    "cura",
+    "quotidiana",
+    "rispetto"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "PD9X7oDwdYQ",
+    "clip_start": "00:00",
+    "clip_end": "08:00",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "225085668",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-cura-quotidiana-come-rispetto-di-s"
+  }
+}

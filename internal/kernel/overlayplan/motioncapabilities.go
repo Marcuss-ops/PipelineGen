@@ -22,9 +22,9 @@ var motionCapabilitiesSource []byte
 
 // MotionCapabilities is the declared motion capability catalog. Rust reads
 // chain and hold participation from here instead of classifying a motion by an
-// id prefix (ED-08): `short_phrase_burst` stays standalone while
-// `short_phrase_editorial_focus_resolve` may join a link group, and the two
-// share the same prefix.
+// id prefix (ED-08): `short_phrase_editorial_terminal_focus` stays standalone
+// while `short_phrase_editorial_focus_resolve` and `short_phrase_burst` may join
+// a link group, and all three share the same prefix.
 type MotionCapabilities struct {
 	SchemaVersion   string             `json:"schema_version"`
 	CatalogRevision string             `json:"catalog_revision,omitempty"`

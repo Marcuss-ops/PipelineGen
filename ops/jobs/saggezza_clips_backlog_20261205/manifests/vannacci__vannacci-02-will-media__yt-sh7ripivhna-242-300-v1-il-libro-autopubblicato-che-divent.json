@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1_DEyRZ13r1nIDiADjNl-zBE_ez9kdsnQ",
+  "name": "Il libro autopubblicato che diventa caso",
+  "description": "Clip editoriale «Il libro autopubblicato che diventa caso» dal video «ROBERTO VANNACCI: perché la DESTRA ha iniziato ad avere PAURA di lui» (Sh7RIPIVhnA), finestra 04:02–05:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-02-will-media",
+    "Sh7RIPIVhnA",
+    "libro",
+    "autopubblicato",
+    "diventa",
+    "caso"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-02-will-media",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "Sh7RIPIVhnA",
+    "clip_start": "04:02",
+    "clip_end": "05:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 02 - Will Media",
+    "drive_bytes": "43018238",
+    "metadata_source": "filename_slug",
+    "filename_slug": "il-libro-autopubblicato-che-diventa-caso"
+  }
+}

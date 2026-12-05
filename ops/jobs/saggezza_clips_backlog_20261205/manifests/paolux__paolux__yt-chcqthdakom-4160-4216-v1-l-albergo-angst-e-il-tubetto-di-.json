@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1utU727R5gqsJUyxxHP6zaf126O3tmYbe",
+  "name": "L albergo angst e il tubetto di dentifri",
+  "description": "Clip editoriale «L albergo angst e il tubetto di dentifri» dal video «PAOLO CREPET: DALLA CASA NEL BOSCO ALL’INTELLIGENZA ARTIFICIALE» (cHCQTHdAkOM), finestra 69:20–70:16.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "cHCQTHdAkOM",
+    "albergo",
+    "angst",
+    "tubetto",
+    "dentifri"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "cHCQTHdAkOM",
+    "clip_start": "69:20",
+    "clip_end": "70:16",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "23614750",
+    "metadata_source": "filename_slug",
+    "filename_slug": "l-albergo-angst-e-il-tubetto-di-dentifri"
+  }
+}

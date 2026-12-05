@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1ZCKx5viBGVqlI6gzvA_LS_8AEp0pNJZh",
+  "name": "Mike la bambina e l umanit che nessun r",
+  "description": "Clip editoriale «Mike la bambina e l umanit che nessun r» dal video «PAOLO CREPET: DALLA CASA NEL BOSCO ALL’INTELLIGENZA ARTIFICIALE» (cHCQTHdAkOM), finestra 27:30–35:00.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "cHCQTHdAkOM",
+    "mike",
+    "bambina",
+    "umanit",
+    "nessun"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "cHCQTHdAkOM",
+    "clip_start": "27:30",
+    "clip_end": "35:00",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "219643909",
+    "metadata_source": "filename_slug",
+    "filename_slug": "mike-la-bambina-e-l-umanit-che-nessun-r"
+  }
+}

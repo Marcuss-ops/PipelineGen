@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1uVDZJjaxwR6MQIUjRBWE27qI-Gp72FSW",
+  "name": "Social e coprifuoco guarder il muro",
+  "description": "Clip editoriale «Social e coprifuoco guarder il muro» dal video «Luca Sommi intervista Paolo Crepet» (eFvWKqU7KL4), finestra 07:00–07:56.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "eFvWKqU7KL4",
+    "social",
+    "coprifuoco",
+    "guarder",
+    "muro"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "eFvWKqU7KL4",
+    "clip_start": "07:00",
+    "clip_end": "07:56",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "35369698",
+    "metadata_source": "filename_slug",
+    "filename_slug": "social-e-coprifuoco-guarder-il-muro"
+  }
+}

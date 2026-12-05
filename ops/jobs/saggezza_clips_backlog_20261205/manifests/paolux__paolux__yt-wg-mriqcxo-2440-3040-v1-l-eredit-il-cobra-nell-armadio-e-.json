@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "18artLqAEtsHFR6qdAlYyplDsOrBPH_kn",
+  "name": "L eredit il cobra nell armadio e il rif",
+  "description": "Clip editoriale «L eredit il cobra nell armadio e il rif» dal video «RISVEGLIARE LE COSCIENZE! PAOLO CREPET passa dal BSMT!» (wg--mrIqCXo), finestra 40:40–50:40.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "wg--mrIqCXo",
+    "eredit",
+    "cobra",
+    "nell",
+    "armadio"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "wg--mrIqCXo",
+    "clip_start": "40:40",
+    "clip_end": "50:40",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "215556900",
+    "metadata_source": "filename_slug",
+    "filename_slug": "l-eredit-il-cobra-nell-armadio-e-il-rif"
+  }
+}

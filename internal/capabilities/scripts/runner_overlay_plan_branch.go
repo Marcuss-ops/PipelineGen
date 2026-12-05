@@ -69,6 +69,13 @@ func enableEditorialCompositions(plan *capmodel.OverlayPlan) error {
 		return nil
 	}
 	plan.EditorialCompositionsEnabled = true
+	// A progressive summary names a scene member, not an item. Materialize its
+	// host item before the plan is sealed so the summary has a render clip and
+	// the final-job manifest can account for its artifact. RenderingGen expands
+	// the sidecar and skips the host, so the host itself draws nothing.
+	if err := capmodel.MaterializeEditorialSummaryItems(plan); err != nil {
+		return err
+	}
 	plan.Fingerprint = ""
 	return plan.Validate()
 }

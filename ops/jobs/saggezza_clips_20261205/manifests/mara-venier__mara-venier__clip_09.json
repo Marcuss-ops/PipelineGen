@@ -1,0 +1,38 @@
+{
+  "drive_file_id": "1SyzH6hm3qcrqW76-89RRbadR148m5lk8",
+  "name": "Si innamora e nasce Paolo",
+  "description": "Ricorda l’innamoramento per Pier Paolo Capponi e la nascita del figlio Paolo. Clip editoriale «Si innamora e nasce Paolo» estratto dal video «Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4» (Mara Venier), finestra 17:00–17:15. Argomento: Famiglia e maternità.",
+  "tags": [
+    "mara-venier",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "famiglia",
+    "maternità",
+    "mara",
+    "venier",
+    "pier",
+    "paolo",
+    "capponi",
+    "figlio"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "mara-venier",
+  "local_subdir": "clips/saggezza/mara-venier/mara-venier",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Mara Venier",
+    "source_video": "Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4",
+    "clip_index": "09",
+    "clip_start": "17:00",
+    "clip_end": "17:15",
+    "topic": "Famiglia e maternità",
+    "vector_description": "Mara Venier; Pier Paolo Capponi; figlio Paolo; maternità; relazione; famiglia",
+    "drive_folder": "Clips/Saggezza/Mara Venier",
+    "drive_bytes": "18518154",
+    "drive_created": "2026-12-05T10:28:46.411Z",
+    "indice_file": "Mara Venier/indice_clip.txt"
+  }
+}

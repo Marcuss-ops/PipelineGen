@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1Ua7h49mhGlUeoRtZk2t9j4PRCPSXj3UE",
+  "name": "Solitudine fertile gratitudine concreta",
+  "description": "Clip editoriale «Solitudine fertile gratitudine concreta» dal video «La Potente Ragione per Cui Devi Curarti Ogni Giorno | Paolo Crepet» (PD9X7oDwdYQ), finestra 31:00–37:20.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "PD9X7oDwdYQ",
+    "solitudine",
+    "fertile",
+    "gratitudine",
+    "concreta"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "PD9X7oDwdYQ",
+    "clip_start": "31:00",
+    "clip_end": "37:20",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "180261924",
+    "metadata_source": "filename_slug",
+    "filename_slug": "solitudine-fertile-gratitudine-concreta"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "drive_file_id": "1rv6kDjUMo19BfyVpuQQNRS74HIqANITH",
+  "name": "Gratitudine concreta",
+  "description": "Clip editoriale «Gratitudine concreta» dal video «La Potente Ragione per Cui Devi Curarti Ogni Giorno | Paolo Crepet» (PD9X7oDwdYQ), finestra 36:20–37:16.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "PD9X7oDwdYQ",
+    "gratitudine",
+    "concreta"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "PD9X7oDwdYQ",
+    "clip_start": "36:20",
+    "clip_end": "37:16",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "33405812",
+    "metadata_source": "filename_slug",
+    "filename_slug": "gratitudine-concreta"
+  }
+}

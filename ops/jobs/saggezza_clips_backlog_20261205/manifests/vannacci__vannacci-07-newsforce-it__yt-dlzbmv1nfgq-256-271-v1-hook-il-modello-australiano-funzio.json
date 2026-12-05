@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1AmhSCx4v4we3wXGMH_tO7DLWpPnVNedO",
+  "name": "Hook il modello australiano funziona",
+  "description": "Clip editoriale «Hook il modello australiano funziona» dal video «INTERVISTA A ROBERTO VANNACCI EUROPARLAMENTARE E FONDATORE DEL PARTITO FUTURO NAZIONALE» (dlzbmV1nfGQ), finestra 04:16–04:31.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-07-newsforce-it",
+    "dlzbmV1nfGQ",
+    "modello",
+    "australiano",
+    "funziona"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-07-newsforce-it",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "dlzbmV1nfGQ",
+    "clip_start": "04:16",
+    "clip_end": "04:31",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 07 - NEWSFORCE-IT",
+    "drive_bytes": "14948288",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-il-modello-australiano-funziona"
+  }
+}

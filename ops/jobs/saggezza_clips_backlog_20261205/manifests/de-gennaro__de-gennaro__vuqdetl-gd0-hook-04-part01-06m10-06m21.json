@@ -1,0 +1,26 @@
+{
+  "drive_file_id": "1eXAuPQmgMUAC7FcTDK8x9PvGSq6oGEET",
+  "name": "Gianni De Gennaro, dal G8 di Genova al ponte sullo Stretto: 40 anni di rapporti con il… — Hook 04 (06:10–06:21)",
+  "description": "Clip editoriale hook 04 dal video «Gianni De Gennaro, dal G8 di Genova al ponte sullo Stretto: 40 anni di rapporti con il potere» (vuqdEtl_gd0), finestra 06:10–06:21.",
+  "tags": [
+    "de-gennaro",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vuqdEtl_gd0"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "de-gennaro",
+  "local_subdir": "clips/saggezza/de-gennaro",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "vuqdEtl_gd0",
+    "clip_start": "06:10",
+    "clip_end": "06:21",
+    "drive_folder": "Clips/Saggezza/De Gennaro",
+    "drive_bytes": "2138359",
+    "metadata_source": "filename_window"
+  }
+}

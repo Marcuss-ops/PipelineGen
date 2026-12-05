@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1ob47_If-PerOLsIfZeMWb-SwXAnDQ0uZ",
+  "name": "Internet indifferenza e l algoritmo che",
+  "description": "Clip editoriale «Internet indifferenza e l algoritmo che» dal video «Luca Sommi intervista Paolo Crepet» (eFvWKqU7KL4), finestra 34:30–44:30.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "eFvWKqU7KL4",
+    "internet",
+    "indifferenza",
+    "algoritmo"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "eFvWKqU7KL4",
+    "clip_start": "34:30",
+    "clip_end": "44:30",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "437963885",
+    "metadata_source": "filename_slug",
+    "filename_slug": "internet-indifferenza-e-l-algoritmo-che"
+  }
+}

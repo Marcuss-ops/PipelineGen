@@ -1,0 +1,66 @@
+{
+  "batch": "saggezza_clips_20261205",
+  "planned": 630,
+  "found": 630,
+  "missing": 0,
+  "not_active": 0,
+  "not_indexed": 0,
+  "no_embedding": 0,
+  "no_drive_location": 0,
+  "zero_duration": 0,
+  "index_states": {
+    "INDEXED": 630
+  },
+  "lifecycle_states": {
+    "ACTIVE": 630
+  },
+  "per_group": {
+    "albano-romina-power": {
+      "planned": 30,
+      "indexed": 30
+    },
+    "belen-rodriguez-e-stefano-de-martino": {
+      "planned": 35,
+      "indexed": 35
+    },
+    "christian-vieri-ed-elisabetta-canalis": {
+      "planned": 16,
+      "indexed": 16
+    },
+    "clerici": {
+      "planned": 15,
+      "indexed": 15
+    },
+    "flavia-vento": {
+      "planned": 21,
+      "indexed": 21
+    },
+    "gigi-d-alessio-e-anna-tatangelo": {
+      "planned": 447,
+      "indexed": 447
+    },
+    "ilary-blasi": {
+      "planned": 15,
+      "indexed": 15
+    },
+    "mara-venier": {
+      "planned": 16,
+      "indexed": 16
+    },
+    "raoul-bova-e-rocio-munoz-morales": {
+      "planned": 16,
+      "indexed": 16
+    },
+    "sonia-bruganelli": {
+      "planned": 19,
+      "indexed": 19
+    }
+  },
+  "problems": {
+    "missing": [],
+    "not_active": [],
+    "not_indexed": [],
+    "no_embedding": [],
+    "no_drive_location": []
+  }
+}

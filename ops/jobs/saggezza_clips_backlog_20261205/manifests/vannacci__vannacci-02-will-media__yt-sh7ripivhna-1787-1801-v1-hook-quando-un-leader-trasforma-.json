@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1lhZaGIeJH2gx6trlU1CuxUYfmM4eW5Al",
+  "name": "Hook quando un leader trasforma il malco",
+  "description": "Clip editoriale «Hook quando un leader trasforma il malco» dal video «ROBERTO VANNACCI: perché la DESTRA ha iniziato ad avere PAURA di lui» (Sh7RIPIVhnA), finestra 29:47–30:01.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-02-will-media",
+    "Sh7RIPIVhnA",
+    "quando",
+    "leader",
+    "trasforma",
+    "malco"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-02-will-media",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "Sh7RIPIVhnA",
+    "clip_start": "29:47",
+    "clip_end": "30:01",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 02 - Will Media",
+    "drive_bytes": "8332325",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-quando-un-leader-trasforma-il-malco"
+  }
+}

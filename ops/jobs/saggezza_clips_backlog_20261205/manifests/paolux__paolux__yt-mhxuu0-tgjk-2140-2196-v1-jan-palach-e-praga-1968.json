@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1tTMWcdU-aqlTuIoIplMtEFSs5zqecrn5",
+  "name": "Jan palach e praga 1968",
+  "description": "Clip editoriale «Jan palach e praga 1968» dal video «Il Fienile Podcast - Episodio 9 - \"Il maestro di vita\" con Paolo Crepet» (MHxuu0-TGJk), finestra 35:40–36:36.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "MHxuu0-TGJk",
+    "palach",
+    "praga",
+    "1968"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "MHxuu0-TGJk",
+    "clip_start": "35:40",
+    "clip_end": "36:36",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "20109506",
+    "metadata_source": "filename_slug",
+    "filename_slug": "jan-palach-e-praga-1968"
+  }
+}

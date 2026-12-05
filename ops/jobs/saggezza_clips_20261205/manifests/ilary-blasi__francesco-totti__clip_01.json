@@ -1,0 +1,39 @@
+{
+  "drive_file_id": "1O4YJsvSWK0NIYhcKeE6MX9A-6zf9AQ5A",
+  "name": "Il ritratto di sé",
+  "description": "Totti si descrive con un elenco di qualità e difetti, tra cui umiltà, generosità e ingenuità. Clip editoriale «Il ritratto di sé» estratto dal video «Belve 11 - Francesco Totti - Video - RaiPlay.mp4» (Francesco Totti), finestra 04:12–04:17. Argomento: Identità e carattere.",
+  "tags": [
+    "francesco-totti",
+    "ilary-blasi",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "identità",
+    "carattere",
+    "francesco",
+    "totti",
+    "autocritica",
+    "umiltà",
+    "generosità",
+    "ingenuità"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "ilary-blasi",
+  "local_subdir": "clips/saggezza/ilary-blasi/francesco-totti",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Francesco Totti",
+    "source_video": "Belve 11 - Francesco Totti - Video - RaiPlay.mp4",
+    "clip_index": "01",
+    "clip_start": "04:12",
+    "clip_end": "04:17",
+    "topic": "Identità e carattere",
+    "vector_description": "Francesco Totti; autocritica; umiltà; generosità; ingenuità; impulsività; personalità",
+    "drive_folder": "Clips/Saggezza/Ilary Blasi/TottiBelveInterview",
+    "drive_bytes": "5720051",
+    "drive_created": "2026-12-05T10:24:03.835Z",
+    "indice_file": "Ilary Blasi/TottiBelveInterview/indice_clip.txt"
+  }
+}

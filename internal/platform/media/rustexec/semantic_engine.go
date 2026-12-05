@@ -8,6 +8,7 @@ import (
 	"sort"
 	"strings"
 
+	capentity "github.com/Marcuss-ops/PipelineGen/internal/capabilities/entities"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	semantic "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/semantic"
 	"go.uber.org/zap"
@@ -219,6 +220,47 @@ func (a *SemanticEngineAdapter) executeSemanticEngineRequest(ctx context.Context
 		return nil, fmt.Errorf("semantic-engine: manifest has %d scenes, request had %d", len(manifest.Scenes), len(request.Scenes))
 	}
 	return manifest, nil
+}
+
+// stableLocalCanonicalID keeps an unlinked identity stable across scenes.
+// The worker fingerprints each analysed scene separately, so the historic
+// `local:<scene-fingerprint>:<scene-local-id>` fallback minted one canonical
+// identity per scene for the same PERSON. The canonical surface and type are
+// script-scoped, so they are the stable local key; the fingerprint is only
+// the last-resort fallback when the worker supplied no surface at all.
+func stableLocalCanonicalID(bundleFingerprint string, entity semantic.SemanticEntityCandidate, identity semantic.SemanticIdentity) string {
+	surface := strings.TrimSpace(identity.CanonicalSurface)
+	if surface == "" {
+		surface = strings.TrimSpace(identity.CanonicalName)
+	}
+	if surface == "" {
+		surface = strings.TrimSpace(entity.Text)
+	}
+	if canonical := capentity.CanonicalEntityID(entity.Kind, surface); canonical != "" {
+		return "local:" + canonical
+	}
+	return "local:" + bundleFingerprint + ":" + entity.IdentityID
+}
+
+// linkedCanonicalEntityID projects a linked identity onto the entity id
+// namespace. A PERSON must keep the catalog join key (person:<slug>) instead
+// of the raw KB id: the image catalog, the overlay plan and the audit all key
+// PERSONs by that id, and a KB id made every linked person unaddressable.
+// Aliases that resolve to one KB entry share the entry's canonical name, so
+// every surface of that person converges on one catalog pool. Other entity
+// kinds keep the KB id, and an unlinked identity keeps the local fallback.
+func linkedCanonicalEntityID(identity semantic.SemanticIdentity, fallback string) string {
+	if capentity.NormalizeType(identity.Kind) == capentity.CanonicalTypePerson {
+		if name := strings.TrimSpace(identity.CanonicalName); name != "" {
+			if id := capentity.CanonicalEntityID(identity.Kind, name); id != "" {
+				return id
+			}
+		}
+	}
+	if kb := strings.TrimSpace(identity.CanonicalID); kb != "" {
+		return kb
+	}
+	return fallback
 }
 
 // hydrateNormalizedIdentities validates a v4 document table and expands it
@@ -641,11 +683,11 @@ func projectBundleToVisualEntities(result *semantic.ScriptSemanticResult, bundle
 		editorialSurface, editorialType := "", ""
 		promptEcho, visualAdmission := false, false
 		if entity.IdentityID != "" {
-			canonicalID = "local:" + bundle.Fingerprint + ":" + entity.IdentityID
 			identity, ok := identitiesByID[entity.IdentityID]
 			if !ok {
 				return nil, fmt.Errorf("semantic-engine: entity %q references missing linked identity %q", entity.Text, entity.IdentityID)
 			}
+			canonicalID = stableLocalCanonicalID(bundle.Fingerprint, entity, identity)
 			role = strings.TrimSpace(identity.Role)
 			if role != "named_entity" && role != "visual_concept" {
 				return nil, fmt.Errorf("semantic-engine: identity %q has unsupported role %q", entity.IdentityID, role)
@@ -653,9 +695,7 @@ func projectBundleToVisualEntities(result *semantic.ScriptSemanticResult, bundle
 			editorialDecision = identity.EditorialDecision
 			editorialSurface, editorialType = identity.EditorialSurface, identity.EditorialType
 			promptEcho, visualAdmission = identity.PromptEcho, identity.VisualAdmission
-			if identity.CanonicalID != "" {
-				canonicalID = identity.CanonicalID
-			}
+			canonicalID = linkedCanonicalEntityID(identity, canonicalID)
 			searchIntents = make([]string, 0, len(identity.SearchIntents))
 			for _, intent := range identity.SearchIntents {
 				searchIntents = append(searchIntents, intent.Query)

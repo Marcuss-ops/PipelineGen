@@ -1,0 +1,33 @@
+{
+  "drive_file_id": "1qINBXR-_IXQhhgjNkUhO830k0Ip7Kril",
+  "name": "Nato europa e ucraina la linea non subal",
+  "description": "Clip editoriale «Nato europa e ucraina la linea non subal» dal video «VANNACCI A PORTA A PORTA: L’INTERVISTA COMPLETA CON BRUNO VESPA» (iRceplkQe2s), finestra 05:00–15:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-05-politica-semplice-lungo",
+    "iRceplkQe2s",
+    "nato",
+    "europa",
+    "ucraina",
+    "linea",
+    "subal"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-05-politica-semplice-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "iRceplkQe2s",
+    "clip_start": "05:00",
+    "clip_end": "15:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 05 - politica semplice - lungo",
+    "drive_bytes": "371823750",
+    "metadata_source": "filename_slug",
+    "filename_slug": "nato-europa-e-ucraina-la-linea-non-subal"
+  }
+}

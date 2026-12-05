@@ -242,7 +242,7 @@ func (r *vidRushMaterializationRun) reuseMaterializationCandidate(ctx context.Co
 	// canonical DriveLink (and cached LocalPath when still present) is
 	// already a reusable artifact; only new images go through the
 	// run-specific finalization route below.
-	if !item.refreshMaterialized && readyVidRushCandidate(candidate) && (!candidate.IsLegacyCandidate() || legacyPersisted) {
+	if !item.refreshMaterialized && readyVidRushCandidate(candidate) && (!candidate.IsLegacyCandidate() || legacyPersisted) && entityImageDriveSatisfied(r.plan, candidate) {
 		if item.catalogImage {
 			incEntityImageCatalogLifecycle(r.processor.metrics, scriptmetrics.EntityImageStageReuse, scriptmetrics.EntityImageOutcomeSuccess)
 			r.observeCatalogReuse(candidate)
@@ -255,7 +255,7 @@ func (r *vidRushMaterializationRun) reuseMaterializationCandidate(ctx context.Co
 			if cached, ok := cacheLoad(vidrushMaterializedCache, key); ok {
 				if persisted, ok := cached.(scriptpkg.SegmentAssetCandidate); ok &&
 					(strings.TrimSpace(persisted.SegmentID) == "" || strings.TrimSpace(persisted.SegmentID) == strings.TrimSpace(r.segment.SegmentID)) &&
-					readyVidRushCandidate(persisted) {
+					readyVidRushCandidate(persisted) && entityImageDriveSatisfied(r.plan, persisted) {
 					if item.catalogImage {
 						incEntityImageCatalogLifecycle(r.processor.metrics, scriptmetrics.EntityImageStageReuse, scriptmetrics.EntityImageOutcomeSuccess)
 					}
@@ -269,7 +269,7 @@ func (r *vidRushMaterializationRun) reuseMaterializationCandidate(ctx context.Co
 				r.warnings = append(r.warnings, fmt.Sprintf("vidrush_materialization: durable cache read %s: %v", key, cacheErr))
 			} else if hit &&
 				(strings.TrimSpace(persisted.SegmentID) == "" || strings.TrimSpace(persisted.SegmentID) == strings.TrimSpace(r.segment.SegmentID)) &&
-				readyVidRushCandidate(persisted) {
+				readyVidRushCandidate(persisted) && entityImageDriveSatisfied(r.plan, persisted) {
 				if item.catalogImage {
 					incEntityImageCatalogLifecycle(r.processor.metrics, scriptmetrics.EntityImageStageReuse, scriptmetrics.EntityImageOutcomeSuccess)
 				}
@@ -440,11 +440,26 @@ func (r *vidRushMaterializationRun) finalizeMaterializationCandidate(ctx context
 	}
 	cleanupVidRushDownloadedTempArtifact(r.processor.tempRoot, downloadedPath, persisted.LocalPath)
 	persisted.ClearLifecycleFailure()
+	// An explicit entity_images.upload_to_drive is an all-or-fail publication
+	// contract: an image that reached the finalizer without a Drive link would
+	// be silently unusable to every Drive-only consumer, so surface it here.
+	if item.catalogImage && entityImageDriveRequired(r.plan) && strings.TrimSpace(persisted.DriveLink) == "" {
+		return scriptpkg.SegmentAssetCandidate{}, fmt.Errorf("entity image publication: %s has no drive_link after finalize", persisted.AssetID)
+	}
 	if item.catalogImage {
 		incEntityImageCatalogLifecycle(r.processor.metrics, scriptmetrics.EntityImageStagePublish, scriptmetrics.EntityImageOutcomeSuccess)
 		addEntityImageCatalogCandidates(r.processor.metrics, scriptmetrics.EntityImageStagePublish, scriptmetrics.EntityImageOutcomeAccepted, 1)
 	}
-	if strings.EqualFold(strings.TrimSpace(candidate.Provider), scriptpkg.VidRushProviderInternetImages) {
+	// Count a NEW Drive publication of an internet image, not every finalized
+	// candidate: a catalog asset that already carried its Drive link (or that
+	// was reused by content address) is a reuse and must report zero, otherwise
+	// a correct warm run looks like it uploaded the whole pool again.
+	// A finalize that matched identical bytes in the media SSOT is a reuse, not
+	// a publication, even though the candidate entered with no Drive link. The
+	// finalizer marks that decision on SelectionReason.
+	reusedByContent := strings.Contains(strings.ToLower(persisted.SelectionReason), "content-addressed reuse")
+	if !reusedByContent && strings.EqualFold(strings.TrimSpace(candidate.Provider), scriptpkg.VidRushProviderInternetImages) &&
+		strings.TrimSpace(persisted.DriveLink) != "" && strings.TrimSpace(candidate.DriveLink) == "" {
 		r.newInternetImageUploads++
 	}
 	observeEntityImageCatalogMaterialization(r.processor.metrics, item.catalogStarted)
@@ -467,6 +482,18 @@ func (r *vidRushMaterializationRun) finalizeMaterializationCandidate(ctx context
 		}
 	}
 	return persisted, nil
+}
+
+// entityImageDriveRequired reports the caller's explicit Drive publication
+// intent for entity images.
+func entityImageDriveRequired(plan *scriptpkg.ResolvedGenerationPlan) bool {
+	return plan != nil && plan.MediaPlan.Extraction.EntityImages.UploadToDrive
+}
+
+// entityImageDriveSatisfied keeps a CAS-only image from terminating the run as
+// "ready" when the caller explicitly asked for a Drive copy.
+func entityImageDriveSatisfied(plan *scriptpkg.ResolvedGenerationPlan, candidate scriptpkg.SegmentAssetCandidate) bool {
+	return !entityImageDriveRequired(plan) || strings.TrimSpace(candidate.DriveLink) != ""
 }
 
 // vidRushAcquisitionBudgetKey charges an acquisition to the entity that

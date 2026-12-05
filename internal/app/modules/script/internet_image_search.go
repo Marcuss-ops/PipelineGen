@@ -380,14 +380,7 @@ func internetImageCandidate(req adapters.InternetImageSearchRequest, r imagesrou
 	if provider == "" {
 		provider = "internet_images"
 	}
-	assetID := strings.TrimSpace(r.AssetID)
-	if assetID == "" {
-		assetID = strings.TrimSpace(r.Name)
-	}
-	if assetID == "" {
-		sum := digest.SHA256Bytes([]byte(req.SegmentID + "\x00" + req.Query + "\x00" + r.PreviewURL))
-		assetID = sum
-	}
+	assetID := stableImageAssetID(r)
 	return scriptpkg.SegmentAssetCandidate{
 		AssetID: assetID, Provider: provider, Query: strings.TrimSpace(req.Query),
 		Entity: strings.TrimSpace(req.Entity), SourceURL: strings.TrimSpace(r.PreviewURL),
@@ -396,6 +389,36 @@ func internetImageCandidate(req adapters.InternetImageSearchRequest, r imagesrou
 		Score: r.Score, Width: r.Width, Height: r.Height,
 		RightsStatus: retrievedImageRightsStatus(r.License), RightsBasis: retrievedImageRightsBasis(r.License, r.Author),
 	}
+}
+
+// stableImageAssetID keys a live provider hit by immutable bytes, never by the
+// mutable page title or the query that found it. The content hash is preferred
+// when the provider already has it; otherwise the image URL (stable across
+// queries and scenes) is hashed into the same 64-hex shape. The title stays in
+// the candidate's source metadata.
+func stableImageAssetID(r imagesrouting.ImageSearchResult) string {
+	for _, value := range []string{r.ContentSHA256, r.AssetID} {
+		value = strings.ToLower(strings.TrimSpace(value))
+		if isSHA256Hex(value) {
+			return value
+		}
+	}
+	if url := strings.TrimSpace(r.PreviewURL); url != "" {
+		return digest.SHA256Bytes([]byte(url))
+	}
+	return ""
+}
+
+func isSHA256Hex(value string) bool {
+	if len(value) != 64 {
+		return false
+	}
+	for _, c := range value {
+		if (c < '0' || c > '9') && (c < 'a' || c > 'f') {
+			return false
+		}
+	}
+	return true
 }
 
 // imageCandidateMeetsMinimumMetadata avoids spending a network request on a

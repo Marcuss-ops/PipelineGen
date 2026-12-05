@@ -38,6 +38,10 @@ type entityImageCatalogCacheResolution struct {
 	CatalogFallback        []scriptpkg.SegmentAssetCandidate
 	CatalogRefreshRequired bool
 	FromCache              bool
+	// FromCatalog marks a FromCache result served by the durable entity
+	// catalog, so telemetry can distinguish catalog reuse from a discovery
+	// cache replay.
+	FromCatalog bool
 	// ReleaseDiscovery is non-nil only when the resolver kept the per-entity
 	// discovery lock to serialize the first provider population. The caller
 	// must defer it until provider I/O completes; the helper owns releasing it
@@ -79,12 +83,13 @@ func resolveEntityImageCatalogCache(
 		if err != nil {
 			return resolution, err
 		}
-		if entityImageCatalogPoolMeetsDemand(pool, plan.ImagesPerScene) {
+		if entityImageCatalogPoolMeetsDemand(pool, plan.ImagesPerScene) && entityImageCatalogPoolMeetsDriveDemand(plan, pool) {
 			if catalogMetrics != nil {
 				catalogMetrics.IncEntityImageCatalogLookup(true)
 			}
 			resolution.Candidates = pool.Candidates
 			resolution.FromCache = true
+			resolution.FromCatalog = true
 			return resolution, nil
 		}
 		if catalogMetrics != nil {
@@ -95,6 +100,7 @@ func resolveEntityImageCatalogCache(
 		if cacheOnly {
 			resolution.Candidates = resolution.CatalogFallback
 			resolution.FromCache = true
+			resolution.FromCatalog = len(resolution.CatalogFallback) > 0
 			return resolution, nil
 		}
 	}
@@ -134,12 +140,13 @@ func resolveEntityImageCatalogCache(
 		if err != nil {
 			return resolution, err
 		}
-		if entityImageCatalogPoolMeetsDemand(pool, plan.ImagesPerScene) {
+		if entityImageCatalogPoolMeetsDemand(pool, plan.ImagesPerScene) && entityImageCatalogPoolMeetsDriveDemand(plan, pool) {
 			if catalogMetrics != nil {
 				catalogMetrics.IncEntityImageCatalogLookup(true)
 			}
 			resolution.Candidates = pool.Candidates
 			resolution.FromCache = true
+			resolution.FromCatalog = true
 			return resolution, nil
 		}
 		resolution.CatalogFallback = AppendProviderCandidatesUnique(resolution.CatalogFallback, pool.Candidates)
@@ -190,6 +197,22 @@ func resolveEntityImageCatalogCache(
 		}
 	}
 	return resolution, nil
+}
+
+// entityImageCatalogPoolMeetsDriveDemand keeps a catalog hit from ending a run
+// that explicitly asked for Drive copies when some rows only have a local CAS
+// path: the caller must publish (or refresh) them instead of returning a
+// "ready" image with no Drive link.
+func entityImageCatalogPoolMeetsDriveDemand(plan *scriptpkg.ResolvedGenerationPlan, pool entityImageCatalogPool) bool {
+	if plan == nil || !plan.MediaPlan.Extraction.EntityImages.UploadToDrive {
+		return true
+	}
+	for _, candidate := range pool.Candidates {
+		if strings.TrimSpace(candidate.DriveLink) == "" {
+			return false
+		}
+	}
+	return true
 }
 
 const (
@@ -276,7 +299,10 @@ func canonicalImageSearchEntityID(segment scriptpkg.VidRushSegmentResult, query 
 	for _, entity := range segment.Insights.Entities {
 		for _, intent := range entity.SearchIntents {
 			if normalizeEntityMatch(intent) == key && strings.TrimSpace(entity.CanonicalID) != "" {
-				return entity.CanonicalID
+				// The semantic worker projects named people as
+				// local:person:<slug>; the catalog join key drops the transport
+				// scope so every scene writes the same PERSON pool.
+				return scriptpkg.GlobalPersonCanonicalID(entity.CanonicalID)
 			}
 		}
 	}
@@ -412,6 +438,12 @@ func (s *OptionalEntityImageScorer) ScoreImageCandidates(ctx context.Context, qu
 	}
 	out := append([]scriptpkg.SegmentAssetCandidate(nil), candidates...)
 	if s.mode == EntityImageVLMOff || s.vlm == nil {
+		// No vision model runs in the serving path: it is too slow (a cold
+		// image verdict costs ~20s per candidate) and holds a large resident
+		// model. The deterministic prefilter above (valid PERSON identity,
+		// source/name agreement, noisy-source rejection, video-thumbnail veto)
+		// is the runtime verdict. Candidates it left untouched are accepted
+		// with a fixed floor so the image lane stays fast and reproducible.
 		reason := "deterministic identity verification confirmed (vlm disabled)"
 		if s.mode != EntityImageVLMOff {
 			reason = "deterministic identity verification confirmed (vlm unconfigured)"
@@ -430,10 +462,9 @@ func (s *OptionalEntityImageScorer) ScoreImageCandidates(ctx context.Context, qu
 			strings.EqualFold(strings.TrimSpace(cand.SemanticStatus), entitycatalog.CandidateSemanticRejected) {
 			continue
 		}
-		if isTrustedEncyclopediaImageCandidate(*cand, query) {
-			acceptDeterministically(cand, 0.85, "deterministic identity verification confirmed (trusted source)")
-			continue
-		}
+		// A trusted encyclopedia source is provenance, not a pixel verdict:
+		// the page may show a group, a relative or a different namesake. Send
+		// every candidate through visual verification.
 		vlmIndices = append(vlmIndices, i)
 		vlmBatch = append(vlmBatch, *cand)
 	}
@@ -444,7 +475,8 @@ func (s *OptionalEntityImageScorer) ScoreImageCandidates(ctx context.Context, qu
 	scored, err := s.vlm.ScoreImageCandidates(ctx, query, vlmBatch)
 	if err != nil || len(scored) != len(vlmBatch) {
 		for _, idx := range vlmIndices {
-			acceptDeterministically(&out[idx], 0.70, "deterministic identity verification confirmed (vlm fallback)")
+			reason := firstNonEmptyImageValue(strings.TrimSpace(out[idx].QualityReason), "visual identity verification unavailable (vlm fallback)")
+			markUnverified(&out[idx], reason)
 		}
 		return out, nil
 	}
@@ -456,14 +488,20 @@ func (s *OptionalEntityImageScorer) ScoreImageCandidates(ctx context.Context, qu
 			out[origIdx] = cand
 			continue
 		}
-		// VLM returned unknown (e.g. timeout/circuit-breaker); fall back to
-		// deterministic acceptance instead of blocking the slot.
-		acceptDeterministically(&cand, 0.70, "deterministic identity verification confirmed (vlm fallback)")
+		// VLM returned unknown (e.g. timeout/circuit-breaker): the identity is
+		// not verified. Keep the candidate retryable instead of accepting it on
+		// metadata, and never persist it as a reusable portrait. Keep the
+		// scorer's specific cause (malformed JSON, download, timeout) so the
+		// run explains why a portrait is missing instead of a generic verdict.
+		reason := firstNonEmptyImageValue(strings.TrimSpace(cand.QualityReason), "visual identity verification unavailable (vlm returned no verdict)")
+		markUnverified(&cand, reason)
 		out[origIdx] = cand
 	}
 	return out, nil
 }
 
+// acceptDeterministically records the runtime verdict when no vision model is
+// configured. It never overrides an explicit rejection from the prefilter.
 func acceptDeterministically(cand *scriptpkg.SegmentAssetCandidate, floorScore float64, reason string) {
 	if cand == nil {
 		return
@@ -476,6 +514,21 @@ func acceptDeterministically(cand *scriptpkg.SegmentAssetCandidate, floorScore f
 		cand.SemanticScore = floorScore
 	}
 	cand.QualityReason = reason
+}
+
+// markUnverified records the absence of a pixel verdict. It is deliberately
+// NOT an acceptance: an unverified identity is filtered out of every person
+// slot and is never written back as a reusable portrait.
+func markUnverified(cand *scriptpkg.SegmentAssetCandidate, reason string) {
+	if cand == nil {
+		return
+	}
+	if strings.EqualFold(strings.TrimSpace(cand.SemanticStatus), entitycatalog.CandidateSemanticRejected) {
+		return
+	}
+	cand.SemanticStatus = entitycatalog.CandidateSemanticUnknown
+	cand.SemanticScore = 0
+	cand.QualityReason = "unverified: " + strings.TrimPrefix(strings.TrimSpace(reason), "unverified: ")
 }
 
 func isTrustedEncyclopediaImageCandidate(cand scriptpkg.SegmentAssetCandidate, canonicalName string) bool {

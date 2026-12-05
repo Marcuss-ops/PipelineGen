@@ -1,0 +1,29 @@
+{
+  "drive_file_id": "1f2jEjScNFPFoNUeq0iB79eeOD48upBIV",
+  "name": "Hook vannacci come una decalcomania",
+  "description": "Clip editoriale «Hook vannacci come una decalcomania» dal video «FALSISSIMO EP 28 - \"IL VERO GENERALE\" PARTE UNO» (WvDLMyYZW9A), finestra 46:08–46:23.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-01-falsissimo-ep-28",
+    "WvDLMyYZW9A",
+    "decalcomania"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-01-falsissimo-ep-28",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "WvDLMyYZW9A",
+    "clip_start": "46:08",
+    "clip_end": "46:23",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 01 - FALSISSIMO EP 28",
+    "drive_bytes": "7535349",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-vannacci--come-una-decalcomania"
+  }
+}

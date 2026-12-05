@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1UGc_fuMzKuSP2uj2-fnWd9GERKDIhoQe",
+  "name": "Una brutta pace meglio di una brutta g",
+  "description": "Clip editoriale «Una brutta pace meglio di una brutta g» dal video «VANNACCI A PORTA A PORTA: L’INTERVISTA COMPLETA CON BRUNO VESPA» (iRceplkQe2s), finestra 15:00–23:23.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-05-politica-semplice-lungo",
+    "iRceplkQe2s",
+    "brutta",
+    "pace",
+    "meglio"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-05-politica-semplice-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "iRceplkQe2s",
+    "clip_start": "15:00",
+    "clip_end": "23:23",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 05 - politica semplice - lungo",
+    "drive_bytes": "310611498",
+    "metadata_source": "filename_slug",
+    "filename_slug": "una-brutta-pace--meglio-di-una-brutta-g"
+  }
+}

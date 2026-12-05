@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "16yxLsn8IM75cWSUX8CSA3Gi-wOqoTvu1",
+  "name": "La cittadinanza e la dichiarazione di as",
+  "description": "Clip editoriale «La cittadinanza e la dichiarazione di as» dal video «VANNACCI A CARTABIANCA L’INTERVISTA COMPLETA AL GENERALE» (oMNPlX0RYDU), finestra 19:02–20:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-09-politica-semplice",
+    "oMNPlX0RYDU",
+    "cittadinanza",
+    "dichiarazione"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-09-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "oMNPlX0RYDU",
+    "clip_start": "19:02",
+    "clip_end": "20:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 09 - politica semplice",
+    "drive_bytes": "30664118",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-cittadinanza-e-la-dichiarazione-di-as"
+  }
+}

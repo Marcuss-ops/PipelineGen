@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1_nJziO7lMqlZ7VZ9HVy1SyPtYWC4fXBz",
+  "name": "Modello australiano cedu e femminicidio",
+  "description": "Clip editoriale «Modello australiano cedu e femminicidio» dal video «INTERVISTA A ROBERTO VANNACCI EUROPARLAMENTARE E FONDATORE DEL PARTITO FUTURO NAZIONALE» (dlzbmV1nfGQ), finestra 12:00–22:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-07-newsforce-it-lungo",
+    "dlzbmV1nfGQ",
+    "modello",
+    "australiano",
+    "cedu",
+    "femminicidio"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-07-newsforce-it-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "dlzbmV1nfGQ",
+    "clip_start": "12:00",
+    "clip_end": "22:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 07 - NEWSFORCE-IT - lungo",
+    "drive_bytes": "572806795",
+    "metadata_source": "filename_slug",
+    "filename_slug": "modello-australiano-cedu-e-femminicidio"
+  }
+}

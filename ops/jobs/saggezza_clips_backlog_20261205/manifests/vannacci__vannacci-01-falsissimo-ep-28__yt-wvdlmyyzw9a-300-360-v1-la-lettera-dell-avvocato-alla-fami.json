@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1RSsASQQxdA3gebHIGhKKeTfEjBiGATgO",
+  "name": "La lettera dell avvocato alla famiglia m",
+  "description": "Clip editoriale «La lettera dell avvocato alla famiglia m» dal video «FALSISSIMO EP 28 - \"IL VERO GENERALE\" PARTE UNO» (WvDLMyYZW9A), finestra 05:00–06:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-01-falsissimo-ep-28",
+    "WvDLMyYZW9A",
+    "lettera",
+    "dell",
+    "avvocato",
+    "famiglia"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-01-falsissimo-ep-28",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "WvDLMyYZW9A",
+    "clip_start": "05:00",
+    "clip_end": "06:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 01 - FALSISSIMO EP 28",
+    "drive_bytes": "16588686",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-lettera-dell-avvocato-alla-famiglia-m"
+  }
+}

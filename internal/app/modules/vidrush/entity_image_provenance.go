@@ -87,6 +87,13 @@ func (f *vidRushArtifactFinalizer) reusePublishedImageByContent(ctx context.Cont
 	reused.VerificationStatus = scriptpkg.VidRushStatusVerified
 	reused.PersistenceStatus = scriptpkg.VidRushStatusPersisted
 	reused.IndexStatus = "pending"
+	// Mark the reuse so the materialization telemetry can tell a real Drive/CAS
+	// publication from a candidate that only re-finalized identical bytes.
+	// Without it the "new uploads" counter reported 5 publications on a warm
+	// run that produced zero new files.
+	if !strings.Contains(strings.ToLower(reused.SelectionReason), "content-addressed reuse") {
+		reused.SelectionReason = strings.TrimSpace("content-addressed reuse | " + reused.SelectionReason)
+	}
 	if current, stateErr := readVidRushIndexState(ctx, f.mediaDB, assetID); stateErr == nil && current != "" {
 		reused.IndexStatus = current
 	}

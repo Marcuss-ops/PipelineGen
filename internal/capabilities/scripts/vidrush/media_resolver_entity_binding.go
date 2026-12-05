@@ -117,6 +117,7 @@ func projectEntityImageBindings(spec scriptpkg.SpecSceneOutput, segments []scrip
 				candidate, ok = findEntityImageCandidateFrom(*entity, *seg, variantSeed)
 			}
 			if ok {
+				candidate = withStableImageAssetID(candidate)
 				assetKey := vidRushCandidateIdentity(candidate)
 				if assetKey == "" {
 					assetKey = strings.TrimSpace(candidate.AssetID)
@@ -177,7 +178,13 @@ func projectEntityImageBindings(spec scriptpkg.SpecSceneOutput, segments []scrip
 // that an uploaded entity image is drive-addressable; deriving it here keeps
 // the projection lossless without widening the candidate schema.
 func entityImageDriveFileID(candidate scriptpkg.SegmentAssetCandidate) string {
-	link := strings.TrimSpace(candidate.DriveLink)
+	return driveFileIDFromLink(candidate.DriveLink)
+}
+
+// driveFileIDFromLink derives the stable Drive file id from a link. Empty or
+// non-Drive links yield "", so a caller never stores a guessed id.
+func driveFileIDFromLink(link string) string {
+	link = strings.TrimSpace(link)
 	if link == "" {
 		return ""
 	}
@@ -332,15 +339,19 @@ func hydrateScriptWidePersonAliases(spec scriptpkg.SpecSceneOutput, segment *scr
 	}
 	for index := range segment.Insights.Entities {
 		entity := &segment.Insights.Entities[index]
-		if !strings.EqualFold(strings.TrimSpace(entity.Type), "PERSON") || len(strings.Fields(strings.TrimSpace(entity.Value))) != 1 {
+		if !strings.EqualFold(strings.TrimSpace(entity.Type), "PERSON") {
 			continue
 		}
 		alias := strings.TrimSpace(entity.Value)
-		token := normalizeEntityMatch(alias)
-		var matches []string
-		for _, full := range names {
-			if entityQueryContainsToken(full, token) {
-				matches = append(matches, full)
+		matches := exactScriptPersonNameMatches(alias, names)
+		if len(matches) == 0 && len(strings.Fields(alias)) == 1 {
+			// A bare first name or surname is an alias only when it identifies
+			// exactly one full script-wide PERSON ("Romina" -> "Romina Power").
+			token := normalizeEntityMatch(alias)
+			for _, full := range names {
+				if entityQueryContainsToken(full, token) {
+					matches = append(matches, full)
+				}
 			}
 		}
 		if len(matches) != 1 {
@@ -381,14 +392,13 @@ func canonicalizeScriptPersonAlias(entity *scriptpkg.AnnotatedEntity, names []st
 	if name == "" {
 		name = strings.TrimSpace(entity.Text)
 	}
-	if len(strings.Fields(name)) != 1 {
-		return
-	}
-	token := normalizeEntityMatch(name)
-	var matches []string
-	for _, full := range names {
-		if entityQueryContainsToken(full, token) {
-			matches = append(matches, full)
+	matches := exactScriptPersonNameMatches(name, names)
+	if len(matches) == 0 && len(strings.Fields(name)) == 1 {
+		token := normalizeEntityMatch(name)
+		for _, full := range names {
+			if entityQueryContainsToken(full, token) {
+				matches = append(matches, full)
+			}
 		}
 	}
 	if len(matches) != 1 {
@@ -400,6 +410,25 @@ func canonicalizeScriptPersonAlias(entity *scriptpkg.AnnotatedEntity, names []st
 	}
 	entity.CanonicalName = matches[0]
 	entity.CanonicalEntityID = identity.CanonicalEntityID
+}
+
+// exactScriptPersonNameMatches resolves a full surface against the script-wide
+// PERSON names. Multi-token names ("Al Bano", "Romina Power") need this exact
+// path: the old single-token guard silently left every one of them on a
+// scene-local id. A bare token never matches here, because it would collide
+// with unrelated people who share a first name or surname.
+func exactScriptPersonNameMatches(name string, names []string) []string {
+	key := normalizeEntityMatch(strings.Join(strings.Fields(name), " "))
+	if key == "" {
+		return nil
+	}
+	var matches []string
+	for _, full := range names {
+		if normalizeEntityMatch(strings.Join(strings.Fields(full), " ")) == key {
+			matches = append(matches, full)
+		}
+	}
+	return matches
 }
 
 // entityQueryContainsToken compares whole normalized tokens, so "Natalia"

@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1OquIb64An_jmSAwwFE16hapJCmsWOdEL",
+  "name": "Mussolini uomo di stato lo scontro in st",
+  "description": "Clip editoriale «Mussolini uomo di stato lo scontro in st» dal video «INTERVISTA AL GENERALE VANNACCI A DRITTO E ROVESCIO | Le sue parole e il suo punto di vista» (1yZ8qsfPgiY), finestra 10:00–11:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-03-politica-semplice",
+    "1yZ8qsfPgiY",
+    "mussolini",
+    "uomo",
+    "stato",
+    "scontro"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-03-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "1yZ8qsfPgiY",
+    "clip_start": "10:00",
+    "clip_end": "11:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 03 - politica semplice",
+    "drive_bytes": "45616125",
+    "metadata_source": "filename_slug",
+    "filename_slug": "mussolini-uomo-di-stato-lo-scontro-in-st"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1wIcWj3gOW5Z7T9P3-1ObXKDHqlXisx0a",
+  "name": "Social fertilit e confini la generazion",
+  "description": "Clip editoriale «Social fertilit e confini la generazion» dal video «Luca Sommi intervista Paolo Crepet» (eFvWKqU7KL4), finestra 06:30–15:00.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "eFvWKqU7KL4",
+    "social",
+    "fertilit",
+    "confini",
+    "generazion"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "eFvWKqU7KL4",
+    "clip_start": "06:30",
+    "clip_end": "15:00",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "355143878",
+    "metadata_source": "filename_slug",
+    "filename_slug": "social-fertilit-e-confini-la-generazion"
+  }
+}

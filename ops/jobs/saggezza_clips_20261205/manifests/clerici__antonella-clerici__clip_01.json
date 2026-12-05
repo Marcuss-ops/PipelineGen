@@ -1,0 +1,37 @@
+{
+  "drive_file_id": "19EYwc9bnKjEwCzeg0EhGtvKzFAzrDGeC",
+  "name": "Sono quella che sembro",
+  "description": "Clerici dice di essere la stessa persona nella vita e in televisione e di non avere grandi segreti. Clip editoriale «Sono quella che sembro» estratto dal video «Belve 6 - Antonella Clerici - 23042024 - Video - RaiPlay.mp4» (Antonella Clerici), finestra 01:30–01:44. Argomento: Autenticità e immagine.",
+  "tags": [
+    "antonella-clerici",
+    "clerici",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "autenticità",
+    "immagine",
+    "antonella",
+    "televisione",
+    "vita",
+    "privata"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "clerici",
+  "local_subdir": "clips/saggezza/clerici/antonella-clerici",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Antonella Clerici",
+    "source_video": "Belve 6 - Antonella Clerici - 23042024 - Video - RaiPlay.mp4",
+    "clip_index": "01",
+    "clip_start": "01:30",
+    "clip_end": "01:44",
+    "topic": "Autenticità e immagine",
+    "vector_description": "Antonella Clerici; autenticità; televisione; vita privata; trasparenza; segreti",
+    "drive_folder": "Clips/Saggezza/Clerici",
+    "drive_bytes": "18237297",
+    "drive_created": "2026-12-05T10:14:51.358Z",
+    "indice_file": "Clerici/indice_clip.txt"
+  }
+}

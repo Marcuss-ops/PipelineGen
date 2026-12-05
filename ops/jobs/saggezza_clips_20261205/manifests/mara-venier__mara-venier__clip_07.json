@@ -1,0 +1,36 @@
+{
+  "drive_file_id": "17Xy_Jog0wpRjinrhu2TOOwELIR9GrEaa",
+  "name": "Ho seguito il mio cuore",
+  "description": "Dice di non essersi pentita di aver seguito il cuore e di aver amato il primo marito. Clip editoriale «Ho seguito il mio cuore» estratto dal video «Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4» (Mara Venier), finestra 15:30–15:45. Argomento: Amore e maternità.",
+  "tags": [
+    "mara-venier",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "amore",
+    "maternità",
+    "mara",
+    "venier",
+    "primo",
+    "marito"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "mara-venier",
+  "local_subdir": "clips/saggezza/mara-venier/mara-venier",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Mara Venier",
+    "source_video": "Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4",
+    "clip_index": "07",
+    "clip_start": "15:30",
+    "clip_end": "15:45",
+    "topic": "Amore e maternità",
+    "vector_description": "Mara Venier; amore; primo marito; maternità; scelta personale; figlia Elisabetta; rimpianti",
+    "drive_folder": "Clips/Saggezza/Mara Venier",
+    "drive_bytes": "17120803",
+    "drive_created": "2026-12-05T10:27:40.346Z",
+    "indice_file": "Mara Venier/indice_clip.txt"
+  }
+}

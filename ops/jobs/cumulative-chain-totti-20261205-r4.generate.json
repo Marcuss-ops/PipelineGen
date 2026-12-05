@@ -17,14 +17,14 @@
       },
       "script_params": {
         "source_text_verbatim": true,
-        "target_words": 38,
+        "target_words": 32,
         "segments": [
           {
             "id": "scene-1",
             "kind": "narration",
             "topic": "Canary Totti 1992 relazione e matrimonio",
-            "target_words": 38,
-            "min_words": 30,
+            "target_words": 32,
+            "min_words": 20,
             "source_text": "Francesco Totti. Nel 1992 iniziò la sua storia con la Roma. Ha avuto una relazione con Ilary Blasi. Francesco Totti e Ilary Blasi si sono sposati nel 2005."
           }
         ]

@@ -1,0 +1,39 @@
+{
+  "drive_file_id": "1M4NEAvoUFTpX7DqVvl0zmqE7W_j2Fzbp",
+  "name": "Roma nel cuore",
+  "description": "Parla del legame con Roma e di quanto la città abbia formato la sua identità. Clip editoriale «Roma nel cuore» estratto dal video «Belve 11 - Francesco Totti - Video - RaiPlay.mp4» (Francesco Totti), finestra 17:09–17:24. Argomento: Identità romana.",
+  "tags": [
+    "francesco-totti",
+    "ilary-blasi",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "identità",
+    "romana",
+    "francesco",
+    "totti",
+    "roma",
+    "romanità",
+    "città",
+    "tifosi"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "ilary-blasi",
+  "local_subdir": "clips/saggezza/ilary-blasi/francesco-totti",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Francesco Totti",
+    "source_video": "Belve 11 - Francesco Totti - Video - RaiPlay.mp4",
+    "clip_index": "08",
+    "clip_start": "17:09",
+    "clip_end": "17:24",
+    "topic": "Identità romana",
+    "vector_description": "Francesco Totti; Roma; romanità; città; tifosi; appartenenza; identità",
+    "drive_folder": "Clips/Saggezza/Ilary Blasi/TottiBelveInterview",
+    "drive_bytes": "11764559",
+    "drive_created": "2026-12-05T10:25:05.072Z",
+    "indice_file": "Ilary Blasi/TottiBelveInterview/indice_clip.txt"
+  }
+}

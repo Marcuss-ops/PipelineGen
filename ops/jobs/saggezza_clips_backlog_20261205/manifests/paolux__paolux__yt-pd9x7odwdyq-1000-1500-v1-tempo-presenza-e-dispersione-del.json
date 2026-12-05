@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1j8oonhJejjmGSjRJcLMoGnGIoMmRD_fi",
+  "name": "Tempo presenza e dispersione dell energi",
+  "description": "Clip editoriale «Tempo presenza e dispersione dell energi» dal video «La Potente Ragione per Cui Devi Curarti Ogni Giorno | Paolo Crepet» (PD9X7oDwdYQ), finestra 16:40–25:00.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "PD9X7oDwdYQ",
+    "tempo",
+    "presenza",
+    "dispersione",
+    "dell",
+    "energi"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "PD9X7oDwdYQ",
+    "clip_start": "16:40",
+    "clip_end": "25:00",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "204992108",
+    "metadata_source": "filename_slug",
+    "filename_slug": "tempo-presenza-e-dispersione-dell-energi"
+  }
+}

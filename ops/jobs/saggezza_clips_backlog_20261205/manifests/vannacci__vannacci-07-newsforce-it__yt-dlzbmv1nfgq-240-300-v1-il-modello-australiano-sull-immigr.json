@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1nSNPCJDjCEsHfPlP-bAMHs5WKGysVK7J",
+  "name": "Il modello australiano sull immigrazione",
+  "description": "Clip editoriale «Il modello australiano sull immigrazione» dal video «INTERVISTA A ROBERTO VANNACCI EUROPARLAMENTARE E FONDATORE DEL PARTITO FUTURO NAZIONALE» (dlzbmV1nfGQ), finestra 04:00–05:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-07-newsforce-it",
+    "dlzbmV1nfGQ",
+    "modello",
+    "australiano",
+    "sull",
+    "immigrazione"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-07-newsforce-it",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "dlzbmV1nfGQ",
+    "clip_start": "04:00",
+    "clip_end": "05:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 07 - NEWSFORCE-IT",
+    "drive_bytes": "57496758",
+    "metadata_source": "filename_slug",
+    "filename_slug": "il-modello-australiano-sull-immigrazione"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "drive_file_id": "1PNvrMfPskpd47zc4J_r7qIIuaVpbhazd",
+  "name": "Lo chiamavano coatto",
+  "description": "Ricorda di essere stato definito coatto e risponde con ironia a quell’etichetta. Clip editoriale «Lo chiamavano coatto» estratto dal video «Belve 11 - Francesco Totti - Video - RaiPlay.mp4» (Francesco Totti), finestra 12:19–12:34. Argomento: Immagine pubblica.",
+  "tags": [
+    "francesco-totti",
+    "ilary-blasi",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "immagine",
+    "pubblica",
+    "francesco",
+    "totti",
+    "coatto",
+    "roma"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "ilary-blasi",
+  "local_subdir": "clips/saggezza/ilary-blasi/francesco-totti",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Francesco Totti",
+    "source_video": "Belve 11 - Francesco Totti - Video - RaiPlay.mp4",
+    "clip_index": "05",
+    "clip_start": "12:19",
+    "clip_end": "12:34",
+    "topic": "Immagine pubblica",
+    "vector_description": "Francesco Totti; coatto; Roma; immagine pubblica; linguaggio; autoironia",
+    "drive_folder": "Clips/Saggezza/Ilary Blasi/TottiBelveInterview",
+    "drive_bytes": "15644139",
+    "drive_created": "2026-12-05T10:24:47.570Z",
+    "indice_file": "Ilary Blasi/TottiBelveInterview/indice_clip.txt"
+  }
+}

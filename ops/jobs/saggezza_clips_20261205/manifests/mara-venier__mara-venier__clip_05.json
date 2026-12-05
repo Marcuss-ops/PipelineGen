@@ -1,0 +1,37 @@
+{
+  "drive_file_id": "1nmIIhisJbVTfMXHFNTw37fSoL87J-31-",
+  "name": "La violenza di cui non vuole parlare",
+  "description": "Conferma di aver subito una violenza, ma sceglie di non entrare nei dettagli né identificare la persona. Clip editoriale «La violenza di cui non vuole parlare» estratto dal video «Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4» (Mara Venier), finestra 10:59–11:14. Argomento: Violenza subita.",
+  "tags": [
+    "mara-venier",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "violenza",
+    "subita",
+    "mara",
+    "venier",
+    "vulnerabilità",
+    "esperienza",
+    "personale"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "mara-venier",
+  "local_subdir": "clips/saggezza/mara-venier/mara-venier",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Mara Venier",
+    "source_video": "Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4",
+    "clip_index": "05",
+    "clip_start": "10:59",
+    "clip_end": "11:14",
+    "topic": "Violenza subita",
+    "vector_description": "Mara Venier; violenza; vulnerabilità; esperienza personale; trauma; riservatezza",
+    "drive_folder": "Clips/Saggezza/Mara Venier",
+    "drive_bytes": "14763717",
+    "drive_created": "2026-12-05T10:26:40.397Z",
+    "indice_file": "Mara Venier/indice_clip.txt"
+  }
+}

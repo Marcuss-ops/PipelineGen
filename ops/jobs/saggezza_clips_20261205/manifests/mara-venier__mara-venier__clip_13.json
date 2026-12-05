@@ -1,0 +1,36 @@
+{
+  "drive_file_id": "18BUCUEQw1CODwDE7ECFY3XxwZjWefTjk",
+  "name": "La paura di non tornare a vedere",
+  "description": "Dopo cinque interventi, descrive la paura di non recuperare la vista e di non poter andare avanti. Clip editoriale «La paura di non tornare a vedere» estratto dal video «Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4» (Mara Venier), finestra 31:17–31:32. Argomento: Interventi e paura.",
+  "tags": [
+    "mara-venier",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "interventi",
+    "paura",
+    "mara",
+    "venier",
+    "occhio",
+    "cinque"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "mara-venier",
+  "local_subdir": "clips/saggezza/mara-venier/mara-venier",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Mara Venier",
+    "source_video": "Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4",
+    "clip_index": "13",
+    "clip_start": "31:17",
+    "clip_end": "31:32",
+    "topic": "Interventi e paura",
+    "vector_description": "Mara Venier; occhio; cinque interventi; paura; vista; salute; recupero",
+    "drive_folder": "Clips/Saggezza/Mara Venier",
+    "drive_bytes": "16446427",
+    "drive_created": "2026-12-05T10:29:48.941Z",
+    "indice_file": "Mara Venier/indice_clip.txt"
+  }
+}

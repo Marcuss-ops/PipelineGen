@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1Hu4Pz7J1u6B_4Q7H--GpDmFllkhBxUZA",
+  "name": "Meloni non lo avrebbe mai sostenuto",
+  "description": "Clip editoriale «Meloni non lo avrebbe mai sostenuto» dal video «FALSISSIMO EP 28 - \"IL VERO GENERALE\" PARTE UNO» (WvDLMyYZW9A), finestra 27:00–28:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-01-falsissimo-ep-28",
+    "WvDLMyYZW9A",
+    "meloni",
+    "avrebbe",
+    "sostenuto"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-01-falsissimo-ep-28",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "WvDLMyYZW9A",
+    "clip_start": "27:00",
+    "clip_end": "28:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 01 - FALSISSIMO EP 28",
+    "drive_bytes": "21938973",
+    "metadata_source": "filename_slug",
+    "filename_slug": "meloni-non-lo-avrebbe-mai-sostenuto"
+  }
+}

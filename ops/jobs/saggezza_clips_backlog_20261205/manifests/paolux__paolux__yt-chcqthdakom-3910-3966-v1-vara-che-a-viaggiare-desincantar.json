@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1sXObkQSK4CMb0niy2KOI-YL7D2I_AUdW",
+  "name": "Vara che a viaggiare desincantar",
+  "description": "Clip editoriale «Vara che a viaggiare desincantar» dal video «PAOLO CREPET: DALLA CASA NEL BOSCO ALL’INTELLIGENZA ARTIFICIALE» (cHCQTHdAkOM), finestra 65:10–66:06.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "cHCQTHdAkOM",
+    "vara",
+    "viaggiare",
+    "desincantar"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "cHCQTHdAkOM",
+    "clip_start": "65:10",
+    "clip_end": "66:06",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "26372624",
+    "metadata_source": "filename_slug",
+    "filename_slug": "vara-che-a-viaggiare-desincantar"
+  }
+}

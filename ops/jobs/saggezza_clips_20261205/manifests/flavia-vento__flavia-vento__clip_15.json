@@ -1,0 +1,38 @@
+{
+  "drive_file_id": "1NJ1iVVnjOH4TSnEeUN6zbBnRb7Muti_E",
+  "name": "Dice di aver vissuto una storia con Bruce Willis",
+  "description": "Racconta di aver conosciuto Bruce Willis a Roma e di aver trascorso con lui alcuni giorni. Clip editoriale «Dice di aver vissuto una storia con Bruce Willis» estratto dal video «Belve 7 - Flavia Vento - 19112024 - Video - RaiPlay.mp4» (Flavia Vento), finestra 20:30–20:45. Argomento: Gossip e relazioni.",
+  "tags": [
+    "flavia-vento",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "gossip",
+    "relazioni",
+    "flavia",
+    "vento",
+    "bruce",
+    "willis",
+    "planet",
+    "hollywood"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "flavia-vento",
+  "local_subdir": "clips/saggezza/flavia-vento/flavia-vento",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Flavia Vento",
+    "source_video": "Belve 7 - Flavia Vento - 19112024 - Video - RaiPlay.mp4",
+    "clip_index": "15",
+    "clip_start": "20:30",
+    "clip_end": "20:45",
+    "topic": "Gossip e relazioni",
+    "vector_description": "Flavia Vento Bruce Willis Planet Hollywood Roma 1999 relazione flirt ricordi",
+    "drive_folder": "Clips/Saggezza/Flavia Vento/clips",
+    "drive_bytes": "15870375",
+    "drive_created": "2026-12-05T13:08:38.725Z",
+    "indice_file": "Flavia Vento/clips/indice_clip.txt"
+  }
+}

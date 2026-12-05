@@ -7,10 +7,13 @@
 // cycle or a business-package dependency.
 //
 // The rule it exists for: discovery metadata — a matching label, adequate
-// dimensions, a successful download — is NOT evidence that the pixels depict the
-// requested person. Older catalog rows wrote `accepted` with exactly that
-// metadata-only reason, so the gate must force those rows through visual
-// verification instead of reusing them as an identity image.
+// dimensions, a successful download — is NOT, on its own, evidence that the
+// pixels depict the requested person. The serving path runs without a vision
+// model (operator decision: a VLM verdict costs ~20 s/candidate and holds a
+// large resident model), so the deterministic name/source check is the runtime
+// verdict. The gate still vetoes video thumbnails for portrait slots and keeps
+// transient failures retryable; the residual visual risk is documented in
+// docs/tickets/2026-12-05-entity-image-visual-identity-gate.md.
 package imagegate
 
 import (
@@ -21,7 +24,9 @@ import (
 )
 
 // ReusablePersonImageVerdict reports whether a candidate already carries a
-// definitive pixel verdict. Discovery is allowed to reuse that verdict without
+// verdict the runtime accepts. Without a vision model that means the
+// deterministic identity verdict; with a configured model it means the real
+// pixel/human verdict. Discovery is allowed to reuse the verdict without
 // downloading the image again; only a transient failure (timeout, unavailable
 // scorer, download error) stays retryable on a later run.
 func ReusablePersonImageVerdict(candidate scriptpkg.SegmentAssetCandidate) bool {
@@ -35,6 +40,12 @@ func ReusablePersonImageVerdict(candidate scriptpkg.SegmentAssetCandidate) bool 
 		// metadata, not a verdict about the pixels. Older catalog rows used that
 		// metadata-only reason as `accepted`; force those rows through visual
 		// verification instead of treating them as a reusable identity image.
+		// The runtime policy is deterministic: a vision model is not part of the
+		// serving path (it is too slow and memory-hungry for the job budget), so
+		// the deterministic identity check is the accepted verdict. It still
+		// enforces the name/source gates and the video-thumbnail veto; the
+		// residual risk (group photos, siblings) is documented in the
+		// visual-identity ticket and measured by RT-005.
 		if strings.Contains(reason, "pinned by media_manifest.v1: offline sha256 verify") ||
 			strings.Contains(reason, "manual visual identity review confirmed") ||
 			strings.Contains(reason, "deterministic identity verification confirmed") {
@@ -55,6 +66,34 @@ func ReusablePersonImageVerdict(candidate scriptpkg.SegmentAssetCandidate) bool 
 	return true
 }
 
+// videoThumbnailHosts serve video preview frames with baked-in title strips;
+// they are not portrait sources for an individual PERSON slot.
+var videoThumbnailHosts = []string{
+	"ytimg.com",
+	"youtube.com",
+	"vimeocdn.com",
+}
+
+// CandidateIsVideoThumbnail reports the deterministic text/thumbnail rejection
+// for a person portrait slot. The visual verifier is still the authority for
+// every other image; this catches the obvious title-card surface before it is
+// downloaded or persisted.
+func CandidateIsVideoThumbnail(candidate scriptpkg.SegmentAssetCandidate) bool {
+	for _, raw := range []string{candidate.SourceURL, candidate.SourcePageURL, candidate.PreviewURL} {
+		parsed, err := url.Parse(strings.TrimSpace(raw))
+		if err != nil || parsed.Host == "" {
+			continue
+		}
+		host := strings.ToLower(parsed.Hostname())
+		for _, domain := range videoThumbnailHosts {
+			if host == domain || strings.HasSuffix(host, "."+domain) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // CandidateEligibleForSlot is the canonical semantic gate for an image slot.
 // Both the PERSON entity lane and the scene-image lane use it; a caller that
 // must certify the depicted identity passes requireVisualIdentity=true. It never
@@ -64,6 +103,9 @@ func CandidateEligibleForSlot(candidate scriptpkg.SegmentAssetCandidate, require
 		return false
 	}
 	if CandidateHasWatermark(candidate) {
+		return false
+	}
+	if requireVisualIdentity && CandidateIsVideoThumbnail(candidate) {
 		return false
 	}
 	return !requireVisualIdentity || ReusablePersonImageVerdict(candidate)

@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1BfPY67420qgwt__NdZyuFnTxoz6sxvhb",
+  "name": "Basaglia al muro di berlino",
+  "description": "Clip editoriale «Basaglia al muro di berlino» dal video «PAOLO CREPET: DALLA CASA NEL BOSCO ALL’INTELLIGENZA ARTIFICIALE» (cHCQTHdAkOM), finestra 61:20–62:16.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "cHCQTHdAkOM",
+    "basaglia",
+    "muro",
+    "berlino"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "cHCQTHdAkOM",
+    "clip_start": "61:20",
+    "clip_end": "62:16",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "20103369",
+    "metadata_source": "filename_slug",
+    "filename_slug": "basaglia-al-muro-di-berlino"
+  }
+}

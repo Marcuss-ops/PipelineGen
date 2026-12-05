@@ -1,0 +1,33 @@
+{
+  "drive_file_id": "1jOFzi5sau05LpkFgaZOWeRZIk_4nDG8A",
+  "name": "Le notti con il Lexotan",
+  "description": "Racconta le notti insonni dopo la scomparsa di Ylenia e il dolore che continuava durante il giorno. Clip editoriale «Le notti con il Lexotan» estratto dal video «Belve 4 - Al Bano - 07032023 - Video - RaiPlay.mp4» (Al Bano), finestra 12:54–13:06. Argomento: Le notti con il Lexotan.",
+  "tags": [
+    "al-bano",
+    "albano-romina-power",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "notti",
+    "lexotan"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "albano-romina-power",
+  "local_subdir": "clips/saggezza/albano-romina-power/al-bano",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Al Bano",
+    "source_video": "Belve 4 - Al Bano - 07032023 - Video - RaiPlay.mp4",
+    "clip_index": "02",
+    "clip_start": "12:54",
+    "clip_end": "13:06",
+    "topic": "Le notti con il Lexotan",
+    "vector_description": "",
+    "drive_folder": "Clips/Saggezza/Albano Romina Power/Belvep1Albano",
+    "drive_bytes": "10203850",
+    "drive_created": "2026-12-05T09:46:25.932Z",
+    "indice_file": "Albano Romina Power/Belvep1Albano/indice_clip.txt"
+  }
+}

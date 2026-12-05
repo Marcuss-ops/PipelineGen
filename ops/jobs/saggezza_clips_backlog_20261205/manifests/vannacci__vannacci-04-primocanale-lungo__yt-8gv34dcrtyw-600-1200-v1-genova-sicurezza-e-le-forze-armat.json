@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1iIlRcGlL6jQ_lheVRwqy-brJ0ntOFrfj",
+  "name": "Genova sicurezza e le forze armate in st",
+  "description": "Clip editoriale «Genova sicurezza e le forze armate in st» dal video «Intervista a Roberto Vannacci del 04-10-2026» (8gv34dcRtyw), finestra 10:00–20:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-04-primocanale-lungo",
+    "8gv34dcRtyw",
+    "genova",
+    "sicurezza",
+    "forze",
+    "armate"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-04-primocanale-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "8gv34dcRtyw",
+    "clip_start": "10:00",
+    "clip_end": "20:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 04 - Primocanale - lungo",
+    "drive_bytes": "435263615",
+    "metadata_source": "filename_slug",
+    "filename_slug": "genova-sicurezza-e-le-forze-armate-in-st"
+  }
+}

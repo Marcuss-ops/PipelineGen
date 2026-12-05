@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1dfXBmSrMh1nIjS0Wj2VlihGUFBrZ5lxI",
+  "name": "Cos davvero la remigrazione",
+  "description": "Clip editoriale «Cos davvero la remigrazione» dal video «Vannacci: la remigrazione fa paura alla sinistra? | La politica al contrario - Ep.14» (DPjFqKlQecQ), finestra 05:01–06:01.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-10-galt-media",
+    "DPjFqKlQecQ",
+    "davvero",
+    "remigrazione"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-10-galt-media",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "DPjFqKlQecQ",
+    "clip_start": "05:01",
+    "clip_end": "06:01",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 10 - Galt Media",
+    "drive_bytes": "20880084",
+    "metadata_source": "filename_slug",
+    "filename_slug": "cos--davvero-la-remigrazione"
+  }
+}

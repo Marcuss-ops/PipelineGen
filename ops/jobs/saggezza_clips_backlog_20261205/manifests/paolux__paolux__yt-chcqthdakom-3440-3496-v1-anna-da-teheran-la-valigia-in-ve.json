@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1Hn2AOeXtHZk5Mdckncl3vFQUxNRcf8FO",
+  "name": "Anna da teheran la valigia in venti minu",
+  "description": "Clip editoriale «Anna da teheran la valigia in venti minu» dal video «PAOLO CREPET: DALLA CASA NEL BOSCO ALL’INTELLIGENZA ARTIFICIALE» (cHCQTHdAkOM), finestra 57:20–58:16.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "cHCQTHdAkOM",
+    "anna",
+    "teheran",
+    "valigia",
+    "venti",
+    "minu"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "cHCQTHdAkOM",
+    "clip_start": "57:20",
+    "clip_end": "58:16",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "22993045",
+    "metadata_source": "filename_slug",
+    "filename_slug": "anna-da-teheran-la-valigia-in-venti-minu"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1bHGXVaOd57d9goLX5fVtvv91ZgDwycPa",
+  "name": "Iperaccudimento la ribellione gentile e",
+  "description": "Clip editoriale «Iperaccudimento la ribellione gentile e» dal video «PAOLO CREPET: DALLA CASA NEL BOSCO ALL’INTELLIGENZA ARTIFICIALE» (cHCQTHdAkOM), finestra 00:00–08:30.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "cHCQTHdAkOM",
+    "iperaccudimento",
+    "ribellione",
+    "gentile"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "cHCQTHdAkOM",
+    "clip_start": "00:00",
+    "clip_end": "08:30",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "214388974",
+    "metadata_source": "filename_slug",
+    "filename_slug": "iperaccudimento-la-ribellione-gentile-e"
+  }
+}

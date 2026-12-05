@@ -176,7 +176,13 @@ func TestMotionCapabilitiesDisagreeOnTheSamePrefix(t *testing.T) {
 	if !verdicts["short_phrase_editorial_focus_resolve"] {
 		t.Fatal("short_phrase_editorial_focus_resolve must be declared chain capable")
 	}
-	if verdicts["short_phrase_burst"] {
-		t.Fatal("short_phrase_burst must not be chain capable")
+	// The short-phrase burst is a first-class member of a linked short pair:
+	// declaring it chain capable is what lets two adjacent short important
+	// phrases lower as one overlay with two animations instead of two cards.
+	if !verdicts["short_phrase_burst"] {
+		t.Fatal("short_phrase_burst must be declared chain capable")
+	}
+	if verdicts["short_phrase_editorial_claude_terminal_focus"] {
+		t.Fatal("short_phrase_editorial_claude_terminal_focus must stay standalone")
 	}
 }

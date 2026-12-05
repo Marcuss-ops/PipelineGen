@@ -1,0 +1,26 @@
+{
+  "drive_file_id": "1AKACZhuPczpJjncZ0Gq_54KxR44wAd9G",
+  "name": "video Ex1UOVTg8jE — Hook 05 (23:20–23:32)",
+  "description": "Clip editoriale hook 05 dal video video YouTube Ex1UOVTg8jE, finestra 23:20–23:32.",
+  "tags": [
+    "de-gennaro",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "Ex1UOVTg8jE"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "de-gennaro",
+  "local_subdir": "clips/saggezza/de-gennaro",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "Ex1UOVTg8jE",
+    "clip_start": "23:20",
+    "clip_end": "23:32",
+    "drive_folder": "Clips/Saggezza/De Gennaro",
+    "drive_bytes": "5319701",
+    "metadata_source": "filename_window"
+  }
+}

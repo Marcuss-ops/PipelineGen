@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1zZYcu8uWFCNM9Udupmd_2rBfuJ0xh00A",
+  "name": "Entrare e uscire dal proprio errore",
+  "description": "Clip editoriale «Entrare e uscire dal proprio errore» dal video «RISVEGLIARE LE COSCIENZE! PAOLO CREPET passa dal BSMT!» (wg--mrIqCXo), finestra 23:20–24:16.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "wg--mrIqCXo",
+    "entrare",
+    "uscire",
+    "proprio",
+    "errore"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "wg--mrIqCXo",
+    "clip_start": "23:20",
+    "clip_end": "24:16",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "13735047",
+    "metadata_source": "filename_slug",
+    "filename_slug": "entrare-e-uscire-dal-proprio-errore"
+  }
+}

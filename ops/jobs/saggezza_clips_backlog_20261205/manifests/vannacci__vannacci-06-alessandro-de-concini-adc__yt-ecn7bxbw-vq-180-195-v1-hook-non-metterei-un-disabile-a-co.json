@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1AajwtKcDLHdfy7ugoNj3q-eqnCPgX7fY",
+  "name": "Hook non metterei un disabile a correre",
+  "description": "Clip editoriale «Hook non metterei un disabile a correre» dal video «La SCUOLA del generale VANNACCI» (ecN7BXbw_VQ), finestra 03:00–03:15.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-06-alessandro-de-concini-adc",
+    "ecN7BXbw_VQ",
+    "metterei",
+    "disabile",
+    "correre"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-06-alessandro-de-concini-adc",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "ecN7BXbw_VQ",
+    "clip_start": "03:00",
+    "clip_end": "03:15",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 06 - Alessandro de Concini - ADC",
+    "drive_bytes": "7377292",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-non-metterei-un-disabile-a-correre"
+  }
+}

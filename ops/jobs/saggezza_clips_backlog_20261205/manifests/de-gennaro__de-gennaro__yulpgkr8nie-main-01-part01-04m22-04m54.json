@@ -1,0 +1,26 @@
+{
+  "drive_file_id": "1GVnFSqbIEnghbXtnXt0xe2idXQjhp6Hm",
+  "name": "De Gennaro, l'ultimo caduto di via D'Amelio — Clip 01 (04:22–04:54)",
+  "description": "Clip editoriale main 01 dal video «De Gennaro, l'ultimo caduto di via D'Amelio» (yUlPGkr8NiE), finestra 04:22–04:54.",
+  "tags": [
+    "de-gennaro",
+    "saggezza",
+    "clip_editoriale",
+    "main",
+    "yUlPGkr8NiE"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "de-gennaro",
+  "local_subdir": "clips/saggezza/de-gennaro",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "main",
+    "source_video": "yUlPGkr8NiE",
+    "clip_start": "04:22",
+    "clip_end": "04:54",
+    "drive_folder": "Clips/Saggezza/De Gennaro",
+    "drive_bytes": "6154907",
+    "metadata_source": "filename_window"
+  }
+}

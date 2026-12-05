@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1IejvM8JQfjBFTD9jjcuz-DHDwTVUp_Cq",
+  "name": "Trascuratezza disciplina e approvazione",
+  "description": "Clip editoriale «Trascuratezza disciplina e approvazione» dal video «La Potente Ragione per Cui Devi Curarti Ogni Giorno | Paolo Crepet» (PD9X7oDwdYQ), finestra 08:00–16:40.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "PD9X7oDwdYQ",
+    "trascuratezza",
+    "disciplina",
+    "approvazione"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "PD9X7oDwdYQ",
+    "clip_start": "08:00",
+    "clip_end": "16:40",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "233596009",
+    "metadata_source": "filename_slug",
+    "filename_slug": "trascuratezza-disciplina-e-approvazione"
+  }
+}

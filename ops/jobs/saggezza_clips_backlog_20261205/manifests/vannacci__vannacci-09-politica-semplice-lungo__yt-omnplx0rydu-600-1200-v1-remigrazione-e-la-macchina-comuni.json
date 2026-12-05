@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1C3OGkBHxiaE18YKv1vQF6lerTIVevCBG",
+  "name": "Remigrazione e la macchina comunicativa",
+  "description": "Clip editoriale «Remigrazione e la macchina comunicativa» dal video «VANNACCI A CARTABIANCA L’INTERVISTA COMPLETA AL GENERALE» (oMNPlX0RYDU), finestra 10:00–20:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-09-politica-semplice-lungo",
+    "oMNPlX0RYDU",
+    "remigrazione",
+    "macchina",
+    "comunicativa"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-09-politica-semplice-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "oMNPlX0RYDU",
+    "clip_start": "10:00",
+    "clip_end": "20:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 09 - politica semplice - lungo",
+    "drive_bytes": "300231282",
+    "metadata_source": "filename_slug",
+    "filename_slug": "remigrazione-e-la-macchina-comunicativa"
+  }
+}

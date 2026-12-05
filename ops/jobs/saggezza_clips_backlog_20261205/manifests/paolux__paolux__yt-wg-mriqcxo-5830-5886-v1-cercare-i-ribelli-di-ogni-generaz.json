@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1RUd4UkfZOY9Cc5n0ZG5cHhglKChnzlgb",
+  "name": "Cercare i ribelli di ogni generazione",
+  "description": "Clip editoriale «Cercare i ribelli di ogni generazione» dal video «RISVEGLIARE LE COSCIENZE! PAOLO CREPET passa dal BSMT!» (wg--mrIqCXo), finestra 97:10–98:06.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "wg--mrIqCXo",
+    "cercare",
+    "ribelli",
+    "ogni",
+    "generazione"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "wg--mrIqCXo",
+    "clip_start": "97:10",
+    "clip_end": "98:06",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "16735007",
+    "metadata_source": "filename_slug",
+    "filename_slug": "cercare-i-ribelli-di-ogni-generazione"
+  }
+}

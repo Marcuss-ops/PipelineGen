@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1pfETArCvMQFebFVqp30oNWlKnPJstIHX",
+  "name": "Hook normale non vuol dire maggioranza",
+  "description": "Clip editoriale «Hook normale non vuol dire maggioranza» dal video «INTERVISTA AL GENERALE VANNACCI A DRITTO E ROVESCIO | Le sue parole e il suo punto di vista» (1yZ8qsfPgiY), finestra 16:15–16:30.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-03-politica-semplice",
+    "1yZ8qsfPgiY",
+    "normale",
+    "vuol",
+    "dire",
+    "maggioranza"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-03-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "1yZ8qsfPgiY",
+    "clip_start": "16:15",
+    "clip_end": "16:30",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 03 - politica semplice",
+    "drive_bytes": "8739666",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-normale-non-vuol-dire-maggioranza"
+  }
+}

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -567,6 +568,42 @@ func TestVidRushMaterializationStockOnlyFailsWhenPrimaryCannotBePersisted(t *tes
 	}
 }
 
+func TestVidRushMaterializationCountsOnlyNewDrivePublications(t *testing.T) {
+	registry := NewVidRushAssetProviderRegistry()
+	if err := registry.Register(internetImageMaterializationProviderStub{}); err != nil {
+		t.Fatal(err)
+	}
+	registry.Freeze()
+	processor := newTestMaterializationProcessor(registry, materializationFinalizerStub{})
+	process := func(candidate scriptpkg.SegmentAssetCandidate) int {
+		t.Helper()
+		plan := &scriptpkg.ResolvedGenerationPlan{PromptVersion: "upload-metric-v1", ImagesPerScene: 1}
+		plan.MediaPlan.ProviderPolicy.InternetImages = "enabled"
+		result, err := processor.Process(context.Background(), plan, ProcessInput{VidRushSegments: []scriptpkg.VidRushSegmentResult{{
+			SegmentID: "upload-metric", Text: "a portrait", TextHash: "upload-metric-hash",
+			Assets: scriptpkg.SegmentAssetSelection{Candidates: []scriptpkg.SegmentAssetCandidate{candidate}},
+		}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return result.VidRushSegments[0].Cache.InternetImagesNewUploads
+	}
+	fresh := scriptpkg.SegmentAssetCandidate{
+		AssetID: "fresh-image", Provider: scriptpkg.VidRushProviderInternetImages,
+		SourceURL: "https://images.example/fresh.jpg", RightsStatus: "verified",
+	}
+	if got := process(fresh); got != 1 {
+		t.Fatalf("fresh publication count = %d, want 1", got)
+	}
+	reused := fresh
+	reused.AssetID = "reused-image"
+	reused.SourceURL = "https://images.example/reused.jpg"
+	reused.DriveLink = "https://drive.google.com/file/d/reused-image/view"
+	if got := process(reused); got != 0 {
+		t.Fatalf("reused publication count = %d, want 0", got)
+	}
+}
+
 func TestVidRushMaterializationVerifiesWebImagesBeforeGenerationFallback(t *testing.T) {
 	imageProvider := internetImageMaterializationProviderStub{}
 	generationProvider := &generationMaterializationProviderStub{}
@@ -991,6 +1028,94 @@ func TestVidRushMaterializationStockBoundEntityImagesStayOverlays(t *testing.T) 
 	img := result.UpdatedSpecScene.Scenes[0].Annotations.PrimaryEntities[0].Image
 	if img == nil || img.Status != "resolved" || img.AssetID != "asset-dwayne-overlay" {
 		t.Fatalf("entity overlay binding = %+v, want resolved asset-dwayne-overlay", img)
+	}
+}
+
+type publishingCatalogImageProvider struct{ acquireCalls atomic.Int32 }
+
+func (p *publishingCatalogImageProvider) Name() string {
+	return scriptpkg.VidRushProviderInternetImages
+}
+func (p *publishingCatalogImageProvider) Search(context.Context, scriptports.VidRushSearchRequest) ([]scriptpkg.SegmentAssetCandidate, error) {
+	return nil, nil
+}
+func (p *publishingCatalogImageProvider) Acquire(_ context.Context, candidate scriptpkg.SegmentAssetCandidate) (scriptports.LocalArtifact, error) {
+	p.acquireCalls.Add(1)
+	candidate.AcquisitionStatus = scriptpkg.VidRushStatusAcquired
+	return scriptports.LocalArtifact{
+		Candidate: candidate, LocalPath: "/tmp/catalog-publish.jpg", MIMEType: "image/jpeg",
+		SizeBytes: 10, ContentSHA256: strings.Repeat("a", 64),
+	}, nil
+}
+func (*publishingCatalogImageProvider) Verify(_ context.Context, artifact scriptports.LocalArtifact) (scriptports.VerifiedArtifact, error) {
+	candidate := artifact.Candidate
+	candidate.VerificationStatus = scriptpkg.VidRushStatusVerified
+	candidate.RightsStatus = "verified"
+	return scriptports.VerifiedArtifact{
+		Candidate: candidate, LocalPath: artifact.LocalPath, MIMEType: artifact.MIMEType,
+		SizeBytes: artifact.SizeBytes, ContentSHA256: artifact.ContentSHA256,
+		Width: 1920, Height: 1080, RightsStatus: "verified",
+	}, nil
+}
+
+// A catalog row with a local CAS path but no Drive copy must be published on
+// this run when the caller asked for Drive, never returned as ready with an
+// empty link.
+func TestVidRushMaterializationPublishesCatalogHitWithoutDriveCopy(t *testing.T) {
+	ctx := context.Background()
+	repo := newIntegrationEntityImageCatalog()
+	sourceURL := "https://images.example/michael-jordan/publish.jpg"
+	seedCatalogPerson(t, repo, "Michael Jordan", sourceURL)
+	identity, err := entitycatalog.CanonicalizePersonName("Michael Jordan")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows, err := repo.ListCandidates(ctx, identity.CanonicalEntityID, 10)
+	if err != nil || len(rows) == 0 {
+		t.Fatalf("seeded catalog rows = %v, err = %v", rows, err)
+	}
+	candidateID := rows[0].ID
+	hash := strings.Repeat("a", 64)
+	if err := repo.UpsertMaterialization(ctx, entitycatalog.Materialization{
+		CandidateID: candidateID, AssetID: "cas-only-image", ContentSHA256: hash,
+		Status: entitycatalog.MaterializationStatusMaterialized,
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	provider := &publishingCatalogImageProvider{}
+	registry := NewVidRushAssetProviderRegistry()
+	if err := registry.Register(provider); err != nil {
+		t.Fatal(err)
+	}
+	registry.Freeze()
+	processor := NewVidRushMaterializationProcessorWithCatalog(registry, materializationFinalizerStub{}, nil, repo)
+	plan := &scriptpkg.ResolvedGenerationPlan{ImagesPerScene: 1}
+	plan.MediaPlan.ProviderPolicy.InternetImages = "enabled"
+	plan.MediaPlan.Extraction.EntityImages.UploadToDrive = true
+	result, err := processor.Process(ctx, plan, ProcessInput{VidRushSegments: []scriptpkg.VidRushSegmentResult{{
+		SegmentID: "catalog-publish",
+		Assets: scriptpkg.SegmentAssetSelection{Candidates: []scriptpkg.SegmentAssetCandidate{{
+			AssetID: "cas-only-image", Provider: scriptpkg.VidRushProviderInternetImages,
+			Entity: "Michael Jordan", SourceURL: sourceURL, RightsStatus: "unknown",
+		}}},
+	}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := provider.acquireCalls.Load(); got != 1 {
+		t.Fatalf("acquire calls = %d, want 1 Drive publication attempt", got)
+	}
+	images := result.VidRushSegments[0].Assets.SecondaryImages
+	if len(images) != 1 || images[0].DriveLink == "" || entityImageDriveFileID(images[0]) == "" {
+		t.Fatalf("published catalog image = %+v, want a usable Drive link", images)
+	}
+	materialization, err := repo.GetMaterialization(ctx, candidateID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if materialization.DriveFileID == "" || materialization.DriveLink == "" {
+		t.Fatalf("materialization after publication = %+v, want drive ids", materialization)
 	}
 }
 

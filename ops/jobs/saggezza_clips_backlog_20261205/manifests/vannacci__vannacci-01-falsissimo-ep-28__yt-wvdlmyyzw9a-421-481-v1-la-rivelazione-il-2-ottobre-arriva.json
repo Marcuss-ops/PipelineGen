@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1M5lBDoUyowFLw78Ik2OQYdIqwcFQHFRs",
+  "name": "La rivelazione il 2 ottobre arriva vanna",
+  "description": "Clip editoriale «La rivelazione il 2 ottobre arriva vanna» dal video «FALSISSIMO EP 28 - \"IL VERO GENERALE\" PARTE UNO» (WvDLMyYZW9A), finestra 07:01–08:01.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-01-falsissimo-ep-28",
+    "WvDLMyYZW9A",
+    "rivelazione",
+    "ottobre",
+    "arriva",
+    "vanna"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-01-falsissimo-ep-28",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "WvDLMyYZW9A",
+    "clip_start": "07:01",
+    "clip_end": "08:01",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 01 - FALSISSIMO EP 28",
+    "drive_bytes": "20390836",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-rivelazione-il-2-ottobre-arriva-vanna"
+  }
+}

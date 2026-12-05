@@ -372,7 +372,16 @@ func (p *VidRushMaterializationProcessor) materializeOne(ctx context.Context, pl
 		updated.Assets.Candidates = AppendProviderCandidatesUnique(updated.Assets.Candidates, generated)
 	}
 	materialized := updated.Assets.Candidates
-	updated.Assets.SecondaryImages = selectExactVidRushImages(materialized, imageTarget, plan, updated)
+	selectedImages := selectExactVidRushImages(materialized, imageTarget, plan, updated)
+	// A selected internet image must expose its content address as asset_id:
+	// the discovery-time value is a page title or a file name and is only
+	// retrieval metadata. This is the last surface before the job result and
+	// the audit, so normalize here even when a candidate reached selection
+	// without passing through the merge or binding normalizers.
+	for i := range selectedImages {
+		selectedImages[i] = withStableImageAssetID(selectedImages[i])
+	}
+	updated.Assets.SecondaryImages = selectedImages
 	logVidRushSelectedImages(p.log, segment.SegmentID, updated.Assets.SecondaryImages)
 	updated.Assets.GeneratedImages = filterVidRushGeneratedImages(updated.Assets.SecondaryImages)
 	if imageTarget > 0 && len(updated.Assets.SecondaryImages) != imageTarget {

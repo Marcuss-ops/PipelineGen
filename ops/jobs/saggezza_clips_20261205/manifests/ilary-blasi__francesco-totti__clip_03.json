@@ -1,0 +1,38 @@
+{
+  "drive_file_id": "1zsPuuCzbsEo_H-jpr0ntcD6L7Puo9o0L",
+  "name": "La frase del Gladiatore",
+  "description": "Totti collega il film Il Gladiatore alla Roma e recita la frase che sente sua. Clip editoriale «La frase del Gladiatore» estratto dal video «Belve 11 - Francesco Totti - Video - RaiPlay.mp4» (Francesco Totti), finestra 06:32–06:45. Argomento: Il Gladiatore e la Roma.",
+  "tags": [
+    "francesco-totti",
+    "ilary-blasi",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "gladiatore",
+    "roma",
+    "francesco",
+    "totti",
+    "massimo",
+    "decimo",
+    "meridio"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "ilary-blasi",
+  "local_subdir": "clips/saggezza/ilary-blasi/francesco-totti",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Francesco Totti",
+    "source_video": "Belve 11 - Francesco Totti - Video - RaiPlay.mp4",
+    "clip_index": "03",
+    "clip_start": "06:32",
+    "clip_end": "06:45",
+    "topic": "Il Gladiatore e la Roma",
+    "vector_description": "Francesco Totti; Il Gladiatore; Massimo Decimo Meridio; Nino Banfi; Roma; citazione cinematografica",
+    "drive_folder": "Clips/Saggezza/Ilary Blasi/TottiBelveInterview",
+    "drive_bytes": "15262572",
+    "drive_created": "2026-12-05T10:24:23.903Z",
+    "indice_file": "Ilary Blasi/TottiBelveInterview/indice_clip.txt"
+  }
+}

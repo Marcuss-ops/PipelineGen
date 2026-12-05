@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "19oA6m1kr554ReqhdBs6ACzRIceXMHXSt",
+  "name": "Futuro nazionale consenso e la riserva d",
+  "description": "Clip editoriale «Futuro nazionale consenso e la riserva d» dal video «INTERVISTA A ROBERTO VANNACCI EUROPARLAMENTARE E FONDATORE DEL PARTITO FUTURO NAZIONALE» (dlzbmV1nfGQ), finestra 00:00–10:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-07-newsforce-it-lungo",
+    "dlzbmV1nfGQ",
+    "futuro",
+    "nazionale",
+    "consenso",
+    "riserva"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-07-newsforce-it-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "dlzbmV1nfGQ",
+    "clip_start": "00:00",
+    "clip_end": "10:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 07 - NEWSFORCE-IT - lungo",
+    "drive_bytes": "570655915",
+    "metadata_source": "filename_slug",
+    "filename_slug": "futuro-nazionale-consenso-e-la-riserva-d"
+  }
+}

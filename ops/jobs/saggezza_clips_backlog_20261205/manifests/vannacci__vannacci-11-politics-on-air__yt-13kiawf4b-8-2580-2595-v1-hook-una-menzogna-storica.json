@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1QnCf5onUTvaKNNPtr8qvd0s-3SxSneYE",
+  "name": "Hook una menzogna storica",
+  "description": "Clip editoriale «Hook una menzogna storica» dal video «🔴IL GENERALE VANNACCI AL VERSILIANA FESTIVAL 2025. INTERVISTA DI ALESSANDRO SALLUSTI» (13KIAWf4B_8), finestra 43:00–43:15.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-11-politics-on-air",
+    "13KIAWf4B_8",
+    "menzogna",
+    "storica"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-11-politics-on-air",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "13KIAWf4B_8",
+    "clip_start": "43:00",
+    "clip_end": "43:15",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 11 - Politics On Air",
+    "drive_bytes": "13996696",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook--una-menzogna-storica"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1oz9oFOzMhMUMGnvdKzwsT55L2atQumgf",
+  "name": "Pap massimo marghera e il primo studio",
+  "description": "Clip editoriale «Pap massimo marghera e il primo studio» dal video «Il Fienile Podcast - Episodio 9 - \"Il maestro di vita\" con Paolo Crepet» (MHxuu0-TGJk), finestra 06:20–07:16.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "MHxuu0-TGJk",
+    "massimo",
+    "marghera",
+    "primo",
+    "studio"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "MHxuu0-TGJk",
+    "clip_start": "06:20",
+    "clip_end": "07:16",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "26712159",
+    "metadata_source": "filename_slug",
+    "filename_slug": "pap-massimo-marghera-e-il-primo-studio"
+  }
+}

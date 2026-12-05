@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1Z-i5FHMzLw1tELKtE5dMTuE0qZrSznft",
+  "name": "Sospeso dall esercito per un libro l ese",
+  "description": "Clip editoriale «Sospeso dall esercito per un libro l ese» dal video «ROBERTO VANNACCI, Generale e Presidente di Futuro Nazionale ospite di Roberto Rasia a CLOSE UP» (8IJBRlAJTW4), finestra 21:00–27:39.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-08-close-up-by-telenord-lungo",
+    "8IJBRlAJTW4",
+    "sospeso",
+    "dall",
+    "esercito",
+    "libro"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-08-close-up-by-telenord-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "8IJBRlAJTW4",
+    "clip_start": "21:00",
+    "clip_end": "27:39",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 08 - CLOSE UP by Telenord - lungo",
+    "drive_bytes": "185709055",
+    "metadata_source": "filename_slug",
+    "filename_slug": "sospeso-dall-esercito-per-un-libro-l-ese"
+  }
+}

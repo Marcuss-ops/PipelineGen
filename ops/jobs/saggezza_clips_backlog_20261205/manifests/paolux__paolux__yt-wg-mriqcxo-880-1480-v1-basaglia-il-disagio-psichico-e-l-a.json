@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1VcknBGhPP3y5581Sl3kkiP9zdGR2ipZg",
+  "name": "Basaglia il disagio psichico e l arte di",
+  "description": "Clip editoriale «Basaglia il disagio psichico e l arte di» dal video «RISVEGLIARE LE COSCIENZE! PAOLO CREPET passa dal BSMT!» (wg--mrIqCXo), finestra 14:40–24:40.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "wg--mrIqCXo",
+    "basaglia",
+    "disagio",
+    "psichico",
+    "arte"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "wg--mrIqCXo",
+    "clip_start": "14:40",
+    "clip_end": "24:40",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "172861145",
+    "metadata_source": "filename_slug",
+    "filename_slug": "basaglia-il-disagio-psichico-e-l-arte-di"
+  }
+}

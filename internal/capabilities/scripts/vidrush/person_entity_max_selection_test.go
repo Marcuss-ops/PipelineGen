@@ -2,6 +2,8 @@ package vidrush
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -70,6 +72,7 @@ func personEntityMaxInput(segmentID string, names ...string) ProcessInput {
 // a Drive copy: acquired + verified bytes, a content address and the original
 // locator. Rights stay unknown_allowed, the only value the URL fallback admits.
 func personEntityMaxReadyCandidate(assetID, name, sourceURL string) scriptpkg.SegmentAssetCandidate {
+	sum := sha256.Sum256([]byte(assetID))
 	return scriptpkg.SegmentAssetCandidate{
 		AssetID: assetID, Provider: scriptpkg.VidRushProviderInternetImages,
 		Entity: name, Query: name, SourceURL: sourceURL, Score: 1,
@@ -77,7 +80,7 @@ func personEntityMaxReadyCandidate(assetID, name, sourceURL string) scriptpkg.Se
 		VerifierVersion:    entitycatalog.CandidateVerifierVersion,
 		AcquisitionStatus:  scriptpkg.VidRushStatusAcquired,
 		VerificationStatus: scriptpkg.VidRushStatusVerified,
-		ContentSHA256:      strings.Repeat("a", 64),
+		ContentSHA256:      hex.EncodeToString(sum[:]),
 		RightsStatus:       "unknown_allowed",
 	}
 }

@@ -139,6 +139,7 @@ type attachmentCandidate struct {
 	StartUS    int64
 	DurationUS int64
 	HasImage   bool
+	HasText    bool
 	Params     map[string]any
 }
 
@@ -155,6 +156,12 @@ type derivedAttachmentComposition struct {
 func appendEntityAttachmentComposition(parent, child *capmodel.OverlayPlan, source capmodel.OverlayItem, windowUS int64) error {
 	if parent == nil || child == nil || !child.EditorialCompositionsEnabled {
 		return nil
+	}
+	// A summary host is not an entity: its sidecar needs a child-local rebase
+	// (absolute points cannot survive the clip split). Keep the branches apart
+	// so a summary can never inherit entity attachments.
+	if source.Kind == capmodel.KindSummary {
+		return appendEditorialSummaryComposition(child, parent.EditorialCompositions, source, windowUS)
 	}
 	// Only the compositions that name this item (or one of its segments)
 	// belong to its clip. A child used to inherit every parent composition
@@ -190,6 +197,7 @@ func entityAttachmentCompositions(source capmodel.OverlayItem, windowUS int64) (
 		MemberID: source.ID, SceneID: source.SceneID, Kind: source.Kind,
 		EntityID: source.EntityID, StartUS: 0, DurationUS: windowUS,
 		HasImage: len(source.AssetRefs) > 0 || len(source.ImageLayers) > 0,
+		HasText:  strings.TrimSpace(source.Text) != "",
 		Params:   source.Params,
 	}
 	return buildAttachmentComposition(candidate, windowUS)
@@ -215,6 +223,7 @@ func chainAttachmentCompositions(source capmodel.OverlayItem, windowUS int64) ([
 			Kind: segment.Kind, EntityID: segment.EntityID,
 			StartUS: segment.StartUS, DurationUS: segment.DurationUS,
 			HasImage: len(segment.Assets) > 0 || len(segment.ImageLayers) > 0 || strings.TrimSpace(segment.AssetID) != "",
+			HasText:  strings.TrimSpace(segment.Text) != "",
 			Params:   segment.Params,
 		}
 		compositions, err := buildAttachmentComposition(candidate, windowUS)
@@ -238,7 +247,14 @@ func buildAttachmentComposition(candidate attachmentCandidate, windowUS int64) (
 		return nil, nil
 	}
 	entityID := strings.TrimSpace(candidate.EntityID)
-	if entityID == "" || !candidate.HasImage {
+	if entityID == "" {
+		return nil, nil
+	}
+	// A text-only entity card (no acquired portrait) is still a valid typed
+	// parent: RenderingGen places the value around the card's measured text
+	// box. Image kinds still require their verified image.
+	textParent := candidate.HasText && strings.TrimSpace(candidate.Kind) == string(capmodel.KindEntityCard)
+	if !candidate.HasImage && !textParent {
 		return nil, nil
 	}
 	if candidate.StartUS < 0 || candidate.DurationUS <= 0 || candidate.StartUS+candidate.DurationUS > windowUS {

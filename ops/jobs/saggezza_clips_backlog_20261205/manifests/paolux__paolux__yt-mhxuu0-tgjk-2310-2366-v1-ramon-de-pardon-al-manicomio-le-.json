@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1bBRwH6NezcM2GeHP4kswXmWex6WrLy9Y",
+  "name": "Ramon de pardon al manicomio le carte no",
+  "description": "Clip editoriale «Ramon de pardon al manicomio le carte no» dal video «Il Fienile Podcast - Episodio 9 - \"Il maestro di vita\" con Paolo Crepet» (MHxuu0-TGJk), finestra 38:30–39:26.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "MHxuu0-TGJk",
+    "ramon",
+    "pardon",
+    "manicomio",
+    "carte"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "MHxuu0-TGJk",
+    "clip_start": "38:30",
+    "clip_end": "39:26",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "30190364",
+    "metadata_source": "filename_slug",
+    "filename_slug": "ramon-de-pardon-al-manicomio-le-carte-no"
+  }
+}

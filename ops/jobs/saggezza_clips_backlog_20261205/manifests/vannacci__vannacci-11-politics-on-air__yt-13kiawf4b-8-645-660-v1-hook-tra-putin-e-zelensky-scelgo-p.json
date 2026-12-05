@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1c7GLxzKfHOaxqLY555qZnNaa9NxKU5To",
+  "name": "Hook tra putin e zelensky scelgo putin",
+  "description": "Clip editoriale «Hook tra putin e zelensky scelgo putin» dal video «🔴IL GENERALE VANNACCI AL VERSILIANA FESTIVAL 2025. INTERVISTA DI ALESSANDRO SALLUSTI» (13KIAWf4B_8), finestra 10:45–11:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-11-politics-on-air",
+    "13KIAWf4B_8",
+    "putin",
+    "zelensky",
+    "scelgo"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-11-politics-on-air",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "13KIAWf4B_8",
+    "clip_start": "10:45",
+    "clip_end": "11:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 11 - Politics On Air",
+    "drive_bytes": "6416018",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-tra-putin-e-zelensky-scelgo-putin"
+  }
+}

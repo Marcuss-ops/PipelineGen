@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1fvrmuwEzIoKUAwYNjArKI1dL-NkdsB83",
+  "name": "Troppa biada ammala i cavalli",
+  "description": "Clip editoriale «Troppa biada ammala i cavalli» dal video «RISVEGLIARE LE COSCIENZE! PAOLO CREPET passa dal BSMT!» (wg--mrIqCXo), finestra 31:20–32:16.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "wg--mrIqCXo",
+    "troppa",
+    "biada",
+    "ammala",
+    "cavalli"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "wg--mrIqCXo",
+    "clip_start": "31:20",
+    "clip_end": "32:16",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "18799446",
+    "metadata_source": "filename_slug",
+    "filename_slug": "troppa-biada-ammala-i-cavalli"
+  }
+}

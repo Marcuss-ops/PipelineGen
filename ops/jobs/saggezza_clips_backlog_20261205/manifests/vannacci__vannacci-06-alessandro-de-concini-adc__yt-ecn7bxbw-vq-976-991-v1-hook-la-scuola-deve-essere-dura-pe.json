@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1UW6aHC8WDelzhPmZZ6-AGWOrQk5FV_pc",
+  "name": "Hook la scuola deve essere dura perch l",
+  "description": "Clip editoriale «Hook la scuola deve essere dura perch l» dal video «La SCUOLA del generale VANNACCI» (ecN7BXbw_VQ), finestra 16:16–16:31.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-06-alessandro-de-concini-adc",
+    "ecN7BXbw_VQ",
+    "scuola",
+    "deve",
+    "dura",
+    "perch"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-06-alessandro-de-concini-adc",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "ecN7BXbw_VQ",
+    "clip_start": "16:16",
+    "clip_end": "16:31",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 06 - Alessandro de Concini - ADC",
+    "drive_bytes": "7390187",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-la-scuola-deve-essere-dura-perch-l"
+  }
+}

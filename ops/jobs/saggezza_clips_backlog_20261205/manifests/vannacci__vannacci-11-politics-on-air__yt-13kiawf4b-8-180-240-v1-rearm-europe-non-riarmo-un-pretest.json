@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1tjWbFa2LE79pGvSp2WGg5UzdG-rHs-lw",
+  "name": "Rearm europe non riarmo un pretesto",
+  "description": "Clip editoriale «Rearm europe non riarmo un pretesto» dal video «🔴IL GENERALE VANNACCI AL VERSILIANA FESTIVAL 2025. INTERVISTA DI ALESSANDRO SALLUSTI» (13KIAWf4B_8), finestra 03:00–04:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-11-politics-on-air",
+    "13KIAWf4B_8",
+    "rearm",
+    "europe",
+    "riarmo",
+    "pretesto"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-11-politics-on-air",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "13KIAWf4B_8",
+    "clip_start": "03:00",
+    "clip_end": "04:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 11 - Politics On Air",
+    "drive_bytes": "22847354",
+    "metadata_source": "filename_slug",
+    "filename_slug": "rearm-europe-non--riarmo--un-pretesto"
+  }
+}

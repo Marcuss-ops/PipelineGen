@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "12qr3WlRgzAvnCHF1UQA7ouXk4OL-69M7",
+  "name": "La bistecca e il capo della psichiatria",
+  "description": "Clip editoriale «La bistecca e il capo della psichiatria» dal video «Il Fienile Podcast - Episodio 9 - \"Il maestro di vita\" con Paolo Crepet» (MHxuu0-TGJk), finestra 24:20–25:16.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "MHxuu0-TGJk",
+    "bistecca",
+    "capo",
+    "psichiatria"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "MHxuu0-TGJk",
+    "clip_start": "24:20",
+    "clip_end": "25:16",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "30537810",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-bistecca-e-il-capo-della-psichiatria"
+  }
+}

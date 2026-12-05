@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1SKwt710ObeiKvQIcCTIG02TVStG941x-",
+  "name": "Empatia autorit e autonomia ci che tog",
+  "description": "Clip editoriale «Empatia autorit e autonomia ci che tog» dal video «Luca Sommi intervista Paolo Crepet» (eFvWKqU7KL4), finestra 16:40–24:40.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "eFvWKqU7KL4",
+    "empatia",
+    "autorit",
+    "autonomia"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "eFvWKqU7KL4",
+    "clip_start": "16:40",
+    "clip_end": "24:40",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "345370272",
+    "metadata_source": "filename_slug",
+    "filename_slug": "empatia-autorit-e-autonomia-ci-che-tog"
+  }
+}

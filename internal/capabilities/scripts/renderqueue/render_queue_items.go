@@ -215,6 +215,13 @@ func separateOverlayItemPlan(parent capmodel.OverlayPlan, source capmodel.Overla
 		}
 		source.MotionParams["enter_frames"] = entrance
 	}
+	if source.Kind == capmodel.KindSummary {
+		// The host exists only to give the summary sidecar a clip. RenderingGen
+		// skips the host and expands the rebased points, so the clip must cover
+		// the whole summary window instead of the 5s single-item cap.
+		targetUS = durationUS
+		maxDurationUS = durationUS
+	}
 	if source.Map != nil {
 		// The planner certifies a map window long enough for its camera and all
 		// per-pin spoken timing. Preserve that window in the child render; a

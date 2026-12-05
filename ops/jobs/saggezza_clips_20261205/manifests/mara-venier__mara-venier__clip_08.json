@@ -1,0 +1,37 @@
+{
+  "drive_file_id": "1Ri7SICydVVTW9nUAY3M3jI7t03Kaa9e3",
+  "name": "A Roma per chiedere la separazione",
+  "description": "Racconta il trasferimento a Roma per separarsi e l’inizio inatteso della carriera cinematografica. Clip editoriale «A Roma per chiedere la separazione» estratto dal video «Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4» (Mara Venier), finestra 16:16–16:31. Argomento: L’arrivo a Roma.",
+  "tags": [
+    "mara-venier",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "arrivo",
+    "roma",
+    "mara",
+    "venier",
+    "separazione",
+    "primo",
+    "marito"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "mara-venier",
+  "local_subdir": "clips/saggezza/mara-venier/mara-venier",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Mara Venier",
+    "source_video": "Belve 7 - Mara Venier - 19112024 - Video - RaiPlay.mp4",
+    "clip_index": "08",
+    "clip_start": "16:16",
+    "clip_end": "16:31",
+    "topic": "L’arrivo a Roma",
+    "vector_description": "Mara Venier; Roma; separazione; primo marito; cinema; provino; carriera d’attrice",
+    "drive_folder": "Clips/Saggezza/Mara Venier",
+    "drive_bytes": "20186585",
+    "drive_created": "2026-12-05T10:28:36.592Z",
+    "indice_file": "Mara Venier/indice_clip.txt"
+  }
+}

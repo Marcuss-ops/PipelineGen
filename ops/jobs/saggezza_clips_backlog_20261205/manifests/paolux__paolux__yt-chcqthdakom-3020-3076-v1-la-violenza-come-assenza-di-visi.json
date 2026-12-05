@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1xW1__tPAOrgZy80kx0_urhOS0KFG373k",
+  "name": "La violenza come assenza di visione",
+  "description": "Clip editoriale «La violenza come assenza di visione» dal video «PAOLO CREPET: DALLA CASA NEL BOSCO ALL’INTELLIGENZA ARTIFICIALE» (cHCQTHdAkOM), finestra 50:20–51:16.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "cHCQTHdAkOM",
+    "violenza",
+    "assenza",
+    "visione"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "cHCQTHdAkOM",
+    "clip_start": "50:20",
+    "clip_end": "51:16",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "25703112",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-violenza-come-assenza-di-visione"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1TT6CG-IiIlaxJeT6wKHnkII3MKaxJABd",
+  "name": "Hook non si seleziona per il colore dell",
+  "description": "Clip editoriale «Hook non si seleziona per il colore dell» dal video «Vannacci: la remigrazione fa paura alla sinistra? | La politica al contrario - Ep.14» (DPjFqKlQecQ), finestra 18:20–18:35.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-10-galt-media",
+    "DPjFqKlQecQ",
+    "seleziona",
+    "colore",
+    "dell"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-10-galt-media",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "DPjFqKlQecQ",
+    "clip_start": "18:20",
+    "clip_end": "18:35",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 10 - Galt Media",
+    "drive_bytes": "7420805",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-non-si-seleziona-per-il-colore-dell"
+  }
+}

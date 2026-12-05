@@ -3,6 +3,7 @@ package vidrush
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters/imagegate"
@@ -44,14 +45,17 @@ func TestOptionalEntityImageScorerOffSkipsVLM(t *testing.T) {
 		t.Fatalf("expected 0 VLM calls in off mode, got %d", vlm.calls)
 	}
 	if got[0].SemanticStatus != entitycatalog.CandidateSemanticAccepted || !imagegate.ReusablePersonImageVerdict(got[0]) {
-		t.Fatalf("expected deterministic acceptance for candidate 0, got %+v", got[0])
+		t.Fatalf("vlm off must accept the deterministic verdict, got %+v", got[0])
+	}
+	if got[0].SemanticScore != 0.75 || !strings.Contains(got[0].QualityReason, "deterministic identity verification confirmed") {
+		t.Fatalf("deterministic verdict must carry its floor score and reason, got %+v", got[0])
 	}
 	if got[1].SemanticStatus != entitycatalog.CandidateSemanticRejected {
 		t.Fatalf("expected rejected candidate to stay rejected, got %+v", got[1])
 	}
 }
 
-func TestOptionalEntityImageScorerOptionalSkipsVLMForWikipediaAndFallsBackOnError(t *testing.T) {
+func TestOptionalEntityImageScorerSendsWikipediaToVLMAndMarksFallbackUnverified(t *testing.T) {
 	vlm := &stubVLMRecorder{err: errors.New("context deadline exceeded")}
 	scorer := NewOptionalEntityImageScorer("optional", vlm)
 
@@ -64,13 +68,12 @@ func TestOptionalEntityImageScorerOptionalSkipsVLMForWikipediaAndFallsBackOnErro
 		t.Fatalf("unexpected error: %v", err)
 	}
 	if vlm.calls != 1 {
-		t.Fatalf("expected 1 VLM call (only for non-wikipedia candidate), got %d", vlm.calls)
+		t.Fatalf("expected 1 VLM call for the whole batch, got %d", vlm.calls)
 	}
-	if got[0].SemanticStatus != entitycatalog.CandidateSemanticAccepted || !imagegate.ReusablePersonImageVerdict(got[0]) {
-		t.Fatalf("expected wikipedia candidate accepted deterministically, got %+v", got[0])
-	}
-	if got[1].SemanticStatus != entitycatalog.CandidateSemanticAccepted || !imagegate.ReusablePersonImageVerdict(got[1]) {
-		t.Fatalf("expected fallback acceptance on VLM error, got %+v", got[1])
+	for i, candidate := range got {
+		if candidate.SemanticStatus != entitycatalog.CandidateSemanticUnknown || imagegate.ReusablePersonImageVerdict(candidate) {
+			t.Fatalf("VLM error must leave candidate %d unverified, got %+v", i, candidate)
+		}
 	}
 }
 

@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1pOIB6H5UKGWpKjJoAmDBxMreO0lyUeY_",
+  "name": "Dalle promesse agli impegni la campagna",
+  "description": "Clip editoriale «Dalle promesse agli impegni la campagna» dal video «ROBERTO VANNACCI, Generale e Presidente di Futuro Nazionale ospite di Roberto Rasia a CLOSE UP» (8IJBRlAJTW4), finestra 11:00–21:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-08-close-up-by-telenord-lungo",
+    "8IJBRlAJTW4",
+    "dalle",
+    "promesse",
+    "impegni",
+    "campagna"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-08-close-up-by-telenord-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "8IJBRlAJTW4",
+    "clip_start": "11:00",
+    "clip_end": "21:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 08 - CLOSE UP by Telenord - lungo",
+    "drive_bytes": "274669485",
+    "metadata_source": "filename_slug",
+    "filename_slug": "dalle-promesse-agli-impegni-la-campagna"
+  }
+}

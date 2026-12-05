@@ -1,0 +1,38 @@
+{
+  "drive_file_id": "1B8gdSws1YW4vjofAFoRE0iR3wjd9_Z1Z",
+  "name": "La “finta” donna italiana",
+  "description": "Rilegge una critica che la descriveva come una figura televisiva artificiosa e ricorda il successivo successo a Sanremo. Clip editoriale «La “finta” donna italiana» estratto dal video «Belve 6 - Antonella Clerici - 23042024 - Video - RaiPlay.mp4» (Antonella Clerici), finestra 06:15–06:30. Argomento: Critiche e Sanremo.",
+  "tags": [
+    "antonella-clerici",
+    "clerici",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "critiche",
+    "sanremo",
+    "antonella",
+    "critica",
+    "televisiva",
+    "stereotipo",
+    "donna"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "clerici",
+  "local_subdir": "clips/saggezza/clerici/antonella-clerici",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Antonella Clerici",
+    "source_video": "Belve 6 - Antonella Clerici - 23042024 - Video - RaiPlay.mp4",
+    "clip_index": "03",
+    "clip_start": "06:15",
+    "clip_end": "06:30",
+    "topic": "Critiche e Sanremo",
+    "vector_description": "Antonella Clerici; critica televisiva; stereotipo; donna italiana; Festival di Sanremo; riscatto professionale",
+    "drive_folder": "Clips/Saggezza/Clerici",
+    "drive_bytes": "16979472",
+    "drive_created": "2026-12-05T10:14:39.255Z",
+    "indice_file": "Clerici/indice_clip.txt"
+  }
+}

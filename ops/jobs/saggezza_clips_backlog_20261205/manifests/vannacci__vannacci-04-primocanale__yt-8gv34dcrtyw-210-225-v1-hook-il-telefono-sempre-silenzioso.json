@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1utdtsR_ne3Z62yXAzf60yxLKaPbwRFib",
+  "name": "Hook il telefono sempre silenzioso",
+  "description": "Clip editoriale «Hook il telefono sempre silenzioso» dal video «Intervista a Roberto Vannacci del 04-10-2026» (8gv34dcRtyw), finestra 03:30–03:45.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-04-primocanale",
+    "8gv34dcRtyw",
+    "telefono",
+    "sempre",
+    "silenzioso"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-04-primocanale",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "8gv34dcRtyw",
+    "clip_start": "03:30",
+    "clip_end": "03:45",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 04 - Primocanale",
+    "drive_bytes": "10722893",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-il-telefono--sempre-silenzioso"
+  }
+}

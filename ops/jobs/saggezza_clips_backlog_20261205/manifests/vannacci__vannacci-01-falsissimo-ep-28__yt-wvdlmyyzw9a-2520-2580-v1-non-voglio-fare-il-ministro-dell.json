@@ -1,0 +1,33 @@
+{
+  "drive_file_id": "1KFv5nB9nnIpwHo3lDwwuovG39Pwz05Wa",
+  "name": "Non voglio fare il ministro dell interno",
+  "description": "Clip editoriale «Non voglio fare il ministro dell interno» dal video «FALSISSIMO EP 28 - \"IL VERO GENERALE\" PARTE UNO» (WvDLMyYZW9A), finestra 42:00–43:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-01-falsissimo-ep-28",
+    "WvDLMyYZW9A",
+    "voglio",
+    "fare",
+    "ministro",
+    "dell",
+    "interno"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-01-falsissimo-ep-28",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "WvDLMyYZW9A",
+    "clip_start": "42:00",
+    "clip_end": "43:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 01 - FALSISSIMO EP 28",
+    "drive_bytes": "43065497",
+    "metadata_source": "filename_slug",
+    "filename_slug": "non-voglio-fare-il-ministro-dell-interno"
+  }
+}

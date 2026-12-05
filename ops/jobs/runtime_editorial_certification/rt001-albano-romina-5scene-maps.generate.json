@@ -1,0 +1,136 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "rt001-albano-romina-5scene",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "rt001-albano-romina-5scene",
+      "project": "runtime-editorial-certification",
+      "title": "Al Bano e Romina Power — certificazione editoriale in cinque scene",
+      "language": "it",
+      "tone": "documentario musicale, caldo, umano e accurato",
+      "style": "Scrivi in italiano un documentario musicale in cinque scene cronologiche. Ogni scena deve essere un unico paragrafo narrativo in prosa, senza titoli, elenchi o intestazioni. Usa solo i fatti presenti nel source_text della scena: non inventare nomi, date, luoghi, cifre o citazioni. Non mettere frasi tra virgolette in bocca ai protagonisti; i titoli delle canzoni si citano come titoli. Mantieni ogni titolo proprio (canzone, programma TV, film, album) esattamente come compare nel source_text, senza parafrasarlo: \"Per tutta la vita\" non può diventare \"la vita\". Se il source_text cita un titolo inglese e la sua versione italiana, riporta entrambi i titoli: quello inglese va scritto identico. Nomina i protagonisti della scena con il nome fornito nel source_text. Tratta la scomparsa di Ylenia con sobrietà assoluta: solo i fatti, nessuna ipotesi. Ogni scena deve avere tra 80 e 140 parole.",
+      "source": {
+        "type": "text",
+        "topic": "La storia artistica e umana di Al Bano e Romina Power: dall'incontro sul set di Nel sole alla reunion artistica di Mosca",
+        "source_text": "Cinque scene cronologiche sulla storia di Al Bano e Romina Power: gli inizi e l'incontro; il matrimonio e la famiglia; Felicità e il successo a Sanremo; Ylenia e il periodo difficile; il ritorno sul palco."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 550,
+        "min_words": 400,
+        "single_scene": false,
+        "guidelines": "Scrivi esattamente cinque scene cronologiche in italiano, ognuna tra 80 e 140 parole (target 110). Ogni scena è un unico paragrafo in prosa e deve contenere i fatti elencati nel proprio source_text, senza aggiungerne altri. Mantieni l'ordine delle scene e non ripetere nelle scene successive ciò che è già stato raccontato. Non inventare citazioni.",
+        "segments": [
+          {
+            "id": "scene-1-incontro",
+            "kind": "narration",
+            "topic": "Gli inizi e l'incontro sul set di Nel sole",
+            "source_text": "Albano Carrisi nasce il 20 maggio 1943 a Cellino San Marco, in provincia di Brindisi, in una famiglia di contadini. Nel 1967 la canzone Nel sole vende più di un milione e mezzo di copie e diventa un film: Al Bano è il protagonista. Per il ruolo femminile viene scelta Romina Power, nata a Los Angeles il 2 ottobre 1951, figlia dell'attore Tyrone Power e di Linda Christian. Sul set si incontrano e si innamorano. Nel 1969 Al Bano scrive Acqua di mare per Romina; nel 1970 registrano insieme Storia di due innamorati. Il 26 luglio 1970 si sposano a Cellino San Marco.",
+            "target_words": 110,
+            "min_words": 80,
+            "max_words": 140
+          },
+          {
+            "id": "scene-2-matrimonio",
+            "kind": "narration",
+            "topic": "Il matrimonio, la famiglia e il primo album del duo",
+            "source_text": "Dopo il matrimonio del 1970 nasce la prima figlia, Ylenia Maria Sole. Nel 1973 nasce il secondogenito Yari. Nel 1974 i due fondano una propria casa discografica, la Libra, per controllare la propria musica. Nel 1975 esce Dialogo (Atto 1), il primo album firmato insieme. Nel 1976 l'Italia li manda all'Eurovision Song Contest con We'll Live It All Again, la versione inglese di Noi lo rivivremo di nuovo: chiudono settimi, ma in Francia arrivano secondi. Nel 1980 partecipano al Festival mondiale della canzone di Tokyo con Amarci è e ricevono il premio Kawakami. Nel novembre 1981 Sharazan conquista il primo posto nelle classifiche di molti paesi europei e dell'America Latina.",
+            "target_words": 110,
+            "min_words": 80,
+            "max_words": 140
+          },
+          {
+            "id": "scene-3-sanremo",
+            "kind": "narration",
+            "topic": "Felicità, la vittoria a Sanremo 1984 e gli anni d'oro",
+            "source_text": "Al Festival di Sanremo del 1982 Al Bano e Romina Power presentano Felicità e arrivano secondi, dietro Storie di tutti i giorni di Riccardo Fogli. Il brano diventa la loro canzone simbolo e vende milioni di copie. Nel 1984 tornano a Sanremo e vincono con Ci sarà. Nel 1985 rappresentano di nuovo l'Italia all'Eurovision con Magic, Oh Magic e chiudono settimi. Sempre nel 1985 nasce la terza figlia, Cristèl, e i due girano Magic White Night in Unione Sovietica, dove sono amatissimi. Nel 1987 nasce la quarta figlia, Romina Jr. Jolanda, e Nostalgia canaglia arriva terza a Sanremo.",
+            "target_words": 110,
+            "min_words": 80,
+            "max_words": 140
+          },
+          {
+            "id": "scene-4-ylenia",
+            "kind": "narration",
+            "topic": "La scomparsa di Ylenia e la fine della collaborazione artistica",
+            "source_text": "Tra il 31 dicembre 1993 e il 1 gennaio 1994 Ylenia Carrisi, ventitré anni, scompare a New Orleans: il caso resta irrisolto. La famiglia non ha mai smesso di cercarla. I genitori vivono il dolore in modo diverso: Al Bano ne parla pubblicamente, Romina Power preferisce la dimensione privata. Nel 1995 la collaborazione artistica si chiude. L'ultima esibizione insieme è al Maracanã di Rio de Janeiro, davanti a Papa Giovanni Paolo II. Tra il 1998 e il 1999 arriva la separazione legale, dopo ventinove anni di matrimonio; il divorzio sarà pronunciato nel 2012. Romina conduce Per tutta la vita con Fabrizio Frizzi e si dedica alla pittura.",
+            "target_words": 110,
+            "min_words": 80,
+            "max_words": 140
+          },
+          {
+            "id": "scene-5-ritorno",
+            "kind": "narration",
+            "topic": "Il divorzio, la reunion artistica a Mosca e l'eredità musicale",
+            "source_text": "Nel 2012 il divorzio chiude formalmente la storia coniugale. Nel 2013, per i settant'anni di Al Bano, lui e Romina Power tornano a cantare insieme a Mosca, alla Crocus Hall: è la prima esibizione comune dopo circa quindici anni. Da lì ripartono tournée, programmi televisivi e ospitate. Al Bano vive a Cellino San Marco, tra la tenuta e l'azienda agricola. Romina divide la vita tra gli Stati Uniti e la Puglia, tra la pittura, l'apicoltura e la memoria della figlia. Secondo le stime la loro discografia supera i centocinquanta milioni di dischi venduti. Felicità, Ci sarà, Sharazan e Nostalgia canaglia continuano a essere cantate da generazioni diverse.",
+            "target_words": 110,
+            "min_words": 80,
+            "max_words": 140
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 6,
+          "max_image_queries_per_segment": 1,
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 1,
+            "upload_to_drive": true
+          }
+        },
+        "planner": {
+          "candidate_limit": 3
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

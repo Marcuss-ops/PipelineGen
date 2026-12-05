@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1FR4jCYhDNqVTWsjRfSCPrT87up2rDMXx",
+  "name": "Il telefono con meloni sempre silenzio",
+  "description": "Clip editoriale «Il telefono con meloni sempre silenzio» dal video «Intervista a Roberto Vannacci del 04-10-2026» (8gv34dcRtyw), finestra 03:01–04:01.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-04-primocanale",
+    "8gv34dcRtyw",
+    "telefono",
+    "meloni",
+    "sempre",
+    "silenzio"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-04-primocanale",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "8gv34dcRtyw",
+    "clip_start": "03:01",
+    "clip_end": "04:01",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 04 - Primocanale",
+    "drive_bytes": "40963303",
+    "metadata_source": "filename_slug",
+    "filename_slug": "il-telefono-con-meloni--sempre-silenzio"
+  }
+}

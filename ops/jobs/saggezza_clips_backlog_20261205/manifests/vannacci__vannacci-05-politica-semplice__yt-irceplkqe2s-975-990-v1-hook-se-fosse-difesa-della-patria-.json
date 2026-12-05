@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1fAUaLa9qSqqdKlu17S30pgHDusdTxq_1",
+  "name": "Hook se fosse difesa della patria andrem",
+  "description": "Clip editoriale «Hook se fosse difesa della patria andrem» dal video «VANNACCI A PORTA A PORTA: L’INTERVISTA COMPLETA CON BRUNO VESPA» (iRceplkQe2s), finestra 16:15–16:30.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-05-politica-semplice",
+    "iRceplkQe2s",
+    "fosse",
+    "difesa",
+    "patria",
+    "andrem"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-05-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "iRceplkQe2s",
+    "clip_start": "16:15",
+    "clip_end": "16:30",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 05 - politica semplice",
+    "drive_bytes": "8988408",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-se-fosse-difesa-della-patria-andrem"
+  }
+}

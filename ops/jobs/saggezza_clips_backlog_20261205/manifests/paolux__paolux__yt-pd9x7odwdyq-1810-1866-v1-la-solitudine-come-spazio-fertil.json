@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1lqUta6WigDT8vdXtaO-bX2enmpHTpTNd",
+  "name": "La solitudine come spazio fertile",
+  "description": "Clip editoriale «La solitudine come spazio fertile» dal video «La Potente Ragione per Cui Devi Curarti Ogni Giorno | Paolo Crepet» (PD9X7oDwdYQ), finestra 30:10–31:06.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "PD9X7oDwdYQ",
+    "solitudine",
+    "spazio",
+    "fertile"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "PD9X7oDwdYQ",
+    "clip_start": "30:10",
+    "clip_end": "31:06",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "15940090",
+    "metadata_source": "filename_slug",
+    "filename_slug": "la-solitudine-come-spazio-fertile"
+  }
+}

@@ -7,6 +7,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/images"
 	scriptadapters "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"go.uber.org/zap"
 )
@@ -58,7 +59,8 @@ func TestInternetImageSearchAdapter_ReusesDurableDatabaseImageBeforeProvider(t *
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(got) != 1 || got[0].AssetID != "db-cena" || got[0].DriveLink == "" {
+	wantID := digest.SHA256Bytes([]byte("https://images.example/cena.jpg"))
+	if len(got) != 1 || got[0].AssetID != wantID || got[0].SourceURL != "https://images.example/cena.jpg" || got[0].DriveLink == "" {
 		t.Fatalf("reused candidates = %+v, want durable DB image", got)
 	}
 	if fixture.lookupCalls != 1 || fixture.searchCalls != 0 {
@@ -89,7 +91,8 @@ func TestInternetImageSearchAdapter_ForceRefreshSkipsDurableDatabaseReuse(t *tes
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(got) != 1 || got[0].AssetID != "web-fresh" {
+	wantID := digest.SHA256Bytes([]byte("https://images.example/fresh.jpg"))
+	if len(got) != 1 || got[0].AssetID != wantID || got[0].SourceURL != "https://images.example/fresh.jpg" {
 		t.Fatalf("refresh candidates = %+v, want live provider rows, never the durable index", got)
 	}
 	if fixture.lookupCalls != 0 || fixture.searchCalls != 1 {
@@ -111,7 +114,8 @@ func TestInternetImageSearchAdapter_FallsBackWhenDatabaseHasNoDurableImage(t *te
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(got) != 1 || got[0].AssetID != "web-cena" {
+	wantID := digest.SHA256Bytes([]byte("https://images.example/web-cena.jpg"))
+	if len(got) != 1 || got[0].AssetID != wantID || got[0].SourceURL != "https://images.example/web-cena.jpg" {
 		t.Fatalf("fallback candidates = %+v, want provider image", got)
 	}
 	if fixture.lookupCalls != 1 || fixture.searchCalls != 1 {
@@ -130,7 +134,8 @@ func TestInternetImageSearchAdapter_FallsBackToSearXNGWhenDuckDuckGoIsEmpty(t *t
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(got) != 1 || got[0].AssetID != "searx-archive" || got[0].Provider != "internet_images" {
+	wantID := digest.SHA256Bytes([]byte("https://images.example/archive.jpg"))
+	if len(got) != 1 || got[0].AssetID != wantID || got[0].SourceURL != "https://images.example/archive.jpg" || got[0].Provider != "internet_images" {
 		t.Fatalf("fallback candidates = %+v, want SearXNG archive candidate", got)
 	}
 	if fixture.searchCalls != 2 {
@@ -312,7 +317,9 @@ func TestInternetImageSearchAdapter_AddsSearXNGAlternativesForNonemptyContextSea
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(got) != 2 || got[0].AssetID != "searx-original" || got[1].AssetID != "ddg-thumb" {
+	wantOriginal := digest.SHA256Bytes([]byte("https://images.example/original.jpg"))
+	wantThumb := digest.SHA256Bytes([]byte("https://images.example/thumb.jpg"))
+	if len(got) != 2 || got[0].AssetID != wantOriginal || got[1].AssetID != wantThumb {
 		t.Fatalf("merged context candidates = %+v, want SearXNG and DDG interleaved so both survive fanout limit", got)
 	}
 	if fixture.searchCalls != 2 {

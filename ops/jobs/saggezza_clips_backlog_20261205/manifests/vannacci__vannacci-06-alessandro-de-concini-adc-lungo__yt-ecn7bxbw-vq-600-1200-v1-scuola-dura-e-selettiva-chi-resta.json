@@ -1,0 +1,33 @@
+{
+  "drive_file_id": "1l7cTURBdSApM_pfdTizVY6XXNKpj7R8C",
+  "name": "Scuola dura e selettiva chi resta indiet",
+  "description": "Clip editoriale «Scuola dura e selettiva chi resta indiet» dal video «La SCUOLA del generale VANNACCI» (ecN7BXbw_VQ), finestra 10:00–20:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-06-alessandro-de-concini-adc-lungo",
+    "ecN7BXbw_VQ",
+    "scuola",
+    "dura",
+    "selettiva",
+    "resta",
+    "indiet"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-06-alessandro-de-concini-adc-lungo",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "ecN7BXbw_VQ",
+    "clip_start": "10:00",
+    "clip_end": "20:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 06 - Alessandro de Concini - ADC - lungo",
+    "drive_bytes": "344650093",
+    "metadata_source": "filename_slug",
+    "filename_slug": "scuola-dura-e-selettiva-chi-resta-indiet"
+  }
+}

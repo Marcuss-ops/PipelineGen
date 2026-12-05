@@ -355,6 +355,28 @@ func TestEntityAttachmentCompositionSkipsUnrenderableParents(t *testing.T) {
 	}
 }
 
+// A text-only entity card is a typed parent even without an acquired portrait:
+// the renderer places the value around the card's measured text box.
+func TestEntityAttachmentCompositionSupportsTextEntityCard(t *testing.T) {
+	item := attachmentEntityPlan().Items[0]
+	item.Kind = string(capmodel.KindEntityCard)
+	item.TemplateID = "PERSON"
+	item.Text = "2025 Donald Trump"
+	item.AssetRefs = nil
+	item.ImageLayers = nil
+	compositions, err := entityAttachmentCompositions(item, 4_000_000)
+	if err != nil {
+		t.Fatalf("text entity attachment composition: %v", err)
+	}
+	if len(compositions) != 1 {
+		t.Fatalf("a text entity card with a folded date must emit one sidecar, got %d", len(compositions))
+	}
+	composition := decodeAttachmentComposition(t, compositions[0].Raw)
+	if composition.Members[0].EntityID != "person:tim-cook" || len(composition.Members[0].Attachments) != 1 {
+		t.Fatalf("text entity sidecar lost its identity or attachment: %+v", composition.Members[0])
+	}
+}
+
 func TestEntityAttachmentCompositionFailsClosedOnUnsupportedAttachments(t *testing.T) {
 	for name, attachment := range map[string]map[string]any{
 		"caption role":        {"role": "caption", "value": "caption"},

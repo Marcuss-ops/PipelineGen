@@ -254,6 +254,12 @@ func normalizeVidRushCandidate(candidate scriptpkg.SegmentAssetCandidate, segmen
 	}
 	candidate.Provider = strings.TrimSpace(candidate.Provider)
 	candidate.AssetID = strings.TrimSpace(candidate.AssetID)
+	// A provider/catalog image id is often a page title or a file name:
+	// retrieval metadata, not a stable identity. Once the bytes carry a
+	// content digest, the digest is the asset identity the ledger, the audit
+	// and the catalog join use. New discoveries get this at search time;
+	// this covers catalog-reused rows whose stored id predates the rule.
+	candidate = withStableImageAssetID(candidate)
 	candidate.Entity = strings.TrimSpace(candidate.Entity)
 	if strings.TrimSpace(candidate.EntityID) == "" {
 		identity := candidate.Entity
@@ -266,6 +272,42 @@ func normalizeVidRushCandidate(candidate scriptpkg.SegmentAssetCandidate, segmen
 		candidate.EntityID = "entity:" + provenanceSlug(identity)
 	}
 	return candidate, candidate.AssetID != "" && candidate.Provider != ""
+}
+
+// withStableImageAssetID rewrites an internet image's retrieval id (a page
+// title, a file name) to its content address once the bytes have a digest.
+// The digest is the one identity the ledger, the audit and the catalog join
+// agree on, so every surface must expose it, not only freshly merged hits.
+func withStableImageAssetID(candidate scriptpkg.SegmentAssetCandidate) scriptpkg.SegmentAssetCandidate {
+	if strings.EqualFold(strings.TrimSpace(candidate.Provider), scriptpkg.VidRushProviderInternetImages) &&
+		isValidContentDigest(candidate.ContentSHA256) && !isStableImageAssetID(candidate.AssetID) {
+		candidate.AssetID = strings.ToLower(strings.TrimSpace(candidate.ContentSHA256))
+	}
+	return candidate
+}
+
+func isValidContentDigest(value string) bool {
+	value = strings.TrimSpace(value)
+	if len(value) != 64 {
+		return false
+	}
+	for _, r := range value {
+		if (r < '0' || r > '9') && (r < 'a' || r > 'f') && (r < 'A' || r > 'F') {
+			return false
+		}
+	}
+	return true
+}
+
+func isStableImageAssetID(value string) bool {
+	value = strings.ToLower(strings.TrimSpace(value))
+	if isValidContentDigest(value) {
+		return true
+	}
+	if strings.HasPrefix(value, "entity-image-") || strings.HasPrefix(value, "person:") {
+		return true
+	}
+	return false
 }
 
 func firstSegmentAssetQuery(segment scriptpkg.VidRushSegmentResult) string {

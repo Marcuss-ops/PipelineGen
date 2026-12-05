@@ -1,0 +1,28 @@
+{
+  "drive_file_id": "12RxwAN41bQQYXQ5VPRrS07k-5_PFM1YH",
+  "name": "Verify gpu 60s",
+  "description": "Clip editoriale «Verify gpu 60s» dal video «Intervista a Roberto Vannacci del 04-10-2026» (8gv34dcRtyw), finestra 00:30–01:30.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "8gv34dcRtyw",
+    "verify"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "8gv34dcRtyw",
+    "clip_start": "00:30",
+    "clip_end": "01:30",
+    "drive_folder": "Clips/Saggezza/Vannacci",
+    "drive_bytes": "39295067",
+    "metadata_source": "filename_slug",
+    "filename_slug": "verify-gpu-60s"
+  }
+}

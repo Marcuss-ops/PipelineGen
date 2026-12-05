@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1FJbtR1n0AX3CHqheSdqjtoC-f9YZ6imv",
+  "name": "Le due misure illegale a vita e uscita d",
+  "description": "Clip editoriale «Le due misure illegale a vita e uscita d» dal video «Intervista a Roberto Vannacci del 04-10-2026» (8gv34dcRtyw), finestra 19:02–20:01.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-04-primocanale",
+    "8gv34dcRtyw",
+    "misure",
+    "illegale",
+    "vita",
+    "uscita"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-04-primocanale",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "8gv34dcRtyw",
+    "clip_start": "19:02",
+    "clip_end": "20:01",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 04 - Primocanale",
+    "drive_bytes": "49336512",
+    "metadata_source": "filename_slug",
+    "filename_slug": "le-due-misure-illegale-a-vita-e-uscita-d"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1HMo5Pw19fPGZs0U4Ncz7BK6GZe6EHX2t",
+  "name": "Remigrazione soglia al 4 e i tre target",
+  "description": "Clip editoriale «Remigrazione soglia al 4 e i tre target» dal video «VANNACCI A CARTABIANCA L’INTERVISTA COMPLETA AL GENERALE» (oMNPlX0RYDU), finestra 11:01–12:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-09-politica-semplice",
+    "oMNPlX0RYDU",
+    "remigrazione",
+    "soglia",
+    "target"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-09-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "oMNPlX0RYDU",
+    "clip_start": "11:01",
+    "clip_end": "12:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 09 - politica semplice",
+    "drive_bytes": "23069196",
+    "metadata_source": "filename_slug",
+    "filename_slug": "remigrazione-soglia-al-4-e-i-tre-target"
+  }
+}

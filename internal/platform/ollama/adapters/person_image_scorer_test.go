@@ -70,7 +70,7 @@ func TestOllamaPersonImageScorerRejectsCollageAndKeepsSinglePortrait(t *testing.
 		t.Fatalf("Ollama did not receive image pixels: %+v", client.messages[0])
 	}
 	prompt := client.messages[0][1].Content
-	if !strings.Contains(prompt, "full-body") || !strings.Contains(prompt, "background people") || !strings.Contains(prompt, "identity_match") {
+	if !strings.Contains(prompt, "full-body") || !strings.Contains(prompt, "background people") || !strings.Contains(prompt, "identity_match") || !strings.Contains(prompt, "text_heavily_overlaid") {
 		t.Fatalf("identity/layout prompt is missing a required visual check: %q", prompt)
 	}
 }

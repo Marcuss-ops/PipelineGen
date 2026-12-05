@@ -30,7 +30,12 @@ func TestProjectEntityImageBindingsBindsSecondaryGPE(t *testing.T) {
 	}}
 	out := projectEntityImageBindings(spec, segments, media.EntityImagePolicy{Enabled: true})
 	image := out.Scenes[0].Annotations.SecondaryEntities[0].Image
-	if image == nil || image.Status != "resolved" || image.AssetID != "gpe-asset" {
-		t.Fatalf("secondary GPE image = %+v, want the resolved candidate", image)
+	// The binding exposes the content address as the asset id; the Drive
+	// locator is still the one published for those bytes.
+	if image == nil || image.Status != "resolved" || image.AssetID != strings.Repeat("a", 64) {
+		t.Fatalf("secondary GPE image = %+v, want the resolved content-addressed candidate", image)
+	}
+	if image.DriveLink != "https://drive.google.com/file/d/gpe-asset/view" {
+		t.Fatalf("secondary GPE drive link = %q", image.DriveLink)
 	}
 }

@@ -62,6 +62,12 @@ func CompileResultOverlayPlan(ctx context.Context, result *contract.GenerateResu
 	if err != nil {
 		return err
 	}
+	// The Rust planner marks each grounded chart value as a number item. Turn
+	// the marked group into the certified label-plus-bars graph before the
+	// plan is sealed, so the budget and editorial gates see the real items.
+	if _, err := capabilityoverlay.MaterializeChartItems(plan); err != nil {
+		return err
+	}
 	result.OverlayPlan = plan
 	var phraseItems []capmodel.OverlayItem
 	if plan != nil {
@@ -330,6 +336,9 @@ func buildLocalizedOverlayPlans(ctx context.Context, result *contract.GenerateRe
 		plan, err := compileOverlayPlanForLanguage(ctx, result, language, localizedPlanID, projectID, driveFolderID, canvas, plates, compiler, perSceneImages...)
 		if err != nil {
 			return fmt.Errorf("compile %s overlay plan: %w", language, err)
+		}
+		if _, err := capabilityoverlay.MaterializeChartItems(plan); err != nil {
+			return fmt.Errorf("materialize %s chart items: %w", language, err)
 		}
 		if plan != nil {
 			result.LocalizedOverlayPlans[language] = plan

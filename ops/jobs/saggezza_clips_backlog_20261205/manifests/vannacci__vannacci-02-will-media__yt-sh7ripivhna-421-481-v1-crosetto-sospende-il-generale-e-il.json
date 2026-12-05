@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1ipNrdp7kWVnZEv0JAwPoNZ7pi4xWSbt0",
+  "name": "Crosetto sospende il generale e il libro",
+  "description": "Clip editoriale «Crosetto sospende il generale e il libro» dal video «ROBERTO VANNACCI: perché la DESTRA ha iniziato ad avere PAURA di lui» (Sh7RIPIVhnA), finestra 07:01–08:01.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-02-will-media",
+    "Sh7RIPIVhnA",
+    "crosetto",
+    "sospende",
+    "generale",
+    "libro"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-02-will-media",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "Sh7RIPIVhnA",
+    "clip_start": "07:01",
+    "clip_end": "08:01",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 02 - Will Media",
+    "drive_bytes": "50474324",
+    "metadata_source": "filename_slug",
+    "filename_slug": "crosetto-sospende-il-generale-e-il-libro"
+  }
+}

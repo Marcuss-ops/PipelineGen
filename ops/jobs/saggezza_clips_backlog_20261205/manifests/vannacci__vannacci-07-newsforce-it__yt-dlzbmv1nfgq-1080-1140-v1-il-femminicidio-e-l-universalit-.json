@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "19bbtOCI2n6tRc1rK1Vxj_YoniwAexVw8",
+  "name": "Il femminicidio e l universalit della g",
+  "description": "Clip editoriale «Il femminicidio e l universalit della g» dal video «INTERVISTA A ROBERTO VANNACCI EUROPARLAMENTARE E FONDATORE DEL PARTITO FUTURO NAZIONALE» (dlzbmV1nfGQ), finestra 18:00–19:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-07-newsforce-it",
+    "dlzbmV1nfGQ",
+    "femminicidio",
+    "universalit"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-07-newsforce-it",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "dlzbmV1nfGQ",
+    "clip_start": "18:00",
+    "clip_end": "19:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 07 - NEWSFORCE-IT",
+    "drive_bytes": "60125379",
+    "metadata_source": "filename_slug",
+    "filename_slug": "il-femminicidio-e-l-universalit-della-g"
+  }
+}

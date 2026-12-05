@@ -1,0 +1,33 @@
+{
+  "drive_file_id": "11CdlBLYCnfOk_pWmEeVcEwOxbE37l2SN",
+  "name": "Perch tra putin e zelensky sceglie puti",
+  "description": "Clip editoriale «Perch tra putin e zelensky sceglie puti» dal video «🔴IL GENERALE VANNACCI AL VERSILIANA FESTIVAL 2025. INTERVISTA DI ALESSANDRO SALLUSTI» (13KIAWf4B_8), finestra 11:01–12:01.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-11-politics-on-air",
+    "13KIAWf4B_8",
+    "perch",
+    "putin",
+    "zelensky",
+    "sceglie",
+    "puti"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-11-politics-on-air",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "13KIAWf4B_8",
+    "clip_start": "11:01",
+    "clip_end": "12:01",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 11 - Politics On Air",
+    "drive_bytes": "56818148",
+    "metadata_source": "filename_slug",
+    "filename_slug": "perch-tra-putin-e-zelensky-sceglie-puti"
+  }
+}

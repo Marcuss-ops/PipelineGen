@@ -1,0 +1,31 @@
+{
+  "drive_file_id": "1cx1GkFtaibnuql9clxQ9RNzWbefuTDj7",
+  "name": "Hook la scuola non deve essere un parche",
+  "description": "Clip editoriale «Hook la scuola non deve essere un parche» dal video «La SCUOLA del generale VANNACCI» (ecN7BXbw_VQ), finestra 08:45–09:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-06-alessandro-de-concini-adc",
+    "ecN7BXbw_VQ",
+    "scuola",
+    "deve",
+    "parche"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-06-alessandro-de-concini-adc",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "ecN7BXbw_VQ",
+    "clip_start": "08:45",
+    "clip_end": "09:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 06 - Alessandro de Concini - ADC",
+    "drive_bytes": "10848739",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-la-scuola-non-deve-essere-un-parche"
+  }
+}

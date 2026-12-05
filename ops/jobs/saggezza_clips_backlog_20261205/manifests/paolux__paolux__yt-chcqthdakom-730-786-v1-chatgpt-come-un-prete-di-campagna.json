@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1IWd6xbtLFT66r9yhz0q_J7AjsEzGf1wy",
+  "name": "Chatgpt come un prete di campagna",
+  "description": "Clip editoriale «Chatgpt come un prete di campagna» dal video «PAOLO CREPET: DALLA CASA NEL BOSCO ALL’INTELLIGENZA ARTIFICIALE» (cHCQTHdAkOM), finestra 12:10–13:06.",
+  "tags": [
+    "paolux",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "cHCQTHdAkOM",
+    "chatgpt",
+    "prete",
+    "campagna"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "paolux",
+  "local_subdir": "clips/saggezza/paolux",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "cHCQTHdAkOM",
+    "clip_start": "12:10",
+    "clip_end": "13:06",
+    "drive_folder": "Clips/Saggezza/Paolux",
+    "drive_bytes": "21805481",
+    "metadata_source": "filename_slug",
+    "filename_slug": "chatgpt-come-un-prete-di-campagna"
+  }
+}

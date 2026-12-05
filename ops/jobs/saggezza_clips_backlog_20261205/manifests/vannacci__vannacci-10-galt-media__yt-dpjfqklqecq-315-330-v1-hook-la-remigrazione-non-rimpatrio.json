@@ -1,0 +1,30 @@
+{
+  "drive_file_id": "1JcW5oQzPkPJGaISES2C14DkBD4lNzvR3",
+  "name": "Hook la remigrazione non rimpatrio",
+  "description": "Clip editoriale «Hook la remigrazione non rimpatrio» dal video «Vannacci: la remigrazione fa paura alla sinistra? | La politica al contrario - Ep.14» (DPjFqKlQecQ), finestra 05:15–05:30.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "hook",
+    "vannacci-10-galt-media",
+    "DPjFqKlQecQ",
+    "remigrazione",
+    "rimpatrio"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-10-galt-media",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "source_video": "DPjFqKlQecQ",
+    "clip_start": "05:15",
+    "clip_end": "05:30",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 10 - Galt Media",
+    "drive_bytes": "4941121",
+    "metadata_source": "filename_slug",
+    "filename_slug": "hook-la-remigrazione-non--rimpatrio"
+  }
+}

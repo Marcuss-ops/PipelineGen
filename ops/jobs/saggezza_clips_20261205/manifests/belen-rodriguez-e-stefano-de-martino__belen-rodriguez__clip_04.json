@@ -1,0 +1,39 @@
+{
+  "drive_file_id": "1TxEHGEhe9zUSZiUS0XWolU8BTPqtPOlQ",
+  "name": "Non mi sono sentita difesa",
+  "description": "Parla della diffusione di un video privato e dice di non essersi sentita protetta o compresa, fino a isolarsi. Clip editoriale «Non mi sono sentita difesa» estratto dal video «Belve 9 - Belen Rodriguez - Video - RaiPlay.mp4» (Belen Rodriguez), finestra 15:45–16:00. Argomento: Diffusione illecita di immagini.",
+  "tags": [
+    "belen-rodriguez",
+    "belen-rodriguez-e-stefano-de-martino",
+    "clip_editoriale",
+    "saggezza",
+    "intervista",
+    "diffusione",
+    "illecita",
+    "immagini",
+    "belén",
+    "rodríguez",
+    "video",
+    "intimo",
+    "tutela"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "belen-rodriguez-e-stefano-de-martino",
+  "local_subdir": "clips/saggezza/belen-rodriguez-e-stefano-de-martino/belen-rodriguez",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "subject": "Belen Rodriguez",
+    "source_video": "Belve 9 - Belen Rodriguez - Video - RaiPlay.mp4",
+    "clip_index": "04",
+    "clip_start": "15:45",
+    "clip_end": "16:00",
+    "topic": "Diffusione illecita di immagini",
+    "vector_description": "Belén Rodríguez; diffusione di video intimo; tutela giudiziaria; violenza; privacy; isolamento; denuncia",
+    "drive_folder": "Clips/Saggezza/Belén Rodríguez e Stefano De Martino/Belen",
+    "drive_bytes": "14968972",
+    "drive_created": "2026-12-05T10:18:44.070Z",
+    "indice_file": "Belén Rodríguez e Stefano De Martino/Belen/indice_clip.txt"
+  }
+}

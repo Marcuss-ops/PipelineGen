@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1oVvJ2NezGn7h4s261lCIiONCpIqIDPwZ",
+  "name": "Ucraina una brutta pace meglio di una",
+  "description": "Clip editoriale «Ucraina una brutta pace meglio di una» dal video «VANNACCI A PORTA A PORTA: L’INTERVISTA COMPLETA CON BRUNO VESPA» (iRceplkQe2s), finestra 14:00–15:00.",
+  "tags": [
+    "vannacci",
+    "saggezza",
+    "clip_editoriale",
+    "clip",
+    "vannacci-05-politica-semplice",
+    "iRceplkQe2s",
+    "ucraina",
+    "brutta",
+    "pace",
+    "meglio"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "vannacci",
+  "local_subdir": "clips/saggezza/vannacci/vannacci-05-politica-semplice",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "clip",
+    "source_video": "iRceplkQe2s",
+    "clip_start": "14:00",
+    "clip_end": "15:00",
+    "drive_folder": "Clips/Saggezza/Vannacci/Vannacci 05 - politica semplice",
+    "drive_bytes": "36294114",
+    "metadata_source": "filename_slug",
+    "filename_slug": "ucraina-una-brutta-pace--meglio-di-una"
+  }
+}
