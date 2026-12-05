@@ -39,6 +39,11 @@ type gcTargetSpec struct {
 	// writes into existing files would be deleted wholesale. Only set when the
 	// delegated target resolves to the same path.
 	skip map[string]bool
+	// idle makes the age test read the newest mtime of the whole subtree
+	// instead of the top-level directory. A job workspace keeps its layout for
+	// the run's lifetime, so the job directory mtime only moves at start: a
+	// long run still writing into output/ would otherwise look stale.
+	idle bool
 }
 
 type gcTarget struct {
@@ -95,38 +100,45 @@ func cmdGC(args []string) int {
 	tempRoot := tempScratchRoot(dataDir)
 
 	targets := []gcTargetSpec{
-		{"final-job-fragments", filepath.Join(dataDir, "final-job-fragments"), true, "", false, nil},
+		{"final-job-fragments", filepath.Join(dataDir, "final-job-fragments"), true, "", false, nil, false},
 		// Compiled final_audio masters of past jobs. The Master 51 consumes them
 		// through the ObjectStore handoff; the local copy has no reader after the
 		// job closes.
-		{"final-audio", filepath.Join(dataDir, "final-audio"), true, "", false, nil},
+		{"final-audio", filepath.Join(dataDir, "final-audio"), true, "", false, nil, false},
 		// The post-upload safety window: a delivered staged copy is removed
 		// immediately, this only collects residues of failed/cancelled jobs.
-		{"finalize-staging", filepath.Join(dataDir, "finalize-staging"), true, "", true, nil},
+		{"finalize-staging", filepath.Join(dataDir, "finalize-staging"), true, "", true, nil, false},
 		// The generic scratch tree. When the pipeline's scratch root resolves to
 		// this same directory, the cache subtrees below are delegated: judging
 		// them by the directory mtime would delete fresh writes.
-		{"tmp", filepath.Join(dataDir, "tmp"), true, "", false, tmpSkipsFor(tempRoot, filepath.Join(dataDir, "tmp"))},
+		{"tmp", filepath.Join(dataDir, "tmp"), true, "", false, tmpSkipsFor(tempRoot, filepath.Join(dataDir, "tmp")), false},
 		// The localized-render work dir (rendered clip + burnt .ass). The
 		// render_reuse cache keeps the durable copy; a deleted file is re-rendered
 		// or re-materialized on the next job. Files age individually: one throwaway
 		// .ass must not pin a 3,6 GB directory.
-		{"temp-localization", filepath.Join(tempRoot, "localization"), true, "", true, nil},
+		{"temp-localization", filepath.Join(tempRoot, "localization"), true, "", true, nil, false},
 		// The canonical audio-asset materializer scratch (BGM/SFX/entity audio
 		// downloaded from Drive and verified by SHA-256 on every cache hit).
-		{"temp-audioassets", filepath.Join(tempRoot, "audioassets"), true, "", true, nil},
+		{"temp-audioassets", filepath.Join(tempRoot, "audioassets"), true, "", true, nil, false},
 		// The shared prepared-asset cache of clip.render and localization. Also
 		// content-addressed and SHA-verified, so an old entry only costs a
 		// re-materialization.
-		{"temp-materialized", filepath.Join(tempRoot, "materialized"), true, "", true, nil},
+		{"temp-materialized", filepath.Join(tempRoot, "materialized"), true, "", true, nil, false},
+		// Per-job worker workspaces (<tempRoot>/pipelinegen/jobs/<job_id>). The
+		// worker removes its own directory when the run terminates, and the
+		// artifacts are uploaded to the Master before completion, so an entry
+		// still here belongs to a crashed or killed attempt. Age is the newest
+		// mtime below the entry (see gcTargetSpec.idle); only job_* directories
+		// are owned.
+		{"temp-job-workspaces", filepath.Join(tempRoot, "pipelinegen", "jobs"), true, "job_", false, nil, true},
 		// Final MP4s downloaded from the Master for post_writer_finalize. They
 		// live outside <data> and were never collected (7,5 GB on 2026-12-02).
 		// VELOX_GC_VAR_TMP_DIR overrides the location; "-" disables it.
-		{"var-tmp-final", varTmpScratchDir(), varTmpScratchDir() != "", "pipelinegen-final-", false, nil},
+		{"var-tmp-final", varTmpScratchDir(), varTmpScratchDir() != "", "pipelinegen-final-", false, nil, false},
 		// The CAS is a cache of rendered bytes: an old entry may still be the
 		// only copy a future run reuses, so deleting it is opt-in. It is also
 		// where the durable entity-image cache lives.
-		{"cas", filepath.Join(dataDir, "cas"), fs.has("include-cas"), "", false, nil},
+		{"cas", filepath.Join(dataDir, "cas"), fs.has("include-cas"), "", false, nil, false},
 	}
 
 	cutoff := time.Now().Add(-olderThan)
@@ -141,11 +153,16 @@ func cmdGC(args []string) int {
 			report.Targets = append(report.Targets, entry)
 			continue
 		}
-		sweep := sweepGC
-		if target.recursive {
-			sweep = sweepGCFiles
+		var sweepErr error
+		switch {
+		case target.idle:
+			sweepErr = sweepGCIdle(target.path, target.prefix, cutoff, apply, &entry)
+		case target.recursive:
+			sweepErr = sweepGCFiles(target.path, target.prefix, target.skip, cutoff, apply, &entry)
+		default:
+			sweepErr = sweepGC(target.path, target.prefix, target.skip, cutoff, apply, &entry)
 		}
-		if err := sweep(target.path, target.prefix, target.skip, cutoff, apply, &entry); err != nil {
+		if err := sweepErr; err != nil {
 			report.TotalErrors = append(report.TotalErrors, target.name+": "+err.Error())
 		}
 		report.TotalBytes += entry.ReclaimBytes
@@ -199,9 +216,10 @@ func plural(n int, one, many string) string {
 	return many
 }
 
-// tempScratchCacheNames are the cache subtrees of the scratch root that have a
-// dedicated file-level target instead of riding on the generic tmp sweep.
-var tempScratchCacheNames = []string{"localization", "audioassets", "materialized"}
+// tempScratchCacheNames are the scratch-root subtrees with a dedicated target
+// instead of riding on the generic tmp sweep: the caches are swept file by
+// file, the pipelinegen tree holds the per-job workspaces.
+var tempScratchCacheNames = []string{"localization", "audioassets", "materialized", "pipelinegen"}
 
 // tempScratchRoot resolves config storage.temp_dir the way the service does:
 // VELOX_TEMP_DIR when set (absolute wins, relative joins the data dir),
@@ -297,6 +315,68 @@ func sweepGCFiles(root, prefix string, _ map[string]bool, cutoff time.Time, appl
 		_ = os.Remove(dir) // only succeeds when empty; that is the point
 	}
 	return nil
+}
+
+// sweepGCIdle removes (or measures) the top-level entries of root that have been
+// idle since the cutoff, reading the newest mtime of every file and directory
+// below the entry. It is the job-workspace sweep: a worker cleans its directory
+// on termination, but a long run keeps writing into the fixed input/work/output
+// layout, so the entry's own mtime alone would look stale mid-run.
+func sweepGCIdle(root, prefix string, cutoff time.Time, apply bool, out *gcTarget) error {
+	entries, err := os.ReadDir(root)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+	sort.Slice(entries, func(i, j int) bool { return entries[i].Name() < entries[j].Name() })
+	for _, entry := range entries {
+		if prefix != "" && !strings.HasPrefix(entry.Name(), prefix) {
+			continue
+		}
+		path := filepath.Join(root, entry.Name())
+		size := entrySize(path)
+		last := newestModTime(path)
+		if !last.Before(cutoff) {
+			out.KeptEntries++
+			out.KeptBytes += size
+			continue
+		}
+		out.Entries++
+		out.ReclaimBytes += size
+		if !apply {
+			continue
+		}
+		if err := os.RemoveAll(path); err != nil {
+			return fmt.Errorf("remove %s: %w", entry.Name(), err)
+		}
+	}
+	return nil
+}
+
+// newestModTime returns the most recent mtime of path and everything below it.
+// A walk error returns time.Now(): an entry that could not be fully inspected
+// must never look idle, because deleting it would destroy bytes never measured.
+func newestModTime(path string) time.Time {
+	newest := time.Time{}
+	err := filepath.WalkDir(path, func(_ string, d fs.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+		info, err := d.Info()
+		if err != nil {
+			return err
+		}
+		if info.ModTime().After(newest) {
+			newest = info.ModTime()
+		}
+		return nil
+	})
+	if err != nil {
+		return time.Now()
+	}
+	return newest
 }
 
 // sweepGC removes (or measures) the entries of one scratch directory whose

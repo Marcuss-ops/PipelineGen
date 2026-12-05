@@ -67,6 +67,7 @@ done
 for dir in \
   pipelinegen.service.d \
   pipelinegen-worker.service.d \
+  pipelinegen-scratch-gc.service.d \
   ollama.service.d \
   pipelinegen-embedding-server.service.d; do
   [[ -d "$HERE/$dir" ]] || continue

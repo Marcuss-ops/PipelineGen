@@ -1,5 +1,5 @@
 [Unit]
-Description=PipelineGen scratch GC (ephemeral finalize/fragment/tmp + temp caches)
+Description=PipelineGen scratch GC (ephemeral finalize/fragment/tmp + temp caches + job workspaces)
 Documentation=file://@VELOX_ROOT@/refactored/docs/tickets/drive-and-objectstore-cleanup-2026-12-02/06-LOCAL-CAS-ISOLATION-AND-SCRATCH-GC-AUTOMATION.md
 After=network-online.target
 
@@ -10,9 +10,10 @@ WorkingDirectory=@VELOX_ROOT@/refactored
 EnvironmentFile=-/etc/pipelinegen/pipelinegen.env
 # 24h is the canonical scratch retention: every target is regenerable and the
 # durable entity-image CAS tree is NEVER included (no --include-cas). The temp
-# caches (localization, audioassets, materialized) are collected under
-# storage.temp_dir; the storage-temp.conf drop-in pins that root to the same
-# value the workers use (it is not in the env file below).
+# caches (localization, audioassets, materialized) and the leftover job
+# workspaces (pipelinegen/jobs) are collected under storage.temp_dir; the
+# storage-temp.conf drop-in pins that root to the same value the workers use
+# (it is not in the env file below).
 Nice=10
 IOSchedulingClass=idle
 ExecStart=@VELOX_ROOT@/refactored/bin/velox gc --older-than 24h --apply

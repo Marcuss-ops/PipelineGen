@@ -20,6 +20,27 @@ func writeAgedFile(t *testing.T, path string, modTime time.Time) {
 	}
 }
 
+// ageTree stamps every file and directory below root, so a fixture looks like a
+// run that stopped at modTime instead of carrying the test's creation times.
+func ageTree(t *testing.T, root string, modTime time.Time) {
+	t.Helper()
+	var paths []string
+	if err := filepath.WalkDir(root, func(path string, _ os.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+		paths = append(paths, path)
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range paths {
+		if err := os.Chtimes(path, modTime, modTime); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
 // TestCmdGCCleansEphemeralScratchOnly is Ticket 06's GC contract: every
 // ephemeral directory is collected at 24h, while the durable CAS tree (entity
 // images) and files younger than the cutoff are untouched.
@@ -130,6 +151,67 @@ func TestCmdGCDelegatesCachesNestedUnderTmp(t *testing.T) {
 	}
 	if _, err := os.Stat(oldFile); !os.IsNotExist(err) {
 		t.Errorf("the delegated target must still collect the old file (stat err=%v)", err)
+	}
+
+	// The same delegation covers the per-job workspaces: the generic tmp sweep
+	// must leave pipelinegen/ to the idle-workspace target instead of judging it
+	// by the directory mtime.
+	jobDir := filepath.Join(dataDir, "tmp", "pipelinegen", "jobs", "job_old")
+	jobFile := filepath.Join(jobDir, "output", "script.json")
+	writeAgedFile(t, jobFile, time.Now().Add(-48*time.Hour))
+	ageTree(t, jobDir, time.Now().Add(-48*time.Hour))
+	if _, err := os.Stat(jobFile); err != nil {
+		t.Fatalf("fixture: %v", err)
+	}
+	if err := cmdGC([]string{"--data-dir", dataDir, "--older-than", "24h", "--apply"}); err != exitOK {
+		t.Fatalf("second cmdGC exit = %d, want %d", err, exitOK)
+	}
+	if _, err := os.Stat(jobDir); !os.IsNotExist(err) {
+		t.Errorf("the job-workspace target must collect the idle job under tmp/pipelinegen (stat err=%v)", err)
+	}
+}
+
+// TestCmdGCCleansIdleJobWorkspaces pins the job-workspace target: a worker
+// deletes its own directory when a run terminates, so what remains is a crashed
+// or killed attempt. The age test is the newest mtime in the subtree, because a
+// long run writes into output/ without moving the job directory's own mtime.
+func TestCmdGCCleansIdleJobWorkspaces(t *testing.T) {
+	t.Setenv("VELOX_GC_VAR_TMP_DIR", "-")
+	tempRoot := t.TempDir()
+	t.Setenv("VELOX_TEMP_DIR", tempRoot)
+	dataDir := t.TempDir()
+	old := time.Now().Add(-48 * time.Hour)
+	fresh := time.Now().Add(-time.Hour)
+
+	jobsRoot := filepath.Join(tempRoot, "pipelinegen", "jobs")
+	idle := filepath.Join(jobsRoot, "job_idle", "output", "final_audio.m4a")
+	active := filepath.Join(jobsRoot, "job_active", "output", "script.json")
+	slow := filepath.Join(jobsRoot, "job_slow", "output", "script.json")
+	foreign := filepath.Join(jobsRoot, "notes.txt")
+	writeAgedFile(t, idle, old)
+	ageTree(t, filepath.Join(jobsRoot, "job_idle"), old)
+	writeAgedFile(t, active, fresh)
+	writeAgedFile(t, foreign, old)
+	// The job started long ago (directories are old) and is still writing into
+	// the existing output/ directory: it must survive.
+	writeAgedFile(t, slow, old)
+	ageTree(t, filepath.Join(jobsRoot, "job_slow"), old)
+	writeAgedFile(t, slow, fresh)
+
+	if code := cmdGC([]string{"--data-dir", dataDir, "--older-than", "24h", "--apply"}); code != exitOK {
+		t.Fatalf("cmdGC exit = %d, want %d", code, exitOK)
+	}
+	if _, err := os.Stat(filepath.Dir(filepath.Dir(idle))); !os.IsNotExist(err) {
+		t.Errorf("an idle job workspace must have been collected (stat err=%v)", err)
+	}
+	for name, path := range map[string]string{
+		"active job":       active,
+		"long job":         slow,
+		"unprefixed entry": foreign,
+	} {
+		if _, err := os.Stat(path); err != nil {
+			t.Errorf("%s must be kept: %v", name, err)
+		}
 	}
 }
 

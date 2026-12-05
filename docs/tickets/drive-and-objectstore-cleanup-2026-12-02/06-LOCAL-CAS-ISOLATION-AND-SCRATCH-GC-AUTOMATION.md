@@ -96,3 +96,24 @@ prefix-scoped: al 2026-12-05 valevano **6,14 GiB** stabili.
   file), `temp-audioassets` 1,48 GiB (177), `temp-materialized` 1,48 GiB (180),
   `var-tmp-final` 0,16 GiB — **6,14 GiB** recuperati; nessun file sotto le 24h
   toccato.
+
+## Estensione 2026-12-05 — workspace dei job
+
+`worker.Workspace.Cleanup` elimina `<tempRoot>/pipelinegen/jobs/<job_id>` al
+termine di ogni run e gli artefatti sono già stati caricati sul Master, quindi
+una directory ancora presente appartiene a un tentativo interrotto (crash o
+kill). Al 2026-12-05 ne restavano **549 MiB in 56 job dir**.
+
+- Nuovo target `temp-job-workspaces` su `pipelinegen/jobs`, con prefix `job_`:
+  nessuna entry estranea viene toccata.
+- L'età è la **mtime più recente del sottoalbero**, non quella della directory
+  del job: il layout `input/work/output` è creato all'avvio, quindi la mtime
+  della dir resta ferma mentre un run lungo scrive in `output/`. Se il walk non
+  è leggibile l'entry è considerata fresca (fail-safe).
+- Con `storage.temp_dir = <data>/tmp` il target `tmp` delega `pipelinegen/`
+  insieme alle cache, per lo stesso motivo (mtime di directory).
+- Test: `TestCmdGCCleansIdleJobWorkspaces` e il caso aggiunto in
+  `TestCmdGCDelegatesCachesNestedUnderTmp`.
+- Applicazione live 2026-12-05 18:53 UTC: 7 workspace idle su 56, **0,23 GiB**;
+  i 49 restanti avevano almeno un file sotto le 24h e sono rimasti (albero
+  `pipelinegen/jobs` da 549 MiB a 311 MiB).
