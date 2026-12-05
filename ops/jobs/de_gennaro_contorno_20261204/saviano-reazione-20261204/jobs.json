@@ -43,6 +43,44 @@
     "Le 18 parti dell'epilogo usano 18 asset stock diversi da 4 secondi della stessa cartella De Gennaro; nessuna parte usa il clip di un'altra.",
     "Il titolo e' editoriale: non esiste un video di Contorno che uccide De Gennaro e non risulta una reazione registrata di Saviano (ticket 49).",
     "La morte di De Gennaro e' nella tenuta in Maremma, non in ospedale; le tesi di Saviano sono analisi, non sentenze.",
-    "Sottotitoli burn-in su intro/clip; le scene stock dell'epilogo sono caption-free per contratto."
+    "Sottotitoli burn-in su intro/clip; le scene stock dell'epilogo sono caption-free per contratto.",
+    "L'epilogo ha prodotto 83-109 parole per parte contro il target 150; la durata 36:02 resta dentro 35-50 (ticket 51).",
+    "Ogni parte dell'epilogo ripete il proprio clip stock da 4 s per 33-46 s; sono 18 clip diversi, non un montaggio multi-clip (ticket 52).",
+    "17 parti su 18 contengono meta-commentary/eco delle istruzioni del source_text (ticket 53).",
+    "Il pool stock e' fallito solo in PUBLISHING_DOCUMENTS dopo l'85% del render (ticket 54); il warning TARGET_WORDS_WIDE e' accettato (ticket 55)."
+  ],
+  "epilogue_word_counts": [
+    100,
+    100,
+    83,
+    91,
+    90,
+    88,
+    100,
+    97,
+    87,
+    94,
+    96,
+    88,
+    100,
+    96,
+    109,
+    94,
+    90,
+    94
+  ],
+  "epilogue_words_total": 1697,
+  "epilogue_words_average": 94.3,
+  "bridge_words_total": 468,
+  "residual_tickets": [
+    "51",
+    "52",
+    "53",
+    "54",
+    "55"
+  ],
+  "warnings": [
+    "CONCURRENCY_PIN_BELOW_DEFAULT",
+    "TARGET_WORDS_WIDE"
   ]
 }

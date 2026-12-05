@@ -102,11 +102,19 @@ avuto un nuovo timeout TTS (ticket 34); il v2h è stato pubblicato alle 15:25.
 - [46-tts-detect-language-dtype.md](46-tts-detect-language-dtype.md)
 - [47-generate-bypassa-gate-semantico-preflight.md](47-generate-bypassa-gate-semantico-preflight.md)
 - [48-trilogia-epilogo-target-150-minimo.md](48-trilogia-epilogo-target-150-minimo.md)
+- [49-saviano-reagisce-titolo-non-supportato.md](49-saviano-reagisce-titolo-non-supportato.md)
+- [50-stock-pool-file-non-indicizzato.md](50-stock-pool-file-non-indicizzato.md)
+- [51-saviano-epilogo-sotto-target-150.md](51-saviano-epilogo-sotto-target-150.md)
+- [52-epilogo-stock-clip-4s-in-loop.md](52-epilogo-stock-clip-4s-in-loop.md)
+- [53-epilogo-eco-istruzioni-source-text.md](53-epilogo-eco-istruzioni-source-text.md)
+- [54-stock-pool-failure-late-publishing.md](54-stock-pool-failure-late-publishing.md)
+- [55-payloadlint-target-words-wide-saviano.md](55-payloadlint-target-words-wide-saviano.md)
 
 **Numerazione:** i ticket 44, 45 e 46 sono i precedenti 20, 23 e 26
 (backfill ASR e dtype TTS), rinumerati perché quei prefissi erano duplicati
-con `20-v10-*`, `23-v2-*` e `26-v2d-*`; il ticket 47 è nuovo. I riferimenti
-nei ticket 25/38/44/45 e nel README della bonifica DB sono stati aggiornati.
+con `20-v10-*`, `23-v2-*` e `26-v2d-*`; i ticket 47-55 sono nuovi (47 gate
+semantico, 49-55 consegna Saviano). I riferimenti nei ticket 25/38/44/45 e nel
+README della bonifica DB sono stati aggiornati.
 
 ## Correzioni strutturali di codice — 2026-12-04
 
@@ -233,11 +241,14 @@ onorati, 53 s conservati senza finestra esplicita).
 `POST /api/script/preflight` appende `payloadcheck.SubmissionErrors(env)`
 (`handler_preflight.go`), mentre `bindGenerateEnvelope`
 (`handler_generate_request.go`) esegue solo decode stretto, campi ritirati e
-`PayloadValidator`. Un payload con `target_words=650` su `gemma4:e4b` è quindi
-rifiutato con 422 dal preflight ma accettato da `/generate` (caso Al Bano
-`job_1796407248770154433_50d9bded`). Ticket aperto con la correzione proposta:
-applicare gli stessi errori nel binding di generate, mantenendo `payloadlint`
-in banda advisory.
+`PayloadValidator`. Un payload con `target_words=650` su `gemma4:e4b` era
+quindi rifiutato con 422 dal preflight ma accettato da `/generate` (caso Al
+Bano `job_1796407248770154433_50d9bded`). **Risolto** in `d9f2c7dfd`:
+`bindGenerateEnvelopeForSubmit` applica `payloadcheck.SubmissionErrors` e
+restituisce 422 `SEMANTIC_VALIDATION_FAILED` prima di creare il job; il
+preflight mantiene il suo report. Test in
+`handler_generate_semantic_gate_test.go`; binario
+`saviano-20261204-semanticgate`.
 
 ## Bonifica DB ASR + gate canonico — 2026-12-04
 
@@ -264,12 +275,18 @@ Contorno/De Gennaro.
 - Job finale: `job_1796416392025426393_5e7290f1`, **SUCCEEDED 36:02**,
   [Drive](https://drive.google.com/file/d/1Z86dDS616GFr6gtcmwSZmJa5HGtTMB0H/view).
 - 5 intro con audio originale, 16 clip + 16 micro-descrizioni, 18 parti di
-  epilogo da 150 parole, coda muta da 12 s; 50 segmenti.
-- **Epilogo stock**: 18 clip diverse da 4 s, indicizzate, dalla cartella De
-  Gennaro `1QoYtmTOUHD0w7aLNDCx846StULFEHJDI`; nessun unico clip in loop.
+  epilogo con target 150 parole (min 80), coda muta da 12 s; 50 segmenti. Il
+  job ha prodotto 83–109 parole per parte, media 94,3 (ticket 51).
+- **Epilogo stock**: 18 clip diverse da 4 s, indicizzate, una per parte, dalla
+  cartella De Gennaro `1QoYtmTOUHD0w7aLNDCx846StULFEHJDI`; il clip da 4 s
+  viene ripetuto dentro la parte da 33–46 s (ticket 52).
 - Il primo giro `job_1796415375126587576_d1e0a41e` è fallito in
   `PUBLISHING_DOCUMENTS` perché il pool shuffle scelse un file Drive non
-  indicizzato (ticket 50); il v2 usa binding concreti.
+  indicizzato (ticket 50); il fallimento è arrivato dopo l'85% del render
+  (ticket 54); il v2 usa binding concreti.
+- **Problemi residui**: epilogo sotto target (51), clip stock 4 s in loop
+  (52), meta-commentary (53), fallimento tardivo del pool (54), warning
+  `TARGET_WORDS_WIDE` accettato (55).
 - Titolo editoriale non supportato: non esiste un video di Contorno che uccide
   De Gennaro e non risulta una reazione registrata di Saviano (ticket 49).
 - Binario usato: `saviano-20261204-semanticgate`, sha256

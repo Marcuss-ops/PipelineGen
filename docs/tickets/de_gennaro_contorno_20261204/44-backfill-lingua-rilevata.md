@@ -42,7 +42,7 @@ con la lingua sorgente richiesta. Il risultato erano 6 nuove righe
   rigenera nella lingua del job.
 - Preflight `clip_subtitles`: una traccia presente ma inaffidabile fallisce
   prima della generazione; una clip mai trascritta resta transcribile.
-- **Lingua forzata end-to-end** (ticket 23): il backfill ora usa
+- **Lingua forzata end-to-end** (ticket 45): il backfill ora usa
   `WhisperLanguagePort.TranscribeAudioWithLanguage`, l'adapter passa
   `--language` al bridge, il ramo Drive e il decorator di cache inoltrano la
   lingua e la includono nella chiave di cache. Un decode forzato espone

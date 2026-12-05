@@ -33,7 +33,15 @@ grezzo e `master_asset_bridge` non ha potuto risolverlo.
 
 Il final job non può pubblicare. Lo stesso rischio vale per ogni cartella stock
 che contenga file non ancora importati nel catalogo (archivi vecchi, copie
-manuali, sottocartelle).
+manuali, sottocartelle). La cartella De Gennaro contiene 492 entry; il file
+scelto non aveva una riga asset nel catalogo.
+
+## Perché non è stato intercettato prima
+
+Il preflight controlla la lista clip e i riferimenti stock dichiarati, non
+risolve i candidati del pool: il Master espande `stock_pool` solo al momento
+del piano final job e fallisce in `PUBLISHING_DOCUMENTS` dopo l'85% del
+render. Ticket 54.
 
 ## Correzione proposta
 
@@ -51,10 +59,13 @@ manuali, sottocartelle).
 
 Il payload Saviano non usa più `stock_pool_slot`: le 18 parti dell'epilogo
 sono legate a 18 clip **diverse e indicizzate** da 4 secondi della stessa
-cartella De Gennaro (`stock-meta.json`), con `asset_id`, `drive_link`,
-`start_ms: 0`, `end_ms: 4000`. Il final job usa il percorso stock concreto,
-già coperto da `final_job_stock_boundary_test.go`, e ogni parte ha un clip
-diverso invece dell'unico loop precedente.
+cartella De Gennaro (`stock-meta.json`), con `asset_id`, `name`,
+`source: "drive"`, `start_ms: 0`, `end_ms: 4000`. Il binding usa **solo
+`asset_id`**: il preflight rifiuta le fonti multiple (asset + `drive_link` +
+`folder_id`); `stock-meta.json` conserva il `drive_link` per provenienza, ma
+non entra nel binding. Il final job usa il percorso stock concreto, già
+coperto da `final_job_stock_boundary_test.go`, e ogni parte ha un clip diverso
+invece dell'unico loop precedente.
 
 ## Verifica
 

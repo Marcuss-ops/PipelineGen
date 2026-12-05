@@ -40,4 +40,4 @@ Job `job_1796392455690714702_94be8029`, idempotency key
 `contorno-compilation-arresto-1989-v2d-20261204`. Preflight: 26 clip,
 `final_video: true`; script 52/52 completato. In attesa della readiness delle
 clip e del render; nessun `object not found` dopo il ripristino dei font.
-Il TTS usa il fallback `it-IT-DiegoNeural` per il difetto trattato nel ticket 26.
+Il TTS usa il fallback `it-IT-DiegoNeural` per il difetto trattato nel ticket 46.

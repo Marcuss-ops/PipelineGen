@@ -32,14 +32,18 @@ editoriale e che Saviano è un giornalista, non un inquirente.
 
 ## Epilogo e cartella stock
 
-L'epilogo non usa più un solo clip in loop. Le 18 parti sono legate
-singolarmente alla cartella stock De Gennaro
-`1QoYtmTOUHD0w7aLNDCx846StULFEHJDI` (131 clip da 4 secondi) con 18 binding
-`stock_pool_slot: true`. Il final job costruisce `stock_pool` con
-`selection: shuffle`, quindi il Master seleziona clip diversi dalla cartella per
-le varie parti invece di ripetere un unico spezzone. La scena resta
-caption-free per contratto: i sottotitoli burn-in coprono intro e clip, non le
-scene stock.
+L'epilogo usa 18 binding concreti a 18 clip **diverse e indicizzate** da 4
+secondi della cartella De Gennaro `1QoYtmTOUHD0w7aLNDCx846StULFEHJDI`: 5 da
+`yt_pR91fQFxIy8`, 4 da `yt_Qjvt-waE_go`, 4 da `yt_hgLYUlIUM8Y`, 5 da
+`yt_h3DQGJ1AfR0`. Ogni parte ha un clip diverso; il clip da 4 secondi viene
+ripetuto all'interno della parte (33–46 s), quindi non è ancora un montaggio
+multi-clip: vedi ticket 52. Non si usa più `stock_pool_slot` né
+`selection: shuffle` (ticket 50). La scena resta caption-free per contratto:
+i sottotitoli burn-in coprono intro e clip, non le scene stock.
+
+Il target dell'epilogo è 150 parole per parte, ma il job ha prodotto 83–109
+parole (media 94,3; totale 1.697): vedi ticket 51. La durata finale 36:02
+resta nella forbice 35–50 minuti.
 
 ## Rischio residuo
 
@@ -47,6 +51,13 @@ Il titolo promette un contenuto che il materiale non contiene. Un utente che si
 ferma al titolo può fraintendere. La variante minima, se l'operatore vuole
 allineare titolo e contenuto, è «Saviano e il caso De Gennaro: le carte, i
 video e le domande aperte».
+
+## Problemi residui
+
+- Epilogo sotto il target di 150 parole: ticket 51.
+- Clip stock da 4 s ripetuto dentro ogni parte: ticket 52.
+- Meta-commentary/eco delle istruzioni del `source_text`: ticket 53.
+- Fallimento del pool stock solo in `PUBLISHING_DOCUMENTS`: ticket 54.
 
 ## Verifica
 

@@ -24,7 +24,8 @@ una micro-descrizione parlata, diciotto parti di epilogo e coda muta.
 - **Corpo**: 16 clip integrali con audio originale — 12 analisi di Saviano sul
   caso De Gennaro e 4 clip d'archivio su Contorno/De Gennaro. Dopo ogni clip
   arriva una micro-descrizione parlata di 15–35 parole (target 25).
-- **Epilogo**: 18 parti consecutive da 150 parole (minimo 80, massimo 200).
+- **Epilogo**: 18 parti consecutive con target 150 parole (minimo 80, massimo
+  200). Il job ha prodotto 83–109 parole per parte, media 94,3 (ticket 51).
 - **Coda**: 12 secondi di visual muto.
 - 50 segmenti in totale (16 clip + 16 descrizioni + 18 epilogo).
 - Sottotitoli burn-in e grid nativa su intro/clip. Le scene stock dell'epilogo
@@ -42,11 +43,24 @@ Gennaro `1QoYtmTOUHD0w7aLNDCx846StULFEHJDI`:
 - 5 da `yt_h3DQGJ1AfR0` (intervista, finestre a 0/10/20/30/40 minuti).
 
 I binding sono in `stock-meta.json` e vengono proiettati dal builder in
-`output.stock_bindings` con `asset_id`, `start_ms:0`, `end_ms:4000`. Il final
-job ripete il clip da 4 secondi per coprire la durata della parte, ma ogni
-parte ha un clip diverso. Il pool shuffle della cartella è stato scartato dopo
-il fallimento del primo job (ticket 50): il Master aveva scelto un file Drive
-non indicizzato e non riusciva a risolverlo.
+`output.stock_bindings` con `asset_id` come unica sorgente, `start_ms:0`,
+`end_ms:4000`. Il final job ripete il clip da 4 secondi per coprire la durata
+della parte, ma ogni parte ha un clip diverso. Il pool shuffle della cartella è
+stato scartato dopo il fallimento del primo job (ticket 50): il Master aveva
+scelto un file Drive non indicizzato e non riusciva a risolverlo.
+
+## Problemi residui
+
+- **Epilogo sotto target**: 18 parti da 83–109 parole (media 94,3; totale
+  1.697) contro il target di 150; la durata 36:02 resta dentro 35–50
+  (ticket 51).
+- **Clip stock da 4 s in loop**: 18 clip diversi, ma ogni parte ripete il
+  proprio clip da 4 s per 33–46 s (ticket 52).
+- **Meta-commentary**: 17 parti su 18 contengono frasi come «È fondamentale…»
+  o «La narrazione deve…», eco delle istruzioni del `source_text` (ticket 53).
+- **Fallimento tardivo del pool**: il job v1 è caduto in
+  `PUBLISHING_DOCUMENTS` dopo l'85% del render (ticket 54).
+- **Warning accettato**: `TARGET_WORDS_WIDE` (ticket 55).
 
 ## Avvertenze editoriali
 
@@ -71,7 +85,8 @@ go run ./cmd/payloadlint -mode=compilation \
 
 Warning accettati: `CONCURRENCY_PIN_BELOW_DEFAULT` (pin a 1 voluto) e
 `TARGET_WORDS_WIDE` (target aggregato 3100 contro 1310 parole di source_text;
-i target dei singoli segmenti sono coerenti).
+i target dei singoli segmenti sono coerenti). Il secondo è documentato nel
+ticket 55.
 
 `POST /api/script/preflight`: `ok:true`, `verified:true`, `items:1`, `clips:22`,
 `delivery_mode:final_video`, `effective_tts_rate:-5%`. Warning atteso:
