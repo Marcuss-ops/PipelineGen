@@ -32,6 +32,13 @@ paths = [
   # returns as `sha256`. Machine output, path-scoped so the generic-api-key
   # rule stays active for every source file.
   '''ops/benchmarks/clip-render-20261127/.*\.json''',
+  # Job-state dump of the Albano/Romina Power story run (2026-12-05): a 2 MB
+  # machine-written snapshot of the job envelope whose 166 `render_key` values
+  # are the deterministic SHA-256 over the plan identity (the same value the
+  # API returns as `sha256`), plus one artifact key. Generated output, not
+  # source: path-scoped so the generic-api-key rule stays active for every
+  # source file.
+  '''ops/jobs/albano_romina_power_20261204/story-job-full\.json''',
 ]
 regexes = [
   "1Qatr7H-NoKiolIFh6SIrhM19nlYWdOPj",  # cmd/admin/internal/cleanup/cleanup_delete_folders.go:76 — Google Drive folder IDs (resource identifiers in the cleanup allowlist), not credentials
@@ -60,4 +67,8 @@ regexes = [
   "salvo-riina-20261203-M-_6kuwXKZ4-v1",  # ops/jobs/salvo_riina_20261203/manifest.json:21 — deterministic job idempotency key in an ops job manifest, not a credential
   "de-gennaro-ultimi-momenti-20261204-v1",  # ops/jobs/de_gennaro_contorno_20261204/trilogy-20261204/jobs.json:10 — deterministic job idempotency key recorded by the submit script, not a credential
   "figlio-riina-reazione-20261204-v1",  # ops/jobs/de_gennaro_contorno_20261204/trilogy-20261204/jobs.json:28 — deterministic job idempotency key recorded by the submit script, not a credential
+  "de-gennaro-ultimi-momenti-20261204-v9",  # ops/jobs/de_gennaro_contorno_20261204/trilogy-20261204/jobs.json:18 — deterministic job idempotency key recorded by the submit script, not a credential
+  "figlio-riina-reazione-20261204-v8",  # ops/jobs/de_gennaro_contorno_20261204/trilogy-20261204/jobs.json:46 — deterministic job idempotency key recorded by the submit script, not a credential
+  "saviano-reagisce-contorno-de-gennaro-20261204-v2",  # ops/jobs/de_gennaro_contorno_20261204/saviano-reazione-20261204/jobs.json:17 — deterministic job idempotency key recorded by the submit script, not a credential
+  "saviano-reagisce-contorno-de-gennaro-20261204-v1",  # ops/jobs/de_gennaro_contorno_20261204/saviano-reazione-20261204/jobs.json:36 — deterministic job idempotency key recorded by the submit script, not a credential
 ]
