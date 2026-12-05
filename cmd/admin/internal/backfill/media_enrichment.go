@@ -12,6 +12,7 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/models"
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 	pgbackfill "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media/backfill"
 	pgmediaops "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/mediaops"
@@ -144,7 +145,7 @@ func RunMediaEnrichmentBackfill(args []string) error {
 	var semantic pgmedia.AssetEmbedder
 	var semanticModel string
 	if sidecar := strings.TrimSpace(*sidecarURL); sidecar != "" {
-		semanticModel = "intfloat/multilingual-e5-base"
+		semanticModel = models.CanonicalTextModelID
 		semantic = pgmedia.NewEmbedAssetTextAdapter(db, pgbackfill.NewSidecarTextEmbedderAdapter(sidecar))
 	}
 

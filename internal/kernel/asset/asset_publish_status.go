@@ -49,8 +49,8 @@ const (
 	AssetPublishPublished AssetPublishStatus = "PUBLISHED"
 
 	// AssetPublishFailed — terminal failure. Drive upload failed but
-	// the asset is registered in SQLite. A retry job is scheduled
-	// (RetryScheduled=true).
+	// the asset is registered in the media SSOT. A retry job is
+	// scheduled (RetryScheduled=true).
 	AssetPublishFailed AssetPublishStatus = "PUBLISH_FAILED"
 )
 

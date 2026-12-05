@@ -309,10 +309,11 @@ func newStockSourceStager(cfg *config.Config, log *zap.Logger, ytdlp *downloader
 func ytdlpStockFetch(ytdlp *downloader.YTDLPDownloader) infacq.FetchFn {
 	return func(ctx context.Context, req appacq.PrepareRequest, dstPath string, onFetchResult func(infacq.FetchResult)) error {
 		dlReq := &downloader.DownloadRequest{
-			URL:        req.Source.URL,
-			OutputPath: dstPath + ".%(ext)s",
-			Timeout:    req.Timeout,
-			UseCookies: true, // July 2026: android_creator client supports cookies without n-challenge
+			URL:             req.Source.URL,
+			OutputPath:      dstPath + ".%(ext)s",
+			Timeout:         req.Timeout,
+			UseCookies:      true, // July 2026: android_creator client supports cookies without n-challenge
+			VideoBlockCount: req.VideoBlockCount,
 		}
 		if req.Source.DownloadSection != "" {
 			dlReq.DownloadSections = []string{req.Source.DownloadSection}

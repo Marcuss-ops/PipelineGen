@@ -355,15 +355,6 @@ func float64Ptr(v float64) *float64 {
 // matchesAllTags returns true when every filter tag is present in
 // the asset tag list (AND semantics). Case-insensitive comparison.
 // An empty filter list always matches (no-op filter).
-func isSearchableLifecycleState(state string) bool {
-	for _, allowed := range search.SearchableLifecycleStates {
-		if state == allowed {
-			return true
-		}
-	}
-	return false
-}
-
 func matchesAllTags(assetTags, filterTags []string) bool {
 	if len(filterTags) == 0 {
 		return true

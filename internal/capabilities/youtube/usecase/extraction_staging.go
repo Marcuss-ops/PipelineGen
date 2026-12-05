@@ -293,11 +293,12 @@ func (s *ExtractionService) stageSectionBlocks(ctx context.Context, req *youtube
 				PolicyVersion:   ProcessSegmentPolicyVersion,
 			}
 			prepareCtx, err := stager.Prepare(ctx, acquisition.PrepareRequest{
-				Source:         source,
-				CallerRef:      "youtube.extract.section:" + videoID,
-				IdempotencyKey: acquisition.DeriveIdempotencyKey(source),
-				Timeout:        sectionTimeout,
-				TTL:            24 * time.Hour,
+				Source:          source,
+				CallerRef:       "youtube.extract.section:" + videoID,
+				IdempotencyKey:  acquisition.DeriveIdempotencyKey(source),
+				Timeout:         sectionTimeout,
+				TTL:             24 * time.Hour,
+				VideoBlockCount: len(blocks),
 			})
 			if err != nil {
 				if s.log != nil {

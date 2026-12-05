@@ -13,6 +13,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	module "github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	adminconsolesqlite "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/adminconsole"
 	"go.uber.org/zap"
 )
@@ -147,23 +148,23 @@ func adminConsoleAssetsEntity(assetStore MediaAssetStore, versionStore admincons
 
 				newVersion, ok, err := versionStore.CheckAndIncrementAssetVersion(ctx, id, expectedVersion)
 				if err != nil {
-					logAudit(ctx, auditStore, "assets", id, "patch", previousJSON, "", changedFields, false, err.Error())
+					logAudit(ctx, log, auditStore, "assets", id, "patch", previousJSON, "", changedFields, false, err.Error())
 					return nil, err
 				}
 				if !ok {
 					msg := fmt.Sprintf("expected_version=%d does not match current admin_version=%d", expectedVersion, newVersion)
-					logAudit(ctx, auditStore, "assets", id, "patch", previousJSON, "", changedFields, false, msg)
+					logAudit(ctx, log, auditStore, "assets", id, "patch", previousJSON, "", changedFields, false, msg)
 					return nil, &adminconsole.VersionConflictError{CurrentVersion: newVersion}
 				}
 
 				applyAssetChanges(details.Asset, changes)
 				if err := assetStore.Save(ctx, details); err != nil {
-					logAudit(ctx, auditStore, "assets", id, "patch", previousJSON, "", changedFields, false, err.Error())
+					logAudit(ctx, log, auditStore, "assets", id, "patch", previousJSON, "", changedFields, false, err.Error())
 					return nil, err
 				}
 
 				_, nextJSON, _ := snapshotAsset(details.Asset, nil)
-				logAudit(ctx, auditStore, "assets", id, "patch", previousJSON, nextJSON, changedFields, true, "")
+				logAudit(ctx, log, auditStore, "assets", id, "patch", previousJSON, nextJSON, changedFields, true, "")
 				item := structToMap(details)
 				item["_version"] = newVersion
 				return item, nil
@@ -344,12 +345,17 @@ func shallowCloneAsset(a *asset.Asset) *asset.Asset {
 
 // logAudit writes an audit entry using the provided audit logger.
 // If audit is nil the call is a no-op.
-func logAudit(ctx context.Context, audit adminconsole.AuditLogger, entityType, entityID, action, previousJSON, nextJSON string, changedFields map[string]any, success bool, errMsg string) {
+//
+// A failed audit write cannot fail the request: the mutation has already
+// committed, and rejecting it would leave the caller believing nothing
+// happened. The error is therefore never discarded — it is logged and counted
+// so the incomplete trail is visible.
+func logAudit(ctx context.Context, log *zap.Logger, audit adminconsole.AuditLogger, entityType, entityID, action, previousJSON, nextJSON string, changedFields map[string]any, success bool, errMsg string) {
 	if audit == nil {
 		return
 	}
 	actor, requestID, idempotencyKey := adminconsole.RequestMetadataFromContext(ctx)
-	_ = audit.Log(ctx, adminconsole.AuditEntry{
+	if err := audit.Log(ctx, adminconsole.AuditEntry{
 		ID:             uuid.New().String(),
 		EntityType:     entityType,
 		EntityID:       entityID,
@@ -363,7 +369,17 @@ func logAudit(ctx context.Context, audit adminconsole.AuditLogger, entityType, e
 		CreatedAt:      time.Now().UTC().Format(time.RFC3339),
 		Success:        success,
 		ErrorMessage:   errMsg,
-	})
+	}); err != nil {
+		observability.AdminAuditWriteFailures.WithLabelValues(entityType, action).Inc()
+		if log != nil {
+			log.Warn("admin audit write failed",
+				zap.String("entity_type", entityType),
+				zap.String("entity_id", entityID),
+				zap.String("action", action),
+				zap.Bool("mutation_success", success),
+				zap.Error(err))
+		}
+	}
 }
 
 // assetFilterFromOptions translates admin list options into the asset

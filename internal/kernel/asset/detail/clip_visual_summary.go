@@ -16,12 +16,10 @@
 // payload keys (omitempty contract - see pgvector.payload_builder_test.go).
 //
 // Reconstructability: the visual_summary/visible_actions/visible_entities
-// payload is rebuildable from SQLite by re-running the VLM pass on the
-// same frames + same model version - i.e. ReindexVerifier is the
-// canonical post-reindex consistency gate. See
-// internal/platform/postgres/media/verification/verifier.go for the
-// verifier extension that cross-checks the SQLite row vs the
-// pgvector payload.
+// payload is rebuildable from the media SSOT by re-running the VLM pass on
+// the same frames + same model version - i.e. ReindexVerifier is the
+// canonical post-reindex consistency gate that cross-checks the stored row
+// against the pgvector payload.
 package detail
 
 import (

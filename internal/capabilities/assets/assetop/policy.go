@@ -53,13 +53,20 @@ type UploadPolicy struct {
 	TimeoutSeconds int
 }
 
-// PersistPolicy defines the policy for persisting assets to databases.
+// PersistPolicy defines the policy for persisting assets.
+//
+// The media domain has ONE durable owner: the PostgreSQL media SSOT
+// (media_assets + pgvector). The operational SQLite media.db.sqlite is a
+// mirror, never an authority.
 type PersistPolicy struct {
-	// SaveToAssetRegistry saves to the media registry (media.db.sqlite)
+	// SaveToAssetRegistry routes the commit through the canonical media
+	// committer (PostgreSQL media SSOT + pgvector).
 	SaveToAssetRegistry bool
-	// SaveToAssetIndex saves to the asset index (assets.db.sqlite)
+	// Deprecated: no consumer. The index plane is owned by the media SSOT
+	// (pgvector); this flag is retained only for source compatibility.
 	SaveToAssetIndex bool
-	// SaveToDomainDB saves to the domain-specific DB (clips.db, voiceover.db, etc.)
+	// Deprecated: no consumer. Domain stores are operational SQLite; they
+	// do not own media facts.
 	SaveToDomainDB bool
 }
 

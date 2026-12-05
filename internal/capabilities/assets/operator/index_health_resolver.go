@@ -37,8 +37,9 @@ func resolveCode(input IndexHealthInput) IndexHealthCode {
 		return IndexHealthEmbedding
 
 	case asset.StateEmbedded:
-		// EMBEDDED means the asset has vectors in SQLite but the pgvector
-		// upsert has not yet been confirmed. If there is a pending outbox
+		// EMBEDDED means the asset has vectors in the media SSOT
+		// (media_embeddings) but the pgvector upsert has not yet been confirmed.
+		// If there is a pending outbox
 		// event the worker has been told to upsert; otherwise it is ready
 		// to be picked up.
 		if input.PendingOutboxEvents > 0 {

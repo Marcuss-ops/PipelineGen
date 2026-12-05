@@ -104,7 +104,13 @@ func UpdateMediaAssetLifecycleIfNotInDeletionChain(ctx context.Context, tx *sql.
 	if strings.TrimSpace(updatedAt) == "" {
 		updatedAt = time.Now().UTC().Format(time.RFC3339)
 	}
-	result, err := tx.ExecContext(ctx, `UPDATE media_assets SET lifecycle_state = ?, updated_at = ? WHERE id = ? AND lifecycle_state NOT IN ('DELETE_REQUESTED', 'DELETE_PENDING', 'DRIVE_DELETE_PENDING', 'INDEX_DELETE_PENDING', 'DELETED')`, newState, updatedAt, assetID)
+	chain := asset.DeletionChainStates()
+	placeholders := strings.TrimSuffix(strings.Repeat("?,", len(chain)), ",")
+	args := []any{newState, updatedAt, assetID}
+	for _, state := range chain {
+		args = append(args, state)
+	}
+	result, err := tx.ExecContext(ctx, `UPDATE media_assets SET lifecycle_state = ?, updated_at = ? WHERE id = ? AND lifecycle_state NOT IN (`+placeholders+`)`, args...)
 	if err != nil {
 		return 0, fmt.Errorf("asset committer: lifecycle deletion dispatch %q: %w", assetID, err)
 	}

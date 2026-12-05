@@ -735,6 +735,64 @@ func TestSceneTextGeneratorStreamsSegmentsOneAtATime(t *testing.T) {
 	}
 }
 
+// TestSceneTextGeneratorStreamsPlanBackgroundIntoEverySegmentPrompt pins
+// ticket 51 on the production path: the runner streams one model call per
+// segment through this generator, so the whole-script factual background must
+// survive the per-segment source isolation and reach every prompt, while the
+// per-segment source stays the isolated brief.
+func TestSceneTextGeneratorStreamsPlanBackgroundIntoEverySegmentPrompt(t *testing.T) {
+	gen := &backgroundProbeScriptGenerator{}
+	engine := gencore.NewEngine(gen, nil, zap.NewNop())
+	generator := NewSceneTextGenerator(engine, zap.NewNop())
+
+	const background = "De Gennaro morì il 21 novembre 2026 nella tenuta in Maremma; l'inchiesta riguarda il metodo del pool."
+	req := scriptgen.GenerateRequest{
+		SourceLanguage: "it",
+		Source:         scriptgen.Source{Type: scriptgen.SourceText, Topic: "Epilogo", SourceText: background},
+		Title:          "Saviano",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{
+			// A positive per-segment target keeps the segment plan (and its
+			// prompt header) alive; 7 matches the fake sentence exactly.
+			{Topic: "Uno", SourceText: "brief uno sull'arresto", TargetWords: 7},
+			{Topic: "Due", SourceText: "brief due sul pool", TargetWords: 7},
+		}},
+	}
+
+	_, err := generator.GenerateSceneTextStreamWithTrace(context.Background(), req, func(scriptgen.Scene) error { return nil })
+	require.NoError(t, err)
+
+	inputs := gen.snapshotInputs()
+	require.Len(t, inputs, 2)
+	for i, input := range inputs {
+		require.Contains(t, input.Prompt, "Factual background for the whole script", "call %d lost the plan background", i)
+		require.Contains(t, input.Prompt, "21 novembre 2026", "call %d lost the factual context", i)
+		require.NotContains(t, input.SourceText, "21 novembre 2026", "call %d leaked the background into the per-segment source", i)
+	}
+}
+
+// backgroundProbeScriptGenerator returns one complete 7-word sentence so the
+// segment word budget passes without repairs and each call is recorded once.
+type backgroundProbeScriptGenerator struct {
+	mu     sync.Mutex
+	inputs []scriptports.TextGenerationRequest
+}
+
+func (g *backgroundProbeScriptGenerator) GenerateScript(_ context.Context, req scriptports.TextGenerationRequest) (*scriptports.GenerationResult, error) {
+	g.mu.Lock()
+	g.inputs = append(g.inputs, req)
+	g.mu.Unlock()
+	// Plain prose: the engine validates result.Script directly, and only the
+	// JSON envelope path is sanitized away as a machine artefact.
+	const text = "De Gennaro morì nella tenuta in Maremma."
+	return &scriptports.GenerationResult{Script: text, WordCount: 7, Model: "fake-model"}, nil
+}
+
+func (g *backgroundProbeScriptGenerator) snapshotInputs() []scriptports.TextGenerationRequest {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	return append([]scriptports.TextGenerationRequest(nil), g.inputs...)
+}
+
 // proseBatchScriptGenerator returns a two-scene V1 envelope from a single
 // model call, simulating the prose (no explicit segment) case.
 type proseBatchScriptGenerator struct {

@@ -47,6 +47,14 @@ const (
 	pathUploadFinalize   = remoteshared.InternalPathPrefix + "/worker-assets/uploads/finalize"
 )
 
+// Response-body bounds. Download() deliberately returns the raw body stream
+// (artifacts are arbitrarily large); every diagnostic or JSON read is bounded
+// so a misbehaving peer cannot exhaust worker memory.
+const (
+	maxErrorBodyBytes    = 64 << 10
+	maxResponseBodyBytes = 1 << 20
+)
+
 // Download fetches an asset from the server and returns a reader, filename, and error.
 func (c *Client) Download(ctx context.Context, assetID string) (io.ReadCloser, string, error) {
 	path := fmt.Sprintf(pathDownloadFmt, assetID)
@@ -62,7 +70,7 @@ func (c *Client) Download(ctx context.Context, assetID string) (io.ReadCloser, s
 	}
 	if resp.StatusCode >= 400 {
 		defer func() { _ = resp.Body.Close() }()
-		body, _ := io.ReadAll(resp.Body)
+		body, _ := io.ReadAll(io.LimitReader(resp.Body, maxErrorBodyBytes))
 		return nil, "", fmt.Errorf("download HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
 	}
 	filename := resp.Header.Get("X-Filename")
@@ -120,7 +128,7 @@ func (c *Client) UploadFile(ctx context.Context, assetID, filePath string) error
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode >= 400 {
-		body, _ := io.ReadAll(resp.Body)
+		body, _ := io.ReadAll(io.LimitReader(resp.Body, maxErrorBodyBytes))
 		return fmt.Errorf("upload content HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
 	}
 
@@ -146,7 +154,7 @@ func (c *Client) doPost(ctx context.Context, path string, body io.Reader) ([]byt
 		return nil, fmt.Errorf("do request: %w", err)
 	}
 	defer func() { _ = resp.Body.Close() }()
-	respBytes, err := io.ReadAll(resp.Body)
+	respBytes, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseBodyBytes))
 	if err != nil {
 		return nil, err
 	}

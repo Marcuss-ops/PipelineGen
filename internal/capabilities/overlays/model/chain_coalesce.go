@@ -232,6 +232,9 @@ func ValidateChainItem(item OverlayItem) error {
 	if item.TemplateID != wantTemplate {
 		return fmt.Errorf("overlay plan: chain item %q kind %q requires template %q", item.ID, item.Kind, wantTemplate)
 	}
+	if err := validateChainMode(item); err != nil {
+		return err
+	}
 	segments, ok := item.Segments()
 	if !ok {
 		return fmt.Errorf("overlay plan: chain item %q carries no chain_segments", item.ID)
@@ -272,6 +275,63 @@ func ValidateChainItem(item OverlayItem) error {
 		}
 	}
 	return nil
+}
+
+// validateChainMode owns the chain_mode parameter and, for cumulative chains,
+// the previous-settled background contract. Split out of ValidateChainItem so
+// each rule keeps one purpose and the entry point stays within budget.
+func validateChainMode(item OverlayItem) error {
+	chainMode := chainParamString(item.Params, "chain_mode", "sequential")
+	if chainMode != "sequential" && chainMode != "cumulative" {
+		return fmt.Errorf("overlay plan: chain item %q has unsupported chain_mode %q", item.ID, chainMode)
+	}
+	if chainMode != "cumulative" {
+		return nil
+	}
+	background := chainParamString(item.Params, "chain_background", "")
+	if (background != "previous_settled_frame" && background != "previous_settled_png_blurred") ||
+		!chainParamBool(item.Params, "chain_preserve_timing") ||
+		!chainParamBool(item.Params, "chain_preserve_motion") {
+		return fmt.Errorf("overlay plan: cumulative chain item %q must declare a supported previous-settled background and preserve_timing/preserve_motion", item.ID)
+	}
+	if background == "previous_settled_png_blurred" {
+		blur, ok := chainParamFloat(item.Params, "chain_background_blur_px")
+		if !ok || blur < 6 || blur > 48 {
+			return fmt.Errorf("overlay plan: cumulative PNG chain item %q must set chain_background_blur_px within [6,48]", item.ID)
+		}
+	}
+	return nil
+}
+
+func chainParamString(params map[string]any, key, fallback string) string {
+	value, ok := params[key].(string)
+	if !ok || strings.TrimSpace(value) == "" {
+		return fallback
+	}
+	return strings.TrimSpace(value)
+}
+
+func chainParamBool(params map[string]any, key string) bool {
+	value, ok := params[key].(bool)
+	return ok && value
+}
+
+func chainParamFloat(params map[string]any, key string) (float64, bool) {
+	switch value := params[key].(type) {
+	case float64:
+		return value, true
+	case float32:
+		return float64(value), true
+	case int:
+		return float64(value), true
+	case int64:
+		return float64(value), true
+	case json.Number:
+		parsed, err := value.Float64()
+		return parsed, err == nil
+	default:
+		return 0, false
+	}
 }
 
 // NOTE (2026-10-11): a concurrent in-flight edit referenced

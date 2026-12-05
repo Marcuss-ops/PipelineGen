@@ -155,3 +155,39 @@ func TestLifecycleState_IsValidTransition_StringLiteralValues(t *testing.T) {
 		})
 	}
 }
+
+// TestDeletionChainStates_IsTheSingleVocabulary pins the two chain slices the
+// SQL writers bind. Every value must be a valid LifecycleState, the guard list
+// must be the full chain, and the reconciler subset must exclude the terminal
+// state and the legacy broad-intent DELETE_PENDING.
+func TestDeletionChainStates_IsTheSingleVocabulary(t *testing.T) {
+	guard := DeletionChainStates()
+	wantGuard := []string{"DELETE_REQUESTED", "DELETE_PENDING", "DRIVE_DELETE_PENDING", "INDEX_DELETE_PENDING", "DELETED"}
+	if len(guard) != len(wantGuard) {
+		t.Fatalf("DeletionChainStates = %v, want %v", guard, wantGuard)
+	}
+	for i, want := range wantGuard {
+		if guard[i] != want {
+			t.Fatalf("DeletionChainStates[%d] = %q, want %q (%v)", i, guard[i], want, guard)
+		}
+		if !LifecycleState(guard[i]).Valid() {
+			t.Fatalf("DeletionChainStates contains %q, which LifecycleState.Valid rejects", guard[i])
+		}
+	}
+
+	inFlight := DeletionInFlightStates()
+	wantInFlight := []string{"DELETE_REQUESTED", "DRIVE_DELETE_PENDING", "INDEX_DELETE_PENDING"}
+	if len(inFlight) != len(wantInFlight) {
+		t.Fatalf("DeletionInFlightStates = %v, want %v", inFlight, wantInFlight)
+	}
+	for i, want := range wantInFlight {
+		if inFlight[i] != want {
+			t.Fatalf("DeletionInFlightStates[%d] = %q, want %q (%v)", i, inFlight[i], want, inFlight)
+		}
+	}
+	for _, state := range inFlight {
+		if state == string(StateDeleted) || state == string(StateDeletePending) {
+			t.Fatalf("DeletionInFlightStates must exclude terminal/legacy state %q", state)
+		}
+	}
+}

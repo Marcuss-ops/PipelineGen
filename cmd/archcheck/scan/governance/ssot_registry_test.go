@@ -140,8 +140,9 @@ func TestSSOTEntryPointsAreWired(t *testing.T) {
 // in-scope non-owner file with a comment decoy only violates on the real line.
 func TestSSOTEngineHonoursScopeOwnersAndExemptions(t *testing.T) {
 	dir := t.TempDir()
-	// Out of scope: the embedding rule's Scope is internal/ only.
-	writeSSOTFixture(t, dir, "cmd/tool/decl.go", "package tool\n\nconst m = \"multilingual-e5-base\"\n")
+	// Out of scope: the embedding rule's Scope is internal/ + cmd/, so pkg/
+	// (not a production root) is skipped.
+	writeSSOTFixture(t, dir, "pkg/tool/decl.go", "package tool\n\nconst m = \"multilingual-e5-base\"\n")
 	// Owner package: exempt.
 	writeSSOTFixture(t, dir, "internal/kernel/models/registry_x.go", "package models\n\nconst m = \"multilingual-e5-base\"\n")
 	// Test file: exempt.

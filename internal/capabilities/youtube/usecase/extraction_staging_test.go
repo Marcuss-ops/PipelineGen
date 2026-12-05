@@ -288,6 +288,11 @@ func TestStageSectionBlocks_ContiguousBatchStagesExactlyOneSection(t *testing.T)
 	if got := stager.recordedSections(); !reflect.DeepEqual(got, []string{"*00:00:00-00:03:00"}) {
 		t.Fatalf("staged sections = %v, want one window covering the published seconds", got)
 	}
+	for _, req := range stager.recordedPrepares() {
+		if req.VideoBlockCount != 1 {
+			t.Fatalf("VideoBlockCount = %d, want 1 for a single-block video", req.VideoBlockCount)
+		}
+	}
 	sources := segmentSourcesFromStaged(len(segments), staged)
 	for i, src := range sources {
 		if src.Path == "" {
@@ -330,6 +335,9 @@ func TestStageSectionBlocks_StagesOneDownloadPerBlockWithExactOffsets(t *testing
 		}
 		if req.CallerRef != "youtube.extract.section:vid123" {
 			t.Errorf("CallerRef = %q, want the section-staging owner ref", req.CallerRef)
+		}
+		if req.VideoBlockCount != 2 {
+			t.Errorf("VideoBlockCount = %d, want 2 for a two-block video", req.VideoBlockCount)
 		}
 		if req.IdempotencyKey == "" {
 			t.Errorf("section %q staged without an idempotency key", req.Source.DownloadSection)

@@ -310,6 +310,11 @@ type DownloadRequest struct {
 	MergeFormat      string // e.g. "mp4"
 	NoPlaylist       bool
 	DownloadSections []string // e.g. ["*00:01:20-00:01:35"]
+	// VideoBlockCount is the total number of staging blocks planned for this
+	// video. 1 disables the full-source section mirror: one sectioned network
+	// fetch is cheaper than downloading the whole source for a single window.
+	// 0 means "not declared" and keeps the historical mirror behavior.
+	VideoBlockCount int
 	// ReturnSourceWindows permits a cached full source to be returned with
 	// certified absolute windows instead of encoding one intermediate file per
 	// requested section. Callers must consume SourceWindow and perform their

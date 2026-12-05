@@ -176,8 +176,8 @@ func (s LifecycleState) IsValidTransition(to LifecycleState) bool {
 			to == StateDeleteRequested || to == StateDeletePending
 	case StateActive:
 		// A reconciled asset whose only publishable location is gone
-		// remains in SQLite for diagnosis/republication but leaves the
-		// searchable projection. ERROR is the explicit non-searchable
+		// remains in the media SSOT for diagnosis/republication but
+		// leaves the searchable projection. ERROR is the explicit non-searchable
 		// state for that fail-closed transition.
 		return to == StateDeleteRequested || to == StateDeletePending || to == StateError
 	case StateDeleteRequested:
@@ -208,4 +208,29 @@ func (s LifecycleState) IsValidTransition(to LifecycleState) bool {
 		return to == StateDeleted
 	}
 	return false
+}
+
+// DeletionChainStates returns the canonical values that mean "this row is
+// already inside the deletion chain" — the idempotency guard used by the
+// first-hop writers. It is the ONE owner of that vocabulary; SQL builders
+// bind these values instead of re-typing the literals.
+func DeletionChainStates() []string {
+	return []string{
+		string(StateDeleteRequested),
+		string(StateDeletePending),
+		string(StateDriveDeletePending),
+		string(StateLifecycleIndexDeletePending),
+		string(StateDeleted),
+	}
+}
+
+// DeletionInFlightStates returns the subset the reconciler must re-enqueue:
+// rows that are mid-chain and can still make progress. Terminal DELETED and
+// the legacy broad-intent DELETE_PENDING are deliberately excluded.
+func DeletionInFlightStates() []string {
+	return []string{
+		string(StateDeleteRequested),
+		string(StateDriveDeletePending),
+		string(StateLifecycleIndexDeletePending),
+	}
 }

@@ -204,7 +204,11 @@ func planBackgroundSource(plan *scriptpkg.ResolvedGenerationPlan) string {
 	if !planHasSegmentBriefs(plan) {
 		return ""
 	}
-	background := stripSourceInstructionSentences(strings.TrimSpace(plan.SourceText))
+	rawBackground := strings.TrimSpace(plan.PlanBackground)
+	if rawBackground == "" {
+		rawBackground = strings.TrimSpace(plan.SourceText)
+	}
+	background := stripSourceInstructionSentences(rawBackground)
 	if background == "" {
 		return ""
 	}

@@ -82,7 +82,7 @@ func TestSearchableLifecycleStates_AcceptsACTIVE(t *testing.T) {
 // stock pipeline's PUBLISHED lifecycle state is searchable. Stock
 // assets are indexed with lifecycle_state=PUBLISHED (not ACTIVE);
 // without this state in the allowlist, all stock search results
-// would be silently dropped during SQLite hydration.
+// would be silently dropped during media-SSOT hydration.
 func TestSearchableLifecycleStates_AcceptsPUBLISHED(t *testing.T) {
 	if !slices.Contains(SearchableLifecycleStates, "PUBLISHED") {
 		t.Fatalf("SearchableLifecycleStates MUST permit PUBLISHED; got %v",
@@ -96,6 +96,52 @@ func TestSearchableLifecycleStates_AcceptsPUBLISHED(t *testing.T) {
 // projection). If a DELETED row reaches the semantic backend, the
 // /internal/v1/media/search response would surface a tombstoned
 // asset — exactly the godlike/07 fake-availability class.
+// TestSearchableLifecycleStates_RejectsINDEXED pins that the index-state
+// alphabet cannot leak into the lifecycle allow-list. INDEXED is an
+// IndexState value, never a media_assets.lifecycle_state, so listing it here
+// can only ever be dead policy.
+func TestSearchableLifecycleStates_RejectsINDEXED(t *testing.T) {
+	if slices.Contains(SearchableLifecycleStates, string(asset.StateIndexed)) {
+		t.Fatalf("SearchableLifecycleStates MUST reject INDEXED (IndexState, not LifecycleState); got %v",
+			SearchableLifecycleStates)
+	}
+}
+
+// TestSearchableLifecycleStates_RejectsREADY pins the same rule for READY,
+// which is an AssetState value.
+func TestSearchableLifecycleStates_RejectsREADY(t *testing.T) {
+	if slices.Contains(SearchableLifecycleStates, "READY") {
+		t.Fatalf("SearchableLifecycleStates MUST reject READY (AssetState, not LifecycleState); got %v",
+			SearchableLifecycleStates)
+	}
+}
+
+// TestSearchableLifecycleStates_IsExactlyThePolicy pins the closed set: the
+// allow-list is a policy, not an accumulation of historical values.
+func TestSearchableLifecycleStates_IsExactlyThePolicy(t *testing.T) {
+	got := append([]string(nil), SearchableLifecycleStates...)
+	slices.Sort(got)
+	want := []string{"ACTIVE", "PUBLISHED"}
+	if !slices.Equal(got, want) {
+		t.Fatalf("SearchableLifecycleStates = %v, want exactly %v", got, want)
+	}
+}
+
+// TestIsSearchableLifecycleState_MatchesTheList pins that the shared
+// predicate and the list cannot drift.
+func TestIsSearchableLifecycleState_MatchesTheList(t *testing.T) {
+	for _, state := range SearchableLifecycleStates {
+		if !IsSearchableLifecycleState(state) {
+			t.Fatalf("IsSearchableLifecycleState(%q) = false for an allow-listed state", state)
+		}
+	}
+	for _, state := range []string{"INDEXED", "READY", "DELETED", "DELETE_REQUESTED", ""} {
+		if IsSearchableLifecycleState(state) {
+			t.Fatalf("IsSearchableLifecycleState(%q) = true for a state outside the policy", state)
+		}
+	}
+}
+
 func TestSearchableLifecycleStates_RejectsDELETED(t *testing.T) {
 	if slices.Contains(SearchableLifecycleStates, string(asset.StateDeleted)) {
 		t.Fatalf("SearchableLifecycleStates MUST reject DELETED; got %v",

@@ -69,7 +69,7 @@ type Subject struct {
 	DisplayNameNorm string `json:"-"` // not exposed in JSON; transient.
 
 	// Aliases is an additional list of accepted variant spellings
-	// resolved to the same UUID. JSON-encoded in SQLite.
+	// resolved to the same UUID. JSON-encoded in the media SSOT.
 	Aliases []string `json:"aliases,omitempty"`
 
 	// WikidataID is the optional Wikidata entity mirror (free-text,

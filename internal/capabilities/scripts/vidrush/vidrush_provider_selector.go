@@ -262,25 +262,11 @@ func normalizeVidRushProviderName(name string) string {
 	return lowerTrim(name)
 }
 
+// lowerTrim normalises an operator/provider label. It is the stdlib, not a
+// hand-rolled ASCII walk (the previous version reimplemented TrimSpace over
+// bytes and only handled ASCII case, which is exactly what ToLower does).
 func lowerTrim(value string) string {
-	// Kept local so this registry has no dependency on transport helpers.
-	var b []byte
-	for i := 0; i < len(value); i++ {
-		c := value[i]
-		if c >= 'A' && c <= 'Z' {
-			c += 'a' - 'A'
-		}
-		b = append(b, c)
-	}
-	start := 0
-	for start < len(b) && (b[start] == ' ' || b[start] == '\t' || b[start] == '\n' || b[start] == '\r') {
-		start++
-	}
-	end := len(b)
-	for end > start && (b[end-1] == ' ' || b[end-1] == '\t' || b[end-1] == '\n' || b[end-1] == '\r') {
-		end--
-	}
-	return string(b[start:end])
+	return strings.TrimSpace(strings.ToLower(value))
 }
 
 // ResolveManualSegmentQueries returns the caller-supplied search queries for

@@ -60,3 +60,47 @@ func TestNormalizeChainSegmentOrderLeavesOrderedChainUntouched(t *testing.T) {
 		t.Fatal("NormalizeChainSegmentOrder rewrote an already ordered chain")
 	}
 }
+
+func TestValidateChainItemRequiresExplicitCumulativePolicy(t *testing.T) {
+	item := OverlayItem{
+		ID: "cumulative", Kind: KindMixedChain, TemplateID: TemplateMixedChain,
+		StartUS: 110_000_000, DurationUS: 9_000_000,
+		Params: map[string]any{
+			"chain_mode": "cumulative", "chain_background": "previous_settled_frame",
+			"chain_preserve_timing": true, "chain_preserve_motion": true,
+			"chain_segments": []any{
+				map[string]any{"kind": "image", "template_id": "IMAGE_OVERLAY", "asset_id": "totti", "motion_id": "image_focus_reveal", "start_us": 110_000_000, "duration_us": 3_000_000},
+				map[string]any{"kind": "timeline_date", "template_id": "TIMELINE_DATE_CARD", "text": "1992", "motion_id": "date_calendar_flip", "start_us": 113_000_000, "duration_us": 3_000_000},
+			},
+		},
+	}
+	if err := ValidateChainItem(item); err != nil {
+		t.Fatalf("valid cumulative chain rejected: %v", err)
+	}
+	delete(item.Params, "chain_preserve_timing")
+	if err := ValidateChainItem(item); err == nil {
+		t.Fatal("cumulative chain without preserved source timing was accepted")
+	}
+}
+
+func TestValidateChainItemAcceptsBlurredSettledPNGSnapshots(t *testing.T) {
+	item := OverlayItem{
+		ID: "cumulative-png", Kind: KindMixedChain, TemplateID: TemplateMixedChain,
+		StartUS: 110_000_000, DurationUS: 6_000_000,
+		Params: map[string]any{
+			"chain_mode": "cumulative", "chain_background": "previous_settled_png_blurred",
+			"chain_background_blur_px": 12, "chain_preserve_timing": true, "chain_preserve_motion": true,
+			"chain_segments": []any{
+				map[string]any{"kind": "image", "template_id": "IMAGE_OVERLAY", "asset_id": "totti", "motion_id": "image_focus_reveal", "start_us": 110_000_000, "duration_us": 3_000_000},
+				map[string]any{"kind": "timeline_date", "template_id": "TIMELINE_DATE_CARD", "text": "1992", "motion_id": "date_calendar_flip", "start_us": 113_000_000, "duration_us": 3_000_000},
+			},
+		},
+	}
+	if err := ValidateChainItem(item); err != nil {
+		t.Fatalf("valid PNG snapshot chain rejected: %v", err)
+	}
+	item.Params["chain_background_blur_px"] = 49
+	if err := ValidateChainItem(item); err == nil {
+		t.Fatal("PNG snapshot chain accepted an unsupported blur radius")
+	}
+}

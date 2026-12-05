@@ -26,9 +26,11 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/deletion/reconciler"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	timeutil "github.com/Marcuss-ops/PipelineGen/pkg/timeutil"
 )
 
@@ -79,18 +81,21 @@ func NewScanner(db *sql.DB, batchSize int) *Scanner {
 func (s *Scanner) ListStuckRows(now time.Time, threshold time.Duration) ([]reconciler.StuckRow, error) {
 	cutoff := now.Add(-threshold)
 	cutoffStr := timeutil.FormatRFC3339(cutoff)
+	chain := asset.DeletionInFlightStates()
+	placeholders := strings.TrimSuffix(strings.Repeat("?,", len(chain)), ",")
+	args := make([]any, 0, len(chain)+2)
+	for _, state := range chain {
+		args = append(args, state)
+	}
+	args = append(args, cutoffStr, s.batchSize)
 	rows, err := s.db.QueryContext(context.Background(), `
 		SELECT id, lifecycle_state, updated_at
 		FROM media_assets
-		WHERE lifecycle_state IN (
-		  'DELETE_REQUESTED',
-		  'DRIVE_DELETE_PENDING',
-		  'INDEX_DELETE_PENDING'
-		)
+		WHERE lifecycle_state IN (`+placeholders+`)
 		AND updated_at < ?
 		ORDER BY updated_at ASC
 		LIMIT ?
-	`, cutoffStr, s.batchSize)
+	`, args...)
 	if err != nil {
 		return nil, fmt.Errorf("deletion. Scanner.ListStuckRows: query: %w", err)
 	}

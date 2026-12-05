@@ -16,8 +16,8 @@ import "time"
 //
 // Candidate is the universal search hit. Raw server-internal locators
 // never cross the public search response boundary — VECTOR-004 invariant.
-// DriveLink may be populated from SQLite for internal ranking/operator
-// paths, but it is deliberately excluded from JSON responses. Only the
+// DriveLink may be populated from the media SSOT for internal
+// ranking/operator paths, but it is deliberately excluded from JSON responses. Only the
 // signed PreviewURL or external provider references survive to clients.
 //
 // Score is normalised [0,1] across backends. Hash is a content hash

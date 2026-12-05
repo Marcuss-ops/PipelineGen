@@ -133,6 +133,11 @@ type PrepareRequest struct {
 	IdempotencyKey string // optional deterministic key (empty → derived)
 	Timeout        time.Duration
 	TTL            time.Duration
+	// VideoBlockCount is the total number of staging blocks the caller plans
+	// for this video. 1 means a single-block video: use the one sectioned
+	// network fetch instead of downloading the full source just to cut one
+	// window. 0 means "not declared" and preserves the historical behavior.
+	VideoBlockCount int
 }
 
 // ── PrepareContext — the canonical "stage receipt" envelope ────────────

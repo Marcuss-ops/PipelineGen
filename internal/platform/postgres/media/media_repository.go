@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 
@@ -417,7 +418,7 @@ func (s *MediaSearcher) GetMany(
 			}
 			return nil, fmt.Errorf("postgres media searcher: hydrate asset %q: %w", id, err)
 		}
-		if !isSearchableMediaLifecycle(row.LifecycleState) {
+		if !appsearch.IsSearchableLifecycleState(row.LifecycleState) {
 			continue
 		}
 		out = append(out, appsearch.MediaAsset{
@@ -486,13 +487,18 @@ func dedupeHydrationIDs(assetIDs []string) []string {
 	return out
 }
 
-func isSearchableMediaLifecycle(state string) bool {
-	for _, allowed := range appsearch.SearchableLifecycleStates {
-		if state == allowed {
-			return true
-		}
+// lifecycleStatePlaceholders compiles the canonical searchable allow-list
+// into a positional list starting at start (1-based $N). It is the single
+// construction site for the two read paths that filter lifecycle_state, so a
+// new allow-list value cannot land in one query and be forgotten in the other.
+func lifecycleStatePlaceholders(start int) (string, []any) {
+	placeholders := make([]string, 0, len(appsearch.SearchableLifecycleStates))
+	args := make([]any, 0, len(appsearch.SearchableLifecycleStates))
+	for i, state := range appsearch.SearchableLifecycleStates {
+		placeholders = append(placeholders, fmt.Sprintf("$%d", start+i))
+		args = append(args, state)
 	}
-	return false
+	return strings.Join(placeholders, ", "), args
 }
 
 // ── absorbed from renditions.go ──
@@ -697,15 +703,18 @@ func (s *MediaSearcher) SearchClipsByName(ctx context.Context, query string, lim
 		limit = 100
 	}
 
-	rows, err := s.db.QueryContext(ctx, `
+	lifecycleClause, lifecycleArgs := lifecycleStatePlaceholders(2)
+	sqlText := `
 		SELECT id, COALESCE(name, ''), COALESCE(source, ''), COALESCE(drive_file_id, '')
 		FROM media_assets
 		WHERE LOWER(name) LIKE $1
 		  AND media_type IN ('video', 'clip')
-		  AND lifecycle_state IN ('ACTIVE', 'INDEXED', 'READY', 'PUBLISHED')
+		  AND lifecycle_state IN (` + lifecycleClause + `)
 		ORDER BY name
-		LIMIT $2
-	`, "%"+needle+"%", limit)
+		LIMIT $` + strconv.Itoa(2+len(lifecycleArgs))
+	args := append([]any{"%" + needle + "%"}, lifecycleArgs...)
+	args = append(args, limit)
+	rows, err := s.db.QueryContext(ctx, sqlText, args...)
 	if err != nil {
 		return nil, fmt.Errorf("postgres media searcher: name search: %w", err)
 	}

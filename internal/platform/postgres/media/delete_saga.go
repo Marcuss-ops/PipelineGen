@@ -1,22 +1,5 @@
-// Package media — delete_saga.go (MEDIA-SSOT P0-2, September 2026).
-//
-// The delete/restore saga's DURABLE STATE moves to the PostgreSQL media
-// SSOT: the lifecycle stamps (DELETE_REQUESTED / DRIVE_DELETE_PENDING /
-// DELETED / restore) and the saga outbox emissions
-// (asset.drive.delete_requested / asset.index.delete_requested /
-// asset.index.restore_requested) commit in ONE PG transaction against
-// media_assets + pg outbox_events.
-//
-// The Drive worker (DriveDeleteHandler) stays where it is — it performs
-// the Drive API side effect — but its state reads/writes and its
-// advance+emit hops route through the ports implemented here so the saga
-// state no longer diverges across engines.
-//
-// Rationale (P0 cross-engine partial commit): the previous SQLite
-// dispatcher_delete.go wrote lifecycle_state + outbox_events under the
-// SQLite engine while the asset row itself lives in PostgreSQL. A PG
-// authoritative asset could be flagged DELETE_REQUESTED in SQLite (or
-// vice versa) and the two engines could diverge silently.
+// Package media — delete_saga.go (MEDIA-SSOT P0-2, September 2026):
+// delete/restore saga state and outbox events commit in ONE PG transaction.
 package media
 
 import (
@@ -194,6 +177,17 @@ func (c *PostgresMediaCommitter) DeleteAssetIndexPoints(ctx context.Context, ass
 	return nil
 }
 
+// deletionChainNotInClausePG compiles the canonical chain into a positional
+// NOT IN list starting at $start, after the supplied leading args.
+func deletionChainNotInClausePG(start int, leading ...any) (string, []any) {
+	ph, args := make([]string, 0, 5), append([]any(nil), leading...)
+	for i, state := range asset.DeletionChainStates() {
+		ph = append(ph, fmt.Sprintf("$%d", start+i))
+		args = append(args, state)
+	}
+	return strings.Join(ph, ", "), args
+}
+
 // SetLifecycleState stamps lifecycle_state (no deletion-chain guard —
 // used by the DriveDeleteHandler visibility stamp DRIVE_DELETE_PENDING
 // and the terminal DELETED flip).
@@ -211,11 +205,11 @@ func (c *PostgresMediaCommitter) SetLifecycleStateIfNotInDeletionChain(ctx conte
 		return 0, errors.New("media delete saga: committer not wired")
 	}
 	nowStr := timeutil.FormatRFC3339(time.Now())
+	chainClause, args := deletionChainNotInClausePG(4, string(state), nowStr, assetID)
 	res, err := c.db.ExecContext(ctx, `
 		UPDATE media_assets SET lifecycle_state = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz
 		WHERE id = $3
-		  AND lifecycle_state NOT IN ('DELETE_REQUESTED', 'DELETE_PENDING', 'DRIVE_DELETE_PENDING', 'INDEX_DELETE_PENDING', 'DELETED')`,
-		string(state), nowStr, assetID)
+		  AND lifecycle_state NOT IN (`+chainClause+`)`, args...)
 	if err != nil {
 		return 0, fmt.Errorf("media delete saga: stamp lifecycle_state=%s %s: %w", state, assetID, err)
 	}
@@ -227,11 +221,11 @@ func (c *PostgresMediaCommitter) SetLifecycleStateIfNotInDeletionChain(ctx conte
 // never cross a transaction boundary.
 func (c *PostgresMediaCommitter) setLifecycleStateIfNotInDeletionChainTx(ctx context.Context, tx *sql.Tx, assetID string, state asset.LifecycleState) (int64, error) {
 	nowStr := timeutil.FormatRFC3339(time.Now())
+	chainClause, args := deletionChainNotInClausePG(4, string(state), nowStr, assetID)
 	res, err := tx.ExecContext(ctx, `
 		UPDATE media_assets SET lifecycle_state = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz
 		WHERE id = $3
-		  AND lifecycle_state NOT IN ('DELETE_REQUESTED', 'DELETE_PENDING', 'DRIVE_DELETE_PENDING', 'INDEX_DELETE_PENDING', 'DELETED')`,
-		string(state), nowStr, assetID)
+		  AND lifecycle_state NOT IN (`+chainClause+`)`, args...)
 	if err != nil {
 		return 0, fmt.Errorf("media delete saga: stamp lifecycle_state=%s %s: %w", state, assetID, err)
 	}

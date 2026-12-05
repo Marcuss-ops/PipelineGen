@@ -6,14 +6,15 @@
 //     internal/kernel/models (or its alias surface internal/kernel/embedding)
 //     package trips the gate.
 //  2. The canonical packages are exempt.
-//  3. Struct-literal fields (`Model: "..."`) and config-tag defaults
-//     (`default:"..."`) are NOT matched (data, not declarations).
+//  3. Struct-literal fields (`Model: "..."`) are NOT matched (data), while a
+//     config-tag default (`default:"..."`) IS a declaration and trips.
 //  4. Test files are exempt.
 package governance
 
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/archcheck/report"
@@ -110,14 +111,20 @@ func Default() EmbeddingSpec {
 	}
 }
 
-func TestScanEmbeddingConstantsSSOT_ConfigTagNotMatched(t *testing.T) {
+// A config `default:"..."` tag is a declaration of the identity, not data:
+// it used to be the escape hatch that let the config layer own a second copy
+// of the model id (and did drift to the retired nomic-embed-text).
+func TestScanEmbeddingConstantsSSOT_ConfigTagMatched(t *testing.T) {
 	root := t.TempDir()
 	makeEmbeddingConstantsFile(t, root, "internal/platform/config/types_external.go",
 		"package config\n\ntype ExternalConfig struct {\n\tOllamaEmbedModel string `yaml:\"ollama_embed_model\" env:\"OLLAMA_EMBED_MODEL\" default:\"nomic-embed-text\"`\n}\n")
 	rep := &report.Report{}
 	ScanEmbeddingConstantsSSOT(root, nil, rep, true)
-	if got := len(rep.Violations); got != 0 {
-		t.Fatalf("config-tag default (default:...) must NOT trip: %d violations\nfirst: %s", got, rep.Violations[0].Note)
+	if got := len(rep.Violations); got != 1 {
+		t.Fatalf("config-tag default (default:...) must trip exactly once: %d violations", got)
+	}
+	if note := rep.Violations[0].Note; !strings.Contains(note, "model(default tag): nomic-embed-text") {
+		t.Fatalf("violation note must name the tag model, got %q", note)
 	}
 }
 

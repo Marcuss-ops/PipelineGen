@@ -56,6 +56,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/staging"
 	detail "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/models"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/embeddings"
@@ -383,7 +384,7 @@ func buildOutboxMediaIndex(ctx context.Context, cfg *config.Config, mediaPostgre
 	pgOutboxRepo := pgmedia.NewOutboxRepository(mediaPostgres)
 	pgVectors := pgmedia.NewVectorSurfaceWriter(mediaPostgres)
 	embedder := pgmedia.NewEmbedAssetTextAdapter(mediaPostgres, embeddings.NewHTTPTextEmbedderWithTimeout(sidecarURL, cfg.ClipIndexer.EmbedTimeout()))
-	if err := pgVectors.EnsureEmbeddingFamily(ctx, "text", cfg.MediaPostgreSQL.EmbeddingModel, 768); err != nil {
+	if err := pgVectors.EnsureEmbeddingFamily(ctx, "text", cfg.MediaPostgreSQL.EmbeddingModel, models.CanonicalTextModelDimensions); err != nil {
 		return index, fmt.Errorf("BuildOutboxBundle: pgvector embedding family bootstrap: %w", err)
 	}
 	index.worker = pgmedia.NewPostgresIndexWorker(pgOutboxRepo, pgVectors, embedder, cfg.MediaPostgreSQL.EmbeddingModel)

@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/models"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/storage"
 )
 
@@ -19,11 +20,11 @@ type PostgreSQLMediaConfig struct {
 	ConnMaxLifetimeSeconds int    `yaml:"conn_max_lifetime_seconds" env:"PIPELINEGEN_MEDIA_POSTGRES_CONN_MAX_LIFETIME_SECONDS" default:"300"`
 	// EmbeddingModel is the canonical pgvector text-channel model id. It
 	// MUST match the model served by the E5 sidecar (cfg.ClipIndexer
-	// .ServerURL) so query and document spaces cannot drift. Default is
-	// the same intfloat/multilingual-e5-base identity the pgvector IndexSchema
-	// pins (semanticDenseVectorName "text"). The media_embedding_families
-	// registry gates every vector write against this identity.
-	EmbeddingModel string `yaml:"embedding_model" env:"PIPELINEGEN_MEDIA_POSTGRES_EMBEDDING_MODEL" default:"intfloat/multilingual-e5-base"`
+	// .ServerURL) so query and document spaces cannot drift. The literal
+	// is owned ONLY by internal/kernel/models: this field is filled from
+	// models.CanonicalTextModelID when omitted and validated against it
+	// when supplied, so a second owner cannot drift the identity.
+	EmbeddingModel string `yaml:"embedding_model" env:"PIPELINEGEN_MEDIA_POSTGRES_EMBEDDING_MODEL"`
 }
 
 // Validate enforces fail-closed PostgreSQL selection. The DSN is required
@@ -37,6 +38,9 @@ func (c PostgreSQLMediaConfig) Validate() error {
 	}
 	if strings.TrimSpace(c.EmbeddingModel) == "" {
 		return fmt.Errorf("media PostgreSQL is enabled but PIPELINEGEN_MEDIA_POSTGRES_EMBEDDING_MODEL is empty (pin the canonical text-channel model id)")
+	}
+	if got := strings.TrimSpace(c.EmbeddingModel); got != models.CanonicalTextModelID {
+		return fmt.Errorf("media PostgreSQL embedding_model %q is not the canonical text-channel model %q (owned by internal/kernel/models)", got, models.CanonicalTextModelID)
 	}
 	if c.MaxOpenConnections <= 0 {
 		return fmt.Errorf("media PostgreSQL max_open_connections must be greater than zero")

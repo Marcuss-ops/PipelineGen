@@ -81,6 +81,41 @@ func TestParseSectionRange(t *testing.T) {
 	}
 }
 
+func TestFullSourceMirrorAllowedByVideoBlockCount(t *testing.T) {
+	cases := []struct {
+		blocks int
+		want   bool
+	}{
+		{0, true},  // legacy caller: no declared block count
+		{1, false}, // one block is cheaper as a single network section
+		{2, true},
+		{10, true},
+	}
+	for _, tc := range cases {
+		if got := fullSourceMirrorAllowed(tc.blocks); got != tc.want {
+			t.Fatalf("fullSourceMirrorAllowed(%d) = %v, want %v", tc.blocks, got, tc.want)
+		}
+	}
+}
+
+func TestTryDownloadSectionsViaMirror_SingleBlockSkipsFullSource(t *testing.T) {
+	t.Setenv(EnvYTDLPMirrorRoot, t.TempDir())
+	t.Setenv(EnvYTDLPMirrorSections, "")
+	d := &YTDLPDownloader{}
+
+	ok, err := d.tryDownloadSectionsViaMirror(context.Background(), &DownloadRequest{
+		URL:              youTubeWatchURL,
+		DownloadSections: []string{"*00:01:00-00:01:05"},
+		VideoBlockCount:  1,
+	}, []string{filepath.Join(t.TempDir(), "clip.mp4")})
+	if err != nil {
+		t.Fatalf("tryDownloadSectionsViaMirror: %v", err)
+	}
+	if ok {
+		t.Fatal("single-block video must not use the full-source mirror")
+	}
+}
+
 func TestSectionDestPathsMirrorNetworkNaming(t *testing.T) {
 	single := &DownloadRequest{OutputPath: "/tmp/clip.mp4", DownloadSections: []string{"*00:01:00-00:01:05"}}
 	if got := sectionDestPaths(single); len(got) != 1 || got[0] != "/tmp/clip.mp4" {

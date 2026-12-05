@@ -285,7 +285,11 @@ func (d *YTDLPDownloader) cutSectionLocal(ctx context.Context, srcPath, destPath
 		"-t", durArg,
 		"-map", "0:v:0", "-map", "0:a:0?",
 		"-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=24/1,setsar=1",
-		"-fps_mode", "cfr",
+		// -vsync cfr is the cross-version spelling of -fps_mode cfr: the
+		// deployment ffmpeg 4.4.2 (the binary the pipeline is pinned to) does
+		// not know -fps_mode, while 5.1+ accepts both. The canonical cut must
+		// work on the configured ffmpeg, not only on a newer one.
+		"-vsync", "cfr",
 	}
 	args = append(args, media.CanonicalVideoEncoderArgs()...)
 	args = append(args, "-c:a", contract.AudioCodec, "-b:a", contract.AudioBitrate,
@@ -329,12 +333,23 @@ func (d *YTDLPDownloader) cutSectionLocal(ctx context.Context, srcPath, destPath
 	return nil
 }
 
+// fullSourceMirrorAllowed gates the full-source section mirror. A single-block
+// video is already one sectioned yt-dlp call; downloading the full source to
+// cut that one window locally is a pessimization. 0 is the legacy "caller did
+// not declare a block count" value and keeps the historical mirror behavior.
+func fullSourceMirrorAllowed(videoBlockCount int) bool {
+	return videoBlockCount != 1
+}
+
 // tryDownloadSectionsViaMirror serves every requested section from the
 // mirrored full source. ok=false (with nil error) means "not applicable or
 // failed — caller must use the network path"; a non-nil error is only
 // returned when destPaths could not even be derived.
 func (d *YTDLPDownloader) tryDownloadSectionsViaMirror(ctx context.Context, req *DownloadRequest, destPaths []string) (ok bool, err error) {
 	if !mirrorSectionsEnabled() || req == nil || len(req.DownloadSections) == 0 || len(destPaths) != len(req.DownloadSections) {
+		return false, nil
+	}
+	if !fullSourceMirrorAllowed(req.VideoBlockCount) {
 		return false, nil
 	}
 	videoID := youtubeVideoID(req.URL)
@@ -375,6 +390,9 @@ func (d *YTDLPDownloader) tryDownloadSectionsViaMirror(ctx context.Context, req 
 // from this source, avoiding a mirror cut followed by a second encode.
 func (d *YTDLPDownloader) sourceWindowsViaMirror(ctx context.Context, req *DownloadRequest) ([]DownloadedSegment, bool) {
 	if req == nil || len(req.DownloadSections) == 0 || !mirrorSectionsEnabled() {
+		return nil, false
+	}
+	if !fullSourceMirrorAllowed(req.VideoBlockCount) {
 		return nil, false
 	}
 	videoID := youtubeVideoID(req.URL)

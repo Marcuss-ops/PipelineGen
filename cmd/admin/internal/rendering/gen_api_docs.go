@@ -11,6 +11,7 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/models"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver"
 	middleware "github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver/middleware"
@@ -97,7 +98,7 @@ func RunGenAPIDocs(args []string) error {
 			MaxOpenConnections:     5,
 			MaxIdleConnections:     2,
 			ConnMaxLifetimeSeconds: 60,
-			EmbeddingModel:         "intfloat/multilingual-e5-base",
+			EmbeddingModel:         models.CanonicalTextModelID,
 		},
 		// BuildOutboxBundle fail-closes when media PG is on and the E5
 		// embedding sidecar URL is missing. Docs runs point at the

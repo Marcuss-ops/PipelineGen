@@ -657,8 +657,10 @@ func buildLocalMediaSearchQuery(req LocalMediaSearchRequest) (string, []any) {
 	if req.ExcludeUnclassified {
 		query += " AND asset_kind <> ''"
 	}
+	lifecycleClause, lifecycleArgs := lifecycleStatePlaceholders(len(args) + 1)
+	query += "\n\t\t  AND lifecycle_state IN (" + lifecycleClause + ")"
+	args = append(args, lifecycleArgs...)
 	query += `
-		  AND lifecycle_state IN ('ACTIVE', 'INDEXED', 'READY', 'PUBLISHED')
 		ORDER BY ` + TimestampExpr("updated_at") + ` DESC, id ASC
 		LIMIT $` + strconv.Itoa(len(args)+1)
 	args = append(args, limit)

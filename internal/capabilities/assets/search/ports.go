@@ -276,7 +276,22 @@ type AssetDeliveryService interface {
 	BuildAuthorizedURL(ctx context.Context, workspace Actor, assetID string) (string, error)
 }
 
-var SearchableLifecycleStates = []string{"ACTIVE", "INDEXED", "READY", "PUBLISHED"}
+// SearchableLifecycleStates is the SOLE allow-list of media_assets.lifecycle_state
+// values a read path may surface. It contains LifecycleState values only:
+// INDEXED and READY are IndexState/AssetState values and can never match the
+// lifecycle_state column, so listing them here was a dead policy entry.
+var SearchableLifecycleStates = []string{"ACTIVE", "PUBLISHED"}
+
+// IsSearchableLifecycleState is the single decision used by every read path
+// (semantic, local, name search) so the allow-list cannot drift per backend.
+func IsSearchableLifecycleState(state string) bool {
+	for _, allowed := range SearchableLifecycleStates {
+		if state == allowed {
+			return true
+		}
+	}
+	return false
+}
 
 func IsKnownChannel(ch string) bool {
 	for _, c := range CanonicalChannelNames() {

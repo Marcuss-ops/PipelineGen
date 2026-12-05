@@ -216,7 +216,3 @@ func channelSemWidth(deps CompositionDeps) int {
 	}
 	return 1
 }
-
-// Compile-time guard: ChannelMonitor still satisfies the same shape
-// for backward compatibility (struct-literal construction in tests).
-var _ = (*ChannelMonitor)(nil)

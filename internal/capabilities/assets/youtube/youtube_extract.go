@@ -26,7 +26,6 @@ import (
 	apiutil "github.com/Marcuss-ops/PipelineGen/pkg/apiutil"
 	"github.com/Marcuss-ops/PipelineGen/pkg/urlutil"
 	"github.com/gin-gonic/gin"
-	"go.uber.org/zap"
 )
 
 // Extract enqueues a YouTube clip extraction job. When Destination.Group
@@ -119,6 +118,3 @@ func normalizeExtractionDestination(dest *yttypes.DestinationRequest, videoID st
 	}
 	return groupName, subfolderName, folderPath, createSubfolder
 }
-
-// _ silences the unused import linter when no function references it.
-var _ = zap.L

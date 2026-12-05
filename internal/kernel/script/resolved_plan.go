@@ -50,7 +50,15 @@ type ResolvedGenerationPlan struct {
 	// SourceText is the canonical resolved text fed to the engine.
 	// For text sources it's the topic+source_text+guidelines assembly.
 	// For clip/catalog/search sources it's the clip evidence text.
-	SourceText       string                `json:"source_text"`
+	SourceText string `json:"source_text"`
+	// PlanBackground is the WHOLE-SCRIPT factual source that must survive
+	// per-segment source isolation. The streaming generator replaces
+	// SourceText with the segment brief so one model call cannot see other
+	// scenes' wording; before ticket 51 that also removed the only factual
+	// context a ~50-word epilogue brief had, and the small model padded the
+	// 150-word target with method talk. Empty keeps legacy plans
+	// byte-identical, and the field never reaches the model output.
+	PlanBackground   string                `json:"plan_background,omitempty"`
 	ResearchSources  []SourceReference     `json:"research_sources,omitempty"`
 	ResearchReport   *ResearchReport       `json:"research_report,omitempty"`
 	ResearchEvidence *ResearchEvidencePack `json:"research_evidence,omitempty"`

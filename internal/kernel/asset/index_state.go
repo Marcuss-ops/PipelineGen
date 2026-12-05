@@ -11,7 +11,8 @@
 //   - LifecycleState = "DELETED" + IndexState = "DELETED" → canonical tombstone.
 //
 // Core principle: embedding saved != asset indexed.
-//   - EMBEDDED = embeddings in SQLite, pgvector NOT yet updated.
+//   - EMBEDDED = vectors persisted in the PostgreSQL media SSOT
+//     (media_embeddings), pgvector NOT yet updated.
 //   - INDEXED  = pgvector upsert succeeded AND vectors validated.
 package asset
 
@@ -41,12 +42,13 @@ const (
 	StateEmbedding IndexState = "EMBEDDING"
 
 	// StateEmbedded — embeddings have been generated and saved to
-	// SQLite. pgvector has NOT yet been updated. The next step is INDEXING.
+	// media_embeddings on the PostgreSQL media SSOT. pgvector has NOT
+	// yet been updated. The next step is INDEXING.
 	StateEmbedded IndexState = "EMBEDDED"
 
 	// StateIndexing — worker is actively performing pgvector upsert.
-	// Embeddings MUST already be in SQLite (row must have passed
-	// through EMBEDDED).
+	// Embeddings MUST already be in media_embeddings (row must have
+	// passed through EMBEDDED).
 	StateIndexing IndexState = "INDEXING"
 
 	// StateIndexed — terminal success. pgvector point is current AND
@@ -54,22 +56,22 @@ const (
 	StateIndexed IndexState = "INDEXED"
 
 	// StateEmbeddingFailed — terminal failure at the embedding-
-	// generation stage. SQLite carries no vectors. The asset CANNOT
-	// be found in pgvector. Operator must re-index from scratch.
+	// generation stage. The media SSOT carries no vectors. The asset
+	// CANNOT be found in pgvector. Operator must re-index from scratch.
 	StateEmbeddingFailed IndexState = "EMBEDDING_FAILED"
 
 	// StateIndexingFailed — terminal failure at the vector-upsert
-	// stage. SQLite carries VALID embeddings but the pgvector point
-	// is missing or invalid. Operator can re-index from EMBEDDED.
+	// stage. The media SSOT carries VALID embeddings but the pgvector
+	// point is missing or invalid. Operator can re-index from EMBEDDED.
 	StateIndexingFailed IndexState = "INDEXING_FAILED"
 
-	// StateIndexingSkippedNoIndexer — transient retry-pending state
-	// stamped by IndexingHandler when indexer.IndexClip returns
-	// ErrIndexClipDisabledButEventRequested: "we tried, indexer was
-	// offline, do not retry as a fresh success; the outbox event
-	// stays pending and IndexClip re-runs when the indexer comes
-	// back online". Non-terminal: IsTerminal() intentionally does
-	// NOT include this state. Use IsRetryPending() to branch on it.
+	// StateIndexingSkippedNoIndexer — LEGACY indexer-offline marker.
+	// It was stamped by the retired SQLite IndexingHandler, which has
+	// zero production writers since the PostgreSQL media cutover; the
+	// PostgreSQL index worker reports an unavailable index as
+	// INDEX_UNAVAILABLE/REBUILD_REQUIRED instead. The value stays in the
+	// alphabet so historical rows still validate, but no production
+	// path may write it. Use IsRetryPending() to read it.
 	StateIndexingSkippedNoIndexer IndexState = "INDEXING_SKIPPED_NO_INDEXER"
 
 	// StateIndexDeletePending — IndexDeleteHandler has acknowledged the

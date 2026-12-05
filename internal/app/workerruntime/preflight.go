@@ -53,6 +53,10 @@ const (
 	preflightTimeout    = 30 * time.Second
 	preflightInterval   = 1 * time.Second
 	preflightHTTPClient = 5 * time.Second
+	// maxReadyBodyBytes bounds the /ready JSON read. The payload is a
+	// small status object; an unbounded read would let a misbehaving
+	// master exhaust worker memory before the probe times out.
+	maxReadyBodyBytes = 1 << 20
 )
 
 // ResolveMasterURL returns the canonical master URL with the
@@ -187,7 +191,7 @@ func PreflightMasterScriptGenerateReady(ctx context.Context, masterURL string) e
 			return lastErr
 		}
 
-		body, err := io.ReadAll(resp.Body)
+		body, err := io.ReadAll(io.LimitReader(resp.Body, maxReadyBodyBytes))
 		if err != nil {
 			lastErr = fmt.Errorf("read /ready body: %w", err)
 			return lastErr

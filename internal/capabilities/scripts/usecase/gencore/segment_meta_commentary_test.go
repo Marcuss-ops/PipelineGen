@@ -124,6 +124,31 @@ func TestPlanBackgroundSourceOnlyForSegmentedTextPlans(t *testing.T) {
 	}
 }
 
+// TestPlanBackgroundSourceKeepsTheWholeScriptSource pins the streaming path:
+// there SourceText carries the segment brief, so the background must come from
+// PlanBackground or the epilogue prompt loses its only factual context.
+func TestPlanBackgroundSourceKeepsTheWholeScriptSource(t *testing.T) {
+	const wholeScript = "De Gennaro morì il 21 novembre 2026 in Maremma; l'inchiesta riguarda il pool."
+	plan := &scriptpkg.ResolvedGenerationPlan{
+		SourceText:     "Brief epilogo.",
+		PlanBackground: wholeScript,
+		Segments:       []scriptpkg.ScriptSegment{{ID: "epilogo", Topic: "epilogo", SourceText: "Brief epilogo."}},
+	}
+	if got := planBackgroundSource(plan); !strings.Contains(got, "21 novembre 2026") {
+		t.Fatalf("PlanBackground lost: %q", got)
+	}
+	// The generic frame "La narrazione deve…" is not factual context.
+	plan.PlanBackground = "Scrivi circa 150 parole. La narrazione deve restare ancorata ai fatti."
+	if got := planBackgroundSource(plan); got != "" {
+		t.Fatalf("instruction-only background must be filtered: %q", got)
+	}
+	// A background identical to the brief would print the same text twice.
+	plan.PlanBackground = "Brief epilogo."
+	if got := planBackgroundSource(plan); got != "" {
+		t.Fatalf("background equal to the brief must not repeat: %q", got)
+	}
+}
+
 func TestEngineGenerateCarriesPlanBackgroundIntoEverySegmentPrompt(t *testing.T) {
 	gen := &sequentialSegmentGenerator{results: []*scriptports.GenerationResult{
 		proseResult(textOfNWords(12)), proseResult(textOfNWords(12)),

@@ -409,6 +409,13 @@ func (g *SceneTextGenerator) generateStreamSegment(
 		segmentReq.Source.Query = ""
 	}
 	segmentPlan := scopeSegmentPlan(plan, segment, index)
+	// Ticket 51: the per-segment scope replaces SourceText with the brief so a
+	// model call cannot see other scenes' wording. That isolation also removed
+	// the only factual context a short epilogue brief had, so the plan-level
+	// source travels separately and still reaches the prompt header.
+	if len(segment.ClipIDs) == 0 && plan != nil {
+		segmentPlan.PlanBackground = strings.TrimSpace(plan.SourceText)
+	}
 	if plan.ClipEvidence == nil && req.Source.Type == scriptgen.SourceText && strings.TrimSpace(segmentReq.Source.SourceText) != "" {
 		segmentPlan.SourceText = segmentReq.Source.SourceText
 		segmentPlan.SourceFingerprint = scriptpkg.BuildFingerprint(scriptpkg.FingerprintInputFromSource(genSourceToSourceSpec(segmentReq.Source), nil))

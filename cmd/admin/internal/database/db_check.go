@@ -73,6 +73,27 @@ func RunDBCheck(ctx context.Context, args []string) error {
 	return nil
 }
 
+// criticalColumnsForPlane returns the critical columns that belong to the
+// given SQLite plane. CriticalColumns is the global canonical list, but not
+// every plane owns every table in it: media_assets and jobs live on the
+// primary media plane, while observability only owns the tables in its
+// allowlist. Checking the global list against observability reported a false
+// failure (media_assets.id, then jobs.id) for tables that are not supposed to
+// exist there.
+func criticalColumnsForPlane(label string) []storage.CriticalColumn {
+	if label == "primary" {
+		return storage.CriticalColumns
+	}
+	allowed := observabilityTableAllowlist()
+	out := make([]storage.CriticalColumn, 0, len(storage.CriticalColumns))
+	for _, col := range storage.CriticalColumns {
+		if allowed[col.Table] {
+			out = append(out, col)
+		}
+	}
+	return out
+}
+
 func checkOneDB(ctx context.Context, label string, sdb *storage.SQLiteDB, topN int, failures *int) error {
 	if sdb == nil {
 		return fmt.Errorf("not opened")
@@ -156,7 +177,8 @@ func checkOneDB(ctx context.Context, label string, sdb *storage.SQLiteDB, topN i
 		fmt.Printf("    %s = %d\n", pairs[i].t, pairs[i].n)
 	}
 
-	for _, col := range storage.CriticalColumns {
+	critical := criticalColumnsForPlane(label)
+	for _, col := range critical {
 		ok, err := storage.ColumnExists(ctx, sdb.DB, col.Table, col.Column)
 		if err != nil {
 			return fmt.Errorf("column_exists(%s, %s): %w", col.Table, col.Column, err)
@@ -165,7 +187,7 @@ func checkOneDB(ctx context.Context, label string, sdb *storage.SQLiteDB, topN i
 			return fmt.Errorf("critical column missing: %s.%s", col.Table, col.Column)
 		}
 	}
-	fmt.Printf("  [%s] critical_columns: %d/%d present\n", label, len(storage.CriticalColumns), len(storage.CriticalColumns))
+	fmt.Printf("  [%s] critical_columns: %d/%d present\n", label, len(critical), len(critical))
 
 	if n, err := storage.IndexCount(ctx, sdb.DB); err != nil {
 		return fmt.Errorf("index_count: %w", err)

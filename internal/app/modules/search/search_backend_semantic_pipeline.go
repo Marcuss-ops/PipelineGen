@@ -193,7 +193,7 @@ func (b *semanticSearchBackend) hydrateSemanticCandidates(
 	for _, a := range assets {
 		// Defense in depth against replication lag or a non-canonical reader:
 		// only searchable lifecycle states may reach the API response.
-		if !isSearchableLifecycleState(a.LifecycleState) {
+		if !search.IsSearchableLifecycleState(a.LifecycleState) {
 			continue
 		}
 		if !matchesAllTags(a.Tags, q.Filters.Tags) {

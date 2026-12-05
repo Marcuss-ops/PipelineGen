@@ -13,9 +13,22 @@
 # 2026-11-27 (audit residue): sweep of the orphaned verbatimcheck package
 # (8 unreachable functions, zero importers) and two definition-only helpers.
 # The re-baseline is downward: 219 -> 214.
+#
+# 2026-12-05 (audit wave): the 230 reported in docs/tickets/audit-2026-12-05/03
+# included untracked work (`cmd/benchstage`, new observability files); the guard
+# counts TRACKED code only, and at the audit commit that number was 212. The
+# wave's sweeps (comment-only metadata registry accessors, the unused
+# meta-commentary helper) bring it to 211. Downward: 214 -> 211.
+#
+# An intermediate reading of 204 was a MEASUREMENT ARTEFACT, not a sweep: the
+# public_aliases merge produced an untracked file, and the seven test-only
+# helpers it declares were therefore invisible to the counter. They are test
+# oracles referenced from _test.go, so deleting them would break the suite; once
+# the merged file is tracked they count. Raise this only with a measured number
+# and a ticket that owns it.
 set -euo pipefail
 
-MAX=214
+MAX=211
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 

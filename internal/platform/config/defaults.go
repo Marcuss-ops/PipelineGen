@@ -13,6 +13,9 @@ func applyCanonicalModelDefaults(c *Config) {
 	if c.External.OllamaEmbedModel == "" {
 		c.External.OllamaEmbedModel = models.E5.ID
 	}
+	if c.MediaPostgreSQL.EmbeddingModel == "" {
+		c.MediaPostgreSQL.EmbeddingModel = models.CanonicalTextModelID
+	}
 	if c.Reranker.Model == "" {
 		c.Reranker.Model = models.Reranker.ID
 	}

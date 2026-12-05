@@ -76,7 +76,9 @@ func CloneAnimationCounts(src map[string]int) map[string]int {
 	}
 	// Production default: fuse same-scene overlays when the empty interval
 	// between them is at most five seconds. Explicit chain_disabled /
-	// chain_gap_ms / chain_enabled always win; the latter enables chaining
+	// chain_gap_ms / chain_enabled always win; the latter enables chaining.
+	// chain_mode_cumulative opts into timing-preserving cross-group composition
+	// while keeping each segment's own motion and preset.
 	// with the same five-second default used by the empty configuration.
 	if dst["chain_disabled"] <= 0 && dst["chain_gap_ms"] <= 0 {
 		dst["chain_gap_ms"] = 5000

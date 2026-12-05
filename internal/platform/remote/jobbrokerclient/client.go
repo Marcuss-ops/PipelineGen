@@ -21,6 +21,13 @@ import (
 	remoteshared "github.com/Marcuss-ops/PipelineGen/internal/platform/remote/shared"
 )
 
+// Response-body bounds. Error envelopes stay readable but cannot grow without
+// limit; successful JSON responses are capped well above any real payload.
+const (
+	maxErrorBodyBytes    = 64 << 10
+	maxResponseBodyBytes = 1 << 20
+)
+
 // Client is an HTTP implementation of appjobs.Broker for remote workers.
 type Client struct {
 	baseURL    string
@@ -179,7 +186,7 @@ func (c *Client) CompleteWithArtifacts(ctx context.Context, cmd appjobs.Complete
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode >= 400 {
-		rawBody, _ := io.ReadAll(resp.Body)
+		rawBody, _ := io.ReadAll(io.LimitReader(resp.Body, maxErrorBodyBytes))
 		// Typed-error envelope decode (P1 #15, July 2026).
 		// Builds a *remote.RemoteCompletionError from the canonical
 		// wire envelope so callers can probe either via errors.As
@@ -203,7 +210,7 @@ func (c *Client) CompleteWithArtifacts(ctx context.Context, cmd appjobs.Complete
 		Status   string   `json:"status"`
 		AssetIDs []string `json:"asset_ids"`
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&cwaResp); err != nil {
+	if err := json.NewDecoder(io.LimitReader(resp.Body, maxResponseBodyBytes)).Decode(&cwaResp); err != nil {
 		return nil, fmt.Errorf("complete-with-artifacts: decode response: %w", err)
 	}
 	return cwaResp.AssetIDs, nil
@@ -231,7 +238,7 @@ func (c *Client) IsCancelled(ctx context.Context, jobID, leaseID string) (bool, 
 	var body struct {
 		Cancelled bool `json:"cancelled"`
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+	if err := json.NewDecoder(io.LimitReader(resp.Body, maxResponseBodyBytes)).Decode(&body); err != nil {
 		return false, err
 	}
 	return body.Cancelled, nil
@@ -288,11 +295,11 @@ func (c *Client) do(ctx context.Context, method, path string, reqBody any, respB
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode >= 400 {
-		body, _ := io.ReadAll(resp.Body)
+		body, _ := io.ReadAll(io.LimitReader(resp.Body, maxErrorBodyBytes))
 		return fmt.Errorf("HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
 	}
 	if respBody != nil {
-		if err := json.NewDecoder(resp.Body).Decode(respBody); err != nil {
+		if err := json.NewDecoder(io.LimitReader(resp.Body, maxResponseBodyBytes)).Decode(respBody); err != nil {
 			return fmt.Errorf("decode response: %w", err)
 		}
 	}
@@ -439,11 +446,11 @@ func (c *Client) UploadArtifactFile(prepareCtx remote.PrepareContext, sessionID,
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode >= 400 {
-		body, _ := io.ReadAll(resp.Body)
+		body, _ := io.ReadAll(io.LimitReader(resp.Body, maxErrorBodyBytes))
 		return nil, fmt.Errorf("upload-artifact-file: HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
 	}
 	var session remote.UploadSession
-	if err := json.NewDecoder(resp.Body).Decode(&session); err != nil {
+	if err := json.NewDecoder(io.LimitReader(resp.Body, maxResponseBodyBytes)).Decode(&session); err != nil {
 		return nil, fmt.Errorf("upload-artifact-file: decode response: %w", err)
 	}
 	return &session, nil
@@ -511,11 +518,11 @@ func (c *Client) postJSON(ctx context.Context, url string, reqBody any, respBody
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode >= 400 {
-		body, _ := io.ReadAll(resp.Body)
+		body, _ := io.ReadAll(io.LimitReader(resp.Body, maxErrorBodyBytes))
 		return fmt.Errorf("HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
 	}
 	if respBody != nil {
-		if err := json.NewDecoder(resp.Body).Decode(respBody); err != nil {
+		if err := json.NewDecoder(io.LimitReader(resp.Body, maxResponseBodyBytes)).Decode(respBody); err != nil {
 			return fmt.Errorf("decode response: %w", err)
 		}
 	}
