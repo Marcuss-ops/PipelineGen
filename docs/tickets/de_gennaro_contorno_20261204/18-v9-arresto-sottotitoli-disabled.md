@@ -1,6 +1,6 @@
 # V9 arresto: localized render richiede la traccia IT anche con burn-in disattivato
 
-**Status:** FIXED IN CODE — live rerun pending
+**Status:** CLOSED — 2026-12-05 (code verified by tests; live rerun superseded)
 **Priority:** P1
 **Area:** Cliprender / text tracks
 **Observed:** 2026-12-04
@@ -51,3 +51,17 @@ Nel v10 sostituire la clip con un asset verificato via API operatore: trascrizio
 
 Nessun video finale prodotto dal v9. La correzione strutturale è pronta; il
 payload arresto v2e già consegnato resta valido e passa il nuovo preflight.
+
+## Chiusura — 2026-12-05
+
+- **Test eseguiti (verdi):** `TestLocalizedRenderEnqueuer_SubtitleOptOutSkipsTrackMaterialization`
+  (`./internal/app/wiring/localizedrender`),
+  `TestPlanBuilder_DisabledSubtitleBurnResolvesNoTracks` e
+  `TestValidate_AcceptsDisabledSubtitleBurnWithoutTracks`
+  (`./internal/capabilities/localization`).
+- **Rerun live superato dai fatti:** la consegna valida è arresto v2e
+  (`job_1796393655777275235_69f7167a`, 35:05, 728 MB), che supera il nuovo
+  preflight; il payload v9 non è più in uso.
+- **Non rieseguito:** un job live no-burn sulla clip
+  `yt_pR91fQFxIy8_8_12_v1`; la correzione è provata dal test e il video
+  consegnato resta la v2e.

@@ -68,3 +68,31 @@ Lanciare `velox gc --include-cas --apply` oggi cancellerebbe **anche** le immagi
 - `pipelinegen-scratch-gc.service` + `.timer` installati e abilitati su host: `pipelinegen-scratch-gc.timer` attivo, ogni 6h (`OnBootSec=15min`), primo run applicato con **3,13 GiB** recuperati (final-audio 2,43 GiB + var-tmp 0,71 GiB).
 - Test: `cmd/velox/gc_test.go`, `finalize_drive_outbox_test.go` (verdi).
 - Residuo: la stabilizzazione sotto 1–2 GB si misura dopo 24h di esercizio.
+
+## Estensione 2026-12-05 — cache di `storage.temp_dir`
+
+Il GC copriva solo `<data>/{final-job-fragments,final-audio,finalize-staging,tmp}`
+e `/var/tmp/pipelinegen/pipelinegen-final-*`. Le cache che il servizio scrive
+sotto `storage.temp_dir` (`VELOX_TEMP_DIR`, sul master `/var/tmp/pipelinegen`)
+non erano coperte da nessun target, perché l'unico target var-tmp è
+prefix-scoped: al 2026-12-05 valevano **6,14 GiB** stabili.
+
+- Nuovi target, file per file con lo stesso cutoff 24h: `temp-localization`
+  (work dir dei render localizzati, `localization`), `temp-audioassets`
+  (materializer degli asset audio, `audioassets`), `temp-materialized`
+  (cache content-addressed condivisa da clip.render/localization).
+- Sono tutte cache rigenerabili e verificate: il materializer ricalcola lo
+  SHA-256 a ogni cache hit, e la reuse dei render ha la riga durevole nel DB.
+- Il target `tmp` ora **delega** questi tre alberi quando `storage.temp_dir`
+  risolve a `<data>/tmp`: il test d'età su una directory legge la mtime della
+  *directory*, che non cambia quando un job scrive in un file esistente, quindi
+  il vecchio sweep avrebbe cancellato un albero di cache ancora fresco.
+- Il report stampa il `temp root` risolto, così una riga a 0 entry si spiega
+  (env file non caricato) invece di sembrare rotta; e un target disabilitato
+  dichiara il motivo vero (`disabled` vs `--include-cas`).
+- Test: `TestCmdGCCleansConfiguredTempCaches`,
+  `TestCmdGCDelegatesCachesNestedUnderTmp` (`cmd/velox/gc_test.go`).
+- Applicazione live 2026-12-05 17:39 UTC: `temp-localization` 3,03 GiB (280
+  file), `temp-audioassets` 1,48 GiB (177), `temp-materialized` 1,48 GiB (180),
+  `var-tmp-final` 0,16 GiB — **6,14 GiB** recuperati; nessun file sotto le 24h
+  toccato.

@@ -33,6 +33,12 @@ type gcTargetSpec struct {
 	// sharded <2 hex>/<key> layout, so a top-level-only walk would only see a
 	// recently created shard directory and keep every old object).
 	recursive bool
+	// skip names top-level entries delegated to a dedicated target. A
+	// whole-directory age test reads the DIRECTORY mtime, which only moves when
+	// an entry is added or removed: an old cache directory still receiving
+	// writes into existing files would be deleted wholesale. Only set when the
+	// delegated target resolves to the same path.
+	skip map[string]bool
 }
 
 type gcTarget struct {
@@ -48,6 +54,7 @@ type gcTarget struct {
 
 type gcReport struct {
 	DataDir     string     `json:"data_dir"`
+	TempRoot    string     `json:"temp_root"`
 	OlderThan   string     `json:"older_than"`
 	Cutoff      string     `json:"cutoff"`
 	Applied     bool       `json:"applied"`
@@ -81,30 +88,51 @@ func cmdGC(args []string) int {
 		return exitFailure
 	}
 
+	// The pipeline's configured scratch root (config storage.temp_dir, shipped
+	// as VELOX_TEMP_DIR). Its cache subdirectories are regenerable but large:
+	// on 2026-12-05 they held 6,14 GiB that no target collected because the
+	// only var-tmp target is prefix-scoped to pipelinegen-final-.
+	tempRoot := tempScratchRoot(dataDir)
+
 	targets := []gcTargetSpec{
-		{"final-job-fragments", filepath.Join(dataDir, "final-job-fragments"), true, "", false},
+		{"final-job-fragments", filepath.Join(dataDir, "final-job-fragments"), true, "", false, nil},
 		// Compiled final_audio masters of past jobs. The Master 51 consumes them
 		// through the ObjectStore handoff; the local copy has no reader after the
 		// job closes.
-		{"final-audio", filepath.Join(dataDir, "final-audio"), true, "", false},
+		{"final-audio", filepath.Join(dataDir, "final-audio"), true, "", false, nil},
 		// The post-upload safety window: a delivered staged copy is removed
 		// immediately, this only collects residues of failed/cancelled jobs.
-		{"finalize-staging", filepath.Join(dataDir, "finalize-staging"), true, "", true},
-		{"tmp", filepath.Join(dataDir, "tmp"), true, "", false},
+		{"finalize-staging", filepath.Join(dataDir, "finalize-staging"), true, "", true, nil},
+		// The generic scratch tree. When the pipeline's scratch root resolves to
+		// this same directory, the cache subtrees below are delegated: judging
+		// them by the directory mtime would delete fresh writes.
+		{"tmp", filepath.Join(dataDir, "tmp"), true, "", false, tmpSkipsFor(tempRoot, filepath.Join(dataDir, "tmp"))},
+		// The localized-render work dir (rendered clip + burnt .ass). The
+		// render_reuse cache keeps the durable copy; a deleted file is re-rendered
+		// or re-materialized on the next job. Files age individually: one throwaway
+		// .ass must not pin a 3,6 GB directory.
+		{"temp-localization", filepath.Join(tempRoot, "localization"), true, "", true, nil},
+		// The canonical audio-asset materializer scratch (BGM/SFX/entity audio
+		// downloaded from Drive and verified by SHA-256 on every cache hit).
+		{"temp-audioassets", filepath.Join(tempRoot, "audioassets"), true, "", true, nil},
+		// The shared prepared-asset cache of clip.render and localization. Also
+		// content-addressed and SHA-verified, so an old entry only costs a
+		// re-materialization.
+		{"temp-materialized", filepath.Join(tempRoot, "materialized"), true, "", true, nil},
 		// Final MP4s downloaded from the Master for post_writer_finalize. They
 		// live outside <data> and were never collected (7,5 GB on 2026-12-02).
 		// VELOX_GC_VAR_TMP_DIR overrides the location; "-" disables it.
-		{"var-tmp-final", varTmpScratchDir(), varTmpScratchDir() != "", "pipelinegen-final-", false},
+		{"var-tmp-final", varTmpScratchDir(), varTmpScratchDir() != "", "pipelinegen-final-", false, nil},
 		// The CAS is a cache of rendered bytes: an old entry may still be the
 		// only copy a future run reuses, so deleting it is opt-in. It is also
 		// where the durable entity-image cache lives.
-		{"cas", filepath.Join(dataDir, "cas"), fs.has("include-cas"), "", false},
+		{"cas", filepath.Join(dataDir, "cas"), fs.has("include-cas"), "", false, nil},
 	}
 
 	cutoff := time.Now().Add(-olderThan)
 	apply := fs.has("apply")
 	report := gcReport{
-		DataDir: dataDir, OlderThan: olderThan.String(),
+		DataDir: dataDir, TempRoot: tempRoot, OlderThan: olderThan.String(),
 		Cutoff: cutoff.UTC().Format(time.RFC3339), Applied: apply,
 	}
 	for _, target := range targets {
@@ -117,7 +145,7 @@ func cmdGC(args []string) int {
 		if target.recursive {
 			sweep = sweepGCFiles
 		}
-		if err := sweep(target.path, target.prefix, cutoff, apply, &entry); err != nil {
+		if err := sweep(target.path, target.prefix, target.skip, cutoff, apply, &entry); err != nil {
 			report.TotalErrors = append(report.TotalErrors, target.name+": "+err.Error())
 		}
 		report.TotalBytes += entry.ReclaimBytes
@@ -133,9 +161,17 @@ func cmdGC(args []string) int {
 		mode = "APPLIED"
 	}
 	fmt.Printf("velox gc (%s) — %s, older than %s (cutoff %s)\n", mode, dataDir, olderThan, report.Cutoff)
+	// The cache targets live under storage.temp_dir (VELOX_TEMP_DIR). Printing
+	// it makes a "0 entries" cache line explainable instead of looking broken
+	// when the calling shell did not load /etc/pipelinegen/pipelinegen.env.
+	fmt.Printf("  temp root: %s\n", tempRoot)
 	for _, target := range report.Targets {
 		if !target.Enabled {
-			fmt.Printf("  %-20s skipped (--include-cas)\n", target.Name)
+			reason := "disabled"
+			if target.IncludeByFlag {
+				reason = "--include-cas"
+			}
+			fmt.Printf("  %-20s skipped (%s)\n", target.Name, reason)
 			continue
 		}
 		fmt.Printf("  %-20s reclaim %8.2f GiB in %d entr%s; keep %8.2f GiB in %d entr%s\n",
@@ -163,6 +199,38 @@ func plural(n int, one, many string) string {
 	return many
 }
 
+// tempScratchCacheNames are the cache subtrees of the scratch root that have a
+// dedicated file-level target instead of riding on the generic tmp sweep.
+var tempScratchCacheNames = []string{"localization", "audioassets", "materialized"}
+
+// tempScratchRoot resolves config storage.temp_dir the way the service does:
+// VELOX_TEMP_DIR when set (absolute wins, relative joins the data dir),
+// otherwise <data>/tmp, which is also the generic tmp target.
+func tempScratchRoot(dataDir string) string {
+	if raw := strings.TrimSpace(os.Getenv("VELOX_TEMP_DIR")); raw != "" {
+		if filepath.IsAbs(raw) {
+			return filepath.Clean(raw)
+		}
+		return filepath.Join(dataDir, raw)
+	}
+	return filepath.Join(dataDir, "tmp")
+}
+
+// tmpSkipsFor returns the cache subtrees the generic tmp sweep must leave to
+// their dedicated targets. Empty when the scratch root is a different tree.
+func tmpSkipsFor(tempRoot, tmpDir string) map[string]bool {
+	absTemp, errTemp := filepath.Abs(tempRoot)
+	absTmp, errTmp := filepath.Abs(tmpDir)
+	if errTemp != nil || errTmp != nil || absTemp != absTmp {
+		return nil
+	}
+	skip := make(map[string]bool, len(tempScratchCacheNames))
+	for _, name := range tempScratchCacheNames {
+		skip[name] = true
+	}
+	return skip
+}
+
 // varTmpScratchDir resolves the shared /var/tmp scratch root. The sweep is
 // skipped entirely when explicitly disabled, so a test or a host without that
 // tree never touches a shared directory.
@@ -182,7 +250,7 @@ func varTmpScratchDir() string {
 // directories it leaves behind. Used by sharded content-addressed staging,
 // where a whole-directory age test would be dominated by a freshly created
 // shard directory.
-func sweepGCFiles(root, prefix string, cutoff time.Time, apply bool, out *gcTarget) error {
+func sweepGCFiles(root, prefix string, _ map[string]bool, cutoff time.Time, apply bool, out *gcTarget) error {
 	var dirs []string
 	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, walkErr error) error {
 		if walkErr != nil {
@@ -235,7 +303,7 @@ func sweepGCFiles(root, prefix string, cutoff time.Time, apply bool, out *gcTarg
 // modification time is older than the cutoff. Only top-level entries are
 // considered: a fragment directory is owned as a whole, so a partially-written
 // job is either old (safe) or new (kept).
-func sweepGC(root, prefix string, cutoff time.Time, apply bool, out *gcTarget) error {
+func sweepGC(root, prefix string, skip map[string]bool, cutoff time.Time, apply bool, out *gcTarget) error {
 	entries, err := os.ReadDir(root)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -248,6 +316,11 @@ func sweepGC(root, prefix string, cutoff time.Time, apply bool, out *gcTarget) e
 		// A prefix-scoped target owns only files it named (the /var/tmp
 		// directory is shared with other tools).
 		if prefix != "" && !strings.HasPrefix(entry.Name(), prefix) {
+			continue
+		}
+		// A delegated subtree is measured and collected file by file by its own
+		// target; judging it by the directory mtime would delete fresh writes.
+		if skip[entry.Name()] {
 			continue
 		}
 		info, err := entry.Info()

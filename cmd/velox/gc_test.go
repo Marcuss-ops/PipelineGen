@@ -64,6 +64,75 @@ func TestCmdGCCleansEphemeralScratchOnly(t *testing.T) {
 
 // TestSweepGCDoesNotTouchUnprefixedFiles pins the /var/tmp scoping: the shared
 // directory is only swept for files this pipeline named.
+// TestCmdGCCleansConfiguredTempCaches pins the 2026-12-05 target extension: the
+// localization, audioassets and materialized caches of storage.temp_dir are
+// collected file by file at the same 24h cutoff, and a fresh file survives
+// inside an otherwise old cache directory.
+func TestCmdGCCleansConfiguredTempCaches(t *testing.T) {
+	t.Setenv("VELOX_GC_VAR_TMP_DIR", "-")
+	tempRoot := t.TempDir()
+	t.Setenv("VELOX_TEMP_DIR", tempRoot)
+	dataDir := t.TempDir()
+	old := time.Now().Add(-48 * time.Hour)
+	fresh := time.Now().Add(-time.Hour)
+
+	oldLocalized := filepath.Join(tempRoot, "localization", "yt_a_1_5_v1.it.mp4")
+	oldAudio := filepath.Join(tempRoot, "audioassets", "assets", "yt_b_1_5_v1.mp4")
+	oldMaterialized := filepath.Join(tempRoot, "materialized", "assets", "ab12", "source.mp4")
+	freshMaterialized := filepath.Join(tempRoot, "materialized", "assets", "cd34", "source.mp4")
+	for _, path := range []string{oldLocalized, oldAudio, oldMaterialized} {
+		writeAgedFile(t, path, old)
+	}
+	writeAgedFile(t, freshMaterialized, fresh)
+
+	if code := cmdGC([]string{"--data-dir", dataDir, "--older-than", "24h", "--apply"}); code != exitOK {
+		t.Fatalf("cmdGC exit = %d, want %d", code, exitOK)
+	}
+	for name, path := range map[string]string{
+		"localization": oldLocalized,
+		"audioassets":  oldAudio,
+		"materialized": oldMaterialized,
+	} {
+		if _, err := os.Stat(path); !os.IsNotExist(err) {
+			t.Errorf("%s: %s must have been collected (stat err=%v)", name, path, err)
+		}
+	}
+	if _, err := os.Stat(freshMaterialized); err != nil {
+		t.Errorf("a cache file younger than the cutoff must be kept: %v", err)
+	}
+}
+
+// TestCmdGCDelegatesCachesNestedUnderTmp is the data-loss guard for a default
+// layout, where storage.temp_dir is <data>/tmp. The generic tmp sweep judges a
+// directory by its own mtime, which does not move when a running job writes into
+// an existing file: without delegation it would delete a whole cache subtree
+// that still holds fresh bytes.
+func TestCmdGCDelegatesCachesNestedUnderTmp(t *testing.T) {
+	t.Setenv("VELOX_GC_VAR_TMP_DIR", "-")
+	t.Setenv("VELOX_TEMP_DIR", "")
+	dataDir := t.TempDir()
+	cacheDir := filepath.Join(dataDir, "tmp", "localization")
+	fresh := filepath.Join(cacheDir, "fresh.mp4")
+	oldFile := filepath.Join(cacheDir, "old.mp4")
+	writeAgedFile(t, fresh, time.Now().Add(-time.Hour))
+	writeAgedFile(t, oldFile, time.Now().Add(-48*time.Hour))
+	// An old directory mtime with a fresh file inside is exactly the case the
+	// whole-directory sweep cannot see.
+	if err := os.Chtimes(cacheDir, time.Now().Add(-48*time.Hour), time.Now().Add(-48*time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+
+	if code := cmdGC([]string{"--data-dir", dataDir, "--older-than", "24h", "--apply"}); code != exitOK {
+		t.Fatalf("cmdGC exit = %d, want %d", code, exitOK)
+	}
+	if _, err := os.Stat(fresh); err != nil {
+		t.Errorf("the tmp sweep must not delete a cache subtree with fresh files: %v", err)
+	}
+	if _, err := os.Stat(oldFile); !os.IsNotExist(err) {
+		t.Errorf("the delegated target must still collect the old file (stat err=%v)", err)
+	}
+}
+
 func TestSweepGCDoesNotTouchUnprefixedFiles(t *testing.T) {
 	root := t.TempDir()
 	old := time.Now().Add(-48 * time.Hour)
@@ -73,7 +142,7 @@ func TestSweepGCDoesNotTouchUnprefixedFiles(t *testing.T) {
 	writeAgedFile(t, foreign, old)
 
 	var entry gcTarget
-	if err := sweepGC(root, "pipelinegen-final-", time.Now().Add(-24*time.Hour), true, &entry); err != nil {
+	if err := sweepGC(root, "pipelinegen-final-", nil, time.Now().Add(-24*time.Hour), true, &entry); err != nil {
 		t.Fatalf("sweepGC: %v", err)
 	}
 	if _, err := os.Stat(owned); !os.IsNotExist(err) {

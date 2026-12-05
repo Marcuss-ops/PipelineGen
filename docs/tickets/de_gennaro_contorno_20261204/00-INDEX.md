@@ -164,8 +164,11 @@ pulito (`make build-server`) e servizio riavviato con identità verificata
 con retention spenta; 18 `duration_ms` riallineati con `ffprobe` in
 `pipelinegen_media.media_assets` (script e rollback in `data/maintenance/`).
 
-Restano operativi (non di codice): rerun live dei job e pulizia delle
-trascrizioni ASR storiche nel DB.
+Restano operativi (non di codice): la pulizia delle trascrizioni ASR storiche
+nel DB. I tre ticket chiusi come "live rerun pending" (16/17/18) sono stati
+chiusi il 2026-12-05: correzione coperta dai test e rerun live superato dalle
+consegne v2e/v2h e dalla trilogia, che hanno sostituito quei payload.
+
 
 ## Trilogia 2026-12-04 — tre nuovi video
 

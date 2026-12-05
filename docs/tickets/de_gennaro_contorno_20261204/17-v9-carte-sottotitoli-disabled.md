@@ -1,6 +1,6 @@
 # V9 carte: localized render richiede la traccia IT anche con burn-in disattivato
 
-**Status:** FIXED IN CODE — live rerun pending
+**Status:** CLOSED — 2026-12-05 (code verified by tests; live rerun superseded)
 **Priority:** P1
 **Area:** Cliprender / text tracks
 **Observed:** 2026-12-04
@@ -55,3 +55,18 @@ Nel v10 sostituire la clip con un asset verificato via API operatore: trascrizio
 
 Nessun video finale prodotto dal v9. La correzione strutturale è pronta; resta
 il rerun live del payload carte.
+
+## Chiusura — 2026-12-05
+
+- **Test eseguiti (verdi):** `TestLocalizedRenderEnqueuer_SubtitleOptOutSkipsTrackMaterialization`
+  (`./internal/app/wiring/localizedrender`),
+  `TestPlanBuilder_DisabledSubtitleBurnResolvesNoTracks` e
+  `TestValidate_AcceptsDisabledSubtitleBurnWithoutTracks`
+  (`./internal/capabilities/localization`).
+- **Rerun live superato dai fatti:** il payload carte è stato sostituito da
+  `carte v2h`, consegnato (`job_1796397244239700472_0b90bfa2`, 35:22) con il
+  burn-in attivo e la clip 13 sostituita. Nessun giro “carte” resta da
+  lanciare.
+- **Non rieseguito:** un job live con `output.render.subtitles.enabled: false`
+  sulla clip `yt_pR91fQFxIy8_32_36_v1`; la v2h usa il burn-in, quindi il ramo
+  no-burn è provato dai test e non da una consegna.

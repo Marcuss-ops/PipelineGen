@@ -1,6 +1,6 @@
 # Intro con clip mute e burn-in sottotitoli: NO_SPEECH in fase di render
 
-**Status:** FIXED IN CODE — live rerun pending
+**Status:** CLOSED — 2026-12-05 (code verified by tests; live rerun superseded)
 **Priority:** P2
 **Area:** Cliprender / fixed media + sottotitoli
 **Observed:** 2026-12-04
@@ -60,3 +60,16 @@ l'errore intro è presente nei log e va risolto in modo indipendente.
 Nessun video finale dai v8. La correzione strutturale è pronta; resta da
 eseguire un rerun live e verificare che l'intro muta produca il frammento
 certificato.
+
+## Chiusura — 2026-12-05
+
+- **Test eseguiti (verdi):** `TestLocalizedRenderEnqueuer_FixedMediaNoSpeechRendersClean`
+  in `go test ./internal/app/wiring/localizedrender`.
+- **Rerun live superato dai fatti:** i payload v8 non sono più in uso. La
+  trilogia ha reso lo stesso percorso fixed-media con 5 estratti intro per
+  video (finestra 0–9 s, `subtitles.enabled: true`) e le tre consegne sono
+  uscite: V1 `aea3a68d` 36:39, V2 `cf48e287` 35:29, V3 `8706a69b` 36:05.
+  Un errore di enqueue fixed-media non fa quindi più fallire l'intero job.
+- **Non rieseguito:** una intro *certificata senza parlato* sotto burn-in
+  (le clip della trilogia hanno parlato). Il ramo `NO_SPEECH → render pulito`
+  resta coperto dal test, non da un job live.
