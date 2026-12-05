@@ -1,6 +1,6 @@
 # Epilogo stock: clip da 4 secondi ripetuto per 33–46 secondi dentro ogni parte
 
-**Status:** OPEN — 18 clip diversi, ma ogni parte loopa il proprio 4 s
+**Status:** ACCEPTED — 18 clip diversi e indicizzati; loop interno noto, prossimo video con clip da 30–60 s
 **Priority:** P2 (qualità visiva)
 **Area:** Final job / stock epilogue / binding
 **Observed:** 2026-12-04
@@ -58,3 +58,23 @@ Per il prossimo video, scegliere clip stock da 30–60 s indicizzate (opzione 1)
 Se la cartella non ne ha abbastanza, implementare l'opzione 2. Non
 reintrodurre il pool shuffle della cartella finché il resolver non filtra i
 file non indicizzati.
+
+## Chiusura — 2026-12-05
+
+La consegna resta **ACCETTATA**: le 18 parti usano 18 clip diversi e
+indicizzati (nessun clip condiviso, nessun pool shuffle), e il loop interno da
+4 s è un limite visivo noto, non un errore di validazione. La durata 36:02 è
+dentro la forbice.
+
+Per il prossimo montaggio si adotta l'opzione 1 (nessuna modifica di schema):
+
+- scegliere dalla cartella De Gennaro clip indicizzate da **30–60 s** e
+  aggiornare `stock-meta.json` con `start_ms`/`end_ms` coerenti;
+- ogni parte lunga 33–46 s viene così coperta da una o due finestre, non da
+  8–11 ripetizioni.
+
+L'opzione 2 (montaggio multi-clip per scena) non è stata implementata lato
+Producer: il piano remoto sa già emettere più placement per scena, ma la
+selezione di più asset per un singolo `stock_binding` è pianificazione stock e
+appartiene al Master (vedi `TestFinalJobProducerDoesNotOwnStockPlanning`). Va
+progettata insieme al resolver del pool (ticket 50/54), non nel payload.

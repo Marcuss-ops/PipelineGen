@@ -1,6 +1,6 @@
 # Saviano: epilogo sotto il target di 150 parole per parte
 
-**Status:** OPEN — video consegnato a 36:02, target 150 non raggiunto
+**Status:** RESOLVED (codice) — espansione soft-target + background fattuale; la consegna 36:02 resta valida
 **Priority:** P2 (qualità editoriale; la durata resta nella forbice 35–50)
 **Area:** Script generation / epilogo / modello piccolo
 **Observed:** 2026-12-04
@@ -79,3 +79,29 @@ Tenere il video consegnato se i vincoli duri sono 35–50 minuti e 18 parti.
 Se il 150 per parte è vincolante, reinviare una v3 con repair loop e
 rivalutare la durata; non abbassare il minimo sotto 80. Il ticket 55
 (`TARGET_WORDS_WIDE`) e il ticket 53 (eco delle istruzioni) sono collegati.
+
+## Chiusura — 2026-12-05
+
+Scelta l'opzione 1 per la consegna (il video 36:02 resta valido: 18 parti,
+dentro 35–50 minuti) e implementata la spinta editoriale per i prossimi giri,
+senza alzare `min_words`:
+
+1. **Background nel prefisso condiviso.** `planBackgroundSource` in
+   `engine_prompt.go` porta il brief di piano (182 parole per il Saviano) nel
+   blocco `Factual background for the whole script` dell'header, che è
+   KV-cache residente tra le chiamate. Prima ogni parte vedeva solo il proprio
+   micro-brief: non aveva materiale per arrivare a 150 parole.
+2. **Un solo tentativo di espansione.** `needsSoftTargetExpansion`
+   (`segment_validation_rules.go`) scatta quando un draft GIÀ VALIDO è sotto il
+   75% del target; `segmentSoftTargetSuffix` chiede di arricchire il draft
+   esistente, mai di riscriverlo o inventare. Se l'espansione fallisce, il
+   segmento pubblica l'ultimo draft valido (`lastValidCandidate`) invece di far
+   fallire il job.
+3. **Brief più densi.** Le 18 parti dell'epilogo sono passate da istruzioni di
+   ~25 parole a fatti dichiarativi (media 39,8 parole) e le direttive sono in
+   `style` (ticket 53).
+
+Test: `segment_soft_target_test.go` (espansione, fallback, nessuna espansione
+vicino al target), `segment_meta_commentary_test.go` (background nei prompt).
+Limite dichiarato: la verifica live richiede un rerun del job; non è stato
+eseguito in questa sede per non spendere LLM/TTS/render senza richiesta.

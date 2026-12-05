@@ -1,6 +1,6 @@
 # Clip del primo video senza traccia timed `it` per i sottotitoli
 
-**Status:** FAILED
+**Status:** SUPERSEDED — causa (sottotitoli su clip senza traccia) corretta nel codice; v2h e trilogia consegnati.
 **Priority:** P2
 **Area:** Cliprender / materializzazione sottotitoli
 **Observed:** 2026-12-04

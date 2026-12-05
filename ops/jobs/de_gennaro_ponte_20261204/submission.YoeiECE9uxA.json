@@ -1,0 +1,277 @@
+{
+  "video_id": "YoeiECE9uxA",
+  "job_id": "job_1796411585605423087_6625b2ea",
+  "requested": 19,
+  "ack": {
+    "job_id": {
+      "id": "job_1796411585605423087_6625b2ea",
+      "type": "youtube_clip.extract",
+      "status": "QUEUED",
+      "priority": 0,
+      "payload": {
+        "concurrency": 3,
+        "destination": {
+          "create_subfolder": false,
+          "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        "force_keyframes": true,
+        "keep_audio": true,
+        "segments": [
+          {
+            "category": "hook_15s",
+            "end": "00:00:57",
+            "hook": "Nel marzo 2026 De Gennaro scopre di essere intercettato dentro il Centro Studi Americano, uno dei luoghi più protetti al mondo.",
+            "name": "Hook: La microspia nel Centro Studi Americani",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:00:42",
+            "summary": "Nel marzo 2026 De Gennaro scopre di essere intercettato dentro il Centro Studi Americano, uno dei luoghi più protetti al mondo.",
+            "topics": [
+              "La microspia nel Centro Studi Americani",
+              "Gianni De Gennaro intercettazioni marzo 2026 Centro Studi Americani diplomatici"
+            ]
+          },
+          {
+            "category": "hook_15s",
+            "end": "00:01:18",
+            "hook": "Capito che le sue protezioni negli Stati Uniti sono crollate, De Gennaro inizia a distruggere documenti e a cercare di silenziare Totuccio Contorno.",
+            "name": "Hook: Il crollo delle protezioni USA e la corsa a distruggere atti",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:01:04",
+            "summary": "Capito che le sue protezioni negli Stati Uniti sono crollate, De Gennaro inizia a distruggere documenti e a cercare di silenziare Totuccio Contorno.",
+            "topics": [
+              "Il crollo delle protezioni USA e la corsa a distruggere atti",
+              "Gianni De Gennaro Stati Uniti protezioni distruzione documenti Totuccio Contorno"
+            ]
+          },
+          {
+            "category": "hook_15s",
+            "end": "00:05:03",
+            "hook": "Secondo l'avvocato Carlo Taormina, l'indagine di Caltanissetta sul depistaggio è solo un'inchiesta civetta rispetto a segreti ben più gravi.",
+            "name": "Hook: L'inchiesta civetta di Caltanissetta",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:04:49",
+            "summary": "Secondo l'avvocato Carlo Taormina, l'indagine di Caltanissetta sul depistaggio è solo un'inchiesta civetta rispetto a segreti ben più gravi.",
+            "topics": [
+              "L'inchiesta civetta di Caltanissetta",
+              "Carlo Taormina Procura Caltanissetta inchiesta civetta depistaggio Gianni De Gennaro"
+            ]
+          },
+          {
+            "category": "hook_15s",
+            "end": "00:08:42",
+            "hook": "Taormina legge il suicidio di De Gennaro come un'autopunizione davanti a un'inchiesta giudiziaria ormai divenuta irrefrenabile.",
+            "name": "Hook: L'autopunizione di De Gennaro",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:08:27",
+            "summary": "Taormina legge il suicidio di De Gennaro come un'autopunizione davanti a un'inchiesta giudiziaria ormai divenuta irrefrenabile.",
+            "topics": [
+              "L'autopunizione di De Gennaro",
+              "Gianni De Gennaro suicidio autopunizione sistema sicurezza Stato"
+            ]
+          },
+          {
+            "category": "hook_15s",
+            "end": "00:09:30",
+            "hook": "Con la sua morte, De Gennaro avrebbe lanciato un guanto di sfida a politici e magistrati che gli diedero ordini, sfidandoli ad andare fino in fondo.",
+            "name": "Hook: Il guanto di sfida lanciato ai vertici dello Stato",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:09:15",
+            "summary": "Con la sua morte, De Gennaro avrebbe lanciato un guanto di sfida a politici e magistrati che gli diedero ordini, sfidandoli ad andare fino in fondo.",
+            "topics": [
+              "Il guanto di sfida lanciato ai vertici dello Stato",
+              "Gianni De Gennaro guanto sfida magistrati politici ordini Stato"
+            ]
+          },
+          {
+            "category": "hook_15s",
+            "end": "00:21:49",
+            "hook": "Tra il 1992 e il 1994, in pieno vuoto istituzionale, Carabinieri e Polizia si sostituirono alla politica trattando per fermare le stragi.",
+            "name": "Hook: Polizia e Carabinieri al posto della politica",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:21:34",
+            "summary": "Tra il 1992 e il 1994, in pieno vuoto istituzionale, Carabinieri e Polizia si sostituirono alla politica trattando per fermare le stragi.",
+            "topics": [
+              "Polizia e Carabinieri al posto della politica",
+              "1992 1994 Carabinieri Polizia trattativa Cosa Nostra vuoto politico"
+            ]
+          },
+          {
+            "category": "hook_15s",
+            "end": "00:33:01",
+            "hook": "Accanto allo Stato visibile opererebbe un piano parallelo fatto di dossier, protezioni incrociate e mediazioni sottratte al controllo pubblico.",
+            "name": "Hook: Lo Stato parallelo nell'ombra",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:32:46",
+            "summary": "Accanto allo Stato visibile opererebbe un piano parallelo fatto di dossier, protezioni incrociate e mediazioni sottratte al controllo pubblico.",
+            "topics": [
+              "Lo Stato parallelo nell'ombra",
+              "poteri occulti Stato parallelo catene influenza dossier protezioni"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:01:18",
+            "name": "L'auto rubata e la microspia al Centro Studi Americano",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:00:19",
+            "summary": "Giuseppe Bascietto individua due svolte recenti: il furto dell'auto della collaboratrice di De Gennaro con hard disk e documenti nel 2024, e la scoperta nel 2026 di una microspia al Centro Studi Americano, segnale del crollo delle sue protezioni USA.",
+            "topics": [
+              "L'auto rubata e la microspia al Centro Studi Americano",
+              "Giuseppe Bascietto Gianni De Gennaro furto auto hard disk Parco Acquedotti Roma Centro Studi Americano 2026 Totuccio Contorno"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:03:07",
+            "name": "Il rientro di Totuccio Contorno in Sicilia nel 1988",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:02:09",
+            "summary": "Ricostruzione del rientro in Sicilia di Totuccio Contorno nel 1988: nonostante il divieto di soggiorno a Palermo e i contatti tra De Gennaro e l'FBI, l'ex pentito viene lasciato ai confini della provincia palermitana dando inizio a una faida.",
+            "topics": [
+              "Il rientro di Totuccio Contorno in Sicilia nel 1988",
+              "Totuccio Contorno Gianni De Gennaro Arnaldo La Barbera Criminalpol FBI Corte Cassazione 1988"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:05:49",
+            "name": "Taormina: l'indagine di Caltanissetta è un'inchiesta civetta",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:04:49",
+            "summary": "L'avvocato Carlo Taormina sostiene che le contestazioni sul silenzio imposto a Contorno siano minimali e rappresentino solo un'inchiesta civetta rispetto ai reali e ben più inquietanti dossier gestiti da De Gennaro.",
+            "topics": [
+              "Taormina: l'indagine di Caltanissetta è un'inchiesta civetta",
+              "Carlo Taormina Procura Caltanissetta inchiesta civetta Gianni De Gennaro depistaggio Totuccio Contorno"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:07:44",
+            "name": "I tre filoni nascosti: Mafia-Appalti, Trattativa e Contorno",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:06:47",
+            "summary": "Secondo Taormina, De Gennaro non temeva l'arresto tecnico ma la riapertura dei tre grandi filoni che aveva gestito in prima persona: Mafia-Appalti, il ruolo della Polizia nella Trattativa Stato-mafia e l'operazione Contorno.",
+            "topics": [
+              "I tre filoni nascosti: Mafia-Appalti, Trattativa e Contorno",
+              "Gianni De Gennaro mafia appalti trattativa Stato mafia Carabinieri Polizia caso Contorno"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:09:27",
+            "name": "Il suicidio come autopunizione e guanto di sfida",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:08:27",
+            "summary": "Taormina interpreta il suicidio di De Gennaro come un'autopunizione davanti a un'inchiesta ormai inarrestabile e come un guanto di sfida lanciato a politici e magistrati che all'epoca gli impartirono gli ordini.",
+            "topics": [
+              "Il suicidio come autopunizione e guanto di sfida",
+              "Gianni De Gennaro suicidio autopunizione guanto sfida magistrati Giovanni Falcone sistema sicurezza"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:12:26",
+            "name": "Il debito del G8 di Genova e il vuoto su Via D'Amelio",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:11:26",
+            "summary": "Stefano Baudino evidenzia che le carte rivelano favori per il Ponte sullo Stretto e l'assunzione al DIS della figlia di La Barbera per un presunto debito legato al G8, ma confermano l'assenza di prove che leghino De Gennaro al depistaggio di Via D'Amelio.",
+            "topics": [
+              "Il debito del G8 di Genova e il vuoto su Via D'Amelio",
+              "Stefano Baudino Procura Caltanissetta Arnaldo La Barbera G8 Genova DIS Eurolink strage Via D'Amelio"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:14:09",
+            "name": "Il corto circuito tra Commissione Antimafia e Caltanissetta",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:13:09",
+            "summary": "Baudino sottolinea l'imbarazzo politico nella maggioranza: la Commissione Antimafia guidata da Chiara Colosimo aveva puntato tutto sulla pista Mafia-Appalti sostenuta dalla Procura di Caltanissetta, ora destabilizzata dal caso De Gennaro.",
+            "topics": [
+              "Il corto circuito tra Commissione Antimafia e Caltanissetta",
+              "Commissione Antimafia Chiara Colosimo Mario Mori dossier mafia appalti Procura Caltanissetta"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:19:47",
+            "name": "La strategia stragista di Cosa Nostra oltre Mafia-Appalti",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:18:48",
+            "summary": "Contro la tesi del dossier Mafia-Appalti come unico movente, viene ricordato che tra il 1992 e il 1994 Cosa Nostra, guidata da Giuseppe Graviano, adottò una strategia terroristico-eversiva di ricatto allo Stato aperta a entità esterne.",
+            "topics": [
+              "La strategia stragista di Cosa Nostra oltre Mafia-Appalti",
+              "strage Capaci strage Via D'Amelio Giuseppe Graviano stragi 1993 ricatto Stato agenda rossa"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:22:08",
+            "name": "1992-1994: quando Polizia e Carabinieri sostituirono la politica",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:21:09",
+            "summary": "Nel vuoto democratico creato da Tangentopoli e dalla crisi del 1992, Polizia e Carabinieri si sostituirono alle istituzioni politiche avviando trattative parallele con figure come Vito Ciancimino per fermare le stragi.",
+            "topics": [
+              "1992-1994: quando Polizia e Carabinieri sostituirono la politica",
+              "Tangentopoli Giuliano Amato Oscar Luigi Scalfaro Polizia Carabinieri Mario Mori Vito Ciancimino"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:24:33",
+            "name": "Paolo Borsellino, la pista nera e le intercettazioni del 2025",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:23:33",
+            "summary": "Luca Grossi richiama gli appunti di Borsellino del giugno 1992 sui contatti con Alberto Lo Cicero e le intercettazioni del 2025 al Centro Studi Americano, in cui De Gennaro lamentava il tentativo di estromettere l'estremismo nero dalle indagini.",
+            "topics": [
+              "Paolo Borsellino, la pista nera e le intercettazioni del 2025",
+              "Luca Grossi Paolo Borsellino pista nera Alberto Lo Cicero Stefano Delle Chiaie Centro Studi Americani"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:29:42",
+            "name": "La convergenza di interessi e la pista tedesca di Alfred Schaudinn",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:28:42",
+            "summary": "L'eliminazione di Paolo Borsellino viene letta come una convergenza di interessi criminali diversi, citando anche la presenza dell'artificiere tedesco Alfred Schaudinn, legato sia al Rapido 904 sia all'esplosivo di Capaci.",
+            "topics": [
+              "La convergenza di interessi e la pista tedesca di Alfred Schaudinn",
+              "strage Via D'Amelio Alfred Schaudinn Rapido 904 strage Capaci telecomando convergenza interessi"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:34:27",
+            "name": "Lo Stato sotto ricatto: mafia, P2 e finanza negli anni '90",
+            "source_title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+            "start": "00:33:27",
+            "summary": "Taormina descrive il periodo 1990-1992 come un'aggressione concentrica allo Stato da parte di criminalità organizzata, alta finanza e centri di potere occulti come la P2.",
+            "topics": [
+              "Lo Stato sotto ricatto: mafia, P2 e finanza negli anni '90",
+              "Carlo Taormina loggia P2 ricatto Stato organizzazioni mafiose finanza anni 90"
+            ]
+          }
+        ],
+        "strategy": "verify",
+        "url": "https://www.youtube.com/watch?v=YoeiECE9uxA",
+        "write_summary": true
+      },
+      "progress": 0,
+      "retry_count": 0,
+      "max_retries": 2,
+      "revision": 0,
+      "correlation_id": "20261204-191305-41427074fb212769",
+      "created_at": "2026-12-04T19:13:05.605241366Z",
+      "updated_at": "2026-12-04T19:13:05.605241366Z",
+      "scheduling": {
+        "job_type": "youtube_clip.extract",
+        "available_at": "2026-12-04T19:13:05.605241366Z",
+        "priority": 0
+      },
+      "root_job_id": "job_1796411585605423087_6625b2ea"
+    },
+    "message": "YouTube clip extraction job enqueued.",
+    "ok": true
+  }
+}

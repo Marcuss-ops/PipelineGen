@@ -142,4 +142,4 @@ SQL
   (`MinEvidenceTranscriptWords`, gate canonico prima del prompt), non nel DB.
 - Nomi sbagliati ma plausibili non sono rilevabili strutturalmente: servono
   brief verificati (`required_facts`) e revisione editoriale, come già
-  indicato nei ticket 20 e 21.
+  indicato nei ticket 44 (backfill ASR) e 21 (narrazione non affidabile).

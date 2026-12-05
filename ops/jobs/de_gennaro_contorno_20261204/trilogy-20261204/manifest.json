@@ -11,13 +11,13 @@
       "clips": 16,
       "intro_clips": 5,
       "epilogue_parts": 18,
-      "epilogue_words_per_part": 120,
+      "epilogue_words_per_part": 150,
       "estimate": {
         "clip_seconds": 1253,
         "bridge_seconds": 160,
-        "epilogue_seconds": 864,
+        "epilogue_seconds": 1080,
         "intro_seconds": 45,
-        "total_minutes_estimate": 38.9
+        "total_minutes_estimate": 42.5
       }
     },
     {
@@ -29,13 +29,13 @@
       "clips": 16,
       "intro_clips": 5,
       "epilogue_parts": 18,
-      "epilogue_words_per_part": 120,
+      "epilogue_words_per_part": 150,
       "estimate": {
         "clip_seconds": 1199,
         "bridge_seconds": 160,
-        "epilogue_seconds": 864,
+        "epilogue_seconds": 1080,
         "intro_seconds": 45,
-        "total_minutes_estimate": 38.0
+        "total_minutes_estimate": 41.6
       }
     },
     {
@@ -47,13 +47,13 @@
       "clips": 16,
       "intro_clips": 5,
       "epilogue_parts": 18,
-      "epilogue_words_per_part": 180,
+      "epilogue_words_per_part": 220,
       "estimate": {
         "clip_seconds": 862,
         "bridge_seconds": 160,
-        "epilogue_seconds": 1296,
+        "epilogue_seconds": 1584,
         "intro_seconds": 45,
-        "total_minutes_estimate": 39.6
+        "total_minutes_estimate": 44.4
       }
     }
   ],

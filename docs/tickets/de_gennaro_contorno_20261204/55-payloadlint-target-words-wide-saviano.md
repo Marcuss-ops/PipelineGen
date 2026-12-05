@@ -47,3 +47,20 @@ il target o si accorcia il `source_text`, il rischio aumenta.
   grande, poi rieseguire `payloadlint`.
 - Non trasformare `TARGET_WORDS_WIDE` in errore `-strict` finché non si misura
   la distribuzione reale del corpus: oggi è un segnale, non un fallimento.
+
+## Aggiornamento — 2026-12-05 (payload rigenerato)
+
+Dopo la riscrittura dei brief (ticket 53) `payloadlint -mode=compilation`
+riporta:
+
+```text
+TARGET_WORDS_WIDE: target_words=3100 is more than twice the 1404 supplied segment words
+```
+
+Il rapporto scende da 2,4× a 2,2×: i 18 `source_text` dell'epilogo sono ora
+fatti dichiarativi (media 39,8 parole) invece di istruzioni. Il warning resta
+corretto e accettato: il target 150 per parte è una spinta editoriale, il
+minimo 80 è il vincolo. Con il background di piano nel prompt (ticket 51) e
+l'espansione soft-target, il modello ha materiale per avvicinarsi al target
+senza riempire con metadiscorso. Nessuna azione: non trasformare il warning in
+errore `-strict`.

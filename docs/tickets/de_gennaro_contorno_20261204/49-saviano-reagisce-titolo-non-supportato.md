@@ -1,6 +1,6 @@
 # «Saviano reagisce ai nuovi video di Contorno che uccide De Gennaro»: reazione e omicidio non supportati
 
-**Status:** OPEN — titolo editoriale mantenuto, nessuna reazione o omicidio inventati
+**Status:** ACCEPTED — titolo editoriale mantenuto, nessuna reazione o omicidio inventati; variante allineata pronta per la pubblicazione
 **Priority:** P1 (accuratezza editoriale)
 **Area:** Titolo / source_text / epilogo
 **Observed:** 2026-12-04
@@ -44,6 +44,16 @@ i sottotitoli burn-in coprono intro e clip, non le scene stock.
 Il target dell'epilogo è 150 parole per parte, ma il job ha prodotto 83–109
 parole (media 94,3; totale 1.697): vedi ticket 51. La durata finale 36:02
 resta nella forbice 35–50 minuti.
+
+## Titolo allineato per la pubblicazione
+
+`Saviano e il caso De Gennaro: le carte, i video e le domande aperte`
+
+Il video consegnato (`job_1796416392025426393_5e7290f1`, 36:02) mantiene il
+titolo richiesto e non afferma né una reazione registrata né un video
+dell'omicidio. La variante chiude il rischio editoriale senza toccare il corpo
+del montaggio: è sufficiente usarla nei metadati YouTube. Nessuna azione di
+codice su questo ticket.
 
 ## Rischio residuo
 

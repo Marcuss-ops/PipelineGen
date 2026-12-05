@@ -68,9 +68,20 @@ func RunListDriveFolder(args []string) error {
 	fs.SetOutput(os.Stderr)
 	folder := fs.String("folder", config.DefaultMediaRootFolderID, "Drive folder ID to list (defaults to the canonical media root)")
 	syncDB := fs.Bool("sync-db", true, "Sync the discovered folders to the database")
+	// A folder parked outside the canonical roots (for example a new stock
+	// library under Stock/<topic>/<library>) cannot be classified by the
+	// level-1 name heuristic, which would label its children with the raw
+	// YouTube id. --source pins the canonical source label for the whole
+	// subtree instead.
+	sourceOverride := fs.String("source", "", "Explicit source label for the discovered folders (empty = derive from the folder name)")
+	// Without this flag only the CHILDREN of the scanned folder are written,
+	// so "register this library folder" could never produce a row for the
+	// library itself.
+	includeRoot := fs.Bool("include-root", false, "Also register the scanned folder itself (not only its descendants)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
+	sourceLabel := strings.TrimSpace(*sourceOverride)
 
 	cfg, log, cleanup, err := cli.AppLogger()
 	if err != nil {
@@ -112,10 +123,22 @@ func RunListDriveFolder(args []string) error {
 		folderWriter = root.Repos.ClipsRepo
 	}
 
-	scanned, synced, err := scanFolders(ctx, driveReader, folderWriter, *folder, "", "", *syncDB, log)
+	scanned, synced := 0, 0
+	if *includeRoot {
+		rootScanned, rootSynced, rootErr := registerScannedRoot(ctx, driveReader, folderWriter, *folder, sourceLabel, *syncDB, log)
+		if rootErr != nil {
+			return fmt.Errorf("register root folder: %w", rootErr)
+		}
+		scanned += rootScanned
+		synced += rootSynced
+	}
+
+	subScanned, subSynced, err := scanFolders(ctx, driveReader, folderWriter, *folder, "", sourceLabel, *syncDB, log)
 	if err != nil {
 		return fmt.Errorf("scan failed: %w", err)
 	}
+	scanned += subScanned
+	synced += subSynced
 
 	// Report scanned and synced separately: a read-only run
 	// (--sync-db=false) legitimately scans folders without writing any
@@ -134,15 +157,72 @@ func RunListDriveFolder(args []string) error {
 // upward-compatible column shape (id, source, source_url, folder_id,
 // folder_path, group_name, search_key, created_at, updated_at) matches
 // migration 011_create_characters.sql.
-// scanFolders now takes the canonical drive.Reader port (Wave B,
-// June 2026) — ListFiles is a Reader method. Caller (runListDriveFolder)
-// passes root.Drive.Reader from the DriveBundle composition.
 //
-// The recursive `scanFolders` passes the same `drive.Reader` along,
-// so a single declared port threads the whole subtree traversal.
-// scanFolders returns (scanned, synced, err) where `scanned` is the
-// number of Drive folders visited and `synced` the number of catalog
-// rows written. The two are distinct so a read-only run reports the
+// registerScannedRoot writes the folder the operator pointed at. It exists so
+// "mark this library folder" can persist the library row itself; the recursive
+// scan below only ever writes its descendants.
+func registerScannedRoot(
+	ctx context.Context,
+	reader drive.Reader,
+	writer clipFolderWriter,
+	folderID, sourceOverride string,
+	syncDB bool,
+	log *zap.Logger,
+) (int, int, error) {
+	meta, err := reader.GetFileMeta(ctx, folderID)
+	if err != nil {
+		return 0, 0, err
+	}
+	// A reader may answer (nil, nil) for an unknown id; the root row must
+	// still be identifiable, so fall back to the id itself.
+	name := folderID
+	link := ""
+	if meta != nil {
+		if metaName := strings.TrimSpace(meta.Name); metaName != "" {
+			name = metaName
+		}
+		link = strings.TrimSpace(meta.WebViewLink)
+	}
+	source := strings.TrimSpace(sourceOverride)
+	if source == "" {
+		source = strings.ToLower(name)
+	}
+	if link == "" {
+		link = "https://drive.google.com/drive/folders/" + folderID
+	}
+	fmt.Printf("Root folder: %s (%s) [source: %s, path: %s, link: %s]\n", name, folderID, source, name, link)
+	if !syncDB || writer == nil {
+		return 1, 0, nil
+	}
+	now := time.Now().UTC()
+	row := folderRec{
+		ID:         folderID,
+		Source:     source,
+		GroupName:  name,
+		FolderID:   folderID,
+		FolderPath: name,
+		SourceURL:  link,
+		CreatedAt:  now,
+		UpdatedAt:  now,
+	}
+	if err := upsertClipFolder(ctx, writer, row); err != nil {
+		log.Warn("Failed to upsert root folder in DB", zap.String("name", name), zap.Error(err))
+		return 1, 0, nil
+	}
+	fmt.Printf("  -> Saved in DB\n")
+	return 1, 1, nil
+}
+
+// scanFolders recursively walks the descendants of folderID and upserts each
+// Drive folder it finds. source is the label the level-1 children carry: empty
+// means "derive it from the folder name" (the canonical media-root heuristic),
+// non-empty means the operator pinned it with --source and the whole subtree
+// inherits it.
+//
+// The recursive call passes the same `drive.Reader` along, so a single
+// declared port threads the whole subtree traversal. It returns
+// (scanned, synced, err): `scanned` is the number of Drive folders visited and
+// `synced` the number of catalog rows written, so a read-only run reports the
 // truthful scan count even though it writes nothing.
 func scanFolders(
 	ctx context.Context,
@@ -171,8 +251,11 @@ func scanFolders(
 		childPath := file.Name
 		if currentPath != "" {
 			childPath = currentPath + "/" + file.Name
+		} else if source != "" {
+			// An explicit --source pins the whole subtree; the name heuristic
+			// below only exists for the canonical roots.
+			childSource = source
 		} else {
-			// Level 1: map root folder names to their lowercase sources
 			nameLower := strings.ToLower(strings.TrimSpace(file.Name))
 			switch nameLower {
 			case "stock":

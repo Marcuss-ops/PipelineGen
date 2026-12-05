@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build one index-drive-clip manifest per editorial clip.
 
-The four Drive subfolders are named after their YouTube source video; the
-sidecar verify.txt files only carry ffprobe output, so the source titles were
-resolved from YouTube oEmbed once and are pinned here. Nothing in this script
+The Drive subfolders are named after their YouTube source video; the sidecar
+verify.txt files only carry ffprobe output, so the source titles were resolved
+from YouTube oEmbed once and are pinned here. The 2026-12-04 follow-up added
+seven source folders with `hook_NN.mp4` clips, handled alongside `clip_NN.mp4`. Nothing in this script
 touches Drive: it reads drive-listing.json (recorded by
 `admin drive-ls --recursive --json`) and writes manifests/<slug>.json, which
 `admin index-drive-clip` consumes one at a time.
@@ -14,7 +15,7 @@ import pathlib
 import re
 
 JOB_DIR = pathlib.Path(__file__).resolve().parent
-LISTING = JOB_DIR / "drive-listing.json"
+LISTING = JOB_DIR / "drive-listing-after.json"
 OUT_DIR = JOB_DIR / "manifests"
 
 GROUP = "albano_romina_power"
@@ -49,6 +50,55 @@ SOURCES = {
         "context": "intervista vip ad Al Bano a Citofonare Rai2",
         "tags": ["al_bano", "intervista", "citofonare_rai2", "rai"],
     },
+    "57RcFueEi_4": {
+        "title": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+        "channel": "Rai",
+        "context": "risposta di Al Bano all'intervista di Romina Power a Belve",
+        "tags": ["al_bano", "romina_power", "intervista", "belve", "domenica_in", "rai"],
+    },
+    "EobNQ1w5Zw8": {
+        "title": "Cristel Carrisi: \"Non parlo con mio padre Al Bano da mesi\" - La volta buona 12/10/2026",
+        "channel": "Rai",
+        "context": "intervista a Cristel Carrisi sul rapporto con il padre Al Bano",
+        "tags": ["cristel_carrisi", "al_bano", "intervista", "la_volta_buona", "rai"],
+    },
+    "fO_epYvtTQ0": {
+        "title": "Al Bano contro Romina Power, la reazione dei figli Yari e Cristel - La volta buona 05/05/2026",
+        "channel": "Rai",
+        "context": "reazione dei figli Yari e Cristel allo scontro tra Al Bano e Romina Power",
+        "tags": ["al_bano", "romina_power", "yari_carrisi", "cristel_carrisi", "la_volta_buona", "rai"],
+    },
+    "nGe5LT2nUbM": {
+        "title": "Al Bano, il ricordo della figlia Ylenia scomparsa a New Orleans - Domenica In 03/05/2026",
+        "channel": "Rai",
+        "context": "ricordo di Ylenia Carrisi, figlia di Al Bano scomparsa a New Orleans",
+        "tags": ["al_bano", "ylenia_carrisi", "domenica_in", "rai"],
+    },
+    "NQk5qS8LiAE": {
+        "title": "Al Bano non accetta le scuse di Romina Power: \"È stato un pugno nell'anima\" - La volta buona 06/05/26",
+        "channel": "Rai",
+        "context": "Al Bano rifiuta le scuse di Romina Power",
+        "tags": ["al_bano", "romina_power", "la_volta_buona", "rai"],
+    },
+    "oAuniRj_3Ws": {
+        "title": "Verissimo - Cristel Carrisi: \"Io e papà Al Bano non ci parliamo più\"",
+        "channel": "Mediaset Infinity",
+        "context": "intervista a Cristel Carrisi sul rapporto con il padre Al Bano a Verissimo",
+        "tags": ["cristel_carrisi", "al_bano", "verissimo", "mediaset"],
+    },
+    "rO5H8EMmuL0": {
+        "title": "Al Bano: \"Non parlo più con Romina, Loredana disponibile a incontrarla\" - La volta buona 14/09/2026",
+        "channel": "Rai",
+        "context": "Al Bano racconta la rottura con Romina Power e la mediazione di Loredana",
+        "tags": ["al_bano", "romina_power", "la_volta_buona", "rai"],
+    },
+}
+
+# Filename prefixes used by the export: full editorial clips and the short
+# hook extractions added later. Both live in the same source folder.
+CLIP_KINDS = {
+    "clip": {"label": "clip", "content_type": "editorial_clip"},
+    "hook": {"label": "hook", "content_type": "editorial_clip"},
 }
 
 
@@ -70,11 +120,11 @@ def main() -> None:
         source_id, filename = parts
         if source_id not in SOURCES:
             raise SystemExit(f"unknown source folder {source_id!r} for {entry['path']}")
-        number = re.match(r"clip_(\d+)\.mp4$", filename)
+        number = re.match(r"(clip|hook)_(\d+)\.mp4$", filename)
         if not number:
             raise SystemExit(f"unexpected clip filename {filename!r}")
         by_source.setdefault(source_id, []).append(
-            (int(number.group(1)), filename, entry["id"], entry.get("size", 0))
+            (number.group(1), int(number.group(2)), filename, entry["id"], entry.get("size", 0))
         )
 
     written = 0
@@ -83,8 +133,9 @@ def main() -> None:
         clips = sorted(by_source.get(source_id, []))
         if not clips:
             raise SystemExit(f"no clips found for {source_id}")
-        for number, filename, drive_id, size in clips:
-            clip_label = f"clip {number:02d}"
+        for kind, number, filename, drive_id, size in clips:
+            kind_meta = CLIP_KINDS[kind]
+            clip_label = f"{kind_meta['label']} {number:02d}"
             name = f"{meta['title']} — {clip_label}"
             description = (
                 f"Clip editoriale estratto da «{meta['title']}» "
@@ -101,7 +152,8 @@ def main() -> None:
                         "al_bano_romina_power",
                         "clip_editoriale",
                         source_id,
-                        f"clip_{number:02d}",
+                        f"{kind}_{number:02d}",
+                        *(["hook"] if kind == "hook" else []),
                         *meta["tags"],
                     }
                 ),
@@ -110,7 +162,10 @@ def main() -> None:
                 "group": GROUP,
                 "local_subdir": f"{CATEGORY}/{GROUP}/{source_id}",
                 "metadata": {
-                    "content_type": "editorial_clip",
+                    "content_type": kind_meta["content_type"],
+                    # Only hooks carry the explicit kind; the 32 clips indexed on
+                    # the first pass keep byte-identical manifests.
+                    **({"clip_kind": kind} if kind == "hook" else {}),
                     "subject": SUBJECT,
                     "source_video_id": source_id,
                     "source_video_title": meta["title"],
@@ -121,7 +176,7 @@ def main() -> None:
                     "drive_bytes": str(size),
                 },
             }
-            out = OUT_DIR / f"{slug(source_id)}-clip-{number:02d}.json"
+            out = OUT_DIR / f"{slug(source_id)}-{kind}-{number:02d}.json"
             out.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
             written += 1
             index_rows.append(
@@ -131,6 +186,7 @@ def main() -> None:
                     "manifest": str(out.relative_to(JOB_DIR)),
                     "name": name,
                     "source_video_id": source_id,
+                    "clip_kind": kind,
                 }
             )
 

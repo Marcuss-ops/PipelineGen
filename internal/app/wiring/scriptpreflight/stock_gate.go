@@ -13,10 +13,14 @@ package scriptpreflight
 
 import (
 	"context"
+	"fmt"
+	"sort"
 	"strings"
 
 	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 )
 
 // StockRegistryReader is the narrow read surface of the media registry: the
@@ -31,13 +35,29 @@ type StockFolderNamer interface {
 	GetFolderName(ctx context.Context, folderID string) (string, error)
 }
 
+// StockPoolFolderLister is the Drive read surface the pool check needs: the
+// files actually present in the folder, so the gate can join them against the
+// catalog instead of trusting the folder name.
+type StockPoolFolderLister interface {
+	ListFiles(ctx context.Context, parentID string) ([]drive.DriveFileInfo, error)
+}
+
+// stockRegistryBatchReader is the optional batch half of the registry. The
+// gate degrades to "not verified" when the reader cannot resolve a whole
+// folder in batched indexed reads.
+type stockRegistryBatchReader interface {
+	ResolveByDriveFileIDs(ctx context.Context, fileIDs []string) ([]*asset.Asset, error)
+}
+
 type scriptStockPreflightGate struct {
 	registry StockRegistryReader
 	folders  StockFolderNamer
 }
 
 type scriptStockFoldersGate struct {
-	folders StockFolderNamer
+	folders  StockFolderNamer
+	lister   StockPoolFolderLister
+	registry StockRegistryReader
 }
 
 // NewScriptStockPreflightGate returns nil when the registry is unavailable, so
@@ -53,11 +73,11 @@ func NewScriptStockPreflightGate(registry StockRegistryReader, folders StockFold
 // NewScriptStockFoldersGate exposes only the Drive folder reader. It is a
 // separate constructor so a deployment without a registry can still name a
 // wrong folder, and so neither port is ever satisfied by a typed nil.
-func NewScriptStockFoldersGate(folders StockFolderNamer) scriptapi.StockFolderPreflightReader {
-	if folders == nil {
+func NewScriptStockFoldersGate(folders StockFolderNamer, lister StockPoolFolderLister, registry StockRegistryReader) scriptapi.StockFolderPreflightReader {
+	if folders == nil && lister == nil {
 		return nil
 	}
-	return scriptStockFoldersGate{folders: folders}
+	return scriptStockFoldersGate{folders: folders, lister: lister, registry: registry}
 }
 
 func (g scriptStockPreflightGate) PreflightStockFacts(ctx context.Context, ref scriptapi.StockPreflightRef) (scriptapi.StockPreflightFact, bool, error) {
@@ -117,6 +137,9 @@ func (g scriptStockPreflightGate) resolve(ctx context.Context, ref scriptapi.Sto
 // PreflightStockFolderName is best-effort by contract: a Drive that does not
 // answer must degrade to "not verified" in the report, never to a false red.
 func (g scriptStockFoldersGate) PreflightStockFolderName(ctx context.Context, folderID string) (string, bool, error) {
+	if g.folders == nil {
+		return "", false, nil
+	}
 	name, err := g.folders.GetFolderName(ctx, strings.TrimSpace(folderID))
 	if err != nil {
 		return "", false, err
@@ -126,4 +149,125 @@ func (g scriptStockFoldersGate) PreflightStockFolderName(ctx context.Context, fo
 		return "", false, nil
 	}
 	return name, true, nil
+}
+
+// PreflightStockPool resolves the whole pool folder against the catalog before
+// a job is submitted (tickets 50/54). The remote Master expands
+// `stock_pool_slot` with `selection: shuffle` over the raw Drive folder, so any
+// video file without a certified catalog row can be selected and make the
+// final job fail in PUBLISHING_DOCUMENTS after ~85% of the render. The
+// Producer cannot filter that shuffle (it does not own stock planning), so the
+// only safe producer-side verdict is: every video file in the folder must be
+// resolvable by the same registry the handoff reads. One unindexed file is a
+// pool that can fail, and the preflight reports it as a problem before any
+// spend.
+//
+// A missing Drive reader or a registry without the batch lookup degrades to
+// found=false ("not verified"), never to a false red.
+func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID string) (scriptapi.StockPoolPreflightFact, bool, error) {
+	folderID = strings.TrimSpace(folderID)
+	if folderID == "" || g.lister == nil || g.registry == nil {
+		return scriptapi.StockPoolPreflightFact{}, false, nil
+	}
+	batch, ok := g.registry.(stockRegistryBatchReader)
+	if !ok {
+		return scriptapi.StockPoolPreflightFact{}, false, nil
+	}
+	listed, err := g.lister.ListFiles(ctx, folderID)
+	if err != nil {
+		return scriptapi.StockPoolPreflightFact{}, false, fmt.Errorf("list stock folder %q: %w", folderID, err)
+	}
+	video := make([]drive.DriveFileInfo, 0, len(listed))
+	ids := make([]string, 0, len(listed))
+	for _, file := range listed {
+		if !stockPoolVideoFile(file) {
+			continue
+		}
+		video = append(video, file)
+		if id := strings.TrimSpace(file.ID); id != "" {
+			ids = append(ids, id)
+		}
+	}
+	fact := scriptapi.StockPoolPreflightFact{DriveFiles: len(video)}
+	if len(video) == 0 {
+		return fact, true, nil
+	}
+	assets, err := batch.ResolveByDriveFileIDs(ctx, ids)
+	if err != nil {
+		return scriptapi.StockPoolPreflightFact{}, false, fmt.Errorf("resolve stock pool %q: %w", folderID, err)
+	}
+	byDrive := make(map[string]*asset.Asset, len(assets))
+	for _, candidate := range assets {
+		if candidate == nil {
+			continue
+		}
+		id := strings.TrimSpace(candidate.DriveFileID())
+		if id == "" {
+			continue
+		}
+		if prior, exists := byDrive[id]; exists && stockPoolAssetCertified(prior) && !stockPoolAssetCertified(candidate) {
+			continue
+		}
+		byDrive[id] = candidate
+	}
+	for _, file := range video {
+		if stockPoolAssetCertified(byDrive[strings.TrimSpace(file.ID)]) {
+			fact.Certified++
+			continue
+		}
+		name := strings.TrimSpace(file.Name)
+		switch {
+		case name == "":
+			name = file.ID
+		case file.ID != "":
+			name = name + " (" + file.ID + ")"
+		}
+		fact.Unindexed = append(fact.Unindexed, name)
+	}
+	sort.Strings(fact.Unindexed)
+	return fact, true, nil
+}
+
+// stockPoolVideoFile keeps the pool check on the files the Master can select:
+// video MIME types and the container extensions the catalog ingests. Folders,
+// documents and images are not stock candidates.
+func stockPoolVideoFile(file drive.DriveFileInfo) bool {
+	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(file.MimeType)), "video/") {
+		return true
+	}
+	name := strings.ToLower(strings.TrimSpace(file.Name))
+	for _, ext := range []string{".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi"} {
+		if strings.HasSuffix(name, ext) {
+			return true
+		}
+	}
+	return false
+}
+
+// stockPoolAssetCertified mirrors the per-binding verdict in the preflight
+// handler: an ACTIVE catalog row with a duration, a 64-char content hash and a
+// canonical (or absent) video extradata digest is what the remote handoff can
+// certify. `asset_state` is not part of the asset read projection; the columns
+// that actually gate packet-copy resolution are checked here.
+func stockPoolAssetCertified(saved *asset.Asset) bool {
+	if saved == nil {
+		return false
+	}
+	if strings.TrimSpace(saved.DriveFileID()) == "" {
+		return false
+	}
+	if saved.Duration <= 0 || len(strings.TrimSpace(saved.ContentHash())) != 64 {
+		return false
+	}
+	if saved.LifecycleState != asset.StateActive {
+		return false
+	}
+	extradata := strings.TrimSpace(saved.GetMetadataString("video_extradata_sha256"))
+	if extradata == "" {
+		extradata = strings.TrimSpace(saved.GetMetadataString("extradata_sha256"))
+	}
+	if extradata != "" && !strings.EqualFold(extradata, kernelmedia.CanonicalVideoExtradataSHA256) {
+		return false
+	}
+	return true
 }

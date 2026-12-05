@@ -1,6 +1,6 @@
 # Clip del secondo video senza traccia temporizzata per i sottotitoli
 
-**Status:** FAILED — causa condivisa con il ticket 15  
+**Status:** SUPERSEDED — causa (sottotitoli su clip senza traccia) corretta nel codice; v2h e trilogia consegnati.
 **Priority:** P2  
 **Area:** Cliprender / materializzazione sottotitoli  
 **Observed:** 2026-12-04  

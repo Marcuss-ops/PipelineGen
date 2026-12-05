@@ -1,6 +1,6 @@
 # Trilogia 2026-12-04 — timeout TTS da 25 s sui chunk dell'epilogo
 
-**Status:** OPEN — config alzata a 90 s, restart e rerun in corso
+**Status:** RESOLVED — default di codice portato a 90 s; la trilogia è stata consegnata con quel budget
 **Priority:** P1
 **Area:** TTS / voiceover chunking / configurazione runtime
 **Observed:** 2026-12-04T17:04Z
@@ -61,9 +61,17 @@ unità di 300 s. Verifica: `VELOX_VOICEOVER_TTS_CHUNK_TIMEOUT_SEC=90` nel
 Rimuovere il drop-in e riavviare il servizio; il default torna a 25 s. Non è
 stata modificata la configurazione del provider TTS né il chunker.
 
+## Chiusura codice/deploy
+
+Il drop-in systemd non è più l'unica fonte del valore: `TTSChunkTimeoutSec` in
+`internal/platform/config/types.go` ha ora `default:"90"` e `config.yaml`
+riporta `tts_chunk_timeout_sec: 90`. Il drift fra binario (25 s) e deployment
+(90 s) è eliminato; una nuova installazione parte già con il budget corretto.
+Il valore resta sotto il budget di unità (300 s) e non cambia il chunker.
+
 ## Esito
 
-Da compilare: i tre job devono superare `GENERATING_SCENE_TEXT`, completare il
-voiceover, il final job e la pubblicazione. Se il timeout ricompare a 90 s, il
-passo successivo è ridurre i paragrafi a ~100 parole (come il v2h) e
-compensare la durata con clip più lunghe.
+I tre job hanno superato `GENERATING_SCENE_TEXT`, completato voiceover, final
+job e pubblicazione (V1 36:39, V2 35:29, V3 36:05; dettagli nell'indice). Se il
+timeout ricompare a 90 s, il passo successivo è ridurre i paragrafi a ~100
+parole (come il v2h) e compensare la durata con clip più lunghe.

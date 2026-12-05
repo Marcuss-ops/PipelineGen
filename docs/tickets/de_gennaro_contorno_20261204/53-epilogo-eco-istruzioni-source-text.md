@@ -1,6 +1,6 @@
 # Epilogo: il modello ecoa le istruzioni del `source_text` (meta-commentary)
 
-**Status:** OPEN — 17 parti su 18 contengono frasi da manuale
+**Status:** RESOLVED — payload a fatti + filtri deterministici e regola di prompt; il video consegnato resta valido
 **Priority:** P1 (qualità editoriale: il testo parla della narrazione, non dei fatti)
 **Area:** Script generation / epilogo / prompt
 **Observed:** 2026-12-04
@@ -61,3 +61,34 @@ corpo (`contesto-*`) non mostrano lo stesso fenomeno: 0 su 16.
 Non rifare il video solo per questo se non viene richiesta una v3. Se si
 prepara una v3, applicare 1+2 e ricontrollare le 18 parti; il ticket 51
 (target) e il ticket 55 (`TARGET_WORDS_WIDE`) sono collegati.
+
+## Chiusura — 2026-12-05
+
+Applicati i punti 1, 2, 3 e 4 della correzione proposta:
+
+1. **Separazione fatti/vincoli.** `ops/jobs/.../saviano-reazione-20261204/
+   build_saviano.py` contiene ora 18 `source_text` dichiarativi (solo fatti,
+   media 39,8 parole); i vincoli negativi sono nel `style` del payload, con la
+   clausola esplicita «da non citare e non parafrasare nel parlato». Il payload
+   è stato rigenerato e `payloadlint -mode=compilation` è verde (2 warning noti).
+2. **Filtro deterministico.** `internal/capabilities/scripts/usecase/gencore/
+   segment_meta_commentary.go`:
+   - `stripSourceInstructionSentences` rimuove dal brief le frasi imperative
+     («Scrivi circa 150 parole.», «Non collocare…», «Descrivi…», «Write a…»),
+     con pattern ancorati al verbo direttivo: «Non esiste alcun video…» resta
+     un fatto e non viene toccato.
+   - `stripGeneratedMetaCommentary` rimuove dal draft le frasi che parlano
+     della narrazione («La narrazione deve…», «Le ricostruzioni devono…»,
+     «Non si deve mai…», «È fondamentale…», «circa N parole», «gancio
+     narrativo»). «Le ricostruzioni di Saviano» resta contenuto.
+   Il filtro gira prima della validazione del budget: se il testo scende sotto
+   il minimo, parte il repair esistente.
+3. **Regola nel prompt.** `buildSegmentHeader` aggiunge «Narration rule: write
+   only the story. Never mention the narration…».
+4. **Test.** `segment_meta_commentary_test.go` copre brief italiani/inglesi,
+   frasi meta, falsi positivi e background; il test canonico del brief corrotto
+   resta verde (il gate `ValidateSourceText` gira sul testo grezzo, prima del
+   filtro).
+
+La consegna 36:02 resta valida; una v3 con il payload rigenerato è pronta per
+il rerun quando l'operatore lo richiede.

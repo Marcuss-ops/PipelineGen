@@ -1,6 +1,6 @@
 # Epilogo stock pool: il Master sceglie un file Drive non indicizzato e fallisce
 
-**Status:** OPEN — mitigato nel payload con binding concreti; filtro del resolver da fare
+**Status:** RESOLVED — gate fail-closed su preflight e /generate; il pool Master-side non può più fallire in silenzio
 **Priority:** P1 (blocca la pubblicazione del final job)
 **Area:** Final job / stock pool / master asset bridge
 **Observed:** 2026-12-04T20:30Z
@@ -76,3 +76,30 @@ invece dell'unico loop precedente.
   Le 18 scene epilogo mostrano 18 asset stock diversi (`yt_pR91...`,
   `yt_Qjvt...`, `yt_hgLY...`, `yt_h3DQ...`), tutti risolti dal catalogo.
   Il pool shuffle resta da correggere lato Master.
+
+## Chiusura — 2026-12-05
+
+Il Producer non pianifica lo stock (`TestFinalJobProducerDoesNotOwnStockPlanning`
+lo vieta esplicitamente), quindi la correzione non poteva essere un filtro
+locale del resolver: il pool resta Master-side. Il buco chiuso qui è quello che
+rendeva il difetto invisibile fino all'85%.
+
+- `scriptpreflight.scriptStockFoldersGate.PreflightStockPool` elenca i file
+  video della cartella Drive e li risolve in blocco con
+  `MediaSearcher.ResolveByDriveFileIDs`. È certificato solo un asset
+  `lifecycle_state=ACTIVE` con durata positiva, SHA-256 a 64 caratteri e
+  extradata video canonico (o assente). `asset_state` non fa parte della
+  proiezione di lettura: i campi che il packet-copy verifica davvero sono
+  quelli controllati.
+- `POST /api/script/preflight` risponde **422** se anche UN SOLO file video
+  della cartella non ha una riga certificata, elencando conteggio e campione.
+- `POST /api/script/generate` applica lo stesso gate prima di creare il job
+  (lezione del ticket 47: un controllo solo-preflight è aggirabile).
+- Un errore Drive/registro degrada a warning `non verificabile`, mai a verde.
+- Test: `internal/capabilities/script/handler_preflight_pool_test.go`,
+  `handler_generate_stock_gate_test.go`,
+  `internal/app/wiring/scriptpreflight/stock_gate_pool_test.go`.
+
+Il payload Saviano v2 resta sui 18 binding concreti (mitigazione consegnata);
+un futuro payload con `stock_pool_slot` su una cartella mista ora viene
+rifiutato prima di qualsiasi spesa, non dopo il render.

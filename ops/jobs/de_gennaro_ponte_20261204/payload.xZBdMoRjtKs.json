@@ -1,0 +1,273 @@
+{
+  "url": "https://www.youtube.com/watch?v=xZBdMoRjtKs",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "destination": {
+    "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:00:00",
+      "end": "00:00:14",
+      "name": "Hook: Il compromesso morale dello Stato",
+      "category": "hook_15s",
+      "summary": "L'interrogativo centrale delle carte di Caltanissetta: quanto può il bene negoziare o allearsi col male per trionfare?",
+      "topics": [
+        "Il compromesso morale dello Stato",
+        "Procura Caltanissetta compromesso Stato bene male lotta mafia"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)",
+      "hook": "L'interrogativo centrale delle carte di Caltanissetta: quanto può il bene negoziare o allearsi col male per trionfare?"
+    },
+    {
+      "start": "00:00:23",
+      "end": "00:00:38",
+      "name": "Hook: L'accusa sui documenti bruciati e il silenzio di Contorno",
+      "category": "hook_15s",
+      "summary": "Secondo i PM, dal 2023 De Gennaro avrebbe distrutto documenti e imposto il silenzio al pentito Totuccio Contorno sui fatti del 1989.",
+      "topics": [
+        "L'accusa sui documenti bruciati e il silenzio di Contorno",
+        "Gianni De Gennaro Salvatore Contorno collaboratore giustizia occultamento distruzione atti 1989"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)",
+      "hook": "Secondo i PM, dal 2023 De Gennaro avrebbe distrutto documenti e imposto il silenzio al pentito Totuccio Contorno sui fatti del 1989."
+    },
+    {
+      "start": "00:06:47",
+      "end": "00:07:02",
+      "name": "Hook: La svolta del G8 di Genova e la Scuola Diaz",
+      "category": "hook_15s",
+      "summary": "Nel luglio 2001, con l'irruzione alla Scuola Diaz durante il G8 di Genova, si consuma il punto di non ritorno nella carriera di De Gennaro.",
+      "topics": [
+        "La svolta del G8 di Genova e la Scuola Diaz",
+        "G8 Genova luglio 2001 Scuola Diaz Gianni De Gennaro Capo Polizia difesa tecnica"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)",
+      "hook": "Nel luglio 2001, con l'irruzione alla Scuola Diaz durante il G8 di Genova, si consuma il punto di non ritorno nella carriera di De Gennaro."
+    },
+    {
+      "start": "00:11:30",
+      "end": "00:11:45",
+      "name": "Hook: La fuga di notizie sulle indagini antimafia al Ponte",
+      "category": "hook_15s",
+      "summary": "Il 1° aprile 2025 il magistrato Michele Prestipino rivela a De Gennaro e Gratteri le indagini riservate sulle infiltrazioni mafiose attorno al Ponte.",
+      "topics": [
+        "La fuga di notizie sulle indagini antimafia al Ponte",
+        "Michele Prestipino Gianni De Gennaro Francesco Gratteri fughe notizie indagini mafia Ponte Stretto Messina"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)",
+      "hook": "Il 1° aprile 2025 il magistrato Michele Prestipino rivela a De Gennaro e Gratteri le indagini riservate sulle infiltrazioni mafiose attorno al Ponte."
+    },
+    {
+      "start": "00:15:41",
+      "end": "00:15:54",
+      "name": "Hook: La confessione intercettata sulle carte bruciate",
+      "category": "hook_15s",
+      "summary": "Intercettato nel novembre 2025, lo stesso De Gennaro ammette di aver riletto e bruciato i vecchi atti riguardanti Totuccio Contorno per evitare un autogol.",
+      "topics": [
+        "La confessione intercettata sulle carte bruciate",
+        "intercettazioni Gianni De Gennaro novembre 2025 distruzione rogo atti Totuccio Contorno"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)",
+      "hook": "Intercettato nel novembre 2025, lo stesso De Gennaro ammette di aver riletto e bruciato i vecchi atti riguardanti Totuccio Contorno per evitare un autogol."
+    },
+    {
+      "start": "00:26:15",
+      "end": "00:26:30",
+      "name": "Hook: Deep State e guerre tra bande istituzionali",
+      "category": "hook_15s",
+      "summary": "Le carte di Caltanissetta svelano l'esistenza di un Deep State italiano fatto di dossier, ricatti e guerre interne tra apparati dello Stato.",
+      "topics": [
+        "Deep State e guerre tra bande istituzionali",
+        "Deep State Italia guerre bande istituzioni dossieraggi intimidazioni Procura Caltanissetta"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)",
+      "hook": "Le carte di Caltanissetta svelano l'esistenza di un Deep State italiano fatto di dossier, ricatti e guerre interne tra apparati dello Stato."
+    },
+    {
+      "start": "00:30:17",
+      "end": "00:30:32",
+      "name": "Hook: La metafora della 'vestizione da sposa'",
+      "category": "hook_15s",
+      "summary": "Intercettato mentre parla dell'inchiesta a suo carico, De Gennaro paragona la costruzione delle accuse contro di lui alla 'vestizione da sposa'.",
+      "topics": [
+        "La metafora della 'vestizione da sposa'",
+        "Gianni De Gennaro intercettazioni metafora vestizione sposa accusa giudiziaria"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)",
+      "hook": "Intercettato mentre parla dell'inchiesta a suo carico, De Gennaro paragona la costruzione delle accuse contro di lui alla 'vestizione da sposa'."
+    },
+    {
+      "start": "00:00:23",
+      "end": "00:01:14",
+      "name": "La tesi della Procura di Caltanissetta e i limiti probatori",
+      "category": "inchiesta",
+      "summary": "I PM ipotizzano che De Gennaro abbia distrutto carte e silenziato Contorno per coprire i fatti del 1989 e i depistaggi di Via D'Amelio, ma il nesso tra l'89 e il '92 non è mai stato provato da un giudice.",
+      "topics": [
+        "La tesi della Procura di Caltanissetta e i limiti probatori",
+        "Gianni De Gennaro Procura Caltanissetta Salvatore Contorno strage Via D'Amelio 1989 1992 depistaggio"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:01:44",
+      "end": "00:02:44",
+      "name": "L'ascesa nei vertici dello Stato e delle partecipate",
+      "category": "inchiesta",
+      "summary": "Ricostruzione della parabola di potere di De Gennaro: dal Nucleo Anticrimine e la DIA alla guida di Polizia, servizi segreti (DIS), Finmeccanica-Leonardo fino alla presidenza di Eurolink.",
+      "topics": [
+        "L'ascesa nei vertici dello Stato e delle partecipate",
+        "Gianni De Gennaro carriera Antimafia DIA Capo Polizia DIS servizi segreti Mario Monti Finmeccanica Leonardo Eurolink"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:03:04",
+      "end": "00:04:03",
+      "name": "Il metodo Falcone-Caponnetto e il confine con la politica",
+      "category": "inchiesta",
+      "summary": "De Gennaro conosceva il metodo del pool di Caponnetto: colpire prima la struttura militare ed economica di Cosa Nostra, lasciando sullo sfondo i difficili intrecci politici.",
+      "topics": [
+        "Il metodo Falcone-Caponnetto e il confine con la politica",
+        "Giovanni Falcone Antonino Caponnetto Paolo Borsellino pool antimafia Cosa Nostra connivenza politica"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:06:47",
+      "end": "00:07:44",
+      "name": "Il G8 di Genova 2001 e la frattura sull'autorevolezza",
+      "category": "inchiesta",
+      "summary": "Pur uscendo assolto dai processi sui fatti della Scuola Diaz e sulle presunte pressioni all'ex questore Colucci, De Gennaro subisce una grave perdita di credibilità morale per non essersi assunto responsabilità.",
+      "topics": [
+        "Il G8 di Genova 2001 e la frattura sull'autorevolezza",
+        "G8 Genova luglio 2001 Scuola Diaz Gianni De Gennaro Francesco Colucci processo assoluzione"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:08:28",
+      "end": "00:09:20",
+      "name": "La presidenza di Eurolink e il Ponte sullo Stretto",
+      "category": "inchiesta",
+      "summary": "Dal luglio 2023 De Gennaro guida Eurolink, consorzio da 15 miliardi di euro per il Ponte sullo Stretto, un'opera già monitorata dalla Direzione Nazionale Antimafia per il rischio di infiltrazioni.",
+      "topics": [
+        "La presidenza di Eurolink e il Ponte sullo Stretto",
+        "Ponte sullo Stretto Messina Eurolink Webuild Sacyr appalti 15 miliardi Direzione Nazionale Antimafia"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:09:20",
+      "end": "00:10:20",
+      "name": "La rete di ex magistrati e poliziotti attorno al Ponte",
+      "category": "inchiesta",
+      "summary": "De Gennaro costruisce una rete di fiducia attorno all'opera piazzando ex vertici delle istituzioni come Giovanni Salvi all'organismo di vigilanza, Francesco Gratteri alla sicurezza e contattando Guido Longo.",
+      "topics": [
+        "La rete di ex magistrati e poliziotti attorno al Ponte",
+        "Gianni De Gennaro Luciano Violante Giovanni Salvi Giuseppe Pignatone Francesco Gratteri Guido Longo organismo vigilanza"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:11:30",
+      "end": "00:12:30",
+      "name": "Il pranzo con Michele Prestipino e le fughe di notizie",
+      "category": "inchiesta",
+      "summary": "Durante un pranzo nell'aprile 2025, il magistrato Prestipino svela a De Gennaro e Gratteri le indagini sulle cosche calabresi interessate al Ponte; i due commentano che finirà come il processo Trattativa.",
+      "topics": [
+        "Il pranzo con Michele Prestipino e le fughe di notizie",
+        "Michele Prestipino Gianni De Gennaro Francesco Gratteri indagini antimafia Gioia Tauro Vibonese processo trattativa"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:13:30",
+      "end": "00:14:25",
+      "name": "Il problema delle 'porte girevoli' tra Stato e imprese",
+      "category": "inchiesta",
+      "summary": "Riflessione sul passaggio diretto di ex capi della polizia e magistrati ai vertici di grandi consorzi o aziende di Stato, un meccanismo che getta ombre sull'indipendenza del mandato precedente.",
+      "topics": [
+        "Il problema delle 'porte girevoli' tra Stato e imprese",
+        "porte girevoli conflitto interessi Capo Polizia procuratore antimafia consorzi aziende Stato democrazia"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:15:41",
+      "end": "00:16:38",
+      "name": "Atti bruciati, computer offline e comunicazioni segrete",
+      "category": "inchiesta",
+      "summary": "Le intercettazioni svelano i metodi clandestini usati da De Gennaro: documenti di Contorno bruciati, copie salvate su un PC mai connesso a internet, telefoni lasciati fuori dai terrazzi e pizzini.",
+      "topics": [
+        "Atti bruciati, computer offline e comunicazioni segrete",
+        "Gianni De Gennaro Totuccio Contorno Pacetto distruzione atti computer offline GIP precauzioni"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:18:50",
+      "end": "00:19:50",
+      "name": "Le critiche all'inchiesta e l'assenza di prove su Via D'Amelio",
+      "category": "inchiesta",
+      "summary": "Giornalisti come Bolzoni, l'avvocato Repici e lo stesso GIP evidenziano un vuoto probatorio: l'inchiesta non dimostra alcun nesso concreto tra De Gennaro, la gestione Contorno dell'89 e il depistaggio di Via D'Amelio.",
+      "topics": [
+        "Le critiche all'inchiesta e l'assenza di prove su Via D'Amelio",
+        "Attilio Bolzoni Fabio Repici GIP strage Via D'Amelio Capaci Arnaldo La Barbera agenda rossa"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:24:27",
+      "end": "00:25:23",
+      "name": "La storica rivalità tra Polizia e Carabinieri del ROS",
+      "category": "inchiesta",
+      "summary": "L'indagine riapre la faida mai sopita tra la Polizia di De Gennaro e i Carabinieri del ROS di Mario Mori sulla cattura di Riina, con l'ambigua figura di Pacetto che mantiene rapporti con entrambi.",
+      "topics": [
+        "La storica rivalità tra Polizia e Carabinieri del ROS",
+        "ROS Carabinieri Mario Mori Polizia Gianni De Gennaro Guido Longo cattura Totò Riina Pacetto"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:26:15",
+      "end": "00:27:01",
+      "name": "Deep State, ricatti e il potere dell'economia mafiosa",
+      "category": "inchiesta",
+      "summary": "Secondo Saviano, le carte confermano l'esistenza di guerre tra bande istituzionali e un sistema Paese condizionato dai ricatti e dal peso dell'economia mafiosa.",
+      "topics": [
+        "Deep State, ricatti e il potere dell'economia mafiosa",
+        "Deep State Italia economia mafiosa ricatti dossier istituzioni potere politico"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:27:25",
+      "end": "00:28:25",
+      "name": "Il rapporto di De Gennaro con la stampa e la fine dello schermo mediatico",
+      "category": "inchiesta",
+      "summary": "De Gennaro aveva gestito per decenni i rapporti con i giornalisti orientando le narrazioni, ma con la diffusione incontrollata delle intercettazioni nel 2026 quello schermo protettivo crolla.",
+      "topics": [
+        "Il rapporto di De Gennaro con la stampa e la fine dello schermo mediatico",
+        "Gianni De Gennaro giornalisti cronaca giudiziaria fuga notizie intercettazioni microspia 2026"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    },
+    {
+      "start": "00:30:17",
+      "end": "00:31:14",
+      "name": "La 'vestizione da sposa' e il timore di riscrivere la storia",
+      "category": "inchiesta",
+      "summary": "Nelle ultime intercettazioni, De Gennaro denuncia una costruzione accusatoria cucita a strati ('vestizione da sposa') e accusa i PM di voler riscrivere la storia d'Italia senza conoscerne i meccanismi.",
+      "topics": [
+        "La 'vestizione da sposa' e il timore di riscrivere la storia",
+        "Gianni De Gennaro intercettazioni vestizione sposa via Caetani Natoli Cirillo storia d'Italia"
+      ],
+      "source_title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Scena narrativa da 100 parole non valida
 
-**Status:** OPEN (mitigazione v8 in verifica)  
+**Status:** SUPERSEDED — superato dalle consegne v2e/v2h e dalla trilogia; politica word-budget consolidata nei ticket 48/51.
 **Priority:** P2  
 **Area:** Script generation / word-budget validation  
 **Observed:** 2026-12-04  

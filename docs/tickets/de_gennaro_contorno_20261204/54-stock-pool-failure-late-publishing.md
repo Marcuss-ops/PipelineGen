@@ -1,6 +1,6 @@
 # Stock pool: il fallimento arriva solo in `PUBLISHING_DOCUMENTS` dopo l'85%
 
-**Status:** OPEN — il preflight non valida la risolvibilità del pool
+**Status:** RESOLVED — il preflight e il submit risolvono ogni file del pool prima di creare il job
 **Priority:** P1 (spreco di render e tempo operativo)
 **Area:** Preflight / final job / stock pool
 **Observed:** 2026-12-04T20:30Z
@@ -60,3 +60,24 @@ scegliere. Il file specifico è nel ticket 50.
 Implementare prima il filtro (1), poi la validazione anticipata (2). Il ticket
 50 è il file specifico; questo ticket è il buco di rilevamento che ha reso il
 fallimento tardivo e costoso.
+
+## Chiusura — 2026-12-05
+
+Implementata la validazione anticipata (punto 2 della correzione proposta) su
+entrambi i confini di spesa:
+
+1. `scriptpreflight.PreflightStockPool` risolve TUTTI i file video della
+   cartella contro lo stesso registro che legge l'handoff finale, con una
+   lettura batch (`ResolveByDriveFileIDs`) invece di N query.
+2. Il preflight risponde 422 con l'elenco (campione) dei file non indicizzati:
+   lo stesso errore che sarebbe arrivato in `PUBLISHING_DOCUMENTS`, ma prima di
+   LLM, TTS e render.
+3. `/api/script/generate` ripete il controllo al submit, così un client che non
+   passa dal preflight non può aggirarlo.
+4. Un errore di Drive o del registro produce un warning `non verificabile`,
+   non un falso rosso.
+
+Il filtro del resolver (punto 1) resta upstream nel Master: il Producer non può
+applicarlo senza violare il confine di responsabilità. Il punto 3 della
+correzione (test di contratto «pool con file non indicizzato fallisce prima del
+render») è coperto dai tre test citati nel ticket 50.

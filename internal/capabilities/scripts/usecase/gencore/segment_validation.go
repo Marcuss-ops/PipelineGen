@@ -24,41 +24,6 @@ import (
 	"go.uber.org/zap"
 )
 
-func absInt(value int) int {
-	if value < 0 {
-		return -value
-	}
-	return value
-}
-
-// segmentBudgetLogFields is the single telemetry projection for the word
-// budget: target, requested minimum, effective minimum, actual words,
-// deviation and the policy that produced them.
-func segmentBudgetLogFields(segment scriptpkg.ScriptSegment, index, attempt int, budget segmentBudget, actual int) []zap.Field {
-	return []zap.Field{
-		zap.String("segment_id", segmentIdentity(segment, index)),
-		zap.Int("attempt", attempt+1),
-		zap.Int("target_words", budget.Target),
-		zap.Int("requested_min_words", budget.RequestedMin),
-		zap.Int("effective_min_words", budget.Min),
-		zap.Int("actual_words", actual),
-		zap.Float64("deviation_percent", scriptpkg.WordDeviationPercent(actual, budget.Target)),
-		zap.Float64("tolerance_percent", scriptpkg.SegmentWordsTolerancePercent),
-		zap.String("word_budget_policy", "segment_words_tolerance"),
-	}
-}
-
-// segmentIdentity returns the canonical identity label for a segment: its
-// explicit ID when set, else a deterministic "segment-<index>" fallback. The
-// label is persisted on the canonical ollama.generate operation so a fan-out
-// can be grouped per segment.
-func segmentIdentity(segment scriptpkg.ScriptSegment, index int) string {
-	if id := strings.TrimSpace(segment.ID); id != "" {
-		return id
-	}
-	return fmt.Sprintf("segment-%d", index)
-}
-
 func splitGeneratedSegmentParagraphs(text string) []string {
 	cleaned := normalizeGeneratedSegment(text)
 	if cleaned == "" {
@@ -222,9 +187,11 @@ func scopeSegmentPlan(segmentPlan *scriptpkg.ResolvedGenerationPlan, plan *scrip
 		segmentPlan.ClipEvidence = nil
 		segmentPlan.SourceKind = string(scriptpkg.SourceText)
 		segmentPlan.Mode = scriptpkg.ModeForSource(scriptpkg.SourceText)
-		if text := cleanSegmentSourceText(segment.SourceText); text != "" {
-			segmentPlan.SourceText = text
-		}
+		// Keep plan.SourceText as the plan-level factual background. The
+		// per-segment brief is rendered by buildSegmentBody; overwriting the
+		// plan source with a ~25-word micro-brief starved the model of the only
+		// factual context it had, which is how the epilogue parts padded the
+		// target with method talk (tickets 51/53).
 		return
 	}
 	if plan.ClipEvidence == nil {
@@ -356,15 +323,19 @@ func (e *Engine) generateSegment(
 	// Timed transcript and clip metadata remain in the prompt as grounding
 	// evidence, but must not replace the per-clip source description with a
 	// large global evidence blob.
-	segmentReq.SourceText = cleanSegmentSourceText(segment.SourceText)
+	// Canonical gate runs on the RAW brief, before instruction stripping: a
+	// placeholder or prompt-control token is damage the writer must see even
+	// when the whole sentence would have been filtered as an instruction.
+	rawSource := strings.TrimSpace(segment.SourceText)
+	if rawSource == "" {
+		rawSource = strings.TrimSpace(req.SourceText)
+	}
+	if err := ValidateSourceText("segment source_text", rawSource); err != nil {
+		return segmentOutput{index: index, err: err}
+	}
+	segmentReq.SourceText = cleanSegmentSourceText(rawSource)
 	if segmentReq.SourceText == "" {
 		segmentReq.SourceText = cleanSegmentSourceText(req.SourceText)
-	}
-	// Canonical gate: a brief carrying encoding damage, template leftovers or
-	// prompt-control tokens is not evidence. Fail the segment before any
-	// inference call instead of teaching the model from a corrupted text.
-	if err := ValidateSourceText("segment source_text", segmentReq.SourceText); err != nil {
-		return segmentOutput{index: index, err: err}
 	}
 	segmentReq.ClipIDs = append([]string(nil), segment.ClipIDs...)
 	// P1-5 (anti-muda): repair suffix must NOT accumulate. Keep the
@@ -391,8 +362,30 @@ func (e *Engine) generateSegment(
 	lastCandidate := ""
 	lastWords := 0
 	acceptedText := ""
+	// lastValidCandidate is the most recent draft that passed every gate. It
+	// is the safety net for the one-shot soft-target expansion: if the
+	// expansion or a later repair regresses, the valid draft is published
+	// instead of failing a job whose text was already acceptable (ticket 51).
+	lastValidCandidate := ""
+	lastValidWords := 0
+	softTargetTried := false
 	validationExhausted := false
 	attemptLimit := settings.maxRegenerationAttempts
+	// applySegmentRepair routes a repair to the layout in use without
+	// accumulating suffixes (P1-5 anti-muda).
+	applySegmentRepair := func(suffix string, repairAttempt int) {
+		if useSharedPrefix {
+			segmentReq.SegmentAssignment = baseRepairAssignment + suffix
+		} else {
+			segmentReq.Prompt = baseRepairPrompt + suffix
+		}
+		segmentReq.Temperature = segmentRepairTemperature(repairAttempt)
+		segmentReq.Seed = 0
+		if segmentReq.Options != nil {
+			delete(segmentReq.Options, "seed")
+			delete(segmentReq.Options, "temperature")
+		}
+	}
 	// A bad clip rewrite gets one targeted repair even when general word
 	// budget retries are disabled. This preserves the 1+repair policy.
 	if plan.ClipEvidence != nil && attemptLimit < 1 {
@@ -427,6 +420,16 @@ func (e *Engine) generateSegment(
 		if len(candidate) > 1 {
 			candidate = []string{strings.Join(candidate, " ")}
 		}
+		// Ticket 53: a draft that talks about the narration instead of the
+		// facts is not publishable, but failing the whole job over a sentence
+		// is worse. Drop those sentences before validation: the word budget
+		// then decides whether a repair is needed.
+		if len(candidate) == 1 {
+			candidate[0] = stripGeneratedMetaCommentary(candidate[0])
+			if strings.TrimSpace(candidate[0]) == "" {
+				candidate = nil
+			}
+		}
 		actualWords := 0
 		draft := ""
 		if len(candidate) == 1 {
@@ -460,8 +463,26 @@ func (e *Engine) generateSegment(
 					zap.String("segment_id", segmentIdentity(segment, index)))
 			}
 			if singleReport.Valid {
+				lastValidCandidate = candidate[0]
+				lastValidWords = actualWords
 				if e.log != nil {
 					e.log.Debug("segment accepted word budget", segmentBudgetLogFields(segment, index, attempt, budget, actualWords)...)
+				}
+				// Ticket 51: the small model stops at 83-109 words against a
+				// 150-word target because min_words is only a floor. One bounded
+				// expansion attempt turns the target into a nudge without turning
+				// it into a validation constraint; a failed expansion falls back
+				// to the valid draft recorded above.
+				if !softTargetTried && attempt < attemptLimit && needsSoftTargetExpansion(plan, budget, actualWords) {
+					softTargetTried = true
+					if e.log != nil {
+						e.log.Debug("segment soft-target expansion",
+							zap.String("segment_id", segmentIdentity(segment, index)),
+							zap.Int("actual_words", actualWords),
+							zap.Int("target_words", budget.Target))
+					}
+					applySegmentRepair(segmentSoftTargetSuffix(budget, candidate[0], actualWords), attempt)
+					continue
 				}
 				break
 			}
@@ -480,6 +501,16 @@ func (e *Engine) generateSegment(
 			}
 		}
 		if attempt == attemptLimit {
+			if lastValidCandidate != "" {
+				acceptedText = lastValidCandidate
+				if e.log != nil {
+					e.log.Warn("segment kept the last valid draft after a failed soft-target expansion",
+						zap.String("segment_id", segmentIdentity(segment, index)),
+						zap.Int("actual_words", lastValidWords),
+						zap.Int("target_words", budget.Target))
+				}
+				break
+			}
 			if softFloorAcceptable(plan, budget, lastWords, lastReasons) {
 				acceptedText = lastCandidate
 				if e.log != nil {
@@ -511,22 +542,12 @@ func (e *Engine) generateSegment(
 			missingWords = 0
 		}
 		repairSuffix := segmentRepairSuffix(budget, draft, actualWords, missingWords)
-		if useSharedPrefix {
-			segmentReq.SegmentAssignment = baseRepairAssignment + repairSuffix
-		} else {
-			segmentReq.Prompt = baseRepairPrompt + repairSuffix
-		}
 		// Vary the sample on repair: same prompt + same seed reprints
 		// the same rejection (~20s wasted). The warming ladder gives each
 		// retry progressively more freedom instead of repeating one fixed
 		// temperature, so a model that keeps reprinting a short paragraph is
 		// pushed out of that basin without becoming unbounded.
-		segmentReq.Temperature = segmentRepairTemperature(attempt)
-		segmentReq.Seed = 0
-		if segmentReq.Options != nil {
-			delete(segmentReq.Options, "seed")
-			delete(segmentReq.Options, "temperature")
-		}
+		applySegmentRepair(repairSuffix, attempt)
 	}
 	if lastErr != nil {
 		validationFailure := validationExhausted || isSegmentValidationExhausted(lastErr)

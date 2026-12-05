@@ -1,0 +1,22 @@
+{
+  "schema": "entity_image_review.v1",
+  "entities": {
+    "Albano Carrisi": {
+      "canonical_entity_id": "person:albano-carrisi",
+      "article": "Al Bano",
+      "requested": 2,
+      "candidates": null
+    },
+    "Papa Giovanni Paolo II": {
+      "canonical_entity_id": "person:papa-giovanni-paolo-ii",
+      "article": "Papa Giovanni Paolo II",
+      "requested": 2,
+      "candidates": null
+    },
+    "Ylenia Maria Sole": {
+      "canonical_entity_id": "person:ylenia-maria-sole",
+      "requested": 2,
+      "candidates": null
+    }
+  }
+}

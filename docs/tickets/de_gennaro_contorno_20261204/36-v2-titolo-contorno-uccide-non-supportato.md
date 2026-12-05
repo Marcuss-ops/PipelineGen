@@ -1,6 +1,6 @@
 # V2 — «Contorno mentre uccide De Gennaro»: nessun video del fatto
 
-**Status:** OPEN — titolo editoriale mantenuto, narrazione vincolata ai fatti
+**Status:** ACCEPTED — titolo editoriale mantenuto nella consegna, narrazione vincolata ai fatti; variante allineata pronta per la pubblicazione
 **Priority:** P1 (accuratezza editoriale / rischio diffamatorio)
 **Area:** Titolo / source_text / epilogo
 **Observed:** 2026-12-04
@@ -34,6 +34,14 @@ Il titolo resta quello richiesto, ma il payload:
 - nel `source_text` chiarisce che i nuovi materiali sono audio e documenti;
 - nell'epilogo 1/18 e 16/18 spiega esplicitamente la differenza tra titolo e
   contenuto.
+
+## Titolo allineato per la pubblicazione
+
+`Nuovi video su Contorno e De Gennaro: le intercettazioni che cambiano il caso`
+
+È la variante minima già indicata sopra: rimuove «mentre uccide» e descrive i
+materiali reali (intercettazioni e documenti). Il video consegnato (V2, 35:29)
+non afferma mai che esista una ripresa dell'omicidio. Nessuna azione di codice.
 
 ## Rischio residuo
 

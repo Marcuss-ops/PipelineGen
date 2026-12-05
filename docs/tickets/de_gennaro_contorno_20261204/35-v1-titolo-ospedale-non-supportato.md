@@ -1,6 +1,6 @@
 # V1 — «Ultimi momenti in Ospedale»: il titolo non è supportato dalle fonti
 
-**Status:** OPEN — titolo editoriale mantenuto, narrazione vincolata ai fatti
+**Status:** ACCEPTED — titolo editoriale mantenuto nella consegna, narrazione vincolata ai fatti; variante allineata pronta per la pubblicazione
 **Priority:** P1 (accuratezza editoriale)
 **Area:** Titolo / source_text / epilogo
 **Observed:** 2026-12-04
@@ -30,6 +30,15 @@ esplicito. Il payload però:
 - nel `source_text` del video dichiara che le fonti collocano il decesso nella
   tenuta e che «in Ospedale» è una formula del titolo;
 - nell'epilogo 16/18 spiega la differenza tra titolo e fatti.
+
+## Titolo allineato per la pubblicazione
+
+`Nuovi video rivelano gli ultimi momenti di De Gennaro nella tenuta in Maremma`
+
+Questa variante elimina l'affermazione non documentata («in Ospedale») senza
+cambiare il corpo del video. Il file consegnato resta valido: la narrazione non
+colloca mai la morte in ospedale. Nessuna azione di codice è richiesta su questo
+ticket; il rischio è editoriale e si chiude nei metadati YouTube.
 
 ## Rischio residuo
 

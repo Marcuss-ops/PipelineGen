@@ -277,7 +277,10 @@ func buildScriptFlowRuntime(cfg *config.Config, root *ComposeRoot, log *zap.Logg
 	if root.MediaPostgres != nil {
 		searcher := pgmedia.NewMediaSearcher(root.MediaPostgres)
 		preflightStock = scriptpreflight.NewScriptStockPreflightGate(searcher, driveFolderNamer(root))
-		preflightStockFolders = scriptpreflight.NewScriptStockFoldersGate(driveFolderNamer(root))
+		// The folder gate needs the same registry plus the Drive read surface so
+		// it can join every pool candidate to a certified catalog row before
+		// submit (tickets 50/54).
+		preflightStockFolders = scriptpreflight.NewScriptStockFoldersGate(driveFolderNamer(root), stockPoolFolderLister(root), searcher)
 	}
 
 	adminToken := ""
@@ -362,6 +365,16 @@ func driveFolderNamer(root *ComposeRoot) scriptpreflight.StockFolderNamer {
 		return nil
 	}
 	return root.Drive.Admin
+}
+
+// stockPoolFolderLister returns the Drive read surface used to list a stock-pool
+// folder, or nil so the pool check degrades to "not verified" on a deployment
+// without that integration.
+func stockPoolFolderLister(root *ComposeRoot) scriptpreflight.StockPoolFolderLister {
+	if root == nil || root.Drive == nil || root.Drive.Reader == nil {
+		return nil
+	}
+	return root.Drive.Reader
 }
 
 func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *config.Config, root *ComposeRoot, oneUC *gencore.GenerateOneUseCase, genJobHandler *scriptjobs.GenerateJobHandler, runtime *scriptFlowRuntime) error {

@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1wRylN0H29dEE6gZcLhqYVc6Fh1x1Et7G",
+  "name": "Al Bano: \"Non parlo più con Romina, Loredana disponibile a incontrarla\" - La volta buona 14/09/2026 — hook 02",
+  "description": "Clip editoriale estratto da «Al Bano: \"Non parlo più con Romina, Loredana disponibile a incontrarla\" - La volta buona 14/09/2026» (canale Rai, https://www.youtube.com/watch?v=rO5H8EMmuL0): Al Bano racconta la rottura con Romina Power e la mediazione di Loredana, hook 02 del montaggio. Materiale di repertorio su Al Bano e Romina Power per la narrazione e il montaggio.",
+  "tags": [
+    "al_bano",
+    "al_bano_romina_power",
+    "clip_editoriale",
+    "hook",
+    "hook_02",
+    "la_volta_buona",
+    "rO5H8EMmuL0",
+    "rai",
+    "romina_power"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "albano_romina_power",
+  "local_subdir": "clips/albano_romina_power/rO5H8EMmuL0",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "rO5H8EMmuL0",
+    "source_video_title": "Al Bano: \"Non parlo più con Romina, Loredana disponibile a incontrarla\" - La volta buona 14/09/2026",
+    "source_channel": "Rai",
+    "source_url": "https://www.youtube.com/watch?v=rO5H8EMmuL0",
+    "clip_index": "02",
+    "drive_folder": "Clips/Saggezza/Albano Romina Power",
+    "drive_bytes": "17977005"
+  }
+}

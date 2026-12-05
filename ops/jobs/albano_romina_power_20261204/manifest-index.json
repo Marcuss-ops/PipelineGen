@@ -3,231 +3,399 @@
   "drive_folder_path": "Clips/Saggezza/Albano Romina Power",
   "group": "albano_romina_power",
   "category": "clips",
-  "clip_count": 32,
+  "clip_count": 49,
   "clips": [
     {
       "drive_file_id": "1Z_GJ3VRTOgG_KKYCs8_naIDs2PLE_Tgb",
       "asset_id": "1Z_GJ3VRTOgG_KKYCs8_naIDs2PLE_Tgb",
       "manifest": "manifests/l72x65tmooc-clip-01.json",
       "name": "Romina Power - L'intervista (Mauritzio Constanzo) — clip 01",
-      "source_video_id": "L72x65TMOOc"
+      "source_video_id": "L72x65TMOOc",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "19MNEPYMtsQPnXdddU1qBPzycclFn6_CA",
       "asset_id": "19MNEPYMtsQPnXdddU1qBPzycclFn6_CA",
       "manifest": "manifests/l72x65tmooc-clip-02.json",
       "name": "Romina Power - L'intervista (Mauritzio Constanzo) — clip 02",
-      "source_video_id": "L72x65TMOOc"
+      "source_video_id": "L72x65TMOOc",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1TJe_XWDkUrJjZrkn5_ZJUM-yAJojcA0V",
       "asset_id": "1TJe_XWDkUrJjZrkn5_ZJUM-yAJojcA0V",
       "manifest": "manifests/l72x65tmooc-clip-03.json",
       "name": "Romina Power - L'intervista (Mauritzio Constanzo) — clip 03",
-      "source_video_id": "L72x65TMOOc"
+      "source_video_id": "L72x65TMOOc",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1OvNcDhX1bQRy-vWjITCvtDzq4aVNk-PH",
       "asset_id": "1OvNcDhX1bQRy-vWjITCvtDzq4aVNk-PH",
       "manifest": "manifests/l72x65tmooc-clip-04.json",
       "name": "Romina Power - L'intervista (Mauritzio Constanzo) — clip 04",
-      "source_video_id": "L72x65TMOOc"
+      "source_video_id": "L72x65TMOOc",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1NcwNygfoDJiZZzEARM7O0Pe4kZVrBn0w",
       "asset_id": "1NcwNygfoDJiZZzEARM7O0Pe4kZVrBn0w",
       "manifest": "manifests/l72x65tmooc-clip-05.json",
       "name": "Romina Power - L'intervista (Mauritzio Constanzo) — clip 05",
-      "source_video_id": "L72x65TMOOc"
+      "source_video_id": "L72x65TMOOc",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1MAggzQxE08Rb_Yy4lxmvMJHKJeEQ9WiS",
       "asset_id": "1MAggzQxE08Rb_Yy4lxmvMJHKJeEQ9WiS",
       "manifest": "manifests/l72x65tmooc-clip-06.json",
       "name": "Romina Power - L'intervista (Mauritzio Constanzo) — clip 06",
-      "source_video_id": "L72x65TMOOc"
+      "source_video_id": "L72x65TMOOc",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1spLsayOCJTiKvNuXeQ_HGFGj6gLXiZ3k",
       "asset_id": "1spLsayOCJTiKvNuXeQ_HGFGj6gLXiZ3k",
       "manifest": "manifests/l72x65tmooc-clip-07.json",
       "name": "Romina Power - L'intervista (Mauritzio Constanzo) — clip 07",
-      "source_video_id": "L72x65TMOOc"
+      "source_video_id": "L72x65TMOOc",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1ehPdeAkTl1Yeht2f6rerlSfHEarkkFgP",
       "asset_id": "1ehPdeAkTl1Yeht2f6rerlSfHEarkkFgP",
       "manifest": "manifests/autakrlzctg-clip-01.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 01",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1Lc9lhnjylXqkFHpIaio7Gn0-fRwStc0w",
       "asset_id": "1Lc9lhnjylXqkFHpIaio7Gn0-fRwStc0w",
       "manifest": "manifests/autakrlzctg-clip-02.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 02",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1n0TmLvu67II0un44LXe6OGQ_9E0QgPWy",
       "asset_id": "1n0TmLvu67II0un44LXe6OGQ_9E0QgPWy",
       "manifest": "manifests/autakrlzctg-clip-03.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 03",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1pd4I_qBhC2HDOFyXJ7hS7fhw4wc23GXu",
       "asset_id": "1pd4I_qBhC2HDOFyXJ7hS7fhw4wc23GXu",
       "manifest": "manifests/autakrlzctg-clip-04.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 04",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1CsFSfdmXznc6wBwHShh2QyyrHhKvwqJ1",
       "asset_id": "1CsFSfdmXznc6wBwHShh2QyyrHhKvwqJ1",
       "manifest": "manifests/autakrlzctg-clip-05.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 05",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1JFQEFUr4Hljz7JRgRcx4cb_NFPnTLHh7",
       "asset_id": "1JFQEFUr4Hljz7JRgRcx4cb_NFPnTLHh7",
       "manifest": "manifests/autakrlzctg-clip-06.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 06",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1B-he3-fGSZBDqaq3jCoeIhMNyGwH6eE0",
       "asset_id": "1B-he3-fGSZBDqaq3jCoeIhMNyGwH6eE0",
       "manifest": "manifests/autakrlzctg-clip-07.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 07",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "19qJEpvNB_BEroDRNgt2NOrHqApacGqEY",
       "asset_id": "19qJEpvNB_BEroDRNgt2NOrHqApacGqEY",
       "manifest": "manifests/autakrlzctg-clip-08.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 08",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1E2yxG7lFUjBYa2lI8rVjg5_KgjskrTtj",
       "asset_id": "1E2yxG7lFUjBYa2lI8rVjg5_KgjskrTtj",
       "manifest": "manifests/autakrlzctg-clip-09.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 09",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "19kT-bUVm8X6L1yFRKPRmd2Oyix8vjUW0",
       "asset_id": "19kT-bUVm8X6L1yFRKPRmd2Oyix8vjUW0",
       "manifest": "manifests/autakrlzctg-clip-10.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 10",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1X6KzKRhd6oNZq4yIEKG0MuHPI9fZUQxW",
       "asset_id": "1X6KzKRhd6oNZq4yIEKG0MuHPI9fZUQxW",
       "manifest": "manifests/autakrlzctg-clip-11.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 11",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1C83J9yAfugKqeJGRQhGHWpCTt1hvdLG5",
       "asset_id": "1C83J9yAfugKqeJGRQhGHWpCTt1hvdLG5",
       "manifest": "manifests/autakrlzctg-clip-12.json",
       "name": "Intervista ad Al Bano - Domenica In 28/02/2021 — clip 12",
-      "source_video_id": "aUTaKrLZCTg"
+      "source_video_id": "aUTaKrLZCTg",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1cs_qclEgb3bMD7J4LlH_Q0dgUFCqEo0P",
       "asset_id": "1cs_qclEgb3bMD7J4LlH_Q0dgUFCqEo0P",
       "manifest": "manifests/ebsxj6p-nfk-clip-01.json",
       "name": "Al Bano si racconta, la voce dell'Italia nel mondo - Oggi è un altro giorno 11/01/2022 — clip 01",
-      "source_video_id": "ebSxJ6P_nfk"
+      "source_video_id": "ebSxJ6P_nfk",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1BkyXXJXIfip_MCg63GMaeWEUYm8wCzvG",
       "asset_id": "1BkyXXJXIfip_MCg63GMaeWEUYm8wCzvG",
       "manifest": "manifests/ebsxj6p-nfk-clip-02.json",
       "name": "Al Bano si racconta, la voce dell'Italia nel mondo - Oggi è un altro giorno 11/01/2022 — clip 02",
-      "source_video_id": "ebSxJ6P_nfk"
+      "source_video_id": "ebSxJ6P_nfk",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "15rLA4SGMjMjQftQ_UJY93hxcy_TFlwUM",
       "asset_id": "15rLA4SGMjMjQftQ_UJY93hxcy_TFlwUM",
       "manifest": "manifests/ebsxj6p-nfk-clip-03.json",
       "name": "Al Bano si racconta, la voce dell'Italia nel mondo - Oggi è un altro giorno 11/01/2022 — clip 03",
-      "source_video_id": "ebSxJ6P_nfk"
+      "source_video_id": "ebSxJ6P_nfk",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1eFzn6vlCOzZ5Ag05mabJbwgApm2ty-K2",
       "asset_id": "1eFzn6vlCOzZ5Ag05mabJbwgApm2ty-K2",
       "manifest": "manifests/ebsxj6p-nfk-clip-04.json",
       "name": "Al Bano si racconta, la voce dell'Italia nel mondo - Oggi è un altro giorno 11/01/2022 — clip 04",
-      "source_video_id": "ebSxJ6P_nfk"
+      "source_video_id": "ebSxJ6P_nfk",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1pqqIgo3XN8v_Jh5Dl3o-0nRFxD3GgvuK",
       "asset_id": "1pqqIgo3XN8v_Jh5Dl3o-0nRFxD3GgvuK",
       "manifest": "manifests/ebsxj6p-nfk-clip-05.json",
       "name": "Al Bano si racconta, la voce dell'Italia nel mondo - Oggi è un altro giorno 11/01/2022 — clip 05",
-      "source_video_id": "ebSxJ6P_nfk"
+      "source_video_id": "ebSxJ6P_nfk",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1l8lft517SQ3QG9kXZVJFK3D2MIUxj4N5",
       "asset_id": "1l8lft517SQ3QG9kXZVJFK3D2MIUxj4N5",
       "manifest": "manifests/ebsxj6p-nfk-clip-06.json",
       "name": "Al Bano si racconta, la voce dell'Italia nel mondo - Oggi è un altro giorno 11/01/2022 — clip 06",
-      "source_video_id": "ebSxJ6P_nfk"
+      "source_video_id": "ebSxJ6P_nfk",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "15Gkzuiszmb82Nxg5Pv1BIKKLV8g3Qti_",
       "asset_id": "15Gkzuiszmb82Nxg5Pv1BIKKLV8g3Qti_",
       "manifest": "manifests/ebsxj6p-nfk-clip-07.json",
       "name": "Al Bano si racconta, la voce dell'Italia nel mondo - Oggi è un altro giorno 11/01/2022 — clip 07",
-      "source_video_id": "ebSxJ6P_nfk"
+      "source_video_id": "ebSxJ6P_nfk",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1NHKYbOoZM7m7560vG3fOjQyMshlndgGz",
       "asset_id": "1NHKYbOoZM7m7560vG3fOjQyMshlndgGz",
       "manifest": "manifests/ebsxj6p-nfk-clip-08.json",
       "name": "Al Bano si racconta, la voce dell'Italia nel mondo - Oggi è un altro giorno 11/01/2022 — clip 08",
-      "source_video_id": "ebSxJ6P_nfk"
+      "source_video_id": "ebSxJ6P_nfk",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1D38vB7LhPSdb1GDnaO7GkLJmoMpOj0Io",
       "asset_id": "1D38vB7LhPSdb1GDnaO7GkLJmoMpOj0Io",
       "manifest": "manifests/ebsxj6p-nfk-clip-09.json",
       "name": "Al Bano si racconta, la voce dell'Italia nel mondo - Oggi è un altro giorno 11/01/2022 — clip 09",
-      "source_video_id": "ebSxJ6P_nfk"
+      "source_video_id": "ebSxJ6P_nfk",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1FlZHPgT70ArquGJXVaRUrK5D1zLR2Vif",
       "asset_id": "1FlZHPgT70ArquGJXVaRUrK5D1zLR2Vif",
       "manifest": "manifests/oosy3avymz8-clip-01.json",
       "name": "L'intervista vip - Al Bano - Citofonare Rai2 31/10/2021 — clip 01",
-      "source_video_id": "oOsy3AvyMz8"
+      "source_video_id": "oOsy3AvyMz8",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1fSeWkMUajkr_Z0Nf8XVgw9WFpNVEu0OB",
       "asset_id": "1fSeWkMUajkr_Z0Nf8XVgw9WFpNVEu0OB",
       "manifest": "manifests/oosy3avymz8-clip-02.json",
       "name": "L'intervista vip - Al Bano - Citofonare Rai2 31/10/2021 — clip 02",
-      "source_video_id": "oOsy3AvyMz8"
+      "source_video_id": "oOsy3AvyMz8",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "17vLIBK8txuhuwEGf4R8YYDVpYYlg9VfC",
       "asset_id": "17vLIBK8txuhuwEGf4R8YYDVpYYlg9VfC",
       "manifest": "manifests/oosy3avymz8-clip-03.json",
       "name": "L'intervista vip - Al Bano - Citofonare Rai2 31/10/2021 — clip 03",
-      "source_video_id": "oOsy3AvyMz8"
+      "source_video_id": "oOsy3AvyMz8",
+      "clip_kind": "clip"
     },
     {
       "drive_file_id": "1S11D0NTIfU5hqinYKyZUFlJVHKReQoeL",
       "asset_id": "1S11D0NTIfU5hqinYKyZUFlJVHKReQoeL",
       "manifest": "manifests/oosy3avymz8-clip-04.json",
       "name": "L'intervista vip - Al Bano - Citofonare Rai2 31/10/2021 — clip 04",
-      "source_video_id": "oOsy3AvyMz8"
+      "source_video_id": "oOsy3AvyMz8",
+      "clip_kind": "clip"
+    },
+    {
+      "drive_file_id": "1MgBtQhIcws5dz88DoCpAJztAiKxEzFUN",
+      "asset_id": "1MgBtQhIcws5dz88DoCpAJztAiKxEzFUN",
+      "manifest": "manifests/57rcfueei-4-hook-01.json",
+      "name": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026 — hook 01",
+      "source_video_id": "57RcFueEi_4",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "1EI7ES3NfLbygYDSTBd8k5UV3ikZSaBVS",
+      "asset_id": "1EI7ES3NfLbygYDSTBd8k5UV3ikZSaBVS",
+      "manifest": "manifests/57rcfueei-4-hook-02.json",
+      "name": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026 — hook 02",
+      "source_video_id": "57RcFueEi_4",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "1xDtMmQNj7w8aOiFByYWq_6Ac8uXxtoQF",
+      "asset_id": "1xDtMmQNj7w8aOiFByYWq_6Ac8uXxtoQF",
+      "manifest": "manifests/57rcfueei-4-hook-03.json",
+      "name": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026 — hook 03",
+      "source_video_id": "57RcFueEi_4",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "1rFBJwdESremCYyks_jjlNvFuAJLqpBga",
+      "asset_id": "1rFBJwdESremCYyks_jjlNvFuAJLqpBga",
+      "manifest": "manifests/eobnq1w5zw8-hook-01.json",
+      "name": "Cristel Carrisi: \"Non parlo con mio padre Al Bano da mesi\" - La volta buona 12/10/2026 — hook 01",
+      "source_video_id": "EobNQ1w5Zw8",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "16l4UjU1az2_Fh5DsrRX-zGRNFKjHeCSR",
+      "asset_id": "16l4UjU1az2_Fh5DsrRX-zGRNFKjHeCSR",
+      "manifest": "manifests/eobnq1w5zw8-hook-02.json",
+      "name": "Cristel Carrisi: \"Non parlo con mio padre Al Bano da mesi\" - La volta buona 12/10/2026 — hook 02",
+      "source_video_id": "EobNQ1w5Zw8",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "1LEJr2bRH6bYDIYAbIXfpA6zSgMxaMH0-",
+      "asset_id": "1LEJr2bRH6bYDIYAbIXfpA6zSgMxaMH0-",
+      "manifest": "manifests/fo-epyvttq0-hook-01.json",
+      "name": "Al Bano contro Romina Power, la reazione dei figli Yari e Cristel - La volta buona 05/05/2026 — hook 01",
+      "source_video_id": "fO_epYvtTQ0",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "1BpwBNA9zgesOYhaFXoGdm1_8FZz5WR_U",
+      "asset_id": "1BpwBNA9zgesOYhaFXoGdm1_8FZz5WR_U",
+      "manifest": "manifests/fo-epyvttq0-hook-02.json",
+      "name": "Al Bano contro Romina Power, la reazione dei figli Yari e Cristel - La volta buona 05/05/2026 — hook 02",
+      "source_video_id": "fO_epYvtTQ0",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "1T7aSDrWLG7BKYhobe7EZfBDIup0jH7Cl",
+      "asset_id": "1T7aSDrWLG7BKYhobe7EZfBDIup0jH7Cl",
+      "manifest": "manifests/nge5lt2nubm-hook-01.json",
+      "name": "Al Bano, il ricordo della figlia Ylenia scomparsa a New Orleans - Domenica In 03/05/2026 — hook 01",
+      "source_video_id": "nGe5LT2nUbM",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "1NgIfQbvlcdLkKC6bqIfD7ytHHBwI6e0g",
+      "asset_id": "1NgIfQbvlcdLkKC6bqIfD7ytHHBwI6e0g",
+      "manifest": "manifests/nge5lt2nubm-hook-02.json",
+      "name": "Al Bano, il ricordo della figlia Ylenia scomparsa a New Orleans - Domenica In 03/05/2026 — hook 02",
+      "source_video_id": "nGe5LT2nUbM",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "11u7d9fHszYlr8TsWk69Qz12VlCFnl2At",
+      "asset_id": "11u7d9fHszYlr8TsWk69Qz12VlCFnl2At",
+      "manifest": "manifests/nge5lt2nubm-hook-03.json",
+      "name": "Al Bano, il ricordo della figlia Ylenia scomparsa a New Orleans - Domenica In 03/05/2026 — hook 03",
+      "source_video_id": "nGe5LT2nUbM",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "10wcnEocuMZLhH5H_h6ZQRbVe8E5ar6I0",
+      "asset_id": "10wcnEocuMZLhH5H_h6ZQRbVe8E5ar6I0",
+      "manifest": "manifests/nqk5qs8liae-hook-01.json",
+      "name": "Al Bano non accetta le scuse di Romina Power: \"È stato un pugno nell'anima\" - La volta buona 06/05/26 — hook 01",
+      "source_video_id": "NQk5qS8LiAE",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "1zC4ZAKbg7lm42OoS1qxgCn8qhSWYXsWo",
+      "asset_id": "1zC4ZAKbg7lm42OoS1qxgCn8qhSWYXsWo",
+      "manifest": "manifests/nqk5qs8liae-hook-02.json",
+      "name": "Al Bano non accetta le scuse di Romina Power: \"È stato un pugno nell'anima\" - La volta buona 06/05/26 — hook 02",
+      "source_video_id": "NQk5qS8LiAE",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "19KlgcJKOFEdKtx4Zi344ELh_84ZTyI_S",
+      "asset_id": "19KlgcJKOFEdKtx4Zi344ELh_84ZTyI_S",
+      "manifest": "manifests/nqk5qs8liae-hook-03.json",
+      "name": "Al Bano non accetta le scuse di Romina Power: \"È stato un pugno nell'anima\" - La volta buona 06/05/26 — hook 03",
+      "source_video_id": "NQk5qS8LiAE",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "10KqZ42RYOMygGg2adOnw8u8zv8q_JfhI",
+      "asset_id": "10KqZ42RYOMygGg2adOnw8u8zv8q_JfhI",
+      "manifest": "manifests/oaunirj-3ws-hook-01.json",
+      "name": "Verissimo - Cristel Carrisi: \"Io e papà Al Bano non ci parliamo più\" — hook 01",
+      "source_video_id": "oAuniRj_3Ws",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "1yPk4BUFwaPFEsW8qDduHZztBDZoz046L",
+      "asset_id": "1yPk4BUFwaPFEsW8qDduHZztBDZoz046L",
+      "manifest": "manifests/oaunirj-3ws-hook-02.json",
+      "name": "Verissimo - Cristel Carrisi: \"Io e papà Al Bano non ci parliamo più\" — hook 02",
+      "source_video_id": "oAuniRj_3Ws",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "1z9kvesOsVCAKDuqJ6HFyeTZSu7K9B0_m",
+      "asset_id": "1z9kvesOsVCAKDuqJ6HFyeTZSu7K9B0_m",
+      "manifest": "manifests/ro5h8emmul0-hook-01.json",
+      "name": "Al Bano: \"Non parlo più con Romina, Loredana disponibile a incontrarla\" - La volta buona 14/09/2026 — hook 01",
+      "source_video_id": "rO5H8EMmuL0",
+      "clip_kind": "hook"
+    },
+    {
+      "drive_file_id": "1wRylN0H29dEE6gZcLhqYVc6Fh1x1Et7G",
+      "asset_id": "1wRylN0H29dEE6gZcLhqYVc6Fh1x1Et7G",
+      "manifest": "manifests/ro5h8emmul0-hook-02.json",
+      "name": "Al Bano: \"Non parlo più con Romina, Loredana disponibile a incontrarla\" - La volta buona 14/09/2026 — hook 02",
+      "source_video_id": "rO5H8EMmuL0",
+      "clip_kind": "hook"
     }
   ]
 }

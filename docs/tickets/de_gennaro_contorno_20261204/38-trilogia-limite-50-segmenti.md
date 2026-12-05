@@ -1,6 +1,6 @@
 # Trilogia 2026-12-04 — limite di 50 segmenti e durata V3
 
-**Status:** OPEN — compensato nel payload, nessun errore di validazione
+**Status:** ACCEPTED — vincolo di formato confermato; compensato nei payload consegnati, nessun errore di validazione
 **Priority:** P2 (vincolo di formato)
 **Area:** Script generation / durata / segment cap
 **Observed:** 2026-12-04
@@ -39,6 +39,19 @@ epilogo** (3.240 parole, circa 21 minuti di parlato): la stima risale a
    (ticket 23: un target 425/min 400 produsse 332 parole).
 3. **Estrarre clip più lunghe dai due podcast** — richiede un job di estrazione
    e indicizzazione prima della compilation; non è stato fatto in questa sede.
+
+## Decisione
+
+Il cap di 50 segmenti resta un contratto del payload: `gencore` non deve
+accettare un item che lo supera, e i tre montaggi consegnati (50 segmenti
+esatti) dimostrano che la struttura 16+16+18 è sostenibile. Il limite non è un
+defect di codice e non va alzato per compensare una durata.
+
+Le due vie per un prossimo montaggio più lungo restano:
+
+1. clip stock più lunghe (30–60 s) al posto dei tagli da 4 s (ticket 52);
+2. montaggio multi-clip per scena lato Master, che non consuma segmenti
+   `script_params` (il piano remoto può già emettere più placement per scena).
 
 ## Verifica
 

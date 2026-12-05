@@ -1,0 +1,108 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "albano-romina-story-5scene-20261204",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "albano-romina-story-5scene",
+      "project": "albano-romina-story-20261204",
+      "title": "Al Bano e Romina Power — la storia che nessuno ha mai smesso di cantare",
+      "language": "it",
+      "tone": "documentario musicale, caldo, umano e accurato",
+      "style": "Scrivi in italiano un documentario musicale in cinque scene. Ogni scena deve essere un unico paragrafo narrativo, lungo e continuo, senza titoli, senza elenchi, senza piani di lavoro e senza intestazioni: solo prosa. Riscrivi e amplia il materiale del source_text mantenendo ogni nome, data, luogo, cifra e classifica senza aggiungerne di nuovi. Non inventare citazioni e non mettere mai frasi tra virgolette in bocca ai protagonisti: i titoli delle canzoni si citano come titoli. Tratta la scomparsa di Ylenia con sobrietà assoluta: solo i fatti, nessuna ipotesi, nessun dettaglio morboso. Segui l'ordine delle cinque scene e non ripetere nelle scene successive ciò che è già stato raccontato.",
+      "source": {
+        "type": "text",
+        "topic": "La storia completa di Al Bano e Romina Power: dall'incontro sul set di Nel sole al matrimonio, dal successo internazionale alla scomparsa di Ylenia, fino alla reunion artistica",
+        "source_text": "Cinque scene cronologiche sulla storia artistica e umana di Al Bano e Romina Power: 1967-1974 l'incontro e il matrimonio; 1975-1981 il duo e il successo internazionale; 1982-1987 Felicità, Sanremo e l'Eurovision; 1988-1999 il culmine, la scomparsa di Ylenia, la fine della collaborazione; 2012-oggi divorzio, reunion artistica ed eredità musicale."
+      },
+      "script_params": {
+        "target_words": 3250,
+        "min_words": 2000,
+        "single_scene": false,
+        "segments": [
+          {
+            "id": "scene-1-incontro",
+            "kind": "narration",
+            "topic": "Cellino San Marco incontra Hollywood: l'incontro sul set di Nel sole e il matrimonio del 1970",
+            "source_text": "Albano Carrisi nasce il 20 maggio 1943 a Cellino San Marco, in provincia di Brindisi, in una famiglia di contadini. Cresce tra la campagna e il seminario, con la voce come unica ricchezza. Nel 1967 la canzone Nel sole vende più di un milione e mezzo di copie e diventa un film: Al Bano è il protagonista, il pubblico lo riconosce per strada. Per il ruolo femminile viene scelta Romina Power, nata a Los Angeles il 2 ottobre 1951, figlia dell'attore Tyrone Power e di Linda Christian, cresciuta tra gli Stati Uniti, l'Europa e il cinema italiano. Sul set si incontrano due mondi che non potrebbero essere più distanti: il figlio di contadini pugliesi che canta di sole e di mare, e la ragazza di Hollywood che parla italiano con un accento leggero. Si innamorano durante le riprese, tra le comparse e i riflettori. Nel 1969 Al Bano scrive Acqua di mare per Romina e la affianca al microfono; nel 1970 registrano insieme Storia di due innamorati. Il 26 luglio 1970 si sposano a Cellino San Marco. Le famiglie non sono entusiaste, il paese invece si stringe intorno alla coppia: il matrimonio diventa una festa collettiva, con la piazza piena. Nello stesso anno nasce la prima figlia, Ylenia Maria Sole. La vita cambia ritmo: non più un cantante solo, ma due persone che firmano la stessa canzone. Nel 1974 fondano una propria casa discografica, la Libra: è il segno che vogliono controllare la propria musica, non subirla. Nell'Italia degli anni Settanta, tra emigrazione e boom economico, la loro storia ha una forza simbolica: il Sud contadino e l'America del cinema si incontrano e cantano insieme. Il pubblico li guarda come una favola possibile, e loro cominciano a costruire una carriera che non sarà più solo italiana. Nel sole è una canzone che parla di un amore semplice e luminoso, e il film la trasforma in una storia per il grande schermo: il pubblico vede Al Bano recitare accanto a un'attrice americana e la curiosità è immediata. Romina non è una debuttante: è cresciuta sui set, ha lavorato in diversi film italiani ed europei e conosce la macchina da presa meglio di molti colleghi. La differenza tra le due famiglie si vede nei dettagli: da una parte il lavoro nei campi, le feste di paese, il seminario; dall'altra le ville di Hollywood, i viaggi transatlantici, i nomi del cinema internazionale. Il matrimonio del 26 luglio 1970 viene celebrato in paese con una partecipazione che sorprende gli stessi sposi: la piazza si riempie e arriva gente anche dai comuni vicini. La data, raccontata anni dopo da Romina, era stata scelta perché era l'unica libera nell'estate di Al Bano, preso dagli impegni musicali: un dettaglio che dice molto del loro rapporto, con la carriera che decideva i tempi della vita privata.",
+            "target_words": 650,
+            "min_words": 400
+          },
+          {
+            "id": "scene-2-duo",
+            "kind": "narration",
+            "topic": "Nasce il duo: Dialogo, l'Eurovision 1976, Tokyo 1980 e la svolta internazionale di Sharazan",
+            "source_text": "Nel 1975 esce Dialogo (Atto 1), il primo album firmato insieme: il duo non è più un esperimento, è un progetto. Lo stile si definisce in fretta: melodie italiane, voci che si rincorrono, cori ampi, arrangiamenti pop che guardano alla televisione e ai festival. Nel 1973 era nato il secondogenito, Yari, e la famiglia e la carriera procedono sullo stesso binario. Nel 1976 l'Italia li manda all'Eurovision Song Contest con We'll Live It All Again, la versione inglese di Noi lo rivivremo di nuovo. Chiudono settimi, ma in Francia arrivano secondi: il segnale che la loro musica può viaggiare. Durante l'esibizione in diretta Al Bano dimentica alcune parole, un dettaglio che il pubblico ricorda con simpatia più che con severità. Nel 1980 partecipano al Festival mondiale della canzone di Tokyo con Amarci è e ricevono il premio Kawakami. Il vero salto arriva nel novembre 1981 con Sharazan: il brano conquista il primo posto nelle classifiche di molti paesi europei e dell'America Latina. Da quel momento il duo smette di essere una coppia italiana e diventa un fenomeno internazionale. Le tournée si allungano, i palchi diventano grandi, i film musicali accompagnano le canzoni. Il successo non è solo commerciale: le due voci funzionano come un dialogo, una risponde all'altra, e il pubblico le riconosce dai primi secondi. Al Bano porta l'impeto e la potenza, Romina la luce e il contrasto. In un'epoca in cui la musica italiana raramente esce dai confini nazionali, loro suonano in Sudamerica e riempiono teatri in Europa. La coppia capisce che la propria forza non è la somma di due carriere, ma qualcosa che esiste solo insieme: il duo. Le riviste li seguono, la televisione li chiama, i contrasti privati restano dietro le quinte. Nel giro di sei anni passano dall'album d'esordio alla dimensione internazionale, un percorso che poche formazioni italiane hanno conosciuto. Nel 1975 Dialogo partecipa a Un disco per l'estate e diventa il primo passo di un repertorio costruito a quattro mani: lui scrive, lei interpreta, le due voci si alternano e si sovrappongono. La televisione italiana li chiama spesso, e il pubblico impara a riconoscere il loro stile anche senza vedere il video. Nel 1976 l'Eurovision si tiene a L'Aia: per l'Italia è un palco importante, e la scelta di cantare in inglese mostra la volontà di parlare a un pubblico più largo. Il settimo posto non è un trionfo, ma il brano resta in programmazione e la carriera non si ferma. Nel 1980 il festival di Tokyo li porta in Giappone, un mercato lontano che li accoglie con curiosità. Sharazan, nel 1981, cambia la scala: le radio sudamericane la trasmettono di continuo, i concerti si moltiplicano, le riviste specializzate li mettono in copertina. In Unione Sovietica, pochi anni dopo, le loro canzoni diventeranno un fenomeno che resisterà alla fine del paese.",
+            "target_words": 650,
+            "min_words": 400
+          },
+          {
+            "id": "scene-3-sanremo",
+            "kind": "narration",
+            "topic": "Felicità, la vittoria a Sanremo 1984 con Ci sarà e il secondo Eurovision: gli anni d'oro",
+            "source_text": "All'inizio degli anni Ottanta Al Bano e Romina Power sono la coppia più visibile della musica italiana. Al Festival di Sanremo del 1982 presentano Felicità e arrivano secondi, dietro Storie di tutti i giorni di Riccardo Fogli. Il piazzamento non conta: il brano diventa comunque la loro canzone simbolo, vende milioni di copie e resta uno dei pezzi italiani più riconosciuti nel mondo. Il ritornello è semplice, immediato, quasi un inno; il pubblico lo canta ovunque, e da allora accompagna la loro immagine. Nel 1984 tornano a Sanremo e vincono con Ci sarà: è la consacrazione ufficiale, il premio che chiude anni di rincorsa. Nello stesso periodo la loro produzione si fa più ricca e la dimensione internazionale si consolida. Nel 1985 rappresentano di nuovo l'Italia all'Eurovision con Magic, Oh Magic e chiudono ancora settimi. Sempre nel 1985 nasce la terza figlia, Cristèl, e i due girano Magic White Night in Unione Sovietica. In quel paese sono amatissimi: le loro canzoni sono conosciute anche fuori dalle sale da concerto, e i tour lasciano un segno che durerà per decenni. Arrivano poi album come Sempre sempre, Libertà e Fragile, che confermano una formula matura: melodie italiane, grandi cori, arrangiamenti curati. Nel 1987 nasce la quarta figlia, Romina Jr. Jolanda, chiamata come la madre e come la nonna, e nello stesso anno Nostalgia canaglia arriva terza a Sanremo. Tra il 1967 e il 1984 Al Bano e Romina girano sette film costruiti sulle loro canzoni: un modo di fare spettacolo che unisce cinema, televisione e musica. Sono gli anni d'oro: il duo è una macchina che produce dischi, concerti e programmi, e la coppia è un'immagine familiare per milioni di persone. Il successo, però, comincia a diventare anche una pressione: più sono visibili, più la loro vita privata diventa materia pubblica. Felicità è costruita su un ritornello che non chiede di essere spiegato: due voci che si rispondono, un testo semplice, un'idea di gioia che funziona in qualsiasi lingua. È per questo che resta, anche quando il festival l'ha lasciata al secondo posto. Ci sarà, due anni dopo, ha un tono più solenne e conferma la maturità del duo: la vittoria a Sanremo chiude un percorso iniziato anni prima. L'Eurovision del 1985 si tiene a Göteborg, e Magic, Oh Magic riporta l'Italia in gara con una formula ormai collaudata. Il viaggio in Unione Sovietica per Magic White Night non è una curiosità: in quel paese il duo riempie palazzi dello sport e lascia un ricordo che durerà per generazioni. Gli album di quel periodo lavorano sulla qualità degli arrangiamenti, con orchestre e cori, e mostrano un duo capace di stare sia nei teatri sia nelle piazze. I sette film girati tra il 1967 e il 1984 sono commedie musicali pensate per il pubblico popolare: trama leggera, canzoni al centro, ambientazioni da cartolina.",
+            "target_words": 650,
+            "min_words": 400
+          },
+          {
+            "id": "scene-4-crepa",
+            "kind": "narration",
+            "topic": "Il culmine e la frattura: la scomparsa di Ylenia a New Orleans, l'ultima esibizione al Maracanã e la separazione",
+            "source_text": "Alla fine degli anni Ottanta il duo è al massimo del successo e continua a muoversi tra festival, televisione e tournée internazionali. Poi la vita privata cambia tutto. Tra il 31 dicembre 1993 e il 1 gennaio 1994 Ylenia, ventitré anni, scompare a New Orleans: il caso resta irrisolto. La famiglia non ha mai smesso di cercarla, e quella vicenda diventa il centro oscuro della loro storia. I genitori scelgono strade diverse anche nel modo di vivere il dolore: Al Bano continua a parlarne pubblicamente, Romina preferisce la dimensione privata, e le due posizioni non sempre coincidono. Per il pubblico è difficile separare la coppia artistica dalla vicenda umana. Nel 1995 la collaborazione artistica si chiude: la macchina del duo si ferma. L'ultima esibizione insieme è al Maracanã di Rio de Janeiro, davanti a Papa Giovanni Paolo II, in un evento che chiude idealmente un'epoca. Tra il 1998 e il 1999 arriva la separazione legale, dopo ventinove anni di matrimonio; il divorzio sarà pronunciato nel 2012. Al Bano continua da solo, tra Sanremo, teatro e televisione, con una carriera che non si interrompe. Romina conduce Per tutta la vita con Fabrizio Frizzi, esperienza che la porta al grande pubblico televisivo, e si dedica alla pittura. La fine del duo non è una rottura rumorosa: è una lenta separazione di percorsi, con il pubblico che continua a chiedere le stesse canzoni. Le loro canzoni restano nei palinsesti e nelle feste, mentre la coppia si divide nella vita. La stampa li segue, le voci si rincorrono, ma i fatti restano quelli: una figlia scomparsa, una collaborazione finita, un matrimonio che si chiude dopo decenni. È il capitolo più duro della storia, quello in cui il successo non protegge nulla. Nel 1989 tornano a Sanremo con Cara terra mia, un brano che parla di radici e di appartenenza, e il pubblico li conferma tra i protagonisti della musica italiana. Pochi anni dopo, la scomparsa di Ylenia cambia il tono di tutto: le cronache seguono il caso per anni, la famiglia diffonde appelli, i genitori tornano più volte a New Orleans. Romina sceglie di parlare del dolore in modo diverso da Al Bano, e questa differenza diventa essa stessa materia pubblica. La coppia artistica si spegne mentre quella privata si sgretola: non c'è un addio scenografico, ma un lento ritirarsi. Al Bano resta in televisione, partecipa a Sanremo, porta in teatro il proprio repertorio; Romina costruisce una vita nuova tra l'Italia e gli Stati Uniti, con la pittura come attività principale. Il pubblico, intanto, continua a cantare le loro canzoni nelle feste e nei programmi, come se la storia non fosse finita.",
+            "target_words": 650,
+            "min_words": 400
+          },
+          {
+            "id": "scene-5-ritorno",
+            "kind": "narration",
+            "topic": "Divorzio, reunion artistica a Mosca 2013 e l'eredità di una coppia che appartiene agli italiani",
+            "source_text": "Nel 2012 il divorzio chiude formalmente la storia coniugale, ma non chiude quella musicale. Nel 2013, per i settant'anni di Al Bano, i due tornano a cantare insieme a Mosca, alla Crocus Hall: è la prima esibizione comune dopo circa quindici anni, davanti a un pubblico che li accoglie come un ritorno di famiglia. Da lì ripartono tournée, programmi televisivi e ospitate, con un pubblico di più generazioni che conosce le canzoni a memoria. Il loro rapporto pubblico cambia tono: non più marito e moglie, ma due artisti che hanno condiviso una parte enorme della propria vita e che sul palco ritrovano un linguaggio comune. Al Bano vive a Cellino San Marco, tra la tenuta, l'azienda agricola e una carriera che continua tra dischi e teatro. Romina divide la vita tra gli Stati Uniti e la Puglia, tra la pittura, l'apicoltura e la memoria della figlia. Secondo le stime la loro discografia supera i centocinquanta milioni di dischi venduti in oltre venti album: un numero che racconta quanto le loro canzoni siano entrate nella vita delle persone. Felicità, Ci sarà, Sharazan e Nostalgia canaglia continuano a essere cantate insieme da generazioni diverse, e in molti paesi sono la prima cosa che viene in mente quando si parla di musica italiana. La loro storia resta un caso raro: due carriere separate che diventano una cosa sola, un successo che attraversa confini e lingue, una vicenda familiare che il pubblico ha seguito come propria. Il finale non è una riconciliazione completa, ma qualcosa di più realistico: due persone che hanno imparato a tornare sullo stesso palco senza pretendere di tornare alla stessa vita. Le tournée degli anni Duemiladieci li portano in teatri e arene, con un pubblico che mescola generazioni: chi li ha visti negli anni Ottanta e chi li ha scoperti attraverso i genitori. I video delle esibizioni comuni circolano online e alimentano una nuova domanda di concerti. Al Bano continua a pubblicare dischi e a raccontare la propria storia, tra la Puglia e i palchi; nel 2023 compie ottant'anni, e la sua figura resta un punto fermo della canzone italiana. Romina porta avanti la pittura, partecipa a programmi televisivi e parla della figlia ogni volta che ritiene utile tenere alta l'attenzione sul caso. I figli hanno preso strade diverse, tra musica, impresa e vita privata, e la famiglia continua a essere seguita dai media. Le canzoni, intanto, hanno una seconda vita: playlist, talent show, cori di stadio. È il segno che il duo non appartiene soltanto a un decennio, ma a un immaginario più largo.",
+            "target_words": 650,
+            "min_words": 400
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": true,
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "disabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 6,
+          "max_image_queries_per_segment": 0,
+          "max_important_phrases_per_segment": 0
+        },
+        "planner": {
+          "candidate_limit": 3
+        },
+        "include_trace": true
+      },
+      "model": "gemma4:e4b",
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ]
+      }
+    }
+  ]
+}

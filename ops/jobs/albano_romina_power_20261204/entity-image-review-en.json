@@ -1,0 +1,72 @@
+{
+  "schema": "entity_image_review.v1",
+  "entities": {
+    "Tyrone Power": {
+      "canonical_entity_id": "person:tyrone-power",
+      "article": "Tyrone Power",
+      "requested": 2,
+      "candidates": [
+        {
+          "file_title": "File:Tyrone_Power_-_still.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Tyrone_Power_-_still.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Tyrone_Power_-_still.jpg",
+          "width": 803,
+          "height": 1008,
+          "lead": true,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "981a957cecdf175b2d4191236f64fd679a7872b01fac720e16cd55f3890fc22e",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/tyrone-power/01-Tyrone_Power_-_still.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Tyrone Power grave, pond - Hollywood Forever Cemetery.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Tyrone_Power_grave%2C_pond_-_Hollywood_Forever_Cemetery.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Tyrone%20Power%20grave%2C%20pond%20-%20Hollywood%20Forever%20Cemetery.jpg",
+          "width": 6000,
+          "height": 4000,
+          "lead": false,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "998a1e74bc4378ff45952c1f8ccd1ee67e9b0242f33f6f5cdbc005cd04ea4416",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/tyrone-power/02-Tyrone-Power-grave--pond---Hollywood-Forever-Cemetery.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Tyrone Power 1953.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Tyrone_Power_1953.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Tyrone%20Power%201953.jpg",
+          "width": 798,
+          "height": 1020,
+          "lead": false,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "431e037122b6e3d0264595b49d9003a0af0624c5b73acdabc684e898169cd9a4",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/tyrone-power/03-Tyrone-Power-1953.jpg"
+          },
+          "approved": false
+        },
+        {
+          "file_title": "File:Razor's Edge Tyrone Power 1946.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Razor%27s_Edge_Tyrone_Power_1946.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Razor%27s%20Edge%20Tyrone%20Power%201946.jpg",
+          "width": 869,
+          "height": 641,
+          "lead": false,
+          "name_match": true,
+          "name_leading": false,
+          "sha256": "8bf1f266d9217704f405abb4b11df090e81a7174b996ab660d128f70fe13c287",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/tyrone-power/04-Razor-s-Edge-Tyrone-Power-1946.jpg"
+          },
+          "approved": false
+        }
+      ]
+    }
+  }
+}

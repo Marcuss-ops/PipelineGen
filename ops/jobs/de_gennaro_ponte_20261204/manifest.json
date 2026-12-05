@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-04",
+  "project": "De Gennaro",
+  "kind": "clip_extract",
+  "destination_folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+  "sources": [
+    {
+      "video_id": "xZBdMoRjtKs",
+      "title": "Che ruolo ha avuto De Gennaro nel Ponte sullo Stretto secondo le carte? (parte 3)",
+      "url": "https://www.youtube.com/watch?v=xZBdMoRjtKs",
+      "requested": 21,
+      "processed": 21,
+      "failed": 0,
+      "with_drive_file": 21,
+      "job_id": "job_1796411585570447537_3ac980a9",
+      "job_status": "SUCCEEDED"
+    },
+    {
+      "video_id": "-poVLlkTLZk",
+      "title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+      "url": "https://www.youtube.com/watch?v=-poVLlkTLZk",
+      "requested": 13,
+      "processed": 13,
+      "failed": 0,
+      "with_drive_file": 13,
+      "job_id": "job_1796411585591950113_0f432da6",
+      "job_status": "SUCCEEDED"
+    },
+    {
+      "video_id": "YoeiECE9uxA",
+      "title": "Gianni De Gennaro: le verità incompiute della Repubblica",
+      "url": "https://www.youtube.com/watch?v=YoeiECE9uxA",
+      "requested": 19,
+      "processed": 19,
+      "failed": 0,
+      "with_drive_file": 19,
+      "job_id": "job_1796411585605423087_6625b2ea",
+      "job_status": "SUCCEEDED"
+    }
+  ],
+  "requested": 53,
+  "processed": 53,
+  "failed": 0,
+  "with_drive_file": 53
+}

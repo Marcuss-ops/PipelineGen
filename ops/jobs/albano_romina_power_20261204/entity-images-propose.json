@@ -1,0 +1,193 @@
+{"level":"info","ts":1796405668.1121562,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/media.db.sqlite","dbName":"media.db.sqlite"}
+{"level":"info","ts":1796405668.1145418,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/observability/api_requests.db.sqlite","dbName":"api_requests.db.sqlite"}
+{"level":"info","ts":1796405668.1163073,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cache/cache.db.sqlite","dbName":"cache.db.sqlite"}
+{"level":"info","ts":1796405668.117675,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/jobs/jobs.db.sqlite","dbName":"jobs.db.sqlite"}
+{"level":"info","ts":1796405668.1177106,"caller":"sqlite/set.go:184","msg":"DatabaseSet opened","primary":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/media.db.sqlite","observability":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/observability/api_requests.db.sqlite","cache":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cache/cache.db.sqlite","control_plane_role":"CANONICAL"}
+[
+  {
+    "entity": "Al Bano",
+    "canonical_entity_id": "person:al-bano",
+    "article": "Al Bano",
+    "mode": "propose",
+    "proposed": 2,
+    "approved": 0,
+    "skipped": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4a/Commons-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/0/03/Flag_of_Italy.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/1/10/Exquisite-microphone.png: 128x128 below the catalog minimum (800px long side, 400000 px)",
+      "https://upload.wikimedia.org/wikipedia/commons/f/ff/GClef.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3a/Mplayer.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b6/TV-icon-2.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/Wikiquote-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/9/93/Al_bano_carrisi_11.jpg: 450x822 below the catalog minimum (800px long side, 400000 px)",
+      "https://upload.wikimedia.org/wikipedia/commons/6/64/Question_book-4.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/8/87/Magnifying_glass_icon_mgx2.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/3/37/SMR_Order_of_Saint_Agatha_-_Commander_new_BAR.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/7/73/Blue_pencil.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Crystal_Clear_app_Login_Manager.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6f/Al_bano_e_romina_nel_sole.png: 672x368 below the catalog minimum (800px long side, 400000 px)",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6f/Emojione_BW_1F39E.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f9/Trofeo-Festival-Sanremo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/3/31/Eurovision_2026_heart_-_Italy.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b1/Medalja_%22N%C3%ABn%C3%AB_Tereza%22_%28shirit%29.svg: unsupported media type \"image/svg+xml\""
+    ],
+    "existing_usable": 0,
+    "usable_after": 0
+  },
+  {
+    "entity": "Romina Power",
+    "canonical_entity_id": "person:romina-power",
+    "article": "Romina Power",
+    "mode": "propose",
+    "proposed": 2,
+    "approved": 0,
+    "skipped": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4a/Commons-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/0/03/Flag_of_Italy.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/1/10/Exquisite-microphone.png: 128x128 below the catalog minimum (800px long side, 400000 px)",
+      "https://upload.wikimedia.org/wikipedia/commons/f/ff/GClef.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3a/Mplayer.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b6/TV-icon-2.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a5/Nuvola_apps_bookcase.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/Wikiquote-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/8/87/Magnifying_glass_icon_mgx2.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/9/93/Eurovision_Song_Contest_1976_-_Romina_Power.jpg: 215x545 below the catalog minimum (800px long side, 400000 px)",
+      "https://upload.wikimedia.org/wikipedia/commons/7/73/Blue_pencil.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Crystal_Clear_app_Login_Manager.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/0/03/Eurovision_Song_Contest_1976_-_Italy_-_Al_Bano_%26_Romina_Power_4.png: 500x500 below the catalog minimum (800px long side, 400000 px)",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Eurovision_Song_Contest_1976_rehearsals_-_Italy_-_Al_Bano_%26_Romina_Power_4.png: 500x498 below the catalog minimum (800px long side, 400000 px)",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f9/Trofeo-Festival-Sanremo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/3/31/Eurovision_2026_heart_-_Italy.svg: unsupported media type \"image/svg+xml\""
+    ],
+    "existing_usable": 0,
+    "usable_after": 0
+  },
+  {
+    "entity": "Ylenia Carrisi",
+    "canonical_entity_id": "person:ylenia-carrisi",
+    "article": "Ylenia Carrisi",
+    "mode": "propose",
+    "proposed": 2,
+    "approved": 0,
+    "skipped": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/b6/TV-icon-2.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c3/Nuvola_apps_package_graphics.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/7/73/Blue_pencil.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Crystal_Clear_app_Login_Manager.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a5/Semi-protection-shackle-itwiki.svg: unsupported media type \"image/svg+xml\""
+    ],
+    "existing_usable": 0,
+    "usable_after": 0
+  },
+  {
+    "entity": "Tyrone Power",
+    "canonical_entity_id": "person:tyrone-power",
+    "article": "Tyrone Power",
+    "mode": "propose",
+    "proposed": 0,
+    "approved": 0,
+    "skipped": [
+      "https://upload.wikimedia.org/wikipedia/commons/e/ea/Tyrone_Power_1946.jpg: 486x580 below the catalog minimum (800px long side, 400000 px)",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4a/Commons-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3a/Mplayer.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/Wikiquote-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/b/bc/Nota_disambigua.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/6/64/Question_book-4.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/7/71/Tyrone_Power_Maureen_O%27Hara_Black_Swan_9.jpg: 704x540 below the catalog minimum (800px long side, 400000 px)",
+      "https://upload.wikimedia.org/wikipedia/commons/7/73/Blue_pencil.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Crystal_Clear_app_Login_Manager.svg: unsupported media type \"image/svg+xml\""
+    ],
+    "existing_usable": 0,
+    "usable_after": 0,
+    "error": "no article image passed the trusted-source identity and quality gate"
+  },
+  {
+    "entity": "Linda Christian",
+    "canonical_entity_id": "person:linda-christian",
+    "article": "Linda Christian",
+    "mode": "propose",
+    "proposed": 1,
+    "approved": 0,
+    "skipped": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4a/Commons-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3a/Mplayer.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/7/73/Blue_pencil.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Crystal_Clear_app_Login_Manager.svg: unsupported media type \"image/svg+xml\""
+    ],
+    "existing_usable": 0,
+    "usable_after": 0
+  },
+  {
+    "entity": "Yari Carrisi",
+    "canonical_entity_id": "person:yari-carrisi",
+    "mode": "propose",
+    "proposed": 0,
+    "approved": 0,
+    "existing_usable": 0,
+    "usable_after": 0,
+    "error": "no it.wikipedia.org article for \"Yari Carrisi\""
+  },
+  {
+    "entity": "Cristèl Carrisi",
+    "canonical_entity_id": "person:crist-l-carrisi",
+    "article": "Cristel Carrisi",
+    "mode": "propose",
+    "proposed": 0,
+    "approved": 0,
+    "skipped": [
+      "https://upload.wikimedia.org/wikipedia/commons/0/03/Flag_of_Italy.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/f/ff/GClef.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/7/73/Blue_pencil.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Crystal_Clear_app_Login_Manager.svg: unsupported media type \"image/svg+xml\""
+    ],
+    "existing_usable": 0,
+    "usable_after": 0,
+    "error": "no article image passed the trusted-source identity and quality gate"
+  },
+  {
+    "entity": "Riccardo Fogli",
+    "canonical_entity_id": "person:riccardo-fogli",
+    "article": "Riccardo Fogli",
+    "mode": "propose",
+    "proposed": 1,
+    "approved": 0,
+    "skipped": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4a/Commons-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/0/03/Flag_of_Italy.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/1/10/Exquisite-microphone.png: 128x128 below the catalog minimum (800px long side, 400000 px)",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/Wikiquote-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/b/bc/Nota_disambigua.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/6/64/Question_book-4.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/7/73/Blue_pencil.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Crystal_Clear_app_Login_Manager.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f9/Trofeo-Festival-Sanremo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/3/31/Eurovision_2026_heart_-_Italy.svg: unsupported media type \"image/svg+xml\""
+    ],
+    "existing_usable": 0,
+    "usable_after": 0
+  },
+  {
+    "entity": "Fabrizio Frizzi",
+    "canonical_entity_id": "person:fabrizio-frizzi",
+    "article": "Fabrizio Frizzi",
+    "mode": "propose",
+    "proposed": 2,
+    "approved": 0,
+    "skipped": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4a/Commons-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4f/P_culture.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/2/24/Wikinews-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b6/TV-icon-2.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/Wikiquote-logo.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/1/11/Newspaper_Cover.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0a/ITA_OMRI_2001_Com_BAR.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/2/26/ITA_OMRI_2001_Uff_BAR.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/7/73/Blue_pencil.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Crystal_Clear_app_Login_Manager.svg: unsupported media type \"image/svg+xml\"",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b3/Rfrffnniendje.jpg: 406x612 below the catalog minimum (800px long side, 400000 px)"
+    ],
+    "existing_usable": 0,
+    "usable_after": 0
+  }
+]

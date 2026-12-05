@@ -87,7 +87,7 @@
               "yt_THUUsopcG8Q_10_67_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -109,7 +109,7 @@
               "yt_3By8Vxp5VXM_0_56_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -131,7 +131,7 @@
               "yt_PyWMtUvz2ZI_107_151_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -153,7 +153,7 @@
               "yt_PyWMtUvz2ZI_184_226_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -175,7 +175,7 @@
               "yt_THUUsopcG8Q_3064_3123_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -197,7 +197,7 @@
               "yt_THUUsopcG8Q_3335_3394_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -219,7 +219,7 @@
               "yt_THUUsopcG8Q_3462_3526_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -241,7 +241,7 @@
               "yt_THUUsopcG8Q_3245_3304_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -263,7 +263,7 @@
               "Ex1UOVTg8jE_main_01_part01"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -285,7 +285,7 @@
               "Ex1UOVTg8jE_main_03_part01"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -307,7 +307,7 @@
               "yt_JnW4YHHGGEo_0_97_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -329,7 +329,7 @@
               "yt_JnW4YHHGGEo_171_273_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -351,7 +351,7 @@
               "yt_JnW4YHHGGEo_436_535_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -373,7 +373,7 @@
               "yt_Jt2DzyqVTw0_83_143_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -395,7 +395,7 @@
               "yt_1qjQUuvJAYE_344_518_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -417,170 +417,170 @@
               "yt_3By8Vxp5VXM_1419_1582_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
             "id": "epilogo-finale-01",
             "kind": "outro",
             "topic": "Epilogo 1/18 — Le ultime ore nella tenuta",
-            "source_text": "Ricostruisci soltanto ciò che le fonti attestano sulle ultime ore di De Gennaro nella tenuta in Maremma. Non collocare la morte in un ospedale e non inventare orari o presenze. Scrivi circa 120 parole in un paragrafo di italiano parlato.",
-            "target_words": 120,
+            "source_text": "Ricostruisci soltanto ciò che le fonti attestano sulle ultime ore di De Gennaro nella tenuta in Maremma. Non collocare la morte in un ospedale e non inventare orari o presenze. Scrivi circa 150 parole in un paragrafo di italiano parlato.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-02",
             "kind": "outro",
             "topic": "Epilogo 2/18 — La scoperta al mattino",
-            "source_text": "Spiega come la morte fu scoperta al mattino secondo le testimonianze raccolte. Distingui ciò che il vicino riferisce da ciò che risulta dagli atti. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Spiega come la morte fu scoperta al mattino secondo le testimonianze raccolte. Distingui ciò che il vicino riferisce da ciò che risulta dagli atti. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-03",
             "kind": "outro",
             "topic": "Epilogo 3/18 — La lettera manoscritta",
-            "source_text": "Descrivi la lettera lasciata da De Gennaro: a chi è indirizzata, quali temi tocca e cosa non dice. Non trasformare la lettera in una sentenza né in una confessione completa. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Descrivi la lettera lasciata da De Gennaro: a chi è indirizzata, quali temi tocca e cosa non dice. Non trasformare la lettera in una sentenza né in una confessione completa. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-04",
             "kind": "outro",
             "topic": "Epilogo 4/18 — Autopsia e accertamenti",
-            "source_text": "Riassumi gli accertamenti tecnici annunciati: autopsia, perizia calligrafica e ricerca degli hard disk. Usa il condizionale per ciò che è programmato e non anticipare esiti. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Riassumi gli accertamenti tecnici annunciati: autopsia, perizia calligrafica e ricerca degli hard disk. Usa il condizionale per ciò che è programmato e non anticipare esiti. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-05",
             "kind": "outro",
             "topic": "Epilogo 5/18 — Due inchieste distinte",
-            "source_text": "Chiarisci la differenza tra l'inchiesta sulla morte e il procedimento di Caltanissetta sul depistaggio. Spiega perché non vanno confuse. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Chiarisci la differenza tra l'inchiesta sulla morte e il procedimento di Caltanissetta sul depistaggio. Spiega perché non vanno confuse. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-06",
             "kind": "outro",
             "topic": "Epilogo 6/18 — La perquisizione della tenuta",
-            "source_text": "Ricostruisci la perquisizione dei Carabinieri nella tenuta e il blocco degli accessi. Attieniti alle testimonianze e non attribuire agli inquirenti intenzioni non documentate. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Ricostruisci la perquisizione dei Carabinieri nella tenuta e il blocco degli accessi. Attieniti alle testimonianze e non attribuire agli inquirenti intenzioni non documentate. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-07",
             "kind": "outro",
             "topic": "Epilogo 7/18 — L'avviso di garanzia e lo stato d'animo",
-            "source_text": "Descrivi il cambiamento nello stato d'animo di De Gennaro dopo l'avviso di garanzia usando solo le testimonianze. Non formulare diagnosi mediche. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Descrivi il cambiamento nello stato d'animo di De Gennaro dopo l'avviso di garanzia usando solo le testimonianze. Non formulare diagnosi mediche. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-08",
             "kind": "outro",
             "topic": "Epilogo 8/18 — Il nome di Contorno",
-            "source_text": "Spiega perché il nome di Totuccio Contorno ricorre nelle carte e nelle intercettazioni. Non affermare che Contorno abbia ucciso De Gennaro. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Spiega perché il nome di Totuccio Contorno ricorre nelle carte e nelle intercettazioni. Non affermare che Contorno abbia ucciso De Gennaro. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-09",
             "kind": "outro",
             "topic": "Epilogo 9/18 — Le ammissioni intercettate",
-            "source_text": "Riassumi ciò che De Gennaro ammette nelle conversazioni registrate e ciò che continua a negare. Attribuisci ogni frase alla fonte. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Riassumi ciò che De Gennaro ammette nelle conversazioni registrate e ciò che continua a negare. Attribuisci ogni frase alla fonte. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-10",
             "kind": "outro",
             "topic": "Epilogo 10/18 — Il rigetto dei domiciliari",
-            "source_text": "Descrivi la decisione del GIP che ha respinto la richiesta di arresti domiciliari. Distingui la valutazione del giudice dalle accuse della Procura. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Descrivi la decisione del GIP che ha respinto la richiesta di arresti domiciliari. Distingui la valutazione del giudice dalle accuse della Procura. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-11",
             "kind": "outro",
             "topic": "Epilogo 11/18 — Improcedibilità per morte",
-            "source_text": "Riporta la richiesta di improcedibilità per morte presentata il 1° dicembre 2026 come richiesta, non come decisione. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Riporta la richiesta di improcedibilità per morte presentata il 1° dicembre 2026 come richiesta, non come decisione. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-12",
             "kind": "outro",
             "topic": "Epilogo 12/18 — L'udienza del 17 dicembre",
-            "source_text": "Spiega cosa è fissato per il 17 dicembre e chi sono gli altri indagati. La data è futura: non anticipare esiti. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Spiega cosa è fissato per il 17 dicembre e chi sono gli altri indagati. La data è futura: non anticipare esiti. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-13",
             "kind": "outro",
             "topic": "Epilogo 13/18 — La polemica sulla lettera",
-            "source_text": "Esponi la tesi di Marco Travaglio secondo cui la morte non conferisce veridicità automatica alla lettera. Attribuisci l'opinione e non presentarla come fatto. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Esponi la tesi di Marco Travaglio secondo cui la morte non conferisce veridicità automatica alla lettera. Attribuisci l'opinione e non presentarla come fatto. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-14",
             "kind": "outro",
             "topic": "Epilogo 14/18 — Il linguaggio delle autorità",
-            "source_text": "Analizza l'espressione 'suicidio apparente' e il modo in cui le autorità hanno descritto la morte. Spiega perché il linguaggio tecnico resta cauto. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Analizza l'espressione 'suicidio apparente' e il modo in cui le autorità hanno descritto la morte. Spiega perché il linguaggio tecnico resta cauto. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-15",
             "kind": "outro",
             "topic": "Epilogo 15/18 — La 'tragedia di Stato'",
-            "source_text": "Esponi la lettura di Attilio Bolzoni sulla morte come tragedia di Stato e guerra tra apparati. È una tesi giornalistica, non un accertamento. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Esponi la lettura di Attilio Bolzoni sulla morte come tragedia di Stato e guerra tra apparati. È una tesi giornalistica, non un accertamento. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-16",
             "kind": "outro",
             "topic": "Epilogo 16/18 — Il titolo e i fatti",
-            "source_text": "Chiarisci che il titolo del video parla di ospedale, mentre le fonti collocano la morte nella tenuta in Maremma. Spiega la scelta editoriale senza riscrivere i fatti. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Chiarisci che il titolo del video parla di ospedale, mentre le fonti collocano la morte nella tenuta in Maremma. Spiega la scelta editoriale senza riscrivere i fatti. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-17",
             "kind": "outro",
             "topic": "Epilogo 17/18 — Ciò che non è accertato",
-            "source_text": "Elenca gli elementi che restano non accertati: dinamica esatta, eventuali mandanti, retroscena. Non colmare le lacune con ipotesi. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Elenca gli elementi che restano non accertati: dinamica esatta, eventuali mandanti, retroscena. Non colmare le lacune con ipotesi. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-18",
             "kind": "outro",
             "topic": "Epilogo 18/18 — Conclusione sobria",
-            "source_text": "Chiudi distinguendo fatti documentati, atti giudiziari e opinioni. Evita insinuazioni e non lanciare un nuovo gancio. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Chiudi distinguendo fatti documentati, atti giudiziari e opinioni. Evita insinuazioni e non lanciare un nuovo gancio. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           }
         ]
       },

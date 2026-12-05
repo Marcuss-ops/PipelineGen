@@ -1,6 +1,6 @@
 # V3 — «Figlio di Riina reagisce alla morte di De Gennaro»: reazione non disponibile
 
-**Status:** OPEN — titolo editoriale mantenuto, nessuna reazione inventata
+**Status:** ACCEPTED — titolo editoriale mantenuto nella consegna, nessuna reazione inventata; variante allineata pronta per la pubblicazione
 **Priority:** P1 (accuratezza editoriale)
 **Area:** Titolo / source_text / epilogo
 **Observed:** 2026-12-04
@@ -27,6 +27,15 @@ Falcone e Borsellino, antimafia, poteri occulti) e le affianca alle clip di
 Gaspare Mutolo su Riina e al contesto della morte di De Gennaro. Il `style` e il
 `source_text` vietano di inventare una reazione; gli epiloghi 2/18, 3/18 e 18/18
 spiegano che l'intervista è precedente e che il titolo è una formula editoriale.
+
+## Titolo allineato per la pubblicazione
+
+`Salvo Riina e il silenzio sulla morte di De Gennaro: le sue parole, un anno prima`
+
+La variante dichiara che l'intervista precede la morte (18 settembre 2025 contro
+21 novembre 2026) e non promette una reazione che il catalogo non contiene. Il
+video consegnato (V3, 36:05) non inventa alcuna reazione. Nessuna azione di
+codice.
 
 ## Rischio residuo
 

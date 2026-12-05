@@ -122,6 +122,31 @@ build: go-version-check rust-fetch
 	GOFLAGS="$(GO_BUILD_GOFLAGS)" $(GO) build -ldflags "$(LDFLAGS) $(GO_LINKER_FLAGS)" -v -o bin/worker           ./cmd/worker
 	GOFLAGS="$(GO_BUILD_GOFLAGS)" $(GO) build -ldflags "$(LDFLAGS) $(GO_LINKER_FLAGS)" -v -o bin/velox            ./cmd/velox
 
+# Rebuild media_assets.search_text for specific assets from their CURRENT READY
+# transcript tracks and enqueue the canonical asset.index.requested event.
+#
+# This is the repair path for an asset whose source transcript is quarantined
+# (is_current = 0): text-tracks-backfill cannot materialize it, so the
+# materializer never reaches its search-text rebuild step and the retired text
+# would stay in the column and in the pgvector embedding. The composer is the
+# same pgmedia.SearchTextRebuilder the materializer uses.
+#
+# Dry run by default (current length + current transcript count per asset);
+# APPLY=1 rewrites the column and enqueues the reindex. The recipe loads the
+# media PostgreSQL environment through scripts/with-velox-media-env.
+# Usage: make rebuild-search-text ASSET_IDS=yt_a,yt_b [APPLY=1]
+ASSET_IDS ?=
+APPLY ?= 0
+rebuild-search-text: go-version-check
+	@test -n "$(ASSET_IDS)" || (echo "usage: make rebuild-search-text ASSET_IDS=yt_a,yt_b [APPLY=1]" >&2; exit 1)
+	@mkdir -p bin
+	GOFLAGS="$(GO_BUILD_GOFLAGS)" $(GO) build -o bin/rebuild_search_text ./scripts/ops/rebuild_search_text
+	@if [ "$(APPLY)" = "1" ]; then \
+	  scripts/with-velox-media-env bin/rebuild_search_text --asset-ids "$(ASSET_IDS)" --apply; \
+	else \
+	  scripts/with-velox-media-env bin/rebuild_search_text --asset-ids "$(ASSET_IDS)"; \
+	fi
+
 # Fail closed when a release build starts from a dirty tree. The live drift
 # incident of 2026-11-23 was caused by a build from a modified worktree; the
 # gate belongs before rust-fetch so a dirty tree fails before downloading or

@@ -1,0 +1,87 @@
+{"level":"info","ts":1796405890.9271848,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/media.db.sqlite","dbName":"media.db.sqlite"}
+{"level":"info","ts":1796405890.9289324,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/observability/api_requests.db.sqlite","dbName":"api_requests.db.sqlite"}
+{"level":"info","ts":1796405890.9300597,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cache/cache.db.sqlite","dbName":"cache.db.sqlite"}
+{"level":"info","ts":1796405890.9314744,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/jobs/jobs.db.sqlite","dbName":"jobs.db.sqlite"}
+{"level":"info","ts":1796405890.931512,"caller":"sqlite/set.go:184","msg":"DatabaseSet opened","primary":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/media.db.sqlite","observability":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/observability/api_requests.db.sqlite","cache":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cache/cache.db.sqlite","control_plane_role":"CANONICAL"}
+[
+  {
+    "entity": "Al Bano",
+    "canonical_entity_id": "person:al-bano",
+    "article": "Al Bano",
+    "mode": "apply",
+    "proposed": 0,
+    "approved": 2,
+    "imported": [
+      "29da0c9db7b71c88c50bca2677b295a98f1adf8a5aa622b2dd44edf4dea68fe9 https://upload.wikimedia.org/wikipedia/commons/9/94/Albano_2014.jpg",
+      "e923ad2cefc4ba21f86c47de83764b8e8e7e4dc844c60ba3e632bc788638956f https://upload.wikimedia.org/wikipedia/commons/3/3a/Canzonissima_1971_-_Albano.png"
+    ],
+    "existing_usable": 0,
+    "usable_after": 2
+  },
+  {
+    "entity": "Fabrizio Frizzi",
+    "canonical_entity_id": "person:fabrizio-frizzi",
+    "article": "Fabrizio Frizzi",
+    "mode": "apply",
+    "proposed": 0,
+    "approved": 2,
+    "imported": [
+      "e611c8d04e70e0d83c17ae35dd2b537a5ba2f656eba2c4a0cc14d70e497036e2 https://upload.wikimedia.org/wikipedia/it/1/1a/Fabrizio_Frizzi_2014.jpg",
+      "bf991704724f869337a7c11bcd2382f719fe8d19e42fd724443a6dc8e391d98c https://upload.wikimedia.org/wikipedia/commons/1/14/Fabrizio_Frizzi_Rete8_2016.png"
+    ],
+    "existing_usable": 0,
+    "usable_after": 2
+  },
+  {
+    "entity": "Linda Christian",
+    "canonical_entity_id": "person:linda-christian",
+    "article": "Linda Christian",
+    "mode": "apply",
+    "proposed": 0,
+    "approved": 1,
+    "imported": [
+      "e68297b5225347c497620b52a37390c57ab3b214ae242548990bd217ddc6d5a2 https://upload.wikimedia.org/wikipedia/commons/b/b0/Linda_Christian_1965.jpg"
+    ],
+    "existing_usable": 0,
+    "usable_after": 1
+  },
+  {
+    "entity": "Riccardo Fogli",
+    "canonical_entity_id": "person:riccardo-fogli",
+    "article": "Riccardo Fogli",
+    "mode": "apply",
+    "proposed": 0,
+    "approved": 1,
+    "imported": [
+      "8cf23d2a2a8090045ceceebd81962e3d9567347d209ffdf2d7b099e5145a50f5 https://upload.wikimedia.org/wikipedia/commons/1/1c/Riccardo_Fogli.png"
+    ],
+    "existing_usable": 0,
+    "usable_after": 1
+  },
+  {
+    "entity": "Romina Power",
+    "canonical_entity_id": "person:romina-power",
+    "article": "Romina Power",
+    "mode": "apply",
+    "proposed": 0,
+    "approved": 1,
+    "imported": [
+      "be767beed151c71a94211ba59c387513cd2e560dc1885968cfd3a8cc77f225cf https://upload.wikimedia.org/wikipedia/commons/1/12/Romina_Power_1969.jpg"
+    ],
+    "existing_usable": 0,
+    "usable_after": 1
+  },
+  {
+    "entity": "Ylenia Carrisi",
+    "canonical_entity_id": "person:ylenia-carrisi",
+    "article": "Ylenia Carrisi",
+    "mode": "apply",
+    "proposed": 0,
+    "approved": 1,
+    "imported": [
+      "0aecb03db84d347cda86b6514bfbc0dd08f933e0961c003fcd706c140ef3c720 https://upload.wikimedia.org/wikipedia/it/4/4a/Ylenia_Carrisi_2.0.jpeg"
+    ],
+    "existing_usable": 0,
+    "usable_after": 1
+  }
+]

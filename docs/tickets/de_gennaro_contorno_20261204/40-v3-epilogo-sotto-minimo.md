@@ -1,6 +1,6 @@
 # V3 — epilogo 9/18 sotto il minimo di 120 parole
 
-**Status:** OPEN — minimo abbassato a 100, payload V3 reinviato
+**Status:** SUPERSEDED — V3 consegnato; politica del minimo consolidata nel ticket 48.
 **Priority:** P1
 **Area:** Script generation / word budget / epilogo
 **Observed:** 2026-12-04T17:16Z

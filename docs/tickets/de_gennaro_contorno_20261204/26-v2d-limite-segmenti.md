@@ -1,6 +1,6 @@
 # Compilation arresto v2d: superato il limite di segmenti
 
-**Status:** OPEN — corretto nel payload v2e, non ancora inviato
+**Status:** SUPERSEDED — cap di 50 segmenti compensato nei payload consegnati; vincolo documentato nei ticket 38/52.
 **Priority:** P1
 **Area:** Script generation / validazione payload
 **Observed:** 2026-12-04

@@ -130,6 +130,25 @@ type StockFolderPreflightReader interface {
 	PreflightStockFolderName(ctx context.Context, folderID string) (name string, found bool, err error)
 }
 
+// StockPoolPreflightFact is the resolvability verdict of a stock pool folder:
+// how many video files Drive lists and how many of them the media registry can
+// certify. The remote Master shuffles the raw folder, so one uncertified file
+// is enough to make the final job fail in PUBLISHING_DOCUMENTS after the
+// render (tickets 50/54).
+type StockPoolPreflightFact struct {
+	DriveFiles int
+	Certified  int
+	Unindexed  []string
+}
+
+// StockPoolPreflightReader is the optional half of the folder gate that resolves
+// the pool candidates against the same registry the final-job handoff reads.
+// A reader that cannot list Drive or batch-resolve the catalog answers
+// found=false ("not verified") instead of a false verdict.
+type StockPoolPreflightReader interface {
+	PreflightStockPool(ctx context.Context, folderID string) (fact StockPoolPreflightFact, found bool, err error)
+}
+
 // PreflightDeps is the optional dependency bag for POST /preflight. A nil
 // Assets reader keeps the route mounted (contract-only) and reports
 // unverified=true; the same rule applies to Stock.
@@ -169,12 +188,16 @@ type stockPreflightCheck struct {
 	Reference string `json:"reference,omitempty"`
 	// ResolvedReference is the Drive identity the registry row added, when the
 	// payload selected by asset id and the handoff needs the file.
-	ResolvedReference string   `json:"resolved_reference,omitempty"`
-	Resolved          bool     `json:"resolved"`
-	Certified         bool     `json:"certified"`
-	DurationUS        int64    `json:"duration_us,omitempty"`
-	Warnings          []string `json:"warnings,omitempty"`
-	Problems          []string `json:"problems,omitempty"`
+	ResolvedReference string `json:"resolved_reference,omitempty"`
+	Resolved          bool   `json:"resolved"`
+	Certified         bool   `json:"certified"`
+	DurationUS        int64  `json:"duration_us,omitempty"`
+	// PoolDriveFiles/PoolCertified make a folder-pool verdict auditable without
+	// re-listing Drive: the counts are the ones the gate resolved.
+	PoolDriveFiles int      `json:"pool_drive_files,omitempty"`
+	PoolCertified  int      `json:"pool_certified,omitempty"`
+	Warnings       []string `json:"warnings,omitempty"`
+	Problems       []string `json:"problems,omitempty"`
 }
 
 // preflightReport is the JSON body of the route.
@@ -534,9 +557,13 @@ func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg
 		check.Problems = append(check.Problems, "drive_link non è un URL Drive di file: "+ref.ID)
 		return check
 	case scriptpkg.StockReferenceKindFolder:
-		// The pool is Master-expanded: the file identity is unknown here, so the
-		// only producer-side verdict is the folder it names.
+		// The pool is Master-expanded: the Producer never picks the file, so the
+		// verdict is the folder it names plus whether EVERY video file in it is
+		// resolvable by the registry the handoff reads. A shuffle over a folder
+		// with one unindexed file is a pool that can fail at 85% (tickets
+		// 50/54), so that is a problem, not a warning.
 		check.Warnings = append(check.Warnings, h.stockFolderWarnings(ctx, ref, folders)...)
+		h.checkStockPool(ctx, ref, &check)
 		return check
 	}
 	fact, found, err := h.preflightStock.PreflightStockFacts(ctx, StockPreflightRef{Kind: ref.Kind, ID: ref.ID})

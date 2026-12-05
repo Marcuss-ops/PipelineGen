@@ -17,14 +17,16 @@ Tre compilation separate, costruite con lo stesso formato delle consegne
 - **Corpo**: 16 clip integrali con audio originale. Dopo ogni clip arriva una
   micro-descrizione parlata di 15–35 parole (ordine clip → descrizione, come
   richiesto il 2026-12-04).
-- **Epilogo**: 18 parti consecutive in chiusura.
+- **Epilogo**: 18 parti consecutive in chiusura (150 parole per parte su V1/V2,
+  220 su V3).
 - **Coda**: 12 secondi di visual muto.
 - Sottotitoli burn-in (`subs-young`, giallo, stroke nero) e grid nativa.
 - `render_concurrency: 1` per non saturare l'host con tre render lunghi.
 
 Il limite di 50 segmenti impone `16 clip + 16 descrizioni + 18 epilogo = 50`.
-Per questo V3, le cui clip durano 45–60 s, usa 180 parole per parte di epilogo
-(le altre due 120). Dettagli nel ticket 38.
+Per questo V3, le cui clip durano 45–60 s, usa 220 parole per parte di epilogo
+(le altre due 150). Dettagli nel ticket 38; il minimo dell'epilogo è 80 parole
+(ticket 48).
 
 ## Clip e sovrapposizione
 
@@ -43,19 +45,21 @@ Quattro clip non hanno file locale ma hanno il file Drive e vengono
 materializzate dal job: `Ex1UOVTg8jE_main_01/03/10_part01` e
 `yUlPGkr8NiE_main_04_part01`.
 
-## Durata stimata
+## Durata consegnata
 
-Stima conservativa (clip integrali + 25 parole di raccordo a 150 wpm + epilogo
-al target):
+Durata certificata dal render finale (audio master):
 
-| Video | Clip | Racconti | Epilogo | Intro | Totale |
-|---|---|---|---|---|---|
-| V1 | 20,9 min | 2,7 min | 14,4 min | 0,75 min | **38,9 min** |
-| V2 | 20,0 min | 2,7 min | 14,4 min | 0,75 min | **38,0 min** |
-| V3 | 14,4 min | 2,7 min | 21,6 min | 0,75 min | **39,6 min** |
+| Video | Job | Durata | File Drive |
+|---|---|---|---|
+| V1 | `job_1796411968558849177_aea3a68d` | **36:39** | [1zS94tIHmIu9JXLuJWCzku_GNt3u0T5RQ](https://drive.google.com/file/d/1zS94tIHmIu9JXLuJWCzku_GNt3u0T5RQ/view) |
+| V2 | `job_1796412624023136280_cf48e287` | **35:29** | [1q1uIPVtfrV-RnrYaWTcFU68joCkg3WXK](https://drive.google.com/file/d/1q1uIPVtfrV-RnrYaWTcFU68joCkg3WXK/view) |
+| V3 | `job_1796411165880532388_8706a69b` | **36:05** | [1kpoumM3utqxgG5wFJMcxy1IA2qVoMADP](https://drive.google.com/file/d/1kpoumM3utqxgG5wFJMcxy1IA2qVoMADP/view) |
 
-Tutti dentro la forbice richiesta 35–50 minuti. La durata reale sarà certificata
-dal render.
+Tutti dentro la forbice richiesta 35–50 minuti, pubblicati in
+`1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS`. Le versioni precedenti di V1 (34:08) e
+V2 (34:52) restano nella stessa cartella ma sono superate; il file V3 è stato
+sovrascritto nello stesso ID Drive ed è già la versione 36:05. I file da
+consegnare sono quelli della tabella.
 
 ## Verifiche eseguite
 
@@ -87,17 +91,17 @@ background: il job vive sul server anche se il comando locale termina.
 
 ## Job ID
 
-| Video | Job ID | Stato al submit |
-|---|---|---|
-| V1 | `job_1796403360911876426_ff973d51` | QUEUED / NORMALIZING |
-| V2 | `job_1796403423209928711_67799fba` | QUEUED / NORMALIZING |
-| V3 | `job_1796403487681950406_afb1c273` | QUEUED / NORMALIZING |
+| Video | Job ID | Idempotency key | Esito |
+|---|---|---|---|
+| V1 | `job_1796411968558849177_aea3a68d` | `...-v9` | SUCCEEDED 36:39 |
+| V2 | `job_1796412624023136280_cf48e287` | `...-v10` | SUCCEEDED 35:29 |
+| V3 | `job_1796411165880532388_8706a69b` | `...-v8` | SUCCEEDED 36:05 |
 
-Dettagli e idempotency key in `jobs.json`. I job sono stati inviati dal
-worktree temporaneo `.submit-7addd0c25` (stesso commit del server,
-`7addd0c25`): il gate di drift del submit script non è stato aggirato, è stato
-soddisfatto con un checkout identico al binario in esecuzione. Il worktree è
-stato rimosso dopo l'invio.
+Dettagli, versioni superate e giri falliti in `jobs.json`. I tre job sono
+stati inviati con `scripts/submit-and-poll.sh` dal checkout `7def5eb0ea5e`, lo
+stesso commit del binario in esecuzione (`sha256
+9f70c040…37acc8`, `git_dirty:true` per le patch non committate dei ticket
+41/42/43).
 
 ## Avvertenze editoriali
 

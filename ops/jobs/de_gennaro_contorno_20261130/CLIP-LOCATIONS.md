@@ -14,6 +14,7 @@ The repository contains working inputs and records, not the complete media colle
 - `ops/jobs/de_gennaro_followup_20261130/reconcile_manifest.json` — asset IDs mapped to Drive file IDs and links for the subset reconciled by that follow-up job. It is not a manifest of all 141 clips.
 - `ops/jobs/crime_today_20261130/*.generate.json` — script-generation inputs; their `clip_ids` point back to catalog assets. The final video outputs, when present, are under the matching `artifacts/` job/project directories and may be ignored or untracked; they are not the source clip archive.
 - `ops/jobs/giuseppe_calo_20261130/` — separate Contorno / Maxiprocesso context extraction. Its 12 clips are related editorial material, not part of the 141 De Gennaro source-clip count.
+- `ops/jobs/de_gennaro_ponte_20261204/` — 53 clip nuove (2026-12-04) da tre fonti aggiunte al catalogo (`xZBdMoRjtKs`, `-poVLlkTLZk`, `YoeiECE9uxA`): 19 hook + 34 clip, tutte `INDEXED` e su Drive. Vedi il `README.md` della cartella per conteggi e job ID.
 
 ## Find or resolve a clip in the live catalog
 

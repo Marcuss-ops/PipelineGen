@@ -1,0 +1,475 @@
+{
+  "url": "https://www.youtube.com/watch?v=0hQRF2jXjOA",
+  "concurrency": 4,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "strategy": "verify",
+  "require_transcript_ready": false,
+  "require_all_languages_before_video": false,
+  "segments": [
+    {
+      "start": "00:13",
+      "end": "00:25",
+      "name": "Hook - Reazione fisica pre-omicidio",
+      "category": "Saggezza",
+      "summary": "Il collaboratore di giustizia confessa la reazione fisica causata dall'ansia prima di compiere un delitto: lo stimolo di urinare.",
+      "topics": [
+        "Antonio",
+        "Patti",
+        "killer",
+        "mafia",
+        "tensione",
+        "ansia",
+        "pre-omicidio",
+        "reazione",
+        "fisiologica",
+        "urinare",
+        "confessione",
+        "Roberto",
+        "Saviano"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": "Reazione fisica pre-omicidio"
+    },
+    {
+      "start": "01:30",
+      "end": "01:44",
+      "name": "Hook - Rituale post-omicidio con i Pink Floyd",
+      "category": "Saggezza",
+      "summary": "Subito dopo aver sparato a una vittima, il sicario torna a casa e si rilassa ascoltando l'intero doppio album The Wall dei Pink Floyd.",
+      "topics": [
+        "Antonio",
+        "Patti",
+        "ascolto",
+        "Pink",
+        "Floyd",
+        "The",
+        "Wall",
+        "doppio",
+        "disco",
+        "rilassamento",
+        "post-omicidio",
+        "casa",
+        "finestra",
+        "pioggia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": "Rituale post-omicidio con i Pink Floyd"
+    },
+    {
+      "start": "03:21",
+      "end": "03:35",
+      "name": "Hook - Esecuzione in auto",
+      "category": "Saggezza",
+      "summary": "Racconto crudo e diretto dell'esecuzione di un giovane all'interno della propria auto con cinque colpi alla testa.",
+      "topics": [
+        "omicidio",
+        "in",
+        "automobile",
+        "colpi",
+        "pistola",
+        "testa",
+        "sangue",
+        "veicolo",
+        "campagne",
+        "Trapani",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": "Esecuzione in auto"
+    },
+    {
+      "start": "04:45",
+      "end": "04:59",
+      "name": "Hook - Salvare una condannata a morte",
+      "category": "Saggezza",
+      "summary": "Il killer spiega come salvare la vita a un uomo condannato dalla mafia sia molto più difficile che ucciderlo.",
+      "topics": [
+        "salvataggio",
+        "condannato",
+        "a",
+        "morte",
+        "Cosa",
+        "Nostra",
+        "ristorante",
+        "camminare",
+        "protezione",
+        "segreta",
+        "codice",
+        "mafia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": "Salvare una condannata a morte"
+    },
+    {
+      "start": "05:54",
+      "end": "06:09",
+      "name": "Hook - Banalità del male e routine del killer",
+      "category": "Saggezza",
+      "summary": "L'intervistato paragona l'uccidere sconosciuti a un semplice lavoro quotidiano o all'andare a mangiare, senza alcuna difficoltà emotiva.",
+      "topics": [
+        "omicidio",
+        "come",
+        "lavoro",
+        "normalità",
+        "routine",
+        "sicario",
+        "mafia",
+        "Cosa",
+        "Nostra",
+        "mancanza",
+        "rimorso",
+        "esecutore"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": "Banalità del male e routine del killer"
+    },
+    {
+      "start": "00:00",
+      "end": "00:30",
+      "name": "Abitudini e tensione prima di un delitto",
+      "category": "Saggezza",
+      "summary": "Roberto Saviano chiede ad Antonio Patti quali fossero le sue abitudini prima di uccidere; il pentito rivela la forte tensione fisica che precedeva gli agguati.",
+      "topics": [
+        "Roberto",
+        "Saviano",
+        "intervista",
+        "Antonio",
+        "Patti",
+        "Insider",
+        "abitudini",
+        "pre-omicidio",
+        "ansia",
+        "emozione",
+        "tensione",
+        "fisiologica",
+        "sicario",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "00:30",
+      "end": "01:28",
+      "name": "L'agguato sotto casa a Titta Pavia",
+      "category": "Saggezza",
+      "summary": "Ricostruzione dettagliata dell'omicidio di Titta Pavia sotto la pioggia, colpito alla tempia con una calibro 38 su segnalazione di un complice.",
+      "topics": [
+        "omicidio",
+        "Titta",
+        "Pavia",
+        "Renault",
+        "4",
+        "vivaio",
+        "pistola",
+        "calibro",
+        "38",
+        "senza",
+        "cane",
+        "colpo",
+        "alla",
+        "tempia",
+        "pioggia",
+        "segnale",
+        "auto",
+        "Cosa",
+        "Nostra",
+        "Trapani"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "01:28",
+      "end": "01:55",
+      "name": "Rilassarsi con The Wall dopo aver ucciso",
+      "category": "Saggezza",
+      "summary": "Dopo l'esecuzione, Patti rientra a casa, osserva il corpo sotto la pioggia dalla finestra e si rilassa ascoltando The Wall dei Pink Floyd.",
+      "topics": [
+        "Pink",
+        "Floyd",
+        "The",
+        "Wall",
+        "doppio",
+        "album",
+        "rilassamento",
+        "post-omicidio",
+        "cadavere",
+        "strada",
+        "pioggia",
+        "finestra",
+        "distacco",
+        "emotivo"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "01:55",
+      "end": "02:23",
+      "name": "Organizzazione degli agguati e controllo del territorio",
+      "category": "Saggezza",
+      "summary": "Spiegazione operativa di come un killer non agisca mai completamente solo ma si affidi a vedette e basisti, evidenziando l'assenza di telecamere all'epoca.",
+      "topics": [
+        "logistica",
+        "omicidio",
+        "mafia",
+        "basista",
+        "battuta",
+        "vedette",
+        "assenza",
+        "telecamere",
+        "occultamento",
+        "cadavere",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "02:23",
+      "end": "03:36",
+      "name": "L'inganno del motorino e l'omicidio di Salvatore Giacalone",
+      "category": "Saggezza",
+      "summary": "Antonio Patti attira il giovane Salvatore Giacalone in auto con la scusa di un Vespino rubato per poi freddarlo con cinque colpi alla testa.",
+      "topics": [
+        "Salvatore",
+        "Giacalone",
+        "Ninuzzo",
+        "Titone",
+        "Barone",
+        "Angelo",
+        "Vespino",
+        "rubato",
+        "trappola",
+        "esecuzione",
+        "in",
+        "auto",
+        "cinque",
+        "colpi",
+        "testa",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "03:36",
+      "end": "04:29",
+      "name": "Occultamento del cadavere e lupara bianca",
+      "category": "Saggezza",
+      "summary": "Il racconto prosegue con la gestione del corpo abbandonato vicino a una discarica, la pulizia dell'auto insanguinata e la distruzione del cadavere da parte dei complici.",
+      "topics": [
+        "Natale",
+        "Evola",
+        "Gaspare",
+        "Raia",
+        "discarica",
+        "abusiva",
+        "pulizia",
+        "auto",
+        "sangue",
+        "depezzamento",
+        "cadavere",
+        "lupara",
+        "bianca",
+        "fosso"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "04:29",
+      "end": "05:08",
+      "name": "L'eccezione: salvare la vita a Salvatore Angelo",
+      "category": "Saggezza",
+      "summary": "Un caso insolito in cui il killer decide di risparmiare un uomo condannato a morte, frequentandolo pubblicamente per dissuadere l'organizzazione dal colpirlo.",
+      "topics": [
+        "Salvatore",
+        "Angelo",
+        "grazia",
+        "condanna",
+        "a",
+        "morte",
+        "mafia",
+        "salvataggio",
+        "strategia",
+        "ristorante",
+        "protezione",
+        "collaboratore",
+        "di",
+        "giustizia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "05:08",
+      "end": "06:08",
+      "name": "La mentalità dell'esecutore e la normalizzazione della morte",
+      "category": "Saggezza",
+      "summary": "Patti descrive la propria assenza di sensi di colpa definendosi un semplice esecutore di ordini per cui uccidere era diventato un lavoro routinario.",
+      "topics": [
+        "esecutore",
+        "ordini",
+        "mafia",
+        "assenza",
+        "responsabilità",
+        "morale",
+        "normalizzazione",
+        "omicidio",
+        "lavoro",
+        "quotidiano",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Antonio Patti",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    }
+  ],
+  "destination": {
+    "folder_id": "1OL17zOidQ-2o0WLXfXyEVBn_uGrsKp99",
+    "create_subfolder": false
+  }
+}

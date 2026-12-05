@@ -167,6 +167,47 @@ but not reindexed. Read the two counters that answer "did this run change what s
 (assets actually sent to the index plane). The human output warns when `--only-missing` suppressed
 the repair for every clip.
 
+### Rebuilding `search_text` after a transcript quarantine
+
+`text-tracks-backfill` repairs the index input from the CURRENT READY tracks, so it cannot help an
+asset whose source transcript was quarantined (`asset_text_tracks.is_current = 0`): with no current
+source the materializer fails before its rebuild step, and the text the quarantine retired stays in
+`media_assets.search_text` — and therefore in the pgvector embedding.
+
+`scripts/ops/rebuild_search_text` closes that gap. It invokes the same canonical composer as the
+materializer (`pgmedia.SearchTextRebuilder`, which reads only current READY tracks and keeps
+title/summary/hook/topics) and enqueues `asset.index.requested` through
+`pgmedia.ReindexRequester`; `PostgresIndexWorker` re-embeds the new column.
+
+```bash
+# dry run: current search_text length + current transcript count per asset
+make rebuild-search-text ASSET_IDS=yt_a,yt_b
+
+# rewrite the column and reindex
+make rebuild-search-text ASSET_IDS=yt_a,yt_b APPLY=1
+```
+
+Verify the purge, not just the counters:
+
+```sql
+SELECT id, length(search_text),
+       search_text ILIKE '%<retired phrase>%' AS stale
+FROM media_assets WHERE id IN (...);
+
+SELECT asset_id, created_at FROM media_embeddings
+WHERE embedding_type = 'text' AND asset_id IN (...)
+ORDER BY created_at DESC;
+```
+
+Then repeat the ANN query that used to surface the clip for the retired phrase: it must no longer
+return the clip, while a query on the clip's real subject still does.
+
+**Metadata caveat.** `metadata_json.mentioned_people` and `speakers` are part of the composed
+document. If ingest extracted a name from the retired transcript, that name survives the purge and
+keeps matching queries. Correct the metadata first (for example `Michela Greco` → `Michele Greco`,
+and drop entities that cannot be identified), then run the rebuild — the tool composes from the
+corrected row.
+
 ### Subtitles on Drive
 
 Per-language subtitle artifacts (`.ass`) are delivered by one canonical owner,

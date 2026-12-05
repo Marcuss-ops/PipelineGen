@@ -542,6 +542,63 @@ func (s *MediaSearcher) ResolveByDriveFileID(ctx context.Context, fileID string)
 	return out, rows.Err()
 }
 
+// mediaDriveFileIDBatchSize bounds one IN-list lookup. A stock pool folder can
+// hold hundreds of files; 200 placeholders keep the statement well inside the
+// PostgreSQL bind-parameter limit while still resolving the whole folder in a
+// handful of indexed reads.
+const mediaDriveFileIDBatchSize = 200
+
+// ResolveByDriveFileIDs expands Drive file ids into their live media_assets
+// rows in batched indexed lookups (the batch form of ResolveByDriveFileID).
+// Unknown ids are absent from the result; duplicate ids are collapsed.
+func (s *MediaSearcher) ResolveByDriveFileIDs(ctx context.Context, fileIDs []string) ([]*asset.Asset, error) {
+	if s == nil || s.db == nil {
+		return nil, errors.New("postgres media: media read repository not wired")
+	}
+	ids := make([]string, 0, len(fileIDs))
+	seen := make(map[string]struct{}, len(fileIDs))
+	for _, raw := range fileIDs {
+		id := strings.TrimSpace(raw)
+		if id == "" {
+			continue
+		}
+		if _, ok := seen[id]; ok {
+			continue
+		}
+		seen[id] = struct{}{}
+		ids = append(ids, id)
+	}
+	out := make([]*asset.Asset, 0, len(ids))
+	for start := 0; start < len(ids); start += mediaDriveFileIDBatchSize {
+		chunk := ids[start:min(start+mediaDriveFileIDBatchSize, len(ids))]
+		placeholders := make([]string, len(chunk))
+		args := make([]any, len(chunk))
+		for i, id := range chunk {
+			placeholders[i] = fmt.Sprintf("$%d", i+1)
+			args[i] = id
+		}
+		query := `SELECT ` + mediaAssetReadColumns + ` FROM media_assets WHERE drive_file_id IN (` + strings.Join(placeholders, ", ") + `) AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY ` + TimestampExpr("created_at") + ` ASC`
+		rows, err := s.db.QueryContext(ctx, query, args...)
+		if err != nil {
+			return nil, fmt.Errorf("postgres media: ResolveByDriveFileIDs: %w", err)
+		}
+		for rows.Next() {
+			rec, scanErr := scanMediaAssetRecord(rows)
+			if scanErr != nil {
+				_ = rows.Close()
+				return nil, fmt.Errorf("postgres media: ResolveByDriveFileIDs scan: %w", scanErr)
+			}
+			out = append(out, rec.HydrateAsset())
+		}
+		if err := rows.Err(); err != nil {
+			_ = rows.Close()
+			return nil, fmt.Errorf("postgres media: ResolveByDriveFileIDs rows: %w", err)
+		}
+		_ = rows.Close()
+	}
+	return out, nil
+}
+
 // ── absorbed from media_asset_source_reader.go ──
 
 // MediaAssetSourceReader returns the canonical `source` of one media asset.

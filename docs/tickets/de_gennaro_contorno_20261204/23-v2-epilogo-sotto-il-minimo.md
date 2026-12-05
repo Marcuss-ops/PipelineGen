@@ -1,6 +1,6 @@
 # Compilation arresto v2: epilogo sotto il minimo di parole
 
-**Status:** OPEN — payload v2b preparato
+**Status:** SUPERSEDED — consegnato con job v2e; politica del minimo consolidata nei ticket 48/51.
 **Priority:** P1
 **Area:** Script generation / validazione epilogo
 **Observed:** 2026-12-04

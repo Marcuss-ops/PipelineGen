@@ -1,0 +1,609 @@
+{
+  "url": "https://www.youtube.com/watch?v=qzVsTXQveN8",
+  "concurrency": 4,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "strategy": "verify",
+  "require_transcript_ready": false,
+  "require_all_languages_before_video": false,
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "00:14",
+      "name": "Hook - Giovanni Brusca è un uomo libero",
+      "category": "Saggezza",
+      "summary": "Roberto Saviano apre ricordando che Giovanni Brusca, l'esecutore materiale della strage di Capaci, è oggi un uomo libero.",
+      "topics": [
+        "Giovanni",
+        "Brusca",
+        "scarcerazione",
+        "uomo",
+        "d'onore",
+        "collaboratore",
+        "di",
+        "giustizia",
+        "strage",
+        "di",
+        "Capaci",
+        "Giovanni",
+        "Falcone"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": "Giovanni Brusca è un uomo libero"
+    },
+    {
+      "start": "01:09",
+      "end": "01:23",
+      "name": "Hook - Libero secondo la legge italiana",
+      "category": "Saggezza",
+      "summary": "La libertà di Brusca non è un errore giudiziario ma l'applicazione della legge sui pentiti, segno della fragilità delle democrazie.",
+      "topics": [
+        "scarcerazione",
+        "Giovanni",
+        "Brusca",
+        "legge",
+        "collaboratori",
+        "di",
+        "giustizia",
+        "indignazione",
+        "debolezza",
+        "Stato",
+        "democrazia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": "Libero secondo la legge italiana"
+    },
+    {
+      "start": "06:16",
+      "end": "06:30",
+      "name": "Hook - Cosa rompe davvero il pentimento",
+      "category": "Saggezza",
+      "summary": "Collaborare con la giustizia non cancella l'identità mafiosa di un boss, ma distrugge per sempre il suo potere violando l'omertà.",
+      "topics": [
+        "pentimento",
+        "codice",
+        "omertà",
+        "potere",
+        "mafioso",
+        "Cosa",
+        "Nostra",
+        "collaboratori",
+        "di",
+        "giustizia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": "Cosa rompe davvero il pentimento"
+    },
+    {
+      "start": "09:54",
+      "end": "10:11",
+      "name": "Hook - L'ordine in codice per uccidere Giuseppe Di Matteo",
+      "category": "Saggezza",
+      "summary": "Il racconto del messaggio in codice inviato dai fratelli Graviano a Brusca per ordinare l'uccisione del piccolo Giuseppe Di Matteo.",
+      "topics": [
+        "uccidete",
+        "il",
+        "cagnolino",
+        "fratelli",
+        "Graviano",
+        "Giovanni",
+        "Brusca",
+        "omicidio",
+        "Giuseppe",
+        "Di",
+        "Matteo",
+        "bambino",
+        "acido"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": "L'ordine in codice per uccidere Giuseppe Di Matteo"
+    },
+    {
+      "start": "14:51",
+      "end": "15:06",
+      "name": "Hook - La mafia non è l'antistato",
+      "category": "Saggezza",
+      "summary": "Saviano smonta la retorica dell'antistato affermando che le organizzazioni mafiose sono storicamente parte integrante del sistema statale.",
+      "topics": [
+        "mafia",
+        "parte",
+        "dello",
+        "Stato",
+        "antistato",
+        "Italia",
+        "vocazione",
+        "mafiosa",
+        "imprenditoria",
+        "politica"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": "La mafia non è l'antistato"
+    },
+    {
+      "start": "00:00",
+      "end": "01:00",
+      "name": "L'elenco dei crimini di Giovanni Brusca",
+      "category": "Saggezza",
+      "summary": "Elenco dei principali delitti commessi o ordinati da Giovanni Brusca, dalla strage di Capaci all'omicidio di Rocco Chinnici fino al sequestro del piccolo Di Matteo.",
+      "topics": [
+        "Giovanni",
+        "Brusca",
+        "Giovanni",
+        "Falcone",
+        "Giuseppe",
+        "Di",
+        "Matteo",
+        "Rocco",
+        "Chinnici",
+        "omicidi",
+        "acido",
+        "autobomba",
+        "strage",
+        "di",
+        "Capaci"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "01:22",
+      "end": "02:23",
+      "name": "Perché lo Stato ha bisogno dei collaboratori di giustizia",
+      "category": "Saggezza",
+      "summary": "Spiegazione economica e operativa del perché le procure non possono fare a meno dei pentiti per chiudere grandi inchieste e sequestrare capitali.",
+      "topics": [
+        "legge",
+        "collaboratori",
+        "di",
+        "giustizia",
+        "costi",
+        "indagini",
+        "intercettazioni",
+        "pedinamenti",
+        "confidenti",
+        "processi",
+        "antimafia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "04:15",
+      "end": "05:15",
+      "name": "Stipendi, capitalizzazione e pentiti sui social",
+      "category": "Saggezza",
+      "summary": "Analisi dei benefici economici garantiti ai grandi collaboratori e critica ai piccoli pentiti che, usciti dal programma, si riciclano come opinionisti sui social.",
+      "topics": [
+        "stipendio",
+        "pentiti",
+        "capitalizzazione",
+        "programma",
+        "protezione",
+        "Luigi",
+        "Giuliano",
+        "Carmine",
+        "Schiavone",
+        "Augusto",
+        "La",
+        "Torre",
+        "social"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "07:38",
+      "end": "08:38",
+      "name": "Il sequestro di Giuseppe Di Matteo",
+      "category": "Saggezza",
+      "summary": "Ricostruzione del sequestro del figlio dodicenne del pentito Santino Di Matteo e del ruolo dei fratelli Graviano nell'imporre la condanna a morte.",
+      "topics": [
+        "Giuseppe",
+        "Di",
+        "Matteo",
+        "Santino",
+        "Di",
+        "Matteo",
+        "San",
+        "Giuseppe",
+        "Iato",
+        "fratelli",
+        "Graviano",
+        "sequestro",
+        "trattativa"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "10:16",
+      "end": "11:16",
+      "name": "Chi era Giovanni Brusca prima delle stragi",
+      "category": "Saggezza",
+      "summary": "Ritratto criminale di Brusca: non un cane sciolto, ma il figlio di un capomafia cresciuto nel rispetto del codice tradizionale di Cosa Nostra.",
+      "topics": [
+        "Giovanni",
+        "Brusca",
+        "u",
+        "verru",
+        "scannacristiani",
+        "Bernardo",
+        "Brusca",
+        "San",
+        "Giuseppe",
+        "Iato",
+        "codice",
+        "d'onore"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "11:45",
+      "end": "12:34",
+      "name": "I tesori nascosti di Cosa Nostra mai ritrovati",
+      "category": "Saggezza",
+      "summary": "Nonostante le collaborazioni e i sequestri immobiliari, i grandi flussi di denaro contante esteri di Cosa Nostra non sono mai stati recuperati.",
+      "topics": [
+        "tesoro",
+        "Cosa",
+        "Nostra",
+        "riciclaggio",
+        "Lussemburgo",
+        "Andorra",
+        "Malta",
+        "Cipro",
+        "Barbados",
+        "patrimoni",
+        "mafiosi"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "14:06",
+      "end": "15:06",
+      "name": "La sentenza del Maxiprocesso e la vendetta di Riina",
+      "category": "Saggezza",
+      "summary": "La condanna definitiva del Maxiprocesso delegittima la leadership di Totò Riina, spingendolo a dichiarare guerra ai magistrati e ai referenti politici.",
+      "topics": [
+        "Maxiprocesso",
+        "sentenza",
+        "definitiva",
+        "Totò",
+        "Riina",
+        "Giovanni",
+        "Falcone",
+        "vendetta",
+        "stragista",
+        "Stato",
+        "mafia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "17:57",
+      "end": "18:57",
+      "name": "Le tre fazioni di Cosa Nostra: gli stragisti",
+      "category": "Saggezza",
+      "summary": "Prima parte dell'analisi sulle correnti interne a Cosa Nostra dopo il Maxiprocesso, partendo dall'ala stragista guidata da Totò Riina.",
+      "topics": [
+        "fazioni",
+        "Cosa",
+        "Nostra",
+        "ala",
+        "stragista",
+        "Totò",
+        "Riina",
+        "attentati",
+        "giornalisti",
+        "magistrati",
+        "strategia",
+        "terrore"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "20:12",
+      "end": "21:12",
+      "name": "L'ala pacifista di Bernardo Provenzano",
+      "category": "Saggezza",
+      "summary": "La visione strategica di Bernardo Provenzano, convinto che la mafia debba tornare nell'ombra per accumulare potere e consenso senza provocare lo Stato.",
+      "topics": [
+        "Bernardo",
+        "Provenzano",
+        "ala",
+        "pacifista",
+        "strategia",
+        "sommersione",
+        "consenso",
+        "potere",
+        "mafioso"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "21:44",
+      "end": "22:44",
+      "name": "Gli attendisti di Matteo Messina Denaro",
+      "category": "Saggezza",
+      "summary": "Il posizionamento opportunista di Matteo Messina Denaro, capace di sfruttare la stagione stragista per poi allinearsi alla linea sommergibile di Provenzano.",
+      "topics": [
+        "Matteo",
+        "Messina",
+        "Denaro",
+        "attendisti",
+        "Alfonso",
+        "Sabella",
+        "Nino",
+        "Di",
+        "Matteo",
+        "opportunismo",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "23:06",
+      "end": "24:06",
+      "name": "Cosa ha svelato la collaborazione di Brusca",
+      "category": "Saggezza",
+      "summary": "Il valore investigativo del pentimento di Brusca, che permise di fermare il piano di attentati sul continente e sequestrare arsenali da guerra.",
+      "topics": [
+        "dichiarazioni",
+        "Giovanni",
+        "Brusca",
+        "attentati",
+        "Milano",
+        "Firenze",
+        "Roma",
+        "armerie",
+        "guerra",
+        "interna",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "26:13",
+      "end": "27:13",
+      "name": "È giusto che Giovanni Brusca sia libero?",
+      "category": "Saggezza",
+      "summary": "Riflessione morale sul paradosso della giustizia italiana: un pluriomicida esce per legge mentre innocenti o piccoli delinquenti scontano pene durissime.",
+      "topics": [
+        "giustizia",
+        "penale",
+        "scarcerazione",
+        "Giovanni",
+        "Brusca",
+        "Mostri",
+        "di",
+        "Ponticelli",
+        "errori",
+        "giudiziari",
+        "legge",
+        "premiale"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "29:14",
+      "end": "30:14",
+      "name": "Il compromesso strutturale tra Stato e crimine",
+      "category": "Saggezza",
+      "summary": "Conclusione amara sul potere economico delle mafie, con cui gli apparati statali finiscono per negoziare pur di evitare il caos sociale ed economico.",
+      "topics": [
+        "danni",
+        "collaterali",
+        "uomini",
+        "d'onore",
+        "capitale",
+        "mafioso",
+        "economia",
+        "italiana",
+        "trattativa",
+        "permanente"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Il mafioso che azionò il telecomando della strage di Capaci: chi è Giovanni Brusca?",
+      "source_channel": "Roberto Saviano Official",
+      "speakers": [
+        "Roberto Saviano",
+        "Giovanni Brusca"
+      ],
+      "hook": ""
+    }
+  ],
+  "destination": {
+    "folder_id": "1OL17zOidQ-2o0WLXfXyEVBn_uGrsKp99",
+    "create_subfolder": false
+  }
+}

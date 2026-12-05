@@ -150,11 +150,14 @@ type VoiceoverConcurrencyConfig struct {
 	TTSTimeoutSec int `yaml:"tts_timeout_sec" env:"VELOX_VOICEOVER_TTS_TIMEOUT_SEC" default:"120"`
 
 	// TTSChunkTimeoutSec is the per-chunk synthesis timeout. A chunk is one
-	// provider request of at most 120 words, so a healthy call completes in
-	// seconds; the budget exists to cut hung Edge websockets, which used to
-	// hold a slot for the full 120 s unit budget three times in a row.
-	// Default: 25 (seconds).
-	TTSChunkTimeoutSec int `yaml:"tts_chunk_timeout_sec" env:"VELOX_VOICEOVER_TTS_CHUNK_TIMEOUT_SEC" default:"25"`
+	// provider request of at most 120 words. A healthy call completes in
+	// seconds, but a 120-word chunk is 45-50 s of audio and the provider can
+	// queue behind other jobs (observed ~14 s of tts_queue_ms), so 25 s cut
+	// healthy requests during the 2026-12-04 trilogy (ticket 39). The deploy
+	// already ran with a 90 s drop-in override; this default removes the
+	// code/deployment drift. It stays well below the 300 s per-unit budget.
+	// Default: 90 (seconds).
+	TTSChunkTimeoutSec int `yaml:"tts_chunk_timeout_sec" env:"VELOX_VOICEOVER_TTS_CHUNK_TIMEOUT_SEC" default:"90"`
 
 	// VoiceFallbacks maps a base language to the voice used when the primary
 	// voice fails (provider 500, hung websocket or a language-gate rejection).

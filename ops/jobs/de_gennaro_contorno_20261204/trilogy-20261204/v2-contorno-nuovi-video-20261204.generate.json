@@ -87,7 +87,7 @@
               "7BVZlFKYz3k_main_01_part01"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -109,7 +109,7 @@
               "yt_pR91fQFxIy8_1301_1424_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -131,7 +131,7 @@
               "7BVZlFKYz3k_main_05_part01"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -153,7 +153,7 @@
               "7BVZlFKYz3k_main_07_part01"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -175,7 +175,7 @@
               "7BVZlFKYz3k_main_08_part01"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -197,7 +197,7 @@
               "7BVZlFKYz3k_main_09_part01"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -219,7 +219,7 @@
               "7BVZlFKYz3k_main_10_part01"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -241,7 +241,7 @@
               "yt_THUUsopcG8Q_1451_1510_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -263,7 +263,7 @@
               "yt_THUUsopcG8Q_3245_3304_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -285,7 +285,7 @@
               "yt_3By8Vxp5VXM_1095_1392_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -307,7 +307,7 @@
               "yt_R4cvKf7y3e8_121_180_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -329,7 +329,7 @@
               "yt_R4cvKf7y3e8_316_379_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -351,7 +351,7 @@
               "yt_R4cvKf7y3e8_715_766_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -373,7 +373,7 @@
               "yt_R4cvKf7y3e8_826_902_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -395,7 +395,7 @@
               "yt_R4cvKf7y3e8_1137_1202_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
@@ -417,170 +417,170 @@
               "yt_R4cvKf7y3e8_1427_1485_v1"
             ],
             "target_words": 25,
-            "min_words": 15,
+            "min_words": 20,
             "max_words": 35
           },
           {
             "id": "epilogo-finale-01",
             "kind": "outro",
             "topic": "Epilogo 1/18 — Cosa sono i 'nuovi video'",
-            "source_text": "Chiarisci che i nuovi materiali sono intercettazioni ambientali e documenti, non riprese di un omicidio. Spiega perché il titolo è editoriale. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Chiarisci che i nuovi materiali sono intercettazioni ambientali e documenti, non riprese di un omicidio. Spiega perché il titolo è editoriale. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-02",
             "kind": "outro",
             "topic": "Epilogo 2/18 — Il furto della borsa",
-            "source_text": "Ricostruisci il furto della borsa con gli atti riservati e il ritrovamento dei faldoni. Attieniti alle fonti. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Ricostruisci il furto della borsa con gli atti riservati e il ritrovamento dei faldoni. Attieniti alle fonti. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-03",
             "kind": "outro",
             "topic": "Epilogo 3/18 — Donatella Peruzzi e i servizi",
-            "source_text": "Descrivi il ruolo di Donatella Peruzzi e il contesto dei servizi segreti senza aggiungere dettagli non documentati. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Descrivi il ruolo di Donatella Peruzzi e il contesto dei servizi segreti senza aggiungere dettagli non documentati. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-04",
             "kind": "outro",
             "topic": "Epilogo 4/18 — La microspia di via Caetani",
-            "source_text": "Spiega dove fu collocata la microspia e perché il luogo è simbolico. Distingui il dato tecnico dalla suggestione. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Spiega dove fu collocata la microspia e perché il luogo è simbolico. Distingui il dato tecnico dalla suggestione. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-05",
             "kind": "outro",
             "topic": "Epilogo 5/18 — Le ammissioni sul rogo degli atti",
-            "source_text": "Riassumi ciò che De Gennaro ammette su Contorno e sulla distruzione dei documenti. Attribuisci le frasi. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Riassumi ciò che De Gennaro ammette su Contorno e sulla distruzione dei documenti. Attribuisci le frasi. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-06",
             "kind": "outro",
             "topic": "Epilogo 6/18 — La fuga di notizie a Prestipino",
-            "source_text": "Esponi l'ipotesi dei PM sul pranzo con Prestipino e il contatto Pacetto. Presentala come accusa. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Esponi l'ipotesi dei PM sul pranzo con Prestipino e il contatto Pacetto. Presentala come accusa. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-07",
             "kind": "outro",
             "topic": "Epilogo 7/18 — La telefonata dei gamberoni",
-            "source_text": "Descrivi la telefonata tra Contorno e Pacetto prima dell'interrogatorio e il suo significato secondo gli inquirenti. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Descrivi la telefonata tra Contorno e Pacetto prima dell'interrogatorio e il suo significato secondo gli inquirenti. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-08",
             "kind": "outro",
             "topic": "Epilogo 8/18 — Il rigetto del GIP",
-            "source_text": "Spiega perché il GIP ha respinto i domiciliari e cosa ha scritto sulla 'cabina di regia'. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Spiega perché il GIP ha respinto i domiciliari e cosa ha scritto sulla 'cabina di regia'. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-09",
             "kind": "outro",
             "topic": "Epilogo 9/18 — Il rientro di Contorno nel 1989",
-            "source_text": "Ricostruisci il rientro clandestino di Contorno e la catena di comando. Non attribuire a De Gennaro iniziative che le fonti non provano. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Ricostruisci il rientro clandestino di Contorno e la catena di comando. Non attribuire a De Gennaro iniziative che le fonti non provano. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-10",
             "kind": "outro",
             "topic": "Epilogo 10/18 — L'arresto di San Nicola",
-            "source_text": "Descrivi l'arresto di Contorno nel covo armato e il rapporto sparito. Non collegarlo all'omicidio di De Gennaro. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Descrivi l'arresto di Contorno nel covo armato e il rapporto sparito. Non collegarlo all'omicidio di De Gennaro. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-11",
             "kind": "outro",
             "topic": "Epilogo 11/18 — Le perizie e le armi sabbiate",
-            "source_text": "Riassumi le accuse sulla sabbiatura delle armi e sulle perizie balistiche. Attribuiscile a chi le formula. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Riassumi le accuse sulla sabbiatura delle armi e sulle perizie balistiche. Attribuiscile a chi le formula. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-12",
             "kind": "outro",
             "topic": "Epilogo 12/18 — Il Corvo e l'Addaura",
-            "source_text": "Spiega il nesso tra le lettere del Corvo e il fallito attentato dell'Addaura secondo le fonti. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Spiega il nesso tra le lettere del Corvo e il fallito attentato dell'Addaura secondo le fonti. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-13",
             "kind": "outro",
             "topic": "Epilogo 13/18 — Il Maxiprocesso",
-            "source_text": "Descrivi la testimonianza di Contorno al Maxiprocesso e il suo valore storico. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Descrivi la testimonianza di Contorno al Maxiprocesso e il suo valore storico. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-14",
             "kind": "outro",
             "topic": "Epilogo 14/18 — Esca o killer protetto",
-            "source_text": "Esponi il paradosso di Contorno: mai condannato per omicidio dallo Stato ma temuto da Cosa Nostra. Distingui analisi e accuse. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Esponi il paradosso di Contorno: mai condannato per omicidio dallo Stato ma temuto da Cosa Nostra. Distingui analisi e accuse. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-15",
             "kind": "outro",
             "topic": "Epilogo 15/18 — Via D'Amelio e l'agenda rossa",
-            "source_text": "Riassumi il nodo della borsa di Borsellino e dell'agenda rossa. Non affermare che De Gennaro sia stato condannato per quei fatti. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Riassumi il nodo della borsa di Borsellino e dell'agenda rossa. Non affermare che De Gennaro sia stato condannato per quei fatti. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-16",
             "kind": "outro",
             "topic": "Epilogo 16/18 — Il titolo 'Contorno mentre uccide'",
-            "source_text": "Chiarisci che non esiste un video del genere e che il titolo è una formula editoriale. Spiega perché i materiali non lo sostengono. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Chiarisci che non esiste un video del genere e che il titolo è una formula editoriale. Spiega perché i materiali non lo sostengono. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-17",
             "kind": "outro",
             "topic": "Epilogo 17/18 — Accuse, atti e verifiche",
-            "source_text": "Riepiloga la differenza tra accuse della Procura, richieste e decisioni giudiziarie. Indica cosa resta da verificare. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Riepiloga la differenza tra accuse della Procura, richieste e decisioni giudiziarie. Indica cosa resta da verificare. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           },
           {
             "id": "epilogo-finale-18",
             "kind": "outro",
             "topic": "Epilogo 18/18 — Conclusione sobria",
-            "source_text": "Chiudi su carte, intercettazioni e dubbi aperti, senza insinuazioni. Scrivi circa 120 parole.",
-            "target_words": 120,
+            "source_text": "Chiudi su carte, intercettazioni e dubbi aperti, senza insinuazioni. Scrivi circa 150 parole.",
+            "target_words": 150,
             "min_words": 80,
-            "max_words": 160
+            "max_words": 200
           }
         ]
       },

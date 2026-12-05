@@ -1,0 +1,224 @@
+{
+  "schema": "entity_image_review.v1",
+  "entities": {
+    "Al Bano": {
+      "canonical_entity_id": "person:al-bano",
+      "article": "Al Bano",
+      "requested": 2,
+      "candidates": [
+        {
+          "file_title": "File:Albano_2014.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Albano_2014.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Albano_2014.jpg",
+          "width": 1402,
+          "height": 1814,
+          "lead": true,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "29da0c9db7b71c88c50bca2677b295a98f1adf8a5aa622b2dd44edf4dea68fe9",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/al-bano/01-Albano_2014.jpg"
+          },
+          "approved": true,
+          "review_note": "identity checked against the article image and the person's known likeness"
+        },
+        {
+          "file_title": "File:Canzonissima 1971 - Albano.png",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Canzonissima_1971_-_Albano.png",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Canzonissima%201971%20-%20Albano.png",
+          "width": 948,
+          "height": 563,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "e923ad2cefc4ba21f86c47de83764b8e8e7e4dc844c60ba3e632bc788638956f",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/al-bano/02-Canzonissima-1971---Albano.png"
+          },
+          "approved": true,
+          "review_note": "identity checked against the article image and the person's known likeness"
+        }
+      ]
+    },
+    "Cristèl Carrisi": {
+      "canonical_entity_id": "person:crist-l-carrisi",
+      "article": "Cristel Carrisi",
+      "requested": 2,
+      "candidates": null
+    },
+    "Fabrizio Frizzi": {
+      "canonical_entity_id": "person:fabrizio-frizzi",
+      "article": "Fabrizio Frizzi",
+      "requested": 2,
+      "candidates": [
+        {
+          "file_title": "File:Fabrizio_Frizzi_2014.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/it/1/1a/Fabrizio_Frizzi_2014.jpg",
+          "source_page_url": "https://it.wikipedia.org/wiki/Fabrizio_Frizzi",
+          "width": 1470,
+          "height": 2040,
+          "lead": true,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "e611c8d04e70e0d83c17ae35dd2b537a5ba2f656eba2c4a0cc14d70e497036e2",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/fabrizio-frizzi/01-Fabrizio_Frizzi_2014.jpg"
+          },
+          "approved": true,
+          "review_note": "identity checked against the article image and the person's known likeness"
+        },
+        {
+          "file_title": "File:Fabrizio Frizzi Rete8 2016.png",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Fabrizio_Frizzi_Rete8_2016.png",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Fabrizio%20Frizzi%20Rete8%202016.png",
+          "width": 800,
+          "height": 800,
+          "lead": false,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "bf991704724f869337a7c11bcd2382f719fe8d19e42fd724443a6dc8e391d98c",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/fabrizio-frizzi/02-Fabrizio-Frizzi-Rete8-2016.png"
+          },
+          "approved": true,
+          "review_note": "identity checked against the article image and the person's known likeness"
+        }
+      ]
+    },
+    "Linda Christian": {
+      "canonical_entity_id": "person:linda-christian",
+      "article": "Linda Christian",
+      "requested": 2,
+      "candidates": [
+        {
+          "file_title": "File:Linda_Christian_1965.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Linda_Christian_1965.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Linda_Christian_1965.jpg",
+          "width": 652,
+          "height": 917,
+          "lead": true,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "e68297b5225347c497620b52a37390c57ab3b214ae242548990bd217ddc6d5a2",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/linda-christian/01-Linda_Christian_1965.jpg"
+          },
+          "approved": true,
+          "review_note": "identity checked against the article image and the person's known likeness"
+        }
+      ]
+    },
+    "Riccardo Fogli": {
+      "canonical_entity_id": "person:riccardo-fogli",
+      "article": "Riccardo Fogli",
+      "requested": 2,
+      "candidates": [
+        {
+          "file_title": "File:Riccardo_Fogli.png",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Riccardo_Fogli.png",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Riccardo_Fogli.png",
+          "width": 1366,
+          "height": 768,
+          "lead": true,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "8cf23d2a2a8090045ceceebd81962e3d9567347d209ffdf2d7b099e5145a50f5",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/riccardo-fogli/01-Riccardo_Fogli.png"
+          },
+          "approved": true,
+          "review_note": "identity checked against the article image and the person's known likeness"
+        }
+      ]
+    },
+    "Romina Power": {
+      "canonical_entity_id": "person:romina-power",
+      "article": "Romina Power",
+      "requested": 2,
+      "candidates": [
+        {
+          "file_title": "File:Romina_Power_1969.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Romina_Power_1969.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Romina_Power_1969.jpg",
+          "width": 699,
+          "height": 1024,
+          "lead": true,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "be767beed151c71a94211ba59c387513cd2e560dc1885968cfd3a8cc77f225cf",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/romina-power/01-Romina_Power_1969.jpg"
+          },
+          "approved": true,
+          "review_note": "identity checked against the article image and the person's known likeness"
+        },
+        {
+          "file_title": "File:Romina and Taryn Power.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Romina_and_Taryn_Power.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Romina%20and%20Taryn%20Power.jpg",
+          "width": 1959,
+          "height": 2301,
+          "lead": false,
+          "name_match": true,
+          "name_leading": false,
+          "sha256": "1cb86894f1f85be827a193f0baba0690f105ada362469e183ada769e44ea5be8",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/romina-power/02-Romina-and-Taryn-Power.jpg"
+          },
+          "approved": false,
+          "review_note": "rejected: does not show the person / not a solo portrait"
+        }
+      ]
+    },
+    "Tyrone Power": {
+      "canonical_entity_id": "person:tyrone-power",
+      "article": "Tyrone Power",
+      "requested": 2,
+      "candidates": null
+    },
+    "Yari Carrisi": {
+      "canonical_entity_id": "person:yari-carrisi",
+      "requested": 2,
+      "candidates": null
+    },
+    "Ylenia Carrisi": {
+      "canonical_entity_id": "person:ylenia-carrisi",
+      "article": "Ylenia Carrisi",
+      "requested": 2,
+      "candidates": [
+        {
+          "file_title": "File:Ylenia_Carrisi_2.0.jpeg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/it/4/4a/Ylenia_Carrisi_2.0.jpeg",
+          "source_page_url": "https://it.wikipedia.org/wiki/Ylenia_Carrisi",
+          "width": 1093,
+          "height": 1424,
+          "lead": true,
+          "name_match": true,
+          "name_leading": true,
+          "sha256": "0aecb03db84d347cda86b6514bfbc0dd08f933e0961c003fcd706c140ef3c720",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/ylenia-carrisi/01-Ylenia_Carrisi_2.0.jpeg"
+          },
+          "approved": true,
+          "review_note": "identity checked against the article image and the person's known likeness"
+        },
+        {
+          "file_title": "File:StCharlesCBDSept2008ClosedHotelFront.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/StCharlesCBDSept2008ClosedHotelFront.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:StCharlesCBDSept2008ClosedHotelFront.jpg",
+          "width": 2816,
+          "height": 2112,
+          "lead": false,
+          "name_match": false,
+          "name_leading": false,
+          "sha256": "b7f8dcbb85b9efbc59c3e721f1165cbefa38e30d98587eee9a6e83bf5aec3b97",
+          "archive": {
+            "local_path": "../ops/assets-store/entities/ylenia-carrisi/02-StCharlesCBDSept2008ClosedHotelFront.jpg"
+          },
+          "approved": false,
+          "review_note": "rejected: does not show the person / not a solo portrait"
+        }
+      ]
+    }
+  }
+}

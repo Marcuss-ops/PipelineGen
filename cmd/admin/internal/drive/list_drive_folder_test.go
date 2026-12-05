@@ -109,6 +109,75 @@ func TestScanFolders_WriterErrorDoesNotCountAsSynced(t *testing.T) {
 	}
 }
 
+// metaDriveReader answers GetFileMeta (the shared stub answers nil) so the
+// root-registration path can be exercised without Drive.
+type metaDriveReader struct {
+	*stubDriveReader
+	meta map[string]*platformdrive.FileMeta
+}
+
+func (m *metaDriveReader) GetFileMeta(_ context.Context, fileID string) (*platformdrive.FileMeta, error) {
+	return m.meta[fileID], nil
+}
+
+func TestScanFolders_SourceOverridePinsWholeSubtree(t *testing.T) {
+	writer := &fakeClipFolderWriter{}
+	scanned, synced, err := scanFolders(context.Background(), scanReader(), writer, "root", "", "stock", true, zap.NewNop())
+	if err != nil {
+		t.Fatalf("scanFolders: %v", err)
+	}
+	if scanned != 3 || synced != 3 {
+		t.Fatalf("scanned/synced = %d/%d, want 3/3", scanned, synced)
+	}
+	// The override replaces the name heuristic at level 1 and is inherited
+	// below it, so a library parked outside the canonical roots is still
+	// cataloged under its real source.
+	if got := rowFor(t, writer, "clips"); got.Source != "stock" {
+		t.Errorf("clips source = %q, want the --source override (stock)", got.Source)
+	}
+	if got := rowFor(t, writer, "stock/cars"); got.Source != "stock" {
+		t.Errorf("stock/cars source = %q, want stock (inherited)", got.Source)
+	}
+}
+
+func TestRegisterScannedRoot_WritesTheScannedFolder(t *testing.T) {
+	reader := &metaDriveReader{
+		stubDriveReader: scanReader(),
+		meta: map[string]*platformdrive.FileMeta{
+			"library-id": {ID: "library-id", Name: "Albano E Romina", WebViewLink: "https://drive.example/folder"},
+		},
+	}
+	writer := &fakeClipFolderWriter{}
+	scanned, synced, err := registerScannedRoot(context.Background(), reader, writer, "library-id", "stock", true, zap.NewNop())
+	if err != nil {
+		t.Fatalf("registerScannedRoot: %v", err)
+	}
+	if scanned != 1 || synced != 1 {
+		t.Fatalf("scanned/synced = %d/%d, want 1/1", scanned, synced)
+	}
+	if len(writer.rows) != 1 {
+		t.Fatalf("writer rows = %d, want 1", len(writer.rows))
+	}
+	row := writer.rows[0]
+	if row.ID != "library-id" || row.Source != "stock" || row.Group != "Albano E Romina" || row.FolderPath != "Albano E Romina" {
+		t.Errorf("root row = %+v, want id/source/group/path of the scanned library", row)
+	}
+}
+
+func TestRegisterScannedRoot_ReadOnlyWritesNothing(t *testing.T) {
+	reader := &metaDriveReader{
+		stubDriveReader: scanReader(),
+		meta:            map[string]*platformdrive.FileMeta{"library-id": {ID: "library-id", Name: "Albano E Romina"}},
+	}
+	scanned, synced, err := registerScannedRoot(context.Background(), reader, nil, "library-id", "stock", false, zap.NewNop())
+	if err != nil {
+		t.Fatalf("registerScannedRoot: %v", err)
+	}
+	if scanned != 1 || synced != 0 {
+		t.Errorf("scanned/synced = %d/%d, want 1/0 for a read-only run", scanned, synced)
+	}
+}
+
 func TestScanFolders_NilReaderFailsClosed(t *testing.T) {
 	if _, _, err := scanFolders(context.Background(), nil, nil, "root", "", "", false, zap.NewNop()); err == nil {
 		t.Fatal("scanFolders with nil reader: expected error, got nil")

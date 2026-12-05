@@ -1,0 +1,71 @@
+{
+  "job": "de_gennaro_quarantine_repair_20261204",
+  "date": "2026-12-04",
+  "command": "pipelinegen-admin text-tracks-backfill --source youtube --languages it,en --asset-ids <csv> --all --apply --json",
+  "scope_assets": 25,
+  "restored_current": 20,
+  "restored_it_ready": 20,
+  "restored_with_cues": 20,
+  "restored_en_ready": 19,
+  "restored_indexed": 20,
+  "restored_in_search_text": 20,
+  "requarantined_known_mis_transcription": [
+    "yt_Qjvt-waE_go_0_4_v1",
+    "yt_Qjvt-waE_go_20_24_v1",
+    "yt_Qjvt-waE_go_24_28_v1",
+    "yt_h3DQGJ1AfR0_1848_1852_v1"
+  ],
+  "blocked": {
+    "asset_id": "yt_h3DQGJ1AfR0_1852_1856_v1",
+    "reason": "Drive Whisper forced it returned empty text; YouTube only English; guard refused mismatched source"
+  },
+  "en_missing": [
+    "yt_Qjvt-waE_go_12_16_v1"
+  ],
+  "text_identical_to_quarantined": 16,
+  "text_changed_language_fixed": 4,
+  "reports": [
+    "pilot.json",
+    "pilot-b.json",
+    "repair.json",
+    "retry-1852.json",
+    "pilot.log",
+    "repair.log"
+  ],
+  "search_text_rebuild": {
+    "script": "scripts/ops/rebuild_search_text",
+    "assets": 4,
+    "changed": 4,
+    "reindex_requests": 6,
+    "false_strings_after": 0,
+    "metadata_corrected": [
+      "yt_Qjvt-waE_go_0_4_v1",
+      "yt_h3DQGJ1AfR0_1848_1852_v1"
+    ],
+    "metadata_correction": "mentioned_people: Michela Greco -> Michele Greco; removed P. Duttonini",
+    "ann_false_phrase_target_hits": 0,
+    "reports": [
+      "rebuild_search_text.log",
+      "metadata_before.csv"
+    ]
+  },
+  "entity_audit": {
+    "scope_assets": 368,
+    "with_current_transcript": 320,
+    "distinct_entities": 230,
+    "entries": 395,
+    "speaker_labels": 74,
+    "asr_variants": 23,
+    "asr_variant_assets": 32,
+    "metadata_only_false": [
+      "Salvatore Borsigino",
+      "Salvatore Borsignola"
+    ],
+    "speaker_false_names": 0,
+    "reports": [
+      "entity-audit.md",
+      "entity-audit-variants.csv",
+      "entity-audit.json"
+    ]
+  }
+}

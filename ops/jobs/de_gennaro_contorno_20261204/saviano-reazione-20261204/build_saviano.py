@@ -5,7 +5,12 @@ Shape: 5 intro excerpts (9 s), 16 archive beats + 16 spoken micro-descriptions
 (25 words), 18 epilogue parts (150 words, min 80, max 200), 12 s silent outro.
 The 18 epilogue parts are bound to 18 different indexed 4 s clips from the De
 Gennaro stock folder. A folder-only stock pool was rejected after the remote
-Master picked an unindexed Drive file (ticket 50).
+Master picked an unindexed Drive file (ticket 50); the preflight now fails such
+a pool before submit (tickets 50/54).
+
+source_text holds FACTS only; the editorial constraints live in `style`
+(ticket 53). Imperative briefs were echoed as prose by gemma4:e4b, and a ~25
+word brief could not reach the 150-word target without method talk.
 
 Run: python3 build_saviano.py
 """
@@ -135,25 +140,30 @@ CLIPS = [
 OUTRO = "yt_THUUsopcG8Q_3074_3088_v1"
 EPILOGUE_WORDS = (150, 80, 200)
 
+# Ticket 53: source_text carries FACTS only. The editorial constraints live in
+# STYLE (system-like guidance), because imperative briefs were echoed as prose
+# ("La narrazione deve...", "Non si deve mai...") by gemma4:e4b. Every line
+# below restates facts already present in the payload sources; nothing is
+# invented.
 EPILOGUE = [
-    ("Epilogo 1/18 — Cosa sono davvero i 'nuovi video'", "Chiarisci che non esiste alcun video di Totuccio Contorno che uccide Gianni De Gennaro: i materiali richiamati dal titolo sono atti, intercettazioni, documenti e analisi giornalistiche. Spiega perché il titolo è una formula editoriale. Scrivi circa 150 parole."),
-    ("Epilogo 2/18 — Chi è Saviano e che cosa può affermare", "Presenta Roberto Saviano come giornalista e scrittore, non come inquirente o testimone diretto. Le sue ricostruzioni sul caso De Gennaro sono analisi e opinioni, non sentenze. Attribuisci ogni tesi a lui. Scrivi circa 150 parole."),
-    ("Epilogo 3/18 — La morte di De Gennaro", "Ricostruisci soltanto ciò che le fonti attestano: De Gennaro è morto il 21 novembre 2026 nella sua tenuta in Maremma, in circostanze descritte dalle autorità come suicidio. Non collocare la morte in ospedale e non inventare dettagli. Scrivi circa 150 parole."),
-    ("Epilogo 4/18 — L'inchiesta di Caltanissetta", "Spiega il procedimento di Caltanissetta per depistaggio aggravato in relazione a via D'Amelio. Distingui le accuse della Procura dalle decisioni del GIP e dalle sentenze. Le accuse non sono prove. Scrivi circa 150 parole."),
-    ("Epilogo 5/18 — Il ruolo di Contorno", "Chiarisci chi era Salvatore Totuccio Contorno: un pentito ascoltato al maxiprocesso, arrestato nel 1989 a San Nicola l'Arena per un covo armato, non per l'omicidio di De Gennaro. Non attribuirgli un ruolo che le fonti non provano. Scrivi circa 150 parole."),
-    ("Epilogo 6/18 — Intercettazioni e documenti, non riprese", "Spiega che i 'nuovi video' sono in realtà intercettazioni ambientali, verbali, documenti e servizi giornalistici. Non sono la registrazione di un omicidio. Questa distinzione è il centro editoriale del video. Scrivi circa 150 parole."),
-    ("Epilogo 7/18 — La tesi sul deep state", "Esponi la lettura di Saviano sulle guerre tra apparati, sui ricatti e sul peso dell'economia mafiosa. È una tesi giornalistica, non un accertamento giudiziario. Attribuiscila a lui e non presentarla come fatto. Scrivi circa 150 parole."),
-    ("Epilogo 8/18 — La distruzione delle carte", "Riassumi l'ipotesi dei PM secondo cui De Gennaro avrebbe distrutto documenti e condizionato Contorno. Distingui l'ipotesi investigativa da ciò che un giudice ha accertato. Scrivi circa 150 parole."),
-    ("Epilogo 9/18 — Il pranzo con Prestipino", "Ricostruisci il pranzo dell'aprile 2025 in cui il magistrato Michele Prestipino avrebbe rivelato a De Gennaro e Gratteri le indagini riservate. Attribuisci la ricostruzione alle fonti e non aggiungere dettagli. Scrivi circa 150 parole."),
-    ("Epilogo 10/18 — La faida tra Polizia e ROS", "Spiega il contesto storico del conflitto tra la Polizia di De Gennaro e i Carabinieri del ROS di Mario Mori. È un contesto, non la prova di un complotto. Scrivi circa 150 parole."),
-    ("Epilogo 11/18 — Potere, Ponte e conflitti di interesse", "Esponi la tesi di Saviano sulla rete di potere attorno a De Gennaro, dal ruolo in Eurolink per il Ponte sullo Stretto ai rapporti con le istituzioni. Distingui analisi e accuse. Scrivi circa 150 parole."),
-    ("Epilogo 12/18 — I giornalisti e la narrazione", "Riassumi la tesi secondo cui De Gennaro avrebbe gestito per decenni i rapporti con i giornalisti orientando le narrazioni. È una ricostruzione attribuita, non una confessione. Scrivi circa 150 parole."),
-    ("Epilogo 13/18 — La parabola di De Gennaro", "Ricostruisci la carriera di De Gennaro dal Nucleo Anticrimine alla DIA, alla guida della Polizia e dei servizi, fino al G8 di Genova. Ricorda anche le assoluzioni e le ombre che restano. Scrivi circa 150 parole."),
-    ("Epilogo 14/18 — Il vuoto probatorio", "Spiega perché giornalisti, avvocati e lo stesso GIP hanno parlato di un vuoto probatorio: l'inchiesta non dimostra il nesso tra il 1989 e il 1992. Non colmare quel vuoto con ipotesi. Scrivi circa 150 parole."),
-    ("Epilogo 15/18 — Il titolo e la responsabilità editoriale", "Chiarisci che 'Saviano reagisce' è una formula editoriale: nel materiale disponibile non risulta una reazione registrata di Saviano ai nuovi video di Contorno. Spiega come il video usa invece la sua analisi del caso. Scrivi circa 150 parole."),
-    ("Epilogo 16/18 — 'Contorno che uccide': ciò che il titolo non può dire", "Ripeti con chiarezza che non esiste un video di Contorno mentre uccide De Gennaro e che nessuna fonte lo sostiene. Spiega perché il titolo è provocatorio e perché la narrazione non deve trasformarlo in un fatto. Scrivi circa 150 parole."),
-    ("Epilogo 17/18 — Ciò che resta non accertato", "Elenca gli elementi che restano non accertati: la dinamica esatta della morte, eventuali mandanti, i retroscena e il nesso con le stragi. Non riempire le lacune con congetture. Scrivi circa 150 parole."),
-    ("Epilogo 18/18 — Conclusione sobria", "Chiudi distinguendo fatti documentati, atti giudiziari, intercettazioni e opinioni giornalistiche. Evita insinuazioni e non lanciare un nuovo gancio. Scrivi circa 150 parole."),
+    ("Epilogo 1/18 — Cosa sono davvero i 'nuovi video'", "Non esiste alcun video di Totuccio Contorno che uccide Gianni De Gennaro. I materiali richiamati dal titolo sono atti giudiziari, intercettazioni ambientali, verbali, documenti e analisi giornalistiche. Il titolo del video è una formula editoriale, non un fatto accertato."),
+    ("Epilogo 2/18 — Chi è Saviano e che cosa può affermare", "Roberto Saviano è un giornalista e scrittore, non un inquirente né un testimone diretto. Le sue ricostruzioni sul caso De Gennaro sono analisi e opinioni, non sentenze. Il materiale disponibile è un approfondimento sul caso, non una reazione registrata ai nuovi video di Contorno. Ogni tesi è attribuita a lui."),
+    ("Epilogo 3/18 — La morte di De Gennaro", "Gianni De Gennaro è morto il 21 novembre 2026 nella sua tenuta in Maremma, in circostanze descritte dalle autorità come suicidio. La Procura di Caltanissetta lo indagava per depistaggio aggravato in relazione alla strage di via D'Amelio. Il GIP aveva respinto la richiesta di domiciliari. Le fonti non collocano la morte in ospedale."),
+    ("Epilogo 4/18 — L'inchiesta di Caltanissetta", "La Procura di Caltanissetta indagava De Gennaro per depistaggio aggravato in relazione a via D'Amelio. Il procedimento distingue le accuse dei magistrati dalle decisioni del GIP e dalle sentenze. Le accuse della Procura non sono prove. Il GIP aveva respinto la richiesta di domiciliari."),
+    ("Epilogo 5/18 — Il ruolo di Contorno", "Salvatore Totuccio Contorno è un pentito ascoltato al maxiprocesso. Fu arrestato nel 1989 a San Nicola l'Arena per un covo armato, non per l'omicidio di De Gennaro. Le fonti non gli attribuiscono un ruolo nell'omicidio. La sua vicenda si intreccia con le indagini sulla morte di De Gennaro."),
+    ("Epilogo 6/18 — Intercettazioni e documenti, non riprese", "I 'nuovi video' del caso sono intercettazioni ambientali, verbali, documenti e servizi giornalistici, non la registrazione di un omicidio. La distinzione tra materiali audio-documentali e riprese è il centro editoriale del video. Il titolo evoca immagini che il materiale non contiene."),
+    ("Epilogo 7/18 — La tesi sul deep state", "Saviano legge la vicenda come intreccio di guerre tra apparati, ricatti e peso dell'economia mafiosa. È una tesi giornalistica, non un accertamento giudiziario. La ricostruzione è attribuita a lui e distinta dalle decisioni dei giudici."),
+    ("Epilogo 8/18 — La distruzione delle carte", "I pubblici ministeri ipotizzano che De Gennaro abbia distrutto documenti e condizionato Contorno. È un'ipotesi investigativa, non un fatto accertato da un giudice. L'ipotesi resta distinta dalle prove e dalle sentenze."),
+    ("Epilogo 9/18 — Il pranzo con Prestipino", "Nell'aprile 2025, secondo le fonti, il magistrato Michele Prestipino avrebbe rivelato a De Gennaro e a Gratteri indagini riservate durante un pranzo. La ricostruzione è attribuita e riguarda il contenuto di quelle conversazioni. Il quadro probatorio resta oggetto di valutazione."),
+    ("Epilogo 10/18 — La faida tra Polizia e ROS", "Il caso si inserisce nel conflitto storico tra la Polizia guidata da De Gennaro e i Carabinieri del ROS di Mario Mori. È un contesto politico-istituzionale, non la prova di un complotto. Il conflitto accompagna la vicenda per decenni."),
+    ("Epilogo 11/18 — Potere, Ponte e conflitti di interesse", "Saviano collega De Gennaro al ruolo in Eurolink per il Ponte sullo Stretto e ai rapporti con le istituzioni. Sono analisi e accuse, non fatti accertati. Il tema dei conflitti di interesse attraversa la sua ricostruzione."),
+    ("Epilogo 12/18 — I giornalisti e la narrazione", "Secondo la tesi riportata, De Gennaro avrebbe gestito per decenni i rapporti con i giornalisti orientando le narrazioni. È una ricostruzione attribuita, non una confessione. La tesi riguarda il modo in cui un uomo delle istituzioni costruisce la propria immagine pubblica."),
+    ("Epilogo 13/18 — La parabola di De Gennaro", "De Gennaro ha attraversato il Nucleo Anticrimine, la DIA, la guida della Polizia e dei servizi, fino al G8 di Genova. La sua parabola comprende assoluzioni e ombre che restano aperte. Il suo nome torna al centro del dibattito pubblico dopo la morte del 21 novembre 2026."),
+    ("Epilogo 14/18 — Il vuoto probatorio", "Giornalisti, avvocati e lo stesso GIP hanno parlato di un vuoto probatorio: l'inchiesta non dimostra il nesso tra il 1989 e il 1992. Il vuoto riguarda il collegamento tra l'arresto di Contorno e la strage di via D'Amelio. Le lacune non vengono colmate da ipotesi."),
+    ("Epilogo 15/18 — Il titolo e la responsabilità editoriale", "'Saviano reagisce' è una formula editoriale: nel materiale disponibile non risulta una reazione registrata di Saviano ai nuovi video di Contorno. Il video usa invece la sua analisi del caso De Gennaro. La distinzione tra reazione e analisi è il punto editoriale."),
+    ("Epilogo 16/18 — 'Contorno che uccide': ciò che il titolo non può dire", "Non esiste un video di Contorno mentre uccide De Gennaro e nessuna fonte lo sostiene. Il titolo è provocatorio e non corrisponde al materiale disponibile."),
+    ("Epilogo 17/18 — Ciò che resta non accertato", "Restano non accertati la dinamica esatta della morte, eventuali mandanti, i retroscena e il nesso con le stragi. Le fonti disponibili non colmano queste lacune. Le domande aperte restano tali."),
+    ("Epilogo 18/18 — Conclusione sobria", "Il video distingue fatti documentati, atti giudiziari, intercettazioni e opinioni giornalistiche. La chiusura resta sobria e non apre un nuovo gancio. Il caso De Gennaro resta aperto su più fronti."),
 ]
 
 
@@ -231,7 +241,11 @@ def build_payload() -> dict:
             "nella tenuta in Maremma, in circostanze descritte come suicidio. Le accuse "
             "della Procura non sono prove. Dopo le clip inserisci soltanto in chiusura "
             "l'epilogo lungo, in diciotto parti consecutive, orale e senza ripetere la "
-            "cronologia."
+            "cronologia. Vincoli validi per ogni segmento, da non citare e non "
+            "parafrasare nel parlato: non parlare della narrazione, del titolo, delle "
+            "istruzioni o del conteggio delle parole; non trasformare un'ipotesi, "
+            "un'accusa o un'opinione in un fatto; non inventare reazioni, luoghi o "
+            "dettagli non documentati. Il parlato racconta soltanto i fatti."
         ),
         "source": {
             "type": "clips", "topic": TITLE, "source_text": SOURCE_BRIEF,

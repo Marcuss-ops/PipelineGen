@@ -1,0 +1,33 @@
+{
+  "drive_file_id": "1rFBJwdESremCYyks_jjlNvFuAJLqpBga",
+  "name": "Cristel Carrisi: \"Non parlo con mio padre Al Bano da mesi\" - La volta buona 12/10/2026 — hook 01",
+  "description": "Clip editoriale estratto da «Cristel Carrisi: \"Non parlo con mio padre Al Bano da mesi\" - La volta buona 12/10/2026» (canale Rai, https://www.youtube.com/watch?v=EobNQ1w5Zw8): intervista a Cristel Carrisi sul rapporto con il padre Al Bano, hook 01 del montaggio. Materiale di repertorio su Al Bano e Romina Power per la narrazione e il montaggio.",
+  "tags": [
+    "EobNQ1w5Zw8",
+    "al_bano",
+    "al_bano_romina_power",
+    "clip_editoriale",
+    "cristel_carrisi",
+    "hook",
+    "hook_01",
+    "intervista",
+    "la_volta_buona",
+    "rai"
+  ],
+  "source": "youtube",
+  "category": "clips",
+  "group": "albano_romina_power",
+  "local_subdir": "clips/albano_romina_power/EobNQ1w5Zw8",
+  "metadata": {
+    "content_type": "editorial_clip",
+    "clip_kind": "hook",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "EobNQ1w5Zw8",
+    "source_video_title": "Cristel Carrisi: \"Non parlo con mio padre Al Bano da mesi\" - La volta buona 12/10/2026",
+    "source_channel": "Rai",
+    "source_url": "https://www.youtube.com/watch?v=EobNQ1w5Zw8",
+    "clip_index": "01",
+    "drive_folder": "Clips/Saggezza/Albano Romina Power",
+    "drive_bytes": "20194023"
+  }
+}

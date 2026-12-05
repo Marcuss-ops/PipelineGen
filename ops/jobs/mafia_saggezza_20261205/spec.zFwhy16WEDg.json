@@ -1,0 +1,162 @@
+{
+  "video_id": "zFwhy16WEDg",
+  "title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+  "channel": "iMiTV Italia",
+  "duration_seconds": 3922,
+  "folder_id": "1OL17zOidQ-2o0WLXfXyEVBn_uGrsKp99",
+  "folder_path": "Clips/Saggezza/Mafia",
+  "clips": [
+    {
+      "clip_id": 1,
+      "kind": "hook",
+      "start": "00:00",
+      "end": "00:14",
+      "name": "Hook - La tesi shock su Bossetti e Yara Gambirasio",
+      "summary": "Carlo Taormina apre l'intervista affermando che Massimo Bossetti ha ragione a sostenere di non aver ucciso Yara Gambirasio."
+    },
+    {
+      "clip_id": 2,
+      "kind": "hook",
+      "start": "00:36",
+      "end": "00:48",
+      "name": "Hook - Rapporti tra capi mafia e istituzioni",
+      "summary": "L'avvocato rivela di aver sempre riscontrato collegamenti con i vertici dello Stato in tutti i processi in cui ha difeso boss mafiosi."
+    },
+    {
+      "clip_id": 3,
+      "kind": "hook",
+      "start": "08:04",
+      "end": "08:18",
+      "name": "Hook - Ingiustizia nel delitto di Cogne",
+      "summary": "Taormina dichiara nettamente che nel caso di Cogne non è stata fatta giustizia nei confronti di Annamaria Franzoni."
+    },
+    {
+      "clip_id": 4,
+      "kind": "hook",
+      "start": "33:28",
+      "end": "33:41",
+      "name": "Hook - Gli accordi necessari tra governo e criminalità",
+      "summary": "Secondo il penalista, un governo non può fare a meno di avere contatti e stringere accordi con la criminalità organizzata."
+    },
+    {
+      "clip_id": 5,
+      "kind": "hook",
+      "start": "37:12",
+      "end": "37:26",
+      "name": "Hook - Narcotraffico e bilancio dello Stato",
+      "summary": "Taormina sostiene che i proventi del traffico di droga rappresentino una quota rilevante che sostiene i conti e l'economia del Paese."
+    },
+    {
+      "clip_id": 6,
+      "kind": "clip",
+      "start": "02:40",
+      "end": "03:26",
+      "name": "L'esperienza politica accanto a Silvio Berlusconi",
+      "summary": "Taormina ripercorre il suo stretto rapporto con Silvio Berlusconi, spiegando come in politica, a differenza delle aule di tribunale, non esistano regole."
+    },
+    {
+      "clip_id": 7,
+      "kind": "clip",
+      "start": "08:04",
+      "end": "09:01",
+      "name": "Il caso Cogne e lo scarto dei 10 minuti",
+      "summary": "Analisi tecnica della condanna di Annamaria Franzoni, basata secondo il suo ex legale su una modifica di dieci minuti nell'orario della morte del piccolo Samuele."
+    },
+    {
+      "clip_id": 8,
+      "kind": "clip",
+      "start": "11:13",
+      "end": "12:10",
+      "name": "Il ruolo mediatico del RIS e di Luciano Garofano",
+      "summary": "L'avvocato critica l'onnipresenza televisiva dell'ex comandante del RIS Luciano Garofano durante il processo di Cogne e la sua influenza sui giudici popolari."
+    },
+    {
+      "clip_id": 9,
+      "kind": "clip",
+      "start": "18:02",
+      "end": "19:00",
+      "name": "Caso Yara: il DNA nucleare e lo scontro con Salvagni",
+      "summary": "Pur riconoscendo l'impegno dell'avvocato Salvagni, Taormina definisce insuperabile la prova del DNA nucleare di Bossetti."
+    },
+    {
+      "clip_id": 10,
+      "kind": "clip",
+      "start": "19:00",
+      "end": "20:00",
+      "name": "La riqualificazione del reato: morte per abbandono",
+      "summary": "Taormina espone la sua linea difensiva alternativa: Yara non sarebbe stata uccisa sul colpo ma sarebbe morta dissanguata dopo l'abbandono, escludendo così l'ergastolo."
+    },
+    {
+      "clip_id": 11,
+      "kind": "clip",
+      "start": "27:55",
+      "end": "28:55",
+      "name": "Intelligenza artificiale nei tribunali e divieti normativi",
+      "summary": "Critica alle norme che limitano l'uso dell'intelligenza artificiale per giudici e avvocati, proponendo invece l'obbligo di trasparenza sul suo impiego."
+    },
+    {
+      "clip_id": 12,
+      "kind": "clip",
+      "start": "30:13",
+      "end": "31:13",
+      "name": "Giulio Andreotti, la Democrazia Cristiana e i rapporti con la mafia",
+      "summary": "Riflessione sulla sentenza Andreotti e sulla continuità storica dei legami tra potere politico, finanza e criminalità organizzata."
+    },
+    {
+      "clip_id": 13,
+      "kind": "clip",
+      "start": "33:28",
+      "end": "34:28",
+      "name": "La convivenza tra istituzioni, forze dell'ordine e boss mafiosi",
+      "summary": "Taormina afferma che storici vertici delle forze dell'ordine e del governo mantenevano contatti con i boss per garantire l'ordine pubblico."
+    },
+    {
+      "clip_id": 14,
+      "kind": "clip",
+      "start": "36:05",
+      "end": "37:05",
+      "name": "L'ingresso incontrastato della droga e il silenzio dell'intelligence",
+      "summary": "Domanda provocatoria sul perché apparati investigativi e di intelligence d'eccellenza non fermino l'ingresso di tonnellate di stupefacenti in Italia."
+    },
+    {
+      "clip_id": 15,
+      "kind": "clip",
+      "start": "41:55",
+      "end": "42:44",
+      "name": "Il cartello tra Mafia, 'Ndrangheta e Camorra nel Nord Italia",
+      "summary": "Secondo l'avvocato le tre grandi organizzazioni mafiose hanno formato un cartello unico colonizzando l'economia del Centro e del Nord Italia."
+    },
+    {
+      "clip_id": 16,
+      "kind": "clip",
+      "start": "44:34",
+      "end": "45:34",
+      "name": "I tentativi di corruzione all'Ucciardone durante il Maxiprocesso",
+      "summary": "Ricordo delle difese dei boss al carcere dell'Ucciardone e della regola aurea per evitare il ricatto mafioso: rifiutare favori e pagamenti fuori parcella."
+    },
+    {
+      "clip_id": 17,
+      "kind": "clip",
+      "start": "53:03",
+      "end": "54:03",
+      "name": "Il caso Fabrizio Corona e Alfonso Signorini",
+      "summary": "Valutazione giuridica sulla vicenda Corona-Signorini: Taormina esclude l'ipotesi estorsiva e attacca le dinamiche del mondo televisivo."
+    },
+    {
+      "clip_id": 18,
+      "kind": "clip",
+      "start": "59:28",
+      "end": "01:00:28",
+      "name": "Calciopoli, Varopoli e la riforma della classe arbitrale",
+      "summary": "Dall'esperienza di Calciopoli all'attualità arbitrale, il giurista chiede un organismo completamente indipendente dalla FIGC per gestire gli arbitri."
+    },
+    {
+      "clip_id": 19,
+      "kind": "clip",
+      "start": "01:02:39",
+      "end": "01:03:39",
+      "name": "La burocratizzazione della giustizia e i processi telematici",
+      "summary": "Critica finale alla digitalizzazione dei processi che ha svuotato le aule di giustizia, trasformando i magistrati in burocrati lontani dagli imputati."
+    }
+  ]
+}

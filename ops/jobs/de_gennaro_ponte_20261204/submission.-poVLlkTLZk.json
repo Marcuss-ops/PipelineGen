@@ -1,0 +1,203 @@
+{
+  "video_id": "-poVLlkTLZk",
+  "job_id": "job_1796411585591950113_0f432da6",
+  "requested": 13,
+  "ack": {
+    "job_id": {
+      "id": "job_1796411585591950113_0f432da6",
+      "type": "youtube_clip.extract",
+      "status": "QUEUED",
+      "priority": 0,
+      "payload": {
+        "concurrency": 3,
+        "destination": {
+          "create_subfolder": false,
+          "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"
+        },
+        "force_keyframes": true,
+        "keep_audio": true,
+        "segments": [
+          {
+            "category": "hook_15s",
+            "end": "00:00:55",
+            "hook": "Carofiglio esprime perplessità sulla richiesta di misura cautelare dei PM, scritta al condizionale invece che all'indicativo.",
+            "name": "Hook: Perplessità sulla richiesta di misura cautelare",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:00:41",
+            "summary": "Carofiglio esprime perplessità sulla richiesta di misura cautelare dei PM, scritta al condizionale invece che all'indicativo.",
+            "topics": [
+              "Perplessità sulla richiesta di misura cautelare",
+              "Gianrico Carofiglio misura cautelare Gianni De Gennaro richiesta pubblico ministero perplessità"
+            ]
+          },
+          {
+            "category": "hook_15s",
+            "end": "00:02:04",
+            "hook": "Il GIP esclude indizi sufficienti sul depistaggio, ma conferma l'esistenza di zone di opacità su ciò che veniva nascosto.",
+            "name": "Hook: Le zone di opacità evidenziate dal GIP",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:01:49",
+            "summary": "Il GIP esclude indizi sufficienti sul depistaggio, ma conferma l'esistenza di zone di opacità su ciò che veniva nascosto.",
+            "topics": [
+              "Le zone di opacità evidenziate dal GIP",
+              "GIP indagine depistaggio zone opacità segreti Gianni De Gennaro"
+            ]
+          },
+          {
+            "category": "hook_15s",
+            "end": "00:02:38",
+            "hook": "Secondo Carofiglio, De Gennaro non era coinvolto nel depistaggio di Via D'Amelio, già attribuito con sentenza definitiva al gruppo di La Barbera.",
+            "name": "Hook: L'esclusione del coinvolgimento nel depistaggio di Via D'Amelio",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:02:23",
+            "summary": "Secondo Carofiglio, De Gennaro non era coinvolto nel depistaggio di Via D'Amelio, già attribuito con sentenza definitiva al gruppo di La Barbera.",
+            "topics": [
+              "L'esclusione del coinvolgimento nel depistaggio di Via D'Amelio",
+              "Gianni De Gennaro depistaggio strage Via D'Amelio sentenze passate in giudicato Arnaldo La Barbera"
+            ]
+          },
+          {
+            "category": "hook_15s",
+            "end": "00:03:20",
+            "hook": "La reale preoccupazione sulle possibili rivelazioni dell'ex pentito Contorno riguardava probabilmente fatti precedenti alle stragi del 1992.",
+            "name": "Hook: Il vero timore legato al pentito Contorno",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:03:05",
+            "summary": "La reale preoccupazione sulle possibili rivelazioni dell'ex pentito Contorno riguardava probabilmente fatti precedenti alle stragi del 1992.",
+            "topics": [
+              "Il vero timore legato al pentito Contorno",
+              "Salvatore Contorno pentito mafia preoccupazione fatti precedenti stragi"
+            ]
+          },
+          {
+            "category": "hook_15s",
+            "end": "00:07:31",
+            "hook": "Carofiglio ricorda come in passato alcuni investigatori, mossi dall'entusiasmo, si siano fatti manipolare dai collaboratori di giustizia.",
+            "name": "Hook: La manipolazione degli investigatori da parte dei pentiti",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:07:16",
+            "summary": "Carofiglio ricorda come in passato alcuni investigatori, mossi dall'entusiasmo, si siano fatti manipolare dai collaboratori di giustizia.",
+            "topics": [
+              "La manipolazione degli investigatori da parte dei pentiti",
+              "collaboratori giustizia pentiti manipolazione investigatori gestione dichiarazioni"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:01:21",
+            "name": "Analisi tecnica della richiesta dei PM e del provvedimento del GIP",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:00:23",
+            "summary": "Carofiglio giudica l'indagine condotta con professionalità, ma critica la richiesta cautelare dei PM per l'uso eccessivo del condizionale in una fase avanzata, elogiando invece la solidità tecnica dell'ordinanza del GIP.",
+            "topics": [
+              "Analisi tecnica della richiesta dei PM e del provvedimento del GIP",
+              "Gianrico Carofiglio Marco Travaglio richiesta misura cautelare PM GIP modo condizionale indagine"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:02:49",
+            "name": "Zone di opacità e depistaggio di Via D'Amelio",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:01:49",
+            "summary": "Pur riconoscendo le zone di opacità evidenziate dal giudice, Carofiglio ritiene improbabile un coinvolgimento di De Gennaro nel depistaggio di Via D'Amelio, già imputato definitivamente al gruppo di Arnaldo La Barbera.",
+            "topics": [
+              "Zone di opacità e depistaggio di Via D'Amelio",
+              "GIP depistaggio Via D'Amelio Gianni De Gennaro Arnaldo La Barbera sentenze passate in giudicato"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:03:44",
+            "name": "I rapporti con La Barbera, il caso Contorno e il 'deep state'",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:02:49",
+            "summary": "I legami con La Barbera e il timore per le dichiarazioni di Totuccio Contorno rimandano a vicende precedenti alle stragi; Carofiglio evita però di interpretare le ultime parole di De Gennaro prima del suicidio.",
+            "topics": [
+              "I rapporti con La Barbera, il caso Contorno e il 'deep state'",
+              "Arnaldo La Barbera Gianni De Gennaro Salvatore Contorno pentito deep state"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:05:32",
+            "name": "Le luci dell'antimafia e le ombre del G8 di Genova",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:04:32",
+            "summary": "Bilancio della figura di De Gennaro: fondamentale nella sconfitta dei Corleonesi, ma segnato dalle zone grigie del G8 di Genova, vicenda da cui uscì assolto in Cassazione solo in punta di diritto.",
+            "topics": [
+              "Le luci dell'antimafia e le ombre del G8 di Genova",
+              "Gianni De Gennaro Cosa Nostra Corleonesi G8 Genova Scuola Diaz Cassazione"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:07:16",
+            "name": "La stagione delle stragi e la gestione dei collaboratori di giustizia",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:06:16",
+            "summary": "Carofiglio rievoca il clima degli anni delle stragi mafiose, spiegando come l'urgenza di contrastare l'attacco allo Stato abbia talvolta ridotto il rigore nella gestione dei collaboratori di giustizia.",
+            "topics": [
+              "La stagione delle stragi e la gestione dei collaboratori di giustizia",
+              "collaboratori giustizia magistrati poliziotti Cosa Nostra missione antimafia"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:08:15",
+            "name": "Il rischio di manipolazione tra investigatori e pentiti",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:07:16",
+            "summary": "Sulla base della propria esperienza con decine di pentiti, l'ex magistrato spiega come alcuni collaboratori abbiano cercato di sfruttare la propria posizione arrivando a condizionare gli stessi investigatori.",
+            "topics": [
+              "Il rischio di manipolazione tra investigatori e pentiti",
+              "collaboratori giustizia pentiti benefici legge manipolazione investigatori"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:09:30",
+            "name": "Il dibattito sul riarmo dell'Ucraina e il futuro del Campo Largo",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:08:30",
+            "summary": "Spostandosi sull'attualità politica, Carofiglio analizza le divisioni tra M5S, AVS e PD sull'invio di armi all'Ucraina, sostenendo che tali divergenze non comprometteranno l'alleanza progressista.",
+            "topics": [
+              "Il dibattito sul riarmo dell'Ucraina e il futuro del Campo Largo",
+              "Ucraina riarmo diplomazia Movimento 5 Stelle AVS Partito Democratico Campo Largo"
+            ]
+          },
+          {
+            "category": "inchiesta",
+            "end": "00:11:12",
+            "name": "Ucraina, Zelensky e la necessità di uno scenario diplomatico concreto",
+            "source_title": "Carofiglio sul caso De Gennaro: \"Emergono zone di opacità. Non sappiamo cosa nascondessero\"",
+            "start": "00:10:12",
+            "summary": "Pur riconoscendo le opacità nella gestione dei fondi e del conflitto, Carofiglio distingue tra Zelensky e il popolo ucraino invaso, chiedendo proposte diplomatiche concrete oltre gli slogan.",
+            "topics": [
+              "Ucraina, Zelensky e la necessità di uno scenario diplomatico concreto",
+              "Ucraina Volodymyr Zelensky invasione russa soluzione diplomatica guerra"
+            ]
+          }
+        ],
+        "strategy": "verify",
+        "url": "https://www.youtube.com/watch?v=-poVLlkTLZk",
+        "write_summary": true
+      },
+      "progress": 0,
+      "retry_count": 0,
+      "max_retries": 2,
+      "revision": 0,
+      "correlation_id": "20261204-191305-b8e43ca90cfdf37f",
+      "created_at": "2026-12-04T19:13:05.591776254Z",
+      "updated_at": "2026-12-04T19:13:05.591776254Z",
+      "scheduling": {
+        "job_type": "youtube_clip.extract",
+        "available_at": "2026-12-04T19:13:05.591776254Z",
+        "priority": 0
+      },
+      "root_job_id": "job_1796411585591950113_0f432da6"
+    },
+    "message": "YouTube clip extraction job enqueued.",
+    "ok": true
+  }
+}

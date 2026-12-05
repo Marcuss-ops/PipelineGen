@@ -1,6 +1,6 @@
 # V10 arresto: segmento 15 non supera la validazione del testo
 
-**Status:** OPEN — generazione script fallita
+**Status:** SUPERSEDED — validazione del paragrafo indurita; v2e e trilogia consegnati.
 **Priority:** P1
 **Area:** Script generation / validazione segmenti
 **Observed:** 2026-12-04

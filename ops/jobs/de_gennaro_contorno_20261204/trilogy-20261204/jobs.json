@@ -1,33 +1,100 @@
 {
-  "submitted_at": "2026-12-04T17:02:00Z",
-  "server_commit": "7addd0c25",
+  "submitted_at": "2026-12-04T19:19:00Z",
+  "server_commit": "7def5eb0e",
+  "server_binary_sha256": "9f70c0401e6316a7920196e98a9da53d6cac734a27d8a440b42fb16a6437acc8",
+  "runtime_config": {
+    "VELOX_VOICEOVER_TTS_CHUNK_TIMEOUT_SEC": 90,
+    "systemd_dropin": "/etc/systemd/system/pipelinegen.service.d/tts-chunk-timeout.conf",
+    "fixed_media_render_window": "MaxDurationMS = clip playback window (ticket 41)",
+    "final_job_fixed_window": "requested window clamped to FixedPlayback per clip (ticket 41 follow-up)",
+    "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+  },
   "jobs": [
     {
       "video": "v1",
       "title": "Nuovi video rivelano gli Ultimi Momenti di De Gennaro in Ospedale",
       "project": "de-gennaro-ultimi-momenti-20261204",
-      "job_id": "job_1796403360911876426_ff973d51",
-      "idempotency_key": "de-gennaro-ultimi-momenti-20261204-v1",
-      "submit_status": "QUEUED",
-      "submit_stage": "NORMALIZING"
+      "job_id": "job_1796411968558849177_aea3a68d",
+      "idempotency_key": "de-gennaro-ultimi-momenti-20261204-v9",
+      "status": "SUCCEEDED",
+      "duration_ms": 2199136,
+      "duration": "36:39",
+      "drive_file_id": "1zS94tIHmIu9JXLuJWCzku_GNt3u0T5RQ",
+      "drive_link": "https://drive.google.com/file/d/1zS94tIHmIu9JXLuJWCzku_GNt3u0T5RQ/view",
+      "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+      "drive_publication": "published"
     },
     {
       "video": "v2",
       "title": "Nuovi Video di Totuccio Contorno Mentre Uccide De Gennaro CAMBIANO TUTTO!",
       "project": "contorno-nuovi-video-20261204",
-      "job_id": "job_1796403423209928711_67799fba",
-      "idempotency_key": "contorno-nuovi-video-20261204-v1",
-      "submit_status": "QUEUED",
-      "submit_stage": "NORMALIZING"
+      "job_id": "job_1796412624023136280_cf48e287",
+      "idempotency_key": "contorno-nuovi-video-20261204-v10",
+      "status": "SUCCEEDED",
+      "duration_ms": 2129292,
+      "duration": "35:29",
+      "drive_file_id": "1q1uIPVtfrV-RnrYaWTcFU68joCkg3WXK",
+      "drive_link": "https://drive.google.com/file/d/1q1uIPVtfrV-RnrYaWTcFU68joCkg3WXK/view",
+      "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+      "drive_publication": "published"
     },
     {
       "video": "v3",
       "title": "Figlio Di Riina Reagisce Alla Morte Di De Gennaro!",
       "project": "figlio-riina-reazione-20261204",
-      "job_id": "job_1796403487681950406_afb1c273",
-      "idempotency_key": "figlio-riina-reazione-20261204-v1",
-      "submit_status": "QUEUED",
-      "submit_stage": "NORMALIZING"
+      "job_id": "job_1796411165880532388_8706a69b",
+      "idempotency_key": "figlio-riina-reazione-20261204-v8",
+      "status": "SUCCEEDED",
+      "duration_ms": 2165088,
+      "duration": "36:05",
+      "drive_file_id": "1kpoumM3utqxgG5wFJMcxy1IA2qVoMADP",
+      "drive_link": "https://drive.google.com/file/d/1kpoumM3utqxgG5wFJMcxy1IA2qVoMADP/view",
+      "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+      "drive_publication": "published"
     }
+  ],
+  "superseded": [
+    {
+      "video": "v1",
+      "job_id": "job_1796409345229403128_17a5ccfe",
+      "duration": "34:08",
+      "drive_file_id": "1igae4sMZra2q8yFYW5DLVnrWKUia9Qqx",
+      "reason": "sotto il minimo di 35 minuti (epilogo a 120 parole/parte)"
+    },
+    {
+      "video": "v2",
+      "job_id": "job_1796409346222791376_2bd58970",
+      "duration": "34:52",
+      "drive_file_id": "1kudmn4yApHDvolbO2WITPcNAs-4tUDJM",
+      "reason": "8 secondi sotto il minimo di 35 minuti"
+    },
+    {
+      "video": "v3",
+      "job_id": "job_1796409347159047142_6573b49b",
+      "duration": "31:57",
+      "drive_file_id": "1kpoumM3utqxgG5wFJMcxy1IA2qVoMADP",
+      "reason": "sotto il minimo di 35 minuti (epilogo a 180 parole/parte); il nuovo render ha sovrascritto lo stesso file Drive, quindi non resta una copia separata"
+    }
+  ],
+  "failed_rounds": [
+    {
+      "video": "v1",
+      "job_id": "job_1796411111885777271_3573b27d",
+      "reason": "GENERATING_SCENE_TEXT: no segments generated (segmento 3) con tre job in generazione; ritentato e fallito di nuovo sullo stesso segmento"
+    },
+    {
+      "video": "v2",
+      "job_id": "job_1796411116737510010_c1e1d534",
+      "reason": "GENERATING_SCENE_TEXT: no segments generated; reinviato con epilogo 150/80/200"
+    },
+    {
+      "video": "v2",
+      "job_id": "job_1796411974207760229_9e2f887d",
+      "reason": "epilogo-finale-16 a 89 parole sotto il minimo 100 (ticket 48)"
+    }
+  ],
+  "notes": [
+    "La cartella Drive contiene anche le versioni superate di V1 (34:08) e V2 (34:52); il file V3 è stato sovrascritto nello stesso ID ed è quindi già la versione 36:05. I file finali sono quelli elencati in jobs.",
+    "Commit 7def5eb0e con patch non committate del working tree; build manuale, git_dirty=true."
   ]
 }

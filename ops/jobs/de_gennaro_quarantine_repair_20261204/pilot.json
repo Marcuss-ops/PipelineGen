@@ -1,0 +1,26 @@
+{
+  "mode": "apply",
+  "source": "youtube",
+  "source_language": "it",
+  "target_languages": [
+    "en"
+  ],
+  "text_kind": "transcript",
+  "only_missing": false,
+  "total_candidates": 1,
+  "processed": 1,
+  "source_ready_count": 1,
+  "source_acquired_count": 1,
+  "source_missing_count": 0,
+  "skipped_only_missing": 0,
+  "created_total": 0,
+  "index_repaired_total": 1,
+  "reindex_requested_total": 1,
+  "subtitles_delivered_total": 2,
+  "skipped_lang_total": 0,
+  "retranslated_total": 1,
+  "failed_lang_total": 0,
+  "duration_ms": 19548,
+  "failed_reason_no_source": 0,
+  "failed_reason_other": 0
+}

@@ -49,18 +49,25 @@ della parte, ma ogni parte ha un clip diverso. Il pool shuffle della cartella è
 stato scartato dopo il fallimento del primo job (ticket 50): il Master aveva
 scelto un file Drive non indicizzato e non riusciva a risolverlo.
 
-## Problemi residui
+## Stato dei problemi (chiusura 2026-12-05)
 
-- **Epilogo sotto target**: 18 parti da 83–109 parole (media 94,3; totale
-  1.697) contro il target di 150; la durata 36:02 resta dentro 35–50
-  (ticket 51).
-- **Clip stock da 4 s in loop**: 18 clip diversi, ma ogni parte ripete il
-  proprio clip da 4 s per 33–46 s (ticket 52).
-- **Meta-commentary**: 17 parti su 18 contengono frasi come «È fondamentale…»
-  o «La narrazione deve…», eco delle istruzioni del `source_text` (ticket 53).
-- **Fallimento tardivo del pool**: il job v1 è caduto in
-  `PUBLISHING_DOCUMENTS` dopo l'85% del render (ticket 54).
-- **Warning accettato**: `TARGET_WORDS_WIDE` (ticket 55).
+La consegna 36:02 resta quella certificata; i difetti sotto sono stati
+corretti nel codice o nel payload e sono pronti per un eventuale v3.
+
+- **Epilogo sotto target** — RISOLTO nel codice (ticket 51): il brief di piano
+  entra nel prefisso condiviso come background fattuale e un draft valido sotto
+  il 75% del target riceve UN tentativo di espansione, con fallback all'ultimo
+  draft valido.
+- **Meta-commentary** — RISOLTO (ticket 53): i 18 `source_text` sono ora fatti
+  dichiarativi (media 39,8 parole), i vincoli sono nel `style`, e due filtri
+  deterministici rimuovono istruzioni dal brief e metadiscorso dal parlato.
+- **Clip stock da 4 s in loop** — ACCETTATO (ticket 52): 18 clip diversi; per
+  il prossimo video si usano tagli indicizzati da 30–60 s.
+- **Fallimento tardivo del pool** — RISOLTO (ticket 54): preflight e
+  `/generate` risolvono ogni file video della cartella contro il catalogo e
+  rispondono 422 elencando i file non indicizzati.
+- **Warning accettato** — `TARGET_WORDS_WIDE` (ticket 55), ora 3100 contro 1404
+  parole fornite dopo la riscrittura dei brief.
 
 ## Avvertenze editoriali
 
@@ -84,9 +91,9 @@ go run ./cmd/payloadlint -mode=compilation \
 ```
 
 Warning accettati: `CONCURRENCY_PIN_BELOW_DEFAULT` (pin a 1 voluto) e
-`TARGET_WORDS_WIDE` (target aggregato 3100 contro 1310 parole di source_text;
-i target dei singoli segmenti sono coerenti). Il secondo è documentato nel
-ticket 55.
+`TARGET_WORDS_WIDE` (target aggregato 3100 contro 1404 parole di source_text
+dopo la riscrittura dei brief; i target dei singoli segmenti sono coerenti). Il
+secondo è documentato nel ticket 55.
 
 `POST /api/script/preflight`: `ok:true`, `verified:true`, `items:1`, `clips:22`,
 `delivery_mode:final_video`, `effective_tts_rate:-5%`. Warning atteso:

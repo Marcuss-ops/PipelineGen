@@ -1,0 +1,114 @@
+{
+  "video_id": "0hQRF2jXjOA",
+  "title": "Confessioni di un killer di mafia: Dopo un omicidio ascoltavo i Pink Floyd per rilassarmi",
+  "channel": "Roberto Saviano Official",
+  "duration_seconds": 382,
+  "folder_id": "1OL17zOidQ-2o0WLXfXyEVBn_uGrsKp99",
+  "folder_path": "Clips/Saggezza/Mafia",
+  "clips": [
+    {
+      "clip_id": 1,
+      "kind": "hook",
+      "start": "00:13",
+      "end": "00:25",
+      "name": "Hook - Reazione fisica pre-omicidio",
+      "summary": "Il collaboratore di giustizia confessa la reazione fisica causata dall'ansia prima di compiere un delitto: lo stimolo di urinare."
+    },
+    {
+      "clip_id": 2,
+      "kind": "hook",
+      "start": "01:30",
+      "end": "01:44",
+      "name": "Hook - Rituale post-omicidio con i Pink Floyd",
+      "summary": "Subito dopo aver sparato a una vittima, il sicario torna a casa e si rilassa ascoltando l'intero doppio album The Wall dei Pink Floyd."
+    },
+    {
+      "clip_id": 3,
+      "kind": "hook",
+      "start": "03:21",
+      "end": "03:35",
+      "name": "Hook - Esecuzione in auto",
+      "summary": "Racconto crudo e diretto dell'esecuzione di un giovane all'interno della propria auto con cinque colpi alla testa."
+    },
+    {
+      "clip_id": 4,
+      "kind": "hook",
+      "start": "04:45",
+      "end": "04:59",
+      "name": "Hook - Salvare una condannata a morte",
+      "summary": "Il killer spiega come salvare la vita a un uomo condannato dalla mafia sia molto più difficile che ucciderlo."
+    },
+    {
+      "clip_id": 5,
+      "kind": "hook",
+      "start": "05:54",
+      "end": "06:09",
+      "name": "Hook - Banalità del male e routine del killer",
+      "summary": "L'intervistato paragona l'uccidere sconosciuti a un semplice lavoro quotidiano o all'andare a mangiare, senza alcuna difficoltà emotiva."
+    },
+    {
+      "clip_id": 6,
+      "kind": "clip",
+      "start": "00:00",
+      "end": "00:30",
+      "name": "Abitudini e tensione prima di un delitto",
+      "summary": "Roberto Saviano chiede ad Antonio Patti quali fossero le sue abitudini prima di uccidere; il pentito rivela la forte tensione fisica che precedeva gli agguati."
+    },
+    {
+      "clip_id": 7,
+      "kind": "clip",
+      "start": "00:30",
+      "end": "01:28",
+      "name": "L'agguato sotto casa a Titta Pavia",
+      "summary": "Ricostruzione dettagliata dell'omicidio di Titta Pavia sotto la pioggia, colpito alla tempia con una calibro 38 su segnalazione di un complice."
+    },
+    {
+      "clip_id": 8,
+      "kind": "clip",
+      "start": "01:28",
+      "end": "01:55",
+      "name": "Rilassarsi con The Wall dopo aver ucciso",
+      "summary": "Dopo l'esecuzione, Patti rientra a casa, osserva il corpo sotto la pioggia dalla finestra e si rilassa ascoltando The Wall dei Pink Floyd."
+    },
+    {
+      "clip_id": 9,
+      "kind": "clip",
+      "start": "01:55",
+      "end": "02:23",
+      "name": "Organizzazione degli agguati e controllo del territorio",
+      "summary": "Spiegazione operativa di come un killer non agisca mai completamente solo ma si affidi a vedette e basisti, evidenziando l'assenza di telecamere all'epoca."
+    },
+    {
+      "clip_id": 10,
+      "kind": "clip",
+      "start": "02:23",
+      "end": "03:36",
+      "name": "L'inganno del motorino e l'omicidio di Salvatore Giacalone",
+      "summary": "Antonio Patti attira il giovane Salvatore Giacalone in auto con la scusa di un Vespino rubato per poi freddarlo con cinque colpi alla testa."
+    },
+    {
+      "clip_id": 11,
+      "kind": "clip",
+      "start": "03:36",
+      "end": "04:29",
+      "name": "Occultamento del cadavere e lupara bianca",
+      "summary": "Il racconto prosegue con la gestione del corpo abbandonato vicino a una discarica, la pulizia dell'auto insanguinata e la distruzione del cadavere da parte dei complici."
+    },
+    {
+      "clip_id": 12,
+      "kind": "clip",
+      "start": "04:29",
+      "end": "05:08",
+      "name": "L'eccezione: salvare la vita a Salvatore Angelo",
+      "summary": "Un caso insolito in cui il killer decide di risparmiare un uomo condannato a morte, frequentandolo pubblicamente per dissuadere l'organizzazione dal colpirlo."
+    },
+    {
+      "clip_id": 13,
+      "kind": "clip",
+      "start": "05:08",
+      "end": "06:08",
+      "name": "La mentalità dell'esecutore e la normalizzazione della morte",
+      "summary": "Patti descrive la propria assenza di sensi di colpa definendosi un semplice esecutore di ordini per cui uccidere era diventato un lavoro routinario."
+    }
+  ]
+}

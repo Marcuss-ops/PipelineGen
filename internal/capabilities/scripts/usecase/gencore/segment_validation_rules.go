@@ -20,7 +20,43 @@ import (
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/pkg/textutil"
+	"go.uber.org/zap"
 )
+
+func absInt(value int) int {
+	if value < 0 {
+		return -value
+	}
+	return value
+}
+
+// segmentBudgetLogFields is the single telemetry projection for the word
+// budget: target, requested minimum, effective minimum, actual words,
+// deviation and the policy that produced them.
+func segmentBudgetLogFields(segment scriptpkg.ScriptSegment, index, attempt int, budget segmentBudget, actual int) []zap.Field {
+	return []zap.Field{
+		zap.String("segment_id", segmentIdentity(segment, index)),
+		zap.Int("attempt", attempt+1),
+		zap.Int("target_words", budget.Target),
+		zap.Int("requested_min_words", budget.RequestedMin),
+		zap.Int("effective_min_words", budget.Min),
+		zap.Int("actual_words", actual),
+		zap.Float64("deviation_percent", scriptpkg.WordDeviationPercent(actual, budget.Target)),
+		zap.Float64("tolerance_percent", scriptpkg.SegmentWordsTolerancePercent),
+		zap.String("word_budget_policy", "segment_words_tolerance"),
+	}
+}
+
+// segmentIdentity returns the canonical identity label for a segment: its
+// explicit ID when set, else a deterministic "segment-<index>" fallback. The
+// label is persisted on the canonical ollama.generate operation so a fan-out
+// can be grouped per segment.
+func segmentIdentity(segment scriptpkg.ScriptSegment, index int) string {
+	if id := strings.TrimSpace(segment.ID); id != "" {
+		return id
+	}
+	return fmt.Sprintf("segment-%d", index)
+}
 
 // isSegmentValidationExhausted is the SINGLE classification function for the
 // segment-validation fallback path. It classifies exclusively with errors.Is
@@ -222,6 +258,47 @@ func incipitKey(text string) string {
 		return ""
 	}
 	return strings.Join(words, " ")
+}
+
+// softTargetExpansionPercent is the fraction of the target below which a
+// VALID draft gets one soft-target expansion (ticket 51). The Saviano
+// epilogue produced 83-109 words against a 150-word target: every part cleared
+// min_words, so no repair ever fired and the target stayed a dead letter. 75%
+// catches that tail (<=112 words) while leaving drafts near the target alone.
+const softTargetExpansionPercent = 75
+
+// needsSoftTargetExpansion reports whether an accepted draft deserves ONE
+// expansion attempt. It is deliberately limited to the small local Gemma
+// models whose completion-length tail produced the defect, and it never fires
+// when the draft is below the hard minimum (that is a repair, not an
+// expansion), above an explicit maximum, or already close to the target.
+func needsSoftTargetExpansion(plan *scriptpkg.ResolvedGenerationPlan, budget segmentBudget, actual int) bool {
+	if plan == nil || actual <= 0 || budget.Target <= 0 {
+		return false
+	}
+	model := strings.ToLower(strings.TrimSpace(plan.Model))
+	if !strings.Contains(model, "e2b") && !strings.Contains(model, "e4b") {
+		return false
+	}
+	if budget.Min > 0 && actual < budget.Min {
+		return false
+	}
+	if budget.Max > 0 && actual >= budget.Max {
+		return false
+	}
+	return int64(actual)*100 < int64(budget.Target)*softTargetExpansionPercent
+}
+
+// segmentSoftTargetSuffix is the single expansion instruction. It asks for
+// enrichment of the existing draft, never for a new paragraph, and it points
+// at the factual background so the extra words come from evidence rather than
+// from method talk (ticket 53).
+func segmentSoftTargetSuffix(budget segmentBudget, draft string, actual int) string {
+	maxInstruction := ""
+	if budget.Max > 0 {
+		maxInstruction = fmt.Sprintf(" Do not exceed %d words.", budget.Max)
+	}
+	return fmt.Sprintf("\n\nThe previous draft has %d words and passes its minimum, but the editorial target for this scene is %d words. Enrich this existing draft into one paragraph of about %d words, keeping every fact and attribution already present and adding only supported context from the scene and the factual background. Do not invent facts, repeat ideas or add filler.%s Return only the completed paragraph, with no heading or second paragraph.\n\nExisting draft to enrich:\n%s", actual, budget.Target, budget.Target, maxInstruction, draft)
 }
 
 type segmentValidationReport struct {

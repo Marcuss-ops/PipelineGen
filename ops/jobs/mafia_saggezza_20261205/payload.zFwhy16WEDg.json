@@ -1,0 +1,619 @@
+{
+  "url": "https://www.youtube.com/watch?v=zFwhy16WEDg",
+  "concurrency": 4,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "strategy": "verify",
+  "require_transcript_ready": false,
+  "require_all_languages_before_video": false,
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "00:14",
+      "name": "Hook - La tesi shock su Bossetti e Yara Gambirasio",
+      "category": "Saggezza",
+      "summary": "Carlo Taormina apre l'intervista affermando che Massimo Bossetti ha ragione a sostenere di non aver ucciso Yara Gambirasio.",
+      "topics": [
+        "Carlo",
+        "Taormina",
+        "Massimo",
+        "Bossetti",
+        "Yara",
+        "Gambirasio",
+        "assoluzione",
+        "causa",
+        "morte",
+        "dichiarazione",
+        "shock"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": "La tesi shock su Bossetti e Yara Gambirasio"
+    },
+    {
+      "start": "00:36",
+      "end": "00:48",
+      "name": "Hook - Rapporti tra capi mafia e istituzioni",
+      "category": "Saggezza",
+      "summary": "L'avvocato rivela di aver sempre riscontrato collegamenti con i vertici dello Stato in tutti i processi in cui ha difeso boss mafiosi.",
+      "topics": [
+        "processi",
+        "capi",
+        "mafia",
+        "vertici",
+        "istituzioni",
+        "statali",
+        "Stato",
+        "mafia",
+        "Carlo",
+        "Taormina",
+        "rivelazione"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": "Rapporti tra capi mafia e istituzioni"
+    },
+    {
+      "start": "08:04",
+      "end": "08:18",
+      "name": "Hook - Ingiustizia nel delitto di Cogne",
+      "category": "Saggezza",
+      "summary": "Taormina dichiara nettamente che nel caso di Cogne non è stata fatta giustizia nei confronti di Annamaria Franzoni.",
+      "topics": [
+        "delitto",
+        "di",
+        "Cogne",
+        "Annamaria",
+        "Franzoni",
+        "errore",
+        "giudiziario",
+        "ingiustizia",
+        "Carlo",
+        "Taormina",
+        "difesa"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": "Ingiustizia nel delitto di Cogne"
+    },
+    {
+      "start": "33:28",
+      "end": "33:41",
+      "name": "Hook - Gli accordi necessari tra governo e criminalità",
+      "category": "Saggezza",
+      "summary": "Secondo il penalista, un governo non può fare a meno di avere contatti e stringere accordi con la criminalità organizzata.",
+      "topics": [
+        "governo",
+        "criminalità",
+        "organizzata",
+        "trattativa",
+        "Stato",
+        "mafia",
+        "accordi",
+        "politica",
+        "Carlo",
+        "Taormina"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": "Gli accordi necessari tra governo e criminalità"
+    },
+    {
+      "start": "37:12",
+      "end": "37:26",
+      "name": "Hook - Narcotraffico e bilancio dello Stato",
+      "category": "Saggezza",
+      "summary": "Taormina sostiene che i proventi del traffico di droga rappresentino una quota rilevante che sostiene i conti e l'economia del Paese.",
+      "topics": [
+        "traffico",
+        "droga",
+        "narcotici",
+        "bilancio",
+        "Stato",
+        "economia",
+        "sommersa",
+        "mafia",
+        "riciclaggio"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": "Narcotraffico e bilancio dello Stato"
+    },
+    {
+      "start": "02:40",
+      "end": "03:26",
+      "name": "L'esperienza politica accanto a Silvio Berlusconi",
+      "category": "Saggezza",
+      "summary": "Taormina ripercorre il suo stretto rapporto con Silvio Berlusconi, spiegando come in politica, a differenza delle aule di tribunale, non esistano regole.",
+      "topics": [
+        "Carlo",
+        "Taormina",
+        "Silvio",
+        "Berlusconi",
+        "politica",
+        "regole",
+        "compromessi",
+        "mani",
+        "pulite",
+        "Forza",
+        "Italia",
+        "Popolo",
+        "della",
+        "Libertà"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "08:04",
+      "end": "09:01",
+      "name": "Il caso Cogne e lo scarto dei 10 minuti",
+      "category": "Saggezza",
+      "summary": "Analisi tecnica della condanna di Annamaria Franzoni, basata secondo il suo ex legale su una modifica di dieci minuti nell'orario della morte del piccolo Samuele.",
+      "topics": [
+        "caso",
+        "Cogne",
+        "Annamaria",
+        "Franzoni",
+        "Samuele",
+        "Lorenzi",
+        "perizia",
+        "orario",
+        "morte",
+        "Garlasco",
+        "Chiara",
+        "Poggi",
+        "scarto",
+        "dieci",
+        "minuti"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "11:13",
+      "end": "12:10",
+      "name": "Il ruolo mediatico del RIS e di Luciano Garofano",
+      "category": "Saggezza",
+      "summary": "L'avvocato critica l'onnipresenza televisiva dell'ex comandante del RIS Luciano Garofano durante il processo di Cogne e la sua influenza sui giudici popolari.",
+      "topics": [
+        "Luciano",
+        "Garofano",
+        "RIS",
+        "Parma",
+        "consulente",
+        "tecnico",
+        "processo",
+        "mediatico",
+        "Corte",
+        "d'Assise",
+        "giudici",
+        "popolari",
+        "Cogne"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "18:02",
+      "end": "19:00",
+      "name": "Caso Yara: il DNA nucleare e lo scontro con Salvagni",
+      "category": "Saggezza",
+      "summary": "Pur riconoscendo l'impegno dell'avvocato Salvagni, Taormina definisce insuperabile la prova del DNA nucleare di Bossetti.",
+      "topics": [
+        "Yara",
+        "Gambirasio",
+        "Massimo",
+        "Bossetti",
+        "Claudio",
+        "Salvagni",
+        "DNA",
+        "nucleare",
+        "DNA",
+        "mitocondriale",
+        "prova",
+        "regina"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "19:00",
+      "end": "20:00",
+      "name": "La riqualificazione del reato: morte per abbandono",
+      "category": "Saggezza",
+      "summary": "Taormina espone la sua linea difensiva alternativa: Yara non sarebbe stata uccisa sul colpo ma sarebbe morta dissanguata dopo l'abbandono, escludendo così l'ergastolo.",
+      "topics": [
+        "Yara",
+        "Gambirasio",
+        "dissanguamento",
+        "abbandono",
+        "di",
+        "incapace",
+        "riqualificazione",
+        "reato",
+        "ergastolo",
+        "Massimo",
+        "Bossetti"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "27:55",
+      "end": "28:55",
+      "name": "Intelligenza artificiale nei tribunali e divieti normativi",
+      "category": "Saggezza",
+      "summary": "Critica alle norme che limitano l'uso dell'intelligenza artificiale per giudici e avvocati, proponendo invece l'obbligo di trasparenza sul suo impiego.",
+      "topics": [
+        "intelligenza",
+        "artificiale",
+        "giustizia",
+        "magistrati",
+        "avvocati",
+        "divieto",
+        "utilizzo",
+        "processo",
+        "ricerca",
+        "giuridica"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "30:13",
+      "end": "31:13",
+      "name": "Giulio Andreotti, la Democrazia Cristiana e i rapporti con la mafia",
+      "category": "Saggezza",
+      "summary": "Riflessione sulla sentenza Andreotti e sulla continuità storica dei legami tra potere politico, finanza e criminalità organizzata.",
+      "topics": [
+        "Giulio",
+        "Andreotti",
+        "processo",
+        "mafia",
+        "anni",
+        "90",
+        "Democrazia",
+        "Cristiana",
+        "potere",
+        "economico",
+        "criminalità",
+        "organizzata"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "33:28",
+      "end": "34:28",
+      "name": "La convivenza tra istituzioni, forze dell'ordine e boss mafiosi",
+      "category": "Saggezza",
+      "summary": "Taormina afferma che storici vertici delle forze dell'ordine e del governo mantenevano contatti con i boss per garantire l'ordine pubblico.",
+      "topics": [
+        "trattativa",
+        "Stato",
+        "mafia",
+        "Calabria",
+        "Sicilia",
+        "Carabinieri",
+        "Polizia",
+        "Guardia",
+        "di",
+        "Finanza",
+        "capi",
+        "mafia",
+        "controllo",
+        "territorio"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "36:05",
+      "end": "37:05",
+      "name": "L'ingresso incontrastato della droga e il silenzio dell'intelligence",
+      "category": "Saggezza",
+      "summary": "Domanda provocatoria sul perché apparati investigativi e di intelligence d'eccellenza non fermino l'ingresso di tonnellate di stupefacenti in Italia.",
+      "topics": [
+        "narcotraffico",
+        "porti",
+        "aeroporti",
+        "carceri",
+        "AISI",
+        "AISE",
+        "intelligence",
+        "traffico",
+        "stupefacenti"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "41:55",
+      "end": "42:44",
+      "name": "Il cartello tra Mafia, 'Ndrangheta e Camorra nel Nord Italia",
+      "category": "Saggezza",
+      "summary": "Secondo l'avvocato le tre grandi organizzazioni mafiose hanno formato un cartello unico colonizzando l'economia del Centro e del Nord Italia.",
+      "topics": [
+        "Cosa",
+        "Nostra",
+        "'Ndrangheta",
+        "Camorra",
+        "cartello",
+        "criminale",
+        "Nord",
+        "Italia",
+        "infiltrazione",
+        "economica",
+        "collusione",
+        "politica"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "44:34",
+      "end": "45:34",
+      "name": "I tentativi di corruzione all'Ucciardone durante il Maxiprocesso",
+      "category": "Saggezza",
+      "summary": "Ricordo delle difese dei boss al carcere dell'Ucciardone e della regola aurea per evitare il ricatto mafioso: rifiutare favori e pagamenti fuori parcella.",
+      "topics": [
+        "carcere",
+        "Ucciardone",
+        "Maxiprocesso",
+        "Luciano",
+        "Liggio",
+        "Giovanni",
+        "Brusca",
+        "parcella",
+        "avvocato",
+        "ricatto",
+        "mafioso"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "53:03",
+      "end": "54:03",
+      "name": "Il caso Fabrizio Corona e Alfonso Signorini",
+      "category": "Saggezza",
+      "summary": "Valutazione giuridica sulla vicenda Corona-Signorini: Taormina esclude l'ipotesi estorsiva e attacca le dinamiche del mondo televisivo.",
+      "topics": [
+        "Fabrizio",
+        "Corona",
+        "Alfonso",
+        "Signorini",
+        "estorsione",
+        "mondo",
+        "dello",
+        "spettacolo",
+        "televisione",
+        "cinismo"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "59:28",
+      "end": "01:00:28",
+      "name": "Calciopoli, Varopoli e la riforma della classe arbitrale",
+      "category": "Saggezza",
+      "summary": "Dall'esperienza di Calciopoli all'attualità arbitrale, il giurista chiede un organismo completamente indipendente dalla FIGC per gestire gli arbitri.",
+      "topics": [
+        "Calciopoli",
+        "Varopoli",
+        "arbitri",
+        "FIGC",
+        "diritto",
+        "sportivo",
+        "industria",
+        "calcio",
+        "riforma",
+        "indipendenza"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "01:02:39",
+      "end": "01:03:39",
+      "name": "La burocratizzazione della giustizia e i processi telematici",
+      "category": "Saggezza",
+      "summary": "Critica finale alla digitalizzazione dei processi che ha svuotato le aule di giustizia, trasformando i magistrati in burocrati lontani dagli imputati.",
+      "topics": [
+        "processo",
+        "telematico",
+        "camera",
+        "di",
+        "consiglio",
+        "magistratura",
+        "burocrazia",
+        "diritto",
+        "di",
+        "difesa",
+        "Corte",
+        "d'Appello",
+        "Cassazione"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "🎙️ Intervista a Carlo Taormina: MAFIA E POLITICA e i casi di YARA GAMBIRASIO, COGNE",
+      "source_channel": "iMiTV Italia",
+      "speakers": [
+        "Carlo Taormina"
+      ],
+      "hook": ""
+    }
+  ],
+  "destination": {
+    "folder_id": "1OL17zOidQ-2o0WLXfXyEVBn_uGrsKp99",
+    "create_subfolder": false
+  }
+}

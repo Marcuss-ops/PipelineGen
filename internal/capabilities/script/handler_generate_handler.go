@@ -190,6 +190,14 @@ func (h *HandlerGenerate) Generate(c *gin.Context) {
 		return
 	}
 
+	// Stock sources must resolve in the registry the final-job handoff reads;
+	// otherwise the run dies in PUBLISHING_DOCUMENTS after the render (tickets
+	// 50/54). Apply the same gate the preflight reports, at the submit boundary.
+	if problems := h.stockSubmissionErrors(c.Request.Context(), cmd.Envelope); len(problems) > 0 {
+		writeStockSubmissionError(c, problems)
+		return
+	}
+
 	// nil-submitter fail-closed (godlike/07). Tested only via
 	// composition-time fixtures; when the application service is not
 	// wired (e.g. minimal test wiring), the request still gets the

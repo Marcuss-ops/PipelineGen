@@ -284,11 +284,77 @@ Contorno/De Gennaro.
   `PUBLISHING_DOCUMENTS` perché il pool shuffle scelse un file Drive non
   indicizzato (ticket 50); il fallimento è arrivato dopo l'85% del render
   (ticket 54); il v2 usa binding concreti.
-- **Problemi residui**: epilogo sotto target (51), clip stock 4 s in loop
-  (52), meta-commentary (53), fallimento tardivo del pool (54), warning
-  `TARGET_WORDS_WIDE` accettato (55).
+- **Problemi residui e stato**: epilogo sotto target (51, risolto nel codice),
+  clip stock 4 s in loop (52, accettato con piano per il prossimo video),
+  meta-commentary (53, risolto), fallimento tardivo del pool (54, risolto),
+  warning `TARGET_WORDS_WIDE` accettato (55). Dettagli nella sezione
+  «Chiusura ticket — 2026-12-05».
 - Titolo editoriale non supportato: non esiste un video di Contorno che uccide
   De Gennaro e non risulta una reazione registrata di Saviano (ticket 49).
 - Binario usato: `saviano-20261204-semanticgate`, sha256
   `4c525ce50581e48630e6d7a04ce35f00bad6c0f2ae7ad39de3b2f3a7e9828f79`;
   include il gate semantico di `/generate` (ticket 47).
+
+## Chiusura ticket — 2026-12-05
+
+Sessione di chiusura del wave Saviano/Contorno. Nessun rerun live è stato
+eseguito: le consegne esistenti restano quelle certificate, mentre i difetti di
+codice e di payload sono stati corretti e coperti da test.
+
+### Codice
+
+| Area | File | Test | Ticket |
+| --- | --- | --- | --- |
+| Pool stock fail-closed su preflight e `/generate` | `internal/app/wiring/scriptpreflight/stock_gate.go`, `internal/capabilities/script/handler_preflight.go`, `handler_generate_handler.go`, `internal/platform/postgres/media/asset_store.go` | `handler_preflight_pool_test.go`, `handler_generate_stock_gate_test.go`, `stock_gate_pool_test.go` | 50, 54 |
+| Istruzioni/meta-commentary fuori dal parlato | `usecase/gencore/segment_meta_commentary.go`, `engine_prompt.go`, `segment_validation.go` | `segment_meta_commentary_test.go` | 53 |
+| Espansione soft-target con fallback | `usecase/gencore/segment_validation.go`, `segment_validation_rules.go` | `segment_soft_target_test.go` | 51 |
+| Background fattuale nel prefisso condiviso | `usecase/gencore/engine_prompt.go` | `segment_meta_commentary_test.go` | 51, 53 |
+| Default TTS chunk timeout | `internal/platform/config/types.go`, `config.yaml` | `go test ./internal/platform/config` | 39 |
+
+Note di design:
+
+- Il Producer **non** filtra il pool stock: `TestFinalJobProducerDoesNotOwnStockPlanning`
+  vieta la pianificazione stock lato Producer. Il gate risolve invece l'intera
+  cartella contro lo stesso registro dell'handoff e rifiuta il submit se un solo
+  file video non è certificato. Il pool resta Master-side.
+- `/generate` applica lo stesso gate del preflight (lezione del ticket 47): un
+  controllo solo-preflight è aggirabile.
+- Il filtro delle istruzioni è deterministico e conservativo: rimuove frasi
+  direttive/meta, non fatti. «Non esiste alcun video…» e «Le ricostruzioni di
+  Saviano» restano contenuto.
+- L'espansione soft-target è limitata ai modelli `gemma*e2b/e4b`, scatta solo su
+  un draft già valido sotto il 75% del target e non può mai trasformare un job
+  valido in un fallimento: in caso di regressione pubblica l'ultimo draft valido.
+
+### Payload
+
+`ops/jobs/de_gennaro_contorno_20261204/saviano-reazione-20261204/build_saviano.py`
+è stato riscritto: i 18 `source_text` dell'epilogo sono fatti dichiarativi
+(media 39,8 parole), i vincoli negativi sono nel `style`. Il payload è stato
+rigenerato; `payloadlint -mode=compilation` passa con i due warning noti
+(`CONCURRENCY_PIN_BELOW_DEFAULT`, `TARGET_WORDS_WIDE` con 1404 parole fornite).
+
+### Stato per ticket
+
+- **50, 54** — RESOLVED: gate fail-closed su preflight e submit.
+- **51** — RESOLVED (codice): background + espansione soft-target; consegna
+  36:02 accettata.
+- **52** — ACCEPTED: 18 clip diversi, loop interno noto; prossimo video con
+  clip da 30–60 s.
+- **53** — RESOLVED: payload a fatti, filtri deterministici, regola di prompt.
+- **55** — ACCEPTED: warning noto, aggiornato al payload rigenerato.
+- **35, 36, 37, 49** — ACCEPTED: titoli editoriali mantenuti, varianti
+  allineate pronte per i metadati YouTube; nessun fatto inventato.
+- **38** — ACCEPTED: cap di 50 segmenti confermato come contratto.
+- **39** — RESOLVED: default di codice a 90 s, nessun drift col deployment.
+- **01–15, 19, 23, 26, 40** — SUPERSEDED: superati dalle consegne v2e/v2h,
+  dalla trilogia e dalle correzioni strutturali; gli header non restano più
+  aperti.
+
+### Limiti dichiarati
+
+- Nessun rerun live: la verifica del testo generato con il nuovo prompt/payload
+  richiede un job (LLM/TTS/render) che non è stato lanciato in questa sede.
+- Il montaggio multi-clip per scena resta una modifica Master-side (ticket 52).
+- Il filtro del resolver stock resta upstream; il Producer chiude il buco di
+  rilevamento, non la selezione Master.

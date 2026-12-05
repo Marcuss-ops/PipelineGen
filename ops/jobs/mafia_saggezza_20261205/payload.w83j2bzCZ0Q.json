@@ -1,0 +1,543 @@
+{
+  "url": "https://www.youtube.com/watch?v=w83j2bzCZ0Q",
+  "concurrency": 4,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "strategy": "verify",
+  "require_transcript_ready": false,
+  "require_all_languages_before_video": false,
+  "segments": [
+    {
+      "start": "01:02",
+      "end": "01:17",
+      "name": "Hook - Assolvere Totò Riina per l'omicidio Di Matteo",
+      "category": "Saggezza",
+      "summary": "Salvo Riina respinge l'accusa che il padre abbia ordinato la morte del piccolo Giuseppe Di Matteo, appellandosi al presunto codice d'onore paterno.",
+      "topics": [
+        "Salvo",
+        "Riina",
+        "Totò",
+        "Riina",
+        "omicidio",
+        "Giuseppe",
+        "Di",
+        "Matteo",
+        "bambino",
+        "codice",
+        "valori",
+        "mafia",
+        "negazione",
+        "responsabilità"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": "Assolvere Totò Riina per l'omicidio Di Matteo"
+    },
+    {
+      "start": "04:19",
+      "end": "04:33",
+      "name": "Hook - Il falso mito della democrazia ai boss",
+      "category": "Saggezza",
+      "summary": "Saviano smonta la tesi secondo cui dare microfono senza contraddittorio a un condannato per mafia rappresenti un esercizio di democrazia.",
+      "topics": [
+        "Roberto",
+        "Saviano",
+        "democrazia",
+        "propaganda",
+        "mafiosa",
+        "podcast",
+        "Clan",
+        "dei",
+        "Casalesi",
+        "Bidognetti",
+        "libertà",
+        "di",
+        "parola"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": "Il falso mito della democrazia ai boss"
+    },
+    {
+      "start": "15:16",
+      "end": "15:31",
+      "name": "Hook - Il mito dell'uomo con la U maiuscola",
+      "category": "Saggezza",
+      "summary": "Di fronte all'elogio del padre come uomo d'onore, Saviano ricorda l'esecuzione della donna incinta Antonella Bonomo ordinata da Riina.",
+      "topics": [
+        "Totò",
+        "Riina",
+        "uomo",
+        "con",
+        "la",
+        "U",
+        "maiuscola",
+        "omicidio",
+        "Vincenzo",
+        "Milazzo",
+        "Antonella",
+        "Bonomo",
+        "donna",
+        "incinta",
+        "Matteo",
+        "Messina",
+        "Denaro"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": "Il mito dell'uomo con la U maiuscola"
+    },
+    {
+      "start": "16:33",
+      "end": "16:48",
+      "name": "Hook - Cos'è l'onestà per Cosa Nostra",
+      "category": "Saggezza",
+      "summary": "Saviano decodifica il linguaggio mafioso spiegando che per i boss essere onesti non significa rispettare la legge ma non tradire l'organizzazione.",
+      "topics": [
+        "codice",
+        "mafioso",
+        "onestà",
+        "omertà",
+        "non",
+        "tradire",
+        "legge",
+        "Cosa",
+        "Nostra",
+        "uomini",
+        "d'onore",
+        "Roberto",
+        "Saviano"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": "Cos'è l'onestà per Cosa Nostra"
+    },
+    {
+      "start": "36:29",
+      "end": "36:44",
+      "name": "Hook - La nostalgia mafiosa contro il crack a Palermo",
+      "category": "Saggezza",
+      "summary": "Salvo Riina attribuisce l'emergenza crack a Palermo alla crisi dei valori familiari, evocando implicitamente il rimpianto per il vecchio ordine mafioso.",
+      "topics": [
+        "Palermo",
+        "crack",
+        "droga",
+        "disvalori",
+        "nostalgia",
+        "ordine",
+        "mafioso",
+        "Cosa",
+        "Nostra",
+        "controllo",
+        "territorio",
+        "giovani"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista",
+        "hook"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": "La nostalgia mafiosa contro il crack a Palermo"
+    },
+    {
+      "start": "00:42",
+      "end": "01:40",
+      "name": "La riscrittura dell'omicidio di Giuseppe Di Matteo",
+      "category": "Saggezza",
+      "summary": "Salvo Riina tenta di scagionare il padre dall'uccisione del piccolo Giuseppe Di Matteo attribuendola ai Graviano e a Brusca; Saviano spiega perché nessun delitto simile poteva avvenire senza il via libera di Riina.",
+      "topics": [
+        "Salvo",
+        "Riina",
+        "Totò",
+        "Riina",
+        "Giuseppe",
+        "Di",
+        "Matteo",
+        "Santino",
+        "Di",
+        "Matteo",
+        "Giovanni",
+        "Brusca",
+        "fratelli",
+        "Graviano",
+        "consenso",
+        "silenzioso",
+        "stragi",
+        "anni",
+        "90"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "03:32",
+      "end": "04:30",
+      "name": "Intervistare i mafiosi senza contraddittorio",
+      "category": "Saggezza",
+      "summary": "Saviano chiarisce la differenza tra il giornalismo d'inchiesta e l'offrire una vetrina propagandistica acritica dove un condannato per mafia può spacciare la propria versione per democrazia.",
+      "topics": [
+        "giornalismo",
+        "intervista",
+        "mafiosi",
+        "piattaforma",
+        "propaganda",
+        "Lo",
+        "Sperone",
+        "podcast",
+        "Clan",
+        "dei",
+        "Casalesi",
+        "Francesco",
+        "Bidognetti",
+        "democrazia"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "06:15",
+      "end": "07:03",
+      "name": "La menzogna del mafioso ribelle al sistema",
+      "category": "Saggezza",
+      "summary": "Alla narrazione di un Totò Riina ribelle contro i latifondisti, Saviano oppone la realtà storica: la mafia nasce al servizio dei padroni per poi sostituirli.",
+      "topics": [
+        "Corleone",
+        "latifondo",
+        "baronato",
+        "Cosa",
+        "Nostra",
+        "potere",
+        "estorsione",
+        "complicità",
+        "sistema",
+        "economico",
+        "ideologia",
+        "mafiosa"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "10:25",
+      "end": "11:25",
+      "name": "La falsa storia del primo omicidio di Totò Riina",
+      "category": "Saggezza",
+      "summary": "Salvo Riina derubrica il primo arresto del padre a una banale rissa per legittima difesa, ma Saviano ricostruisce l'esecuzione mafiosa di Francesco Napoli per conto di Luciano Liggio.",
+      "topics": [
+        "Francesco",
+        "Napoli",
+        "Luciano",
+        "Liggio",
+        "Michele",
+        "Navarra",
+        "Corleonesi",
+        "primo",
+        "omicidio",
+        "Totò",
+        "Riina",
+        "rissa",
+        "bocce",
+        "depistaggio",
+        "storico"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "15:55",
+      "end": "16:59",
+      "name": "Il doppio significato della parola onestà",
+      "category": "Saggezza",
+      "summary": "Analisi linguistica del concetto di onestà rivendicato da Salvo Riina, che nel lessico di Cosa Nostra indica esclusivamente l'omertà e l'obbedienza interna al clan.",
+      "topics": [
+        "semantica",
+        "mafiosa",
+        "onestà",
+        "omertà",
+        "codice",
+        "d'onore",
+        "uomini",
+        "d'onore",
+        "Cosa",
+        "Nostra",
+        "lealtà",
+        "criminale"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "23:28",
+      "end": "24:29",
+      "name": "Edilizia, appalti e il mito dei veri mafiosi",
+      "category": "Saggezza",
+      "summary": "Salvo Riina ammette il controllo diretto delle imprese edili ma sposta l'etichetta di veri mafiosi su chi gestisce i flussi finanziari dietro le quinte.",
+      "topics": [
+        "sacco",
+        "edilizio",
+        "appalti",
+        "imprese",
+        "mafiose",
+        "colletti",
+        "bianchi",
+        "flussi",
+        "finanziari",
+        "riciclaggio",
+        "Cosa",
+        "Nostra"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "28:10",
+      "end": "29:05",
+      "name": "Il boss dipinto come un Robin Hood scomodo",
+      "category": "Saggezza",
+      "summary": "Saviano smaschera l'operazione comunicativa volta a trasformare uno stragista sanguinario in un ribelle scomodo eliminato dai poteri forti.",
+      "topics": [
+        "retorica",
+        "Robin",
+        "Hood",
+        "Totò",
+        "Riina",
+        "stragi",
+        "Chinnici",
+        "Falcone",
+        "Borsellino",
+        "Terranova",
+        "vittimismo",
+        "mafioso",
+        "social",
+        "media"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "30:45",
+      "end": "31:40",
+      "name": "Le teorie complottiste sugli arresti di Provenzano e Messina Denaro",
+      "category": "Saggezza",
+      "summary": "Salvo Riina sostiene che i grandi latitanti vengano fatti arrestare quando si ammalano e non servono più al sistema, una tesi usata per assolvere i capi dalle proprie responsabilità.",
+      "topics": [
+        "Bernardo",
+        "Provenzano",
+        "Matteo",
+        "Messina",
+        "Denaro",
+        "pale",
+        "eoliche",
+        "arresti",
+        "latitanza",
+        "malattia",
+        "complottismo",
+        "deresponsabilizzazione"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "37:47",
+      "end": "38:47",
+      "name": "La strage di Capaci e il revisionismo su Giovanni Falcone",
+      "category": "Saggezza",
+      "summary": "Di fronte ai dubbi insinuati da Salvo Riina sui mandanti di Capaci, Saviano ricorda i motivi reali per cui Totò Riina ordinò l'attentato dopo le condanne del Maxiprocesso.",
+      "topics": [
+        "strage",
+        "di",
+        "Capaci",
+        "Giovanni",
+        "Falcone",
+        "Maxiprocesso",
+        "Direzione",
+        "Nazionale",
+        "Antimafia",
+        "Giulio",
+        "Andreotti",
+        "Giuseppe",
+        "Ayala",
+        "revisionismo"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    },
+    {
+      "start": "39:24",
+      "end": "40:24",
+      "name": "L'annuncio del libro come messaggio trasversale",
+      "category": "Saggezza",
+      "summary": "La chiusura del podcast svela lo scopo finale dell'ospitata: annunciare un nuovo libro per mandare segnali ai complici rimasti impuniti e sedurre i giovani con l'estetica del potere.",
+      "topics": [
+        "Salvo",
+        "Riina",
+        "secondo",
+        "libro",
+        "ricatto",
+        "silenzioso",
+        "ideologia",
+        "mafiosa",
+        "social",
+        "media",
+        "marketing",
+        "criminale",
+        "Roberto",
+        "Saviano"
+      ],
+      "tags": [
+        "mafia",
+        "saggezza",
+        "intervista"
+      ],
+      "source_title": "Roberto Saviano spiega il piano del figlio di Totò Riina: \"Riavvicinare i più giovani a cosa nostra\"",
+      "source_channel": "Fanpage.it",
+      "speakers": [
+        "Salvo Riina",
+        "Roberto Saviano"
+      ],
+      "hook": ""
+    }
+  ],
+  "destination": {
+    "folder_id": "1OL17zOidQ-2o0WLXfXyEVBn_uGrsKp99",
+    "create_subfolder": false
+  }
+}

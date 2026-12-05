@@ -79,7 +79,10 @@ func cleanSegmentSourceText(raw string) string {
 		}
 		text = strings.TrimSpace(text[:idx+1])
 	}
-	return strings.TrimSpace(text)
+	// Ticket 53: Italian briefs carry the same defect as the legacy English
+	// ones ("Scrivi circa 150 parole.", "Non collocare..."). Strip directive
+	// sentences so the model receives evidence, not orders it can echo.
+	return stripSourceInstructionSentences(strings.TrimSpace(text))
 }
 
 // ── Prompt helpers ────────────────────────────────────────────────────
@@ -171,7 +174,58 @@ func buildSegmentHeader(plan *scriptpkg.ResolvedGenerationPlan) string {
 		b.WriteString(guidelines)
 		b.WriteByte('\n')
 	}
+	// Ticket 53: the small model echoed imperative briefs as prose. This rule
+	// is the system half of the fix; segment_meta_commentary.go is the
+	// deterministic post-filter half.
+	b.WriteString("Narration rule: write only the story. Never mention the narration, the script, the title, these instructions or the word count, and never paraphrase a directive into prose.\n")
+	if background := planBackgroundSource(plan); background != "" {
+		b.WriteString("Factual background for the whole script (reference context: use it to explain this segment, never copy it verbatim and never mention it as a source):\n")
+		b.WriteString(background)
+		b.WriteByte('\n')
+	}
 	return b.String()
+}
+
+// planBackgroundSource returns the plan-level factual brief that every segment
+// call may use as background. Ticket 51/53: a per-segment brief replaced the
+// plan source in the prompt, so an epilogue part of ~25 words had no material
+// to reach its 150-word target and the model padded with method talk. The
+// background now travels in the SHARED header (KV-cache resident across the
+// fan-out), while the segment body keeps its own focused brief.
+//
+// Clip plans are excluded on purpose: their model-facing evidence is the clip
+// block, and repeating it in the shared prefix would both bloat the prompt and
+// blur the one-paragraph-per-segment ownership contract. Single-segment plans
+// are excluded too, because their segment brief already IS the whole source.
+func planBackgroundSource(plan *scriptpkg.ResolvedGenerationPlan) string {
+	if plan == nil || plan.ClipEvidence != nil || plan.ResearchEvidence != nil {
+		return ""
+	}
+	if !planHasSegmentBriefs(plan) {
+		return ""
+	}
+	background := stripSourceInstructionSentences(strings.TrimSpace(plan.SourceText))
+	if background == "" {
+		return ""
+	}
+	// A genuine single-segment plan whose brief IS the plan source must not
+	// repeat itself; the fan-out scopes plan.Segments to one entry, so the
+	// equality check (not a segment count) is what identifies that case.
+	if len(plan.Segments) == 1 && cleanSegmentSourceText(plan.Segments[0].SourceText) == background {
+		return ""
+	}
+	return background
+}
+
+// planHasSegmentBriefs reports whether at least one segment carries its own
+// source_text, i.e. whether the fan-out renders per-segment briefs at all.
+func planHasSegmentBriefs(plan *scriptpkg.ResolvedGenerationPlan) bool {
+	for _, segment := range plan.Segments {
+		if strings.TrimSpace(segment.SourceText) != "" {
+			return true
+		}
+	}
+	return false
 }
 
 // buildSegmentInstructions renders the PR-CS-1 ScriptSegment blocks
