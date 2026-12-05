@@ -75,7 +75,6 @@ func minimalConfig(dataDir string) *config.Config {
 			Multilingual: config.MultilingualConfig{SourceLanguage: "en"},
 		},
 		Features: config.FeaturesConfig{
-			DriveEnabled:   false,
 			YouTubeEnabled: false,
 		},
 		VLM:         config.VLMConfig{Enabled: false},

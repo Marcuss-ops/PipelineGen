@@ -570,6 +570,14 @@ func (r *Runner) applySceneEditorialEnrichment(ctx context.Context, runID string
 	if _, enabled := r.sceneSemanticAnalyzer.(SceneSemanticEditorialBatchAnalyzer); !enabled || strings.TrimSpace(text) == "" {
 		return
 	}
+	if req.DisableEditorialEnrichment && r.log != nil {
+		// Observable trade of the payload opt-out: the compute phase is skipped
+		// (14-126 s measured) together with the semantic search batch that eats
+		// its production plan, and the run ships without automatic
+		// scene_title/scene_bullet cards.
+		r.log.Info("editorial enrichment skipped: payload disabled it; semantic search batch and automatic editorial overlays are skipped too",
+			zap.String("run_id", runID))
+	}
 	hb.setOp("editorial_enrichment")
 	out, err := r.computePhraseImpactEnrichment(ctx, text, scenes, req)
 	if out != nil {

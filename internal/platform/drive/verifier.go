@@ -46,12 +46,13 @@ package drive
 
 import (
 	"context"
-	"crypto/sha256"
 	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
 	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // Typed sentinels (godlike/07). Callers probe via errors.Is to
@@ -309,7 +310,7 @@ func (v *UploadVerifier) computeSHA256(ctx context.Context, fileID string) (stri
 		return "", fmt.Errorf("download file %q: %w", fileID, err)
 	}
 	defer func() { _ = rc.Close() }()
-	h := sha256.New()
+	h := digest.NewSHA256()
 	// 1 MiB buffer — matches the canonical streaming hash buffer
 	// used elsewhere in the codebase (e.g. fileutil.HashFile).
 	const bufSize = 1 << 20

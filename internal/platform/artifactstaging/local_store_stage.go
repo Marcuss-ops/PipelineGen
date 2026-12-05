@@ -26,7 +26,6 @@ package artifacts
 
 import (
 	"context"
-	"crypto/sha256"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -35,6 +34,7 @@ import (
 	"path/filepath"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/staging"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // Stage implements staging.Stager.Stage. See file header for the
@@ -135,7 +135,7 @@ func (s *LocalStore) Stage(ctx context.Context, in staging.StageInput) (*staging
 	// Stream-through-hash: io.MultiWriter hashes AND writes in
 	// lockstep. io.Copy returns the total bytes written, which is
 	// the authoritative file size (NOT the declared SizeBytes).
-	hasher := sha256.New()
+	hasher := digest.NewSHA256()
 	mw := io.MultiWriter(f, hasher)
 	written, copyErr := io.Copy(mw, in.Content)
 	if copyErr != nil {

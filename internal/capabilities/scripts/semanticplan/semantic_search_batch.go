@@ -14,6 +14,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/images/entitycatalog"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"github.com/Marcuss-ops/PipelineGen/pkg/providerbudget"
 )
@@ -122,9 +123,9 @@ func DefaultSemanticSearchBatchConfig() SemanticSearchBatchConfig {
 // its own Commons interval in the test.
 func defaultSemanticSearchBudget() *providerbudget.Registry {
 	registry := providerbudget.New(providerbudget.Config{Interval: 250 * time.Millisecond, Burst: 1, Cooldown: 30 * time.Second, Jitter: 500 * time.Millisecond})
-	registry.Configure("wikimedia_commons", providerbudget.Config{Interval: 0, Burst: 1, Cooldown: 30 * time.Second})
-	registry.Configure("duckduckgo", providerbudget.Config{Interval: 300 * time.Millisecond, Burst: 1, Cooldown: 3 * time.Minute})
-	registry.Configure("searxng", providerbudget.Config{Interval: 250 * time.Millisecond, Burst: 2, Cooldown: 30 * time.Second})
+	registry.Configure(string(asset.ProviderWikimediaCommons), providerbudget.Config{Interval: 0, Burst: 1, Cooldown: 30 * time.Second})
+	registry.Configure(string(asset.ProviderDuckDuckGo), providerbudget.Config{Interval: 300 * time.Millisecond, Burst: 1, Cooldown: 3 * time.Minute})
+	registry.Configure(string(asset.ProviderSearXNG), providerbudget.Config{Interval: 250 * time.Millisecond, Burst: 2, Cooldown: 30 * time.Second})
 	return registry
 }
 
@@ -174,7 +175,11 @@ var ErrImageProviderUnavailable = errors.New("image provider unavailable")
 // imageProviderPreflightLanes are the upstream lanes that serve scene images.
 // They mirror DefaultSemanticSearchBatchConfig: a lane that does not serve
 // images must not be able to mask a total image outage.
-var imageProviderPreflightLanes = []string{"wikimedia_commons", "duckduckgo", "searxng"}
+var imageProviderPreflightLanes = []string{
+	string(asset.ProviderWikimediaCommons),
+	string(asset.ProviderDuckDuckGo),
+	string(asset.ProviderSearXNG),
+}
 
 // providerPreflightCooldown is the minimum pause for a lane to count as
 // cooling down. Ordinary token pacing is sub-second; a rate-limit cooldown is

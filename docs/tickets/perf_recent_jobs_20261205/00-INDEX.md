@@ -47,6 +47,16 @@ finestre overlay, non attesa del renderer.
 - I figli `asset.text.materialize` (uno per clip) restano in coda ~118 s per
   30–60 s di lavoro; è una coda separata dal fan-out dei clip, che gira a
   3,70 lane su 4.
+- **Seconda tornata (2026-12-05 12:00–12:32):** misure eseguite, non più stime.
+  Mirror full-source: cold **442,8 s vs 462,4 s** (−4,2%, neutro), warm
+  **273,8 s** (−40,8%). Gate 4: **387,7 s vs 462,4 s** (−16,2%, 0 errori).
+  Merge 60 s: **613,9 s**, 11 blocchi, **10/11** (+32,8%, leva scartata).
+  Whisper 4 end-to-end: 12 clip, wall **213,4 s**, staging 138,7 s, fan-out
+  74,0 s, 12/12 `INDEXED`. Root cause del mirror inattivo: `-fps_mode` non
+  supportato da ffmpeg 4.4.2, corretto in `-vsync cfr`. Binario ricostruito
+  pulito (`8b6954c02`, `git_dirty=false`, poi `d999faba6` alle 12:55), yt-dlp
+  2026.10.21, `/ready` verde.
+  Dettaglio e tabelle nel ticket 05, §"Seconda tornata".
 
 ## Ticket
 
@@ -56,7 +66,7 @@ finestre overlay, non attesa del renderer.
 | 02 | [`max_concurrent_script_generations` non è cablato](02-stale-concurrency-knob.md) | **CLOSED** (2026-12-05: chiave ritirata fail-closed, test) |
 | 03 | [Enrichment → semantic search sono seriali per dato](03-enrichment-search-serialization.md) | **CLOSED** (2026-12-05: 3 test + decoder stretto con controllo negativo) |
 | 04 | [Payload/encode overlay bound a gpu_lanes + cache](04-overlay-payload-variance.md) | ACCEPTED — chiusura = A/B live (non autorizzato qui) |
-| 05 | [Latenza ingest YouTube: staging, cut, Whisper, 2 job](05-youtube-ingest-latency.md) | ACCEPTED — chiusura = A/B live (non autorizzato qui) |
+| 05 | [Latenza ingest YouTube: staging, cut, Whisper, 2 job](05-youtube-ingest-latency.md) | **ACCEPTED** — misure 2026-12-05 eseguite; restano NVENC end-to-end e A/B 2 job |
 
 ## Decisioni di scopo
 
@@ -108,7 +118,25 @@ Stessa regola della wave di audit: ogni ticket porta in fondo la sezione
 | Controllo negativo: `disable_editorial_enrichment_typo` | `json: unknown field …` (decoder stretto confermato) |
 | `go test ./internal/capabilities/cliprender/adapters/ -run Whisper -count=1` | ok |
 | `go test ./internal/capabilities/youtube/usecase/ -run 'FanOut\|Staging\|Section' -count=1` | ok |
-| Ticket 04/05 | **non chiusi**: richiedono un A/B live non autorizzato in questa sede |
+| Ticket 04/05 | 04 resta A/B live; **05 chiuso per mirror/Whisper/gate/merge** nella seconda tornata (restano NVENC e 2 job) |
 
 Nessun file di produzione è stato modificato in questa wave di chiusura: le
 uniche modifiche sono nei ticket stessi (path stali corretti, stato, criteri).
+
+### Seconda tornata — modifiche di produzione
+
+La tornata successiva (stessa data) ha invece toccato codice, perché la misura
+ha dimostrato due difetti reali:
+
+| File | Modifica |
+|---|---|
+| `internal/platform/downloader/mirror_sections.go` | `-fps_mode cfr` → `-vsync cfr` (ffmpeg 4.4.2 non conosce `-fps_mode`; il mirror scaricava il full-source e poi falliva ogni taglio) |
+| `internal/capabilities/acquisition/port.go`, `internal/platform/downloader/downloader.go`, `internal/capabilities/youtube/usecase/extraction_staging.go`, `internal/app/wiring/wire_stock_pipeline.go`, `internal/app/wiring/buildbundle/build_bundles_staging.go` | `VideoBlockCount` fino al downloader; soglia mirror full-source solo per video con ≥2 blocchi |
+| `scripts/systemd/pipelinegen.service.d/media-embedding.conf` | pin `PIPELINEGEN_MEDIA_POSTGRES_EMBEDDING_MODEL=intfloat/multilingual-e5-base` (la build nuova di HEAD fallisce senza) |
+| `scripts/systemd/pipelinegen.service.d/whisper-concurrency.conf` | `VELOX_WHISPER_MAX_CONCURRENCY=4` |
+
+Verifica: `go test ./internal/platform/downloader -run
+'TestFullSourceMirrorAllowedByVideoBlockCount|TestTryDownloadSectionsViaMirror_SingleBlockSkipsFullSource'`
+**ok**; `go test ./internal/capabilities/youtube/usecase -run TestStageSectionBlocks`
+**ok**; build pulita `8b6954c02`; `/ready` = `ready`; job reale 12/12
+`INDEXED`.

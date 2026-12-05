@@ -47,9 +47,7 @@ func TestWireServicesDoesNotPanicWithoutDriveAndArtlist(t *testing.T) {
 				SourceLanguage: "en",
 			},
 		},
-		Features: config.FeaturesConfig{
-			DriveEnabled: false,
-		},
+		Features: config.FeaturesConfig{},
 	}
 	log := zap.NewNop()
 
@@ -104,9 +102,7 @@ func TestCleanupCanBeCalledMultipleTimesSafely(t *testing.T) {
 				SourceLanguage: "en",
 			},
 		},
-		Features: config.FeaturesConfig{
-			DriveEnabled: false,
-		},
+		Features: config.FeaturesConfig{},
 	}
 	log := zap.NewNop()
 
@@ -161,7 +157,6 @@ func TestWireServicesSkipsOptionalHandlersWhenDepsMissing(t *testing.T) {
 			},
 		},
 		Features: config.FeaturesConfig{
-			DriveEnabled:   false,
 			YouTubeEnabled: false,
 		},
 	}
@@ -219,9 +214,7 @@ func TestStartupIntegration(t *testing.T) {
 				SourceLanguage: "en",
 			},
 		},
-		Features: config.FeaturesConfig{
-			DriveEnabled: false,
-		},
+		Features: config.FeaturesConfig{},
 	}
 	log := zap.NewNop()
 

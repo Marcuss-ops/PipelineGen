@@ -10,6 +10,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters/imagegate"
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	scriptmetrics "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports/metrics"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -484,7 +485,7 @@ func isTrustedEncyclopediaImageCandidate(cand scriptpkg.SegmentAssetCandidate, c
 	}
 	for _, prov := range []string{cand.RetrievalProvider, cand.Provider} {
 		switch strings.ToLower(strings.TrimSpace(prov)) {
-		case "wikipedia", "wikimedia", "wikimedia_commons", "wikidata":
+		case string(asset.ProviderWikipedia), string(asset.ProviderWikimediaCommons):
 			return true
 		}
 	}

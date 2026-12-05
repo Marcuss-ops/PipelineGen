@@ -369,7 +369,6 @@ func (e *Engine) generateSegment(
 	lastValidCandidate := ""
 	lastValidWords := 0
 	softTargetTried := false
-	validationExhausted := false
 	attemptLimit := settings.maxRegenerationAttempts
 	// applySegmentRepair routes a repair to the layout in use without
 	// accumulating suffixes (P1-5 anti-muda).
@@ -411,25 +410,7 @@ func (e *Engine) generateSegment(
 			lastErr = genErr
 			break
 		}
-		candidate := splitGeneratedSegmentParagraphs(result.Script)
-		// This request owns exactly one editorial segment. Models may
-		// still insert an internal blank line; collapse those fragments
-		// into the one deterministic paragraph for this segment. The
-		// fragments cannot contain another segment because the request
-		// carries only this segment's evidence.
-		if len(candidate) > 1 {
-			candidate = []string{strings.Join(candidate, " ")}
-		}
-		// Ticket 53: a draft that talks about the narration instead of the
-		// facts is not publishable, but failing the whole job over a sentence
-		// is worse. Drop those sentences before validation: the word budget
-		// then decides whether a repair is needed.
-		if len(candidate) == 1 {
-			candidate[0] = stripGeneratedMetaCommentary(candidate[0])
-			if strings.TrimSpace(candidate[0]) == "" {
-				candidate = nil
-			}
-		}
+		candidate := segmentCandidateDraft(result)
 		actualWords := 0
 		draft := ""
 		if len(candidate) == 1 {
@@ -501,35 +482,18 @@ func (e *Engine) generateSegment(
 			}
 		}
 		if attempt == attemptLimit {
-			if lastValidCandidate != "" {
-				acceptedText = lastValidCandidate
-				if e.log != nil {
-					e.log.Warn("segment kept the last valid draft after a failed soft-target expansion",
-						zap.String("segment_id", segmentIdentity(segment, index)),
-						zap.Int("actual_words", lastValidWords),
-						zap.Int("target_words", budget.Target))
-				}
+			accepted, terminal := e.exhaustedAttemptOutcome(plan, index, segment, budget, exhaustedAttemptState{
+				lastValidCandidate: lastValidCandidate,
+				lastValidWords:     lastValidWords,
+				lastCandidate:      lastCandidate,
+				lastWords:          lastWords,
+				lastReasons:        lastReasons,
+			})
+			if terminal != nil {
+				lastErr = terminal
 				break
 			}
-			if softFloorAcceptable(plan, budget, lastWords, lastReasons) {
-				acceptedText = lastCandidate
-				if e.log != nil {
-					e.log.Warn("segment accepted bounded word soft floor",
-						zap.String("segment_id", segmentIdentity(segment, index)),
-						zap.Int("actual_words", lastWords),
-						zap.Int("effective_min_words", budget.Min),
-						zap.Int("requested_min_words", budget.RequestedMin),
-						zap.Int("deficit_words", budget.RequestedMin-lastWords),
-						zap.String("model", plan.Model))
-				}
-				break
-			}
-			reasons := "none"
-			if len(lastReasons) > 0 {
-				reasons = strings.Join(lastReasons, "; ")
-			}
-			lastErr = fmt.Errorf("%w: segment[%d] did not produce one valid paragraph (target=%d words, minimum=%d, requested_minimum=%d, maximum=%d; reasons=%s)", scriptpkg.ErrSegmentValidationFailed, index, budget.Target, budget.Min, budget.RequestedMin, budget.Max, reasons)
-			validationExhausted = true
+			acceptedText = accepted
 			break
 		}
 		// P1-5 (anti-muda): the legacy code appended the repair suffix
@@ -550,33 +514,8 @@ func (e *Engine) generateSegment(
 		applySegmentRepair(repairSuffix, attempt)
 	}
 	if lastErr != nil {
-		validationFailure := validationExhausted || isSegmentValidationExhausted(lastErr)
-		// Per-segment source_text is editorial context, not finished
-		// narration; repeating it to hit the target would publish the brief
-		// instead of the script. Only use plan-level source text when this
-		// segment has no own brief.
-		fallbackSource := ""
-		if strings.TrimSpace(segment.SourceText) == "" {
-			fallbackSource = strings.TrimSpace(segmentReq.SourceText)
-		}
-		if plan.ClipEvidence == nil && (validationFailure || lastErr != nil) && fallbackSource != "" {
-			fallback := sourceTextFallbackParagraph(fallbackSource, budget)
-			if fallback != "" && validateSegmentTexts(&segmentPlan, []string{fallback}, settings).Valid {
-				fallbackResult := result
-				if fallbackResult == nil {
-					fallbackResult = &ports.GenerationResult{}
-				}
-				fallbackCopy := *fallbackResult
-				fallbackCopy.Script = fallback
-				fallbackCopy.WordCount = textutil.CountWords(fallback)
-				fallbackCopy.GenerationSource = "source_text_fallback"
-				observability.ScriptFallbackUsedTotal.WithLabelValues("segment_validation_source_text").Inc()
-				if e.log != nil {
-					e.log.Warn("segment validation exhausted; used source-text fallback paragraph",
-						zap.String("segment_id", segmentIdentity(segment, index)))
-				}
-				return segmentOutput{index: index, result: &fallbackCopy, text: fallback}
-			}
+		if out, ok := e.sourceTextFallbackOutcome(plan, &segmentPlan, index, segment, settings, segmentReq.SourceText, budget, result); ok {
+			return out
 		}
 		return segmentOutput{index: index, result: result, err: lastErr}
 	}

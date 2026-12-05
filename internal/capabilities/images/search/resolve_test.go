@@ -6,6 +6,24 @@ import (
 	"testing"
 )
 
+// TestDefaultProviderRegistryOrder pins the fallback chain to the ONE owner of
+// that fact. The order used to be restated in a package comment that said
+// "4 providers" while five were registered, so a reader learned the wrong
+// priority. WikimediaCommons sits between Wikipedia and SearXNG.
+func TestDefaultProviderRegistryOrder(t *testing.T) {
+	r := NewDefaultProviderRegistry(nil, nil, nil, "", "")
+	got := r.Providers()
+	want := []string{"wikipedia", "wikimedia_commons", "searxng", "duckduckgo", "drive"}
+	if len(got) != len(want) {
+		t.Fatalf("len(Providers()) = %d; want %d (%v)", len(got), len(want), want)
+	}
+	for i, p := range got {
+		if string(p.Name()) != want[i] {
+			t.Errorf("Providers()[%d].Name() = %q; want %q", i, p.Name(), want[i])
+		}
+	}
+}
+
 func TestResolve_EmptyIDs_ReturnsEmpty(t *testing.T) {
 	r := NewRetrievalProviderRegistry(nil, nil)
 	got, err := r.Resolve([]string{})

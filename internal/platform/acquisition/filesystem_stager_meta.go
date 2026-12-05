@@ -74,14 +74,12 @@ func (f *FilesystemStager) readMeta(metaPath string) (*appacq.PrepareContext, bo
 			zap.Error(err))
 		return nil, false
 	}
-	if envelope.LocalPath != "" && envelope.SizeBytes != int64(len(raw)) {
-		f.log.Warn("acquisition: meta size mismatch; cache miss",
-			zap.String("meta_path", metaPath),
-			zap.Int64("expected", envelope.SizeBytes),
-			zap.Int("actual", len(raw)),
-		)
-		_ = envelope
-	}
+	// No size check here. The sidecar is a CLAIM about the staged bytes, and
+	// the only authority that can verify it is stagedArtifactUsable (prepare
+	// path), which stats the real file. Comparing envelope.SizeBytes with
+	// len(raw) — the length of THIS JSON document — compares two unrelated
+	// magnitudes: it warned on every cache hit and changed no outcome.
+
 	return &appacq.PrepareContext{
 		ID:           envelope.ID,
 		SourceRef:    envelope.SourceRef,

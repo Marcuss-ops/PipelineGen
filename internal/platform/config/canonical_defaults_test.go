@@ -106,6 +106,47 @@ func TestConfig_PrimaryDBPath_IsDerivedFromDataDir(t *testing.T) {
 	}
 }
 
+// TestConfigExamples_DoNotExposeRetiredScriptGenerationConcurrency keeps the
+// shipped configs honest: the key is rejected at load, so an example that
+// still advertises it would hand operators a config that cannot boot.
+func TestConfigExamples_DoNotExposeRetiredScriptGenerationConcurrency(t *testing.T) {
+	root := repoRoot(t)
+	for _, name := range []string{"config.example.yaml", "config.production.example.yaml"} {
+		content := readFile(t, root, name)
+		if content == "" {
+			continue
+		}
+		if strings.Contains(content, "max_concurrent_script_generations:") {
+			t.Errorf("%s still exposes the retired max_concurrent_script_generations key", name)
+		}
+	}
+}
+
+// TestConfigExamples_DoNotExposeKeysWithoutConsumers keeps the shipped configs
+// honest for keys retired because nothing read them: an example that still
+// advertises one would hand operators a config that cannot boot (the loader
+// now rejects these categorically).
+func TestConfigExamples_DoNotExposeKeysWithoutConsumers(t *testing.T) {
+	root := repoRoot(t)
+	retired := []string{
+		"new_jobs_paused:",                // jobs: no enqueue gate ever read it
+		"drive_enabled:",                  // features: no Drive wiring consumed it
+		"webhook_secret:",                 // security: no inbound receiver exists
+		"delivery_replay_window_seconds:", // security: replay is the receiver's
+	}
+	for _, name := range []string{"config.example.yaml", "config.production.example.yaml"} {
+		content := readFile(t, root, name)
+		if content == "" {
+			continue
+		}
+		for _, key := range retired {
+			if strings.Contains(content, key) {
+				t.Errorf("%s exposes %q, which has no consumer", name, key)
+			}
+		}
+	}
+}
+
 func TestConfig_FeatureFlags_AlignWithTypesGo(t *testing.T) {
 	root := repoRoot(t)
 	yamlContent := readFile(t, root, "config.example.yaml")
@@ -116,7 +157,6 @@ func TestConfig_FeatureFlags_AlignWithTypesGo(t *testing.T) {
 	// Anchors that MUST be present (one per FeaturesConfig field).
 	required := []string{
 		"youtube_enabled:",
-		"drive_enabled:",
 		"script_clips_enabled:",
 		"voiceover_enabled:",
 		"images_enabled:",

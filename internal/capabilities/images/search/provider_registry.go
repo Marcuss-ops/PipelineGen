@@ -4,12 +4,13 @@
 // now in its own file, separate from the concrete provider implementations.
 //
 // Iteration order is the fallback chain: the FIRST non-empty result wins.
-// Default order is Wikipedia → SearXNG → DuckDuckGo → Drive, mirroring
-// the historical storage_search.go cascade (Wikipedia first because it
-// carries license metadata; SearXNG next because it honours a configured
-// site policy; DuckDuckGo last because it returns the widest but
-// lowest-quality results; DriveImageProvider is the pre-search
-// short-circuit).
+// The canonical order is the return value of NewDefaultProviderRegistry
+// (the single owner of that fact): Wikipedia → WikimediaCommons → SearXNG →
+// DuckDuckGo → Drive. Wikipedia first because it carries license metadata;
+// WikimediaCommons next because it is the license-bearing editorial mirror;
+// SearXNG because it honours a configured site policy; DuckDuckGo because it
+// returns the widest but lowest-quality results; DriveImageProvider is the
+// pre-search short-circuit.
 //
 // FASE 8 (July 2026): the per-call DTOs moved to routing to break
 // the routing↔retrieved import cycle.
@@ -21,7 +22,6 @@ import (
 	"fmt"
 	detail "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	"go.uber.org/zap"
-	"sort"
 )
 
 // RetrievalProviderRegistry is the canonical composition of RetrievalProviders.
@@ -44,8 +44,10 @@ func NewRetrievalProviderRegistry(log *zap.Logger, providers []RetrievalProvider
 	return &RetrievalProviderRegistry{providers: providers, log: log}
 }
 
-// NewDefaultProviderRegistry returns the canonical 4-provider fallback
-// chain in Wikipedia → SearXNG → DuckDuckGo → Drive order.
+// NewDefaultProviderRegistry returns the canonical 5-provider fallback
+// chain in Wikipedia → WikimediaCommons → SearXNG → DuckDuckGo → Drive
+// order. This function is the owner of the order — do not restate it in a
+// comment or a parallel slice.
 func NewDefaultProviderRegistry(bridge StorageBridge, client httpDoer, log *zap.Logger, lang, searxngURL string) *RetrievalProviderRegistry {
 	return NewRetrievalProviderRegistry(log, []RetrievalProvider{
 		NewWikipediaProvider(bridge, client, log, lang),
@@ -145,13 +147,10 @@ func (r *RetrievalProviderRegistry) Diagnostics(ctx context.Context) map[detail.
 	for _, p := range r.providers {
 		out[p.Name()] = p.Healthy(ctx)
 	}
-	// Deterministic ordering for snapshot tests.
-	keys := make([]string, 0, len(out))
-	for k := range out {
-		keys = append(keys, string(k))
-	}
-	sort.Strings(keys)
-	_ = keys // silenced; sort.Strings used as a pre-condition for stable test snapshots
+	// The returned map is unordered by construction: a sort of a local key
+	// slice that is then discarded never made the map deterministic, so it is
+	// gone. Callers that need order iterate the registry or sort the keys
+	// themselves.
 	return out
 }
 

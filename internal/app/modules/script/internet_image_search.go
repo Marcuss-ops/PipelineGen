@@ -9,6 +9,7 @@ import (
 
 	imagesrouting "github.com/Marcuss-ops/PipelineGen/internal/capabilities/images"
 	adapters "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"go.uber.org/zap"
@@ -219,7 +220,7 @@ func (a *internetImageSearchAdapter) searchImageProviders(ctx context.Context, r
 		if explicit, ok := a.resolver.(interface {
 			ResolveProvider(string) (imagesrouting.ImageSearcher, error)
 		}); ok {
-			if commonsSearcher, commonsErr := explicit.ResolveProvider("wikimedia_commons"); commonsErr == nil {
+			if commonsSearcher, commonsErr := explicit.ResolveProvider(string(asset.ProviderWikimediaCommons)); commonsErr == nil {
 				if commons, searchErr := searchImageProvider(queryCtx, imageSearchProviderTimeout, commonsSearcher, filter); searchErr == nil && len(commons) > 0 {
 					results = commons
 				}
@@ -233,7 +234,7 @@ func (a *internetImageSearchAdapter) searchImageProviders(ctx context.Context, r
 		if explicit, ok := a.resolver.(interface {
 			ResolveProvider(string) (imagesrouting.ImageSearcher, error)
 		}); ok {
-			searcher, err = explicit.ResolveProvider("duckduckgo")
+			searcher, err = explicit.ResolveProvider(string(asset.ProviderDuckDuckGo))
 		} else {
 			searcher, err = a.resolver.Resolve(imagesrouting.TerritoryRetrieved)
 		}
@@ -264,10 +265,10 @@ func (a *internetImageSearchAdapter) searchImageProviders(ctx context.Context, r
 		if explicit, ok := a.resolver.(interface {
 			ResolveProvider(string) (imagesrouting.ImageSearcher, error)
 		}); ok {
-			providerName := "wikimedia_commons"
+			providerName := string(asset.ProviderWikimediaCommons)
 			commonsFilter := filter
 			if personRoute {
-				providerName = "wikipedia"
+				providerName = string(asset.ProviderWikipedia)
 				commonsFilter.SubjectID = strings.TrimSpace(req.Entity)
 			}
 			if wikiSearcher, wikiErr := explicit.ResolveProvider(providerName); wikiErr == nil {
@@ -298,7 +299,7 @@ func (a *internetImageSearchAdapter) searchImageProviders(ctx context.Context, r
 			if explicit, ok := a.resolver.(interface {
 				ResolveProvider(string) (imagesrouting.ImageSearcher, error)
 			}); ok {
-				if commonsSearcher, commonsErr := explicit.ResolveProvider("wikimedia_commons"); commonsErr == nil {
+				if commonsSearcher, commonsErr := explicit.ResolveProvider(string(asset.ProviderWikimediaCommons)); commonsErr == nil {
 					commons, searchErr := searchImageProvider(queryCtx, imageSearchProviderTimeout, commonsSearcher, variantFilter)
 					if searchErr != nil {
 						a.log.Warn("VidRush Wikimedia Commons portrait search failed", zap.String("query", variant), zap.Error(searchErr))
@@ -327,7 +328,7 @@ func (a *internetImageSearchAdapter) searchImageProviders(ctx context.Context, r
 		if explicit, ok := a.resolver.(interface {
 			ResolveProvider(string) (imagesrouting.ImageSearcher, error)
 		}); ok {
-			if fallback, fallbackErr := explicit.ResolveProvider("searxng"); fallbackErr == nil {
+			if fallback, fallbackErr := explicit.ResolveProvider(string(asset.ProviderSearXNG)); fallbackErr == nil {
 				fallbackResults, searchErr := searchImageProvider(queryCtx, searxImageSearchTimeout, fallback, filter)
 				if searchErr != nil {
 					a.log.Warn("VidRush SearXNG image fallback failed", zap.String("query", req.Query), zap.Error(searchErr))

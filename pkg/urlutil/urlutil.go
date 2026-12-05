@@ -3,11 +3,18 @@
 package urlutil
 
 import (
+	"errors"
 	"fmt"
 	"net/url"
 	"regexp"
 	"strings"
 )
+
+// ErrNotDriveURL reports that the input is not a drive.google.com URL at all.
+// Callers that inspect a mixed bag of links use errors.Is to tell "this link is
+// not Drive" (skip it) apart from "this IS a Drive link I cannot parse" (fail
+// closed).
+var ErrNotDriveURL = errors.New("not a Drive URL")
 
 // driveFolderIDRegex matches the folder id in Drive folder URLs:
 // https://drive.google.com/drive/folders/<id>.
@@ -108,7 +115,7 @@ func FileIDFromDriveLink(rawLink string) (string, error) {
 
 	host := strings.ToLower(parsed.Hostname())
 	if host != "drive.google.com" {
-		return "", fmt.Errorf("not a Drive URL: host=%q", host)
+		return "", fmt.Errorf("%w: host=%q", ErrNotDriveURL, host)
 	}
 
 	// /file/d/<id>

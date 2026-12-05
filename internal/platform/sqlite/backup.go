@@ -18,7 +18,6 @@ package sqlite
 
 import (
 	"context"
-	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
@@ -27,6 +26,8 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // BackupResult is the structured outcome of a Backup operation.
@@ -166,7 +167,7 @@ func Backup(srcPath, outPath string) (*BackupResult, error) {
 		return nil, fmt.Errorf("backup: open output %s: %w", outPath, err)
 	}
 	defer func() { _ = f.Close() }()
-	h := sha256.New()
+	h := digest.NewSHA256()
 	if _, err := io.Copy(h, f); err != nil {
 		return nil, fmt.Errorf("backup: hash output: %w", err)
 	}
@@ -257,7 +258,7 @@ func Restore(ctx context.Context, srcPath, dstPath string) (*RestoreResult, erro
 	if err != nil {
 		return r, fmt.Errorf("restore: open output: %w", err)
 	}
-	h := sha256.New()
+	h := digest.NewSHA256()
 	if _, err := io.Copy(h, f); err != nil {
 		_ = f.Close()
 		return r, fmt.Errorf("restore: hash output: %w", err)

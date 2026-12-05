@@ -13,7 +13,6 @@ package stager
 
 import (
 	"context"
-	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
 	"io"
@@ -94,7 +93,7 @@ func NewHTTPSourceStager(stagingDir string, client *http.Client, log *zap.Logger
 // across process restarts. The hex digest keeps the filename flat
 // (no nested subdirs) which simplifies cleanup.
 func (s *HTTPSourceStager) deterministicLocalPath(ref assets.SourceRef) string {
-	h := sha256.New()
+	h := digest.NewSHA256()
 	h.Write([]byte(ref.URL))
 	h.Write([]byte{0}) // separator
 	h.Write([]byte(ref.DownloadSection))
@@ -168,7 +167,7 @@ func (s *HTTPSourceStager) stageSourceV2(ctx context.Context, ref assets.SourceR
 		return nil, fmt.Errorf("stager.StageSourceV2: create temp: %w", err)
 	}
 	tmpPath := tmp.Name()
-	hasher := sha256.New()
+	hasher := digest.NewSHA256()
 	written, err := io.Copy(tmp, io.TeeReader(resp.Body, hasher))
 	if err != nil {
 		_ = tmp.Close()

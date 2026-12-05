@@ -21,7 +21,6 @@ package artifacts
 
 import (
 	"context"
-	"crypto/sha256"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -30,6 +29,7 @@ import (
 	"syscall"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/staging"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // ── Test seam ────────────────────────────────────────────────────────
@@ -96,7 +96,7 @@ func readFileSHAIfExists(path string) (string, error) {
 		return "", err
 	}
 	defer func() { _ = f.Close() }()
-	h := sha256.New()
+	h := digest.NewSHA256()
 	if _, err := io.Copy(h, f); err != nil {
 		return "", err
 	}

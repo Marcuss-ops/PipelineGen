@@ -316,16 +316,8 @@ func (p LocalizedClipPlan) Validate() error {
 	// window) for every one, so the reuse is provable — never "an overlay was
 	// here somewhere", and never a variant carrying three of the four declared
 	// overlays.
-	for i, overlay := range p.Overlays {
-		if strings.TrimSpace(overlay.RenderJobID) == "" ||
-			strings.TrimSpace(overlay.PlanFingerprint) == "" ||
-			strings.TrimSpace(overlay.RenderKey) == "" ||
-			strings.TrimSpace(overlay.SourceVideoAssetID) == "" {
-			return fmt.Errorf("%w: overlay %d requires render_job_id, plan_fingerprint, render_key and source_video_asset_id", ErrInvalidLocalizedClipPlan, i)
-		}
-		if overlay.StartUS < 0 || overlay.EndUS <= overlay.StartUS {
-			return fmt.Errorf("%w: overlay %d requires a valid compositing window (end_us > start_us >= 0)", ErrInvalidLocalizedClipPlan, i)
-		}
+	if err := validateOverlayLineages(p.Overlays); err != nil {
+		return err
 	}
 	if strings.TrimSpace(p.RendererVersion) == "" {
 		return fmt.Errorf("%w: renderer_version is required", ErrInvalidLocalizedClipPlan)
@@ -335,6 +327,25 @@ func (p LocalizedClipPlan) Validate() error {
 	}
 	if expected := Fingerprint(p); p.Fingerprint != expected {
 		return fmt.Errorf("%w: got %q want %q", ErrLocalizedClipPlanFingerprintMismatch, p.Fingerprint, expected)
+	}
+	return nil
+}
+
+// validateOverlayLineages enforces the all-or-nothing overlay provenance: a
+// reused overlay must carry its complete chain, and a declared window must be
+// a real one. Split out of Validate so each rule keeps a single purpose (the
+// entry point was over the complexity budget).
+func validateOverlayLineages(overlays []cliprender.OverlayRefSpec) error {
+	for i, overlay := range overlays {
+		if strings.TrimSpace(overlay.RenderJobID) == "" ||
+			strings.TrimSpace(overlay.PlanFingerprint) == "" ||
+			strings.TrimSpace(overlay.RenderKey) == "" ||
+			strings.TrimSpace(overlay.SourceVideoAssetID) == "" {
+			return fmt.Errorf("%w: overlay %d requires render_job_id, plan_fingerprint, render_key and source_video_asset_id", ErrInvalidLocalizedClipPlan, i)
+		}
+		if overlay.StartUS < 0 || overlay.EndUS <= overlay.StartUS {
+			return fmt.Errorf("%w: overlay %d requires a valid compositing window (end_us > start_us >= 0)", ErrInvalidLocalizedClipPlan, i)
+		}
 	}
 	return nil
 }

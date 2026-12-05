@@ -122,6 +122,42 @@ func GetFromPath(path string) (*Config, error) {
 			return nil, fmt.Errorf("%s is retired; entity extraction now uses BrainRust visualner", name)
 		}
 	}
+	// Concurrent script generation has TWO owners: the worker profile's
+	// MaxParallel (jobs per worker) and scripts.script_generation_concurrency
+	// (scene fan-out per run). The old system-wide knob had no consumer, so a
+	// tuned value changed nothing. Reject it instead of accepting a no-op.
+	var retiredScriptConcurrency struct {
+		Concurrency *struct {
+			MaxConcurrentScriptGenerations *int `yaml:"max_concurrent_script_generations"`
+		} `yaml:"concurrency"`
+	}
+	if err := yaml.Unmarshal(data, &retiredScriptConcurrency); err != nil {
+		return nil, fmt.Errorf("config file %q is malformed: %w", path, err)
+	}
+	if retiredScriptConcurrency.Concurrency != nil && retiredScriptConcurrency.Concurrency.MaxConcurrentScriptGenerations != nil {
+		return nil, fmt.Errorf("config file %q sets retired concurrency.max_concurrent_script_generations (no consumer); bound script generation with the worker profile MaxParallel and scripts.script_generation_concurrency", path)
+	}
+	if _, set := os.LookupEnv("VELOX_CONCURRENT_SCRIPT_GENERATIONS"); set {
+		return nil, fmt.Errorf("VELOX_CONCURRENT_SCRIPT_GENERATIONS is retired (no consumer); bound script generation with the worker profile MaxParallel and scripts.script_generation_concurrency")
+	}
+	// jobs.new_jobs_paused was accepted and never read: the enqueue path has no
+	// pause gate, so an operator setting it believed new jobs were stopped while
+	// they kept being accepted. A lever that does nothing is worse than none, so
+	// it is rejected fail-closed until an enqueue gate actually exists.
+	var retiredJobsPause struct {
+		Jobs *struct {
+			NewJobsPaused *bool `yaml:"new_jobs_paused"`
+		} `yaml:"jobs"`
+	}
+	if err := yaml.Unmarshal(data, &retiredJobsPause); err != nil {
+		return nil, fmt.Errorf("config file %q is malformed: %w", path, err)
+	}
+	if retiredJobsPause.Jobs != nil && retiredJobsPause.Jobs.NewJobsPaused != nil {
+		return nil, fmt.Errorf("config file %q sets retired jobs.new_jobs_paused (no consumer: the enqueue path enforces no pause); stop the worker to pause ingestion", path)
+	}
+	if _, set := os.LookupEnv("VELOX_NEW_JOBS_PAUSED"); set {
+		return nil, fmt.Errorf("VELOX_NEW_JOBS_PAUSED is retired (no consumer: the enqueue path enforces no pause); stop the worker to pause ingestion")
+	}
 
 	// The resolution order is deliberate and uniform:
 	// YAML → environment overrides → defaults for fields still unset.
@@ -266,9 +302,6 @@ func (c *Config) Validate() error {
 		if IsPlaceholderValue(c.Security.WorkerToken) {
 			return fmt.Errorf("refusing to start: security.worker_token is a placeholder value (YOUR_*_HERE / CHANGE_ME_* / TODO_SECRET / PLACEHOLDER). Set VELOX_WORKER_TOKEN in the environment or replace the value (escape: VELOX_ALLOW_PLACEHOLDERS=true)")
 		}
-		if IsPlaceholderValue(c.Security.WebhookSecret) {
-			return fmt.Errorf("refusing to start: security.webhook_secret is a placeholder value. Replace before booting (escape: VELOX_ALLOW_PLACEHOLDERS=true)")
-		}
 		if IsPlaceholderValue(c.Security.DeliveryHMACSecret) {
 			return fmt.Errorf("refusing to start: security.delivery_hmac_secret matches a placeholder pattern (YOUR_*_HERE / CHANGE_ME_* / TODO_SECRET / PLACEHOLDER). Generate ≥32 bytes random from a secret manager; never use a placeholder")
 		}
@@ -292,11 +325,6 @@ func (c *Config) Validate() error {
 		case prevLen > 0 && prevLen < minHMACSecretLen:
 			return fmt.Errorf("refusing to start: security.delivery_hmac_secret_previous is too short (got %d bytes, need ≥%d)", prevLen, minHMACSecretLen)
 		}
-	}
-
-	// Replay window bounds.
-	if c.Security.DeliveryReplayWindowSec < 0 {
-		return fmt.Errorf("invalid delivery_replay_window_seconds: %d (must be ≥0, 0 = no protection)", c.Security.DeliveryReplayWindowSec)
 	}
 
 	// Validate that there is no port conflict between configured external services

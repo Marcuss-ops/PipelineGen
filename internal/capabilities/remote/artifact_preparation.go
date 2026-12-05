@@ -107,8 +107,8 @@ func VerifyArtifact(ctx context.Context, jobID string, artifact finalization.Ver
 // ── Helpers ─────────────────────────────────────────────────────────
 
 // sha256File computes the hex-encoded SHA-256 digest of the file at
-// path. Uses raw crypto/sha256 + os.Open (no import from
-// internal/infrastructure — domain-layer layering rule).
+// path, delegating to the canonical internal/kernel/digest owner (no local
+// hash implementation, no direct crypto/sha256 import).
 func sha256File(path string) (string, error) {
 	f, err := os.Open(path)
 	if err != nil {

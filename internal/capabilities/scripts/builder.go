@@ -470,6 +470,7 @@ func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.Ge
 		DisableRecapOverlays:           item.DisableRecapOverlays,
 		DisableChartOverlays:           item.DisableChartOverlays,
 		DisableEditorialOverlays:       item.DisableEditorialOverlays,
+		DisableEditorialEnrichment:     item.DisableEditorialEnrichment,
 		EnableCharts:                   item.EnableCharts,
 		EnableEditorialCompositions:    item.EnableEditorialCompositions,
 		HeavyPhrasePriority:            item.HeavyPhrasePriority,

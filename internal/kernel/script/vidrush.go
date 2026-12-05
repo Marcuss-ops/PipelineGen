@@ -6,6 +6,7 @@ import (
 	"errors"
 	"strings"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/entitytype"
 )
 
@@ -22,7 +23,11 @@ const (
 // internet_images lifecycle bucket or one of its concrete retrieval backends.
 func IsInternetImageSourceProvider(provider string) bool {
 	switch strings.ToLower(strings.TrimSpace(provider)) {
-	case VidRushProviderInternetImages, "duckduckgo", "wikimedia_commons", "wikipedia", "searxng":
+	case VidRushProviderInternetImages,
+		string(asset.ProviderDuckDuckGo),
+		string(asset.ProviderWikimediaCommons),
+		string(asset.ProviderWikipedia),
+		string(asset.ProviderSearXNG):
 		return true
 	default:
 		return false

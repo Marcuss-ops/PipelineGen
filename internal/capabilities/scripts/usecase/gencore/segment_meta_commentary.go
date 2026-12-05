@@ -75,18 +75,6 @@ func stripGeneratedMetaCommentary(text string) string {
 	return stripSentencesMatching(text, generatedMetaCommentaryPatterns)
 }
 
-// containsMetaCommentary reports whether a text still carries a meta sentence.
-// It is the observation half used by the prompt/validation tests; the
-// generation path removes the sentences instead of failing the whole job.
-func containsMetaCommentary(text string) bool {
-	for _, sentence := range splitMetaSentences(text) {
-		if matchesAny(sentence, generatedMetaCommentaryPatterns) {
-			return true
-		}
-	}
-	return false
-}
-
 func stripSentencesMatching(text string, patterns []*regexp.Regexp) string {
 	text = strings.TrimSpace(text)
 	if text == "" {

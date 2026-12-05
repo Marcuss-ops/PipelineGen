@@ -170,6 +170,13 @@ func needsSemanticEmbeddings(req contract.GenerateRequest) bool {
 }
 
 func shouldComputeEditorialEnrichment(req contract.GenerateRequest, transcript string) bool {
+	// The payload's compute opt-out wins over every other condition: a run that
+	// declared it does not need the batch must not pay it, whether the source
+	// is verbatim or not. The skip path below still seals the certified empty
+	// editorial section the plan schema requires, so the run stays valid.
+	if req.DisableEditorialEnrichment {
+		return false
+	}
 	if !req.ScriptParams.SourceTextVerbatim {
 		return true
 	}

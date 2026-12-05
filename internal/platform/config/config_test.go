@@ -27,6 +27,75 @@ func TestConfigLoaderRejectsRetiredPrimaryDBOverrides(t *testing.T) {
 	})
 }
 
+// TestConfigLoaderRejectsRetiredScriptGenerationConcurrency pins the
+// fail-closed retirement of the inert system-wide script-generation knob. It
+// had no consumer; the real bounds are the worker profile MaxParallel and
+// scripts.script_generation_concurrency. Accepting the key silently is the
+// bug: an operator tuning it would see no effect.
+func TestConfigLoaderRejectsRetiredScriptGenerationConcurrency(t *testing.T) {
+	t.Run("yaml", func(t *testing.T) {
+		path := filepath.Join(t.TempDir(), "config.yaml")
+		content := []byte("concurrency:\n  max_concurrent_script_generations: 8\n")
+		if err := os.WriteFile(path, content, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := GetFromPath(path); err == nil {
+			t.Fatal("GetFromPath accepted retired concurrency.max_concurrent_script_generations")
+		}
+	})
+
+	t.Run("environment", func(t *testing.T) {
+		t.Setenv("VELOX_CONCURRENT_SCRIPT_GENERATIONS", "8")
+		if _, err := GetFromPath(filepath.Join(t.TempDir(), "missing.yaml")); err == nil {
+			t.Fatal("GetFromPath accepted retired VELOX_CONCURRENT_SCRIPT_GENERATIONS")
+		}
+	})
+
+	t.Run("default config still loads", func(t *testing.T) {
+		path := filepath.Join(t.TempDir(), "config.yaml")
+		if err := os.WriteFile(path, []byte("concurrency:\n  max_concurrent_video_extracts: 3\n"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := GetFromPath(path); err != nil {
+			t.Fatalf("GetFromPath rejected a config without the retired key: %v", err)
+		}
+	})
+}
+
+// TestConfigLoaderRejectsRetiredNewJobsPaused pins the fail-closed retirement of
+// jobs.new_jobs_paused. The enqueue path never consulted it, so accepting the
+// key was a silent fail-open: an operator believed ingestion was paused while
+// new jobs kept arriving. Recovery is explicit (stop the worker), not a knob.
+func TestConfigLoaderRejectsRetiredNewJobsPaused(t *testing.T) {
+	t.Run("yaml", func(t *testing.T) {
+		path := filepath.Join(t.TempDir(), "config.yaml")
+		content := []byte("jobs:\n  new_jobs_paused: true\n")
+		if err := os.WriteFile(path, content, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := GetFromPath(path); err == nil {
+			t.Fatal("GetFromPath accepted retired jobs.new_jobs_paused")
+		}
+	})
+
+	t.Run("environment", func(t *testing.T) {
+		t.Setenv("VELOX_NEW_JOBS_PAUSED", "true")
+		if _, err := GetFromPath(filepath.Join(t.TempDir(), "missing.yaml")); err == nil {
+			t.Fatal("GetFromPath accepted retired VELOX_NEW_JOBS_PAUSED")
+		}
+	})
+
+	t.Run("default config still loads", func(t *testing.T) {
+		path := filepath.Join(t.TempDir(), "config.yaml")
+		if err := os.WriteFile(path, []byte("jobs:\n  lease_ttl_seconds: 120\n"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := GetFromPath(path); err != nil {
+			t.Fatalf("GetFromPath rejected a config without the retired key: %v", err)
+		}
+	})
+}
+
 // TestConfigLoaderResolvesStockConcurrencyBounds pins the operator surface for
 // the stock pipeline's two independent fan-out bounds. They exist as config
 // keys (instead of Go constants) because the right width depends on the host:

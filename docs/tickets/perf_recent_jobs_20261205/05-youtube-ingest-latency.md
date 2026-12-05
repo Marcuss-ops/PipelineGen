@@ -423,10 +423,10 @@ scheduler. Il valore va alzato dal lato gate, o lasciato com'è.
 
 ## Criterio di chiusura (2026-12-05)
 
-**Stato: ACCEPTED — non chiudibile in questa sede.** Ogni leva del ticket
-(gate 4, merge 60 s, NVENC, Whisper 4, 2 job in parallelo) richiede un run
-end-to-end sul server con lo stesso set di video: è esattamente ciò che il
-ticket chiama A/B e che questa wave non è autorizzata a eseguire.
+**Stato: APERTO solo su NVENC end-to-end e 2 job.** La seconda tornata
+(§ sopra) ha chiuso mirror, cutter ffmpeg, Whisper 4, gate 4 e merge 60 s con
+misure reali; restano la lane NVENC (che richiede un handoff reale a Master 51)
+e l'A/B a 2 job. Ogni altra leva del ticket ha ora un numero, non una stima.
 
 Verificato **staticamente** sul worktree attuale (le premesse di config, non i
 guadagni):
@@ -457,7 +457,7 @@ albero pulito con il solo patch della wave; l'identità del binario è
 | Voce | Prima | Dopo |
 |---|---|---|
 | yt-dlp risolto dal servizio | 2026.08.19 (108 giorni, `stale=true`) | **2026.10.21** (`stale=false`) |
-| Binario | `309ec8b33`, `git_dirty=true`, `/ready` 503 `dirty_build` | **`8b6954c02`, `git_dirty=false`, `/ready` 200** |
+| Binario | `309ec8b33`, `git_dirty=true`, `/ready` 503 `dirty_build` | **`8b6954c02`, `git_dirty=false`, `/ready` 200**; alle 12:55 il landing concorrente ha riavviato su **`d999faba6`**, anch'esso `git_dirty=false` e con lo stesso codice wave |
 | Whisper | default 1 slot | **4 slot** (`VELOX_WHISPER_MAX_CONCURRENCY=4`) |
 | Ollama | spento | attivo (`/ready` verde) |
 | Env obbligatorio nuovo | assente | `PIPELINEGEN_MEDIA_POSTGRES_EMBEDDING_MODEL=intfloat/multilingual-e5-base` (drop-in `media-embedding.conf`) |
@@ -465,6 +465,14 @@ albero pulito con il solo patch della wave; l'identità del binario è
 L'aggiornamento di yt-dlp è stato fatto nell'install utente che il wrapper
 `scripts/yt-dlp-pipeline` risolve (`$HOME=/home/pierone`); il download di
 sezione reale funziona di nuovo (il bot check è rientrato).
+
+> **Nota di provenienza.** Durante la tornata HEAD è avanzato da `b1531036c` a
+> `d999faba6` (landing del lavoro in-flight di un'altra sessione). Le misure
+> sono state eseguite con la build wave `8b6954c02` (`b1531036c` + solo la
+> patch mirror/soglia/cutter); alle 12:55 il landing concorrente ha
+> ricostruito e riavviato il servizio su `d999faba6` (build 12:52:05,
+> `git_dirty=false`), che contiene lo stesso codice wave. Per mirror, soglia
+> e cutter le due build sono equivalenti.
 
 ### Mirror full-source: A/B sullo stesso set
 
@@ -545,3 +553,46 @@ mirror come default toglie il 2,4–2,5× di NVENC sul cut. Poiché il mirror co
 
 La cartella `Clips/_bench_20261205` con le 12 clip di misura è lasciata come
 evidenza; va svuotata quando non serve più.
+
+### Gate globale 3 → 4 (A/B staging-only)
+
+Stessi 17 blocchi, stesso harness, `VELOX_YOUTUBE_GLOBAL_YTDLP_CONCURRENCY` a 4.
+
+| Ramo | Wall | Byte | Esito |
+|---|---:|---:|---|
+| Gate 3 (baseline) | 462,4 s | 145,0 MiB | 17/17 |
+| **Gate 4** | **387,7 s** | 145,0 MiB | 17/17 |
+
+**−16,2%**, nessun 429/cooldown nei log della prova. È la leva cold più solida
+misurata in questa tornata (meglio del mirror cold). Da confermare su più video
+prima di cambiare il default di produzione: il gate è globale e protegge l'IP,
+quindi un singolo run senza 429 non basta a certificarlo.
+
+### Merge 15 s → 60 s (A/B staging-only)
+
+| Ramo | Blocchi | Sorgente | Wall | Byte | Esito |
+|---|---:|---:|---:|---:|---|
+| 15 s | 17 | 905 s | 462,4 s | 145,0 MiB | 17/17 |
+| **60 s** | **11** | **1.186 s** | **613,9 s** | **184,3 MiB** | **10/11** |
+
+**+32,8% di wall e +27% di byte** (la sorgente coperta passa da 905 a 1.186 s,
++31%): il costo dello staging è proporzionale ai
+secondi scaricati, non alle invocazioni, per questa forma di workload. Il
+blocco fallito (`00:22:48-00:23:48`) è un `Please sign in` transitorio, non un
+429; con blocchi più grandi un singolo fallimento espone più segmenti al
+fallback per-section. **Leva scartata**: la stima −20% non è confermata.
+
+### Stato delle leve dopo la seconda tornata
+
+| Leva | Esito misurato | Azione |
+|---|---|---|
+| Mirror cold | −4,2% (neutro) | non usarlo come default di throughput |
+| Mirror warm | −40,8% | utile per retry/cache |
+| Gate 4 | −16,2% | candidato cold; confermare 429 su più video |
+| Merge 60 s | +32,8% | **scartata** |
+| Whisper 4 | 2,57× isolato; fan-out 74 s su 12 clip | attivo |
+| NVENC | 2,4–2,5× di componente | conflitto col mirror; serve lane end-to-end |
+| 2 job in parallelo | solo stima | non misurato |
+
+Restano fuori da questa tornata: la lane NVENC end-to-end (Master 51), l'A/B
+2 job e la pulizia della cartella test.

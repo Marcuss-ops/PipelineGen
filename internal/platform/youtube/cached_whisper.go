@@ -3,7 +3,6 @@ package youtube
 import (
 	"bytes"
 	"context"
-	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
@@ -14,6 +13,7 @@ import (
 
 	capcache "github.com/Marcuss-ops/PipelineGen/internal/capabilities/artifactcache"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"go.uber.org/zap"
 )
 
@@ -230,7 +230,7 @@ func whisperCacheKey(localPath, version, language string) (capcache.Key, bool) {
 		return capcache.Key{}, false
 	}
 	defer func() { _ = file.Close() }()
-	hash := sha256.New()
+	hash := digest.NewSHA256()
 	if _, err := io.Copy(hash, file); err != nil {
 		return capcache.Key{}, false
 	}

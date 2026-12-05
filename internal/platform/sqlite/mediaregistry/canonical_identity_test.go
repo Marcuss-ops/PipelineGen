@@ -247,7 +247,7 @@ func TestLegacyTaxonomy_ResolvesViaCanonicalResolver(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			tax, replacement, ok := legacyTaxonomy("asset-1", tc.source, tc.mediaType, "file.mp4")
+			tax, replacement, ok := legacyTaxonomy("asset-1", tc.source, tc.mediaType)
 			if ok != tc.wantOK {
 				t.Fatalf("ok = %v, want %v", ok, tc.wantOK)
 			}

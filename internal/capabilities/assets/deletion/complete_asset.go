@@ -3,19 +3,12 @@ package deletion
 import (
 	"context"
 	"fmt"
-	"regexp"
 
 	"go.uber.org/zap"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/driveurl"
 )
-
-// driveLinkFileIDPattern extracts the Drive fileID from a Drive
-// link of the form https://drive.google.com/file/d/<id>/view or
-// https://docs.google.com/.../d/<id>/... . Re-declared here (same
-// regex as drive_delete.go::driveLinkFileIDPattern) so the deletion
-// service's extractDriveFileID helper is self-contained.
-var driveLinkFileIDPattern = regexp.MustCompile(`/d/([A-Za-z0-9_-]+)`)
 
 // CompleteAsset finalizes the deletion of an asset by performing the
 // post-state-machine close-out (Blocco 3.1 commit 3/3, July 2026).
@@ -118,7 +111,13 @@ func (s *DeletionService) CompleteAsset(ctx context.Context, assetID string) err
 	}
 
 	// (a-continuation) Drive-gone check (when port is wired).
-	fileID := extractDriveFileID(clip)
+	fileID, fileIDErr := extractDriveFileID(clip)
+	if fileIDErr != nil {
+		return fmt.Errorf(
+			"complete asset: cannot resolve the Drive file ID for %q (fail closed — no SQLite delete and no outbox purge will run): %w",
+			assetID, fileIDErr,
+		)
+	}
 	if fileID != "" && s.driveGoneChecker != nil {
 		isGone, driveErr := s.driveGoneChecker.CheckDriveGone(ctx, fileID)
 		if driveErr != nil {
@@ -198,29 +197,16 @@ func (s *DeletionService) CompleteAsset(ctx context.Context, assetID string) err
 	return nil
 }
 
-// extractDriveFileID is the deletion-service-side mirror of the
-// drive_delete.go::extractDriveFileID helper. Re-declaration here is
-// the canonical Pattern-0 fix — the application-layer consumer is NOT
-// allowed to import the outbox package's internal helpers (godlike/06
-// "one owner per fact"). Returns empty string when no fileID can be
-// resolved; the caller skips Drive-only checks and proceeds.
-func extractDriveFileID(clip *asset.Asset) string {
+// extractDriveFileID delegates to the ONE Drive-link resolver
+// (kernel/driveurl). "" means the asset has no Drive presence, so the
+// Drive-only checks are skipped; a Drive link that cannot be parsed is an
+// error, because the COMPLETED step must not close out a delete while the
+// Drive file may still be alive.
+func extractDriveFileID(clip *asset.Asset) (string, error) {
 	if clip == nil {
-		return ""
+		return "", nil
 	}
-	if id := clip.DriveFileID(); id != "" {
-		return id
-	}
-	for _, link := range []string{clip.DriveLink(), clip.DownloadLink()} {
-		if link == "" {
-			continue
-		}
-		m := driveLinkFileIDPattern.FindStringSubmatch(link)
-		if len(m) >= 2 && m[1] != "" {
-			return m[1]
-		}
-	}
-	return ""
+	return driveurl.FileIDFromAssetLinks(clip.DriveFileID(), clip.DriveLink(), clip.DownloadLink())
 }
 
 // isPastDriveDeleted reports whether the lifecycle_state has reached

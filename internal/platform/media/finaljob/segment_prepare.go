@@ -316,6 +316,41 @@ func (p *SegmentPreparer) PrepareFinalJobVideoSegment(ctx context.Context, sourc
 	return scriptfinaljob.RuntimeAssetFromMap(prepared)
 }
 
+// reuseExactPreparedFragment returns the prepared reference when the incoming
+// source already IS the exact certified fragment for this window. It only
+// changes the per-segment identity: the signed URL is bound to the immutable
+// hash-addressed object, not to asset_id.
+//
+// Split out of prepareFinalJobVideoSegmentMap so the entry point stays inside
+// the complexity budget while this rule keeps one purpose.
+func (p *SegmentPreparer) reuseExactPreparedFragment(
+	ctx context.Context,
+	source map[string]any,
+	request segment.VideoSegmentRequest,
+	assetID, inputSHA string,
+	inputSize, durationUS int64,
+) (map[string]any, bool) {
+	if request.PlacementTag != "" || !finalJobSourceIsExactPreparedFragment(source, request, durationUS) {
+		return nil, false
+	}
+	ref := make(map[string]any, len(source)+1)
+	for key, value := range source {
+		if key == "drive_file_id" || key == "url" || key == "local_path" {
+			continue
+		}
+		ref[key] = value
+	}
+	ref["asset_id"] = assetID
+	// Reuse costs no phase time, but it is counted so a handoff that prepared
+	// nothing cannot be mistaken for one that encoded cheaply.
+	return p.finishFragment(ctx, request, ref, stringValue(source["role"]), inputSHA, inputSize, durationUS,
+		finalJobSegmentWindow{
+			segmentID: request.SegmentID, sourceSHA: inputSHA, path: finalJobWindowReuse,
+			frames: request.FrameCount, bytes: inputSize,
+		},
+		func(s *finalJobSegmentStats) { s.segments++; s.reused++ }), true
+}
+
 func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, source map[string]any, request segment.VideoSegmentRequest) (map[string]any, error) {
 	if p == nil || p.client == nil {
 		return nil, fmt.Errorf("local fragment encoder is unavailable")
@@ -342,26 +377,8 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 		// distinct container. Same frames, new bytes, no second render.
 		return p.derivePlacement(ctx, request, assetID, durationUS, stringValue(source["role"]))
 	}
-	if request.PlacementTag == "" && finalJobSourceIsExactPreparedFragment(source, request, durationUS) {
-		// The existing source already has a signed HTTPS locator and a verified
-		// content hash. Change only the per-segment identity; the signed URL is
-		// bound to the immutable hash-addressed object, not to asset_id.
-		ref := make(map[string]any, len(source)+1)
-		for key, value := range source {
-			if key == "drive_file_id" || key == "url" || key == "local_path" {
-				continue
-			}
-			ref[key] = value
-		}
-		ref["asset_id"] = assetID
-		// Reuse costs no phase time, but it is counted so a handoff that
-		// prepared nothing cannot be mistaken for one that encoded cheaply.
-		return p.finishFragment(ctx, request, ref, stringValue(source["role"]), inputSHA, inputSize, durationUS,
-			finalJobSegmentWindow{
-				segmentID: request.SegmentID, sourceSHA: inputSHA, path: finalJobWindowReuse,
-				frames: request.FrameCount, bytes: inputSize,
-			},
-			func(s *finalJobSegmentStats) { s.segments++; s.reused++ }), nil
+	if ref, ok := p.reuseExactPreparedFragment(ctx, source, request, assetID, inputSHA, inputSize, durationUS); ok {
+		return ref, nil
 	}
 	// Cache: the same source bytes, window, encoder policy and requested
 	// preparation path are the same fragment. Keeping copy-enabled and

@@ -136,6 +136,12 @@ type GenerateRequest struct {
 	// truncated ≤7-word texts would fall into the short-phrase motion lane.
 	// False by default: editorial cards render unless explicitly disabled.
 	DisableEditorialOverlays bool `json:"disable_editorial_overlays,omitempty"`
+	// DisableEditorialEnrichment skips the Rust editorial enrichment batch for
+	// this run (payload `disable_editorial_enrichment`). It is the compute
+	// opt-out, not the projection switch above: no batch means no scene
+	// highlights and no semantic production plan, so the semantic search batch
+	// is skipped as well. False by default.
+	DisableEditorialEnrichment bool `json:"disable_editorial_enrichment,omitempty"`
 	// EnableCharts is the explicit opt-in for chart overlays. Charts render
 	// only when this is true and DisableChartOverlays is false.
 	EnableCharts bool `json:"enable_charts,omitempty"`

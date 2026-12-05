@@ -31,7 +31,12 @@ func FinalJobImagePreflightOnce(ctx context.Context, imageRequested bool, result
 	if result == nil || result.OverlayPlan == nil || !imageRequested {
 		return nil
 	}
-	if FinalJobPreflightCoversPlan(result) {
+	// The digest is computed ONCE and reused for the marker check and the
+	// marker write. It used to be recomputed after the verification, which paid
+	// the whole per-item render-key walk twice on every cold plan.
+	planDigest := OverlayPlanRenderDigest(result.OverlayPlan)
+	if planDigest != "" && result.FinalJobPreflight != nil &&
+		result.FinalJobPreflight.Passed && result.FinalJobPreflight.PlanDigest == planDigest {
 		return nil
 	}
 	if err := finalJobImagePreflightContext(ctx, result.OverlayPlan.Items, nil, true); err != nil {
@@ -40,7 +45,7 @@ func FinalJobImagePreflightOnce(ctx context.Context, imageRequested bool, result
 		return err
 	}
 	result.FinalJobPreflight = &contract.FinalJobPreflight{
-		PlanDigest: OverlayPlanRenderDigest(result.OverlayPlan),
+		PlanDigest: planDigest,
 		Passed:     true,
 	}
 	return nil

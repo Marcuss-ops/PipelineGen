@@ -71,5 +71,5 @@ go list ./... | wc -l              → deve elencare tutti i package del modulo 
 ```text
 go build ./...                                  → exit 0
 go vet ./...                                    → exit 0
-bash scripts/ci/check-deadcode-baseline.sh      → 204 unreachable (max 204), ✅ passed
+bash scripts/ci/check-deadcode-baseline.sh      → 211 unreachable (max 211), ✅ passed
 ```

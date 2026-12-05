@@ -294,6 +294,15 @@ type GenerationItemV2 struct {
 	// projection so operator-supplied grounded phrases keep the run budget
 	// (motion-catalog runs). False by default.
 	DisableEditorialOverlays bool `json:"disable_editorial_overlays,omitempty"`
+	// DisableEditorialEnrichment skips the Rust editorial enrichment batch
+	// (phrase impact + semantic planner view) for this item. It is the COMPUTE
+	// opt-out, distinct from the projection switch above: the run stops paying
+	// the batch (14-126 s measured on the De Gennaro/Contorno jobs) and, because
+	// the semantic production plan is a product of that same batch, the
+	// semantic search batch has nothing to search and is skipped too. The cost
+	// is explicit: no scene highlights means no automatic scene titles/bullets.
+	// False by default, so omission keeps the certified editorial behaviour.
+	DisableEditorialEnrichment bool `json:"disable_editorial_enrichment,omitempty"`
 	// EnableCharts is the explicit opt-in for chart overlays. Charts render
 	// only when this is true and DisableChartOverlays is false; the default
 	// (false) means no chart is ever planned.

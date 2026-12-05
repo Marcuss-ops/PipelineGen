@@ -125,7 +125,10 @@ func TestEnvelopeV1RoundTripKeepsPlanBytesAndHash(t *testing.T) {
 	if err := envelope.Validate(); err != nil {
 		t.Fatalf("Validate with delivery plan: %v", err)
 	}
-	prepare, finalize, err = envelope.MasterPayloads()
+	// The finalize payload is byte-identical to the earlier one (this case only
+	// adds a delivery plan), so the round-trip assertion below is on `prepare`.
+	// Discarding it explicitly keeps the test honest about what it verifies.
+	prepare, _, err = envelope.MasterPayloads()
 	if err != nil {
 		t.Fatalf("MasterPayloads with delivery plan: %v", err)
 	}

@@ -27,6 +27,7 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/archcheck/report"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 )
 
 // ── Rule ids ───────────────────────────────────────────────────────────────
@@ -59,16 +60,25 @@ const (
 // multilingual-e5-base) broke query/document vector coherence, so this gate
 // fails closed on a re-introduced model-id declaration.
 //
-// Scope is deliberately narrow: DECLARATION lines only (`<ident> = "<model>"`,
-// optionally preceded by const/var). Struct-literal fields (`Model: "..."`)
-// are data flowing through the pgvector schema / config surfaces, which the
-// boot-time embedding-contract handshake already validates.
+// Scope covers DECLARATION lines (`<ident> = "<model>"`, optionally
+// preceded by const/var) AND the config `default:"<model>"` struct-tag form.
+// The tag was the historical escape hatch: it is not an `=` assignment, so
+// the declaration regex never saw it and the config layer became a second
+// owner of the identity. Data flowing through the pgvector schema is still
+// validated by the boot-time embedding-contract handshake.
 // The set covers BOTH embedding families (text/E5 AND visual/SigLIP): the
 // visual model id has the same one-owner contract as the text one, and a
 // second declaration of it (e.g. a package-local DefaultVisualModelID) drifts
 // the HNSW dimension, the sidecar handshake and the Python mirror together.
 var embeddingModelIDLiteralRE = regexp.MustCompile(
 	`^\s*(?:const|var)?\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*"(nomic-embed-text|intfloat/multilingual-e5-base|multilingual-e5-base|multilingual-e5-small|multilingual-e5-large|google/siglip-so400m-patch14-384|siglip-so400m-patch14-384)"`,
+)
+
+// embeddingModelDefaultTagRE catches the struct-tag default form, e.g.
+// `default:"intfloat/multilingual-e5-base"`, which is a second declaration of
+// the identity even though it is not a Go assignment.
+var embeddingModelDefaultTagRE = regexp.MustCompile(
+	`default:"(nomic-embed-text|intfloat/multilingual-e5-base|multilingual-e5-base|multilingual-e5-small|multilingual-e5-large|google/siglip-so400m-patch14-384|siglip-so400m-patch14-384)"`,
 )
 
 const embeddingConstantsNote = "forbidden embedding model-id declaration outside the canonical model-registry SSOT (PR-HASH-SEMANTICS item 16, August 2026); godlike/06 SSOT requires every embedding identity fact (model id, revision, dimension) to be owned ONLY by internal/kernel/models, for BOTH families (text: intfloat/multilingual-e5-base; visual: google/siglip-so400m-patch14-384). Do NOT declare a new embedding-model constant/variable in another package — reference internal/kernel/models.CanonicalTextModelID / CanonicalVisualModelID (or the internal/kernel/embedding aliases) instead. Historical drift (nomic-embed-text vs multilingual-e5-base text, and 768 vs 1152 visual) broke query/document vector coherence; this gate fails closed on any re-introduction."
@@ -153,18 +163,20 @@ var evidencePrecedenceSSOTOtherTierRe = regexp.MustCompile(`"semantic_summary"|"
 // or empty canonical registry is a fail-closed configuration violation.
 const metadataKeyCanonicalPath = "internal/kernel/asset/detail/metadata_registry.go"
 
+// metadataKeyEntries comes from the COMPILED registry, never from a text parse
+// of metadata_registry.go: a gate must not keep a second copy of the knowledge
+// it protects, and a regex over the owner's own source let a doc example
+// become the whitelist.
+func metadataKeyEntries() []detail.MetadataKeySpec {
+	return detail.AllowedMetadataKeys()
+}
+
 // metadataKeyScannerAccessRe matches BOTH direct `Metadata["X.Y.Z"]` index
 // access AND the typed accessor surface (`GetMetadataString`, `GetMetadataInt`,
 // `SetMetadataString`, `SetMetadataInt`, `MetadataBool`, `MetadataFloat`,
 // `MetadataStringSlice`, `MetadataString`).
 var metadataKeyScannerAccessRe = regexp.MustCompile(
 	`(?:Metadata\[\s*|GetMetadata(?:String|Int|Bool|Float|StringSlice)\(\s*|SetMetadata(?:String|Int|Bool|Float|StringSlice)\(\s*|Metadata(?:Bool|Float|StringSlice|String)\(\s*)"([a-z][a-z0-9_.\-]*)"`,
-)
-
-// metadataKeyEntryRe extracts a SINGLE {Key, Owner, Type} struct-literal entry
-// from a single line of the canonical registry file.
-var metadataKeyEntryRe = regexp.MustCompile(
-	`\{\s*Key:\s*"([^"]+)"\s*,\s*Owner:\s*"([^"]+)"\s*,\s*Type:\s*"([^"]+)"`,
 )
 
 // metadataKeyScannerNote is the violation Note string for unregistered
@@ -202,7 +214,6 @@ type metadataKeyBareEntry struct {
 // name-spaced alphabet, the dated bare-key exemptions, and the set of
 // exempted files that actually still carry a bare key.
 type metadataKeyScanState struct {
-	namespaced  map[string]bool
 	bare        map[string]metadataKeyBareEntry
 	bareTouched map[string]bool
 }
@@ -277,51 +288,18 @@ func parseMetadataKeyBareAnnotation(annotation string) (owner, deadline, removal
 	return owner, deadline, removal
 }
 
-// ParseMetadataKeys opens the canonical SOLE owner of the Asset.Metadata key
-// whitelist and returns the alphabetical-sort of the parsed key strings. A
-// missing or malformed canonical file surfaces as a typed CONFIGURATION_ERROR
-// violation.
+// validateMetadataKeyRegistry reads the COMPILED canonical registry (via
+// detail.AllowedMetadataKeys) and emits typed CONFIGURATION_ERROR violations
+// for an empty or malformed alphabet. There is no file to open: the registry is
+// Go code, so a missing-file state cannot exist and a comment can never become
+// the whitelist.
 //
 // godlike/07 fail-closed: the configuration errors are `error`-severity. A
-// silent pass on a missing canonical file would convert the
-// forward-prevention gate into an unconditional no-op.
-
-// parseMetadataKeys is the engine-facing implementation (the exported wrapper
-// above keeps the historical entry point for callers/tests).
-func parseMetadataKeys(root string, r *report.Report) []string {
-	path := filepath.Join(root, metadataKeyCanonicalPath)
-	f, err := os.Open(path)
-	if err != nil {
-		r.Violations = append(r.Violations, report.Violation{
-			Package:     "internal/kernel/asset",
-			File:        metadataKeyCanonicalPath,
-			Line:        0,
-			Rule:        metadataKeyScannerRule,
-			Severity:    string(report.SeverityError),
-			MatchedRule: "registry_canonical_missing",
-			Note:        metadataKeyScannerNote + " | cannot open canonical registry: " + err.Error(),
-		})
-		return nil
-	}
-	defer func() { _ = f.Close() }()
-
-	keys := []string{}
-	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
-	commentOnly := 0
-	for sc.Scan() {
-		line := sc.Text()
-		m := metadataKeyEntryRe.FindStringSubmatch(line)
-		if m == nil {
-			if ssotIsComment(line, ssotCommentPrefixes) && strings.Contains(line, "Key:") {
-				commentOnly++
-			}
-			continue
-		}
-		keys = append(keys, m[1])
-	}
-
-	if len(keys) == 0 {
+// silent pass on an empty registry would convert the forward-prevention gate
+// into an unconditional no-op.
+func validateMetadataKeyRegistry(r *report.Report) {
+	entries := metadataKeyEntries()
+	if len(entries) == 0 {
 		r.Violations = append(r.Violations, report.Violation{
 			Package:     "internal/kernel/asset",
 			File:        metadataKeyCanonicalPath,
@@ -330,27 +308,32 @@ func parseMetadataKeys(root string, r *report.Report) []string {
 			Severity:    string(report.SeverityError),
 			MatchedRule: "registry_canonical_empty",
 			Note: metadataKeyScannerNote +
-				" | canonical registry file present but no `{Key: ..., Owner: ..., Type: ...}` entries parsed — verify the file uses the single-line struct-literal format (PR-METADATA-REGISTRY-FOUNDATION, July 2026)",
+				" | AllowedMetadataKeys() returned no entries — the compiled registry must declare at least one namespaced key (an empty alphabet turns this gate into a silent pass)",
 		})
 	}
-	if commentOnly > 0 {
-		r.Warnings = append(r.Warnings, metadataKeyScannerRule+" registry-config: "+
-			strconv.Itoa(commentOnly)+" comment-only Key: reference(s) in "+
-			metadataKeyCanonicalPath+
-			" (descriptive prose; non-fatal per godlike/07)")
+	for _, entry := range entries {
+		if err := detail.ValidateMetadataKeyShape(entry.Key); err != nil {
+			r.Violations = append(r.Violations, report.Violation{
+				Package:     "internal/kernel/asset",
+				File:        metadataKeyCanonicalPath,
+				Line:        0,
+				Rule:        metadataKeyScannerRule,
+				Severity:    string(report.SeverityError),
+				MatchedRule: "registry_canonical_malformed",
+				Note:        metadataKeyScannerNote + " | registered key " + strconv.Quote(entry.Key) + " is malformed: " + err.Error(),
+			})
+		}
 	}
-	sort.Strings(keys)
-	return keys
 }
 
-// metadataKeyHasConfigViolation reports whether parseMetadataKeys emitted a
-// typed registry config violation, so the walk is skipped and the report does
-// NOT flood with config-drift violations on top of the real cause.
+// metadataKeyHasConfigViolation reports whether validateMetadataKeyRegistry
+// emitted a typed registry config violation, so the walk is skipped and the
+// report does NOT flood with config-drift violations on top of the real cause.
 func metadataKeyHasConfigViolation(r *report.Report) bool {
 	for _, v := range r.Violations {
 		if v.Rule == metadataKeyScannerRule &&
-			(v.MatchedRule == "registry_canonical_missing" ||
-				v.MatchedRule == "registry_canonical_empty") {
+			(v.MatchedRule == "registry_canonical_empty" ||
+				v.MatchedRule == "registry_canonical_malformed") {
 			return true
 		}
 	}
@@ -407,7 +390,7 @@ func scanMetadataKeysRuleFile(state any, path, relPath string, r *report.Report,
 					metadataKeyBareKeyNote+" | key: "+key)
 				continue
 			}
-			if scanState.namespaced[key] {
+			if detail.HasMetadataKey(key) {
 				continue
 			}
 			ssotEmit(r, rule, relPath, lineNo, "unregistered_namespaced_key",

@@ -26,19 +26,24 @@ var ssotRules = []ssotRule{
 	{
 		Name:        embeddingConstantsRule,
 		MatchedRule: "non_canonical_embedding_constant",
-		Scope:       []string{"internal/"},
-		SkipDirs:    policy.SkipDirs(),
+		// cmd/ is in scope because the admin tooling is a production consumer
+		// of the identity too: an embedding model id literal there drifts
+		// exactly like an in-tree one.
+		Scope:    []string{"internal/", "cmd/"},
+		SkipDirs: policy.SkipDirs(),
 		Owners: []string{
 			"internal/kernel/models/",
 			"internal/kernel/embedding/",
 			ssotScannerSourcePrefix,
 		},
 		Detect: func(_ any, _ string, line string) []string {
-			m := embeddingModelIDLiteralRE.FindStringSubmatch(line)
-			if m == nil {
-				return nil
+			if m := embeddingModelIDLiteralRE.FindStringSubmatch(line); m != nil {
+				return []string{embeddingConstantsNote + " | model: " + m[1] + " | snippet: " + truncateSSOTSnippet(line)}
 			}
-			return []string{embeddingConstantsNote + " | model: " + m[1] + " | snippet: " + truncateSSOTSnippet(line)}
+			if m := embeddingModelDefaultTagRE.FindStringSubmatch(line); m != nil {
+				return []string{embeddingConstantsNote + " | model(default tag): " + m[1] + " | snippet: " + truncateSSOTSnippet(line)}
+			}
+			return nil
 		},
 	},
 	{
@@ -112,10 +117,12 @@ var ssotRules = []ssotRule{
 		SkipDirs:         policy.SkipDirs("scripts"),
 		SkipPathPrefixes: []string{"internal/kernel/asset/"},
 		Prepare: func(root string, r *report.Report, rule *ssotRule) (any, bool) {
-			keys := parseMetadataKeys(root, r)
+			// The whitelist is the COMPILED registry
+			// (detail.AllowedMetadataKeys), not a parse of its source.
 			// A misconfigured canonical registry is a typed fail-closed
 			// violation; skip the walk so the report does not flood with
 			// config-drift noise on top of the real cause.
+			validateMetadataKeyRegistry(r)
 			if metadataKeyHasConfigViolation(r) {
 				return nil, false
 			}
@@ -128,12 +135,7 @@ var ssotRules = []ssotRule{
 			if len(r.Violations) > beforeAllowlist {
 				return nil, false
 			}
-			whitelist := make(map[string]bool, len(keys))
-			for _, k := range keys {
-				whitelist[k] = true
-			}
 			return &metadataKeyScanState{
-				namespaced:  whitelist,
 				bare:        bare,
 				bareTouched: make(map[string]bool, len(bare)),
 			}, true

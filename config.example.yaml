@@ -337,7 +337,9 @@ scripts:
 
 concurrency:
   max_concurrent_video_extracts: 5
-  max_concurrent_script_generations: 2
+  # max_concurrent_script_generations was retired (it had no consumer; setting
+  # it now fails config load). Bound script generation with the worker profile
+  # MaxParallel and scripts.script_generation_concurrency.
   max_concurrent_ollama_calls: 4
   max_concurrent_channel_checks: 20
   # Stock pipeline execution bounds. Downloads pay yt-dlp's fixed ~15-20s
@@ -349,7 +351,6 @@ concurrency:
 features:
   # Stable modules - enable as needed
   youtube_enabled: false
-  drive_enabled: true
   # Experimental modules - default to false
   script_clips_enabled: false
   # Keep the unified script endpoint mounted in local/dev bootstraps.

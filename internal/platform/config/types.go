@@ -16,11 +16,6 @@ type ConcurrencyConfig struct {
 	// can override via VELOX_CONCURRENT_VIDEO_EXTRACTS).
 	MaxConcurrentVideoExtracts int `yaml:"max_concurrent_video_extracts" env:"VELOX_CONCURRENT_VIDEO_EXTRACTS" default:"5"`
 
-	// MaxConcurrentScriptGenerations limits concurrent LLM script generation.
-	// Was hardcoded at 2; raised to 50 for 100-worker parallelism.
-	// June 2026 GPU tuning: lowered from 50 to 2 to avoid RAM saturation.
-	MaxConcurrentScriptGenerations int `yaml:"max_concurrent_script_generations" env:"VELOX_CONCURRENT_SCRIPT_GENERATIONS" default:"2"`
-
 	// MaxConcurrentOllamaCalls limits concurrent Ollama model invocations.
 	// Was hardcoded at 2; raised to 50 (model server should handle this load).
 	// June 2026 GPU tuning: lowered from 50 to 1 to avoid RAM saturation on single GPU.

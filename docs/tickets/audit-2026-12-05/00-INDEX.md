@@ -121,7 +121,7 @@ Ogni correzione vive nel ticket che la descrive (`## Esito`); qui solo gli oraco
 | Gate architetturale | `go run ./cmd/archcheck --strict` | exit 0 — `passed=true`, 0 violazioni, 30 warning |
 | Hotspot registry | `python3 scripts/regen_hotspots.py --check` | exit 0 — "OK: hotspots fresh" |
 | Ratchet complessità | `go run ./cmd/cyclo-budget -check` | exit 0 — 26 funzioni sopra 40, 26 entry di baseline |
-| Ratchet dead code | `bash scripts/ci/check-deadcode-baseline.sh` | exit 0 — 204 = `MAX` |
+| Ratchet dead code | `bash scripts/ci/check-deadcode-baseline.sh` | exit 0 — 211 = `MAX` (base 212; il 204 era un artefatto di misura, vedi ticket 03) |
 | Analisi statica | `staticcheck -checks 'U1000,SA4006,SA9003,SA4017,SA4023' ./internal/... ./cmd/...` | 0 finding |
 | Gate agent | `make verify-agent` | verde |
 

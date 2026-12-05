@@ -2,11 +2,8 @@ package acquisition
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"errors"
 	"fmt"
-	"io"
 	"os"
 	"path/filepath"
 	"time"
@@ -14,6 +11,7 @@ import (
 	"go.uber.org/zap"
 
 	appacq "github.com/Marcuss-ops/PipelineGen/internal/capabilities/acquisition"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // See `SourceStager.Prepare` in `internal/capabilities/acquisition/port.go`
@@ -236,17 +234,11 @@ func stagedArtifactUsable(ctx *appacq.PrepareContext) error {
 }
 
 func fileSHA256(path string) (string, error) {
-	f, err := os.Open(path)
+	sum, _, err := digest.SHA256File(path)
 	if err != nil {
-		return "", fmt.Errorf("open %q: %w", path, err)
-	}
-	defer func() { _ = f.Close() }()
-
-	h := sha256.New()
-	if _, err := io.Copy(h, f); err != nil {
 		return "", fmt.Errorf("hash %q: %w", path, err)
 	}
-	return hex.EncodeToString(h.Sum(nil)), nil
+	return sum, nil
 }
 
 // ── ErrFSStagerNotConfigured ───────────────────────────────────────

@@ -47,6 +47,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 	"github.com/Marcuss-ops/PipelineGen/pkg/atomicwrite"
+	"github.com/Marcuss-ops/PipelineGen/pkg/urlutil"
 )
 
 // clipFilenamePrefix / clipFilenameSuffix delimit clip-like Drive files
@@ -513,32 +514,22 @@ func isClipLikeFilename(name string) bool {
 
 // extractDriveFileID returns the Google Drive file ID embedded in a
 // webViewLink (https://drive.google.com/file/d/{ID}/…) or a downloadLink
-// (https://drive.google.com/uc?id={ID}). Returns "" when the URL carries no
-// parseable Drive file ID.
+// (https://drive.google.com/uc?id={ID}). Parsing is owned by pkg/urlutil (the
+// same resolver the delete paths use); "" means no parseable Drive file ID,
+// because this audit is read-only and reports the divergence instead.
 func extractDriveFileID(raw string) string {
 	raw = strings.TrimSpace(raw)
-	if raw == "" {
+	// This audit reads webViewLink/downloadLink COLUMNS: a bare string is not a
+	// link it can act on, so it is reported as "no ID" rather than being fed to
+	// the resolver's bare-ID branch.
+	if !strings.Contains(raw, "://") {
 		return ""
 	}
-	if idx := strings.Index(raw, "/file/d/"); idx >= 0 {
-		rest := raw[idx+len("/file/d/"):]
-		if cut := strings.IndexAny(rest, "/?#"); cut >= 0 {
-			rest = rest[:cut]
-		}
-		if rest != "" {
-			return rest
-		}
+	id, err := urlutil.FileIDFromDriveLink(raw)
+	if err != nil {
+		return ""
 	}
-	if idx := strings.Index(raw, "id="); idx >= 0 {
-		rest := raw[idx+len("id="):]
-		if cut := strings.IndexAny(rest, "&?#"); cut >= 0 {
-			rest = rest[:cut]
-		}
-		if rest != "" {
-			return rest
-		}
-	}
-	return ""
+	return id
 }
 
 const maxFolderDepth = 10

@@ -24,9 +24,10 @@
 package delivery
 
 import (
-	"crypto/sha256"
 	"encoding/hex"
 	"strconv"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // DestinationKey identifies a canonical Drive destination. Each key maps
@@ -298,7 +299,7 @@ type PublishRequest struct {
 // cross-session recovery.
 func DeriveIdempotencyKey(destination DestinationKey, artifactID, contentHash string, sourceVersion int64) string {
 	input := string(destination) + ":" + artifactID + ":" + contentHash + ":" + strconv.FormatInt(sourceVersion, 10)
-	h := sha256.New()
+	h := digest.NewSHA256()
 	h.Write([]byte(input))
 	return hex.EncodeToString(h.Sum(nil))
 }

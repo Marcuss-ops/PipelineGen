@@ -86,13 +86,15 @@ go test ./internal/capabilities/scripts/ ./internal/kernel/... -count=1
 
 ## Esito (chiuso 2026-12-05)
 
-**Cosa è cambiato.** Il 230 dell'audit era gonfiato da file non tracciati: il conteggio sui soli file `git ls-files` è **204**. `scripts/ci/check-deadcode-baseline.sh` porta `MAX` da 214 a 204, con il commento datato che documenta la derivazione del numero.
+**Cosa è cambiato.** Il 230 dell'audit era gonfiato da file non tracciati: il conteggio sui soli file `git ls-files`, al commit dell'audit, era **212**. Dopo lo sweep della wave (accessor comment-only del registry metadata, helper `containsMetaCommentary` inutilizzato) il numero reale è **211**: `scripts/ci/check-deadcode-baseline.sh` porta `MAX` da 214 a 211.
+
+La lettura intermedia di 204 non era uno sweep ma un **artefatto di misura**: il merge `public_aliases_a/b.go` → `public_aliases.go` aveva prodotto un file ancora *untracked*, quindi le 7 funzioni test-only che dichiara (usate solo da `_test.go`) erano invisibili al contatore. Una volta tracciato il file, contano, e cancellarle romperebbe la suite.
 
 **Verifica eseguita.**
 
 ```text
 bash scripts/ci/check-deadcode-baseline.sh
-  dead-code guard: 204 unreachable production functions (max 204)
+  dead-code guard: 211 unreachable production functions (max 211)
   ✅ dead-code guard passed            exit 0
 ```
-Nota: 7 entry non tracciate non sono conteggiate (lavoro in corso fuori dal ratchet).
+Nota: nessuna entry non tracciata al momento della misura; le 7 funzioni test-only di `public_aliases.go` sono conteggiate perché il file è tracciato.

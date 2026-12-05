@@ -2,7 +2,6 @@ package autotag
 
 import (
 	"context"
-	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
@@ -19,6 +18,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/indexing"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/ai/vlm"
 )
 
@@ -410,7 +410,7 @@ func (s *Service) contentHashFor(a *asset.Asset) (string, error) {
 		return "", fmt.Errorf("open %s for content hash: %w", path, err)
 	}
 	defer func() { _ = f.Close() }()
-	h := sha256.New()
+	h := digest.NewSHA256()
 	if _, err := io.Copy(h, f); err != nil {
 		return "", fmt.Errorf("hash %s: %w", path, err)
 	}

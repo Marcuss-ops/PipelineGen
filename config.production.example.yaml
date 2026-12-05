@@ -48,7 +48,9 @@ media_postgresql:
   max_open_connections: 10
   max_idle_connections: 5
   conn_max_lifetime_seconds: 300
-  embedding_model: "intfloat/multilingual-e5-base"
+  # embedding_model is derived from the canonical model registry
+  # (internal/kernel/models.CanonicalTextModelID); set it only to assert
+  # the same value explicitly.
 
 security:
   enable_auth: true
@@ -263,7 +265,9 @@ scripts:
 
 concurrency:
   max_concurrent_video_extracts: 5
-  max_concurrent_script_generations: 2
+  # max_concurrent_script_generations was retired (it had no consumer; setting
+  # it now fails config load). Bound script generation with the worker profile
+  # MaxParallel and scripts.script_generation_concurrency.
   max_concurrent_ollama_calls: 4
   max_concurrent_channel_checks: 20
   # Stock pipeline execution bounds. Downloads pay yt-dlp's fixed ~15-20s
@@ -274,7 +278,6 @@ concurrency:
 
 features:
   youtube_enabled: false
-  drive_enabled: true
   script_clips_enabled: false
   images_enabled: true
   stock_pipeline_enabled: true

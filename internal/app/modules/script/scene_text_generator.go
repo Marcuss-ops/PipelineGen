@@ -449,20 +449,8 @@ func (g *SceneTextGenerator) generateStreamSegment(
 	// cues into long explanations (or failed the one-paragraph word gate).
 	// Preserve the caller's concise sentence exactly; downstream translation,
 	// voiceover, stock binding, and rendering still run through the normal path.
-	if strings.EqualFold(strings.TrimSpace(segment.Kind), "intro") {
-		intro := strings.TrimSpace(segment.SourceText)
-		if intro != "" {
-			sceneID := strings.TrimSpace(segment.ID)
-			if sceneID == "" {
-				sceneID = fmt.Sprintf("scene-%d", index)
-			}
-			return sceneSegmentResult{index: index, scene: scriptgen.Scene{
-				ID:         sceneID,
-				Index:      index,
-				DurationMS: segment.DurationMS,
-				Text:       map[scriptgen.Language]string{gen.SourceLanguage: intro},
-			}}
-		}
+	if intro, ok := authoredIntroScene(segment, index, gen.SourceLanguage); ok {
+		return intro
 	}
 
 	segmentCtx, cancelSegment := context.WithTimeout(ctx, defaultSceneGenerationTimeout)
@@ -528,6 +516,34 @@ func (g *SceneTextGenerator) generateStreamSegment(
 	// (streaming path: one segment, one scene).
 	markSegmentStockClips(scenes[0].Clips, segment)
 	return sceneSegmentResult{index: index, scene: scenes[0]}
+}
+
+// authoredIntroScene returns the caller's intro verbatim when the segment is an
+// explicitly authored intro.
+//
+// An explicitly authored intro is already the final editorial line. Sending it
+// through a generative model repeatedly expanded short clip cues into long
+// explanations (or failed the one-paragraph word gate); the caller's concise
+// sentence is preserved exactly, while translation, voiceover, stock binding
+// and rendering still run through the normal path.
+func authoredIntroScene(segment scriptpkg.ScriptSegment, index int, language scriptgen.Language) (sceneSegmentResult, bool) {
+	if !strings.EqualFold(strings.TrimSpace(segment.Kind), "intro") {
+		return sceneSegmentResult{}, false
+	}
+	intro := strings.TrimSpace(segment.SourceText)
+	if intro == "" {
+		return sceneSegmentResult{}, false
+	}
+	sceneID := strings.TrimSpace(segment.ID)
+	if sceneID == "" {
+		sceneID = fmt.Sprintf("scene-%d", index)
+	}
+	return sceneSegmentResult{index: index, scene: scriptgen.Scene{
+		ID:         sceneID,
+		Index:      index,
+		DurationMS: segment.DurationMS,
+		Text:       map[scriptgen.Language]string{language: intro},
+	}}, true
 }
 
 // runSceneSegmentWorkers runs the bounded segment fan-out. Results are

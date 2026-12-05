@@ -301,6 +301,71 @@ func segmentSoftTargetSuffix(budget segmentBudget, draft string, actual int) str
 	return fmt.Sprintf("\n\nThe previous draft has %d words and passes its minimum, but the editorial target for this scene is %d words. Enrich this existing draft into one paragraph of about %d words, keeping every fact and attribution already present and adding only supported context from the scene and the factual background. Do not invent facts, repeat ideas or add filler.%s Return only the completed paragraph, with no heading or second paragraph.\n\nExisting draft to enrich:\n%s", actual, budget.Target, budget.Target, maxInstruction, draft)
 }
 
+// segmentTotalBounds computes the aggregate word budget of a plan. Streaming
+// generation validates one scene at a time, so a single-segment plan uses that
+// segment's explicit bounds as the complete budget; targets alone never cap
+// output, and a single omitted max keeps the script uncapped.
+func segmentTotalBounds(plan *scriptpkg.ResolvedGenerationPlan, settings segmentValidationSettings) (totalTarget, totalMin, totalMax int) {
+	totalTarget = plan.TargetWords
+	if totalTarget <= 0 {
+		for i := range plan.Segments {
+			totalTarget += segmentBudgetFor(plan, i, settings.segmentTolerancePercent).Target
+		}
+	}
+	totalMin = scriptpkg.ToleranceFloorWords(totalTarget, settings.totalTolerancePercent)
+	// No implicit aggregate ceiling; segment max_words are explicit only.
+	if len(plan.Segments) == 1 {
+		budget := segmentBudgetFor(plan, 0, settings.segmentTolerancePercent)
+		return budget.Target, budget.Min, budget.Max
+	}
+	// When every segment has an explicit maximum, their sum is an explicit
+	// aggregate ceiling too.
+	explicitTotalMax := 0
+	for i := range plan.Segments {
+		budget := segmentBudgetFor(plan, i, settings.segmentTolerancePercent)
+		if budget.Max <= 0 {
+			return totalTarget, totalMin, 0
+		}
+		explicitTotalMax += budget.Max
+	}
+	return totalTarget, totalMin, explicitTotalMax
+}
+
+// validateClipOnlySegmentTexts applies the relaxed clip-introduction contract.
+// Clip introductions are narration too: an explicit min_words and max_words are
+// hard bounds. The old 2x-target ceiling inflated max_words 24 to 36 (the
+// context-14 regression) and the branch never enforced a declared minimum.
+func validateClipOnlySegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string, settings segmentValidationSettings, report *segmentValidationReport) {
+	for i, text := range texts {
+		budget := segmentBudgetFor(plan, i, settings.segmentTolerancePercent)
+		actual := textutil.CountWords(text)
+		if strings.TrimSpace(text) == "" {
+			report.Valid = false
+			report.InvalidIndexes = append(report.InvalidIndexes, i)
+			report.Reasons = append(report.Reasons, fmt.Sprintf("segment[%d] produced empty clip introduction", i))
+			continue
+		}
+		if missingFacts := scriptpkg.MissingRequiredFacts(text, plan.Segments[i].RequiredFacts); len(missingFacts) > 0 {
+			report.Valid = false
+			report.InvalidIndexes = append(report.InvalidIndexes, i)
+			report.Reasons = append(report.Reasons,
+				fmt.Sprintf("segment[%d] clip introduction is missing required facts %q", i, missingFacts))
+			continue
+		}
+		if actual < budget.Min || (budget.Max > 0 && actual > budget.Max) {
+			report.Valid = false
+			report.InvalidIndexes = append(report.InvalidIndexes, i)
+			reason := fmt.Sprintf("segment[%d] clip introduction words=%d below effective minimum=%d requested_minimum=%d target=%d",
+				i, actual, budget.Min, budget.RequestedMin, budget.Target)
+			if budget.Max > 0 && actual > budget.Max {
+				reason = fmt.Sprintf("segment[%d] clip introduction words=%d exceeds explicit maximum=%d target=%d",
+					i, actual, budget.Max, budget.Target)
+			}
+			report.Reasons = append(report.Reasons, reason)
+		}
+	}
+}
+
 type segmentValidationReport struct {
 	Valid          bool
 	InvalidIndexes []int
@@ -338,38 +403,7 @@ func validateSegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string
 		}
 	}
 	if clipOnlySegments {
-		for i, text := range texts {
-			budget := segmentBudgetFor(plan, i, settings.segmentTolerancePercent)
-			actual := textutil.CountWords(text)
-			// Clip introductions are narration too: an explicit min_words
-			// and max_words are hard bounds. The old 2x-target ceiling
-			// inflated max_words 24 to 36 (the context-14 regression) and
-			// the branch never enforced a declared minimum.
-			if strings.TrimSpace(text) == "" {
-				report.Valid = false
-				report.InvalidIndexes = append(report.InvalidIndexes, i)
-				report.Reasons = append(report.Reasons, fmt.Sprintf("segment[%d] produced empty clip introduction", i))
-				continue
-			}
-			if missingFacts := scriptpkg.MissingRequiredFacts(text, plan.Segments[i].RequiredFacts); len(missingFacts) > 0 {
-				report.Valid = false
-				report.InvalidIndexes = append(report.InvalidIndexes, i)
-				report.Reasons = append(report.Reasons,
-					fmt.Sprintf("segment[%d] clip introduction is missing required facts %q", i, missingFacts))
-				continue
-			}
-			if actual < budget.Min || (budget.Max > 0 && actual > budget.Max) {
-				report.Valid = false
-				report.InvalidIndexes = append(report.InvalidIndexes, i)
-				reason := fmt.Sprintf("segment[%d] clip introduction words=%d below effective minimum=%d requested_minimum=%d target=%d",
-					i, actual, budget.Min, budget.RequestedMin, budget.Target)
-				if budget.Max > 0 && actual > budget.Max {
-					reason = fmt.Sprintf("segment[%d] clip introduction words=%d exceeds explicit maximum=%d target=%d",
-						i, actual, budget.Max, budget.Target)
-				}
-				report.Reasons = append(report.Reasons, reason)
-			}
-		}
+		validateClipOnlySegmentTexts(plan, texts, settings, &report)
 		return report
 	}
 
@@ -406,36 +440,7 @@ func validateSegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string
 		}
 	}
 
-	totalTarget := plan.TargetWords
-	if totalTarget <= 0 {
-		for i := range plan.Segments {
-			totalTarget += segmentBudgetFor(plan, i, settings.segmentTolerancePercent).Target
-		}
-	}
-	totalMin := scriptpkg.ToleranceFloorWords(totalTarget, settings.totalTolerancePercent)
-	totalMax := 0 // no implicit aggregate ceiling; segment max_words are explicit only
-	// Streaming generation validates one scene at a time. Use that segment's
-	// explicit bounds as the complete budget; targets alone never cap output.
-	if len(plan.Segments) == 1 {
-		budget := segmentBudgetFor(plan, 0, settings.segmentTolerancePercent)
-		totalTarget, totalMin, totalMax = budget.Target, budget.Min, budget.Max
-	} else {
-		// When every segment has an explicit maximum, their sum is an explicit
-		// aggregate ceiling too. A single omitted max keeps the script uncapped.
-		explicitMaximum := true
-		explicitTotalMax := 0
-		for i := range plan.Segments {
-			budget := segmentBudgetFor(plan, i, settings.segmentTolerancePercent)
-			if budget.Max <= 0 {
-				explicitMaximum = false
-				break
-			}
-			explicitTotalMax += budget.Max
-		}
-		if explicitMaximum {
-			totalMax = explicitTotalMax
-		}
-	}
+	totalTarget, totalMin, totalMax := segmentTotalBounds(plan, settings)
 	actualTotal := 0
 	for _, text := range texts {
 		actualTotal += textutil.CountWords(text)

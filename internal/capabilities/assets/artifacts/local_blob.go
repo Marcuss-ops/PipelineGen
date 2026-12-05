@@ -2,13 +2,14 @@ package artifacts
 
 import (
 	"context"
-	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // LocalBlobStore implements BlobStore using the local filesystem with
@@ -75,7 +76,7 @@ func (s *LocalBlobStore) VerifyAndPromote(ctx context.Context, stagingKey string
 	}
 	defer func() { _ = f.Close() }()
 
-	h := sha256.New()
+	h := digest.NewSHA256()
 	sizeBytes, err := io.Copy(h, f)
 	if err != nil {
 		return PromoteResult{}, fmt.Errorf("artifacts: hash staging %s: %w", stagingKey, err)

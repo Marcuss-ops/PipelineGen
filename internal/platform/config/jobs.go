@@ -36,9 +36,8 @@ func NormalizeClipRenderDeliveryMode(raw string) (string, error) {
 
 // JobsConfig holds job-related configuration.
 type JobsConfig struct {
-	NewJobsPaused         bool `yaml:"new_jobs_paused" default:"false"`
-	LeaseTTLSeconds       int  `yaml:"lease_ttl_seconds" default:"300"`
-	MaxParallelPerProject int  `yaml:"max_parallel_per_project" default:"16"`
+	LeaseTTLSeconds       int `yaml:"lease_ttl_seconds" default:"300"`
+	MaxParallelPerProject int `yaml:"max_parallel_per_project" default:"16"`
 	// ClipRenderSettleWorkers is the DEDICATED budget for clip.render
 	// render_phase=settle continuations. A settle phase owns a worker slot for
 	// the whole remote RenderingGen render, so on the shared pool N clips in

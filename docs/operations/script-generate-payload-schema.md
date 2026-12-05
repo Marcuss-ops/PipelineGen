@@ -631,6 +631,34 @@ map photo callouts; those retain their own explicit selectors and are listed
 with their current activation status in
 [`editorial-composition-groups.md`](editorial-composition-groups.md).
 
+### Editorial enrichment compute opt-out
+
+`disable_editorial_enrichment` (item-level, default `false`) skips the Rust
+editorial enrichment batch for that item: phrase impact, scene highlights and
+the semantic production plan.
+
+```json
+{
+  "version": 3,
+  "items": [{
+    "source": { "type": "text", "topic": "..." },
+    "disable_editorial_enrichment": true
+  }]
+}
+```
+
+It is a **compute** switch, not a projection switch: `disable_editorial_overlays`
+still decides whether the automatic scene_title/scene_bullet cards are drawn.
+The two are independent, but a run that skips the batch has no scene highlights,
+so no editorial card can be projected either.
+
+Measured cost on the De Gennaro/Contorno jobs (2026-12-04): the batch takes 14 s
+(Saviano rerun) up to 126 s (5-scene Albano story), and it is the input of the
+`semantic search batch` (7-83 s), which is skipped as well because
+`semanticplan.ExecuteBatch` exits when there is no `SemanticProductionPlan`.
+The skip still seals the certified empty `editorial` section the plan schema
+requires, so the job stays valid and the log records the trade.
+
 ### Source and intro compatibility
 
 These intro fields have different jobs and are not interchangeable:
@@ -704,6 +732,17 @@ lowers the chain as one overlay render instead of one MP4 per member. A run
 that would spill past the scene end is trimmed to the segments that start
 inside the scene instead of being dropped whole.
 
+`animation_counts.chain_mode_cumulative: 1` opts into cumulative composition
+for compatible same-scene items across different editorial groups. Each item
+keeps its authored start time, duration, preset and motion; the settled visual
+result of the previous item becomes a transparent PNG backdrop with a 12 px
+Gaussian blur, while the new item enters in the foreground. This mode applies
+to the existing `image_chain`, `phrase_chain` and `mixed_chain` contracts; it
+does not create combined presets or templates. Omission or `0` keeps the
+existing sequential handoff behavior. The cumulative chain remains bounded by
+`chain_gap_ms` and `chain_max_segments`; a fully opaque captured frame fails
+closed so it cannot replace the live video background.
+
 `animation_counts.chain_camera` selects the run-level choreography for
 **image** chains: `1` right, `2` left, `3` down, `4` up. It writes the
 certified `image_group_camera_pan_*` motion onto the chain's `chain_camera`
@@ -711,7 +750,8 @@ parameter, where the images sit on one strip and the camera travels so each
 image reaches the centre at its segment start; the per-segment entrance and
 the `fly_under_fade` handoff are not applied. `0` or omission keeps the legacy
 per-segment `fly_under_fade` handoff. Out-of-range values fall back to the
-legacy handoff; the knob never affects text or mixed chains.
+legacy handoff; the knob never affects text or mixed chains. Cumulative image
+chains keep each segment's own motion and ignore this run-level camera knob.
 
 Use `animation_directives` with `animation_contract_version: 2` for the
 canonical typed selection contract. Each entry requires `scope`, `scene_ref`

@@ -32,7 +32,6 @@
 package voiceover
 
 import (
-	"crypto/sha256"
 	"encoding/hex"
 	"errors"
 	"strings"
@@ -41,6 +40,7 @@ import (
 	jobvoiceover "github.com/Marcuss-ops/PipelineGen/internal/capabilities/voiceover"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/voiceover/service"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 )
 
@@ -218,7 +218,7 @@ func (r *GenerateVoiceoversRequest) parentActiveKey() string {
 	if len(r.Items) == 0 {
 		return "voiceover:parent:empty"
 	}
-	h := sha256.New()
+	h := digest.NewSHA256()
 	for _, it := range r.Items {
 		h.Write([]byte(it.Text))
 		h.Write([]byte("|"))

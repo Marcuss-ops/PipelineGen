@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
-	"crypto/sha256"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -12,6 +11,8 @@ import (
 	"time"
 
 	"go.uber.org/zap"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 func randomHex(n int) string {
@@ -227,7 +228,7 @@ func (s *Service) ResolveAndRegister(ctx context.Context, input ResolveAndRegist
 	limitedReader := io.LimitReader(input.Content, maxBufferSize+1)
 
 	var buf bytes.Buffer
-	hasher := sha256.New()
+	hasher := digest.NewSHA256()
 	teeReader := io.TeeReader(limitedReader, hasher)
 
 	written, err := io.Copy(&buf, teeReader)

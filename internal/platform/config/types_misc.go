@@ -106,7 +106,6 @@ type FeaturesConfig struct {
 	// ClipAsyncDriveEnabled toggle was DELETED in the 2026-09-13 audit: it
 	// existed only to fall back to a synchronous Drive round-trip that put the
 	// external API on the render critical path.
-	DriveEnabled         bool `yaml:"drive_enabled" env:"VELOX_FEATURE_DRIVE_ENABLED" default:"false"`
 	ScriptClipsEnabled   bool `yaml:"script_clips_enabled" env:"VELOX_FEATURE_SCRIPT_CLIPS_ENABLED" default:"false"`
 	VoiceoverEnabled     bool `yaml:"voiceover_enabled" env:"VELOX_FEATURE_VOICEOVER_ENABLED" default:"false"`
 	ImagesEnabled        bool `yaml:"images_enabled" env:"VELOX_FEATURE_IMAGES_ENABLED" default:"false"`

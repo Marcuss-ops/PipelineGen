@@ -2,9 +2,10 @@
 // (PR-METADATA-REGISTRY-FOUNDATION, July 2026)
 //
 // Pins the in-tree forward-prevention gate for the
-// Asset.Metadata name-spaced key alphabet. Builds a
-// synthetic `internal/kernel/asset/metadata_registry.go`
-// inside a `t.TempDir()` and verifies that the scanner:
+// Asset.Metadata name-spaced key alphabet. The whitelist is the
+// COMPILED registry (`detail.AllowedMetadataKeys()`), so the
+// fixtures reference the real keys and a doc comment can never
+// become the whitelist. Verifies that the scanner:
 //
 //   - PASSES when a registered name-spaced key is
 //     referenced via the typed accessor surface.
@@ -35,36 +36,14 @@ package governance
 import (
 	"os"
 	"path/filepath"
+	"strconv"
 	"testing"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/archcheck/policy"
 	"github.com/Marcuss-ops/PipelineGen/cmd/archcheck/report"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 )
-
-// writeFakeMetadataKeyRegistry creates a tempDir/<canon_path>
-// style `metadata_registry.go` file with exactly `entries`
-// {Key, Owner, Type} tuple. The file uses the SINGLE-LINE
-// struct-literal parser shape so the scanner regex can
-// extract the alphabet.
-func writeFakeMetadataKeyRegistry(t *testing.T, tempDir string, entries [][3]string) string {
-	t.Helper()
-	dir := filepath.Join(tempDir, "internal", "kernel", "asset", "detail")
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		t.Fatalf("mkdir fake asset registry dir: %v", err)
-	}
-	var b []byte
-	b = append(b, []byte("package asset\n\n")...)
-	b = append(b, []byte("// canonical registry test fixture.\n")...)
-	for _, e := range entries {
-		b = append(b, []byte("{Key: \""+e[0]+"\", Owner: \""+e[1]+"\", Type: \""+e[2]+"\"},\n")...)
-	}
-	path := filepath.Join(dir, "metadata_registry.go")
-	if err := os.WriteFile(path, b, 0o644); err != nil {
-		t.Fatalf("write fake registry: %v", err)
-	}
-	return path
-}
 
 // writeFakeCallerFile writes a production-style caller
 // file at tempDir/<relPath> with the given body. The
@@ -100,10 +79,6 @@ func freshReport() *report.Report {
 // emits zero violations.
 func TestScanMetadataKeys_RegisteredKeyPasses(t *testing.T) {
 	tempDir := t.TempDir()
-	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
-		{"youtube.video_id", "internal/application/youtube/", "string"},
-		{"youtube.channel_id", "internal/application/youtube/", "string"},
-	})
 	writeFakeCallerFile(t, tempDir, "internal/application/youtube/foo.go",
 		"package youtube\n\n"+
 			"import \"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset\"\n\n"+
@@ -124,9 +99,6 @@ func TestScanMetadataKeys_RegisteredKeyPasses(t *testing.T) {
 // violation.
 func TestScanMetadataKeys_UnregisteredKeyFails(t *testing.T) {
 	tempDir := t.TempDir()
-	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
-		{"youtube.video_id", "internal/application/youtube/", "string"},
-	})
 	writeFakeCallerFile(t, tempDir, "internal/application/foo/foo.go",
 		"package foo\n\n"+
 			"import \"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset\"\n\n"+
@@ -196,9 +168,6 @@ const bareKeyFixturePath = "internal/infrastructure/asset_repo.go"
 // warning bucket survives to hide it.
 func TestScanMetadataKeys_UnallowlistedBareKeyFails(t *testing.T) {
 	tempDir := t.TempDir()
-	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
-		{"youtube.video_id", "internal/application/youtube/", "string"},
-	})
 	writeFakeCallerFile(t, tempDir, bareKeyFixturePath, bareKeyFixtureCaller)
 	r := freshReport()
 	ScanMetadataKeys(tempDir, &policy.Policy{}, r)
@@ -228,9 +197,6 @@ func TestScanMetadataKeys_UnallowlistedBareKeyFails(t *testing.T) {
 // ratchet.
 func TestScanMetadataKeys_AllowlistedBareKeyExempt(t *testing.T) {
 	tempDir := t.TempDir()
-	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
-		{"youtube.video_id", "internal/application/youtube/", "string"},
-	})
 	writeFakeBareMetadataAllowlist(t, tempDir, []string{
 		bareKeyFixturePath + " # owner=internal/capabilities/clips deadline=" +
 			bareAllowlistFutureDeadline() + " removal=migrate-to-namespaced-keys",
@@ -253,9 +219,6 @@ func TestScanMetadataKeys_AllowlistedBareKeyExempt(t *testing.T) {
 // closed, so the allowlist cannot outlive its migration.
 func TestScanMetadataKeys_StaleBareAllowlistRowFails(t *testing.T) {
 	tempDir := t.TempDir()
-	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
-		{"youtube.video_id", "internal/application/youtube/", "string"},
-	})
 	writeFakeCallerFile(t, tempDir, "internal/infrastructure/clean_repo.go",
 		"package infrastructure\n\n"+
 			"import \"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset\"\n\n"+
@@ -283,9 +246,6 @@ func TestScanMetadataKeys_StaleBareAllowlistRowFails(t *testing.T) {
 // short-circuits the walk.
 func TestScanMetadataKeys_ExpiredBareAllowlistDeadlineFails(t *testing.T) {
 	tempDir := t.TempDir()
-	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
-		{"youtube.video_id", "internal/application/youtube/", "string"},
-	})
 	writeFakeBareMetadataAllowlist(t, tempDir, []string{
 		bareKeyFixturePath + " # owner=internal/capabilities/clips deadline=" +
 			bareAllowlistPastDeadline() + " removal=migrate-to-namespaced-keys",
@@ -312,9 +272,6 @@ func TestScanMetadataKeys_ExpiredBareAllowlistDeadlineFails(t *testing.T) {
 // carry owner, deadline and removal; a partial row is not an exemption.
 func TestScanMetadataKeys_IncompleteBareAllowlistRowFails(t *testing.T) {
 	tempDir := t.TempDir()
-	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
-		{"youtube.video_id", "internal/application/youtube/", "string"},
-	})
 	writeFakeBareMetadataAllowlist(t, tempDir, []string{
 		bareKeyFixturePath + " # owner=internal/capabilities/clips deadline=" + bareAllowlistFutureDeadline(),
 	})
@@ -333,74 +290,11 @@ func TestScanMetadataKeys_IncompleteBareAllowlistRowFails(t *testing.T) {
 	}
 }
 
-// TestScanMetadataKeys_CanonicalMissing — godlike/07
-// fail-closed: a missing canonical registry file emits a
-// typed `registry_canonical_missing` violation.
-func TestScanMetadataKeys_CanonicalMissing(t *testing.T) {
-	tempDir := t.TempDir()
-	// Intentionally NOT write the canonical registry file.
-	r := freshReport()
-	ScanMetadataKeys(tempDir, &policy.Policy{}, r)
-	found := 0
-	for _, v := range r.Violations {
-		if v.Rule == metadataKeyScannerRule &&
-			v.MatchedRule == "registry_canonical_missing" {
-			found++
-		}
-	}
-	if found != 1 {
-		t.Errorf("expected exactly 1 registry_canonical_missing violation; got %d", found)
-	}
-	// missing canonical must short-circuit the walk so
-	// downstream files are NOT scanned.
-	if len(r.Violations) > 1 {
-		t.Errorf("missing-canonical must short-circuit the walk; got %d total violations", len(r.Violations))
-	}
-}
-
-// TestScanMetadataKeys_CanonicalEmpty —
-// present-but-empty canonical registry surfaces a
-// typed `registry_canonical_empty` violation
-// (mirrors percheck_asset_state_canonical_14
-// discipline).
-func TestScanMetadataKeys_CanonicalEmpty(t *testing.T) {
-	tempDir := t.TempDir()
-	// Write the canonical file with ZERO entries
-	// (just a package decl + header — the scanner
-	// regex finds no {Key, Owner, Type} tuple).
-	dir := filepath.Join(tempDir, "internal", "kernel", "asset", "detail")
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		t.Fatalf("mkdir: %v", err)
-	}
-	if err := os.WriteFile(
-		filepath.Join(dir, "metadata_registry.go"),
-		[]byte("package asset\n\n// canonical registry test fixture\n"),
-		0o644,
-	); err != nil {
-		t.Fatalf("write empty registry: %v", err)
-	}
-	r := freshReport()
-	ScanMetadataKeys(tempDir, &policy.Policy{}, r)
-	found := 0
-	for _, v := range r.Violations {
-		if v.Rule == metadataKeyScannerRule &&
-			v.MatchedRule == "registry_canonical_empty" {
-			found++
-		}
-	}
-	if found != 1 {
-		t.Errorf("expected exactly 1 registry_canonical_empty violation; got %d", found)
-	}
-}
-
 // TestScanMetadataKeys_CommentOnlyResidue — a
 // comment line containing the namespaced regex shape
 // is residue-accounted (warnings), NOT violated.
 func TestScanMetadataKeys_CommentOnlyResidue(t *testing.T) {
 	tempDir := t.TempDir()
-	writeFakeMetadataKeyRegistry(t, tempDir, [][3]string{
-		{"youtube.video_id", "internal/application/youtube/", "string"},
-	})
 	writeFakeCallerFile(t, tempDir, "internal/application/youtube/comment.go",
 		"package youtube\n\n"+
 			"// see youtube.unregistered.key for a future-proof placeholder.\n"+
@@ -413,6 +307,51 @@ func TestScanMetadataKeys_CommentOnlyResidue(t *testing.T) {
 			v.MatchedRule == "unregistered_namespaced_key" {
 			t.Errorf("comment-only references must NOT trip violations; got %+v", v)
 		}
+	}
+}
+
+// TestScanMetadataKeys_WhitelistIsCompiledRegistry pins the single-owner
+// contract of the P0 finding: the accepted alphabet IS
+// detail.AllowedMetadataKeys(), so every registered key passes and an
+// unregistered namespaced key fails — no comment in the registry source can
+// change either outcome.
+func TestScanMetadataKeys_WhitelistIsCompiledRegistry(t *testing.T) {
+	entries := detail.AllowedMetadataKeys()
+	if len(entries) == 0 {
+		t.Fatal("compiled registry is empty: the gate would be a silent pass")
+	}
+	tempDir := t.TempDir()
+	body := "package fixture\n\n"
+	for i, e := range entries {
+		body += "func get" + strconv.Itoa(i) + "(a *asset.Asset) string { return a.GetMetadataString(" + strconv.Quote(e.Key) + ") }\n"
+	}
+	body += "func bad(a *asset.Asset) string { return a.GetMetadataString(\"provider.unregistered\") }\n"
+	writeFakeCallerFile(t, tempDir, "internal/application/fixture/keys.go", body)
+
+	r := freshReport()
+	ScanMetadataKeys(tempDir, &policy.Policy{}, r)
+	registered := 0
+	unregistered := 0
+	for _, v := range r.Violations {
+		if v.Rule != metadataKeyScannerRule {
+			continue
+		}
+		switch v.MatchedRule {
+		case "unregistered_namespaced_key":
+			unregistered++
+			if !containsSubHelper(v.Note, "key: provider.unregistered") {
+				t.Errorf("only provider.unregistered may be reported; got %q", v.Note)
+			}
+		default:
+			registered++
+			t.Errorf("registered key rejected: %+v", v)
+		}
+	}
+	if unregistered != 1 {
+		t.Errorf("expected exactly 1 unregistered_namespaced_key violation; got %d", unregistered)
+	}
+	if registered != 0 {
+		t.Errorf("every detail.AllowedMetadataKeys() entry must pass; got %d config violations", registered)
 	}
 }
 

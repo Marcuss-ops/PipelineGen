@@ -37,16 +37,72 @@ func (p OverlayPlan) FingerprintValue() string {
 	return h
 }
 
-// canonicalParamsMap re-encodes an item's free-form Params through a JSON
-// round trip so hashing never depends on the in-memory representation of
-// nested values. Typed values (chain segments, for example) marshal in Go
-// field order but decode as generic maps that marshal with sorted keys; the
-// durable checkpoint always produces the latter form.
+// CanonicalJSONBytes renders a free-form value in the transport-independent
+// form a durable checkpoint round trip produces (generic values, sorted keys).
+// Typed values (a []ChainSegment in params, say) marshal in Go field order in
+// memory and in sorted-key order after decoding, which would make the plan
+// identity depend on transport.
+//
+// This function is the ONE owner of that canonicalisation: overlays/model uses
+// it for render keys and fingerprints, and scripts/finaljob reuses it for the
+// digest document instead of keeping a second copy.
+//
+// A value that is already generic (the decoded checkpoint shape) encodes
+// canonically in one pass — encoding/json sorts map keys — so the decode step
+// is skipped. That is the production handoff path; typed producer output still
+// pays the round trip and therefore keeps its existing bytes.
+func CanonicalJSONBytes(value any) ([]byte, error) {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return nil, err
+	}
+	if jsonValueIsGeneric(value) {
+		return raw, nil
+	}
+	var generic any
+	if err := json.Unmarshal(raw, &generic); err != nil {
+		return raw, nil
+	}
+	canonical, err := json.Marshal(generic)
+	if err != nil {
+		return raw, nil
+	}
+	return canonical, nil
+}
+
+// jsonValueIsGeneric reports whether v is already in the generic form a JSON
+// decode produces, where a single encode is canonical. float32 is deliberately
+// excluded: widening it to float64 changes the printed value.
+func jsonValueIsGeneric(v any) bool {
+	switch value := v.(type) {
+	case nil, string, bool, float64, int, int64, json.Number:
+		return true
+	case []any:
+		for _, item := range value {
+			if !jsonValueIsGeneric(item) {
+				return false
+			}
+		}
+		return true
+	case map[string]any:
+		for _, item := range value {
+			if !jsonValueIsGeneric(item) {
+				return false
+			}
+		}
+		return true
+	default:
+		return false
+	}
+}
+
+// canonicalParamsMap returns an item's free-form Params in canonical form. It
+// is kept as a map because the plan fingerprint marshals it as a field.
 func canonicalParamsMap(params map[string]any) map[string]any {
 	if len(params) == 0 {
 		return params
 	}
-	raw, err := json.Marshal(params)
+	raw, err := CanonicalJSONBytes(params)
 	if err != nil {
 		return params
 	}
@@ -63,7 +119,7 @@ func ComputeRenderKey(p OverlayPlan, item OverlayItem) string {
 		assetHashes = append(assetHashes, strings.ToLower(strings.TrimSpace(ref.SHA256)))
 	}
 	sort.Strings(assetHashes)
-	params, _ := json.Marshal(canonicalParamsMap(item.Params))
+	params, _ := CanonicalJSONBytes(item.Params)
 	renderer := p.RendererVersion
 	if renderer == "" {
 		renderer = "chronon"

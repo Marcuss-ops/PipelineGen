@@ -253,7 +253,7 @@ func buildScriptSourceResolvers(
 	if gen != nil && gen.GetClient() != nil && gen.GetClient().WebSearcher() != nil {
 		searxngProvider := &searxngWebSearchProviderAdapter{searcher: gen.GetClient().WebSearcher()}
 		providers := []scriptports.WebSearchProvider{searxngProvider}
-		if cfg.External.ResearchFallbackProvider == "duckduckgo" {
+		if cfg.External.ResearchFallbackProvider == string(coreasset.ProviderDuckDuckGo) {
 			providers = append(providers, research.NewDuckDuckGoSearchProvider(log))
 		}
 		multiSearcher := research.NewMultiWebSearcher(log, providers...)
@@ -346,7 +346,7 @@ func researchPolicyVersion(cfg *config.Config) string {
 	}
 	provider := strings.TrimSpace(cfg.External.ResearchFallbackProvider)
 	if provider == "" {
-		provider = "searxng"
+		provider = string(coreasset.ProviderSearXNG)
 	}
 	targetPool := cfg.External.ResearchTargetPoolSize
 	if targetPool <= 0 {

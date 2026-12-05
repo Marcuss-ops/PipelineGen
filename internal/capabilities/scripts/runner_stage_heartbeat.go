@@ -242,6 +242,14 @@ type jobStageState struct {
 	// from an earlier stage can arrive after a later one already advanced.
 	progressMu   sync.Mutex
 	lastProgress int
+	// stageUnits is the last (completed,total) pair published per stage. The
+	// localized render fan-out certifies many units at once (cache hits), and
+	// every certification called writeJobStageProgress with the SAME pair, so
+	// one render produced 16 identical `render 38/38` events in six seconds
+	// (job_1796412624023136280_cf48e287, 2026-12-04). Suppressing a repeat
+	// keeps one row per real advance without hiding a retry: a re-opened stage
+	// restarts its counter, so the pair changes and the write goes through.
+	stageUnits map[job.StageName][2]int
 	// retryAttempt/maxRetries carry the run's retry budget into heartbeat
 	// payloads: a long stage must distinguish a healthy wait from one that is
 	// already at its last attempt. Zero means the budget was not published.
@@ -524,6 +532,9 @@ func (r *Runner) writeJobStageProgress(ctx context.Context, runID string, stage 
 	if !ok || state == nil || state.jobID == "" {
 		return
 	}
+	if !state.stageUnitAdvanced(stage, completed, total) {
+		return
+	}
 	pct := completed * 100 / total
 	if pct < 0 {
 		pct = 0
@@ -562,6 +573,28 @@ func (r *Runner) writeJobStageProgress(ctx context.Context, runID string, stage 
 // variant is preferred; the plain variant keeps deployments that only expose
 // the legacy SetProgress port working. A sink error is logged, never fatal: a
 // progress write must not fail a render.
+// stageUnitAdvanced reports whether (completed,total) is a NEW observation for
+// this stage, and records it. It is the single dedupe point of the per-unit
+// stage projection: the fan-out legitimately certifies units concurrently, but
+// a repeat of the same counter carries no new information for the job view and
+// must not cost a stage upsert plus an event row.
+func (s *jobStageState) stageUnitAdvanced(stage job.StageName, completed, total int) bool {
+	if s == nil {
+		return true
+	}
+	pair := [2]int{completed, total}
+	s.progressMu.Lock()
+	defer s.progressMu.Unlock()
+	if s.stageUnits == nil {
+		s.stageUnits = make(map[job.StageName][2]int, 4)
+	}
+	if prev, ok := s.stageUnits[stage]; ok && prev == pair {
+		return false
+	}
+	s.stageUnits[stage] = pair
+	return true
+}
+
 func (r *Runner) writeJobProgress(ctx context.Context, jobID string, stage job.StageName, progress int, message string, data map[string]any) {
 	if r == nil || r.jobProgressSink == nil || jobID == "" {
 		return

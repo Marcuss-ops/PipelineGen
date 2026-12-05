@@ -39,7 +39,6 @@ package drive
 
 import (
 	"context"
-	"crypto/sha256"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -51,6 +50,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/delivery"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	pathutil "github.com/Marcuss-ops/PipelineGen/internal/platform/filesystem"
 	"github.com/Marcuss-ops/PipelineGen/pkg/textutil"
 )
@@ -432,7 +432,7 @@ func (a *ArtifactPublisherAdapter) verifySHA256(artifact finalization.VerifiedAr
 	}
 	defer func() { _ = f.Close() }()
 
-	h := sha256.New()
+	h := digest.NewSHA256()
 	if _, err := io.Copy(h, f); err != nil {
 		return fmt.Errorf("artifact publisher: cannot read %s for hash verification: %w", artifact.LocalPath, err)
 	}

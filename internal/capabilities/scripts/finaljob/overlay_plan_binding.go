@@ -221,24 +221,16 @@ func overlayDigestAssetHashes(refs []capmodel.OverlayAssetRef) []string {
 }
 
 // canonicalJSON renders a free-form value in the form a checkpoint round-trip
-// produces (generic values, sorted keys). Typed values — a []ChainSegment in
-// params, say — otherwise marshal in Go field order in memory and in sorted key
-// order after decoding, which would make the plan identity depend on transport.
+// produces (generic values, sorted keys). The canonicalisation itself is owned
+// by overlays/model (CanonicalJSONBytes), so this package cannot drift from the
+// render-key identity it is hashed next to.
 func canonicalJSON(value any) string {
 	if value == nil {
 		return ""
 	}
-	raw, err := json.Marshal(value)
+	canonical, err := capmodel.CanonicalJSONBytes(value)
 	if err != nil {
 		return ""
-	}
-	var generic any
-	if err := json.Unmarshal(raw, &generic); err != nil {
-		return string(raw)
-	}
-	canonical, err := json.Marshal(generic)
-	if err != nil {
-		return string(raw)
 	}
 	return string(canonical)
 }

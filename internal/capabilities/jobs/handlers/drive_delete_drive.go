@@ -5,35 +5,24 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
-	"regexp"
 
 	"go.uber.org/zap"
 	"google.golang.org/api/googleapi"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/driveurl"
 )
 
-var driveLinkFileIDPattern = regexp.MustCompile(`/d/([A-Za-z0-9_-]+)`)
-
 // extractDriveFileID resolves the canonical Drive identifier from the asset's
-// explicit field first and then its Drive-facing links.
-func extractDriveFileID(clip *asset.Asset) string {
+// explicit field first and then its Drive-facing links. Parsing is owned by
+// kernel/driveurl: "" means the asset has no Drive presence (skip the Drive
+// side effect), while a Drive link that cannot be parsed is an error — a
+// destructive path must never treat an unreadable link as "nothing to delete".
+func extractDriveFileID(clip *asset.Asset) (string, error) {
 	if clip == nil {
-		return ""
+		return "", nil
 	}
-	if id := clip.DriveFileID(); id != "" {
-		return id
-	}
-	for _, link := range []string{clip.DriveLink(), clip.DownloadLink()} {
-		if link == "" {
-			continue
-		}
-		match := driveLinkFileIDPattern.FindStringSubmatch(link)
-		if len(match) >= 2 && match[1] != "" {
-			return match[1]
-		}
-	}
-	return ""
+	return driveurl.FileIDFromAssetLinks(clip.DriveFileID(), clip.DriveLink(), clip.DownloadLink())
 }
 
 // performDriveDelete owns the external Drive side effect. A typed Google 404 is
@@ -45,7 +34,10 @@ func (h *DriveDeleteHandler) performDriveDelete(
 	reqLog []zap.Field,
 	log *zap.Logger,
 ) error {
-	fileID := extractDriveFileID(clip)
+	fileID, fileIDErr := extractDriveFileID(clip)
+	if fileIDErr != nil {
+		return fmt.Errorf("drive_delete: cannot resolve the Drive file ID (fail closed, no delete issued): %w", fileIDErr)
+	}
 	if h.drive == nil {
 		return errors.New("drive_delete: drive port not wired (production wiring must supply DriveDeleter)")
 	}

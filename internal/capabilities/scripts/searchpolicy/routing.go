@@ -5,6 +5,7 @@ package searchpolicy
 import (
 	"strings"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/entitytype"
 )
 
@@ -47,9 +48,9 @@ func ForIdentityKind(kind string) Class {
 func (c Class) ProviderLane() string {
 	switch c {
 	case Person:
-		return "duckduckgo"
+		return string(asset.ProviderDuckDuckGo)
 	case Organization, Location, Object:
-		return "wikimedia_commons"
+		return string(asset.ProviderWikimediaCommons)
 	default:
 		return "generic"
 	}

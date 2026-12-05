@@ -24,6 +24,7 @@ import (
 	"time"
 
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/duckduckgo"
 	"go.uber.org/zap"
 )
@@ -113,7 +114,7 @@ func isDDGTransient(status int, err error) bool {
 	return status >= http.StatusInternalServerError
 }
 
-func (d *DuckDuckGoSearchProvider) Name() string { return "duckduckgo" }
+func (d *DuckDuckGoSearchProvider) Name() string { return string(asset.ProviderDuckDuckGo) }
 
 func (d *DuckDuckGoSearchProvider) Search(ctx context.Context, query string, limit int) ([]scriptports.WebSearchHit, error) {
 	if d == nil || strings.TrimSpace(query) == "" {

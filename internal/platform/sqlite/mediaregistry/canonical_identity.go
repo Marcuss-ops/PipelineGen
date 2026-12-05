@@ -20,6 +20,7 @@ import (
 	"time"
 
 	capregistry "github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/assets/imagesregistry"
 )
 
@@ -275,7 +276,10 @@ func deriveSourceIdentity(source, sourceVideoID, driveFileID, sourceURL string, 
 	// Upstream retrieval providers of an internet_images candidate are still
 	// URL-identified: the image is addressable by its source URL, not by a
 	// provider-local id.
-	case "internet_images", "duckduckgo", "wikimedia_commons", "searxng":
+	case "internet_images",
+		string(asset.ProviderDuckDuckGo),
+		string(asset.ProviderWikimediaCommons),
+		string(asset.ProviderSearXNG):
 		return capregistry.SourceIdentityURL, strings.TrimSpace(sourceURL)
 	case "created", "script", "document":
 		return "manual", strings.TrimSpace(driveFileID)
@@ -295,7 +299,7 @@ func (r *CanonicalIdentityResolver) BackfillTaxonomy(ctx context.Context, apply 
 		return capregistry.TaxonomyBackfillReport{}, ErrNotWired
 	}
 	rows, err := r.db.QueryContext(ctx, `
-		SELECT id, source, media_type, filename
+		SELECT id, source, media_type
 		FROM media_assets
 		WHERE lifecycle_state IN ('ACTIVE','PUBLISHED','STAGING')
 		  AND (
@@ -307,24 +311,24 @@ func (r *CanonicalIdentityResolver) BackfillTaxonomy(ctx context.Context, apply 
 	}
 	defer func() { _ = rows.Close() }()
 	report := capregistry.TaxonomyBackfillReport{}
-	type legacyRow struct{ id, source, mediaType, filename string }
+	type legacyRow struct{ id, source, mediaType string }
 	var items []legacyRow
 	for rows.Next() {
 		var id string
-		var source, mediaType, filename sql.NullString
-		if err := rows.Scan(&id, &source, &mediaType, &filename); err != nil {
+		var source, mediaType sql.NullString
+		if err := rows.Scan(&id, &source, &mediaType); err != nil {
 			return capregistry.TaxonomyBackfillReport{}, fmt.Errorf("taxonomy backfill: scan row: %w", err)
 		}
-		items = append(items, legacyRow{id: id, source: source.String, mediaType: mediaType.String, filename: filename.String})
+		items = append(items, legacyRow{id: id, source: source.String, mediaType: mediaType.String})
 	}
 	if err := rows.Err(); err != nil {
 		return capregistry.TaxonomyBackfillReport{}, fmt.Errorf("taxonomy backfill: iterate: %w", err)
 	}
 	_ = rows.Close()
 	for _, item := range items {
-		id, source, mediaType, filename := item.id, item.source, item.mediaType, item.filename
+		id, source, mediaType := item.id, item.source, item.mediaType
 		report.AssetsConsidered++
-		tax, replacementType, ok := legacyTaxonomy(id, source, mediaType, filename)
+		tax, replacementType, ok := legacyTaxonomy(id, source, mediaType)
 		if !ok {
 			report.TaxonomyUnknown++
 			continue
@@ -348,7 +352,7 @@ func (r *CanonicalIdentityResolver) BackfillTaxonomy(ctx context.Context, apply 
 // here (godlike/06 SSOT). The second return is the canonical media_type
 // replacement when the legacy row used a retired value ('clip' → 'video',
 // 'metadata' → 'text').
-func legacyTaxonomy(id, source, mediaType, filename string) (capregistry.AssetTaxonomy, string, bool) {
+func legacyTaxonomy(id, source, mediaType string) (capregistry.AssetTaxonomy, string, bool) {
 	source = strings.ToLower(strings.TrimSpace(source))
 	mediaType = strings.ToLower(strings.TrimSpace(mediaType))
 
@@ -400,7 +404,6 @@ func legacyTaxonomy(id, source, mediaType, filename string) (capregistry.AssetTa
 	if err != nil {
 		return capregistry.AssetTaxonomy{}, "", false
 	}
-	_ = filename
 	return tax, replacementType, true
 }
 

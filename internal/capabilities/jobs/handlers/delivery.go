@@ -23,11 +23,11 @@
 //   - unknown    → terminal error (no retry) so a producer typo is
 //     obvious in dead-letter rather than a silent re-route.
 //   - HMAC signing string is the canonical
-//     <event_timestamp>.<event_id>.<raw_body> via pkg/hmacsign; the
-//     receiver is expected to enforce a 5-min replay window. The
-//     outbox does NOT enforce replay rejection itself because replay
-//     rejection belongs at the receiver boundary; the producer just
-//     makes the timestamp available.
+//     <event_timestamp>.<event_id>.<raw_body> via pkg/hmacsign. This
+//     process has no inbound receiver, so it owns no replay window and
+//     exposes no knob for one: replay rejection belongs to the external
+//     receiver's boundary (it decides and enforces its own window). The
+//     producer only makes the timestamp available.
 //
 // Behaviour summary:
 //

@@ -38,7 +38,6 @@ package staging
 
 import (
 	"context"
-	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
@@ -155,7 +154,7 @@ func (s *StoreService) Stage(ctx context.Context, req StageRequest) (*StageRecei
 		}
 	}()
 
-	hasher := sha256.New()
+	hasher := digest.NewSHA256()
 	mw := io.MultiWriter(dst, hasher)
 	written, err := io.Copy(mw, req.Content)
 	if err != nil {
