@@ -399,13 +399,33 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 		a.logPhaseFailure("gpu_admission_failed", plan.Revision, zap.Error(gateErr))
 		return localization.RenderFacts{}, fmt.Errorf("localization: acquire GPU slot: %w", gateErr)
 	}
-	if submitErr := a.renderer.Submit(ctx, clipPlan); submitErr != nil {
+	// Resolve the remote identity ONCE: a cancelled tombstone makes the
+	// executor submit a successor <base>:retry-N, and the settle and the
+	// recorded facts must both use that attempt, not the dead id.
+	renderJobID := clipPlan.RunID
+	if resolver, ok := a.renderer.(interface {
+		SubmitResolved(context.Context, cliprender.ClipRenderPlanV1) (string, error)
+	}); ok {
+		resolved, submitErr := resolver.SubmitResolved(ctx, clipPlan)
+		if submitErr != nil {
+			releaseGPU()
+			submitMS := time.Since(renderStart).Milliseconds()
+			a.logPhaseFailure("render_submit_failed", plan.Revision, zap.Int64("duration_ms", submitMS), zap.Error(submitErr))
+			return localization.RenderFacts{}, fmt.Errorf("localization: submit clip render: %w", submitErr)
+		}
+		renderJobID = resolved
+	} else if submitErr := a.renderer.Submit(ctx, clipPlan); submitErr != nil {
 		releaseGPU()
 		submitMS := time.Since(renderStart).Milliseconds()
 		a.logPhaseFailure("render_submit_failed", plan.Revision, zap.Int64("duration_ms", submitMS), zap.Error(submitErr))
 		return localization.RenderFacts{}, fmt.Errorf("localization: submit clip render: %w", submitErr)
 	}
-	outcome, err := a.renderer.Settle(ctx, clipPlan)
+	var outcome *cliprender.RenderOutcome
+	if settler, ok := a.renderer.(cliprender.RenderExecutorWithJobID); ok {
+		outcome, err = settler.SettleWithJobID(ctx, clipPlan, renderJobID)
+	} else {
+		outcome, err = a.renderer.Settle(ctx, clipPlan)
+	}
 	// Release before Materialize: GPU admission covers the render, not the
 	// object-store download.
 	releaseGPU()
@@ -483,7 +503,7 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 		extradataSHA256 = certified.CodecConfigSHA256
 	}
 	return localization.RenderFacts{
-		RenderJobID: clipPlan.RunID,
+		RenderJobID: renderJobID,
 		LocalPath:   outcome.OutputPath,
 		SHA256:      sha,
 		SizeBytes:   outcome.SizeBytes,

@@ -30,7 +30,16 @@ import (
 // worker slot. Resumable: it addresses plan.RunID, so it needs no process-local
 // state from the submit call.
 func (e *ClipRenderExecutor) Settle(ctx context.Context, plan cliprender.ClipRenderPlanV1) (*cliprender.RenderOutcome, error) {
-	return e.SettleWithJobID(ctx, plan, plan.RunID)
+	// Resolve the same successor identity Submit used: a plan whose natural id
+	// is a cancelled tombstone was enqueued as <base>:retry-N, and waiting on
+	// the tombstone would report a failure that never happened for this
+	// attempt. The scan is stateless, so a restarted Settle lands on the same
+	// id (ticket 08).
+	renderJobID, err := resolveRenderJobID(ctx, e.queue, plan.RunID)
+	if err != nil {
+		return nil, fmt.Errorf("renderinggen clip executor: %w", err)
+	}
+	return e.SettleWithJobID(ctx, plan, renderJobID)
 }
 
 // SettleWithin is the BOUNDED settle: the deferrable form of SettleWithJobID.
