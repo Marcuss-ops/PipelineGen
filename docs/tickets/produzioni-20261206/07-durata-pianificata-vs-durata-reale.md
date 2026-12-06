@@ -83,3 +83,23 @@ range. Collegato al ticket 06 per il dimensionamento dell'epilogo.
   `SUCCEEDED` con pubblicazione Drive.
 - Test: `duration_estimate_test.go` e
   `TestPreflightRejectsDurationOutsideDeclaredRange` (PASS).
+
+## Correzione 2026-12-06 (seconda parte): i narrati non usano la finestra
+
+Il ramo `segment.DurationMS > 0` trattava la finestra editoriale di un segmento
+narrato come audio: i contesti v30 (25 parole, 46–80 s) sommavano 38–47 minuti
+contro i 25–30 realmente consegnati. Il codice contraddiceva il commento del
+file, che prometteva di non fidarsi dei `duration_ms` pianificati.
+
+- `EstimateRequestDuration`: i segmenti narrati usano sempre
+  `SourceText`/`TargetWords` a `wordsPerMinute`; solo `NoVoiceover` usa la
+  finestra reale. Intro/outro restano finestre fisse.
+- `payloadcheck`: `DURATION_CONTRACT_MISSING` (warning al submit) quando un
+  narrato dichiara `duration_ms` ma il payload non ha
+  `min_duration_ms`/`max_duration_ms`; `DURATION_CONTRACT_INCOMPLETE` e
+  `DURATION_CONTRACT_IMPOSSIBLE` sono errori al submit.
+- Test: `TestEstimateRequestDurationIgnoresNarratedEditorialWindow`,
+  `TestSemanticWarningsFlagsNarratedWindowWithoutDurationContract`,
+  `TestSubmissionErrorsRejectsHalfDeclaredDurationContract`.
+- Verifica sul payload reale: `payloadlint ops/jobs/produzioni-20261206`
+  riporta `DURATION_CONTRACT_MISSING` su v25–v31.

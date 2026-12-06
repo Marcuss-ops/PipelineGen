@@ -44,10 +44,10 @@
 #                       curated ten-motion single-image default. A non-empty
 #                       list explicitly replaces that default.
 #   sound_effects[].gain_db must be <= 0 dB (the master mix owns the level)
-#   font: only Montserrat-Bold and Poppins-Bold ship as files; any other
-#         family name projects onto one of those two (same rule as
-#         SubtitleFontAssetForStyle) — declare the family you want the
-#         ASS/Chronon header to carry, not a file you expect to exist.
+#   font: the burn lane resolves the families in BurnableSubtitleFontFamilies
+#         (inter, poppins, oswald, playfair_display_italic, ...), each to its
+#         bundled file; an unknown family is rejected at submit. Montserrat and
+#         Poppins are the two assets with declared Cyrillic coverage.
 #
 # SOUND EFFECTS ARE DELIBERATELY COMMENTED OUT IN THE SEED: an intent that
 # names an asset this deployment cannot resolve fails the whole run (by

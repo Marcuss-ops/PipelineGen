@@ -76,9 +76,22 @@ func (p *fallbackVoiceTTSProvider) Synthesize(ctx context.Context, in voiceover.
 	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
 		return out, err
 	}
-	fallback, ok := p.fallbacks[baseVoiceLanguage(string(in.Language))]
-	if !ok || strings.EqualFold(fallback, in.Voice) {
+	language := baseVoiceLanguage(string(in.Language))
+	fallback, ok := p.fallbacks[language]
+	if !ok {
 		return out, err
+	}
+	if strings.EqualFold(fallback, in.Voice) {
+		// A configured fallback that repeats the primary voice is dead: the
+		// retry would spend the same failing voice twice. This is the shape the
+		// 2026-12-06 config had (it → fr-FR-RemyMultilingualNeural, the same
+		// Remy the Italian run uses). Replace it with the built-in native voice
+		// when that one is genuinely different; otherwise stay terminal.
+		builtin, hasBuiltin := defaultVoiceFallbacks[language]
+		if !hasBuiltin || strings.EqualFold(builtin, in.Voice) {
+			return out, err
+		}
+		fallback = builtin
 	}
 	retryInput := in
 	retryInput.Voice = fallback

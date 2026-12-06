@@ -37,6 +37,26 @@ func TestEstimateRequestDurationUsesSpeechRate(t *testing.T) {
 	}
 }
 
+// A narrated segment's duration_ms is an editorial window, not audio. The v30
+// contexts were 25 words in 46-80 s windows; treating the window as speech
+// produced the 38-47 minute estimate that hid a 25-30 minute delivery.
+func TestEstimateRequestDurationIgnoresNarratedEditorialWindow(t *testing.T) {
+	spec := scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{
+		{ID: "contesto-01", DurationMS: 80_000, TargetWords: 25},
+		{ID: "epilogo-01", DurationMS: 60_000, TargetWords: 150},
+	}}
+	estimate := EstimateRequestDuration(spec, nil, nil, "")
+	// 25 + 150 words at 150 wpm = 70 s, not the 140 s of planned windows.
+	if estimate.EstimatedMS != 70_000 {
+		t.Fatalf("estimate = %dms, want 70,000 from words rather than the 140,000ms of windows", estimate.EstimatedMS)
+	}
+	for _, contributor := range estimate.Contributors {
+		if contributor.ID == "contesto-01" && contributor.DurationMS != 10_000 {
+			t.Fatalf("contesto contribution = %dms, want the 25-word speech estimate 10,000ms", contributor.DurationMS)
+		}
+	}
+}
+
 func TestEstimateRequestDurationCountsFixedWindows(t *testing.T) {
 	spec := scriptpkg.ScriptSpec{
 		MinDurationMS: 60_000,

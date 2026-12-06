@@ -104,3 +104,17 @@ fallback italiano deterministico che non vada in timeout (ticket
 Residuo: il fallback deterministico `it-IT` resta demandato al ticket
 `de_gennaro_contorno_20261204/34` (timeout del provider); qui il job non esaurisce
 più i retry ripetendo la stessa prosodia.
+
+## Fallback italiano deterministico (2026-12-06, seconda parte)
+
+La mappatura `voiceover.voice_fallbacks.it` puntava a
+`fr-FR-RemyMultilingualNeural`, la stessa voce primaria del run: il wrapper
+scartava il fallback perché `fallback == in.Voice`, quindi il residuo “Remy
+intermittente” non aveva alcuna rete di sicurezza.
+
+- `config.yaml`: `it: it-IT-DiegoNeural`.
+- `newFallbackVoiceTTSProvider`: se la voce configurata coincide con la
+  primaria, usa il default nativo (`defaultVoiceFallbacks`) quando è diverso;
+  altrimenti resta terminale. La guardia vale anche se la config viene
+  sovrascritta in deploy.
+- Test: `TestFallbackVoiceReplacesConfiguredPrimaryWithBuiltinDefault`.

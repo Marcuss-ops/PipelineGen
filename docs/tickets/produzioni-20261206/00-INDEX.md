@@ -18,9 +18,9 @@ durata pianificata 38–47 minuti.
 | 02 | [02-verbatim-stock-scena-clip-only.md](02-verbatim-stock-scena-clip-only.md) | **P1** | I binding usano `index: 22–27` invece di 44–49 e `segment_id` viene ignorato. **RESOLVED:** resolver per identità, preflight 422, `STOCK_BINDING_LOST`. |
 | 03 | [03-stock-pool-preflight-verde-master-fallisce.md](03-stock-pool-preflight-verde-master-fallisce.md) | **P1** | Preflight verde sulla cartella `1QoY…`, ma il Master estrae `stockpool:1MzozAnr…` e `master_asset_bridge` non lo risolve. **PARZIALE:** fail-closed + ricorsione lato Producer; filtro bridge lato Master aperto. |
 | 04 | [04-preflight-only-non-esegue-preflight-api.md](04-preflight-only-non-esegue-preflight-api.md) | **P2** | `VELOX_PREFLIGHT_ONLY=1` esce prima di `POST /api/script/preflight`. **RESOLVED:** la modalità esegue il gate API ed esce col verdetto. |
-| 05 | [05-remy-audio-francese-ssml-en-us.md](05-remy-audio-francese-ssml-en-us.md) | **P1** | Remy `fr-FR` multilingue legge in francese. **RESOLVED:** SSML con locale, cache per locale, lingua rilevata nel risultato, retry con prosodia variabile. |
+| 05 | [05-remy-audio-francese-ssml-en-us.md](05-remy-audio-francese-ssml-en-us.md) | **P1** | Remy `fr-FR` multilingue legge in francese. **RESOLVED:** SSML con locale, cache per locale, lingua rilevata nel risultato, retry con prosodia variabile; fallback italiano reale (`it-IT-DiegoNeural`) e guardia contro un fallback uguale alla voce primaria. |
 | 06 | [06-epilogo-totale-non-vincolato-massimo-blocco-rigido.md](06-epilogo-totale-non-vincolato-massimo-blocco-rigido.md) | **P1** | Epilogo da 1.787 parole; blocchi a 132/130. **RESOLVED:** `min/max_total_words` fail-closed, trim per blocco, conteggi nel messaggio. |
-| 07 | [07-durata-pianificata-vs-durata-reale.md](07-durata-pianificata-vs-durata-reale.md) | **P2** | 38–47 min pianificati, 25–30 consegnati. **RESOLVED:** stima parole/rate in preflight contro `min/max_duration_ms`. |
+| 07 | [07-durata-pianificata-vs-durata-reale.md](07-durata-pianificata-vs-durata-reale.md) | **P2** | 38–47 min pianificati, 25–30 consegnati. **RESOLVED:** stima parole/rate in preflight contro `min/max_duration_ms`; i narrati non usano più `duration_ms`, e `DURATION_CONTRACT_MISSING` rende visibile un payload senza range. |
 | 08 | [08-coda-cancelled-terminale-retry-stesso-id.md](08-coda-cancelled-terminale-retry-stesso-id.md) | **P1** | Riga RenderingGen `cancelled` terminale. **RESOLVED:** il Producer rinnova l’identità (`:retry-N`) e registra il nuovo id remoto. |
 | 09 | [09-cache-ass-sovrascrittura-concorrente.md](09-cache-ass-sovrascrittura-concorrente.md) | **P1** | Cache `.ass` sovrascritta da scene concorrenti. **RESOLVED:** ri-hash su disco prima dell’upload + test 16 worker. |
 | 10 | [10-finestra-playback-65200-su-clip-60000.md](10-finestra-playback-65200-su-clip-60000.md) | **P2** | `[0,65200]` su clip da 60.000 ms. **RESOLVED:** finestra dalla durata fisica, trim non sovrascrive l’asset, preflight sui narrati. |
@@ -32,11 +32,19 @@ durata pianificata 38–47 minuti.
 | 15 | [15-metadati-tts-timestamp-a-zero.md](15-metadati-tts-timestamp-a-zero.md) | **P3** | Timestamp TTS a zero. **RESOLVED:** popolati nel batch e `omitzero`. |
 | 16 | [16-finestra-intro-fissa-non-validata.md](16-finestra-intro-fissa-non-validata.md) | **P2** | Intro `[0,9000]` su una hook da 6.486 ms: preflight verde, morte in `COMPILING_AUDIO`. **RESOLVED:** `FixedSectionWindowErrors` + gate nel preflight; finestra a 6.000 ms. |
 | 17 | [17-verbatim-bocciato-dal-tetto-modello.md](17-verbatim-bocciato-dal-tetto-modello.md) | **P1** | `SEGMENT_TARGET_TOO_LARGE` su scene verbatim da ~480 parole, con generatore spento. **RESOLVED:** tetto modello esente in `source_text_verbatim`; min/target restano attivi. |
-| 18 | [18-libreria-stock-registrata-non-ingerita.md](18-libreria-stock-registrata-non-ingerita.md) | **P2** | Libreria stock registrata ma 0/132 asset indicizzati: pool non certificabile. **RESOLVED:** 132 manifest + ingestione (5 s misurati); resta aperto il comando bulk per cartella. |
+| 18 | [18-libreria-stock-registrata-non-ingerita.md](18-libreria-stock-registrata-non-ingerita.md) | **P2** | Libreria stock registrata ma 0/132 asset indicizzati: pool non certificabile. **RESOLVED:** 132 manifest + ingestione (5 s misurati); comando bulk per cartella consegnato in `admin ingest-stock-folder` (ticket 20). |
+| 20 | [20-libreria-stock-non-assembly-ready.md](20-libreria-stock-non-assembly-ready.md) | **P1** | Il Master rifiuta la libreria: 132/132 clip level 4.1 con 2 B-frame, non copy-compatibili con `VELOX_ASSEMBLY_READY_V1`. **RESOLVED:** ricodifica una tantum con la ricetta canonica (`7201ce80…ae5a`), sostituzione in place su Drive (stessi file ID) e re-indicizzazione; run r4 SUCCEEDED con MP4 di 17:40. **Opzione 3 chiusa:** l'indicizzazione registra level/B-frame/avcC e il preflight rifiuta il pool non assembly-ready nominando i file; rimedio in un comando (`admin ingest-stock-folder`). |
+| 19 | [19-pool-stock-non-espanso-dal-producer.md](19-pool-stock-non-espanso-dal-producer.md) | **P1** | `stockpool:<id>` delegato al Master → `asset not found` in `PUBLISHING_DOCUMENTS`. **RESOLVED:** il Producer espande il pool in scene concrete (4,8 s per finestra) e lista la libreria ricorsivamente; nessuno stock lavorato in locale. **Nessun fallback opaco:** un pool non listabile o vuoto fallisce in anticipo con `STOCK_POOL_*`. |
+| 21 | [21-chronon3d-crash-e-slot-bloccato.md](21-chronon3d-crash-e-slot-bloccato.md) | **P1** | Daemon chronon3d: 7 SIGSEGV in `libnvidia-eglcore` e abort del render che lascia il `job_id` in `running`, così il retry è respinto come duplicato. **RESOLVED (slot):** l'abort hook del watchdog pubblica `Failed` dall'attempt giusto; il retry è ammesso e lo stato caldo del job fallito viene scartato. Il SIGSEGV del driver è coperto dal `Restart=on-failure` della unit. |
+| 22 | [22-font-sottotitoli-proiettato-in-silenzio.md](22-font-sottotitoli-proiettato-in-silenzio.md) | **P2** | Il font sottotitoli richiesto (`inter`) viene rasterizzato come Montserrat senza avviso; overlay e burn non condividono una famiglia (solo `poppins` è comune). **RESOLVED:** il renderer risolve `inter` e le altre famiglie bundle; il submit rifiuta `SUBTITLE_FONT_NOT_BURNABLE` e il vocabolario kernel/renderer è pinnato. |
+| 23 | [23-stock-only-azzera-immagini-generiche.md](23-stock-only-azzera-immagini-generiche.md) | **P2** | Con `media_mode=stock_only` `ImageFanout` è sempre 0: `images: enabled` produce solo ritratti di entità, le immagini senza entità non compaiono e nessun warning lo dice. **RESOLVED:** l'esito entity-only è un warning esplicito; una richiesta esplicita di immagini generiche è rifiutata (`IMAGES_UNAVAILABLE_IN_MEDIA_MODE`). |
+| 24 | [24-overlay-style-non-arriva-alle-caption.md](24-overlay-style-non-arriva-alle-caption.md) | **P2** | `overlay_style.font_family` non raggiungeva `caption_font_family`: i nomi sotto i ritratti restavano Playfair mentre il resto passava a Poppins. **RESOLVED:** proiezione unica in `ApplyPayloadOverlayStyleToItems` (fuori dal lock della frase) + test; run r9 con una sola famiglia. |
 
-**Stato criteri:** al 2026-12-06 tutti i criteri di accettazione dei ticket
-05–15 sono spuntati con l’evidenza nel ticket; resta parziale il solo ticket
-03 (lato Master, fuori dal repository).
+**Stato criteri:** al 2026-12-06 i ticket 05–24 sono chiusi nel repository con
+l’evidenza nel ticket; il ticket 21 è chiuso lato Chronon3d per lo slot
+bloccato (il SIGSEGV EGL resta un difetto del driver, coperto dal restart
+della unit). Resta esterno il residuo Master del ticket 03 (asset bridge
+fuori dal repository).
 
 I ticket 16–18 nascono dalla run Al Bano/Romina delle 13:20
 (`ops/jobs/albano_romina_20261206/`, job `job_1796563001763706539_cac2682a` →
@@ -211,3 +219,27 @@ Il ticket **08** è chiuso lato Producer: un tombstone `cancelled` non viene pi�
 ripetuto, il client risolve un’identità successiva deterministica
 (`<base>:retry-N`) e `RenderFacts` registra il nuovo id remoto. La coda resta
 terminale per scelta: nessun bump manuale di `overlay-vN`.
+
+## Chiusura strutturale 2026-12-06 (seconda passata)
+
+Tre chiusure dichiarate non erano complete nel codice, e i due ticket locali
+ancora aperti sono stati chiusi.
+
+| # | Problema reale | Correzione | Test |
+|---|---|---|---|
+| 05 | `config.yaml` mappava `it` sulla stessa voce Remy del run: il fallback era morto | `it-IT-DiegoNeural`; il wrapper sostituisce un fallback uguale alla primaria col default nativo | `TestFallbackVoiceReplacesConfiguredPrimaryWithBuiltinDefault` |
+| 07 | La stima usava `duration_ms` dei narrati come audio: 38–47 min su 25–30 consegnati | I narrati usano parole/rate; solo i `no_voiceover` usano la finestra; `DURATION_CONTRACT_MISSING` segnala l'assenza di range | `TestEstimateRequestDurationIgnoresNarratedEditorialWindow`, `TestSemanticWarningsFlagsNarratedWindowWithoutDurationContract` |
+| 19 | Il pool non espanso ricadeva sullo slot opaco `stockpool:` | Fallisce in anticipo con `STOCK_POOL_NOT_EXPANDABLE` / `STOCK_POOL_EMPTY`; nessuno slot opaco | `TestFinalJobRejectsPoolWithoutFolderLister`, `TestFinalJobRejectsEmptyStockPool` |
+| 22 | Il payload non veniva validato e il vocabolario burn non era pinnato | `SUBTITLE_FONT_NOT_BURNABLE` al submit; `BurnableSubtitleFontFamilies` + parità col renderer | `TestSubmissionErrorsRejectsUnburnableSubtitleFont`, `TestSubtitleFontVocabularyMatchesKernel` |
+| 23 | `stock_only` produceva solo entity image senza dirlo | Warning `IMAGES_ENTITY_ONLY_IN_MEDIA_MODE`; errore `IMAGES_UNAVAILABLE_IN_MEDIA_MODE` per richieste generiche esplicite | `TestSemanticWarningsFlagsEntityOnlyImagesInStockOnly`, `TestSubmissionErrorsFailsClosedOnExplicitSceneImagesInStockOnly` |
+
+Verifica: `go build ./...` PASS; test dei pacchetti `capabilities/scripts`
+(escluso il golden cross-repo `TestOverlayPlanV2AllFixturesMatchFrozenGoldens`,
+che dipende dal binario Rust e da fixture fuori da `refactored/`),
+`payloadcheck`, `finaljob`, `app/modules/voiceover`, `kernel/script`,
+`platform/renderinggen` PASS. `payloadlint ops/jobs/produzioni-20261206`
+riporta `DURATION_CONTRACT_MISSING` sui payload v25–v31 come atteso.
+
+Limiti esterni: il filtro `master_asset_bridge` del ticket 03 vive fuori dal
+repository attivo; il SIGSEGV dentro `libnvidia-eglcore` (ticket 21) è un
+difetto del driver, non riparabile in-process — la unit ha `Restart=on-failure`.

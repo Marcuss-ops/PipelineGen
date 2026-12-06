@@ -81,11 +81,83 @@ const (
 // Montserrat-Bold.ttf. The mirror is deliberate — the coverage decision must be
 // about the file that is rasterized — and the two sides are pinned together by
 // renderinggen's font-asset test, so neither rule can drift alone.
+//
+// This projection is the GLYPH-COVERAGE guard, not the payload vocabulary: the
+// renderer now burns Inter, Manrope and the other bundled families from their
+// own files, but only Montserrat and Poppins have declared script coverage.
+// BurnableSubtitleFontFamilies below is the authoritative list the submit gate
+// and the renderer share, so a value accepted here is a value the renderer can
+// actually resolve.
 func SubtitleFontAssetForStyle(style *VideoVisualStyleSpec) SubtitleFontAsset {
 	if style != nil && strings.Contains(strings.ToLower(strings.TrimSpace(style.Font)), "poppins") {
 		return SubtitleFontAssetPoppins
 	}
 	return SubtitleFontAssetMontserrat
+}
+
+// BurnableSubtitleFontFamilies is every family the clip renderer can resolve to
+// a shipped font file. It mirrors renderinggen.fontAssetByFamily (pinned by the
+// cross-package parity test) and is the closed vocabulary the submit gate uses.
+// The legacy preset aliases (Impact, Anton, Bebas, Roboto) stay listed because
+// the renderer deliberately projects them onto Montserrat instead of refusing a
+// historical payload.
+var BurnableSubtitleFontFamilies = []string{
+	"abril fatface",
+	"anton",
+	"bebas",
+	"bebas neue",
+	"bricolage grotesque",
+	"changa one",
+	"dejavu sans",
+	"dm sans",
+	"dm serif display",
+	"dm serif display italic",
+	"dmsans",
+	"google sans",
+	"impact",
+	"instrument sans",
+	"inter",
+	"inter bold",
+	"jakarta",
+	"manrope",
+	"montserrat",
+	"montserrat bold",
+	"oswald",
+	"outfit",
+	"playfair display",
+	"playfair display italic",
+	"plus jakarta sans",
+	"poppins",
+	"poppins bold",
+	"roboto",
+	"sf pro display",
+	"sora",
+	"space grotesk",
+	"urbanist",
+}
+
+// IsBurnableSubtitleFont reports whether the renderer can resolve the family to
+// a shipped font file. An empty value keeps the preset default and is valid;
+// an unknown name is rejected at submission instead of failing mid-render.
+func IsBurnableSubtitleFont(font string) bool {
+	family := normalizeSubtitleFontFamily(font)
+	if family == "" {
+		return true
+	}
+	for _, supported := range BurnableSubtitleFontFamilies {
+		if family == supported {
+			return true
+		}
+	}
+	return false
+}
+
+// normalizeSubtitleFontFamily folds the separators payloads use for one face
+// (`inter_bold`, `inter-bold`, `Inter Bold`) onto the renderer's lookup key.
+func normalizeSubtitleFontFamily(font string) string {
+	folded := strings.ToLower(strings.TrimSpace(font))
+	folded = strings.NewReplacer("_", " ", "-", " ").Replace(folded)
+	return strings.Join(strings.Fields(folded), " ")
 }
 
 // subtitleFontScriptCoverage declares, per burnable font ASSET, the scripts its

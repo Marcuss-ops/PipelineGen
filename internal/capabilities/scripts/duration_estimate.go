@@ -74,13 +74,12 @@ func EstimateRequestDuration(spec scriptpkg.ScriptSpec, intro, outro *scriptpkg.
 			add(id, segment.DurationMS)
 			continue
 		}
-		// Final narration. An explicit duration is the editorial window for the
-		// scene, so it is the best available bound; when it is absent, estimate
-		// from the words the voice has to say.
-		if segment.DurationMS > 0 {
-			add(id, int64(segment.DurationMS))
-			continue
-		}
+		// Final narration is measured from the words the voice has to say. An
+		// explicit duration_ms is the editorial window for the scene, not
+		// synthesized audio: the 2026-12-06 v30 contexts declared 25 words in
+		// 46-80 s windows, and summing those windows claimed 38-47 minutes while
+		// the delivered files were 25-30. Only a no_voiceover cutaway (above)
+		// owns a real playback window here.
 		text := segment.SourceText
 		if scriptpkg.WordCount(text) == 0 {
 			words := segment.TargetWords

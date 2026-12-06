@@ -15,6 +15,7 @@ import (
 // listing the Producer needs to expand a pool slot.
 type poolExpansionResolver struct {
 	files []FinalJobStockFile
+	err   error
 }
 
 func (r poolExpansionResolver) ResolveFinalJobAsset(context.Context, string) (FinalJobRuntimeAssetV1, error) {
@@ -26,7 +27,7 @@ func (r poolExpansionResolver) FinalJobPublishedFileSize(context.Context, string
 }
 
 func (r poolExpansionResolver) ListFinalJobStockFolder(context.Context, string) ([]FinalJobStockFile, error) {
-	return r.files, nil
+	return r.files, r.err
 }
 
 func (r poolExpansionResolver) ResolveFinalJobStockAsset(_ context.Context, id string) (FinalJobRuntimeAssetV1, error) {
@@ -55,12 +56,12 @@ func TestFinalJobExpandsStockPoolIntoDistinctConcreteScenes(t *testing.T) {
 		&contract.GenerateResult{Scenes: []contract.Scene{{ID: "scene-1", Index: 0}}, AudioOutput: contract.AudioOutput{CanonicalTimeline: &capabilityaudio.CanonicalTimeline{}}},
 		newPoolExpansionResolver(), "pool-folder")
 
-	handled, err := builder.appendExpandedStockPoolScene(
+	err := builder.appendExpandedStockPoolScene(
 		capabilityaudio.TimelineSegment{ID: "scene-1", DurationUS: 10_000_000}, contract.Scene{ID: "scene-1"}, true)
 	if err != nil {
 		t.Fatalf("expand pool: %v", err)
 	}
-	if !handled || !builder.poolExpanded {
+	if !builder.poolExpanded {
 		t.Fatal("a resolver that lists the folder must expand the pool and suppress the remote shuffle")
 	}
 	var total int64
@@ -90,22 +91,53 @@ func TestFinalJobExpandsStockPoolIntoDistinctConcreteScenes(t *testing.T) {
 	}
 }
 
-// TestFinalJobKeepsOpaquePoolWithoutFolderLister pins the fallback: a resolver
-// that cannot list the folder keeps the historical slot, because the Master may
-// still resolve it and the Producer must not fail the run early.
-func TestFinalJobKeepsOpaquePoolWithoutFolderLister(t *testing.T) {
+// TestFinalJobRejectsPoolWithoutFolderLister closes the opaque fallback: a
+// resolver that cannot list the folder can no longer leave `stockpool:<id>` for
+// the Master, because the Producer cannot certify what it did not resolve. The
+// failure names the pool and happens before any render spend.
+func TestFinalJobRejectsPoolWithoutFolderLister(t *testing.T) {
 	builder := newFinalJobSceneBuilder(context.Background(),
 		contract.GenerateRequest{MediaMode: scriptpkg.MediaModeStockOnly},
 		&contract.GenerateResult{Scenes: []contract.Scene{{ID: "scene-1", Index: 0}}, AudioOutput: contract.AudioOutput{CanonicalTimeline: &capabilityaudio.CanonicalTimeline{}}},
 		listerlessPoolResolver{}, "pool-folder")
 
-	handled, err := builder.appendExpandedStockPoolScene(
+	err := builder.appendExpandedStockPoolScene(
 		capabilityaudio.TimelineSegment{ID: "scene-1", DurationUS: 10_000_000}, contract.Scene{ID: "scene-1"}, true)
-	if err != nil {
-		t.Fatalf("expand pool: %v", err)
+	if err == nil || !strings.Contains(err.Error(), "STOCK_POOL_NOT_EXPANDABLE") {
+		t.Fatalf("err = %v, want STOCK_POOL_NOT_EXPANDABLE", err)
 	}
-	if handled || builder.poolExpanded {
-		t.Fatal("a resolver without a folder lister must keep the opaque pool slot")
+	if builder.poolExpanded || len(builder.remoteScenes) != 0 {
+		t.Fatalf("a refused pool must not emit scenes: expanded=%v scenes=%d", builder.poolExpanded, len(builder.remoteScenes))
+	}
+}
+
+// TestFinalJobRejectsEmptyStockPool pins the other silent path: an empty Drive
+// listing used to fall back to the opaque slot as well.
+func TestFinalJobRejectsEmptyStockPool(t *testing.T) {
+	builder := newFinalJobSceneBuilder(context.Background(),
+		contract.GenerateRequest{MediaMode: scriptpkg.MediaModeStockOnly},
+		&contract.GenerateResult{Scenes: []contract.Scene{{ID: "scene-1", Index: 0}}, AudioOutput: contract.AudioOutput{CanonicalTimeline: &capabilityaudio.CanonicalTimeline{}}},
+		poolExpansionResolver{}, "pool-folder")
+
+	err := builder.appendExpandedStockPoolScene(
+		capabilityaudio.TimelineSegment{ID: "scene-1", DurationUS: 10_000_000}, contract.Scene{ID: "scene-1"}, true)
+	if err == nil || !strings.Contains(err.Error(), "STOCK_POOL_EMPTY") {
+		t.Fatalf("err = %v, want STOCK_POOL_EMPTY", err)
+	}
+}
+
+// TestFinalJobRejectsPoolListingError keeps a transient Drive outage visible:
+// degrading it to an opaque slot sent the failure to the Master after render.
+func TestFinalJobRejectsPoolListingError(t *testing.T) {
+	builder := newFinalJobSceneBuilder(context.Background(),
+		contract.GenerateRequest{MediaMode: scriptpkg.MediaModeStockOnly},
+		&contract.GenerateResult{Scenes: []contract.Scene{{ID: "scene-1", Index: 0}}, AudioOutput: contract.AudioOutput{CanonicalTimeline: &capabilityaudio.CanonicalTimeline{}}},
+		poolExpansionResolver{err: context.DeadlineExceeded}, "pool-folder")
+
+	err := builder.appendExpandedStockPoolScene(
+		capabilityaudio.TimelineSegment{ID: "scene-1", DurationUS: 10_000_000}, contract.Scene{ID: "scene-1"}, true)
+	if err == nil || !strings.Contains(err.Error(), "STOCK_POOL_NOT_EXPANDABLE") {
+		t.Fatalf("err = %v, want STOCK_POOL_NOT_EXPANDABLE", err)
 	}
 }
 

@@ -75,6 +75,13 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		}
 		out = append(out, segmentBudgetFindings(ref, item.Model, item.ScriptParams.Segments, item.ScriptParams.SourceTextVerbatim, true)...)
 		out = append(out, stockBindingErrors(item, ref)...)
+		// The delivery-contract and media-mode contradictions are hard gates at
+		// SUBMIT time only: the archive lint keeps historical payloads readable,
+		// while a new job must not omit or contradict the contract it will be
+		// judged against.
+		out = append(out, durationContractErrors(ref, item.ScriptParams)...)
+		out = append(out, subtitleFontErrors(item, ref)...)
+		out = append(out, mediaModeImageErrors(item, ref)...)
 	}
 	return out
 }
@@ -136,6 +143,8 @@ func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefr
 		}
 	}
 	out = append(out, segmentBudgetWarnings(ref, item.Model, item.ScriptParams.Segments, item.ScriptParams.SourceTextVerbatim)...)
+	out = append(out, durationContractWarnings(ref, item.ScriptParams)...)
+	out = append(out, mediaModeImageWarnings(ref, item)...)
 	return out
 }
 
@@ -319,4 +328,103 @@ func itemErrors(item *scriptpkg.GenerationItemV2, index int) []string {
 	}
 
 	return out
+}
+
+// durationContractErrors rejects a half-declared or inverted delivery contract.
+// The bounds are optional for short dev payloads, but a payload that declares
+// only one side, or min > max, cannot be checked at preflight and would pass as
+// an unbounded run.
+func durationContractErrors(ref string, spec scriptpkg.ScriptSpec) []string {
+	var out []string
+	if (spec.MinDurationMS > 0) != (spec.MaxDurationMS > 0) {
+		out = append(out, fmt.Sprintf("%s: DURATION_CONTRACT_INCOMPLETE: min_duration_ms=%d and max_duration_ms=%d must be declared together", ref, spec.MinDurationMS, spec.MaxDurationMS))
+	} else if spec.MinDurationMS > 0 && spec.MaxDurationMS > 0 && spec.MaxDurationMS < spec.MinDurationMS {
+		out = append(out, fmt.Sprintf("%s: DURATION_CONTRACT_IMPOSSIBLE: max_duration_ms=%d is below min_duration_ms=%d", ref, spec.MaxDurationMS, spec.MinDurationMS))
+	}
+	if spec.MinTotalWords > 0 && spec.MaxTotalWords > 0 && spec.MaxTotalWords < spec.MinTotalWords {
+		out = append(out, fmt.Sprintf("%s: TOTAL_WORDS_CONTRACT_IMPOSSIBLE: max_total_words=%d is below min_total_words=%d", ref, spec.MaxTotalWords, spec.MinTotalWords))
+	}
+	return out
+}
+
+// durationContractWarnings makes the optional delivery contract visible. A
+// payload that gives narrated scenes editorial duration_ms windows but no
+// min/max_duration_ms still passes preflight unrestricted: those windows are
+// not audio, so the estimator can no longer turn them into a runtime. The
+// 2026-12-06 v30 series shipped 25-30 minute files against a 35-50 minute
+// requirement because nothing asked for the contract.
+func durationContractWarnings(ref string, spec scriptpkg.ScriptSpec) []string {
+	if spec.MinDurationMS > 0 || spec.MaxDurationMS > 0 {
+		return nil
+	}
+	for _, segment := range spec.Segments {
+		if segment.NoVoiceover || segment.DurationMS <= 0 {
+			continue
+		}
+		return []string{fmt.Sprintf("%s: DURATION_CONTRACT_MISSING: narrated segment %q declares an editorial duration_ms window but the payload has no min_duration_ms/max_duration_ms; preflight cannot reject a delivery outside the requested runtime", ref, strings.TrimSpace(segment.ID))}
+	}
+	return nil
+}
+
+// subtitleFontErrors refuses a burn font the renderer cannot resolve. The
+// renderer fails closed already, but only after voice, translation and TTS have
+// been spent; naming the closed vocabulary here moves the failure to submit.
+func subtitleFontErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
+	if item == nil {
+		return nil
+	}
+	subs := item.Output.Render.Subtitles
+	if subs == nil || (!subs.Enabled && !strings.EqualFold(strings.TrimSpace(subs.Mode), "burn")) || subs.Style == nil {
+		return nil
+	}
+	font := strings.TrimSpace(subs.Style.Font)
+	if font == "" || scriptpkg.IsBurnableSubtitleFont(font) {
+		return nil
+	}
+	return []string{fmt.Sprintf("%s: SUBTITLE_FONT_NOT_BURNABLE: output.render.subtitles.style.font=%q cannot be resolved to a shipped font asset; use one of: %s", ref, font, strings.Join(scriptpkg.BurnableSubtitleFontFamilies, ", "))}
+}
+
+// mediaModeBlocksSceneImages reports the two media modes whose scene visual is
+// owned by stock or by the caller's clips. Generic generated imagery is not an
+// available lane in either mode.
+func mediaModeBlocksSceneImages(mode scriptpkg.MediaMode) bool {
+	switch scriptpkg.MediaMode(strings.ToLower(strings.TrimSpace(string(mode)))) {
+	case scriptpkg.MediaModeStockOnly, scriptpkg.MediaModeClipOnly:
+		return true
+	default:
+		return false
+	}
+}
+
+// explicitSceneImageRequest is the combination that promises generic per-scene
+// images: the image postprocessor is ON and the planner budget is positive.
+// The overlay category alone is not enough (it also governs entity images).
+func explicitSceneImageRequest(item *scriptpkg.GenerationItemV2) bool {
+	return item != nil && item.Output.GenerateSceneImages == scriptpkg.ToggleEnabled && item.ScriptParams.ImagesPerScene > 0
+}
+
+// mediaModeImageErrors fails closed when the payload explicitly asks for
+// generic scene images in a mode that cannot acquire them. The silent version
+// of this combination produced entity-only plans that looked complete.
+func mediaModeImageErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
+	if item == nil || !mediaModeBlocksSceneImages(item.MediaMode) || !explicitSceneImageRequest(item) {
+		return nil
+	}
+	return []string{fmt.Sprintf("%s: IMAGES_UNAVAILABLE_IN_MEDIA_MODE: media_mode=%s disables generic scene images, but output.generate_scene_images=enabled and script_params.images_per_scene=%d request them; entity images remain available through media_plan.extraction.entity_images", ref, strings.TrimSpace(string(item.MediaMode)), item.ScriptParams.ImagesPerScene)}
+}
+
+// mediaModeImageWarnings makes the entity-only outcome visible when the payload
+// enables image overlays in a stock/clip mode without an explicit generic-image
+// request. The 2026-12-06 Albano/Romina payload armed images+12 and received
+// only entity portraits with no warning.
+func mediaModeImageWarnings(ref string, item *scriptpkg.GenerationItemV2) []string {
+	if item == nil || !mediaModeBlocksSceneImages(item.MediaMode) || explicitSceneImageRequest(item) {
+		return nil
+	}
+	imagesRequested := item.OverlayCategories[scriptpkg.OverlayCategoryImages] == scriptpkg.ToggleEnabled ||
+		item.MaxImageOverlays > 0 || item.ScriptParams.ImagesPerScene > 0
+	if !imagesRequested {
+		return nil
+	}
+	return []string{fmt.Sprintf("%s: IMAGES_ENTITY_ONLY_IN_MEDIA_MODE: media_mode=%s does not acquire generic scene images; only entity images from media_plan.extraction.entity_images can appear. Disable overlay_categories.images or remove the image budget if that is not intended", ref, strings.TrimSpace(string(item.MediaMode)))}
 }

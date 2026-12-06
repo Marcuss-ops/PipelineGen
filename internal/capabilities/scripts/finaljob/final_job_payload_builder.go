@@ -206,26 +206,13 @@ func (b *finalJobSceneBuilder) appendSegment(segment capabilityaudio.TimelineSeg
 	}
 	poolSlot := b.stockPoolFolderID != "" && (localScene.Stock != nil && localScene.Stock.PoolSlot || b.req.MediaMode == scriptpkg.MediaModeStockOnly)
 	if poolSlot {
-		// Prefer expanding the pool here: the Producer knows the folder and the
-		// certified assets, so it can hand over concrete clips the Master only
-		// has to play. The opaque slot stays as the fallback for resolvers that
-		// cannot list the folder.
-		handled, err := b.appendExpandedStockPoolScene(segment, localScene, localScene.Stock == nil || !localScene.Stock.PoolSlot)
-		if err != nil {
-			return err
-		}
-		if handled {
-			return nil
-		}
-	}
-	if b.stockPoolFolderID != "" && localScene.Stock != nil && localScene.Stock.PoolSlot {
-		return b.appendStockPoolScene(segment, localScene, false)
-	}
-	// A single caller-provided stock folder is a stock pool for the whole run.
-	// Do not require a per-scene binding: the Master selects whole clips from
-	// this folder, and the Producer must not prepare stock.
-	if b.stockPoolFolderID != "" && b.req.MediaMode == scriptpkg.MediaModeStockOnly {
-		return b.appendStockPoolScene(segment, localScene, true)
+		// Expand the pool here: the Producer owns the folder and the certified
+		// assets, so it can hand over concrete clips the Master only has to
+		// play. There is deliberately NO opaque fallback: `stockpool:<file id>`
+		// is resolved by the Master's asset bridge, which does not know the
+		// Producer's catalog (tickets 03 and 19). A pool the Producer cannot
+		// expand is refused now, before voice, overlays and render are spent.
+		return b.appendExpandedStockPoolScene(segment, localScene, localScene.Stock == nil || !localScene.Stock.PoolSlot)
 	}
 	if b.req.MediaMode == scriptpkg.MediaModeStockOnly && !hasFinalJobStockBinding(localScene.Stock) {
 		return fmt.Errorf("final_job stock_only scene %q has no stock binding (folder or concrete); refusing to route it through the clip path", segment.ID)
@@ -396,23 +383,6 @@ func finalJobFixedPlaybackWindowMS(scene contract.Scene) int64 {
 	return 0
 }
 
-func (b *finalJobSceneBuilder) appendStockPoolScene(segment capabilityaudio.TimelineSegment, localScene contract.Scene, appendText bool) error {
-	sceneText := firstFinalJobValue(localScene.Text[b.req.SourceLanguage], b.req.Title, localScene.ID)
-	sceneMS := (segment.DurationUS + 999) / 1000
-	scene := CompositeVideoScene(fmt.Sprintf("scene-%04d", b.clipOrdinal), b.clipOrdinal, "stock", nil, sceneMS, sceneText)
-	scene.StockPoolSlot = true
-	b.remoteScenes = append(b.remoteScenes, scene)
-	b.plannedDurationMS += sceneMS
-	b.clipOrdinal++
-	if appendText {
-		if text := localScene.Text[b.req.SourceLanguage]; text != "" {
-			b.scriptText.WriteString(text)
-			b.scriptText.WriteByte('\n')
-		}
-	}
-	return nil
-}
-
 // finalJobPoolChunkMS bounds one concrete window taken from a stock pool. The
 // library clips are 5 s long; the 200 ms margin keeps the authored window
 // inside the measured duration, the same rule the fixed-section window check
@@ -424,8 +394,8 @@ const finalJobPoolChunkMS int64 = 4800
 // play: the folder-only handoff (`stockpool:<file id>`) is resolved by the
 // Master's asset bridge, which does not know the Producer's catalog, so a
 // certified pool still died in PUBLISHING_DOCUMENTS (2026-12-06, tickets 03 and
-// 18). A resolver that cannot list leaves the historical opaque slot in place
-// instead of failing a run that the Master may still resolve.
+// 18). A resolver that cannot list is a hard error: the Producer must never
+// re-emit the opaque slot its own catalog cannot certify.
 type FinalJobStockFolderLister interface {
 	ListFinalJobStockFolder(ctx context.Context, folderID string) ([]FinalJobStockFile, error)
 }
@@ -434,15 +404,16 @@ type FinalJobStockFolderLister interface {
 // concrete stock scenes. One 5 s clip repeated for a three-minute scene is
 // worse than the pool it replaces, so the expansion cycles the folder listing
 // and gives every window its own asset. The chunk boundaries sum exactly to the
-// scene duration, so the canonical audio timeline is unchanged.
-func (b *finalJobSceneBuilder) appendExpandedStockPoolScene(segment capabilityaudio.TimelineSegment, localScene contract.Scene, appendText bool) (bool, error) {
-	files := b.stockPoolCandidates()
-	if len(files) == 0 {
-		return false, nil
+// scene duration, so the canonical audio timeline is unchanged. A pool that
+// cannot be listed or resolved fails closed here; no opaque slot is emitted.
+func (b *finalJobSceneBuilder) appendExpandedStockPoolScene(segment capabilityaudio.TimelineSegment, localScene contract.Scene, appendText bool) error {
+	files, err := b.stockPoolCandidates()
+	if err != nil {
+		return err
 	}
 	sceneMS := (segment.DurationUS + 999) / 1000
 	if sceneMS <= 0 {
-		return false, nil
+		return fmt.Errorf("final_job stock pool scene %q has no positive canonical duration", segment.ID)
 	}
 	sceneText := firstFinalJobValue(localScene.Text[b.req.SourceLanguage], b.req.Title, localScene.ID)
 	// Every scene starts at a different point of the listing, so two scenes of
@@ -455,7 +426,7 @@ func (b *finalJobSceneBuilder) appendExpandedStockPoolScene(segment capabilityau
 	placed, tried := 0, 0
 	for remaining > 0 {
 		if tried >= len(files) {
-			return true, fmt.Errorf("final_job stock pool %q: no resolvable asset for the remaining %dms of scene %q", b.stockPoolFolderID, remaining, segment.ID)
+			return fmt.Errorf("final_job stock pool %q: no resolvable asset for the remaining %dms of scene %q", b.stockPoolFolderID, remaining, segment.ID)
 		}
 		file := files[(start+placed)%len(files)]
 		tried++
@@ -470,7 +441,7 @@ func (b *finalJobSceneBuilder) appendExpandedStockPoolScene(segment capabilityau
 		sceneID := fmt.Sprintf("scene-%04d", b.clipOrdinal)
 		b.stockBoundWindowsMS[sceneID] = chunk
 		if err := appendFinalJobRuntimeAssetTyped(&b.runtimeAssets, b.seenRuntimeAssets, "stock", asset); err != nil {
-			return true, err
+			return err
 		}
 		b.remoteScenes = append(b.remoteScenes, CompositeVideoScene(sceneID, b.clipOrdinal, "stock", asset, chunk, sceneText))
 		b.plannedDurationMS += chunk
@@ -483,30 +454,35 @@ func (b *finalJobSceneBuilder) appendExpandedStockPoolScene(segment capabilityau
 		b.scriptText.WriteByte('\n')
 	}
 	b.poolExpanded = true
-	return true, nil
+	return nil
 }
 
-// stockPoolCandidates lists the pool folder once. An unwired lister or a
-// listing error keeps the opaque slot: the Master may still resolve it, and the
-// Producer must not turn a transient Drive read into a failed render.
-func (b *finalJobSceneBuilder) stockPoolCandidates() []FinalJobStockFile {
+// stockPoolCandidates lists the pool folder once. Every failure is a typed
+// error: an unwired lister, a Drive read error and an empty folder are all
+// reasons the Producer cannot certify a concrete hand-off, and the opaque
+// `stockpool:` slot is exactly what tickets 03/19 removed.
+func (b *finalJobSceneBuilder) stockPoolCandidates() ([]FinalJobStockFile, error) {
 	if b.poolFilesSet {
-		return b.poolFiles
+		return b.poolFiles, nil
 	}
-	b.poolFilesSet = true
-	if strings.TrimSpace(b.stockPoolFolderID) == "" {
-		return nil
+	folderID := strings.TrimSpace(b.stockPoolFolderID)
+	if folderID == "" {
+		return nil, fmt.Errorf("STOCK_POOL_MISSING_FOLDER: final_job stock pool has no Drive folder id")
 	}
 	lister, ok := b.resolver.(FinalJobStockFolderLister)
 	if !ok {
-		return nil
+		return nil, fmt.Errorf("STOCK_POOL_NOT_EXPANDABLE: final_job stock pool %q: the resolver cannot list stock folders; refusing the opaque stockpool: handoff", folderID)
 	}
-	files, err := lister.ListFinalJobStockFolder(b.ctx, b.stockPoolFolderID)
+	files, err := lister.ListFinalJobStockFolder(b.ctx, folderID)
 	if err != nil {
-		return nil
+		return nil, fmt.Errorf("STOCK_POOL_NOT_EXPANDABLE: final_job stock pool %q: list folder: %w", folderID, err)
+	}
+	if len(files) == 0 {
+		return nil, fmt.Errorf("STOCK_POOL_EMPTY: final_job stock pool %q lists no video files; refusing the opaque stockpool: handoff", folderID)
 	}
 	b.poolFiles = files
-	return files
+	b.poolFilesSet = true
+	return files, nil
 }
 
 // stockPoolAsset resolves one pool file and returns its playable window.

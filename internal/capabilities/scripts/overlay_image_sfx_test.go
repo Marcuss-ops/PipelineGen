@@ -35,7 +35,10 @@ func imageSFXTestPlan() *capmodel.OverlayPlan {
 }
 
 func TestOverlaySFXIntentsBindExplicitPinsBySceneAndStartOrder(t *testing.T) {
-	long := int64(2000)
+	// An entrance accent is capped at MaxEntranceSFXDurationMS (300 ms). The
+	// test used 2000 ms, an input the ingress validator has rejected since the
+	// cap landed; keep the pin valid and let it sit inside the 800 ms window.
+	long := scriptpkg.MaxEntranceSFXDurationMS
 	gain := -6.0
 	pins := []scriptpkg.OverlayImageAsset{{
 		SceneID: "scene_1", AssetID: "image-pin",
@@ -51,8 +54,8 @@ func TestOverlaySFXIntentsBindExplicitPinsBySceneAndStartOrder(t *testing.T) {
 	}
 	cue := intents[0]
 	// The earliest image item is the first positional candidate.
-	if cue.AssetID != "whoosh" || cue.AtMS != 1000 || cue.DurationMS != 800 || cue.GainDB != -6 {
-		t.Fatalf("cue = %+v, want whoosh at 1000ms clamped to the 800ms window at -6dB", cue)
+	if cue.AssetID != "whoosh" || cue.AtMS != 1000 || cue.DurationMS != scriptpkg.MaxEntranceSFXDurationMS || cue.GainDB != -6 {
+		t.Fatalf("cue = %+v, want whoosh at 1000ms with the %dms entrance cap at -6dB", cue, scriptpkg.MaxEntranceSFXDurationMS)
 	}
 }
 

@@ -41,6 +41,22 @@ func TestFontAssetIDResolvesFamilyAliases(t *testing.T) {
 	}
 }
 
+// TestSubtitleFontVocabularyMatchesKernel pins the closed vocabulary the submit
+// gate validates against to the table the renderer actually resolves. Either
+// side can add or rename a family only together with the other.
+func TestSubtitleFontVocabularyMatchesKernel(t *testing.T) {
+	for _, family := range scriptpkg.BurnableSubtitleFontFamilies {
+		if _, err := fontAssetID(&scriptpkg.VideoVisualStyleSpec{Font: family}); err != nil {
+			t.Errorf("kernel burnable family %q does not resolve in the renderer: %v", family, err)
+		}
+	}
+	for family := range fontAssetByFamily {
+		if !scriptpkg.IsBurnableSubtitleFont(family) {
+			t.Errorf("renderer family %q is missing from BurnableSubtitleFontFamilies", family)
+		}
+	}
+}
+
 // TestFontAssetIDRejectsUnknownFamily closes the silent fallback: a typo can no
 // longer render Montserrat while the payload asked for another face.
 func TestFontAssetIDRejectsUnknownFamily(t *testing.T) {

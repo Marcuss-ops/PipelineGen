@@ -117,6 +117,35 @@ func TestFallbackVoiceLeavesUnmappedLanguagesTerminal(t *testing.T) {
 	}
 }
 
+// TestFallbackVoiceReplacesConfiguredPrimaryWithBuiltinDefault pins the
+// 2026-12-06 config drift: `it: fr-FR-RemyMultilingualNeural` named the same
+// Remy voice the Italian run uses, so the fallback was silently dead. The
+// runtime guard must substitute the built-in native voice instead of retrying
+// the failing voice.
+func TestFallbackVoiceReplacesConfiguredPrimaryWithBuiltinDefault(t *testing.T) {
+	primary := "fr-FR-RemyMultilingualNeural"
+	fake := &fallbackFakeTTS{failVoices: map[string]error{
+		primary: errors.New("synthesize returned 422: voice language mismatch"),
+	}}
+	provider := newFallbackVoiceTTSProvider(fake, map[string]string{"it": primary}, zap.NewNop())
+
+	out, err := provider.Synthesize(context.Background(), voiceover.TTSInput{
+		Text:     "Testo italiano.",
+		Language: voiceover.Language("it"),
+		Voice:    primary,
+	})
+	if err != nil {
+		t.Fatalf("a same-voice fallback must degrade to the built-in native voice: %v", err)
+	}
+	if out.Voice != "it-IT-DiegoNeural" {
+		t.Fatalf("fallback voice=%q want the built-in it-IT-DiegoNeural", out.Voice)
+	}
+	got := fake.calledVoices()
+	if len(got) != 2 || got[0] != primary || got[1] != "it-IT-DiegoNeural" {
+		t.Fatalf("calls=%v want [%s it-IT-DiegoNeural]", got, primary)
+	}
+}
+
 func TestFallbackVoiceConfigurationOverridesDefault(t *testing.T) {
 	fake := &fallbackFakeTTS{failVoices: map[string]error{
 		"fr-FR-RemyMultilingualNeural": errors.New("edge tts 500"),
