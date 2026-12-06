@@ -43,11 +43,16 @@ sono stati installati e i servizi riavviati:
 - Il render di certificazione ora **passa** (prima falliva con
   `unsupported clip effect type "retro_tv"`).
 
-Il piano inviato a Chronon contiene gli effetti (verificato in
+Il piano inviato a Chronon conteneva già gli effetti (verificato in
 `render_jobs.render_plan->'clip_effects'` e `prepared layers=1`, cioè gli
-effetti sono agganciati alla layer `source`), ma non tutti producono pixel.
+effetti sono agganciati alla layer `source`), ma il `scene-materializer`
+di Chronon ne scartava una parte: `twirl` (kind 12) e `halation` (kind 34)
+finivano in `[scene-materializer] layer 'source' drops unmaterialized effect
+kind N`. Non era un problema di payload né di kernel: l'effect stack nativo
+aveva già il percorso, il compiler non costruiva l'effetto.
+
 Confronto sul frame a 10 s contro il render baseline senza effetti
-(`job_1796554963183105731_164972f6`, stesso sorgente):
+(`job_1796554963183105731_164972f6`, stesso sorgente) — stato **pre-fix**:
 
 | Effetto | Job | Diff medio RGB (frame 10 s) | Esito |
 |---|---|---|---|
@@ -58,15 +63,36 @@ Confronto sul frame a 10 s contro il render baseline senza effetti
 | `vignette` (amount 1, radius 0.8) | `job_1796556171929631432_208a1d70` | 0.35 / 0.32 / 0.33 | applicato (debole) |
 | `bulge` (amount 1, radius 1.0) | `job_1796556241430566586_60b98f29` | 38.33 / 34.38 / 33.91 | applicato |
 
-Diagnosi: il lowering Producer → RenderingGen è corretto (blur, vignette e
-bulge arrivano ai pixel). Il buco è nel layer stack Vulkan di Chronon
-(build `d7d3b13cb`): `doctor --json` dichiara
-`stylize.retro_tv` e `light.anamorphic_streak` **unsupported**
-(`route=unsupported`), mentre `distort.twirl` e `light.halation` risultano
-`supported` ma vengono scartati in fase di compositing. Non è quindi un
-problema di payload né di installazione: serve cablare questi kind nel
-effect stack nativo (o far fallire il job quando il kind non è eseguibile,
-per non pubblicare un no-op silenzioso).
+## Fix applicato (2026-12-06)
+
+- Chronon `src/compiler/scene_materializer.cpp`: materializza ora `Twirl`,
+  `Ripple`, `WaveWarp`, `TurbulentDisplace`, `RadialBlur`, `Echo` e
+  `Halation` con la stessa mappatura di `render_plan_effect_preparation`.
+- RenderingGen: `retro_tv` e `anamorphic_streak` non hanno un kernel Vulkan
+  (`doctor --json`: `stylize.retro_tv` e `light.anamorphic_streak`
+  `supported=false`), quindi non possono essere eseguiti dallo strict native
+  lane. Per non pubblicare un no-op silenzioso né far fallire il job, sono
+  abbassati a primitive native:
+  - `retro_tv` → `chromatic_aberration` + `noise` + `scanlines`;
+  - `anamorphic_streak` → `catalog light.lens_flare` con la sola ala streak
+    (`halo=0`, `ghost=0`, `streak=1`).
+- Test: `go test ./internal/overlay/` verde (nuovi test sul fan-out).
+
+Verifica a livello di CLI Chronon (4 frame 1920x1080, piano identico senza/con
+un solo effetto, PSNR sul frame 1): `twirl` 3.85 dB, `halation` 8.10 dB. Prima
+del fix i due output erano byte-identici al baseline.
+
+| Effetto | Job | Diff sul frame 10 s | Esito |
+|---|---|---|---|
+| `retro_tv` + `film_halation` + `twirl` + `anamorphic_streak` | `job_1796558189256889303_2b6e0cf3` | PSNR 10.45 dB vs baseline | applicato |
+
+Binari installati dopo il fix:
+
+- `/usr/local/bin/chronon3d_cli` (rebuild `linux-video-fast-dev`, strip);
+- `/usr/local/bin/renderinggen` sha256 `a50d46d5a6a8…c8804f`;
+- `/usr/local/bin/renderinggen-queue` sha256 `653518641b86…054b6`;
+- `chronon3d`, `renderinggen-queue`, `renderinggen-worker` riavviati e
+  `active`.
 
 Riproduzione:
 
@@ -75,6 +101,6 @@ refactored/scripts/with-velox-auth bash -c '
 curl -sS -X POST "${VELOX_BASE_URL:-http://127.0.0.1:8000}/api/clips/render" \
   -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
-  -H "Idempotency-Key: test-clip-effects-20261206-r4" \
-  --data-binary @ops/jobs/test-clip-effects-20261206.render.json'
+  -H "Idempotency-Key: test-clip-effects-native-20261206-r1" \
+  --data-binary @ops/jobs/test-clip-effects-native-20261206.render.json'
 ```
