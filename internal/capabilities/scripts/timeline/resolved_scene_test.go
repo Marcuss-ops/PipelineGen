@@ -39,6 +39,25 @@ func TestFitAudioIntentsToSceneDropsOutOfRangeClipAudio(t *testing.T) {
 	}
 }
 
+// Ticket 11 criterion 3: a verbatim segment's estimated speech can outlast the
+// clip it is bound to. The narration is the timeline, so the scene keeps the
+// full speech window and the short clip freezes on its last frame; truncating
+// the voiceover to the source would silently cut the script.
+func TestSceneDurationResolverKeepsNarrationLongerThanShortClip(t *testing.T) {
+	scene := contract.Scene{ID: "contesto-11", Clips: []*contract.ClipReference{{
+		ID: "short_clip_1_2_v1", DurationUS: 4_000_000,
+	}}}
+	got, err := (SceneDurationResolver{}).Resolve(
+		scene, audio.AudioModeCombinedTimeline, true, nil, 9_200_000,
+	)
+	if err != nil {
+		t.Fatalf("resolve scene duration: %v", err)
+	}
+	if got != 9_200_000 {
+		t.Fatalf("scene duration = %dus, want the full 9,200,000us narration", got)
+	}
+}
+
 func TestResolvedVideoRejectsSourceWindowOutsidePhysicalClip(t *testing.T) {
 	scene := contract.Scene{ID: "contesto-10", Clips: []*contract.ClipReference{{
 		ID: "7BVZlFKYz3k_main_07_part01", DurationUS: 60_010_000,

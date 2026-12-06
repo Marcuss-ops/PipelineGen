@@ -204,11 +204,15 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 				continue
 			}
 			if playbackDurationKnown {
+				// The playback policy is a WINDOW over the asset, never a new
+				// asset duration: replacing a known DurationUS with the trim
+				// erased the physical bound the compiler validates against. Only
+				// an unresolved asset uses the window as its provisional total.
 				clip.SourceInMS = playbackInMS
 				clip.SourceOutMS = playbackOutMS
-				clip.DurationUS = playbackOutMS * 1000
-				if clip.Duration <= 0 {
-					clip.Duration = float64(durationMS) / 1000
+				if clip.DurationUS <= 0 {
+					clip.DurationUS = playbackOutMS * 1000
+					clip.Duration = float64(playbackOutMS) / 1000
 				}
 			}
 			if clipID == "" {

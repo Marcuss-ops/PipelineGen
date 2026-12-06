@@ -142,17 +142,20 @@ func (a *preflightAdapter) Run(ctx context.Context, req scriptgen.GenerateReques
 			})
 		}
 	}
-	// A no_voiceover segment plays the source clip's own audio. Its explicit
-	// duration is therefore an audio-source window, not just a video timeline
-	// hint. Measure the materialized media during this preflight and reject an
-	// overlong window before generation/audio compilation.
+	// An explicit segment duration is a source window in BOTH cases: a
+	// no_voiceover segment plays the clip's own audio for that window, and
+	// ApplySegmentClipBindings projects duration_ms onto every bound clip as its
+	// cut window for a narrated scene. Measure the materialized media during
+	// this preflight and reject an overlong window before generation or audio
+	// compilation. Skipping narrated segments here is what let a 65,200ms
+	// duration reach COMPILING_AUDIO against a 60,000ms source.
 	for _, segment := range req.ScriptParams.Segments {
-		if !segment.NoVoiceover {
+		if segment.DurationMS <= 0 || len(segment.ClipIDs) == 0 {
 			continue
 		}
 		for _, clipID := range segment.ClipIDs {
 			fixedClips = append(fixedClips, scriptgen.FixedClipPreflight{
-				ClipID: clipID, SourceOutMS: segment.DurationMS,
+				ClipID: clipID, SourceInMS: 0, SourceOutMS: segment.DurationMS,
 			})
 		}
 	}

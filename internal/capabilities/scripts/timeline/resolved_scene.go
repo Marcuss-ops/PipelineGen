@@ -330,6 +330,14 @@ func clipVisualWindowUS(clip *contract.ClipReference, intents []audio.AudioInten
 			return intent.SourceInUS, intent.SourceDurationUS
 		}
 	}
+	// No explicit editorial window and no clip-audio intent: the clip is used
+	// as its complete source. The physical duration is the authoritative bound,
+	// never a WPM/scene estimate — that is exactly the v5 failure where a 70.8s
+	// transcript estimate was sealed as a 49.002s clip's playback window. A
+	// clip whose duration was never resolved keeps failing closed below.
+	if clip.DurationUS > 0 {
+		return 0, clip.DurationUS
+	}
 	return 0, 0
 }
 
