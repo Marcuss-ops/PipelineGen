@@ -1,0 +1,37 @@
+{
+  "source_asset_id": "yt_J7GpwFrGsiU_105_157_v1",
+  "transcript": {
+    "mode": "reuse",
+    "language": "it"
+  },
+  "subtitles": {
+    "enabled": false
+  },
+  "output": {
+    "width": 1280,
+    "height": 720,
+    "fps_num": 24,
+    "fps_den": 1,
+    "effects": [
+      {
+        "type": "retro_tv",
+        "amount": 0.35,
+        "intensity": 0.10,
+        "radius": 8,
+        "size": 3,
+        "speed": 24,
+        "seed": 7
+      },
+      {
+        "type": "film_halation",
+        "intensity": 0.40,
+        "threshold": 0.85,
+        "softness": 0.15,
+        "radius": 12
+      }
+    ]
+  },
+  "execution": {
+    "require_gpu": false
+  }
+}
