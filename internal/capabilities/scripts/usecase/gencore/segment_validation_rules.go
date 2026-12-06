@@ -313,6 +313,14 @@ func segmentTotalBounds(plan *scriptpkg.ResolvedGenerationPlan, settings segment
 		}
 	}
 	totalMin = scriptpkg.ToleranceFloorWords(totalTarget, settings.totalTolerancePercent)
+	// An explicit total contract is authoritative: it is the only bound that
+	// can express "the epilogue, as a whole, must be 500-800 words".
+	if plan.MinTotalWords > 0 {
+		totalMin = plan.MinTotalWords
+	}
+	if plan.MaxTotalWords > 0 {
+		return totalTarget, totalMin, plan.MaxTotalWords
+	}
 	// No implicit aggregate ceiling; segment max_words are explicit only.
 	if len(plan.Segments) == 1 {
 		budget := segmentBudgetFor(plan, 0, settings.segmentTolerancePercent)

@@ -119,11 +119,18 @@ type ScriptSpec struct {
 	// SingleScene requests one consolidated SpecScene in the generated
 	// output. It is useful for short single-segment documents where the
 	// narrative must remain one continuous scene.
-	SingleScene  bool            `json:"single_scene,omitempty"`
-	Duration     int             `json:"duration,omitempty"`
-	MinWords     int             `json:"min_words,omitempty"`
-	SegmentWords int             `json:"segment_words,omitempty"`
-	Segments     []ScriptSegment `json:"segments,omitempty"`
+	SingleScene bool `json:"single_scene,omitempty"`
+	Duration    int  `json:"duration,omitempty"`
+	MinWords    int  `json:"min_words,omitempty"`
+	// MinTotalWords and MaxTotalWords optionally bound the SUM of every
+	// segment's words. Per-segment bounds cannot express an epilogue that is
+	// 500-800 words across six blocks: six maxima of 130 allow 780, yet six
+	// generated blocks of 300 each (the 2026-12-06 1,787-word epilogue) satisfy
+	// every block bound. An explicit total is a hard contract, not a tolerance.
+	MinTotalWords int             `json:"min_total_words,omitempty"`
+	MaxTotalWords int             `json:"max_total_words,omitempty"`
+	SegmentWords  int             `json:"segment_words,omitempty"`
+	Segments      []ScriptSegment `json:"segments,omitempty"`
 	// SourceTextVerbatim makes per-segment SourceText the exact narration
 	// input for translate-only runs; the script text generator is bypassed.
 	SourceTextVerbatim bool     `json:"source_text_verbatim,omitempty"`

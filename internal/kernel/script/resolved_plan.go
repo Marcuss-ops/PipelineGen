@@ -84,6 +84,8 @@ type ResolvedGenerationPlan struct {
 	KeepModelResident             bool                       `json:"keep_model_resident,omitempty"`
 	Duration                      int                        `json:"duration,omitempty"`
 	MinWords                      int                        `json:"min_words,omitempty"`
+	MinTotalWords                 int                        `json:"min_total_words,omitempty"`
+	MaxTotalWords                 int                        `json:"max_total_words,omitempty"`
 	NumClips                      int                        `json:"num_clips,omitempty"`
 	SegmentWords                  int                        `json:"segment_words,omitempty"`
 	Segments                      []ScriptSegment            `json:"segments,omitempty"`

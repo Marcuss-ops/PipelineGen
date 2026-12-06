@@ -39,6 +39,7 @@ func BuildPlan(item scriptpkg.GenerationItemV2) scriptpkg.ResolvedGenerationPlan
 		Guidelines: editorialGuidelines(item), TargetWords: item.ScriptParams.TargetWords,
 		SingleScene: item.ScriptParams.SingleScene, Duration: item.ScriptParams.Duration,
 		MinWords: item.ScriptParams.MinWords, NumClips: item.Source.NumClips,
+		MinTotalWords: item.ScriptParams.MinTotalWords, MaxTotalWords: item.ScriptParams.MaxTotalWords,
 		SegmentWords:       item.ScriptParams.SegmentWords,
 		Segments:           scriptpkg.CloneScriptSegments(item.ScriptParams.Segments),
 		ExtractEntities:    item.Output.ExtractEntities,

@@ -41,6 +41,7 @@
 package gencore
 
 import (
+	"fmt"
 	"os"
 	"strings"
 
@@ -88,6 +89,11 @@ type ReportBudget struct {
 	// Zero when TargetWords == 0 so consumers don't see a
 	// divide-by-zero sentinel.
 	DeviationPercent float64 `json:"deviation_percent"`
+
+	// MinWords/MaxWords are the explicit total bounds when the plan declared
+	// min_total_words/max_total_words. Zero means that side is unbounded.
+	MinWords int `json:"min_words,omitempty"`
+	MaxWords int `json:"max_words,omitempty"`
 }
 
 // ReportScriptBudget is the aggregate + per-scene outcome for a generated
@@ -156,6 +162,9 @@ func CheckScriptWordBudget(text string, plan *scriptpkg.ResolvedGenerationPlan) 
 // and aggregate tolerances so an explicit configuration reaches this gate too.
 func CheckScriptWordBudgetWithTolerances(text string, plan *scriptpkg.ResolvedGenerationPlan, segmentTolerancePercent, totalTolerancePercent float64) ReportScriptBudget {
 	aggregate := CheckWordBudgetWithTolerance(text, effectiveScriptTargetWords(plan), totalTolerancePercent)
+	if plan != nil && (plan.MinTotalWords > 0 || plan.MaxTotalWords > 0) {
+		aggregate = checkExplicitTotalBudget(text, plan)
+	}
 	report := ReportScriptBudget{
 		Aggregate: aggregate,
 		Pass:      aggregate.Pass,
@@ -180,6 +189,38 @@ func CheckScriptWordBudgetWithTolerances(text string, plan *scriptpkg.ResolvedGe
 		}
 	}
 	return report
+}
+
+// checkExplicitTotalBudget evaluates min_total_words/max_total_words as a hard
+// window. The tolerance formula is deliberately NOT applied: a declared total
+// is an editorial contract ("epilogue 500-800 words"), and 40% of 800 would
+// still accept the 1,787-word epilogue the contract exists to stop.
+func checkExplicitTotalBudget(text string, plan *scriptpkg.ResolvedGenerationPlan) ReportBudget {
+	words := textutil.CountWords(text)
+	minWords, maxWords := plan.MinTotalWords, plan.MaxTotalWords
+	target := effectiveScriptTargetWords(plan)
+	if target <= 0 {
+		target = maxWords
+	}
+	if target <= 0 {
+		target = minWords
+	}
+	pass := (minWords <= 0 || words >= minWords) && (maxWords <= 0 || words <= maxWords)
+	deviation := 0.0
+	if target > 0 {
+		deviation = float64(words-target) / float64(target) * 100.0
+	}
+	return ReportBudget{
+		TargetWords: target, ActualWords: words, Pass: pass,
+		DeviationPercent: deviation, MinWords: minWords, MaxWords: maxWords,
+	}
+}
+
+// planHasExplicitTotalBounds reports whether the plan declared a total word
+// contract. Such a contract always fails closed, independent of the
+// observational default policy.
+func planHasExplicitTotalBounds(plan *scriptpkg.ResolvedGenerationPlan) bool {
+	return plan != nil && (plan.MinTotalWords > 0 || plan.MaxTotalWords > 0)
 }
 
 // effectiveSegmentTargetWords resolves the budget of ONE segment using the
@@ -328,20 +369,46 @@ func (e *Engine) enforceWordBudget(plan *scriptpkg.ResolvedGenerationPlan, text 
 			e.log.Warn("engine: word-budget gate FAIL", fields...)
 		}
 	}
-	if report.Pass || WordBudgetPolicy() != WordBudgetPolicyStrict {
+	explicitTotal := planHasExplicitTotalBounds(plan)
+	if report.Pass || (WordBudgetPolicy() != WordBudgetPolicyStrict && !explicitTotal) {
 		return nil
 	}
 	itemID := ""
 	if plan != nil {
 		itemID = plan.ID
 	}
+	details := []string{"aggregate or explicit scene word budget is outside the configured tolerance window"}
+	if explicitTotal {
+		details = []string{fmt.Sprintf("total words=%d outside explicit contract [%d,%d]",
+			report.Aggregate.ActualWords, report.Aggregate.MinWords, report.Aggregate.MaxWords)}
+	}
 	return &scriptpkg.WordBudgetError{
 		ItemID:           itemID,
 		TargetWords:      report.Aggregate.TargetWords,
 		ActualWords:      report.Aggregate.ActualWords,
 		DeviationPercent: report.Aggregate.DeviationPercent,
-		Details: []string{
-			"aggregate or explicit scene word budget is outside the configured tolerance window",
-		},
+		Details:          append(details, blockWordDetails(plan, text)...),
 	}
+}
+
+// blockWordDetails names each block's count so a rejected total is actionable
+// from the job error alone (the 2026-12-06 epilogue needed a manual jq on
+// script.json to find which blocks caused 1,787 words).
+func blockWordDetails(plan *scriptpkg.ResolvedGenerationPlan, text string) []string {
+	if plan == nil || len(plan.Segments) == 0 {
+		return nil
+	}
+	paragraphs := splitBudgetParagraphs(text)
+	if len(paragraphs) != len(plan.Segments) {
+		return nil
+	}
+	details := make([]string, 0, len(plan.Segments))
+	for i, segment := range plan.Segments {
+		id := segment.ID
+		if id == "" {
+			id = fmt.Sprintf("segment-%d", i)
+		}
+		details = append(details, fmt.Sprintf("%s=%d words", id, textutil.CountWords(paragraphs[i])))
+	}
+	return details
 }
