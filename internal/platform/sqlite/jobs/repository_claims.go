@@ -429,6 +429,34 @@ func (r *SQLiteStore) RenewLease(ctx context.Context, id string, workerID string
 // RESERVED lock without contention. The fix is correctness-preserving
 // in WAL mode (the per-row requeue semantics are unchanged) and is
 // the only configuration that works in non-WAL deployments.
+// ReleaseOwnedLeases returns every active job owned by workerID to the queue.
+//
+// It is the graceful-shutdown half of the lease contract. RequeueExpiredLeases
+// remains the hard-crash safety net, but waiting for the TTL after a clean
+// restart leaves a job RUNNING with no worker for the whole lease window — the
+// 2026-12-05 incident, where the operator had to cancel and re-enqueue by hand.
+// Only rows owned by THIS worker are touched, so a concurrent worker (or a
+// different process on a shared database) can never be reclaimed.
+func (r *SQLiteStore) ReleaseOwnedLeases(ctx context.Context, workerID string, now time.Time) (int, error) {
+	workerID = strings.TrimSpace(workerID)
+	if workerID == "" {
+		return 0, nil
+	}
+	res, err := r.db.ExecContext(ctx,
+		`UPDATE jobs SET status = 'QUEUED', worker_id = '', lease_id = '', lease_expiry = NULL,
+		 revision = revision + 1, updated_at = ?
+		 WHERE worker_id = ? AND status IN ('LEASED', 'RUNNING', 'FINALIZING')`,
+		timeutil.FormatRFC3339(now), workerID)
+	if err != nil {
+		return 0, fmt.Errorf("releaseOwnedLeases: update: %w", err)
+	}
+	n, err := res.RowsAffected()
+	if err != nil {
+		return 0, fmt.Errorf("releaseOwnedLeases: rows affected: %w", err)
+	}
+	return int(n), nil
+}
+
 func (r *SQLiteStore) RequeueExpiredLeases(ctx context.Context, now time.Time, limit int) ([]RequeueResult, error) {
 	nowStr := timeutil.FormatRFC3339(now)
 	rows, err := r.db.QueryContext(ctx,

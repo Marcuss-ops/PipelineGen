@@ -438,6 +438,9 @@ func (w *Worker) captureClaimSnapshot(ctx context.Context, claimed *job.Job) {
 // claimNext (payload-scoped claim dispatch) lives in worker_claim.go.
 
 func (w *Worker) Start(ctx context.Context) {
+	// A clean stop must hand its in-flight job back to the queue instead of
+	// leaving it RUNNING with a dead worker until the lease TTL expires.
+	defer w.releaseOwnedLeasesOnStop()
 	w.log.Info("worker started",
 		zap.String("worker_id", w.id),
 		zap.Duration("base_poll_every", w.pollEvery),
@@ -527,6 +530,31 @@ func (w *Worker) Start(ctx context.Context) {
 		w.captureClaimSnapshot(ctx, j)
 
 		w.runJob(ctx, j)
+	}
+}
+
+// releaseOwnedLeasesOnStop requeues the jobs this worker still owns when Start
+// returns. The context that stopped the worker is already cancelled, so the
+// release runs on its own short deadline. A repository without the method (a
+// test double, or an adapter that does not own leases) is left untouched.
+func (w *Worker) releaseOwnedLeasesOnStop() {
+	releaser, ok := w.repo.(interface {
+		ReleaseOwnedLeases(context.Context, string, time.Time) (int, error)
+	})
+	if !ok {
+		return
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	released, err := releaser.ReleaseOwnedLeases(ctx, w.id, time.Now().UTC())
+	if err != nil {
+		w.log.Warn("release owned leases on shutdown failed",
+			zap.String("worker_id", w.id), zap.Error(err))
+		return
+	}
+	if released > 0 {
+		w.log.Info("released owned job leases on shutdown",
+			zap.String("worker_id", w.id), zap.Int("jobs", released))
 	}
 }
 
