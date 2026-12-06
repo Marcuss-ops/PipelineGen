@@ -96,10 +96,10 @@ type PublishingTarget struct {
 // provider's, not this pipeline's: a title or tag list YouTube rejects is
 // rejected here, before a render is paid for.
 type PublicationMetadata struct {
-	Title       string   `json:"title,omitempty"`
-	Description string   `json:"description,omitempty"`
-	Privacy     string   `json:"privacy,omitempty"`
-	Tags        []string `json:"tags,omitempty"`
+	Title         string   `json:"title,omitempty"`
+	Description   string   `json:"description,omitempty"`
+	PrivacyStatus string   `json:"privacy_status,omitempty"`
+	Tags          []string `json:"tags,omitempty"`
 }
 
 // GenerationItemV2 is a single generation request within an envelope.

@@ -166,8 +166,11 @@ func finalJobPublicationMetadata(req scriptgen.GenerateRequest, result *scriptge
 		if description := strings.TrimSpace(source.Description); description != "" {
 			metadata["description"] = description
 		}
-		if privacy := strings.ToLower(strings.TrimSpace(source.Privacy)); privacy != "" {
-			metadata["privacy"] = privacy
+		if privacyStatus := strings.ToLower(strings.TrimSpace(source.PrivacyStatus)); privacyStatus != "" {
+			// InstaEdit's velox.delivery.v1 metadata field is privacy_status; a
+			// local spelling is silently dropped and the upload would publish
+			// with the provider default instead of the requested visibility.
+			metadata["privacy_status"] = privacyStatus
 		}
 		if tags := trimPublicationTags(source.Tags); len(tags) > 0 {
 			metadata["tags"] = tags

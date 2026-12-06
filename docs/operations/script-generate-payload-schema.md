@@ -63,7 +63,7 @@ composite, so one delivery plan serves every destination. They are owned by
   "publication_metadata": {
     "title": "La storia di Roma",
     "description": "Documentario completo",
-    "privacy": "public",
+    "privacy_status": "public",
     "tags": ["storia", "roma"]
   }
 }
@@ -78,7 +78,7 @@ composite, so one delivery plan serves every destination. They are owned by
 | duplicates | Rejected before the run starts, both by destination id and by resolved channel. One destination is delivered once. |
 | `publication_metadata.title` | ≤ 100 characters. May be omitted only when `items[0].title` is set; the run title is then used. |
 | `publication_metadata.description` | ≤ 5000 characters. |
-| `publication_metadata.privacy` | `private` (default), `unlisted` or `public`. |
+| `publication_metadata.privacy_status` | `private` (default), `unlisted` or `public`. This is InstaEdit's delivery-contract name; `privacy` is not forwarded. |
 | `publication_metadata.tags` | ≤ 500 characters in total, blanks trimmed. |
 | orphan metadata | `publication_metadata` without at least one target is rejected. |
 

@@ -573,10 +573,10 @@ func validateBuilderPublicationMetadata(metadata *scriptpkg.PublicationMetadata,
 	if len([]rune(metadata.Description)) > 5000 {
 		return fmt.Errorf("scriptgeneration: publication_metadata.description must be at most 5000 characters")
 	}
-	switch strings.ToLower(strings.TrimSpace(metadata.Privacy)) {
+	switch strings.ToLower(strings.TrimSpace(metadata.PrivacyStatus)) {
 	case "", "private", "unlisted", "public":
 	default:
-		return fmt.Errorf("scriptgeneration: publication_metadata.privacy must be one of private, unlisted, public")
+		return fmt.Errorf("scriptgeneration: publication_metadata.privacy_status must be one of private, unlisted, public")
 	}
 	tagChars := 0
 	for _, tag := range metadata.Tags {

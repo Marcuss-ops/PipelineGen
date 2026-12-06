@@ -1127,7 +1127,7 @@ func TestBuildGenerateRequestPropagatesPublishingIntent(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
 	raw := `{"version":2,"final_job":true,
 		"publishing_targets":[{"workspace_id":5,"platform":"youtube","channel_name":"Storie Italiane"},{"destination_id":"extdst_documentari"}],
-		"publication_metadata":{"title":"La storia di Roma","description":"Documentario","privacy":"public","tags":["storia","roma"]},
+		"publication_metadata":{"title":"La storia di Roma","description":"Documentario","privacy_status":"public","tags":["storia","roma"]},
 		"items":[` + publishingBuilderItem + `]}`
 	if err := json.Unmarshal([]byte(raw), &env); err != nil {
 		t.Fatal(err)
@@ -1142,7 +1142,7 @@ func TestBuildGenerateRequestPropagatesPublishingIntent(t *testing.T) {
 	if got.PublishingTargets[0].ChannelName != "Storie Italiane" || got.PublishingTargets[1].DestinationID != "extdst_documentari" {
 		t.Fatalf("publishing targets = %+v, want payload order preserved", got.PublishingTargets)
 	}
-	if got.PublicationMetadata == nil || got.PublicationMetadata.Privacy != "public" || len(got.PublicationMetadata.Tags) != 2 {
+	if got.PublicationMetadata == nil || got.PublicationMetadata.PrivacyStatus != "public" || len(got.PublicationMetadata.Tags) != 2 {
 		t.Fatalf("publication metadata = %+v", got.PublicationMetadata)
 	}
 
@@ -1226,10 +1226,10 @@ func TestBuildGenerateRequestRejectsUnsupportedPublishingPlatform(t *testing.T) 
 // The provider's limits are enforced here, before a render is paid for.
 func TestBuildGenerateRequestRejectsInvalidPublicationMetadata(t *testing.T) {
 	cases := map[string]struct{ metadata, want string }{
-		"privacy":     {`{"title":"t","privacy":"secret"}`, "privacy must be one of"},
-		"title":       {`{"title":"` + strings.Repeat("a", 101) + `"}`, "at most 100 characters"},
-		"description": {`{"title":"t","description":"` + strings.Repeat("a", 5001) + `"}`, "at most 5000 characters"},
-		"tags":        {`{"title":"t","tags":["` + strings.Repeat("a", 501) + `"]}`, "at most 500 characters"},
+		"privacy_status": {`{"title":"t","privacy_status":"secret"}`, "privacy_status must be one of"},
+		"title":          {`{"title":"` + strings.Repeat("a", 101) + `"}`, "at most 100 characters"},
+		"description":    {`{"title":"t","description":"` + strings.Repeat("a", 5001) + `"}`, "at most 5000 characters"},
+		"tags":           {`{"title":"t","tags":["` + strings.Repeat("a", 501) + `"]}`, "at most 500 characters"},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {

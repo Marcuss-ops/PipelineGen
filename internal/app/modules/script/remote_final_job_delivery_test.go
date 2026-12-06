@@ -120,10 +120,10 @@ func TestAttachFinalJobDriveDeliveryPlanRemainsUnsetWithoutDestination(t *testin
 func TestAttachFinalJobDeliveryPlanSocialTargetsCarryMetadata(t *testing.T) {
 	t.Setenv("VELOX_FINAL_JOB_DRIVE_DESTINATION_ID", "")
 	request := scriptgen.GenerateRequest{PublicationMetadata: &scriptgen.PublicationMetadata{
-		Title:       "La storia di Roma",
-		Description: "Documentario completo",
-		Privacy:     "public",
-		Tags:        []string{"storia", " roma ", ""},
+		Title:         "La storia di Roma",
+		Description:   "Documentario completo",
+		PrivacyStatus: "public",
+		Tags:          []string{"storia", " roma ", ""},
 	}}
 	prepare := scriptgen.FinalJobPrepareV1{RenderOnly: true}
 	targets := []scriptgen.PublishingTarget{
@@ -149,8 +149,8 @@ func TestAttachFinalJobDeliveryPlanSocialTargetsCarryMetadata(t *testing.T) {
 		if got := entry.Metadata["title"]; got != "La storia di Roma" {
 			t.Fatalf("entry %d title = %v", index, got)
 		}
-		if got := entry.Metadata["privacy"]; got != "public" {
-			t.Fatalf("entry %d privacy = %v", index, got)
+		if got := entry.Metadata["privacy_status"]; got != "public" {
+			t.Fatalf("entry %d privacy_status = %v", index, got)
 		}
 		tags, ok := entry.Metadata["tags"].([]string)
 		if !ok || len(tags) != 2 || tags[1] != "roma" {
@@ -167,7 +167,7 @@ func TestAttachFinalJobDeliveryPlanSocialTargetsCarryMetadata(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(wire), `"metadata":{"description":"Documentario completo","privacy":"public","tags":["storia","roma"],"title":"La storia di Roma"}`) {
+	if !strings.Contains(string(wire), `"metadata":{"description":"Documentario completo","privacy_status":"public","tags":["storia","roma"],"title":"La storia di Roma"}`) {
 		t.Fatalf("delivery plan wire shape does not match the Master's metadata field: %s", wire)
 	}
 	if strings.Contains(string(wire), "extdst_storie") == false {
