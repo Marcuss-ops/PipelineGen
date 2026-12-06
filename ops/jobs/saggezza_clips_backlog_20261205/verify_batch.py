@@ -41,7 +41,13 @@ def psql(sql: str) -> str:
 
 def main() -> None:
     index = json.loads(INDEX.read_text())
+    trash_path = HERE / "trash-duplicates.tsv"
+    trashed_ids: set[str] = set()
+    if trash_path.exists():
+        lines = trash_path.read_text().splitlines()
+        trashed_ids = {line.split("\t")[0] for line in lines[1:] if line.strip()}
     clips = index["clips"]
+    active = [c for c in clips if c["drive_file_id"] not in trashed_ids]
     ids = [c["drive_file_id"] for c in clips]
     in_list = ",".join(f"'{i}'" for i in ids)
     rows = psql(
@@ -65,15 +71,15 @@ def main() -> None:
             "drive_locations": int(parts[6] or 0),
         }
 
-    missing = [c for c in clips if c["drive_file_id"] not in found]
-    not_active = [c for c in clips if c["drive_file_id"] in found and found[c["drive_file_id"]]["lifecycle_state"] != "ACTIVE"]
-    not_indexed = [c for c in clips if c["drive_file_id"] in found and found[c["drive_file_id"]]["index_state"] != "INDEXED"]
-    no_embedding = [c for c in clips if c["drive_file_id"] in found and found[c["drive_file_id"]]["embeddings"] == 0]
-    no_drive = [c for c in clips if c["drive_file_id"] in found and found[c["drive_file_id"]]["drive_locations"] == 0]
-    zero_duration = [c for c in clips if c["drive_file_id"] in found and found[c["drive_file_id"]]["duration_ms"] <= 0]
+    missing = [c for c in active if c["drive_file_id"] not in found]
+    not_active = [c for c in active if c["drive_file_id"] in found and found[c["drive_file_id"]]["lifecycle_state"] != "ACTIVE"]
+    not_indexed = [c for c in active if c["drive_file_id"] in found and found[c["drive_file_id"]]["index_state"] != "INDEXED"]
+    no_embedding = [c for c in active if c["drive_file_id"] in found and found[c["drive_file_id"]]["embeddings"] == 0]
+    no_drive = [c for c in active if c["drive_file_id"] in found and found[c["drive_file_id"]]["drive_locations"] == 0]
+    zero_duration = [c for c in active if c["drive_file_id"] in found and found[c["drive_file_id"]]["duration_ms"] <= 0]
 
     per_group = defaultdict(lambda: {"planned": 0, "indexed": 0})
-    for clip in clips:
+    for clip in active:
         bucket = per_group[clip["group"]]
         bucket["planned"] += 1
         state = found.get(clip["drive_file_id"])
@@ -83,6 +89,8 @@ def main() -> None:
     report = {
         "batch": "saggezza_clips_backlog_20261205",
         "planned": len(clips),
+        "active_planned": len(active),
+        "trashed_duplicates": len(trashed_ids),
         "found": len(found),
         "missing": len(missing),
         "not_active": len(not_active),
@@ -102,7 +110,7 @@ def main() -> None:
         },
     }
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    keys = ["planned", "found", "missing", "not_active", "not_indexed", "no_embedding", "no_drive_location", "zero_duration"]
+    keys = ["planned", "active_planned", "trashed_duplicates", "found", "missing", "not_active", "not_indexed", "no_embedding", "no_drive_location", "zero_duration"]
     print(" ".join(f"{k}={report[k]}" for k in keys))
     print("index_states:", report["index_states"])
 

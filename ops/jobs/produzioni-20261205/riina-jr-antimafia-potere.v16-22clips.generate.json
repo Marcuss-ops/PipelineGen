@@ -1,0 +1,790 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "riina-jr-antimafia-potere-remy-final-v16-22clips-20261205",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "riina-jr-antimafia-potere",
+      "project": "riina-jr-antimafia-potere",
+      "title": "Salvo Riina e il racconto di Cosa Nostra: tesi, contraddizioni e contesto",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri con cinque estratti brevi con audio originale. Dopo ciascuno dei 22 estratti inserisci un solo contesto parlato conciso, circa 80 parole, attribuito e senza ripetizioni. Chiudi con un epilogo autonomo di tra 500 e 800 parole in sei blocchi consecutivi da circa 120 parole, ciascuno compreso tra 80 e 130 parole, ciascuno compreso tra 85 e 130 parole; rifletti sui fatti, le testimonianze e i limiti delle fonti, senza descrivere le clip precedenti. Per tutto l’epilogo usa sei contributi stock distinti, provenienti da asset video indicizzati nella cartella Drive De Gennaro. Durata richiesta 35–50 minuti; grid foreground leggero sulle clip.",
+      "intro": {
+        "clip_ids": [
+          "yt_M-_6kuwXKZ4_14_27_v1",
+          "yt_M-_6kuwXKZ4_2150_2165_v1",
+          "yt_M-_6kuwXKZ4_2468_2478_v1",
+          "yt_M-_6kuwXKZ4_4027_4042_v1",
+          "yt_M-_6kuwXKZ4_2878_2893_v1"
+        ],
+        "title": "Apertura — cinque estratti d’archivio",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Le opinioni di Salvo Riina su mafia, antimafia e potere",
+        "source_text": "Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+        "clip_ids": [
+          "yt_M-_6kuwXKZ4_2878_2938_v1",
+          "yt_M-_6kuwXKZ4_3086_3133_v1",
+          "yt_M-_6kuwXKZ4_3918_3976_v1",
+          "yt_M-_6kuwXKZ4_4283_4339_v1",
+          "yt_w83j2bzCZ0Q_1408_1469_v1",
+          "yt_M-_6kuwXKZ4_2462_2517_v1",
+          "yt_w83j2bzCZ0Q_625_685_v1",
+          "yt_qzVsTXQveN8_888_906_v1",
+          "yt_w83j2bzCZ0Q_2267_2327_v1",
+          "yt_w83j2bzCZ0Q_375_423_v1",
+          "yt_qzVsTXQveN8_846_906_v1",
+          "yt_mItO0UrNnSM_11_70_v1",
+          "yt_FL_tFDGVETE_6727_6788_v1",
+          "yt_qzVsTXQveN8_458_518_v1",
+          "yt_p7ghlquL5Mw_817_866_v1",
+          "yt_w83j2bzCZ0Q_212_270_v1",
+          "yt_FL_tFDGVETE_264_324_v1",
+          "yt_w83j2bzCZ0Q_999_1019_v1",
+          "yt_mItO0UrNnSM_1345_1404_v1",
+          "yt_M-_6kuwXKZ4_4318_4338_v1",
+          "yt_M-_6kuwXKZ4_3957_3976_v1",
+          "yt_M-_6kuwXKZ4_1484_1542_v1"
+        ],
+        "num_clips": 22,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2480,
+        "min_words": 2250,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "La critica di Salvo Riina all’antimafia: presentarla come sua opinione e verificarne il contesto.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2878_2938_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "La critica di Salvo Riina all’antimafia: presentarla come sua opinione e verificarne il contesto.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2878_2938_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "La sua descrizione dell’antimafia e delle istituzioni: separare slogan, tesi e dati documentati.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3086_3133_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 47000
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "La sua descrizione dell’antimafia e delle istituzioni: separare slogan, tesi e dati documentati.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3086_3133_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Il linguaggio del potere nell’intervista e il modo in cui l’intervistato costruisce la propria difesa.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3918_3976_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Il linguaggio del potere nell’intervista e il modo in cui l’intervistato costruisce la propria difesa.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3918_3976_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Le affermazioni più nette sulle organizzazioni criminali: attribuirle e non trasformarle in fatti.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Le affermazioni più nette sulle organizzazioni criminali: attribuirle e non trasformarle in fatti.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Appalti, imprese e flussi di denaro: attribuire a Riina la sua lettura del potere mafioso.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_1408_1469_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 61000
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Appalti, imprese e flussi di denaro: attribuire a Riina la sua lettura del potere mafioso.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_1408_1469_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Riprendere il rapporto tra memoria e storia giudiziaria emerso nella testimonianza.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2462_2517_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Riprendere il rapporto tra memoria e storia giudiziaria emerso nella testimonianza.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2462_2517_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Il racconto del primo omicidio attribuito a Totò Riina e la ricostruzione contestuale offerta da Saviano.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_625_685_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Il racconto del primo omicidio attribuito a Totò Riina e la ricostruzione contestuale offerta da Saviano.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_625_685_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "La tesi di Saviano secondo cui mafia e Stato non sono poli separati: attribuire e spiegare il concetto.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_888_906_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 18000
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "La tesi di Saviano secondo cui mafia e Stato non sono poli separati: attribuire e spiegare il concetto.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_888_906_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Capaci e il revisionismo: confronto tra narrazione pubblica e sentenze.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_2267_2327_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-09"
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Capaci e il revisionismo: confronto tra narrazione pubblica e sentenze.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_2267_2327_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Il mito del mafioso ribelle e il modo in cui normalizza il potere criminale.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_375_423_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 48000,
+            "id": "clip-originale-10"
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Il mito del mafioso ribelle e il modo in cui normalizza il potere criminale.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_375_423_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "La sentenza del Maxiprocesso e la reazione di Riina.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_846_906_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-11"
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "La sentenza del Maxiprocesso e la reazione di Riina.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_846_906_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Il confronto tra Mutolo e Riina e il valore delle dichiarazioni dei collaboratori.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_11_70_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "id": "clip-originale-12"
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Il confronto tra Mutolo e Riina e il valore delle dichiarazioni dei collaboratori.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_11_70_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "La parabola di Riina e l’evoluzione del suo potere criminale.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_6727_6788_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-13"
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "La parabola di Riina e l’evoluzione del suo potere criminale.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_6727_6788_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Il sequestro di Giuseppe Di Matteo e la violenza come strumento di potere.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_458_518_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-14"
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Il sequestro di Giuseppe Di Matteo e la violenza come strumento di potere.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_458_518_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Saviano sul true crime e sul rischio che oscuri l’organizzazione mafiosa.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_817_866_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "id": "clip-originale-15"
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Saviano sul true crime e sul rischio che oscuri l’organizzazione mafiosa.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_817_866_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Il confronto editoriale sul dare spazio alle parole di un mafioso.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Il confronto editoriale sul dare spazio alle parole di un mafioso.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "Il racconto di Gaspare Mutolo sul suo incontro in carcere con Totò Riina.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_264_324_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "Il racconto di Gaspare Mutolo sul suo incontro in carcere con Totò Riina.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_264_324_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "Saviano distingue la cosiddetta onestà mafiosa dal rispetto della legge.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_999_1019_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 20000
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "Saviano distingue la cosiddetta onestà mafiosa dal rispetto della legge.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_999_1019_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Il PM e i riscontri investigativi sulle dichiarazioni contro Riina.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_1345_1404_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "Il PM e i riscontri investigativi sulle dichiarazioni contro Riina.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_1345_1404_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "Potere oscuro e mafia armata.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4318_4338_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 20000
+          },
+          {
+            "id": "contesto-20",
+            "kind": "narration",
+            "topic": "Potere oscuro e mafia armata.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto conciso e autonomo di circa 80 parole, senza ripetere i passaggi precedenti. Salvo Riina descrive il rapporto tra potere occulto e violenza mafiosa. Presenta la sua tesi come tale e distinguila dai fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria. Attribuisci ogni affermazione, distingui testimonianze, ipotesi e fatti accertati, e non inventare citazioni o dettagli.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4318_4338_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "“Segui i soldi” e la lettura dei moventi.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3957_3976_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 19000
+          },
+          {
+            "id": "contesto-21",
+            "kind": "narration",
+            "topic": "“Segui i soldi” e la lettura dei moventi.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto conciso e autonomo di circa 80 parole, senza ripetere i passaggi precedenti. La clip richiama la formula attribuita a Falcone e la centralità dei flussi finanziari. Spiega perché il tema economico entra nel discorso sul potere mafioso, senza attribuire a Falcone parole ulteriori. Usa la clip e la trascrizione indicizzata come fonte primaria. Attribuisci ogni affermazione, distingui testimonianze, ipotesi e fatti accertati, e non inventare citazioni o dettagli.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3957_3976_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "L’ipotesi sugli arresti dei boss scomodi.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_1484_1542_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000
+          },
+          {
+            "id": "contesto-22",
+            "kind": "narration",
+            "topic": "L’ipotesi sugli arresti dei boss scomodi.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto conciso e autonomo di circa 80 parole, senza ripetere i passaggi precedenti. Salvo Riina propone una spiegazione degli arresti dei capi mafiosi quando diventano ingestibili. Segnala esplicitamente che si tratta della sua interpretazione, non di un fatto giudiziario accertato. Usa la clip e la trascrizione indicizzata come fonte primaria. Attribuisci ogni affermazione, distingui testimonianze, ipotesi e fatti accertati, e non inventare citazioni o dettagli.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_1484_1542_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "epilogo-riflessione-01",
+            "kind": "narration",
+            "topic": "Epilogo 1/6 — il peso dei fatti accertati e i limiti di ciò che resta testimonianza.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 1 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su il peso dei fatti accertati e i limiti di ciò che resta testimonianza. Tema: «Salvo Riina e il racconto di Cosa Nostra: tesi, contraddizioni e contesto». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
+          },
+          {
+            "id": "epilogo-riflessione-02",
+            "kind": "narration",
+            "topic": "Epilogo 2/6 — la memoria pubblica e il modo in cui cambia nel tempo.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 2 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la memoria pubblica e il modo in cui cambia nel tempo. Tema: «Salvo Riina e il racconto di Cosa Nostra: tesi, contraddizioni e contesto». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
+          },
+          {
+            "id": "epilogo-riflessione-03",
+            "kind": "narration",
+            "topic": "Epilogo 3/6 — la responsabilità delle istituzioni e il valore dei riscontri.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 3 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la responsabilità delle istituzioni e il valore dei riscontri. Tema: «Salvo Riina e il racconto di Cosa Nostra: tesi, contraddizioni e contesto». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
+          },
+          {
+            "id": "epilogo-riflessione-04",
+            "kind": "narration",
+            "topic": "Epilogo 4/6 — la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 4 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria. Tema: «Salvo Riina e il racconto di Cosa Nostra: tesi, contraddizioni e contesto». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
+          },
+          {
+            "id": "epilogo-riflessione-05",
+            "kind": "narration",
+            "topic": "Epilogo 5/6 — le conseguenze per la comprensione della criminalità e del potere.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 5 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su le conseguenze per la comprensione della criminalità e del potere. Tema: «Salvo Riina e il racconto di Cosa Nostra: tesi, contraddizioni e contesto». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "outro",
+            "topic": "Epilogo 6/6 — una conclusione autonoma, misurata, con una domanda aperta.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 6 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su una conclusione autonoma, misurata, con una domanda aperta. Tema: «Salvo Riina e il racconto di Cosa Nostra: tesi, contraddizioni e contesto». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Concludi con misura e una domanda aperta.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "riina-jr-antimafia-potere-20261205-7clip-r2"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 22,
+            "segment_id": "epilogo-riflessione-01",
+            "asset_id": "yt_hgLYUlIUM8Y_48_52_v1",
+            "name": "Contorno trasferito 00 00 48 00 00 52",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 23,
+            "segment_id": "epilogo-riflessione-02",
+            "asset_id": "yt_h3DQGJ1AfR0_0_4_v1",
+            "name": "Contorno intervista 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 24,
+            "segment_id": "epilogo-riflessione-03",
+            "asset_id": "yt_h3DQGJ1AfR0_600_604_v1",
+            "name": "Contorno intervista 00 10 00 00 10 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 25,
+            "segment_id": "epilogo-riflessione-04",
+            "asset_id": "yt_h3DQGJ1AfR0_1200_1204_v1",
+            "name": "Contorno intervista 00 20 00 00 20 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 26,
+            "segment_id": "epilogo-riflessione-05",
+            "asset_id": "yt_h3DQGJ1AfR0_1800_1804_v1",
+            "name": "Contorno intervista 00 30 00 00 30 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 27,
+            "segment_id": "epilogo-finale",
+            "asset_id": "yt_h3DQGJ1AfR0_2400_2404_v1",
+            "name": "Contorno intervista 00 40 00 00 40 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ]
+}

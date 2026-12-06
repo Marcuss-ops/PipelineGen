@@ -1,0 +1,50 @@
+{
+  "batch": "saggezza_clips_backlog_20261205",
+  "planned": 368,
+  "active_planned": 355,
+  "trashed_duplicates": 13,
+  "found": 368,
+  "missing": 0,
+  "not_active": 0,
+  "not_indexed": 0,
+  "no_embedding": 0,
+  "no_drive_location": 0,
+  "zero_duration": 0,
+  "index_states": {
+    "INDEXED": 355,
+    "DELETED": 13
+  },
+  "lifecycle_states": {
+    "ACTIVE": 355,
+    "DELETED": 13
+  },
+  "per_group": {
+    "de-gennaro": {
+      "planned": 112,
+      "indexed": 112
+    },
+    "garlasco": {
+      "planned": 40,
+      "indexed": 40
+    },
+    "gratteri": {
+      "planned": 22,
+      "indexed": 22
+    },
+    "paolux": {
+      "planned": 88,
+      "indexed": 88
+    },
+    "vannacci": {
+      "planned": 93,
+      "indexed": 93
+    }
+  },
+  "problems": {
+    "missing": [],
+    "not_active": [],
+    "not_indexed": [],
+    "no_embedding": [],
+    "no_drive_location": []
+  }
+}

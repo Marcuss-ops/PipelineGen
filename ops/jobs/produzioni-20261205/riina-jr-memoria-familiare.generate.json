@@ -12,7 +12,7 @@
       "language": "it",
       "model": "gemma4:e4b",
       "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
-      "style": "Apri direttamente con cinque estratti brevi con audio originale. Poi alterna sempre una clip originale integrale con una spiegazione parlata di circa 450 parole che descriva e contestualizzi l’estratto. Non inventare parole, fatti o reazioni; attribuisci tesi e accuse a chi le formula. Epilogo finale sobrio di circa 300 parole, simile per struttura agli altri episodi, seguito dal filmato stock generico della città di notte. Grid foreground leggero applicato alle clip. Durata richiesta 35–50 minuti.",
+      "style": "Apri con cinque estratti brevi con audio originale. Dopo ciascuno dei 19 estratti inserisci un solo contesto parlato conciso, circa 80 parole, attribuito e senza ripetizioni. Chiudi con un epilogo autonomo di tra 500 e 800 parole in sei blocchi consecutivi da circa 120 parole, ciascuno compreso tra 80 e 130 parole, ciascuno compreso tra 85 e 130 parole; rifletti sui fatti, le testimonianze e i limiti delle fonti, senza descrivere le clip precedenti. Per tutto l’epilogo usa sei contributi stock distinti, provenienti da asset video indicizzati nella cartella Drive De Gennaro. Durata richiesta 35–50 minuti; grid foreground leggero sulle clip.",
       "intro": {
         "clip_ids": [
           "yt_M-_6kuwXKZ4_14_27_v1",
@@ -49,16 +49,27 @@
           "yt_M-_6kuwXKZ4_1484_1542_v1",
           "yt_M-_6kuwXKZ4_2034_2079_v1",
           "yt_M-_6kuwXKZ4_2462_2517_v1",
-          "yt_M-_6kuwXKZ4_2685_2736_v1"
+          "yt_M-_6kuwXKZ4_2685_2736_v1",
+          "yt_w83j2bzCZ0Q_625_685_v1",
+          "yt_w83j2bzCZ0Q_2267_2327_v1",
+          "yt_w83j2bzCZ0Q_375_423_v1",
+          "yt_qzVsTXQveN8_846_906_v1",
+          "yt_mItO0UrNnSM_11_70_v1",
+          "yt_FL_tFDGVETE_6727_6788_v1",
+          "yt_qzVsTXQveN8_458_518_v1",
+          "yt_w83j2bzCZ0Q_212_270_v1",
+          "yt_FL_tFDGVETE_264_324_v1",
+          "yt_M-_6kuwXKZ4_4283_4339_v1",
+          "yt_mItO0UrNnSM_1345_1404_v1"
         ],
-        "num_clips": 8,
+        "num_clips": 19,
         "ordering_strategy": "input_order",
         "grounding_policy": "clips_primary",
         "fallback_policy": "strict"
       },
       "script_params": {
-        "target_words": 3900,
-        "min_words": 3400,
+        "target_words": 2240,
+        "min_words": 2050,
         "segments": [
           {
             "id": "clip-originale-01",
@@ -75,31 +86,11 @@
             "id": "contesto-01",
             "kind": "narration",
             "topic": "Il ricordo personale del periodo dell’arresto del padre: attribuire il racconto a Salvo Riina.",
-            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
             "clip_ids": [
               "yt_M-_6kuwXKZ4_2126_2175_v1"
             ],
-            "target_words": 220
-          },
-          {
-            "id": "contesto-02",
-            "kind": "narration",
-            "topic": "Il ricordo personale del periodo dell’arresto del padre: attribuire il racconto a Salvo Riina.",
-            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
-            "clip_ids": [
-              "yt_M-_6kuwXKZ4_2126_2175_v1"
-            ],
-            "target_words": 220
-          },
-          {
-            "id": "contesto-03",
-            "kind": "narration",
-            "topic": "Il ricordo personale del periodo dell’arresto del padre: attribuire il racconto a Salvo Riina.",
-            "source_text": "Indica in modo concreto il limite di ciò che questo estratto può dimostrare. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
-            "clip_ids": [
-              "yt_M-_6kuwXKZ4_2126_2175_v1"
-            ],
-            "target_words": 220
+            "target_words": 80
           },
           {
             "id": "clip-originale-02",
@@ -113,24 +104,14 @@
             "duration_ms": 54000
           },
           {
-            "id": "contesto-04",
+            "id": "contesto-02",
             "kind": "narration",
             "topic": "Le memorie familiari raccontate nell’intervista e il modo in cui si costruisce una narrazione pubblica.",
-            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
             "clip_ids": [
               "yt_M-_6kuwXKZ4_335_389_v1"
             ],
-            "target_words": 220
-          },
-          {
-            "id": "contesto-05",
-            "kind": "narration",
-            "topic": "Le memorie familiari raccontate nell’intervista e il modo in cui si costruisce una narrazione pubblica.",
-            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
-            "clip_ids": [
-              "yt_M-_6kuwXKZ4_335_389_v1"
-            ],
-            "target_words": 220
+            "target_words": 80
           },
           {
             "id": "clip-originale-03",
@@ -144,24 +125,14 @@
             "duration_ms": 50000
           },
           {
-            "id": "contesto-06",
+            "id": "contesto-03",
             "kind": "narration",
             "topic": "Il racconto dell’infanzia e della violenza, senza aggiungere particolari che non compaiono nella clip.",
-            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
             "clip_ids": [
               "yt_M-_6kuwXKZ4_601_651_v1"
             ],
-            "target_words": 220
-          },
-          {
-            "id": "contesto-07",
-            "kind": "narration",
-            "topic": "Il racconto dell’infanzia e della violenza, senza aggiungere particolari che non compaiono nella clip.",
-            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
-            "clip_ids": [
-              "yt_M-_6kuwXKZ4_601_651_v1"
-            ],
-            "target_words": 220
+            "target_words": 80
           },
           {
             "id": "clip-originale-04",
@@ -175,24 +146,14 @@
             "duration_ms": 59000
           },
           {
-            "id": "contesto-08",
+            "id": "contesto-04",
             "kind": "narration",
             "topic": "La versione di Salvo Riina sui rapporti familiari e le domande che la testimonianza lascia aperte.",
-            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
             "clip_ids": [
               "yt_M-_6kuwXKZ4_908_967_v1"
             ],
-            "target_words": 220
-          },
-          {
-            "id": "contesto-09",
-            "kind": "narration",
-            "topic": "La versione di Salvo Riina sui rapporti familiari e le domande che la testimonianza lascia aperte.",
-            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
-            "clip_ids": [
-              "yt_M-_6kuwXKZ4_908_967_v1"
-            ],
-            "target_words": 220
+            "target_words": 80
           },
           {
             "id": "clip-originale-05",
@@ -206,24 +167,14 @@
             "duration_ms": 58000
           },
           {
-            "id": "contesto-10",
+            "id": "contesto-05",
             "kind": "narration",
             "topic": "Una dichiarazione sulla propria famiglia: contestualizzarla come testimonianza personale.",
-            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
             "clip_ids": [
               "yt_M-_6kuwXKZ4_1484_1542_v1"
             ],
-            "target_words": 220
-          },
-          {
-            "id": "contesto-11",
-            "kind": "narration",
-            "topic": "Una dichiarazione sulla propria famiglia: contestualizzarla come testimonianza personale.",
-            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
-            "clip_ids": [
-              "yt_M-_6kuwXKZ4_1484_1542_v1"
-            ],
-            "target_words": 220
+            "target_words": 80
           },
           {
             "id": "clip-originale-06",
@@ -237,24 +188,14 @@
             "duration_ms": 45000
           },
           {
-            "id": "contesto-12",
+            "id": "contesto-06",
             "kind": "narration",
             "topic": "La memoria del luogo e del periodo in cui la famiglia visse sotto pressione.",
-            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
             "clip_ids": [
               "yt_M-_6kuwXKZ4_2034_2079_v1"
             ],
-            "target_words": 220
-          },
-          {
-            "id": "contesto-13",
-            "kind": "narration",
-            "topic": "La memoria del luogo e del periodo in cui la famiglia visse sotto pressione.",
-            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
-            "clip_ids": [
-              "yt_M-_6kuwXKZ4_2034_2079_v1"
-            ],
-            "target_words": 220
+            "target_words": 80
           },
           {
             "id": "clip-originale-07",
@@ -268,24 +209,14 @@
             "duration_ms": 55000
           },
           {
-            "id": "contesto-14",
+            "id": "contesto-07",
             "kind": "narration",
             "topic": "Come l’intervistato descrive il proprio rapporto con il padre: separare ricordo e prova storica.",
-            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
             "clip_ids": [
               "yt_M-_6kuwXKZ4_2462_2517_v1"
             ],
-            "target_words": 220
-          },
-          {
-            "id": "contesto-15",
-            "kind": "narration",
-            "topic": "Come l’intervistato descrive il proprio rapporto con il padre: separare ricordo e prova storica.",
-            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
-            "clip_ids": [
-              "yt_M-_6kuwXKZ4_2462_2517_v1"
-            ],
-            "target_words": 220
+            "target_words": 80
           },
           {
             "id": "clip-originale-08",
@@ -299,31 +230,299 @@
             "duration_ms": 51000
           },
           {
-            "id": "contesto-16",
+            "id": "contesto-08",
             "kind": "narration",
             "topic": "Il confronto tra memoria individuale e ricostruzione giudiziaria, senza equivalenze improprie.",
-            "source_text": "Descrivi con precisione ciò che si sente e chi parla. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
             "clip_ids": [
               "yt_M-_6kuwXKZ4_2685_2736_v1"
             ],
-            "target_words": 220
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "La narrazione sulla prima violenza attribuita a Totò Riina e la sua verifica storica.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_625_685_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-09"
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "La narrazione sulla prima violenza attribuita a Totò Riina e la sua verifica storica.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_625_685_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Capaci e le contestazioni alle letture revisioniste sulla figura di Falcone.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_2267_2327_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-10"
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Capaci e le contestazioni alle letture revisioniste sulla figura di Falcone.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_2267_2327_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Il mito del mafioso ribelle e il rapporto con il sistema di potere.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_375_423_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 48000,
+            "id": "clip-originale-11"
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Il mito del mafioso ribelle e il rapporto con il sistema di potere.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_375_423_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "La sentenza del Maxiprocesso e la reazione di Riina.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_846_906_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-12"
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "La sentenza del Maxiprocesso e la reazione di Riina.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_846_906_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Il confronto tra Gaspare Mutolo e Totò Riina nel racconto d’archivio.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_11_70_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "id": "clip-originale-13"
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Il confronto tra Gaspare Mutolo e Totò Riina nel racconto d’archivio.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_11_70_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "La parabola di Totò Riina dalla normalità alla paranoia.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_6727_6788_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-14"
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "La parabola di Totò Riina dalla normalità alla paranoia.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_6727_6788_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Il sequestro di Giuseppe Di Matteo e le conseguenze sul territorio.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_458_518_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-15"
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Il sequestro di Giuseppe Di Matteo e le conseguenze sul territorio.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa clip e trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_458_518_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Il confronto editoriale sul dare spazio alle parole di un mafioso.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Il confronto editoriale sul dare spazio alle parole di un mafioso.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "Il racconto di Gaspare Mutolo sul suo incontro in carcere con Totò Riina.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_264_324_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
           },
           {
             "id": "contesto-17",
             "kind": "narration",
-            "topic": "Il confronto tra memoria individuale e ricostruzione giudiziaria, senza equivalenze improprie.",
-            "source_text": "Spiega il contesto utile e distingui testimonianza, ipotesi e fatto accertato. Scrivi un segmento autonomo di circa 220 parole in italiano parlato, senza ripetere i passaggi già trattati. Usa come fonte primaria la clip e la trascrizione disponibile. Attribuisci ogni tesi al parlante. Non inventare citazioni, reazioni, fatti, date o dettagli. Contesto editoriale: Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+            "topic": "Il racconto di Gaspare Mutolo sul suo incontro in carcere con Totò Riina.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
             "clip_ids": [
-              "yt_M-_6kuwXKZ4_2685_2736_v1"
+              "yt_FL_tFDGVETE_264_324_v1"
             ],
-            "target_words": 220
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "Mafia-appalti, colletti bianchi e mafia militare.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "Mafia-appalti, colletti bianchi e mafia militare.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Il PM e i riscontri investigativi sulle dichiarazioni contro Riina.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_1345_1404_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "Il PM e i riscontri investigativi sulle dichiarazioni contro Riina.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_1345_1404_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "epilogo-riflessione-01",
+            "kind": "narration",
+            "topic": "Epilogo 1/6 — il peso dei fatti accertati e i limiti di ciò che resta testimonianza.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 1 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su il peso dei fatti accertati e i limiti di ciò che resta testimonianza. Tema: «Salvo Riina racconta la sua famiglia: memoria, versioni e storia». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
+          },
+          {
+            "id": "epilogo-riflessione-02",
+            "kind": "narration",
+            "topic": "Epilogo 2/6 — la memoria pubblica e il modo in cui cambia nel tempo.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 2 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la memoria pubblica e il modo in cui cambia nel tempo. Tema: «Salvo Riina racconta la sua famiglia: memoria, versioni e storia». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
+          },
+          {
+            "id": "epilogo-riflessione-03",
+            "kind": "narration",
+            "topic": "Epilogo 3/6 — la responsabilità delle istituzioni e il valore dei riscontri.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 3 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la responsabilità delle istituzioni e il valore dei riscontri. Tema: «Salvo Riina racconta la sua famiglia: memoria, versioni e storia». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
+          },
+          {
+            "id": "epilogo-riflessione-04",
+            "kind": "narration",
+            "topic": "Epilogo 4/6 — la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 4 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria. Tema: «Salvo Riina racconta la sua famiglia: memoria, versioni e storia». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
+          },
+          {
+            "id": "epilogo-riflessione-05",
+            "kind": "narration",
+            "topic": "Epilogo 5/6 — le conseguenze per la comprensione della criminalità e del potere.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 5 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su le conseguenze per la comprensione della criminalità e del potere. Tema: «Salvo Riina racconta la sua famiglia: memoria, versioni e storia». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
           },
           {
             "id": "epilogo-finale",
             "kind": "outro",
-            "topic": "Epilogo — fatti, versioni e domande aperte",
-            "source_text": "Concludi l’episodio in circa 160 parole: riassumi il filo centrale senza ripetere la cronologia, distingui fatti verificati da testimonianze e opinioni, ricorda i limiti degli estratti e chiudi con una domanda aperta senza insinuazioni.",
-            "target_words": 160
+            "topic": "Epilogo 6/6 — una conclusione autonoma, misurata, con una domanda aperta.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 6 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su una conclusione autonoma, misurata, con una domanda aperta. Tema: «Salvo Riina racconta la sua famiglia: memoria, versioni e storia». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Concludi con misura e una domanda aperta.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 130
           }
         ]
       },
@@ -423,17 +622,64 @@
         "stock_enabled": "enabled",
         "stock_bindings": [
           {
-            "index": 21,
-            "segment_id": "epilogo-finale",
-            "scene_id": "epilogo-finale",
-            "name": "Existing stock end card — clip_081",
+            "index": 19,
+            "segment_id": "epilogo-riflessione-01",
+            "asset_id": "yt_Qjvt-waE_go_12_16_v1",
+            "name": "Interrogatorio Contorno 00 00 12 00 00 16",
             "source": "drive",
-            "drive_link": "https://drive.google.com/file/d/1tju70LYQGn1tMp96-hH-z966RusG5oAf/view?usp=drivesdk",
-            "score": 1,
-            "fallback": false,
             "start_ms": 0,
-            "end_ms": 5000,
-            "stock_pool_slot": false
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 20,
+            "segment_id": "epilogo-riflessione-02",
+            "asset_id": "yt_Qjvt-waE_go_24_28_v1",
+            "name": "Interrogatorio Contorno 00 00 24 00 00 28",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 21,
+            "segment_id": "epilogo-riflessione-03",
+            "asset_id": "yt_Qjvt-waE_go_36_40_v1",
+            "name": "Interrogatorio Contorno 00 00 36 00 00 40",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 22,
+            "segment_id": "epilogo-riflessione-04",
+            "asset_id": "yt_hgLYUlIUM8Y_0_4_v1",
+            "name": "Contorno trasferito 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 23,
+            "segment_id": "epilogo-riflessione-05",
+            "asset_id": "yt_hgLYUlIUM8Y_16_20_v1",
+            "name": "Contorno trasferito 00 00 16 00 00 20",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 24,
+            "segment_id": "epilogo-finale",
+            "asset_id": "yt_hgLYUlIUM8Y_32_36_v1",
+            "name": "Contorno trasferito 00 00 32 00 00 36",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
           }
         ]
       },

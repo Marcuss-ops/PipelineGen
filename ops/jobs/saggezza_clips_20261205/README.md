@@ -104,11 +104,14 @@ rimuovere il marker corrispondente. `index-drive-clip` è idempotente su
 - Pulizia Drive completata: 100 file secondari nel cestino, clip e
   `indice_clip.txt` intatti.
 - Non richiesto e non fatto: commit git (la cartella del job è untracked),
-  trascrizioni Whisper, ingest del backlog storico di 368 video.
-- Snapshot `ops/drive_inventory/latest/` rigenerato dopo la pulizia:
-  **2026-12-05T18:49:18Z**, `ok=true`, 191s. Clips 1031 cartelle / 5356 file /
-  91.4 GB; `Clips/Saggezza` ora contiene solo 2198 `.mp4`, 63 `.txt` e 1 `.py`
-  (0 JSON/SRT). Le 630 clip del batch sono tutte presenti in `clips.json`.
+  trascrizioni Whisper.
+- Backlog storico di 368 video: completato a parte in
+  `ops/jobs/saggezza_clips_backlog_20261205/` (368/368 `INDEXED`).
+- Snapshot `ops/drive_inventory/latest/` rigenerato dopo le pulizie:
+  **2026-12-05T19:56:06Z**, `ok=true`, 119s. Clips 1031 cartelle / 5343 file /
+  91.1 GB (−13 copie duplicate cestinate dal backlog); `Clips/Saggezza`
+  contiene solo `.mp4`, `.txt` e 1 `.py` (0 JSON/SRT). Le 630 clip + le 355
+  attive del backlog sono in `clips.json`.
 
 Per riaprire il job: rimuovere `done.marker`, eventualmente i marker delle
 clip da rifare, e rilanciare `run_index.sh`; poi `verify_batch.py`.
