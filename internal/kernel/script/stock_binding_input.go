@@ -38,6 +38,25 @@ type StockBindingInput struct {
 // the stock resolver needs that distinction to validate a binding that names a
 // segment identity against its position without rejecting every legacy
 // segment-only binding.
+// MarshalJSON keeps "index" absent for a binding that never declared it.
+// Encoding the plain struct always emitted "index":0 (the field has no
+// omitempty, so a legal explicit zero survives), and the next decode then set
+// IndexSet=true. A durable round trip therefore turned an identity-only binding
+// into "explicit position 0", which the stock resolver rejected against the
+// scene position (2026-12-06 validation run). IndexSet, or a non-zero index set
+// programmatically, is the evidence that the position is real.
+func (s StockBindingInput) MarshalJSON() ([]byte, error) {
+	type plain StockBindingInput
+	if s.IndexSet || s.Index != 0 {
+		return json.Marshal(plain(s))
+	}
+	shadow := struct {
+		*plain
+		Index *int `json:"index,omitempty"`
+	}{plain: (*plain)(&s)}
+	return json.Marshal(shadow)
+}
+
 func (s *StockBindingInput) UnmarshalJSON(data []byte) error {
 	type plain StockBindingInput
 	var fields map[string]json.RawMessage

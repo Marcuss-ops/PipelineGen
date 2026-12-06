@@ -115,5 +115,11 @@ Verifica eseguita: `go test ./internal/capabilities/scripts/` (PASS),
 `go test ./internal/capabilities/scripts/finaljob/ ./internal/capabilities/scripts/jobs/`
 (PASS).
 
+Verifica runtime (2026-12-06): un binding con `segment_id` e senza `index` è
+stato rifiutato perché la riserializzazione del round trip aggiungeva
+`"index":0`, che il decode successivo leggeva come posizione esplicita.
+`StockBindingInput.MarshalJSON` ora omette il campo quando non è stato
+dichiarato; test `TestStockBindingInputMarshalKeepsAbsentIndexAbsent`.
+
 ## Note
 
