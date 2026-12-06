@@ -41,6 +41,14 @@ func BuildVoiceoverTTSProvider(
 		log.Warn("voiceover: cfg.Paths.PythonScriptsDir is empty; audioasset.NewProcessor will be called with an empty string (TTS invocation will fail at runtime)")
 	}
 	audioProcessor := audioasset.NewProcessor(cfg.Paths.PythonScriptsDir, log)
+	if whisperPython := strings.TrimSpace(cfg.Paths.WhisperPythonBin); whisperPython != "" {
+		// The Edge sidecar remains on the standard Python runtime, while its
+		// Italian language gate imports faster-whisper from the dedicated ASR
+		// environment configured for the same worker.
+		audioProcessor.SetBridgeEnv(map[string]string{
+			"VELOX_WHISPER_PYTHON": whisperPython,
+		})
+	}
 	requestConcurrency := cfg.Voiceover.MaxConcurrentTTS
 	if requestConcurrency <= 0 {
 		requestConcurrency = audioasset.DefaultTTSRequestConcurrency

@@ -38,14 +38,17 @@ sends quit, waits 5s, then sends SIGKILL if still alive.
 
 import argparse
 import asyncio
+import importlib.util
 import json
 import os
 import queue
 import socket
 import sys
+import subprocess
 import tempfile
 import threading
 import time
+from pathlib import Path
 
 from aiohttp import web
 
@@ -77,6 +80,7 @@ _LANGUAGE_MODEL_POOL_SIZE = max(
 _LANGUAGE_MODEL_POOL: "queue.LifoQueue[object]" = queue.LifoQueue()
 _LANGUAGE_MODEL_SLOTS = threading.BoundedSemaphore(_LANGUAGE_MODEL_POOL_SIZE)
 _LANGUAGE_MODEL_CREATE_LOCK = threading.Lock()
+_WHISPER_SITE_PACKAGES_READY = False
 
 
 def _new_language_model():
@@ -93,6 +97,29 @@ def _new_language_model():
 
 def _borrow_language_model():
     """Take a pooled model, or build one when the pool is still cold."""
+    global _WHISPER_SITE_PACKAGES_READY
+    if not _WHISPER_SITE_PACKAGES_READY:
+        _WHISPER_SITE_PACKAGES_READY = True
+        if importlib.util.find_spec("faster_whisper") is None:
+            whisper_python = os.environ.get("VELOX_WHISPER_PYTHON", "").strip()
+            if whisper_python:
+                try:
+                    completed = subprocess.run(
+                        [
+                            whisper_python,
+                            "-c",
+                            "import site; print(site.getsitepackages()[0])",
+                        ],
+                        check=True,
+                        capture_output=True,
+                        text=True,
+                        timeout=10,
+                    )
+                    site_packages = completed.stdout.strip().splitlines()[-1]
+                    if (Path(site_packages) / "faster_whisper").is_dir():
+                        sys.path.insert(0, site_packages)
+                except (OSError, subprocess.SubprocessError, IndexError):
+                    pass
     try:
         return _LANGUAGE_MODEL_POOL.get_nowait()
     except queue.Empty:
