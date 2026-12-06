@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from edge_tts_bridge.compat import apply_edge_tts_compat
+from edge_tts_bridge.compat import apply_edge_tts_compat, set_request_language
 
 apply_edge_tts_compat()
 
@@ -77,6 +77,7 @@ async def main():
         communicate = Communicate(
             text, voice, boundary=edge_boundary_mode(a.boundary),
             **({"rate": rate} if rate else {}))
+        set_request_language(communicate, lang)
         with open(audio_part, "wb") as audio_fh, \
                 open(meta_part, "w", encoding="utf-8") as meta_fh:
             async for chunk in communicate.stream():

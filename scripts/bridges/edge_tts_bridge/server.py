@@ -49,7 +49,7 @@ import time
 
 from aiohttp import web
 
-from .compat import apply_edge_tts_compat
+from .compat import apply_edge_tts_compat, set_request_language
 
 apply_edge_tts_compat()
 
@@ -272,6 +272,7 @@ async def handle_synthesize(request: web.Request) -> web.Response:
             communicate = Communicate(
                 parsed.text, voice, boundary=edge_boundary_mode(parsed.boundary),
                 **({"rate": parsed.rate} if parsed.rate else {}))
+            set_request_language(communicate, parsed.lang)
             with open(audio_attempt, "wb") as audio_fh, \
                     open(meta_attempt, "w", encoding="utf-8") as meta_fh:
                 async for chunk in communicate.stream():
