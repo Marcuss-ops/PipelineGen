@@ -43,6 +43,32 @@ func TestApplyDurableStockBindingsBindsEpilogueBySegmentID(t *testing.T) {
 	}
 }
 
+// Ticket 11: a verbatim epilogue owns the scene length. The stock window is
+// only the per-placement source, so a 4s window must not truncate 34s of
+// narration (2026-12-06 validation run).
+func TestApplyDurableStockBindingsKeepsVerbatimNarrationOverStockWindow(t *testing.T) {
+	text := strings.Repeat("Questa e una frase completa della narrazione. ", 5)
+	scenes := []Scene{{ID: "epilogo-01", Text: map[Language]string{"it": text}}}
+	req := GenerateRequest{
+		MediaMode:      scriptpkg.MediaModeMixed,
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{
+			SourceTextVerbatim: true,
+			Segments:           []scriptpkg.ScriptSegment{{ID: "epilogo-01", SourceText: text}},
+		},
+		StockBindings: []scriptpkg.StockBindingInput{{
+			SegmentID: "epilogo-01", FolderID: "folder-epilogo", StartMs: 0, EndMs: 4000,
+		}},
+	}
+	if err := applyDurableStockBindings(req, scenes); err != nil {
+		t.Fatalf("bind verbatim epilogue: %v", err)
+	}
+	want := scriptpkg.EstimateSpeechDurationMS(text, 0)
+	if scenes[0].DurationMS != want {
+		t.Fatalf("scene duration = %dms, want the %dms narration estimate", scenes[0].DurationMS, want)
+	}
+}
+
 // The v26 payload named the epilogue but kept index 22. Resolving by identity
 // while dropping the contradiction would hide the defect, so it is an error.
 func TestApplyDurableStockBindingsRejectsStaleIndexForSegmentID(t *testing.T) {

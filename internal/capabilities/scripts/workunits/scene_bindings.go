@@ -90,13 +90,18 @@ func ApplyDurableStockBindings(req contract.GenerateRequest, scenes []contract.S
 		}
 		bound[target] = i
 		scenes[target].Stock = stockBindingFromInput(input)
-		// Stock-only scenes do not receive a clip duration or TTS duration.
-		// Project the editorial window onto the durable Scene now so the
-		// canonical timeline compiler never has to guess (or reject a valid
-		// folder-backed stock scene as duration-less).
-		if scenes[target].DurationMS <= 0 && scenes[target].Stock.DurationMs > 0 {
-			scenes[target].DurationMS = scenes[target].Stock.DurationMs
-			scenes[target].DurationUS = scenes[target].Stock.DurationMs * 1000
+		// Stock-only scenes do not receive a clip duration. The narration is
+		// still the scene's timeline: a 4s stock window under 34s of verbatim
+		// speech must not truncate the epilogue (2026-12-06 validation run).
+		// Only a scene with no derivable speech falls back to the stock window.
+		if scenes[target].DurationMS <= 0 {
+			if narrationMS := stockSceneNarrationMS(req, scenes[target]); narrationMS > 0 {
+				scenes[target].DurationMS = narrationMS
+				scenes[target].DurationUS = narrationMS * 1000
+			} else if scenes[target].Stock.DurationMs > 0 {
+				scenes[target].DurationMS = scenes[target].Stock.DurationMs
+				scenes[target].DurationUS = scenes[target].Stock.DurationMs * 1000
+			}
 		}
 	}
 	if len(bound) != len(req.StockBindings) {
@@ -128,6 +133,25 @@ func ValidateStockBindingsApplied(req contract.GenerateRequest, scenes []contrac
 		}
 	}
 	return nil
+}
+
+// stockSceneNarrationMS returns the deterministic speech span of a verbatim
+// scene, or 0 when the run is generated (no final narration is available yet)
+// or the scene carries no text. It is the one derivation both stock projection
+// paths use, so a stock window can never truncate narration.
+func stockSceneNarrationMS(req contract.GenerateRequest, scene contract.Scene) int64 {
+	if !req.ScriptParams.SourceTextVerbatim {
+		return 0
+	}
+	text := strings.TrimSpace(scene.Text[req.SourceLanguage])
+	if text == "" {
+		for _, candidate := range scene.Text {
+			if text = strings.TrimSpace(candidate); text != "" {
+				break
+			}
+		}
+	}
+	return scriptpkg.EstimateSpeechDurationMS(text, 0)
 }
 
 // stockBindingFromInput is the single projection from the caller's binding
@@ -172,12 +196,17 @@ func ApplyDurableStockBindingToScene(req contract.GenerateRequest, scene *contra
 			continue
 		}
 		scene.Stock = stockBindingFromInput(input)
-		// Stock-only scenes do not receive a clip duration or TTS duration:
-		// project the editorial window before the coordinator computes render
-		// expectations or durations.
-		if scene.DurationMS <= 0 && scene.Stock.DurationMs > 0 {
-			scene.DurationMS = scene.Stock.DurationMs
-			scene.DurationUS = scene.Stock.DurationMs * 1000
+		// Stock-only scenes do not receive a clip duration. As in the batch
+		// projection, verbatim narration owns the scene length; the stock
+		// window is only the per-placement source.
+		if scene.DurationMS <= 0 {
+			if narrationMS := stockSceneNarrationMS(req, *scene); narrationMS > 0 {
+				scene.DurationMS = narrationMS
+				scene.DurationUS = narrationMS * 1000
+			} else if scene.Stock.DurationMs > 0 {
+				scene.DurationMS = scene.Stock.DurationMs
+				scene.DurationUS = scene.Stock.DurationMs * 1000
+			}
 		}
 		return nil
 	}
