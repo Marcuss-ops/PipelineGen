@@ -113,3 +113,12 @@ e
 [`../de_gennaro_contorno_20261204/54-stock-pool-failure-late-publishing.md`](../de_gennaro_contorno_20261204/54-stock-pool-failure-late-publishing.md),
 entrambi chiusi come RESOLVED con la nota esplicita che la selezione Master
 resta aperta. Questo ticket riapre quel residuo con l'evidenza del 2026-12-06.
+
+Verifica runtime (2026-12-06): con il payload
+`ops/jobs/contratti-validazione-20261206/payload.generate.json` il Producer
+instrada ora il pool folder-only al piano stock del final job, ma il Master
+fallisce con `failed to download velox asset
+stockpool:1k8GbV9Jg0X_Yi2VR_4wWAyIQWW1GPyhq: asset not found
+(source=master_asset_bridge)`. È lo stesso residuo del bridge: nessuna
+modifica possibile in `refactored/`. La variante `payload.run.json` usa un
+asset concreto e completa la run.
