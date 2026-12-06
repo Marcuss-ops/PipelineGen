@@ -90,8 +90,9 @@ func TestSubtitlePipeline_SpanishClipItalianTextCompilesItalianASS(t *testing.T)
 	if err != nil {
 		t.Fatalf("Wire: %v", err)
 	}
-	if filepath.Base(artifact.LocalPath) != "clip-1.it.ass" {
-		t.Fatalf("artifact = %q, want clip-1.it.ass", artifact.LocalPath)
+	base := filepath.Base(artifact.LocalPath)
+	if !strings.HasPrefix(base, "clip-1.it.") || !strings.HasSuffix(base, ".ass") {
+		t.Fatalf("artifact = %q, want a content-addressed clip-1.it.<sha>.ass path", base)
 	}
 	content, err := os.ReadFile(artifact.LocalPath)
 	if err != nil {

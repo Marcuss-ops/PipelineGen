@@ -126,16 +126,17 @@ func (c *SubtitleCompiler) Compile(_ context.Context, in localization.SubtitleCo
 	if lang == "" {
 		lang = "und"
 	}
-	// Deterministic per-(clip, language) filename: re-compiling the same plan
-	// idempotently overwrites the same artifact (no hash-in-name churn).
-	localPath := filepath.Join(outDir, fmt.Sprintf("%s.%s.ass", in.ClipID, lang))
+	// Content-addressed filename: a source clip can appear in several scenes
+	// with different speech cues. Keying only by clip/language lets concurrent
+	// compiles overwrite one another between hashing and remote asset upload.
+	sha := digest.SHA256Bytes(contentBytes)
+	localPath := filepath.Join(outDir, fmt.Sprintf("%s.%s.%s.ass", in.ClipID, lang, sha[:16]))
 	// Atomic replace: a retry or a concurrent compile can never expose a
 	// truncated .ass (which reads as "missing [Script Info]") to the validator
 	// or to the renderer.
 	if err := texttracks.WriteASSArtifact(localPath, contentBytes); err != nil {
 		return nil, fmt.Errorf("localization: subtitle compile: write ASS %q: %w", localPath, err)
 	}
-	sha := digest.SHA256Bytes(contentBytes)
 	repaired := false
 	if err := texttracks.ValidateASSFile(localPath, in.ClipDurationMS); err != nil {
 		repaired, err = texttracks.RepairASSFile(localPath, in.StyleHash, in.ClipDurationMS)
