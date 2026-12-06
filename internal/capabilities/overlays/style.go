@@ -2,6 +2,7 @@
 package overlays
 
 import (
+	"encoding/json"
 	"fmt"
 	"strings"
 
@@ -206,6 +207,13 @@ func ApplyOverlayTransitionWindows(params *map[string]any, style *scriptpkg.Over
 	return changed
 }
 
+// plannerDefaultEnterFrames is the entrance the Rust planner stamps on every
+// phrase, image and number item (cascade's certified 8-frame snap). The value
+// is a planner default, not a caller decision: a run-level transition may
+// replace it. Any other value came from animation_directives, which stays the
+// more specific choice, so it is preserved.
+const plannerDefaultEnterFrames = 8
+
 func applyTransitionWindow(params *map[string]any, transition *scriptpkg.OverlayTransitionSpec, key string, explicitZero bool) bool {
 	if transition == nil {
 		return false
@@ -216,11 +224,39 @@ func applyTransitionWindow(params *map[string]any, transition *scriptpkg.Overlay
 	if *params == nil {
 		*params = map[string]any{}
 	}
-	if _, exists := (*params)[key]; exists {
-		return false
+	if existing, exists := (*params)[key]; exists {
+		// Only the planner's entrance default is replaceable. A distinct
+		// entrance (an explicit animation directive) wins, and the planner does
+		// not stamp exits, so an existing exit is always explicit.
+		if key != "enter_frames" || transitionFrames(existing) != plannerDefaultEnterFrames {
+			return false
+		}
 	}
 	(*params)[key] = transition.DurationFrames
 	return true
+}
+
+// transitionFrames reads a motion-window value from a params map. Rust emits
+// JSON numbers (float64); Go-constructed plans may hold ints.
+func transitionFrames(value any) int {
+	switch typed := value.(type) {
+	case float64:
+		return int(typed)
+	case float32:
+		return int(typed)
+	case int:
+		return typed
+	case int64:
+		return int(typed)
+	case json.Number:
+		n, err := typed.Int64()
+		if err != nil {
+			return -1
+		}
+		return int(n)
+	default:
+		return -1
+	}
 }
 
 func applyImageParams(params map[string]any, image *scriptpkg.OverlayImageStyleSpec) {

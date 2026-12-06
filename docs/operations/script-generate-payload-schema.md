@@ -142,7 +142,9 @@ preset's certified entrance, while an explicit zero on `transition_out`
 disables the preset's exit (an in-only overlay). The window is written to the
 renderer's `motion_params.enter_frames`/`exit_frames`, and an item that already
 named its own window through `animation_directives` keeps it: per-item intent is
-more specific than the run-level transition. `preset` names the intent
+more specific than the run-level transition. The planner's certified 8-frame
+entrance default is not intent, so it is replaced by the run-level window on
+plain items and on every segment of a fused chain. `preset` names the intent
 (`fade_in`, `fade_out`, `slide_up`, …); the motion shape still comes from the
 item's certified motion.
 

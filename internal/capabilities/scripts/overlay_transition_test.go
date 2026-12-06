@@ -96,6 +96,28 @@ func TestOverlayTransitionDoesNotOverwriteExplicitWindow(t *testing.T) {
 	}
 }
 
+// TestOverlayTransitionReplacesPlannerDefaultEntrance covers the real plan:
+// the Rust planner stamps enter_frames:8 on every phrase/image/number item,
+// so a run-level transition must replace that default instead of being
+// dropped as if it were an explicit directive.
+func TestOverlayTransitionReplacesPlannerDefaultEntrance(t *testing.T) {
+	items := []capmodel.OverlayItem{{
+		ID: "phrase", SceneID: "s1", Kind: "important_phrase", TemplateID: "IMPORTANT_PHRASE",
+		StartMs: 0, EndMs: 2000,
+		MotionParams: map[string]any{"enter_frames": float64(8)},
+	}}
+	canvas := OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{
+		TransitionIn:  &scriptpkg.OverlayTransitionSpec{Preset: "fade_in", DurationFrames: 12},
+		TransitionOut: &scriptpkg.OverlayTransitionSpec{Preset: "fade_out", DurationFrames: 8},
+	}}
+
+	applyPayloadOverlayStyleToItems(items, canvas)
+
+	if got := items[0].MotionParams["enter_frames"]; got != 12 {
+		t.Fatalf("enter_frames = %v, want 12 (planner default 8 must be replaced)", got)
+	}
+}
+
 // TestOverlayTransitionReachesChainSegments covers fused overlays: the renderer
 // draws each segment, so the window must live on the segment, not only on the
 // container item.
@@ -104,9 +126,11 @@ func TestOverlayTransitionReachesChainSegments(t *testing.T) {
 		ID: "chain", SceneID: "s1", Kind: "image", TemplateID: "image_popup",
 		StartMs: 0, EndMs: 4000,
 	}
+	// The Rust planner stamps enter_frames:8 on every segment it fuses; that
+	// default must not outrank the run-level window.
 	segments := []capmodel.ChainSegment{
-		{Kind: "image", StartUS: 0, DurationUS: 2_000_000, AssetID: "a"},
-		{Kind: "image", StartUS: 2_000_000, DurationUS: 2_000_000, AssetID: "b"},
+		{Kind: "image", StartUS: 0, DurationUS: 2_000_000, AssetID: "a", MotionParams: map[string]any{"enter_frames": float64(8)}},
+		{Kind: "image", StartUS: 2_000_000, DurationUS: 2_000_000, AssetID: "b", MotionParams: map[string]any{"enter_frames": float64(17), "exit_frames": float64(4)}},
 	}
 	item.SetChainSegments(segments)
 	canvas := OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{
@@ -120,9 +144,25 @@ func TestOverlayTransitionReachesChainSegments(t *testing.T) {
 	if !ok || len(got) != 2 {
 		t.Fatalf("segments = %+v, want 2", got)
 	}
-	for index, segment := range got {
-		if segment.MotionParams["enter_frames"] != 10 || segment.MotionParams["exit_frames"] != 6 {
-			t.Fatalf("segment %d motion_params = %+v, want enter 10 / exit 6", index, segment.MotionParams)
-		}
+	if motionFrames(got[0].MotionParams, "enter_frames") != 10 || motionFrames(got[0].MotionParams, "exit_frames") != 6 {
+		t.Fatalf("planner-default segment motion_params = %+v, want enter 10 / exit 6", got[0].MotionParams)
+	}
+	// An explicit animation directive on a segment stays the more specific
+	// choice, exactly like the item-level rule.
+	if motionFrames(got[1].MotionParams, "enter_frames") != 17 || motionFrames(got[1].MotionParams, "exit_frames") != 4 {
+		t.Fatalf("explicit segment motion_params = %+v, want enter 17 / exit 4", got[1].MotionParams)
+	}
+}
+
+// motionFrames reads a frame count from a decoded params map (JSON numbers are
+// float64) or a Go-constructed one (ints).
+func motionFrames(params map[string]any, key string) int {
+	switch value := params[key].(type) {
+	case int:
+		return value
+	case float64:
+		return int(value)
+	default:
+		return -1
 	}
 }
