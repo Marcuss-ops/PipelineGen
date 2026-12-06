@@ -49,6 +49,30 @@ type RemoteFinalJobResult struct {
 	// It is persisted with the receipt so the split survives the run and is
 	// readable from /full without re-running the render.
 	Timing *RemoteFinalJobTiming `json:"timing,omitempty"`
+	// Deliveries is the per-destination outcome reported by the Master. A job
+	// published to several channels gets one entry each; an empty list means
+	// the Master either delivered nothing or predates the field, and then only
+	// the legacy DeliveryStatus aggregate is meaningful.
+	Deliveries []RemoteFinalJobDelivery `json:"deliveries,omitempty"`
+	// PublicationStatus aggregates Deliveries into the one word a caller reads
+	// first: published, partially_published, failed or pending.
+	PublicationStatus string `json:"publication_status,omitempty"`
+}
+
+// RemoteFinalJobDelivery is one destination of a publication. RemoteURL is the
+// platform URL of a published post; ErrorCode is why a blocked channel did not
+// publish, so a retry can target it alone.
+type RemoteFinalJobDelivery struct {
+	DeliveryID    string `json:"delivery_id,omitempty"`
+	DestinationID string `json:"destination_id"`
+	PublicationID string `json:"publication_id,omitempty"`
+	Status        string `json:"status"`
+	RemoteID      string `json:"remote_id,omitempty"`
+	PlatformURL   string `json:"platform_url,omitempty"`
+	AttemptCount  int    `json:"attempt_count,omitempty"`
+	ErrorCode     string `json:"error_code,omitempty"`
+	ErrorMessage  string `json:"error_message,omitempty"`
+	CompletedAt   string `json:"completed_at,omitempty"`
 }
 
 // RemoteFinalJobTiming separates the Master-side phases (queue vs execution)

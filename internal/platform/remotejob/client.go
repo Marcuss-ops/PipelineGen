@@ -39,11 +39,34 @@ type Result struct {
 	DeliveryStatus    string
 	DriveFileID       string
 	ArtifactSizeBytes int64
+	// Deliveries is the per-destination outcome of the job's delivery plan.
+	// A job published to several channels reports one entry each, which is
+	// what lets a caller retry the channel that failed instead of re-rendering
+	// and re-publishing the channels that already succeeded.
+	Deliveries []Delivery
 	// Timing decomposes the wait on the Master clock. Zero fields mean the
 	// Master did not report that phase (or the job never reached it); they are
 	// never inferred from local wall time, because the render outlives any one
 	// attempt and a local clock cannot prove where the time went.
 	Timing Timing
+}
+
+// Delivery is one destination's state inside a job's delivery plan.
+// ErrorCode/ErrorMessage are the only place a blocked channel explains WHY it
+// did not publish, and RemoteURL is the platform URL of a published post.
+type Delivery struct {
+	DeliveryID    string
+	DestinationID string
+	PublicationID string
+	Status        string
+	RemoteID      string
+	RemoteURL     string
+	AttemptCount  int
+	MaxAttempts   int
+	ErrorCode     string
+	ErrorMessage  string
+	UpdatedAt     string
+	CompletedAt   string
 }
 
 // Capabilities is the live runtime inventory returned by the Master.
@@ -135,7 +158,26 @@ type jobEnvelope struct {
 	CompletedAt string `json:"completed_at"`
 	// WorkerTiming is relayed verbatim: the worker owns its phase names, and a
 	// Master that has not implemented the report simply omits the key.
-	WorkerTiming json.RawMessage `json:"worker_timing"`
+	WorkerTiming json.RawMessage   `json:"worker_timing"`
+	Deliveries   []jobDeliveryWire `json:"deliveries"`
+}
+
+// jobDeliveryWire is the Master's per-destination delivery projection. Fields
+// are optional on the wire because a pending destination has neither a remote
+// identity nor an error yet.
+type jobDeliveryWire struct {
+	DeliveryID    string `json:"delivery_id"`
+	DestinationID string `json:"destination_id"`
+	PublicationID string `json:"publication_id"`
+	Status        string `json:"status"`
+	RemoteID      string `json:"remote_id"`
+	RemoteURL     string `json:"remote_url"`
+	AttemptCount  int    `json:"attempt_count"`
+	MaxAttempts   int    `json:"max_attempts"`
+	ErrorCode     string `json:"error_code"`
+	ErrorMessage  string `json:"error_message"`
+	UpdatedAt     string `json:"updated_at"`
+	CompletedAt   string `json:"completed_at"`
 }
 
 // workerTimingWire is the on-the-wire worker report. Durations are integer

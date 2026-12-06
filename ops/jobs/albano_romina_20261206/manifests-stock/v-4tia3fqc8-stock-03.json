@@ -1,0 +1,33 @@
+{
+  "drive_file_id": "1Nib54rCk7Dv3J4IT2MPmDJizwCqFBAbX",
+  "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch — clip 03",
+  "description": "Clip stock senza audio estratto dai primi secondi di «In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch» (canale Tuttoitalia, https://www.youtube.com/watch?v=v_4TiA3fqc8): intervista ad Al Bano a Zurigo, clip 03 della libreria. Materiale di repertorio su Al Bano e Romina Power usato come base visiva della narrazione.",
+  "tags": [
+    "al_bano",
+    "al_bano_romina_power",
+    "clip_03",
+    "clip_stock",
+    "intervista",
+    "romina_power",
+    "stock",
+    "v_4TiA3fqc8",
+    "zurigo"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "albano_romina_power_stock",
+  "local_subdir": "stock/albano_romina_power_stock/v_4TiA3fqc8",
+  "default_filename": "clip_03.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "v_4TiA3fqc8",
+    "source_video_title": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch",
+    "source_channel": "Tuttoitalia",
+    "source_url": "https://www.youtube.com/watch?v=v_4TiA3fqc8",
+    "clip_index": "03",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Albano E Romina",
+    "drive_bytes": "2262437"
+  }
+}

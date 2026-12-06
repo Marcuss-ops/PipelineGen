@@ -73,7 +73,7 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		if ref == "" {
 			ref = fmt.Sprintf("items[%d]", i)
 		}
-		out = append(out, segmentBudgetFindings(ref, item.Model, item.ScriptParams.Segments, true)...)
+		out = append(out, segmentBudgetFindings(ref, item.Model, item.ScriptParams.Segments, item.ScriptParams.SourceTextVerbatim, true)...)
 		out = append(out, stockBindingErrors(item, ref)...)
 	}
 	return out
@@ -135,7 +135,7 @@ func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefr
 			out = append(out, fmt.Sprintf("%s: TARGET_WORDS_WIDE: target_words=%d is more than twice the %d supplied segment words", ref, item.ScriptParams.TargetWords, words))
 		}
 	}
-	out = append(out, segmentBudgetWarnings(ref, item.Model, item.ScriptParams.Segments)...)
+	out = append(out, segmentBudgetWarnings(ref, item.Model, item.ScriptParams.Segments, item.ScriptParams.SourceTextVerbatim)...)
 	return out
 }
 
@@ -147,8 +147,8 @@ func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefr
 // because the recorded corpus contains many valid historical payloads with the
 // same shape; the operator sees the risk before submit without the linter
 // rejecting the archive.
-func segmentBudgetWarnings(ref, model string, segments []scriptpkg.ScriptSegment) []string {
-	return segmentBudgetFindings(ref, model, segments, false)
+func segmentBudgetWarnings(ref, model string, segments []scriptpkg.ScriptSegment, verbatim bool) []string {
+	return segmentBudgetFindings(ref, model, segments, verbatim, false)
 }
 
 // segmentBudgetFindings is the ONE budget check. submission=false is the
@@ -158,7 +158,15 @@ func segmentBudgetWarnings(ref, model string, segments []scriptpkg.ScriptSegment
 // Both bands share the 220-word comfort ceiling and the target < 60 exemption;
 // submission additionally skips the contract's exempt segments (authored intro
 // copy and no-voiceover cutaways), which own no narration budget at all.
-func segmentBudgetFindings(ref, model string, segments []scriptpkg.ScriptSegment, submission bool) []string {
+//
+// verbatim marks script_params.source_text_verbatim: the narration is authored
+// prose and the generator is never called, so the 220-word ceiling — a bound on
+// what a small local model holds together — describes a budget the run does not
+// have. A 500-word authored scene is not a model risk, and refusing it made the
+// only long-form verbatim payload shape unsubmittable. The min/target window
+// checks stay in force for both shapes: they predict the run's own word-count
+// verdict, which verbatim still applies to its authored text.
+func segmentBudgetFindings(ref, model string, segments []scriptpkg.ScriptSegment, verbatim, submission bool) []string {
 	if !isSmallLocalModel(model) {
 		return nil
 	}
@@ -189,7 +197,7 @@ func segmentBudgetFindings(ref, model string, segments []scriptpkg.ScriptSegment
 				out = append(out, fmt.Sprintf("%s: SEGMENT_BOUNDS_TOO_TIGHT: segment %q target=%d min=%d max=%d (min=%.0f%% of target); leave at least a 30%% margin or omit min_words", ref, id, target, segment.MinWords, segment.MaxWords, ratio*100))
 			}
 		}
-		if target > 220 {
+		if target > 220 && !verbatim {
 			out = append(out, fmt.Sprintf("%s: SEGMENT_TARGET_TOO_LARGE: segment %q target=%d exceeds the small-model comfort ceiling 220", ref, id, target))
 		}
 	}

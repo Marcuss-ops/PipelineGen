@@ -164,6 +164,7 @@ type Canvas struct {
 	MapsOnly                 bool              `json:"maps_only"`
 	LightLeakOnClipStart     bool              `json:"light_leak_on_clip_start,omitempty"`
 	LightLeakOnOverlayStart  bool              `json:"light_leak_on_overlay_start,omitempty"`
+	LightLeakOnOverlayEnd    bool              `json:"light_leak_on_overlay_end,omitempty"`
 	// EditorialBulletStyles pins the font and entrance motion of individual
 	// editorial bullets. A scene keeps at most one bullet, so scene_id is the
 	// bullet identity; the compiler rejects an unknown or duplicated scene.

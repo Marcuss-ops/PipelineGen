@@ -150,6 +150,34 @@ func TestSubmissionErrorsPinsTheSmallModelTargetCeiling(t *testing.T) {
 	}
 }
 
+// Authored narration (script_params.source_text_verbatim) never reaches the
+// local model, so the 220-word comfort ceiling — a bound on generated text —
+// must not refuse it. The 500-word scenes of the 2026-12-06 Albano/Romina
+// payload were blocked by it while the generator was disabled by contract.
+// The same shape without verbatim stays refused, and the word-count window
+// keeps applying to authored text because the run still judges it.
+func TestSubmissionErrorsExemptsVerbatimScenesFromTheTargetCeiling(t *testing.T) {
+	verbatim := func() *scriptpkg.GenerationEnvelopeV2 {
+		env := wordBudgetEnvelope("gemma4:e4b", scriptpkg.ScriptSegment{
+			ID: "scene-1-incontro", Kind: "narration", TargetWords: 478,
+		})
+		env.Items[0].ScriptParams.SourceTextVerbatim = true
+		return env
+	}
+	if errs := SubmissionErrors(verbatim()); len(errs) != 0 {
+		t.Fatalf("verbatim narration must not be measured against the model ceiling: %v", errs)
+	}
+	if warnings := SemanticWarnings(verbatim()); len(warnings) != 0 {
+		t.Fatalf("verbatim narration must not warn about the model ceiling: %v", warnings)
+	}
+	generated := wordBudgetEnvelope("gemma4:e4b", scriptpkg.ScriptSegment{
+		ID: "scene-1-incontro", Kind: "narration", TargetWords: 478,
+	})
+	if errs := SubmissionErrors(generated); len(errs) != 1 || !strings.Contains(errs[0], "SEGMENT_TARGET_TOO_LARGE") {
+		t.Fatalf("generated narration must still be refused: %v", errs)
+	}
+}
+
 func TestSemanticWarningsIgnoresNonSmallModel(t *testing.T) {
 	env := wordBudgetEnvelope("qwen2.5:32b",
 		scriptpkg.ScriptSegment{ID: "contesto-01", TargetWords: 70, MinWords: 65, MaxWords: 80},

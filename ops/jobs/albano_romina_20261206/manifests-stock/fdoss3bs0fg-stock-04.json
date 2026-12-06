@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1pti_wVHQQJk6xULjT4kLgst9MzDDw0IA",
+  "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) — clip 04",
+  "description": "Clip stock senza audio estratto dai primi secondi di «Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982)» (canale AlBanoVEVO, https://www.youtube.com/watch?v=FDoSs3bS0Fg): esibizione televisiva di Tu soltanto tu, clip 04 della libreria. Materiale di repertorio su Al Bano e Romina Power usato come base visiva della narrazione.",
+  "tags": [
+    "FDoSs3bS0Fg",
+    "al_bano",
+    "al_bano_romina_power",
+    "clip_04",
+    "clip_stock",
+    "romina_power",
+    "stock",
+    "tu_soltanto_tu"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "albano_romina_power_stock",
+  "local_subdir": "stock/albano_romina_power_stock/FDoSs3bS0Fg",
+  "default_filename": "clip_04.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "FDoSs3bS0Fg",
+    "source_video_title": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982)",
+    "source_channel": "AlBanoVEVO",
+    "source_url": "https://www.youtube.com/watch?v=FDoSs3bS0Fg",
+    "clip_index": "04",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Albano E Romina",
+    "drive_bytes": "2061284"
+  }
+}

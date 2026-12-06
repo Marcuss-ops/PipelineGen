@@ -77,6 +77,16 @@ func TestClipStartSFXValidationFailsClosed(t *testing.T) {
 			},
 			want: "gain_db",
 		},
+		{
+			name: "duration above the entrance cap",
+			item: GenerationItemV2{
+				Source: SourceSpec{ClipIDs: []string{"clip-a"}},
+				Audio: AudioOutputConfig{ClipStartSoundEffects: []ClipStartSoundEffectIntent{{
+					ClipID: "clip-a", AssetID: "whoosh1", DurationMS: ptrInt64(MaxEntranceSFXDurationMS + 1),
+				}}},
+			},
+			want: "duration_ms",
+		},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -111,3 +121,5 @@ func TestClipStartSFXJSONRoundTripPreservesDefaults(t *testing.T) {
 }
 
 func ptrFloat64(value float64) *float64 { return &value }
+
+func ptrInt64(value int64) *int64 { return &value }

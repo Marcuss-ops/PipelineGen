@@ -42,6 +42,9 @@ func withOuterTiming(inner, outer jobEnvelope) jobEnvelope {
 	if inner.ArtifactSizeBytes == 0 {
 		inner.ArtifactSizeBytes = outer.ArtifactSizeBytes
 	}
+	if len(inner.Deliveries) == 0 {
+		inner.Deliveries = outer.Deliveries
+	}
 	return inner
 }
 
@@ -164,7 +167,34 @@ func resultFrom(jobID string, state jobEnvelope) Result {
 	if artifact.SizeBytes == 0 {
 		artifact.SizeBytes = state.ArtifactSizeBytes
 	}
-	return Result{JobID: jobID, Status: state.Status, DispatchStatus: state.DispatchStatus, WorkerID: state.WorkerID, ArtifactURL: artifact.URL, SHA256: artifact.SHA256, DeliveryStatus: artifact.DeliveryStatus, DriveFileID: artifact.DriveFileID, ArtifactSizeBytes: artifact.SizeBytes, Timing: timingFromState(state)}
+	return Result{JobID: jobID, Status: state.Status, DispatchStatus: state.DispatchStatus, WorkerID: state.WorkerID, ArtifactURL: artifact.URL, SHA256: artifact.SHA256, DeliveryStatus: artifact.DeliveryStatus, DriveFileID: artifact.DriveFileID, ArtifactSizeBytes: artifact.SizeBytes, Deliveries: deliveriesFrom(state.Deliveries), Timing: timingFromState(state)}
+}
+
+// deliveriesFrom projects the Master's per-destination list. A Master that
+// predates the field returns none, and the caller then keeps reporting only the
+// legacy aggregate delivery_status.
+func deliveriesFrom(wire []jobDeliveryWire) []Delivery {
+	if len(wire) == 0 {
+		return nil
+	}
+	deliveries := make([]Delivery, 0, len(wire))
+	for _, item := range wire {
+		deliveries = append(deliveries, Delivery{
+			DeliveryID:    item.DeliveryID,
+			DestinationID: item.DestinationID,
+			PublicationID: item.PublicationID,
+			Status:        item.Status,
+			RemoteID:      item.RemoteID,
+			RemoteURL:     item.RemoteURL,
+			AttemptCount:  item.AttemptCount,
+			MaxAttempts:   item.MaxAttempts,
+			ErrorCode:     item.ErrorCode,
+			ErrorMessage:  item.ErrorMessage,
+			UpdatedAt:     item.UpdatedAt,
+			CompletedAt:   item.CompletedAt,
+		})
+	}
+	return deliveries
 }
 
 func remoteJobStillPrefetching(dispatchStatus string) bool {

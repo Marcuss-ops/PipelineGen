@@ -34,6 +34,7 @@ type Request struct {
 	EntityCaptionMotions          []string                                       `json:"entity_caption_motions,omitempty"`
 	RandomLightLeakOnClipStart    bool                                           `json:"random_light_leak_on_clip_start,omitempty"`
 	RandomLightLeakOnOverlayStart bool                                           `json:"random_light_leak_on_overlay_start,omitempty"`
+	RandomLightLeakOnOverlayEnd   bool                                           `json:"random_light_leak_on_overlay_end,omitempty"`
 	RandomImageEffects            bool                                           `json:"random_image_effects,omitempty"`
 	OverlayCategories             map[scriptpkg.OverlayCategory]scriptpkg.Toggle `json:"overlay_categories,omitempty"`
 	OverlayImages                 []scriptpkg.OverlayImageAsset                  `json:"overlay_images,omitempty"`

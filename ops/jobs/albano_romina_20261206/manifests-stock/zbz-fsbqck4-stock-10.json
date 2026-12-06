@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1AhzcfA9y-4RS2IK8ji1ELSfu2mr_KTv2",
+  "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) — clip 10",
+  "description": "Clip stock senza audio estratto dai primi secondi di «Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982)» (canale AlBanoVEVO, https://www.youtube.com/watch?v=zbZ-fSBqCK4): esibizione televisiva di Sharazan, clip 10 della libreria. Materiale di repertorio su Al Bano e Romina Power usato come base visiva della narrazione.",
+  "tags": [
+    "al_bano",
+    "al_bano_romina_power",
+    "clip_10",
+    "clip_stock",
+    "romina_power",
+    "sharazan",
+    "stock",
+    "zbZ-fSBqCK4"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "albano_romina_power_stock",
+  "local_subdir": "stock/albano_romina_power_stock/zbZ-fSBqCK4",
+  "default_filename": "clip_10.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "zbZ-fSBqCK4",
+    "source_video_title": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982)",
+    "source_channel": "AlBanoVEVO",
+    "source_url": "https://www.youtube.com/watch?v=zbZ-fSBqCK4",
+    "clip_index": "10",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Albano E Romina",
+    "drive_bytes": "1549826"
+  }
+}

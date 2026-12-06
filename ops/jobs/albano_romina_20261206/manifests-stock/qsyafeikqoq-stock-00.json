@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1xoZLV5JVxsE6G5XOHp2tkkKF0YrhpyZb",
+  "name": "AL BANO: «ROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE» (4 di 4) — clip 00",
+  "description": "Clip stock senza audio estratto dai primi secondi di «AL BANO: «ROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE» (4 di 4)» (canale Franco Bagnasco, https://www.youtube.com/watch?v=QSYafEIkQOQ): intervista ad Al Bano sul rapporto con Romina Power, clip 00 della libreria. Materiale di repertorio su Al Bano e Romina Power usato come base visiva della narrazione.",
+  "tags": [
+    "QSYafEIkQOQ",
+    "al_bano",
+    "al_bano_romina_power",
+    "clip_00",
+    "clip_stock",
+    "intervista",
+    "romina_power",
+    "stock"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "albano_romina_power_stock",
+  "local_subdir": "stock/albano_romina_power_stock/QSYafEIkQOQ",
+  "default_filename": "clip_00.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "QSYafEIkQOQ",
+    "source_video_title": "AL BANO: «ROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE» (4 di 4)",
+    "source_channel": "Franco Bagnasco",
+    "source_url": "https://www.youtube.com/watch?v=QSYafEIkQOQ",
+    "clip_index": "00",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Albano E Romina",
+    "drive_bytes": "1603309"
+  }
+}

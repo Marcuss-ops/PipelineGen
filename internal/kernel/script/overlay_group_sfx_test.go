@@ -12,6 +12,8 @@ func TestValidateOverlayGroupSFX(t *testing.T) {
 		want string
 	}{
 		{"valid policies", `{"images":{"mode":"fixed","asset_id":"asset","gain_db":-16,"duration_ms":250},"phrases":{"mode":"random","family":"transition"},"default":{"mode":"none"}}`, ""},
+		{"cue at the entrance cap", `{"maps":{"mode":"fixed","asset_id":"asset","duration_ms":300}}`, ""},
+		{"cue above the entrance cap", `{"maps":{"mode":"fixed","asset_id":"asset","duration_ms":301}}`, "duration_ms must be"},
 		{"unknown group", `{"mapz":{"mode":"none"}}`, "unsupported group"},
 		{"unknown mode", `{"maps":{"mode":"auto"}}`, "mode must be none, random, or fixed"},
 		{"fixed requires id", `{"maps":{"mode":"fixed"}}`, "asset_id is required"},

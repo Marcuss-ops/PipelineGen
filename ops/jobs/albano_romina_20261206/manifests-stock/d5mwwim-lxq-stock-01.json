@@ -1,0 +1,33 @@
+{
+  "drive_file_id": "1gfDvSigjAMgePaPxZZpaVI-Jq-w1g3UZ",
+  "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi — clip 01",
+  "description": "Clip stock senza audio estratto dai primi secondi di «Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi» (canale La7, https://www.youtube.com/watch?v=D5mWWim_LXQ): intervista televisiva ad Albano Carrisi, clip 01 della libreria. Materiale di repertorio su Al Bano e Romina Power usato come base visiva della narrazione.",
+  "tags": [
+    "D5mWWim_LXQ",
+    "al_bano",
+    "al_bano_romina_power",
+    "clip_01",
+    "clip_stock",
+    "intervista",
+    "la7",
+    "romina_power",
+    "stock"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "albano_romina_power_stock",
+  "local_subdir": "stock/albano_romina_power_stock/D5mWWim_LXQ",
+  "default_filename": "clip_01.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "D5mWWim_LXQ",
+    "source_video_title": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi",
+    "source_channel": "La7",
+    "source_url": "https://www.youtube.com/watch?v=D5mWWim_LXQ",
+    "clip_index": "01",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Albano E Romina",
+    "drive_bytes": "2027544"
+  }
+}

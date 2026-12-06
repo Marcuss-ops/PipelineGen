@@ -628,6 +628,23 @@ func TestBuildGenerateRequest_MapsOverlayStartLightLeak(t *testing.T) {
 	}
 }
 
+// TestBuildGenerateRequest_MapsOverlayEndLightLeak is the exit twin of the
+// overlay-start flag: the payload can close each overlay on a light-leak
+// transition instead of only opening on one.
+func TestBuildGenerateRequest_MapsOverlayEndLightLeak(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"leak-end","project":"leak-end","language":"it","source":{"type":"text","topic":"topic"},"random_light_leak_on_overlay_end":true}]}`), &env); err != nil {
+		t.Fatal(err)
+	}
+	got, err := BuildGenerateRequest(&env, "overlay-leak-end-key")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !got.RandomLightLeakOnOverlayEnd {
+		t.Fatal("overlay-end light-leak option was dropped from the payload")
+	}
+}
+
 // TestBuildGenerateRequest_MapsSegmentedBackgroundMusic certifies that
 // multiple segmented BGM layers (disjoint windows with end_ms / end)
 // survive the builder untouched.
@@ -1099,5 +1116,161 @@ func TestBuildGenerateRequest_PreservesExplicitDriveSubfolder(t *testing.T) {
 	}
 	if got.Render.DriveSubfolderName != "operator-folder" {
 		t.Fatalf("explicit folder was rewritten to %q", got.Render.DriveSubfolderName)
+	}
+}
+
+const publishingBuilderItem = `{"title":"La storia di Roma","language":"it","source":{"type":"text","topic":"topic"}}`
+
+// The publishing selection belongs to the run (one composite, one delivery per
+// destination), so it must reach the durable request intact and by value.
+func TestBuildGenerateRequestPropagatesPublishingIntent(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	raw := `{"version":2,"final_job":true,
+		"publishing_targets":[{"workspace_id":5,"platform":"youtube","channel_name":"Storie Italiane"},{"destination_id":"extdst_documentari"}],
+		"publication_metadata":{"title":"La storia di Roma","description":"Documentario","privacy":"public","tags":["storia","roma"]},
+		"items":[` + publishingBuilderItem + `]}`
+	if err := json.Unmarshal([]byte(raw), &env); err != nil {
+		t.Fatal(err)
+	}
+	got, err := BuildGenerateRequest(&env, "publishing-run")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got.PublishingTargets) != 2 {
+		t.Fatalf("publishing targets = %+v", got.PublishingTargets)
+	}
+	if got.PublishingTargets[0].ChannelName != "Storie Italiane" || got.PublishingTargets[1].DestinationID != "extdst_documentari" {
+		t.Fatalf("publishing targets = %+v, want payload order preserved", got.PublishingTargets)
+	}
+	if got.PublicationMetadata == nil || got.PublicationMetadata.Privacy != "public" || len(got.PublicationMetadata.Tags) != 2 {
+		t.Fatalf("publication metadata = %+v", got.PublicationMetadata)
+	}
+
+	got.PublishingTargets[0].ChannelName = "mutated"
+	got.PublicationMetadata.Tags[0] = "mutated"
+	if env.PublishingTargets[0].ChannelName != "Storie Italiane" {
+		t.Fatal("runtime request aliases the envelope publishing targets")
+	}
+	if env.PublicationMetadata.Tags[0] != "storia" {
+		t.Fatal("runtime request aliases the envelope publication metadata")
+	}
+}
+
+// A target without final_job describes a composite nobody renders: the Master
+// owns the final video, so the local lane would never produce a file to publish.
+func TestBuildGenerateRequestRejectsPublishingTargetWithoutFinalJob(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	raw := `{"version":2,"publishing_targets":[{"destination_id":"extdst_x"}],"items":[` + publishingBuilderItem + `]}`
+	if err := json.Unmarshal([]byte(raw), &env); err != nil {
+		t.Fatal(err)
+	}
+	_, err := BuildGenerateRequest(&env, "no-final-job")
+	if err == nil || !strings.Contains(err.Error(), "requires final_job=true") {
+		t.Fatalf("error = %v, want the final_job requirement", err)
+	}
+}
+
+// One destination is delivered once. Both the opaque id and the human
+// selection must be deduplicated, because either one names one channel.
+func TestBuildGenerateRequestRejectsDuplicatePublishingTargets(t *testing.T) {
+	for name, targets := range map[string]string{
+		"same destination": `[{"destination_id":"extdst_x"},{"destination_id":" EXTDST_X "}]`,
+		"same channel":     `[{"workspace_id":5,"platform":"youtube","channel_name":"Storie"},{"workspace_id":5,"channel_name":"storie"}]`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			var env scriptpkg.GenerationEnvelopeV2
+			raw := `{"version":2,"final_job":true,"publishing_targets":` + targets + `,"items":[` + publishingBuilderItem + `]}`
+			if err := json.Unmarshal([]byte(raw), &env); err != nil {
+				t.Fatal(err)
+			}
+			_, err := BuildGenerateRequest(&env, "duplicates")
+			if err == nil || !strings.Contains(err.Error(), "duplicates") {
+				t.Fatalf("error = %v, want the duplicate rule", err)
+			}
+		})
+	}
+}
+
+func TestBuildGenerateRequestRejectsUnlocatablePublishingTarget(t *testing.T) {
+	for name, targets := range map[string]string{
+		"nothing":        `[{}]`,
+		"name only":      `[{"channel_name":"Storie Italiane"}]`,
+		"workspace only": `[{"workspace_id":5}]`,
+		"zero workspace": `[{"workspace_id":0,"channel_name":"Storie Italiane"}]`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			var env scriptpkg.GenerationEnvelopeV2
+			raw := `{"version":2,"final_job":true,"publishing_targets":` + targets + `,"items":[` + publishingBuilderItem + `]}`
+			if err := json.Unmarshal([]byte(raw), &env); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := BuildGenerateRequest(&env, "unlocatable"); err == nil {
+				t.Fatal("a target with no destination and no resolvable selection was accepted")
+			}
+		})
+	}
+}
+
+func TestBuildGenerateRequestRejectsUnsupportedPublishingPlatform(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	raw := `{"version":2,"final_job":true,"publishing_targets":[{"workspace_id":5,"platform":"tiktok","channel_name":"Storie"}],"items":[` + publishingBuilderItem + `]}`
+	if err := json.Unmarshal([]byte(raw), &env); err != nil {
+		t.Fatal(err)
+	}
+	_, err := BuildGenerateRequest(&env, "platform")
+	if err == nil || !strings.Contains(err.Error(), "not served by the publishing catalog") {
+		t.Fatalf("error = %v, want the platform rule", err)
+	}
+}
+
+// The provider's limits are enforced here, before a render is paid for.
+func TestBuildGenerateRequestRejectsInvalidPublicationMetadata(t *testing.T) {
+	cases := map[string]struct{ metadata, want string }{
+		"privacy":     {`{"title":"t","privacy":"secret"}`, "privacy must be one of"},
+		"title":       {`{"title":"` + strings.Repeat("a", 101) + `"}`, "at most 100 characters"},
+		"description": {`{"title":"t","description":"` + strings.Repeat("a", 5001) + `"}`, "at most 5000 characters"},
+		"tags":        {`{"title":"t","tags":["` + strings.Repeat("a", 501) + `"]}`, "at most 500 characters"},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			var env scriptpkg.GenerationEnvelopeV2
+			raw := `{"version":2,"final_job":true,"publishing_targets":[{"destination_id":"extdst_x"}],"publication_metadata":` + tc.metadata + `,"items":[` + publishingBuilderItem + `]}`
+			if err := json.Unmarshal([]byte(raw), &env); err != nil {
+				t.Fatal(err)
+			}
+			_, err := BuildGenerateRequest(&env, "metadata")
+			if err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Fatalf("error = %v, want %q", err, tc.want)
+			}
+		})
+	}
+}
+
+// Metadata without a destination is a mistake, not a harmless extra: it would
+// describe a publication the run never asked for.
+func TestBuildGenerateRequestRejectsMetadataWithoutTargets(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	raw := `{"version":2,"final_job":true,"publication_metadata":{"title":"t"},"items":[` + publishingBuilderItem + `]}`
+	if err := json.Unmarshal([]byte(raw), &env); err != nil {
+		t.Fatal(err)
+	}
+	_, err := BuildGenerateRequest(&env, "orphan-metadata")
+	if err == nil || !strings.Contains(err.Error(), "requires at least one publishing_target") {
+		t.Fatalf("error = %v, want the orphan metadata rule", err)
+	}
+}
+
+// YouTube rejects a titleless upload only after the render completed, so a run
+// with neither a metadata title nor its own title cannot publish.
+func TestBuildGenerateRequestRequiresATitleWhenPublishing(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	raw := `{"version":2,"final_job":true,"publishing_targets":[{"destination_id":"extdst_x"}],
+		"items":[{"language":"it","source":{"type":"text","topic":"topic"}}]}`
+	if err := json.Unmarshal([]byte(raw), &env); err != nil {
+		t.Fatal(err)
+	}
+	_, err := BuildGenerateRequest(&env, "no-title")
+	if err == nil || !strings.Contains(err.Error(), "publication_metadata.title") {
+		t.Fatalf("error = %v, want the title requirement", err)
 	}
 }

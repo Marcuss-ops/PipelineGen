@@ -1,0 +1,145 @@
+{
+  "clips": [
+    {
+      "file": "donald_trump_jr_01.mp4",
+      "ok": true,
+      "bytes": 1265245,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_02.mp4",
+      "ok": true,
+      "bytes": 705997,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_03.mp4",
+      "ok": true,
+      "bytes": 1143435,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_04.mp4",
+      "ok": true,
+      "bytes": 1828768,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_05.mp4",
+      "ok": true,
+      "bytes": 545942,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_06.mp4",
+      "ok": true,
+      "bytes": 1102138,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_07.mp4",
+      "ok": true,
+      "bytes": 935463,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_08.mp4",
+      "ok": true,
+      "bytes": 806315,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_09.mp4",
+      "ok": true,
+      "bytes": 576799,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_10.mp4",
+      "ok": true,
+      "bytes": 1428104,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_11.mp4",
+      "ok": true,
+      "bytes": 559349,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_12.mp4",
+      "ok": true,
+      "bytes": 865194,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_13.mp4",
+      "ok": true,
+      "bytes": 927058,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_14.mp4",
+      "ok": true,
+      "bytes": 702277,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_15.mp4",
+      "ok": true,
+      "bytes": 1603219,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_16.mp4",
+      "ok": true,
+      "bytes": 497269,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_17.mp4",
+      "ok": true,
+      "bytes": 541613,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_18.mp4",
+      "ok": true,
+      "bytes": 634408,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_19.mp4",
+      "ok": true,
+      "bytes": 709735,
+      "duration": 5.0,
+      "failed": []
+    },
+    {
+      "file": "donald_trump_jr_20.mp4",
+      "ok": true,
+      "bytes": 3518490,
+      "duration": 5.0,
+      "failed": []
+    }
+  ],
+  "failed": 0
+}

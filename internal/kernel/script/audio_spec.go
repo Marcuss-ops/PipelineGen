@@ -160,6 +160,11 @@ type BackgroundMusicIntent struct {
 const (
 	DefaultClipStartSFXDurationMS int64   = 250
 	DefaultClipStartSFXGainDB     float64 = -6
+	// MaxEntranceSFXDurationMS caps every entrance cue — clip start, overlay
+	// entrance/exit and overlay-group cue. An entrance accent is a short hit
+	// on the cut, not a bed: a longer tail would run under the spoken line and
+	// read as part of the mix instead of the edit.
+	MaxEntranceSFXDurationMS int64 = 300
 )
 
 // ClipStartSoundEffectIntent pins one chosen effect at the start of a named
@@ -197,8 +202,8 @@ func (s *ClipStartSoundEffectIntent) Validate() error {
 			return fmt.Errorf("gain_db must be between -96 and 24")
 		}
 	}
-	if s.DurationMS != nil && (*s.DurationMS <= 0 || *s.DurationMS > 60_000) {
-		return fmt.Errorf("duration_ms must be greater than 0 and at most 60000")
+	if s.DurationMS != nil && (*s.DurationMS <= 0 || *s.DurationMS > MaxEntranceSFXDurationMS) {
+		return fmt.Errorf("duration_ms must be greater than 0 and at most %d", MaxEntranceSFXDurationMS)
 	}
 	return nil
 }

@@ -101,7 +101,62 @@ func finalJobResult(jobID string, remote remotejob.Result) scriptgen.RemoteFinal
 	if id == "" {
 		id = strings.TrimSpace(jobID)
 	}
-	return scriptgen.RemoteFinalJobResult{JobID: id, Status: remote.Status, WorkerID: remote.WorkerID, ArtifactURL: remote.ArtifactURL, DeliveryStatus: remote.DeliveryStatus, DriveFileID: remote.DriveFileID, ArtifactSizeBytes: remote.ArtifactSizeBytes, SHA256: remote.SHA256, ReportOwner: scriptgen.FinalJobReportOwner, Timing: finalJobTiming(remote.Timing)}
+	deliveries := finalJobDeliveries(remote)
+	return scriptgen.RemoteFinalJobResult{JobID: id, Status: remote.Status, WorkerID: remote.WorkerID, ArtifactURL: remote.ArtifactURL, DeliveryStatus: remote.DeliveryStatus, DriveFileID: remote.DriveFileID, ArtifactSizeBytes: remote.ArtifactSizeBytes, SHA256: remote.SHA256, ReportOwner: scriptgen.FinalJobReportOwner, Timing: finalJobTiming(remote.Timing), Deliveries: deliveries, PublicationStatus: finalJobPublicationStatus(deliveries)}
+}
+
+// finalJobDeliveries projects the Master's per-destination list onto the durable
+// receipt. The receipt is what a caller reads after the run, so a channel that
+// published keeps its platform URL while a blocked one keeps the reason.
+func finalJobDeliveries(remote remotejob.Result) []scriptgen.RemoteFinalJobDelivery {
+	if len(remote.Deliveries) == 0 {
+		return nil
+	}
+	deliveries := make([]scriptgen.RemoteFinalJobDelivery, 0, len(remote.Deliveries))
+	for _, delivery := range remote.Deliveries {
+		deliveries = append(deliveries, scriptgen.RemoteFinalJobDelivery{
+			DeliveryID:    strings.TrimSpace(delivery.DeliveryID),
+			DestinationID: strings.TrimSpace(delivery.DestinationID),
+			PublicationID: strings.TrimSpace(delivery.PublicationID),
+			Status:        strings.ToUpper(strings.TrimSpace(delivery.Status)),
+			RemoteID:      strings.TrimSpace(delivery.RemoteID),
+			PlatformURL:   strings.TrimSpace(delivery.RemoteURL),
+			AttemptCount:  delivery.AttemptCount,
+			ErrorCode:     strings.TrimSpace(delivery.ErrorCode),
+			ErrorMessage:  strings.TrimSpace(delivery.ErrorMessage),
+			CompletedAt:   strings.TrimSpace(delivery.CompletedAt),
+		})
+	}
+	return deliveries
+}
+
+// finalJobPublicationStatus collapses the per-destination outcomes into the one
+// word a caller reads first. "Partially" is a distinct outcome on purpose: the
+// run succeeded and one channel is missing, which must be retried per channel
+// and not confused with a total failure.
+func finalJobPublicationStatus(deliveries []scriptgen.RemoteFinalJobDelivery) string {
+	if len(deliveries) == 0 {
+		return ""
+	}
+	succeeded, failed := 0, 0
+	for _, delivery := range deliveries {
+		switch strings.ToUpper(strings.TrimSpace(delivery.Status)) {
+		case "SUCCEEDED":
+			succeeded++
+		case "FAILED", "BLOCKED_AUTH", "CANCELLED":
+			failed++
+		}
+	}
+	switch {
+	case succeeded == len(deliveries):
+		return "published"
+	case succeeded > 0:
+		return "partially_published"
+	case failed > 0:
+		return "failed"
+	default:
+		return "pending"
+	}
 }
 
 // withDownloadedArtifact materializes the Master's final MP4 locally so the

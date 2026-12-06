@@ -92,6 +92,7 @@ type ResolvedGenerationPlan struct {
 	OverlayCategories             map[OverlayCategory]Toggle `json:"overlay_categories,omitempty"`
 	RandomLightLeakOnClipStart    bool                       `json:"random_light_leak_on_clip_start,omitempty"`
 	RandomLightLeakOnOverlayStart bool                       `json:"random_light_leak_on_overlay_start,omitempty"`
+	RandomLightLeakOnOverlayEnd   bool                       `json:"random_light_leak_on_overlay_end,omitempty"`
 	RandomImageEffects            bool                       `json:"random_image_effects,omitempty"`
 	// ExtractEntities is the run-level semantic extraction decision, copied
 	// from OutputSpec so scene-level default toggles inherit one owner.

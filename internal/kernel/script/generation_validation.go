@@ -129,6 +129,13 @@ func validateEnvelopeOverlays(item *GenerationItemV2, ref string) error {
 	if err := ValidateOverlayCategories(item.OverlayCategories); err != nil {
 		return &PlanInvalidError{ItemID: item.ID, Details: []string{ref + ": " + err.Error()}}
 	}
+	// The run-level overlay style carries the entrance/exit cues and their
+	// windows, so it is validated at ingress like every other cue block. An
+	// unvalidated style let a transition sound effect outlive the 300 ms
+	// entrance cap and play under the spoken line.
+	if err := item.OverlayStyle.Validate(); err != nil {
+		return &PlanInvalidError{ItemID: item.ID, Details: []string{ref + ": " + err.Error()}}
+	}
 	if details := validateOverlayImageSFX(item.OverlayImages, ref); len(details) > 0 {
 		return &PlanInvalidError{ItemID: item.ID, Details: details}
 	}

@@ -172,6 +172,7 @@ func OverlayPlanCanvas(canvas OverlayCanvasSpec) (overlayplan.Canvas, error) {
 		MapsOnly:                   canvas.MapsOnly,
 		LightLeakOnClipStart:       canvas.RandomLightLeakOnClipStart,
 		LightLeakOnOverlayStart:    canvas.RandomLightLeakOnOverlayStart,
+		LightLeakOnOverlayEnd:      canvas.RandomLightLeakOnOverlayEnd,
 		EditorialBulletStyles:      bulletStyles,
 	}, nil
 }

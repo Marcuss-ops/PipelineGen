@@ -191,6 +191,7 @@ func (r *Runner) computeOverlayPlanProjection(ctx context.Context, runID string,
 	canvas.EntityCaptionMotions = resolveEntityCaptionMotionPool(req.EntityCaptionMotions)
 	canvas.RandomLightLeakOnClipStart = req.RandomLightLeakOnClipStart
 	canvas.RandomLightLeakOnOverlayStart = req.RandomLightLeakOnOverlayStart
+	canvas.RandomLightLeakOnOverlayEnd = req.RandomLightLeakOnOverlayEnd
 	canvas.RandomImageEffects = req.RandomImageEffects
 	canvas.MapType = req.MapType
 	canvas.MapCameraAnimation = req.MapCameraAnimation

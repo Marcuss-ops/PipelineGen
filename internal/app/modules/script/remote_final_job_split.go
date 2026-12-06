@@ -88,7 +88,15 @@ func (a *RemoteFinalJobAdapter) PrepareFinalJobSource(ctx context.Context, runID
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, splitPrepareNotSent(err)
 	}
-	attachFinalJobDriveDeliveryPlan(&envelope.Prepare, req, result, finalJobDriveDeliveryRequested(req))
+	// The optimized path must carry the SAME delivery intent as the serial one:
+	// a target resolved here is exactly what a blocking handoff would send.
+	publishingTargets, err := a.resolvePublishingTargets(ctx, req)
+	if err != nil {
+		return scriptgen.RemoteFinalJobResult{}, err
+	}
+	if err := attachFinalJobDeliveryPlan(&envelope.Prepare, req, result, finalJobDriveDeliveryRequested(req), publishingTargets); err != nil {
+		return scriptgen.RemoteFinalJobResult{}, err
+	}
 	pre, baseFinalize, err := envelope.MasterPayloads()
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, splitPrepareNotSent(fmt.Errorf("serialize split final-job envelope: %w", err))

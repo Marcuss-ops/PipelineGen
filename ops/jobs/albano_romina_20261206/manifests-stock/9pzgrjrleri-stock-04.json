@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1-JYmqjSMJoGow94RoqwiTdeTehe4DWcy",
+  "name": "Al Bano & Romina Power - Ci sarà (Euro-Show 12.05.1984) — clip 04",
+  "description": "Clip stock senza audio estratto dai primi secondi di «Al Bano & Romina Power - Ci sarà (Euro-Show 12.05.1984)» (canale AlBanoVEVO, https://www.youtube.com/watch?v=9PZGRJrLerI): esibizione televisiva di Ci sarà, clip 04 della libreria. Materiale di repertorio su Al Bano e Romina Power usato come base visiva della narrazione.",
+  "tags": [
+    "9PZGRJrLerI",
+    "al_bano",
+    "al_bano_romina_power",
+    "ci_sara",
+    "clip_04",
+    "clip_stock",
+    "romina_power",
+    "stock"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "albano_romina_power_stock",
+  "local_subdir": "stock/albano_romina_power_stock/9PZGRJrLerI",
+  "default_filename": "clip_04.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "9PZGRJrLerI",
+    "source_video_title": "Al Bano & Romina Power - Ci sarà (Euro-Show 12.05.1984)",
+    "source_channel": "AlBanoVEVO",
+    "source_url": "https://www.youtube.com/watch?v=9PZGRJrLerI",
+    "clip_index": "04",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Albano E Romina",
+    "drive_bytes": "1730382"
+  }
+}

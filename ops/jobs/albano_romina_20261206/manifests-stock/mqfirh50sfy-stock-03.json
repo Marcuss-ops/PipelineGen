@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1GMIOxzYyMqtqBLkcW8yOg9NPJ3qQs2KN",
+  "name": "Al Bano & Romina Power - Àngel Casas Show (09.07.1985) — clip 03",
+  "description": "Clip stock senza audio estratto dai primi secondi di «Al Bano & Romina Power - Àngel Casas Show (09.07.1985)» (canale Daniela Gherman, https://www.youtube.com/watch?v=mQfIrh50SfY): esibizione televisiva al programma spagnolo Àngel Casas Show, clip 03 della libreria. Materiale di repertorio su Al Bano e Romina Power usato come base visiva della narrazione.",
+  "tags": [
+    "al_bano",
+    "al_bano_romina_power",
+    "angel_casas_show",
+    "clip_03",
+    "clip_stock",
+    "mQfIrh50SfY",
+    "romina_power",
+    "stock"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "albano_romina_power_stock",
+  "local_subdir": "stock/albano_romina_power_stock/mQfIrh50SfY",
+  "default_filename": "clip_03.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "mQfIrh50SfY",
+    "source_video_title": "Al Bano & Romina Power - Àngel Casas Show (09.07.1985)",
+    "source_channel": "Daniela Gherman",
+    "source_url": "https://www.youtube.com/watch?v=mQfIrh50SfY",
+    "clip_index": "03",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Albano E Romina",
+    "drive_bytes": "1890282"
+  }
+}

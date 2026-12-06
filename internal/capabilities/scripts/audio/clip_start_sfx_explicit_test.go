@@ -30,7 +30,7 @@ func explicitClipSFXTimeline() capabilityaudio.CanonicalTimeline {
 
 func TestClipStartSFXIntentsUseExplicitCueAtEachStart(t *testing.T) {
 	gain := -4.0
-	duration := int64(400)
+	duration := scriptpkg.MaxEntranceSFXDurationMS
 	cues := []scriptpkg.ClipStartSoundEffectIntent{
 		{ClipID: "intro-a", AssetID: "impact", GainDB: &gain, DurationMS: &duration},
 		{ClipID: "clip-a", AssetID: "riser"},
@@ -50,8 +50,8 @@ func TestClipStartSFXIntentsUseExplicitCueAtEachStart(t *testing.T) {
 			t.Errorf("intent %d = %+v, want %s at %dms", i, intent, wantAssets[i], wantStarts[i])
 		}
 		if i == 0 {
-			if intent.GainDB != -4 || intent.DurationMS != 400 {
-				t.Errorf("explicit intro cue = %+v, want -4dB/400ms", intent)
+			if intent.GainDB != -4 || intent.DurationMS != scriptpkg.MaxEntranceSFXDurationMS {
+				t.Errorf("explicit intro cue = %+v, want -4dB/%dms", intent, scriptpkg.MaxEntranceSFXDurationMS)
 			}
 			continue
 		}

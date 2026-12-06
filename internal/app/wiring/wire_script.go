@@ -30,6 +30,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	module "github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver/middleware"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/instaeditpublishing"
 	mediafinaljob "github.com/Marcuss-ops/PipelineGen/internal/platform/media/finaljob"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/rustexec"
 	ollamaadapters "github.com/Marcuss-ops/PipelineGen/internal/platform/ollama/adapters"
@@ -430,6 +431,24 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 	return tryRegisterModule(registry, log, sd)
 }
 
+// newFinalJobPublishingCatalog builds the InstaEdit catalog reader the final-job
+// handoff resolves channel names with, or nil when the workspace-scoped
+// publishing credentials are not configured.
+func newFinalJobPublishingCatalog(log *zap.Logger) (*instaeditpublishing.Client, error) {
+	cfg, err := instaeditpublishing.LoadConfig()
+	if err != nil {
+		if log != nil {
+			log.Info("final_job publishing catalog unavailable: InstaEdit publishing credentials are not configured; payloads must name destination ids explicitly", zap.Error(err))
+		}
+		return nil, nil
+	}
+	client, err := instaeditpublishing.NewClient(cfg)
+	if err != nil {
+		return nil, fmt.Errorf("final_job publishing catalog: %w", err)
+	}
+	return client, nil
+}
+
 func newRemoteFinalJobAdapter(root *ComposeRoot, tempRoot string) (*scriptwiring.RemoteFinalJobAdapter, error) {
 	if root == nil || root.MediaPostgres == nil || root.Drive == nil || root.Drive.Reader == nil {
 		return nil, fmt.Errorf("remote final-job handoff requires the media SSOT and Drive stock reader")
@@ -455,6 +474,16 @@ func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, 
 	}
 	if queueURL := strings.TrimSpace(cfg.External.RenderingGenQueueURL); queueURL != "" {
 		remoteFinalJob.SetRendererCapabilitySource(renderinggen.New(queueURL))
+	}
+	// Resolving a channel name to the opaque destination the Master delivers to
+	// needs the InstaEdit publishing catalog. It is optional on purpose: a
+	// deployment without publishing credentials still accepts payloads that
+	// name destination ids explicitly, and fails closed only when a payload
+	// actually asks for a name.
+	if catalog, err := newFinalJobPublishingCatalog(log); err != nil {
+		return err
+	} else if catalog != nil {
+		remoteFinalJob.SetPublishingCatalog(catalog)
 	}
 	fragmentLanes, err := mediafinaljob.FragmentLanes()
 	if err != nil {

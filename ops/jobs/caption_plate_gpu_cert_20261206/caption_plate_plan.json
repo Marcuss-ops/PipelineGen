@@ -1,0 +1,129 @@
+{
+  "schema": "chronon.render-plan.v3",
+  "version": 3,
+  "job_id": "caption-plate-gpu-cert",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 30,
+    "fps_den": 1,
+    "duration_frames": 150
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "color",
+      "color": [
+        0.3,
+        0.4,
+        0.5,
+        1
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "start_frame": 0,
+      "duration_frames": 150
+    },
+    {
+      "id": "subtitle_plate_0",
+      "type": "shape",
+      "size": [
+        325.92,
+        86
+      ],
+      "position": [
+        960,
+        864
+      ],
+      "start_frame": 6,
+      "duration_frames": 69,
+      "opacity": 0.65,
+      "shape": {
+        "type": "rounded_rect",
+        "fill": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "radius": 12
+      }
+    },
+    {
+      "id": "subtitle_cue_0",
+      "type": "text",
+      "text": "Ciao mondo",
+      "size": [
+        1800,
+        140
+      ],
+      "position": [
+        960,
+        864
+      ],
+      "style": {
+        "font": "assets/fonts/Oswald.ttf",
+        "font_size": 56,
+        "fill": "#FFFFFF"
+      },
+      "start_frame": 6,
+      "duration_frames": 69
+    },
+    {
+      "id": "subtitle_plate_1",
+      "type": "shape",
+      "size": [
+        655.2000000000002,
+        86
+      ],
+      "position": [
+        960,
+        864
+      ],
+      "start_frame": 81,
+      "duration_frames": 63,
+      "opacity": 0.65,
+      "shape": {
+        "type": "rounded_rect",
+        "fill": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "radius": 12
+      }
+    },
+    {
+      "id": "subtitle_cue_1",
+      "type": "text",
+      "text": "Font Oswald e box nero",
+      "size": [
+        1800,
+        140
+      ],
+      "position": [
+        960,
+        864
+      ],
+      "style": {
+        "font": "assets/fonts/Oswald.ttf",
+        "font_size": 56,
+        "fill": "#FFFFFF"
+      },
+      "start_frame": 81,
+      "duration_frames": 63
+    }
+  ],
+  "output": {
+    "path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/caption_plate_gpu_cert_20261206/caption_plate_oswald.mp4",
+    "format": "mp4",
+    "codec": "h264"
+  }
+}

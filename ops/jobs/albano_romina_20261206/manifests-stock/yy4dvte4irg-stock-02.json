@@ -1,0 +1,33 @@
+{
+  "drive_file_id": "1QlzFTVD-vQgW1kaCY8jKS6fns-kno5D4",
+  "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi — clip 02",
+  "description": "Clip stock senza audio estratto dai primi secondi di «PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi» (canale Gurulandia - Il Podcast, https://www.youtube.com/watch?v=YY4DVtE4irg): intervista podcast ad Albano Carrisi, clip 02 della libreria. Materiale di repertorio su Al Bano e Romina Power usato come base visiva della narrazione.",
+  "tags": [
+    "YY4DVtE4irg",
+    "al_bano",
+    "al_bano_romina_power",
+    "clip_02",
+    "clip_stock",
+    "intervista",
+    "podcast",
+    "romina_power",
+    "stock"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "albano_romina_power_stock",
+  "local_subdir": "stock/albano_romina_power_stock/YY4DVtE4irg",
+  "default_filename": "clip_02.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "YY4DVtE4irg",
+    "source_video_title": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi",
+    "source_channel": "Gurulandia - Il Podcast",
+    "source_url": "https://www.youtube.com/watch?v=YY4DVtE4irg",
+    "clip_index": "02",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Albano E Romina",
+    "drive_bytes": "1584213"
+  }
+}

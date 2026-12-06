@@ -1,0 +1,33 @@
+{
+  "drive_file_id": "15HyDjNYcR03uPnmlKjhMlsTb_c6qHX2h",
+  "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste — clip 01",
+  "description": "Clip stock senza audio estratto dai primi secondi di «AL BANO, IL CANTANTE CONTADINO | Perfide Interviste» (canale Perfide Interviste, https://www.youtube.com/watch?v=pnY0NfDxyio): intervista satirica ad Al Bano, clip 01 della libreria. Materiale di repertorio su Al Bano e Romina Power usato come base visiva della narrazione.",
+  "tags": [
+    "al_bano",
+    "al_bano_romina_power",
+    "clip_01",
+    "clip_stock",
+    "intervista",
+    "pnY0NfDxyio",
+    "romina_power",
+    "satira",
+    "stock"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "albano_romina_power_stock",
+  "local_subdir": "stock/albano_romina_power_stock/pnY0NfDxyio",
+  "default_filename": "clip_01.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "pnY0NfDxyio",
+    "source_video_title": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste",
+    "source_channel": "Perfide Interviste",
+    "source_url": "https://www.youtube.com/watch?v=pnY0NfDxyio",
+    "clip_index": "01",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Albano E Romina",
+    "drive_bytes": "2290252"
+  }
+}

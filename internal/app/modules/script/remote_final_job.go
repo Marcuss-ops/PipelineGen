@@ -219,7 +219,13 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, err
 	}
-	attachFinalJobDriveDeliveryPlan(&envelope.Prepare, req, result, finalJobDriveDeliveryRequested(req))
+	publishingTargets, err := a.resolvePublishingTargets(ctx, req)
+	if err != nil {
+		return scriptgen.RemoteFinalJobResult{}, err
+	}
+	if err := attachFinalJobDeliveryPlan(&envelope.Prepare, req, result, finalJobDriveDeliveryRequested(req), publishingTargets); err != nil {
+		return scriptgen.RemoteFinalJobResult{}, err
+	}
 	if a.preflight != nil {
 		if err := a.preflightFinalJob(ctx, envelope.Plan); err != nil {
 			return scriptgen.RemoteFinalJobResult{}, err

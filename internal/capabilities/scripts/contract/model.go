@@ -31,6 +31,15 @@ type GenerateRequest struct {
 	// folder was resolved.
 	PublishFinalVideoToDrive bool `json:"publish_final_video_to_drive,omitempty"`
 
+	// PublishingTargets is the social destination selection of this run's
+	// final composite. It is copied from the envelope because a per-item copy
+	// would let a batch publish the same composite once per item.
+	PublishingTargets []scriptpkg.PublishingTarget `json:"publishing_targets,omitempty"`
+	// PublicationMetadata is the social metadata applied to every target. It
+	// travels with the targets: one artifact is published once per
+	// destination, so the same title describes all of them or none.
+	PublicationMetadata *scriptpkg.PublicationMetadata `json:"publication_metadata,omitempty"`
+
 	TranslationProvider    string `json:"translation_provider,omitempty"`
 	TranslationModel       string `json:"translation_model,omitempty"`
 	TranslationConcurrency int    `json:"translation_concurrency,omitempty"`
@@ -76,6 +85,7 @@ type GenerateRequest struct {
 	EntityCaptionMotions          []string                                       `json:"entity_caption_motions,omitempty"`
 	RandomLightLeakOnClipStart    bool                                           `json:"random_light_leak_on_clip_start,omitempty"`
 	RandomLightLeakOnOverlayStart bool                                           `json:"random_light_leak_on_overlay_start,omitempty"`
+	RandomLightLeakOnOverlayEnd   bool                                           `json:"random_light_leak_on_overlay_end,omitempty"`
 	RandomImageEffects            bool                                           `json:"random_image_effects,omitempty"`
 	OverlayCategories             map[scriptpkg.OverlayCategory]scriptpkg.Toggle `json:"overlay_categories,omitempty"`
 	OverlayImages                 []scriptpkg.OverlayImageAsset                  `json:"overlay_images,omitempty"`

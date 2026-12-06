@@ -11,6 +11,66 @@ import (
 	"time"
 )
 
+// The Master reports one row per destination. Without it a multi-channel job
+// can only be summarised as "delivery succeeded", which hides the channel that
+// is blocked while another published.
+func TestResultCarriesPerDestinationDeliveries(t *testing.T) {
+	var state jobEnvelope
+	raw := `{"job_id":"master-job-1","status":"SUCCEEDED","artifact_url":"https://cdn/final.mp4","deliveries":[` +
+		`{"delivery_id":"del_a","destination_id":"extdst_storie","status":"SUCCEEDED","remote_id":"yt_a","remote_url":"https://youtu.be/yt_a","attempt_count":1,"max_attempts":3,"completed_at":"2026-12-06T10:01:00Z"},` +
+		`{"delivery_id":"del_b","destination_id":"extdst_documentari","status":"BLOCKED_AUTH","attempt_count":3,"max_attempts":3,"error_code":"blocked_auth","error_message":"channel disconnected"}]}`
+	if err := json.Unmarshal([]byte(raw), &state); err != nil {
+		t.Fatal(err)
+	}
+	result := resultFrom("master-job-1", state)
+	if len(result.Deliveries) != 2 {
+		t.Fatalf("deliveries = %+v, want one entry per destination", result.Deliveries)
+	}
+	first := result.Deliveries[0]
+	if first.DestinationID != "extdst_storie" || first.Status != "SUCCEEDED" || first.RemoteURL != "https://youtu.be/yt_a" {
+		t.Fatalf("published delivery = %+v", first)
+	}
+	second := result.Deliveries[1]
+	if second.Status != "BLOCKED_AUTH" || second.ErrorCode != "blocked_auth" || second.ErrorMessage != "channel disconnected" {
+		t.Fatalf("blocked delivery = %+v", second)
+	}
+	if second.MaxAttempts != 3 || second.AttemptCount != 3 {
+		t.Fatalf("retry state lost: %+v", second)
+	}
+}
+
+// A Master that wraps the job in a `job` object keeps the deliveries in the
+// inner document; an older one exposes them at the top level. Both are read.
+func TestResultReadsDeliveriesFromNestedAndOuterEnvelopes(t *testing.T) {
+	nested := `{"job":{"job_id":"m","status":"SUCCEEDED","deliveries":[{"destination_id":"extdst_nested","status":"SUCCEEDED"}]}}`
+	var inner jobEnvelope
+	if err := json.Unmarshal([]byte(nested), &inner); err != nil {
+		t.Fatal(err)
+	}
+	if got := resultFrom("m", unwrap(inner)); len(got.Deliveries) != 1 || got.Deliveries[0].DestinationID != "extdst_nested" {
+		t.Fatalf("nested deliveries = %+v", got.Deliveries)
+	}
+
+	outer := `{"job":{"job_id":"m","status":"SUCCEEDED"},"deliveries":[{"destination_id":"extdst_outer","status":"PENDING"}]}`
+	var wrapped jobEnvelope
+	if err := json.Unmarshal([]byte(outer), &wrapped); err != nil {
+		t.Fatal(err)
+	}
+	if got := resultFrom("m", unwrap(wrapped)); len(got.Deliveries) != 1 || got.Deliveries[0].DestinationID != "extdst_outer" {
+		t.Fatalf("outer deliveries = %+v", got.Deliveries)
+	}
+}
+
+func TestResultWithoutDeliveriesKeepsTheLegacyAggregate(t *testing.T) {
+	result := resultFrom("m", jobEnvelope{Status: "SUCCEEDED", DeliveryStatus: "SUCCEEDED"})
+	if result.Deliveries != nil {
+		t.Fatalf("deliveries = %+v, want none from an older Master", result.Deliveries)
+	}
+	if result.DeliveryStatus != "SUCCEEDED" {
+		t.Fatalf("legacy delivery status = %q", result.DeliveryStatus)
+	}
+}
+
 // masterStub is the smallest Master double the phase tests need: it counts the
 // PREPARE/FINALIZE calls and answers status reads from a script.
 func masterStub(t *testing.T, statuses ...string) (*httptest.Server, *int, *int, *int) {

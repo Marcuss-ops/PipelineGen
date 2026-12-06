@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1o5defbT70Wdc2gAsuj5Wepmq4r6RwCRy",
+  "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) — clip 00",
+  "description": "Clip stock senza audio estratto dai primi secondi di «Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984)» (canale AlBanoVEVO, https://www.youtube.com/watch?v=5mi4ZM_kKPU): esibizione televisiva di Canzone blu, clip 00 della libreria. Materiale di repertorio su Al Bano e Romina Power usato come base visiva della narrazione.",
+  "tags": [
+    "5mi4ZM_kKPU",
+    "al_bano",
+    "al_bano_romina_power",
+    "canzone_blu",
+    "clip_00",
+    "clip_stock",
+    "romina_power",
+    "stock"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "albano_romina_power_stock",
+  "local_subdir": "stock/albano_romina_power_stock/5mi4ZM_kKPU",
+  "default_filename": "clip_00.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "5mi4ZM_kKPU",
+    "source_video_title": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984)",
+    "source_channel": "AlBanoVEVO",
+    "source_url": "https://www.youtube.com/watch?v=5mi4ZM_kKPU",
+    "clip_index": "00",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Albano E Romina",
+    "drive_bytes": "1724053"
+  }
+}

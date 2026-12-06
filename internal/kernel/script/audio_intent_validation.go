@@ -174,8 +174,8 @@ func validateOverlayGroupSFX(policies map[string]GroupSFXPolicy, ref string) []s
 		if policy.GainDB != nil && (*policy.GainDB < AudioGainMinDB || *policy.GainDB > AudioGainMaxDB) {
 			details = append(details, fmt.Sprintf("%s: gain_db must be within [%.0f, %.0f] dB", prefix, AudioGainMinDB, AudioGainMaxDB))
 		}
-		if policy.DurationMS != nil && (*policy.DurationMS <= 0 || *policy.DurationMS > 60_000) {
-			details = append(details, prefix+": duration_ms must be greater than 0 and at most 60000")
+		if policy.DurationMS != nil && (*policy.DurationMS <= 0 || *policy.DurationMS > MaxEntranceSFXDurationMS) {
+			details = append(details, fmt.Sprintf("%s: duration_ms must be greater than 0 and at most %d", prefix, MaxEntranceSFXDurationMS))
 		}
 	}
 	return details

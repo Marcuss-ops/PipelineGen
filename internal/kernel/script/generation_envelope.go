@@ -59,11 +59,47 @@ type GenerationEnvelopeV2 struct {
 	// setting only the duplicate behaved like neither.
 	FinalJob bool `json:"final_job,omitempty"`
 
+	// PublishingTargets names the social destinations that must receive the
+	// final composite. It is a separate responsibility from a channel profile:
+	// the profile decides how the video looks, the targets decide where the
+	// finished file is delivered. Empty keeps the run render-only, and a
+	// non-empty list is only valid together with FinalJob, because the Master
+	// owns the composite that would be published.
+	PublishingTargets []PublishingTarget `json:"publishing_targets,omitempty"`
+	// PublicationMetadata is the social metadata applied to every target in
+	// this envelope. One composite is published once per destination, so a
+	// per-destination title would silently describe the same file two ways.
+	// Per-channel differences belong to the delivery provider's defaults.
+	PublicationMetadata *PublicationMetadata `json:"publication_metadata,omitempty"`
+
 	// Items is the list of generation items. Must contain at least
 	// one entry. For single-item generation, use one item. For
 	// batch generation, use multiple items — each is independently
 	// normalized, resolved, generated, and postprocessed.
 	Items []GenerationItemV2 `json:"items"`
+}
+
+// PublishingTarget is one social destination of a final composite. A caller
+// locates it either by the opaque destination id its provider assigned
+// (DestinationID) or by the human selection the publishing catalog exposes
+// (WorkspaceID + Platform + ChannelName); the handoff resolves the latter into
+// the former before the Master's delivery plan is built. Keeping both shapes
+// in ONE type means a payload cannot describe half a destination.
+type PublishingTarget struct {
+	WorkspaceID   int64  `json:"workspace_id,omitempty"`
+	Platform      string `json:"platform,omitempty"`
+	ChannelName   string `json:"channel_name,omitempty"`
+	DestinationID string `json:"destination_id,omitempty"`
+}
+
+// PublicationMetadata is the metadata of one publication. Its limits are the
+// provider's, not this pipeline's: a title or tag list YouTube rejects is
+// rejected here, before a render is paid for.
+type PublicationMetadata struct {
+	Title       string   `json:"title,omitempty"`
+	Description string   `json:"description,omitempty"`
+	Privacy     string   `json:"privacy,omitempty"`
+	Tags        []string `json:"tags,omitempty"`
 }
 
 // GenerationItemV2 is a single generation request within an envelope.
@@ -200,6 +236,10 @@ type GenerationItemV2 struct {
 	// RandomLightLeakOnOverlayStart emits a deterministic short leak at each
 	// finalized visual overlay's start.
 	RandomLightLeakOnOverlayStart bool `json:"random_light_leak_on_overlay_start,omitempty"`
+	// RandomLightLeakOnOverlayEnd emits the same deterministic leak anchored to
+	// each finalized visual overlay's last visible frame, so the overlay closes
+	// on a light-leak exit transition instead of appearing only on entrance.
+	RandomLightLeakOnOverlayEnd bool `json:"random_light_leak_on_overlay_end,omitempty"`
 	// RandomImageEffects decorates each image overlay with a deterministic
 	// yes/no draw and, when drawn, one EffectsPack-derived light effect
 	// (ChrononTemplate's twenty procedural looks mapped to native wire

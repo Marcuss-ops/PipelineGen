@@ -41,6 +41,10 @@ func TestOverlayStyleTransitionSpecValidation(t *testing.T) {
 			gain := 25.0
 			s.TransitionOut.SoundEffect = &OverlayImageSoundEffect{AssetID: "whop1", GainDB: &gain}
 		}, "gain_db"},
+		{"sfx duration is capped at the entrance window", func(s *OverlayStyleSpec) {
+			duration := MaxEntranceSFXDurationMS + 1
+			s.TransitionIn.SoundEffect = &OverlayImageSoundEffect{AssetID: "whoosh1", DurationMS: &duration}
+		}, "duration_ms"},
 	}
 	for _, tc := range cases {
 		style := &OverlayStyleSpec{

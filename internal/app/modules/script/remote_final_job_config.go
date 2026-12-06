@@ -66,45 +66,156 @@ func finalJobDriveDeliveryRequested(req scriptgen.GenerateRequest) bool {
 	return req.PublishFinalVideoToDrive || strings.TrimSpace(req.Render.DriveFolderID) != ""
 }
 
-// attachFinalJobDriveDeliveryPlan tells the Master WHERE to deliver the
-// composite when this job asked for a Drive copy. The destination id is the
-// deployment-wide provider identity; the folder and filename are the per-job
-// facts. Without them the Master would deposit the file in the destination root
-// instead of the folder this run's own publisher resolves, which is exactly why
-// the direct delivery could not replace the Master→Producer→Drive double hop.
-func attachFinalJobDriveDeliveryPlan(prepare *scriptgen.FinalJobPrepareV1, req scriptgen.GenerateRequest, result *scriptgen.GenerateResult, requested bool) {
-	if prepare == nil || !requested {
-		return
+// finalJobDeliveryRetryBudget is the per-destination retry budget this producer
+// asks the Master for. It is the same for Drive and social: a delivery is
+// retried because the provider failed, and the reason does not change how many
+// attempts are worth spending.
+const finalJobDeliveryRetryBudget = 3
+
+// attachFinalJobDeliveryPlan tells the Master WHERE to deliver the composite.
+// It is the ONE builder for every destination class: Google Drive when the job
+// asked for a copy, plus one entry per resolved social target. Two properties
+// are load-bearing:
+//
+//   - it APPENDS. A second caller (Drive after social, or a retry that kept an
+//     existing plan) must add destinations, never discard the ones already
+//     attached. The previous Drive-only builder overwrote the slice, so the
+//     last writer silently won.
+//   - it clears render_only. A render-only PREPARE makes the Master replace the
+//     whole delivery envelope with {"render_only": true}; attaching any plan is
+//     exactly the statement that this job has an external delivery target.
+//
+// The Drive destination id is a deployment-wide provider identity, while the
+// folder, subfolder and filename are the per-job facts: without them the Master
+// deposits the file in the destination root instead of the folder this run's
+// own publisher resolves, and the direct delivery cannot replace the
+// Master→Producer→Drive double hop.
+func attachFinalJobDeliveryPlan(prepare *scriptgen.FinalJobPrepareV1, req scriptgen.GenerateRequest, result *scriptgen.GenerateResult, driveRequested bool, targets []scriptgen.PublishingTarget) error {
+	if prepare == nil {
+		return nil
 	}
-	destinationID := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_DRIVE_DESTINATION_ID"))
-	if destinationID == "" {
-		return
+	entries := make([]scriptgen.FinalJobDeliveryPlanEntryV1, 0, len(targets)+1)
+	seen := make(map[string]struct{}, len(targets)+1)
+
+	if driveRequested {
+		if destinationID := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_DRIVE_DESTINATION_ID")); destinationID != "" {
+			retryBudget := finalJobDeliveryRetryBudget
+			priority := 0
+			title := ""
+			if result != nil {
+				title = result.Title
+			}
+			entries = append(entries, scriptgen.FinalJobDeliveryPlanEntryV1{
+				DestinationID: destinationID,
+				Priority:      priority,
+				RetryBudget:   &retryBudget,
+				// render.drive_folder_id is the job's artifact root: the deferred
+				// publisher pins it as the video's resolved folder, so the Master
+				// must use the same one for the delivery to be equivalent.
+				FolderID:      strings.TrimSpace(req.Render.DriveFolderID),
+				SubfolderName: strings.TrimSpace(req.Render.DriveSubfolderName),
+				// The manifest and the delivery plan must name the file
+				// identically, otherwise the published Drive file cannot be
+				// matched to the run's certified artifact.
+				Filename: scriptgen.FinalVideoFilename(title, req.Title),
+			})
+			seen[destinationID] = struct{}{}
+		}
 	}
-	retryBudget := 3
-	title := ""
-	if result != nil {
-		title = result.Title
+
+	metadata := finalJobPublicationMetadata(req, result)
+	for index, target := range targets {
+		destinationID := strings.TrimSpace(target.DestinationID)
+		if destinationID == "" {
+			return fmt.Errorf("final_job delivery target %d has no destination_id after resolution", index)
+		}
+		if _, duplicate := seen[destinationID]; duplicate {
+			return fmt.Errorf("final_job delivery target %d resolves to destination %q, which the plan already delivers to; one destination is delivered once", index, destinationID)
+		}
+		seen[destinationID] = struct{}{}
+		retryBudget := finalJobDeliveryRetryBudget
+		entries = append(entries, scriptgen.FinalJobDeliveryPlanEntryV1{
+			DestinationID: destinationID,
+			// Drive keeps priority 0 (it is the cheapest destination and the
+			// historical behaviour), social entries follow in payload order.
+			Priority:    index + 1,
+			RetryBudget: &retryBudget,
+			Metadata:    clonePublicationMetadataMap(metadata),
+		})
 	}
-	// A render-only PREPARE makes the Master replace the whole delivery
-	// envelope with {"render_only": true}, so the plan below would never be
-	// persisted and the composite would fall back to the Producer's own
-	// publication. Attaching a plan is exactly the statement that this job
-	// has an external delivery target, so the marker must be cleared.
+
+	if len(entries) == 0 {
+		return nil
+	}
+	prepare.DeliveryPlan = append(prepare.DeliveryPlan, entries...)
 	prepare.RenderOnly = false
-	prepare.DeliveryPlan = []scriptgen.FinalJobDeliveryPlanEntryV1{{
-		DestinationID: destinationID,
-		Priority:      0,
-		RetryBudget:   &retryBudget,
-		// render.drive_folder_id is the job's artifact root: the deferred
-		// publisher pins it as the video's resolved folder, so the Master must
-		// use the same one for the delivery to be equivalent.
-		FolderID:      strings.TrimSpace(req.Render.DriveFolderID),
-		SubfolderName: strings.TrimSpace(req.Render.DriveSubfolderName),
-		// The manifest and the delivery plan must name the file identically,
-		// otherwise the published Drive file cannot be matched to the run's
-		// certified artifact.
-		Filename: scriptgen.FinalVideoFilename(title, req.Title),
-	}}
+	return nil
+}
+
+// finalJobPublicationMetadata projects the publication metadata the Master
+// persists per destination. An absent title falls back to the run's own title:
+// YouTube rejects a titleless upload only after the whole render has completed,
+// so the provisional name the run already carries is always better than an
+// empty string.
+func finalJobPublicationMetadata(req scriptgen.GenerateRequest, result *scriptgen.GenerateResult) map[string]any {
+	metadata := map[string]any{}
+	source := req.PublicationMetadata
+	title := ""
+	if source != nil {
+		title = strings.TrimSpace(source.Title)
+		if description := strings.TrimSpace(source.Description); description != "" {
+			metadata["description"] = description
+		}
+		if privacy := strings.ToLower(strings.TrimSpace(source.Privacy)); privacy != "" {
+			metadata["privacy"] = privacy
+		}
+		if tags := trimPublicationTags(source.Tags); len(tags) > 0 {
+			metadata["tags"] = tags
+		}
+	}
+	if title == "" && result != nil {
+		title = strings.TrimSpace(result.Title)
+	}
+	if title == "" {
+		title = strings.TrimSpace(req.Title)
+	}
+	if title != "" {
+		metadata["title"] = title
+	}
+	return metadata
+}
+
+// trimPublicationTags drops blank tags and trims the rest, so the Master never
+// stores an entry the provider would reject.
+func trimPublicationTags(tags []string) []string {
+	trimmed := make([]string, 0, len(tags))
+	for _, tag := range tags {
+		if value := strings.TrimSpace(tag); value != "" {
+			trimmed = append(trimmed, value)
+		}
+	}
+	if len(trimmed) == 0 {
+		return nil
+	}
+	return trimmed
+}
+
+// clonePublicationMetadataMap gives every entry its own snapshot: the Master
+// persists metadata per destination, so two destinations must not share one map
+// that a later mutation would change for both.
+func clonePublicationMetadataMap(metadata map[string]any) map[string]any {
+	if len(metadata) == 0 {
+		return nil
+	}
+	cloned := make(map[string]any, len(metadata))
+	for key, value := range metadata {
+		if tags, ok := value.([]string); ok {
+			cloned[key] = append([]string(nil), tags...)
+			continue
+		}
+		cloned[key] = value
+	}
+	return cloned
 }
 
 // finalJobQueueBudget reads VELOX_FINAL_JOB_QUEUE_SECONDS: how long a handoff
@@ -176,6 +287,9 @@ type RemoteFinalJobAdapter struct {
 	resolvedMu sync.Mutex
 	resolved   map[string]map[string]any
 	hits       int
+	// publishingCatalog resolves channel names to opaque destinations. Nil is a
+	// valid configuration: payloads may name destinations explicitly.
+	publishingCatalog finalJobPublishingCatalog
 	// resolvedRunID scopes the cache to ONE run. An earlier attempt of the SAME
 	// run keeps what was already resolved; a different run (or a retry reusing
 	// this adapter) must never inherit another run's identities.
@@ -209,6 +323,57 @@ type finalJobMediaPreflighter interface {
 
 type finalJobRendererCapabilitySource interface {
 	Capabilities(context.Context) ([]string, error)
+}
+
+// finalJobPublishingCatalog maps a human channel selection to the opaque
+// destination id the Master's delivery plan resolves. The handoff owns only
+// this interface: the producer contract must not depend on a social provider's
+// SDK, and a deployment without publishing credentials can still resolve
+// targets that already carry an explicit destination_id.
+type finalJobPublishingCatalog interface {
+	ResolveDestinationID(ctx context.Context, workspaceID int64, platform, channelName string) (string, error)
+}
+
+// SetPublishingCatalog installs the catalog used to resolve channel names.
+// Without it a payload must name destinations by their opaque id.
+func (a *RemoteFinalJobAdapter) SetPublishingCatalog(catalog finalJobPublishingCatalog) {
+	if a != nil {
+		a.publishingCatalog = catalog
+	}
+}
+
+// resolvePublishingTargets turns the payload's selection into the exact list of
+// destinations the delivery plan will carry. An explicit destination_id is
+// authoritative and needs no catalog: it is the same opaque identity the Master
+// resolves, so a caller that already knows it must never be able to trigger a
+// catalog lookup that could disagree.
+func (a *RemoteFinalJobAdapter) resolvePublishingTargets(ctx context.Context, req scriptgen.GenerateRequest) ([]scriptgen.PublishingTarget, error) {
+	if len(req.PublishingTargets) == 0 {
+		return nil, nil
+	}
+	resolved := make([]scriptgen.PublishingTarget, 0, len(req.PublishingTargets))
+	for index, target := range req.PublishingTargets {
+		if destinationID := strings.TrimSpace(target.DestinationID); destinationID != "" {
+			resolved = append(resolved, scriptgen.PublishingTarget{DestinationID: destinationID, Platform: target.Platform, ChannelName: target.ChannelName, WorkspaceID: target.WorkspaceID})
+			continue
+		}
+		label := target.ChannelName
+		if label == "" {
+			label = fmt.Sprintf("workspace %d", target.WorkspaceID)
+		}
+		if a == nil || a.publishingCatalog == nil {
+			return nil, fmt.Errorf("final_job publishing target %d (%s) names no destination_id and no publishing catalog is configured to resolve it", index, label)
+		}
+		if target.WorkspaceID <= 0 {
+			return nil, fmt.Errorf("final_job publishing target %d (%s) needs a workspace_id to resolve a destination", index, label)
+		}
+		destinationID, err := a.publishingCatalog.ResolveDestinationID(ctx, target.WorkspaceID, target.Platform, target.ChannelName)
+		if err != nil {
+			return nil, fmt.Errorf("final_job publishing target %d (%s): %w", index, label, err)
+		}
+		resolved = append(resolved, scriptgen.PublishingTarget{DestinationID: destinationID, Platform: target.Platform, ChannelName: target.ChannelName, WorkspaceID: target.WorkspaceID})
+	}
+	return resolved, nil
 }
 
 // SetRendererCapabilitySource wires the live RenderingGen queue inventory used

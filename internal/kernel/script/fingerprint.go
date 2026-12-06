@@ -98,6 +98,7 @@ type GenerationFingerprintInput struct {
 	OverlayCategories             map[OverlayCategory]Toggle `json:"overlay_categories,omitempty"`
 	RandomLightLeakOnClipStart    bool                       `json:"random_light_leak_on_clip_start,omitempty"`
 	RandomLightLeakOnOverlayStart bool                       `json:"random_light_leak_on_overlay_start,omitempty"`
+	RandomLightLeakOnOverlayEnd   bool                       `json:"random_light_leak_on_overlay_end,omitempty"`
 	RandomImageEffects            bool                       `json:"random_image_effects,omitempty"`
 
 	// SourceTextVerbatim changes whether the model rewrites segment text.
@@ -207,6 +208,7 @@ func FingerprintInputFromPlan(plan *ResolvedGenerationPlan) GenerationFingerprin
 	input.OverlayCategories = CloneOverlayCategories(plan.OverlayCategories)
 	input.RandomLightLeakOnClipStart = plan.RandomLightLeakOnClipStart
 	input.RandomLightLeakOnOverlayStart = plan.RandomLightLeakOnOverlayStart
+	input.RandomLightLeakOnOverlayEnd = plan.RandomLightLeakOnOverlayEnd
 	input.RandomImageEffects = plan.RandomImageEffects
 
 	if plan.ClipEvidence != nil {
@@ -265,6 +267,7 @@ func FingerprintInputFromItem(item GenerationItemV2) GenerationFingerprintInput 
 		OverlayCategories:             CloneOverlayCategories(item.OverlayCategories),
 		RandomLightLeakOnClipStart:    item.RandomLightLeakOnClipStart,
 		RandomLightLeakOnOverlayStart: item.RandomLightLeakOnOverlayStart,
+		RandomLightLeakOnOverlayEnd:   item.RandomLightLeakOnOverlayEnd,
 		RandomImageEffects:            item.RandomImageEffects,
 	}
 	switch item.Output.ExtractEntities {

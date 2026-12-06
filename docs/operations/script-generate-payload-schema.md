@@ -45,6 +45,52 @@ block already owns authoritatively:
 
 Everything else is unchanged in version 3: same nesting and validators.
 
+## Social publishing (`publishing_targets`, `publication_metadata`)
+
+Both keys are optional and live at the **envelope** level: one run renders one
+composite, so one delivery plan serves every destination. They are owned by
+`internal/kernel/script/generation_envelope.go` and reach the handoff through
+`GenerateRequest.PublishingTargets` / `.PublicationMetadata`.
+
+```json
+{
+  "version": 3,
+  "final_job": true,
+  "publishing_targets": [
+    {"workspace_id": 5, "platform": "youtube", "channel_name": "Storie Italiane"},
+    {"destination_id": "extdst_01JABC"}
+  ],
+  "publication_metadata": {
+    "title": "La storia di Roma",
+    "description": "Documentario completo",
+    "privacy": "public",
+    "tags": ["storia", "roma"]
+  }
+}
+```
+
+| Field | Rules |
+|---|---|
+| `publishing_targets[]` | Requires `final_job: true`: the Master owns the composite, so without it nothing would be published. |
+| `publishing_targets[].destination_id` | The opaque destination id (`extdst_…`). Authoritative: no catalog lookup happens. |
+| `publishing_targets[].workspace_id` + `.channel_name` | The human selection. Resolved to a destination id through the InstaEdit publishing catalog at handoff time; a name that is unknown, inactive, unpublished, destination-less or ambiguous fails the handoff instead of guessing. |
+| `publishing_targets[].platform` | `youtube` (or omitted). Only the platform the catalog actually serves is accepted. |
+| duplicates | Rejected before the run starts, both by destination id and by resolved channel. One destination is delivered once. |
+| `publication_metadata.title` | ≤ 100 characters. May be omitted only when `items[0].title` is set; the run title is then used. |
+| `publication_metadata.description` | ≤ 5000 characters. |
+| `publication_metadata.privacy` | `private` (default), `unlisted` or `public`. |
+| `publication_metadata.tags` | ≤ 500 characters in total, blanks trimmed. |
+| orphan metadata | `publication_metadata` without at least one target is rejected. |
+
+The Google Drive copy stays a separate opt-in: `items[].output.publish_final_video_to_drive`.
+When both are set, the handoff builds **one** delivery plan (Drive plus one entry
+per channel) and the Master delivers each destination independently. The run
+result reports a `deliveries[]` entry per destination plus a `publication_status`
+of `published`, `partially_published`, `failed` or `pending`.
+
+`channel_id` is **not** a publishing selector: it chooses the editorial profile
+(fonts, subtitles, watermark, overlay style).
+
 ## Narration rate (`output.tts_rate`)
 
 `items[].output.tts_rate` is optional. Accepted spellings are a signed
@@ -432,6 +478,7 @@ source window.
   `phrase_motion_family`, `date_motion_family`, `animation_contract_version`,
   `animation_directives`, `animation_catalog_digest`,
   `random_light_leak_on_clip_start`, `random_light_leak_on_overlay_start`,
+  `random_light_leak_on_overlay_end`,
   `max_phrase_overlays`,
   `video_metadata`, `intro`, `outro`) is optional unless its own
   validator says otherwise (`source` is required).
@@ -818,7 +865,11 @@ half of it plays over the outgoing clip's last frames and half over the
 incoming clip's first frames. The overlay is an insert: the timeline duration
 is unchanged, so no spoken frame moves. `random_light_leak_on_overlay_start:
 true` adds the same certified accent at each overlay item start, so a phrase or
-photo enters on a light leak. Light leaks on image overlays can be selected with an `image` motion
+photo enters on a light leak; `random_light_leak_on_overlay_end: true` adds the
+exit twin, anchored so the leak ends with the overlay's last visible frame
+(never past the sealed audio). Both accents are capped at **1.0 s** by the
+shared `media-constants-v1` light-leak cap, so an exit leak always covers at
+most the last second of the clip or overlay. Light leaks on image overlays can be selected with an `image` motion
 directive and a `lightleak_*` motion ID. Pair clip-start accents with
 `audio.random_sfx_on_clip_start` for a deterministic random cue at every real
 clip start, or pin a chosen effect per clip with
@@ -826,7 +877,10 @@ clip start, or pin a chosen effect per clip with
 that clip's start, and may target body, intro, or outro clips; explicit cues
 win over the random lane, which then covers the remaining clips. Omitted
 `gain_db` and `duration_ms` use the editorial `-6 dB` and `250 ms` defaults.
-A `clip_id` not declared in source, segments, intro, or outro fails at ingress.
+Every entrance cue — clip start, overlay entrance/exit and `overlay_group_sfx`
+— is capped at **300 ms**; a longer `duration_ms` fails at ingress instead of
+running under the spoken line. A `clip_id` not declared in source, segments,
+intro, or outro fails at ingress.
 
 ```json
 "audio": {

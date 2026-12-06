@@ -96,6 +96,7 @@ type OverlayCanvasSpec struct {
 	AnimationCatalogDigest        string
 	RandomLightLeakOnClipStart    bool
 	RandomLightLeakOnOverlayStart bool
+	RandomLightLeakOnOverlayEnd   bool
 	RandomImageEffects            bool
 
 	MapType            string

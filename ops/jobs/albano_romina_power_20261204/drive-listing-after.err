@@ -1,0 +1,110 @@
+{"level":"info","ts":1796409436.7153597,"caller":"script/lexicon.go:37","msg":"linguistics: Rust-generated lexicon profiles loaded","source":"BrainRust/lexicon/profiles","schema_version":"language_profiles.v1-ac1fe4e31bae5659","version":"lexicon-82ead698f1e62943","profiles":11,"required_languages":["en","it"]}
+{"level":"info","ts":1796409436.7204058,"caller":"wiring/wire_services_composition.go:80","msg":"Configured download host whitelist","hosts_count":11}
+{"level":"info","ts":1796409436.7346585,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/media.db.sqlite","dbName":"media.db.sqlite"}
+{"level":"info","ts":1796409436.7374184,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/observability/api_requests.db.sqlite","dbName":"api_requests.db.sqlite"}
+{"level":"info","ts":1796409436.739647,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cache/cache.db.sqlite","dbName":"cache.db.sqlite"}
+{"level":"info","ts":1796409436.742142,"caller":"sqlite/sqlite.go:123","msg":"SQLite database opened","path":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/jobs/jobs.db.sqlite","dbName":"jobs.db.sqlite"}
+{"level":"info","ts":1796409436.7422478,"caller":"sqlite/set.go:184","msg":"DatabaseSet opened","primary":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/media.db.sqlite","observability":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/observability/api_requests.db.sqlite","cache":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cache/cache.db.sqlite","control_plane_role":"CANONICAL"}
+{"level":"warn","ts":1796409436.91271,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":2}
+{"level":"warn","ts":1796409436.9129307,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":4,"gap_end":7}
+{"level":"warn","ts":1796409436.9129581,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":38,"gap_end":50}
+{"level":"warn","ts":1796409436.9129763,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":60}
+{"level":"warn","ts":1796409436.9129944,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":71,"gap_end":88}
+{"level":"warn","ts":1796409436.9130108,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":125,"gap_end":126}
+{"level":"warn","ts":1796409436.9130287,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":150}
+{"level":"warn","ts":1796409436.9130456,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":181}
+{"level":"warn","ts":1796409436.9130623,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":253,"gap_end":259}
+{"level":"warn","ts":1796409436.9130795,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":261}
+{"level":"info","ts":1796409437.4943407,"caller":"sqlite/migrations.go:185","msg":"migrations complete","total":263,"newly_applied":0,"already_applied":5}
+{"level":"warn","ts":1796409437.5219824,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":2}
+{"level":"warn","ts":1796409437.522204,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":4,"gap_end":7}
+{"level":"warn","ts":1796409437.5222316,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":38,"gap_end":50}
+{"level":"warn","ts":1796409437.52225,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":60}
+{"level":"warn","ts":1796409437.5222688,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":71,"gap_end":88}
+{"level":"warn","ts":1796409437.5223184,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":125,"gap_end":126}
+{"level":"warn","ts":1796409437.5223365,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":150}
+{"level":"warn","ts":1796409437.5223558,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":181}
+{"level":"warn","ts":1796409437.522373,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":253,"gap_end":259}
+{"level":"warn","ts":1796409437.5224307,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":261}
+{"level":"info","ts":1796409437.9539993,"caller":"sqlite/migrations.go:185","msg":"migrations complete","total":263,"newly_applied":0,"already_applied":1}
+{"level":"warn","ts":1796409437.990201,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":2}
+{"level":"warn","ts":1796409437.990377,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":4,"gap_end":7}
+{"level":"warn","ts":1796409437.9904072,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":38,"gap_end":50}
+{"level":"warn","ts":1796409437.9904304,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":60}
+{"level":"warn","ts":1796409437.9904506,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":71,"gap_end":88}
+{"level":"warn","ts":1796409437.9904733,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":125,"gap_end":126}
+{"level":"warn","ts":1796409437.9904928,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":150}
+{"level":"warn","ts":1796409437.9905145,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":181}
+{"level":"warn","ts":1796409437.990536,"caller":"sqlite/migrations_discovery.go:568","msg":"migration version gap detected","gap_start":253,"gap_end":259}
+{"level":"warn","ts":1796409437.9905689,"caller":"sqlite/migrations_discovery.go:565","msg":"migration version gap detected","gap":261}
+{"level":"info","ts":1796409438.4870489,"caller":"sqlite/migrations.go:185","msg":"migrations complete","total":263,"newly_applied":0,"already_applied":2}
+{"level":"info","ts":1796409438.5204637,"caller":"sqlite/migrations.go:185","msg":"migrations complete","total":10,"newly_applied":0,"already_applied":10}
+{"level":"info","ts":1796409438.5216765,"caller":"sqlite/set.go:243","msg":"DatabaseSet migrations applied","primary":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/media/media.db.sqlite","observability":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/observability/api_requests.db.sqlite","control_plane_role":"CANONICAL"}
+{"level":"warn","ts":1796409438.6523154,"caller":"buildbundle/build_bundles_ai.go:162","msg":"vision verdicts share the script generation Ollama client; set OLLAMA_VISION_ADDR to isolate pixel verification"}
+{"level":"info","ts":1796409438.6555536,"caller":"buildbundle/build_bundles_ai.go:182","msg":"optional entity-image VLM disabled: dedicated vision endpoint is not configured"}
+{"level":"info","ts":1796409438.6561604,"caller":"buildbundle/build_bundles_ai.go:202","msg":"embedding client configured","ollama_url":"http://localhost:11434","embed_model":"intfloat/multilingual-e5-base"}
+{"level":"info","ts":1796409438.6562319,"caller":"buildbundle/build_bundles_ai.go:215","msg":"SearXNG web search enabled for LLM context","searxng_url":"http://127.0.0.1:8080","max_results":12}
+{"level":"info","ts":1796409438.661691,"caller":"buildbundle/build_bundles_ai.go:252","msg":"translation cache initialized","db":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cache/cache.db.sqlite"}
+{"level":"info","ts":1796409438.6617813,"caller":"buildbundle/build_bundles_ai.go:266","msg":"OllamaTranslator wired","port":"translation.TranslationPort"}
+{"level":"info","ts":1796409438.6623607,"caller":"buildbundle/build_bundles_ai.go:327","msg":"WhisperTranscriber adapter configured (Fase 5)"}
+{"level":"info","ts":1796409438.6628613,"caller":"buildbundle/build_bundles_ai.go:339","msg":"Whisper artifact cache wired","processor_version":"whisper/bridge-v1/d061a3b2255c150140b02a804f22ac5b6e57fc8581bba88914a3807d438fdbda"}
+{"level":"info","ts":1796409438.662903,"caller":"buildbundle/build_bundles_ai.go:364","msg":"SceneTextGenerator canonical clip asset resolver configured (PostgreSQL media SSOT)"}
+{"level":"info","ts":1796409438.6629283,"caller":"buildbundle/build_bundles_ai.go:368","msg":"SceneTextGenerator adapter configured (P1 verdetto)"}
+{"level":"info","ts":1796409438.6630304,"caller":"buildbundle/build_bundles_staging.go:125","msg":"staging bundle wired (FASE 3 Spina Dorsale Push 3.1b)","workspace":"/var/lib/pipelinegen/staging","repository_table":"artifact_stages"}
+{"level":"info","ts":1796409438.6763709,"caller":"buildbundle/build_outbox_handlers.go:185","msg":"POSTGRES-MEDIA-CUTOVER: single media index owner asserted; media index plane = pgvector PostgresIndexWorker","postgres_media_enabled":true}
+{"level":"info","ts":1796409438.681178,"caller":"buildbundle/build_outbox_handlers.go:323","msg":"PostgreSQL media outbox Drive delivery handlers registered"}
+{"level":"info","ts":1796409438.681316,"caller":"buildbundle/build_bundles_process.go:439","msg":"outbox dispatcher instantiated: canonical upsert+outbox_events enqueue path AND canonical delete+outbox_events enqueue path (VECTOR-002 PR7)"}
+{"level":"info","ts":1796409438.6813807,"caller":"buildbundle/build_bundles_process.go:457","msg":"outbox DriveDeleteHandler deps wired: asset.drive.delete_requested.v1 → Drive Trash/Delete → AdvanceAndEmit (Blocco 3.1 commit 2/3)"}
+{"level":"info","ts":1796409438.6814425,"caller":"buildbundle/build_outbox_handlers.go:451","msg":"PostgreSQL media outbox delete-saga handler registered: asset.drive.delete_requested → Drive Trash/Delete → AdvanceAndEmit"}
+{"level":"info","ts":1796409438.6815598,"caller":"buildbundle/build_outbox_handlers.go:466","msg":"PostgreSQL media outbox index-delete handler registered: asset.index.delete_requested → pgvector retire + lifecycle DELETED"}
+{"level":"info","ts":1796409438.681615,"caller":"buildbundle/build_outbox_handlers.go:476","msg":"PostgreSQL media outbox index-restore handler registered: asset.index.restore_requested → re-emit asset.index.requested"}
+{"level":"info","ts":1796409438.6817105,"caller":"jobs/outbox_registry.go:233","msg":"outbox RegisterOptionalHandlers: BindingIndexingHandler skipped (mediamemory not wired)"}
+{"level":"info","ts":1796409438.6829066,"caller":"jobs/outbox_registry.go:269","msg":"outbox optional handlers registered","registered":8,"asset_published_informational_wired":true,"metadata_export_wired":true,"delivery_wired":true,"provider_sync_jobs_wired":true,"voiceover_cleanup_driver_wired":true,"drive_delete_wired":true}
+{"level":"info","ts":1796409438.682969,"caller":"buildbundle/build_outbox_handlers.go:240","msg":"outbox publish handler registered: artifact.publish_requested.v1 → staging.Store.Stage (FASE 3 Push 3.1c)"}
+{"level":"info","ts":1796409438.6830177,"caller":"buildbundle/build_outbox_handlers.go:270","msg":"outbox publish_drive handler registered: artifact.staged.v1 → delivery.Publisher.Publish + Repository.MarkPublished (FASE 3 Push 3.1e)"}
+{"level":"info","ts":1796409438.6858375,"caller":"buildbundle/build_outbox_handlers.go:522","msg":"outbox job.completed handler registered: performance_runs/steps projection + overlay-drive deferral wake"}
+{"level":"info","ts":1796409438.6880674,"caller":"buildbundle/artifact_cache.go:38","msg":"media processor artifact cache wired"}
+{"level":"info","ts":1796409438.6881115,"caller":"buildbundle/build_media_processor.go:69","msg":"PR 8: MediaProcessor constructed inline with canonical mutations.AssetMutationDispatcher (F2.8: publisher wired)"}
+{"level":"info","ts":1796409438.690034,"caller":"buildbundle/build_bundles_domain_media.go:495","msg":"ollama artifact cache wired for youtube metadata","processor_version":"ollama/gemma4:e4b"}
+{"level":"info","ts":1796409438.6900852,"caller":"buildbundle/build_bundles_domain_media.go:529","msg":"youtube async metadata enrichment handler registered: metadata.enrich.requested -> AnalyzeClip + atomic metadata/index commit"}
+{"level":"info","ts":1796409438.6901047,"caller":"buildbundle/build_bundles_domain_media.go:571","msg":"multilingual.source_priority=whisper_first: local Whisper transcriber is the primary transcript source (YouTube captions kept as fallback)"}
+{"level":"info","ts":1796409438.690208,"caller":"buildbundle/build_bundles_staging.go:212","msg":"youtube section SourceStager wired","staging_root":"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/tmp/stock_pipeline_staging"}
+{"level":"info","ts":1796409438.6946893,"caller":"buildbundle/build_bundles_voiceover.go:405","msg":"voiceover.processVoiceoverItemUseCase wired (Step 8/12 — child pipeline for voiceover.generate_item jobs)"}
+{"level":"info","ts":1796409438.6949277,"caller":"buildbundle/build_bundles_voiceover.go:424","msg":"Voiceover canonical pipeline initialized","python_scripts_dir":"scripts"}
+{"level":"info","ts":1796409438.695041,"caller":"buildbundle/build_bundles_voiceover.go:179","msg":"Voiceover canonical pipeline initialized","python_scripts_dir":"scripts"}
+{"level":"info","ts":1796409438.7047987,"caller":"buildbundle/build_bundles_domain_assets.go:188","msg":"Voiceover sync service initialized","root_folder_id":"1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A"}
+{"level":"info","ts":1796409438.7049205,"caller":"buildbundle/build_bundles_core.go:485","msg":"P0.1: artifact blob service wired (content-addressed staging + verify + promote)","data_dir":"./data"}
+{"level":"info","ts":1796409438.704959,"caller":"buildbundle/build_bundles_maint.go:295","msg":"FASE 7: ImageSearchResolver wired (retrieval backend + image list repo)"}
+{"level":"info","ts":1796409438.7071457,"caller":"maintenance/service.go:101","msg":"Registered system maintenance job handler"}
+{"level":"warn","ts":1796409439.385718,"caller":"buildbundle/build_bundles_core.go:217","msg":"yt-dlp health guard (startup)","warning":"resolved yt-dlp 2026.08.19 is 107 days old (threshold 90) — run `yt-dlp -U` to pick up YouTube extractor fixes"}
+{"level":"info","ts":1796409439.423543,"caller":"buildbundle/build_bundles_texttracks.go:238","msg":"local Argos translator wired for clip subtitle tracks (no remote fallback)"}
+{"level":"info","ts":1796409439.4287112,"caller":"buildbundle/build_bundles_maint.go:186","msg":"artifact_finalize bundle wired (FASE 3 Spina Dorsale Push 3.1d)","repository_table":"artifact_stages"}
+{"level":"info","ts":1796409439.4292612,"caller":"catalogsync/sync_jobs.go:87","msg":"registered catalog.sync job handler"}
+{"level":"info","ts":1796409439.4448988,"caller":"catalogsync/sync_jobs.go:106","msg":"registered drive.folder.sync job handler"}
+{"level":"info","ts":1796409439.4450169,"caller":"usecase/job_registration.go:41","msg":"registered youtube_clip.extract job handler","type":"youtube_clip.extract"}
+{"level":"info","ts":1796409439.460817,"caller":"usecase/job_registration.go:46","msg":"registered youtube.stock job handler","type":"youtube.stock"}
+{"level":"info","ts":1796409439.460888,"caller":"usecase/job_registration.go:57","msg":"registered youtube.rebuild_search_text job handler","type":"youtube.rebuild_search_text"}
+{"level":"info","ts":1796409439.4610252,"caller":"buildbundle/build_bundles_ai.go:580","msg":"registered youtube.upload job handler","type":"youtube.upload","workspace_id":5}
+{"level":"warn","ts":1796409439.4610746,"caller":"buildbundle/build_bundles_voiceover.go:454","msg":"voiceover.generate handler NOT registered (typed-port chain incomplete — Drive / destResolver / outbox / lifecycle / repo / audio / db must all be wired)","generate_handler_built":false,"jobs_service_available":true}
+{"level":"info","ts":1796409439.461209,"caller":"jobs/generate_handler.go:111","msg":"registered voiceover.generate handler","job_type":"voiceover.generate"}
+{"level":"info","ts":1796409439.4613311,"caller":"jobs/generate_item_handler.go:91","msg":"registered voiceover.generate_item handler","job_type":"voiceover.generate_item"}
+{"level":"info","ts":1796409439.4613636,"caller":"buildbundle/build_bundles_voiceover.go:504","msg":"BLOC5.3 commit-2 voiceover handlers wired: parent voiceover.generate + child voiceover.generate_item"}
+{"level":"info","ts":1796409439.4613996,"caller":"generation/job.go:98","msg":"registered image.generate.google job handler"}
+{"level":"info","ts":1796409439.4614983,"caller":"catalogsync/sync_jobs.go:87","msg":"registered catalog.sync job handler"}
+{"level":"info","ts":1796409439.4615304,"caller":"catalogsync/sync_jobs.go:106","msg":"registered drive.folder.sync job handler"}
+{"level":"info","ts":1796409439.4615562,"caller":"usecase/job_registration.go:41","msg":"registered youtube_clip.extract job handler","type":"youtube_clip.extract"}
+{"level":"info","ts":1796409439.4615748,"caller":"usecase/job_registration.go:46","msg":"registered youtube.stock job handler","type":"youtube.stock"}
+{"level":"info","ts":1796409439.461598,"caller":"usecase/job_registration.go:57","msg":"registered youtube.rebuild_search_text job handler","type":"youtube.rebuild_search_text"}
+{"level":"info","ts":1796409439.4616203,"caller":"generation/job.go:98","msg":"registered image.generate.google job handler"}
+{"level":"info","ts":1796409439.461643,"caller":"jobs/generate_item_handler.go:91","msg":"registered voiceover.generate_item handler","job_type":"voiceover.generate_item"}
+{"level":"info","ts":1796409439.4616623,"caller":"buildbundle/critical_handler_validator.go:158","msg":"validate critical handlers (audit-P0.2 cont.)","bound":6,"skipped":0,"failed":0}
+{"level":"info","ts":1796409439.468724,"caller":"wiring/wire_services_composition.go:190","msg":"wired canonical ArtifactPreparation into local broker; staged artifacts publish through Drive before finalization"}
+{"level":"info","ts":1796409439.4808276,"caller":"wiring/wire_services_composition.go:233","msg":"wired deferred finalize Drive publication: finalize.drive_delivery.requested.v1 → outbox consumer (staged through the H1 object store)"}
+{"level":"info","ts":1796409439.4809968,"caller":"wiring/wire_services_composition.go:250","msg":"wired JobFinalizer into local broker at construction time (Path B artifact-producing jobs can now complete via CompleteWithArtifacts)"}
+{"level":"info","ts":1796409439.481034,"caller":"wiring/lifecycle.go:284","msg":"Background jobs mode","mode":"","worker":false,"scheduler":false,"maintenance":false}
+{"level":"info","ts":1796409439.4968493,"caller":"lifecycle/jobrunner.go:308","msg":"general pool scoped away from the dedicated lanes","pool":"general","claimed_types":32}
+{"level":"info","ts":1796409439.496993,"caller":"lifecycle/jobrunner.go:313","msg":"Job runner created","pool":"general","workers":4,"poll_max_backoff":60,"poll_jitter_fraction":0.5,"poll_consecutive_empty_threshold":3}
+{"level":"info","ts":1796409439.498316,"caller":"lifecycle/jobrunner.go:341","msg":"interactive pool created","pool":"interactive","workers":2,"job_types":["script.generate","script.generate_item"],"excluded_from":"general"}
+{"level":"info","ts":1796409439.4988515,"caller":"lifecycle/jobrunner.go:360","msg":"youtube extraction pool created","workers":2,"job_types":["youtube_clip.extract"]}
+{"level":"info","ts":1796409439.499357,"caller":"lifecycle/jobrunner.go:375","msg":"text materialization pool created","workers":2,"job_types":["asset.text.materialize"]}
+{"level":"info","ts":1796409439.4998405,"caller":"lifecycle/jobrunner.go:397","msg":"clip.render settle pool created","pool":"clip-render-settle","workers":16,"phase":"settle","excluded_from":"general"}

@@ -91,6 +91,12 @@ type DeliveryPlanEntryV1 struct {
 	// name the certified artifact manifest declares. Empty lets the Master name
 	// the file itself.
 	Filename string `json:"filename,omitempty"`
+	// Metadata is the provider-facing publication metadata (title, description,
+	// privacy, tags) for THIS destination. The Master persists it as the
+	// destination's immutable snapshot and hands it to the delivery provider, so
+	// the field name and shape are the Master's, not a local alias: a rename
+	// here would silently drop the title from every social delivery.
+	Metadata map[string]any `json:"metadata,omitempty"`
 }
 
 type FinalizeV1 struct {

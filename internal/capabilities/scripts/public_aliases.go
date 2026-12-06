@@ -30,6 +30,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/workunits"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // Package scriptgeneration — audio_aliases.go: facade for the audio stage
@@ -213,6 +214,7 @@ type OverlayAuditTimingItem = contract.OverlayAuditTimingItem
 type OverlayBatchRenderReference = contract.OverlayBatchRenderReference
 type OverlayItemRenderReference = contract.OverlayItemRenderReference
 type PhraseAligner = contract.PhraseAligner
+type RemoteFinalJobDelivery = contract.RemoteFinalJobDelivery
 type RemoteFinalJobResult = contract.RemoteFinalJobResult
 type RemoteFinalJobSegmentPrepTiming = contract.RemoteFinalJobSegmentPrepTiming
 type RemoteFinalJobTiming = contract.RemoteFinalJobTiming
@@ -447,6 +449,14 @@ const ()
 type (
 	OverlayArtifactPublisher = finaljob.OverlayArtifactPublisher
 	OverlayPublicationSpec   = finaljob.OverlayPublicationSpec
+)
+
+type (
+	// PublishingTarget and PublicationMetadata are the kernel's envelope shape.
+	// They are re-exported because the handoff that resolves and ships them
+	// consumes scriptgen.X, not the kernel package directly.
+	PublishingTarget    = scriptpkg.PublishingTarget
+	PublicationMetadata = scriptpkg.PublicationMetadata
 )
 
 type (

@@ -52,8 +52,8 @@ func (s *OverlayImageSoundEffect) Validate() error {
 			return fmt.Errorf("sound_effect.gain_db must be between -96 and 24")
 		}
 	}
-	if s.DurationMS != nil && (*s.DurationMS <= 0 || *s.DurationMS > 60_000) {
-		return fmt.Errorf("sound_effect.duration_ms must be greater than 0 and at most 60000")
+	if s.DurationMS != nil && (*s.DurationMS <= 0 || *s.DurationMS > MaxEntranceSFXDurationMS) {
+		return fmt.Errorf("sound_effect.duration_ms must be greater than 0 and at most %d", MaxEntranceSFXDurationMS)
 	}
 	return nil
 }

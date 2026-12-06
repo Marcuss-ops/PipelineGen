@@ -6,6 +6,23 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/animreg"
 )
 
+// TestOverlayPlanCanvasCarriesBothOverlayLeakEdges pins the wire half of the
+// overlay light-leak exit: the run-level flag must reach overlay-compiler, not
+// be consumed by a Go projection that never serialises it.
+func TestOverlayPlanCanvasCarriesBothOverlayLeakEdges(t *testing.T) {
+	canvas, err := OverlayPlanCanvas(OverlayCanvasSpec{
+		RandomLightLeakOnOverlayStart: true,
+		RandomLightLeakOnOverlayEnd:   true,
+	})
+	if err != nil {
+		t.Fatalf("OverlayPlanCanvas: %v", err)
+	}
+	if !canvas.LightLeakOnOverlayStart || !canvas.LightLeakOnOverlayEnd {
+		t.Fatalf("light-leak edges = start:%v end:%v, want both true",
+			canvas.LightLeakOnOverlayStart, canvas.LightLeakOnOverlayEnd)
+	}
+}
+
 func TestOverlayPlanCanvasDefaultsTheCertifiedImageMotionPools(t *testing.T) {
 	canvas, err := OverlayPlanCanvas(OverlayCanvasSpec{})
 	if err != nil {

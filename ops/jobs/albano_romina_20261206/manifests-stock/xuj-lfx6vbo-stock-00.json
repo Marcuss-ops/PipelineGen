@@ -1,0 +1,32 @@
+{
+  "drive_file_id": "1ihkVuYrZPOlrE4yDWA-5Vr26Fid0GfD2",
+  "name": "Al Bano & Romina Power - Felicità (Musikladen 11.03.1982) — clip 00",
+  "description": "Clip stock senza audio estratto dai primi secondi di «Al Bano & Romina Power - Felicità (Musikladen 11.03.1982)» (canale AlBanoVEVO, https://www.youtube.com/watch?v=xUj-lfx6vbo): esibizione televisiva di Felicità, clip 00 della libreria. Materiale di repertorio su Al Bano e Romina Power usato come base visiva della narrazione.",
+  "tags": [
+    "al_bano",
+    "al_bano_romina_power",
+    "clip_00",
+    "clip_stock",
+    "felicita",
+    "romina_power",
+    "stock",
+    "xUj-lfx6vbo"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "albano_romina_power_stock",
+  "local_subdir": "stock/albano_romina_power_stock/xUj-lfx6vbo",
+  "default_filename": "clip_00.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Al Bano e Romina Power",
+    "source_video_id": "xUj-lfx6vbo",
+    "source_video_title": "Al Bano & Romina Power - Felicità (Musikladen 11.03.1982)",
+    "source_channel": "AlBanoVEVO",
+    "source_url": "https://www.youtube.com/watch?v=xUj-lfx6vbo",
+    "clip_index": "00",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Albano E Romina",
+    "drive_bytes": "2173097"
+  }
+}

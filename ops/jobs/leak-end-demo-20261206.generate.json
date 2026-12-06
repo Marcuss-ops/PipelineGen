@@ -1,0 +1,150 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "leak-end-demo-20261206",
+  "force_refresh": true,
+  "final_job": false,
+  "items": [
+    {
+      "id": "leak-end-demo-20261206",
+      "project": "leak-end-demo-20261206",
+      "title": "Light leak di uscita dagli overlay",
+      "language": "it",
+      "source": {
+        "type": "text",
+        "topic": "Il leak di uscita chiude frase e clip sull'ultimo fotogramma"
+      },
+      "script_params": {
+        "source_text_verbatim": true,
+        "target_words": 20,
+        "segments": [
+          {
+            "id": "scene-1",
+            "kind": "narration",
+            "topic": "Uscita con light leak",
+            "target_words": 20,
+            "min_words": 14,
+            "source_text": "Ogni frase in sovrimpressione entra con un suono breve e si chiude con un light leak che finisce sull'ultimo fotogramma."
+          }
+        ]
+      },
+      "max_phrase_overlays": 2,
+      "max_image_overlays": 0,
+      "random_light_leak_on_overlay_end": true,
+      "overlay_background": {
+        "kind": "color",
+        "color": [0.96, 0.95, 0.92, 1]
+      },
+      "overlay_style": {
+        "color": [0.08, 0.08, 0.08, 1],
+        "transition_in": {
+          "preset": "fade_in",
+          "duration_frames": 12,
+          "sound_effect": {
+            "asset_id": "whoosh1",
+            "gain_db": -10,
+            "duration_ms": 300
+          }
+        },
+        "transition_out": {
+          "preset": "fade_out",
+          "duration_frames": 8,
+          "sound_effect": {
+            "asset_id": "whop1",
+            "gain_db": -12,
+            "duration_ms": 300
+          }
+        }
+      },
+      "overlay_categories": {
+        "images": "disabled",
+        "phrases": "enabled",
+        "maps": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled"
+      },
+      "output": {
+        "extract_entities": "disabled",
+        "generate_metadata": "disabled",
+        "generate_scene_images": "disabled",
+        "stock_enabled": "disabled",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled",
+        "tts_rate": "0%",
+        "render": {
+          "enabled": true,
+          "overlays_only": true,
+          "require_gpu": false,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          }
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": ["json"]
+        },
+        "mix_policy": "VOICEOVER_ONLY",
+        "overlay_group_sfx": {
+          "default": {
+            "mode": "none"
+          }
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "artlist": "disabled",
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "geocoding": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "extraction": {
+          "enabled": false,
+          "include": ["entities"],
+          "important_phrases": [
+            "ogni frase in sovrimpressione",
+            "un light leak che finisce"
+          ],
+          "max_entities_per_segment": 0,
+          "image_search_mode": "automatic",
+          "max_image_queries_per_segment": 0,
+          "entity_images": {
+            "enabled": false,
+            "required": false,
+            "entity_types": ["PERSON"],
+            "max_per_entity": 0,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 4,
+          "max_images_per_scene": 0
+        }
+      }
+    }
+  ]
+}

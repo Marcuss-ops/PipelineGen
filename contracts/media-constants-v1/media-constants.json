@@ -22,6 +22,6 @@
     }
   },
   "light_leak": {
-    "max_duration_us": 1200000
+    "max_duration_us": 1000000
   }
 }
