@@ -127,8 +127,15 @@ type ScriptSpec struct {
 	// 500-800 words across six blocks: six maxima of 130 allow 780, yet six
 	// generated blocks of 300 each (the 2026-12-06 1,787-word epilogue) satisfy
 	// every block bound. An explicit total is a hard contract, not a tolerance.
-	MinTotalWords int             `json:"min_total_words,omitempty"`
-	MaxTotalWords int             `json:"max_total_words,omitempty"`
+	MinTotalWords int `json:"min_total_words,omitempty"`
+	MaxTotalWords int `json:"max_total_words,omitempty"`
+	// MinDurationMS/MaxDurationMS declare the acceptable FINAL duration of the
+	// piece. Preflight compares them with the speech estimate (words / rate)
+	// plus fixed media windows; the render records the probed duration. Five
+	// 2026-12-06 videos were planned at 38-47 minutes and delivered 25-30 with
+	// no automated check on either side.
+	MinDurationMS int64           `json:"min_duration_ms,omitempty"`
+	MaxDurationMS int64           `json:"max_duration_ms,omitempty"`
 	SegmentWords  int             `json:"segment_words,omitempty"`
 	Segments      []ScriptSegment `json:"segments,omitempty"`
 	// SourceTextVerbatim makes per-segment SourceText the exact narration

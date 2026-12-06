@@ -123,6 +123,11 @@ type MediaPreflightInput struct {
 	// failure; disabled providers are never probed.
 	MediaPlan                   mediadomain.MediaPlanSpec
 	VidRushProviderAvailability VidRushProviderAvailabilityProbe
+	// DurationEstimate is the ingress estimate of the final runtime. When it
+	// carries min/max bounds it is a hard request contract: a plan that
+	// estimates 27 minutes for a 35-50 minute requirement is rejected here,
+	// before any LLM/TTS work.
+	DurationEstimate *DurationEstimate
 }
 
 // RunMediaPreflight executes all independent asset checks concurrently and
@@ -143,6 +148,9 @@ func RunMediaPreflight(ctx context.Context, in MediaPreflightInput) PreflightRes
 	// fan-out, so appending their failures cannot race with concurrent probes.
 	for _, failure := range RunVidRushProviderAvailabilityPreflight(ctx, in.MediaPlan, in.VidRushProviderAvailability).Failures {
 		collector.fail(failure)
+	}
+	if failure := validateDurationEstimate(in.DurationEstimate); failure != nil {
+		collector.fail(*failure)
 	}
 
 	probeClipExistence(ctx, in, collector)
@@ -204,6 +212,29 @@ func (c *preflightCollector) goRun(probe func()) {
 func (c *preflightCollector) wait() []PreflightFailure {
 	c.wg.Wait()
 	return c.failures
+}
+
+// validateDurationEstimate rejects a plan whose estimated runtime misses the
+// declared range. The estimate comes from text/rate, never from planned
+// duration_ms treated as synthesized audio.
+func validateDurationEstimate(estimate *DurationEstimate) *PreflightFailure {
+	if estimate == nil || (estimate.MinMS <= 0 && estimate.MaxMS <= 0) {
+		return nil
+	}
+	if estimate.WithinRange() {
+		return nil
+	}
+	const maxNamed = 3
+	parts := make([]string, 0, maxNamed)
+	for _, contributor := range estimate.TopContributors(maxNamed) {
+		parts = append(parts, fmt.Sprintf("%s=%ds", contributor.ID, contributor.DurationMS/1000))
+	}
+	detail := fmt.Sprintf("estimated duration %ds outside declared range [%ds,%ds]",
+		estimate.EstimatedMS/1000, estimate.MinMS/1000, estimate.MaxMS/1000)
+	if len(parts) > 0 {
+		detail += "; largest contributors: " + strings.Join(parts, ", ")
+	}
+	return &PreflightFailure{Category: "duration", Detail: detail}
 }
 
 // validateFixedSectionContracts rejects a malformed intro/outro before any

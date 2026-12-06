@@ -1,0 +1,165 @@
+// Package scripts — duration_estimate.go: the ingress duration estimate.
+//
+// The 2026-12-06 v30 series declared 38-47 minutes and delivered 25-30. The
+// declared number came from summing planned duration_ms values as if they were
+// synthesized audio. This estimator deliberately does NOT trust planned windows
+// for narrated scenes: it uses the text the voice will actually speak
+// (verbatim source, or the declared word target for generated prose) divided by
+// the configured speech rate, and adds the real playback windows of fixed
+// media (no_voiceover segments, intro, outro).
+package scriptgeneration
+
+import (
+	"sort"
+	"strconv"
+	"strings"
+
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+)
+
+// DurationContribution is one scene's share of the estimated timeline.
+type DurationContribution struct {
+	ID         string
+	DurationMS int64
+}
+
+// DurationEstimate is the deterministic preflight estimate of the final
+// runtime, with the contributors that produced it.
+type DurationEstimate struct {
+	EstimatedMS     int64
+	MinMS           int64
+	MaxMS           int64
+	Contributors    []DurationContribution
+	UnknownSegments int
+}
+
+// EstimateRequestDuration estimates the final timeline of a request.
+//
+// ttsRate accepts the payload's percentage form ("+5%", "-10%"); an
+// unparseable or absent rate keeps the canonical 150 wpm.
+func EstimateRequestDuration(spec scriptpkg.ScriptSpec, intro, outro *scriptpkg.FixedSection, ttsRate string) DurationEstimate {
+	estimate := DurationEstimate{MinMS: spec.MinDurationMS, MaxMS: spec.MaxDurationMS}
+	wpm := scriptpkg.DefaultSpeechWordsPerMinute
+	if pct := parseSpeechRatePercent(ttsRate); pct != 0 {
+		wpm = scriptpkg.DefaultSpeechWordsPerMinute * (100 + pct) / 100
+		if wpm < 30 {
+			wpm = 30
+		}
+	}
+
+	add := func(id string, ms int64) {
+		if ms <= 0 {
+			return
+		}
+		estimate.EstimatedMS += ms
+		estimate.Contributors = append(estimate.Contributors, DurationContribution{ID: id, DurationMS: ms})
+	}
+
+	for _, section := range []struct {
+		id      string
+		section *scriptpkg.FixedSection
+	}{{"intro", intro}, {"outro", outro}} {
+		if section.section == nil {
+			continue
+		}
+		add(section.id, fixedSectionWindowMS(section.section))
+	}
+
+	for i, segment := range spec.Segments {
+		id := segment.ID
+		if id == "" {
+			id = "segment-" + strconv.Itoa(i)
+		}
+		if segment.NoVoiceover {
+			add(id, segment.DurationMS)
+			continue
+		}
+		// Final narration. An explicit duration is the editorial window for the
+		// scene, so it is the best available bound; when it is absent, estimate
+		// from the words the voice has to say.
+		if segment.DurationMS > 0 {
+			add(id, int64(segment.DurationMS))
+			continue
+		}
+		text := segment.SourceText
+		if scriptpkg.WordCount(text) == 0 {
+			words := segment.TargetWords
+			if words == 0 {
+				words = segment.MaxWords
+			}
+			if words == 0 {
+				if spec.SourceTextVerbatim {
+					estimate.UnknownSegments++
+					continue
+				}
+				// Generated segment with no declared budget: the canonical
+				// default is 80 words per scene.
+				words = 80
+			}
+			text = wordsAsText(words)
+		}
+		add(id, scriptpkg.EstimateSpeechDurationMS(text, wpm))
+	}
+
+	sort.SliceStable(estimate.Contributors, func(i, j int) bool {
+		return estimate.Contributors[i].DurationMS > estimate.Contributors[j].DurationMS
+	})
+	return estimate
+}
+
+// TopContributors returns at most n contributors, largest first.
+func (e DurationEstimate) TopContributors(n int) []DurationContribution {
+	if n <= 0 || len(e.Contributors) == 0 {
+		return nil
+	}
+	if n > len(e.Contributors) {
+		n = len(e.Contributors)
+	}
+	return e.Contributors[:n]
+}
+
+// WithinRange reports whether the estimate honours the declared duration
+// contract. A zero bound is unbounded on that side.
+func (e DurationEstimate) WithinRange() bool {
+	if e.MinMS <= 0 && e.MaxMS <= 0 {
+		return true
+	}
+	if e.MinMS > 0 && e.EstimatedMS < e.MinMS {
+		return false
+	}
+	return e.MaxMS <= 0 || e.EstimatedMS <= e.MaxMS
+}
+
+func fixedSectionWindowMS(section *scriptpkg.FixedSection) int64 {
+	if section == nil {
+		return 0
+	}
+	playback := section.NormalizedPlayback()
+	if playback.SourceOutMS > playback.SourceInMS {
+		return int64(playback.SourceOutMS - playback.SourceInMS)
+	}
+	return 0
+}
+
+// wordsAsText produces a string with n words so the canonical estimator owns
+// the words-per-minute arithmetic (one implementation, not two).
+func wordsAsText(n int) string {
+	if n <= 0 {
+		return ""
+	}
+	return strings.TrimSpace(strings.Repeat("parola ", n))
+}
+
+// parseSpeechRatePercent converts "+5%" / "-10%" into a signed percentage.
+// Unparseable input keeps the neutral rate.
+func parseSpeechRatePercent(raw string) int {
+	raw = strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(raw), "%"))
+	if raw == "" {
+		return 0
+	}
+	value, err := strconv.Atoi(raw)
+	if err != nil {
+		return 0
+	}
+	return value
+}
