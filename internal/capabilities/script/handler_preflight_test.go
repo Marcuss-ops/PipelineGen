@@ -224,6 +224,70 @@ func TestScriptPreflightUnwiredCatalogIsNotGreen(t *testing.T) {
 	}
 }
 
+// TestScriptPreflightRejectsIntroWindowLongerThanTheShortestClip pins the
+// 2026-12-06 Albano/Romina failure: the preflight published every clip duration
+// and still accepted a 9 s intro window over a 6.486 s hook, so the run died in
+// COMPILING_AUDIO after the voiceover had already been synthesized.
+func TestScriptPreflightRejectsIntroWindowLongerThanTheShortestClip(t *testing.T) {
+	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
+		"clip-ok": {ClipID: "clip-ok", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 13930, TextTracks: 1,
+			LocalPath: "data/media/clips/general/clip-ok.mp4", HasLocalFile: true},
+		"clip-short": {ClipID: "clip-short", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 6485, TextTracks: 1,
+			LocalPath: "data/media/clips/general/clip-short.mp4", HasLocalFile: true},
+	}}
+	const payload = `{
+  "version": 2,
+  "items": [{
+    "id": "intro-window",
+    "language": "it",
+    "source": {"type": "clips", "clip_ids": ["clip-ok"], "num_clips": 1},
+    "intro": {"title": "apertura", "clip_ids": ["clip-short"],
+      "playback": {"audio_mode": "original_clip", "source_in_ms": 0, "source_out_ms": 9000}},
+    "script_params": {"target_words": 100, "segments": [
+      {"id": "s1", "kind": "narration", "topic": "prova", "clip_ids": ["clip-ok"], "source_text": "testo di prova"}
+    ]}
+  }]
+}`
+	rec := postPreflight(t, reader, payload)
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s, want 422 for an impossible intro window", rec.Code, rec.Body.String())
+	}
+	body := rec.Body.String()
+	for _, want := range []string{"intro-window: intro clip clip-short", "[0,9000]ms", "6485ms"} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("body missing %q: %s", want, body)
+		}
+	}
+}
+
+// A window every clip of the section can satisfy stays green: the check is a
+// feasibility gate, not a ban on fixed sections.
+func TestScriptPreflightAcceptsFeasibleIntroWindow(t *testing.T) {
+	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
+		"clip-ok": {ClipID: "clip-ok", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 13930, TextTracks: 1,
+			LocalPath: "data/media/clips/general/clip-ok.mp4", HasLocalFile: true},
+		"clip-short": {ClipID: "clip-short", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 6485, TextTracks: 1,
+			LocalPath: "data/media/clips/general/clip-short.mp4", HasLocalFile: true},
+	}}
+	const payload = `{
+  "version": 2,
+  "items": [{
+    "id": "intro-window",
+    "language": "it",
+    "source": {"type": "clips", "clip_ids": ["clip-ok"], "num_clips": 1},
+    "intro": {"title": "apertura", "clip_ids": ["clip-short"],
+      "playback": {"audio_mode": "original_clip", "source_in_ms": 0, "source_out_ms": 6000}},
+    "script_params": {"target_words": 100, "segments": [
+      {"id": "s1", "kind": "narration", "topic": "prova", "clip_ids": ["clip-ok"], "source_text": "testo di prova"}
+    ]}
+  }]
+}`
+	rec := postPreflight(t, reader, payload)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"ok":true`) {
+		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	}
+}
+
 // TestScriptPreflightRejectsUnknownField pins parity with POST /generate: the
 // preflight must fail on exactly the same bodies the submit would 400, or it
 // would hand out greens the server then refuses.

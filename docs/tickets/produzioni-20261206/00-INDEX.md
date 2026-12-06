@@ -30,10 +30,18 @@ durata pianificata 38–47 minuti.
 | 13 | [13-job-running-orfano-dopo-riavvio.md](13-job-running-orfano-dopo-riavvio.md) | **P2** | Job `RUNNING` orfano. **RESOLVED:** `ReleaseOwnedLeases` allo shutdown; TTL per i crash. |
 | 14 | [14-build-release-rifiutata-su-tree-dirty.md](14-build-release-rifiutata-su-tree-dirty.md) | **P2** | Build rifiutata su tree dirty. **RESOLVED:** `make build-server-sha` in worktree pulito, verificato. |
 | 15 | [15-metadati-tts-timestamp-a-zero.md](15-metadati-tts-timestamp-a-zero.md) | **P3** | Timestamp TTS a zero. **RESOLVED:** popolati nel batch e `omitzero`. |
+| 16 | [16-finestra-intro-fissa-non-validata.md](16-finestra-intro-fissa-non-validata.md) | **P2** | Intro `[0,9000]` su una hook da 6.486 ms: preflight verde, morte in `COMPILING_AUDIO`. **RESOLVED:** `FixedSectionWindowErrors` + gate nel preflight; finestra a 6.000 ms. |
+| 17 | [17-verbatim-bocciato-dal-tetto-modello.md](17-verbatim-bocciato-dal-tetto-modello.md) | **P1** | `SEGMENT_TARGET_TOO_LARGE` su scene verbatim da ~480 parole, con generatore spento. **RESOLVED:** tetto modello esente in `source_text_verbatim`; min/target restano attivi. |
+| 18 | [18-libreria-stock-registrata-non-ingerita.md](18-libreria-stock-registrata-non-ingerita.md) | **P2** | Libreria stock registrata ma 0/132 asset indicizzati: pool non certificabile. **RESOLVED:** 132 manifest + ingestione (5 s misurati); resta aperto il comando bulk per cartella. |
 
 **Stato criteri:** al 2026-12-06 tutti i criteri di accettazione dei ticket
 05–15 sono spuntati con l’evidenza nel ticket; resta parziale il solo ticket
 03 (lato Master, fuori dal repository).
+
+I ticket 16–18 nascono dalla run Al Bano/Romina delle 13:20
+(`ops/jobs/albano_romina_20261206/`, job `job_1796563001763706539_cac2682a` →
+`job_1796563267645781886_d01a355c`): stessa giornata, altro prodotto, stessa
+classe di gate tra preflight e runtime.
 
 ## Sequenza dei fallimenti
 
@@ -46,6 +54,12 @@ durata pianificata 38–47 minuti.
 Lo stesso errore del ticket 02 era già comparso il 2026-12-05
 (`job_1796500851563928469_3ed55bef` e altri tre): non è una regressione di
 questo run, è un contratto mai chiuso.
+
+| Quando (UTC) | Job | Fase | Causa | Ticket |
+|---|---|---|---|---|
+| 13:19 | `job_1796563001763706539_cac2682a` | `COMPILING_AUDIO` | intro `[0,9000]` su hook da 6.486 ms | 16 |
+| 13:20 (preflight) | — | `SCRIPT_PREFLIGHT` | tetto 220 parole su scene verbatim da ~480 | 17 |
+| 13:21 (preflight) | — | `SCRIPT_PREFLIGHT` | pool stock con 0/132 asset indicizzati | 18 |
 
 ## Come si è arrivati alla consegna
 

@@ -291,6 +291,7 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	report.Clips = len(reqs)
 	h.collectPreflightAssets(ctx, reqs, &report)
 	h.collectPreflightStock(ctx, env, &report)
+	collectFixedSectionWindows(env, &report)
 	collectStockSubtitleWarnings(env, &report)
 	// The submit path is the boundary where a statistically impossible
 	// small-model budget stops being advisory: refuse it with 422 before the
@@ -381,6 +382,44 @@ func (h *HandlerGenerate) collectPreflightAssets(ctx context.Context, reqs []scr
 				where += " (" + strings.Join(check.Scenes, ", ") + ")"
 			}
 			report.Errors = append(report.Errors, "asset "+where+": "+strings.Join(check.Problems, "; "))
+		}
+	}
+}
+
+// collectFixedSectionWindows compares every protected intro/outro window with
+// the clip durations the asset gate just measured. The section applies one
+// window to all of its clips, so a window longer than the shortest clip makes
+// the run fail in COMPILING_AUDIO after script, enrichment and TTS were already
+// paid (ticket 16, 2026-12-06). Durations come from the same verdict the report
+// publishes, so the gate never guesses.
+func collectFixedSectionWindows(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil || len(report.Assets) == 0 {
+		return
+	}
+	durations := make(map[string]int64, len(report.Assets))
+	for _, check := range report.Assets {
+		if check.DurationMS > 0 {
+			durations[check.ClipID] = check.DurationMS
+		}
+	}
+	if len(durations) == 0 {
+		return
+	}
+	for index := range env.Items {
+		item := &env.Items[index]
+		label := strings.TrimSpace(item.ID)
+		if label == "" {
+			label = fmt.Sprintf("items[%d]", index)
+		}
+		for _, pair := range []struct {
+			name    string
+			section *scriptpkg.FixedSection
+		}{{name: "intro", section: item.Intro}, {name: "outro", section: item.Outro}} {
+			problems := scriptpkg.FixedSectionWindowErrors(pair.section, durations)
+			if len(problems) == 0 {
+				continue
+			}
+			report.Errors = append(report.Errors, label+": "+pair.name+" "+strings.Join(problems, "; "))
 		}
 	}
 }

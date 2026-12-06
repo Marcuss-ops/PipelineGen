@@ -36,6 +36,14 @@ type finalJobSceneBuilder struct {
 	clipOrdinal            int
 	plannedDurationMS      int64
 	scriptText             strings.Builder
+	// poolFiles caches the Drive listing of stockPoolFolderID, and poolExpanded
+	// records that at least one pool slot was materialized locally. An expanded
+	// pool needs no remote shuffle, and shipping PlanStockPool afterwards would
+	// re-introduce the `stockpool:<file id>` handoff the Master cannot resolve.
+	poolFiles    []FinalJobStockFile
+	poolFilesSet bool
+	poolExpanded bool
+	stockAssets  map[string]map[string]any
 }
 
 func newFinalJobSceneBuilder(ctx context.Context, req contract.GenerateRequest, result *contract.GenerateResult, resolver FinalJobAssetResolver, stockPoolFolderID string) *finalJobSceneBuilder {
@@ -58,6 +66,7 @@ func newFinalJobSceneBuilder(ctx context.Context, req contract.GenerateRequest, 
 		seenRuntimeAssets:      make(map[string]bool),
 		stockBoundWindowsMS:    make(map[string]int64),
 		consumedPhraseOverlays: make(map[string]struct{}),
+		stockAssets:            make(map[string]map[string]any),
 	}
 }
 
@@ -194,6 +203,20 @@ func (b *finalJobSceneBuilder) appendSegment(segment capabilityaudio.TimelineSeg
 	}
 	if !sceneExists {
 		return fmt.Errorf("final_job scene %q has no generated scene", segment.ID)
+	}
+	poolSlot := b.stockPoolFolderID != "" && (localScene.Stock != nil && localScene.Stock.PoolSlot || b.req.MediaMode == scriptpkg.MediaModeStockOnly)
+	if poolSlot {
+		// Prefer expanding the pool here: the Producer knows the folder and the
+		// certified assets, so it can hand over concrete clips the Master only
+		// has to play. The opaque slot stays as the fallback for resolvers that
+		// cannot list the folder.
+		handled, err := b.appendExpandedStockPoolScene(segment, localScene, localScene.Stock == nil || !localScene.Stock.PoolSlot)
+		if err != nil {
+			return err
+		}
+		if handled {
+			return nil
+		}
 	}
 	if b.stockPoolFolderID != "" && localScene.Stock != nil && localScene.Stock.PoolSlot {
 		return b.appendStockPoolScene(segment, localScene, false)
@@ -388,6 +411,132 @@ func (b *finalJobSceneBuilder) appendStockPoolScene(segment capabilityaudio.Time
 		}
 	}
 	return nil
+}
+
+// finalJobPoolChunkMS bounds one concrete window taken from a stock pool. The
+// library clips are 5 s long; the 200 ms margin keeps the authored window
+// inside the measured duration, the same rule the fixed-section window check
+// enforces on the preflight side (tickets 10 and 16).
+const finalJobPoolChunkMS int64 = 4800
+
+// FinalJobStockFolderLister lists the video files of a Drive folder. The final
+// job uses it to expand a stock pool into concrete clips the Master only has to
+// play: the folder-only handoff (`stockpool:<file id>`) is resolved by the
+// Master's asset bridge, which does not know the Producer's catalog, so a
+// certified pool still died in PUBLISHING_DOCUMENTS (2026-12-06, tickets 03 and
+// 18). A resolver that cannot list leaves the historical opaque slot in place
+// instead of failing a run that the Master may still resolve.
+type FinalJobStockFolderLister interface {
+	ListFinalJobStockFolder(ctx context.Context, folderID string) ([]FinalJobStockFile, error)
+}
+
+// appendExpandedStockPoolScene materializes a pool slot as a sequence of
+// concrete stock scenes. One 5 s clip repeated for a three-minute scene is
+// worse than the pool it replaces, so the expansion cycles the folder listing
+// and gives every window its own asset. The chunk boundaries sum exactly to the
+// scene duration, so the canonical audio timeline is unchanged.
+func (b *finalJobSceneBuilder) appendExpandedStockPoolScene(segment capabilityaudio.TimelineSegment, localScene contract.Scene, appendText bool) (bool, error) {
+	files := b.stockPoolCandidates()
+	if len(files) == 0 {
+		return false, nil
+	}
+	sceneMS := (segment.DurationUS + 999) / 1000
+	if sceneMS <= 0 {
+		return false, nil
+	}
+	sceneText := firstFinalJobValue(localScene.Text[b.req.SourceLanguage], b.req.Title, localScene.ID)
+	// Every scene starts at a different point of the listing, so two scenes of
+	// the same video do not show the same clips in the same order.
+	start := 0
+	if len(files) > 0 {
+		start = (localScene.Index * 7) % len(files)
+	}
+	remaining := sceneMS
+	placed, tried := 0, 0
+	for remaining > 0 {
+		if tried >= len(files) {
+			return true, fmt.Errorf("final_job stock pool %q: no resolvable asset for the remaining %dms of scene %q", b.stockPoolFolderID, remaining, segment.ID)
+		}
+		file := files[(start+placed)%len(files)]
+		tried++
+		asset, visibleMS, err := b.stockPoolAsset(file.ID)
+		if err != nil || visibleMS <= 0 {
+			continue
+		}
+		chunk := remaining
+		if chunk > visibleMS {
+			chunk = visibleMS
+		}
+		sceneID := fmt.Sprintf("scene-%04d", b.clipOrdinal)
+		b.stockBoundWindowsMS[sceneID] = chunk
+		if err := appendFinalJobRuntimeAssetTyped(&b.runtimeAssets, b.seenRuntimeAssets, "stock", asset); err != nil {
+			return true, err
+		}
+		b.remoteScenes = append(b.remoteScenes, CompositeVideoScene(sceneID, b.clipOrdinal, "stock", asset, chunk, sceneText))
+		b.plannedDurationMS += chunk
+		b.clipOrdinal++
+		remaining -= chunk
+		placed++
+	}
+	if appendText && sceneText != "" {
+		b.scriptText.WriteString(sceneText)
+		b.scriptText.WriteByte('\n')
+	}
+	b.poolExpanded = true
+	return true, nil
+}
+
+// stockPoolCandidates lists the pool folder once. An unwired lister or a
+// listing error keeps the opaque slot: the Master may still resolve it, and the
+// Producer must not turn a transient Drive read into a failed render.
+func (b *finalJobSceneBuilder) stockPoolCandidates() []FinalJobStockFile {
+	if b.poolFilesSet {
+		return b.poolFiles
+	}
+	b.poolFilesSet = true
+	if strings.TrimSpace(b.stockPoolFolderID) == "" {
+		return nil
+	}
+	lister, ok := b.resolver.(FinalJobStockFolderLister)
+	if !ok {
+		return nil
+	}
+	files, err := lister.ListFinalJobStockFolder(b.ctx, b.stockPoolFolderID)
+	if err != nil {
+		return nil
+	}
+	b.poolFiles = files
+	return files
+}
+
+// stockPoolAsset resolves one pool file and returns its playable window.
+func (b *finalJobSceneBuilder) stockPoolAsset(id string) (map[string]any, int64, error) {
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return nil, 0, fmt.Errorf("final_job stock pool entry has no file id")
+	}
+	if asset, ok := b.stockAssets[id]; ok {
+		return asset, finalJobInt64(asset["duration_ms"]), nil
+	}
+	asset, err := resolveFinalJobStockAsset(b.ctx, b.resolver, id)
+	if err != nil {
+		return nil, 0, err
+	}
+	if asset == nil {
+		return nil, 0, fmt.Errorf("final_job stock pool file %q resolved no metadata", id)
+	}
+	durationMS := finalJobInt64(asset["duration_ms"])
+	if durationMS <= 0 {
+		durationMS = (finalJobInt64(asset["duration_us"]) + 999) / 1000
+	}
+	visibleMS := durationMS - 200
+	if visibleMS > finalJobPoolChunkMS {
+		visibleMS = finalJobPoolChunkMS
+	}
+	asset["start_ms"] = int64(0)
+	asset["duration_ms"] = visibleMS
+	b.stockAssets[id] = asset
+	return asset, visibleMS, nil
 }
 
 func (b *finalJobSceneBuilder) appendClipScene(segment capabilityaudio.TimelineSegment, localScene contract.Scene) error {
@@ -638,7 +787,14 @@ func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.Ge
 	// same *FinalJobCompiledPlan; the payload is serialized exactly once at the
 	// end, together with the digest the Master verifies. Re-encoding between
 	// steps used to make the hand-off pay three json.Marshal calls per job.
-	compiledPlanObject, stockAssetIDs, err := buildFinalJobCompiledPlanTyped(remoteScenes, typedOverlays, typedOverlayManifest, *result.FinalAudio, audioRef, result.CanonicalTimeline.DurationUS, builder.stockPoolFolderID, stockBoundWindowsMS)
+	// A pool that was expanded into concrete scenes keeps no remote shuffle: the
+	// scenes already carry their clips, and PlanStockPool would send the Master
+	// back to the `stockpool:` handoff its bridge rejects (tickets 03 and 18).
+	planStockPoolFolderID := builder.stockPoolFolderID
+	if builder.poolExpanded {
+		planStockPoolFolderID = ""
+	}
+	compiledPlanObject, stockAssetIDs, err := buildFinalJobCompiledPlanTyped(remoteScenes, typedOverlays, typedOverlayManifest, *result.FinalAudio, audioRef, result.CanonicalTimeline.DurationUS, planStockPoolFolderID, stockBoundWindowsMS)
 	if err != nil {
 		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, err
 	}

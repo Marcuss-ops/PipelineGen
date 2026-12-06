@@ -186,6 +186,7 @@ func (w *Worker) preparePlan(ctx context.Context, req *RenderRequest, runID stri
 		ForegroundScalePercent: req.Output.ForegroundScalePercent,
 		SourceFrame:            req.Output.SourceFrame,
 		Effects:                req.Output.Effects, Grid: req.Output.Grid,
+		LightLeak: req.LightLeak,
 	})
 	if err != nil {
 		return nil, ClipRenderPlanV1{}, nil, -1, fmt.Errorf("clip.render: compile plan: %w", err)

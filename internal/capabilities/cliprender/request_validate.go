@@ -43,6 +43,9 @@ func (r *RenderRequest) Validate() error {
 	if err := validateOverlayLineages(r.Overlays); err != nil {
 		return err
 	}
+	if err := ValidateLightLeakSpec(r.LightLeak, 0); err != nil {
+		return fmt.Errorf("%w: %w", ErrInvalidRequest, err)
+	}
 
 	// Resolve the declared assembly contract at the request boundary. The
 	// registry is closed, and the frozen V1 lane accepts exactly 24/1: without

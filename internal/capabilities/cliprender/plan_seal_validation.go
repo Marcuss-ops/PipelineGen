@@ -120,6 +120,10 @@ func (p ClipRenderPlanV1) Validate() error {
 		return err
 	}
 
+	if err := ValidatePlanLightLeak(p.LightLeak, p.DurationMS); err != nil {
+		return err
+	}
+
 	expected, err := p.Hash()
 	if err != nil {
 		return err

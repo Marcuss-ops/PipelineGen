@@ -314,6 +314,10 @@ type ClipRenderPlanV1 struct {
 	Watermark  *PlanWatermark  `json:"watermark,omitempty"`
 	Subtitles  *PlanSubtitles  `json:"subtitles,omitempty"`
 	Overlay    *PlanOverlay    `json:"overlay,omitempty"`
+	// LightLeak closes the clip on its last frame. The window is resolved in
+	// the sealed plan (end == DurationMS), so the render worker never derives
+	// the anchoring from a start offset.
+	LightLeak  *PlanLightLeak  `json:"light_leak,omitempty"`
 	Output     PlanOutput      `json:"output"`
 	Audio      PlanAudio       `json:"audio"`
 	OutputPath string          `json:"output_path"`
@@ -377,5 +381,8 @@ type CompileInput struct {
 	// drop shadow). It travels verbatim into the sealed plan's output block.
 	SourceFrame *PlanSourceFrame
 	Effects     []ClipEffectSpec
+	// LightLeak is the request's clip-tail light leak; the plan resolves its
+	// window against the final clip duration.
+	LightLeak *LightLeakSpec
 	Grid        *ClipGridSpec
 }

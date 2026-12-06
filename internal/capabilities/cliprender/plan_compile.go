@@ -30,6 +30,7 @@ func Compile(in CompileInput) (ClipRenderPlanV1, error) {
 	if err := applyPlanOverlay(&plan, in); err != nil {
 		return ClipRenderPlanV1{}, err
 	}
+	applyPlanLightLeak(&plan, in)
 	if err := ValidateClipEffects(plan.Output.Effects, plan.Output.Grid); err != nil {
 		return ClipRenderPlanV1{}, fmt.Errorf("%w: output.%w", ErrInvalidClipPlan, err)
 	}
@@ -40,6 +41,22 @@ func Compile(in CompileInput) (ClipRenderPlanV1, error) {
 		return ClipRenderPlanV1{}, err
 	}
 	return plan, nil
+}
+
+// applyPlanLightLeak anchors the optional tail transition to the clip's last
+// frame. The duration is already bounded at the request boundary, so this
+// block only resolves the window; the plan validator re-checks it.
+func applyPlanLightLeak(plan *ClipRenderPlanV1, in CompileInput) {
+	if in.LightLeak == nil {
+		return
+	}
+	spec := *in.LightLeak
+	spec.Normalize()
+	plan.LightLeak = &PlanLightLeak{
+		MotionID: spec.MotionID,
+		StartMS:  in.DurationMS - spec.DurationMS,
+		EndMS:    in.DurationMS,
+	}
 }
 
 func validateCompileInput(in CompileInput) error {

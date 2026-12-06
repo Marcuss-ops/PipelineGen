@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 )
 
 // Runtime-asset resolution for the remote final job: the identity cache that
@@ -239,12 +240,23 @@ func (a *RemoteFinalJobAdapter) FinalJobPublishedFileSize(context.Context, strin
 	return 0, fmt.Errorf("drive file metadata is disabled for final-job delivery; use Objectstore HTTPS references")
 }
 
+// driveStockFolderRecursiveLister is the recursive half of the Drive reader.
+// A stock library is organised in one folder per source video, so a top-level
+// listing of `Stock/<topic>/<library>` returns no clips at all and the Producer
+// would expand nothing (2026-12-06, Albano/Romina: 11 subfolders, 0 files at the
+// root). The pool gate already validates the recursive set (ticket 03), so the
+// expansion must read the same set or it would pick from a subset the Master
+// never sees.
+type driveStockFolderRecursiveLister interface {
+	ListFilesRecursive(ctx context.Context, parentID string) ([]drive.DriveFileInfo, error)
+}
+
 func (a *RemoteFinalJobAdapter) ListFinalJobStockFolder(ctx context.Context, folderID string) ([]scriptgen.FinalJobStockFile, error) {
 	defer a.resolverClock()()
 	if a == nil || a.stock == nil {
 		return nil, fmt.Errorf("remote final-job stock Drive reader is not configured")
 	}
-	listed, err := a.stock.ListFiles(ctx, folderID)
+	listed, err := a.listStockFolderFiles(ctx, folderID)
 	if err != nil {
 		return nil, err
 	}
@@ -256,6 +268,16 @@ func (a *RemoteFinalJobAdapter) ListFinalJobStockFolder(ctx context.Context, fol
 	}
 	sort.Slice(files, func(i, j int) bool { return files[i].Name < files[j].Name })
 	return files, nil
+}
+
+// listStockFolderFiles prefers the recursive listing so a library organised in
+// per-source subfolders is expanded completely; readers without it keep the
+// historical single-level behaviour.
+func (a *RemoteFinalJobAdapter) listStockFolderFiles(ctx context.Context, folderID string) ([]drive.DriveFileInfo, error) {
+	if recursive, ok := a.stock.(driveStockFolderRecursiveLister); ok {
+		return recursive.ListFilesRecursive(ctx, folderID)
+	}
+	return a.stock.ListFiles(ctx, folderID)
 }
 
 var (

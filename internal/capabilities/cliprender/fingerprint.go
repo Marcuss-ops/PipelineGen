@@ -165,8 +165,12 @@ func (r *RenderRequest) fingerprintCanonical(includeDestination bool) (string, e
 		Output          *OutputSpec      `json:"output"`
 		Audio           *AudioSpec       `json:"audio"`
 		Overlays        []OverlayRefSpec `json:"overlays,omitempty"`
-		DriveFolderID   string           `json:"drive_folder_id,omitempty"`
-		SubfolderName   string           `json:"subfolder_name,omitempty"`
+		// LightLeak changes the rendered pixels (a tail transition drawn by the
+		// renderer), so it is part of the render identity; omitting it served a
+		// cached leak-free clip for a leak request.
+		LightLeak     *LightLeakSpec `json:"light_leak,omitempty"`
+		DriveFolderID string         `json:"drive_folder_id,omitempty"`
+		SubfolderName string         `json:"subfolder_name,omitempty"`
 	}
 	canonical := fp{
 		RendererVersion: RendererLoweringVersion,
@@ -179,6 +183,7 @@ func (r *RenderRequest) fingerprintCanonical(includeDestination bool) (string, e
 		Output:          cp.Output,
 		Audio:           cp.Audio,
 		Overlays:        cp.Overlays,
+		LightLeak:       cp.LightLeak,
 	}
 	if includeDestination {
 		canonical.DriveFolderID = cp.Destination.DriveFolderID
@@ -251,6 +256,10 @@ func (r *RenderRequest) cloneForFingerprint() *RenderRequest {
 	}
 	if r.Overlays != nil {
 		cp.Overlays = append([]OverlayRefSpec(nil), r.Overlays...)
+	}
+	if r.LightLeak != nil {
+		block := *r.LightLeak
+		cp.LightLeak = &block
 	}
 	return &cp
 }

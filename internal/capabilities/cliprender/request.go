@@ -140,6 +140,11 @@ type RenderRequest struct {
 	// semantic overlay item, so a clip compositing a phrase AND an entity card
 	// declares two lineages (a single slot silently dropped the rest).
 	Overlays []OverlayRefSpec `json:"overlays,omitempty"`
+	// LightLeak is the optional asset-less light leak that closes the clip on
+	// its last frame. It selects one registered light_leak_v1 motion and a
+	// duration capped at one second; the plan anchors the window to the clip
+	// duration, so the leak never opens the clip instead of closing it.
+	LightLeak *LightLeakSpec `json:"light_leak,omitempty"`
 }
 
 // Normalize applies the canonical defaults. It is idempotent and
@@ -262,6 +267,7 @@ func (r *RenderRequest) Normalize() {
 	if r.Execution == nil {
 		r.Execution = &ExecutionSpec{}
 	}
+	r.LightLeak.Normalize()
 }
 
 // Validate performs the fail-fast contract gate. Call Normalize first —

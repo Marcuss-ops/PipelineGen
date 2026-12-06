@@ -139,6 +139,11 @@ const (
 	SemanticKindVideoOverlay = "video_overlay"
 	// SemanticTemplateVideoOverlay is the registry template_id backing it.
 	SemanticTemplateVideoOverlay = "VIDEO_OVERLAY"
+	// SemanticKindLightLeak is the asset-less light leak item: the renderer
+	// draws the glow from the registered light_leak_v1 motion itself.
+	SemanticKindLightLeak = "light_leak"
+	// SemanticTemplateLightLeak is the registry template_id backing it.
+	SemanticTemplateLightLeak = "LIGHT_LEAK"
 )
 
 // overlayItem is the wire projection of one RenderingGen semantic item. The
@@ -427,6 +432,29 @@ func mapClipPlanToOverlayPlan(plan cliprender.ClipRenderPlanV1, includeAudio boo
 			}
 			op.Items = append(op.Items, json.RawMessage(rawItem))
 		}
+	}
+
+	// Clip-tail light leak: an asset-less item the renderer lowers from the
+	// registered light_leak_v1 motion. The window already ends on the clip's
+	// last frame (sealed plan), so the item reproduces the requested closing
+	// animation without any pixels from the producer.
+	if plan.LightLeak != nil {
+		item := overlayItem{
+			ID:           "clip-light-leak",
+			Kind:         SemanticKindLightLeak,
+			TemplateID:   SemanticTemplateLightLeak,
+			MotionID:     plan.LightLeak.MotionID,
+			MotionParams: map[string]any{},
+			Params:       map[string]any{},
+			StartMS:      plan.LightLeak.StartMS,
+			EndMS:        plan.LightLeak.EndMS,
+			Assets:       []overlayAssetRef{},
+		}
+		rawItem, err := json.Marshal(item)
+		if err != nil {
+			return nil, fmt.Errorf("clip plan mapper: marshal light leak item: %w", err)
+		}
+		op.Items = append(op.Items, json.RawMessage(rawItem))
 	}
 
 	raw, err := json.Marshal(op)
