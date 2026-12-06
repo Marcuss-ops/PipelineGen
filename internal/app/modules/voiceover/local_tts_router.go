@@ -79,12 +79,10 @@ func (r *languageRoutedTTS) ProviderIdentityFor(language voiceover.Language) str
 		return r.localProviderID
 	}
 	if normalizeBaseLanguage(string(language)) == "it" && r.fallbackProviderID != "" {
-		// Italian cross-locale multilingual Edge voices now pass a language-ID
-		// gate before their audio is accepted. Bump only this cache lane so
-		// previously cached Italian chunks synthesized by the nondeterministic
-		// Edge response cannot bypass verification; other language caches stay
-		// reusable.
-		return r.fallbackProviderID + ":it-language-gate-v1"
+		// Italian Remy audio uses an explicit SSML locale and a language-ID
+		// gate. Keep that cache lane isolated from older French/mixed-language
+		// Italian rows; other language caches stay reusable.
+		return r.fallbackProviderID + ":it-ssml-locale-v1"
 	}
 	return r.fallbackProviderID
 }
