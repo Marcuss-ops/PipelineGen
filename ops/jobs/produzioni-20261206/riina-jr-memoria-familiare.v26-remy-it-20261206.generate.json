@@ -1,0 +1,863 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "riina-jr-memoria-familiare-remy-it-r13-20261206",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "riina-jr-memoria-familiare-remy-it-r13-20261206",
+      "project": "riina-jr-memoria-familiare",
+      "title": "Salvo Riina racconta la sua famiglia: memoria, versioni e storia",
+      "language": "it",
+      "model": "gemma4:e2b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri con cinque estratti brevi con audio originale. Dopo ciascuno dei 22 estratti inserisci un solo contesto parlato conciso, tra 15 e 35 parole (massimo 35, obiettivo circa 25), attribuito e senza ripetizioni. Chiudi con un epilogo autonomo di tra 500 e 800 parole in sei blocchi consecutivi da circa 120 parole, ciascuno compreso tra 80 e 160 parole; rifletti sui fatti, le testimonianze e i limiti delle fonti, senza descrivere le clip precedenti. Per tutto l’epilogo usa sei contributi stock distinti, provenienti da asset video indicizzati nella cartella Drive De Gennaro. Durata richiesta 35–50 minuti; grid foreground leggero sulle clip.",
+      "intro": {
+        "clip_ids": [
+          "yt_M-_6kuwXKZ4_14_27_v1",
+          "yt_M-_6kuwXKZ4_2150_2165_v1",
+          "yt_M-_6kuwXKZ4_2468_2478_v1",
+          "yt_M-_6kuwXKZ4_4027_4042_v1",
+          "yt_M-_6kuwXKZ4_2878_2893_v1"
+        ],
+        "title": "Apertura — cinque estratti d’archivio",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "La memoria familiare di Salvo Riina e il racconto pubblico di Totò Riina",
+        "source_text": "Documentario sulle dichiarazioni pubbliche di Salvo Riina, figlio di Totò Riina, tratte da un’intervista precedente. Presentare ogni sua ricostruzione come versione personale e attribuita; non trattarla come fatto accertato senza riscontri indipendenti. Confrontare il racconto familiare con il contesto storico e giudiziario senza inventare dettagli. Il video non sostiene che Salvo Riina abbia reagito alla morte di Gianni De Gennaro: l’intervista è precedente a quell’evento.",
+        "clip_ids": [
+          "yt_M-_6kuwXKZ4_2126_2175_v1",
+          "yt_M-_6kuwXKZ4_335_389_v1",
+          "yt_M-_6kuwXKZ4_601_651_v1",
+          "yt_M-_6kuwXKZ4_908_967_v1",
+          "yt_M-_6kuwXKZ4_1484_1542_v1",
+          "yt_M-_6kuwXKZ4_2034_2079_v1",
+          "yt_M-_6kuwXKZ4_2462_2517_v1",
+          "yt_M-_6kuwXKZ4_2685_2736_v1",
+          "yt_w83j2bzCZ0Q_625_685_v1",
+          "yt_w83j2bzCZ0Q_2267_2327_v1",
+          "yt_w83j2bzCZ0Q_375_423_v1",
+          "yt_qzVsTXQveN8_846_906_v1",
+          "yt_mItO0UrNnSM_11_70_v1",
+          "yt_FL_tFDGVETE_6727_6788_v1",
+          "yt_qzVsTXQveN8_458_518_v1",
+          "yt_w83j2bzCZ0Q_212_270_v1",
+          "yt_FL_tFDGVETE_264_324_v1",
+          "yt_M-_6kuwXKZ4_4283_4339_v1",
+          "yt_mItO0UrNnSM_1345_1404_v1",
+          "yt_M-_6kuwXKZ4_2469_2489_v1",
+          "yt_eBbnEeqUz9s_237_295_v1",
+          "yt_M-_6kuwXKZ4_3918_3976_v1"
+        ],
+        "num_clips": 22,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1270,
+        "min_words": 800,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Il ricordo personale del periodo dell’arresto del padre: attribuire il racconto a Salvo Riina.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2126_2175_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Il ricordo personale del periodo dell’arresto del padre: attribuire il racconto a Salvo Riina.",
+            "source_text": "Un conoscente più anziano, che non conosceva la vera identità di Salvo, gli comunicò la notizia che il padre era stato arrestato d'ordine.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2126_2175_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 49000
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Le memorie familiari raccontate nell’intervista e il modo in cui si costruisce una narrazione pubblica.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_335_389_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Le memorie familiari raccontate nell’intervista e il modo in cui si costruisce una narrazione pubblica.",
+            "source_text": "La narrazione familiare descrive come questo tentativo portò alla tragica esplosione che uccise suo zio Francesco. Queste testimonianze familiari offrono una prospettiva personale sugli eventi.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_335_389_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 54000
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Il racconto dell’infanzia e della violenza, senza aggiungere particolari che non compaiono nella clip.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_601_651_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 50000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Il racconto dell’infanzia e della violenza, senza aggiungere particolari che non compaiono nella clip.",
+            "source_text": "La vicenda si sviluppò durante uno scontro a fuoco in un'inquilina. Salvo Riina racconta che suo padre fu ferito, e lo scontro coinvolse più persone.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_601_651_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 50000
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "La versione di Salvo Riina sui rapporti familiari e le domande che la testimonianza lascia aperte.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_908_967_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "La versione di Salvo Riina sui rapporti familiari e le domande che la testimonianza lascia aperte.",
+            "source_text": "Gli anni '50 a Corleone videro una mafia più sanguinale, secondo quanto riportato da Salvo Riina, un periodo che influenzò la narrativa americana.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_908_967_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 59000
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Una dichiarazione sulla propria famiglia: contestualizzarla come testimonianza personale.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_1484_1542_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Una dichiarazione sulla propria famiglia: contestualizzarla come testimonianza personale.",
+            "source_text": "Il racconto familiare qui presentato si confronta con il complesso contesto storico e le indagini giudiziarie, senza che il video possa sostenere reazioni specifiche a eventi successivi.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_1484_1542_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 58000
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "La memoria del luogo e del periodo in cui la famiglia visse sotto pressione.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2034_2079_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "La memoria del luogo e del periodo in cui la famiglia visse sotto pressione.",
+            "source_text": "Egli ha specificato che le nascite avvennero in cliniche di Palermo, tra cui una nota struttura. Le generalità dei nati furono registrate formalmente, attestando la loro esistenza legale.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2034_2079_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 45000
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Come l’intervistato descrive il proprio rapporto con il padre: separare ricordo e prova storica.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2462_2517_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Come l’intervistato descrive il proprio rapporto con il padre: separare ricordo e prova storica.",
+            "source_text": "La madre, descritta come colta, era un pilastro morale nella famiglia. Queste dichiarazioni provengono da un'intervista precedente e rappresentano la versione personale di Salvo Riina.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2462_2517_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 55000
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Il confronto tra memoria individuale e ricostruzione giudiziaria, senza equivalenze improprie.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2685_2736_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Il confronto tra memoria individuale e ricostruzione giudiziaria, senza equivalenze improprie.",
+            "source_text": "Cioè che mi dicono a me che devo dire i segreti di mio padre.\" Salvo Riina, in risposta alle domande sui presunti tesori paterni, sottolinea la sua giovane età al momento dell'arresto.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2685_2736_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 51000
+          },
+          {
+            "kind": "clip",
+            "topic": "La narrazione sulla prima violenza attribuita a Totò Riina e la sua verifica storica.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_625_685_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-09",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "La narrazione sulla prima violenza attribuita a Totò Riina e la sua verifica storica.",
+            "source_text": "Totò venne ferito, scontò anni in carcere, ma fu poi rilasciato per insufficienza di prove, emergendo in giudizio che si trattava di una rissa.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_625_685_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "Capaci e le contestazioni alle letture revisioniste sulla figura di Falcone.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_2267_2327_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-10",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Capaci e le contestazioni alle letture revisioniste sulla figura di Falcone.",
+            "source_text": "Salvo Riina suggerisce che i pentiti affermino che suo padre abbia ucciso Giovanni Falcone, un'affermazione che, secondo lui, potrebbe aprire diverse questioni giudiziarie se negata.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_2267_2327_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "Il mito del mafioso ribelle e il rapporto con il sistema di potere.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_375_423_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 48000,
+            "id": "clip-originale-11",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Il mito del mafioso ribelle e il rapporto con il sistema di potere.",
+            "source_text": "L'interpretazione di Salvo Riina dipinge la Corleone come un territorio di miseria e latifondi, dove le organizzazioni criminali nascono inizialmente al servizio dei baroni locali.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_375_423_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 48000
+          },
+          {
+            "kind": "clip",
+            "topic": "La sentenza del Maxiprocesso e la reazione di Riina.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_846_906_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-12",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "La sentenza del Maxiprocesso e la reazione di Riina.",
+            "source_text": "La sua reazione, secondo le sue parole, era quella di vendicarsi contro lo Stato, che egli vedeva come parte integrante dell'organizzazione.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_846_906_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "Il confronto tra Gaspare Mutolo e Totò Riina nel racconto d’archivio.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_11_70_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "id": "clip-originale-13",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Il confronto tra Gaspare Mutolo e Totò Riina nel racconto d’archivio.",
+            "source_text": "Queste dichiarazioni, tratte da un'intervista di Salvo Riina, offrono la sua prospettiva personale su eventi complessi. Il contesto giudiziario e storico deve essere analizzato separatamente da queste memorie familiari.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_11_70_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 59000
+          },
+          {
+            "kind": "clip",
+            "topic": "La parabola di Totò Riina dalla normalità alla paranoia.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_6727_6788_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-14",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "La parabola di Totò Riina dalla normalità alla paranoia.",
+            "source_text": "Salvo Riina, in un'intervista precedente, offre la sua prospettiva sulla dinamica familiare. Questo racconto deve essere analizzato a confronto con il quadro storico e giudiziario esistente.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_6727_6788_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "Il sequestro di Giuseppe Di Matteo e le conseguenze sul territorio.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_458_518_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-15",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Il sequestro di Giuseppe Di Matteo e le conseguenze sul territorio.",
+            "source_text": "Il contesto storico e giudiziario deve essere analizzato confrontando il racconto familiare con le prove disponibili, senza accettare le sue affermazioni come verità assolute.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_458_518_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Il confronto editoriale sul dare spazio alle parole di un mafioso.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Il confronto editoriale sul dare spazio alle parole di un mafioso.",
+            "source_text": "Egli sottolinea che un giornalista può intervistare chiunque, anche figure controverse, ma la competenza è fondamentale. Senza analisi critica, l'intervista rischia di trasformarsi in una piattaforma di propaganda.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 58000
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "Il racconto di Gaspare Mutolo sul suo incontro in carcere con Totò Riina.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_264_324_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "Il racconto di Gaspare Mutolo sul suo incontro in carcere con Totò Riina.",
+            "source_text": "Durante questo periodo, Mutolo condivise la cella con Riina, affiancato da Rocco Semilia, noto come \"testa di ferro\", un uomo che lo aveva visto crescere.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_264_324_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "Mafia-appalti, colletti bianchi e mafia militare.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "Mafia-appalti, colletti bianchi e mafia militare.",
+            "source_text": "Alcuni suggeriscono che coloro che hanno voluto la sua morte potrebbero essere stati coinvolti, mentre altri ipotizzano una mancanza di interesse da parte delle autorità.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 56000
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Il PM e i riscontri investigativi sulle dichiarazioni contro Riina.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_1345_1404_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "Il PM e i riscontri investigativi sulle dichiarazioni contro Riina.",
+            "source_text": "L'indagine si concentra anche su Salvador Ervine, a cui si chiede spiegazioni sul possesso di una carta d'identità falsa intestata a Mazzara del Vallo al momento dell'arresto.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_1345_1404_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 59000
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "La madre come figura centrale del racconto.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2469_2489_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 20000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-20",
+            "kind": "narration",
+            "topic": "La madre come figura centrale del racconto.",
+            "source_text": "Per Salvo Riina, l'eroe non è il padre, ma la madre. Egli afferma con forza che la madre rappresenta la sua vera figura di riferimento.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2469_2489_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 20000
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "L’ingresso di Totò Riina all’Ucciardone.",
+            "clip_ids": [
+              "yt_eBbnEeqUz9s_237_295_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-21",
+            "kind": "narration",
+            "topic": "L’ingresso di Totò Riina all’Ucciardone.",
+            "source_text": "Questo avviene grazie all'intervento di Rocco Semiglia, soprannominato \"testa di ferro di Sorpa Nome\", che aveva visto crescere l'individuo nell'officina meccanica.",
+            "clip_ids": [
+              "yt_eBbnEeqUz9s_237_295_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 58000
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "Il racconto dei mandanti e delle piste finanziarie.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3918_3976_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-22",
+            "kind": "narration",
+            "topic": "Il racconto dei mandanti e delle piste finanziarie.",
+            "source_text": "Il focus si sposta sui meccanismi di riciclaggio che Falcone cercava di smascherare, un percorso che, secondo lui, conduceva direttamente al cuore del potere mafioso.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3918_3976_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 58000
+          },
+          {
+            "id": "epilogo-riflessione-01",
+            "kind": "narration",
+            "topic": "Epilogo 1/6 — il peso dei fatti accertati e i limiti di ciò che resta testimonianza.",
+            "source_text": "I fatti accertati costituiscono un nucleo solido, ma la testimonianza umana, come quella fornita da Salvo Riina, si muove in un registro più sfumato. Ogni ricostruzione familiare porta con sé il peso intrinseco della memoria personale, un archivio intrinsecamente selettivo di eventi vissuti. Analizzando queste versioni, emerge la tensione costante tra ciò che il sistema giudiziario può stabilire con certezza e il racconto intimo che persiste nel tempo. Questo spazio di incertezza è il cuore della complessità storica, dove le narrazioni si intrecciano, offrendo prospettive multiple sulla stessa realtà degli eventi.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 35592
+          },
+          {
+            "id": "epilogo-riflessione-02",
+            "kind": "narration",
+            "topic": "Epilogo 2/6 — la memoria pubblica e il modo in cui cambia nel tempo.",
+            "source_text": "La memoria pubblica si rivela un tessuto elastico, costantemente rimodellato dalle narrazioni che la plasmano. Quando si analizzano le dichiarazioni di Salvo Riina, emergono chiaramente come le versioni personali si intreccino con la storia giudiziaria. Ogni racconto familiare, presentato come esperienza diretta, contribuisce a questa complessa stratificazione del ricordo. Il modo in cui un evento viene ricordato cambia con il passare del tempo, filtrato dalle prospettive successive. Questo processo non è lineare; è un dialogo continuo tra ciò che è stato vissuto e ciò che viene scelto di tramandare. Le testimonianze, anche quelle più intime, diventano parte di un dibattito più ampio sulla verità storica.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 40152
+          },
+          {
+            "id": "epilogo-riflessione-03",
+            "kind": "narration",
+            "topic": "Epilogo 3/6 — la responsabilità delle istituzioni e il valore dei riscontri.",
+            "source_text": "Le istituzioni affrontano sempre la sfida di navigare tra la memoria personale e la ricostruzione storica. Quando figure come Salvo Riina offrono la loro versione della famiglia, si crea uno spazio complesso dove la testimonianza individuale si scontra con il quadro giudiziario. Valutare questi racconti richiede un approccio rigoroso, distinguendo chiaramente tra ciò che è dichiarato e ciò che è provato. L'analisi di queste narrazioni non mira a stabilire verità assolute, ma a illuminare le dinamiche del ricordo e della narrazione pubblica. La responsabilità di ogni sistema è quella di fornire un contesto sufficiente per analizzare queste dichiarazioni. I riscontri esterni diventano cruciali per mettere in prospettiva le versioni familiari. Senza questa verifica incrociata, le memorie rischiano di cristallizzarsi in racconti isolati, privi di ancoraggio storico solido. Questo processo di confronto tra testimonianza e documentazione definisce il confine tra la biografia privata e la storia pubblica.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 56712
+          },
+          {
+            "id": "epilogo-riflessione-04",
+            "kind": "narration",
+            "topic": "Epilogo 4/6 — la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria.",
+            "source_text": "Le narrazioni personali, come quelle fornite da Salvo Riina, si collocano in un campo distinto e complesso rispetto alla verità processuale stabilita in tribunale. La cronaca giornalistica, pur offrendo un quadro vivido e immediato degli eventi, si fonda su ricostruzioni e ipotesi che richiedono un continuo processo di filtraggio critico. Il sistema giudiziario, al contrario, opera con l'obiettivo rigoroso di stabilire fatti attraverso prove materiali e documentali, un percorso che inevitabilmente si scontra con la natura intrinsecamente soggettiva della memoria umana. Confrontare queste tre dimensioni – il racconto individuale, l'analisi mediatica e la sentenza legale – rivela le profonde sfide nell'accertare la realtà storica.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 41304
+          },
+          {
+            "id": "epilogo-riflessione-05",
+            "kind": "narration",
+            "topic": "Epilogo 5/6 — le conseguenze per la comprensione della criminalità e del potere.",
+            "source_text": "Le versioni familiari di Salvo Riina costringono a un esame serrato sulla natura fluida della memoria detentrice del potere. Queste narrazioni non sono semplici racconti, ma specchi complessi di come la storia viene abilmente costruita e negoziata nel contesto criminale. Analizzare questi resoconti rivela come il dominio organizzato si intrecci con dinamiche di potere profondamente radicate nella sfera personale. Ogni dettaglio fornito si inserisce in un quadro dove la verità si frammenta sotto il peso delle alleanze e della necessità di sopravvivenza. Questo intreccio tra vita privata e controllo criminale sfida la nostra percezione del potere assoluto, dimostrando che esso risiede tanto nella capacità di plasmare il racconto quanto nella forza bruta.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 41928
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "outro",
+            "topic": "Epilogo 6/6 — una conclusione autonoma, misurata, con una domanda aperta.",
+            "source_text": "Le memorie familiari di Salvo Riina si configurano come un complesso intreccio di narrazioni personali, ognuna portatrice di una prospettiva unica sulla storia. Questi racconti, presentati in un contesto di interrogatorio, rivelano la natura soggettiva della memoria storica. L'analisi di queste versioni ci costringe a confrontare il racconto intimo con il rigore del contesto giudiziario e storico. Non si tratta di stabilire verità assolute, ma di osservare come la memoria si costruisce attraverso il linguaggio e il ricordo. La persistenza di queste diverse ricostruzioni solleva una domanda fondamentale: fino a che punto la verità storica può essere contenuta all'interno di un unico racconto personale? Quando le testimonianze si frammentano, cosa rimane come ancoraggio stabile nel flusso del tempo?",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 44688
+          }
+        ],
+        "source_text_verbatim": true
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "riina-jr-memoria-familiare-20261206-remy-it-r13"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 22,
+            "segment_id": "epilogo-riflessione-01",
+            "asset_id": "yt_Qjvt-waE_go_12_16_v1",
+            "name": "Interrogatorio Contorno 00 00 12 00 00 16",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 23,
+            "segment_id": "epilogo-riflessione-02",
+            "asset_id": "yt_Qjvt-waE_go_24_28_v1",
+            "name": "Interrogatorio Contorno 00 00 24 00 00 28",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 24,
+            "segment_id": "epilogo-riflessione-03",
+            "asset_id": "yt_Qjvt-waE_go_36_40_v1",
+            "name": "Interrogatorio Contorno 00 00 36 00 00 40",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 25,
+            "segment_id": "epilogo-riflessione-04",
+            "asset_id": "yt_hgLYUlIUM8Y_0_4_v1",
+            "name": "Contorno trasferito 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 26,
+            "segment_id": "epilogo-riflessione-05",
+            "asset_id": "yt_hgLYUlIUM8Y_16_20_v1",
+            "name": "Contorno trasferito 00 00 16 00 00 20",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 27,
+            "segment_id": "epilogo-finale",
+            "asset_id": "yt_hgLYUlIUM8Y_32_36_v1",
+            "name": "Contorno trasferito 00 00 32 00 00 36",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ]
+}

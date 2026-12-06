@@ -1,0 +1,1032 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "contorno-inchiesta-2026-remy-it-r18-20261206",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "contorno-inchiesta-2026-remy-it-r18-20261206",
+      "project": "contorno-inchiesta-2026",
+      "title": "Contorno e De Gennaro: l’inchiesta di Caltanissetta e i limiti delle prove",
+      "language": "it",
+      "model": "gemma4:e2b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri con cinque estratti brevi con audio originale. Dopo ciascuno dei 29 estratti inserisci un contesto parlato conciso tra 15 e 35 parole, attribuito e senza ripetizioni. Chiudi con un epilogo autonomo di 826 parole in sei blocchi consecutivi; rifletti sui fatti, le testimonianze e i limiti delle fonti, senza descrivere le clip precedenti. Per tutto l’epilogo usa i sei contributi stock distinti già selezionati da asset video indicizzati nella cartella Drive De Gennaro. Durata richiesta 35–50 minuti; grid foreground leggero sulle clip.",
+      "intro": {
+        "clip_ids": [
+          "yt_xZBdMoRjtKs_0_14_v1",
+          "yt_xZBdMoRjtKs_23_38_v1",
+          "yt_xZBdMoRjtKs_407_422_v1",
+          "yt_xZBdMoRjtKs_690_705_v1",
+          "yt_xZBdMoRjtKs_941_954_v1"
+        ],
+        "title": "Apertura — cinque estratti d’archivio",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Le ipotesi d’indagine su Contorno e De Gennaro, gli atti e i limiti probatori",
+        "source_text": "Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+        "clip_ids": [
+          "yt_R4cvKf7y3e8_965_1011_v1",
+          "yt_R4cvKf7y3e8_52_110_v1",
+          "yt_xZBdMoRjtKs_23_74_v1",
+          "yt_-poVLlkTLZk_109_169_v1",
+          "yt_YoeiECE9uxA_686_746_v1",
+          "yt_6nsjy5zkLds_1034_1085_v1",
+          "yt_R4cvKf7y3e8_715_766_v1",
+          "yt_R4cvKf7y3e8_1542_1596_v1",
+          "yt_xZBdMoRjtKs_407_464_v1",
+          "yt_YoeiECE9uxA_789_849_v1",
+          "yt_xqUHX9QWUeI_2262_2322_v1",
+          "yt_JnW4YHHGGEo_97_171_v1",
+          "yt_R4cvKf7y3e8_1011_1075_v1",
+          "yt_R4cvKf7y3e8_902_965_v1",
+          "yt_YoeiECE9uxA_289_349_v1",
+          "yt_LBvbbmm1aKI_0_75_v1",
+          "yt_R4cvKf7y3e8_379_428_v1",
+          "yt_LBvbbmm1aKI_216_296_v1",
+          "yt_R4cvKf7y3e8_1137_1202_v1",
+          "yt_-poVLlkTLZk_169_224_v1",
+          "yt_xZBdMoRjtKs_941_998_v1",
+          "yt_YoeiECE9uxA_1269_1328_v1",
+          "yt_YoeiECE9uxA_1413_1473_v1",
+          "yt_xZBdMoRjtKs_560_620_v1",
+          "yt_THUUsopcG8Q_2870_2929_v1",
+          "yt_Jt2DzyqVTw0_300_353_v1",
+          "yt_R4cvKf7y3e8_651_715_v1",
+          "yt_R4cvKf7y3e8_1653_1706_v1",
+          "FCingV0B0iE_main_06_part01"
+        ],
+        "num_clips": 29,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1581,
+        "min_words": 1451,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "La tesi investigativa attribuita alla Procura: illustrarla come ipotesi e non come accertamento.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 46000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "La tesi investigativa attribuita alla Procura: illustrarla come ipotesi e non come accertamento.",
+            "source_text": "Tra le carte recuperate sotto l'acquedotto, emerge una nota manoscritta di De Gennaro che identifica il funzionario Criminalpol Elio Tucci come probabile ispiratore del Corvo.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 46000
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Le intercettazioni e la decisione del GIP secondo la ricostruzione giornalistica disponibile.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_52_110_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Le intercettazioni e la decisione del GIP secondo la ricostruzione giornalistica disponibile.",
+            "source_text": "Il 26 novembre 2025, De Gennaro, senza sapere di essere registrato, ammise di aver letto e poi bruciato tutti gli atti di Totuccio.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_52_110_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 58000
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Cosa è e cosa non è sostenuto dagli elementi citati: il limite probatorio è parte della storia.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_23_74_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Cosa è e cosa non è sostenuto dagli elementi citati: il limite probatorio è parte della storia.",
+            "source_text": "La richiesta di improcedibilità si concentra sulla sua posizione in quanto indagato deceduto, mantenendo una netta separazione tra le indagini successive e gli eventi risalenti al 1989.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_23_74_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 51000
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Le zone d’ombra ricostruite dagli inquirenti e il contesto della strage di via D’Amelio.",
+            "clip_ids": [
+              "yt_-poVLlkTLZk_109_169_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Le zone d’ombra ricostruite dagli inquirenti e il contesto della strage di via D’Amelio.",
+            "source_text": "Carofiglio riconosce zone di opacità nell'indagine, ma ritiene improbabile il coinvolgimento di De Gennaro nel depistaggio di Via D'Amelio, già imputato al gruppo di Arnaldo La Barbera.",
+            "clip_ids": [
+              "yt_-poVLlkTLZk_109_169_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Il rapporto tra le vicende del G8 di Genova e il vuoto investigativo evocato nel servizio.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_686_746_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Il rapporto tra le vicende del G8 di Genova e il vuoto investigativo evocato nel servizio.",
+            "source_text": "La Procura ha esaminato attentamente le intercettazioni, cercando di ricostruire la percezione di De Gennaro riguardo al trattamento ricevuto rispetto ad altri soggetti coinvolti.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_686_746_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "L’interrogatorio di Contorno: distinguere le parole dell’intervistato dalla cornice giornalistica.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1034_1085_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "L’interrogatorio di Contorno: distinguere le parole dell’intervistato dalla cornice giornalistica.",
+            "source_text": "Scarpinato ha criticato la maggioranza di governo, definendola oracolo della verità sulle stragi, e ha parlato di una giustizia politicizzata della Procura di Palermo.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1034_1085_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 51000
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "La cornice storica dell’arresto del 1989, tenuta distinta dall’indagine recente.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_715_766_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "La cornice storica dell’arresto del 1989, tenuta distinta dall’indagine recente.",
+            "source_text": "All'alba del 26 maggio 1989, la squadra mobile di La Barbera irrompe nel covo di Contorno e Grado a San Nicola La Rena.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_715_766_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 51000
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "La posizione processuale dopo la morte di De Gennaro e le domande che restano aperte.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "La posizione processuale dopo la morte di De Gennaro e le domande che restano aperte.",
+            "source_text": "La richiesta di improcedibilità riguarda dunque la sua posizione in quanto indagato deceduto. L'inchiesta di Caltanissetta del 2026 si concentra su questi sviluppi successivi.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 54000
+          },
+          {
+            "kind": "clip",
+            "topic": "Il quadro delle ipotesi e i limiti probatori: distinguere ipotesi e accertamenti.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_407_464_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "id": "clip-originale-09",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Il quadro delle ipotesi e i limiti probatori: distinguere ipotesi e accertamenti.",
+            "source_text": "Le fonti indicano che Gianni De Gennaro è deceduto il 21 novembre 2026, e le informazioni disponibili suggeriscono che la morte sia stata un suicidio.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_407_464_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 57000
+          },
+          {
+            "kind": "clip",
+            "topic": "Il confronto tra Commissione Antimafia e Procura di Caltanissetta.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_789_849_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-10",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Il confronto tra Commissione Antimafia e Procura di Caltanissetta.",
+            "source_text": "La Procura di Caltanissetta ha gestito questo delicato intreccio investigativo. La morte di Gianni De Gennaro, avvenuta il 21 novembre 2026, è stata attribuita a un suicidio.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_789_849_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "Lo scontro tra Procura e GIP sul dossier mafia-appalti.",
+            "clip_ids": [
+              "yt_xqUHX9QWUeI_2262_2322_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-11",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Lo scontro tra Procura e GIP sul dossier mafia-appalti.",
+            "source_text": "La Procura di Caltanissetta, secondo quanto riportato, ha sostenuto la tesi mafia-appalti, cercando di archiviare diverse piste riguardanti mandanti esterni e intrecci tra pista nera e massoneria deviata.",
+            "clip_ids": [
+              "yt_xqUHX9QWUeI_2262_2322_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "L’indagine della Procura e il rigetto del GIP, secondo il servizio.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_97_171_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-12",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "L’indagine della Procura e il rigetto del GIP, secondo il servizio.",
+            "source_text": "Quando i pubblici ministeri chiesero al GIP di disporre gli arresti domiciliari per ragioni legate all'età di De Gennaro, il Giudice ha respinto la richiesta.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_97_171_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "Le versioni emerse in Commissione e le divergenze sulla ricostruzione.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1011_1075_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-13",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Le versioni emerse in Commissione e le divergenze sulla ricostruzione.",
+            "source_text": "De Gennaro, invece, ha dichiarato in quella stessa seduta che non c'era stato alcun contatto prima del rientro, liquidando Contorno come un \"ramosecco\".",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1011_1075_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "La stagione del Corvo e l’attentato dell’Addaura.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_902_965_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-14",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "La stagione del Corvo e l’attentato dell’Addaura.",
+            "source_text": "L'inchiesta di Caltanissetta, analizzando atti successivi, rivela che alcune di quelle missive utilizzavano carta intestata della Criminalpol, suggerendo una possibile origine interna alla polizia.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_902_965_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "La definizione di “inchiesta civetta” attribuita a Taormina.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_289_349_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-15",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "La definizione di “inchiesta civetta” attribuita a Taormina.",
+            "source_text": "Egli sottolinea che, sebbene il depistaggio sia un reato gravissimo, i dossier relativi a De Gennaro contengono episodi molto più inquietanti e seri di quanto imputato.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_289_349_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Il ritorno clandestino di Contorno dagli Stati Uniti nel 1989.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_0_75_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 75000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Il ritorno clandestino di Contorno dagli Stati Uniti nel 1989.",
+            "source_text": "Mentre si rifugiava in Sicilia, ospitato dal cugino Gaetano Grado in una roulotte, la regione era teatro di una violenta ondata di omicidi.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_0_75_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 75000
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "La collaborazione con Giovanni Falcone e il Maxiprocesso.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_379_428_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "La collaborazione con Giovanni Falcone e il Maxiprocesso.",
+            "source_text": "Nel 1984, Contorno decise ufficialmente di collaborare con la magistratura, un processo che lo ha portato a testimoniare sia al Maxiprocesso che negli Stati Uniti.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_379_428_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 49000
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "La catena di comando e il contesto istituzionale del rientro.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_216_296_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 80000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "La catena di comando e il contesto istituzionale del rientro.",
+            "source_text": "Questa linea di autorità coinvolgeva il capo della Polizia, Vincenzo Parisi, e si collegava a Federico Umberto D'Amato, oltre al ministro dell'Interno Antonio Gava.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_216_296_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 80000
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Le diverse ipotesi sul rientro in Sicilia.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1137_1202_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 65000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "Le diverse ipotesi sul rientro in Sicilia.",
+            "source_text": "Una teoria suggerisce una vendetta privata per i suoi morti, mentre un'altra lo lega a una caccia ai latitanti.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1137_1202_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 65000
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "I rapporti con La Barbera e il caso Contorno.",
+            "clip_ids": [
+              "yt_-poVLlkTLZk_169_224_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-20",
+            "kind": "narration",
+            "topic": "I rapporti con La Barbera e il caso Contorno.",
+            "source_text": "Inoltre, egli chiarisce con precisione ciò che le ultime parole di De Gennaro non permettono di dedurre, mantenendo un confine rigoroso tra indagine e speculazione.",
+            "clip_ids": [
+              "yt_-poVLlkTLZk_169_224_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 55000
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "Documenti bruciati e comunicazioni riservate.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_941_998_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-21",
+            "kind": "narration",
+            "topic": "Documenti bruciati e comunicazioni riservate.",
+            "source_text": "La carta veniva bruciata. Le intercettazioni rivelano che De Gennaro possedeva atti cruciali, che egli rilette e poi distruggeva.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_941_998_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 57000
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "Il passaggio tra politica, polizia e carabinieri.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_1269_1328_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-22",
+            "kind": "narration",
+            "topic": "Il passaggio tra politica, polizia e carabinieri.",
+            "source_text": "In assenza di una piena presenza repubblicana, gli agenti si trovarono a decidere chi avrebbe vissuto e chi avrebbe dovuto morire in Sicilia, un momento critico per lo Stato.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_1269_1328_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 59000
+          },
+          {
+            "id": "clip-originale-23",
+            "kind": "clip",
+            "topic": "Appunti di Borsellino e intercettazioni del 2025 entrano nella ricostruzione; vanno distinti dagli accertamenti e dalle conclusioni giudiziarie.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_1413_1473_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-23",
+            "kind": "narration",
+            "topic": "Appunti di Borsellino e intercettazioni del 2025 entrano nella ricostruzione; vanno distinti dagli accertamenti e dalle conclusioni giudiziarie.",
+            "source_text": "Gli appunti di Borsellino e le intercettazioni del 2025 sono richiamati nella ricostruzione e vanno distinti dalle conclusioni giudiziarie.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_1413_1473_v1"
+            ],
+            "target_words": 19,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-24",
+            "kind": "clip",
+            "topic": "De Gennaro costruisce una rete di fiducia attorno all’opera, coinvolgendo ex vertici delle istituzioni e interlocutori della sicurezza.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_560_620_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-24",
+            "kind": "narration",
+            "topic": "De Gennaro costruisce una rete di fiducia attorno all’opera, coinvolgendo ex vertici delle istituzioni e interlocutori della sicurezza.",
+            "source_text": "La ricostruzione descrive una rete di fiducia costruita da De Gennaro attorno all’opera; i ruoli attribuiti vanno letti nel loro contesto.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_560_620_v1"
+            ],
+            "target_words": 21,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-25",
+            "kind": "clip",
+            "topic": "La borsa di Borsellino sarebbe transitata nell’ufficio di La Barbera senza verbale, passaggio centrale nelle ricostruzioni sul dopo-strage.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_2870_2929_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-25",
+            "kind": "narration",
+            "topic": "La borsa di Borsellino sarebbe transitata nell’ufficio di La Barbera senza verbale, passaggio centrale nelle ricostruzioni sul dopo-strage.",
+            "source_text": "La borsa di Borsellino sarebbe transitata nell’ufficio di La Barbera senza verbale: un passaggio da distinguere dalle conclusioni accertate.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_2870_2929_v1"
+            ],
+            "target_words": 19,
+            "max_words": 35,
+            "duration_ms": 59000
+          },
+          {
+            "id": "clip-originale-26",
+            "kind": "clip",
+            "topic": "Bolzoni ricostruisce il furto di un borsone di documenti e il successivo ritrovamento di carte e lettere.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_300_353_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-26",
+            "kind": "narration",
+            "topic": "Bolzoni ricostruisce il furto di un borsone di documenti e il successivo ritrovamento di carte e lettere.",
+            "source_text": "Bolzoni ricostruisce il furto di un borsone di documenti e il successivo ritrovamento di carte: il racconto resta attribuito al giornalista.",
+            "clip_ids": [
+              "yt_Jt2DzyqVTw0_300_353_v1"
+            ],
+            "target_words": 21,
+            "max_words": 35,
+            "duration_ms": 53000
+          },
+          {
+            "id": "clip-originale-27",
+            "kind": "clip",
+            "topic": "Genchi interpreta una frase in dialetto come l’annuncio di un agguato bloccato; Manganelli la collega alla tutela delle indagini in corso.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_651_715_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 64000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-27",
+            "kind": "narration",
+            "topic": "Genchi interpreta una frase in dialetto come l’annuncio di un agguato bloccato; Manganelli la collega alla tutela delle indagini in corso.",
+            "source_text": "Genchi interpreta una frase in dialetto come un possibile agguato fermato; Manganelli offre una diversa lettura legata alle indagini.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_651_715_v1"
+            ],
+            "target_words": 19,
+            "max_words": 35,
+            "duration_ms": 64000
+          },
+          {
+            "id": "clip-originale-28",
+            "kind": "clip",
+            "topic": "Le rivelazioni di Spatuzza e le decisioni giudiziarie richiamate nel servizio ridimensionano il falso teorema e ricostruiscono responsabilità.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1653_1706_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-28",
+            "kind": "narration",
+            "topic": "Le rivelazioni di Spatuzza e le decisioni giudiziarie richiamate nel servizio ridimensionano il falso teorema e ricostruiscono responsabilità.",
+            "source_text": "Le rivelazioni di Spatuzza e le decisioni giudiziarie richiamate nel servizio ridimensionano il falso teorema e attribuiscono responsabilità ai vertici.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1653_1706_v1"
+            ],
+            "target_words": 20,
+            "max_words": 35,
+            "duration_ms": 53000
+          },
+          {
+            "id": "clip-originale-29",
+            "kind": "clip",
+            "topic": "Antonio Ingroia invita a non pronunciare condanne postume e a non delegittimare i PM, richiamando l’obbligo di chiarire i fatti.",
+            "clip_ids": [
+              "FCingV0B0iE_main_06_part01"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60010,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-29",
+            "kind": "narration",
+            "topic": "Antonio Ingroia invita a non pronunciare condanne postume e a non delegittimare i PM, richiamando l’obbligo di chiarire i fatti.",
+            "source_text": "Ingroia invita a evitare condanne postume e delegittimazioni dei PM, richiamando l’obbligo di fare luce sui fatti.",
+            "clip_ids": [
+              "FCingV0B0iE_main_06_part01"
+            ],
+            "target_words": 17,
+            "max_words": 35,
+            "duration_ms": 60010
+          },
+          {
+            "id": "epilogo-riflessione-01",
+            "kind": "narration",
+            "topic": "Epilogo 1/6 — il peso dei fatti accertati e i limiti di ciò che resta testimonianza.",
+            "source_text": "L'inchiesta di Caltanissetta ha messo in luce un complesso intreccio di ipotesi investigative e limiti probatori che definiscono il contorno della vicenda De Gennaro. Tra i documenti recuperati sotto l'acquedotto, è emersa una nota manoscritta attribuita a De Gennaro che suggerisce che il funzionario Criminalpol Elio Tucci possa essere stato l'ispiratore del Corvo. Questa tesi investigativa, pur essendo un elemento cruciale per la ricostruzione, deve essere trattata come ipotesi e non come un accertamento definitivo. Parallelamente, le intercettazioni hanno fornito un elemento di contesto significativo: il 26 novembre 2025, De Gennaro ha ammesso di aver letto e successivamente bruciato tutti gli atti relativi a Totuccio, un gesto che sottolinea la gestione e la distruzione di informazioni sensibili all'interno del contesto investigativo. Questo atto evidenzia il confine labile tra la verità documentata e la narrativa costruita, lasciando aperte molteplici interpretazioni sulla reale portata delle prove disponibili.",
+            "target_words": 145,
+            "max_words": 230,
+            "duration_ms": 60000
+          },
+          {
+            "id": "epilogo-riflessione-02",
+            "kind": "narration",
+            "topic": "Epilogo 2/6 — la memoria pubblica e il modo in cui cambia nel tempo.",
+            "source_text": "Il dibattito sulla posizione processuale di De Gennaro è stato centrale, concentrandosi sul limite probatorio intrinseco alla storia. La richiesta di improcedibilità si è focalizzata sulla sua condizione di indagato deceduto, mantenendo una netta separazione tra gli eventi risalenti al 1989 e le indagini successive. Tale distinzione è fondamentale per valutare la validità delle prove emerse in contesti temporali diversi. Inoltre, le zone d'ombra ricostruite dagli inquirenti hanno sollevato interrogativi sulla dinamica della strage di Via D’Amelio. Carofiglio ha espresso riserve, ritenendo improbabile il coinvolgimento di De Gennaro nel depistaggio di Via D'Amelio, un'imputazione già associata al gruppo di Arnaldo La Barbera. Questo quadro evidenzia come l'indagine si muova costantemente tra l'accertamento dei fatti e la speculazione sulle responsabilità individuali, definendo i limiti della prova in un contesto di indagini complesse.",
+            "target_words": 131,
+            "max_words": 230,
+            "duration_ms": 54207
+          },
+          {
+            "id": "epilogo-riflessione-03",
+            "kind": "narration",
+            "topic": "Epilogo 3/6 — la responsabilità delle istituzioni e il valore dei riscontri.",
+            "source_text": "Il rapporto tra le vicende del G8 di Genova e il vuoto investigativo evocato nel servizio è stato attentamente esaminato dalla Procura. Gli inquirenti hanno cercato di ricostruire la percezione di De Gennaro riguardo al trattamento ricevuto rispetto ad altri soggetti coinvolti in quel contesto. Questa analisi ha permesso di delineare le dinamiche di potere e le possibili frizioni all'interno della catena di comando. In un'ottica più critica, l'interrogatorio di Contorno ha permesso di distinguere le parole dell'intervistato dalla cornice giornalistica. Scarpinato ha criticato la maggioranza di governo, definendola \"oracolo della verità sulle stragi\", e ha sollevato la questione di una giustizia politicizzata da parte della Procura di Palermo. Queste dichiarazioni introducono una dimensione politica che complica la valutazione oggettiva delle prove, ponendo in discussione l'imparzialità del processo investigativo in corso.",
+            "target_words": 131,
+            "max_words": 230,
+            "duration_ms": 54207
+          },
+          {
+            "id": "epilogo-riflessione-04",
+            "kind": "narration",
+            "topic": "Epilogo 4/6 — la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria.",
+            "source_text": "La cornice storica dell'arresto del 1989, tenuta distinta dall'indagine recente, fornisce un contesto fondamentale. All'alba del 26 maggio 1989, la squadra mobile di La Barbera irruppe nel covo di Contorno e Grado a San Nicola La Rena. Questo evento rappresenta un punto di svolta storico che precede le dinamiche più recenti. Parallelamente, si è analizzato il ruolo della collaborazione di Contorno con la magistratura nel 1984, quando decise di collaborare con Falcone, portandolo a testimoniare sia al Maxiprocesso che negli Stati Uniti. Tali elementi contestualizzano il rientro clandestino di Contorno dagli Stati Uniti nel 1989, un periodo caratterizzato da una violenta ondata di omicidi in Sicilia. La catena di comando che coinvolgeva il capo della Polizia, Vincenzo Parisi, e figure come Federico Umberto D'Amato e il ministro dell'Interno Antonio Gava, ha giocato un ruolo critico in questo momento di transizione istituzionale.",
+            "target_words": 141,
+            "max_words": 230,
+            "duration_ms": 58345
+          },
+          {
+            "id": "epilogo-riflessione-05",
+            "kind": "narration",
+            "topic": "Epilogo 5/6 — le conseguenze per la comprensione della criminalità e del potere.",
+            "source_text": "Il quadro delle ipotesi e i limiti probatori si consolidano con la definizione della sorte di De Gennaro. Le fonti indicano che Gianni De Gennaro è deceduto il 21 novembre 2026, e le informazioni disponibili suggeriscono che la morte sia stata un suicidio. La Procura di Caltanissetta ha gestito questo delicato intreccio investigativo, attribuendo la morte di De Gennaro a un suicidio, un elemento che si allinea con le versioni emerse in Commissione. Il scontro tra Procura e GIP sul dossier mafia-appalti ha visto la Procura di Caltanissetta sostenere la tesi mafia-appalti, cercando di archiviare piste riguardanti mandanti esterni e intrecci tra pista nera e massoneria deviata. Il rigetto del GIP alla richiesta di arresti domiciliari per ragioni legate all'età di De Gennaro ha ulteriormente sottolineato la complessità delle decisioni giudiziarie in corso.",
+            "target_words": 133,
+            "max_words": 230,
+            "duration_ms": 55035
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "outro",
+            "topic": "Epilogo 6/6 — una conclusione autonoma, misurata, con una domanda aperta.",
+            "source_text": "Infine, l'analisi delle missive e delle comunicazioni riservate rivela ulteriori sfumature. L'inchiesta di Caltanissetta, analizzando atti successivi, ha rivelato che alcune di quelle missive utilizzavano carta intestata della Criminalpol, suggerendo una possibile origine interna alla polizia. Questa osservazione si inserisce nel contesto più ampio del passaggio tra politica, polizia e carabinieri, dove in assenza di una piena presenza repubblicana, gli agenti si trovarono a decidere chi avrebbe vissuto e chi avrebbe dovuto morire in Sicilia. L'inchiesta civetta attribuita a Taormina ha sottolineato che, sebbene il depistaggio sia un reato gravissimo, i dossier relativi a De Gennaro contengono episodi molto più inquietanti e seri di quanto imputato. Considerando tutte queste variabili – le ipotesi, i limiti probatori e il contesto istituzionale – in che misura la ricostruzione delle prove disponibili può davvero superare il vuoto investigativo lasciato da eventi così profondamente intrecciati con la storia della criminalità organizzata?",
+            "target_words": 145,
+            "max_words": 230,
+            "duration_ms": 60000
+          }
+        ],
+        "source_text_verbatim": true
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "contorno-inchiesta-2026-20261206-remy-it-r17"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 58,
+            "segment_id": "epilogo-riflessione-01",
+            "asset_id": "yt_YoeiECE9uxA_1722_1782_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 59,
+            "segment_id": "epilogo-riflessione-02",
+            "asset_id": "yt_YoeiECE9uxA_407_464_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 60,
+            "segment_id": "epilogo-riflessione-03",
+            "asset_id": "yt_YoeiECE9uxA_507_522_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 61,
+            "segment_id": "epilogo-riflessione-04",
+            "asset_id": "yt_xZBdMoRjtKs_941_998_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 62,
+            "segment_id": "epilogo-riflessione-05",
+            "asset_id": "yt_xZBdMoRjtKs_23_74_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 63,
+            "segment_id": "epilogo-finale",
+            "asset_id": "yt_xZBdMoRjtKs_407_422_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ]
+}

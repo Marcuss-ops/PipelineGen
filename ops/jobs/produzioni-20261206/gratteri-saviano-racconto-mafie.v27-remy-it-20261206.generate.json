@@ -1,0 +1,862 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "gratteri-saviano-racconto-mafie-remy-it-r14-20261206",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "gratteri-saviano-racconto-mafie-remy-it-r14-20261206",
+      "project": "gratteri-saviano-racconto-mafie",
+      "title": "Gratteri e Saviano: come raccontare le mafie senza semplificarle",
+      "language": "it",
+      "model": "gemma4:e2b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri con cinque estratti brevi con audio originale. Dopo ciascuno dei 22 estratti inserisci un solo contesto parlato conciso, tra 15 e 35 parole (massimo 35, obiettivo circa 25), attribuito e senza ripetizioni. Chiudi con un epilogo autonomo di tra 500 e 800 parole in sei blocchi consecutivi da circa 120 parole, ciascuno compreso tra 80 e 160 parole; rifletti sui fatti, le testimonianze e i limiti delle fonti, senza descrivere le clip precedenti. Per tutto l’epilogo usa sei contributi stock distinti, provenienti da asset video indicizzati nella cartella Drive De Gennaro. Durata richiesta 35–50 minuti; grid foreground leggero sulle clip. Ogni segmento contesto deve avere 15–35 parole e una sola frase densa, attribuita alle fonti; non ampliare il testo seed. Ogni blocco di epilogo deve restare tra 80 e 160 parole, per un epilogo complessivo tra 500 e 800 parole.",
+      "intro": {
+        "clip_ids": [
+          "yt_CVUzdDyyPW8_873_883_v1",
+          "yt_3uoTS-45gSg_3219_3232_v1",
+          "yt_xZBdMoRjtKs_690_705_v1",
+          "yt_qzVsTXQveN8_891_906_v1",
+          "yt_p7ghlquL5Mw_187_202_v1"
+        ],
+        "title": "Apertura — cinque estratti d’archivio",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Il racconto delle mafie, il true crime e ciò che resta fuori campo",
+        "source_text": "Riflessione documentaria sulle parole di Nicola Gratteri e Roberto Saviano: comunicazione pubblica, true crime, organizzazioni criminali e responsabilità del racconto. Le posizioni sono attribuite ai rispettivi autori e non presentate come consenso universale. Separare la cronaca giudiziaria dall’intrattenimento e ricordare che le accuse vanno verificate caso per caso. Usare le clip come testimonianze contestuali, non come prova autonoma.",
+        "clip_ids": [
+          "yt_qzVsTXQveN8_255_315_v1",
+          "yt_qzVsTXQveN8_1304_1364_v1",
+          "yt_3uoTS-45gSg_1862_1915_v1",
+          "yt_w83j2bzCZ0Q_212_270_v1",
+          "yt_xZBdMoRjtKs_1575_1621_v1",
+          "yt_qzVsTXQveN8_705_754_v1",
+          "yt_6nsjy5zkLds_1085_1143_v1",
+          "yt_n1TEpMfGDPw_2894_2920_v1",
+          "yt_qzVsTXQveN8_1754_1814_v1",
+          "yt_3uoTS-45gSg_3210_3232_v1",
+          "yt_p7ghlquL5Mw_817_866_v1",
+          "yt_xqUHX9QWUeI_280_338_v1",
+          "yt_w83j2bzCZ0Q_999_1019_v1",
+          "yt_zFwhy16WEDg_2008_2068_v1",
+          "yt_qzVsTXQveN8_1212_1272_v1",
+          "yt_3uoTS-45gSg_3109_3162_v1",
+          "yt_n1TEpMfGDPw_1393_1430_v1",
+          "yt_0hQRF2jXjOA_115_143_v1",
+          "yt_xZBdMoRjtKs_690_750_v1",
+          "yt_0hQRF2jXjOA_216_269_v1",
+          "yt_0hQRF2jXjOA_308_368_v1",
+          "yt_qzVsTXQveN8_616_676_v1"
+        ],
+        "num_clips": 22,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1270,
+        "min_words": 800,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Saviano sul true crime e sul rischio di oscurare le strutture criminali dietro la cronaca nera.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_255_315_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Saviano sul true crime e sul rischio di oscurare le strutture criminali dietro la cronaca nera.",
+            "source_text": "Lo Stato concede attenuanti e stipendi ai grandi collaboratori di giustizia, come evidenziato dal racconto che menziona figure importanti come Carmine Schiavone.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_255_315_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Saviano contesta la formula secondo cui la mafia sarebbe l’antistato: esporre la sua tesi.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1304_1364_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Saviano contesta la formula secondo cui la mafia sarebbe l’antistato: esporre la sua tesi.",
+            "source_text": "Le posizioni espresse da figure come Roberto Saviano e Nicola Gratteri richiedono un'analisi attenta. Le testimonianze visibili qui fungono da contestualizzazione, non da prova definitiva.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1304_1364_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Gratteri sui sistemi di comunicazione criptata e sull’evoluzione tecnologica delle organizzazioni.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_1862_1915_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Gratteri sui sistemi di comunicazione criptata e sull’evoluzione tecnologica delle organizzazioni.",
+            "source_text": "Le organizzazioni criminali costruiscono attivamente nuovi sistemi di comunicazione, come versioni private di WhatsApp o Telegram, per operare al di sopra delle autorità.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_1862_1915_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 53000
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Saviano spiega il metodo dell’intervista ai mafiosi e l’importanza del contraddittorio.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Saviano spiega il metodo dell’intervista ai mafiosi e l’importanza del contraddittorio.",
+            "source_text": "Le riflessioni di Saviano e Gratteri toccano temi cruciali come la comunicazione pubblica sul crimine organizzato. È essenziale distinguere nettamente la cronaca giudiziaria dalla narrazione spettacolarizzata.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 58000
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Gratteri sui rapporti tra potere, affiliazioni e istituzioni; attribuire ogni passaggio.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1575_1621_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 46000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Gratteri sui rapporti tra potere, affiliazioni e istituzioni; attribuire ogni passaggio.",
+            "source_text": "Le carte di Caltanissetta rivelano guerre tra bande all'interno delle istituzioni, come sostiene Saviano, descrivendo un sistema Paese condizionato da ricatti e dal potere dell'economia mafiosa.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1575_1621_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 46000
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Ritornare al tema del true crime e chiedersi cosa rimane fuori da un racconto centrato sul delitto.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_705_754_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Ritornare al tema del true crime e chiedersi cosa rimane fuori da un racconto centrato sul delitto.",
+            "source_text": "Nicola Gratteri e Roberto Saviano offrono prospettive diverse su come si raccontano queste realtà. La riflessione su come narrare il vero crimine solleva interrogativi complessi.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_705_754_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 49000
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Gratteri descrive la relazione tra mafie e classe dirigente come questione sistemica.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1085_1143_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Gratteri descrive la relazione tra mafie e classe dirigente come questione sistemica.",
+            "source_text": "Il senatore sostiene che stiano cercando di riscrivere la sua storia personale, trasformandolo da magistrato che cercava verità sui mandanti delle stragi in un depistatore.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1085_1143_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 58000
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Chiudere l’analisi ricordando come Gratteri descrive i centri di potere economico.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_2894_2920_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 26000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Chiudere l’analisi ricordando come Gratteri descrive i centri di potere economico.",
+            "source_text": "Il potere, i centri decisionali e persino pezzi della pubblica amministrazione sono oggi in vendita, afferma Gratteri, sottolineando che questo scenario rende superflua la violenza.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_2894_2920_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 26000
+          },
+          {
+            "kind": "clip",
+            "topic": "Il compromesso strutturale tra Stato e crimine nella lettura dell’autore.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1754_1814_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-09",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Il compromesso strutturale tra Stato e crimine nella lettura dell’autore.",
+            "source_text": "L'esempio di Brusca mostra come la Cosa Nostra di quegli anni abbia generato danni collaterali, influenzando persino figure istituzionali come giudici e figure di spicco.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1754_1814_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "Doppia affiliazione, logge deviate e rapporti con la politica.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3210_3232_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 22000,
+            "id": "clip-originale-10",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Doppia affiliazione, logge deviate e rapporti con la politica.",
+            "source_text": "Questo potere, sostiene l'intervistato, esercita influenza diretta su appalti, concorsi pubblici e persino sulle elezioni. Queste dichiarazioni sollevano interrogativi cruciali sulla trasparenza delle istituzioni.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3210_3232_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 22000
+          },
+          {
+            "kind": "clip",
+            "topic": "Saviano critica il true crime quando sostituisce il racconto delle mafie.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_817_866_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "id": "clip-originale-11",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Saviano critica il true crime quando sostituisce il racconto delle mafie.",
+            "source_text": "Questi teatri sui delitti domestici, secondo Saviano, stanno consumando l'attenzione, sostituendo il racconto fondamentale delle mafie e della corruzione sistemica.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_817_866_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 49000
+          },
+          {
+            "kind": "clip",
+            "topic": "I testimoni eliminati prima di poter parlare: attribuzione e contesto.",
+            "clip_ids": [
+              "yt_xqUHX9QWUeI_280_338_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "id": "clip-originale-12",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "I testimoni eliminati prima di poter parlare: attribuzione e contesto.",
+            "source_text": "Le accuse presentate nelle testimonianze devono sempre essere verificate caso per caso, utilizzando i fatti emersi come elementi contestuali, mai come prova definitiva.",
+            "clip_ids": [
+              "yt_xqUHX9QWUeI_280_338_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 58000
+          },
+          {
+            "kind": "clip",
+            "topic": "L’onestà interna a Cosa Nostra come codice di comportamento.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_999_1019_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 20000,
+            "id": "clip-originale-13",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "L’onestà interna a Cosa Nostra come codice di comportamento.",
+            "source_text": "Questo codice etico, complesso e peculiare, guida la vita all'interno di queste strutture criminali, distinguendosi nettamente dalle norme giuridiche dello Stato.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_999_1019_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 20000
+          },
+          {
+            "kind": "clip",
+            "topic": "La convivenza tra istituzioni, forze dell’ordine e boss nella ricostruzione.",
+            "clip_ids": [
+              "yt_zFwhy16WEDg_2008_2068_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-14",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "La convivenza tra istituzioni, forze dell’ordine e boss nella ricostruzione.",
+            "source_text": "Storici vertici delle forze dell'ordine e del governo mantenevano contatti con i boss, come evidenziato da testimonianze che descrivono rapporti tra alti funzionari e capi mafia.",
+            "clip_ids": [
+              "yt_zFwhy16WEDg_2008_2068_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "La componente pacifista attribuita a Provenzano e i suoi limiti interpretativi.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1212_1272_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-15",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "La componente pacifista attribuita a Provenzano e i suoi limiti interpretativi.",
+            "source_text": "Le affermazioni presentate in pubblico devono essere trattate come testimonianze contestuali, mai come prove definitive, poiché ogni accusa richiede una verifica caso per caso.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1212_1272_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Logge deviate e alleanze tra ambienti criminali e reti di potere.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3109_3162_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Logge deviate e alleanze tra ambienti criminali e reti di potere.",
+            "source_text": "Il rischio emerge quando queste logge, che esistono in tutto il mondo, si alleano con forze criminali, creando sistemi di influenza nascosti e pericolosi.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3109_3162_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 53000
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "La zona grigia e il ruolo del manovratore.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_1393_1430_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "La zona grigia e il ruolo del manovratore.",
+            "source_text": "Le riforme attuali inviano un messaggio chiaro: non disturbare il manovratore. Si alza costantemente l'asticella probatoria, rendendo quasi intoccabile la zona grigia.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_1393_1430_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 37000
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "Organizzazione degli agguati e controllo del territorio.",
+            "clip_ids": [
+              "yt_0hQRF2jXjOA_115_143_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 28000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "Organizzazione degli agguati e controllo del territorio.",
+            "source_text": "Esiste chi orchestra, chi dirige, mentre l'esecuzione avviene sul campo. L'organizzazione si struttura su ruoli distinti, dove il controllo è esercitato da figure apicali.",
+            "clip_ids": [
+              "yt_0hQRF2jXjOA_115_143_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 28000
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Il pranzo con Prestipino e le fughe di notizie: tesi attribuite e da distinguere dai fatti accertati.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_690_750_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "Il pranzo con Prestipino e le fughe di notizie: tesi attribuite e da distinguere dai fatti accertati.",
+            "source_text": "Nell'aprile del 2025, durante un pranzo, il magistrato Michele Prestipino rivelò a De Gennaro e Francesco Gratteri le indagini in corso sulle cosche calabresi legate al Ponte.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_690_750_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "La gestione del corpo e la lupara bianca.",
+            "clip_ids": [
+              "yt_0hQRF2jXjOA_216_269_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-20",
+            "kind": "narration",
+            "topic": "La gestione del corpo e la lupara bianca.",
+            "source_text": "Vicino a una discarica, il racconto descrive la gestione di un corpo abbandonato, un evento che si inserisce in un contesto di violenza diffusa.",
+            "clip_ids": [
+              "yt_0hQRF2jXjOA_216_269_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 53000
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "La mentalità dell’esecutore e la normalizzazione della morte.",
+            "clip_ids": [
+              "yt_0hQRF2jXjOA_308_368_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-21",
+            "kind": "narration",
+            "topic": "La mentalità dell’esecutore e la normalizzazione della morte.",
+            "source_text": "La sua posizione si cristallizza nel ruolo di chi agisce su comando, mettendo in discussione la responsabilità morale individuale di fronte a ordini letali.",
+            "clip_ids": [
+              "yt_0hQRF2jXjOA_308_368_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "Giovanni Brusca prima delle stragi.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_616_676_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-22",
+            "kind": "narration",
+            "topic": "Giovanni Brusca prima delle stragi.",
+            "source_text": "Giovanni Brusca, noto con soprannomi come Uscanna Cristiani o il Maiale, non emerge come un elemento tra i più feroci, se paragonato ad altri.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_616_676_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "epilogo-riflessione-01",
+            "kind": "narration",
+            "topic": "Epilogo 1/6 — il peso dei fatti accertati e i limiti di ciò che resta testimonianza.",
+            "source_text": "I fatti accertati possiedono un peso ineludibile, una gravità che modella la narrazione pubblica. Tuttavia, la testimonianza, per sua natura, si muove in un territorio più labile, un confine sottile tra ciò che è provato e ciò che è percepito. Quando si affrontano realtà complesse come le organizzazioni criminali, il rischio di semplificazione diventa una minaccia costante. È qui che la responsabilità del racconto si fa più ardua, richiedendo una precisione chirurgica. Distinguere nettamente la cronaca giudiziaria dall'intrattenimento narrativo non è un esercizio stilistico, ma un imperativo etico. Ogni accusa deve essere trattata come un caso specifico, sottoposto al vaglio della verifica.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 40176
+          },
+          {
+            "id": "epilogo-riflessione-02",
+            "kind": "narration",
+            "topic": "Epilogo 2/6 — la memoria pubblica e il modo in cui cambia nel tempo.",
+            "source_text": "La memoria collettiva si trasforma costantemente, modellata dalle narrazioni che scegliamo di preservare. Quando si affrontano tematiche complesse come le organizzazioni criminali, il pericolo di una semplificazione eccessiva è sempre presente. Il racconto pubblico agisce come un filtro, selezionando dettagli e amplificando certi aspetti a discapito di altri. Questo processo storico altera profondamente la percezione che una società ha degli eventi passati. Ciò che oggi appare come verità assoluta può evolvere in una diversa costruzione storica nel tempo. La cronaca deve distinguere nettamente tra la ricostruzione giudiziaria e la sua veste di intrattenimento. Le testimonianze, sebbene potenti, richiedono un rigore costante per essere contestualizzate correttamente, evitando che l'accusa si confonda con la verità storica.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 47808
+          },
+          {
+            "id": "epilogo-riflessione-03",
+            "kind": "narration",
+            "topic": "Epilogo 3/6 — la responsabilità delle istituzioni e il valore dei riscontri.",
+            "source_text": "Le istituzioni portano il peso di una responsabilità complessa quando affrontano narrazioni così delicate come quelle legate alla criminalità organizzata. Il racconto di fenomeni mafiosi esige un rigore che vada oltre la mera cronaca giudiziaria. Il valore dei riscontri, dunque, risiede nella capacità di analizzare le dinamiche sistemiche, evitando la trappola della semplificazione narrativa. Questo approccio critico permette di non cadere nel sensazionalismo, mantenendo un dialogo onesto con la complessità del fenomeno. Analizzare tali strutture richiede di distinguere nettamente la cronaca giudiziaria dall'intrattenimento, un confine cruciale per la chiarezza pubblica. Solo così si può evitare di ridurre sfumature profonde a semplici titoli di giornale.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 43464
+          },
+          {
+            "id": "epilogo-riflessione-04",
+            "kind": "narration",
+            "topic": "Epilogo 4/6 — la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria.",
+            "source_text": "La distinzione tra ipotesi giornalistiche e sentenza definitiva resta un confine sottile e cruciale quando si narra di fenomeni complessi come le organizzazioni criminali. Il giornalismo costruisce narrazioni basandosi su indagini approfondite, testimonianze e ricostruzioni meticolose, offrendo al pubblico una visione sfaccettata degli eventi. Le accuse, per quanto potenti nel racconto mediatico, richiedono la validazione rigorosa del sistema giudiziario. Articolare questo racconto esige dunque una cautela estrema, distinguendo in modo netto tra ciò che costituisce un'ipotesi investigativa e ciò che risulta un fatto provato in aula.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 36696
+          },
+          {
+            "id": "epilogo-riflessione-05",
+            "kind": "narration",
+            "topic": "Epilogo 5/6 — le conseguenze per la comprensione della criminalità e del potere.",
+            "source_text": "Il racconto delle organizzazioni criminali rischia costantemente di cadere nella trappola della semplificazione, oscurando la vera complessità del potere. La sfida risiede nel mantenere la profondità analitica senza trasformare la realtà in uno spettacolo sensazionalistico. Questo approccio esige di analizzare le strutture di potere sottostanti, riconoscendo che ogni caso specifico richiede una verifica rigorosa delle accuse. La responsabilità del narratore diventa cruciale in questo delicato equilibrio. Non si tratta di fornire risposte definitive, ma di illuminare le dinamiche che plasmano la criminalità e la società. Mantenere questa distanza critica impedisce che il dibattito si fossilizzi su stereotipi facili.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 41472
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "outro",
+            "topic": "Epilogo 6/6 — una conclusione autonoma, misurata, con una domanda aperta.",
+            "source_text": "La narrazione complessa delle organizzazioni criminali richiede una cautela estrema, un equilibrio delicato tra la cronaca giudiziaria e la potenza del racconto. Affrontare temi come le mafie senza cadere nella semplificazione eccessiva impone una responsabilità etica profonda. Il rischio è trasformare la verità giudiziaria in mero spettacolo, diluendo la gravità di ciò che viene denunciato. Mantenere questa distanza critica, distinguendo chiaramente tra accusa e condanna, definisce la maturità di ogni intervento giornalistico. Il racconto deve servire a informare, non a intrattenere la paura. Questo approccio richiede una costante verifica, un ancoraggio rigoroso ai fatti documentati. In definitiva, il dibattito su come rappresentare queste realtà oscure ci riporta a una questione fondamentale sulla funzione stessa del racconto.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160,
+            "duration_ms": 47016
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "gratteri-saviano-racconto-mafie-20261206-remy-it-r14"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 22,
+            "segment_id": "epilogo-riflessione-01",
+            "asset_id": "yt_hgLYUlIUM8Y_48_52_v1",
+            "name": "Contorno trasferito 00 00 48 00 00 52",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 23,
+            "segment_id": "epilogo-riflessione-02",
+            "asset_id": "yt_h3DQGJ1AfR0_0_4_v1",
+            "name": "Contorno intervista 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 24,
+            "segment_id": "epilogo-riflessione-03",
+            "asset_id": "yt_h3DQGJ1AfR0_600_604_v1",
+            "name": "Contorno intervista 00 10 00 00 10 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 25,
+            "segment_id": "epilogo-riflessione-04",
+            "asset_id": "yt_h3DQGJ1AfR0_1200_1204_v1",
+            "name": "Contorno intervista 00 20 00 00 20 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 26,
+            "segment_id": "epilogo-riflessione-05",
+            "asset_id": "yt_h3DQGJ1AfR0_1800_1804_v1",
+            "name": "Contorno intervista 00 30 00 00 30 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 27,
+            "segment_id": "epilogo-finale",
+            "asset_id": "yt_h3DQGJ1AfR0_2400_2404_v1",
+            "name": "Contorno intervista 00 40 00 00 40 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ]
+}

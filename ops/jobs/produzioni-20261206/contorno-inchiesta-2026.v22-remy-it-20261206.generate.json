@@ -1,0 +1,812 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "contorno-inchiesta-2026-remy-it-r9-20261206",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "contorno-inchiesta-2026-remy-it-r9-20261206",
+      "project": "contorno-inchiesta-2026",
+      "title": "Contorno e De Gennaro: l’inchiesta di Caltanissetta e i limiti delle prove",
+      "language": "it",
+      "model": "gemma4:e2b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri con cinque estratti brevi con audio originale. Dopo ciascuno dei 22 estratti inserisci un solo contesto parlato conciso, tra 15 e 35 parole (massimo 35, obiettivo circa 25), attribuito e senza ripetizioni. Chiudi con un epilogo autonomo di tra 500 e 800 parole in sei blocchi consecutivi da circa 120 parole, ciascuno compreso tra 80 e 160 parole; rifletti sui fatti, le testimonianze e i limiti delle fonti, senza descrivere le clip precedenti. Per tutto l’epilogo usa sei contributi stock distinti, provenienti da asset video indicizzati nella cartella Drive De Gennaro. Durata richiesta 35–50 minuti; grid foreground leggero sulle clip.",
+      "intro": {
+        "clip_ids": [
+          "yt_xZBdMoRjtKs_0_14_v1",
+          "yt_xZBdMoRjtKs_23_38_v1",
+          "yt_xZBdMoRjtKs_407_422_v1",
+          "yt_xZBdMoRjtKs_690_705_v1",
+          "yt_xZBdMoRjtKs_941_954_v1"
+        ],
+        "title": "Apertura — cinque estratti d’archivio",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Le ipotesi d’indagine su Contorno e De Gennaro, gli atti e i limiti probatori",
+        "source_text": "Ricostruzione rigorosa dell’inchiesta di Caltanissetta del 2026. Presentare le ipotesi come ipotesi della Procura, le dichiarazioni come dichiarazioni attribuite e gli atti giudiziari con il loro esito. Gianni De Gennaro è morto il 21 novembre 2026; le fonti riferiscono che la morte è stata un suicidio. La richiesta di improcedibilità riguarda la sua posizione per morte dell’indagato. Non affermare che Contorno abbia ucciso De Gennaro: non risulta un omicidio. Separare in modo netto il caso del 1989 dall’indagine successiva e non suggerire colpevolezza.",
+        "clip_ids": [
+          "yt_R4cvKf7y3e8_965_1011_v1",
+          "yt_R4cvKf7y3e8_52_110_v1",
+          "yt_xZBdMoRjtKs_23_74_v1",
+          "yt_-poVLlkTLZk_109_169_v1",
+          "yt_YoeiECE9uxA_686_746_v1",
+          "yt_6nsjy5zkLds_1034_1085_v1",
+          "yt_R4cvKf7y3e8_715_766_v1",
+          "yt_R4cvKf7y3e8_1542_1596_v1",
+          "yt_xZBdMoRjtKs_407_464_v1",
+          "yt_YoeiECE9uxA_789_849_v1",
+          "yt_xqUHX9QWUeI_2262_2322_v1",
+          "yt_JnW4YHHGGEo_97_171_v1",
+          "yt_R4cvKf7y3e8_1011_1075_v1",
+          "yt_R4cvKf7y3e8_902_965_v1",
+          "yt_YoeiECE9uxA_289_349_v1",
+          "yt_LBvbbmm1aKI_0_75_v1",
+          "yt_R4cvKf7y3e8_379_428_v1",
+          "yt_LBvbbmm1aKI_216_296_v1",
+          "yt_R4cvKf7y3e8_1137_1202_v1",
+          "yt_-poVLlkTLZk_169_224_v1",
+          "yt_xZBdMoRjtKs_941_998_v1",
+          "yt_YoeiECE9uxA_1269_1328_v1"
+        ],
+        "num_clips": 22,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1270,
+        "min_words": 800,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "La tesi investigativa attribuita alla Procura: illustrarla come ipotesi e non come accertamento.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 46000
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "La tesi investigativa attribuita alla Procura: illustrarla come ipotesi e non come accertamento. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Tra le carte recuperate sotto l'acquedotto, emerge una nota manoscritta di De Gennaro che identifica il funzionario Criminalpol Elio Tucci come probabile ispiratore del Corvo.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_965_1011_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Le intercettazioni e la decisione del GIP secondo la ricostruzione giornalistica disponibile.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_52_110_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Le intercettazioni e la decisione del GIP secondo la ricostruzione giornalistica disponibile. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Un messaggio cifrato giunse a Contorno il 15 maggio, venticinque minuti dopo l'ingresso dei magistrati di Caltanissetta.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_52_110_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Cosa è e cosa non è sostenuto dagli elementi citati: il limite probatorio è parte della storia.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_23_74_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Cosa è e cosa non è sostenuto dagli elementi citati: il limite probatorio è parte della storia. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Gli inquirenti ipotizzano che Gianni De Gennaro abbia nascosto e distrutto documenti, forzando Salvadori Contorno, collaboratore di giustizia, al silenzio.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_23_74_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Le zone d’ombra ricostruite dagli inquirenti e il contesto della strage di via D’Amelio.",
+            "clip_ids": [
+              "yt_-poVLlkTLZk_109_169_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Le zone d’ombra ricostruite dagli inquirenti e il contesto della strage di via D’Amelio. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Carofiglio riconosce zone di opacità nell'indagine, ma ritiene improbabile il coinvolgimento di De Gennaro nel depistaggio di Via D'Amelio, già imputato al gruppo di Arnaldo La Barbera.",
+            "clip_ids": [
+              "yt_-poVLlkTLZk_109_169_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Il rapporto tra le vicende del G8 di Genova e il vuoto investigativo evocato nel servizio.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_686_746_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Il rapporto tra le vicende del G8 di Genova e il vuoto investigativo evocato nel servizio. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Le carte giudiziarie rivelano potenziali legami tra nomine legate al Ponte sullo Stretto e l'incarico di De Gennaro presso EuroLink.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_686_746_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "L’interrogatorio di Contorno: distinguere le parole dell’intervistato dalla cornice giornalistica.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1034_1085_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "L’interrogatorio di Contorno: distinguere le parole dell’intervistato dalla cornice giornalistica. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Il generale Mario Mori è attualmente indagato a Firenze per concorso nelle stragi del 1993, un caso legato alla pista Mafia-appalti.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_1034_1085_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "La cornice storica dell’arresto del 1989, tenuta distinta dall’indagine recente.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_715_766_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "La cornice storica dell’arresto del 1989, tenuta distinta dall’indagine recente. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "All'alba del 26 maggio 1989, la squadra mobile di La Barbera irrompe nel covo di Contorno e Grado a San Nicola La Rena.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_715_766_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "La posizione processuale dopo la morte di De Gennaro e le domande che restano aperte.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "La posizione processuale dopo la morte di De Gennaro e le domande che restano aperte. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "La borsa di cuoio, sopravvissuta all'esplosione di via D'Amelio, transitò tra le mani di diversi agenti prima di riapparire a Caltanissetta nel 1992, ma l'agenda rossa scomparve.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "Il quadro delle ipotesi e i limiti probatori: distinguere ipotesi e accertamenti.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_407_464_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "id": "clip-originale-09"
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Il quadro delle ipotesi e i limiti probatori: distinguere ipotesi e accertamenti. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Genova segnò un punto di non ritorno per De Gennaro, specialmente durante il G8 nel luglio 2001, in relazione alla scuola Diaz.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_407_464_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "Il confronto tra Commissione Antimafia e Procura di Caltanissetta.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_789_849_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-10"
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Il confronto tra Commissione Antimafia e Procura di Caltanissetta. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "La Commissione Antimafia, guidata da Chiara Colosimo, aveva concentrato le indagini sulla pista Mafia-Appalti, sostenuta dalla Procura di Caltanissetta.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_789_849_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "Lo scontro tra Procura e GIP sul dossier mafia-appalti.",
+            "clip_ids": [
+              "yt_xqUHX9QWUeI_2262_2322_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-11"
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Lo scontro tra Procura e GIP sul dossier mafia-appalti. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "La Procura di Caltanissetta, secondo quanto riportato, ha sostenuto la tesi mafia-appalti, cercando di archiviare diverse piste riguardanti mandanti esterni e intrecci tra pista nera e massoneria deviata.",
+            "clip_ids": [
+              "yt_xqUHX9QWUeI_2262_2322_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "L’indagine della Procura e il rigetto del GIP, secondo il servizio.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_97_171_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-12"
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "L’indagine della Procura e il rigetto del GIP, secondo il servizio. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "L'inchiesta della Procura di Caltanissetta si concentra sul presunto depistaggio delle indagini relative alla strage di Capaci, coinvolgendo Gianni De Gennaro.",
+            "clip_ids": [
+              "yt_JnW4YHHGGEo_97_171_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "Le versioni emerse in Commissione e le divergenze sulla ricostruzione.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1011_1075_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-13"
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Le versioni emerse in Commissione e le divergenze sulla ricostruzione. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Contorno ha raccontato alla Commissione Antimafia del 1989 che De Gennaro gli aveva chiesto aiuto sui \"lati tanti\".",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1011_1075_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "La stagione del Corvo e l’attentato dell’Addaura.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_902_965_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-14"
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "La stagione del Corvo e l’attentato dell’Addaura. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Pochi giorni dopo l'arresto di Contorno, nel giugno del 1989, Palermo riceve lettere anonime firmate dal \"Corvo\", che attaccano Falcone e De Gennaro.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_902_965_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "La definizione di “inchiesta civetta” attribuita a Taormina.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_289_349_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-15"
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "La definizione di “inchiesta civetta” attribuita a Taormina. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "L'avvocato Carlo Taormina definisce le contestazioni sul silenzio imposto a Contorno come minimali, etichettandole come una semplice \"inchiesta civetta\".",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_289_349_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Il ritorno clandestino di Contorno dagli Stati Uniti nel 1989.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_0_75_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 75000
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Il ritorno clandestino di Contorno dagli Stati Uniti nel 1989. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Nel lontano 1989, Salvatore Contorno, il secondo grande pentito di mafia, rientrò clandestinamente in Italia dagli Stati Uniti.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_0_75_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "La collaborazione con Giovanni Falcone e il Maxiprocesso.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_379_428_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "La collaborazione con Giovanni Falcone e il Maxiprocesso. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Nel 1984, Contorno decise ufficialmente di collaborare con la magistratura, un processo che lo ha portato a testimoniare sia al Maxiprocesso che negli Stati Uniti.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_379_428_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "La catena di comando e il contesto istituzionale del rientro.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_216_296_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 80000
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "La catena di comando e il contesto istituzionale del rientro. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Il ritorno operativo di Contorno non fu un atto isolato di De Gennaro, ma rispose a una chiara catena di comando.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_216_296_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Le diverse ipotesi sul rientro in Sicilia.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1137_1202_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 65000
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "Le diverse ipotesi sul rientro in Sicilia. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Diverse ipotesi circolano sul possibile rientro di Contorno, nessuna delle quali è stata definitivamente provata.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1137_1202_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "I rapporti con La Barbera e il caso Contorno.",
+            "clip_ids": [
+              "yt_-poVLlkTLZk_169_224_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000
+          },
+          {
+            "id": "contesto-20",
+            "kind": "narration",
+            "topic": "I rapporti con La Barbera e il caso Contorno. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "I legami tra La Barbera e il genero sollevano timori legati a dichiarazioni di Totuccio Contorno, richiamando vicende avvenute prima delle stragi.",
+            "clip_ids": [
+              "yt_-poVLlkTLZk_169_224_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "Documenti bruciati e comunicazioni riservate.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_941_998_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000
+          },
+          {
+            "id": "contesto-21",
+            "kind": "narration",
+            "topic": "Documenti bruciati e comunicazioni riservate. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "La carta veniva bruciata. Le intercettazioni rivelano che De Gennaro possedeva atti cruciali, che egli rilette e poi distruggeva.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_941_998_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "Il passaggio tra politica, polizia e carabinieri.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_1269_1328_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000
+          },
+          {
+            "id": "contesto-22",
+            "kind": "narration",
+            "topic": "Il passaggio tra politica, polizia e carabinieri. Riscrivi in una frase breve di 15–35 parole, conservando i fatti e le attribuzioni del testo fonte.",
+            "source_text": "Tra il 1992 e il 1994, il vuoto politico lasciato da Tangentopoli spinse Polizia e Carabinieri a assumere ruoli straordinari.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_1269_1328_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "epilogo-riflessione-01",
+            "kind": "narration",
+            "topic": "Epilogo 1/6 — il peso dei fatti accertati e i limiti di ciò che resta testimonianza.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 1 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su il peso dei fatti accertati e i limiti di ciò che resta testimonianza. Tema: «Contorno e De Gennaro: l’inchiesta di Caltanissetta e i limiti delle prove». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-02",
+            "kind": "narration",
+            "topic": "Epilogo 2/6 — la memoria pubblica e il modo in cui cambia nel tempo.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 2 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la memoria pubblica e il modo in cui cambia nel tempo. Tema: «Contorno e De Gennaro: l’inchiesta di Caltanissetta e i limiti delle prove». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-03",
+            "kind": "narration",
+            "topic": "Epilogo 3/6 — la responsabilità delle istituzioni e il valore dei riscontri.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 3 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la responsabilità delle istituzioni e il valore dei riscontri. Tema: «Contorno e De Gennaro: l’inchiesta di Caltanissetta e i limiti delle prove». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-04",
+            "kind": "narration",
+            "topic": "Epilogo 4/6 — la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 4 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria. Tema: «Contorno e De Gennaro: l’inchiesta di Caltanissetta e i limiti delle prove». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-05",
+            "kind": "narration",
+            "topic": "Epilogo 5/6 — le conseguenze per la comprensione della criminalità e del potere.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 5 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su le conseguenze per la comprensione della criminalità e del potere. Tema: «Contorno e De Gennaro: l’inchiesta di Caltanissetta e i limiti delle prove». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "outro",
+            "topic": "Epilogo 6/6 — una conclusione autonoma, misurata, con una domanda aperta.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 6 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su una conclusione autonoma, misurata, con una domanda aperta. Tema: «Contorno e De Gennaro: l’inchiesta di Caltanissetta e i limiti delle prove». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Concludi con misura e una domanda aperta.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "contorno-inchiesta-2026-20261206-remy-it-r9"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 22,
+            "segment_id": "epilogo-riflessione-01",
+            "asset_id": "yt_Qjvt-waE_go_12_16_v1",
+            "name": "Interrogatorio Contorno 00 00 12 00 00 16",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 23,
+            "segment_id": "epilogo-riflessione-02",
+            "asset_id": "yt_Qjvt-waE_go_24_28_v1",
+            "name": "Interrogatorio Contorno 00 00 24 00 00 28",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 24,
+            "segment_id": "epilogo-riflessione-03",
+            "asset_id": "yt_Qjvt-waE_go_36_40_v1",
+            "name": "Interrogatorio Contorno 00 00 36 00 00 40",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 25,
+            "segment_id": "epilogo-riflessione-04",
+            "asset_id": "yt_hgLYUlIUM8Y_0_4_v1",
+            "name": "Contorno trasferito 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 26,
+            "segment_id": "epilogo-riflessione-05",
+            "asset_id": "yt_hgLYUlIUM8Y_16_20_v1",
+            "name": "Contorno trasferito 00 00 16 00 00 20",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 27,
+            "segment_id": "epilogo-finale",
+            "asset_id": "yt_hgLYUlIUM8Y_32_36_v1",
+            "name": "Contorno trasferito 00 00 32 00 00 36",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ]
+}

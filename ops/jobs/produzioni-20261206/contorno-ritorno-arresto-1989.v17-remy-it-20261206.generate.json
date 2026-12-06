@@ -1,0 +1,791 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "contorno-ritorno-arresto-1989-remy-it-r4-20261206",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "contorno-ritorno-arresto-1989-remy-it-r4-20261206",
+      "project": "contorno-ritorno-arresto-1989",
+      "title": "Totuccio Contorno: il ritorno dagli Stati Uniti e l’arresto del 1989",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri con cinque estratti brevi con audio originale. Dopo ciascuno dei 22 estratti inserisci un solo contesto parlato conciso, circa 80 parole, attribuito e senza ripetizioni. Chiudi con un epilogo autonomo di tra 500 e 800 parole in sei blocchi consecutivi da circa 120 parole, ciascuno compreso tra 80 e 160 parole; rifletti sui fatti, le testimonianze e i limiti delle fonti, senza descrivere le clip precedenti. Per tutto l’epilogo usa sei contributi stock distinti, provenienti da asset video indicizzati nella cartella Drive De Gennaro. Durata richiesta 35–50 minuti; grid foreground leggero sulle clip.",
+      "intro": {
+        "clip_ids": [
+          "yt_YoeiECE9uxA_42_57_v1",
+          "yt_YoeiECE9uxA_64_78_v1",
+          "yt_YoeiECE9uxA_289_303_v1",
+          "yt_YoeiECE9uxA_507_522_v1",
+          "yt_YoeiECE9uxA_555_570_v1"
+        ],
+        "title": "Apertura — cinque estratti d’archivio",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Il rientro di Totuccio Contorno e il suo arresto a San Nicola l’Arena nel maggio 1989",
+        "source_text": "Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+        "clip_ids": [
+          "yt_R4cvKf7y3e8_531_591_v1",
+          "yt_R4cvKf7y3e8_715_766_v1",
+          "yt_R4cvKf7y3e8_902_965_v1",
+          "yt_R4cvKf7y3e8_1075_1137_v1",
+          "yt_THUUsopcG8Q_1451_1510_v1",
+          "yt_R4cvKf7y3e8_591_651_v1",
+          "yt_YoeiECE9uxA_129_187_v1",
+          "yt_R4cvKf7y3e8_316_379_v1",
+          "yt_xZBdMoRjtKs_23_74_v1",
+          "yt_xZBdMoRjtKs_407_464_v1",
+          "yt_R4cvKf7y3e8_1011_1075_v1",
+          "yt_R4cvKf7y3e8_1485_1542_v1",
+          "yt_R4cvKf7y3e8_1542_1596_v1",
+          "yt_R4cvKf7y3e8_1793_1850_v1",
+          "yt_R4cvKf7y3e8_1260_1313_v1",
+          "yt_LBvbbmm1aKI_0_75_v1",
+          "yt_R4cvKf7y3e8_379_428_v1",
+          "yt_LBvbbmm1aKI_216_296_v1",
+          "yt_R4cvKf7y3e8_1137_1202_v1",
+          "yt_R4cvKf7y3e8_180_235_v1",
+          "yt_THUUsopcG8Q_67_82_v1",
+          "yt_pR91fQFxIy8_2108_2161_v1"
+        ],
+        "num_clips": 22,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2480,
+        "min_words": 2250,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Il periodo del rientro dagli Stati Uniti e il contesto precedente all’arresto.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_531_591_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Il periodo del rientro dagli Stati Uniti e il contesto precedente all’arresto.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_531_591_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "La ricostruzione del fermo del 26 maggio 1989: luoghi, persone e oggetti descritti nel servizio.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_715_766_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "La ricostruzione del fermo del 26 maggio 1989: luoghi, persone e oggetti descritti nel servizio.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_715_766_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "La vicenda del covo e gli elementi narrati nell’estratto, senza aggiungere dettagli non udibili.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_902_965_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 63000
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "La vicenda del covo e gli elementi narrati nell’estratto, senza aggiungere dettagli non udibili.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_902_965_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "I rapporti e le tensioni di quel periodo come emergono dalle fonti audiovisive.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1075_1137_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 62000
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "I rapporti e le tensioni di quel periodo come emergono dalle fonti audiovisive.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1075_1137_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Il racconto d’archivio: chiarire chi parla e quali sono i limiti della testimonianza.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_1451_1510_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Il racconto d’archivio: chiarire chi parla e quali sono i limiti della testimonianza.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_1451_1510_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "La distinzione tra il procedimento del 1989 e le vicende giudiziarie successive.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_591_651_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "La distinzione tra il procedimento del 1989 e le vicende giudiziarie successive.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_591_651_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Rileggere la sequenza degli eventi senza trasformare coincidenze in prove.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_129_187_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Rileggere la sequenza degli eventi senza trasformare coincidenze in prove.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_YoeiECE9uxA_129_187_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "La seconda guerra di mafia e la cronologia del rientro: chiarire il contesto senza confondere i passaggi.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_316_379_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "source_text": "",
+            "duration_ms": 63000
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "La seconda guerra di mafia e la cronologia del rientro: chiarire il contesto senza confondere i passaggi.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_316_379_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "La teoria investigativa e i limiti delle ricostruzioni.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_23_74_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "id": "clip-originale-09"
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "La teoria investigativa e i limiti delle ricostruzioni.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_23_74_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Un estratto d’archivio per collocare il caso nel quadro delle tensioni istituzionali e mafiose.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_407_464_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "id": "clip-originale-10"
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Un estratto d’archivio per collocare il caso nel quadro delle tensioni istituzionali e mafiose.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_407_464_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Le divergenze tra le versioni portate davanti alla Commissione.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1011_1075_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-11"
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Le divergenze tra le versioni portate davanti alla Commissione.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1011_1075_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Il rapporto Dell’Utri-Contorno e la cronologia che precede le stragi del 1992.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1485_1542_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "id": "clip-originale-12"
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Il rapporto Dell’Utri-Contorno e la cronologia che precede le stragi del 1992.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1485_1542_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Via D’Amelio e le domande sulla scomparsa dell’agenda rossa.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "id": "clip-originale-13"
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "Via D’Amelio e le domande sulla scomparsa dell’agenda rossa.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1542_1596_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "La convergenza di interessi tra organizzazioni mafiose e potere.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1793_1850_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "id": "clip-originale-14"
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "La convergenza di interessi tra organizzazioni mafiose e potere.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1793_1850_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "kind": "clip",
+            "topic": "Il tema del silenzio e il ruolo delle decisioni giudiziarie.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1260_1313_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "id": "clip-originale-15"
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Il tema del silenzio e il ruolo delle decisioni giudiziarie.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto parlato breve e autonomo, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci con precisione ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; aggiungi solo contesto indispensabile, senza inventare citazioni, reazioni o dettagli e senza ripetere quanto già spiegato. Contesto editoriale: Ricostruzione documentaria del rientro di Salvatore Totuccio Contorno e dell’arresto a San Nicola l’Arena il 26 maggio 1989 insieme a Gaetano Grado. Attenersi alle clip indicizzate e ai fatti documentati: distinguere le accuse dalle decisioni giudiziarie; non attribuire parole che non si sentono. Il successivo procedimento del 2026 è un capitolo distinto e non va confuso con l’arresto del 1989. La ricostruzione deve chiarire cosa mostrano gli estratti e cosa non possono dimostrare.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1260_1313_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Il ritorno clandestino di Contorno dagli Stati Uniti nel 1989.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_0_75_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 75000
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Il ritorno clandestino di Contorno dagli Stati Uniti nel 1989.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_0_75_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "La collaborazione con Giovanni Falcone e il Maxiprocesso.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_379_428_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "La collaborazione con Giovanni Falcone e il Maxiprocesso.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_379_428_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "La catena di comando e il contesto istituzionale del rientro.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_216_296_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 80000
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "La catena di comando e il contesto istituzionale del rientro.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
+            "clip_ids": [
+              "yt_LBvbbmm1aKI_216_296_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Le diverse ipotesi sul rientro in Sicilia.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1137_1202_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 65000
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "Le diverse ipotesi sul rientro in Sicilia.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto breve, circa 80 parole. Spiega il punto centrale con parole semplici e attribuisci ogni affermazione alla persona o alla fonte che la formula. Distingui dichiarazioni, ipotesi investigative e fatti accertati. Usa la clip e la trascrizione indicizzata come fonte primaria; non inventare citazioni o dettagli e non ripetere quanto già spiegato.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_1137_1202_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "La reazione di Contorno e la sua ascesa in Cosa Nostra.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_180_235_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000
+          },
+          {
+            "id": "contesto-20",
+            "kind": "narration",
+            "topic": "La reazione di Contorno e la sua ascesa in Cosa Nostra.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto conciso e autonomo di circa 80 parole, senza ripetere i passaggi precedenti. L’estratto ricostruisce la risposta armata di Contorno e il suo ruolo nel traffico di eroina prima del rientro del 1989. Distingui la testimonianza dalla ricostruzione giornalistica. Usa la clip e la trascrizione indicizzata come fonte primaria. Attribuisci ogni affermazione, distingui testimonianze, ipotesi e fatti accertati, e non inventare citazioni o dettagli.",
+            "clip_ids": [
+              "yt_R4cvKf7y3e8_180_235_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "Il mandato di morte di Cosa Nostra nel 1989.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_67_82_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000
+          },
+          {
+            "id": "contesto-21",
+            "kind": "narration",
+            "topic": "Il mandato di morte di Cosa Nostra nel 1989.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto conciso e autonomo di circa 80 parole, senza ripetere i passaggi precedenti. L’estratto richiama il presunto ordine del 1989 contro Contorno. Attribuisci la ricostruzione alla fonte e contestualizzala come dichiarazione, senza aggiungere dettagli non udibili. Usa la clip e la trascrizione indicizzata come fonte primaria. Attribuisci ogni affermazione, distingui testimonianze, ipotesi e fatti accertati, e non inventare citazioni o dettagli.",
+            "clip_ids": [
+              "yt_THUUsopcG8Q_67_82_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "La lupara bianca e il racconto di Contorno.",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_2108_2161_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000
+          },
+          {
+            "id": "contesto-22",
+            "kind": "narration",
+            "topic": "La lupara bianca e il racconto di Contorno.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Dopo l’estratto, aggiungi un contesto conciso e autonomo di circa 80 parole, senza ripetere i passaggi precedenti. Contorno racconta la scomparsa di Salvatore Di Gregorio dopo il riferimento a Michele Greco. Spiega il contesto della testimonianza e separa il racconto dagli accertamenti giudiziari. Usa la clip e la trascrizione indicizzata come fonte primaria. Attribuisci ogni affermazione, distingui testimonianze, ipotesi e fatti accertati, e non inventare citazioni o dettagli.",
+            "clip_ids": [
+              "yt_pR91fQFxIy8_2108_2161_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "epilogo-riflessione-01",
+            "kind": "narration",
+            "topic": "Epilogo 1/6 — il peso dei fatti accertati e i limiti di ciò che resta testimonianza.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 1 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su il peso dei fatti accertati e i limiti di ciò che resta testimonianza. Tema: «Totuccio Contorno: il ritorno dagli Stati Uniti e l’arresto del 1989». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-02",
+            "kind": "narration",
+            "topic": "Epilogo 2/6 — la memoria pubblica e il modo in cui cambia nel tempo.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 2 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la memoria pubblica e il modo in cui cambia nel tempo. Tema: «Totuccio Contorno: il ritorno dagli Stati Uniti e l’arresto del 1989». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-03",
+            "kind": "narration",
+            "topic": "Epilogo 3/6 — la responsabilità delle istituzioni e il valore dei riscontri.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 3 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la responsabilità delle istituzioni e il valore dei riscontri. Tema: «Totuccio Contorno: il ritorno dagli Stati Uniti e l’arresto del 1989». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-04",
+            "kind": "narration",
+            "topic": "Epilogo 4/6 — la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 4 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria. Tema: «Totuccio Contorno: il ritorno dagli Stati Uniti e l’arresto del 1989». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-05",
+            "kind": "narration",
+            "topic": "Epilogo 5/6 — le conseguenze per la comprensione della criminalità e del potere.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 5 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su le conseguenze per la comprensione della criminalità e del potere. Tema: «Totuccio Contorno: il ritorno dagli Stati Uniti e l’arresto del 1989». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Prosegui il ragionamento senza anticipare la conclusione.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "outro",
+            "topic": "Epilogo 6/6 — una conclusione autonoma, misurata, con una domanda aperta.",
+            "source_text": "Scrivi esclusivamente in italiano parlato. Parte 6 di 6 dell’epilogo conclusivo: circa 120 parole. Sviluppa una riflessione autonoma su una conclusione autonoma, misurata, con una domanda aperta. Tema: «Totuccio Contorno: il ritorno dagli Stati Uniti e l’arresto del 1989». Non raccontare le istruzioni e non descrivere o riassumere le clip. Non introdurre fatti, accuse o citazioni che non risultino dalle fonti. Distingui fatti documentati, testimonianze, ipotesi e opinioni. Concludi con misura e una domanda aperta.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "contorno-ritorno-arresto-1989-20261206-remy-it-r4"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 22,
+            "segment_id": "epilogo-riflessione-01",
+            "asset_id": "yt_pR91fQFxIy8_0_4_v1",
+            "name": "Maxiprocesso V Contorno 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 23,
+            "segment_id": "epilogo-riflessione-02",
+            "asset_id": "yt_pR91fQFxIy8_12_16_v1",
+            "name": "Maxiprocesso V Contorno 00 00 12 00 00 16",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 24,
+            "segment_id": "epilogo-riflessione-03",
+            "asset_id": "yt_pR91fQFxIy8_24_28_v1",
+            "name": "Maxiprocesso V Contorno 00 00 24 00 00 28",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 25,
+            "segment_id": "epilogo-riflessione-04",
+            "asset_id": "yt_pR91fQFxIy8_36_40_v1",
+            "name": "Maxiprocesso V Contorno 00 00 36 00 00 40",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 26,
+            "segment_id": "epilogo-riflessione-05",
+            "asset_id": "yt_pR91fQFxIy8_48_52_v1",
+            "name": "Maxiprocesso V Contorno 00 00 48 00 00 52",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 27,
+            "segment_id": "epilogo-finale",
+            "asset_id": "yt_Qjvt-waE_go_0_4_v1",
+            "name": "Interrogatorio Contorno 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ]
+}

@@ -1,0 +1,1107 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "riina-jr-antimafia-potere-remy-it-r18-20261206",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "riina-jr-antimafia-potere-remy-it-r18-20261206",
+      "project": "riina-jr-antimafia-potere",
+      "title": "Salvo Riina e il racconto di Cosa Nostra: tesi, contraddizioni e contesto",
+      "language": "it",
+      "model": "gemma4:e2b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri con cinque estratti brevi con audio originale. Dopo ciascuno dei 32 estratti inserisci un contesto parlato conciso tra 15 e 35 parole, attribuito e senza ripetizioni. Chiudi con un epilogo autonomo di 849 parole in sei blocchi consecutivi; rifletti sui fatti, le testimonianze e i limiti delle fonti, senza descrivere le clip precedenti. Per tutto l’epilogo usa i sei contributi stock distinti già selezionati da asset video indicizzati nella cartella Drive De Gennaro. Durata richiesta 35–50 minuti; grid foreground leggero sulle clip.",
+      "intro": {
+        "clip_ids": [
+          "yt_M-_6kuwXKZ4_14_27_v1",
+          "yt_M-_6kuwXKZ4_2150_2165_v1",
+          "yt_M-_6kuwXKZ4_2468_2478_v1",
+          "yt_M-_6kuwXKZ4_4027_4042_v1",
+          "yt_M-_6kuwXKZ4_2878_2893_v1"
+        ],
+        "title": "Apertura — cinque estratti d’archivio",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Le opinioni di Salvo Riina su mafia, antimafia e potere",
+        "source_text": "Analisi delle dichiarazioni di Salvo Riina sull’antimafia, sul potere e sulla figura del padre. Ogni tesi resta attribuita a chi la formula e va distinta dai fatti accertati e dalle sentenze. Dare spazio alle parole originali e contestualizzarle senza presentare le opinioni dell’intervistato come verità. Nessuna clip costituisce una reazione alla morte di De Gennaro; non suggerirlo.",
+        "clip_ids": [
+          "yt_M-_6kuwXKZ4_2878_2938_v1",
+          "yt_M-_6kuwXKZ4_3086_3133_v1",
+          "yt_M-_6kuwXKZ4_3918_3976_v1",
+          "yt_M-_6kuwXKZ4_4283_4339_v1",
+          "yt_w83j2bzCZ0Q_1408_1469_v1",
+          "yt_M-_6kuwXKZ4_2462_2517_v1",
+          "yt_w83j2bzCZ0Q_625_685_v1",
+          "yt_qzVsTXQveN8_888_906_v1",
+          "yt_w83j2bzCZ0Q_2267_2327_v1",
+          "yt_w83j2bzCZ0Q_375_423_v1",
+          "yt_qzVsTXQveN8_846_906_v1",
+          "yt_mItO0UrNnSM_11_70_v1",
+          "yt_FL_tFDGVETE_6727_6788_v1",
+          "yt_qzVsTXQveN8_458_518_v1",
+          "yt_p7ghlquL5Mw_817_866_v1",
+          "yt_w83j2bzCZ0Q_212_270_v1",
+          "yt_FL_tFDGVETE_264_324_v1",
+          "yt_w83j2bzCZ0Q_999_1019_v1",
+          "yt_mItO0UrNnSM_1345_1404_v1",
+          "yt_M-_6kuwXKZ4_4318_4338_v1",
+          "yt_M-_6kuwXKZ4_3957_3976_v1",
+          "yt_M-_6kuwXKZ4_1484_1542_v1",
+          "yt_w83j2bzCZ0Q_1845_1900_v1",
+          "yt_w83j2bzCZ0Q_1690_1745_v1",
+          "yt_w83j2bzCZ0Q_955_1019_v1",
+          "yt_w83j2bzCZ0Q_2189_2204_v1",
+          "yt_w83j2bzCZ0Q_916_931_v1",
+          "yt_M-_6kuwXKZ4_4027_4064_v1",
+          "yt_w83j2bzCZ0Q_62_77_v1",
+          "yt_M-_6kuwXKZ4_2685_2736_v1",
+          "yt_M-_6kuwXKZ4_908_967_v1",
+          "yt_M-_6kuwXKZ4_2126_2175_v1"
+        ],
+        "num_clips": 32,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1679,
+        "min_words": 1549,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "La critica di Salvo Riina all’antimafia: presentarla come sua opinione e verificarne il contesto.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2878_2938_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "La critica di Salvo Riina all’antimafia: presentarla come sua opinione e verificarne il contesto.",
+            "source_text": "Riina suggerisce che questa istituzione necessita di una scusa per mantenere l'attenzione pubblica, ma la mafia, a suo dire, non ne ha più bisogno.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2878_2938_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "La sua descrizione dell’antimafia e delle istituzioni: separare slogan, tesi e dati documentati.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3086_3133_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 47000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "La sua descrizione dell’antimafia e delle istituzioni: separare slogan, tesi e dati documentati.",
+            "source_text": "Riina critica ciò che percepisce come una mistificazione della realtà storica. Queste dichiarazioni di Salvo Riina offrono una prospettiva specifica sulle dinamiche interne del potere mafioso.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3086_3133_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 47000
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Il linguaggio del potere nell’intervista e il modo in cui l’intervistato costruisce la propria difesa.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3918_3976_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Il linguaggio del potere nell’intervista e il modo in cui l’intervistato costruisce la propria difesa.",
+            "source_text": "Le dichiarazioni di Salvo Riina toccano temi complessi come l'antimafia, il potere e la figura paterna. Le sue parole vanno contestualizzate, evitando di presentarle come verità assolute.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3918_3976_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 58000
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Le affermazioni più nette sulle organizzazioni criminali: attribuirle e non trasformarle in fatti.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Le affermazioni più nette sulle organizzazioni criminali: attribuirle e non trasformarle in fatti.",
+            "source_text": "Riguardo al legame con la politica, Riina esprime incertezza, affermando che non sa se esista un collegamento, o se la politica stessa sia connessa a tale fenomeno.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4283_4339_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 56000
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Appalti, imprese e flussi di denaro: attribuire a Riina la sua lettura del potere mafioso.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_1408_1469_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 61000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Appalti, imprese e flussi di denaro: attribuire a Riina la sua lettura del potere mafioso.",
+            "source_text": "Salvo Riina ammette il controllo diretto sulle imprese edili, ma sposta l'accusa di vera criminalità sui gestori dei flussi finanziari nascosti.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_1408_1469_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 61000
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Riprendere il rapporto tra memoria e storia giudiziaria emerso nella testimonianza.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2462_2517_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Riprendere il rapporto tra memoria e storia giudiziaria emerso nella testimonianza.",
+            "source_text": "Per Salvo Riina, l'eroe è la madre, non il padre; egli descrive Ninetta Bagarella come una donna forte, pilastro morale, che possedeva valori profondi.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2462_2517_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 55000
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Il racconto del primo omicidio attribuito a Totò Riina e la ricostruzione contestuale offerta da Saviano.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_625_685_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Il racconto del primo omicidio attribuito a Totò Riina e la ricostruzione contestuale offerta da Saviano.",
+            "source_text": "Napoli, vicino a Michele Navarra, avrebbe agito con un atteggiamento irrispettoso nei confronti di Liggio. Le dichiarazioni di Salvo Riina sul potere e sull'antimafia meritano un'analisi attenta.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_625_685_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "La tesi di Saviano secondo cui mafia e Stato non sono poli separati: attribuire e spiegare il concetto.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_888_906_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 18000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "La tesi di Saviano secondo cui mafia e Stato non sono poli separati: attribuire e spiegare il concetto.",
+            "source_text": "L'affermazione sottolinea come le mafie siano sempre state coinvolte, non essendo mai un interlocutore esterno. Queste dichiarazioni di Salvo Riina meritano un'analisi attenta.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_888_906_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 18000
+          },
+          {
+            "kind": "clip",
+            "topic": "Capaci e il revisionismo: confronto tra narrazione pubblica e sentenze.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_2267_2327_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-09",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "Capaci e il revisionismo: confronto tra narrazione pubblica e sentenze.",
+            "source_text": "Saviano evidenzia come Salvo Riina, per proteggere il proprio nome, abbia affermato che l'omicidio di Giovanni Falcone fosse opera di suo padre.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_2267_2327_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "Il mito del mafioso ribelle e il modo in cui normalizza il potere criminale.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_375_423_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 48000,
+            "id": "clip-originale-10",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Il mito del mafioso ribelle e il modo in cui normalizza il potere criminale.",
+            "source_text": "Quando si analizzano le sue parole, si deve contestualizzare il suo punto di vista, evitando di presentare le sue opinioni come verità assolute.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_375_423_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 48000
+          },
+          {
+            "kind": "clip",
+            "topic": "La sentenza del Maxiprocesso e la reazione di Riina.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_846_906_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-11",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "La sentenza del Maxiprocesso e la reazione di Riina.",
+            "source_text": "Secondo quanto affermato, la condanna lo ha spinto a dichiarare guerra allo Stato, visto come un interlocutore, e non come parte di Cosa Nostra.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_846_906_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "Il confronto tra Mutolo e Riina e il valore delle dichiarazioni dei collaboratori.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_11_70_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "id": "clip-originale-12",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "Il confronto tra Mutolo e Riina e il valore delle dichiarazioni dei collaboratori.",
+            "source_text": "Le sue parole toccano il tema del sostegno reciproco, ma poi Mutolo si concentra sull'atto di uccidere, dichiarando che non si sarebbe mai cambiato per cento volte.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_11_70_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 59000
+          },
+          {
+            "kind": "clip",
+            "topic": "La parabola di Riina e l’evoluzione del suo potere criminale.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_6727_6788_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-13",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "La parabola di Riina e l’evoluzione del suo potere criminale.",
+            "source_text": "Guardando i maggiori mafiosi, molti sono morti per mano dei propri amici, un fatto che, secondo Gaspare Mutolo, non è fantasia, ma una dura realtà.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_6727_6788_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "Il sequestro di Giuseppe Di Matteo e la violenza come strumento di potere.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_458_518_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-14",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Il sequestro di Giuseppe Di Matteo e la violenza come strumento di potere.",
+            "source_text": "Giuseppe Di Matteo fu tenuto prigioniero per due lunghi anni. Durante questo periodo, Brusca mantenne la convinzione che potesse esserci una possibilità di trattativa.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_458_518_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "kind": "clip",
+            "topic": "Saviano sul true crime e sul rischio che oscuri l’organizzazione mafiosa.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_817_866_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "id": "clip-originale-15",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "Saviano sul true crime e sul rischio che oscuri l’organizzazione mafiosa.",
+            "source_text": "L'autore critica aspramente questi \"teatri\" sulle vicende di ammazzamenti e accoltellamenti, affermando che mancano ogni legame con la cronaca giudiziaria e il potere criminale.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_817_866_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 49000
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Il confronto editoriale sul dare spazio alle parole di un mafioso.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Il confronto editoriale sul dare spazio alle parole di un mafioso.",
+            "source_text": "Senza un'analisi critica, l'intervista rischia di diventare una mera vetrina propagandistica per chi è stato condannato. Questo dibattito evidenzia la tensione tra il diritto di parola e la responsabilità editoriale.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_212_270_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 58000
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "Il racconto di Gaspare Mutolo sul suo incontro in carcere con Totò Riina.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_264_324_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "Il racconto di Gaspare Mutolo sul suo incontro in carcere con Totò Riina.",
+            "source_text": "La convivenza prolungata in detenzione costringe a osservare profondamente i comportamenti, permettendo di discernere la vera natura di chi si trova al suo interno.",
+            "clip_ids": [
+              "yt_FL_tFDGVETE_264_324_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 60000
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "Saviano distingue la cosiddetta onestà mafiosa dal rispetto della legge.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_999_1019_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 20000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "Saviano distingue la cosiddetta onestà mafiosa dal rispetto della legge.",
+            "source_text": "Saviano chiarisce che questo codice etico mafioso si fonda su principi diversi: significa fondamentalmente non tradire e mantenere rigorosamente la parola data.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_999_1019_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 20000
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Il PM e i riscontri investigativi sulle dichiarazioni contro Riina.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_1345_1404_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "Il PM e i riscontri investigativi sulle dichiarazioni contro Riina.",
+            "source_text": "Il Pubblico Ministero ha confermato che le ville descritte dalle dichiarazioni di Marchese sono state individuate dagli inquirenti, corrispondendo esattamente alle descrizioni fornite.",
+            "clip_ids": [
+              "yt_mItO0UrNnSM_1345_1404_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 59000
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "Potere oscuro e mafia armata.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4318_4338_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 20000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-20",
+            "kind": "narration",
+            "topic": "Potere oscuro e mafia armata.",
+            "source_text": "Forse è stato opportuno rivelare all'opinione pubblica la tangibilità della mafia armata, un elemento storico, fatto e presente, contrapposto a quell'ombra oscura che continua a esercitare il suo dominio.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4318_4338_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 20000
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "“Segui i soldi” e la lettura dei moventi.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3957_3976_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 19000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-21",
+            "kind": "narration",
+            "topic": "“Segui i soldi” e la lettura dei moventi.",
+            "source_text": "Questa affermazione sottolinea la cruciale importanza dei flussi finanziari nell'indagine. L'attenzione si è concentrata sul riciclaggio di denaro, un nodo centrale nelle operazioni criminali.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_3957_3976_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 19000
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "L’ipotesi sugli arresti dei boss scomodi.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_1484_1542_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-22",
+            "kind": "narration",
+            "topic": "L’ipotesi sugli arresti dei boss scomodi.",
+            "source_text": "Egli suggerisce che la pressione mediatica e la loro crescente potenza li rendevano bersagli. Questa prospettiva offre una chiave di lettura sul perché alcuni leader venissero infine neutralizzati.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_1484_1542_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35,
+            "duration_ms": 58000
+          },
+          {
+            "id": "clip-originale-23",
+            "kind": "clip",
+            "topic": "Salvo Riina sostiene che i grandi latitanti vengano arrestati quando si ammalano o non servono più al sistema.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_1845_1900_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-23",
+            "kind": "narration",
+            "topic": "Salvo Riina sostiene che i grandi latitanti vengano arrestati quando si ammalano o non servono più al sistema.",
+            "source_text": "Salvo Riina sostiene che i boss siano arrestati quando si ammalano o non servono più; la tesi è presentata come sua interpretazione.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_1845_1900_v1"
+            ],
+            "target_words": 22,
+            "max_words": 35,
+            "duration_ms": 55000
+          },
+          {
+            "id": "clip-originale-24",
+            "kind": "clip",
+            "topic": "Saviano critica la narrazione del mafioso stragista trasformato in un ribelle scomodo eliminato dai poteri forti.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_1690_1745_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-24",
+            "kind": "narration",
+            "topic": "Saviano critica la narrazione del mafioso stragista trasformato in un ribelle scomodo eliminato dai poteri forti.",
+            "source_text": "Saviano descrive il racconto del mafioso ribelle come un’operazione che attenua le responsabilità dello stragismo: la lettura è attribuita all’autore.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_1690_1745_v1"
+            ],
+            "target_words": 20,
+            "max_words": 35,
+            "duration_ms": 55000
+          },
+          {
+            "id": "clip-originale-25",
+            "kind": "clip",
+            "topic": "Saviano analizza il significato di onestà rivendicato da Riina e lo distingue dal rispetto della legge.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_955_1019_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 64000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-25",
+            "kind": "narration",
+            "topic": "Saviano analizza il significato di onestà rivendicato da Riina e lo distingue dal rispetto della legge.",
+            "source_text": "Saviano analizza il significato di «onestà» rivendicato da Riina, mostrando come nel lessico mafioso possa indicare fedeltà al clan e non legalità.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_955_1019_v1"
+            ],
+            "target_words": 22,
+            "max_words": 35,
+            "duration_ms": 64000
+          },
+          {
+            "id": "clip-originale-26",
+            "kind": "clip",
+            "topic": "Salvo Riina attribuisce la diffusione del crack a una crisi dei valori familiari e al mutamento dell’ordine sociale.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_2189_2204_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-26",
+            "kind": "narration",
+            "topic": "Salvo Riina attribuisce la diffusione del crack a una crisi dei valori familiari e al mutamento dell’ordine sociale.",
+            "source_text": "Salvo Riina attribuisce la diffusione del crack a una crisi dei valori familiari: una posizione che evoca nostalgia per un ordine mafioso.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_2189_2204_v1"
+            ],
+            "target_words": 22,
+            "max_words": 35,
+            "duration_ms": 15000
+          },
+          {
+            "id": "clip-originale-27",
+            "kind": "clip",
+            "topic": "Saviano contrappone all’elogio del padre come uomo d’onore il caso di Antonella Bonomo, uccisa durante la gravidanza.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_916_931_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-27",
+            "kind": "narration",
+            "topic": "Saviano contrappone all’elogio del padre come uomo d’onore il caso di Antonella Bonomo, uccisa durante la gravidanza.",
+            "source_text": "All’elogio del padre come uomo d’onore, Saviano contrappone il caso di Antonella Bonomo, uccisa durante la gravidanza.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_916_931_v1"
+            ],
+            "target_words": 17,
+            "max_words": 35,
+            "duration_ms": 15000
+          },
+          {
+            "id": "clip-originale-28",
+            "kind": "clip",
+            "topic": "Salvo Riina esprime stima per Falcone e Borsellino e li distingue dai magistrati che cercano visibilità.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4027_4064_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-28",
+            "kind": "narration",
+            "topic": "Salvo Riina esprime stima per Falcone e Borsellino e li distingue dai magistrati che cercano visibilità.",
+            "source_text": "Riina dice di stimare Falcone e Borsellino e li distingue dai magistrati interessati alla visibilità; l’opinione resta attribuita all’intervistato.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_4027_4064_v1"
+            ],
+            "target_words": 19,
+            "max_words": 35,
+            "duration_ms": 37000
+          },
+          {
+            "id": "clip-originale-29",
+            "kind": "clip",
+            "topic": "Salvo Riina respinge l’accusa che il padre abbia ordinato l’uccisione di Giuseppe Di Matteo, appellandosi al presunto codice d’onore.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_62_77_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-29",
+            "kind": "narration",
+            "topic": "Salvo Riina respinge l’accusa che il padre abbia ordinato l’uccisione di Giuseppe Di Matteo, appellandosi al presunto codice d’onore.",
+            "source_text": "Salvo Riina respinge l’accusa sul padre per l’uccisione di Giuseppe Di Matteo, appellandosi a un presunto codice d’onore.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_62_77_v1"
+            ],
+            "target_words": 18,
+            "max_words": 35,
+            "duration_ms": 15000
+          },
+          {
+            "id": "clip-originale-30",
+            "kind": "clip",
+            "topic": "Salvo Riina risponde alle domande sul presunto tesoro del padre e ricorda di avere quattordici anni al momento dell’arresto.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2685_2736_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-30",
+            "kind": "narration",
+            "topic": "Salvo Riina risponde alle domande sul presunto tesoro del padre e ricorda di avere quattordici anni al momento dell’arresto.",
+            "source_text": "Salvo Riina replica alle domande sul tesoro del padre e ricorda la propria età all’arresto; il racconto non prova l’esistenza di beni nascosti.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2685_2736_v1"
+            ],
+            "target_words": 23,
+            "max_words": 35,
+            "duration_ms": 51000
+          },
+          {
+            "id": "clip-originale-31",
+            "kind": "clip",
+            "topic": "Salvo Riina descrive la Corleone degli anni Sessanta e la collega al nome reso celebre dal romanzo di Mario Puzo.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_908_967_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-31",
+            "kind": "narration",
+            "topic": "Salvo Riina descrive la Corleone degli anni Sessanta e la collega al nome reso celebre dal romanzo di Mario Puzo.",
+            "source_text": "Salvo Riina racconta la Corleone degli anni Sessanta e accosta quei fatti di sangue al nome reso celebre dal romanzo di Mario Puzo.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_908_967_v1"
+            ],
+            "target_words": 23,
+            "max_words": 35,
+            "duration_ms": 59000
+          },
+          {
+            "id": "clip-originale-32",
+            "kind": "clip",
+            "topic": "Salvo Riina rievoca il momento in cui apprese dell’arresto del padre mentre era in sala giochi.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2126_2175_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "source_text": "Estratto indicizzato con audio originale."
+          },
+          {
+            "id": "contesto-32",
+            "kind": "narration",
+            "topic": "Salvo Riina rievoca il momento in cui apprese dell’arresto del padre mentre era in sala giochi.",
+            "source_text": "Riina racconta di aver saputo dell’arresto del padre mentre giocava con coetanei ignari della sua identità.",
+            "clip_ids": [
+              "yt_M-_6kuwXKZ4_2126_2175_v1"
+            ],
+            "target_words": 16,
+            "max_words": 35,
+            "duration_ms": 49000
+          },
+          {
+            "id": "epilogo-riflessione-01",
+            "kind": "narration",
+            "topic": "Epilogo 1/6 — il peso dei fatti accertati e i limiti di ciò che resta testimonianza.",
+            "source_text": "L'analisi del racconto di Salvo Riina e del contesto di Cosa Nostra rivela una complessa stratificazione di narrazioni, tesi e contraddizioni che meritano un esame rigoroso. Riina ha presentato una critica specifica all'antimafia, suggerendo che tale istituzione necessiti di una scusa per mantenere l'attenzione pubblica, ma affermando che la mafia, secondo la sua prospettiva, non ne ha più bisogno. Questa posizione contestualizza la sua visione sulle dinamiche del potere, ponendo le sue dichiarazioni in un contesto di interpretazione specifica delle forze in gioco. La sua descrizione dell'antimafia e delle istituzioni si articola attraverso slogan, tesi e dati documentati, offrendo una prospettiva unica sulle dinamiche interne del potere mafioso. È fondamentale separare le sue affermazioni da una mera mistificazione della realtà storica, analizzando come queste dichiarazioni contribuiscano a costruire una specifica visione del fenomeno criminale e della sua relazione con lo Stato.",
+            "target_words": 141,
+            "max_words": 230,
+            "duration_ms": 58345
+          },
+          {
+            "id": "epilogo-riflessione-02",
+            "kind": "narration",
+            "topic": "Epilogo 2/6 — la memoria pubblica e il modo in cui cambia nel tempo.",
+            "source_text": "Le dichiarazioni di Salvo Riina toccano temi estremamente complessi, quali l'antimafia, il potere e la figura paterna, e le sue parole devono essere contestualizzate con cautela, evitando di presentarle come verità assolute. Il linguaggio utilizzato nell'intervista è un veicolo per costruire una difesa personale e una narrazione di sé. Riguardo al legame tra organizzazioni criminali e politica, Riina esprime incertezza, affermando di non sapere se esista un collegamento o se la politica stessa sia intrinsecamente connessa a tale fenomeno. Questa incertezza riflette la difficoltà di stabilire un nesso causale diretto tra le strutture mafiose e le dinamiche istituzionali più ampie, richiedendo un'analisi attenta delle sue posizioni. Il modo in cui l'intervistato costruisce la propria difesa è un elemento cruciale per comprendere la natura delle sue affermazioni.",
+            "target_words": 126,
+            "max_words": 230,
+            "duration_ms": 52138
+          },
+          {
+            "id": "epilogo-riflessione-03",
+            "kind": "narration",
+            "topic": "Epilogo 3/6 — la responsabilità delle istituzioni e il valore dei riscontri.",
+            "source_text": "Le affermazioni più nette sulle organizzazioni criminali richiedono un'attribuzione precisa, senza trasformarle in fatti oggettivi. In merito al legame con la politica, Riina manifesta una certa ambiguità riguardo alla connessione tra il fenomeno mafioso e le istituzioni statali. Parallelamente, Riina ammette il controllo diretto sulle imprese edili, ma sposta l'accusa di vera criminalità sui gestori dei flussi finanziari nascosti. Questa lettura del potere mafioso evidenzia come l'attenzione si sia spostata dalla mera violenza alla gestione sofisticata dei capitali. L'analisi di questi flussi finanziari è cruciale per comprendere la struttura economica del potere criminale, distinguendo tra il controllo operativo e il controllo economico. Il rapporto tra memoria e storia giudiziaria emerge chiaramente nella testimonianza di Salvo Riina. Per lui, l'eroe non è il padre, ma la madre; egli descrive Ninetta Bagarella come una donna forte e un pilastro morale che possedeva valori profondi. Questa dimensione personale e morale arricchisce il racconto del potere mafioso, spostando il focus dalla mera violenza alla struttura etica interna. Il racconto del primo omicidio attribuito a Totò Riina, e la ricostruzione contestuale offerta da Saviano, suggeriscono che a Napoli, vicino a Michele Navarra, avrebbe agito con un atteggiamento irrispettoso nei confronti di Liggio. Le dichiarazioni di Salvo Riina sul potere e sull'antimafia meritano un'analisi attenta per discernere tra la narrazione personale e il contesto storico-giudiziario.",
+            "target_words": 219,
+            "max_words": 230,
+            "duration_ms": 90621
+          },
+          {
+            "id": "epilogo-riflessione-04",
+            "kind": "narration",
+            "topic": "Epilogo 4/6 — la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria.",
+            "source_text": "La tesi di Saviano secondo cui mafia e Stato non sono poli separati è un concetto fondamentale da analizzare. Questa affermazione sottolinea come le mafie siano sempre state coinvolte, non essendo mai state interlocutori esterni, ma parte integrante del tessuto sociale e politico. Le dichiarazioni di Salvo Riina meritano un'analisi attenta in questo senso, poiché il suo racconto si inserisce in un quadro dove la distinzione tra criminalità e potere istituzionale è sfumata. Inoltre, il confronto tra la narrazione pubblica e le sentenze, come evidenziato da Saviano, mostra come Salvo Riina, per proteggere il proprio nome, abbia affermato che l'omicidio di Giovanni Falcone fosse opera di suo padre, un esempio di revisionismo volto a legittimare il proprio ruolo.",
+            "target_words": 118,
+            "max_words": 230,
+            "duration_ms": 48828
+          },
+          {
+            "id": "epilogo-riflessione-05",
+            "kind": "narration",
+            "topic": "Epilogo 5/6 — le conseguenze per la comprensione della criminalità e del potere.",
+            "source_text": "Guardando i maggiori mafiosi, si può osservare la parabola di Riina e l'evoluzione del suo potere criminale. Molti leader sono morti per mano dei propri amici, un fatto che, secondo Gaspare Mutolo, non è fantasia, ma una dura realtà. Questo aspetto rafforza la percezione di una struttura interna basata sulla lealtà e sulla violenza reciproca. Il sequestro di Giuseppe Di Matteo e il periodo di detenzione prolungata, durante il quale Brusca mantenne la convinzione di potersi trovare una via di trattativa, illustrano la violenza come strumento di potere e la complessità delle strategie criminali. Il Pubblico Ministero ha confermato che le ville descritte dalle dichiarazioni di Marchese sono state individuate dagli inquirenti, corrispondendo esattamente alle descrizioni fornite, fornendo un elemento di tangibilità alla narrazione.",
+            "target_words": 124,
+            "max_words": 230,
+            "duration_ms": 51311
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "outro",
+            "topic": "Epilogo 6/6 — una conclusione autonoma, misurata, con una domanda aperta.",
+            "source_text": "Infine, l'indagine sui flussi finanziari, sottolineata dall'affermazione \"segui i soldi\", evidenzia la cruciale importanza del riciclaggio di denaro nelle operazioni criminali. L'attenzione si è concentrata su questo nodo centrale nelle operazioni mafiose. L'ipotesi sugli arresti dei boss scomodi suggerisce che la pressione mediatica e la loro crescente potenza li hanno resi bersagli. Questo quadro storico ci permette di valutare il mito del mafioso ribelle e il modo in cui normalizza il potere criminale. Se le dichiarazioni di Riina sono viste come una parabola di potere, e le testimonianze dei collaboratori come fonti di verità, come possiamo distinguere tra la narrazione del potere criminale e la realtà storica, e quale ruolo ha il diritto di parola in un contesto giudiziario così polarizzato?",
+            "target_words": 121,
+            "max_words": 230,
+            "duration_ms": 50069
+          }
+        ],
+        "source_text_verbatim": true
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "riina-jr-antimafia-potere-20261206-remy-it-r17"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 64,
+            "segment_id": "epilogo-riflessione-01",
+            "asset_id": "yt_h3DQGJ1AfR0_8_12_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 65,
+            "segment_id": "epilogo-riflessione-02",
+            "asset_id": "yt_hgLYUlIUM8Y_40_44_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 66,
+            "segment_id": "epilogo-riflessione-03",
+            "asset_id": "yt_hgLYUlIUM8Y_8_12_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 67,
+            "segment_id": "epilogo-riflessione-04",
+            "asset_id": "yt_Qjvt-waE_go_32_36_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 68,
+            "segment_id": "epilogo-riflessione-05",
+            "asset_id": "yt_Qjvt-waE_go_8_12_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 69,
+            "segment_id": "epilogo-finale",
+            "asset_id": "yt_pR91fQFxIy8_40_44_v1",
+            "name": "De Gennaro — Clips Drive stock",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ]
+}

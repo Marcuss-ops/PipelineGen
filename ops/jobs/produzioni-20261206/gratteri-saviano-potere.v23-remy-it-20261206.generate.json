@@ -1,0 +1,835 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "gratteri-saviano-potere-remy-it-r10-20261206",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "gratteri-saviano-potere-remy-it-r10-20261206",
+      "project": "gratteri-saviano-potere",
+      "title": "Gratteri e Saviano: mafia, politica e centri di potere",
+      "language": "it",
+      "model": "gemma4:e2b",
+      "tone": "documentaristico, chiaro, rigoroso e attribuito alle fonti",
+      "style": "Apri con cinque estratti brevi con audio originale. Dopo ciascuno dei 22 estratti inserisci un solo contesto parlato conciso, tra 15 e 35 parole (massimo 35, obiettivo circa 25), attribuito e senza ripetizioni. Chiudi con un epilogo autonomo di tra 500 e 800 parole in sei blocchi consecutivi da circa 120 parole, ciascuno compreso tra 80 e 160 parole; rifletti sui fatti, le testimonianze e i limiti delle fonti, senza descrivere le clip precedenti. Per tutto l’epilogo usa sei contributi stock distinti, provenienti da asset video indicizzati nella cartella Drive De Gennaro. Durata richiesta 35–50 minuti; grid foreground leggero sulle clip.",
+      "intro": {
+        "clip_ids": [
+          "yt_CVUzdDyyPW8_873_883_v1",
+          "yt_3uoTS-45gSg_3219_3232_v1",
+          "yt_xZBdMoRjtKs_690_705_v1",
+          "yt_qzVsTXQveN8_891_906_v1",
+          "yt_p7ghlquL5Mw_187_202_v1"
+        ],
+        "title": "Apertura — cinque estratti d’archivio",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 9000
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Le mafie come reti economiche e relazioni con la politica, tra le analisi di Gratteri e Saviano",
+        "source_text": "Documentario che mette a confronto dichiarazioni di Nicola Gratteri e Roberto Saviano su reti criminali, politica, appalti e centri di potere. Attribuire ogni tesi al suo autore e distinguere analisi generali da prove relative a singoli casi. Non suggerire che un’affermazione generale dimostri la responsabilità di persone specifiche. Le clip sono estratti di interviste e non sostituiscono gli atti giudiziari.",
+        "clip_ids": [
+          "yt_qzVsTXQveN8_705_754_v1",
+          "yt_zFwhy16WEDg_2008_2068_v1",
+          "yt_qzVsTXQveN8_1754_1814_v1",
+          "yt_3uoTS-45gSg_1862_1915_v1",
+          "yt_xZBdMoRjtKs_1575_1621_v1",
+          "yt_qzVsTXQveN8_1304_1364_v1",
+          "yt_qzVsTXQveN8_82_143_v1",
+          "yt_sf5ZrrVqY3Q_729_786_v1",
+          "yt_n1TEpMfGDPw_2894_2920_v1",
+          "yt_p7ghlquL5Mw_817_866_v1",
+          "yt_3uoTS-45gSg_3210_3232_v1",
+          "yt_xqUHX9QWUeI_280_338_v1",
+          "yt_xqUHX9QWUeI_2160_2220_v1",
+          "yt_0hQRF2jXjOA_115_143_v1",
+          "yt_w83j2bzCZ0Q_999_1019_v1",
+          "yt_3uoTS-45gSg_3109_3162_v1",
+          "yt_n1TEpMfGDPw_1393_1430_v1",
+          "yt_6nsjy5zkLds_723_782_v1",
+          "yt_3uoTS-45gSg_76_105_v1",
+          "yt_zFwhy16WEDg_2515_2564_v1",
+          "yt_qzVsTXQveN8_82_143_v1",
+          "yt_n1TEpMfGDPw_1081_1096_v1"
+        ],
+        "num_clips": 22,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1270,
+        "min_words": 800,
+        "segments": [
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "Gratteri sui centri di potere e sugli interessi economici: chiarire il senso della sua analisi.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_705_754_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-01",
+            "kind": "narration",
+            "topic": "Gratteri sui centri di potere e sugli interessi economici: chiarire il senso della sua analisi.",
+            "source_text": "Si sono trovate Ferrari e qualche billetta, ma i capitali maggiori sono sfuggiti alla cattura. Questa analisi evidenzia come il denaro sia stato occultato in complessi circuiti internazionali.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_705_754_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Gratteri sulla relazione tra mafie e classe dirigente: attribuire la formulazione e contestualizzarla.",
+            "clip_ids": [
+              "yt_zFwhy16WEDg_2008_2068_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-02",
+            "kind": "narration",
+            "topic": "Gratteri sulla relazione tra mafie e classe dirigente: attribuire la formulazione e contestualizzarla.",
+            "source_text": "Egli sostiene che i capi mafia avevano rapporti con comandanti dei carabinieri, della polizia e della guardia di finanza, perché qualcosa li obbligava a cooperare.",
+            "clip_ids": [
+              "yt_zFwhy16WEDg_2008_2068_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Saviano sul compromesso tra Stato e criminalità: spiegare la tesi senza farne una prova su singoli.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1754_1814_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-03",
+            "kind": "narration",
+            "topic": "Saviano sul compromesso tra Stato e criminalità: spiegare la tesi senza farne una prova su singoli.",
+            "source_text": "Questo documentario confronta le analisi di Nicola Gratteri e Roberto Saviano riguardo alle reti criminali, ai meccanismi di potere politico e ai grandi appalti.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1754_1814_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Gratteri sulle doppie appartenenze e sui rapporti tra ambienti criminali e istituzioni.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_1862_1915_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-04",
+            "kind": "narration",
+            "topic": "Gratteri sulle doppie appartenenze e sui rapporti tra ambienti criminali e istituzioni.",
+            "source_text": "Le organizzazioni criminali hanno sviluppato sistemi di comunicazione sofisticati, costruendo piattaforme proprie come nuovi WhatsApp o Telegram per operare sopra la sorveglianza.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_1862_1915_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Saviano sulla dimensione economica e sulle reti di potere: distinguere il quadro generale dai casi concreti.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1575_1621_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 46000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-05",
+            "kind": "narration",
+            "topic": "Saviano sulla dimensione economica e sulle reti di potere: distinguere il quadro generale dai casi concreti.",
+            "source_text": "Questo documentario confronta le analisi di Nicola Gratteri e Roberto Saviano riguardo alle reti criminali, alla politica e ai centri di potere.",
+            "clip_ids": [
+              "yt_xZBdMoRjtKs_1575_1621_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Tornare alla descrizione di Gratteri dei centri di potere e delle transazioni economiche.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1304_1364_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-06",
+            "kind": "narration",
+            "topic": "Tornare alla descrizione di Gratteri dei centri di potere e delle transazioni economiche.",
+            "source_text": "Cercano semplicemente di capire chi vincerà e chi otterrà vantaggi dalle dinamiche in gioco. Quando Rina minaccia lo Stato, la parte attendista non trae beneficio immediato.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_1304_1364_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Saviano sul potere con cui, secondo la sua analisi, le istituzioni devono confrontarsi.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_82_143_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 61000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-07",
+            "kind": "narration",
+            "topic": "Saviano sul potere con cui, secondo la sua analisi, le istituzioni devono confrontarsi.",
+            "source_text": "Lo Stato, le democrazie e il nostro Stato, secondo le analisi, operano con risorse estremamente limitate. Senza l'apporto dei collaboratori di giustizia, le indagini complesse non progrediscono.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_82_143_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Gratteri sul voto e sui rapporti tra candidati e mafiosi, come fenomeno descritto nell’intervista.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_729_786_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-08",
+            "kind": "narration",
+            "topic": "Gratteri sul voto e sui rapporti tra candidati e mafiosi, come fenomeno descritto nell’intervista.",
+            "source_text": "Si descrive come i minori possano essere impiegati in questo schema, facendoli apparire in situazioni compromettenti, come nel caso dell'onorevole Pincopallino.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_729_786_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "I centri di potere descritti come permeabili agli interessi criminali.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_2894_2920_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 26000,
+            "id": "clip-originale-09",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-09",
+            "kind": "narration",
+            "topic": "I centri di potere descritti come permeabili agli interessi criminali.",
+            "source_text": "Si distinguono le tesi generali dalle prove specifiche relative a singoli casi. Le dichiarazioni qui presentate sono estratti di interviste e non costituiscono atti giudiziari.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_2894_2920_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "Saviano sul true crime e sulla perdita di attenzione per le strutture criminali.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_817_866_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "id": "clip-originale-10",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-10",
+            "kind": "narration",
+            "topic": "Saviano sul true crime e sulla perdita di attenzione per le strutture criminali.",
+            "source_text": "Questo documentario confronta le analisi di Nicola Gratteri e Roberto Saviano riguardo alle reti criminali, ai meccanismi politici e ai centri di potere.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_817_866_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "Doppia affiliazione, logge deviate e politica: attribuire la tesi al parlante.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3210_3232_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 22000,
+            "id": "clip-originale-11",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-11",
+            "kind": "narration",
+            "topic": "Doppia affiliazione, logge deviate e politica: attribuire la tesi al parlante.",
+            "source_text": "Egli sostiene che questo abbraccio, dove il mutuo soccorso è teoricamente presente, è in realtà il meccanismo che condiziona appalti, concorsi e persino le elezioni.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3210_3232_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "La sorte dei testimoni e la necessità di distinguere denunce e accertamenti.",
+            "clip_ids": [
+              "yt_xqUHX9QWUeI_280_338_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "id": "clip-originale-12",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-12",
+            "kind": "narration",
+            "topic": "La sorte dei testimoni e la necessità di distinguere denunce e accertamenti.",
+            "source_text": "L'omicidio di Luigi Ilardo, padre di Luana e Lardo, avvenne dopo che egli fornì contributi essenziali per indaguare Pietro Rampulla e la streggia di Capaci.",
+            "clip_ids": [
+              "yt_xqUHX9QWUeI_280_338_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "La discussione in Commissione Antimafia sulla memoria di Scarpinato.",
+            "clip_ids": [
+              "yt_xqUHX9QWUeI_2160_2220_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "id": "clip-originale-13",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-13",
+            "kind": "narration",
+            "topic": "La discussione in Commissione Antimafia sulla memoria di Scarpinato.",
+            "source_text": "Dopo che Scarpinato depositò una memoria di 57 pagine il 5 settembre 2022, elencando i buchi neri delle stragi e indicando testimoni, la risposta fu l'assenza di ascolti.",
+            "clip_ids": [
+              "yt_xqUHX9QWUeI_2160_2220_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "Organizzazione degli agguati e controllo del territorio.",
+            "clip_ids": [
+              "yt_0hQRF2jXjOA_115_143_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 28000,
+            "id": "clip-originale-14",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-14",
+            "kind": "narration",
+            "topic": "Organizzazione degli agguati e controllo del territorio.",
+            "source_text": "Le dichiarazioni offrono spunti su reti complesse, distinguendo tra analisi generali e prove specifiche di casi concreti, ricordando che gli estratti non sostituiscono le sentenze giudiziarie.",
+            "clip_ids": [
+              "yt_0hQRF2jXjOA_115_143_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "kind": "clip",
+            "topic": "La nozione di “onestà mafiosa” e la lealtà interna all’organizzazione.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_999_1019_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 20000,
+            "id": "clip-originale-15",
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-15",
+            "kind": "narration",
+            "topic": "La nozione di “onestà mafiosa” e la lealtà interna all’organizzazione.",
+            "source_text": "Questo documentario confronta le visioni di Nicola Gratteri e Roberto Saviano riguardo alle reti criminali, ai meccanismi di potere e agli appalti pubblici.",
+            "clip_ids": [
+              "yt_w83j2bzCZ0Q_999_1019_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "Logge deviate e alleanze tra ambienti criminali e reti di potere.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3109_3162_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-16",
+            "kind": "narration",
+            "topic": "Logge deviate e alleanze tra ambienti criminali e reti di potere.",
+            "source_text": "Queste strutture potenti esistono a livello globale, influenzando dinamiche profonde. Queste alleanze tra poteri criminali e reti occulte rappresentano un nodo critico nella struttura sociale.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_3109_3162_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "La zona grigia e il ruolo del manovratore.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_1393_1430_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-17",
+            "kind": "narration",
+            "topic": "La zona grigia e il ruolo del manovratore.",
+            "source_text": "L'asticella probatoria si innalza costantemente, mirando a rendere intoccabile quella zona grigia che coinvolge i colletti bianchi. Questo meccanismo sembra ostacolare il raggiungimento di prove concrete.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_1393_1430_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "Lo spionaggio ai giornalisti e i limiti del controllo istituzionale.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_723_782_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-18",
+            "kind": "narration",
+            "topic": "Lo spionaggio ai giornalisti e i limiti del controllo istituzionale.",
+            "source_text": "Si solleva inoltre il grave interrogativo su chi abbia ordinato le intercettazioni abusive ai telefoni di alcuni giornalisti, come riportato in relazione a Fanpage e agli anni sofisticati.",
+            "clip_ids": [
+              "yt_6nsjy5zkLds_723_782_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Il mutuo soccorso tra mafiosi, istituzioni e politica.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_76_105_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 29000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-19",
+            "kind": "narration",
+            "topic": "Il mutuo soccorso tra mafiosi, istituzioni e politica.",
+            "source_text": "Questa visione suggerisce che le strutture di potere formali e informali operano in simbiosi. L'interconnessione tra questi attori crea un sistema dove la sicurezza pubblica viene erosa da alleanze nascoste.",
+            "clip_ids": [
+              "yt_3uoTS-45gSg_76_105_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "Il cartello tra mafie e l’economia del Nord.",
+            "clip_ids": [
+              "yt_zFwhy16WEDg_2515_2564_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-20",
+            "kind": "narration",
+            "topic": "Il cartello tra mafie e l’economia del Nord.",
+            "source_text": "Le tre grandi organizzazioni mafiose, Camorra, 'Ndrangheta e Mafia, hanno formato un cartello unico che colonizza l'economia del Centro e del Nord Italia.",
+            "clip_ids": [
+              "yt_zFwhy16WEDg_2515_2564_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "Perché lo Stato ha bisogno dei collaboratori di giustizia.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_82_143_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 61000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-21",
+            "kind": "narration",
+            "topic": "Perché lo Stato ha bisogno dei collaboratori di giustizia.",
+            "source_text": "Lo Stato, le democrazie e il nostro Paese operano con risorse estremamente limitate. Senza i collaboratori di giustizia, le indagini avanzate semplicemente non procedono.",
+            "clip_ids": [
+              "yt_qzVsTXQveN8_82_143_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "Cerchi magici e lacchè nella gestione del potere.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_1081_1096_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "source_text": "Estratto d’archivio con audio originale."
+          },
+          {
+            "id": "contesto-22",
+            "kind": "narration",
+            "topic": "Cerchi magici e lacchè nella gestione del potere.",
+            "source_text": "Analizzare queste reti significa smascherare le dipendenze nascoste che avvelenano la gestione del potere. Le influenze esterne diventano così un elemento corrosivo, minacciando l'autonomia decisionale.",
+            "clip_ids": [
+              "yt_n1TEpMfGDPw_1081_1096_v1"
+            ],
+            "target_words": 25,
+            "max_words": 35
+          },
+          {
+            "id": "epilogo-riflessione-01",
+            "kind": "narration",
+            "topic": "Epilogo 1/6 — il peso dei fatti accertati e i limiti di ciò che resta testimonianza.",
+            "source_text": "I fatti accertati costituiscono l'unica base solida su cui costruire un'analisi rigorosa di queste dinamiche complesse. Quando si analizzano le intersezioni tra criminalità organizzata, potere politico e meccanismi di appalto, la distinzione tra ciò che è provato e ciò che rimane mera testimonianza diventa cruciale. Le dichiarazioni, anche se potenti, operano in uno spazio di interpretazione che deve essere costantemente messo in discussione. È necessario separare le affermazioni generali, che delineano strutture di potere, dalle prove specifiche relative a singoli casi. Questo esercizio di discernimento definisce il confine tra la ricostruzione storica e la speculazione non fondata.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-02",
+            "kind": "narration",
+            "topic": "Epilogo 2/6 — la memoria pubblica e il modo in cui cambia nel tempo.",
+            "source_text": "Le narrazioni pubbliche su fenomeni complessi come la criminalità organizzata e la politica si trasformano costantemente nel tempo. La percezione di questi intrecci di potere non è statica; muta sotto la pressione del dibattito e dell'interpretazione collettiva. Quando figure come Gratteri e Saviano affrontano questi temi, essi non stanno solo esponendo fatti, ma partecipano a una continua ridefinizione della memoria storica. La maniera in cui la società ricorda e cataloga queste dinamiche influenza profondamente la comprensione che abbiamo dei meccanismi di controllo e di corruzione. Il modo in cui la memoria pubblica si consolida o si erosione rivela molto sulle priorità culturali di un'epoca. Le accuse e le analisi, anche quando presentate in contesti di dibattito, diventano parte del tessuto narrativo collettivo. Questo processo di fissazione e mutamento dimostra come il racconto di potere sia sempre negoziato, mai definitivo. La persistenza o l'oblio di certi dettagli evidenzia le crepe nella narrazione ufficiale.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-03",
+            "kind": "narration",
+            "topic": "Epilogo 3/6 — la responsabilità delle istituzioni e il valore dei riscontri.",
+            "source_text": "Le istituzioni, nel panorama complesso che lega mafia e politica, affrontano la sfida di definire la vera responsabilità. L'analisi dei riscontri emerge come cruciale per comprendere le dinamiche di potere che si intrecciano. Quando si confrontano le dichiarazioni di Gratteri e Saviano, si evidenzia come la narrazione di questi centri di potere richieda un esame meticoloso. Non si tratta solo di singole accuse, ma di come le strutture stesse gestiscono le infiltrazioni e le pressioni esterne. Valutare queste dinamiche significa andare oltre la singola testimonianza, cercando schemi sistemici che modellano il tessuto sociale e politico.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-04",
+            "kind": "narration",
+            "topic": "Epilogo 4/6 — la differenza tra ricostruzione giornalistica, ipotesi e decisione giudiziaria.",
+            "source_text": "La narrazione giornalistica costruisce scenari complessi, ma essa opera nel regno delle ipotesi, distanziandosi nettamente dalla sentenza definitiva. Le ricostruzioni presentano schemi e connessioni, offrendo al pubblico una visione stratificata degli eventi. Tuttavia, queste rappresentazioni rimangono interpretazioni, potenti strumenti di indagine, ma non sostituiscono il rigore probatorio richiesto dal sistema giudiziario. Il dibattito che si sviluppa attorno a figure come Gratteri e Saviano evidenzia questa frizione metodologica. Le loro dichiarazioni offrono prospettive diverse su come questi centri di potere operano. Mentre l'analisi giornalistica può tessere una rete di possibili influenze, solo un processo giudiziario può stabilire la responsabilità oggettiva.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-riflessione-05",
+            "kind": "narration",
+            "topic": "Epilogo 5/6 — le conseguenze per la comprensione della criminalità e del potere.",
+            "source_text": "Le dinamiche tra criminalità organizzata e strutture di potere disegnano un intreccio complesso di influenza e controllo, costringendo a riconsiderare la natura delle istituzioni stesse. Le dichiarazioni di Gratteri e Saviano convergono nel delineare un quadro dove le reti criminali non agiscono isolatamente, ma si infiltrano profondamente nei meccanismi decisionali. Questo confronto spinge a interrogarsi sulla resilienza delle strutture statali di fronte a forze così pervasive. Comprendere questo sistema esige distinguere chiaramente tra le evidenze di singoli casi e le analisi generali sulle dinamiche di potere. Le testimonianze offrono spunti cruciali su come si muovono questi centri di influenza, ma restano estratti di dibattiti, non sentenze definitive. Esaminare queste narrazioni significa affrontare la sfumatura tra l'accusa specifica e la descrizione di un modello sistemico.",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "outro",
+            "topic": "Epilogo 6/6 — una conclusione autonoma, misurata, con una domanda aperta.",
+            "source_text": "La persistenza di questi intrecci tra potere e criminalità solleva interrogativi complessi sulla natura stessa delle istituzioni. Le analisi presentate da Gratteri e Saviano illuminano dinamiche profonde, ma la verifica di ogni connessione rimane un esercizio arduo. Si osserva come le narrazioni su appalti e centri decisionali si sovrappongano, creando un mosaico di influenze difficilmente circoscrivibile. Le dichiarazioni offrono spunti potenti, ma restano, in ultima analisi, interpretazioni di eventi complessi. Di fronte a questa rete di relazioni, dove le sfumature tra critica politica e accusa penale si assottigliano, resta aperta la domanda: fino a che punto le strutture di potere contemporanee sono intrinsecamente vulnerabili a queste infiltrazioni silenziose?",
+            "target_words": 120,
+            "min_words": 80,
+            "max_words": 160
+          }
+        ],
+        "source_text_verbatim": true
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0.95x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "inter",
+              "font_size_px": 56,
+              "color": "#FFD400",
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 10,
+                "offset_y": 4
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.025
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 5
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "drive_subfolder_name": "gratteri-saviano-potere-20261206-remy-it-r10"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 22,
+            "segment_id": "epilogo-riflessione-01",
+            "asset_id": "yt_pR91fQFxIy8_0_4_v1",
+            "name": "Maxiprocesso V Contorno 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 23,
+            "segment_id": "epilogo-riflessione-02",
+            "asset_id": "yt_pR91fQFxIy8_12_16_v1",
+            "name": "Maxiprocesso V Contorno 00 00 12 00 00 16",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 24,
+            "segment_id": "epilogo-riflessione-03",
+            "asset_id": "yt_pR91fQFxIy8_24_28_v1",
+            "name": "Maxiprocesso V Contorno 00 00 24 00 00 28",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 25,
+            "segment_id": "epilogo-riflessione-04",
+            "asset_id": "yt_pR91fQFxIy8_36_40_v1",
+            "name": "Maxiprocesso V Contorno 00 00 36 00 00 40",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 26,
+            "segment_id": "epilogo-riflessione-05",
+            "asset_id": "yt_pR91fQFxIy8_48_52_v1",
+            "name": "Maxiprocesso V Contorno 00 00 48 00 00 52",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          },
+          {
+            "index": 27,
+            "segment_id": "epilogo-finale",
+            "asset_id": "yt_Qjvt-waE_go_0_4_v1",
+            "name": "Interrogatorio Contorno 00 00 00 00 00 04",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ]
+}
