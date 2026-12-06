@@ -173,11 +173,14 @@ func hasFinalJobStockBinding(binding *scriptpkg.StockBinding) bool {
 }
 
 // finalJobStockPoolFolder selects a shared Drive folder for stock-only requests
-// or for explicitly marked stock-pool slots in mixed-media timelines.
+// or for pool slots in mixed-media timelines. The shared IsPool predicate owns
+// the folder-only inference: checking only the explicit flag sent a folder-only
+// binding down the concrete-asset path, where the Master rejected it for having
+// no selected file (2026-12-06 validation run, ticket 12/03).
 func finalJobStockPoolFolder(req contract.GenerateRequest) (string, error) {
 	folderID := ""
 	for _, binding := range req.StockBindings {
-		if req.MediaMode != scriptpkg.MediaModeStockOnly && !binding.PoolSlot {
+		if req.MediaMode != scriptpkg.MediaModeStockOnly && !binding.IsPool() {
 			continue
 		}
 		candidate := strings.TrimSpace(binding.FolderID)

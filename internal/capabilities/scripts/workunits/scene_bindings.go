@@ -138,7 +138,7 @@ func stockBindingFromInput(input scriptpkg.StockBindingInput) *scriptpkg.StockBi
 		AssetID: input.AssetID, Name: input.Name, Source: input.Source,
 		DriveLink: input.DriveLink, FolderID: input.FolderID,
 		FolderLink: input.FolderLink, Score: input.Score, Fallback: input.Fallback,
-		PoolSlot: input.PoolSlot,
+		PoolSlot: input.IsPool(),
 		StartMs:  input.StartMs, EndMs: input.EndMs, DurationMs: input.EndMs - input.StartMs,
 	}
 }

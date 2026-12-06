@@ -43,6 +43,9 @@ func TestStockBindingInputRecordsIndexPresence(t *testing.T) {
 	}
 }
 
+// Ticket 02: a durable round trip must not invent "index":0 for a binding that
+// named only a segment. The validation run of 2026-12-06 failed exactly there:
+// the stored binding claimed position 0 while the epilogue sat at position 2.
 func TestStockBindingInputMarshalKeepsAbsentIndexAbsent(t *testing.T) {
 	var binding StockBindingInput
 	if err := json.Unmarshal([]byte(`{"segment_id":"epilogo-01","folder_id":"f"}`), &binding); err != nil {
@@ -98,3 +101,40 @@ func TestStockBindingInputMarshalKeepsAbsentIndexAbsent(t *testing.T) {
 // Ticket 12: a folder-only binding is a pool by construction. Requiring the
 // caller to repeat stock_pool_slot produced payloads that preflight accepted
 // and the final job then rejected as "a folder used as a clip".
+func TestStockBindingInputIsPoolInfersFromFolderOnly(t *testing.T) {
+	cases := []struct {
+		name string
+		in   StockBindingInput
+		want bool
+	}{
+		{"explicit pool", StockBindingInput{PoolSlot: true}, true},
+		{"folder id only", StockBindingInput{FolderID: "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI"}, true},
+		{"folder link only", StockBindingInput{FolderLink: "https://drive.google.com/drive/folders/abc"}, true},
+		{"concrete asset", StockBindingInput{AssetID: "yt_abc_1_2_v1", FolderID: "folder-as-provenance"}, false},
+		{"concrete drive file", StockBindingInput{DriveLink: "https://drive.google.com/file/d/abc/view"}, false},
+		{"no source", StockBindingInput{}, false},
+	}
+	for _, tc := range cases {
+		if got := tc.in.IsPool(); got != tc.want {
+			t.Fatalf("%s: IsPool() = %v, want %v", tc.name, got, tc.want)
+		}
+	}
+}
+
+func TestStockReferenceInheritsFolderPoolSlot(t *testing.T) {
+	ref := stockReferenceFromBinding("item", "progetto", 0, StockBindingInput{
+		FolderID: "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI", SegmentID: "epilogo-finale",
+	})
+	if ref.Kind != StockReferenceKindFolder || ref.ID == "" {
+		t.Fatalf("folder binding not normalized: %+v", ref)
+	}
+	if !ref.PoolSlot {
+		t.Fatalf("folder-only binding not promoted to a pool slot: %+v", ref)
+	}
+	concrete := stockReferenceFromBinding("item", "progetto", 1, StockBindingInput{
+		AssetID: "yt_abc_1_2_v1",
+	})
+	if concrete.PoolSlot {
+		t.Fatalf("concrete asset wrongly marked as a pool: %+v", concrete)
+	}
+}

@@ -33,6 +33,25 @@ type StockBindingInput struct {
 	EndMs      int64   `json:"end_ms,omitempty"`
 }
 
+// IsPool reports whether this binding is a stock-pool placement (the Producer
+// names a Drive folder and the Master picks the file) rather than one concrete
+// source. A folder-only binding is a pool by construction: a Drive directory is
+// never a concrete visual, so requiring the caller to repeat
+// `stock_pool_slot: true` only produced payloads that passed preflight and were
+// then rejected by the final job as "a folder used as a clip". The explicit flag
+// still wins; it remains the way to mark a pool that carries extra metadata.
+func (s StockBindingInput) IsPool() bool {
+	if s.PoolSlot {
+		return true
+	}
+	// A binding that names a concrete asset or file is never a pool, even if a
+	// folder id rides along as provenance.
+	if strings.TrimSpace(s.AssetID) != "" || strings.TrimSpace(s.DriveLink) != "" {
+		return false
+	}
+	return strings.TrimSpace(s.FolderID) != "" || strings.TrimSpace(s.FolderLink) != ""
+}
+
 // UnmarshalJSON records whether the payload declared "index". A zero value is
 // a legal index, so decoding alone cannot tell an omitted field from index 0;
 // the stock resolver needs that distinction to validate a binding that names a

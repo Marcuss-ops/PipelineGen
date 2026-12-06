@@ -109,7 +109,7 @@ func stockReferenceFromBinding(itemID, project string, index int, binding StockB
 		Index:     index,
 		SceneID:   strings.TrimSpace(binding.SceneID),
 		SegmentID: strings.TrimSpace(binding.SegmentID),
-		PoolSlot:  binding.PoolSlot,
+		PoolSlot:  binding.IsPool(),
 	}
 	if id := strings.TrimSpace(binding.AssetID); id != "" {
 		ref.Declared = append(ref.Declared, StockReferenceKindAsset+":"+id)
