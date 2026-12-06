@@ -120,6 +120,43 @@ func (w *Worker) preparePlan(ctx context.Context, req *RenderRequest, runID stri
 	if err := os.MkdirAll(runDir, 0o755); err != nil {
 		return nil, ClipRenderPlanV1{}, nil, -1, fmt.Errorf("clip.render: create run directory: %w", err)
 	}
+	// A freshly ingested asset can reach the render before its registry row
+	// has been probed (duration_ms=0). The plan cannot seal without a
+	// duration, so probe the materialized bytes once instead of failing the
+	// request over missing metadata.
+	if prepared.Source != nil && prepared.Source.DurationMS <= 0 {
+		probed, probeErr := probeDurationMS(ctx, prepared.Source.LocalPath)
+		if probeErr != nil {
+			// Probe is a fallback for missing registry metadata, not a second
+			// gate: a synthetic/partial test materialization may have no
+			// readable media, and the render boundary still rejects a plan
+			// whose duration never became positive.
+			emit("clip.render.source.duration.probe_failed", "source duration probe failed; keeping registry value", map[string]any{
+				"error": probeErr.Error(),
+			})
+		} else {
+			prepared.Source.DurationMS = probed
+			emit("clip.render.source.duration.probed", "source duration probed from materialized bytes", map[string]any{
+				"duration_ms": probed,
+			})
+		}
+	}
+	// SFX are baked into a derived source BEFORE the plan is compiled: the
+	// render boundary keeps copying audio, and the plan names the mixed bytes.
+	var soundEffects []ResolvedSoundEffect
+	if req.Audio != nil && len(req.Audio.SoundEffects) > 0 {
+		soundEffects, err = w.resolveSoundEffects(ctx, req, prepared.Source.DurationMS)
+		if err != nil {
+			return nil, ClipRenderPlanV1{}, nil, -1, err
+		}
+		prepared.Source, err = w.applySoundEffects(ctx, prepared.Source, soundEffects, runDir)
+		if err != nil {
+			return nil, ClipRenderPlanV1{}, nil, -1, err
+		}
+		emit("clip.render.sound_effects.mixed", "sound effects baked into the source audio", map[string]any{
+			"cue_count": len(soundEffects), "source_sha256": prepared.Source.SHA256,
+		})
+	}
 	var subtitleArtifact *SubtitleArtifact
 	subtitleCompileMS := int64(-1)
 	if req.Subtitles.Enabled {
@@ -186,7 +223,8 @@ func (w *Worker) preparePlan(ctx context.Context, req *RenderRequest, runID stri
 		ForegroundScalePercent: req.Output.ForegroundScalePercent,
 		SourceFrame:            req.Output.SourceFrame,
 		Effects:                req.Output.Effects, Grid: req.Output.Grid,
-		LightLeak: req.LightLeak,
+		SoundEffects: soundEffects,
+		LightLeak:    req.LightLeak,
 	})
 	if err != nil {
 		return nil, ClipRenderPlanV1{}, nil, -1, fmt.Errorf("clip.render: compile plan: %w", err)

@@ -31,6 +31,7 @@ func Compile(in CompileInput) (ClipRenderPlanV1, error) {
 		return ClipRenderPlanV1{}, err
 	}
 	applyPlanLightLeak(&plan, in)
+	applyPlanSoundEffects(&plan, in)
 	if err := ValidateClipEffects(plan.Output.Effects, plan.Output.Grid); err != nil {
 		return ClipRenderPlanV1{}, fmt.Errorf("%w: output.%w", ErrInvalidClipPlan, err)
 	}
@@ -41,6 +42,24 @@ func Compile(in CompileInput) (ClipRenderPlanV1, error) {
 		return ClipRenderPlanV1{}, err
 	}
 	return plan, nil
+}
+
+// applyPlanSoundEffects seals the resolved cue set into the audio block. The
+// cues are already materialized and their windows validated against the clip
+// duration, so this block only projects them.
+func applyPlanSoundEffects(plan *ClipRenderPlanV1, in CompileInput) {
+	for _, cue := range in.SoundEffects {
+		if cue.Asset == nil {
+			continue
+		}
+		plan.Audio.SoundEffects = append(plan.Audio.SoundEffects, PlanSoundEffect{
+			AssetID:    cue.Asset.AssetID,
+			SHA256:     cue.Asset.SHA256,
+			StartMS:    cue.StartMS,
+			DurationMS: cue.DurationMS,
+			GainDB:     cue.GainDB,
+		})
+	}
 }
 
 // applyPlanLightLeak anchors the optional tail transition to the clip's last
@@ -69,6 +88,9 @@ func validateCompileInput(in CompileInput) error {
 	if in.Contract == nil {
 		return fmt.Errorf("%w: output contract is required", ErrInvalidClipPlan)
 	}
+	if err := validateResolvedSoundEffects(in.SoundEffects, in.DurationMS); err != nil {
+		return fmt.Errorf("%w: %w", ErrInvalidClipPlan, err)
+	}
 	if strings.TrimSpace(in.OutputPath) == "" {
 		return fmt.Errorf("%w: output_path is required", ErrInvalidClipPlan)
 	}
@@ -78,6 +100,27 @@ func validateCompileInput(in CompileInput) error {
 		return fmt.Errorf("%w: audio mode transcode is not supported: the native mux copies the source stream", ErrInvalidClipPlan)
 	default:
 		return fmt.Errorf("%w: audio mode must be copy_if_compatible (got %q)", ErrInvalidClipPlan, in.AudioMode)
+	}
+	return nil
+}
+
+func validateResolvedSoundEffects(cues []ResolvedSoundEffect, durationMS int64) error {
+	if len(cues) > MaxClipSoundEffects {
+		return fmt.Errorf("sound_effects: at most %d cues (got %d)", MaxClipSoundEffects, len(cues))
+	}
+	for i, cue := range cues {
+		if cue.Asset == nil || cue.Asset.AssetID == "" || !isSHA256Hex(cue.Asset.SHA256) {
+			return fmt.Errorf("sound_effects[%d]: asset id and sha256 are required", i)
+		}
+		if cue.StartMS < 0 || cue.DurationMS <= 0 || cue.DurationMS > MaxSoundEffectMS {
+			return fmt.Errorf("sound_effects[%d]: start_ms must be >= 0 and duration_ms within (0,%d]", i, MaxSoundEffectMS)
+		}
+		if cue.StartMS+cue.DurationMS > durationMS {
+			return fmt.Errorf("sound_effects[%d]: window %d..%d exceeds clip duration %d", i, cue.StartMS, cue.StartMS+cue.DurationMS, durationMS)
+		}
+		if cue.GainDB < MinSoundEffectGainDB || cue.GainDB > MaxSoundEffectGainDB {
+			return fmt.Errorf("sound_effects[%d]: gain_db must be within [%.0f,0]", i, MinSoundEffectGainDB)
+		}
 	}
 	return nil
 }

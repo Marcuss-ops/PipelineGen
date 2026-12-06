@@ -205,10 +205,45 @@ type OutputSpec struct {
 	Grid *ClipGridSpec `json:"grid,omitempty"`
 }
 
-// AudioSpec selects the audio copy policy. copy_if_compatible never
-// re-encodes audio that already satisfies the target contract.
+// AudioSpec selects the audio copy policy and, optionally, the sound effects
+// mixed over the clip audio before the render. copy_if_compatible never
+// re-encodes source audio that already satisfies the target contract; an SFX
+// mix necessarily re-encodes the audio track once (video is copied).
 type AudioSpec struct {
 	Mode string `json:"mode,omitempty"` // default copy_if_compatible
+	// SoundEffects is the ordered set of short foley cues mixed into the clip
+	// audio. Each cue either names an indexed SFX asset or leaves asset_id
+	// empty, in which case a deterministic pick from the indexed library is
+	// used. Every cue is capped at 300ms.
+	SoundEffects []SoundEffectSpec `json:"sound_effects,omitempty"`
+}
+
+// Bounds for clip sound effects. The 300ms ceiling is the same entrance-SFX
+// cap the generation lane applies: a longer cue stops being punctuation and
+// starts competing with the clip's own audio.
+const (
+	MaxClipSoundEffects        = 8
+	MaxSoundEffectMS     int64 = 300
+	DefaultSoundEffectMS       = 300
+	MinSoundEffectGainDB       = -60.0
+	MaxSoundEffectGainDB       = 0.0
+)
+
+// SoundEffectSpec is one foley cue. AssetID empty means "anything from the
+// indexed library": Normalize resolves a deterministic pick from
+// indexedSoundEffectPool so the same request always renders the same cue and
+// the cache identity stays stable.
+type SoundEffectSpec struct {
+	// AssetID is an indexed sound_effect media asset. Empty selects a
+	// deterministic random entry from the indexed library.
+	AssetID string `json:"asset_id,omitempty"`
+	// AtMS is the cue start on the clip timeline. Zero means the clip start.
+	AtMS int64 `json:"at_ms,omitempty"`
+	// DurationMS is the cue length. Zero means the 300ms default; values above
+	// 300 are rejected, never clamped.
+	DurationMS int64 `json:"duration_ms,omitempty"`
+	// GainDB is the cue gain relative to full scale, in [-60,0]. Zero is unity.
+	GainDB float64 `json:"gain_db,omitempty"`
 }
 
 // DestinationSpec routes the validated artifacts on Drive.

@@ -300,6 +300,29 @@ type PlanAudio struct {
 	Codec      string `json:"codec"`
 	SampleRate int    `json:"sample_rate"`
 	Channels   int    `json:"channels"`
+	// SoundEffects records the exact cues baked into the source audio before
+	// the render. The worker mixes them into a derived source artifact, so the
+	// render itself still copies the audio stream.
+	SoundEffects []PlanSoundEffect `json:"sound_effects,omitempty"`
+}
+
+// PlanSoundEffect is one resolved cue: the indexed asset, its verified bytes,
+// and the window/gain applied on the clip timeline.
+type PlanSoundEffect struct {
+	AssetID    string  `json:"asset_id"`
+	SHA256     string  `json:"sha256"`
+	StartMS    int64   `json:"start_ms"`
+	DurationMS int64   `json:"duration_ms"`
+	GainDB     float64 `json:"gain_db"`
+}
+
+// ResolvedSoundEffect is the preparation-phase result for one cue: the
+// materialized SFX bytes plus the resolved timeline window.
+type ResolvedSoundEffect struct {
+	Asset      *MaterializedAsset
+	StartMS    int64
+	DurationMS int64
+	GainDB     float64
 }
 
 // ClipRenderPlanV1 is the canonical sealed render contract. It is the exact
@@ -317,11 +340,11 @@ type ClipRenderPlanV1 struct {
 	// LightLeak closes the clip on its last frame. The window is resolved in
 	// the sealed plan (end == DurationMS), so the render worker never derives
 	// the anchoring from a start offset.
-	LightLeak  *PlanLightLeak  `json:"light_leak,omitempty"`
-	Output     PlanOutput      `json:"output"`
-	Audio      PlanAudio       `json:"audio"`
-	OutputPath string          `json:"output_path"`
-	PlanSHA256 string          `json:"plan_sha256"`
+	LightLeak  *PlanLightLeak `json:"light_leak,omitempty"`
+	Output     PlanOutput     `json:"output"`
+	Audio      PlanAudio      `json:"audio"`
+	OutputPath string         `json:"output_path"`
+	PlanSHA256 string         `json:"plan_sha256"`
 }
 
 // PlanOverlayInputSegment is the resolved compositing input for ONE overlay
@@ -381,8 +404,11 @@ type CompileInput struct {
 	// drop shadow). It travels verbatim into the sealed plan's output block.
 	SourceFrame *PlanSourceFrame
 	Effects     []ClipEffectSpec
+	// SoundEffects are the materialized cues mixed into the source before the
+	// render; Compile seals them into the plan's audio block.
+	SoundEffects []ResolvedSoundEffect
 	// LightLeak is the request's clip-tail light leak; the plan resolves its
 	// window against the final clip duration.
 	LightLeak *LightLeakSpec
-	Grid        *ClipGridSpec
+	Grid      *ClipGridSpec
 }

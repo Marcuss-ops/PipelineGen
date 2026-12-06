@@ -9,6 +9,29 @@ import (
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
+// validatePlanSoundEffects re-checks the sealed cue set: every cue names an
+// indexed asset with verified bytes and a window inside the clip.
+func validatePlanSoundEffects(cues []PlanSoundEffect, durationMS int64) error {
+	if len(cues) > MaxClipSoundEffects {
+		return fmt.Errorf("audio.sound_effects: at most %d cues (got %d)", MaxClipSoundEffects, len(cues))
+	}
+	for i, cue := range cues {
+		if cue.AssetID == "" || !digest.IsCanonicalSHA256(cue.SHA256) {
+			return fmt.Errorf("audio.sound_effects[%d]: asset_id and sha256 are required", i)
+		}
+		if cue.StartMS < 0 || cue.DurationMS <= 0 || cue.DurationMS > MaxSoundEffectMS {
+			return fmt.Errorf("audio.sound_effects[%d]: start_ms must be >= 0 and duration_ms within (0,%d]", i, MaxSoundEffectMS)
+		}
+		if cue.StartMS+cue.DurationMS > durationMS {
+			return fmt.Errorf("audio.sound_effects[%d]: window %d..%d exceeds clip duration %d", i, cue.StartMS, cue.StartMS+cue.DurationMS, durationMS)
+		}
+		if cue.GainDB < MinSoundEffectGainDB || cue.GainDB > MaxSoundEffectGainDB {
+			return fmt.Errorf("audio.sound_effects[%d]: gain_db must be within [%.0f,0]", i, MinSoundEffectGainDB)
+		}
+	}
+	return nil
+}
+
 func normalizeForegroundScale(value int) int {
 	if value == 0 {
 		return 100
@@ -98,6 +121,9 @@ func (p ClipRenderPlanV1) Validate() error {
 	}
 	if p.Audio.Codec == "" || p.Audio.SampleRate <= 0 || p.Audio.Channels <= 0 {
 		return fmt.Errorf("%w: audio contract is incomplete", ErrInvalidClipPlan)
+	}
+	if err := validatePlanSoundEffects(p.Audio.SoundEffects, p.DurationMS); err != nil {
+		return fmt.Errorf("%w: %w", ErrInvalidClipPlan, err)
 	}
 
 	// The optional blocks are validated in the SAME order they were

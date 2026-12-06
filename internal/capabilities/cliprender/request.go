@@ -268,6 +268,7 @@ func (r *RenderRequest) Normalize() {
 		r.Execution = &ExecutionSpec{}
 	}
 	r.LightLeak.Normalize()
+	r.normalizeSoundEffects()
 }
 
 // Validate performs the fail-fast contract gate. Call Normalize first —
