@@ -6,8 +6,12 @@ package localizedrender
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"testing"
@@ -65,9 +69,21 @@ func (fakeServiceSubtitleResolver) ResolveSubtitleTrack(_ context.Context, track
 type fakeServiceSubtitleCompiler struct{}
 
 func (fakeServiceSubtitleCompiler) Compile(_ context.Context, in localization.SubtitleCompileInput) (*localization.SubtitleAsset, error) {
+	// The subtitle wire re-hashes the compiled file and fails closed when it is
+	// missing or its digest disagrees with the declared value. Materialize the
+	// bytes so this fake exercises that contract instead of bypassing it.
+	path := "/tmp/ass/" + in.ClipID + "." + in.Language + ".ass"
+	payload := []byte("ass-" + in.Language)
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return nil, err
+	}
+	if err := os.WriteFile(path, payload, 0o644); err != nil {
+		return nil, err
+	}
+	sum := sha256.Sum256(payload)
 	return &localization.SubtitleAsset{
-		LocalPath: "/tmp/ass/" + in.ClipID + "." + in.Language + ".ass",
-		SHA256:    "ass-" + in.Language,
+		LocalPath: path,
+		SHA256:    hex.EncodeToString(sum[:]),
 		StyleHash: in.StyleHash,
 		TrackID:   in.TrackID,
 	}, nil

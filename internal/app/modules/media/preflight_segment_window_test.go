@@ -119,9 +119,12 @@ func TestPreflightRejectsDurationOutsideDeclaredRange(t *testing.T) {
 		t.Fatalf("the failure must name the contributing scene: %v", result.Error())
 	}
 
-	// An explicit in-range window satisfies the contract.
-	req.ScriptParams.Segments[0] = scriptpkg.ScriptSegment{ID: "contesto-01", DurationMS: 40 * 60_000}
+	// A speech budget inside the range satisfies the contract. The narrated
+	// duration_ms is an editorial window, not synthesized audio (see
+	// EstimateRequestDuration), so 6,000 words at 150 wpm is the 40-minute
+	// speech budget the estimator must accept here.
+	req.ScriptParams.Segments[0] = scriptpkg.ScriptSegment{ID: "contesto-01", TargetWords: 6000}
 	if result := adapter.Run(context.Background(), req); result.HasFailures() {
-		t.Fatalf("a 40-minute window must pass the 35-50 minute contract: %v", result.Error())
+		t.Fatalf("a 40-minute speech budget must pass the 35-50 minute contract: %v", result.Error())
 	}
 }

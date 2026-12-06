@@ -11,10 +11,11 @@ package cliprender
 // artifact and require a second certification pass.
 
 import (
-	"crypto/sha256"
 	"encoding/binary"
 	"fmt"
 	"math"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // indexedSoundEffectPool is the curated slice of the indexed SFX library the
@@ -48,7 +49,7 @@ func IndexedSoundEffectPool() []string {
 // key) never depends on wall-clock randomness.
 func resolveSoundEffectRandom(sourceAssetID string, index int, spec SoundEffectSpec) string {
 	seed := fmt.Sprintf("%s|%d|%d|%d|%.3f", sourceAssetID, index, spec.AtMS, spec.DurationMS, spec.GainDB)
-	sum := sha256.Sum256([]byte(seed))
+	sum := digest.SHA256Sum([]byte(seed))
 	return indexedSoundEffectPool[int(binary.BigEndian.Uint64(sum[:8])%uint64(len(indexedSoundEffectPool)))]
 }
 
