@@ -163,6 +163,19 @@ build-server: check-clean-tree go-version-check rust-fetch
 	  GOFLAGS="$(GO_BUILD_GOFLAGS)" $(GO) build -buildvcs=false -ldflags "$(LDFLAGS) $(GO_LINKER_FLAGS)" -v -o "$$tmp" ./cmd/server; \
 	  chmod 0755 "$$tmp"; mv -f "$$tmp" bin/pipelinegen; trap - EXIT
 
+# Build the server binary from an EXPLICIT committed revision in a throwaway
+# clean worktree, then install it at OUT (default bin/pipelinegen).
+#
+# This is the supported alternative to hand-creating a worktree when the
+# current tree has uncommitted work: the clean-tree gate still runs, but inside
+# a checkout of the named revision, so the artifact is attributable. Use the
+# plain `build-server` target when building HEAD from a clean tree.
+# Usage: make build-server-sha SHA=<sha-or-tag> [OUT=/path/to/pipelinegen]
+SHA ?=
+build-server-sha:
+	@test -n "$(SHA)" || { echo "usage: make build-server-sha SHA=<sha-or-tag> [OUT=path]" >&2; exit 2; }
+	@bash scripts/ci/build-server-from-sha.sh "$(SHA)" "$(if $(OUT),$(OUT),$(CURDIR)/bin/pipelinegen)"
+
 # Build semantic-engine from the BrainRust worktree, not from the pinned
 # release, and stamp bin/BRAINRUST_RELEASE.json + bin/.rust-release with the
 # exact git_sha so a Go test can never silently run an older planner.
