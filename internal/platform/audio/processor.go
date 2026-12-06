@@ -497,6 +497,11 @@ func (p *Processor) generateLegacy(ctx context.Context, input *AudioInput, safeN
 		MetadataPath string `json:"metadata_path"`
 		// BoundaryCount is the number of WordBoundary chunks captured.
 		BoundaryCount int `json:"boundary_count"`
+		// The language the gate heard, and how many prosody attempts it took.
+		DetectedLanguage            string  `json:"detected_language"`
+		DetectedLanguageProbability float64 `json:"detected_language_probability"`
+		SynthesisAttempts           int     `json:"synthesis_attempts"`
+		LanguageVerified            bool    `json:"language_verified"`
 	}
 	var ttsOut ttsResponse
 	if jsonErr := json.Unmarshal(bytes.TrimSpace(output), &ttsOut); jsonErr != nil {
@@ -507,6 +512,10 @@ func (p *Processor) generateLegacy(ctx context.Context, input *AudioInput, safeN
 		result.Voice = ttsOut.Voice
 		result.MetadataPath = ttsOut.MetadataPath
 		result.BoundaryCount = ttsOut.BoundaryCount
+		result.DetectedLanguage = ttsOut.DetectedLanguage
+		result.DetectedLanguageProbability = ttsOut.DetectedLanguageProbability
+		result.SynthesisAttempts = ttsOut.SynthesisAttempts
+		result.LanguageVerified = ttsOut.LanguageVerified
 		if !ttsOut.OK {
 			if isBridgeEmptyAudioError(ttsOut.Error) {
 				return nil, fmt.Errorf("TTS generation failed: %s: %w", ttsOut.Error, ErrEmptyAudio)

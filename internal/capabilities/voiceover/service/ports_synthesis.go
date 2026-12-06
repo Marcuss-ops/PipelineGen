@@ -61,6 +61,13 @@ type TTSOutput struct {
 	Voice         string
 	ContentSHA256 string
 	Duration      time.Duration
+	// DetectedLanguage is the language the provider's gate actually heard
+	// (base tag). It is the fact a delivery review must read: the requested
+	// language can be `it` while the audio is French.
+	DetectedLanguage string
+	// SynthesisAttempts is how many prosody attempts the provider needed
+	// before the language gate accepted the clip.
+	SynthesisAttempts int
 
 	// Provider is the canonical provider identifier (e.g. "edge_tts")
 	// that produced this output. Empty when the provider does not

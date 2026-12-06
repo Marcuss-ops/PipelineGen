@@ -62,6 +62,7 @@ from .boundaries import boundary_line, remove_partials
 from .language_gate import (
     MAX_SYNTHESIS_ATTEMPTS,
     language_detection_matches,
+    synthesis_attempt_rate,
     requires_language_validation,
 )
 from .request import SynthesizeRequest, SynthesizeRequestError, edge_boundary_mode
@@ -286,6 +287,12 @@ async def handle_synthesize(request: web.Request) -> web.Response:
     stream_ms = 0
     language_validation_ms = 0
     for attempts in range(1, max_attempts + 1):
+        # A multilingual voice that drifts to its primary locale produces the
+        # same wrong audio on every identical request (Remy: three consecutive
+        # French takes of Italian text on 2026-12-06). Vary the prosody on
+        # retries so each attempt is an independent draw instead of replaying
+        # the same request twelve times.
+        attempt_rate = synthesis_attempt_rate(parsed.rate, attempts)
         audio_fd, audio_attempt = tempfile.mkstemp(
             prefix=f".{os.path.basename(out_path)}.attempt-",
             suffix=".mp3",
@@ -298,7 +305,7 @@ async def handle_synthesize(request: web.Request) -> web.Response:
         try:
             communicate = Communicate(
                 parsed.text, voice, boundary=edge_boundary_mode(parsed.boundary),
-                **({"rate": parsed.rate} if parsed.rate else {}))
+                **({"rate": attempt_rate} if attempt_rate else {}))
             set_request_language(communicate, parsed.lang)
             with open(audio_attempt, "wb") as audio_fh, \
                     open(meta_attempt, "w", encoding="utf-8") as meta_fh:
@@ -373,6 +380,11 @@ async def handle_synthesize(request: web.Request) -> web.Response:
         "synthesis_attempts": attempts,
         "language_verified": verify_language,
         "language_validation_ms": language_validation_ms,
+        # The language the detector actually heard. Without this the job
+        # result can only repeat the requested language, which is exactly how
+        # six videos were published as `it` while the audio was French.
+        "detected_language": last_detected_language,
+        "detected_language_probability": last_probability,
     })
 
 

@@ -63,6 +63,21 @@ type AudioResult struct {
 	// in one synthesis pass. Zero means no timing was captured.
 	BoundaryCount int
 
+	// DetectedLanguage is the language the bridge's gate actually heard in the
+	// returned audio (base language, e.g. "it"). Empty when the bridge did not
+	// verify the language. The job result must report this, not only the
+	// requested language: the 2026-12-06 Remy run declared `it` and shipped
+	// French audio.
+	DetectedLanguage string
+	// DetectedLanguageProbability is the detector's confidence for
+	// DetectedLanguage, when reported.
+	DetectedLanguageProbability float64
+	// SynthesisAttempts is the number of prosody attempts the bridge needed
+	// before the language gate accepted the audio (1 when unverified).
+	SynthesisAttempts int
+	// LanguageVerified reports whether the gate ran for this synthesis.
+	LanguageVerified bool
+
 	// Metrics describes one persistent-worker synthesis attempt. Durations
 	// are wall-clock milliseconds and are intentionally kept with the asset
 	// result so callers can diagnose queueing versus Edge service time.

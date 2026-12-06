@@ -1,6 +1,7 @@
 """Hermetic tests for the cross-locale Edge TTS language gate."""
 
 import asyncio
+import importlib.util
 import json
 import queue
 import sys
@@ -19,6 +20,7 @@ from edge_tts_bridge.language_gate import (
     MAX_SYNTHESIS_ATTEMPTS,
     language_detection_matches,
     requires_language_validation,
+    synthesis_attempt_rate,
 )
 from edge_tts_bridge import server
 
@@ -77,6 +79,14 @@ class EdgeLanguageGateTests(unittest.TestCase):
         # SSML, so retry enough times to avoid failing a whole episode on one
         # French provider response while still keeping the budget bounded.
         self.assertEqual(MAX_SYNTHESIS_ATTEMPTS, 12)
+
+    def test_retries_change_prosody_instead_of_replaying_the_request(self):
+        # Twelve byte-identical requests produced twelve French takes on
+        # 2026-12-06. Each retry must be an independent draw.
+        self.assertEqual(synthesis_attempt_rate("+5%", 1), "+5%")
+        rates = [synthesis_attempt_rate("+5%", attempt) for attempt in range(2, 6)]
+        self.assertEqual(len(set(rates)), len(rates), rates)
+        self.assertNotIn("+5%", rates)
 
 
 class EdgeFastLanguageDetectionTests(unittest.TestCase):
@@ -176,6 +186,8 @@ class EdgeSynthesisLanguageRetryTests(unittest.TestCase):
             self.assertEqual(response.status, 200)
             self.assertEqual(payload["synthesis_attempts"], 2)
             self.assertTrue(payload["language_verified"])
+            self.assertEqual(payload["detected_language"], "it")
+            self.assertAlmostEqual(payload["detected_language_probability"], 0.98)
             self.assertEqual(len(syntheses), 2)
             self.assertEqual(output.read_bytes(), b"verified-audio")
 
@@ -202,8 +214,8 @@ class EdgeSynthesisLanguageRetryTests(unittest.TestCase):
 
             payload = json.loads(response.body.decode("utf-8"))
             self.assertEqual(response.status, 422)
-            self.assertIn("after 3 synthesis attempts", payload["error"])
-            self.assertEqual(detector.call_count, 3)
+            self.assertIn("after 12 synthesis attempts", payload["error"])
+            self.assertEqual(detector.call_count, MAX_SYNTHESIS_ATTEMPTS)
             self.assertFalse(output.exists())
 
 
@@ -234,13 +246,21 @@ class EdgeLanguageModelPoolTests(unittest.TestCase):
         self._saved_pool = server._LANGUAGE_MODEL_POOL
         self._saved_slots = server._LANGUAGE_MODEL_SLOTS
         self._saved_create_lock = server._LANGUAGE_MODEL_CREATE_LOCK
+        self._saved_whisper_ready = server._WHISPER_SITE_PACKAGES_READY
         server._LANGUAGE_MODEL_POOL = queue.LifoQueue()
         server._LANGUAGE_MODEL_SLOTS = threading.BoundedSemaphore(2)
         server._LANGUAGE_MODEL_CREATE_LOCK = threading.Lock()
+        # Force the import-availability probe to run against the fake module.
+        server._WHISPER_SITE_PACKAGES_READY = False
         self.FakeModel.instances = []
         self.FakeModel.barrier = threading.Barrier(2, timeout=3)
         fake_module = types.ModuleType("faster_whisper")
         fake_module.WhisperModel = self.FakeModel
+        # importlib.util.find_spec reads sys.modules[name].__spec__; a bare
+        # ModuleType has __spec__ = None and find_spec raises ValueError.
+        fake_module.__spec__ = importlib.util.spec_from_loader(
+            "faster_whisper", loader=None, is_package=True
+        )
         self._saved_module = sys.modules.get("faster_whisper")
         sys.modules["faster_whisper"] = fake_module
 
@@ -248,6 +268,7 @@ class EdgeLanguageModelPoolTests(unittest.TestCase):
         server._LANGUAGE_MODEL_POOL = self._saved_pool
         server._LANGUAGE_MODEL_SLOTS = self._saved_slots
         server._LANGUAGE_MODEL_CREATE_LOCK = self._saved_create_lock
+        server._WHISPER_SITE_PACKAGES_READY = self._saved_whisper_ready
         if self._saved_module is None:
             sys.modules.pop("faster_whisper", None)
         else:

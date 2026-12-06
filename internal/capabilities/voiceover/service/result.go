@@ -114,6 +114,15 @@ type VoiceoverItemResult struct {
 	// (empty if TTSProvider did not surface a voice field).
 	Voice string
 
+	// DetectedLanguage is the language the provider's gate actually heard in
+	// the accepted audio (empty when the provider did not verify it).
+	// Language above is the request; this is the observed fact.
+	DetectedLanguage string
+
+	// SynthesisAttempts is the number of prosody attempts the provider needed
+	// before the language gate accepted the clip (0 when unverified).
+	SynthesisAttempts int
+
 	// Status is the per-item terminal state: StatusCompleted | StatusFailed.
 	// Typed (Status) so the aggregate use case check
 	// `result.OK = (SuccessCount == TotalOutputs)` is exhaustive at

@@ -27,6 +27,30 @@ def requires_language_validation(language: str, voice: str) -> bool:
     return bool(requested and primary and requested != primary)
 
 
+def synthesis_attempt_rate(base_rate: str, attempt: int) -> str:
+    """Return the prosody rate for one retry attempt.
+
+    The first attempt uses the caller's rate verbatim. Retries alternate a
+    small speed offset around it, so a multilingual voice that fell back to
+    its primary locale gets a genuinely different prosody instead of the same
+    request repeated. The offset stays small: it is a retry perturbation, not
+    an editorial speed change.
+    """
+    base_rate = str(base_rate or "").strip()
+    if attempt <= 1:
+        return base_rate
+    base = 0
+    if base_rate: 
+        try:
+            base = int(base_rate.rstrip("%"))
+        except ValueError:
+            base = 0
+    offsets = (6, -6, 12, -12)
+    offset = offsets[(attempt - 2) % len(offsets)]
+    value = base + offset
+    return f"{value:+d}%"
+
+
 def language_detection_matches(
     expected_language: str,
     result: Dict[str, Any],

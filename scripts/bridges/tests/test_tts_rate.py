@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -18,6 +19,7 @@ BRIDGES_DIR = Path(__file__).resolve().parents[1]
 if str(BRIDGES_DIR) not in sys.path:
     sys.path.insert(0, str(BRIDGES_DIR))
 
+from edge_tts_bridge import compat as edge_compat
 from edge_tts_bridge import request as edge_request
 from local_tts_bridge import request as local_request
 
@@ -201,7 +203,19 @@ class EdgeCliRateTests(unittest.TestCase):
         (package / "drm.py").write_text(
             "class DRM:\n    parse_rfc2616_date = None\n", encoding="utf-8"
         )
-        (package / "communicate.py").write_text('WSS_URL = ""\n', encoding="utf-8")
+        (package / "communicate.py").write_text(
+            'WSS_URL = ""\n'
+            "\n\n"
+            "def mkssml(config, escaped_text):\n"
+            "    return (\n"
+            "        \"<speak version='1.0' \"\n"
+            "        \"xmlns='http://www.w3.org/2001/10/synthesis' \"\n"
+            "        \"xml:lang='en-US'>\"\n"
+            "        f\"<voice name='en-US-Test'>{escaped_text}</voice>\"\n"
+            "        \"</speak>\"\n"
+            "    )\n",
+            encoding="utf-8",
+        )
 
     def _run_cli(self, tmp, rate):
         fake_root = os.path.join(tmp, "fake")
@@ -231,6 +245,21 @@ class EdgeCliRateTests(unittest.TestCase):
             text=True,
         )
         return proc, record, out
+
+    def test_mkssml_patch_sets_requested_locale_once(self):
+        communicate = types.SimpleNamespace(
+            mkssml=lambda config, text: (
+                "<speak version='1.0' "
+                "xmlns='http://www.w3.org/2001/10/synthesis' "
+                "xml:lang='en-US'>"
+                f"<voice name='en-US-Test'>{text}</voice></speak>"
+            )
+        )
+        edge_compat._mkssml_with_requested_language(communicate)
+        config = types.SimpleNamespace(_velox_xml_language="it-IT")
+        self.assertIn("xml:lang='it-IT'", communicate.mkssml(config, "ciao"))
+        edge_compat._mkssml_with_requested_language(communicate)
+        self.assertIn("xml:lang='it-IT'", communicate.mkssml(config, "ciao"))
 
     def test_cli_forwards_rate_to_communicate(self):
         with tempfile.TemporaryDirectory() as tmp:

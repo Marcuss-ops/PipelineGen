@@ -47,6 +47,11 @@ type ttsSynthesizeResponse struct {
 	BoundaryCount  int   `json:"boundary_count,omitempty"`
 	VoiceResolveMS int64 `json:"voice_resolve_ms,omitempty"`
 	StreamMS       int64 `json:"stream_ms,omitempty"`
+	// DetectedLanguage is what the bridge's gate heard, not what was asked for.
+	DetectedLanguage            string  `json:"detected_language,omitempty"`
+	DetectedLanguageProbability float64 `json:"detected_language_probability,omitempty"`
+	SynthesisAttempts           int     `json:"synthesis_attempts,omitempty"`
+	LanguageVerified            bool    `json:"language_verified,omitempty"`
 }
 
 // sendSynthesizeRequest is the compatibility entry point used by tests and
@@ -146,11 +151,15 @@ func (p *Processor) sendSynthesizeStream(ctx context.Context, input *AudioInput)
 	}
 
 	result := &AudioResult{
-		LocalPath:     outputPath,
-		Status:        "generated",
-		Voice:         ttsOut.Voice,
-		MetadataPath:  ttsOut.MetadataPath,
-		BoundaryCount: ttsOut.BoundaryCount,
+		LocalPath:                   outputPath,
+		Status:                      "generated",
+		Voice:                       ttsOut.Voice,
+		MetadataPath:                ttsOut.MetadataPath,
+		BoundaryCount:               ttsOut.BoundaryCount,
+		DetectedLanguage:            ttsOut.DetectedLanguage,
+		DetectedLanguageProbability: ttsOut.DetectedLanguageProbability,
+		SynthesisAttempts:           ttsOut.SynthesisAttempts,
+		LanguageVerified:            ttsOut.LanguageVerified,
 		Metrics: TTSMetrics{
 			VoiceResolveMS: ttsOut.VoiceResolveMS,
 			StreamMS:       ttsOut.StreamMS,

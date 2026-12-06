@@ -141,11 +141,13 @@ func (a *useCaseTTSAdapter) Synthesize(ctx context.Context, in voiceover.TTSInpu
 	}
 
 	out := voiceover.TTSOutput{
-		LocalPath:     res.LocalPath,
-		CleanedPath:   res.CleanedPath,
-		Voice:         res.Voice,
-		ContentSHA256: res.ContentSHA256,
-		Duration:      res.Duration,
+		LocalPath:         res.LocalPath,
+		CleanedPath:       res.CleanedPath,
+		Voice:             res.Voice,
+		ContentSHA256:     res.ContentSHA256,
+		Duration:          res.Duration,
+		DetectedLanguage:  res.DetectedLanguage,
+		SynthesisAttempts: res.SynthesisAttempts,
 		// The canonical provider identity of the sidecar that produced this
 		// output. The processor owns it (Edge default, or the local engine
 		// selected by the pilot) so the cache fingerprint and the timing

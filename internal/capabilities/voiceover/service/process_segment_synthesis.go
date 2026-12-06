@@ -125,6 +125,11 @@ func applySynthesisOutput(out *VoiceoverItemResult, ttsOut TTSOutput) {
 	if ttsOut.Voice != "" {
 		out.Voice = ttsOut.Voice
 	}
+	// Language is the request; DetectedLanguage is what the gate heard. Keep
+	// them distinct so a delivery review can catch the Remy failure mode
+	// without listening to the video.
+	out.DetectedLanguage = ttsOut.DetectedLanguage
+	out.SynthesisAttempts = ttsOut.SynthesisAttempts
 	out.ContentSHA256 = ttsOut.ContentSHA256
 }
 
