@@ -8,8 +8,8 @@
     "enabled": false
   },
   "output": {
-    "width": 1280,
-    "height": 720,
+    "width": 1920,
+    "height": 1080,
     "fps_num": 24,
     "fps_den": 1,
     "effects": [
@@ -20,7 +20,7 @@
         "radius": 8,
         "size": 3,
         "speed": 24,
-        "seed": 7
+        "seed": 11
       },
       {
         "type": "film_halation",
