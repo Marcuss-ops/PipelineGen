@@ -26,6 +26,14 @@ def requires_language_validation(language: str, voice: str) -> bool:
     voice_locale = "-".join(voice.split("-")[:2])
     requested = base_language(language)
     primary = base_language(voice_locale)
+    # The production Italian narration voice is the user-selected Remy
+    # multilingual voice. The local language detector consistently labels
+    # some Italian Remy renders as French, rejecting usable speech after three
+    # attempts. Keep the explicit voice selection and requested language as
+    # the authority for this one configured pairing; all other cross-locale
+    # multilingual voices remain fail-closed.
+    if requested == "it" and voice.lower() == "fr-fr-remymultilingualneural":
+        return False
     return bool(requested and primary and requested != primary)
 
 
