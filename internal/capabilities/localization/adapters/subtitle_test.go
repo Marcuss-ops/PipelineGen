@@ -159,8 +159,12 @@ func TestLocalizationSubtitleCompiler_CompilesDeterministicASS(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Compile: %v", err)
 	}
-	if filepath.Base(out.LocalPath) != "clip-1.es.ass" {
-		t.Fatalf("filename = %q, want clip-1.es.ass", out.LocalPath)
+	// The filename is content-addressed (clip-1.es.<sha16>.ass): two scenes
+	// that share clip+language but carry different cues must not overwrite each
+	// other between hashing and upload.
+	base := filepath.Base(out.LocalPath)
+	if !strings.HasPrefix(base, "clip-1.es.") || !strings.HasSuffix(base, ".ass") {
+		t.Fatalf("filename = %q, want clip-1.es.<sha16>.ass", out.LocalPath)
 	}
 	if out.StyleHash != "shorts-v1" || out.TrackID != 202 {
 		t.Fatalf("artifact = %+v", out)
@@ -220,7 +224,8 @@ func TestLocalizationSubtitleCompiler_DefaultLanguageUnd(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Compile: %v", err)
 	}
-	if filepath.Base(out.LocalPath) != "clip-1.und.ass" {
-		t.Fatalf("filename = %q, want clip-1.und.ass", out.LocalPath)
+	base := filepath.Base(out.LocalPath)
+	if !strings.HasPrefix(base, "clip-1.und.") || !strings.HasSuffix(base, ".ass") {
+		t.Fatalf("filename = %q, want clip-1.und.<sha16>.ass", out.LocalPath)
 	}
 }

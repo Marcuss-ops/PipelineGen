@@ -22,6 +22,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // languageUndetermined is the BCP-47 "und" marker: a text track that carries no
@@ -145,6 +146,22 @@ func (w *SubtitleWire) Wire(ctx context.Context, plan LocalizedClipPlan) (*Subti
 	}
 	if compiled == nil || compiled.LocalPath == "" || compiled.SHA256 == "" {
 		return nil, fmt.Errorf("localization: subtitle wire: compiler returned an incomplete ASS artifact")
+	}
+	// Re-hash the bytes the renderer will actually read. The compile step
+	// derives SHA256 from its own buffer; if anything replaced or truncated the
+	// file after the atomic write (concurrent scene, retry, external cleanup),
+	// the declared hash would no longer identify the subtitle that gets burned.
+	// Fail closed here, before any consumer uploads or renders the artifact.
+	onDiskSHA, onDiskSize, err := digest.SHA256File(compiled.LocalPath)
+	if err != nil {
+		return nil, fmt.Errorf("localization: subtitle wire: verify compiled ASS %q: %w", compiled.LocalPath, err)
+	}
+	if onDiskSize <= 0 {
+		return nil, fmt.Errorf("localization: subtitle wire: compiled ASS %q is empty on disk", compiled.LocalPath)
+	}
+	if !strings.EqualFold(onDiskSHA, compiled.SHA256) {
+		return nil, fmt.Errorf("localization: subtitle wire: compiled ASS %q changed after write (declared %s, on disk %s) — refusing to publish mismatched subtitles",
+			compiled.LocalPath, compiled.SHA256, onDiskSHA)
 	}
 	return compiled, nil
 }

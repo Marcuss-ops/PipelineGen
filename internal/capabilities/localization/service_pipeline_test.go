@@ -67,7 +67,8 @@ func (pipelineSubtitleResolver) ResolveSubtitleTrack(_ context.Context, trackID 
 type pipelineSubtitleCompiler struct{}
 
 func (pipelineSubtitleCompiler) Compile(_ context.Context, in SubtitleCompileInput) (*SubtitleAsset, error) {
-	return &SubtitleAsset{LocalPath: "/tmp/subtitles/" + in.Language + ".ass", SHA256: "ass-sha", StyleHash: in.StyleHash, TrackID: in.TrackID}, nil
+	path, sha := writeFakeASS(in.Language)
+	return &SubtitleAsset{LocalPath: path, SHA256: sha, StyleHash: in.StyleHash, TrackID: in.TrackID}, nil
 }
 
 func (e *pipelineRenderExecutor) Execute(_ context.Context, _ render.RenderPlan, _ *SubtitleAsset) (RenderFacts, error) {

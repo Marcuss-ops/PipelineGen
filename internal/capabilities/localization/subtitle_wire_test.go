@@ -2,8 +2,13 @@ package localization
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
+	"os"
+	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
@@ -44,7 +49,25 @@ func (f *fakeSubtitleCompiler) Compile(_ context.Context, in SubtitleCompileInpu
 	if f.err != nil {
 		return nil, f.err
 	}
+	// The wire re-hashes the bytes on disk (ticket 09); validSubtitleAsset
+	// materializes a real file so the fake's contract stays honest.
 	return f.asset, nil
+}
+
+// writeFakeASS materializes a small ASS-like file and returns its path and the
+// digest of the bytes on disk.
+func writeFakeASS(language string) (string, string) {
+	dir, err := os.MkdirTemp("", "subtitle-wire-")
+	if err != nil {
+		panic(err)
+	}
+	path := filepath.Join(dir, "clip-1."+language+".ass")
+	content := []byte("[Script Info]\nScriptType: v4.00+\nLanguage: " + language + "\n")
+	if err := os.WriteFile(path, content, 0o600); err != nil {
+		panic(err)
+	}
+	sum := sha256.Sum256(content)
+	return path, hex.EncodeToString(sum[:])
 }
 
 // languageDerivedSubtitleCompiler derives the ASS identity from the compile
@@ -56,9 +79,10 @@ type languageDerivedSubtitleCompiler struct {
 
 func (c *languageDerivedSubtitleCompiler) Compile(_ context.Context, in SubtitleCompileInput) (*SubtitleAsset, error) {
 	c.inputs = append(c.inputs, in)
+	path, sha := writeFakeASS(in.Language)
 	return &SubtitleAsset{
-		LocalPath: "/tmp/subtitles/" + in.ClipID + "." + in.Language + ".ass",
-		SHA256:    "ass-sha-" + in.Language,
+		LocalPath: path,
+		SHA256:    sha,
 		StyleHash: in.StyleHash,
 		TrackID:   in.TrackID,
 	}, nil
@@ -75,8 +99,27 @@ func matchingTrack() *ResolvedSubtitleTrack {
 	}
 }
 
+var (
+	subtitleAssetOnce sync.Once
+	subtitleAsset     *SubtitleAsset
+)
+
+// validSubtitleAsset returns a real on-disk artifact whose SHA256 is the digest
+// of those bytes: the wire verifies the file before anyone renders it, so a
+// synthetic path/sha pair would test a contract the production code no longer
+// accepts.
 func validSubtitleAsset() *SubtitleAsset {
-	return &SubtitleAsset{LocalPath: "/tmp/subtitles/clip-1.es.ass", SHA256: "ass-sha", StyleHash: "style-sha", TrackID: 202}
+	subtitleAssetOnce.Do(func() {
+		path := filepath.Join(os.TempDir(), "clip-1.es.ass")
+		content := []byte("[Script Info]\nScriptType: v4.00+\nLanguage: es\n")
+		if err := os.WriteFile(path, content, 0o600); err != nil {
+			panic(err)
+		}
+		sum := sha256.Sum256(content)
+		subtitleAsset = &SubtitleAsset{LocalPath: path, SHA256: hex.EncodeToString(sum[:]), StyleHash: "style-sha", TrackID: 202}
+	})
+	copy := *subtitleAsset
+	return &copy
 }
 
 func newTestWire(t *testing.T, resolver SubtitleResolver, compiler SubtitleArtifactCompiler) *SubtitleWire {
