@@ -242,7 +242,8 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 // scenes before voiceover fan-out. Script segments carry the editorial source
 // clip independently of the model's prose; without this projection a narrated
 // clip segment keeps its text and audio window but has no visual render unit.
-func ApplySegmentClipBindings(segments []scriptpkg.ScriptSegment, scenes []contract.Scene) {
+func ApplySegmentClipBindings(req contract.GenerateRequest, scenes []contract.Scene) {
+	segments := req.ScriptParams.Segments
 	for i := range scenes {
 		scene := &scenes[i]
 		if len(renderunits.SceneClips(*scene)) != 0 {
@@ -261,18 +262,38 @@ func ApplySegmentClipBindings(segments []scriptpkg.ScriptSegment, scenes []contr
 		if len(clips) == 0 {
 			continue
 		}
-		if segment.DurationMS > 0 {
+		// A verbatim segment without duration_ms has no caller cut window, but
+		// its narration estimate is the only deterministic span available.
+		// Use it as the window and leave DurationUS to the clip resolver:
+		// guessing the asset total from the narration would hide a clip shorter
+		// than the speech (ticket 11).
+		durationMS := segment.DurationMS
+		explicitWindow := durationMS > 0
+		if durationMS <= 0 && req.ScriptParams.SourceTextVerbatim {
+			durationMS = scriptpkg.EstimateSpeechDurationMS(segment.SourceText, 0)
+		}
+		if durationMS > 0 {
 			for _, clip := range clips {
-				clip.Duration = float64(segment.DurationMS) / 1000
-				clip.DurationUS = segment.DurationMS * 1000
-				clip.SourceOutMS = segment.DurationMS
+				// duration_ms is the caller's CUT WINDOW, not the asset total.
+				// Overwriting a known DurationUS here made the physical source
+				// duration equal to the trim, which hid the very overrun the
+				// audio compiler must reject (65,200ms on a 60,000ms clip).
+				clip.SourceInMS = 0
+				clip.SourceOutMS = durationMS
+				if explicitWindow && clip.DurationUS <= 0 {
+					clip.DurationUS = durationMS * 1000
+					clip.Duration = float64(durationMS) / 1000
+				}
+				if !explicitWindow {
+					clip.SourceWindowEstimated = true
+				}
 			}
-			scene.DurationMS = segment.DurationMS
-			scene.DurationUS = segment.DurationMS * 1000
+			scene.DurationMS = durationMS
+			scene.DurationUS = durationMS * 1000
 			clipAudio := capabilityaudio.AudioIntent{
 				Mode: capabilityaudio.AudioClip, ClipAssetID: clips[0].ID,
-				SourceDurationUS:   segment.DurationMS * 1000,
-				TimelineDurationUS: segment.DurationMS * 1000,
+				SourceDurationUS:   durationMS * 1000,
+				TimelineDurationUS: durationMS * 1000,
 				UseOriginalAudio:   true,
 			}
 			scene.Audio = clipAudio
@@ -292,10 +313,21 @@ func ApplyExplicitSegmentDuration(req contract.GenerateRequest, scene *contract.
 		return
 	}
 	segment, ok := segmentForScene(req.ScriptParams.Segments, scene.ID, scene.Index)
-	if !ok || segment.DurationMS <= 0 {
+	if !ok {
 		return
 	}
-	scene.DurationMS = segment.DurationMS
+	durationMS := segment.DurationMS
+	if durationMS <= 0 && req.ScriptParams.SourceTextVerbatim {
+		// A verbatim segment's SourceText IS the final narration, so its speech
+		// duration can be derived deterministically. Without it the audio
+		// compiler has no window for the scene and fails with
+		// "has no usable duration" after generation already succeeded.
+		durationMS = scriptpkg.EstimateSpeechDurationMS(segment.SourceText, 0)
+	}
+	if durationMS <= 0 {
+		return
+	}
+	scene.DurationMS = durationMS
 }
 
 func segmentForScene(segments []scriptpkg.ScriptSegment, sceneID string, sceneIndex int) (scriptpkg.ScriptSegment, bool) {

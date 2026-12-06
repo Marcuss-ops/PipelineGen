@@ -108,6 +108,19 @@ func (s *ClipAudioSnapshot) ApplyTo(result *contract.GenerateResult) error {
 				}
 			default:
 				clip.AudioPath = fact.AudioPath
+				// The resolver measured the physical asset: fill the duration the
+				// binding could not know (verbatim segment without duration_ms).
+				if clip.DurationUS <= 0 && fact.DurationUS > 0 {
+					clip.DurationUS = fact.DurationUS
+					clip.Duration = float64(fact.DurationUS) / 1e6
+				}
+				// An estimated window is not an editorial cut: when the speech
+				// outlasts the clip, show the whole clip and let the narration
+				// freeze its last frame. An explicit caller window keeps failing
+				// closed on an overrun instead.
+				if clip.SourceWindowEstimated && fact.DurationUS > 0 && clip.SourceOutMS*1000 > fact.DurationUS {
+					clip.SourceOutMS = fact.DurationUS / 1000
+				}
 				if err := ClampClipAudioRanges(scene, clip.ID, fact.DurationUS); err != nil {
 					return fmt.Errorf("scene %s clip %s audio duration validation failed: %w", scene.ID, clip.ID, err)
 				}

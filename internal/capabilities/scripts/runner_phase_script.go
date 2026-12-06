@@ -196,7 +196,7 @@ func (r *Runner) assembleSceneTextResult(ctx context.Context, runID string, req 
 		r.failRunWithRetry(ctx, runID, StageGeneratingSceneText, cause)
 		return nil, false
 	}
-	applySegmentClipBindings(req.ScriptParams.Segments, scenes)
+	applySegmentClipBindings(req, scenes)
 	// Explicit no_voiceover segments are editorial clip cutaways: keep the
 	// database clip, use its original audio, and never synthesize TTS or a
 	// localized render for it. This runs before render expectations and the

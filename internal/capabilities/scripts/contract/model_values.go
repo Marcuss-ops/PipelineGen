@@ -64,6 +64,12 @@ type ClipReference struct {
 	// DurationUS is the canonical total duration of the complete source asset
 	// in integer microseconds, resolved once at the media boundary.
 	DurationUS int64 `json:"duration_us,omitempty"`
+	// SourceWindowEstimated marks a playback window derived from the narration
+	// estimate (verbatim segment without duration_ms), not declared by the
+	// caller. It lets the resolver cap the window to the physical source when
+	// the speech outlasts the clip, while an explicit caller window still fails
+	// closed on an overrun.
+	SourceWindowEstimated bool `json:"-"`
 	// DurationSource is the canonical provenance of DurationUS
 	// (probe / provider_metadata / unknown).
 	DurationSource kernelasset.DurationSource `json:"duration_source,omitempty"`
