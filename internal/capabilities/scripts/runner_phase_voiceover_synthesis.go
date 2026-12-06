@@ -18,6 +18,24 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 )
 
+// markSceneTTSWindow records the per-scene speech-synthesis window on the
+// durable scene. Several language workers can synthesize the same scene in
+// parallel, so the scene owns the union of their windows (earliest start,
+// latest completion) instead of whichever worker applied last. Zero inputs are
+// ignored: a cached voiceover still contributes the window in which it was
+// resolved, and a missing bound never overwrites a recorded one.
+func markSceneTTSWindow(scene *contract.Scene, startedAt, completedAt time.Time) {
+	if scene == nil {
+		return
+	}
+	if !startedAt.IsZero() && (scene.TTSStartedAt.IsZero() || startedAt.Before(scene.TTSStartedAt)) {
+		scene.TTSStartedAt = startedAt.UTC()
+	}
+	if !completedAt.IsZero() && completedAt.After(scene.TTSCompletedAt) {
+		scene.TTSCompletedAt = completedAt.UTC()
+	}
+}
+
 func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, mode capabilityaudio.AudioMode, result *contract.GenerateResult, work []voiceoverWork, renderWg *sync.WaitGroup, renderErrors chan<- error) ([]voiceoverResult, error) {
 	// applyMu serializes per-unit result mutation + checkpoint so a
 	// crash mid-phase (kill -9) preserves already-completed scenes.
@@ -107,6 +125,11 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 			item.scene.Voiceover = make(map[contract.Language]contract.AudioReference)
 		}
 		item.scene.Voiceover[item.lang] = audioRef
+		// The batch TTS path has no SceneReady boundary, so the per-scene
+		// synthesis window is recorded here, where the audio actually becomes
+		// final. Multi-language workers share the scene: the union of their
+		// windows keeps the value deterministic regardless of completion order.
+		markSceneTTSWindow(item.scene, startedAt, time.Now().UTC())
 		if item.lang == req.SourceLanguage && item.scene.Clip == nil && !item.scene.ExecutionMode.IsFixedMedia() {
 			item.scene.Audio = capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover, VoiceoverAssetID: audioRef.ID}
 			item.scene.AudioIntents = []capabilityaudio.AudioIntent{item.scene.Audio}

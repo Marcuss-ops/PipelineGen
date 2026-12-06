@@ -333,13 +333,13 @@ type Scene struct {
 	// scene N's translation/TTS must start before scene N+1's text is ready.
 	// They are zero in the batch path, where every scene becomes ready at
 	// once and no per-scene ready boundary exists.
-	TextReadyAt          time.Time `json:"text_ready_at,omitempty"`
-	TranslationStartedAt time.Time `json:"translation_started_at,omitempty"`
-	TTSStartedAt         time.Time `json:"tts_started_at,omitempty"`
+	TextReadyAt          time.Time `json:"text_ready_at,omitzero"`
+	TranslationStartedAt time.Time `json:"translation_started_at,omitzero"`
+	TTSStartedAt         time.Time `json:"tts_started_at,omitzero"`
 	// TTSCompletedAt closes the per-scene voiceover boundary. With
 	// TTSStartedAt it makes the synthesis duration observable scene by scene;
 	// the batch path leaves both zero because it has no per-scene boundary.
-	TTSCompletedAt time.Time `json:"tts_completed_at,omitempty"`
+	TTSCompletedAt time.Time `json:"tts_completed_at,omitzero"`
 
 	Audio        capabilityaudio.AudioIntent   `json:"audio"`
 	AudioIntents []capabilityaudio.AudioIntent `json:"audio_intents,omitempty"`
