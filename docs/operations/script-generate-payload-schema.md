@@ -135,6 +135,34 @@ caption is run-level `overlay_style`, then explicit item/child runtime style,
 then legacy `caption_font_family`, then the language-aware default; entity
 composition styles only supply layout, motion, and fallback color.
 
+`overlay_style.transition_in` and `overlay_style.transition_out` set the
+entrance and exit window of every overlay item (phrases, images, cards, and
+each segment of a fused chain). `duration_frames` is `0..240`; zero keeps the
+preset's certified entrance, while an explicit zero on `transition_out`
+disables the preset's exit (an in-only overlay). The window is written to the
+renderer's `motion_params.enter_frames`/`exit_frames`, and an item that already
+named its own window through `animation_directives` keeps it: per-item intent is
+more specific than the run-level transition. `preset` names the intent
+(`fade_in`, `fade_out`, `slide_up`, …); the motion shape still comes from the
+item's certified motion.
+
+Either edge may carry `sound_effect`, the same cue declaration as
+`overlay_images[].sound_effect` (`asset_id`, optional `gain_db` and
+`duration_ms`). The entrance cue fires at the item start; the exit cue is
+anchored so it ends with the item. Both are mixed into the master audio plan, so
+a chosen effect is actually heard and an unknown `asset_id` fails the run
+instead of being dropped. An explicit `overlay_images[].sound_effect` pin stays
+the most specific choice for that image.
+
+```json
+"overlay_style": {
+  "transition_in": {"preset": "fade_in", "duration_frames": 12,
+    "sound_effect": {"asset_id": "whoosh1", "gain_db": -10, "duration_ms": 400}},
+  "transition_out": {"preset": "fade_out", "duration_frames": 8,
+    "sound_effect": {"asset_id": "whop1", "gain_db": -12, "duration_ms": 300}}
+}
+```
+
 `overlay_style.bullet` is the optional **second font** for bullet-point copy
 only. It accepts `font_family` from the same closed family list, `font_size_px`
 (`24..240`), `glow_size` (`0..256`), `glow_color` (`#RRGGBB`) and `stroke_size`
@@ -213,8 +241,11 @@ both `amount` and `wavelength` for `scanlines`; both `amount` and `size` for
 `noise`; `radius` for `gaussian_blur`; `block_size` for `mosaic`; both `size`
 and `amount` for `halftone`; `intensity` for `banded_grain`; one of
 `radius`/`intensity` for `glow` and `bloom`; one of `curvature`/`scale` for
-`lens_distortion`. A type without it would render nothing, so it is rejected
-rather than shipped as decoration. Effects decorate the photographic surface
+`lens_distortion`. The cinematic set adds `amount` for `retro_tv`, `bulge`,
+`echo` and `radial_blur`; `intensity` for `film_halation` and
+`anamorphic_streak` (`radius` is the halation radius in px or the streak length
+in px); `angle` for `twirl`; `radius` for `ripple`. A type without it would
+render nothing, so it is rejected rather than shipped as decoration. Effects decorate the photographic surface
 only — never captions or plates — and are honored by standalone images,
 composites and entity cards.
 `grid` is the image counterpart of `output.render.grid` and needs **no**
@@ -328,7 +359,8 @@ card controls plus native effects and a procedural grid:
   "subtitles": {"enabled": true, "mode": "burn", "style": {
     "font": "inter", "font_size_px": 56, "color": "#FFD400",
     "stroke": {"color": "#000000", "width": 4},
-    "shadow": {"color": "#000000", "opacity": 0.8, "blur_px": 10, "offset_y": 4}
+    "shadow": {"color": "#000000", "opacity": 0.8, "blur_px": 10, "offset_y": 4},
+    "background": {"color": "#000000", "opacity": 0.65, "radius": 12, "padding": [14, 8]}
   }}
 }}
 ```
@@ -352,10 +384,22 @@ numeric bounds are enforced when the localized render is planned, by
 clip.render alike. `effects` uses the
 closed Chronon effect allowlist from
 `POST /api/clips/render`; `grid.scope` may be `full_canvas` (the default) or
-`foreground`, which confines it to the scaled source clip. Subtitle `font`, `color`, `stroke` and `shadow` use
-the `VideoVisualStyleSpec` contract. Invalid effects or grid geometry fail
-closed before rendering. These values participate in the render fingerprint,
-so changed styling cannot reuse stale clip bytes.
+`foreground`, which confines it to the scaled source clip. Subtitle `font`, `color`, `stroke`, `shadow` and
+`background` use the `VideoVisualStyleSpec` contract. `font` selects the burned
+caption face from `montserrat`, `poppins`, `inter`, `inter_bold`, `manrope`,
+`dm_sans`, `instrument_sans`, `plus_jakarta_sans`, `sora`, `space_grotesk`,
+`outfit`, `urbanist`, `bricolage_grotesque`, `playfair_display_italic`,
+`google_sans`, `changa_one`, `dm_serif_display`, `dm_serif_display_italic`,
+`sf_pro_display`, `dejavu_sans`, `oswald`, `abril_fatface`; `_`, `-` and case
+are folded, so `inter_bold` and `Inter Bold` are the same face. An unsupported
+family fails before the render instead of silently falling back to Montserrat.
+The optional
+`background` block paints the classic rounded caption plate behind the text:
+`color` defaults to `#000000`, `opacity` to `0.65`, `radius` to `12` px and
+`padding` to `[14,8]` px. It hugs each subtitle cue (it does not paint a
+full-width bar) and also applies to a text watermark. Invalid effects, grid
+geometry or plate values fail closed before rendering. These values participate
+in the render fingerprint, so changed styling cannot reuse stale clip bytes.
 Clip-only card, background, effect, grid and watermark settings are omitted
 from stock-backed narration renders; stock assets are never updated or
 replaced by these clip treatments.
@@ -385,7 +429,8 @@ source window.
   `image_motions`, `image_with_text_motions`, `entity_image_motions`,
   `phrase_motion_family`, `date_motion_family`, `animation_contract_version`,
   `animation_directives`, `animation_catalog_digest`,
-  `random_light_leak_on_clip_start`, `max_phrase_overlays`,
+  `random_light_leak_on_clip_start`, `random_light_leak_on_overlay_start`,
+  `max_phrase_overlays`,
   `video_metadata`, `intro`, `outro`) is optional unless its own
   validator says otherwise (`source` is required).
 
@@ -769,7 +814,9 @@ RenderingGen.
 overlay centred on each real video cut (synthetic freeze tails are skipped), so
 half of it plays over the outgoing clip's last frames and half over the
 incoming clip's first frames. The overlay is an insert: the timeline duration
-is unchanged, so no spoken frame moves. Light leaks on image overlays can be selected with an `image` motion
+is unchanged, so no spoken frame moves. `random_light_leak_on_overlay_start:
+true` adds the same certified accent at each overlay item start, so a phrase or
+photo enters on a light leak. Light leaks on image overlays can be selected with an `image` motion
 directive and a `lightleak_*` motion ID. Pair clip-start accents with
 `audio.random_sfx_on_clip_start` for a deterministic random cue at every real
 clip start, or pin a chosen effect per clip with

@@ -9,6 +9,10 @@ func clip(id string, duration int64, transition *Transition) Clip {
 	return Clip{AssetID: id, Path: "/tmp/" + id + ".mp4", DurationMS: duration, TransitionIn: transition}
 }
 
+func clipOut(id string, duration int64, transition *Transition) Clip {
+	return Clip{AssetID: id, Path: "/tmp/" + id + ".mp4", DurationMS: duration, TransitionOut: transition}
+}
+
 // TestPlanMergesOnlyTransitionLinkedClips is the rule the producer asked for:
 // A, B(with transition), C(no transition), D(with transition) becomes two
 // artifacts — [A,B] and [C,D] — never one four-clip artifact and never four
@@ -65,6 +69,50 @@ func TestPlanKeepsUntransitionedClipsSeparate(t *testing.T) {
 		if group.Merged || len(group.ClipIndexes) != 1 {
 			t.Fatalf("group %+v must be a standalone clip", group)
 		}
+	}
+}
+
+// TestPlanHonoursTransitionOut pins the mirror declaration: a clip may own the
+// transition to its NEXT neighbour instead of the neighbour owning its
+// entrance. The resolved group must be identical either way.
+func TestPlanHonoursTransitionOut(t *testing.T) {
+	sequence := Sequence{Clips: []Clip{
+		clipOut("a", 4_000, &Transition{Preset: PresetLightLeakSoft, DurationMS: 200}),
+		clip("b", 5_000, nil),
+	}}
+	plan, err := sequence.Plan()
+	if err != nil {
+		t.Fatalf("plan: %v", err)
+	}
+	if len(plan.Groups) != 1 || !plan.Groups[0].Merged {
+		t.Fatalf("groups = %+v, want one merged artifact", plan.Groups)
+	}
+	if plan.Groups[0].DurationMS != 8_800 {
+		t.Fatalf("merged duration = %d, want 8800", plan.Groups[0].DurationMS)
+	}
+	if len(plan.Groups[0].Transitions) != 1 {
+		t.Fatalf("resolved transitions = %+v, want one", plan.Groups[0].Transitions)
+	}
+	transition := plan.Groups[0].Transitions[0]
+	if transition.Preset != PresetLightLeakSoft || transition.DurationMS != 200 || transition.Leak == nil {
+		t.Fatalf("resolved transition = %+v, want the light-leak program", transition)
+	}
+}
+
+func TestPlanRejectsTransitionOutOnLastClip(t *testing.T) {
+	sequence := Sequence{Clips: []Clip{clip("a", 2_000, nil), clipOut("b", 2_000, &Transition{Preset: PresetFlashWhite})}}
+	_, err := sequence.Plan()
+	if err == nil || !strings.Contains(err.Error(), "no next clip") {
+		t.Fatalf("error = %v", err)
+	}
+}
+
+func TestPlanRejectsBothSidesOfTheSameJoin(t *testing.T) {
+	second := clip("b", 2_000, &Transition{Preset: PresetFlashWhite})
+	sequence := Sequence{Clips: []Clip{clipOut("a", 2_000, &Transition{Preset: PresetWhipLeft}), second}}
+	_, err := sequence.Plan()
+	if err == nil || !strings.Contains(err.Error(), "same join") {
+		t.Fatalf("error = %v", err)
 	}
 }
 
@@ -132,6 +180,7 @@ func TestLocallyExecutableNeverClaimsAnApproximation(t *testing.T) {
 	for _, preset := range []Preset{
 		PresetFlashWhite, PresetWhipLeft, PresetWhipRight, PresetZoomPunch,
 		PresetCrossfadeFast, PresetSqueezeIn, PresetLightLeakSoft, PresetLightLeakHard,
+		PresetWhiteout, PresetLightLeakFilmBurn, PresetLightLeakCornerBurn, PresetLightLeakDoublePass,
 	} {
 		spec, _ := LookupPreset(preset)
 		if !spec.LocallyExecutable() {
@@ -167,6 +216,67 @@ func TestLightLeaksCarryASweepProgram(t *testing.T) {
 		}
 		if leak.Direction != "right" && leak.Direction != "left" {
 			t.Fatalf("%q direction = %q", preset, leak.Direction)
+		}
+	}
+}
+
+// TestWhiteoutCarriesAWhiteWash pins the white transition: it is owned by
+// Chronon's LightLeak kind and the local assembler runs a white sweep, not a
+// silently aliased white flash.
+func TestWhiteoutCarriesAWhiteWash(t *testing.T) {
+	spec, ok := LookupPreset(PresetWhiteout)
+	if !ok || spec.ChrononKind != "LightLeak" || spec.Leak == nil {
+		t.Fatalf("whiteout preset = %+v, want Chronon kind LightLeak with a local wash", spec)
+	}
+	if spec.Leak.Color != "#FFFFFF" || spec.Leak.PeakAlpha != 1 || spec.Leak.BandWidth <= 0 || spec.Leak.Direction != "right" {
+		t.Fatalf("whiteout leak = %+v, want a white sweep at full peak", *spec.Leak)
+	}
+	sequence := Sequence{Clips: []Clip{
+		clipOut("a", 4_000, &Transition{Preset: PresetWhiteout, DurationMS: 200}),
+		clip("b", 4_000, nil),
+	}}
+	plan, err := sequence.Plan()
+	if err != nil {
+		t.Fatalf("plan: %v", err)
+	}
+	transition := plan.Groups[0].Transitions[0]
+	if transition.Leak == nil || *transition.Leak != *spec.Leak {
+		t.Fatalf("resolved leak = %+v, want the preset wash %+v", transition.Leak, *spec.Leak)
+	}
+}
+
+// TestLightLeakLooksCarryTheirGeometry pins the three editorial looks added
+// beside the band presets: each is owned by Chronon's LightLeak kind, declares
+// the geometry the local assembler must draw, and resolves it into the plan.
+func TestLightLeakLooksCarryTheirGeometry(t *testing.T) {
+	cases := []struct {
+		preset Preset
+		shape  LeakShape
+		corner string
+	}{
+		{PresetLightLeakFilmBurn, LeakShapeEdge, ""},
+		{PresetLightLeakCornerBurn, LeakShapeCorner, "top_right"},
+		{PresetLightLeakDoublePass, LeakShapeDouble, ""},
+	}
+	for _, tc := range cases {
+		spec, ok := LookupPreset(tc.preset)
+		if !ok || spec.ChrononKind != "LightLeak" || spec.Leak == nil {
+			t.Fatalf("%q preset = %+v, want Chronon LightLeak with a local program", tc.preset, spec)
+		}
+		if spec.Leak.Shape != tc.shape || spec.Leak.Corner != tc.corner {
+			t.Fatalf("%q leak = %+v, want shape %q corner %q", tc.preset, *spec.Leak, tc.shape, tc.corner)
+		}
+		sequence := Sequence{Clips: []Clip{
+			clipOut("a", 4_000, &Transition{Preset: tc.preset, DurationMS: 200}),
+			clip("b", 4_000, nil),
+		}}
+		plan, err := sequence.Plan()
+		if err != nil {
+			t.Fatalf("%q plan: %v", tc.preset, err)
+		}
+		resolved := plan.Groups[0].Transitions[0].Leak
+		if resolved == nil || *resolved != *spec.Leak {
+			t.Fatalf("%q resolved leak = %+v, want %+v", tc.preset, resolved, *spec.Leak)
 		}
 	}
 }

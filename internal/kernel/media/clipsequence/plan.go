@@ -29,6 +29,10 @@ type Clip struct {
 	// TransitionIn joins this clip to the PREVIOUS one. Nil means a hard cut
 	// and, by the merge rule, the start of a new artifact.
 	TransitionIn *Transition `json:"transition_in,omitempty"`
+	// TransitionOut joins this clip to the NEXT one. It is the mirror of
+	// TransitionIn: either side may declare the same join, but never both.
+	// The last clip cannot declare it (there is no next clip).
+	TransitionOut *Transition `json:"transition_out,omitempty"`
 }
 
 // Sequence is the editorial order of clips.
@@ -126,6 +130,24 @@ func resolveTransition(from, to Clip, transition *Transition) (int64, *LeakSpec,
 	return duration, leak, nil
 }
 
+// joinTransition returns the transition declared for the boundary BEFORE clip
+// i. Either the incoming clip owns it (transition_in) or the outgoing clip
+// does (transition_out); declaring both is ambiguous and fails closed.
+func (s Sequence) joinTransition(i int) (*Transition, error) {
+	if i <= 0 || i >= len(s.Clips) {
+		return nil, nil
+	}
+	incoming := s.Clips[i].TransitionIn
+	outgoing := s.Clips[i-1].TransitionOut
+	if incoming != nil && outgoing != nil {
+		return nil, fmt.Errorf("clips[%d].transition_out and clips[%d].transition_in declare the same join; keep exactly one", i-1, i)
+	}
+	if incoming != nil {
+		return incoming, nil
+	}
+	return outgoing, nil
+}
+
 // Plan validates the sequence and returns the merge decision.
 //
 // The rule is the producer's, applied literally: clip i joins the group of clip
@@ -147,9 +169,16 @@ func (s Sequence) Plan() (Plan, error) {
 	if s.Clips[0].TransitionIn != nil {
 		return Plan{}, fmt.Errorf("clips[0] cannot declare transition_in: there is no previous clip to join")
 	}
+	if s.Clips[len(s.Clips)-1].TransitionOut != nil {
+		return Plan{}, fmt.Errorf("clips[%d] cannot declare transition_out: there is no next clip to join", len(s.Clips)-1)
+	}
 	plan := Plan{Groups: make([]Group, 0, len(s.Clips))}
 	for i, clip := range s.Clips {
-		if i == 0 || clip.TransitionIn == nil {
+		join, err := s.joinTransition(i)
+		if err != nil {
+			return Plan{}, err
+		}
+		if i == 0 || join == nil {
 			plan.Groups = append(plan.Groups, Group{
 				ClipIndexes: []int{i},
 				AssetIDs:    []string{clip.AssetID},
@@ -157,7 +186,7 @@ func (s Sequence) Plan() (Plan, error) {
 			})
 			continue
 		}
-		duration, leak, err := resolveTransition(s.Clips[i-1], clip, clip.TransitionIn)
+		duration, leak, err := resolveTransition(s.Clips[i-1], clip, join)
 		if err != nil {
 			return Plan{}, fmt.Errorf("clips[%d]: %w", i, err)
 		}
@@ -165,7 +194,7 @@ func (s Sequence) Plan() (Plan, error) {
 		group.ClipIndexes = append(group.ClipIndexes, i)
 		group.AssetIDs = append(group.AssetIDs, clip.AssetID)
 		group.Transitions = append(group.Transitions, GroupTransition{
-			Preset:     clip.TransitionIn.Preset,
+			Preset:     join.Preset,
 			DurationMS: duration,
 			Leak:       leak,
 			FromClip:   i - 1,

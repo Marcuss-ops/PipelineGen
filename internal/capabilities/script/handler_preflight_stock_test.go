@@ -35,10 +35,16 @@ func (f fakeStockReader) PreflightStockFacts(_ context.Context, ref StockPreflig
 	return fact, ok, nil
 }
 
-// fakeFolderReader answers the Drive folder port per folder id.
+// fakeFolderReader answers the Drive folder port per folder id. It also
+// implements the pool half of the port: since ticket 03 a folder binding is
+// refused when the pool cannot be verified, so a name-only fixture would turn
+// every folder test into a 422. The default pool is fully certified.
 type fakeFolderReader struct {
-	names map[string]string
-	errs  map[string]error
+	names       map[string]string
+	errs        map[string]error
+	poolFacts   map[string]StockPoolPreflightFact
+	poolErrs    map[string]error
+	poolMissing map[string]bool
 }
 
 func (f fakeFolderReader) PreflightStockFolderName(_ context.Context, folderID string) (string, bool, error) {
@@ -47,6 +53,19 @@ func (f fakeFolderReader) PreflightStockFolderName(_ context.Context, folderID s
 	}
 	name, ok := f.names[folderID]
 	return name, ok, nil
+}
+
+func (f fakeFolderReader) PreflightStockPool(_ context.Context, folderID string) (StockPoolPreflightFact, bool, error) {
+	if err := f.poolErrs[folderID]; err != nil {
+		return StockPoolPreflightFact{}, false, err
+	}
+	if f.poolMissing[folderID] {
+		return StockPoolPreflightFact{}, false, nil
+	}
+	if fact, ok := f.poolFacts[folderID]; ok {
+		return fact, true, nil
+	}
+	return StockPoolPreflightFact{DriveFiles: 1, Certified: 1}, true, nil
 }
 
 func newPreflightRouterWithStock(t *testing.T, assets AssetPreflightReader, stock StockPreflightReader, folders StockFolderPreflightReader) *gin.Engine {

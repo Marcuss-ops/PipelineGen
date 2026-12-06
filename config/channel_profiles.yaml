@@ -25,7 +25,7 @@
 #   subtitles       mode (burn|sidecar) + canonical preset + inline style
 #   watermark       text watermark (position/margin/opacity/style)
 #   overlay_style   phrase/word overlay block: the SAME keys as the published
-#                   overlay_style contract (color, size, shadow, transition_in,
+#                   overlay_style contract (color, size, shadow, transition_in/out,
 #                   font_family, glow_size, glow_color, stroke_size, bullet,
 #                   cursor, image, card_background). It decodes straight into
 #                   the kernel type, so no field is profile-only.

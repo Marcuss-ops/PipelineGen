@@ -48,7 +48,6 @@ func StyleParams(style *scriptpkg.OverlayStyleSpec) map[string]any {
 	applyCardBackground(params, style.CardBackground)
 	applyGlowParams(params, style)
 	applyCursorParams(params, style.Cursor)
-	applyTransitionParams(params, style.TransitionIn)
 	applyImageParams(params, style.Image)
 	applyTextShadowParams(params, style.Shadow)
 	return params
@@ -178,15 +177,50 @@ func applyCursorParams(params map[string]any, cursor *scriptpkg.OverlayCursorSty
 	}
 }
 
-func applyTransitionParams(params map[string]any, transition *scriptpkg.OverlayTransitionSpec) {
-	if transition == nil || strings.TrimSpace(transition.Preset) == "" {
+// ApplyOverlayTransitions projects the run-level entrance/exit onto the
+// renderer's motion windows. RenderingGen reads motion_params.enter_frames and
+// motion_params.exit_frames; a private params.animation block was never
+// consumed, so a payload could select a transition and see no animation at
+// all. An explicit per-item window (animation_directives) is more specific and
+// is preserved.
+func ApplyOverlayTransitions(item *capmodel.OverlayItem, style *scriptpkg.OverlayStyleSpec) {
+	if item == nil || style == nil {
 		return
 	}
-	animation := map[string]any{"preset": transition.Preset}
-	if transition.DurationFrames > 0 {
-		animation["enter"] = map[string]any{"duration_frames": transition.DurationFrames}
+	ApplyOverlayTransitionWindows(&item.MotionParams, style)
+	for i := range item.ImageLayers {
+		ApplyOverlayTransitionWindows(&item.ImageLayers[i].MotionParams, style)
 	}
-	params["animation"] = animation
+}
+
+// ApplyOverlayTransitionWindows writes the run-level windows onto one params
+// map and reports whether it changed anything. An entrance with zero frames
+// keeps the preset's certified default; an explicit zero exit disables the
+// preset's exit, which is how a payload asks for an in-only transition.
+func ApplyOverlayTransitionWindows(params *map[string]any, style *scriptpkg.OverlayStyleSpec) bool {
+	if params == nil || style == nil {
+		return false
+	}
+	changed := applyTransitionWindow(params, style.TransitionIn, "enter_frames", false)
+	changed = applyTransitionWindow(params, style.TransitionOut, "exit_frames", true) || changed
+	return changed
+}
+
+func applyTransitionWindow(params *map[string]any, transition *scriptpkg.OverlayTransitionSpec, key string, explicitZero bool) bool {
+	if transition == nil {
+		return false
+	}
+	if transition.DurationFrames == 0 && !explicitZero {
+		return false
+	}
+	if *params == nil {
+		*params = map[string]any{}
+	}
+	if _, exists := (*params)[key]; exists {
+		return false
+	}
+	(*params)[key] = transition.DurationFrames
+	return true
 }
 
 func applyImageParams(params map[string]any, image *scriptpkg.OverlayImageStyleSpec) {

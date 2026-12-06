@@ -151,6 +151,50 @@ func TestScriptStockFoldersGateDegradesWithoutDriveOrBatchRegistry(t *testing.T)
 	}
 }
 
+// Ticket 03: a pool can reach subfolders, so the gate validates the whole
+// subtree. A nested unindexed file must be named exactly like a root-level one.
+type poolRecursiveListerStub struct {
+	trees map[string][]drive.DriveFileInfo
+	err   error
+}
+
+func (s poolRecursiveListerStub) ListFiles(context.Context, string) ([]drive.DriveFileInfo, error) {
+	return nil, errors.New("single-level listing must not be used when recursion is available")
+}
+
+func (s poolRecursiveListerStub) ListFilesRecursive(_ context.Context, parentID string) ([]drive.DriveFileInfo, error) {
+	if s.err != nil {
+		return nil, s.err
+	}
+	return s.trees[parentID], nil
+}
+
+func TestScriptStockFoldersGateWalksSubfolders(t *testing.T) {
+	gate := scriptStockFoldersGate{
+		// The recursive listing flattens the subtree: both the root file and
+		// the nested one arrive here, which is what the Master can expand.
+		lister: poolRecursiveListerStub{trees: map[string][]drive.DriveFileInfo{
+			"folder-1": {
+				{ID: "drive-1", Name: "one.mp4", MimeType: "video/mp4"},
+				{ID: "drive-2", Name: "archivio.mp4", MimeType: "video/mp4"},
+			},
+		}},
+		registry: poolRegistryStub{saved: map[string]*asset.Asset{
+			"drive-1": certifiedStockAsset("drive-1"),
+		}},
+	}
+	fact, found, err := gate.PreflightStockPool(context.Background(), "folder-1")
+	if err != nil || !found {
+		t.Fatalf("PreflightStockPool = found %v, err %v", found, err)
+	}
+	if fact.DriveFiles != 2 || fact.Certified != 1 || len(fact.Unindexed) != 1 {
+		t.Fatalf("pool fact = %+v, want the nested file validated too", fact)
+	}
+	if got := fact.Unindexed[0]; !strings.Contains(got, "drive-2") || !strings.Contains(got, "archivio.mp4") {
+		t.Fatalf("unindexed entry = %q, want name and Drive id", got)
+	}
+}
+
 func TestScriptStockFoldersGateReportsDriveFailure(t *testing.T) {
 	gate := scriptStockFoldersGate{
 		lister:   poolListerStub{err: errors.New("drive timeout")},

@@ -3,14 +3,12 @@
 from typing import Any, Dict, Optional, Tuple
 
 
-# A long narration can contain dozens of independently synthesized chunks.
-# Three bounded attempts keep the per-chunk false-failure probability low while
-# still failing closed if Edge stays wrong. The old budget of 12 multiplied a
-# DETERMINISTIC mismatch (a cross-locale voice that cannot speak the requested
-# language) by twelve synthesis+ASR passes per chunk; on 2026-12-03 that turned
-# one Italian scene into several minutes of serialized CPU work and starved the
-# whole TTS bridge. Fail fast, then let the provider policy decide.
-MAX_SYNTHESIS_ATTEMPTS = 3
+# Remy can return French for Italian text even when the request carries the
+# explicit Italian SSML locale. Retries are useful for this nondeterministic
+# provider response; the language gate still fails closed if all attempts are
+# wrong. Keep the retry bound explicit so a bad provider response cannot be
+# published as Italian.
+MAX_SYNTHESIS_ATTEMPTS = 12
 
 
 def base_language(value: str) -> str:

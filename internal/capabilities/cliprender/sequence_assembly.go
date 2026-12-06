@@ -65,10 +65,11 @@ func (w *Worker) handleSequence(ctx context.Context, j *job.Job, tools *job.JobE
 	sequence := clipsequence.Sequence{Clips: make([]clipsequence.Clip, len(clips))}
 	for i, clip := range clips {
 		sequence.Clips[i] = clipsequence.Clip{
-			AssetID:      clip.assetID,
-			Path:         clip.path,
-			DurationMS:   clip.durationMS,
-			TransitionIn: clip.transition,
+			AssetID:       clip.assetID,
+			Path:          clip.path,
+			DurationMS:    clip.durationMS,
+			TransitionIn:  clip.transition,
+			TransitionOut: clip.transitionOut,
 		}
 	}
 	plan, err := sequence.Plan()

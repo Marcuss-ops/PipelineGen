@@ -30,6 +30,71 @@ func (u *Uploader) ListFiles(ctx context.Context, parentID string) ([]DriveFileI
 	return u.listAllFiles(ctx, parentID, false)
 }
 
+// ListFilesRecursive lists every non-trashed file below a folder, including
+// the contents of its subfolders. The stock-pool preflight must validate the
+// SAME set the remote expansion can select: a single-level listing left whole
+// subfolders unverified (2026-12-06, ticket 03).
+//
+// The walk is bounded: at most maxRecursiveFolders folders and
+// maxRecursiveDepth levels. A folder is visited once by id, so a Drive cycle
+// cannot loop, and a repeated folder id is listed only once. Files are
+// de-duplicated by id.
+const (
+	maxRecursiveFolders = 500
+	maxRecursiveDepth   = 8
+)
+
+func (u *Uploader) ListFilesRecursive(ctx context.Context, parentID string) ([]DriveFileInfo, error) {
+	type pending struct {
+		id    string
+		depth int
+	}
+	queue := []pending{{id: parentID}}
+	visited := make(map[string]struct{})
+	seenFiles := make(map[string]struct{})
+	files := make([]DriveFileInfo, 0, 64)
+	for len(queue) > 0 {
+		current := queue[0]
+		queue = queue[1:]
+		if current.id == "" {
+			continue
+		}
+		if _, seen := visited[current.id]; seen {
+			continue
+		}
+		visited[current.id] = struct{}{}
+		if len(visited) > maxRecursiveFolders {
+			return nil, fmt.Errorf("list Drive subtree for %s: more than %d folders", parentID, maxRecursiveFolders)
+		}
+		children, err := u.listAllFiles(ctx, current.id, false)
+		if err != nil {
+			return nil, err
+		}
+		for _, child := range children {
+			if isDriveFolder(child) {
+				if current.depth+1 >= maxRecursiveDepth {
+					return nil, fmt.Errorf("list Drive subtree for %s: folder nesting exceeds %d levels at %s", parentID, maxRecursiveDepth, child.ID)
+				}
+				queue = append(queue, pending{id: child.ID, depth: current.depth + 1})
+				continue
+			}
+			if child.ID == "" {
+				continue
+			}
+			if _, seen := seenFiles[child.ID]; seen {
+				continue
+			}
+			seenFiles[child.ID] = struct{}{}
+			files = append(files, child)
+		}
+	}
+	return files, nil
+}
+
+func isDriveFolder(file DriveFileInfo) bool {
+	return file.MimeType == "application/vnd.google-apps.folder"
+}
+
 // ListFilesWithAppProperties lists a folder's non-trashed files INCLUDING their
 // appProperties. Kept separate from ListFiles (which has a long-standing field
 // projection) so the extra Drive payload is only paid by callers that need the

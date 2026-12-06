@@ -233,20 +233,51 @@ func hexComponent(hex string, offset int) (int, error) {
 	return value, nil
 }
 
-// leakAlphaExpression is the geq alpha of the sweep band: a diagonal Gaussian
-// centred at a point that travels across the frame for the plate's duration,
-// faded in and out with a half sine so the leak never starts or stops on a step.
-// X, Y, W, H and T are geq's frame variables (T is plate-relative seconds).
+// leakCorner returns the normalised anchor of the corner shape. Empty is the
+// documented top-right default.
+func leakCorner(corner string) (x, y string, ok bool) {
+	switch corner {
+	case "", "top_right":
+		return "1", "0", true
+	case "top_left":
+		return "0", "0", true
+	case "bottom_left":
+		return "0", "1", true
+	case "bottom_right":
+		return "1", "1", true
+	default:
+		return "", "", false
+	}
+}
+
+// leakAlphaExpression is the geq alpha of the leak program. Every shape is a
+// Gaussian envelope modulated by a half sine, so the leak never starts or stops
+// on a step. X, Y, W, H and T are geq's frame variables (T is plate-relative
+// seconds).
 func leakAlphaExpression(leak clipsequence.LeakSpec, seconds float64) string {
 	duration := strconv.FormatFloat(seconds, 'f', 3, 64)
 	peak := strconv.FormatFloat(leak.PeakAlpha, 'f', 3, 64)
 	band := strconv.FormatFloat(leak.BandWidth, 'f', 3, 64)
-	coord := "((X/W+Y/H)/2)"
-	if leak.Direction == "left" {
-		coord = "((1-X/W+Y/H)/2)"
+	switch leak.Shape {
+	case clipsequence.LeakShapeCorner:
+		x, y, _ := leakCorner(leak.Corner)
+		return fmt.Sprintf("255*%s*exp(-pow((sqrt(pow(X/W-%s,2)+pow(Y/H-%s,2))-(T/%s*0.85+0.05))/%s,2))*sin(PI*T/%s)",
+			peak, x, y, duration, band, duration)
+	case clipsequence.LeakShapeDouble:
+		position := "(T/" + duration + "*2.4-1.2)"
+		return fmt.Sprintf("min(255,255*%s*(exp(-pow((X/W-%s)/%s,2))+exp(-pow((X/W+%s)/%s,2)))*sin(PI*T/%s))",
+			peak, position, band, position, band, duration)
+	case clipsequence.LeakShapeEdge:
+		return fmt.Sprintf("min(255,255*%s*(exp(-pow((X/W-T/%s)/%s,2))+exp(-pow((X/W-(1-T/%s))/%s,2)))*sin(PI*T/%s))",
+			peak, duration, band, duration, band, duration)
+	default:
+		coord := "((X/W+Y/H)/2)"
+		if leak.Direction == "left" {
+			coord = "((1-X/W+Y/H)/2)"
+		}
+		return fmt.Sprintf("255*%s*exp(-pow((%s-(T/%s*1.4-0.2))/%s,2))*sin(PI*T/%s)",
+			peak, coord, duration, band, duration)
 	}
-	return fmt.Sprintf("255*%s*exp(-pow((%s-(T/%s*1.4-0.2))/%s,2))*sin(PI*T/%s)",
-		peak, coord, duration, band, duration)
 }
 
 // leakFilters builds the light-leak program for one join: a fast dissolve under
@@ -268,6 +299,16 @@ func leakFilters(baseLabel, incomingLabel, outLabel string, index int, preset cl
 	}
 	if leak.Direction != "right" && leak.Direction != "left" {
 		return nil, fmt.Errorf("clipmerge: light-leak direction %q must be right or left", leak.Direction)
+	}
+	switch leak.Shape {
+	case "", clipsequence.LeakShapeBand:
+	case clipsequence.LeakShapeCorner:
+		if _, _, ok := leakCorner(leak.Corner); !ok {
+			return nil, fmt.Errorf("clipmerge: light-leak corner %q is not top_left, top_right, bottom_left or bottom_right", leak.Corner)
+		}
+	case clipsequence.LeakShapeEdge, clipsequence.LeakShapeDouble:
+	default:
+		return nil, fmt.Errorf("clipmerge: light-leak shape %q must be band, edge, corner or double", leak.Shape)
 	}
 	r, err := hexComponent(leak.Color, 1)
 	if err != nil {

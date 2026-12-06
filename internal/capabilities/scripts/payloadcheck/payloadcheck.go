@@ -74,6 +74,7 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 			ref = fmt.Sprintf("items[%d]", i)
 		}
 		out = append(out, segmentBudgetFindings(ref, item.Model, item.ScriptParams.Segments, true)...)
+		out = append(out, stockBindingErrors(item, ref)...)
 	}
 	return out
 }

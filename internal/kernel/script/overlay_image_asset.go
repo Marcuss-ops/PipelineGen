@@ -33,9 +33,9 @@ type OverlayImageAsset struct {
 // optional: omitted keeps the certified 250 ms editorial cue; a value longer
 // than the image's visible window is clamped by the planner.
 type OverlayImageSoundEffect struct {
-	AssetID    string   `json:"asset_id"`
-	GainDB     *float64 `json:"gain_db,omitempty"`
-	DurationMS *int64   `json:"duration_ms,omitempty"`
+	AssetID    string   `json:"asset_id" yaml:"asset_id"`
+	GainDB     *float64 `json:"gain_db,omitempty" yaml:"gain_db,omitempty"`
+	DurationMS *int64   `json:"duration_ms,omitempty" yaml:"duration_ms,omitempty"`
 }
 
 // Validate checks the cue before it reaches the audio asset resolver. The

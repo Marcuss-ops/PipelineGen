@@ -285,13 +285,20 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 	if canvas.Style != nil {
 		imageStyle = canvas.Style.Image
 	}
-	if len(runStyle) == 0 && len(bulletStyle) == 0 && len(pins) == 0 && imageStyle == nil {
+	var transitions *scriptpkg.OverlayStyleSpec
+	if canvas.Style != nil && (canvas.Style.TransitionIn != nil || canvas.Style.TransitionOut != nil) {
+		transitions = canvas.Style
+	}
+	if len(runStyle) == 0 && len(bulletStyle) == 0 && len(pins) == 0 && imageStyle == nil && transitions == nil {
 		return
 	}
 	for i := range items {
 		item := &items[i]
 		if item.Map != nil {
 			continue
+		}
+		if transitions != nil {
+			capabilityoverlay.ApplyOverlayTransitions(item, transitions)
 		}
 		if imageStyle != nil && isImageOverlayItem(*item) {
 			applyOverlayImageStyle(item, imageStyle)
@@ -300,6 +307,12 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 			changed := false
 			for n := range segments {
 				segment := &segments[n]
+				// Chains lower one layer per segment, so the entrance/exit
+				// windows belong on each segment rather than on the container
+				// item the renderer never draws directly.
+				if capabilityoverlay.ApplyOverlayTransitionWindows(&segment.MotionParams, transitions) {
+					changed = true
+				}
 				// Chains carry no item-level asset refs (each photo lives in its
 				// own segment), so the image frame and backdrop must be projected
 				// onto the segment params. Without this a chain never received

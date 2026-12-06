@@ -153,17 +153,11 @@ func (p Profile) validateOverlayStyle() error {
 	if o.Shadow != nil && len(o.Shadow.Offset) != 0 && len(o.Shadow.Offset) != 2 {
 		return fmt.Errorf("overlay_style.shadow.offset must be [x,y]")
 	}
-	if o.TransitionIn != nil && strings.TrimSpace(o.TransitionIn.Preset) == "" {
-		return fmt.Errorf("overlay_style.transition_in requires a preset")
-	}
-	if o.TransitionIn != nil && o.TransitionIn.DurationFrames < 0 {
-		return fmt.Errorf("overlay_style.transition_in.duration_frames is negative")
-	}
 	// The canonical validator owns every field bound (font families, bullet,
-	// plate, cursor, image, glow, stroke, size), so a profile and a caller
-	// payload are rejected by one rule set. The checks above cover only the
-	// three profile-side rules the run-level contract does not state: RGBA
-	// arity, shadow offset arity and the required entry preset.
+	// plate, cursor, image, glow, stroke, size, transitions and their SFX), so
+	// a profile and a caller payload are rejected by one rule set. The checks
+	// above cover only the profile-side rules the run-level contract does not
+	// state: RGBA arity and shadow offset arity.
 	return o.Validate()
 }
 

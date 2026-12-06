@@ -61,10 +61,11 @@ const (
 // decodes into this type directly, so a field added here is immediately
 // addressable from a profile and the two shapes cannot drift.
 type OverlayStyleSpec struct {
-	Shadow       *OverlayShadowSpec     `json:"shadow,omitempty" yaml:"shadow,omitempty"`
-	Color        []float64              `json:"color,omitempty" yaml:"color,omitempty"`
-	Size         *OverlaySizeSpec       `json:"size,omitempty" yaml:"size,omitempty"`
-	TransitionIn *OverlayTransitionSpec `json:"transition_in,omitempty" yaml:"transition_in,omitempty"`
+	Shadow        *OverlayShadowSpec     `json:"shadow,omitempty" yaml:"shadow,omitempty"`
+	Color         []float64              `json:"color,omitempty" yaml:"color,omitempty"`
+	Size          *OverlaySizeSpec       `json:"size,omitempty" yaml:"size,omitempty"`
+	TransitionIn  *OverlayTransitionSpec `json:"transition_in,omitempty" yaml:"transition_in,omitempty"`
+	TransitionOut *OverlayTransitionSpec `json:"transition_out,omitempty" yaml:"transition_out,omitempty"`
 	// FontFamily is one of RenderingGen's bundled text families. Empty keeps
 	// the preset font. Runtime IDs are intentionally closed and path-free.
 	FontFamily string `json:"font_family,omitempty" yaml:"font_family,omitempty"`
@@ -334,6 +335,12 @@ func (s *OverlayStyleSpec) Validate() error {
 	}
 	if s.Size != nil && s.Size.FontSize != nil && (math.IsNaN(*s.Size.FontSize) || math.IsInf(*s.Size.FontSize, 0) || *s.Size.FontSize <= 0 || *s.Size.FontSize > 512) {
 		return fmt.Errorf("overlay_style.size.font_size must be greater than 0 and at most 512 pixels")
+	}
+	if err := s.TransitionIn.validate("overlay_style.transition_in"); err != nil {
+		return err
+	}
+	if err := s.TransitionOut.validate("overlay_style.transition_out"); err != nil {
+		return err
 	}
 	if err := s.Cursor.validate(); err != nil {
 		return err
@@ -719,7 +726,32 @@ type OverlaySizeSpec struct {
 	FontSize *float64 `json:"font_size,omitempty" yaml:"font_size,omitempty"`
 }
 
+// OverlayTransitionSpec is the run-level entrance or exit of every overlay
+// item. DurationFrames is the renderer's motion window (enter_frames /
+// exit_frames, bounded to 0..240); zero keeps the preset's entrance default,
+// while an explicit zero exit disables the preset's exit. SoundEffect attaches
+// a caller-chosen cue to the same edge and is mixed into the master audio, so
+// the selection is audible instead of being a visual-only decoration.
 type OverlayTransitionSpec struct {
-	Preset         string `json:"preset" yaml:"preset"`
-	DurationFrames int    `json:"duration_frames,omitempty" yaml:"duration_frames,omitempty"`
+	Preset         string                   `json:"preset" yaml:"preset"`
+	DurationFrames int                      `json:"duration_frames,omitempty" yaml:"duration_frames,omitempty"`
+	SoundEffect    *OverlayImageSoundEffect `json:"sound_effect,omitempty" yaml:"sound_effect,omitempty"`
+}
+
+func (t *OverlayTransitionSpec) validate(prefix string) error {
+	if t == nil {
+		return nil
+	}
+	if strings.TrimSpace(t.Preset) == "" {
+		return fmt.Errorf("%s.preset is required", prefix)
+	}
+	if t.DurationFrames < 0 || t.DurationFrames > 240 {
+		return fmt.Errorf("%s.duration_frames must be between 0 and 240", prefix)
+	}
+	if t.SoundEffect != nil {
+		if err := t.SoundEffect.Validate(); err != nil {
+			return fmt.Errorf("%s: %w", prefix, err)
+		}
+	}
+	return nil
 }

@@ -28,6 +28,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"math"
+	"sort"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/texttracks"
@@ -93,6 +94,31 @@ func marshalStyle(in *scriptpkg.VideoVisualStyleSpec) *styleBlock {
 			Preset:     in.TransitionIn.Preset,
 			DurationMS: in.TransitionIn.DurationMS,
 		}
+	}
+	if in.Background != nil {
+		background := &backgroundBlock{
+			Color:   in.Background.Color,
+			Padding: append([]float64(nil), in.Background.Padding...),
+		}
+		if background.Color == "" {
+			background.Color = scriptpkg.DefaultVideoTextBackgroundColor
+		}
+		if in.Background.Opacity != nil {
+			opacity := *in.Background.Opacity
+			background.Opacity = &opacity
+		} else {
+			opacity := scriptpkg.DefaultVideoTextBackgroundOpacity
+			background.Opacity = &opacity
+		}
+		if in.Background.Radius != nil {
+			background.Radius = *in.Background.Radius
+		} else {
+			background.Radius = scriptpkg.DefaultVideoTextBackgroundRadius
+		}
+		if len(background.Padding) == 0 {
+			background.Padding = scriptpkg.DefaultVideoTextBackgroundPadding()
+		}
+		out.Background = background
 	}
 	return out
 }
@@ -290,7 +316,10 @@ func mapClipPlanToOverlayPlan(plan cliprender.ClipRenderPlanV1, includeAudio boo
 		// family name let the worker pick the first materialized .ttf, so a
 		// requested "Inter"/"Anton"/"Poppins" produced an arbitrary face.
 		if plan.Subtitles.Mode == cliprender.SubtitlesModeBurn {
-			fontID := fontAssetID(plan.Subtitles.Style)
+			fontID, fontErr := fontAssetID(plan.Subtitles.Style)
+			if fontErr != nil {
+				return nil, fmt.Errorf("clip plan mapper: subtitle font: %w", fontErr)
+			}
 			font, fontErr := ResolveFontAsset(fontID)
 			if fontErr != nil {
 				return nil, fmt.Errorf("clip plan mapper: subtitle font %q: %w", fontID, fontErr)
@@ -341,11 +370,15 @@ func mapClipPlanToOverlayPlan(plan cliprender.ClipRenderPlanV1, includeAudio boo
 			}}
 		}
 		if wm.Text != "" && len(wm.AssetRefs) == 0 {
-			font, err := watermarkFontAssetForStyle(plan.Watermark.Style)
+			fontID, fontErr := fontAssetID(plan.Watermark.Style)
+			if fontErr != nil {
+				return nil, fmt.Errorf("clip plan mapper: watermark font: %w", fontErr)
+			}
+			font, err := ResolveFontAsset(fontID)
 			if err != nil {
 				return nil, fmt.Errorf("clip plan mapper: watermark font: %w", err)
 			}
-			wm.FontRef = &overlayAssetRef{AssetID: fontAssetID(plan.Watermark.Style), SHA256: font.Hash, URL: font.LogicalPath, MediaType: "font/ttf"}
+			wm.FontRef = &overlayAssetRef{AssetID: fontID, SHA256: font.Hash, URL: font.LogicalPath, MediaType: "font/ttf"}
 		}
 		op.Watermark = wm
 	}
@@ -442,12 +475,15 @@ func watermarkFontAsset() (assetRef, error) {
 
 // fontAssetByFamily is the SINGLE mapping from the payload's font family to a
 // registered font asset. Only families with a checked-in asset are listed: a
-// miss falls back to the canonical default instead of shipping a typography
-// the renderer cannot resolve (which would burn an empty glyph run).
+// miss is rejected instead of rendering a typography the payload did not ask
+// for or shipping a face the renderer cannot resolve.
 var fontAssetByFamily = map[string]string{
 	"poppins":                 FontPoppinsBold,
+	"poppins bold":            FontPoppinsBold,
 	"montserrat":              FontMontserratBold,
+	"montserrat bold":         FontMontserratBold,
 	"inter":                   FontInter,
+	"inter bold":              FontInterBold,
 	"manrope":                 FontManrope,
 	"dm sans":                 FontDMSans,
 	"dmsans":                  FontDMSans,
@@ -467,24 +503,54 @@ var fontAssetByFamily = map[string]string{
 	"dm serif display italic": FontDMSerifDisplayItalic,
 	"sf pro display":          FontSFProDisplay,
 	"dejavu sans":             FontDejaVuSans,
+	"oswald":                  FontOswald,
+	"abril fatface":           FontAbrilFatface,
+	// Legacy subtitle presets name faces whose .ttf is not bundled. The mapper
+	// has always rendered them with Montserrat; keep that projection explicit
+	// so a genuinely unknown family is rejected instead of silently matching
+	// the fallback.
+	"impact":     FontMontserratBold,
+	"anton":      FontMontserratBold,
+	"bebas":      FontMontserratBold,
+	"bebas neue": FontMontserratBold,
+	"roboto":     FontMontserratBold,
 }
 
-func fontAssetID(style *scriptpkg.VideoVisualStyleSpec) string {
-	if style == nil {
-		return FontMontserratBold
+// normalizeFontFamilyName folds the separators payloads use for the same face
+// (`inter_bold`, `inter-bold`, `Inter Bold`) onto one lookup key.
+func normalizeFontFamilyName(family string) string {
+	folded := strings.ToLower(strings.TrimSpace(family))
+	folded = strings.NewReplacer("_", " ", "-", " ").Replace(folded)
+	return strings.Join(strings.Fields(folded), " ")
+}
+
+func fontAssetID(style *scriptpkg.VideoVisualStyleSpec) (string, error) {
+	if style == nil || strings.TrimSpace(style.Font) == "" {
+		return FontMontserratBold, nil
 	}
-	family := strings.ToLower(strings.TrimSpace(style.Font))
+	family := normalizeFontFamilyName(style.Font)
 	if id, ok := fontAssetByFamily[family]; ok {
-		return id
+		return id, nil
 	}
+	// A legacy caller may append a suffix to a known Poppins style id. This is
+	// still an explicit family match, not a catch-all fallback.
 	if strings.Contains(family, "poppins") {
-		return FontPoppinsBold
+		return FontPoppinsBold, nil
 	}
-	return FontMontserratBold
+	families := make([]string, 0, len(fontAssetByFamily))
+	for name := range fontAssetByFamily {
+		families = append(families, name)
+	}
+	sort.Strings(families)
+	return "", fmt.Errorf("unsupported clip font family %q (supported: %s)", style.Font, strings.Join(families, ", "))
 }
 
 func watermarkFontAssetForStyle(style *scriptpkg.VideoVisualStyleSpec) (assetRef, error) {
-	return ResolveFontAsset(fontAssetID(style))
+	id, err := fontAssetID(style)
+	if err != nil {
+		return assetRef{}, err
+	}
+	return ResolveFontAsset(id)
 }
 
 func poppinsFontAsset() (assetRef, error) {

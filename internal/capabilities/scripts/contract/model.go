@@ -275,6 +275,14 @@ type GenerateRequest struct {
 	Outro *scriptpkg.FixedSection `json:"outro,omitempty"`
 }
 
+// Scene nararation provenance values. Empty is a legacy scene whose text was
+// generated before the field existed.
+const (
+	SceneTextSourceGenerated        = "generated"
+	SceneTextSourceVerbatim         = "source_text_verbatim"
+	SceneTextSourceGeneratedTrimmed = "generated_trimmed"
+)
+
 // Scene represents a single scene within the generated output.
 // Each scene has a deterministic ID, an ordered index, an optional
 // clip reference, generated text per language, and an optional
@@ -292,9 +300,14 @@ type Scene struct {
 	Clips             []*ClipReference                               `json:"clips,omitempty"`
 	// Stock preserves the caller-selected stock binding alongside Clip for
 	// mixed media scenes.
-	Stock     *scriptpkg.StockBinding     `json:"stock,omitempty"`
-	Text      map[Language]string         `json:"text"`
-	Voiceover map[Language]AudioReference `json:"voiceover,omitempty"`
+	Stock *scriptpkg.StockBinding `json:"stock,omitempty"`
+	// TextSource records where the scene narration came from. A payload can
+	// declare a model while the operator supplied the text through
+	// source_text_verbatim; without this field a durable result cannot tell the
+	// two apart (2026-12-06, ticket 01).
+	TextSource string                      `json:"text_source,omitempty"`
+	Text       map[Language]string         `json:"text"`
+	Voiceover  map[Language]AudioReference `json:"voiceover,omitempty"`
 
 	// ExecutionMode is the canonical authorization boundary shared with
 	// SpecScene. Empty is generated for backward compatibility.

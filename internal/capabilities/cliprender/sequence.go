@@ -66,6 +66,10 @@ type SequenceClip struct {
 	DurationMS int64 `json:"duration_ms,omitempty"`
 	// TransitionIn joins this clip to the previous one. Nil is a hard cut.
 	TransitionIn *clipsequence.Transition `json:"transition_in,omitempty"`
+	// TransitionOut joins this clip to the next one. It mirrors transition_in:
+	// either side may declare the join, but not both. The last clip cannot
+	// declare it.
+	TransitionOut *clipsequence.Transition `json:"transition_out,omitempty"`
 }
 
 // SequenceOutput is where and how the merged artifacts are encoded.

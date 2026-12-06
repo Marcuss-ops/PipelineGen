@@ -107,21 +107,36 @@ func TestScriptPreflightRejectsStockPoolWithoutAnyCertifiedAsset(t *testing.T) {
 	}
 }
 
-func TestScriptPreflightWarnsWhenStockPoolIsUnverifiable(t *testing.T) {
-	// A Drive/registry outage degrades to a warning: the route never invents a
-	// green pool, and never turns an infrastructure failure into a refusal.
+// Ticket 03: an unverifiable pool is not a green pool. The run that cost 49
+// renders had preflight ok=true while the Master bridge could not resolve the
+// chosen file, so an outage or a missing reader now refuses the submit.
+func TestScriptPreflightRejectsUnverifiableStockPool(t *testing.T) {
 	folders := fakePoolFolderReader{
 		names: map[string]string{"1augiasOnlyFolderId001": "De Gennaro - Gratteri"},
 		errs:  map[string]error{"1augiasOnlyFolderId001": errors.New("drive timeout")},
 	}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, fakeStockReader{}, folders), preflightR12Payload)
-	if rec.Code != http.StatusOK {
+	if rec.Code != http.StatusUnprocessableEntity {
 		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
-	for _, want := range []string{`"ok":true`, "pool stock 1augiasOnlyFolderId001 non verificabile", "drive timeout"} {
+	for _, want := range []string{`"ok":false`, "pool stock 1augiasOnlyFolderId001 non verificabile", "drive timeout"} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)
 		}
+	}
+}
+
+func TestScriptPreflightRejectsStockPoolWhenReaderIsMissing(t *testing.T) {
+	folders := fakePoolFolderReader{
+		names:   map[string]string{"1augiasOnlyFolderId001": "De Gennaro - Gratteri"},
+		missing: map[string]bool{"1augiasOnlyFolderId001": true},
+	}
+	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, fakeStockReader{}, folders), preflightR12Payload)
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	if !strings.Contains(rec.Body.String(), "non verificabile") {
+		t.Fatalf("body does not name the unverified pool: %s", rec.Body.String())
 	}
 }

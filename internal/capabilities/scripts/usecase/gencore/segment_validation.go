@@ -416,6 +416,26 @@ func (e *Engine) generateSegment(
 		if len(candidate) == 1 {
 			draft = candidate[0]
 			actualWords = textutil.CountWords(draft)
+			// Deterministic overshoot correction. A small model systematically
+			// overshoots a narrow explicit maximum and reprints the same length
+			// on every repair, so one trim here is worth more than three
+			// identical prompts (2026-12-06, ticket 01). A draft whose required
+			// facts cannot survive the trim is left untouched for the bounded
+			// repair ladder.
+			if budget.Max > 0 && actualWords > budget.Max {
+				if trimmed, changed := trimSegmentTextToMax(candidate[0], budget.Max, segment.Anchors()); changed {
+					candidate[0] = trimmed
+					draft = trimmed
+					actualWords = textutil.CountWords(trimmed)
+					observability.ScriptFallbackUsedTotal.WithLabelValues("segment_trimmed_to_max").Inc()
+					if e.log != nil {
+						e.log.Debug("segment trimmed to explicit maximum",
+							zap.String("segment_id", segmentIdentity(segment, index)),
+							zap.Int("max_words", budget.Max),
+							zap.Int("actual_words", actualWords))
+					}
+				}
+			}
 			acceptedText = candidate[0]
 			lastCandidate = candidate[0]
 			lastWords = actualWords

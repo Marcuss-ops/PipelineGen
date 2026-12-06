@@ -131,6 +131,50 @@ func TestMergeFusesOnlyTransitionLinkedGroups(t *testing.T) {
 	}
 }
 
+// TestMergeHonoursTransitionOut is the end-to-end mirror of the incoming
+// declaration: the OUTGOING clip owns the join (transition_out) and the next
+// clip declares nothing. The merged artifact must have the same shape as the
+// transition_in case: one group, one overlap, video+audio preserved.
+func TestMergeHonoursTransitionOut(t *testing.T) {
+	requireFFmpeg(t)
+	dir := t.TempDir()
+	a := synthClip(t, dir, "a", "red", 1.0)
+	b := synthClip(t, dir, "b", "blue", 1.0)
+	sequence := clipsequence.Sequence{Clips: []clipsequence.Clip{
+		{AssetID: "a", Path: a, DurationMS: 1_000, TransitionOut: &clipsequence.Transition{Preset: clipsequence.PresetFlashWhite, DurationMS: 200}},
+		{AssetID: "b", Path: b, DurationMS: 1_000},
+	}}
+	plan, err := sequence.Plan()
+	if err != nil {
+		t.Fatalf("plan: %v", err)
+	}
+	if len(plan.Groups) != 1 || !plan.Groups[0].Merged {
+		t.Fatalf("groups = %+v, want one merged artifact", plan.Groups)
+	}
+	if len(plan.Groups[0].Transitions) != 1 {
+		t.Fatalf("resolved transitions = %+v, want one", plan.Groups[0].Transitions)
+	}
+	transition := plan.Groups[0].Transitions[0]
+	if transition.Preset != clipsequence.PresetFlashWhite || transition.DurationMS != 200 || transition.FromClip != 0 || transition.ToClip != 1 {
+		t.Fatalf("resolved transition = %+v, want flash_white 200ms from clip 0 to 1", transition)
+	}
+
+	artifacts, err := Merge(context.Background(), sequence, plan, Options{OutputDir: filepath.Join(dir, "out"), Encoder: testEncoder()})
+	if err != nil {
+		t.Fatalf("merge: %v", err)
+	}
+	if len(artifacts) != 1 || !artifacts[0].Merged {
+		t.Fatalf("artifacts = %+v, want one merged artifact", artifacts)
+	}
+	// 1.0s + 1.0s - 0.2s overlap = 1.8s
+	if got := probeSeconds(t, artifacts[0].Path); got < 1.6 || got > 2.0 {
+		t.Fatalf("transition_out merged duration = %.2fs, want ~1.8s", got)
+	}
+	if streams := probeStreams(t, artifacts[0].Path); len(streams) != 2 {
+		t.Fatalf("merged streams = %v, want video+audio", streams)
+	}
+}
+
 // TestMergeChainsMoreThanTwoClips exercises the second join: after the first
 // xfade the offset is measured on the already-shortened output, so a wrong
 // running length would truncate or freeze the third clip.
@@ -260,6 +304,199 @@ func TestMergeRendersLightLeakJoin(t *testing.T) {
 	plainLuma := frameLuma(t, plainArtifacts[0].Path, 0.9)
 	if leakLuma <= plainLuma+30 {
 		t.Fatalf("light leak luma = %.1f vs plain dissolve %.1f: the band did not reach the frame", leakLuma, plainLuma)
+	}
+}
+
+// TestMergeRendersTransitionOutLightLeak is the outbound mirror of the leak
+// test: the OUTGOING clip owns the join (transition_out) with the light-leak
+// preset, the next clip declares nothing, and the band must still be generated
+// over the overlap. It also pins the ownership split: the look is Chronon's
+// LightLeak kind, while the local assembler runs the sweep program the plan
+// resolved instead of substituting a plain dissolve.
+func TestMergeRendersTransitionOutLightLeak(t *testing.T) {
+	requireFFmpeg(t)
+	dir := t.TempDir()
+	a := synthClip(t, dir, "a", "navy", 1.0)
+	b := synthClip(t, dir, "b", "navy", 1.0)
+	spec, ok := clipsequence.LookupPreset(clipsequence.PresetLightLeakHard)
+	if !ok || spec.ChrononKind != "LightLeak" || spec.Leak == nil {
+		t.Fatalf("light_leak_hard preset = %+v, want Chronon kind LightLeak and a local sweep program", spec)
+	}
+	sequence := clipsequence.Sequence{Clips: []clipsequence.Clip{
+		{AssetID: "a", Path: a, DurationMS: 1_000, TransitionOut: &clipsequence.Transition{Preset: clipsequence.PresetLightLeakHard, DurationMS: 200}},
+		{AssetID: "b", Path: b, DurationMS: 1_000},
+	}}
+	plan, err := sequence.Plan()
+	if err != nil {
+		t.Fatalf("plan: %v", err)
+	}
+	if len(plan.Groups) != 1 || !plan.Groups[0].Merged {
+		t.Fatalf("groups = %+v, want one merged artifact", plan.Groups)
+	}
+	if len(plan.Groups[0].Transitions) != 1 {
+		t.Fatalf("resolved transitions = %+v, want one", plan.Groups[0].Transitions)
+	}
+	transition := plan.Groups[0].Transitions[0]
+	if transition.Preset != clipsequence.PresetLightLeakHard || transition.FromClip != 0 || transition.ToClip != 1 {
+		t.Fatalf("resolved transition = %+v, want light_leak_hard 200ms from clip 0 to 1", transition)
+	}
+	if transition.Leak == nil || *transition.Leak != *spec.Leak {
+		t.Fatalf("resolved leak = %+v, want the preset's sweep program %+v", transition.Leak, spec.Leak)
+	}
+
+	artifacts, err := Merge(context.Background(), sequence, plan, Options{OutputDir: filepath.Join(dir, "leak"), Encoder: testEncoder()})
+	if err != nil {
+		t.Fatalf("merge: %v", err)
+	}
+	if len(artifacts) != 1 || !artifacts[0].Merged {
+		t.Fatalf("artifacts = %+v, want one merged artifact", artifacts)
+	}
+	// 1.0s + 1.0s - 0.2s overlap = 1.8s
+	if got := probeSeconds(t, artifacts[0].Path); got < 1.6 || got > 2.0 {
+		t.Fatalf("transition_out light-leak duration = %.2fs, want ~1.8s", got)
+	}
+	if streams := probeStreams(t, artifacts[0].Path); len(streams) != 2 {
+		t.Fatalf("merged streams = %v, want video+audio", streams)
+	}
+
+	// Same join declared as a plain dissolve: the difference at the middle of
+	// the overlap is exactly what the generated leak band adds.
+	plain := clipsequence.Sequence{Clips: []clipsequence.Clip{
+		{AssetID: "a", Path: a, DurationMS: 1_000, TransitionOut: &clipsequence.Transition{Preset: clipsequence.PresetCrossfadeFast, DurationMS: 200}},
+		{AssetID: "b", Path: b, DurationMS: 1_000},
+	}}
+	plainPlan, err := plain.Plan()
+	if err != nil {
+		t.Fatalf("plain plan: %v", err)
+	}
+	plainArtifacts, err := Merge(context.Background(), plain, plainPlan, Options{OutputDir: filepath.Join(dir, "plain"), Encoder: testEncoder()})
+	if err != nil {
+		t.Fatalf("plain merge: %v", err)
+	}
+	leakLuma := frameLuma(t, artifacts[0].Path, 0.9)
+	plainLuma := frameLuma(t, plainArtifacts[0].Path, 0.9)
+	if leakLuma <= plainLuma+30 {
+		t.Fatalf("transition_out light leak luma = %.1f vs plain dissolve %.1f: the band did not reach the frame", leakLuma, plainLuma)
+	}
+}
+
+// TestMergeRendersTransitionOutWhiteout is the white transition end to end:
+// the outgoing clip declares whiteout, Chronon's LightLeak kind owns the look,
+// and the local assembler must generate the white wash rather than a plain
+// dissolve. Dark inputs make the added light the only source of brightness.
+func TestMergeRendersTransitionOutWhiteout(t *testing.T) {
+	requireFFmpeg(t)
+	dir := t.TempDir()
+	a := synthClip(t, dir, "a", "navy", 1.0)
+	b := synthClip(t, dir, "b", "navy", 1.0)
+	spec, ok := clipsequence.LookupPreset(clipsequence.PresetWhiteout)
+	if !ok || spec.ChrononKind != "LightLeak" || spec.Leak == nil || spec.Leak.Color != "#FFFFFF" {
+		t.Fatalf("whiteout preset = %+v, want Chronon LightLeak with a white wash", spec)
+	}
+	sequence := clipsequence.Sequence{Clips: []clipsequence.Clip{
+		{AssetID: "a", Path: a, DurationMS: 1_000, TransitionOut: &clipsequence.Transition{Preset: clipsequence.PresetWhiteout, DurationMS: 200}},
+		{AssetID: "b", Path: b, DurationMS: 1_000},
+	}}
+	plan, err := sequence.Plan()
+	if err != nil {
+		t.Fatalf("plan: %v", err)
+	}
+	if len(plan.Groups) != 1 || !plan.Groups[0].Merged {
+		t.Fatalf("groups = %+v, want one merged artifact", plan.Groups)
+	}
+	artifacts, err := Merge(context.Background(), sequence, plan, Options{OutputDir: filepath.Join(dir, "whiteout"), Encoder: testEncoder()})
+	if err != nil {
+		t.Fatalf("merge: %v", err)
+	}
+	if len(artifacts) != 1 || !artifacts[0].Merged {
+		t.Fatalf("artifacts = %+v, want one merged artifact", artifacts)
+	}
+	if got := probeSeconds(t, artifacts[0].Path); got < 1.6 || got > 2.0 {
+		t.Fatalf("whiteout merged duration = %.2fs, want ~1.8s", got)
+	}
+	if streams := probeStreams(t, artifacts[0].Path); len(streams) != 2 {
+		t.Fatalf("merged streams = %v, want video+audio", streams)
+	}
+
+	plain := clipsequence.Sequence{Clips: []clipsequence.Clip{
+		{AssetID: "a", Path: a, DurationMS: 1_000, TransitionOut: &clipsequence.Transition{Preset: clipsequence.PresetCrossfadeFast, DurationMS: 200}},
+		{AssetID: "b", Path: b, DurationMS: 1_000},
+	}}
+	plainPlan, err := plain.Plan()
+	if err != nil {
+		t.Fatalf("plain plan: %v", err)
+	}
+	plainArtifacts, err := Merge(context.Background(), plain, plainPlan, Options{OutputDir: filepath.Join(dir, "plain"), Encoder: testEncoder()})
+	if err != nil {
+		t.Fatalf("plain merge: %v", err)
+	}
+	whiteLuma := frameLuma(t, artifacts[0].Path, 0.9)
+	plainLuma := frameLuma(t, plainArtifacts[0].Path, 0.9)
+	if whiteLuma <= plainLuma+30 {
+		t.Fatalf("whiteout luma = %.1f vs plain dissolve %.1f: the wash did not reach the frame", whiteLuma, plainLuma)
+	}
+}
+
+// TestMergeRendersLightLeakShapePresets proves the three editorial looks are
+// generated with their own geometry, not aliased to the sweep band: film burn
+// closes from the edges, corner burn blooms from a corner, and double pass
+// crosses two opposed beams. Dark inputs make the added light measurable.
+func TestMergeRendersLightLeakShapePresets(t *testing.T) {
+	requireFFmpeg(t)
+	dir := t.TempDir()
+	a := synthClip(t, dir, "a", "navy", 1.0)
+	b := synthClip(t, dir, "b", "navy", 1.0)
+	plain := clipsequence.Sequence{Clips: []clipsequence.Clip{
+		{AssetID: "a", Path: a, DurationMS: 1_000, TransitionOut: &clipsequence.Transition{Preset: clipsequence.PresetCrossfadeFast, DurationMS: 200}},
+		{AssetID: "b", Path: b, DurationMS: 1_000},
+	}}
+	plainPlan, err := plain.Plan()
+	if err != nil {
+		t.Fatalf("plain plan: %v", err)
+	}
+	plainArtifacts, err := Merge(context.Background(), plain, plainPlan, Options{OutputDir: filepath.Join(dir, "plain"), Encoder: testEncoder()})
+	if err != nil {
+		t.Fatalf("plain merge: %v", err)
+	}
+	plainLuma := frameLuma(t, plainArtifacts[0].Path, 0.9)
+
+	presets := []clipsequence.Preset{
+		clipsequence.PresetLightLeakFilmBurn,
+		clipsequence.PresetLightLeakCornerBurn,
+		clipsequence.PresetLightLeakDoublePass,
+	}
+	for _, preset := range presets {
+		t.Run(string(preset), func(t *testing.T) {
+			spec, ok := clipsequence.LookupPreset(preset)
+			if !ok || spec.Leak == nil || spec.Leak.Shape == "" {
+				t.Fatalf("preset %q has no shaped leak program: %+v", preset, spec)
+			}
+			sequence := clipsequence.Sequence{Clips: []clipsequence.Clip{
+				{AssetID: "a", Path: a, DurationMS: 1_000, TransitionOut: &clipsequence.Transition{Preset: preset, DurationMS: 200}},
+				{AssetID: "b", Path: b, DurationMS: 1_000},
+			}}
+			plan, err := sequence.Plan()
+			if err != nil {
+				t.Fatalf("plan: %v", err)
+			}
+			artifacts, err := Merge(context.Background(), sequence, plan, Options{OutputDir: filepath.Join(dir, string(preset)), Encoder: testEncoder()})
+			if err != nil {
+				t.Fatalf("merge: %v", err)
+			}
+			if len(artifacts) != 1 || !artifacts[0].Merged {
+				t.Fatalf("artifacts = %+v, want one merged artifact", artifacts)
+			}
+			if got := probeSeconds(t, artifacts[0].Path); got < 1.6 || got > 2.0 {
+				t.Fatalf("merged duration = %.2fs, want ~1.8s", got)
+			}
+			if streams := probeStreams(t, artifacts[0].Path); len(streams) != 2 {
+				t.Fatalf("merged streams = %v, want video+audio", streams)
+			}
+			luma := frameLuma(t, artifacts[0].Path, 0.9)
+			if luma <= plainLuma+30 {
+				t.Fatalf("%s luma = %.1f vs plain dissolve %.1f: the shape did not reach the frame", preset, luma, plainLuma)
+			}
+		})
 	}
 }
 

@@ -222,6 +222,15 @@ type RenderMetrics = contract.RenderMetrics
 type RenderReference = contract.RenderReference
 type ResolvedScene = contract.ResolvedScene
 type Scene = contract.Scene
+
+// Scene narration provenance, re-exported so the application layer can label
+// generated scenes without importing the contract package directly.
+const (
+	SceneTextSourceGenerated        = contract.SceneTextSourceGenerated
+	SceneTextSourceVerbatim         = contract.SceneTextSourceVerbatim
+	SceneTextSourceGeneratedTrimmed = contract.SceneTextSourceGeneratedTrimmed
+)
+
 type SemanticBindingIssue = contract.SemanticBindingIssue
 type SemanticChartItem = contract.SemanticChartItem
 type SemanticConsolidatedDate = contract.SemanticConsolidatedDate
@@ -770,6 +779,7 @@ type (
 var (
 	applyDurableStockBindingToScene = workunits.ApplyDurableStockBindingToScene
 	applyDurableStockBindings       = workunits.ApplyDurableStockBindings
+	ValidateStockBindingsApplied    = workunits.ValidateStockBindingsApplied
 	applyExplicitSegmentDuration    = workunits.ApplyExplicitSegmentDuration
 	applyFixedSections              = workunits.ApplyFixedSections
 	applySegmentClipBindings        = workunits.ApplySegmentClipBindings

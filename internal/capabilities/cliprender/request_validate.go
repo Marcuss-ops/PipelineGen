@@ -8,6 +8,8 @@ import (
 	"context"
 	"fmt"
 	"strings"
+
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // Validate performs the fail-fast contract gate. Call Normalize first —
@@ -163,6 +165,9 @@ func validateWatermarkSpec(watermark *WatermarkSpec) error {
 	if watermark.MarginPX < 0 {
 		return fmt.Errorf("%w: watermark.margin_px must be >= 0 (got %d)", ErrInvalidRequest, watermark.MarginPX)
 	}
+	if err := validateTextBackground(watermark.Style, "watermark.style.background"); err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -186,6 +191,22 @@ func validateSubtitlesSpec(subtitles *SubtitlesSpec) error {
 	case SubtitlesModeBurn, SubtitlesModeSidecar:
 	default:
 		return fmt.Errorf("%w: subtitles.mode must be one of burn, sidecar (got %q)", ErrInvalidRequest, subtitles.Mode)
+	}
+	if err := validateTextBackground(subtitles.Style, "subtitles.style.background"); err != nil {
+		return err
+	}
+	return nil
+}
+
+// validateTextBackground is the boundary gate for the optional rounded plate
+// behind clip subtitles/watermark text. The typed error names the exact path so
+// a typo in the payload is actionable before any render is queued.
+func validateTextBackground(style *scriptpkg.VideoVisualStyleSpec, path string) error {
+	if style == nil || style.Background == nil {
+		return nil
+	}
+	if err := style.Background.Validate(); err != nil {
+		return fmt.Errorf("%w: %s: %v", ErrInvalidRequest, path, err)
 	}
 	return nil
 }

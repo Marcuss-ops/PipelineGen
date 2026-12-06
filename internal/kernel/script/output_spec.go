@@ -312,6 +312,10 @@ type VideoVisualStyleSpec struct {
 	Stroke       *VideoStrokeSpec     `json:"stroke,omitempty"`
 	Shadow       *VideoShadowSpec     `json:"shadow,omitempty"`
 	TransitionIn *VideoTransitionSpec `json:"transition_in,omitempty"`
+	// Background is the optional rounded plate behind the text. It applies to
+	// clip subtitles and text watermarks; RenderingGen lowers it to a native
+	// shape layer instead of dropping it as a text box_style.
+	Background *VideoTextBackgroundSpec `json:"background,omitempty"`
 }
 
 // VideoStrokeSpec is the canonical solid outline block shared by every video
@@ -585,5 +589,11 @@ func (r *VideoRenderSpec) Normalize() {
 				r.Subtitles.Style.FontSizePX = 54
 			}
 		}
+		if r.Subtitles.Style.Background != nil {
+			r.Subtitles.Style.Background.ApplyDefaults()
+		}
+	}
+	if r.Watermark != nil && r.Watermark.Style != nil && r.Watermark.Style.Background != nil {
+		r.Watermark.Style.Background.ApplyDefaults()
 	}
 }

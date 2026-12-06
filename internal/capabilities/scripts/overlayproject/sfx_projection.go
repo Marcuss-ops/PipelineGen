@@ -78,10 +78,14 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 	if err != nil {
 		return nil, err
 	}
+	transitionIntents, transitionInClaimed, err := transitionSFXCues(req.OverlayStyle, plan, explicit)
+	if err != nil {
+		return nil, err
+	}
 	if len(pool) == 0 {
 		pool = scriptpkg.BuiltInWhooshAliases()
 	}
-	intents := make([]scriptpkg.SoundEffectIntent, 0, len(plan.Items))
+	intents := make([]scriptpkg.SoundEffectIntent, 0, len(plan.Items)+len(transitionIntents))
 	for index := range plan.Items {
 		item := &plan.Items[index]
 		group := overlaySFXGroup(*item)
@@ -117,8 +121,14 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 		if isImage && len(windows) > 1 {
 			windows = windows[:1]
 		}
-		for _, window := range windows {
+		for windowIndex, window := range windows {
 			cue := explicit[item.ID]
+			// The transition-in cue is the caller's explicit choice for this
+			// item's entrance; the group/legacy lane must not double it. A pin
+			// is still more specific and already owns the cue in that case.
+			if _, claimed := transitionInClaimed[item.ID]; windowIndex == 0 && cue == nil && claimed {
+				continue
+			}
 			durationMS := OverlaySFXCueDurationMS
 			gainDB := OverlaySFXCueGainDB
 			assetID := ""
@@ -167,6 +177,7 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 			})
 		}
 	}
+	intents = append(intents, transitionIntents...)
 	// Chronological order keeps the master plan readable and makes event ids
 	// (overlay-sfx-N) stable for a given plan.
 	sort.SliceStable(intents, func(i, j int) bool {
@@ -176,6 +187,99 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 		return intents[i].AssetID < intents[j].AssetID
 	})
 	return intents, nil
+}
+
+// transitionSFXCues turns the run-level entrance/exit SFX selections into
+// absolute cues. They are explicit choices, so they replace the group/legacy
+// entrance cue for that item (an image pin remains the most specific choice and
+// keeps its own cue). The exit cue is anchored so it ENDS with the overlay,
+// which is where a transition-out sound is perceived.
+func transitionSFXCues(style *scriptpkg.OverlayStyleSpec, plan *capmodel.OverlayPlan, explicit map[string]*scriptpkg.OverlayImageSoundEffect) ([]scriptpkg.SoundEffectIntent, map[string]struct{}, error) {
+	if style == nil || plan == nil {
+		return nil, nil, nil
+	}
+	inSpec := transitionSoundEffect(style.TransitionIn)
+	outSpec := transitionSoundEffect(style.TransitionOut)
+	if inSpec == nil && outSpec == nil {
+		return nil, nil, nil
+	}
+	claimed := make(map[string]struct{})
+	intents := make([]scriptpkg.SoundEffectIntent, 0, len(plan.Items))
+	for _, item := range plan.Items {
+		visibleMS := item.EndMs - item.StartMs
+		if visibleMS <= 0 {
+			continue
+		}
+		if inSpec != nil {
+			if explicit[item.ID] == nil {
+				intent, err := transitionSFXIntent(item.ID, "transition_in", *inSpec, item.StartMs, visibleMS)
+				if err != nil {
+					return nil, nil, err
+				}
+				intents = append(intents, intent)
+				claimed[item.ID] = struct{}{}
+			}
+		}
+		if outSpec != nil {
+			durationMS, _, err := transitionSFXCueBounds(*outSpec, visibleMS)
+			if err != nil {
+				return nil, nil, fmt.Errorf("overlay_style.transition_out.sound_effect: item %q: %w", item.ID, err)
+			}
+			startMS := item.EndMs - durationMS
+			if startMS < item.StartMs {
+				startMS = item.StartMs
+			}
+			intent, err := transitionSFXIntent(item.ID, "transition_out", *outSpec, startMS, visibleMS)
+			if err != nil {
+				return nil, nil, err
+			}
+			intents = append(intents, intent)
+		}
+	}
+	return intents, claimed, nil
+}
+
+// transitionSoundEffect returns the cue of one transition edge, or nil when
+// the edge carries no SFX.
+func transitionSoundEffect(transition *scriptpkg.OverlayTransitionSpec) *scriptpkg.OverlayImageSoundEffect {
+	if transition == nil {
+		return nil
+	}
+	return transition.SoundEffect
+}
+
+func transitionSFXIntent(itemID, edge string, spec scriptpkg.OverlayImageSoundEffect, atMS, visibleMS int64) (scriptpkg.SoundEffectIntent, error) {
+	durationMS, gainDB, err := transitionSFXCueBounds(spec, visibleMS)
+	if err != nil {
+		return scriptpkg.SoundEffectIntent{}, fmt.Errorf("overlay_style.%s.sound_effect: item %q: %w", edge, itemID, err)
+	}
+	return scriptpkg.SoundEffectIntent{
+		AssetID:    strings.TrimSpace(spec.AssetID),
+		AtMS:       atMS,
+		DurationMS: durationMS,
+		GainDB:     gainDB,
+	}, nil
+}
+
+func transitionSFXCueBounds(spec scriptpkg.OverlayImageSoundEffect, visibleMS int64) (int64, float64, error) {
+	durationMS := OverlaySFXCueDurationMS
+	gainDB := OverlaySFXCueGainDB
+	if spec.DurationMS != nil {
+		durationMS = *spec.DurationMS
+	}
+	if spec.GainDB != nil {
+		gainDB = *spec.GainDB
+	}
+	if durationMS > visibleMS {
+		durationMS = visibleMS
+	}
+	if durationMS <= 0 {
+		return 0, 0, fmt.Errorf("cue has no positive visible window")
+	}
+	if strings.TrimSpace(spec.AssetID) == "" {
+		return 0, 0, fmt.Errorf("asset_id is required")
+	}
+	return durationMS, gainDB, nil
 }
 
 func overlaySFXGroup(item capmodel.OverlayItem) string {

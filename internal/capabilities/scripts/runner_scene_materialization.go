@@ -63,6 +63,7 @@ func materializeGeneratedScenes(req contract.GenerateRequest, scenes []contract.
 			out = append(out, contract.Scene{
 				ID: id, Index: i,
 				DurationMS: segment.DurationMS,
+				TextSource: contract.SceneTextSourceGenerated,
 				Text:       map[contract.Language]string{req.SourceLanguage: segmentText},
 			})
 		}
@@ -87,7 +88,8 @@ func materializeGeneratedScenes(req contract.GenerateRequest, scenes []contract.
 	for _, plannedScene := range planned {
 		out = append(out, contract.Scene{
 			ID: plannedScene.ID, Index: plannedScene.Index,
-			Text: map[contract.Language]string{req.SourceLanguage: plannedScene.Text},
+			TextSource: contract.SceneTextSourceGenerated,
+			Text:       map[contract.Language]string{req.SourceLanguage: plannedScene.Text},
 		})
 	}
 	return out
@@ -201,6 +203,7 @@ func materializeVerbatimSourceTextScenes(req contract.GenerateRequest) ([]contra
 			DurationMS:         segment.DurationMS,
 			ShortPhraseOverlay: segment.ShortPhraseOverlay,
 			OverlayCategories:  scriptpkg.CloneOverlayCategories(segment.OverlayCategories),
+			TextSource:         contract.SceneTextSourceVerbatim,
 			Text:               map[contract.Language]string{req.SourceLanguage: segment.SourceText},
 		})
 	}
@@ -305,6 +308,9 @@ func (r *Runner) generateSceneTextStreamingWithTrace(ctx context.Context, runID 
 	var bodyOrdinal atomic.Int64
 	var progressCompleted atomic.Int64
 	emit := func(scene contract.Scene) error {
+		if scene.TextSource == "" {
+			scene.TextSource = contract.SceneTextSourceGenerated
+		}
 		scene = applyOwnedImportantPhraseHints(req, scene)
 		// A no_voiceover cutaway must become fixed media BEFORE the
 		// SceneTextReady boundary: the ready coordinator dispatches TTS
@@ -317,7 +323,9 @@ func (r *Runner) generateSceneTextStreamingWithTrace(ctx context.Context, runID 
 		// the scene. A streaming worker must never see Stock == nil for a
 		// scene the caller already bound to stock media.
 		if !scene.ExecutionMode.IsFixedMedia() {
-			applyDurableStockBindingToScene(req, &scene, int(bodyOrdinal.Add(1))-1)
+			if err := applyDurableStockBindingToScene(req, &scene, int(bodyOrdinal.Add(1))-1); err != nil {
+				return fmt.Errorf("stock binding scene %q: %w", scene.ID, err)
+			}
 		}
 		// The SceneTextReady boundary: pin when this scene's text became
 		// final so the streaming overlap is durable and provable (scene N's
@@ -361,6 +369,13 @@ func (r *Runner) generateSceneTextStreamingWithTrace(ctx context.Context, runID 
 	sceneMu.Unlock()
 	if len(scenes) == 0 {
 		return nil, scriptpkg.SourceTrace{}, fmt.Errorf("generate scene text stream emitted zero scenes")
+	}
+	// The emit callback binds each scene as it arrives; prove afterwards that
+	// the projection is still total. A binding whose segment never streamed (or
+	// whose index disagrees with its position) must fail here, before TTS and
+	// before the final job, not later as a clip-only epilogue.
+	if err := ValidateStockBindingsApplied(req, scenes); err != nil {
+		return nil, scriptpkg.SourceTrace{}, fmt.Errorf("stock bindings after scene text: %w", err)
 	}
 	return scenes, trace, nil
 }

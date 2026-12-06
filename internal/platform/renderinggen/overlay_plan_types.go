@@ -176,6 +176,17 @@ type styleBlock struct {
 	Stroke       *strokeBlock     `json:"stroke,omitempty"`
 	Shadow       *shadowBlock     `json:"shadow,omitempty"`
 	TransitionIn *transitionBlock `json:"transition_in,omitempty"`
+	Background   *backgroundBlock `json:"background,omitempty"`
+}
+
+// backgroundBlock is the optional rounded plate behind a text layer. It mirrors
+// RenderingGen's LayerBackground wire form so the worker lowers one native
+// shape layer instead of dropping the text box.
+type backgroundBlock struct {
+	Color   string    `json:"color,omitempty"`
+	Opacity *float64  `json:"opacity,omitempty"`
+	Radius  float64   `json:"radius,omitempty"`
+	Padding []float64 `json:"padding,omitempty"`
 }
 
 type shadowBlock struct {

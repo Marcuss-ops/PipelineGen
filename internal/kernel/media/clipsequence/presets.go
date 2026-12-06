@@ -21,9 +21,10 @@
 // Each preset names the Chronon clip-transition kind that renders it (Flash,
 // LightLeak, Dissolve, Zoom, Slide) and, when the local ffmpeg assembler can
 // reproduce the same look, the program that renders it: an xfade transition for
-// the geometric looks, or a sweep specification for the light leaks. A preset
-// with no local program is not silently degraded: the assembler refuses it and
-// names the renderer that owns it (see platform/media/clipmerge).
+// the geometric looks, or a flare program (band, edge, corner or double) for
+// the light leaks. A preset with no local program is not silently degraded: the
+// assembler refuses it and names the renderer that owns it (see
+// platform/media/clipmerge).
 package clipsequence
 
 import (
@@ -44,6 +45,14 @@ const (
 	PresetLightLeakSoft Preset = "light_leak_soft"
 	// PresetLightLeakHard is a stronger, shorter light-leak hit.
 	PresetLightLeakHard Preset = "light_leak_hard"
+	// PresetWhiteout is a white light-leak wash over the cut.
+	PresetWhiteout Preset = "whiteout"
+	// PresetLightLeakFilmBurn closes a warm burn in from the frame edges.
+	PresetLightLeakFilmBurn Preset = "light_leak_film_burn"
+	// PresetLightLeakCornerBurn blooms a warm leak out of one corner.
+	PresetLightLeakCornerBurn Preset = "light_leak_corner_burn"
+	// PresetLightLeakDoublePass crosses two opposed beams over the cut.
+	PresetLightLeakDoublePass Preset = "light_leak_double_pass"
 	// PresetShakeLight is a light camera shake across the cut.
 	PresetShakeLight Preset = "shake_light"
 	// PresetShakeStrong is a harder camera shake across the cut.
@@ -75,19 +84,41 @@ const (
 	MaxTransitionFractionPercent int64 = mediaconstants.MaxTransitionFractionPercent
 )
 
-// LeakSpec is the local light-leak program: a warm band that sweeps across the
-// frame for the length of the join, peaking at the cut. The filtergraph is
-// deterministic (frame time only), so a merge replay renders the same leak.
+// LeakShape is the geometry the local light-leak program draws. The zero value
+// is the original sweeping band, so every preset written before shapes existed
+// keeps its look.
+type LeakShape string
+
+const (
+	// LeakShapeBand is the diagonal band sweeping across the frame.
+	LeakShapeBand LeakShape = "band"
+	// LeakShapeEdge is a pair of edge bands closing towards the centre.
+	LeakShapeEdge LeakShape = "edge"
+	// LeakShapeCorner is a radial bloom growing out of one corner.
+	LeakShapeCorner LeakShape = "corner"
+	// LeakShapeDouble is two opposed beams crossing over the centre.
+	LeakShapeDouble LeakShape = "double"
+)
+
+// LeakSpec is the local light-leak program: a flare that sweeps, blooms or
+// closes over the frame for the length of the join, peaking at the cut. The
+// filtergraph is deterministic (frame time only), so a merge replay renders
+// the same leak.
 type LeakSpec struct {
-	// Color is the band colour as #RRGGBB.
+	// Color is the flare colour as #RRGGBB.
 	Color string
-	// PeakAlpha is the band opacity at its centre, in (0,1].
+	// PeakAlpha is the flare opacity at its centre, in (0,1].
 	PeakAlpha float64
-	// BandWidth is the normalised half-width of the band, in (0,1]. A small
-	// value is a tighter, harder hit; a large one a soft wash.
+	// BandWidth is the normalised half-width of the band (or bloom ring), in
+	// (0,1]. A small value is a tighter, harder hit; a large one a soft wash.
 	BandWidth float64
 	// Direction is "right" or "left": the side the band sweeps towards.
 	Direction string
+	// Shape is the local geometry. Empty means LeakShapeBand.
+	Shape LeakShape `json:"shape,omitempty"`
+	// Corner anchors the corner shape: top_left, top_right, bottom_left or
+	// bottom_right. Empty is top_right; the field is rejected on a band.
+	Corner string `json:"corner,omitempty"`
 }
 
 // LeakOverride parameterises the light-leak program for one join. Every field
@@ -155,6 +186,28 @@ func validateLeak(leak LeakSpec) error {
 	if leak.Direction != "right" && leak.Direction != "left" {
 		return fmt.Errorf("leak direction %q must be right or left", leak.Direction)
 	}
+	switch leak.Shape {
+	case "", LeakShapeBand:
+		if leak.Corner != "" {
+			return fmt.Errorf("leak corner %q applies only to the corner shape", leak.Corner)
+		}
+	case LeakShapeEdge, LeakShapeDouble:
+		if leak.Corner != "" {
+			return fmt.Errorf("leak corner %q applies only to the corner shape", leak.Corner)
+		}
+	case LeakShapeCorner:
+		corner := leak.Corner
+		if corner == "" {
+			corner = "top_right"
+		}
+		switch corner {
+		case "top_left", "top_right", "bottom_left", "bottom_right":
+		default:
+			return fmt.Errorf("leak corner %q must be top_left, top_right, bottom_left or bottom_right", leak.Corner)
+		}
+	default:
+		return fmt.Errorf("leak shape %q must be band, edge, corner or double", leak.Shape)
+	}
 	return nil
 }
 
@@ -196,6 +249,26 @@ var presetCatalog = map[Preset]PresetSpec{
 		Preset: PresetLightLeakHard, ChrononKind: "LightLeak",
 		Leak:              &LeakSpec{Color: "#FFC070", PeakAlpha: 0.85, BandWidth: 0.16, Direction: "right"},
 		DefaultDurationMS: mediaconstants.DefaultDurationLightLeakHardMS, Description: "hard light-leak hit",
+	},
+	PresetWhiteout: {
+		Preset: PresetWhiteout, ChrononKind: "LightLeak",
+		Leak:              &LeakSpec{Color: "#FFFFFF", PeakAlpha: 1.0, BandWidth: 0.70, Direction: "right"},
+		DefaultDurationMS: mediaconstants.DefaultDurationFlashWhiteMS, Description: "white wash over the cut",
+	},
+	PresetLightLeakFilmBurn: {
+		Preset: PresetLightLeakFilmBurn, ChrononKind: "LightLeak",
+		Leak:              &LeakSpec{Color: "#FF5A24", PeakAlpha: 0.90, BandWidth: 0.22, Direction: "right", Shape: LeakShapeEdge},
+		DefaultDurationMS: mediaconstants.DefaultDurationLightLeakSoftMS, Description: "film burn closing from the frame edges",
+	},
+	PresetLightLeakCornerBurn: {
+		Preset: PresetLightLeakCornerBurn, ChrononKind: "LightLeak",
+		Leak:              &LeakSpec{Color: "#FFB35C", PeakAlpha: 0.85, BandWidth: 0.35, Direction: "right", Shape: LeakShapeCorner, Corner: "top_right"},
+		DefaultDurationMS: mediaconstants.DefaultDurationLightLeakSoftMS, Description: "corner bloom light leak",
+	},
+	PresetLightLeakDoublePass: {
+		Preset: PresetLightLeakDoublePass, ChrononKind: "LightLeak",
+		Leak:              &LeakSpec{Color: "#FFB35C", PeakAlpha: 0.75, BandWidth: 0.18, Direction: "right", Shape: LeakShapeDouble},
+		DefaultDurationMS: mediaconstants.DefaultDurationLightLeakSoftMS, Description: "two opposed light-leak passes",
 	},
 	PresetShakeLight: {
 		Preset: PresetShakeLight, ChrononKind: "Shake",

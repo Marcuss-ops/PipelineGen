@@ -1,6 +1,7 @@
 package workunits
 
 import (
+	"fmt"
 	"strings"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
@@ -12,39 +13,82 @@ import (
 // onto the durable Scene surface, plus the extraction toggles and committed
 // source text the postprocessor path shares.
 
-// ApplyDurableStockBindings projects direct stock bindings onto the durable
-// Scene surface. The legacy postprocessor path performs the equivalent
-// projection on SpecScene; script.generate single-item jobs use this runner
-// directly and must retain the same mixed-media contract.
-func ApplyDurableStockBindings(req contract.GenerateRequest, scenes []contract.Scene) {
-	// Overlay-only runs must not acquire or bind scene video: stock folders are
-	// base-video input, not overlay input. Leaving the scenes unbound is what
-	// keeps the two pipelines independent.
-	if req.Render.OverlaysOnly || req.MediaMode == scriptpkg.MediaModeClipOnly || len(req.StockBindings) == 0 {
-		return
+// stockBindingIdentity returns the identity a binding names, preferring the
+// segment id (stable across intro/body normalization) over the legacy scene id.
+func stockBindingIdentity(input scriptpkg.StockBindingInput) string {
+	if id := strings.TrimSpace(input.SegmentID); id != "" {
+		return id
 	}
+	return strings.TrimSpace(input.SceneID)
+}
+
+// stockBodyIndexes returns the indexes of non-fixed-media scenes. Stock binds
+// body scenes only: a fixed intro/outro owns its own clips.
+func stockBodyIndexes(scenes []contract.Scene) []int {
 	body := make([]int, 0, len(scenes))
 	for i := range scenes {
 		if !scenes[i].ExecutionMode.IsFixedMedia() {
 			body = append(body, i)
 		}
 	}
-	for _, input := range req.StockBindings {
-		target := -1
-		if strings.TrimSpace(input.SceneID) != "" {
-			for _, index := range body {
-				if scenes[index].ID == input.SceneID {
-					target = index
-					break
-				}
+	return body
+}
+
+// resolveStockBindingTarget maps one binding to exactly one body scene.
+//
+// Identity beats position. When the payload ALSO declared an index, that index
+// must agree with the resolved position: a stale index is a payload defect,
+// and binding by identity while ignoring the contradiction would hide it.
+// The 2026-12-06 v26 payload declared six epilogue bindings with index 22-27
+// while the epilogues sit at body ordinals 44-49; the old index-only matcher
+// silently bound all six clips to the middle of the script and left the
+// epilogue with no stock at all (ticket 02).
+func resolveStockBindingTarget(scenes []contract.Scene, body []int, input scriptpkg.StockBindingInput) (int, error) {
+	identity := stockBindingIdentity(input)
+	if identity != "" {
+		for position, index := range body {
+			if scenes[index].ID != identity {
+				continue
 			}
+			if input.IndexSet && input.Index != position {
+				return -1, fmt.Errorf("stock binding %s: index %d does not match the scene position %d", identity, input.Index, position)
+			}
+			return index, nil
 		}
-		if target < 0 && input.Index >= 0 && input.Index < len(body) {
-			target = body[input.Index]
+		return -1, fmt.Errorf("stock binding %s: no non-fixed scene carries that id", identity)
+	}
+	if input.Index < 0 || input.Index >= len(body) {
+		return -1, fmt.Errorf("stock binding index %d is outside the %d body scenes", input.Index, len(body))
+	}
+	return body[input.Index], nil
+}
+
+// ApplyDurableStockBindings projects direct stock bindings onto the durable
+// Scene surface. The legacy postprocessor path performs the equivalent
+// projection on SpecScene; script.generate single-item jobs use this runner
+// directly and must retain the same mixed-media contract.
+//
+// The projection is total and bijective: every declared binding resolves to
+// exactly one body scene, and no two bindings share a scene. A binding that
+// resolves nowhere is an error, never a silent skip.
+func ApplyDurableStockBindings(req contract.GenerateRequest, scenes []contract.Scene) error {
+	// Overlay-only runs must not acquire or bind scene video: stock folders are
+	// base-video input, not overlay input. Leaving the scenes unbound is what
+	// keeps the two pipelines independent.
+	if req.Render.OverlaysOnly || req.MediaMode == scriptpkg.MediaModeClipOnly || len(req.StockBindings) == 0 {
+		return nil
+	}
+	body := stockBodyIndexes(scenes)
+	bound := make(map[int]int, len(req.StockBindings))
+	for i, input := range req.StockBindings {
+		target, err := resolveStockBindingTarget(scenes, body, input)
+		if err != nil {
+			return err
 		}
-		if target < 0 {
-			continue
+		if prior, duplicate := bound[target]; duplicate {
+			return fmt.Errorf("stock binding %d and %d both target scene %q", prior, i, scenes[target].ID)
 		}
+		bound[target] = i
 		scenes[target].Stock = stockBindingFromInput(input)
 		// Stock-only scenes do not receive a clip duration or TTS duration.
 		// Project the editorial window onto the durable Scene now so the
@@ -55,6 +99,35 @@ func ApplyDurableStockBindings(req contract.GenerateRequest, scenes []contract.S
 			scenes[target].DurationUS = scenes[target].Stock.DurationMs * 1000
 		}
 	}
+	if len(bound) != len(req.StockBindings) {
+		return fmt.Errorf("stock binding projection covered %d of %d declared bindings", len(bound), len(req.StockBindings))
+	}
+	return nil
+}
+
+// ValidateStockBindingsApplied proves the projection is complete after a
+// streaming run assembled its scenes: every declared binding still resolves,
+// the target scene carries Stock, and no two bindings share a target.
+func ValidateStockBindingsApplied(req contract.GenerateRequest, scenes []contract.Scene) error {
+	if req.Render.OverlaysOnly || req.MediaMode == scriptpkg.MediaModeClipOnly || len(req.StockBindings) == 0 {
+		return nil
+	}
+	body := stockBodyIndexes(scenes)
+	seen := make(map[int]int, len(req.StockBindings))
+	for i, input := range req.StockBindings {
+		target, err := resolveStockBindingTarget(scenes, body, input)
+		if err != nil {
+			return err
+		}
+		if prior, duplicate := seen[target]; duplicate {
+			return fmt.Errorf("stock binding %d and %d both target scene %q", prior, i, scenes[target].ID)
+		}
+		seen[target] = i
+		if scenes[target].Stock == nil {
+			return fmt.Errorf("stock binding %s resolved to scene %q but the scene carries no stock binding", stockBindingIdentity(input), scenes[target].ID)
+		}
+	}
+	return nil
 }
 
 // stockBindingFromInput is the single projection from the caller's binding
@@ -79,22 +152,23 @@ func stockBindingFromInput(input scriptpkg.StockBindingInput) *scriptpkg.StockBi
 //
 // bodyOrdinal is the zero-based position of this scene among non-fixed-media
 // body scenes, matching the index space ApplyDurableStockBindings uses.
-func ApplyDurableStockBindingToScene(req contract.GenerateRequest, scene *contract.Scene, bodyOrdinal int) {
+func ApplyDurableStockBindingToScene(req contract.GenerateRequest, scene *contract.Scene, bodyOrdinal int) error {
 	if scene == nil || scene.ExecutionMode.IsFixedMedia() {
-		return
+		return nil
 	}
 	if req.Render.OverlaysOnly || req.MediaMode == scriptpkg.MediaModeClipOnly || len(req.StockBindings) == 0 {
-		return
+		return nil
 	}
 	for _, input := range req.StockBindings {
-		input := input
-		matched := false
-		if sceneID := strings.TrimSpace(input.SceneID); sceneID != "" {
-			matched = sceneID == strings.TrimSpace(scene.ID)
-		} else {
-			matched = input.Index == bodyOrdinal
-		}
-		if !matched {
+		identity := stockBindingIdentity(input)
+		if identity != "" {
+			if identity != strings.TrimSpace(scene.ID) {
+				continue
+			}
+			if input.IndexSet && input.Index != bodyOrdinal {
+				return fmt.Errorf("stock binding %s: index %d does not match the scene position %d", identity, input.Index, bodyOrdinal)
+			}
+		} else if input.Index != bodyOrdinal {
 			continue
 		}
 		scene.Stock = stockBindingFromInput(input)
@@ -105,8 +179,9 @@ func ApplyDurableStockBindingToScene(req contract.GenerateRequest, scene *contra
 			scene.DurationMS = scene.Stock.DurationMs
 			scene.DurationUS = scene.Stock.DurationMs * 1000
 		}
-		return
+		return nil
 	}
+	return nil
 }
 
 // fixedMediaClipProjection creates the authoritative clip/audio projection

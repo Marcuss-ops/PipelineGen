@@ -29,6 +29,14 @@ func (r *SequenceRequest) Fingerprint() (string, error) {
 			}
 			cp.Clips[i].TransitionIn = &transition
 		}
+		if r.Clips[i].TransitionOut != nil {
+			transition := *r.Clips[i].TransitionOut
+			if r.Clips[i].TransitionOut.Leak != nil {
+				leak := *r.Clips[i].TransitionOut.Leak
+				transition.Leak = &leak
+			}
+			cp.Clips[i].TransitionOut = &transition
+		}
 		if r.Clips[i].BatchPosition != nil {
 			position := *r.Clips[i].BatchPosition
 			cp.Clips[i].BatchPosition = &position
@@ -160,10 +168,21 @@ func (r *SequenceRequest) Validate() error {
 		if i == 0 && clip.TransitionIn != nil {
 			return fmt.Errorf("%w: clips[0] cannot declare transition_in: there is no previous clip to join", ErrInvalidRequest)
 		}
+		if i == len(r.Clips)-1 && clip.TransitionOut != nil {
+			return fmt.Errorf("%w: clips[%d] cannot declare transition_out: there is no next clip to join", ErrInvalidRequest, i)
+		}
 		if clip.TransitionIn != nil {
 			if err := clipsequence.ValidateTransition(clip.TransitionIn); err != nil {
 				return fmt.Errorf("%w: clips[%d]: %v", ErrInvalidRequest, i, err)
 			}
+		}
+		if clip.TransitionOut != nil {
+			if err := clipsequence.ValidateTransition(clip.TransitionOut); err != nil {
+				return fmt.Errorf("%w: clips[%d]: %v", ErrInvalidRequest, i, err)
+			}
+		}
+		if i < len(r.Clips)-1 && clip.TransitionOut != nil && r.Clips[i+1].TransitionIn != nil {
+			return fmt.Errorf("%w: clips[%d].transition_out and clips[%d].transition_in declare the same join; keep exactly one", ErrInvalidRequest, i, i+1)
 		}
 	}
 	if r.Recovery != nil {

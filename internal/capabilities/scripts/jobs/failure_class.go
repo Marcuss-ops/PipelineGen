@@ -72,7 +72,7 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 		if has("plan compilation failed", "invalid plan", "unknown, retired", "compile v2", "seal:") {
 			return job.FailureDeterministic
 		}
-		if has("has no certified rendered clip", "requires preset_id") {
+		if has("has no certified rendered clip", "requires preset_id", "STOCK_BINDING_LOST") {
 			// The compiled plan references an artifact/preset the plan itself
 			// should have produced: deterministic on the same plan.
 			return job.FailureDeterministic

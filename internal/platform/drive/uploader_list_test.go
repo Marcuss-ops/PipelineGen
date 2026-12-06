@@ -19,6 +19,47 @@ func TestListFilesWithAppPropertiesPaginatesAllPages(t *testing.T) {
 	testListFilesPaginatesAllPages(t, true)
 }
 
+// Ticket 03: the stock-pool preflight validates the same subtree the remote
+// Master can expand. The walk must include subfolders, visit each folder once
+// and never loop on a folder that reappears as its own child.
+func TestListFilesRecursiveWalksSubfoldersOnce(t *testing.T) {
+	requests := map[string]int{}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		query := r.URL.Query().Get("q")
+		requests[query]++
+		switch query {
+		case "'root' in parents and trashed=false":
+			_, _ = fmt.Fprint(w, `{"files":[{"id":"root-video","name":"root.mp4","mimeType":"video/mp4"},{"id":"child","name":"child","mimeType":"application/vnd.google-apps.folder"},{"id":"root","name":"loop","mimeType":"application/vnd.google-apps.folder"}]}`)
+		case "'child' in parents and trashed=false":
+			_, _ = fmt.Fprint(w, `{"files":[{"id":"nested-video","name":"nested.mp4","mimeType":"video/mp4"},{"id":"grandchild","name":"grandchild","mimeType":"application/vnd.google-apps.folder"}]}`)
+		case "'grandchild' in parents and trashed=false":
+			_, _ = fmt.Fprint(w, `{"files":[{"id":"deep-video","name":"deep.mp4","mimeType":"video/mp4"}]}`)
+		default:
+			t.Errorf("unexpected query %q", query)
+			http.Error(w, "unexpected query", http.StatusBadRequest)
+		}
+	}))
+	defer server.Close()
+
+	service, err := driveapi.NewService(context.Background(),
+		option.WithEndpoint(server.URL+"/drive/v3/"),
+		option.WithoutAuthentication(),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := (&Uploader{Service: service}).ListFilesRecursive(context.Background(), "root")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(files) != 3 {
+		t.Fatalf("recursive files = %+v, want root, nested and deep", files)
+	}
+	if requests["'child' in parents and trashed=false"] != 1 {
+		t.Fatalf("child folder listed %d times, want 1", requests["'child' in parents and trashed=false"])
+	}
+}
+
 func testListFilesPaginatesAllPages(t *testing.T, withAppProperties bool) {
 	t.Helper()
 	requests := 0

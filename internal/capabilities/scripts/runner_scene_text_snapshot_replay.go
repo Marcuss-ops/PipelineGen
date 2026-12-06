@@ -36,7 +36,9 @@ func (r *Runner) replayPreTTSSceneTextSnapshot(ctx context.Context, runID string
 		scene = noVoiceoverScene[0]
 		applyExplicitSegmentDuration(req, &scene)
 		if !scene.ExecutionMode.IsFixedMedia() {
-			applyDurableStockBindingToScene(req, &scene, bodyOrdinal)
+			if err := applyDurableStockBindingToScene(req, &scene, bodyOrdinal); err != nil {
+				return err
+			}
 			bodyOrdinal++
 		}
 		// The snapshot keeps the first attempt's text-ready instant, which is

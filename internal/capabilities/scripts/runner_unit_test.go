@@ -93,7 +93,9 @@ func TestApplyDurableStockBindingsPreservesMixedClipOwnership(t *testing.T) {
 		{ID: "scene-intro", ExecutionMode: scriptpkg.SceneExecutionFixedMedia},
 		{ID: "scene-0", Clip: &ClipReference{ID: "clip-0"}},
 	}
-	applyDurableStockBindings(req, scenes)
+	if err := applyDurableStockBindings(req, scenes); err != nil {
+		t.Fatalf("apply durable stock bindings: %v", err)
+	}
 	if scenes[1].Clip == nil || scenes[1].Clip.ID != "clip-0" {
 		t.Fatalf("mixed binding lost clip: %#v", scenes[1].Clip)
 	}
@@ -121,9 +123,16 @@ func TestApplyDurableStockBindingToSceneProjectsBeforeCoordinator(t *testing.T) 
 	intro := Scene{ID: "intro", ExecutionMode: scriptpkg.SceneExecutionFixedMedia}
 	body0 := Scene{ID: "scene-0"}
 	body1 := Scene{ID: "scene-1"}
-	applyDurableStockBindingToScene(req, &intro, 0)
-	applyDurableStockBindingToScene(req, &body0, 0)
-	applyDurableStockBindingToScene(req, &body1, 1)
+	for _, call := range []struct {
+		scene   *Scene
+		ordinal int
+	}{
+		{&intro, 0}, {&body0, 0}, {&body1, 1},
+	} {
+		if err := applyDurableStockBindingToScene(req, call.scene, call.ordinal); err != nil {
+			t.Fatalf("apply durable stock binding to scene %q: %v", call.scene.ID, err)
+		}
+	}
 	if intro.Stock != nil {
 		t.Fatal("fixed media must never receive a body stock binding")
 	}
@@ -147,7 +156,9 @@ func TestApplyDurableStockBindingsSkipsOverlayOnlyRuns(t *testing.T) {
 		}},
 	}
 	scenes := []Scene{{ID: "scene-0"}}
-	applyDurableStockBindings(req, scenes)
+	if err := applyDurableStockBindings(req, scenes); err != nil {
+		t.Fatalf("overlay-only run must not fail stock binding: %v", err)
+	}
 	if scenes[0].Stock != nil {
 		t.Fatalf("overlay-only run must not bind scene stock: %#v", scenes[0].Stock)
 	}

@@ -190,7 +190,12 @@ func (r *Runner) assembleSceneTextResult(ctx context.Context, runID string, req 
 		r.failRunWithRetry(ctx, runID, StageGeneratingSceneText, cause)
 		return nil, false
 	}
-	applyDurableStockBindings(req, scenes)
+	if bindErr := applyDurableStockBindings(req, scenes); bindErr != nil {
+		cause := fmt.Errorf("durable stock binding failed: %w", hb.annotate(bindErr))
+		r.failExecutionStepBestEffort(ctx, exec, scriptStep, cause)
+		r.failRunWithRetry(ctx, runID, StageGeneratingSceneText, cause)
+		return nil, false
+	}
 	applySegmentClipBindings(req.ScriptParams.Segments, scenes)
 	// Explicit no_voiceover segments are editorial clip cutaways: keep the
 	// database clip, use its original audio, and never synthesize TTS or a

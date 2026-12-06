@@ -1,6 +1,7 @@
 package script
 
 import (
+	"encoding/json"
 	"fmt"
 	"strings"
 
@@ -8,8 +9,15 @@ import (
 )
 
 // StockBindingInput is the caller-facing direct stock contract.
+//
+// Index is a POSITION, SegmentID/SceneID are IDENTITIES. A binding that names
+// an identity must be resolved by it; Index is kept for legacy payloads and
+// for the streaming body-ordinal contract. IndexSet records whether the JSON
+// actually carried "index", so a binding that only names a segment is not
+// mistaken for an explicit index 0 (2026-12-06, ticket 02).
 type StockBindingInput struct {
 	Index      int     `json:"index"`
+	IndexSet   bool    `json:"-"`
 	SceneID    string  `json:"scene_id,omitempty"`
 	SegmentID  string  `json:"segment_id,omitempty"`
 	AssetID    string  `json:"asset_id,omitempty"`
@@ -23,6 +31,24 @@ type StockBindingInput struct {
 	PoolSlot   bool    `json:"stock_pool_slot,omitempty"`
 	StartMs    int64   `json:"start_ms,omitempty"`
 	EndMs      int64   `json:"end_ms,omitempty"`
+}
+
+// UnmarshalJSON records whether the payload declared "index". A zero value is
+// a legal index, so decoding alone cannot tell an omitted field from index 0;
+// the stock resolver needs that distinction to validate a binding that names a
+// segment identity against its position without rejecting every legacy
+// segment-only binding.
+func (s *StockBindingInput) UnmarshalJSON(data []byte) error {
+	type plain StockBindingInput
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if err := json.Unmarshal(data, (*plain)(s)); err != nil {
+		return err
+	}
+	_, s.IndexSet = fields["index"]
+	return nil
 }
 
 // ExpandSegmentStockFolders materializes the public per-segment Drive-folder

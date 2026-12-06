@@ -28,7 +28,10 @@ func TestFontAssetProjectionMatchesKernelDeclaredCoverage(t *testing.T) {
 	// including families whose .ttf is not shipped here and the empty default.
 	for _, font := range []string{"", "Montserrat", "montserrat_bold", "Poppins", "Impact", "Anton", "Bebas Neue", "Roboto"} {
 		style := &scriptpkg.VideoVisualStyleSpec{Font: font}
-		mapper := fontAssetID(style)
+		mapper, err := fontAssetID(style)
+		if err != nil {
+			t.Fatalf("font %q must resolve: %v", font, err)
+		}
 		kernel := string(scriptpkg.SubtitleFontAssetForStyle(style))
 		if mapper != kernel {
 			t.Errorf("font %q: the render plan burns %q while the kernel certifies coverage of %q",

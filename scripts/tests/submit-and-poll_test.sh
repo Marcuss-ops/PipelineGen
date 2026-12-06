@@ -25,8 +25,13 @@ done
 if (( config_stdin )); then cat >/dev/null 2>&1 || true; fi
 case "$url" in
   */health) printf '{"build":{"git_commit":"%s"},"temp_dir":"%s"}\n' "$VELOX_EXPECTED_SERVER_COMMIT" "$VELOX_WORKER_ROOT"; exit 0 ;;
-  */api/script/preflight) printf '{"ok":true,"items":1,"clips":0,"unverified":0,"errors":[]}200'; exit 0 ;;
-  */api/script/generate) printf '{"job_id":"job-test"}200'; exit 0 ;;
+  */api/script/preflight)
+    if [[ -f "$TEST_STATE/preflight_fail" ]]; then
+      printf '{"ok":false,"items":1,"clips":0,"unverified":0,"errors":["STOCK_BINDING_UNBOUND: epilogo-finale index=22"]}422'
+      exit 0
+    fi
+    printf '{"ok":true,"items":1,"clips":0,"unverified":0,"errors":[]}200'; exit 0 ;;
+  */api/script/generate) touch "$TEST_STATE/generate_called"; printf '{"job_id":"job-test"}200'; exit 0 ;;
   */api/jobs/job-test/full)
     count=$(cat "$TEST_STATE/polls" 2>/dev/null || echo 0)
     count=$((count + 1))
@@ -193,5 +198,32 @@ out="$(run_preflight_only "$DRIFT_REPO" 'deadbeefcafe' 2>&1)"
 code=$?
 set -e
 [[ $code -eq 3 ]] || fail "unknown server commit exit=$code, want 3; output=$out"
+
+# 7. `VELOX_PREFLIGHT_ONLY=1` runs the API payload gate, not just health/disk.
+#    A rejected payload exits non-zero and never reaches /api/script/generate.
+#    Before ticket 04 the mode exited at the local checks, so a broken payload
+#    looked green and was submitted anyway.
+rm -f "$TMP/state/generate_called" "$TMP/state/polls"
+printf '0\n' > "$TMP/state/limit"
+touch "$TMP/state/preflight_fail"
+set +e
+out="$(run_preflight_only "$ROOT" "$(git -C "$ROOT" rev-parse --short=12 HEAD)" 2>&1)"
+code=$?
+set -e
+[[ $code -ne 0 ]] || fail "preflight-only accepted a rejected payload: $out"
+grep -q 'preflight non ammesso' <<<"$out" || fail "API preflight rejection not reported: $out"
+[[ ! -f "$TMP/state/generate_called" ]] || fail "preflight-only submitted the job"
+rm -f "$TMP/state/preflight_fail"
+
+# 8. The same clean payload passes preflight-only through the API gate and
+#    still stops before submission.
+rm -f "$TMP/state/generate_called"
+set +e
+out="$(run_preflight_only "$ROOT" "$(git -C "$ROOT" rev-parse --short=12 HEAD)" 2>&1)"
+code=$?
+set -e
+[[ $code -eq 0 ]] || fail "clean preflight-only exit=$code, want 0; output=$out"
+grep -q '"ok":true' <<<"$out" || fail "API preflight summary missing: $out"
+[[ ! -f "$TMP/state/generate_called" ]] || fail "preflight-only submitted the job"
 
 echo "submit-and-poll tests: PASS"

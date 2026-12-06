@@ -181,6 +181,9 @@ func (r *RenderRequest) Normalize() {
 			r.Watermark.Style = defaultOverlayTextStyle(34, 3, 5)
 		}
 	}
+	if r.Watermark.Style != nil && r.Watermark.Style.Background != nil {
+		r.Watermark.Style.Background.ApplyDefaults()
+	}
 	if r.Transcript == nil {
 		r.Transcript = &TranscriptSpec{}
 	}
@@ -215,6 +218,9 @@ func (r *RenderRequest) Normalize() {
 		// burned layer and the sidecar agree, and the keyline is ~5% of the em
 		// rather than a fixed 5 px that merged adjacent glyph contours.
 		r.Subtitles.Style = defaultOverlayTextStyle(58, 3, 6)
+	}
+	if r.Subtitles.Style != nil && r.Subtitles.Style.Background != nil {
+		r.Subtitles.Style.Background.ApplyDefaults()
 	}
 	if r.Output == nil {
 		r.Output = &OutputSpec{}

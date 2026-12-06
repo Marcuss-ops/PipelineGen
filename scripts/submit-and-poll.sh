@@ -111,19 +111,24 @@ preflight() {
 if [[ "${VELOX_SKIP_PREFLIGHT:-0}" != "1" ]]; then
   preflight || exit $?
 fi
-if [[ "${VELOX_PREFLIGHT_ONLY:-0}" == "1" ]]; then
-  exit 0
-fi
 
-"$AUTH_BIN" bash -c '
+# run_submit_or_preflight owns the authenticated half of the flow. The first
+# argument selects the terminal boundary: 1 stops after /api/script/preflight
+# (the operator's VELOX_PREFLIGHT_ONLY), 0 also submits and polls. Both modes
+# run the SAME payload gate: a "preflight only" that skipped the API gate was
+# a false green that cost a submitted job (2026-12-06, ticket 04).
+run_submit_or_preflight() {
+  local api_only="$1"
+  shift
+  "$AUTH_BIN" bash -c '
   set -Eeuo pipefail
   payload="$1"
   project="$2"
   idem="$3"
   base="$4"
   request_json() {
-    local url="$1" response status body rc
-    shift
+    local allow_http_error="$1" url="$2" response status body rc
+    shift 2
     if response=$(printf "%s\n" "header = \"X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN\"" "header = \"Content-Type: application/json\"" |
       "$CURL_BIN" --config - -sS --retry 3 --retry-delay 2 --max-time 30 \
       -w "%{http_code}" -X POST "$url" "$@"); then
@@ -138,20 +143,25 @@ fi
     else
       status=""
     fi
-    if (( rc != 0 )) || [[ ! "$status" =~ ^2[0-9][0-9]$ ]]; then
+    if (( rc != 0 )) || { (( allow_http_error == 0 )) && [[ ! "$status" =~ ^2[0-9][0-9]$ ]]; }; then
       printf "HTTP request failed (status=%s, curl=%s): %s\\n" "$status" "$rc" "$url" >&2
       [[ -z "$body" ]] || printf "%s\\n" "$body" >&2
       return 1
     fi
     printf "%s" "$body"
   }
-  preflight=$(request_json "$base/api/script/preflight" --data-binary "@$payload")
+  # A 422 is a payload verdict, not a transport failure: keep the body so the
+  # operator sees the gate errors instead of a bare HTTP status.
+  preflight=$(request_json 1 "$base/api/script/preflight" --data-binary "@$payload")
   if ! printf "%s" "$preflight" | jq -e ".ok == true" >/dev/null; then
     printf "preflight non ammesso; non invio il job:\\n%s\\n" "$preflight" >&2
     exit 1
   fi
   printf "%s\\n" "$preflight" | jq -c "{ok, items, clips, final_job: (.delivery_mode == \"final_video\"), delivery_mode, warnings, unverified, errors}"
-  response=$(request_json "$base/api/script/generate" \
+  if [[ "$8" == "1" ]]; then
+    exit 0
+  fi
+  response=$(request_json 0 "$base/api/script/generate" \
     -H "Idempotency-Key: $idem" --data-binary "@$payload")
   job_id=$(printf "%s" "$response" | jq -r ".job_id // empty")
   [[ -n "$job_id" ]] || { printf "%s\n" "$response"; exit 1; }
@@ -232,4 +242,12 @@ fi
   fi
   echo "timeout in attesa del job $job_id" >&2
   exit 2
-' _ "$PAYLOAD" "$PROJECT" "$IDEMPOTENCY_KEY" "$BASE_URL" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$WAIT_DRIVE_PUBLISHED"
+' _ "$PAYLOAD" "$PROJECT" "$IDEMPOTENCY_KEY" "$BASE_URL" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$WAIT_DRIVE_PUBLISHED" "$api_only"
+}
+
+if [[ "${VELOX_PREFLIGHT_ONLY:-0}" == "1" ]]; then
+  run_submit_or_preflight 1 || exit $?
+  exit 0
+fi
+
+run_submit_or_preflight 0

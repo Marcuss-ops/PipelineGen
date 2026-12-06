@@ -35,6 +35,12 @@ func TestSequenceRequestValidate(t *testing.T) {
 	if err := valid().Validate(); err != nil {
 		t.Fatalf("valid request rejected: %v", err)
 	}
+	outgoing := valid()
+	outgoing.Clips[0].TransitionOut = &clipsequence.Transition{Preset: clipsequence.PresetLightLeakSoft, DurationMS: 200}
+	outgoing.Clips[1].TransitionIn = nil
+	if err := outgoing.Validate(); err != nil {
+		t.Fatalf("valid transition_out request rejected: %v", err)
+	}
 
 	cases := []struct {
 		name   string
@@ -47,6 +53,12 @@ func TestSequenceRequestValidate(t *testing.T) {
 		{"transition on the first clip", func(r *SequenceRequest) {
 			r.Clips[0].TransitionIn = &clipsequence.Transition{Preset: clipsequence.PresetCrossfadeFast}
 		}, "clips[0] cannot declare transition_in"},
+		{"transition_out on the last clip", func(r *SequenceRequest) {
+			r.Clips[1].TransitionOut = &clipsequence.Transition{Preset: clipsequence.PresetCrossfadeFast}
+		}, "cannot declare transition_out"},
+		{"both sides of one join", func(r *SequenceRequest) {
+			r.Clips[0].TransitionOut = &clipsequence.Transition{Preset: clipsequence.PresetCrossfadeFast}
+		}, "same join"},
 		{"unknown preset", func(r *SequenceRequest) {
 			r.Clips[1].TransitionIn = &clipsequence.Transition{Preset: "warp"}
 		}, "not certified"},

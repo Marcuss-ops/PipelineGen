@@ -12,10 +12,11 @@ import (
 )
 
 type resolvedSequenceClip struct {
-	assetID    string
-	path       string
-	durationMS int64
-	transition *clipsequence.Transition
+	assetID       string
+	path          string
+	durationMS    int64
+	transition    *clipsequence.Transition
+	transitionOut *clipsequence.Transition
 }
 
 // handleSequence runs one assembly attempt.
@@ -122,7 +123,7 @@ func (w *Worker) resolveSequenceClips(ctx context.Context, req SequenceRequest, 
 	// Pass 2: every sibling is terminal, so materialize each position once.
 	clips := make([]resolvedSequenceClip, len(req.Clips))
 	for i, clip := range req.Clips {
-		resolved := resolvedSequenceClip{assetID: clip.AssetID, path: clip.Path, durationMS: clip.DurationMS, transition: clip.TransitionIn}
+		resolved := resolvedSequenceClip{assetID: clip.AssetID, path: clip.Path, durationMS: clip.DurationMS, transition: clip.TransitionIn, transitionOut: clip.TransitionOut}
 		if clip.JobID != "" {
 			child, err := assembly.Jobs.Get(ctx, clip.JobID)
 			if err != nil {

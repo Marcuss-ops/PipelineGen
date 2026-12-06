@@ -211,9 +211,32 @@ func (b *finalJobSceneBuilder) appendSegment(segment capabilityaudio.TimelineSeg
 		return fmt.Errorf("final_job scene %q has only stock-marked clips and no stock binding (folder or concrete)", segment.ID)
 	}
 	if !hasFinalJobStockBinding(localScene.Stock) {
+		// Defense in depth for the 2026-12-06 v26 run: the payload bound these
+		// scenes to stock, the projection lost the binding, and the builder
+		// quietly routed the epilogue through the clip-only path. Naming the
+		// loss here makes the failure point at the binding instead of at a
+		// missing certified clip.
+		if b.req.MediaMode != scriptpkg.MediaModeClipOnly && declaredStockBindingForSegment(b.req.StockBindings, segment.ID) {
+			return fmt.Errorf("STOCK_BINDING_LOST: final_job scene %q declares a stock binding in the payload but reached the builder without one; refusing to route it through the clip-only path", segment.ID)
+		}
 		return b.appendClipScene(segment, localScene)
 	}
 	return b.appendConcreteStockScene(segment, localScene)
+}
+
+// declaredStockBindingForSegment reports whether the payload explicitly bound
+// this segment (or scene id) to stock.
+func declaredStockBindingForSegment(bindings []scriptpkg.StockBindingInput, segmentID string) bool {
+	segmentID = strings.TrimSpace(segmentID)
+	if segmentID == "" {
+		return false
+	}
+	for _, binding := range bindings {
+		if strings.TrimSpace(binding.SegmentID) == segmentID || strings.TrimSpace(binding.SceneID) == segmentID {
+			return true
+		}
+	}
+	return false
 }
 
 func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.TimelineSegment, localScene contract.Scene) error {

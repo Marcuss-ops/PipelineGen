@@ -42,6 +42,15 @@ type StockPoolFolderLister interface {
 	ListFiles(ctx context.Context, parentID string) ([]drive.DriveFileInfo, error)
 }
 
+// stockPoolRecursiveLister is the subtree half of the Drive read surface. The
+// remote Master can expand a pool into subfolders, so validating only the
+// direct children left part of the selectable set unverified (ticket 03). The
+// production Uploader implements it; a one-level-only lister still works, but
+// only covers the root folder.
+type stockPoolRecursiveLister interface {
+	ListFilesRecursive(ctx context.Context, parentID string) ([]drive.DriveFileInfo, error)
+}
+
 // stockRegistryBatchReader is the optional batch half of the registry. The
 // gate degrades to "not verified" when the reader cannot resolve a whole
 // folder in batched indexed reads.
@@ -173,7 +182,7 @@ func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID
 	if !ok {
 		return scriptapi.StockPoolPreflightFact{}, false, nil
 	}
-	listed, err := g.lister.ListFiles(ctx, folderID)
+	listed, err := g.listPoolFolder(ctx, folderID)
 	if err != nil {
 		return scriptapi.StockPoolPreflightFact{}, false, fmt.Errorf("list stock folder %q: %w", folderID, err)
 	}
@@ -226,6 +235,15 @@ func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID
 	}
 	sort.Strings(fact.Unindexed)
 	return fact, true, nil
+}
+
+// listPoolFolder prefers the recursive listing so the validated set matches
+// what the Master can expand, including subfolders.
+func (g scriptStockFoldersGate) listPoolFolder(ctx context.Context, folderID string) ([]drive.DriveFileInfo, error) {
+	if recursive, ok := g.lister.(stockPoolRecursiveLister); ok {
+		return recursive.ListFilesRecursive(ctx, folderID)
+	}
+	return g.lister.ListFiles(ctx, folderID)
 }
 
 // stockPoolVideoFile keeps the pool check on the files the Master can select:

@@ -59,18 +59,25 @@ const stockPoolUnindexedSampleLimit = 5
 // the job is submitted. It is deliberately a PROBLEM when any video file is
 // uncertified: the Master shuffles the raw folder, so a single unindexed file
 // can be selected and the run dies in PUBLISHING_DOCUMENTS after the render
-// (tickets 50/54). A degraded Drive/registry integration only warns.
+// (tickets 50/54).
+//
+// Since ticket 03 a pool that cannot be verified is a problem too, not a
+// warning: "preflight green, final job red" was exactly the false green that
+// cost a 49-scene render, and a pool whose selectable set is unknown is not a
+// pool the Producer can vouch for.
 func (h *HandlerGenerate) checkStockPool(ctx context.Context, ref scriptpkg.StockReference, check *stockPreflightCheck) {
 	reader, ok := h.preflightFolders.(StockPoolPreflightReader)
 	if !ok || reader == nil {
+		check.Problems = append(check.Problems, "pool stock "+ref.ID+" non verificabile: il lettore Drive del pool non è collegato a questa istanza")
 		return
 	}
 	fact, found, err := reader.PreflightStockPool(ctx, strings.TrimSpace(ref.ID))
 	if err != nil {
-		check.Warnings = append(check.Warnings, "pool stock "+ref.ID+" non verificabile: "+err.Error())
+		check.Problems = append(check.Problems, "pool stock "+ref.ID+" non verificabile: "+err.Error())
 		return
 	}
 	if !found {
+		check.Problems = append(check.Problems, "pool stock "+ref.ID+" non verificabile: il registro stock o il lettore Drive ricorsivo non è collegato a questa istanza")
 		return
 	}
 	check.PoolDriveFiles = fact.DriveFiles

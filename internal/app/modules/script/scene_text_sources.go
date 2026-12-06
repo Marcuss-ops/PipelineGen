@@ -102,6 +102,7 @@ func (g *SceneTextGenerator) convertClipProseScenes(
 			Index:      i,
 			DurationMS: durationMS,
 			DurationUS: durationMS * 1000,
+			TextSource: scriptgen.SceneTextSourceGenerated,
 			Text:       map[scriptgen.Language]string{req.SourceLanguage: text},
 			Audio:      capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover},
 		}
@@ -380,10 +381,11 @@ func convertTextProseScenes(plan *scriptpkg.ResolvedGenerationPlan, prose string
 				segID = fmt.Sprintf("scene-%d", i)
 			}
 			scenes = append(scenes, scriptgen.Scene{
-				ID:    segID,
-				Index: i,
-				Text:  map[scriptgen.Language]string{req.SourceLanguage: text},
-				Audio: capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover},
+				ID:         segID,
+				Index:      i,
+				TextSource: scriptgen.SceneTextSourceGenerated,
+				Text:       map[scriptgen.Language]string{req.SourceLanguage: text},
+				Audio:      capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover},
 				AudioIntents: []capabilityaudio.AudioIntent{{
 					Mode: capabilityaudio.AudioVoiceover,
 				}},
@@ -402,10 +404,11 @@ func convertTextProseScenes(plan *scriptpkg.ResolvedGenerationPlan, prose string
 			return nil, fmt.Errorf("text scene %d has empty prose", i)
 		}
 		scenes = append(scenes, scriptgen.Scene{
-			ID:    fmt.Sprintf("scene-%d", i),
-			Index: i,
-			Text:  map[scriptgen.Language]string{req.SourceLanguage: text},
-			Audio: capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover},
+			ID:         fmt.Sprintf("scene-%d", i),
+			Index:      i,
+			TextSource: scriptgen.SceneTextSourceGenerated,
+			Text:       map[scriptgen.Language]string{req.SourceLanguage: text},
+			Audio:      capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover},
 			AudioIntents: []capabilityaudio.AudioIntent{{
 				Mode: capabilityaudio.AudioVoiceover,
 			}},
@@ -426,8 +429,9 @@ func (g *SceneTextGenerator) convertScenes(
 	scenes := make([]scriptgen.Scene, 0, len(result.Output.SpecScene.Scenes))
 	for _, s := range result.Output.SpecScene.Scenes {
 		scene := scriptgen.Scene{
-			ID:    s.ID,
-			Index: s.Index,
+			ID:         s.ID,
+			Index:      s.Index,
+			TextSource: scriptgen.SceneTextSourceGenerated,
 			Text: map[scriptgen.Language]string{
 				sourceLang: s.Text,
 			},
