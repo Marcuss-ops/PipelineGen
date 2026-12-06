@@ -226,7 +226,11 @@ func localizedRevision(localized LocalizedClipPlan) string {
 	// certificate with an unusable URL, so localization fails during
 	// materialization and cannot recover by resubmitting the same idempotency
 	// key. Bump the render identity to force a fresh certified artifact.
-	return localized.ClipID + ":" + localized.TargetLanguage + ":overlay-v6:" + fingerprint
+	// overlay-v7 (2026-12-06): cancelled queue rows are terminal and cannot be
+	// retried. A localized clip was cancelled during the host reboot; a normal
+	// PipelineGen retry therefore replayed the same terminal row. Bump the
+	// identity so the unchanged visual plan is submitted as a fresh queue job.
+	return localized.ClipID + ":" + localized.TargetLanguage + ":overlay-v7:" + fingerprint
 }
 
 // canonicalSHA256 folds an opaque profile/style hash string into a canonical
