@@ -36,7 +36,7 @@ contengono copie di ticket e non vanno citati.
 | 09 | [voce italiana](audit-lean-20261207/09-voce-italiana-nativa.md) | P1 | WONTFIX | voce fr-FR confermata; gate lingua resta |
 | 10 | [retention/TTL](audit-lean-20261207/10-retention-ttl-database.md) | P1 | committato (`f23690b83`), non attivo in produzione (buco `job_registry_metrics` chiuso); retention cache (30 g) + piano VACUUM/metriche pronti | deploy del timer, campionamento giornaliero, `VACUUM` in finestra |
 | 11 | [pulizia disco](audit-lean-20261207/11-pulizia-disco-artefatti.md) | P2 | parziale | decidere su build dir e `/var/tmp` |
-| 12 | [payload/cartella Drive](audit-lean-20261207/12-template-payload-e-cartella-drive-unica.md) | P2 | parziale, committato (`622e0a873`); 5/5 v30 rifiutati dal gate (falso positivo sui re-run) | decidere claim in corso vs terminale; template + generatore parametrico |
+| 12 | [payload/cartella Drive](audit-lean-20261207/12-template-payload-e-cartella-drive-unica.md) | P2 | parziale, committato (`622e0a873`); regola claim applicata: in corso 422, terminale warning (5/5 v30 warn) | template + generatore parametrico |
 | 13 | [fonte unica ticket](audit-lean-20261207/13-fonte-unica-ticket.md) | P2 | fatto (`9ef3f0231`) | `make verify-tickets` attivo; snapshot fuori dalle ricerche |
 | 14 | [immagini VLM off](audit-lean-20261207/14-verifica-immagini-vlm-off.md) | P2 | aperto | verifica offline + report |
 | 15 | [Master 51](audit-lean-20261207/15-verifica-master51-remoto.md) | P3 | verifica | eseguire i controlli read-only sul Master |
@@ -56,7 +56,7 @@ committati; resta aperto solo per il deploy e il replay.
 
 | # | Ticket | Stato | Prova |
 |---|---|---|---|
-| 12 | payload/cartella Drive | parziale | unicità della sottocartella al preflight (422 con il job precedente); manca il template parametrico |
+| 12 | payload/cartella Drive | parziale | unicità al preflight con la regola claim in corso/terminale; manca il template parametrico |
 | 09 | voce italiana | WONTFIX | decisione di prodotto: voce `fr-FR` invariata, l'operatore la trova migliore dell'italiana nativa; il gate lingua resta |
 | 11 | pulizia disco | parziale | 84 MB di test binary rimossi; 2 DB orfani in quarantena; restano build dir e `/var/tmp` |
 
@@ -71,7 +71,7 @@ resta la fonte dello stato; qui c'è solo la prova del commit.
 |---|---|---|---|
 | 07 | preflight dry-run | `622e0a873` + working tree | `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `-run TestFinalJobPlanReplay -v` verdi (7 test: r12/r14/r15/r16 rifiutati, forma preparata verde, r13 fuori scope, forme r17b/v30 verdi; matrice ~44 ms). La chiusura di r14 (`STOCK_SEGMENT_FRAME_SHORTFALL`) è **nel working tree, non committata**: commit `622e0a873` copre solo il dry-run all'hand-off |
 | 10 | retention/TTL completo | `f23690b83` | `go test -count=1 ./internal/platform/sqlite/ ./internal/platform/jobs/local/ ./internal/capabilities/assets/maintenance/` verde; retention su `run_resource_*`/`monitor_enqueue_outbox`/`replay_bundles`, dedupe `coalesced_updates`, 18 tabelle vuote motivate senza `DROP` |
-| 12 | payload/cartella Drive | `622e0a873` | `go test -count=1 ./internal/capabilities/script ./internal/platform/sqlite/jobs ./internal/app/wiring/scriptpreflight` verde |
+| 12 | payload/cartella Drive | `622e0a873` + working tree | `go test -count=1 -run 'DriveSubfolder\|PreflightReal' ./internal/capabilities/script` verde (in-flight 422, terminal warning, unknown 422, 5/5 v30 warn) |
 | 16 | preflight canali non pubblicabili | `622e0a873` | `go test -count=1 ./internal/platform/veloxsocial ./internal/capabilities/script ./internal/app/wiring/scriptpreflight ./internal/app/modules/script` verde; 5 test sul preflight, 3 sul gate, 7 sul selettore |
 
 Commit di riferimento: `622e0a873` (preflight/final_job), `f23690b83` (jobs),

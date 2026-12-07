@@ -362,8 +362,12 @@ func (h *HandlerGenerate) Preflight(c *gin.Context) {
 	}
 	report := h.buildPreflightReport(c.Request.Context(), env)
 
+	// A hard error is a refusal whatever else the report could not verify: an
+	// unwired reader explains the missing checks, it does not excuse the ones the
+	// route did perform. Before this rule, a report with errors[] and
+	// unverified=true answered 200, so a client looking at the status saw green.
 	status := http.StatusOK
-	if !report.OK && !report.Unverified {
+	if len(report.Errors) > 0 {
 		status = http.StatusUnprocessableEntity
 	}
 	c.JSON(status, report)
@@ -638,18 +642,27 @@ func (h *HandlerGenerate) collectPreflightPublishing(ctx context.Context, env *s
 	}
 }
 
-// collectPreflightDriveFolders refuses a delivery folder another job already
-// owns. Two jobs sharing one drive_subfolder_name is not a naming taste: the
-// renderer creates-or-reuses the child folder, so the second run writes into
-// the first run's delivery — r6 started writing into r5's folder and r5 was
-// deleted at 85%. A name that the local ledger cannot be read for is a warning
-// (uniqueness unproven), and a name already claimed is an ERROR: the ledger
-// proves the collision, so the submit must not start.
+// collectPreflightDriveFolders refuses a delivery folder a job is writing into
+// right now, and warns about one that was already delivered.
 //
-// The ledger is the stored result payloads, so it covers the window
-// job_results retention keeps (ticket 10). A folder claimed before that window
-// is not visible here; the payload still carries the folder's job identity when
-// the operator includes it in the name.
+// Two jobs sharing one drive_subfolder_name is not a naming taste: the renderer
+// creates-or-reuses the child folder, so the second run writes into the first
+// run's delivery — r6 started writing into r5's folder and r5 was deleted at
+// 85%. That hazard is a race, so it is decided by the claiming job's status:
+//
+//   - claim held by a job that can still write (queued, running, finalizing…) →
+//     ERROR: waiting or renaming makes the collision disappear.
+//   - claim held by a finished job → WARNING naming that job: the folder holds a
+//     delivered file, and overwriting it is the operator's decision, not a
+//     decision this route may take on their behalf. Refusing here would block
+//     every re-run of a project, and the 5/5 v30 payloads of 2026-12-06 all hit
+//     exactly that on their own SUCCEEDED claims.
+//
+// A name the local ledger cannot be read for stays a warning (uniqueness
+// unproven). The ledger covers in-flight submitted payloads and stored result
+// payloads, so it is bounded by payload/result retention (ticket 10): a folder
+// claimed before that window is not visible here; the payload still carries the
+// folder's job identity when the operator includes it in the name.
 func (h *HandlerGenerate) collectPreflightDriveFolders(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
 	if env == nil || report == nil {
 		return
@@ -702,9 +715,36 @@ func (h *HandlerGenerate) collectPreflightDriveFolders(ctx context.Context, env 
 		if len(details) > 0 {
 			suffix = " (" + strings.Join(details, ", ") + ")"
 		}
-		report.Errors = append(report.Errors, fmt.Sprintf(
-			"%s: drive_subfolder_name %q è già stato usato dal job %s%s; il renderer riusa la cartella esistente, quindi questo run scriverebbe sopra una consegna precedente — scegli un nome nuovo (o includi l'id del job nel nome)",
+		if driveSubfolderClaimInFlight(claim.Status) {
+			// The r5/r6 hazard: the other job still owns the folder, so the two
+			// writers would interleave. This is the only case the gate must stop.
+			report.Errors = append(report.Errors, fmt.Sprintf(
+				"%s: drive_subfolder_name %q è in scrittura dal job %s%s, che non è ancora terminale; il renderer riusa la cartella esistente, quindi i due run scriverebbero nella stessa cartella — scegli un nome nuovo (o includi l'id del job nel nome)",
+				label, name, owner, suffix))
+			continue
+		}
+		// A terminal claim names a delivery that is already closed. Refusing it
+		// would turn every legitimate re-run into a rename: the v30 batch proved
+		// it (5/5 refused by folders owned by SUCCEEDED jobs of the same project).
+		// Overwriting a closed delivery is the operator's decision, so it warns
+		// with the previous job named instead of blocking.
+		report.Warnings = append(report.Warnings, fmt.Sprintf(
+			"%s: drive_subfolder_name %q è già stato usato dal job %s%s; il renderer riusa la cartella esistente, quindi questo run sovrascriverà una consegna già chiusa — scegli un nome nuovo se non è intenzionale",
 			label, name, owner, suffix))
+	}
+}
+
+// driveSubfolderClaimInFlight reports whether a ledger claim still has a writer.
+// The four terminal statuses of kernel/job are the only ones that can be
+// overwritten on purpose; everything else (SCHEDULED included: it will write
+// later) can collide with this run. An unknown status is treated as in-flight,
+// because the gate cannot prove the other writer is done.
+func driveSubfolderClaimInFlight(status string) bool {
+	switch strings.ToUpper(strings.TrimSpace(status)) {
+	case "SUCCEEDED", "PARTIALLY_SUCCEEDED", "FAILED", "CANCELLED":
+		return false
+	default:
+		return true
 	}
 }
 

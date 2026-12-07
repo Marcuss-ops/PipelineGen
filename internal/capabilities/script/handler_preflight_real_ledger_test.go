@@ -3,6 +3,7 @@ package script
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -97,19 +98,15 @@ func readProductionPayload(t *testing.T, name string) string {
 	return string(raw)
 }
 
-// TestPreflightRealV30PayloadsAreRefusedByTheDeliveryFolderGate records the
-// false positive the operator feared, measured on the real batch: every v30
-// payload of 2026-12-06 declares a folder that the ledger already attributes to
-// 2–4 earlier jobs of the SAME project, because "v30" is a re-run of a name that
-// a previous attempt used. The gate refuses all five with 422.
-//
-// That refusal is not obviously wrong: the earlier claim can be a SUCCEEDED
-// delivery whose file a re-run would overwrite, which is the r5/r6 hazard. But
-// it also turns every legitimate iteration of a project into a rename, and it
-// cannot tell "another job is writing there right now" from "this project
-// delivered there yesterday". The measurement is pinned here so the decision
-// (block vs warn on a terminal claim) is made on data, not on taste.
-func TestPreflightRealV30PayloadsAreRefusedByTheDeliveryFolderGate(t *testing.T) {
+// TestPreflightRealV30PayloadsWarnOnTerminalFolderClaims records the decision
+// ticket 12 had to make, measured on the real batch: every v30 payload of
+// 2026-12-06 declares a folder that the ledger already attributes to 2–4
+// earlier jobs of the SAME project, because "v30" is a re-run of a name that a
+// previous attempt used. All five owners are terminal (SUCCEEDED) deliveries,
+// so the gate now warns and lets them pass: refusing them turned every
+// legitimate iteration of a project into a rename, and the r5/r6 hazard is a
+// concurrent writer, which an in-flight claim still blocks.
+func TestPreflightRealV30PayloadsWarnOnTerminalFolderClaims(t *testing.T) {
 	db, store := openProductionLedger(t)
 	payloads := []string{
 		"produzioni-20261206/contorno-inchiesta-2026.v30-remy-it-20261206.generate.json",
@@ -118,7 +115,7 @@ func TestPreflightRealV30PayloadsAreRefusedByTheDeliveryFolderGate(t *testing.T)
 		"produzioni-20261206/riina-jr-antimafia-potere.v30-remy-it-20261206.generate.json",
 		"produzioni-20261206/riina-jr-memoria-familiare.v30-remy-it-20261206.generate.json",
 	}
-	refused := 0
+	warned := 0
 	for _, name := range payloads {
 		body := readProductionPayload(t, name)
 		folder := driveFolderOf(t, body)
@@ -127,17 +124,32 @@ func TestPreflightRealV30PayloadsAreRefusedByTheDeliveryFolderGate(t *testing.T)
 		if len(store.asked) == 0 {
 			t.Fatalf("%s: the gate never consulted the ledger; a green here would prove nothing", name)
 		}
-		// The field, not the status, is the signal the submit path uses: with
-		// the asset/stock readers unwired this harness reports `unverified`,
-		// and Preflight() keeps 200 for a partially verified instance even when
-		// errors[] is non-empty. A fully wired instance returns 422.
-		if !strings.Contains(rec.Body.String(), `"ok":false`) {
-			t.Fatalf("%s: expected the gate to refuse, got status=%d body=%s", name, rec.Code, rec.Body.String())
+		// The harness has the asset/stock readers unwired, so errors[] is
+		// non-empty and ok=false whatever the folder gate says. The verdict
+		// under test is the ARRAY the folder message lands in: a terminal claim
+		// must warn, never error as a concurrent writer.
+		var verdict struct {
+			Errors   []string `json:"errors"`
+			Warnings []string `json:"warnings"`
 		}
-		if !strings.Contains(rec.Body.String(), "già stato usato") {
-			t.Fatalf("%s: refused without a delivery-folder error: %s", name, rec.Body.String())
+		if err := json.Unmarshal(rec.Body.Bytes(), &verdict); err != nil {
+			t.Fatalf("%s: decode preflight report: %v", name, err)
 		}
-		refused++
+		foundWarning := false
+		for _, warning := range verdict.Warnings {
+			if strings.Contains(warning, "già stato usato") {
+				foundWarning = true
+			}
+		}
+		if !foundWarning {
+			t.Fatalf("%s: passed without naming the previous delivery in warnings[]: %s", name, rec.Body.String())
+		}
+		for _, problem := range verdict.Errors {
+			if strings.Contains(problem, "già stato usato") || strings.Contains(problem, "in scrittura") {
+				t.Fatalf("%s: a terminal claim was reported as an error: %s", name, problem)
+			}
+		}
+		warned++
 		var owner, status string
 		if err := db.QueryRow(`SELECT j.id, j.status FROM job_results r JOIN jobs j ON j.id = r.job_id
 			WHERE r.result_payload LIKE ? ESCAPE '\' ORDER BY j.created_at DESC LIMIT 1`,
@@ -147,10 +159,10 @@ func TestPreflightRealV30PayloadsAreRefusedByTheDeliveryFolderGate(t *testing.T)
 		}
 		t.Logf("%s: folder %q refused; latest claim %s (%s)", name, folder, owner, status)
 	}
-	if refused == 0 {
+	if warned == 0 {
 		t.Fatalf("expected the batch to hit the gate, measured none")
 	}
-	t.Logf("gate refused %d/%d v30 payloads", refused, len(payloads))
+	t.Logf("gate warned on %d/%d v30 payloads", warned, len(payloads))
 }
 
 // TestPreflightRealFreeFolderPassesTheGatePairwise proves the refusal is about

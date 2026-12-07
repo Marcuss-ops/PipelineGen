@@ -121,11 +121,21 @@ scriveva nella cartella di r5 mentre r5 era all'85%): quella si riconosce dal
 job *non terminale*, non dal fatto che il nome esista. Con la regola attuale
 l'operatore deve rinominare la cartella a ogni nuovo tentativo.
 
-**Regola proposta, non ancora applicata** (decisione di prodotto, non tecnica):
-claim con job `QUEUED`/`RUNNING`/`PENDING` → errore (collisione in corso); claim
-con job terminale → warning che nomina il job e lascia passare, perché
-sovrascrivere una consegna già chiusa è una scelta dell'operatore. Va deciso se
-applicarla prima del deploy del gate.
+**Regola applicata il 2026-12-07** (decisione di prodotto, non tecnica):
+claim con job non terminale (`SCHEDULED`, `QUEUED`, `LEASED`, `RUNNING`,
+`WAITING_CHILDREN`, `FINALIZING`, `RETRY_WAIT`, `INDEX_PENDING`, o stato
+sconosciuto) → **errore 422** (collisione in corso); claim con job terminale
+(`SUCCEEDED`, `PARTIALLY_SUCCEEDED`, `FAILED`, `CANCELLED`) → **warning** che
+nomina il job e lascia passare, perché sovrascrivere una consegna già chiusa è
+una scelta dell'operatore. Lo stato sconosciuto resta fail-closed: il gate non
+può dimostrare che l'altro scrittore ha finito.
+
+I test che pinnano la decisione sono
+`TestScriptPreflightRejectsAnInFlightDriveSubfolderClaim`,
+`TestScriptPreflightWarnsOnATerminalDriveSubfolderClaim`,
+`TestScriptPreflightTreatsAnUnknownClaimStatusAsInFlight` e, sul ledger vero,
+`TestPreflightRealV30PayloadsWarnOnTerminalFolderClaims` (5/5 warning, nessun
+errore di cartella).
 
 **Nota secondaria trovata nella stessa verifica:** con reader non cablati (asset,
 stock) la rotta risponde **200 con `ok:false`**, perché `Preflight()` degrada a

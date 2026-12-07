@@ -61,25 +61,48 @@ func postPreflightWithDriveFolders(t *testing.T, reader DriveSubfolderPreflightR
 	return rec
 }
 
-// r6 started delivering into r5's folder and r5 was deleted at 85%: a name the
-// ledger already attributes to another job must stop the submit, and the report
-// must name the previous job so the operator can see the collision.
-func TestScriptPreflightRejectsAReusedDriveSubfolder(t *testing.T) {
+// r6 started delivering into r5's folder and r5 was deleted at 85%: a claim
+// that still has a writer must stop the submit, and the report must name the
+// previous job so the operator can see the collision.
+func TestScriptPreflightRejectsAnInFlightDriveSubfolderClaim(t *testing.T) {
 	reader := &fakeDriveSubfolderReader{claims: map[string]DriveSubfolderClaim{
-		"de-gennaro-r5": {JobID: "job_r5", Status: "SUCCEEDED", CreatedAt: "2026-12-04T10:00:00Z"},
+		"de-gennaro-r5": {JobID: "job_r5", Status: "RUNNING", CreatedAt: "2026-12-04T10:00:00Z"},
 	}}
 	body := driveFolderPreflightPayload(driveFolderItem("item-1", "de-gennaro-r5"))
 	rec := postPreflightWithDriveFolders(t, reader, body)
 	if rec.Code != http.StatusUnprocessableEntity {
-		t.Fatalf("status=%d body=%s, want 422 for a claimed folder", rec.Code, rec.Body.String())
+		t.Fatalf("status=%d body=%s, want 422 for an in-flight claim", rec.Code, rec.Body.String())
 	}
-	for _, want := range []string{`"ok":false`, "già stato usato", "job_r5", "2026-12-04T10:00:00Z"} {
+	for _, want := range []string{`"ok":false`, "in scrittura", "job_r5", "2026-12-04T10:00:00Z"} {
 		if !strings.Contains(rec.Body.String(), want) {
 			t.Fatalf("body = %s, want %q", rec.Body.String(), want)
 		}
 	}
 	if len(reader.calls) != 1 || reader.calls[0] != "de-gennaro-r5" {
 		t.Fatalf("lookups = %v, want the declared folder only", reader.calls)
+	}
+}
+
+// A terminal claim is a closed delivery, not a concurrent writer. The v30 batch
+// showed the difference: every folder it declared belonged to a SUCCEEDED job of
+// the same project, so refusing terminal claims turned each re-run into a
+// rename. It must warn with the previous job named and let the operator decide.
+func TestScriptPreflightWarnsOnATerminalDriveSubfolderClaim(t *testing.T) {
+	reader := &fakeDriveSubfolderReader{claims: map[string]DriveSubfolderClaim{
+		"de-gennaro-r5": {JobID: "job_r5", Status: "SUCCEEDED", CreatedAt: "2026-12-04T10:00:00Z"},
+	}}
+	body := driveFolderPreflightPayload(driveFolderItem("item-1", "de-gennaro-r5"))
+	rec := postPreflightWithDriveFolders(t, reader, body)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"ok":true`) {
+		t.Fatalf("status=%d body=%s, want a terminal claim to pass with a warning", rec.Code, rec.Body.String())
+	}
+	for _, want := range []string{"già stato usato", "job_r5", "2026-12-04T10:00:00Z", "sovrascriver"} {
+		if !strings.Contains(rec.Body.String(), want) {
+			t.Fatalf("body = %s, want %q", rec.Body.String(), want)
+		}
+	}
+	if strings.Contains(rec.Body.String(), "in scrittura") {
+		t.Fatalf("body = %s, a terminal claim is not an in-flight writer", rec.Body.String())
 	}
 }
 
@@ -113,6 +136,19 @@ func TestScriptPreflightRejectsDuplicateFoldersInsideOnePayload(t *testing.T) {
 	// The duplicate is decided before the ledger: one lookup for the name.
 	if len(reader.calls) != 1 {
 		t.Fatalf("lookups = %v, want one ledger read for the duplicated name", reader.calls)
+	}
+}
+
+// An unknown status cannot prove the other writer is done, so it stays
+// fail-closed instead of being read as terminal.
+func TestScriptPreflightTreatsAnUnknownClaimStatusAsInFlight(t *testing.T) {
+	reader := &fakeDriveSubfolderReader{claims: map[string]DriveSubfolderClaim{
+		"de-gennaro-r5": {JobID: "job_r5", Status: "", CreatedAt: "2026-12-04T10:00:00Z"},
+	}}
+	body := driveFolderPreflightPayload(driveFolderItem("item-1", "de-gennaro-r5"))
+	rec := postPreflightWithDriveFolders(t, reader, body)
+	if rec.Code != http.StatusUnprocessableEntity || !strings.Contains(rec.Body.String(), "in scrittura") {
+		t.Fatalf("status=%d body=%s, want 422 for a claim with no status", rec.Code, rec.Body.String())
 	}
 }
 
