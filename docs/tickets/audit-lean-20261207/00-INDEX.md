@@ -114,7 +114,7 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 |---|---|---|---|---|
 | 01 | [01-build-contention-nodo-produzione.md](01-build-contention-nodo-produzione.md) | **P0** | Attese + potenziale inutilizzato | INSTALLATO SULL'HOST (slice + drop-in + `TasksMax=256`) E COMMITTATO (`f8a209bfe`: `scripts/build-isolated.sh` + `ops/systemd/`); restano payload live, swap e 24 h |
 | 02 | [02-youtube-upload-instaedit-429-409.md](02-youtube-upload-instaedit-429-409.md) | **P0** | Difetti (89,6% fail) | COMMITTATO (`62106c09d`; 4 test nuovi, da 7 a 11); il Producer esegue il fix da `d1b758a65` (12:04:45Z), restano deploy Master/Worker e replay dei 60 job falliti |
-| 03 | [03-fix-non-committati-non-distribuiti.md](03-fix-non-committati-non-distribuiti.md) | **P0** | Rilavorazione / consegna | APERTO — wave committata; il Producer esegue `d1b758a65` (`git_dirty=false`, avvio 12:04:45Z, identity check del deploy superato); restano deploy Master 51/Worker 57, replay e riavvio chronon3d |
+| 03 | [03-fix-non-committati-non-distribuiti.md](03-fix-non-committati-non-distribuiti.md) | **P0** | Rilavorazione / consegna | APERTO — `refactored` è a `0 0` su `origin/main` (`9ffc45161`) e il Producer esegue `9321c9904` pulito; chronon3d è sul binario nuovo dal `12:57:47Z`. Restano il push di `RenderingGen` (`0 2`, token senza accesso), il deploy/replay su Master 51/Worker 57 e la run di produzione |
 | 04 | [04-cache-scene-analysis.md](04-cache-scene-analysis.md) | **P1** | Sovra-elaborazione + attese | COMMITTATO E ATTIVO SUL PRODUCER (`46ff765e1`, nel binario `d1b758a65`; migrazione 310 applicata, `semantic cache: persistent store wired`); resta la misura su una run reale |
 | 05 | [05-avcc-profilo-canonico-unico.md](05-avcc-profilo-canonico-unico.md) | **P1** | Sovra-elaborazione | APERTO |
 | 06 | [06-checkpoint-resume-per-fase.md](archive/06-checkpoint-resume-per-fase.md) | **P1** | Rilavorazione | CHIUSO, **ARCHIVIATO** — flag dual-write/resume attivi (`40-artifact-checkpoints.conf`, 12:04 UTC); `job_checkpoints` 105 righe audio in `data/media/media.db.sqlite`; kill-test certificato (retry a PUBLISHING_DOCUMENTS: 0 nuove chiamate testo/TTS/traduzione, < 60 s) |
@@ -150,15 +150,16 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 - **Volumi bassi, non ticket**: `youtube_clip.extract` 8 fallimenti su 40
   (80% ok), `media.stock` 5 su 6 (campione troppo piccolo per una causa).
 
-## Stato live al 2026-12-07 11:35 UTC
+## Stato live al 2026-12-07 15:05 UTC
 
 | Componente | Stato | Evidenza |
 |---|---|---|
-| Producer 77 | **su `HEAD` pulito** | `/health`: `git_commit f4ca73c961c6`, `git_dirty false`, build 12:06:12Z, avviato 12:09:16Z; checkpoint e retention attivi; CPU/IO protetti dal drop-in |
-| Daemon chronon3d | **sul fix strutturale** | `/usr/local/bin/chronon3d_cli` mtime 2026-12-07 11:51:02Z (`9d3db8485`); due render warm consecutivi riusciti (ticket produzioni 21) |
-| Worker RenderingGen | **aggiornato** | `/usr/local/bin/renderinggen` mtime 2026-12-07 12:25:01Z; RG-LAT-01/03 e pin del backend nel binario, replay live ancora aperto |
-| Master 51 / Worker 57 | **distribuiti, non raggiungibili da qui** | VeloxEditiingg `9dbb274a`: Master `71e2936b` (digest `e4cbe03e…61c9`), Worker `1f39a3f5`, Level-D smoke 11:24Z; `curl` diretto da 77 ancora in timeout (ticket 15) |
-| Job di oggi (08:00+) | 1 `script.generate` SUCCEEDED (32,6 min), 1 FAILED (45,6 min, `GENERATING_VOICEOVERS`/`PROVIDER_TIMEOUT`), 1 `system.cleanup` | `jobs.db` in sola lettura; entrambe le run precedono i fix di oggi |
+| Producer 77 | **su `HEAD` pulito, wave Drive → locale dentro** | `/health`: `git_commit 9321c9904`, `git_dirty false`, build 14:41:25Z, avviato 14:43:45Z, `binary_sha256 eb1a7aff…`; `origin/main` = `9ffc45161` (`0 0`) |
+| Daemon chronon3d | **sul fix strutturale** | `/usr/local/bin/chronon3d_cli` mtime `2026-12-07 11:51:02Z` (posteriore al commit `9d3db8485`, 09:55:37Z); servizio riavviato `12:57:47Z`, `NRestarts=0` |
+| Worker RenderingGen | **aggiornato, senza traffico** | `/usr/local/bin/renderinggen` mtime `12:25:01Z`, processo riavviato `12:57:53Z` (`gpu_lanes=1 admission_lookahead=1`); RG-LAT-01/02/03 e pin del backend nel binario; **zero** `render_segment` da allora → replay di RG-LAT-03 impossibile, non "in attesa" |
+| Master 51 / Worker 57 | **distribuiti, non raggiungibili da qui** | VeloxEditiingg `d62c5cd6` (`0 0`): Master `71e2936b` (digest `e4cbe03e…61c9`), Worker `1f39a3f5`, Level-D smoke 11:24Z; `curl` diretto da 77 ancora in timeout (ticket 15) |
+| Git | **4 repo su 5 a `0 0`** | `refactored`, `BrainRust`, `Chronon3d`, `VeloxEditiingg` puliti e allineati; `RenderingGen` `0 2` (`6d4badb`, `bcdca88`): il token in `~/.git-credentials` autentica PipelineGen ma non RenderingGen, quindi il push chiede credenziali (ticket 03) |
+| Job di oggi (08:00+) | 3 `script.generate`: `0e9c9ef5` SUCCEEDED 32,6 min, `288723ad` FAILED 45,6 min (`PROVIDER_TIMEOUT`), `9c79a502` **SUCCEEDED 10,0 min sul binario della wave** | `jobs.db` in sola lettura; l'ultima è l'evidenza live di [drive-locale](../drive-locale-20261207/00-INDEX.md) |
 | Disco | 235/319 GB (77%), 71 GB liberi | `df -h /`; `/var/tmp` 4,3 GB, `Chronon3d/build` 23 GB |
 
 ## Cosa non ho verificato
