@@ -126,6 +126,10 @@ var dualModeSyncAllowlistRelative = map[string]bool{
 //     hit the 410-Gone legacy route, NOT a sync helper call)
 //   - scripts: shell/archived-shell assets (Phase 1 mirrored
 //     this from the shell Check N skip list)
+//   - tmp: gitignored operator scratch, including full build copies
+//     (tmp/r4-build). Those copies contain the package sources
+//     verbatim, so scanning them reports the tree's own retired
+//     helpers against a stale snapshot the repository does not own.
 //
 // Entries are matched against filepath.Base(path). Standard
 // basename-only match; nested subdirectories of these
@@ -137,6 +141,7 @@ var dualModeSyncSkipDirs = map[string]bool{
 	"node-scraper": true,
 	"examples":     true,
 	"scripts":      true,
+	"tmp":          true,
 }
 
 // dualModeSyncAllowlistMatch decides whether the given
