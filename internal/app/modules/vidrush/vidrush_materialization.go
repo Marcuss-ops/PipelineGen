@@ -200,14 +200,26 @@ func (f *vidRushArtifactFinalizer) Finalize(ctx context.Context, artifact script
 		verified.RootFolderName = subpath[0]
 		verified.DriveSubpath = subpath
 	}
-	// An entity image is an INTERMEDIATE once the caller did not explicitly ask
-	// for a Drive copy: its durable identity is the local content address
-	// (data/cas) and the renderer reads LocalPath directly. Marking the role
-	// here (before Prepare) is what lets the single ArtifactDrivePolicy skip the
-	// 1.744 synchronous Drive uploads measured on 2026-12-01..02, and it keeps
-	// the rollback one env var away (PIPELINE_ARTIFACT_DRIVE_POLICY=all).
-	if isPublishedImageCandidate(candidate) {
-		verified.ArtifactMetadata = entityImageArtifactMetadata(artifact.RequireDrivePublication)
+	// An artifact is an INTERMEDIATE once the caller did not explicitly ask for
+	// a Drive copy: its durable identity is the local content address (data/cas)
+	// and the renderer reads LocalPath directly. Marking the role here (before
+	// Prepare) is what lets the single ArtifactDrivePolicy skip synchronous
+	// Drive uploads, and it keeps the rollback one env var away
+	// (PIPELINE_ARTIFACT_DRIVE_POLICY=all).
+	//
+	// Ticket 04 (2026-12-07): every VidRush family is classified here, not just
+	// the published images. A provider clip whose bytes are consumed by the
+	// local render has no Drive reader either, and leaving its role unset made
+	// the policy publish it as a deliverable.
+	//
+	// Ticket 01 (2026-12-07): under the deliverables policy the DEPLOYMENT is
+	// authoritative for entity images. Their durable identity is the local CAS
+	// and a payload can still carry the historical `upload_to_drive: true`
+	// (128 recorded payloads do); letting that flag win re-armed 401 synchronous
+	// uploads / 806 s. PIPELINE_ARTIFACT_DRIVE_POLICY=all restores the flag.
+	requireDrive := artifactRequireDrive(candidate, artifact.RequireDrivePublication, f.drivePolicyIsHistorical())
+	if !requireDrive {
+		verified.ArtifactMetadata = intermediateArtifactMetadata(false)
 	}
 	published, err := f.preparation.Prepare(ctx, verified)
 	if err != nil {
@@ -265,18 +277,54 @@ func (f *vidRushArtifactFinalizer) Finalize(ctx context.Context, artifact script
 	return candidate, nil
 }
 
-// entityImageArtifactMetadata classifies an entity image for the single
-// ArtifactDrivePolicy: an explicit upload_to_drive request keeps the historical
-// deliverable classification (the policy then publishes it, whatever the
-// deployment switch says), everything else is an INTERMEDIATE whose durable
+// artifactRequireDrive resolves the caller's explicit Drive request against
+// the deployment policy. historicalPolicy reports that the deployment is in
+// PIPELINE_ARTIFACT_DRIVE_POLICY=all (or that the policy is unknown), where a
+// payload flag keeps its full historical meaning.
+//
+// Entity images are special-cased because their reader is local: under the
+// deliverables policy the payload flag can only ADD an upload nobody reads, so
+// the deployment wins. Other families keep honouring the explicit request — a
+// provider that needs a Drive copy by contract still gets one.
+func artifactRequireDrive(candidate scriptpkg.SegmentAssetCandidate, requested, historicalPolicy bool) bool {
+	if !requested {
+		return false
+	}
+	if isPublishedImageCandidate(candidate) && !historicalPolicy {
+		return false
+	}
+	return true
+}
+
+// intermediateArtifactMetadata classifies one VidRush artifact for the single
+// ArtifactDrivePolicy: an explicit Drive request keeps the historical
+// deliverable classification, everything else is an INTERMEDIATE whose durable
 // location is the local content address.
-func entityImageArtifactMetadata(requireDrive bool) map[string]any {
+func intermediateArtifactMetadata(requireDrive bool) map[string]any {
 	if requireDrive {
 		return nil
 	}
 	return map[string]any{
 		finalization.MetadataArtifactRole: string(finalization.RoleIntermediate),
 	}
+}
+
+// drivePolicyReporter is the optional accessor the preparation exposes when it
+// knows the deployment's artifact drive policy. A preparation that does not
+// implement it is treated as the historical policy: unknown never means
+// "stop uploading".
+type drivePolicyReporter interface {
+	DrivePolicy() finalization.DrivePolicy
+}
+
+// drivePolicyIsHistorical reports whether an explicit payload request still
+// decides the role (PIPELINE_ARTIFACT_DRIVE_POLICY=all).
+func (f *vidRushArtifactFinalizer) drivePolicyIsHistorical() bool {
+	reporter, ok := f.preparation.(drivePolicyReporter)
+	if !ok {
+		return true
+	}
+	return reporter.DrivePolicy().Mode != finalization.DrivePolicyDeliverables
 }
 
 // entityImageLibraryDestination resolves the canonical image library location of

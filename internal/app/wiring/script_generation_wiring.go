@@ -9,10 +9,10 @@ package wiring
 
 import (
 	"fmt"
-	"path/filepath"
 	"time"
 
 	wiringaudio "github.com/Marcuss-ops/PipelineGen/internal/app/modules/audio"
+	clipswiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/clips"
 	mediasub "github.com/Marcuss-ops/PipelineGen/internal/app/modules/media"
 	scriptwiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/script"
 	assetspersistence "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
@@ -194,7 +194,11 @@ func wireScriptGenerationMediaPreflight(runner *scriptgen.Runner, cfg *config.Co
 		if root.Drive != nil {
 			driveReader = root.Drive.Reader
 		}
-		scratchDir := filepath.Join(cfg.Storage.TempPath(), "audioassets")
+		// One content-addressed store for every source clip. The audio analysis
+		// here and the clip materializer (clipswiring.AssetMaterializationRoot)
+		// must resolve the same bytes: a private "audioassets" root made the same
+		// clip download twice in one run (2026-12-07, ticket 02).
+		scratchDir := clipswiring.AssetMaterializationRoot(cfg)
 		canonical, matErr := drive.NewCanonicalAssetMaterializer(driveReader, scratchDir, log)
 		if matErr != nil {
 			return fmt.Errorf("audio asset resolver: wire canonical materializer: %w", matErr)

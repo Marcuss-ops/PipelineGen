@@ -6,7 +6,8 @@ da 30 clip sono decine di secondi di rete per run)
 **Area:** `clips` runtime, `script_generation` wiring, scratch dir
 **Impatto:** ~19 s per 5 clip nel job `0e9c9ef5`, in due finestre separate
 dello stesso run.
-**Stato:** APERTO
+**Stato:** IMPLEMENTATO (working tree, non committato) — verifica live pendente
+**Evidenza:** `go test ./internal/platform/drive/ -run 'CanonicalAssetMaterializer' -count=1` → `ok` (2 test nuovi); `go test ./cmd/velox/ -run 'TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive' -count=1` → `ok`
 
 ## Sintomo
 
@@ -58,6 +59,48 @@ successivi, dopo che lo scratch GC ha svuotato `/var/tmp`.
    (`source_sha256` identico nei due record).
 4. Il GC dello scratch non cancella le clip finché sono referenziate da un
    run non terminale.
+
+## Aggiornamento 2026-12-07 — un solo store, indice `drive_file_id → sha256`
+
+Implementata l'opzione 1 del fix, senza nuova infrastruttura:
+
+| File | Modifica |
+|---|---|
+| `internal/platform/drive/materializer.go` | (a) un download senza `expectedSHA256` viene comunque adottato sotto `<scratch>/assets/<sha256 calcolato>/source.<ext>`; (b) dopo ogni download verificato si scrive `<scratch>/index/drive/<drive_file_id>` con il digest; (c) un consumatore senza SHA consulta quell'indice **prima** di scaricare; (d) il `singleflight` è chiavato sul `drive_file_id`, non sull'asset id, così due consumatori diversi collassano su un download; (e) un digest vale come cache hit con **qualsiasi** estensione già materializzata, perché i due consumatori derivano il suffisso da fonti diverse (nome file vs media type) |
+| `internal/app/wiring/script_generation_wiring.go` | l'adapter audio usa `clipswiring.AssetMaterializationRoot(cfg)` (lo stesso store del materializer clip) invece della root privata `audioassets` |
+
+Effetto: l'analisi audio scarica una volta e promuove nel CAS; il materializer
+del render trova gli stessi byte. L'indice sopravvive al riavvio del processo,
+quindi anche la run successiva non riscarica.
+
+Cosa coprono i test e cosa no:
+
+| Criterio | Stato |
+|---|---|
+| 1. al massimo un download per `drive_file_id` | coperto: `TestCanonicalAssetMaterializer_UnknownHashThenKnownHashDownloadsOnce` |
+| 2. seconda run senza download | coperto: `TestCanonicalAssetMaterializer_DriveIndexSurvivesProcessRestart` |
+| 3. stesso file per audio e materializer | coperto: entrambi i test verificano il path `<sha>/source.mp4` condiviso |
+| 4. GC dello scratch e clip referenziate | coperto: `TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive` |
+
+### Criterio 4 — il GC tiene la cache mentre un run è vivo
+
+`cmd/velox/gc.go` non sapeva distinguere una clip vecchia da una ancora
+referenziata: il target `temp-materialized` e `temp-audioassets` cancellava
+qualsiasi file oltre le 24 h, anche durante una run lunga. Ora, prima di
+sweepare, legge `<tempRoot>/pipelinegen/jobs/job_*`: il worker rimuove la
+propria directory alla terminazione, quindi un workspace con la scrittura più
+recente dentro la finestra di retention appartiene a un run non terminale (o
+a un crash recente). Finché ne esiste uno, **entrambe** le cache delle clip
+sono dichiarate `not swept` nel report, con i byte trattenuti; appena il
+workspace è idle, lo sweep normale riprende.
+
+La regola è volutamente conservativa: la cache è condivisa e nessuna entry
+dichiara il run che la possiede, quindi un solo run vivo trattiene l'intera
+cache. Il costo è bounded dalla finestra di retention (24 h di default).
+
+Un workspace illeggibile conta come vivo (`newestModTime` restituisce
+`time.Now()` in caso di errore), perché cancellare byte non ispezionati è
+peggio di uno sweep rimandato.
 
 ## Note
 

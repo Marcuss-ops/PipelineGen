@@ -6,7 +6,8 @@ catalogo PostgreSQL ha già)
 **Area:** `scriptpreflight` stock gate, `remote_final_job` resolve, Drive API
 **Impatto:** r17b: `handoff_resolve_ms = 17.438` con pool da 132 clip in 11
 sottocartelle; `012a213c`, che usa asset ID concreti, risolve in 430 ms.
-**Stato:** APERTO
+**Stato:** IMPLEMENTATO (working tree, non committato) — verifica `handoff_resolve_ms` pendente
+**Evidenza:** `go test ./internal/platform/drive/ -run 'ListFilesRecursive' -count=1` → `ok` (snapshot condiviso e marker di refresh cross-process)
 
 ## Sintomo
 
@@ -61,6 +62,49 @@ listing live a ogni run.
    preflight (stessi asset ID).
 4. Un refresh dell'indice (nuova clip) è visibile al run successivo senza
    riavvio del servizio.
+
+## Aggiornamento 2026-12-07 — snapshot TTL condiviso tra preflight e final job
+
+Scelta l'opzione 2 (cache TTL come ponte), non l'opzione 1: il catalogo non
+indicizza ancora le **cartelle** (solo i file, con `parent_folder_id`), quindi
+risolvere l'albero dal catalogo richiede prima uno schema per i nodi cartella.
+La cache invece chiude subito il costo misurato.
+
+| File | Modifica |
+|---|---|
+| `internal/platform/drive/uploader_list.go` | `ListFilesRecursive` serve uno snapshot per `folderID` con TTL `stockListingTTL = 10 min`; `InvalidateStockListing(folderID)` (vuoto = tutte) forza il refresh; le slice restituite sono copie, così un chiamante non può mutare lo snapshot. Un marker su disco più recente dello snapshot (`StockListingRefreshDir`, `WriteStockListingRefreshMarker`) fa rifare il listing al processo server |
+| `internal/platform/drive/uploader.go` | nuovo stato `stockListingCache` protetto da mutex, accanto alla cache già esistente `folderIndexCache`, più `stockListingRefreshDir` |
+| `internal/app/modules/drive/bundle.go` | il composition root abilita il marker con `StockListingRefreshDir(cfg.Storage.TempPath())`, la stessa root che risolve il CLI admin |
+| `cmd/admin/internal/drive/ingest_stock_folder.go` | dopo un ingest che ha indicizzato almeno un file scrive il marker della cartella: best effort, un errore rimanda al TTL |
+
+Entrambi i call site (`scriptpreflight/stock_gate.go` e
+`script/remote_final_job_resolve.go`) usano `root.Drive.Reader`, quindi la
+seconda lettura della stessa cartella — il preflight e poi
+`PUBLISHING_DOCUMENTS` — non produce nessuna `files.list`.
+
+Cosa coprono i test e cosa no:
+
+| Criterio | Stato |
+|---|---|
+| 1. `handoff_resolve_ms` < 1.000 ms a cache calda | **da misurare live**; il costo Drive residuo a cache calda è zero (test) |
+| 2. nessuna `files.list` in `PUBLISHING_DOCUMENTS` con snapshot disponibile | coperto: `TestListFilesRecursiveReusesTheStockSnapshotUntilInvalidated` (1 listing per 2 letture) |
+| 3. snapshot identico tra preflight e final job | coperto dallo stesso test (stessa slice, stessi ID) |
+| 4. refresh visibile senza riavvio | coperto: `TestListFilesRecursiveSeesAnOutOfProcessRefreshMarker` — un marker scritto da un altro processo fa rifare il listing alla lettura successiva; il marker di un'altra cartella non invalida quella corrente |
+
+### Criterio 4 — invalidazione cross-process
+
+`admin ingest-stock-folder` gira in un processo separato e non può svuotare la
+cache in memoria del server. Dopo un ingest che ha indicizzato almeno un file
+scrive quindi un marker in `<tempRoot>/drive/stock-listing-refresh/<folder>.refresh`
+(`all.refresh` per l'invalidazione globale). `ListFilesRecursive` confronta il
+mtime del marker con il `fetchedAt` dello snapshot: se è più recente rifà il
+listing. Il marker non porta dati — solo il tempo — e non viene cancellato:
+ogni processo server con uno snapshot precedente lo vede.
+
+Il percorso è quello configurato (`storage.temp_dir`), lo stesso da cui il CLI
+admin risolve la propria composition root, quindi i due processi si parlano
+senza nuova infrastruttura. Con una temp root non condivisa tra i due processi
+resta il bound del TTL, che il codice mantiene.
 
 ## Note
 

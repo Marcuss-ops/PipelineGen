@@ -29,6 +29,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
@@ -161,8 +162,11 @@ func (m *CanonicalAssetMaterializer) Materialize(ctx context.Context, req Materi
 
 	// (2) Content-addressed cache: scratch/assets/<sha256>/source.<ext>
 	if expected != "" {
-		casPath := m.contentAddressedPath(expected, req.Extension)
-		if info, err := os.Stat(casPath); err == nil && !info.IsDir() {
+		for _, casPath := range m.contentAddressedCandidates(expected, req.Extension) {
+			info, statErr := os.Stat(casPath)
+			if statErr != nil || info.IsDir() {
+				continue
+			}
 			computed, size, hashErr := m.contentVerifier().Verify(casPath)
 			if hashErr == nil && computed == expected {
 				m.log.Info("canonical_materializer.materialize.done",
@@ -195,7 +199,44 @@ func (m *CanonicalAssetMaterializer) Materialize(ctx context.Context, req Materi
 		}
 	}
 
-	// (3) Legacy asset_id cache (fallback when expectedSHA256 is unknown).
+	// (3) Drive identity index (only useful when the content address is not
+	// known yet). A previous consumer of the same drive_file_id may have
+	// already downloaded and verified these bytes; its digest turns that into
+	// the same content-addressed path a SHA-knowing consumer would use. This
+	// is what stops the same clip being downloaded twice in one run (audio
+	// analysis, then the clip materializer) and across runs.
+	if expected == "" && req.DriveFileID != "" {
+		if digest := m.lookupDriveDigest(req.DriveFileID); digest != "" {
+			for _, indexPath := range m.contentAddressedCandidates(digest, req.Extension) {
+				info, statErr := os.Stat(indexPath)
+				if statErr != nil || info.IsDir() {
+					continue
+				}
+				computed, size, hashErr := m.contentVerifier().Verify(indexPath)
+				if hashErr == nil && computed == digest {
+					m.log.Info("canonical_materializer.materialize.done",
+						zap.String("asset_id", req.AssetID),
+						zap.String("branch", "drive_index_cache"),
+						zap.Bool("cache_hit", true),
+						zap.Bool("from_cache", true),
+						zap.String("drive_file_id", req.DriveFileID),
+						zap.String("local_path", indexPath),
+						zap.Int64("size_bytes", size),
+						zap.Int64("total_ms", time.Since(t0).Milliseconds()),
+					)
+					return &MaterializeResult{
+						LocalPath: indexPath,
+						SHA256:    computed,
+						SizeBytes: size,
+						FromCache: true,
+						Branch:    "drive_index_cache",
+					}, nil
+				}
+			}
+		}
+	}
+
+	// (4) Legacy asset_id cache (fallback when expectedSHA256 is unknown).
 	if expected == "" {
 		legacyPath := m.legacyPath(req.AssetID, req.Extension)
 		if info, err := os.Stat(legacyPath); err == nil && !info.IsDir() {
@@ -203,7 +244,7 @@ func (m *CanonicalAssetMaterializer) Materialize(ctx context.Context, req Materi
 		}
 	}
 
-	// (4) Drive download.
+	// (5) Drive download.
 	if req.DriveFileID == "" {
 		m.log.Error("canonical_materializer.materialize.failed",
 			zap.String("asset_id", req.AssetID),
@@ -260,7 +301,13 @@ func (m *CanonicalAssetMaterializer) verifyAndReturn(path, branch string, req Ma
 // verifies the hash, and atomically renames into the appropriate cache
 // location.
 func (m *CanonicalAssetMaterializer) downloadAndVerify(ctx context.Context, req MaterializeRequest, expected string, t0 time.Time) (*MaterializeResult, error) {
-	key := expected
+	// Collapse concurrent misses for ONE source. Keying on the Drive identity
+	// (not the per-consumer asset id) is what makes two different consumers of
+	// the same bytes share a single download.
+	key := strings.TrimSpace(req.DriveFileID)
+	if key == "" {
+		key = expected
+	}
 	if key == "" {
 		key = req.AssetID
 	}
@@ -292,42 +339,49 @@ func (m *CanonicalAssetMaterializer) downloadAndVerifyLeader(ctx context.Context
 		return nil, fmt.Errorf("create scratch dir: %w", err)
 	}
 
-	// Determine the final cache path.
+	// Determine the final cache path. When the content address is unknown the
+	// bytes are written next to the cache and adopted under the digest they
+	// actually hash to once the download completes, so an unverified consumer
+	// still produces a content-addressed artifact the next consumer can find.
 	var finalPath string
 	if expected != "" {
 		finalPath = m.contentAddressedPath(expected, req.Extension)
-	} else {
-		finalPath = m.legacyPath(req.AssetID, req.Extension)
 	}
 	// Content-addressed paths include a per-hash directory. Ensure it exists
 	// before creating the atomic .part file; Drive-only sources otherwise fail
 	// before the download starts on a cold cache.
-	if err := os.MkdirAll(filepath.Dir(finalPath), 0o755); err != nil {
+	downloadDir := cacheDir
+	if finalPath != "" {
+		downloadDir = filepath.Dir(finalPath)
+	}
+	if err := os.MkdirAll(downloadDir, 0o755); err != nil {
 		return nil, fmt.Errorf("create materializer cache path: %w", err)
 	}
 
 	// If the final path already exists with the right hash, it was just
 	// downloaded by a concurrent call or the CAS cache was populated.
-	if info, err := os.Stat(finalPath); err == nil && !info.IsDir() {
-		computed, size, hashErr := m.contentVerifier().Verify(finalPath)
-		if hashErr == nil {
-			if expected == "" || computed == expected {
-				m.log.Info("canonical_materializer.materialize.done",
-					zap.String("asset_id", req.AssetID),
-					zap.String("branch", "download_concurrent_cache"),
-					zap.Bool("cache_hit", true),
-					zap.Bool("from_cache", true),
-					zap.String("local_path", finalPath),
-					zap.Int64("size_bytes", size),
-					zap.Int64("total_ms", time.Since(t0).Milliseconds()),
-				)
-				return &MaterializeResult{
-					LocalPath: finalPath,
-					SHA256:    computed,
-					SizeBytes: size,
-					FromCache: true,
-					Branch:    "download_concurrent_cache",
-				}, nil
+	if finalPath != "" {
+		if info, err := os.Stat(finalPath); err == nil && !info.IsDir() {
+			computed, size, hashErr := m.contentVerifier().Verify(finalPath)
+			if hashErr == nil {
+				if expected == "" || computed == expected {
+					m.log.Info("canonical_materializer.materialize.done",
+						zap.String("asset_id", req.AssetID),
+						zap.String("branch", "download_concurrent_cache"),
+						zap.Bool("cache_hit", true),
+						zap.Bool("from_cache", true),
+						zap.String("local_path", finalPath),
+						zap.Int64("size_bytes", size),
+						zap.Int64("total_ms", time.Since(t0).Milliseconds()),
+					)
+					return &MaterializeResult{
+						LocalPath: finalPath,
+						SHA256:    computed,
+						SizeBytes: size,
+						FromCache: true,
+						Branch:    "download_concurrent_cache",
+					}, nil
+				}
 			}
 		}
 	}
@@ -349,14 +403,14 @@ func (m *CanonicalAssetMaterializer) downloadAndVerifyLeader(ctx context.Context
 	}
 	defer func() { _ = rc.Close() }()
 
-	out, err := os.CreateTemp(filepath.Dir(finalPath), ".source-*.part")
+	out, err := os.CreateTemp(downloadDir, ".source-*.part")
 	if err != nil {
 		m.log.Error("canonical_materializer.materialize.failed",
 			zap.String("asset_id", req.AssetID),
 			zap.String("branch", "create_part"),
 			zap.Error(err),
 		)
-		return nil, fmt.Errorf("create part file in %q: %w", filepath.Dir(finalPath), err)
+		return nil, fmt.Errorf("create part file in %q: %w", downloadDir, err)
 	}
 	partPath := out.Name()
 	defer func() { _ = os.Remove(partPath) }()
@@ -424,6 +478,18 @@ func (m *CanonicalAssetMaterializer) downloadAndVerifyLeader(ctx context.Context
 		return nil, fmt.Errorf("asset %q: downloaded hash %s does not match expected %s", req.AssetID, computed, expected)
 	}
 
+	// The verified digest is now the address of the bytes. For an unverified
+	// request this is the moment the content-addressed path becomes known.
+	if finalPath == "" {
+		if computed == "" {
+			return nil, fmt.Errorf("asset %q: downloaded bytes produced no digest", req.AssetID)
+		}
+		finalPath = m.contentAddressedPath(computed, req.Extension)
+		if err := os.MkdirAll(filepath.Dir(finalPath), 0o755); err != nil {
+			return nil, fmt.Errorf("create materializer cache path: %w", err)
+		}
+	}
+
 	// Adopt the completed inode without overwriting another process's winner.
 	// Both writers have verified the same expected digest, so the first link is
 	// the winner and later writers reuse it after verification.
@@ -443,6 +509,9 @@ func (m *CanonicalAssetMaterializer) downloadAndVerifyLeader(ctx context.Context
 		}
 		return nil, fmt.Errorf("materialize asset %q: existing cache winner %q is invalid (sha=%q err=%v)", req.AssetID, finalPath, winnerSHA, winnerErr)
 	}
+	// Persist the drive_file_id → digest join so the NEXT consumer (or run)
+	// resolves these bytes without the content address and without the network.
+	m.recordDriveDigest(req.DriveFileID, computed)
 
 	m.log.Info("canonical_materializer.materialize.done",
 		zap.String("asset_id", req.AssetID),
@@ -467,6 +536,107 @@ func (m *CanonicalAssetMaterializer) downloadAndVerifyLeader(ctx context.Context
 // contentAddressedPath returns scratch/assets/<sha256>/source.<ext>.
 func (m *CanonicalAssetMaterializer) contentAddressedPath(sha256, ext string) string {
 	return filepath.Join(m.scratchDir, "assets", sha256, "source"+ext)
+}
+
+// contentAddressedCandidates lists the cache paths that may hold one digest:
+// the requested extension first, then any other extension already materialized
+// for the same bytes. Two consumers of one clip can derive different extensions
+// (the audio reader trusts the Drive file name, the renderer derives it from the
+// media type); the digest is what identifies the bytes, so a cache hit must not
+// depend on the spelling of the suffix.
+func (m *CanonicalAssetMaterializer) contentAddressedCandidates(sha256, ext string) []string {
+	exact := m.contentAddressedPath(sha256, ext)
+	matches, err := filepath.Glob(filepath.Join(m.scratchDir, "assets", sha256, "source.*"))
+	if err != nil {
+		return []string{exact}
+	}
+	out := make([]string, 0, 1+len(matches))
+	out = append(out, exact)
+	for _, match := range matches {
+		if match != exact {
+			out = append(out, match)
+		}
+	}
+	return out
+}
+
+// driveIndexDir is the persistent drive_file_id → digest join. It lives beside
+// the CAS (not under the OS temp dir) so the same clip resolved by two
+// consumers, or by two runs, downloads once.
+func (m *CanonicalAssetMaterializer) driveIndexDir() string {
+	return filepath.Join(m.scratchDir, "index", "drive")
+}
+
+// driveDigestPath maps a Drive id to a safe file name. Ids are normally
+// URL-safe tokens; anything else is hashed instead of sanitised so two ids can
+// never collapse onto one pointer.
+func (m *CanonicalAssetMaterializer) driveDigestPath(driveFileID string) string {
+	safe := true
+	for _, r := range driveFileID {
+		switch {
+		case r >= 'a' && r <= 'z', r >= 'A' && r <= 'Z', r >= '0' && r <= '9', r == '-', r == '_':
+		default:
+			safe = false
+		}
+	}
+	name := driveFileID
+	if !safe {
+		// The digest SSOT owns the algorithm: a direct crypto/sha256 import in
+		// this package is a hard architecture gate (godlike/06).
+		name = "h-" + digest.SHA256String(driveFileID)
+	}
+	return filepath.Join(m.driveIndexDir(), name)
+}
+
+// lookupDriveDigest returns the digest a previous download recorded for this
+// Drive id, or "" when the id was never materialized here. A read error is
+// indistinguishable from a miss on purpose: the index is an optimisation, so a
+// missing or unreadable pointer falls through to the normal resolution path.
+func (m *CanonicalAssetMaterializer) lookupDriveDigest(driveFileID string) string {
+	driveFileID = strings.TrimSpace(driveFileID)
+	if driveFileID == "" {
+		return ""
+	}
+	raw, err := os.ReadFile(m.driveDigestPath(driveFileID))
+	if err != nil {
+		return ""
+	}
+	return cleanExpectedSHA256(strings.TrimSpace(string(raw)))
+}
+
+// recordDriveDigest writes the join atomically. A failure is logged and
+// ignored: the bytes are already safely cached under their content address, so
+// the only cost of a missing pointer is one extra Cache lookup next time.
+func (m *CanonicalAssetMaterializer) recordDriveDigest(driveFileID, digest string) {
+	driveFileID = strings.TrimSpace(driveFileID)
+	digest = cleanExpectedSHA256(strings.TrimSpace(digest))
+	if driveFileID == "" || digest == "" {
+		return
+	}
+	path := m.driveDigestPath(driveFileID)
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		m.log.Warn("canonical_materializer.drive_index.mkdir", zap.String("drive_file_id", driveFileID), zap.Error(err))
+		return
+	}
+	tmp, err := os.CreateTemp(filepath.Dir(path), ".digest-*.tmp")
+	if err != nil {
+		m.log.Warn("canonical_materializer.drive_index.create", zap.String("drive_file_id", driveFileID), zap.Error(err))
+		return
+	}
+	tmpName := tmp.Name()
+	defer func() { _ = os.Remove(tmpName) }()
+	if _, err := tmp.WriteString(digest); err != nil {
+		_ = tmp.Close()
+		m.log.Warn("canonical_materializer.drive_index.write", zap.String("drive_file_id", driveFileID), zap.Error(err))
+		return
+	}
+	if err := tmp.Close(); err != nil {
+		m.log.Warn("canonical_materializer.drive_index.close", zap.String("drive_file_id", driveFileID), zap.Error(err))
+		return
+	}
+	if err := os.Rename(tmpName, path); err != nil {
+		m.log.Warn("canonical_materializer.drive_index.rename", zap.String("drive_file_id", driveFileID), zap.Error(err))
+	}
 }
 
 // legacyPath returns scratch/assets/<assetID><ext> (used when

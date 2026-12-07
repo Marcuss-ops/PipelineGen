@@ -55,6 +55,9 @@ type gcTarget struct {
 	KeptBytes     int64  `json:"kept_bytes"`
 	Enabled       bool   `json:"enabled"`
 	IncludeByFlag bool   `json:"include_by_flag,omitempty"`
+	// SkipReason explains why an enabled target was not swept in this run: a
+	// live job still owns the bytes it would delete.
+	SkipReason string `json:"skip_reason,omitempty"`
 }
 
 type gcReport struct {
@@ -142,6 +145,14 @@ func cmdGC(args []string) int {
 	}
 
 	cutoff := time.Now().Add(-olderThan)
+	// A worker deletes its workspace when the run terminates, so a workspace
+	// whose newest write is inside the retention window belongs to a run that is
+	// still non-terminal (or crashed less than the cutoff ago). While one exists,
+	// the shared clip caches are not collected: a clip downloaded at the start of
+	// a long run would otherwise age past the cutoff while the run still needs
+	// it. The gate is deliberately blunt — one live run keeps the whole cache —
+	// because the cache is shared and no entry names its owning run.
+	activeJob := activeJobWorkspace(filepath.Join(tempRoot, "pipelinegen", "jobs"), "job_", cutoff)
 	apply := fs.has("apply")
 	report := gcReport{
 		DataDir: dataDir, TempRoot: tempRoot, OlderThan: olderThan.String(),
@@ -150,6 +161,13 @@ func cmdGC(args []string) int {
 	for _, target := range targets {
 		entry := gcTarget{Name: target.name, Path: target.path, Enabled: target.enabled, IncludeByFlag: target.name == "cas"}
 		if !target.enabled {
+			report.Targets = append(report.Targets, entry)
+			continue
+		}
+		if activeJob != "" && clipCacheTarget(target.name) {
+			entry.Enabled = false
+			entry.SkipReason = "non-terminal run workspace " + activeJob + " is still being written"
+			countGCTree(target.path, &entry)
 			report.Targets = append(report.Targets, entry)
 			continue
 		}
@@ -184,6 +202,11 @@ func cmdGC(args []string) int {
 	fmt.Printf("  temp root: %s\n", tempRoot)
 	for _, target := range report.Targets {
 		if !target.Enabled {
+			if target.SkipReason != "" {
+				fmt.Printf("  %-20s keep %8.2f GiB in %d %s; not swept: %s\n",
+					target.Name, float64(target.KeptBytes)/(1<<30), target.KeptEntries, plural(target.KeptEntries, "file", "files"), target.SkipReason)
+				continue
+			}
 			reason := "disabled"
 			if target.IncludeByFlag {
 				reason = "--include-cas"
@@ -214,6 +237,48 @@ func plural(n int, one, many string) string {
 		return one
 	}
 	return many
+}
+
+// clipCacheTarget names the shared caches that hold clip bytes a live run may
+// still read. They are the materialized content-addressed store (render clips)
+// and the audio-asset store (analysis clips downloaded from Drive).
+func clipCacheTarget(name string) bool {
+	return name == "temp-materialized" || name == "temp-audioassets"
+}
+
+// activeJobWorkspace returns the name of a job workspace whose newest write is
+// inside the retention window, or "" when none is live. An unreadable entry
+// counts as live (newestModTime returns time.Now() on a walk error), because
+// deleting bytes that could not be inspected is worse than a delayed sweep.
+func activeJobWorkspace(jobsDir, prefix string, cutoff time.Time) string {
+	entries, err := os.ReadDir(jobsDir)
+	if err != nil {
+		return ""
+	}
+	for _, entry := range entries {
+		if prefix != "" && !strings.HasPrefix(entry.Name(), prefix) {
+			continue
+		}
+		if !newestModTime(filepath.Join(jobsDir, entry.Name())).Before(cutoff) {
+			return entry.Name()
+		}
+	}
+	return ""
+}
+
+// countGCTree fills the "kept" side of a target without deleting anything: the
+// report must still say how much the held cache occupies.
+func countGCTree(root string, out *gcTarget) {
+	_ = filepath.WalkDir(root, func(_ string, d fs.DirEntry, err error) error {
+		if err != nil || d == nil || d.IsDir() || !d.Type().IsRegular() {
+			return nil
+		}
+		if info, statErr := d.Info(); statErr == nil {
+			out.KeptEntries++
+			out.KeptBytes += info.Size()
+		}
+		return nil
+	})
 }
 
 // tempScratchCacheNames are the scratch-root subtrees with a dedicated target

@@ -6,7 +6,7 @@ prodotto, non solo un flag)
 **Area:** delivery `final_video`, `DELIVERING`, outbox Drive
 **Impatto:** r17b e `012a213c`: ~18 s; video grandi fino a ~38 s. Il job
 resta `DELIVERING` finché Drive non conferma.
-**Stato:** APERTO
+**Stato:** APERTO — decisione di prodotto, nessuna modifica di codice in questa wave
 
 ## Sintomo
 
@@ -53,6 +53,19 @@ comparire nel result con lo stato reale, non come se fosse già consegnato.
    `delivery_status` terminale.
 3. Il result distingue `delivered`, `pending` e `failed` senza ambiguità.
 4. Nessun file temporaneo di staging resta su disco dopo l'esito.
+
+## Perché non è stato implementato con gli altri
+
+A differenza dei ticket 01–04, qui non esiste una scelta tecnica "giusta" da
+ricavare dal codice: entrambe le opzioni del fix cambiano il contratto di
+consegna del job (`SUCCEEDED` che non significa più "MP4 su Drive"). Sceglierla
+senza il committente significa decidere al posto suo dove vive il deliverable.
+
+Quando la decisione c'è, il campo payload proposto è
+`delivery.drive: required|optional|none` (default `required` = comportamento
+attuale), onorato dal Producer con la stessa autorità della policy di
+`finalization.ArtifactDrivePolicy`. I ticket 01–04 non dipendono da questa
+scelta e sono già implementati.
 
 ## Note
 

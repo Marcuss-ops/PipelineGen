@@ -77,6 +77,22 @@ type Uploader struct {
 	// returned matches.
 	indexMu          sync.Mutex
 	folderIndexCache map[string]folderIndexEntry
+
+	// stockListingCache memoizes one RECURSIVE stock-pool snapshot per folder
+	// for stockListingTTL. The pool preflight and the final-job expansion both
+	// walk the same library minutes apart; without this memo the second walk
+	// pays the whole subtree again (2026-12-07: 17,4 s of handoff_resolve).
+	// It only holds the list of file metadata, never decisions: the catalog
+	// join stays per-run, so a clip that appears in the snapshot but not in the
+	// catalog is still refused.
+	stockListingMu    sync.Mutex
+	stockListingCache map[string]stockListingEntry
+	// stockListingRefreshDir is the on-disk directory an out-of-process ingest
+	// writes to when it changes a stock library. The snapshot is in memory, so
+	// an `admin ingest-stock-folder` running in another process cannot drop it;
+	// a marker file newer than the snapshot makes the next read refetch instead
+	// of waiting for stockListingTTL. Empty disables the check.
+	stockListingRefreshDir string
 }
 
 // RemoteFile describes a file already present on Google Drive.

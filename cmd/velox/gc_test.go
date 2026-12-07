@@ -123,6 +123,46 @@ func TestCmdGCCleansConfiguredTempCaches(t *testing.T) {
 	}
 }
 
+// Ticket 02 criterion 4: a clip downloaded at the start of a long run must not
+// age past the cutoff while the run still needs it. A live job workspace (the
+// worker deletes it on termination) holds the whole shared clip cache; once the
+// workspace is idle, the normal 24h sweep resumes.
+func TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive(t *testing.T) {
+	t.Setenv("VELOX_GC_VAR_TMP_DIR", "-")
+	tempRoot := t.TempDir()
+	t.Setenv("VELOX_TEMP_DIR", tempRoot)
+	dataDir := t.TempDir()
+	old := time.Now().Add(-48 * time.Hour)
+
+	materialized := filepath.Join(tempRoot, "materialized", "assets", "ab12", "source.mp4")
+	audioAsset := filepath.Join(tempRoot, "audioassets", "assets", "song.mp3")
+	writeAgedFile(t, materialized, old)
+	writeAgedFile(t, audioAsset, old)
+	liveWorkspace := filepath.Join(tempRoot, "pipelinegen", "jobs", "job_live", "input", "clip.mp4")
+	writeAgedFile(t, liveWorkspace, time.Now().Add(-time.Minute))
+
+	if code := cmdGC([]string{"--data-dir", dataDir, "--older-than", "24h", "--apply"}); code != exitOK {
+		t.Fatalf("cmdGC exit = %d, want %d", code, exitOK)
+	}
+	for name, path := range map[string]string{"materialized": materialized, "audioassets": audioAsset} {
+		if _, err := os.Stat(path); err != nil {
+			t.Errorf("%s must be kept while a job workspace is live: %v", name, err)
+		}
+	}
+
+	// The run ended (the worker would have removed the directory): its workspace
+	// is now idle, so the clips are no longer referenced and get collected.
+	ageTree(t, filepath.Join(tempRoot, "pipelinegen", "jobs", "job_live"), old)
+	if code := cmdGC([]string{"--data-dir", dataDir, "--older-than", "24h", "--apply"}); code != exitOK {
+		t.Fatalf("second cmdGC exit = %d, want %d", code, exitOK)
+	}
+	for name, path := range map[string]string{"materialized": materialized, "audioassets": audioAsset} {
+		if _, err := os.Stat(path); !os.IsNotExist(err) {
+			t.Errorf("%s must be collected once no run is live (stat err=%v)", name, err)
+		}
+	}
+}
+
 // TestCmdGCDelegatesCachesNestedUnderTmp is the data-loss guard for a default
 // layout, where storage.temp_dir is <data>/tmp. The generic tmp sweep judges a
 // directory by its own mtime, which does not move when a running job writes into

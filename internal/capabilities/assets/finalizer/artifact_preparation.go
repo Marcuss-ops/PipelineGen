@@ -64,6 +64,16 @@ func NewArtifactPreparationWithDrivePolicy(pub finalization.PublisherPort, log *
 // Compile-time assertion.
 var _ finalization.ArtifactPreparationService = (*ArtifactPreparation)(nil)
 
+// DrivePolicy exposes the deployment switch this preparation applies, so a
+// caller that must resolve a payload's explicit Drive intent can ask the ONE
+// policy owner instead of re-reading the environment (2026-12-07, ticket 01).
+func (s *ArtifactPreparation) DrivePolicy() finalization.DrivePolicy {
+	if s == nil {
+		return finalization.DefaultDrivePolicy()
+	}
+	return s.drivePolicy
+}
+
 // Prepare validates, hashes, and publishes a verified artifact, returning
 // the published artifact with its canonical location.
 func (s *ArtifactPreparation) Prepare(

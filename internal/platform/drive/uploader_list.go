@@ -3,6 +3,9 @@ package drive
 import (
 	"context"
 	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
 	"time"
 
 	"google.golang.org/api/googleapi"
@@ -44,7 +47,187 @@ const (
 	maxRecursiveDepth   = 8
 )
 
+// stockListingTTL bounds how long one recursive stock-pool snapshot is reused.
+// The stock preflight and the PUBLISHING_DOCUMENTS expansion of the same run
+// walk the same folder minutes apart, and the library changes only when an
+// ingest writes to it; a 10-minute snapshot removes a repeated full-subtree
+// listing without hiding a new clip for long. InvalidateStockListing forces an
+// immediate refresh in-process.
+const stockListingTTL = 10 * time.Minute
+
+// stockListingEntry is one memoized recursive listing.
+type stockListingEntry struct {
+	fetchedAt time.Time
+	files     []DriveFileInfo
+}
+
+// stockListingRefreshSubdir is where StockListingRefreshDir puts the markers,
+// relative to storage.temp_dir. Both the server and `admin ingest-stock-folder`
+// resolve it from the same configured temp root, so the CLI can signal the
+// server through the filesystem without sharing memory.
+const stockListingRefreshSubdir = "drive/stock-listing-refresh"
+
+// StockListingRefreshDir returns the on-disk marker directory for an ingest to
+// signal an in-memory snapshot invalidation to the server process. Empty
+// tempRoot returns empty, which disables the cross-process signal.
+func StockListingRefreshDir(tempRoot string) string {
+	tempRoot = strings.TrimSpace(tempRoot)
+	if tempRoot == "" {
+		return ""
+	}
+	return filepath.Join(tempRoot, filepath.FromSlash(stockListingRefreshSubdir))
+}
+
+// WriteStockListingRefreshMarker records that folderID changed at now. The
+// marker carries no data beyond its mtime: the server compares it with the
+// snapshot fetch time. parentID empty marks every memoized folder stale.
+// An empty dir is a no-op, so a caller without a configured temp root degrades
+// to the TTL instead of failing the ingest.
+func WriteStockListingRefreshMarker(dir, parentID string) error {
+	dir = strings.TrimSpace(dir)
+	if dir == "" {
+		return nil
+	}
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return fmt.Errorf("create stock listing refresh dir %s: %w", dir, err)
+	}
+	path := filepath.Join(dir, stockListingRefreshMarkerName(parentID))
+	if err := os.WriteFile(path, []byte(time.Now().UTC().Format(time.RFC3339Nano)), 0o644); err != nil {
+		return fmt.Errorf("write stock listing refresh marker %s: %w", path, err)
+	}
+	return nil
+}
+
+// SetStockListingRefreshDir enables the cross-process invalidation check. The
+// composition root passes StockListingRefreshDir(cfg.Storage.TempPath()); tests
+// pass a temp dir, and an empty value (the zero state) disables it.
+func (u *Uploader) SetStockListingRefreshDir(dir string) {
+	if u == nil {
+		return
+	}
+	u.stockListingMu.Lock()
+	defer u.stockListingMu.Unlock()
+	u.stockListingRefreshDir = strings.TrimSpace(dir)
+}
+
+// stockListingRefreshMarkerName keeps a folder id from becoming a path and
+// keeps one file per folder, plus one for "all folders".
+func stockListingRefreshMarkerName(parentID string) string {
+	if parentID == "" {
+		return "all.refresh"
+	}
+	safe := strings.Map(func(r rune) rune {
+		switch {
+		case r >= 'a' && r <= 'z', r >= 'A' && r <= 'Z', r >= '0' && r <= '9', r == '-', r == '_':
+			return r
+		default:
+			return '_'
+		}
+	}, parentID)
+	return safe + ".refresh"
+}
+
+// stockListingRefreshRequested reports whether a marker written after the
+// snapshot was fetched asks for a refetch. Must be called with stockListingMu
+// held (cachedStockListing does).
+func (u *Uploader) stockListingRefreshRequested(parentID string, fetchedAt time.Time) bool {
+	if u.stockListingRefreshDir == "" {
+		return false
+	}
+	names := []string{stockListingRefreshMarkerName(parentID)}
+	if parentID != "" {
+		names = append(names, stockListingRefreshMarkerName(""))
+	}
+	for _, name := range names {
+		info, err := os.Stat(filepath.Join(u.stockListingRefreshDir, name))
+		if err == nil && info.ModTime().After(fetchedAt) {
+			return true
+		}
+	}
+	return false
+}
+
 func (u *Uploader) ListFilesRecursive(ctx context.Context, parentID string) ([]DriveFileInfo, error) {
+	if files, ok := u.cachedStockListing(parentID); ok {
+		return files, nil
+	}
+	files, err := u.listFilesRecursive(ctx, parentID)
+	if err != nil {
+		return nil, err
+	}
+	u.storeStockListing(parentID, files)
+	return cloneDriveFileInfos(files), nil
+}
+
+// InvalidateStockListing drops the memoized snapshot of one folder (or every
+// folder when parentID is empty). The next listing walks Drive again, so an
+// ingest that runs in this process can make a new clip visible immediately
+// instead of waiting for the TTL.
+func (u *Uploader) InvalidateStockListing(parentID string) {
+	if u == nil {
+		return
+	}
+	u.stockListingMu.Lock()
+	defer u.stockListingMu.Unlock()
+	if parentID == "" {
+		u.stockListingCache = nil
+		return
+	}
+	delete(u.stockListingCache, parentID)
+}
+
+func (u *Uploader) cachedStockListing(parentID string) ([]DriveFileInfo, bool) {
+	if u == nil {
+		return nil, false
+	}
+	u.stockListingMu.Lock()
+	defer u.stockListingMu.Unlock()
+	entry, ok := u.stockListingCache[parentID]
+	if !ok || time.Since(entry.fetchedAt) >= stockListingTTL {
+		return nil, false
+	}
+	if u.stockListingRefreshRequested(parentID, entry.fetchedAt) {
+		return nil, false
+	}
+	return cloneDriveFileInfos(entry.files), true
+}
+
+func (u *Uploader) storeStockListing(parentID string, files []DriveFileInfo) {
+	if u == nil || parentID == "" {
+		return
+	}
+	u.stockListingMu.Lock()
+	defer u.stockListingMu.Unlock()
+	if u.stockListingCache == nil {
+		u.stockListingCache = make(map[string]stockListingEntry)
+	}
+	// Drop expired folders on write so a long-lived server does not accumulate
+	// one entry per library ever listed.
+	now := time.Now()
+	for id, entry := range u.stockListingCache {
+		if now.Sub(entry.fetchedAt) >= stockListingTTL {
+			delete(u.stockListingCache, id)
+		}
+	}
+	u.stockListingCache[parentID] = stockListingEntry{fetchedAt: now, files: cloneDriveFileInfos(files)}
+}
+
+// cloneDriveFileInfos keeps a caller from mutating the memoized snapshot.
+func cloneDriveFileInfos(files []DriveFileInfo) []DriveFileInfo {
+	if files == nil {
+		return nil
+	}
+	out := make([]DriveFileInfo, len(files))
+	for i, file := range files {
+		out[i] = file
+		if file.Parents != nil {
+			out[i].Parents = append([]string(nil), file.Parents...)
+		}
+	}
+	return out
+}
+
+func (u *Uploader) listFilesRecursive(ctx context.Context, parentID string) ([]DriveFileInfo, error) {
 	type pending struct {
 		id    string
 		depth int

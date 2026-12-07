@@ -6,7 +6,8 @@ byte che RenderingGen legge già da disco)
 **Area:** `vidrush` materialization → `finalization.ArtifactDrivePolicy`
 **Impatto:** 401 upload sincroni / 806,3 s / 125,7 MB nella finestra
 2026-12-05 12:59 → 2026-12-07 10:00.
-**Stato:** APERTO
+**Stato:** IMPLEMENTATO (working tree, non committato) — verifica live pendente
+**Evidenza:** `go test ./internal/app/modules/vidrush/ -run 'ArtifactRequireDrive|IntermediateArtifactMetadata' -count=1` → `ok`; `go build ./...` pulito
 **Relazione:** riapre di fatto la condizione dichiarata chiusa nel
 [ticket 01 del 2026-12-02](../drive-and-objectstore-cleanup-2026-12-02/01-VIDRUSH-ENTITY-IMAGES-RUNTIME-DRIVE-UPLOADS.md);
 non è una regressione del codice di allora, è il payload che chiede ancora
@@ -97,5 +98,36 @@ contro 10 totali nella run `012a213c` che non ha pubblicato immagini.
 
 ## Rollback
 
-Payload: rimettere `upload_to_drive: true`. Codice: la policy resta a due
-modalità, nessuna migrazione di schema.
+Payload: rimettere `upload_to_drive: true` **con policy `all`**. Codice: la
+policy resta a due modalità, nessuna migrazione di schema.
+
+## Aggiornamento 2026-12-07 — la policy non è più aggirabile dal payload
+
+Il fix scelto non riscrive i 128 payload registrati (sono la storia dei job,
+non un template: modificarli falsificherebbe le run passate) e non tocca il
+template, che `entity_images.upload_to_drive` non lo dichiara affatto e quindi
+lascia il default `false`.
+
+La decisione ora sta in un punto solo:
+
+| File | Modifica |
+|---|---|
+| `internal/capabilities/assets/finalizer/artifact_preparation.go` | `(*ArtifactPreparation).DrivePolicy()` espone la policy già letta da `PIPELINE_ARTIFACT_DRIVE_POLICY` |
+| `internal/app/modules/vidrush/vidrush_materialization.go` | `artifactRequireDrive(...)`: con policy `deliverables` un'immagine entità resta `intermediate` **anche** con `upload_to_drive: true`; con policy `all` (o policy sconosciuta) il flag conserva il significato storico |
+
+Quindi: la richiesta esplicita del payload non può più riarmare l'upload
+sincrono quando il deployment ha già deciso che gli intermedi restano nel CAS.
+Il rollback è `PIPELINE_ARTIFACT_DRIVE_POLICY=all`, che è anche il criterio di
+accettazione 4.
+
+Cosa coprono i test e cosa no:
+
+| Criterio | Stato |
+|---|---|
+| 1. 0 `drive_publish` su run a freddo | **da misurare live**: richiede una run `script.generate` con ≥50 immagini entità |
+| 2. overlay da `LocalPath`/Objectstore, niente 422 | il plumbing local-first esiste già (`overlay_entity_cards.go:137`, `EntityAssetLocalPaths`, `RenderQueueAsset.LocalPath`); il fix non lo cambia. Riprova live ancora necessaria |
+| 3. warm run senza download/upload | invariato: reuse per SHA nel catalogo; da confermare live |
+| 4. `PIPELINE_ARTIFACT_DRIVE_POLICY=all` = comportamento storico | coperto da `TestArtifactRequireDriveHonoursFamilyAndDeploymentPolicy` |
+
+Nota residua: finché la run live non è fatta, il ticket resta implementato e
+non `RISOLTO` (regola di chiusura dell'indice).

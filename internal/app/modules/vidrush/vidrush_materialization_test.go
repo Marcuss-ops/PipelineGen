@@ -11,16 +11,16 @@ import (
 
 const testImagesRoot = "1-jaglYikruz_OkXlg_L07ZcU-ii5fiRy"
 
-// TestEntityImageArtifactMetadata pins the role classification the single
+// TestIntermediateArtifactMetadata pins the role classification the single
 // ArtifactDrivePolicy reads: an explicit upload_to_drive request keeps the
-// image a deliverable, and every other entity image is an intermediate whose
-// durable location is the local content address (so Drive policy=deliverables
-// skips it with zero HTTP calls to Google).
-func TestEntityImageArtifactMetadata(t *testing.T) {
-	if metadata := entityImageArtifactMetadata(true); metadata != nil {
+// artifact a deliverable, and every other VidRush artifact is an intermediate
+// whose durable location is the local content address (so Drive
+// policy=deliverables skips it with zero HTTP calls to Google).
+func TestIntermediateArtifactMetadata(t *testing.T) {
+	if metadata := intermediateArtifactMetadata(true); metadata != nil {
 		t.Fatalf("explicit Drive request must stay a deliverable, got %#v", metadata)
 	}
-	metadata := entityImageArtifactMetadata(false)
+	metadata := intermediateArtifactMetadata(false)
 	if got := metadata[finalization.MetadataArtifactRole]; got != string(finalization.RoleIntermediate) {
 		t.Fatalf("artifact_role = %v, want %q", got, finalization.RoleIntermediate)
 	}
@@ -30,6 +30,66 @@ func TestEntityImageArtifactMetadata(t *testing.T) {
 	}
 	if !finalization.DefaultDrivePolicy().RequiresDrive(intermediate) {
 		t.Fatal("the historical policy must keep publishing entity images (rollback switch)")
+	}
+}
+
+// TestArtifactRequireDriveHonoursFamilyAndDeploymentPolicy pins the resolution
+// of a payload's explicit Drive request.
+//
+// Ticket 01 (2026-12-07): under the deliverables policy an entity image is an
+// intermediate even when the recorded payload still says upload_to_drive: true
+// — its reader is local, so the flag could only re-arm 401 uploads / 806 s. With
+// PIPELINE_ARTIFACT_DRIVE_POLICY=all the flag keeps its historical meaning, and
+// that mode is the documented rollback.
+//
+// Ticket 04 (2026-12-07): other VidRush families keep honouring the explicit
+// request, so a provider that needs a Drive copy by contract is unaffected.
+func TestArtifactRequireDriveHonoursFamilyAndDeploymentPolicy(t *testing.T) {
+	image := scriptpkg.SegmentAssetCandidate{AssetID: "entity-image-1", Provider: scriptpkg.VidRushProviderInternetImages}
+	generated := scriptpkg.SegmentAssetCandidate{AssetID: "generated-1", Provider: scriptpkg.VidRushProviderImageGeneration}
+	clip := scriptpkg.SegmentAssetCandidate{AssetID: "provider-clip-1", Provider: scriptpkg.VidRushProviderYouTube}
+	cases := []struct {
+		name       string
+		candidate  scriptpkg.SegmentAssetCandidate
+		requested  bool
+		historical bool
+		want       bool
+	}{
+		{name: "image request under historical policy", candidate: image, requested: true, historical: true, want: true},
+		{name: "generated image request under historical policy", candidate: generated, requested: true, historical: true, want: true},
+		{name: "image request under deliverables policy", candidate: image, requested: true, historical: false, want: false},
+		{name: "generated image request under deliverables policy", candidate: generated, requested: true, historical: false, want: false},
+		{name: "image without request", candidate: image, requested: false, historical: true, want: false},
+		{name: "clip request under deliverables policy", candidate: clip, requested: true, historical: false, want: true},
+		{name: "clip without request", candidate: clip, requested: false, historical: false, want: false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := artifactRequireDrive(tc.candidate, tc.requested, tc.historical); got != tc.want {
+				t.Fatalf("artifactRequireDrive = %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
+
+// TestIntermediateArtifactMetadataClassifiesNonImageFamilies pins ticket 04:
+// a provider clip that was not explicitly requested reaches Prepare as an
+// intermediate, so the deliverables policy returns an object-store location
+// instead of publishing bytes no reader consumes.
+func TestIntermediateArtifactMetadataClassifiesNonImageFamilies(t *testing.T) {
+	metadata := intermediateArtifactMetadata(false)
+	clipArtifact := finalization.VerifiedArtifact{
+		Kind:             finalization.KindVideo,
+		SHA256:           "2c5be396a34aa6559d2a9a3c9d1e6fe7f0f8b7e6d5c4b3a29180716253443526",
+		ArtifactMetadata: metadata,
+	}
+	policy := finalization.DrivePolicy{Mode: finalization.DrivePolicyDeliverables}
+	if policy.RequiresDrive(clipArtifact) {
+		t.Fatal("a non-requested VidRush clip must not require a Drive publication")
+	}
+	location := finalization.ObjectStoreLocation(clipArtifact)
+	if location.Provider != "objectstore" || location.FileID != clipArtifact.SHA256 {
+		t.Fatalf("location = %+v, want the content address on the object store", location)
 	}
 }
 

@@ -97,6 +97,9 @@ func Provide(ctx context.Context, deps Deps) (*Bundle, func() error, error) {
 	var dests = configOnlyDestinations(cfg)
 	if driveClient != nil {
 		driveUploader = &drive.Uploader{Service: driveClient, Log: log}
+		// The stock-listing snapshot is per process, so an ingest run by the
+		// admin CLI (a separate process) signals it through this directory.
+		driveUploader.SetStockListingRefreshDir(drive.StockListingRefreshDir(cfg.Storage.TempPath()))
 	}
 
 	// FASE 3 (June 2026): construct the canonical Publisher.

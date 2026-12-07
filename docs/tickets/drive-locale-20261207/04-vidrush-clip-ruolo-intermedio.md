@@ -6,7 +6,8 @@
 **Area:** `vidrush` materialization, `ArtifactDrivePolicy`
 **Impatto:** ogni candidato VidRush che non sia un'immagine pubblicata
 (es. clip da provider esterni) viene pubblicato su Drive in sincrono.
-**Stato:** APERTO
+**Stato:** IMPLEMENTATO (working tree, non committato) — verifica live pendente
+**Evidenza:** `go test ./internal/app/modules/vidrush/ -run 'IntermediateArtifactMetadata' -count=1` → `ok`
 
 ## Causa
 
@@ -45,6 +46,35 @@ dall'Objectstore.
    differenze di output.
 3. Con `upload_to_drive: true` esplicito il comportamento storico resta
    invariato.
+
+## Aggiornamento 2026-12-07 — classificazione unica per tutte le famiglie
+
+Il ramo `if isPublishedImageCandidate(candidate)` è stato sostituito da una
+decisione unica, nello stesso punto (prima di `Prepare`):
+
+```go
+requireDrive := artifactRequireDrive(candidate, artifact.RequireDrivePublication, f.drivePolicyIsHistorical())
+if !requireDrive {
+    verified.ArtifactMetadata = intermediateArtifactMetadata(false)
+}
+```
+
+`internal/app/modules/vidrush/vidrush_materialization.go`:
+`artifactRequireDrive` restituisce `false` per qualunque candidato senza
+richiesta esplicita (quindi anche per clip da provider esterni), e
+`intermediateArtifactMetadata` applica `artifact_role=intermediate`. La policy
+`deliverables` restituisce `Location{Provider: "objectstore"}`; con policy
+`all` il ruolo viene ignorato e l'upload resta (criterio 3).
+
+| Criterio | Stato |
+|---|---|
+| 1. `drive_publish` non cresce per artefatti non-immagine | **da misurare live**: richiede un provider clip attivo |
+| 2. overlay e final job consumano da Objectstore/CAS | coperto dal test sul `Location{Provider: "objectstore"}` con il content address |
+| 3. `upload_to_drive: true` esplicito invariato | coperto: `artifactRequireDrive` mantiene la richiesta per le famiglie non-immagine e per ogni famiglia con policy `all` |
+
+Attenzione all'interazione con [01](01-immagini-entita-upload-drive-sincrono.md):
+solo le immagini entità perdono il flag sotto policy `deliverables`, perché il
+loro lettore è locale.
 
 ## Note
 

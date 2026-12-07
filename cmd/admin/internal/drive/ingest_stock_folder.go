@@ -165,6 +165,17 @@ func RunIngestStockFolder(args []string) error {
 	if err := ing.run(ctx, files, *parallel); err != nil {
 		return err
 	}
+	// The server memoizes the recursive listing in memory; this process cannot
+	// drop it. A marker newer than its snapshot makes the next preflight walk
+	// Drive again, so a new clip is visible to the next run instead of after the
+	// 10-minute TTL. Best effort: a marker failure only delays by that TTL.
+	if !ing.opts.dryRun && ing.indexedFiles.Load() > 0 {
+		markerDir := drive.StockListingRefreshDir(cfg.Storage.TempPath())
+		if err := drive.WriteStockListingRefreshMarker(markerDir, rootID); err != nil {
+			log.Warn("stock folder ingest: refresh marker not written; the server will see the change at the listing TTL",
+				zap.String("folder_id", rootID), zap.Error(err))
+		}
+	}
 
 	fmt.Printf("Done: %d files, %d already assembly-ready, %d normalized, %d indexed, %d failed\n",
 		ing.total.Load(), ing.readyFiles.Load(), ing.normalizedFiles.Load(), ing.indexedFiles.Load(), ing.failedFiles.Load())

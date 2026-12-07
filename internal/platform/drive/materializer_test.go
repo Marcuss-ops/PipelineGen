@@ -233,6 +233,129 @@ func TestCanonicalAssetMaterializer_ConcurrentProcessesDoNotSharePartFile(t *tes
 	}
 }
 
+// TestCanonicalAssetMaterializer_UnknownHashThenKnownHashDownloadsOnce pins the
+// 2026-12-07 ticket 02 regression: the audio analysis resolves a clip without a
+// content address, then the clip materializer resolves the same drive_file_id
+// with one. The second consumer must reuse the bytes the first downloaded
+// instead of paying for a second download.
+func TestCanonicalAssetMaterializer_UnknownHashThenKnownHashDownloadsOnce(t *testing.T) {
+	scratch := t.TempDir()
+	content := []byte("one clip, two consumers")
+	expected := materializerHash(content)
+	reader := &materializerReader{content: content}
+	m, err := NewCanonicalAssetMaterializer(reader, scratch, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	first, err := m.Materialize(context.Background(), MaterializeRequest{
+		AssetID: "clip-audio", DriveFileID: "drive-shared", Extension: ".mp4",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// An unverified download is still addressed by the bytes it produced.
+	if first.SHA256 != expected {
+		t.Fatalf("first hash = %q, want %q", first.SHA256, expected)
+	}
+	if want := filepath.Join(scratch, "assets", expected, "source.mp4"); first.LocalPath != want {
+		t.Fatalf("first path = %q, want %q", first.LocalPath, want)
+	}
+
+	second, err := m.Materialize(context.Background(), MaterializeRequest{
+		AssetID: "clip-render", DriveFileID: "drive-shared", ExpectedSHA256: expected, Extension: ".mp4",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !second.FromCache {
+		t.Fatalf("second materialization must be a cache hit, branch = %q", second.Branch)
+	}
+	if second.LocalPath != first.LocalPath {
+		t.Fatalf("consumers resolved different files: %q vs %q", first.LocalPath, second.LocalPath)
+	}
+	if reader.calls != 1 {
+		t.Fatalf("downloads = %d, want 1", reader.calls)
+	}
+}
+
+// TestCanonicalAssetMaterializer_DriveIndexSurvivesProcessRestart pins the
+// cross-run half of ticket 02: a fresh materializer over the same cache root
+// resolves by drive_file_id alone, with no content address and no download.
+func TestCanonicalAssetMaterializer_DriveIndexSurvivesProcessRestart(t *testing.T) {
+	scratch := t.TempDir()
+	content := []byte("clip reused by the next run")
+	expected := materializerHash(content)
+	first := &materializerReader{content: content}
+	m1, err := NewCanonicalAssetMaterializer(first, scratch, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := m1.Materialize(context.Background(), MaterializeRequest{
+		AssetID: "run-1", DriveFileID: "drive-restart", Extension: ".mp4",
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	second := &materializerReader{content: content}
+	m2, err := NewCanonicalAssetMaterializer(second, scratch, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	result, err := m2.Materialize(context.Background(), MaterializeRequest{
+		AssetID: "run-2", DriveFileID: "drive-restart", Extension: ".mp4",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !result.FromCache || result.Branch != "drive_index_cache" {
+		t.Fatalf("second run branch = %q fromCache = %v, want drive_index_cache", result.Branch, result.FromCache)
+	}
+	if result.SHA256 != expected {
+		t.Fatalf("second run hash = %q, want %q", result.SHA256, expected)
+	}
+	if second.calls != 0 {
+		t.Fatalf("second run downloads = %d, want 0", second.calls)
+	}
+}
+
+// TestCanonicalAssetMaterializer_ExtensionMismatchStillHitsTheCache covers the
+// other half of ticket 02: the two consumers can derive a different suffix for
+// the same bytes (the audio reader from the Drive file name, the renderer from
+// the media type). The digest identifies the bytes, so the second consumer must
+// hit the cache instead of downloading the clip again.
+func TestCanonicalAssetMaterializer_ExtensionMismatchStillHitsTheCache(t *testing.T) {
+	scratch := t.TempDir()
+	content := []byte("clip with a filename extension disagreement")
+	expected := materializerHash(content)
+	reader := &materializerReader{content: content}
+	m, err := NewCanonicalAssetMaterializer(reader, scratch, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first, err := m.Materialize(context.Background(), MaterializeRequest{
+		AssetID: "clip-audio", DriveFileID: "drive-ext", Extension: ".mov",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	second, err := m.Materialize(context.Background(), MaterializeRequest{
+		AssetID: "clip-render", DriveFileID: "drive-ext", ExpectedSHA256: expected, Extension: ".mp4",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !second.FromCache {
+		t.Fatalf("second consumer must reuse the bytes, branch = %q", second.Branch)
+	}
+	if second.LocalPath != first.LocalPath {
+		t.Fatalf("second consumer resolved %q, want the cached %q", second.LocalPath, first.LocalPath)
+	}
+	if reader.calls != 1 {
+		t.Fatalf("downloads = %d, want 1", reader.calls)
+	}
+}
+
 func TestCanonicalAssetMaterializer_HashMismatchDoesNotPublishArtifact(t *testing.T) {
 	scratch := t.TempDir()
 	content := []byte("wrong artifact")

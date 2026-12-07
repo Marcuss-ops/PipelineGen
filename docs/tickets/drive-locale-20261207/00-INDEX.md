@@ -49,6 +49,22 @@ regredire.
 | voiceover + `.timing` | locale | scritture 25–107 ms; il `Publisher` non carica su Drive |
 | clip finali riscaricate sul Producer | rimosso | relay Master 51 → Drive (`delivery_status: SUCCEEDED`) |
 
+## Stato implementazione (2026-12-07, working tree)
+
+| # | Ticket | Stato | Prova |
+|---|---|---|---|
+| 01 | immagini entità | implementato | policy `deliverables` autorevole sul flag; `go test -run 'ArtifactRequireDrive' ./internal/app/modules/vidrush/` |
+| 02 | doppio download clip | implementato | indice `drive_file_id → sha256`, un solo store e GC che tiene la cache mentre un run è vivo; `go test -run 'CanonicalAssetMaterializer' ./internal/platform/drive/` + `go test -run 'TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive' ./cmd/velox/` |
+| 03 | listing pool stock | implementato | snapshot TTL 10 min, `InvalidateStockListing` e marker su disco per l'ingest cross-process; `go test -run 'ListFilesRecursive' ./internal/platform/drive/` |
+| 04 | clip VidRush intermediate | implementato | `artifactRequireDrive` per tutte le famiglie; `go test -run 'IntermediateArtifactMetadata' ./internal/app/modules/vidrush/` |
+| 05 | consegna finale sincrona | **aperto: decisione di prodotto** | nessun codice finché non si sceglie `delivery.drive` |
+
+Nessuno dei quattro è `RISOLTO`: la regola di chiusura chiede anche la run
+live (0 `drive_publish`, `handoff_resolve_ms` < 1 s, un download per clip) e
+lo SHA del commit, che non c'è ancora (modifiche non committate). Tutti i
+criteri verificabili nel repository sono però coperti da un test: restano le
+sole misure che richiedono una run `script.generate` sul Producer.
+
 ## Ordine consigliato
 
 1. **02** e **03** — sono cache/local-first, non cambiano il contratto di
