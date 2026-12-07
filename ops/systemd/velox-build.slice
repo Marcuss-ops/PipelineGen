@@ -1,0 +1,17 @@
+[Unit]
+Description=VeloxEditing bounded build slice
+Documentation=file:/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/systemd/README.md
+
+[Slice]
+# Builds must never starve pipelinegen, renderinggen-* or chronon3d.
+# Six cores of a 24-vCPU host, 8 GiB soft / 12 GiB hard, low IO weight.
+CPUQuota=600%
+MemoryHigh=8G
+MemoryMax=12G
+IOWeight=50
+# 64 was too low for a real toolchain: on 2026-12-07 a `cargo build` of
+# pipelinegen-muscles inside this slice died in the linker with
+# `ld terminated with signal 6` / `std::__throw_system_error` because thread
+# creation hit the task ceiling (cargo -j24 = 24 rustc processes + jobserver +
+# linker threads). 256 still bounds a runaway build without failing a valid one.
+TasksMax=256
