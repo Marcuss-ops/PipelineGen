@@ -155,8 +155,19 @@ func (s *AssetTxFinalizer) buildCommitRequest(artifact finalization.PublishedArt
 	// row: media_assets would end up pointing at a non-existent remote file.
 	var locations []persistence.LocationCommit
 	if artifact.Location.FileID != "" || artifact.Location.WebViewLink != "" {
+		// The provider is provenance ("objectstore", "filesystem",
+		// "google_drive"); the location kind is the physical category the
+		// media schema accepts (local|drive|object_storage). Copying the
+		// provider into the kind made every intermediate artifact image fail
+		// the asset_locations CHECK and vanish from the catalogue. An
+		// unknown provider is left unmapped so CommitRequest.Validate fails
+		// closed with a typed error instead of a SQL constraint violation.
+		kind, kindErr := asset.CanonicalLocationKind(artifact.Location.Provider)
+		if kindErr != nil {
+			kind = asset.LocationKind(strings.TrimSpace(artifact.Location.Provider))
+		}
 		locations = append(locations, persistence.LocationCommit{
-			Kind:          artifact.Location.Provider,
+			Kind:          string(kind),
 			Provider:      artifact.Location.Provider,
 			ExternalID:    artifact.Location.FileID,
 			URI:           primaryURI(artifact.Location),

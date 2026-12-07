@@ -371,6 +371,7 @@ var (
 	ErrAssetCommitMediaTypeRequired     = errors.New("asset commit: MediaType is required")
 	ErrAssetCommitContentHashRequired   = errors.New("asset commit: ContentHash is required")
 	ErrAssetCommitLifecycleRequired     = errors.New("asset commit: LifecycleState is required")
+	ErrAssetCommitLocationInvalid       = errors.New("asset commit: location kind is not a canonical asset location kind")
 	ErrAssetCommitIndexTaxonomyRequired = errors.New("asset commit: indexable assets require complete valid taxonomy")
 	ErrAssetCommitOutboxTerminal        = errors.New("asset commit: outbox event suppressed by existing terminal row")
 
@@ -506,6 +507,20 @@ func (r CommitRequest) Validate() error {
 		}
 		if err := taxonomy.Validate(); err != nil {
 			return fmt.Errorf("asset commit: %w", err)
+		}
+	}
+	// The location kind is a closed enum in PostgreSQL (local|drive|
+	// object_storage). Validate it here, at the one choke point every adapter
+	// and producer shares, so an unknown provider can never surface as a raw
+	// SQLSTATE 23514 after the asset row was already half written.
+	for i := range r.Locations {
+		loc := r.Locations[i]
+		kind, err := asset.CanonicalLocationKind(loc.Kind)
+		if err != nil {
+			return fmt.Errorf("%w: Locations[%d] kind %q: %v", ErrAssetCommitLocationInvalid, i, loc.Kind, err)
+		}
+		if loc.Kind != string(kind) {
+			return fmt.Errorf("%w: Locations[%d] kind %q is not canonical (want %q)", ErrAssetCommitLocationInvalid, i, loc.Kind, kind)
 		}
 	}
 	return nil

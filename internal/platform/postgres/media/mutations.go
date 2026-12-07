@@ -362,6 +362,7 @@ func (c *PostgresAssetCommitter) UpdateDriveDeliveryByLegacyHash(ctx context.Con
 // media_assets identity carried by the outbox event. The ownership row and
 // its Drive locator are committed together, so a successful upload cannot be
 // retried merely because a SQLite projection lacks the row.
+// media_type, not source: source is the acquisition provider (ticket 01).
 func (c *PostgresAssetCommitter) UpdateDriveDeliveryByAssetID(ctx context.Context, assetID string, mutation persistence.DriveDeliveryMutation) error {
 	assetID = strings.TrimSpace(assetID)
 	if assetID == "" {
@@ -375,9 +376,9 @@ func (c *PostgresAssetCommitter) UpdateDriveDeliveryByAssetID(ctx context.Contex
 	preserveIdentity := strings.HasPrefix(mutation.Status, "delivery_failed:") && mutation.DriveFileID == "" && mutation.DriveLink == "" && mutation.DownloadLink == ""
 	var contentHash string
 	if preserveIdentity {
-		err = tx.QueryRowContext(ctx, `UPDATE media_assets SET metadata_json = (metadata_json::jsonb || jsonb_build_object('delivery_status', $1::text))::text, updated_at = to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), updated_at_ts = now() WHERE id = $2 AND source = 'image' RETURNING COALESCE(content_sha256, '')`, mutation.Status, assetID).Scan(&contentHash)
+		err = tx.QueryRowContext(ctx, `UPDATE media_assets SET metadata_json = (metadata_json::jsonb || jsonb_build_object('delivery_status', $1::text))::text, updated_at = to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), updated_at_ts = now() WHERE id = $2 AND media_type = 'image' RETURNING COALESCE(content_sha256, '')`, mutation.Status, assetID).Scan(&contentHash)
 	} else {
-		err = tx.QueryRowContext(ctx, `UPDATE media_assets SET drive_file_id = $1, drive_link = $2, download_link = $3, metadata_json = (metadata_json::jsonb || jsonb_build_object('delivery_status', $4::text))::text, updated_at = to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), updated_at_ts = now() WHERE id = $5 AND source = 'image' RETURNING COALESCE(content_sha256, '')`, mutation.DriveFileID, mutation.DriveLink, mutation.DownloadLink, mutation.Status, assetID).Scan(&contentHash)
+		err = tx.QueryRowContext(ctx, `UPDATE media_assets SET drive_file_id = $1, drive_link = $2, download_link = $3, metadata_json = (metadata_json::jsonb || jsonb_build_object('delivery_status', $4::text))::text, updated_at = to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), updated_at_ts = now() WHERE id = $5 AND media_type = 'image' RETURNING COALESCE(content_sha256, '')`, mutation.DriveFileID, mutation.DriveLink, mutation.DownloadLink, mutation.Status, assetID).Scan(&contentHash)
 	}
 	if err != nil {
 		if err == sql.ErrNoRows {

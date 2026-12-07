@@ -207,8 +207,8 @@ const subjectImageSelect = `
 // cover a lookup keyed by the raw entity or the provider query: the reuse path
 // has the provider query ("Corrado Augias portrait") while the row is keyed by
 // the entity slug ("corrado-augias"), and both must find the same image.
-// Only rows that can actually be reused (Drive link + content address) are
-// returned; a row without bytes is not a reuse candidate.
+// media_type, not source: source is the acquisition provider, so entity images
+// (source=internet_images) were invisible to reuse. A Drive link OR local path.
 func (r *ImageReader) ListImagesBySubject(ctx context.Context, subject string, limit int) ([]SubjectImageRow, error) {
 	if r == nil || r.db == nil {
 		return nil, fmt.Errorf("postgres subject image reader: not wired")
@@ -221,8 +221,8 @@ func (r *ImageReader) ListImagesBySubject(ctx context.Context, subject string, l
 		limit = 20
 	}
 	rows, err := r.db.QueryContext(ctx, subjectImageSelect+`
-		WHERE source = 'image'
-		  AND COALESCE(drive_link, '') <> ''
+		WHERE media_type = 'image'
+		  AND (COALESCE(drive_link, '') <> '' OR COALESCE(local_path, '') <> '')
 		  AND COALESCE(content_sha256, '') <> ''
 		  AND COALESCE(deleted_at, '') = ''
 		  AND (
@@ -260,7 +260,7 @@ func (r *ImageReader) ListImagesByAssetIDs(ctx context.Context, assetIDs []strin
 		return nil, nil
 	}
 	rows, err := r.db.QueryContext(ctx, subjectImageSelect+`
-		WHERE source = 'image' AND id IN (`+strings.Join(placeholders, ",")+`)`, args...)
+		WHERE media_type = 'image' AND id IN (`+strings.Join(placeholders, ",")+`)`, args...)
 	if err != nil {
 		return nil, fmt.Errorf("postgres subject image reader: %w", err)
 	}

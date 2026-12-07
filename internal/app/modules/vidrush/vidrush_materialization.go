@@ -71,6 +71,11 @@ type VidRushMaterializationDeps struct {
 	ImageSearcher  adapters.InternetImageSearcher
 	ImageGenerator *imagesapp.Service
 	MediaExec      mediaexec.ExecutionConfig
+	// DriveReader is the optional Drive download source. With it, an image whose
+	// bytes left the local CAS but still has a Drive locator is recovered from
+	// the archive instead of repeating the Internet search (local-first
+	// resolution: CAS → Drive → Internet).
+	DriveReader drive.Reader
 }
 
 // BuildVidRushMaterialization composes the closed VidRush provider registry
@@ -91,6 +96,14 @@ func BuildVidRushMaterialization(cfg *config.Config, deps VidRushMaterialization
 	}
 	assetTx := assetfinalizer.NewAssetTxFinalizer(log, committer)
 	preparation := assetfinalizer.NewArtifactPreparation(drive.NewArtifactPublisherAdapter(deps.Delivery.Publisher, log), log)
+	// ONE content-addressed store backs both the finalizer (promotion, reuse)
+	// and the internet provider (CAS-first acquisition): a warm run must read
+	// the bytes this host already has instead of re-downloading them.
+	casStore := BuildVidRushCASStore(cfg, log)
+	archiveOutbox := newPostgresImageArchiveEnqueuer(deps.MediaPG)
+	if archiveOutbox == nil {
+		log.Warn("buildVidRushMaterialization: media outbox unavailable — entity images will not be archived to Drive")
+	}
 	// The canonical image library root. cfg is resolved through the config
 	// owner (Drive.ImagesFolder), which falls back to
 	// config.DefaultImagesRootFolderID, so an entity image is published to the
@@ -99,11 +112,18 @@ func BuildVidRushMaterialization(cfg *config.Config, deps VidRushMaterialization
 	if cfg != nil {
 		imagesRootFolderID = cfg.Drive.ImagesFolder()
 	}
-	finalizer := &vidRushArtifactFinalizer{mediaDB: deps.MediaPG, preparation: preparation, assetTx: assetTx, imagesRootFolderID: imagesRootFolderID, log: log, cas: BuildVidRushCASStore(cfg, log)}
+	finalizer := &vidRushArtifactFinalizer{
+		mediaDB: deps.MediaPG, preparation: preparation, assetTx: assetTx,
+		imagesRootFolderID: imagesRootFolderID, log: log, cas: casStore,
+		archiveOutbox: archiveOutbox,
+	}
 
 	registry := adapters.NewVidRushAssetProviderRegistry()
 	if deps.ImageSearcher != nil {
-		if err := registry.Register(&vidRushInternetImageProvider{searcher: deps.ImageSearcher, log: log}); err != nil {
+		if err := registry.Register(&vidRushInternetImageProvider{
+			searcher: deps.ImageSearcher, cas: casStore,
+			drive: buildVidRushImageDriveMaterializer(cfg, deps.DriveReader, log), log: log,
+		}); err != nil {
 			log.Error("vidrush: internet image provider registration failed", zap.Error(err))
 			return nil, nil
 		}
@@ -139,6 +159,10 @@ type vidRushArtifactFinalizer struct {
 	// single canonical-entity SubFolder instead of into the run bundle, so the
 	// library is shared by every run and an image is stored once.
 	imagesRootFolderID string
+	// archiveOutbox is the durable, transactional Google Drive archive of a
+	// reusable entity image. Nil (no media outbox) degrades to local-only: the
+	// image is still rendered from the CAS, it just has no permanent copy.
+	archiveOutbox imageArchiveEnqueuer
 }
 
 func (f *vidRushArtifactFinalizer) Finalize(ctx context.Context, artifact scriptports.VerifiedArtifact) (scriptpkg.SegmentAssetCandidate, error) {
@@ -251,6 +275,19 @@ func (f *vidRushArtifactFinalizer) Finalize(ctx context.Context, artifact script
 	if err != nil {
 		return scriptpkg.SegmentAssetCandidate{}, fmt.Errorf("vidrush finalizer: commit asset: %w", err)
 	}
+	// Durable asynchronous Drive archive (ticket 01, 2026-12-07): the image is
+	// rendered from the local CAS, and the SAME transaction that commits its
+	// canonical row queues its permanent Drive copy. The upload happens in the
+	// media outbox worker after script.generate has already moved on, so the
+	// library keeps a durable copy without the 806 s / 401-upload synchronous
+	// cost. Idempotent by content address: identical bytes queue once.
+	if archiveEvent, archive, archiveErr := f.archiveIntentFor(candidate, artifact.ContentSHA256, artifact.LocalPath, verified.Filename, published); archiveErr != nil {
+		return scriptpkg.SegmentAssetCandidate{}, archiveErr
+	} else if archive {
+		if enqueueErr := f.enqueueArchiveIntent(ctx, tx, archiveEvent); enqueueErr != nil {
+			return scriptpkg.SegmentAssetCandidate{}, enqueueErr
+		}
+	}
 	if err := tx.Commit(); err != nil {
 		return scriptpkg.SegmentAssetCandidate{}, fmt.Errorf("vidrush finalizer: commit tx: %w", err)
 	}
@@ -361,7 +398,14 @@ func readVidRushIndexState(ctx context.Context, db *sql.DB, assetID string) (str
 
 type vidRushInternetImageProvider struct {
 	searcher adapters.InternetImageSearcher
-	log      *zap.Logger
+	// cas is the local content-addressed store. Acquisition is local-first: a
+	// warm run resolves the bytes by SHA-256 here instead of hitting the
+	// Internet for an image this host already holds.
+	cas *cas.Store
+	// drive recovers archived bytes when the local CAS no longer has them, so
+	// the order is CAS → Drive → Internet.
+	drive imageDriveRecovery
+	log   *zap.Logger
 }
 
 // vidRushImageGenerationProvider is the VidRush adapter for the existing
@@ -423,6 +467,16 @@ func (p *vidRushInternetImageProvider) Search(ctx context.Context, req scriptpor
 	return results, err
 }
 func (p *vidRushInternetImageProvider) Acquire(ctx context.Context, candidate scriptpkg.SegmentAssetCandidate) (scriptports.LocalArtifact, error) {
+	// Local-first resolution (ticket 01, 2026-12-07): CAS → Drive → Internet.
+	// The candidate arrives from the durable catalog with its content address,
+	// so an image this host (or its Drive archive) already has never re-opens a
+	// network search for bytes that were verified in an earlier run.
+	if artifact, ok := p.acquireFromLocalCAS(candidate); ok {
+		return artifact, nil
+	}
+	if artifact, ok := p.acquireFromDrive(ctx, candidate); ok {
+		return artifact, nil
+	}
 	data, mime, err := adapters.DownloadVidRushImageForCandidate(ctx, adapters.ProviderImageHTTPClient(), candidate, adapters.DefaultVidRushImagePolicy())
 	if err != nil {
 		if p.log != nil {

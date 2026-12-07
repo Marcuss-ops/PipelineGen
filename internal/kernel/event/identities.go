@@ -94,6 +94,16 @@ const (
 	// request (Sept 2026): the commit emits it in the SAME transaction as
 	// media_assets so LLM analysis runs outside the extraction critical path.
 	MetadataEnrichRequested = "metadata.enrich.requested"
+
+	// ImageDriveDeliveryRequested asks the media outbox worker to put one
+	// image's bytes on Google Drive and project the resulting drive_file_id
+	// back onto its media_assets row. It is the durable, asynchronous archive
+	// of a reusable image (ticket 01, 2026-12-07): the producer commits the
+	// intent with the asset, and script.generate never waits for the upload.
+	//
+	// It is NOT asset.index.requested: semantic indexing and the permanent
+	// archive are different readers with different failure semantics.
+	ImageDriveDeliveryRequested = "image.drive_delivery.requested"
 )
 
 // Canonical envelope schema_version values.

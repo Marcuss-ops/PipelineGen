@@ -3,6 +3,8 @@
 // These are pure data types; no SQL, transport, or DB dependencies.
 package asset
 
+import "strings"
+
 // TypedMetadata is the canonical structured metadata written to
 // media_assets.metadata_json during an atomic asset commit.
 type TypedMetadata struct {
@@ -107,4 +109,11 @@ type LocationCommit struct {
 	FileSizeBytes int64
 	ContentSHA256 string
 	IsPrimary     bool
+}
+
+// IsDrive reports whether this location is stored on Google Drive. An
+// intermediate artifact carries its CONTENT ADDRESS in ExternalID, so a caller
+// projecting a Drive file id must ask this instead of accepting any ExternalID.
+func (l LocationCommit) IsDrive() bool {
+	return strings.EqualFold(strings.TrimSpace(l.Kind), "drive") || strings.EqualFold(strings.TrimSpace(l.Provider), "drive")
 }

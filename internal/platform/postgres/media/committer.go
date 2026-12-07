@@ -415,16 +415,16 @@ func (c *PostgresAssetCommitter) queryOutboxStatus(ctx context.Context, eventKey
 
 // ── Location projection helpers (SQLite mirror) ─────────────────────────
 
-// primaryDriveFileID returns the ExternalID of the first primary location,
-// falling back to the first location.
+// primaryDriveFileID returns the ExternalID of the first DRIVE location: an
+// object-store location carries its content address there (ticket 01).
 func primaryDriveFileID(locations []persistence.LocationCommit) string {
 	for _, loc := range locations {
-		if loc.IsPrimary && loc.ExternalID != "" {
+		if loc.IsPrimary && loc.ExternalID != "" && loc.IsDrive() {
 			return loc.ExternalID
 		}
 	}
 	for _, loc := range locations {
-		if loc.ExternalID != "" {
+		if loc.ExternalID != "" && loc.IsDrive() {
 			return loc.ExternalID
 		}
 	}

@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/delivery"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/event"
 	"github.com/Marcuss-ops/PipelineGen/pkg/urlutil"
 	"go.uber.org/zap"
 )
@@ -15,7 +16,11 @@ import (
 // EventTypeImageDriveDeliveryRequested is emitted atomically with the
 // canonical media_assets ownership row. The worker is the only code path
 // allowed to call Drive for this event.
-const EventTypeImageDriveDeliveryRequested = "image.drive_delivery.requested"
+//
+// The literal is OWNED by internal/kernel/event (percheck_identity_ssot): this
+// is a compile-time re-export so the SQLite/PostgreSQL adapters and the
+// operational readers (mediaops) cannot drift from the producer.
+const EventTypeImageDriveDeliveryRequested = event.ImageDriveDeliveryRequested
 
 // ImageDriveDeliveryPayload is the stable outbox payload for image delivery.
 type ImageDriveDeliveryPayload struct {
@@ -24,10 +29,31 @@ type ImageDriveDeliveryPayload struct {
 	LocalPath           string `json:"local_path"`
 	Filename            string `json:"filename"`
 	DestinationFolderID string `json:"destination_folder_id"`
-	Style               string `json:"style,omitempty"`
-	Subject             string `json:"subject,omitempty"`
-	Group               string `json:"group,omitempty"`
-	SourceVersion       int    `json:"source_version"`
+	// DestinationSubpath is an optional child path below
+	// DestinationFolderID. VidRush entity images are archived into
+	// <images root>/<canonical entity slug>, so the asynchronous library
+	// archive keeps the exact layout the synchronous publisher produced.
+	DestinationSubpath []string `json:"destination_subpath,omitempty"`
+	Style              string   `json:"style,omitempty"`
+	Subject            string   `json:"subject,omitempty"`
+	Group              string   `json:"group,omitempty"`
+	SourceVersion      int      `json:"source_version"`
+}
+
+// ImageDriveArchiveEventKey is the idempotency key of one library archive: the
+// content address plus the destination child path. The same SHA-256 archived
+// into the same folder is ONE Drive file, so a retried, restarted or replayed
+// enqueue collapses onto the existing outbox row instead of uploading the same
+// bytes again.
+func ImageDriveArchiveEventKey(contentHash string, subpath []string) string {
+	hash := strings.TrimPrefix(strings.ToLower(strings.TrimSpace(contentHash)), "sha256:")
+	segments := make([]string, 0, len(subpath))
+	for _, segment := range subpath {
+		if segment = strings.TrimSpace(segment); segment != "" {
+			segments = append(segments, segment)
+		}
+	}
+	return "image-drive-archive:" + hash + ":" + strings.Join(segments, "/")
 }
 
 // ImageDeliveryRepository is the worker's narrow post-publish projection port.
@@ -82,6 +108,7 @@ func (h *ImageDriveDeliveryHandler) HandlePayload(ctx context.Context, payloadJS
 	result, err := h.publisher.Publish(ctx, delivery.PublishRequest{
 		Destination:         delivery.DestinationImage,
 		DestinationFolderID: payload.DestinationFolderID,
+		DestinationSubpath:  append([]string(nil), payload.DestinationSubpath...),
 		LocalPath:           payload.LocalPath,
 		Filename:            payload.Filename,
 		AssetID:             payload.AssetID,

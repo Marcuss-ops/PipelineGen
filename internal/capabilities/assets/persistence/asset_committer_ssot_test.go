@@ -212,6 +212,26 @@ func TestCommitAsset_AliasIdentity(t *testing.T) {
 	assert.Equal(t, "x", b.AssetID)
 }
 
+// TestCommitRequest_ValidateLocationKind pins the fail-closed location kind
+// gate: the media schema accepts exactly local|drive|object_storage, so an
+// unknown provider must never reach the adapter as a raw SQLSTATE 23514.
+func TestCommitRequest_ValidateLocationKind(t *testing.T) {
+	base := func(kind string) CommitRequest {
+		return CommitRequest{
+			AssetID: "loc-asset", Source: "test", Filename: "f.jpg",
+			MediaType: "image", LifecycleState: "PUBLISHED",
+			Locations: []LocationCommit{{Kind: kind, IsPrimary: true}},
+		}
+	}
+	for _, kind := range []string{"local", "drive", "object_storage"} {
+		require.NoError(t, base(kind).Validate(), "canonical kind %q must pass", kind)
+	}
+	for _, kind := range []string{"objectstore", "renderinggen", ""} {
+		require.ErrorIs(t, base(kind).Validate(), ErrAssetCommitLocationInvalid,
+			"kind %q must fail closed before the SQL adapter", kind)
+	}
+}
+
 // stubCommitterForTest is a minimal in-test implementation of
 // AssetCommitter that exercises the canonical port contract (the
 // validation + the high-level shape) without depending on the
