@@ -3,7 +3,7 @@
 **Data:** 2026-12-06
 **Area:** dati (libreria stock) + contratto Master `VELOX_ASSEMBLY_READY_V1`
 **Impatto:** bloccante per ogni run che usa questa libreria come pool
-**Stato:** risolto (Opzione 2, ricodifica una tantum della libreria) — resta aperta la guardia preventiva (Opzione 3)
+**Stato:** risolto (Opzione 2, ricodifica una tantum della libreria; Opzione 3 implementata e re-index live completato il 2026-12-07)
 
 **Esito:** run `job_1796567384989843940_80a37ebd` → SUCCEEDED, MP4 1920×1080 24/1 consegnato il 2026-12-06.
 `data/tickets` non è il deliverable: il video è su Drive, cartella `albano-romina-20261206`
@@ -219,12 +219,33 @@ packet, keyframe a 0 e 48; la sonda restituisce `gop_frames=48`,
 `TestProbeVideoRejectsNonKeyframeFirstPacket` e
 `TestProbeVideoAcceptsShortSingleGOPClip` coprono i quattro esiti.
 
-**Cosa resta.** (a) Le librerie indicizzate prima di oggi restano «non
-misurate» finché non si riesegue `ingest-stock-folder`: è la guardia che parla,
-non un falso rosso. (b) Il servizio in esecuzione va riavviato per servire il
-nuovo gate via HTTP; la verifica sopra ha eseguito lo stesso codice contro
-catalogo e Drive reali. (c) Il re-index live delle 131 righe è un'operazione
-sul catalogo reale, non eseguibile da questo checkout senza il servizio attivo.
+**Chiusura live (2026-12-07).** Il re-index è stato eseguito sul catalogo reale
+con il servizio attivo:
+
+```bash
+set -a; . ./.env; set +a
+./bin/admin ingest-stock-folder \
+  --folder-id 19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2 --parallel 4
+```
+
+- **132/132 file OK, 0 falliti**; nessuna ricodifica (`normalized=false` per
+tutte): la libreria era già canonica, mancavano solo i fatti GOP. Ogni riga
+  riporta `level=4.0 b_frames=0 avcC=7201ce80a2b2… gop=48 gop_aligned=true
+  first_keyframe=true closed_gop=true`.
+- **Catalogo PostgreSQL** (`pipelinegen_media`): 132 righe con
+  `video_gop_aligned`, 132 `drive_file_id` distinti, 132 con
+  `video_first_frame_keyframe=true`, 132 con `video_closed_gop=true`, 132 con
+  `video_has_b_frames=0`.
+- **Servizio riavviato** il 2026-12-07 11:47 UTC (PID 948349, build
+  `ceeac593a`, che contiene il gate `31c736860`).
+- **Gate HTTP reale**: `POST /api/script/preflight` sul payload
+  `albano-romina-20261207-deployed-validation.generate.json` (con un nome
+  cartella di consegna nuovo, perché quello originale è già usato da un job
+  SUCCEEDED) risponde **200 `ok:true`**: il pool rigenerato passa il gate.
+
+Restano solo le avvertenze editoriali già note del payload (`stock_only` con
+sottotitoli attivi e immagini generiche disattivate), non difetti della
+libreria.
 
 ## Nota
 

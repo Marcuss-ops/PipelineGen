@@ -7,8 +7,9 @@ job attivo registrato, e il retry viene rifiutato
 **Stato:** risolto in Chronon3d (`913f189e1`, `2a0e2fda4`, `d15292090`); la
 chiusura strutturale del 2026-12-07 aggiunge l'invalidazione della device
 session, la generazione del backend nella chiave delle superfici e l'attach
-idempotente di `RENDER_JOB`. Resta da verificare il binario del daemon in
-produzione (operazione live).
+idempotente di `RENDER_JOB`. **Verificato live il 2026-12-07**: binario
+`9d3db8485` installato e riavviato, due render reali con sessione calda
+riusata e nessun crash.
 
 ## Sintomo 1 — SIGSEGV ricorrente
 
@@ -145,15 +146,38 @@ riavviare il servizio per caricare gate e fix; un eventuale ritorno di crash
 nativi nel driver riaprirebbe l'isolamento per-processo (fork per job), che
 resta fuori da questo intervento.
 
-**Stato live al 2026-12-07 11:05 UTC.** `/usr/local/bin/chronon3d_cli` ha mtime
-`2026-12-06 17:56`, tre minuti prima del commit `913f189e1` (17:59): è
-plausibile che contenga quel fix, ma **non può** contenere `9d3db8485`
-(2026-12-07 09:55), che porta l'invalidazione della device session, la
-generazione del backend nella chiave e il `RENDER_JOB` idempotente. Il daemon è
-in esecuzione dalle 08:05 circa di oggi e non è stato riavviato dopo quel
-commit. Azione: ricostruire da `9d3db8485` (o successivo), registrare l'hash
-del binario in `ExecStart`, riavviare e verificare `systemctl status
-chronon3d` + un render reale.
+**Chiusura live (2026-12-07 11:55 UTC).** Binario ricostruito dal checkout
+`Chronon3d` pulito al commit `9d3db8485`:
+
+```bash
+cmake --build build/chronon/linux-video-fast-dev --target chronon3d_cli -j 8
+strip -o /tmp/chronon3d_cli.9d3db8485 \
+  build/chronon/linux-video-fast-dev/apps/chronon3d_cli/chronon3d_cli
+sudo install -m 0755 /tmp/chronon3d_cli.9d3db8485 /usr/local/bin/chronon3d_cli
+sudo systemctl restart chronon3d
+```
+
+- Build `build_exit=0`; binario installato 122 MB, sha256
+  `beea98a4ce2a62ca2ed5a4dd979e310ef4979589f8450fefcb8eb15ae9d0e162`.
+- `chronon3d.service` attivo dalle **11:51:04 UTC**, PID **955389**, socket
+  `/run/chronon3d/chronon.sock` ricreato; il log di avvio riporta il probe GPU
+  (RTX A4000, CUDA/interop/NVDEC/NVENC) e i comandi IPC attesi.
+- `STATUS` sul socket: frame `CHN3`, `status=0`, risposta
+  `frames_rendered=0 total_ms=0` — protocollo e daemon vivi.
+- **Render reale 1** (`live-smoke-native-9d3db8485`, frame 0–23, piano golden
+  overlay, `require_gpu_native` + NVENC): risposta
+  `{"status":"ok","output":"/tmp/chronon-daemon-smoke-native.mp4"}`; probe
+  1280×720 H.264 High, 24 frame, `render_ms=1816.5`.
+- **Render reale 2** (`live-smoke-warm-9d3db8485`, frame 24–47, stesso piano):
+  risposta `ok`, 24 frame; il log riporta `[warm-session] reused persistent
+  render state`, quindi la sessione calda è stata riusata senza il crash EGL e
+  senza il rebuild per-job.
+
+**Nota di rollback.** `/usr/local/bin/chronon3d_cli.bak-20261207` è stato
+creato dopo che l'host aveva già aggiornato il percorso, quindi coincide col
+nuovo binario (stesso sha256): il vecchio `913f189e1` non è più su disco. Per un
+rollback va ricostruito da `913f189e1`; il fix `9d3db8485` è quello verificato
+sopra.
 
 ## Verifica
 
