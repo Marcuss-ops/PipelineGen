@@ -67,9 +67,12 @@ import (
 // fail-closes (no /tmp fallback, no silent write to the default root
 // when no destination is wired at composition time).
 type VoiceoverSceneInput struct {
-	SceneIndex  int
-	Text        string
-	Voice       string
+	SceneIndex int
+	Text       string
+	Voice      string
+	// Pitch is the optional Edge pitch offset for Voice ("-12Hz"); empty
+	// means the voice's natural pitch.
+	Pitch       string
 	Filename    string
 	Destination *voiceoversvc.DestinationRequest
 
@@ -207,6 +210,7 @@ func RunVoiceoverSceneFanout(ctx context.Context, executor voiceoversvc.Voiceove
 			Text:        text,
 			Language:    voiceoversvc.Language(language),
 			Voice:       item.Voice,
+			TTSPitch:    item.Pitch,
 			Filename:    item.Filename,
 			TextHash:    textHash,
 			Destination: item.Destination, // nil-safe at the use case boundary

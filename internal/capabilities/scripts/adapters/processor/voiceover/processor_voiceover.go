@@ -18,6 +18,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	voiceoversvc "github.com/Marcuss-ops/PipelineGen/internal/capabilities/voiceover/service"
+	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"github.com/Marcuss-ops/PipelineGen/pkg/corid"
@@ -35,6 +36,7 @@ type VoiceoverProcessor struct {
 	gen             voiceoversvc.VoiceoverItemExecutor
 	log             *zap.Logger
 	voices          map[string]string
+	pitches         map[string]string
 	translator      ports.ScriptTranslator
 	defaultLanguage string
 }
@@ -64,6 +66,20 @@ func (p *VoiceoverProcessor) ConfigureMultilingual(voices map[string]string, tra
 		p.voices[strings.TrimSpace(language)] = strings.TrimSpace(voice)
 	}
 	p.translator = translator
+}
+
+// ConfigurePitches wires the per-language Edge pitch offsets paired with the
+// voice map. Empty entries mean the voice's natural pitch.
+func (p *VoiceoverProcessor) ConfigurePitches(pitches map[string]string) {
+	if p == nil {
+		return
+	}
+	p.pitches = make(map[string]string, len(pitches))
+	for language, pitch := range pitches {
+		if strings.TrimSpace(language) != "" && strings.TrimSpace(pitch) != "" {
+			p.pitches[strings.TrimSpace(language)] = strings.TrimSpace(pitch)
+		}
+	}
 }
 
 func (p *VoiceoverProcessor) Name() adapters.ProcessorName { return adapters.ProcessorVoiceover }
@@ -332,10 +348,16 @@ func (p *VoiceoverProcessor) buildVoiceoverSceneInput(
 			zap.String("voiceover_group", plan.VoiceoverGroup))
 	}
 
+	ttsPitch, pitchErr := kernelaudio.NormalizeTTSPitch(p.pitches[language])
+	if pitchErr != nil {
+		return VoiceoverSceneInput{}, fmt.Errorf("voiceover processor: invalid TTS pitch %q for language %s: %w", p.pitches[language], language, pitchErr)
+	}
+
 	return VoiceoverSceneInput{
 		SceneIndex:     index,
 		Text:           sceneText,
 		Voice:          p.voices[language],
+		Pitch:          ttsPitch,
 		Filename:       filename,
 		Destination:    dest,
 		Moments:        momentQueriesFromAnnotations(scene.Annotations),

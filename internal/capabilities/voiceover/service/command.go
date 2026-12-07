@@ -245,6 +245,9 @@ type GenerateVoiceoverItemCommand struct {
 	RemoveSilence  bool   `json:"remove_silence,omitempty"`
 	ForceSynthesis bool   `json:"force_synthesis,omitempty"`
 	TTSRate        string `json:"tts_rate,omitempty"`
+	// TTSPitch is the optional Edge TTS pitch offset for Voice, in the
+	// signed-Hz form (e.g. "-12Hz"). Empty means natural pitch.
+	TTSPitch string `json:"tts_pitch,omitempty"`
 	// SilencePolicy is the versioned cut policy applied when RemoveSilence
 	// is true. Zero value resolves to the executor's canonical policy; a
 	// non-zero value participates in the cache fingerprint, so audio cut

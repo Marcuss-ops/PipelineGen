@@ -149,7 +149,7 @@ func (u *ProcessSegmentUseCase) voiceoverIdempotencyKey(cmd *ProcessSegmentComma
 		cmd.JobID,
 		cmd.Language,
 		cmd.TextHash,
-		idempotencyPolicyFingerprint(u.deps.TTSProvider, cmd.Language, cmd.Timing, cmd.RemoveSilence, voiceoverPostPolicy(cmd.TTSRate, cmd.SilencePolicy)),
+		idempotencyPolicyFingerprint(u.deps.TTSProvider, cmd.Language, cmd.Timing, cmd.RemoveSilence, voiceoverPostPolicy(cmd.TTSRate, cmd.TTSPitch, cmd.SilencePolicy)),
 	)
 }
 

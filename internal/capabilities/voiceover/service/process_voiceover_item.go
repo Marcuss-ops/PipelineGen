@@ -398,7 +398,7 @@ func (u *ProcessVoiceoverItemUseCase) auditCrossRunCache(
 		item.TextHash, item.Language, item.Voice,
 		providerIdentityForTTS(u.deps.Pipeline.TTSProvider, item.Language),
 		dest.FolderID, item.Timing, item.RemoveSilence,
-		voiceoverPostPolicy(item.TTSRate, item.SilencePolicy),
+		voiceoverPostPolicy(item.TTSRate, item.TTSPitch, item.SilencePolicy),
 	)
 	cacheStatus := "miss"
 	cacheReason := "not_found"
@@ -438,6 +438,7 @@ func buildProcessSegmentCommand(
 		Language:       item.Language,
 		Voice:          item.Voice,
 		TTSRate:        item.TTSRate,
+		TTSPitch:       item.TTSPitch,
 		SilencePolicy:  item.SilencePolicy,
 		Filename:       item.Filename,
 		Strategy:       string(item.Strategy),

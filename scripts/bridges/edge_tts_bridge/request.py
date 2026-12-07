@@ -40,6 +40,10 @@ _EDGE_BOUNDARY_MODES = {
 # aligned with the Go boundary: -50% (0.5x) .. +100% (2.0x).
 _RATE_RE = re.compile(r"^([+-])(\d{1,3})%$")
 
+# Edge TTS pitch is a signed integer number of Hz ("+0Hz", "-12Hz"). The
+# sidecar window matches the Go normalizer: -100Hz .. +100Hz.
+_PITCH_RE = re.compile(r"^([+-])(\d{1,3})Hz$", re.IGNORECASE)
+
 
 def edge_boundary_mode(boundary: str) -> str:
     """Map the canonical wire boundary value to the edge-tts literal.
@@ -49,6 +53,34 @@ def edge_boundary_mode(boundary: str) -> str:
     edge-tts default SentenceBoundary.
     """
     return _EDGE_BOUNDARY_MODES.get(boundary, "WordBoundary")
+
+
+def normalize_pitch(pitch: Any) -> str:
+    """Validate and canonicalise an Edge TTS pitch offset.
+
+    The wire contract is a signed integer number of Hz in Edge's supported
+    window: "-100Hz".."+100Hz". The empty string means "the voice's natural
+    pitch" and is preserved as "".
+    """
+    raw = str(pitch or "").strip()
+    if not raw:
+        return ""
+
+    match = _PITCH_RE.fullmatch(raw)
+    if not match:
+        raise SynthesizeRequestError(
+            f'invalid "pitch" value: {raw!r} '
+            '(expected a signed Hz offset in [-100Hz, +100Hz], e.g. "-12Hz")'
+        )
+
+    value = int(match.group(2))
+    if match.group(1) == "-":
+        value = -value
+    if value < -100 or value > 100:
+        raise SynthesizeRequestError(
+            f'invalid "pitch" value: {raw!r} (expected -100Hz..+100Hz)'
+        )
+    return f"{value:+d}Hz"
 
 
 def normalize_rate(rate: Any) -> str:
@@ -99,6 +131,8 @@ class SynthesizeRequest:
     # 400 error. Set to True only in debug/smoke-test contexts.
     allow_voice_fallback: bool = False
     rate: str = ""
+    # Edge pitch offset for the voice, "" for the voice's natural pitch.
+    pitch: str = ""
 
     @classmethod
     def from_dict(cls, body: Any) -> "SynthesizeRequest":
@@ -128,6 +162,7 @@ class SynthesizeRequest:
         # Optional field: voice (verbatim, may be empty).
         voice = str(body.get("voice") or "").strip()
         rate = normalize_rate(body.get("rate") or "")
+        pitch = normalize_pitch(body.get("pitch") or "")
 
         # Optional field: boundary (word|sentence, default word).
         boundary = str(body.get("boundary") or "word").strip().lower() or "word"
@@ -146,6 +181,7 @@ class SynthesizeRequest:
         return cls(
             text=text, out=out_path, lang=lang, voice=voice,
             boundary=boundary, allow_voice_fallback=allow_fallback, rate=rate,
+            pitch=pitch,
         )
 
 

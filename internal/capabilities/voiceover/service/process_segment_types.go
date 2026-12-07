@@ -17,19 +17,22 @@ type ProcessSegmentCommand struct {
 	Language             Language
 	Voice, Filename      string
 	TTSRate              string
-	SilencePolicy        audio.SilenceRemovalPolicy
-	Strategy             string
-	Metadata             map[string]any
-	RemoveSilence        bool
-	ForceSynthesis       bool
-	Timing               *audio.TimingRequest
-	Moments              []audio.MomentQuery
-	Project              string
-	Dest                 *ResolvedDestination
-	ShouldSwap           bool
-	OldDriveFileID       string
-	OldLocalPath         string
-	OldCleanedPath       string
+	// TTSPitch is the optional Edge pitch offset (signed-Hz, e.g. "-12Hz").
+	// It participates in the cache fingerprint; empty keeps natural pitch.
+	TTSPitch       string
+	SilencePolicy  audio.SilenceRemovalPolicy
+	Strategy       string
+	Metadata       map[string]any
+	RemoveSilence  bool
+	ForceSynthesis bool
+	Timing         *audio.TimingRequest
+	Moments        []audio.MomentQuery
+	Project        string
+	Dest           *ResolvedDestination
+	ShouldSwap     bool
+	OldDriveFileID string
+	OldLocalPath   string
+	OldCleanedPath string
 }
 
 type VoiceoverCacheLookup interface {

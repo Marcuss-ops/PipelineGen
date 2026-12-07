@@ -161,10 +161,14 @@ func registerScriptPostProcessors(
 	if root.Domains != nil && root.Domains.VoiceoverProcessItem != nil {
 		voProc := processorvoiceover.NewVoiceoverProcessor(root.Domains.VoiceoverProcessItem, log)
 		voiceMap := make(map[string]string)
+		pitchMap := make(map[string]string)
 		if registry, registryErr := BuildLanguageRegistry(ActiveMultilingualConfig(cfg)); registryErr == nil {
 			for _, spec := range registry.EnabledLanguages() {
 				if spec.EdgeTTSVoice != "" {
 					voiceMap[spec.Code] = spec.EdgeTTSVoice
+				}
+				if spec.EdgeTTSPitch != "" {
+					pitchMap[spec.Code] = spec.EdgeTTSPitch
 				}
 			}
 		} else {
@@ -184,6 +188,7 @@ func registerScriptPostProcessors(
 		}
 		voProc.ConfigureDefaults(cfg.Scripts.DefaultLanguage)
 		voProc.ConfigureMultilingual(voiceMap, translatorPort)
+		voProc.ConfigurePitches(pitchMap)
 		if !ppReg.Register(voProc) {
 			return fmt.Errorf("register voiceover processor: composition bug or duplicate name")
 		}

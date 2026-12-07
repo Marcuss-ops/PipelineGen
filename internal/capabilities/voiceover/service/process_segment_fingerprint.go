@@ -106,14 +106,17 @@ func providerIdentityForTTS(provider TTSProvider, language Language) string {
 // VoiceoverPostPolicy is the versioned synthesis + post-processing contract
 // that must participate in the cache identity. Rate is the actual TTS rate
 // forwarded with the request ("+1%", "-5%", or empty for provider default);
-// Silence is the resolved cut policy applied by the audio executor.
+// Pitch is the optional Edge pitch offset for the chosen voice ("-12Hz" or
+// empty for natural); Silence is the resolved cut policy applied by the audio
+// executor.
 type VoiceoverPostPolicy struct {
 	Rate    string
+	Pitch   string
 	Silence audio.SilenceRemovalPolicy
 }
 
-func voiceoverPostPolicy(rate string, silence audio.SilenceRemovalPolicy) VoiceoverPostPolicy {
-	return VoiceoverPostPolicy{Rate: strings.TrimSpace(rate), Silence: silence.Normalized()}
+func voiceoverPostPolicy(rate, pitch string, silence audio.SilenceRemovalPolicy) VoiceoverPostPolicy {
+	return VoiceoverPostPolicy{Rate: strings.TrimSpace(rate), Pitch: strings.TrimSpace(pitch), Silence: silence.Normalized()}
 }
 
 // Fingerprint is stable and explicit: an empty rate is distinct from the
@@ -133,7 +136,14 @@ func (p VoiceoverPostPolicy) Fingerprint() string {
 	} else {
 		rate = "provider-default"
 	}
-	return contract + "rate=" + rate + ";" + p.Silence.Normalized().Fingerprint()
+	fingerprint := contract + "rate=" + rate + ";" + p.Silence.Normalized().Fingerprint()
+	// An absent pitch keeps the pre-pitch key verbatim, so languages that
+	// never use a tone offset keep reusing the audio cached before this
+	// contract existed. Any explicit tone invalidates only its own rows.
+	if pitch := strings.TrimSpace(p.Pitch); pitch != "" {
+		fingerprint += ";pitch=" + pitch
+	}
+	return fingerprint
 }
 
 // BuildVoiceoverContentFingerprintV4 adds the actual rate and the versioned

@@ -76,9 +76,9 @@ class EdgeLanguageGateTests(unittest.TestCase):
 
     def test_retry_budget_is_bounded(self):
         # Remy's Italian output is intermittent even with explicit Italian
-        # SSML, so retry enough times to avoid failing a whole episode on one
-        # French provider response while still keeping the budget bounded.
-        self.assertEqual(MAX_SYNTHESIS_ATTEMPTS, 12)
+        # SSML, but repeated rate variants have also returned the same French
+        # result. Allow one independent retry, then fail closed.
+        self.assertEqual(MAX_SYNTHESIS_ATTEMPTS, 2)
 
     def test_retries_change_prosody_instead_of_replaying_the_request(self):
         # Twelve byte-identical requests produced twelve French takes on
@@ -214,7 +214,7 @@ class EdgeSynthesisLanguageRetryTests(unittest.TestCase):
 
             payload = json.loads(response.body.decode("utf-8"))
             self.assertEqual(response.status, 422)
-            self.assertIn("after 12 synthesis attempts", payload["error"])
+            self.assertIn("after 2 synthesis attempts", payload["error"])
             self.assertEqual(detector.call_count, MAX_SYNTHESIS_ATTEMPTS)
             self.assertFalse(output.exists())
 

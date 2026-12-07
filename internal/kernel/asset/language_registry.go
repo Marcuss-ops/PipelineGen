@@ -55,6 +55,13 @@ type LanguageSpec struct {
 	// identifier for this language (e.g. "it-IT-DiegoNeural").
 	// Used by the voiceover pipeline when GenerateTTS is true.
 	EdgeTTSVoice string `yaml:"edge_tts_voice" json:"edge_tts_voice"`
+
+	// EdgeTTSPitch is the optional Edge TTS pitch offset applied on top of
+	// EdgeTTSVoice, in the signed-Hz form Edge accepts (e.g. "-12Hz").
+	// Empty means the voice's natural pitch. It participates in the
+	// voiceover content fingerprint, so two tones of the same voice never
+	// reuse each other's cached audio.
+	EdgeTTSPitch string `yaml:"edge_tts_pitch" json:"edge_tts_pitch,omitempty"`
 }
 
 // Validate enforces the minimal format invariants on the spec.

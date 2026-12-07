@@ -57,6 +57,9 @@ type ScriptVoiceoverGenerator struct {
 	OutDir string
 	Log    *zap.Logger
 	voices map[string]string
+	// pitches is the per-language Edge pitch offset paired with voices
+	// (e.g. it → "-12Hz"). Empty means the voice's natural pitch.
+	pitches map[string]string
 }
 
 const (
@@ -131,11 +134,34 @@ func (g *ScriptVoiceoverGenerator) ConfigureVoices(voices map[string]string) {
 	}
 }
 
+// ConfigurePitches wires the canonical per-language Edge pitch offsets that
+// accompany ConfigureVoices. Values stay unattributed here: Generate resolves
+// and validates them per scene, so a malformed offset fails that scene loudly
+// instead of silently reverting to natural pitch.
+func (g *ScriptVoiceoverGenerator) ConfigurePitches(pitches map[string]string) {
+	if g == nil {
+		return
+	}
+	g.pitches = make(map[string]string, len(pitches))
+	for language, pitch := range pitches {
+		if strings.TrimSpace(language) != "" && strings.TrimSpace(pitch) != "" {
+			g.pitches[strings.ToLower(strings.TrimSpace(language))] = strings.TrimSpace(pitch)
+		}
+	}
+}
+
 func (g *ScriptVoiceoverGenerator) voiceForLanguage(language scriptgen.Language) string {
 	if g == nil || len(g.voices) == 0 {
 		return ""
 	}
 	return g.voices[strings.ToLower(strings.TrimSpace(string(language)))]
+}
+
+func (g *ScriptVoiceoverGenerator) pitchForLanguage(language scriptgen.Language) string {
+	if g == nil || len(g.pitches) == 0 {
+		return ""
+	}
+	return g.pitches[strings.ToLower(strings.TrimSpace(string(language)))]
 }
 
 // Generate implements scriptgeneration.VoiceoverGenerator.
@@ -154,6 +180,11 @@ func (g *ScriptVoiceoverGenerator) Generate(
 	ttsRate, err := normalizeTTSRate(input.TTSRate)
 	if err != nil {
 		return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: invalid TTS rate %q: %w", input.TTSRate, err)
+	}
+	rawPitch := g.pitchForLanguage(input.Language)
+	ttsPitch, pitchErr := kernelaudio.NormalizeTTSPitch(rawPitch)
+	if pitchErr != nil {
+		return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: invalid TTS pitch %q: %w", rawPitch, pitchErr)
 	}
 	if input.Text == "" {
 		return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: empty text for scene %s language %s", input.SceneID, input.Language)
@@ -241,6 +272,7 @@ func (g *ScriptVoiceoverGenerator) Generate(
 		// over the 17 chars/s gate, and the shorter scenes also squeezed
 		// entity/location overlays out of the plan. Edge TTS -20% = 0.8x.
 		TTSRate:        ttsRate,
+		TTSPitch:       ttsPitch,
 		ForceSynthesis: input.ForceSynthesis,
 		Strategy:       asset.StrategyVerify,
 	}
@@ -262,6 +294,7 @@ func (g *ScriptVoiceoverGenerator) Generate(
 		zap.String("scene_id", input.SceneID),
 		zap.String("language", string(input.Language)),
 		zap.String("voice", voice),
+		zap.String("pitch", ttsPitch),
 		zap.String("filename", filename),
 		zap.String("text_preview", truncateText(input.Text, 80)),
 	)

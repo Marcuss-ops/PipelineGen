@@ -32,9 +32,12 @@ type TTSInput struct {
 	// The cross-package seam (useCaseTTSAdapter at
 	// internal/app/adapters_voiceover_use_case.go) converts to
 	// the raw string when forwarding to audioasset.AudioInput.
-	Language      Language
-	Voice         string
-	Rate          string
+	Language Language
+	Voice    string
+	Rate     string
+	// Pitch is the optional Edge TTS pitch offset for this voice (e.g.
+	// "-12Hz"). Empty keeps the voice's natural pitch.
+	Pitch         string
 	Filename      string
 	OutputDir     string
 	RemoveSilence bool

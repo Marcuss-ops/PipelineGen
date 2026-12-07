@@ -312,6 +312,7 @@ func (p *Processor) synthesizeOnce(ctx context.Context, input *AudioInput, safeN
 			Language:      input.Language,
 			Voice:         input.Voice,
 			Rate:          input.Rate,
+			Pitch:         input.Pitch,
 			Filename:      safeName,
 			OutputDir:     input.OutputDir,
 			RemoveSilence: input.RemoveSilence,
@@ -463,6 +464,10 @@ func (p *Processor) generateLegacy(ctx context.Context, input *AudioInput, safeN
 		// Use --rate=<value>: argparse treats a bare "-20%" as another
 		// option and would reject the canonical scriptgen default.
 		args = append(args, "--rate="+rate)
+	}
+	if pitch := strings.TrimSpace(input.Pitch); pitch != "" {
+		// Same equals form as --rate: "-12Hz" starts with a dash.
+		args = append(args, "--pitch="+pitch)
 	}
 
 	useStdin := input.UseStdin || len(input.Text) > 32*1024

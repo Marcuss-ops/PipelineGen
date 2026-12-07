@@ -288,10 +288,9 @@ async def handle_synthesize(request: web.Request) -> web.Response:
     language_validation_ms = 0
     for attempts in range(1, max_attempts + 1):
         # A multilingual voice that drifts to its primary locale produces the
-        # same wrong audio on every identical request (Remy: three consecutive
-        # French takes of Italian text on 2026-12-06). Vary the prosody on
-        # retries so each attempt is an independent draw instead of replaying
-        # the same request twelve times.
+        # same wrong audio across repeated rate variants (Remy: twelve French
+        # takes of Italian text on 2026-12-06). Vary prosody once on retry,
+        # then fail closed instead of replaying the same mismatch all day.
         attempt_rate = synthesis_attempt_rate(parsed.rate, attempts)
         audio_fd, audio_attempt = tempfile.mkstemp(
             prefix=f".{os.path.basename(out_path)}.attempt-",
@@ -305,7 +304,8 @@ async def handle_synthesize(request: web.Request) -> web.Response:
         try:
             communicate = Communicate(
                 parsed.text, voice, boundary=edge_boundary_mode(parsed.boundary),
-                **({"rate": attempt_rate} if attempt_rate else {}))
+                **({"rate": attempt_rate} if attempt_rate else {}),
+                **({"pitch": parsed.pitch} if parsed.pitch else {}))
             set_request_language(communicate, parsed.lang)
             with open(audio_attempt, "wb") as audio_fh, \
                     open(meta_attempt, "w", encoding="utf-8") as meta_fh:

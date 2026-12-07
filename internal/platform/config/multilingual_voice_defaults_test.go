@@ -10,7 +10,7 @@ import (
 
 func TestMultilingualVoiceDefaultsAreExplicitAndMale(t *testing.T) {
 	want := map[string]string{
-		"it":    "fr-FR-RemyMultilingualNeural",
+		"it":    "it-IT-GiuseppeMultilingualNeural",
 		"en":    "en-US-ChristopherNeural",
 		"pl":    "pl-PL-MarekNeural",
 		"ru":    "ru-RU-DmitryNeural",
@@ -59,6 +59,12 @@ func TestMultilingualVoiceDefaultsAreExplicitAndMale(t *testing.T) {
 				}
 				if spec.EdgeTTSVoice != voice {
 					t.Errorf("%s: voice=%q want=%q", spec.Code, spec.EdgeTTSVoice, voice)
+				}
+				// Italian narration uses the approved "Giuseppe basso" tone,
+				// so the offset must be explicit in every shipped config instead
+				// of relying on a code default.
+				if spec.Code == "it" && spec.EdgeTTSPitch != "-12Hz" {
+					t.Errorf("it: edge_tts_pitch=%q want=-12Hz", spec.EdgeTTSPitch)
 				}
 			}
 		})

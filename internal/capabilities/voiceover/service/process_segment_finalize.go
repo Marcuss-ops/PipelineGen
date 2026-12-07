@@ -99,7 +99,7 @@ func (u *ProcessSegmentUseCase) finalizeStage(
 
 	finalizeCmd := buildFinalizeCommand(
 		cmd, out, pub,
-		u.contentFingerprint(cmd.TextHash, cmd.Language, out.Voice, cmd.Dest.FolderID, cmd.Timing, cmd.RemoveSilence, voiceoverPostPolicy(cmd.TTSRate, cmd.SilencePolicy)),
+		u.contentFingerprint(cmd.TextHash, cmd.Language, out.Voice, cmd.Dest.FolderID, cmd.Timing, cmd.RemoveSilence, voiceoverPostPolicy(cmd.TTSRate, cmd.TTSPitch, cmd.SilencePolicy)),
 		finalDurationSeconds(ttsOut, post),
 	)
 

@@ -113,14 +113,19 @@ func wireScriptFlow(ctx context.Context, cfg *config.Config, log *zap.Logger, ro
 		voPath := cfg.Storage.VoiceoversPath()
 		voiceGenerator := vowiring.NewScriptVoiceoverGenerator(root.Domains.VoiceoverProcessItem, voPath, log)
 		voiceMap := make(map[string]string)
+		pitchMap := make(map[string]string)
 		if registry, registryErr := BuildLanguageRegistry(ActiveMultilingualConfig(cfg)); registryErr == nil {
 			for _, spec := range registry.EnabledLanguages() {
 				if spec.EdgeTTSVoice != "" {
 					voiceMap[spec.Code] = spec.EdgeTTSVoice
 				}
+				if spec.EdgeTTSPitch != "" {
+					pitchMap[spec.Code] = spec.EdgeTTSPitch
+				}
 			}
 		}
 		voiceGenerator.ConfigureVoices(voiceMap)
+		voiceGenerator.ConfigurePitches(pitchMap)
 		root.AI.ScriptVoiceoverGenerator = voiceGenerator
 		log.Info("wireScriptFlow: ScriptVoiceoverGenerator wired", zap.String("output_dir", voPath))
 	} else {
@@ -225,6 +230,7 @@ func buildScriptPostProcessors(cfg *config.Config, root *ComposeRoot, log *zap.L
 			},
 			ImageSearcher: vidrushInternetImageSearcher(root, log),
 			MediaExec:     root.MediaExec,
+			DriveReader:   root.Drive.Reader,
 		}
 		vidRushProviders, vidRushFinalizer = vidrushwiring.BuildVidRushMaterialization(cfg, vidRushDeps, log)
 	}

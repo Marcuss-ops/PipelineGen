@@ -6,6 +6,10 @@
 faster-whisper==1.2.1
 ctranslate2==4.8.1
 
+# The live TTS bridge resolves python3 from this worker environment via PATH.
+# Keep its Edge client at the same version pinned by the TTS bridge lock.
+-r requirements-tts.txt
+
 # faster-whisper's documented Linux GPU runtime dependencies for CUDA 12.
 # They are installed in the worker venv so CPU-only hosts still use the
 # existing auto -> CPU/int8 fallback, while NVIDIA-enabled workers can load

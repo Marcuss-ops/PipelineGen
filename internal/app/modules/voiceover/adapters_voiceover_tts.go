@@ -78,6 +78,7 @@ func (a *useCaseTTSAdapter) Synthesize(ctx context.Context, in voiceover.TTSInpu
 		Language:      string(in.Language),
 		Voice:         in.Voice,
 		Rate:          in.Rate,
+		Pitch:         in.Pitch,
 		Filename:      in.Filename,
 		OutputDir:     in.OutputDir,
 		RemoveSilence: in.RemoveSilence,

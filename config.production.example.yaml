@@ -164,7 +164,16 @@ media:
     # instead of reordering them.
     source_priority: "captions_first"
     languages:
-      - { code: it, enabled: true, translate_clips: true, generate_tts: true, edge_tts_voice: fr-FR-RemyMultilingualNeural }
+      # Italian narration voice picked 2026-12-07 from the 32 multilingual
+      # tone samples in RenderingGen/Upload/multilingual_voice_tones_20261207_1080p.
+      # Giuseppe is natively it-IT, so Italian no longer pays the cross-locale
+      # language gate; -12Hz reproduces the approved "basso" take (~137 Hz vs
+      # ~148 Hz natural F0).
+      # Alternatives, in the user's order of preference:
+      #   en-AU-WilliamMultilingualNeural   +0Hz   William naturale
+      #   en-AU-WilliamMultilingualNeural  -18Hz   William profondo (very deep)
+      #   ko-KR-HyunsuMultilingualNeural   -11Hz   Hyunsu basso
+      - { code: it, enabled: true, translate_clips: true, generate_tts: true, edge_tts_voice: it-IT-GiuseppeMultilingualNeural, edge_tts_pitch: "-12Hz" }
       - { code: en, enabled: true, translate_clips: true, generate_tts: true, edge_tts_voice: en-US-ChristopherNeural }
       - { code: pl, enabled: true, translate_clips: true, generate_tts: true, edge_tts_voice: pl-PL-MarekNeural }
       - { code: ru, enabled: true, translate_clips: true, generate_tts: true, edge_tts_voice: ru-RU-DmitryNeural }

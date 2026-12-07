@@ -54,7 +54,7 @@ func (u *ProcessSegmentUseCase) lookupCachedResult(
 	fingerprint := u.contentFingerprint(
 		cmd.TextHash, cmd.Language, cmd.Voice, cmd.Dest.FolderID,
 		cmd.Timing, cmd.RemoveSilence,
-		voiceoverPostPolicy(cmd.TTSRate, cmd.SilencePolicy),
+		voiceoverPostPolicy(cmd.TTSRate, cmd.TTSPitch, cmd.SilencePolicy),
 	)
 	hit, lookupErr := u.deps.Cache.VoiceoverCache.Lookup(ctx, fingerprint, timingPolicy.Mode != audio.TimingDisabled)
 	switch {

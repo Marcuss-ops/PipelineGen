@@ -3,12 +3,11 @@
 from typing import Any, Dict, Optional, Tuple
 
 
-# Remy can return French for Italian text even when the request carries the
-# explicit Italian SSML locale. Retries are useful for this nondeterministic
-# provider response; the language gate still fails closed if all attempts are
-# wrong. Keep the retry bound explicit so a bad provider response cannot be
-# published as Italian.
-MAX_SYNTHESIS_ATTEMPTS = 12
+# The Edge endpoint has returned the same French classification across
+# repeated prosody variants of Italian Remy text. Keep one independent retry,
+# then fail closed instead of spending a long episode's budget on a deterministic
+# provider mismatch.
+MAX_SYNTHESIS_ATTEMPTS = 2
 
 
 def base_language(value: str) -> str:

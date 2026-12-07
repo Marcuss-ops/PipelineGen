@@ -51,6 +51,7 @@ func (u *ProcessSegmentUseCase) synthesizeStage(
 			Language:  cmd.Language,
 			Voice:     cmd.Voice,
 			Rate:      cmd.TTSRate,
+			Pitch:     cmd.TTSPitch,
 			Filename:  cmd.Filename,
 			OutputDir: cmd.Dest.FolderPath,
 			// P0.2 Fase 2c: AudioPostProcessor owns silence removal, so the

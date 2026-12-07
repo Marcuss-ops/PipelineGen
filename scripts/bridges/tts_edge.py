@@ -11,7 +11,7 @@ apply_edge_tts_compat()
 from edge_tts import Communicate
 
 from edge_tts_bridge.boundaries import boundary_line, remove_partials
-from edge_tts_bridge.request import SynthesizeRequestError, edge_boundary_mode, normalize_language, normalize_rate
+from edge_tts_bridge.request import SynthesizeRequestError, edge_boundary_mode, normalize_language, normalize_pitch, normalize_rate
 from edge_tts_bridge.voice_resolver import VoiceResolutionError, resolve_voice
 
 
@@ -26,18 +26,27 @@ async def main():
     p.add_argument("--boundary", default="word", choices=("word", "sentence"))
     p.add_argument("--rate", default="",
                    help='Speech rate, e.g. "+10%" or "-20%" (signed percentage)')
+    p.add_argument("--pitch", default="",
+                   help='Pitch offset, e.g. "-12Hz" (signed integer Hz)')
     argv = sys.argv[1:]
     # argparse treats a leading "-" value as another option. Rewrite the
-    # common "--rate -20%" form to "--rate=-20%" so negative rates work.
-    for i, arg in enumerate(argv[:-1]):
-        if arg == "--rate" and argv[i + 1].startswith("-") and argv[i + 1].endswith("%"):
-            argv[i] = f"--rate={argv[i + 1]}"
+    # "--rate -20%" / "--pitch -12Hz" forms to the equals form so negative
+    # values work for both knobs.
+    i = 0
+    while i < len(argv) - 1:
+        value = argv[i + 1]
+        if argv[i] in ("--rate", "--pitch") and value.startswith("-") and (
+            value.endswith("%") or value.lower().endswith("hz")
+        ):
+            argv[i] = f"{argv[i]}={value}"
             del argv[i + 1]
-            break
+            continue
+        i += 1
     a = p.parse_args(argv)
 
     try:
         rate = normalize_rate(a.rate)
+        pitch = normalize_pitch(a.pitch)
     except SynthesizeRequestError as exc:
         print(json.dumps({"ok": False, "error": exc.message}))
         sys.exit(1)
@@ -76,7 +85,8 @@ async def main():
         # stream in one synthesis pass.
         communicate = Communicate(
             text, voice, boundary=edge_boundary_mode(a.boundary),
-            **({"rate": rate} if rate else {}))
+            **({"rate": rate} if rate else {}),
+            **({"pitch": pitch} if pitch else {}))
         set_request_language(communicate, lang)
         with open(audio_part, "wb") as audio_fh, \
                 open(meta_part, "w", encoding="utf-8") as meta_fh:

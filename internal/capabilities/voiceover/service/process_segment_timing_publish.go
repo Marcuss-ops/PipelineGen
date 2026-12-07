@@ -246,7 +246,7 @@ func (u *ProcessSegmentUseCase) publishTimingProjections(
 	var timingPubFirstErr error
 	policyFingerprint := idempotencyPolicyFingerprint(
 		u.deps.TTSProvider, cmd.Language, cmd.Timing, cmd.RemoveSilence,
-		voiceoverPostPolicy(cmd.TTSRate, cmd.SilencePolicy),
+		voiceoverPostPolicy(cmd.TTSRate, cmd.TTSPitch, cmd.SilencePolicy),
 	)
 
 	for format := range local.Paths {
