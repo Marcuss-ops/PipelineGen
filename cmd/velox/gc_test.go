@@ -274,3 +274,53 @@ func TestSweepGCDoesNotTouchUnprefixedFiles(t *testing.T) {
 		t.Fatalf("an unprefixed file must be kept: %v", err)
 	}
 }
+
+// TestSweepGCFilesKeepsProtectedContentAddresses pins the unarchived-image gate
+// of ticket 01: a CAS object whose content address still has no permanent Drive
+// copy is held back even when the sweep is allowed to delete by age, while an
+// ordinary old object is collected.
+func TestSweepGCFilesKeepsProtectedContentAddresses(t *testing.T) {
+	root := t.TempDir()
+	old := time.Now().Add(-48 * time.Hour)
+	protectedHash := "2c5be396a34aa6559d2a9a3c9d1e6fe7f0f8b7e6d5c4b3a29180716253443526"
+	otherHash := "9f1d5b9650d5d8c7b1f2a3e4d5c6b7a8990112233445566778899aabbccddeef"
+	protectedPath := filepath.Join(root, protectedHash[0:2], protectedHash[2:4], protectedHash)
+	otherPath := filepath.Join(root, otherHash[0:2], otherHash[2:4], otherHash)
+	writeAgedFile(t, protectedPath, old)
+	writeAgedFile(t, otherPath, old)
+
+	var entry gcTarget
+	if err := sweepGCFiles(root, "", map[string]bool{protectedHash: true}, time.Now().Add(-24*time.Hour), true, &entry); err != nil {
+		t.Fatalf("sweepGCFiles: %v", err)
+	}
+	if _, err := os.Stat(protectedPath); err != nil {
+		t.Fatalf("an unarchived image must survive the CAS sweep: %v", err)
+	}
+	if _, err := os.Stat(otherPath); !os.IsNotExist(err) {
+		t.Fatalf("an unprotected old object must be collected (stat err=%v)", err)
+	}
+	if entry.KeptEntries != 1 || entry.Entries != 1 {
+		t.Fatalf("report = kept %d / reclaimed %d, want 1 / 1", entry.KeptEntries, entry.Entries)
+	}
+}
+
+// TestCmdGCRefusesToSweepCASWithoutArchiveProtection is the fail-closed half of
+// the same requirement: when the media catalog cannot be reached, `--include-cas`
+// must not delete anything, because the sweep cannot tell an unarchived image
+// from scratch. A redundant 24h delay is recoverable; deleted originals are not.
+func TestCmdGCRefusesToSweepCASWithoutArchiveProtection(t *testing.T) {
+	t.Setenv("VELOX_GC_VAR_TMP_DIR", "-")
+	t.Setenv(gcProtectionDSNEnv, "")
+	dataDir := t.TempDir()
+	old := time.Now().Add(-48 * time.Hour)
+	hash := "2c5be396a34aa6559d2a9a3c9d1e6fe7f0f8b7e6d5c4b3a29180716253443526"
+	object := filepath.Join(dataDir, "cas", hash[0:2], hash[2:4], hash)
+	writeAgedFile(t, object, old)
+
+	if code := cmdGC([]string{"--data-dir", dataDir, "--older-than", "24h", "--include-cas", "--apply"}); code != exitOK {
+		t.Fatalf("cmdGC exit = %d, want %d (a refused target is a reported skip, not a failure)", code, exitOK)
+	}
+	if _, err := os.Stat(object); err != nil {
+		t.Fatalf("the CAS must not be swept when archive protection is unavailable: %v", err)
+	}
+}

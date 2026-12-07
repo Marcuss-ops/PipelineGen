@@ -44,6 +44,10 @@ type gcTargetSpec struct {
 	// the run's lifetime, so the job directory mtime only moves at start: a
 	// long run still writing into output/ would otherwise look stale.
 	idle bool
+	// skipReason explains why an ENABLED target was disabled for this run
+	// (e.g. the unarchived-image protection could not be read). It is copied
+	// into the report so an operator sees a deliberate refusal, not a bug.
+	skipReason string
 }
 
 type gcTarget struct {
@@ -103,46 +107,63 @@ func cmdGC(args []string) int {
 	tempRoot := tempScratchRoot(dataDir)
 
 	targets := []gcTargetSpec{
-		{"final-job-fragments", filepath.Join(dataDir, "final-job-fragments"), true, "", false, nil, false},
+		{name: "final-job-fragments", path: filepath.Join(dataDir, "final-job-fragments"), enabled: true},
 		// Compiled final_audio masters of past jobs. The Master 51 consumes them
 		// through the ObjectStore handoff; the local copy has no reader after the
 		// job closes.
-		{"final-audio", filepath.Join(dataDir, "final-audio"), true, "", false, nil, false},
+		{name: "final-audio", path: filepath.Join(dataDir, "final-audio"), enabled: true},
 		// The post-upload safety window: a delivered staged copy is removed
 		// immediately, this only collects residues of failed/cancelled jobs.
-		{"finalize-staging", filepath.Join(dataDir, "finalize-staging"), true, "", true, nil, false},
+		{name: "finalize-staging", path: filepath.Join(dataDir, "finalize-staging"), enabled: true, recursive: true},
 		// The generic scratch tree. When the pipeline's scratch root resolves to
 		// this same directory, the cache subtrees below are delegated: judging
 		// them by the directory mtime would delete fresh writes.
-		{"tmp", filepath.Join(dataDir, "tmp"), true, "", false, tmpSkipsFor(tempRoot, filepath.Join(dataDir, "tmp")), false},
+		{name: "tmp", path: filepath.Join(dataDir, "tmp"), enabled: true, skip: tmpSkipsFor(tempRoot, filepath.Join(dataDir, "tmp"))},
 		// The localized-render work dir (rendered clip + burnt .ass). The
 		// render_reuse cache keeps the durable copy; a deleted file is re-rendered
 		// or re-materialized on the next job. Files age individually: one throwaway
 		// .ass must not pin a 3,6 GB directory.
-		{"temp-localization", filepath.Join(tempRoot, "localization"), true, "", true, nil, false},
+		{name: "temp-localization", path: filepath.Join(tempRoot, "localization"), enabled: true, recursive: true},
 		// The canonical audio-asset materializer scratch (BGM/SFX/entity audio
 		// downloaded from Drive and verified by SHA-256 on every cache hit).
-		{"temp-audioassets", filepath.Join(tempRoot, "audioassets"), true, "", true, nil, false},
+		{name: "temp-audioassets", path: filepath.Join(tempRoot, "audioassets"), enabled: true, recursive: true},
 		// The shared prepared-asset cache of clip.render and localization. Also
 		// content-addressed and SHA-verified, so an old entry only costs a
 		// re-materialization.
-		{"temp-materialized", filepath.Join(tempRoot, "materialized"), true, "", true, nil, false},
+		{name: "temp-materialized", path: filepath.Join(tempRoot, "materialized"), enabled: true, recursive: true},
 		// Per-job worker workspaces (<tempRoot>/pipelinegen/jobs/<job_id>). The
 		// worker removes its own directory when the run terminates, and the
 		// artifacts are uploaded to the Master before completion, so an entry
 		// still here belongs to a crashed or killed attempt. Age is the newest
 		// mtime below the entry (see gcTargetSpec.idle); only job_* directories
 		// are owned.
-		{"temp-job-workspaces", filepath.Join(tempRoot, "pipelinegen", "jobs"), true, "job_", false, nil, true},
+		{name: "temp-job-workspaces", path: filepath.Join(tempRoot, "pipelinegen", "jobs"), enabled: true, prefix: "job_", idle: true},
 		// Final MP4s downloaded from the Master for post_writer_finalize. They
 		// live outside <data> and were never collected (7,5 GB on 2026-12-02).
 		// VELOX_GC_VAR_TMP_DIR overrides the location; "-" disables it.
-		{"var-tmp-final", varTmpScratchDir(), varTmpScratchDir() != "", "pipelinegen-final-", false, nil, false},
-		// The CAS is a cache of rendered bytes: an old entry may still be the
-		// only copy a future run reuses, so deleting it is opt-in. It is also
-		// where the durable entity-image cache lives.
-		{"cas", filepath.Join(dataDir, "cas"), fs.has("include-cas"), "", false, nil, false},
+		{name: "var-tmp-final", path: varTmpScratchDir(), enabled: varTmpScratchDir() != "", prefix: "pipelinegen-final-"},
 	}
+	// The CAS is a cache of rendered bytes: an old entry may still be the
+	// only copy a future run reuses, so deleting it is opt-in. It is also
+	// where the durable entity-image library lives — and since ticket 01
+	// (2026-12-07) an image is archived to Drive ASYNCHRONOUSLY, so for a while
+	// the CAS object is the only copy of bytes that must survive. The sweep
+	// therefore skips every content address the media catalog reports as not
+	// yet archived, and refuses the whole target when that set cannot be read.
+	casTarget := gcTargetSpec{name: "cas", path: filepath.Join(dataDir, "cas"), enabled: fs.has("include-cas"), recursive: true}
+	if casTarget.enabled {
+		protected, protectErr := protectedCASContentAddresses(fs)
+		if protectErr != nil {
+			// Fail closed: deleting the only copy of an unarchived image is
+			// unrecoverable, so an unreadable protection set disables the
+			// sweep instead of guessing.
+			casTarget.enabled = false
+			casTarget.skipReason = "unarchived-image protection unavailable: " + protectErr.Error()
+		} else {
+			casTarget.skip = protected
+		}
+	}
+	targets = append(targets, casTarget)
 
 	cutoff := time.Now().Add(-olderThan)
 	// A worker deletes its workspace when the run terminates, so a workspace
@@ -159,7 +180,7 @@ func cmdGC(args []string) int {
 		Cutoff: cutoff.UTC().Format(time.RFC3339), Applied: apply,
 	}
 	for _, target := range targets {
-		entry := gcTarget{Name: target.name, Path: target.path, Enabled: target.enabled, IncludeByFlag: target.name == "cas"}
+		entry := gcTarget{Name: target.name, Path: target.path, Enabled: target.enabled, IncludeByFlag: target.name == "cas", SkipReason: target.skipReason}
 		if !target.enabled {
 			report.Targets = append(report.Targets, entry)
 			continue
@@ -333,7 +354,7 @@ func varTmpScratchDir() string {
 // directories it leaves behind. Used by sharded content-addressed staging,
 // where a whole-directory age test would be dominated by a freshly created
 // shard directory.
-func sweepGCFiles(root, prefix string, _ map[string]bool, cutoff time.Time, apply bool, out *gcTarget) error {
+func sweepGCFiles(root, prefix string, protected map[string]bool, cutoff time.Time, apply bool, out *gcTarget) error {
 	var dirs []string
 	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, walkErr error) error {
 		if walkErr != nil {
@@ -350,6 +371,17 @@ func sweepGCFiles(root, prefix string, _ map[string]bool, cutoff time.Time, appl
 			return nil
 		}
 		if prefix != "" && !strings.HasPrefix(d.Name(), prefix) {
+			return nil
+		}
+		// A protected content address is the only copy of an image whose
+		// permanent Drive archive has not completed. The key is the object's
+		// file name (the CAS shards by digest prefix, never renames), so the
+		// check is exact.
+		if protected[d.Name()] {
+			if info, statErr := d.Info(); statErr == nil {
+				out.KeptEntries++
+				out.KeptBytes += info.Size()
+			}
 			return nil
 		}
 		info, err := d.Info()
