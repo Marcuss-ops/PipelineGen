@@ -589,7 +589,13 @@ func finalJobAppendBaseSegments(base []FinalJobBaseSegment, startUS, endUS int64
 				windowFrames++
 			}
 			timelineFrames := endFrame - startFrame
-			if windowFrames > 0 && timelineFrames > windowFrames {
+			// Only a source whose duration is exactly a whole number of frames
+			// is a genuine overrun: there is no partial last frame to hold. A
+			// container duration rounded down (2,083,000us for 50 frames at 24
+			// fps) still carries the final frame, and the clip-only tail contract
+			// holds it instead of splitting the placement (r26b).
+			exactFrames := windowFrames > 0 && kerneljob.FrameDurationUSAtFPS(windowFrames, fpsNum, fpsDen) == availableUS
+			if exactFrames && timelineFrames > windowFrames {
 				remaining := timelineFrames
 				cursorFrame := startFrame
 				for remaining > 0 {
