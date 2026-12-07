@@ -4,91 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"io"
 	"net/http"
-	"net/url"
 	"strings"
-	"time"
 )
-
-// MasterCatalogClient reads the catalog that the Velox Master will use to
-// accept the final-job delivery plan. PipelineGen must resolve names against
-// this view so it cannot select a destination absent from the Master.
-type MasterCatalogClient struct {
-	baseURL string
-	token   string
-	http    *http.Client
-}
-
-func NewMasterCatalogClient(baseURL, token string) (*MasterCatalogClient, error) {
-	baseURL = strings.TrimRight(strings.TrimSpace(baseURL), "/")
-	token = strings.TrimSpace(token)
-	parsed, err := url.Parse(baseURL)
-	if err != nil || parsed.Host == "" || (parsed.Scheme != "https" && parsed.Scheme != "http") || token == "" {
-		return nil, fmt.Errorf("Master publishing catalog URL and bearer token are required")
-	}
-	return &MasterCatalogClient{baseURL: baseURL, token: token, http: &http.Client{Timeout: 30 * time.Second}}, nil
-}
-
-func (c *MasterCatalogClient) ResolveDestinationID(ctx context.Context, workspaceID int64, platform, channelName string) (string, error) {
-	if c == nil || c.http == nil || workspaceID <= 0 || strings.TrimSpace(channelName) == "" {
-		return "", fmt.Errorf("Master publishing catalog requires workspace and channel name")
-	}
-	if platform != "" && !strings.EqualFold(strings.TrimSpace(platform), "youtube") {
-		return "", fmt.Errorf("Master publishing catalog does not serve platform %q", platform)
-	}
-	endpoint := c.baseURL + "/api/v1/social/channels?workspace_id=" + url.QueryEscape(fmt.Sprint(workspaceID)) + "&platform=youtube"
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
-	if err != nil {
-		return "", fmt.Errorf("build Master publishing catalog request: %w", err)
-	}
-	req.Header.Set("Authorization", "Bearer "+c.token)
-	resp, err := c.http.Do(req)
-	if err != nil {
-		return "", fmt.Errorf("read Master publishing catalog: %w", err)
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
-		return "", fmt.Errorf("Master publishing catalog returned HTTP %d", resp.StatusCode)
-	}
-	var catalog struct {
-		WorkspaceID int64 `json:"workspace_id"`
-		Channels    []struct {
-			DestinationID string `json:"destination_id"`
-			ChannelName   string `json:"channel_name"`
-			Platform      string `json:"platform"`
-			Status        string `json:"status"`
-			CanPublish    bool   `json:"can_publish"`
-		} `json:"channels"`
-	}
-	if err := json.NewDecoder(io.LimitReader(resp.Body, 4<<20)).Decode(&catalog); err != nil {
-		return "", fmt.Errorf("decode Master publishing catalog: %w", err)
-	}
-	if catalog.WorkspaceID != workspaceID {
-		return "", fmt.Errorf("Master publishing catalog returned workspace %d, want %d", catalog.WorkspaceID, workspaceID)
-	}
-	matches := make([]string, 0, 1)
-	for _, channel := range catalog.Channels {
-		if !strings.EqualFold(strings.TrimSpace(channel.ChannelName), strings.TrimSpace(channelName)) {
-			continue
-		}
-		if !strings.EqualFold(strings.TrimSpace(channel.Platform), "youtube") {
-			continue
-		}
-		if !strings.EqualFold(strings.TrimSpace(channel.Status), "active") || !channel.CanPublish || strings.TrimSpace(channel.DestinationID) == "" {
-			continue
-		}
-		matches = append(matches, strings.TrimSpace(channel.DestinationID))
-	}
-	if len(matches) == 0 {
-		return "", fmt.Errorf("channel %q is not publishable in the Master catalog for workspace %d", channelName, workspaceID)
-	}
-	if len(matches) > 1 {
-		return "", fmt.Errorf("channel name %q matches %d Master destinations; select it by destination_id", channelName, len(matches))
-	}
-	return matches[0], nil
-}
 
 // ResolveDestinationID maps a human channel selection to the opaque external
 // destination id a Velox delivery plan resolves.
