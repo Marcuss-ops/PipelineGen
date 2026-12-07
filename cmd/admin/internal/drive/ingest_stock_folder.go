@@ -370,9 +370,10 @@ func (ing *stockFolderIngest) processOne(ctx context.Context, file stockFile, po
 		return err
 	}
 	ing.indexedFiles.Add(1)
-	fmt.Printf("OK [%d/%d] %s: id=%s normalized=%v level=%s b_frames=%d avcC=%s\n",
+	fmt.Printf("OK [%d/%d] %s: id=%s normalized=%v level=%s b_frames=%d avcC=%s gop=%d gop_aligned=%v first_keyframe=%v closed_gop=%v\n",
 		position, total, file.relPath, file.info.ID, normalized,
-		facts.LevelLabel(), facts.HasBFrames, shortSHA(facts.ExtradataSHA256))
+		facts.LevelLabel(), facts.HasBFrames, shortSHA(facts.ExtradataSHA256),
+		facts.GOPFrames, facts.GOPAligned, facts.FirstFrameKeyframe, facts.ClosedGOP)
 	return nil
 }
 

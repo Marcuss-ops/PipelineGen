@@ -4,8 +4,11 @@
 **Area:** daemon `chronon3d_cli` (RenderingGen/Chronon3d, fuori da `refactored/`)
 **Impatto:** bloccante per i job con render locale — un crash o un abort lascia il
 job attivo registrato, e il retry viene rifiutato
-**Stato:** risolto lo slot bloccato in Chronon3d; il SIGSEGV dentro EGL resta
-un difetto del driver, coperto dal `Restart=on-failure` della unit
+**Stato:** risolto in Chronon3d (`913f189e1`, `2a0e2fda4`, `d15292090`); la
+chiusura strutturale del 2026-12-07 aggiunge l'invalidazione della device
+session, la generazione del backend nella chiave delle superfici e l'attach
+idempotente di `RENDER_JOB`. Resta da verificare il binario del daemon in
+produzione (operazione live).
 
 ## Sintomo 1 — SIGSEGV ricorrente
 
@@ -21,8 +24,9 @@ Il registro del daemon si interrompe subito dopo
 ricicla la warm session (`[warm-session] reused persistent render state;
 skipped per-job renderer/pool/slot warm-up`, con `[slot-surface] rebuild ...
 backend_valid=false`). Stesso offset in tutti i crash: non è un input
-specifico, è la libreria EGL NVIDIA che dereferenzia un puntatore non valido
-quando la sessione persistente viene riusata.
+specifico: la libreria EGL NVIDIA dereferenzia un handle di interop nullo
+(`VK_NULL_HANDLE`) passato dal submit quando la sessione persistente viene
+riusata (causa reale in `913f189e1`, vedi aggiornamento 2026-12-07).
 
 Effetto collaterale: il job `clip.render` in volo muore in dead letter
 (`processor: render: ipc dial /run/chronon3d/chronon.sock: connect: connection
@@ -58,7 +62,7 @@ prosegue, perché lo slot non viene liberato ma il processo resta vivo.
 3. **SIGSEGV EGL:** la warm session non deve riusare lo stato quando il
    backend riporta `backend_valid=false`; in alternativa, isolare il crash
    (`fork` per job) o riaprire il contesto EGL dopo un rebuild di superficie,
-   così un difetto del driver non porta giù il daemon.
+   così un difetto nativo non porta giù il daemon.
 
 ## Fix applicato (2026-12-06)
 
@@ -73,16 +77,59 @@ prosegue, perché lo slot non viene liberato ma il processo resta vivo.
 3. **Stato caldo scartato su fallimento/abort.** Il daemon non conserva più
    `persistent_render_state` (renderer, slot, superfici EGL/Vulkan) di un job
    fallito o abortito: il job successivo riparte freddo.
-4. **SIGSEGV EGL.** Il crash avviene dentro `libnvidia-eglcore`, prima che il
-   processo possa gestirlo: nessun hook in-process può sopravvivere. La unit
-   `deploy/chronon3d-daemon.service` ha già `Restart=on-failure` e
-   `RestartSec=2`, quindi il daemon riparte e la tabella job (in memoria) è
-   pulita. L'isolamento per processo (fork per job) resta il rimedio
-   strutturale se il driver continuasse a crashare.
+4. **SIGSEGV EGL.** ~~Il crash avviene dentro `libnvidia-eglcore`, prima che il
+   processo possa gestirlo: nessun hook in-process può sopravvivere.~~ La
+   diagnosi «difetto del driver non riparabile» era incompleta: alle 17:59 UTC
+   Chronon3d ha corretto la causa reale (vedi sotto). La unit
+   `deploy/chronon3d-daemon.service` mantiene `Restart=on-failure` e
+   `RestartSec=2` come rete di sicurezza, non come rimedio.
 
 Il test `daemon admits a retry after the stall watchdog aborts a running job`
 (`tests/cli/test_daemon_ipc_exception_boundary.cpp`) copre abort → `Failed` →
 retry ammesso → il vecchio attempt non sovrascrive il nuovo.
+
+## Aggiornamento 2026-12-07 — causa reale e chiusura strutturale
+
+**Il SIGSEGV non era del driver.** `913f189e1` (17:59 UTC, 26 minuti dopo la
+prima diagnosi) ha trovato il difetto in `make_image()`: i descrittori del
+registry mantenevano `residency.exportable=true`, ma solo
+`create_cuda_external_surface` creava la coppia di semafori esterni. Una
+superficie ricostruita da `ensure()/make_image()` restava quindi esportabile ma
+con semafori nulli; il job successivo la marcava export-ready e
+`submit_batch` passava `VK_NULL_HANDLE` a `vkQueueSubmit` (SEGV a `0x111` in
+`libnvidia-eglcore`). Il fix crea la coppia in `make_image()`, trattiene gli
+slot export-ready nel prune e scarta una entry pending quando l'immagine non è
+più esportabile. Verifica: **12/12 render warm misti consecutivi**, stesso PID,
+zero guard trip, zero SEGV. `d15292090` aveva già rimosso lo stato CUDA interop
+stantio al confine di job.
+
+**Cosa è stato chiuso il 2026-12-07.**
+
+1. **Device session invalidata su failure/abort.** `drop_device_session()`
+   rimuove il `SoftwareRenderer` per-device da `m_device_sessions` (oltre a
+   `m_video_render_states`): il renderer possiede gli handle EGL/Vulkan/CUDA, e
+   lasciarlo vivo era l'altra metà del problema. Il distruttore gira fuori dal
+   lock della mappa; il job successivo riparte da una sessione fredda. Il test
+   `daemon admits a retry after the stall watchdog aborts a running job` ora
+   asserisce che il retry riceve un renderer diverso.
+2. **Backend generation nella chiave delle superfici.**
+   `make_surface_contract_key()` include `gen=<backend_generation>`; il valore
+   è monotono per `SoftwareRenderer` e cambia quando la device session viene
+   ricostruita. Una pool di superfici non può quindi essere adottata da un
+   backend con la stessa geometria/codec ma con handle ormai smontati. Test
+   `surface contract key changes when the backend generation changes`.
+3. **`RENDER_JOB` idempotente su job_id già running.** Un duplicato non è più
+   un `BadRequest`: `await_job_terminal()` lo aggancia all'attempt in corso,
+   attende lo stato terminale e ripete lo stesso payload (successo o errore).
+   Il test `daemon attaches a duplicate RENDER_JOB to the running attempt`
+   verifica che il dispatcher esegua **una sola** volta e che le due risposte
+   coincidano.
+
+**Cosa resta (live, non eseguibile dal checkout).** Verificare che il daemon in
+produzione stia eseguendo il binario `913f189e1` (systemd `ExecStart`/hash) e
+riavviare il servizio per caricare gate e fix; un eventuale ritorno di crash
+nativi nel driver riaprirebbe l'isolamento per-processo (fork per job), che
+resta fuori da questo intervento.
 
 ## Verifica
 

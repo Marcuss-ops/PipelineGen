@@ -60,16 +60,20 @@ func certifiedStockAsset(driveID string) *asset.Asset {
 	saved.SetDriveFileID(driveID)
 	saved.SetContentHash(strings.Repeat("a", 64))
 	facts := assemblyready.VideoFacts{
-		Codec:           "h264",
-		Profile:         "high",
-		Level:           40,
-		HasBFrames:      0,
-		Width:           1920,
-		Height:          1080,
-		PixelFormat:     "yuv420p",
-		FPSNum:          24,
-		FPSDen:          1,
-		ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+		Codec:              "h264",
+		Profile:            "high",
+		Level:              40,
+		HasBFrames:         0,
+		Width:              1920,
+		Height:             1080,
+		PixelFormat:        "yuv420p",
+		FPSNum:             24,
+		FPSDen:             1,
+		ExtradataSHA256:    kernelmedia.CanonicalVideoExtradataSHA256,
+		GOPFrames:          48,
+		GOPAligned:         true,
+		FirstFrameKeyframe: true,
+		ClosedGOP:          true,
 	}
 	for key, value := range facts.Metadata() {
 		saved.SetMetadataString(key, value)

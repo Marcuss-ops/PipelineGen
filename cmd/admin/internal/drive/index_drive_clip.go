@@ -110,9 +110,11 @@ func RunIndexDriveClip(args []string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("Drive clip indexed: id=%s name=%s duration=%.3fs duration_source=%s level=%s b_frames=%d extradata=%s local=%s manifest=%s\n",
+	fmt.Printf("Drive clip indexed: id=%s name=%s duration=%.3fs duration_source=%s level=%s b_frames=%d extradata=%s gop=%d gop_aligned=%v first_keyframe=%v closed_gop=%v local=%s manifest=%s\n",
 		indexed.ID, indexed.Name, indexed.Duration.Seconds(), indexed.DurationSource,
 		indexed.Facts.LevelLabel(), indexed.Facts.HasBFrames, indexed.Facts.ExtradataSHA256,
+		indexed.Facts.GOPFrames, indexed.Facts.GOPAligned,
+		indexed.Facts.FirstFrameKeyframe, indexed.Facts.ClosedGOP,
 		indexed.LocalPath, *manifestPath)
 	return nil
 }

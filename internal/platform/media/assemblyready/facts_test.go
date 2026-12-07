@@ -9,16 +9,20 @@ import (
 
 func canonicalFacts() VideoFacts {
 	return VideoFacts{
-		Codec:           "h264",
-		Profile:         "high",
-		Level:           40,
-		HasBFrames:      0,
-		Width:           1920,
-		Height:          1080,
-		PixelFormat:     "yuv420p",
-		FPSNum:          24,
-		FPSDen:          1,
-		ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+		Codec:              "h264",
+		Profile:            "high",
+		Level:              40,
+		HasBFrames:         0,
+		Width:              1920,
+		Height:             1080,
+		PixelFormat:        "yuv420p",
+		FPSNum:             24,
+		FPSDen:             1,
+		ExtradataSHA256:    kernelmedia.CanonicalVideoExtradataSHA256,
+		GOPFrames:          48,
+		GOPAligned:         true,
+		FirstFrameKeyframe: true,
+		ClosedGOP:          true,
 	}
 }
 
@@ -85,7 +89,10 @@ func TestFromMetadataWithoutMarkerIsUnknown(t *testing.T) {
 	}
 }
 
-func TestFromMetadataParsesLegacyLevelAndFPS(t *testing.T) {
+// A row measured by the previous probe has the profile facts but no GOP
+// evidence. It is not assembly-ready until it is re-indexed with the full
+// bitstream audit (ticket 20), and the gate must say why.
+func TestFromMetadataLegacyRowNeedsGOPReindex(t *testing.T) {
 	stored := map[string]string{
 		MetaVideoProbe:           ProbeToolFFprobe,
 		MetaVideoCodec:           "h264",
@@ -99,8 +106,20 @@ func TestFromMetadataParsesLegacyLevelAndFPS(t *testing.T) {
 		MetaVideoExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
 	}
 	facts, ok := FromMetadata(func(key string) string { return stored[key] })
-	if !ok || !facts.AssemblyReady() {
-		t.Fatalf("legacy row = %+v, ok=%v; want assembly-ready", facts, ok)
+	if !ok {
+		t.Fatalf("legacy row = %+v, want measured facts", facts)
+	}
+	if facts.AssemblyReady() {
+		t.Fatal("legacy row without GOP evidence reported assembly-ready")
+	}
+	joined := strings.Join(facts.Deficiencies(), "; ")
+	for _, want := range []string{"primo frame non keyframe", "GOP non allineato", "GOP aperto"} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("legacy deficiencies %q missing %q", joined, want)
+		}
+	}
+	if got := (VideoFacts{Codec: "h264", Profile: "high", Level: 40, Width: 1920, Height: 1080, PixelFormat: "yuv420p", FPSNum: 24, FPSDen: 1, ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256, GOPAligned: true, FirstFrameKeyframe: true, ClosedGOP: true}).AssemblyReady(); !got {
+		t.Fatal("the parsed profile facts must not be the reason the legacy row is refused")
 	}
 	if got := (VideoFacts{Level: 41}).LevelLabel(); got != "4.1" {
 		t.Fatalf("LevelLabel(41) = %q, want 4.1", got)

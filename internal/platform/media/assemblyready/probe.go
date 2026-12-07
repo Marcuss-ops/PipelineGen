@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
 // probeTimeout bounds one ffprobe call. A stuck network mount must fail the
@@ -26,6 +28,13 @@ type ffprobeStream struct {
 	RFrameRate    string `json:"r_frame_rate"`
 	AvgFrameRate  string `json:"avg_frame_rate"`
 	ExtradataHash string `json:"extradata_hash"`
+}
+
+// ffprobePacket is the packet-level view used for the GOP audit. Packet flags
+// are cheap to read (no decode) and are the same evidence the remote certifier
+// uses for packet-copy windows.
+type ffprobePacket struct {
+	Flags string `json:"flags"`
 }
 
 // FFprobePath derives the probe binary from the configured ffmpeg path so the
@@ -58,6 +67,7 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 		"-v", "error",
 		"-select_streams", "v:0",
 		"-show_streams",
+		"-show_entries", "packet=flags",
 		"-show_data_hash", "sha256",
 		"-of", "json",
 		path,
@@ -68,6 +78,7 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 	}
 	var report struct {
 		Streams []ffprobeStream `json:"streams"`
+		Packets []ffprobePacket `json:"packets"`
 	}
 	if err := json.Unmarshal(raw, &report); err != nil {
 		return VideoFacts{}, fmt.Errorf("probe video %s: decode ffprobe response: %w", filepath.Base(path), err)
@@ -80,7 +91,7 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 	if fpsNum <= 0 || fpsDen <= 0 {
 		fpsNum, fpsDen = parseFrameRate(stream.RFrameRate)
 	}
-	return VideoFacts{
+	facts := VideoFacts{
 		Codec:           strings.ToLower(strings.TrimSpace(stream.CodecName)),
 		Profile:         strings.ToLower(strings.TrimSpace(stream.Profile)),
 		Level:           stream.Level,
@@ -91,7 +102,43 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 		FPSNum:          fpsNum,
 		FPSDen:          fpsDen,
 		ExtradataSHA256: strings.ToLower(strings.TrimPrefix(strings.TrimSpace(stream.ExtradataHash), "SHA256:")),
-	}, nil
+	}
+	facts.GOPFrames, facts.GOPAligned = gopCadence(report.Packets)
+	facts.FirstFrameKeyframe = len(report.Packets) > 0 && packetIsKeyframe(report.Packets[0].Flags)
+	facts.ClosedGOP = facts.GOPAligned && facts.FirstFrameKeyframe && facts.HasBFrames == 0
+	return facts, nil
+}
+
+// gopCadence derives the observed keyframe spacing and whether the stream
+// follows the canonical 48-frame keyframe grid. The grid check mirrors the
+// remote fragment certifier: every boundary 0, 48, 96, … is a keyframe and no
+// packet off the grid is one. A file shorter than one GOP only has boundary 0,
+// so it is aligned when frame 0 is a keyframe.
+func gopCadence(packets []ffprobePacket) (int, bool) {
+	if len(packets) == 0 {
+		return 0, false
+	}
+	keyframes := make([]int, 0, len(packets)/kernelmedia.CanonicalVideoGOP+1)
+	for index, packet := range packets {
+		if packetIsKeyframe(packet.Flags) {
+			keyframes = append(keyframes, index)
+		}
+	}
+	interval := 0
+	if len(keyframes) > 1 {
+		interval = keyframes[1] - keyframes[0]
+	}
+	for index := range packets {
+		shouldKey := index == 0 || index%kernelmedia.CanonicalVideoGOP == 0
+		if packetIsKeyframe(packets[index].Flags) != shouldKey {
+			return interval, false
+		}
+	}
+	return interval, true
+}
+
+func packetIsKeyframe(flags string) bool {
+	return strings.Contains(strings.ToUpper(strings.TrimSpace(flags)), "K")
 }
 
 // parseFrameRate turns ffprobe's "num/den" string into integers. "0/0" (which

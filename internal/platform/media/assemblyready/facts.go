@@ -36,6 +36,14 @@ const (
 	MetaVideoPixelFormat     = "video_pix_fmt"
 	MetaVideoFPS             = "video_fps"
 	MetaVideoExtradataSHA256 = "video_extradata_sha256"
+	// GOP facts. The remote certifier refuses a window whose first packet is
+	// not a keyframe or whose GOP boundaries are not keyframes at the
+	// canonical 48-frame grid; measuring them at ingest is what makes the
+	// local verdict identical to the worker's (ticket 20).
+	MetaVideoGOPFrames          = "video_gop_frames"
+	MetaVideoGOPAligned         = "video_gop_aligned"
+	MetaVideoFirstFrameKeyframe = "video_first_frame_keyframe"
+	MetaVideoClosedGOP          = "video_closed_gop"
 	// MetaVideoProbe is the presence marker: its value names the tool that
 	// measured the facts. A row without it was indexed before the bitstream
 	// audit existed, so its facts are UNKNOWN — not canonical.
@@ -58,6 +66,18 @@ type VideoFacts struct {
 	FPSNum          int
 	FPSDen          int
 	ExtradataSHA256 string // ffprobe extradata_hash without the SHA256: prefix
+	// GOPFrames is the observed distance between the first two keyframe
+	// packets. 0 means a single-GOP file, not "unknown".
+	GOPFrames int
+	// GOPAligned is true when every canonical GOP boundary (0, 48, 96, …)
+	// carries a keyframe and no packet off that grid does. A short file whose
+	// only boundary is 0 is aligned too.
+	GOPAligned bool
+	// FirstFrameKeyframe is the packet-level keyframe flag of frame 0.
+	FirstFrameKeyframe bool
+	// ClosedGOP combines the no-B-frames rule with the aligned keyframe grid:
+	// every inter frame then references only pictures inside its own GOP.
+	ClosedGOP bool
 }
 
 // FPSLabel renders the measured frame rate as num/den.
@@ -113,6 +133,17 @@ func (f VideoFacts) Deficiencies() []string {
 		problems = append(problems, fmt.Sprintf(
 			"extradata=%s (atteso %s)", shortSHA(got), shortSHA(kernelmedia.CanonicalVideoExtradataSHA256)))
 	}
+	if !f.FirstFrameKeyframe {
+		problems = append(problems, "primo frame non keyframe")
+	}
+	if !f.GOPAligned {
+		problems = append(problems, fmt.Sprintf(
+			"GOP non allineato alla griglia %d frame (keyframe osservati: %d)",
+			kernelmedia.CanonicalVideoGOP, f.GOPFrames))
+	}
+	if !f.ClosedGOP {
+		problems = append(problems, "GOP aperto (servono keyframe IDR a ogni confine e zero B-frame)")
+	}
 	return problems
 }
 
@@ -123,16 +154,20 @@ func (f VideoFacts) AssemblyReady() bool { return len(f.Deficiencies()) == 0 }
 // same transaction as the row, so the preflight never sees a half-audited file.
 func (f VideoFacts) Metadata() map[string]string {
 	return map[string]string{
-		MetaVideoProbe:           ProbeToolFFprobe,
-		MetaVideoCodec:           strings.ToLower(strings.TrimSpace(f.Codec)),
-		MetaVideoProfile:         strings.ToLower(strings.TrimSpace(f.Profile)),
-		MetaVideoLevel:           f.LevelLabel(),
-		MetaVideoBFrames:         strconv.Itoa(f.HasBFrames),
-		MetaVideoWidth:           strconv.Itoa(f.Width),
-		MetaVideoHeight:          strconv.Itoa(f.Height),
-		MetaVideoPixelFormat:     strings.ToLower(strings.TrimSpace(f.PixelFormat)),
-		MetaVideoFPS:             f.FPSLabel(),
-		MetaVideoExtradataSHA256: strings.ToLower(strings.TrimSpace(f.ExtradataSHA256)),
+		MetaVideoProbe:              ProbeToolFFprobe,
+		MetaVideoCodec:              strings.ToLower(strings.TrimSpace(f.Codec)),
+		MetaVideoProfile:            strings.ToLower(strings.TrimSpace(f.Profile)),
+		MetaVideoLevel:              f.LevelLabel(),
+		MetaVideoBFrames:            strconv.Itoa(f.HasBFrames),
+		MetaVideoWidth:              strconv.Itoa(f.Width),
+		MetaVideoHeight:             strconv.Itoa(f.Height),
+		MetaVideoPixelFormat:        strings.ToLower(strings.TrimSpace(f.PixelFormat)),
+		MetaVideoFPS:                f.FPSLabel(),
+		MetaVideoExtradataSHA256:    strings.ToLower(strings.TrimSpace(f.ExtradataSHA256)),
+		MetaVideoGOPFrames:          strconv.Itoa(f.GOPFrames),
+		MetaVideoGOPAligned:         strconv.FormatBool(f.GOPAligned),
+		MetaVideoFirstFrameKeyframe: strconv.FormatBool(f.FirstFrameKeyframe),
+		MetaVideoClosedGOP:          strconv.FormatBool(f.ClosedGOP),
 	}
 }
 
@@ -147,16 +182,20 @@ func FromMetadata(get func(string) string) (VideoFacts, bool) {
 		return VideoFacts{}, false
 	}
 	return VideoFacts{
-		Codec:           get(MetaVideoCodec),
-		Profile:         get(MetaVideoProfile),
-		Level:           parseLevel(get(MetaVideoLevel)),
-		HasBFrames:      atoiOrZero(get(MetaVideoBFrames)),
-		Width:           atoiOrZero(get(MetaVideoWidth)),
-		Height:          atoiOrZero(get(MetaVideoHeight)),
-		PixelFormat:     get(MetaVideoPixelFormat),
-		FPSNum:          fpsPart(get(MetaVideoFPS), 0),
-		FPSDen:          fpsPart(get(MetaVideoFPS), 1),
-		ExtradataSHA256: get(MetaVideoExtradataSHA256),
+		Codec:              get(MetaVideoCodec),
+		Profile:            get(MetaVideoProfile),
+		Level:              parseLevel(get(MetaVideoLevel)),
+		HasBFrames:         atoiOrZero(get(MetaVideoBFrames)),
+		Width:              atoiOrZero(get(MetaVideoWidth)),
+		Height:             atoiOrZero(get(MetaVideoHeight)),
+		PixelFormat:        get(MetaVideoPixelFormat),
+		FPSNum:             fpsPart(get(MetaVideoFPS), 0),
+		FPSDen:             fpsPart(get(MetaVideoFPS), 1),
+		ExtradataSHA256:    get(MetaVideoExtradataSHA256),
+		GOPFrames:          atoiOrZero(get(MetaVideoGOPFrames)),
+		GOPAligned:         parseBool(get(MetaVideoGOPAligned)),
+		FirstFrameKeyframe: parseBool(get(MetaVideoFirstFrameKeyframe)),
+		ClosedGOP:          parseBool(get(MetaVideoClosedGOP)),
 	}, true
 }
 
@@ -193,6 +232,14 @@ func atoiOrZero(raw string) int {
 	value, err := strconv.Atoi(strings.TrimSpace(raw))
 	if err != nil {
 		return 0
+	}
+	return value
+}
+
+func parseBool(raw string) bool {
+	value, err := strconv.ParseBool(strings.TrimSpace(raw))
+	if err != nil {
+		return false
 	}
 	return value
 }

@@ -139,6 +139,10 @@ metadata dell'asset, nella stessa riga dello SHA-256 del contenuto:
 | `video_width`, `video_height`, `video_pix_fmt` | `1920`, `1080`, `yuv420p` |
 | `video_fps` | `24/1` |
 | `video_extradata_sha256` | avcC misurato dal file servito (`7201ce80…ae5a` per la lane canonica) |
+| `video_gop_frames` | distanza fra i primi due keyframe (`0` = file a GOP singolo) |
+| `video_gop_aligned` | `true` se ogni confine 0/48/96… è keyframe e nessun packet fuori griglia lo è |
+| `video_first_frame_keyframe` | frame 0 con flag packet `K` |
+| `video_closed_gop` | `true` con griglia allineata, frame 0 keyframe e zero B-frame |
 
 I valori di confronto non sono ridichiarati: vengono da
 `internal/kernel/media/canonical_video.go` e `assembly_contract.go`, la stessa
@@ -192,12 +196,35 @@ Flag utili: `-dry-run` (solo audit), `-limit N`, `-parallel N`, `-normalize=fals
 - Test: `go test ./internal/platform/media/assemblyready/ ./internal/app/wiring/scriptpreflight/ ./internal/capabilities/script/ ./cmd/admin/internal/drive/` PASS;
   `go build ./...` OK.
 
-**Cosa resta.** (a) Il GOP non è misurato dalla sonda (servirebbe una scansione
-dei keyframe): avcC + `has_b_frames` identificano la lane, come fa il worker.
-(b) Le librerie indicizzate prima di oggi restano «non misurate» finché non si
-riesegue `ingest-stock-folder`: è la guardia che parla, non un falso rosso.
-(c) Il servizio in esecuzione va riavviato per servire il nuovo gate via HTTP;
-la verifica sopra ha eseguito lo stesso codice contro catalogo e Drive reali.
+**GOP, closed-GOP e primo keyframe (2026-12-07).** La sonda ora legge anche i
+packet flag (`ffprobe -show_entries packet=flags`, nessuna decodifica) e misura
+tre fatti che il worker usa per il packet copy:
+
+- `video_gop_aligned` — ogni confine canonico (0, 48, 96…) è un keyframe e
+  nessun packet fuori griglia lo è; un file più corto di un GOP ha come unico
+  confine lo 0 ed è allineato quando il frame 0 è keyframe;
+- `video_first_frame_keyframe` — il primo packet ha flag `K`;
+- `video_closed_gop` — griglia allineata + frame 0 keyframe + zero B-frame.
+
+La regola replica `gopCloses()` del certificatore dei frammenti final-job, non
+una sua approssimazione. Una riga misurata prima di questa estensione non ha le
+chiavi GOP: `assemblyready.FromMetadata` la rifiuta con «primo frame non
+keyframe / GOP non allineato / GOP aperto», quindi il 422 chiede il re-index
+invece di lasciar passare un profilo verificato solo a metà.
+
+Misura reale: un clip 1920×1080@24 `libx264` con `-g 48 -bf 0` produce 72
+packet, keyframe a 0 e 48; la sonda restituisce `gop_frames=48`,
+`gop_aligned=true`, `first_frame_keyframe=true`, `closed_gop=true`. I test
+`TestProbeVideoMeasuresCanonicalGOPGrid`, `TestProbeVideoRejectsFractionalGOPGrid`,
+`TestProbeVideoRejectsNonKeyframeFirstPacket` e
+`TestProbeVideoAcceptsShortSingleGOPClip` coprono i quattro esiti.
+
+**Cosa resta.** (a) Le librerie indicizzate prima di oggi restano «non
+misurate» finché non si riesegue `ingest-stock-folder`: è la guardia che parla,
+non un falso rosso. (b) Il servizio in esecuzione va riavviato per servire il
+nuovo gate via HTTP; la verifica sopra ha eseguito lo stesso codice contro
+catalogo e Drive reali. (c) Il re-index live delle 131 righe è un'operazione
+sul catalogo reale, non eseguibile da questo checkout senza il servizio attivo.
 
 ## Nota
 
