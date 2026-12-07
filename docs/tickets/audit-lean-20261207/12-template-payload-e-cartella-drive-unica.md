@@ -5,7 +5,7 @@
 **Area:** `refactored/ops/jobs/`, preflight, consegna Drive
 **Impatto:** 2.642 JSON / 1,4 GB in 143 directory; 31 versioni per 5 video;
 un run ha scritto nella cartella di un altro all'85%.
-**Stato:** PARZIALE (2026-12-07) — l'unicità della sottocartella Drive è al preflight: claim di un job **in corso** → 422, claim di un job **terminale** → warning che nomina il job (i 5/5 payload v30 reali passano, prima erano tutti rifiutati). Restano template + generatore parametrico e payload content-addressed. Il gate è committato e pushato su `origin/main` (`622e0a873`, 2026-12-07); la regola e il fix del ledger sono nel commit che accompagna questa verifica.
+**Stato:** PARZIALE (2026-12-07) — l'unicità della sottocartella Drive è al preflight: claim di un job **in corso** → 422, claim di un job **terminale** → warning che nomina il job (i 5/5 payload v30 reali passano, prima erano tutti rifiutati). **Template + generatore + nome per SHA-256 sono fatti** (`fda7134ac`: `ops/jobs/_templates/payload.template.json` + `velox payload render`, test verde); resta l'adozione dei 31 payload esistenti. Il gate è su `origin/main` (`622e0a873`), la regola e il fix del ledger in `d8bc9476f`/`5387378fd`.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 **Evidenza:** `go test -count=1 ./internal/capabilities/script ./internal/platform/sqlite/jobs ./internal/app/wiring/scriptpreflight` verde; test `TestScriptPreflightRejectsAReusedDriveSubfolder`, `TestScriptPreflightRejectsDuplicateFoldersInsideOnePayload`, `TestClaimedDriveSubfolderFindsThePreviousJob`, `TestClaimedDriveSubfolderEscapesLikeMetacharacters`.
 
@@ -176,14 +176,18 @@ futura fatta ricaricando un payload dal ledger invece che dal file in
 
 ## Cosa manca
 
-Il **template + generatore** (fix 1, 3, 4). Non è un dettaglio tecnico ma una
-scelta di flusso: oggi il payload è il documento di lavoro, e un generatore va
-deciso con l'operatore (quali campi sono parametri, dove vivono i testi lunghi,
-se il template è uno per video o uno per formato). Proposta minima, pronta da
-implementare quando c'è la decisione: `ops/jobs/_template/payload.template.json`
-con segnaposto tipizzati + `velox payload render --template … --params …` che
-scrive `ops/jobs/<data>/<video>.<sha8>.generate.json` e rifiuta un `vN` scritto a
-mano in `payloadlint`.
+**Il template e il generatore esistono** (`fda7134ac`):
+`ops/jobs/_templates/payload.template.json` (segnaposto `text/template`, valori JSON
+con `{{json .x}}`) e `velox payload render --template … --overrides …`, che rende
+il payload, lo valida con lo **stesso** decoder stretto e lo stesso gate
+semantico di `POST /api/script/generate`, e nomina il file con il prefisso
+SHA-256 invece di un `vN` scritto a mano (`cmd/velox/payload_render.go`, test in
+`cmd/velox/payload_render_test.go`, verde).
+
+Resta **l'adozione**: i 31 payload fatti a mano in `ops/jobs/` vanno rigenerati
+dal template (uno per volta, confrontando il diff), e `payloadlint` deve
+rifiutare un `vN` manuale. Finché le due strade convivono, la copia a mano resta
+possibile — che è la causa del r6/r5.
 
 ## Criteri di accettazione
 

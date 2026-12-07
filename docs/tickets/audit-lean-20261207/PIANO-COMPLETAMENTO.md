@@ -22,7 +22,7 @@ ticket. Un deploy senza SHA registrato resta `DA DEPLOY`.
 
 | Ondata | Ticket | Perché ora |
 |---|---|---|
-| 0 — sblocco | 03, 13 | senza commit/push ogni altro fix resta a rischio; l'indice evita nuovi ticket duplicati |
+| 0 — sblocco | 03 | senza commit/push ogni altro fix resta a rischio. L'indice unico (13) è chiuso e archiviato: `make verify-tickets` gira in CI |
 | 1 — P0 | 01, 02, 16 | contention, upload e canali non pubblicabili |
 | 2 — P1 codice | 05, 06, 07, 08 | riducono il lavoro rifatto e i fallimenti tardivi |
 | 3 — P1 ops | 10, 11, 12, 14 | retention, disco, payload, immagini |
@@ -413,7 +413,7 @@ settimana.
 
 ---
 
-## 09 — Voce italiana nativa (WONTFIX)
+## 09 — Voce italiana nativa (WONTFIX) — archiviato in `archive/`
 
 **Problema:** la voce `it` è `fr-FR-RemyMultilingualNeural`; il gate lingua
 costa CPU.
@@ -581,7 +581,7 @@ testi. **Stima residua:** 1 giorno.
 
 ---
 
-## 13 — Fonte unica dei ticket
+## 13 — Fonte unica dei ticket — archiviato in `archive/`
 
 **Fatto:** `refactored/docs/tickets/00-INDEX.md`.
 
@@ -646,6 +646,12 @@ jq '.scenes[].image_verification' REPORT.json
 **Problema:** i numeri dell'audit (8,39 GB, 676 quarantena, 1.406 FK) non
 sono verificati.
 
+**Stato del blocco (2026-12-07 12:15Z):** il Master è raggiungibile da questo
+host (`https://veloxmanager.duckdns.org/health` → 200; porta 22 aperta su
+`77.93.152.122`). Il blocco non è la rete: è la credenziale
+(`Permission denied (publickey,password)` su `root@77.93.152.122`). Serve una
+chiave SSH o un altro accesso con cui copiare il DB.
+
 **Come risolverlo**
 
 1. Sul Master, lavorare su una **copia** o snapshot, non sul DB live.
@@ -695,9 +701,19 @@ passa il preflight e fallisce solo alla consegna, dopo TTS, NLP e render.
 **Come completarlo**
 
 - [x] Commit in `refactored/` e push su `origin/main` (`622e0a873`).
-- [ ] Deploy del binario con lo SHA registrato.
+- [x] Deploy del binario con lo SHA registrato (`d1b758a65`, avvio 12:04:45Z,
+      identity check del deploy superato).
 - [ ] Verifica live dello scope `social.channels.read` (403 = scope mancante,
-      non canale assente).
+      non canale assente). **Eseguita e FALLITA il 2026-12-07 12:12Z:** il
+      Master risponde `403 m2m_scope_rejected` a ogni lettura del catalogo,
+      quindi ogni payload con `publishing_targets` prende 422 senza verificare
+      niente. Il gate non è sbagliato: manca lo scope alla chiave M2M. La
+      stessa `m2m_scope_rejected` è sul submit del Master
+      (`job_submit_core.go:151`), quindi oggi anche un submit reale con
+      `publishing_targets` viene rifiutato.
+- [ ] Concedere `social.channels.read` alla chiave M2M del Producer sul Master
+      (operazione fuori da questo repo), poi ripetere la prova live: canale
+      reale → verdetto, nome inesistente → errore esplicito su quel nome.
 - [ ] Prova end-to-end del warning con un payload che nomina un canale
       bloccato, senza render né submit.
 
