@@ -42,6 +42,9 @@ type AudioOutput = audiocontract.Output
 //	audio_plan_compile_ms                 audio_plan_compile_ms (unchanged)
 //	clip_audio_prepare_ms                 clip_audio_prepare_ms (unchanged)
 //
+// Projection-only field with no legacy equivalent: audio_encode_segments (how
+// many parallel encode windows produced the master; 1 = one encode command).
+//
 // Projection-only fields with no legacy equivalent: media_fetch_ms, upload_ms,
 // audio_rtf, audio_speed, tts_scenes, prepare_ms, loudness_ms.
 //

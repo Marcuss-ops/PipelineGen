@@ -30,25 +30,29 @@ type Language string
 
 // AudioPipelineMetrics is the audio observability projection.
 type AudioPipelineMetrics struct {
-	TTSMS                int64             `json:"tts_ms"`
-	MediaFetchMS         int64             `json:"media_fetch_ms"`
-	AudioAssetResolveMS  int64             `json:"audio_asset_resolve_ms"`
-	TimelineCompileMS    int64             `json:"timeline_compile_ms"`
-	AudioPlanCompileMS   int64             `json:"audio_plan_compile_ms"`
-	ClipAudioPrepareMS   int64             `json:"clip_audio_prepare_ms"`
-	PrepareMS            int64             `json:"prepare_ms"`
-	LoudnessMS           int64             `json:"loudness_ms"`
-	MixMS                int64             `json:"mix_ms"`
-	AACEncodeMS          int64             `json:"aac_encode_ms"`
-	ProbeMS              int64             `json:"probe_ms"`
-	HashMS               int64             `json:"hash_ms"`
-	UploadMS             int64             `json:"upload_ms"`
-	TotalMS              int64             `json:"total_ms"`
-	AudioDurationMS      int64             `json:"audio_duration_ms"`
-	TTSCalls             int               `json:"tts_calls"`
-	AudioRTF             float64           `json:"audio_rtf"`
-	AudioSpeed           float64           `json:"audio_speed"`
-	AudioEncodePasses    int               `json:"audio_encode_passes"`
+	TTSMS               int64   `json:"tts_ms"`
+	MediaFetchMS        int64   `json:"media_fetch_ms"`
+	AudioAssetResolveMS int64   `json:"audio_asset_resolve_ms"`
+	TimelineCompileMS   int64   `json:"timeline_compile_ms"`
+	AudioPlanCompileMS  int64   `json:"audio_plan_compile_ms"`
+	ClipAudioPrepareMS  int64   `json:"clip_audio_prepare_ms"`
+	PrepareMS           int64   `json:"prepare_ms"`
+	LoudnessMS          int64   `json:"loudness_ms"`
+	MixMS               int64   `json:"mix_ms"`
+	AACEncodeMS         int64   `json:"aac_encode_ms"`
+	ProbeMS             int64   `json:"probe_ms"`
+	HashMS              int64   `json:"hash_ms"`
+	UploadMS            int64   `json:"upload_ms"`
+	TotalMS             int64   `json:"total_ms"`
+	AudioDurationMS     int64   `json:"audio_duration_ms"`
+	TTSCalls            int     `json:"tts_calls"`
+	AudioRTF            float64 `json:"audio_rtf"`
+	AudioSpeed          float64 `json:"audio_speed"`
+	AudioEncodePasses   int     `json:"audio_encode_passes"`
+	// AudioEncodeSegments is how many parallel encode windows produced the
+	// master: 1 = one encode command, N>1 = N windows joined with a stream
+	// copy (each sample still encoded exactly once).
+	AudioEncodeSegments  int               `json:"audio_encode_segments,omitempty"`
 	TTSScenes            []TTSSSceneMetric `json:"tts_scenes,omitempty"`
 	VoiceoverRequested   int               `json:"voiceover_requested,omitempty"`
 	VoiceoverReused      int               `json:"voiceover_reused,omitempty"`

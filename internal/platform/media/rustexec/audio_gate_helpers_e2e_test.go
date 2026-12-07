@@ -81,6 +81,12 @@ func renderGateAudio(t *testing.T, musclesPath, ffmpegPath string, plan audio.Co
 	if metrics.AudioEncodePasses != 1 || metrics.MixMS < 0 || metrics.AACEncodeMS <= 0 || metrics.ProbeMS <= 0 || metrics.HashMS <= 0 {
 		t.Fatalf("real render must encode once with measured mix/encode/probe/hash timings: %+v", metrics)
 	}
+	// Parallel encode windows are reported alongside the pass count: 1 for a
+	// single encode command, N for the segmented lane. A zero here means the
+	// renderer emitted neither value and the adapter default did not apply.
+	if metrics.AudioEncodeSegments < 1 {
+		t.Fatalf("real render must report at least one encode segment: %+v", metrics)
+	}
 	if err := audio.ValidateFinalAudio(audio.FinalAudioAsset{
 		AssetID:              final.AssetID,
 		AudioContractVersion: final.AudioContractVersion,

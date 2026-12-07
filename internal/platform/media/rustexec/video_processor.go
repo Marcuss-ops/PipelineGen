@@ -67,6 +67,9 @@ func (r *CombinedAudioRenderer) Render(ctx context.Context, plan audio.CompiledA
 	if metrics.AudioEncodePasses <= 0 {
 		metrics.AudioEncodePasses = 1
 	}
+	if metrics.AudioEncodeSegments <= 0 {
+		metrics.AudioEncodeSegments = 1
+	}
 	return kernelaudio.FinalAudioReference{
 		AssetID: asset.AssetID, Path: output, Container: strings.TrimPrefix(filepath.Ext(output), "."),
 		AudioContractVersion: asset.AudioContractVersion,
@@ -401,6 +404,11 @@ func (p *VideoProcessor) RenderAudioPlanWithMetrics(ctx context.Context, plan au
 	// assumption so the report reflects the pipeline shape that actually ran.
 	if result.Metadata.AudioEncodePasses != nil {
 		metrics.AudioEncodePasses = *result.Metadata.AudioEncodePasses
+	}
+	// Parallel encode windows: reported by the Rust lane that split a long
+	// linear master. 1 means a single encode command.
+	if result.Metadata.AudioEncodeSegments != nil {
+		metrics.AudioEncodeSegments = int(*result.Metadata.AudioEncodeSegments)
 	}
 
 	stat, err := os.Stat(output)

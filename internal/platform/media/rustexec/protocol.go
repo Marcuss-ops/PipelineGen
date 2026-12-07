@@ -261,6 +261,10 @@ type mediaMetadata struct {
 	// conversion).
 	AudioCopyEligible *bool `json:"audio_copy_eligible,omitempty"`
 	AudioEncodePasses *int  `json:"audio_encode_passes,omitempty"`
+	// AudioEncodeSegments is the number of parallel encode windows that
+	// produced the master. Absent/1 = one encode command; N>1 = N windows
+	// encoded concurrently and joined with an AAC stream copy.
+	AudioEncodeSegments *uint32 `json:"audio_encode_segments,omitempty"`
 	// GPU counters are Chronon-owned (the queue artifact metrics). The Rust
 	// zero-copy counters (gpu_copy_bytes / video_zero_copy) were removed with
 	// the PATH B CUDA hybrid.
