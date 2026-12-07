@@ -58,6 +58,14 @@ type RetentionOp struct {
 	// deleted while its job is still queued/running. The predicate is a
 	// fixed SQL fragment, not caller/user input.
 	TerminalJobOnly bool `json:"-"`
+	// Predicate is an additional fixed SQL fragment appended to the age
+	// predicate (e.g. outbox_events.status = 'completed'). It is written by
+	// the code, never by an operator or a request.
+	Predicate string `json:"-"`
+	// KeepLatestPerJob preserves the newest row per job_id even when it is
+	// older than the cutoff. Used by job_results so a terminal job keeps one
+	// result for audit/debug.
+	KeepLatestPerJob bool `json:"-"`
 }
 
 // RetentionPlan is the full set of ops to apply to one database file.
@@ -76,6 +84,11 @@ type TableRetentionResult struct {
 	TimeColumn  string `json:"time_column"`
 	Cutoff      string `json:"cutoff"`
 	DeletedRows int64  `json:"deleted_rows"`
+	// Skipped marks a table absent from this database (or a TerminalJobOnly
+	// op whose jobs table is absent). The union plan can then run unchanged
+	// against every plane; a missing table is not an error.
+	Skipped    bool   `json:"skipped,omitempty"`
+	SkipReason string `json:"skip_reason,omitempty"`
 }
 
 // RetentionResult reports the outcome for a single database.
@@ -129,6 +142,29 @@ func ApplyRetentionPlan(ctx context.Context, db *sql.DB, plan RetentionPlan, dry
 		}
 		cutoff := retentionCutoffLiteral(op)
 		table := TableRetentionResult{Table: op.Table, TimeColumn: op.TimeColumn, Cutoff: cutoff}
+
+		exists, err := tableExists(ctx, db, op.Table)
+		if err != nil {
+			return nil, fmt.Errorf("retention: inspect %s.%s: %w", plan.Name, op.Table, err)
+		}
+		if !exists {
+			table.Skipped = true
+			table.SkipReason = "table not present"
+			result.Tables = append(result.Tables, table)
+			continue
+		}
+		if op.TerminalJobOnly {
+			jobsExists, err := tableExists(ctx, db, "jobs")
+			if err != nil {
+				return nil, fmt.Errorf("retention: inspect %s.jobs: %w", plan.Name, err)
+			}
+			if !jobsExists {
+				table.Skipped = true
+				table.SkipReason = "terminal-job guard requires jobs table"
+				result.Tables = append(result.Tables, table)
+				continue
+			}
+		}
 
 		where := retentionWhereClause(op)
 		if dryRun {
@@ -213,11 +249,34 @@ func countRetentionRows(ctx context.Context, db *sql.DB, op RetentionOp, where, 
 // retentionWhereClause is the single predicate used by both COUNT and
 // DELETE, so a dry-run can never report a different row set than the real run.
 func retentionWhereClause(op RetentionOp) string {
-	where := fmt.Sprintf(`"%s" < ?`, op.TimeColumn)
+	// datetime() normalises RFC3339Nano and SQLite CURRENT_TIMESTAMP values;
+	// the maintenance path sees both formats across planes.
+	where := fmt.Sprintf(`datetime("%s") < datetime(?)`, op.TimeColumn)
 	if op.TerminalJobOnly {
 		where += ` AND "job_id" IN (SELECT "id" FROM "jobs" WHERE "status" IN ('SUCCEEDED','FAILED','CANCELLED'))`
 	}
+	if op.Predicate != "" {
+		where += ` AND (` + op.Predicate + `)`
+	}
+	if op.KeepLatestPerJob {
+		where += fmt.Sprintf(` AND "id" NOT IN (
+			SELECT "id" FROM (
+				SELECT "id", ROW_NUMBER() OVER (
+					PARTITION BY "job_id" ORDER BY datetime("%s") DESC, "id" DESC
+				) AS rn FROM "%s"
+			) WHERE rn = 1
+		)`, op.TimeColumn, op.Table)
+	}
 	return where
+}
+
+// tableExists lets one union retention plan run against every SQLite plane:
+// tables owned by another plane are skipped, not treated as a failure.
+func tableExists(ctx context.Context, db *sql.DB, table string) (bool, error) {
+	var count int
+	err := db.QueryRowContext(ctx,
+		`SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = ?`, table).Scan(&count)
+	return count > 0, err
 }
 
 // execRetentionWithRetry retries on SQLITE_BUSY: the runtime keeps these

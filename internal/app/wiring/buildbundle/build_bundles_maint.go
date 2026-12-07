@@ -19,6 +19,7 @@ import (
 	"go.uber.org/zap"
 
 	wiringmedia "github.com/Marcuss-ops/PipelineGen/internal/app/wiring/media"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/artifacts"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/deletion"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/maintenance"
@@ -92,10 +93,30 @@ func BuildMaintBundle(ctx context.Context, cfg *config.Config, dbs *Databases, l
 		}
 	}
 	deletionSvc := deletion.NewDeletionService(deletionDeps)
-	maintRepo := imagesregistry.NewMaintenanceRepository(dbs.DualPool.Writer, log)
+	// One repository per writable SQLite plane: the shared retention plan
+	// skips tables a plane does not own. Deduplicate by handle because a
+	// deployment without the split jobs DB can point two names at one file.
+	maintRepos := make([]assets.MaintenanceRepository, 0, 3)
+	seenDBs := make(map[*sql.DB]bool, 3)
+	addMaintRepo := func(db *sql.DB) {
+		if db == nil || seenDBs[db] {
+			return
+		}
+		seenDBs[db] = true
+		maintRepos = append(maintRepos, imagesregistry.NewMaintenanceRepository(db, log))
+	}
+	if dbs.DualPool != nil {
+		addMaintRepo(dbs.DualPool.Writer)
+	}
+	if dbs.Jobs != nil {
+		addMaintRepo(dbs.Jobs.DB)
+	}
+	if dbs.Logs != nil {
+		addMaintRepo(dbs.Logs.DB)
+	}
 	maintenanceSvc := maintenance.NewService(cfg, log,
 		search.AssetIndexService, search.AssetTreeService, deletionSvc,
-		jobs.Service, maintRepo,
+		jobs.Service, maintRepos...,
 	)
 
 	recertificationConfig := entitycatalog.DefaultRecertificationConfig()

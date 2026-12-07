@@ -53,6 +53,70 @@ func TestProgressCoalescerImmediateWritePreservesActivityData(t *testing.T) {
 	}
 }
 
+// r17b emitted `still working (0s)` five times in the same second (19:22:27):
+// five goroutines certifying the same percentage with the same message, one
+// job_events row each. The counter of suppressed repeats must travel with the
+// next distinct update instead of five identical rows.
+func TestProgressCoalescerSuppressesIdenticalUpdatesAndReportsCount(t *testing.T) {
+	sink := &structuredProgressCapture{}
+	coalescer := NewProgressCoalescer(sink, ProgressCoalesceConfig{}, nil)
+	heartbeat, err := json.Marshal(map[string]any{"stage": "upload", "heartbeat_state": "alive"})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for i := 0; i < 5; i++ {
+		if err := coalescer.TakeData(context.Background(), "job-1", 88, "upload: final job still working (0s)", heartbeat); err != nil {
+			t.Fatalf("TakeData repeat %d: %v", i, err)
+		}
+	}
+	if sink.calls != 1 {
+		t.Fatalf("sink calls = %d, want 1 write for five identical updates", sink.calls)
+	}
+
+	advanced, err := json.Marshal(map[string]any{"stage": "upload", "heartbeat_state": "alive"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := coalescer.TakeData(context.Background(), "job-1", 89, "upload: final job still working (31s)", advanced); err != nil {
+		t.Fatalf("TakeData advanced: %v", err)
+	}
+	if sink.calls != 2 || sink.progress != 89 {
+		t.Fatalf("sink update = %+v, want the distinct update written", sink)
+	}
+	if sink.data["coalesced_updates"] != float64(4) {
+		t.Fatalf("coalesced_updates = %#v, want 4 suppressed repeats carried on the next write", sink.data["coalesced_updates"])
+	}
+}
+
+func TestProgressCoalescerKeepsDistinctUpdatesInSameSecond(t *testing.T) {
+	sink := &structuredProgressCapture{}
+	coalescer := NewProgressCoalescer(sink, ProgressCoalesceConfig{}, nil)
+	for i, message := range []string{"scene 1/3", "scene 2/3", "scene 3/3"} {
+		if err := coalescer.Take(context.Background(), "job-1", 40+i, message); err != nil {
+			t.Fatalf("Take %q: %v", message, err)
+		}
+	}
+	if sink.calls != 3 {
+		t.Fatalf("sink calls = %d, want every distinct message written", sink.calls)
+	}
+}
+
+func TestProgressCoalescerWritesRepeatAfterDedupeWindow(t *testing.T) {
+	sink := &structuredProgressCapture{}
+	coalescer := NewProgressCoalescer(sink, ProgressCoalesceConfig{DedupeWindow: time.Millisecond}, nil)
+	if err := coalescer.Take(context.Background(), "job-1", 50, "render 4/8"); err != nil {
+		t.Fatalf("Take first: %v", err)
+	}
+	time.Sleep(5 * time.Millisecond)
+	if err := coalescer.Take(context.Background(), "job-1", 50, "render 4/8"); err != nil {
+		t.Fatalf("Take repeat: %v", err)
+	}
+	if sink.calls != 2 {
+		t.Fatalf("sink calls = %d, want the repeat written once the window expired", sink.calls)
+	}
+}
+
 func TestProgressCoalescerBufferedWritePreservesLatestActivityData(t *testing.T) {
 	sink := &structuredProgressCapture{}
 	coalescer := NewProgressCoalescer(sink, ProgressCoalesceConfig{Window: time.Second}, nil)

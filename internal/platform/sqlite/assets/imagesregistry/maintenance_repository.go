@@ -9,6 +9,7 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/ports"
+	storage "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite"
 )
 
 // MaintenanceRepositorySQLite implements the application-layer
@@ -38,7 +39,14 @@ func (r *MaintenanceRepositorySQLite) DeleteOldAPIRequests(ctx context.Context, 
 	return res.RowsAffected()
 }
 
-// WALCheckpoint executes a SQLite WAL checkpoint in the given mode.
+// ApplyRetention runs the shared retention plan against this repository's DB.
+// It is deliberately not part of ports.MaintenanceRepository: maintenance
+// discovers it through a narrow local interface, so the capability port stays
+// free of the storage retention types.
+func (r *MaintenanceRepositorySQLite) ApplyRetention(ctx context.Context, plan storage.RetentionPlan, dryRun bool) (*storage.RetentionResult, error) {
+	return storage.ApplyRetentionPlan(ctx, r.db, plan, dryRun, !dryRun)
+}
+
 // WALCheckpoint executes a SQLite WAL checkpoint in the given mode.
 // The caller is responsible for validating mode (PASSIVE, FULL, RESTART, TRUNCATE).
 func (r *MaintenanceRepositorySQLite) WALCheckpoint(ctx context.Context, mode string) error {

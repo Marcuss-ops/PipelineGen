@@ -9,6 +9,7 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets"
+	storage "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite"
 )
 
 // RunCleanup performs a full system cleanup.
@@ -73,7 +74,14 @@ func (s *Service) RunCleanup(ctx context.Context, deep bool, dryRun bool) (map[s
 		s.log.Debug("temp dir does not exist, skipping", zap.String("temp_dir", tempDir))
 	}
 
-	// 4. DB retention / WAL checkpoint / VACUUM
+	// 4. Shared retention plan: dead letters, completed outbox, progress
+	// events, job results/steps, run observability and media telemetry. It
+	// runs on dry-run too, because counting is the point of a dry-run.
+	if len(s.repos) > 0 {
+		s.runRetention(ctx, dryRun, results)
+	}
+
+	// 5. WAL checkpoint / VACUUM (and the historical api_requests path).
 	if len(s.repos) > 0 && !dryRun {
 		s.log.Info("Running database optimization and cleanup tasks")
 		for i, repo := range s.repos {
@@ -85,6 +93,34 @@ func (s *Service) RunCleanup(ctx context.Context, deep bool, dryRun bool) (map[s
 	}
 
 	return results, nil
+}
+
+// retentionApplier is the narrow capability-side view of the SQLite adapter.
+// Keeping it local avoids putting storage retention types in the asset port.
+type retentionApplier interface {
+	ApplyRetention(ctx context.Context, plan storage.RetentionPlan, dryRun bool) (*storage.RetentionResult, error)
+}
+
+// runRetention applies the shared plan to every repository/plane. A missing
+// table is reported as skipped by the plan, never as a failed cleanup.
+func (s *Service) runRetention(ctx context.Context, dryRun bool, results map[string]any) {
+	plan := storage.RetentionPlan{
+		Name: "system.cleanup",
+		Ops:  storage.DefaultRetentionOps(time.Now().UTC()),
+	}
+	for i, repo := range s.repos {
+		applier, ok := repo.(retentionApplier)
+		if !ok {
+			continue
+		}
+		res, err := applier.ApplyRetention(ctx, plan, dryRun)
+		if err != nil {
+			s.log.Warn("retention plan failed", zap.Int("db_index", i), zap.Error(err))
+			results[fmt.Sprintf("retention_db_%d_error", i)] = err.Error()
+			continue
+		}
+		results[fmt.Sprintf("retention_db_%d", i)] = res
+	}
 }
 
 // runDBOptimize runs retention + WAL checkpoint + VACUUM for a single repository.
