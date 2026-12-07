@@ -8,8 +8,8 @@ prodotto, non solo un flag)
 resta `DELIVERING` finché Drive non conferma. In più, sul ramo `optional`
 il composito faceva Master → Producer → Drive (ticket 08): 200–450 MB
 scaricati e ricaricati per una copia di cui il run non ha bisogno.
-**Stato:** IMPLEMENTATO in `c4fe57a93` (modalità) e nel commit di questa
-modifica (hop rimosso da `optional`); verifica live pendente.
+**Stato:** IMPLEMENTATO in `c4fe57a93` (modalità) e `dea7ff943` (hop rimosso
+da `optional`); verifica live pendente.
 **Decisione:** opzione 2 del ticket, campo payload
 `items[].output.delivery.drive: required|optional|none` (default `required`).
 La copia è sempre del Master quando il payload la chiede: l'host di render
@@ -97,7 +97,7 @@ solo punto per responsabilità:
 | 5 | `optional` non attende la copia Drive (ma attende un canale richiesto) | `TestDriveDeliveryOwnershipPinsWhoUploadsAndWhoWaits`, `TestPollRenderDoesNotWaitForTheDelivery`, `TestAttachFinalJobWaitsOnlyForWhatTheRunAskedFor` |
 | 6 | `delivery.drive` sconosciuto fallisce invece di scegliere | `TestParseDriveDeliveryModeRejectsUnknown`, `TestEnvelopeRejectsUnknownDriveDeliveryMode`, `TestEnvelopeRejectsNoneWithExplicitPublishFlag` |
 
-**Evidenza (commit `c4fe57a93` + questo commit):**
+**Evidenza (commit `c4fe57a93` + `dea7ff943`):**
 
 ```bash
 go test ./internal/kernel/script/ -run 'DriveDelivery' -count=1
