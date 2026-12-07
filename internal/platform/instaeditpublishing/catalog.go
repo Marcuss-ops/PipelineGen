@@ -2,9 +2,7 @@ package instaeditpublishing
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
-	"net/http"
 	"strings"
 )
 
@@ -40,19 +38,14 @@ func (c *Client) ResolveDestinationID(ctx context.Context, workspaceID int64, pl
 		return "", fmt.Errorf("channel_name is required")
 	}
 
-	path := fmt.Sprintf("/api/v1/publishing/targets?workspace_id=%d", workspaceID)
-	data, err := c.do(ctx, http.MethodGet, path, nil, "")
+	channels, err := c.fetchChannels(ctx, workspaceID)
 	if err != nil {
-		return "", fmt.Errorf("read InstaEdit publishing targets: %w", err)
-	}
-	var response targetsResponse
-	if err := json.Unmarshal(data, &response); err != nil {
-		return "", fmt.Errorf("decode InstaEdit publishing targets: %w", err)
+		return "", err
 	}
 
 	matches := make([]*channelTarget, 0, 1)
-	for i := range response.Channels {
-		channel := &response.Channels[i]
+	for i := range channels {
+		channel := &channels[i]
 		if strings.EqualFold(strings.TrimSpace(channel.ChannelName), name) {
 			matches = append(matches, channel)
 		}

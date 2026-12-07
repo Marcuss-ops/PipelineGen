@@ -118,6 +118,10 @@ type createPostResponse struct {
 		ID     int64  `json:"id"`
 		Status string `json:"status"`
 	} `json:"post,omitempty"`
+	// recovered marks a response rebuilt from the post an earlier attempt
+	// had already created after a 409 idempotency conflict. It is not on
+	// the wire.
+	recovered bool
 }
 
 func (r *createPostResponse) postID() int64 {

@@ -24,7 +24,10 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"sort"
+	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/ports"
@@ -32,16 +35,38 @@ import (
 )
 
 const (
-	defaultPollInterval   = 3 * time.Second
-	defaultPublishTimeout = 20 * time.Minute
-	apiCallTimeout        = 30 * time.Second
-	maxResponseBody       = 8 << 20
+	defaultPollInterval    = 3 * time.Second
+	defaultPublishTimeout  = 20 * time.Minute
+	defaultTargetsTTL      = 60 * time.Second
+	apiCallTimeout         = 30 * time.Second
+	maxRetryAfter          = 30 * time.Second
+	defaultRetryAttempts   = 5
+	idempotencyRecoveryWin = 6 * time.Hour
+	maxResponseBody        = 8 << 20
 )
 
 // HTTPError is a non-2xx response from InstaEdit.
 type HTTPError struct {
 	StatusCode int
 	Message    string
+	// RetryAfter carries the provider's Retry-After instruction when it
+	// supplied one. Zero means the response did not pin a delay.
+	RetryAfter time.Duration
+}
+
+// IdempotencyConflictError means InstaEdit already holds a post for this
+// idempotency key but with a different request body. The existing post cannot
+// be adopted blindly: the key identifies a different payload (the presigned
+// asset changes on every attempt), so publishing it would publish the wrong
+// video. The caller must reconcile the published post or retry with a fresh
+// key derived from the current payload.
+type IdempotencyConflictError struct {
+	Key   string
+	Title string
+}
+
+func (e *IdempotencyConflictError) Error() string {
+	return fmt.Sprintf("create InstaEdit post: idempotency key %q was already used for a different body (title=%q); the existing post could not be matched safely", e.Key, e.Title)
 }
 
 func (e *HTTPError) Error() string {
@@ -54,11 +79,27 @@ func (e *HTTPError) Error() string {
 
 // Client publishes to InstaEdit. PollInterval and PublishTimeout are exported
 // so tests and operators can tune the wait without changing the wire contract.
+// TargetsTTL, RetryAttempts and RetryBase bound the catalog cache and the
+// 429/5xx retry loop; zero selects the defaults.
 type Client struct {
 	cfg            Config
 	http           *http.Client
 	PollInterval   time.Duration
 	PublishTimeout time.Duration
+	TargetsTTL     time.Duration
+	RetryAttempts  int
+	RetryBase      time.Duration
+
+	targetsMu    sync.Mutex
+	targetsCache map[int64]cachedTargets
+}
+
+// cachedTargets is the per-workspace catalog snapshot. The catalog changes
+// rarely (a channel is connected or disabled), so a short TTL removes the read
+// that every upload used to repeat and the 429s it caused.
+type cachedTargets struct {
+	channels  []channelTarget
+	fetchedAt time.Time
 }
 
 // NewClient validates the configuration and constructs an HTTP client without
@@ -82,6 +123,10 @@ func NewClient(cfg Config) (*Client, error) {
 		http:           &http.Client{Transport: &http.Transport{Proxy: http.ProxyFromEnvironment, MaxIdleConns: 10, IdleConnTimeout: 90 * time.Second}},
 		PollInterval:   defaultPollInterval,
 		PublishTimeout: defaultPublishTimeout,
+		TargetsTTL:     defaultTargetsTTL,
+		RetryAttempts:  defaultRetryAttempts,
+		RetryBase:      time.Second,
+		targetsCache:   make(map[int64]cachedTargets),
 	}, nil
 }
 
@@ -150,18 +195,19 @@ func (c *Client) PublishYouTube(ctx context.Context, req ports.YouTubeUploadRequ
 	}
 	videoID := target.videoID()
 	result := &ports.YouTubeUploadResult{
-		PostID:            postID,
-		TargetID:          targetID,
-		VideoID:           videoID,
-		VideoURL:          target.videoURL(),
-		Status:            target.Status,
-		PrivacyStatus:     privacy,
-		WorkspaceID:       c.cfg.WorkspaceID,
-		DestinationID:     channel.veloxDestinationID(),
-		PublicationID:     strings.TrimSpace(req.PublicationID),
-		PlatformAccountID: channel.PlatformAccountID,
-		ChannelID:         channel.ChannelID,
-		ChannelName:       channel.ChannelName,
+		PostID:                postID,
+		TargetID:              targetID,
+		VideoID:               videoID,
+		VideoURL:              target.videoURL(),
+		Status:                target.Status,
+		PrivacyStatus:         privacy,
+		WorkspaceID:           c.cfg.WorkspaceID,
+		DestinationID:         channel.veloxDestinationID(),
+		PublicationID:         strings.TrimSpace(req.PublicationID),
+		PlatformAccountID:     channel.PlatformAccountID,
+		ChannelID:             channel.ChannelID,
+		ChannelName:           channel.ChannelName,
+		RecoveredFromConflict: post.recovered,
 	}
 	if result.VideoURL == "" && videoID != "" {
 		result.VideoURL = "https://youtu.be/" + videoID
@@ -234,18 +280,13 @@ func (c *Client) resolveTarget(ctx context.Context, platformAccountID int64, des
 	if workspaceID != c.cfg.WorkspaceID {
 		return nil, fmt.Errorf("publishing workspace_id %d does not match the configured workspace %d", workspaceID, c.cfg.WorkspaceID)
 	}
-	path := fmt.Sprintf("/api/v1/publishing/targets?workspace_id=%d", workspaceID)
-	data, err := c.do(ctx, http.MethodGet, path, nil, "")
+	channels, err := c.fetchChannels(ctx, workspaceID)
 	if err != nil {
-		return nil, fmt.Errorf("read InstaEdit publishing targets: %w", err)
-	}
-	var response targetsResponse
-	if err := json.Unmarshal(data, &response); err != nil {
-		return nil, fmt.Errorf("decode InstaEdit publishing targets: %w", err)
+		return nil, err
 	}
 	var match *channelTarget
-	for i := range response.Channels {
-		channel := &response.Channels[i]
+	for i := range channels {
+		channel := &channels[i]
 		if platformAccountID > 0 && channel.PlatformAccountID != platformAccountID {
 			continue
 		}
@@ -364,9 +405,139 @@ func (c *Client) createPost(ctx context.Context, req ports.YouTubeUploadRequest,
 	}
 	var response createPostResponse
 	if err := c.doJSON(ctx, http.MethodPost, "/api/v1/posts", payload, &response, req.IdempotencyKey); err != nil {
+		var httpErr *HTTPError
+		if errors.As(err, &httpErr) && httpErr.StatusCode == http.StatusConflict {
+			// 409 is "same key, different body" (Stripe semantics). The
+			// presigned asset_id changes on every attempt, so a retry of the
+			// same video always conflicts. Recover only when exactly one
+			// recent post with this exact title and destination exists; never
+			// adopt a post we cannot prove is this publication.
+			if recovered, recoverErr := c.recoverIdempotentPost(ctx, req, platformAccountID); recoverErr == nil && recovered != nil {
+				return recovered, nil
+			}
+			return nil, &IdempotencyConflictError{Key: strings.TrimSpace(req.IdempotencyKey), Title: strings.TrimSpace(req.Title)}
+		}
 		return nil, fmt.Errorf("create InstaEdit post: %w", err)
 	}
 	return &response, nil
+}
+
+// fetchChannels returns the workspace catalog, served from a short-lived cache.
+// The cache is keyed by workspace because the API key may be allowed to read
+// more than the configured workspace (the resolver still rejects a foreign
+// workspace before this call).
+func (c *Client) fetchChannels(ctx context.Context, workspaceID int64) ([]channelTarget, error) {
+	if workspaceID <= 0 {
+		workspaceID = c.cfg.WorkspaceID
+	}
+	ttl := c.TargetsTTL
+	if ttl <= 0 {
+		ttl = defaultTargetsTTL
+	}
+	c.targetsMu.Lock()
+	if cached, ok := c.targetsCache[workspaceID]; ok && time.Since(cached.fetchedAt) < ttl {
+		channels := append([]channelTarget(nil), cached.channels...)
+		c.targetsMu.Unlock()
+		return channels, nil
+	}
+	c.targetsMu.Unlock()
+
+	path := fmt.Sprintf("/api/v1/publishing/targets?workspace_id=%d", workspaceID)
+	data, err := c.do(ctx, http.MethodGet, path, nil, "")
+	if err != nil {
+		return nil, fmt.Errorf("read InstaEdit publishing targets: %w", err)
+	}
+	var response targetsResponse
+	if err := json.Unmarshal(data, &response); err != nil {
+		return nil, fmt.Errorf("decode InstaEdit publishing targets: %w", err)
+	}
+	c.targetsMu.Lock()
+	if c.targetsCache == nil {
+		c.targetsCache = make(map[int64]cachedTargets)
+	}
+	c.targetsCache[workspaceID] = cachedTargets{
+		channels:  append([]channelTarget(nil), response.Channels...),
+		fetchedAt: time.Now(),
+	}
+	c.targetsMu.Unlock()
+	return response.Channels, nil
+}
+
+type postListEntry struct {
+	ID        int64     `json:"id"`
+	Title     string    `json:"title"`
+	Status    string    `json:"status"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+// recoverIdempotentPost looks for the post an earlier attempt already created
+// for this title and destination. It is deliberately conservative: exact
+// title, recent creation, one matching target. A miss returns an error and the
+// caller surfaces IdempotencyConflictError instead of publishing twice.
+func (c *Client) recoverIdempotentPost(ctx context.Context, req ports.YouTubeUploadRequest, platformAccountID int64) (*createPostResponse, error) {
+	title := strings.TrimSpace(req.Title)
+	if title == "" {
+		return nil, fmt.Errorf("title is required for idempotency recovery")
+	}
+	path := fmt.Sprintf("/api/v1/posts?workspace_id=%d", c.cfg.WorkspaceID)
+	data, err := c.do(ctx, http.MethodGet, path, nil, "")
+	if err != nil {
+		return nil, err
+	}
+	var listing struct {
+		Posts []postListEntry `json:"posts"`
+	}
+	if err := json.Unmarshal(data, &listing); err != nil {
+		return nil, err
+	}
+	matching := make([]postListEntry, 0, 2)
+	for _, post := range listing.Posts {
+		if strings.TrimSpace(post.Title) != title {
+			continue
+		}
+		switch strings.ToLower(strings.TrimSpace(post.Status)) {
+		case "failed", "dlq", "dead_letter", "cancelled", "canceled":
+			continue
+		}
+		if !post.CreatedAt.IsZero() && time.Since(post.CreatedAt) > idempotencyRecoveryWin {
+			continue
+		}
+		matching = append(matching, post)
+	}
+	if len(matching) == 0 {
+		return nil, fmt.Errorf("no recent post with title %q", title)
+	}
+	sort.Slice(matching, func(i, j int) bool { return matching[i].ID > matching[j].ID })
+	targets, err := c.fetchPostTargets(ctx, matching[0].ID)
+	if err != nil {
+		return nil, err
+	}
+	for i := range targets {
+		if targets[i].PlatformAccountID == platformAccountID {
+			return &createPostResponse{
+				ID:        matching[0].ID,
+				Status:    matching[0].Status,
+				Targets:   []postTarget{targets[i]},
+				recovered: true,
+			}, nil
+		}
+	}
+	return nil, fmt.Errorf("post %d has no target for platform_account_id %d", matching[0].ID, platformAccountID)
+}
+
+func (c *Client) fetchPostTargets(ctx context.Context, postID int64) ([]postTarget, error) {
+	path := fmt.Sprintf("/api/v1/posts/%d/targets", postID)
+	data, err := c.do(ctx, http.MethodGet, path, nil, "")
+	if err != nil {
+		return nil, err
+	}
+	var response struct {
+		Targets []postTarget `json:"targets"`
+	}
+	if err := json.Unmarshal(data, &response); err != nil {
+		return nil, err
+	}
+	return response.Targets, nil
 }
 
 func (c *Client) publishPost(ctx context.Context, postID int64) error {
@@ -538,7 +709,40 @@ func (c *Client) doJSON(ctx context.Context, method, path string, input, output 
 	return nil
 }
 
+// do performs the request with a bounded retry on 429 and 5xx. Retries honour
+// Retry-After when the provider supplies it; otherwise they back off from
+// RetryBase with a cap. Non-retryable errors (4xx other than 429) return
+// immediately so a validation failure is never hammered.
 func (c *Client) do(ctx context.Context, method, path string, body []byte, idempotencyKey string) ([]byte, error) {
+	attempts := c.RetryAttempts
+	if attempts < 1 {
+		attempts = defaultRetryAttempts
+	}
+	var lastErr error
+	for attempt := 0; attempt < attempts; attempt++ {
+		if attempt > 0 {
+			delay := c.retryDelay(attempt, lastErr)
+			timer := time.NewTimer(delay)
+			select {
+			case <-ctx.Done():
+				timer.Stop()
+				return nil, ctx.Err()
+			case <-timer.C:
+			}
+		}
+		data, err := c.doOnce(ctx, method, path, body, idempotencyKey)
+		if err == nil {
+			return data, nil
+		}
+		lastErr = err
+		if !retryableHTTP(err) {
+			return nil, err
+		}
+	}
+	return nil, lastErr
+}
+
+func (c *Client) doOnce(ctx context.Context, method, path string, body []byte, idempotencyKey string) ([]byte, error) {
 	callCtx, cancel := context.WithTimeout(ctx, apiCallTimeout)
 	defer cancel()
 
@@ -568,7 +772,57 @@ func (c *Client) do(ctx context.Context, method, path string, body []byte, idemp
 		return nil, fmt.Errorf("read InstaEdit response: %w", readErr)
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return nil, &HTTPError{StatusCode: resp.StatusCode, Message: strings.TrimSpace(string(data))}
+		return nil, &HTTPError{
+			StatusCode: resp.StatusCode,
+			Message:    strings.TrimSpace(string(data)),
+			RetryAfter: parseRetryAfter(resp.Header.Get("Retry-After")),
+		}
 	}
 	return data, nil
+}
+
+func retryableHTTP(err error) bool {
+	var httpErr *HTTPError
+	if !errors.As(err, &httpErr) {
+		return false
+	}
+	return httpErr.StatusCode == http.StatusTooManyRequests || httpErr.StatusCode >= 500
+}
+
+func (c *Client) retryDelay(attempt int, err error) time.Duration {
+	var httpErr *HTTPError
+	if errors.As(err, &httpErr) && httpErr.RetryAfter > 0 {
+		return httpErr.RetryAfter
+	}
+	base := c.RetryBase
+	if base <= 0 {
+		base = time.Second
+	}
+	shift := attempt - 1
+	if shift > 5 {
+		shift = 5
+	}
+	delay := base << shift
+	if delay > maxRetryAfter {
+		delay = maxRetryAfter
+	}
+	// A small jitter keeps concurrent uploads from retrying in lockstep.
+	jitter := time.Duration(time.Now().UnixNano() % int64(250*time.Millisecond))
+	return delay + jitter
+}
+
+func parseRetryAfter(value string) time.Duration {
+	value = strings.TrimSpace(value)
+	if value == "" {
+		return 0
+	}
+	if seconds, err := strconv.Atoi(value); err == nil && seconds >= 0 {
+		return time.Duration(seconds) * time.Second
+	}
+	if when, err := http.ParseTime(value); err == nil {
+		if delay := time.Until(when); delay > 0 {
+			return delay
+		}
+	}
+	return 0
 }

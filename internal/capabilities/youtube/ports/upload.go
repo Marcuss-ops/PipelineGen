@@ -42,6 +42,10 @@ type YouTubeUploadResult struct {
 	PlatformAccountID int64  `json:"platform_account_id,omitempty"`
 	ChannelID         string `json:"channel_id,omitempty"`
 	ChannelName       string `json:"channel_name,omitempty"`
+	// RecoveredFromConflict is true when an earlier attempt had already
+	// created the post and this attempt adopted it after a 409 instead of
+	// creating a second one.
+	RecoveredFromConflict bool `json:"recovered_from_conflict,omitempty"`
 }
 
 // YouTubeUploadPublisher is the narrow port consumed by the youtube.upload job

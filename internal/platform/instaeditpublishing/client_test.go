@@ -5,6 +5,8 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -19,15 +21,21 @@ import (
 )
 
 type fakeInstaEdit struct {
-	mu             sync.Mutex
-	publishable    bool
-	finalStatus    string
-	presignCalls   int
-	uploadCalls    int
-	pollCalls      int
-	createBody     map[string]any
-	idempotencyKey string
-	uploadBody     string
+	mu                sync.Mutex
+	publishable       bool
+	finalStatus       string
+	presignCalls      int
+	presignAttempts   int
+	presignFailures   int
+	uploadCalls       int
+	pollCalls         int
+	targetsCalls      int
+	createConflict    bool
+	existingPostID    int64
+	existingPostTitle string
+	createBody        map[string]any
+	idempotencyKey    string
+	uploadBody        string
 }
 
 func newFakeInstaEdit(t *testing.T, publishable bool, finalStatus string) (*fakeInstaEdit, *httptest.Server) {
@@ -40,6 +48,9 @@ func newFakeInstaEdit(t *testing.T, publishable bool, finalStatus string) (*fake
 		if r.Method != http.MethodGet {
 			t.Errorf("targets method = %s", r.Method)
 		}
+		fake.mu.Lock()
+		fake.targetsCalls++
+		fake.mu.Unlock()
 		if got := r.Header.Get("Authorization"); got != "Bearer test-key" {
 			t.Errorf("authorization = %q", got)
 		}
@@ -70,6 +81,16 @@ func newFakeInstaEdit(t *testing.T, publishable bool, finalStatus string) (*fake
 		if r.Method != http.MethodPost {
 			t.Errorf("presign method = %s", r.Method)
 		}
+		fake.mu.Lock()
+		fake.presignAttempts++
+		if fake.presignFailures > 0 {
+			fake.presignFailures--
+			fake.mu.Unlock()
+			w.Header().Set("Retry-After", "0")
+			writeJSON(t, w, http.StatusTooManyRequests, map[string]string{"error": "rate limit exceeded"})
+			return
+		}
+		fake.mu.Unlock()
 		var body map[string]any
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			t.Errorf("decode presign: %v", err)
@@ -125,8 +146,29 @@ func newFakeInstaEdit(t *testing.T, publishable bool, finalStatus string) (*fake
 		writeJSON(t, w, http.StatusOK, map[string]any{"id": "asset-1"})
 	})
 	mux.HandleFunc("/api/v1/posts", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet {
+			fake.mu.Lock()
+			postID := fake.existingPostID
+			title := fake.existingPostTitle
+			fake.mu.Unlock()
+			posts := []any{}
+			if postID != 0 {
+				posts = append(posts, map[string]any{
+					"id": postID, "title": title, "status": "queued", "created_at": time.Now().UTC(),
+				})
+			}
+			writeJSON(t, w, http.StatusOK, map[string]any{"posts": posts})
+			return
+		}
 		if r.Method != http.MethodPost {
 			t.Errorf("posts method = %s", r.Method)
+		}
+		fake.mu.Lock()
+		conflict := fake.createConflict
+		fake.mu.Unlock()
+		if conflict {
+			writeJSON(t, w, http.StatusConflict, map[string]string{"error": "idempotency_key_conflict"})
+			return
 		}
 		var body map[string]any
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
@@ -138,7 +180,6 @@ func newFakeInstaEdit(t *testing.T, publishable bool, finalStatus string) (*fake
 		fake.createBody = body
 		fake.idempotencyKey = r.Header.Get("Idempotency-Key")
 		fake.mu.Unlock()
-		w.WriteHeader(http.StatusCreated)
 		writeJSON(t, w, http.StatusCreated, map[string]any{
 			"id":     77,
 			"status": "queued",
@@ -149,6 +190,17 @@ func newFakeInstaEdit(t *testing.T, publishable bool, finalStatus string) (*fake
 				"status":              "queued",
 			}},
 		})
+	})
+	mux.HandleFunc("/api/v1/posts/99/targets", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet {
+			t.Errorf("post targets method = %s", r.Method)
+		}
+		writeJSON(t, w, http.StatusOK, map[string]any{"targets": []any{map[string]any{
+			"id":                  88,
+			"post_id":             99,
+			"platform_account_id": 9,
+			"status":              "queued",
+		}}})
 	})
 	mux.HandleFunc("/api/v1/post-targets/88", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
@@ -379,6 +431,90 @@ func TestPublishYouTubeTargetFailure(t *testing.T) {
 	})
 	if err == nil || !strings.Contains(err.Error(), "failed") || !strings.Contains(err.Error(), "boom") {
 		t.Fatalf("error = %v, want failed/boom", err)
+	}
+}
+
+func TestTargetsCatalogIsCached(t *testing.T) {
+	fake, server := newFakeInstaEdit(t, true, "published")
+	client := testClient(t, server)
+	for i := 0; i < 2; i++ {
+		if _, err := client.PublishYouTube(context.Background(), ports.YouTubeUploadRequest{
+			PlatformAccountID: 9,
+			VideoPath:         testVideo(t),
+			Title:             "Titolo",
+			PrivacyStatus:     "private",
+			IdempotencyKey:    fmt.Sprintf("job-%d", i),
+		}); err != nil {
+			t.Fatalf("publish %d: %v", i, err)
+		}
+	}
+	fake.mu.Lock()
+	defer fake.mu.Unlock()
+	if fake.targetsCalls != 1 {
+		t.Fatalf("targets calls = %d, want 1 (catalog cached)", fake.targetsCalls)
+	}
+}
+
+func TestPublishRetriesRateLimit(t *testing.T) {
+	fake, server := newFakeInstaEdit(t, true, "published")
+	fake.presignFailures = 1
+	client := testClient(t, server)
+	client.RetryBase = time.Millisecond
+	result, err := client.PublishYouTube(context.Background(), ports.YouTubeUploadRequest{
+		PlatformAccountID: 9,
+		VideoPath:         testVideo(t),
+		Title:             "Titolo",
+		PrivacyStatus:     "private",
+		IdempotencyKey:    "job-retry",
+	})
+	if err != nil {
+		t.Fatalf("PublishYouTube after 429: %v", err)
+	}
+	if result.PostID != 77 {
+		t.Fatalf("post id = %d, want 77", result.PostID)
+	}
+	fake.mu.Lock()
+	defer fake.mu.Unlock()
+	if fake.presignAttempts != 2 || fake.presignCalls != 1 {
+		t.Fatalf("presign attempts/success = %d/%d, want 2/1", fake.presignAttempts, fake.presignCalls)
+	}
+}
+
+func TestPublishRecoversIdempotencyConflict(t *testing.T) {
+	fake, server := newFakeInstaEdit(t, true, "published")
+	fake.createConflict = true
+	fake.existingPostID = 99
+	fake.existingPostTitle = "Titolo"
+	client := testClient(t, server)
+	result, err := client.PublishYouTube(context.Background(), ports.YouTubeUploadRequest{
+		PlatformAccountID: 9,
+		VideoPath:         testVideo(t),
+		Title:             "Titolo",
+		PrivacyStatus:     "private",
+		IdempotencyKey:    "job-conflict",
+	})
+	if err != nil {
+		t.Fatalf("PublishYouTube after 409: %v", err)
+	}
+	if result.PostID != 99 || !result.RecoveredFromConflict {
+		t.Fatalf("result = %#v, want post 99 recovered", result)
+	}
+}
+
+func TestPublishIdempotencyConflictWithoutMatchingPostFails(t *testing.T) {
+	fake, server := newFakeInstaEdit(t, true, "published")
+	fake.createConflict = true
+	client := testClient(t, server)
+	_, err := client.PublishYouTube(context.Background(), ports.YouTubeUploadRequest{
+		PlatformAccountID: 9,
+		VideoPath:         testVideo(t),
+		Title:             "Titolo",
+		PrivacyStatus:     "private",
+		IdempotencyKey:    "job-conflict-miss",
+	})
+	var conflict *IdempotencyConflictError
+	if !errors.As(err, &conflict) {
+		t.Fatalf("error = %v, want IdempotencyConflictError", err)
 	}
 }
 
