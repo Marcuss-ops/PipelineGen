@@ -18,6 +18,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/finaljob"
 	runnerpolicy "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runner"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	"go.uber.org/zap"
 )
@@ -61,6 +62,16 @@ func (r *Runner) SetLogger(log *zap.Logger) {
 	if log != nil {
 		r.log = log
 	}
+}
+
+// SetSemanticCacheStore wires the optional persistent store for the pure
+// NER/phrase cache. Nil keeps the cache process-local; a store error is a miss,
+// never a failed run.
+func (r *Runner) SetSemanticCacheStore(store vidrush.SemanticCacheStore) {
+	if r == nil || r.semanticCache == nil {
+		return
+	}
+	r.semanticCache.SetStore(store)
 }
 
 // SetOverlayCanvas wires the target render canvas for the derived

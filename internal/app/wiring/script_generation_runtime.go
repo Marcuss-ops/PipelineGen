@@ -18,6 +18,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/rustexec"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/renderinggen"
+	sqlitesemanticcache "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/semanticcache"
 	"go.uber.org/zap"
 )
 
@@ -240,6 +241,19 @@ func BuildScriptGenerationRuntime(cfg *config.Config, root *ComposeRoot, runRepo
 	// reuse) was invisible in production logs while the same code logged
 	// normally in tests. Nil-safe.
 	runner.SetLogger(log)
+	// The semantic cache is an optimization, never a correctness boundary: a
+	// missing table or a failed write degrades to the process-local cache and
+	// must not fail composition.
+	if root.CacheDB != nil && root.CacheDB.DB != nil {
+		if store, err := sqlitesemanticcache.New(root.CacheDB.DB); err != nil {
+			log.Warn("semantic cache: persistent store unavailable; using process-local cache", zap.Error(err))
+		} else {
+			runner.SetSemanticCacheStore(store)
+			log.Info("semantic cache: persistent store wired", zap.String("table", "semantic_cache_entries"))
+		}
+	} else {
+		log.Warn("semantic cache: cache database not wired; using process-local cache")
+	}
 	// The local join is a delivery artifact, not a renderer experiment: pin the
 	// certified lane instead of inheriting a user-facing NVENC policy. The
 	// assembler rejects any other policy anyway; wiring the right one here keeps

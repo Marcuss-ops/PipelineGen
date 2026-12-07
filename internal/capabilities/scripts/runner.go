@@ -57,10 +57,13 @@ type Runner struct {
 	vidRushTiming       VidRushTimingRecorder
 	// jobStageSink mirrors durable run stages into job_stage_status rows of
 	// the single-item job; jobStages maps runID -> open job stage state.
-	jobStageSink      job.JobStageStatusStore
-	jobProgressSink   JobProgressSink
-	jobStages         sync.Map
-	vidRushPipeline   *VidRushPipeline
+	jobStageSink    job.JobStageStatusStore
+	jobProgressSink JobProgressSink
+	jobStages       sync.Map
+	vidRushPipeline *VidRushPipeline
+	// semanticCache deduplicates the pure VisualNER and phrase-selection
+	// calls across scenes and retries served by this long-lived Runner.
+	semanticCache     *vidrush.SemanticCache
 	phraseAligner     contract.PhraseAligner
 	localizedIdentity LocalizedIdentityMatcher
 	finalJobSubmitter FinalJobSubmitter
@@ -249,6 +252,7 @@ func NewRunner(
 		voiceoverGen:             voiceoverGen,
 		recorder:                 noopExecutionRecorder{},
 		vidRushRegistry:          vidrush.NewWiringRegistry(),
+		semanticCache:            vidrush.NewSemanticCache(0, 0),
 		ttsConcurrency:           DefaultTTSConcurrency,
 		nlpConcurrency:           DefaultNLPConcurrency,
 		translationConcurrency:   DefaultTranslationConcurrency,
@@ -274,7 +278,13 @@ func (r *Runner) beginVidRush(ctx context.Context, runID string, req contract.Ge
 	// compiles a SceneIR (immutable identity), extracts source-grounded
 	// entities via VisualNER, resolves candidates LOCAL FIRST via
 	// stockintelligence, ranks via MediaSampler, and certifies via MediaCert.
-	enricher, err := NewSceneIRSegmentEnricher(p.NERPort, p.PhraseSelector)
+	nerPort := p.NERPort
+	phraseSelector := p.PhraseSelector
+	if r.semanticCache != nil {
+		nerPort = r.semanticCache.WrapNER(nerPort)
+		phraseSelector = r.semanticCache.WrapPhraseSelector(phraseSelector)
+	}
+	enricher, err := NewSceneIRSegmentEnricher(nerPort, phraseSelector)
 	if err != nil {
 		return nil, fmt.Errorf("vidrush pipeline: %w", err)
 	}

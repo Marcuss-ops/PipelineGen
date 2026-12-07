@@ -116,5 +116,9 @@ func TestRunner_ConcurrentRuns_IsolateVidRushWiring(t *testing.T) {
 		assert.Equal(t, RunStatusCompleted, final.Status,
 			"run %s must complete with isolated VidRush wiring (failure: %s)", runID, final.ErrorMessage)
 	}
-	assert.Equal(t, 6, enricher.callCount(), "3 scenes per run, each enriched exactly once across both runs")
+	// Both runs execute the same three scene texts, and the Runner's shared
+	// semantic cache serves each unique text once. The backend is therefore
+	// called three times, not six; each run still completes with its own
+	// result. Double enrichment would still show up as six calls.
+	assert.Equal(t, 3, enricher.callCount(), "identical scene text is enriched once by the shared pure cache")
 }

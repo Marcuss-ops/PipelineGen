@@ -44,6 +44,9 @@ func cacheTableAllowlist() map[string]bool {
 		"render_attempt_analytics",
 		"research_cache",
 		"schema_migrations",
+		// Persistent semantic cache (migration 310): rebuildable NER/phrase
+		// entries for scene_analysis.
+		"semantic_cache_entries",
 		"semantic_plan_cache",
 		"stock_source_cache",
 		"transcript_cache",

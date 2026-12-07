@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediacert"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -366,11 +367,26 @@ func (c *VidRushIncrementalCoordinator) enrichSegment(ctx context.Context, scene
 	// boundary. Each enrichment is recorded as an nlp.extract operation on
 	// the canonical Run clock, so fan-out reports expose calls / accumulated
 	// work / max call separate from the run wall time.
+	// The probe is per-scene: it tells the observation whether this scene was
+	// served from the memory/persistent cache, without mixing concurrent scenes.
+	probeCtx, probe := vidrush.WithCacheProbe(ctx)
 	var out scriptpkg.VidRushSegmentResult
-	if err := kernobs.MeasureOperation(ctx, kernobs.OperationInfo{
+	if err := kernobs.MeasureOperation(probeCtx, kernobs.OperationInfo{
 		Stage:     StageSceneAnalysis,
 		Component: kernobs.ComponentNLP,
 		Operation: kernobs.OperationExtract,
+		OnRecord: func(op *kernobs.OperationReport) {
+			if probe.Hit() {
+				op.CacheHit = true
+				if probe.StoreHit() {
+					op.CacheStatus = "store_hit"
+				} else {
+					op.CacheStatus = "hit"
+				}
+				return
+			}
+			op.CacheStatus = "miss"
+		},
 	}, func(opCtx context.Context) error {
 		var enrichErr error
 		out, enrichErr = c.enricher.Enrich(opCtx, c.plan, scene)

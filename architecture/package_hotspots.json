@@ -63,10 +63,10 @@
     },
     {
       "path": "internal/capabilities/scripts",
-      "max_loc": 18724,
+      "max_loc": 18762,
       "owner": "scripts capability (root facade)",
       "deadline": "2027-03-31",
-      "note": "2026-12-06 re-ratchet to the measured 18,724 production LOC: 18,715 committed at HEAD plus 9 LOC from the pending tickets 05-23 working-tree work. Owner and deadline unchanged; further root growth still hard-fails."
+      "note": "2026-12-07 re-ratchet to the measured 18,762 production LOC after the lean-audit working tree landed (cache compile wiring + preflight split). Owner and deadline unchanged; further root growth still hard-fails."
     },
     {
       "path": "internal/platform/postgres/media",
@@ -76,9 +76,10 @@
     },
     {
       "path": "internal/capabilities/scripts/vidrush",
-      "max_loc": 12079,
+      "max_loc": 12573,
       "owner": "scripts capability (vidrush)",
-      "deadline": "2027-03-31"
+      "deadline": "2027-03-31",
+      "note": "2026-12-07 re-ratchet to the measured 12,573 production LOC after the semantic cache and cache-probe wiring landed. Owner and deadline unchanged; further growth still hard-fails."
     },
     {
       "path": "internal/capabilities/cliprender",

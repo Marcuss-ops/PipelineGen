@@ -55,6 +55,7 @@ var (
 		"render_attempt_analytics",
 		"research_cache",
 		"schema_migrations",
+		"semantic_cache_entries",
 		"semantic_plan_cache",
 		"stock_source_cache",
 		"transcript_cache",
