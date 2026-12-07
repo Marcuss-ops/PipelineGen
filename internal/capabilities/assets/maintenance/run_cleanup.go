@@ -75,8 +75,9 @@ func (s *Service) RunCleanup(ctx context.Context, deep bool, dryRun bool) (map[s
 	}
 
 	// 4. Shared retention plan: dead letters, completed outbox, progress
-	// events, job results/steps, run observability and media telemetry. It
-	// runs on dry-run too, because counting is the point of a dry-run.
+	// events, job results/steps, run observability, media telemetry and the
+	// semantic cache. It runs on dry-run too, because counting is the point
+	// of a dry-run.
 	if len(s.repos) > 0 {
 		s.runRetention(ctx, dryRun, results)
 	}

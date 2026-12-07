@@ -96,8 +96,10 @@ func BuildMaintBundle(ctx context.Context, cfg *config.Config, dbs *Databases, l
 	// One repository per writable SQLite plane: the shared retention plan
 	// skips tables a plane does not own. Deduplicate by handle because a
 	// deployment without the split jobs DB can point two names at one file.
-	maintRepos := make([]assets.MaintenanceRepository, 0, 3)
-	seenDBs := make(map[*sql.DB]bool, 3)
+	// The cache plane is included because semantic_cache_entries grows with
+	// every scene analysis and its only reclaimer is this plan.
+	maintRepos := make([]assets.MaintenanceRepository, 0, 4)
+	seenDBs := make(map[*sql.DB]bool, 4)
 	addMaintRepo := func(db *sql.DB) {
 		if db == nil || seenDBs[db] {
 			return
@@ -113,6 +115,9 @@ func BuildMaintBundle(ctx context.Context, cfg *config.Config, dbs *Databases, l
 	}
 	if dbs.Logs != nil {
 		addMaintRepo(dbs.Logs.DB)
+	}
+	if dbs.Cache != nil {
+		addMaintRepo(dbs.Cache.DB)
 	}
 	maintenanceSvc := maintenance.NewService(cfg, log,
 		search.AssetIndexService, search.AssetTreeService, deletionSvc,
