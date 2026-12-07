@@ -13,6 +13,7 @@ contengono copie di ticket e non vanno citati.
 | Area | Indice | Stato |
 |---|---|---|
 | Audit Lean 2026-12-07 | [audit-lean-20261207/00-INDEX.md](audit-lean-20261207/00-INDEX.md) | 1 chiuso (13 con commit `9ef3f0231`, più 09 WONTFIX) + 4 committati e attivi sul Producer (01 `f8a209bfe`, 02 `62106c09d`, 04 `46ff765e1`, speed-wave 08 `22ee66ac2`/BrainRust `1a590d9`) + 2 committati non distribuiti (10 `f23690b83`, 16 `622e0a873`), 3 parziali (07, 11, 12), 5 aperti e 15 in verifica |
+| Audit Lean 180 domande 2026-12-07 | [audit-lean-180-20261207/00-INDEX.md](audit-lean-180-20261207/00-INDEX.md) | 7 ticket da misure live del 7/12. Eseguiti il 7/12 18:40–19:10: **01** P0 `location_kind` corretto e distribuito, **03** failure persistita su ctx cancellato, **04 CHIUSO** (450 dead letter replay + 217 immagini riparate + 85 indicizzate), **05 CHIUSO** (12.810 embedding `DELETED` potati), **06** receipt `remote_final_job` proiettato in operation. Restano aperti **02** (TTS 907 s, richiede provider simulato) e **07** (482 file Drive, decisione operativa irreversibile); prove live su run nuova pendenti per 01/03/06 |
 | Produzioni 2026-12-06 | [produzioni-20261206/00-INDEX.md](produzioni-20261206/00-INDEX.md) | 03 e 05–27 chiusi nel repo e distribuiti su Master 51 / Worker 57 (`71e2936b`, `1f39a3f5`); 21 chiuso e verificato live sul binario `9d3db8485` (installato 11:51Z) |
 | Drive → locale 2026-12-07 | [drive-locale-20261207/00-INDEX.md](drive-locale-20261207/00-INDEX.md) | 01–04 implementati in `cbd857251` (non distribuiti): policy autorevole sulle immagini entità, indice `drive_id → sha256` per le clip, snapshot TTL del pool stock con marker cross-process, clip VidRush intermedie, GC che tiene le cache mentre un run è vivo. 05 implementato in `c4fe57a93` e completato in `dea7ff943`: `output.delivery.drive: required\|optional\|none` (default `required`; `optional` consegna dal Master senza attesa e senza far rientrare il composito sul Producer, `none` non consegna). Verifiche: `make verify-main` verde; restano le misure live |
 | RenderingGen latenza | `../../../RenderingGen/docs/tickets/pipeline-latency-2026-12-05/` | RG-LAT-01 chiuso (`8c1d5b9` + benchmark di crossover); RG-LAT-02/03 implementati offline, replay live aperto |
@@ -21,6 +22,13 @@ contengono copie di ticket e non vanno citati.
 
 **Piano operativo:** [audit-lean-20261207/PIANO-COMPLETAMENTO.md](audit-lean-20261207/PIANO-COMPLETAMENTO.md)
 — per ogni ticket: come risolverlo, come completarlo, verifica, dipendenze e stima.
+
+**Audit a 180 domande (7/12):** [audit-lean-180-20261207/00-INDEX.md](audit-lean-180-20261207/00-INDEX.md)
+— nuovo giro *evidence-based* dopo l'audit a 8 categorie: ogni ticket nasce da una misura
+sui DB live o dal codice citato, non da una lettura dei ticket precedenti. Il **01** (perdita
+attiva di immagini) è corretto e distribuito; la prova end-to-end richiede una run nuova.
+**04** e **05** sono chiusi con verifica live sui DB.
+
 
 ## Aperti e parziali (audit 2026-12-07)
 

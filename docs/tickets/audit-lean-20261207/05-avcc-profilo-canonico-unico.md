@@ -5,8 +5,12 @@
 **Area:** `refactored/internal/platform/media/finaljob/segment_prepare.go`
 **Impatto:** 47,3% delle finestre di r17b ri-encodate in
 `PUBLISHING_DOCUMENTS`; 175,3 s di encode somma su una run da 401 s.
-**Stato:** APERTO — non eseguito: richiede normalizzazione cross-repo (Chronon3d/RenderingGen), asset reali e una run di verifica.
+**Stato:** APERTO — il rifiuto nel preflight è implementato e verificato; restano
+la metrica con alert e la run di certificazione (`encode=0`) su asset reali.
+Vedi «Stato al 2026-12-07» in fondo: i tre produttori erano già pinnati, quindi
+il fix non era una normalizzazione da scrivere ma un rifiuto da attivare.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
+**Profilo di riferimento:** [docs/operations/canonical-video-profile.md](../../operations/canonical-video-profile.md).
 
 ## Sintomo
 
@@ -70,3 +74,58 @@ configurazione del decoder.
 - Confronto `segment_prep.windows` prima/dopo su un payload identico.
 - `ffprobe -show_streams` sui clip sorgente: stesso `profile`, `level`,
   `extradata` del riferimento.
+
+## Stato al 2026-12-07 (verifica sul codice, non sui ticket)
+
+**Criterio 1 — profilo documentato: FATTO.**
+[`docs/operations/canonical-video-profile.md`](../../operations/canonical-video-profile.md)
+fissa i valori (High 4.0, `yuv420p`, GOP 48 chiuso/fisso, bf=0, refs=1,
+colore tv/bt709, 1/90000), l'identità byte
+(`7201ce80…ae5a`) e il limite fisico che il ticket non nominava: **un encoder
+GPU non può emettere i byte SPS/PPS di libx264**, quindi «un unico `avcC`» può
+significare solo una lane per piano più l'identità negoziata per handoff. La
+costante globale applicata a ogni sorgente è la causa del difetto del
+2026-12-03, non la sua cura.
+
+**Criterio 2 — applicato alla fonte: GIÀ PRESENTE, nessuna modifica necessaria.**
+La verifica sul codice trova i tre produttori già pinnati:
+
+| Produttore | Evidenza |
+|---|---|
+| Chronon3d | `Chronon3d/src/media/video/encode/native_av_sink.cpp`: `gop_size` dalla stessa autorità di cadenza (48), `max_b_frames=0`, `AV_CODEC_FLAG_CLOSED_GOP`, High/4.0, `refs=1`, bt709; lane canonica con preset/CRF/`x264-params` e `verify_canonical_extradata` che **rifiuta di aprire** la sessione se l'`avcC` emesso non è quello certificato (riga 447); su NVENC `weighted_pred=1` |
+| RenderingGen | `renderinggen/internal/media/profile.go` (`canonicalAssemblyCodecConfigSHA256`, `VELOX_OVERLAY_VIDEO_ONLY_V3` pinnato su avcC + 1/90000) e `processor/canonical_encode.go` (pass di canonicalizzazione nel `FinalizeJob`); allowlist `native_avcc_sha256` per le identità NVENC misurate; mirror test `overlay_v3_pipelinegen_mirror_test.go` |
+| Stock | `cmd/admin/internal/drive/ingest_stock_folder.go` (`-normalize`) + `internal/platform/media/assemblyready` (`ProbeVideo`, `NormalizeVerified`, sonda GOP/chiusura) + `index-drive-clip` |
+
+**Criterio 3 — preflight fail-closed: FATTO per le sorgenti dichiarate.**
+`HandlerGenerate.preflightStockCheck` ora **rifiuta** (422) sia
+`extradata_sha256` assente sia un'identità diversa dalla canonica; la frase
+nomina il file e il comando di rimedio (`admin ingest-stock-folder` /
+`index-drive-clip`). Prima era un warning: la riga indicizzata senza misura
+passava il preflight e diventava una ricodifica o un rifiuto a fine run. Il pool
+stock era già coperto (`handler_stock_pool.go`, `NotAssemblyReady`). Test:
+`TestScriptPreflightRejectsStockWithoutMeasuredExtradata`,
+`TestScriptPreflightRejectsIncompatibleStockExtradata`.
+Il **piano compilato** resta `deferred` per costruzione (nasce dopo testo e audio
+certificato) e viene verificato dal dry-run di hand-off.
+
+**Criterio 4 — metrica e alert: NON FATTO.** `finaljob_encode_reason_total` e la
+soglia 5% non esistono. Nota misurata: `finalJobCopyMissReason` controlla
+l'identità di decoder **prima** di contratto e GOP, e
+`NegotiateVideoSegmentIdentity` restituisce la lane canonica **senza registrare
+il veto**: il `35/35 source_decoder_configuration` di r17b non distingue «avcC
+davvero diverso» da «la negoziazione ha rinunciato per un altro fatto». Finché
+manca quel dato, la metrica non sarebbe interpretabile.
+
+**Criterio 5 — test con fixture non canonica: PARZIALE.** Coperto il rifiuto nel
+preflight (fixture con `fee62853…`); non esiste ancora un test che, su un piano,
+pretenda la normalizzazione invece dell'encode, perché il piano non esiste in
+quel punto del flusso.
+
+**Residuo per chiudere:**
+
+- una run tipo r17b con `encode=0` e `cache+copy=74/74` (richiede asset reali e
+  accesso ai worker);
+- il veto della negoziazione nel receipt, prerequisito dell'alert;
+- la riga di catalogo per file indicizzati prima dell'audit: senza
+  `video_extradata_sha256` ora il preflight li **rifiuta**, quindi vanno
+  re-indicizzati prima della prossima run stock.

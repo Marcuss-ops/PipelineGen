@@ -53,7 +53,7 @@ regredire.
 
 | # | Ticket | Stato | Prova |
 |---|---|---|---|
-| 01 | immagini entità | **RISOLTO** (`cbd857251` + live `9c79a502`: 0 `drive_publish`) | policy `deliverables` autorevole sul flag; `go test -run 'ArtifactRequireDrive' ./internal/app/modules/vidrush/` |
+| 01 | immagini entità | **sync eliminato + archivio ASINCRONO implementato**; live dell'archivio ancora da fare (vedi «seconda chiusura» del ticket) | 0 `drive_publish` live `9c79a502`; enqueue transazionale `image.drive_delivery.requested` + GC protetto; `go test -run 'BuildImageArchive|Acquire|SweepGCFiles|CmdGCRefuses' ./internal/app/modules/vidrush/ ./cmd/velox/` |
 | 02 | doppio download clip | **RISOLTO** (`cbd857251` + live `9c79a502`: 0 rami `drive_download`) | indice `drive_file_id → sha256`, un solo store e GC che tiene la cache mentre un run è vivo; `go test -run 'CanonicalAssetMaterializer' ./internal/platform/drive/` + `go test -run 'TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive' ./cmd/velox/` |
 | 03 | listing pool stock | implementato; **live non provato** (nessun listing nella run) | snapshot TTL 10 min, `InvalidateStockListing` e marker su disco per l'ingest cross-process; `go test -run 'ListFilesRecursive' ./internal/platform/drive/` |
 | 04 | clip VidRush intermediate | implementato | `artifactRequireDrive` per tutte le famiglie; `go test -run 'IntermediateArtifactMetadata' ./internal/app/modules/vidrush/` |

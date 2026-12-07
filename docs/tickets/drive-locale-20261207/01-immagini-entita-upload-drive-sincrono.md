@@ -134,3 +134,98 @@ Cosa coprono i test e cosa no:
 
 Nota residua: finché la run live non è fatta, il ticket resta implementato e
 non `RISOLTO` (regola di chiusura dell'indice).
+
+## Aggiornamento 2026-12-07 (seconda chiusura) — l'archivio asincrono esiste
+
+**Stato: RIAPERTO e completato nel codice — manca solo la run live.**
+
+L'eliminazione dell'upload sincrono da sola non soddisfa il requisito di
+prodotto: senza archivio, la copia permanente di un'immagine acquisita è il CAS
+locale, cioè scratch rigenerabile. Questo aggiornamento aggiunge il pezzo
+mancante **senza rimettere Drive nel critical path di `script.generate`**.
+
+### Contratto implementato
+
+```
+BEGIN  (stessa transazione della riga canonica)
+  UPSERT media_assets                -> identità = CAS (sha256), nessun drive_file_id
+  INSERT outbox_events               -> image.drive_delivery.requested
+COMMIT
+        |
+        v
+media outbox worker (PostgreSQL)     -> upload Drive + projection drive_file_id
+```
+
+- **Outbox persistente e idempotente.** L'intento è un evento
+  `image.drive_delivery.requested` scritto nella stessa transazione dell'asset.
+  La chiave è `image-drive-archive:<sha256>:<entity-slug>`: un retry, un
+  replay o una seconda run sugli stessi byte collassano sulla riga esistente
+  (`ON CONFLICT(event_key) DO NOTHING`), non su un secondo file Drive.
+- **Persistenza del Drive file id.** Il worker scrive `drive_file_id`,
+  `drive_link`, `download_link` e `metadata_json.delivery_status` sulla riga
+  immagine già esistente; nessuna nuova autorità di catalogo.
+- **Stato separato.** L'avanzamento dell'archivio vive sulla riga
+  immagine; lo stato del job video non lo legge e non lo attende.
+- **Ripartenza.** L'evento sopravvive al restart del Producer: è il worker
+  (lease + backoff + dead-letter) a drenarlo, non un goroutine.
+- **Deduplicazione SHA-256.** Il finalizer continua a riusare per content
+  address PRIMA dell'archivio; l'evento deduplica per (sha256, cartella).
+- **Compatibilità.** Un'immagine già su Drive (riga legacy o policy `all`)
+  non accoda nulla: `published.Location.Provider == "drive"` e il riuso per
+  content address la fermano prima.
+- **Rollback.** `PIPELINE_ARTIFACT_DRIVE_POLICY=all` riporta l'upload nel path
+  sincrono; nessuna migrazione di schema.
+
+### File
+
+| File | Ruolo |
+|---|---|
+| `internal/app/modules/vidrush/drive_archive.go` | intento d'archivio, porta outbox, adattatore PostgreSQL, chiave di dedup |
+| `internal/app/modules/vidrush/vidrush_materialization.go` | enqueue nella transazione di finalize; CAS condiviso con il provider |
+| `internal/app/modules/vidrush/image_recovery.go` | risoluzione local-first CAS → Drive → Internet |
+| `internal/capabilities/images/delivery_outbox.go` | `destination_subpath` nel payload; `ImageDriveArchiveEventKey` |
+| `internal/platform/postgres/media/image_reader.go` | riuso immagine per `media_type` + (drive_link OR local_path) |
+| `internal/platform/postgres/media/mutations.go` | projection Drive per righe `source=<provider>` (media_type = image) |
+| `internal/platform/postgres/media/committer.go` | `drive_file_id` solo da una location Drive (mai dal content hash) |
+| `internal/platform/postgres/mediaops/archive_protection.go` | indirizzi di contenuto non archiviati (lettura operativa, accanto alla retention) |
+| `internal/kernel/asset/commit_types.go` | `LocationCommit.IsDrive()`: solo una location Drive possiede `drive_file_id` |
+| `internal/kernel/event/identities.go` | letterale canonico `image.drive_delivery.requested` (SSOT, re-export nei consumer) |
+| `cmd/velox/gc.go`, `cmd/velox/gc_cas_protection.go` | `--include-cas` salta ciò che non è archiviato e si ferma se non può saperlo |
+
+### Due difetti trovati mentre si implementava
+
+1. **`drive_file_id` conteneva lo SHA-256.** Dalla riga 01 dell'eliminazione
+   sincrona, `finalization.ObjectStoreLocation` mette il content address in
+   `AssetLocation.FileID` (corretto per un manifest) e
+   `primaryDriveFileID` proiettava *qualunque* `ExternalID` nella colonna
+   Drive. Ogni immagine intermedia risultava quindi "già su Drive" pur non
+   essendolo. Ora la colonna accetta solo una location con provider `drive`.
+2. **Il riuso non poteva vedere le immagini entità.** `ListImagesBySubject`
+   filtrava `source = 'image'` (che è il *provider* di ingestione, non il tipo
+   media) e richiedeva un `drive_link`: proprio le righe prodotte da questa
+   wave erano invisibili, quindi una run calda riscaricava dalla rete. Ora il
+   filtro è `media_type = 'image'` e basta un locator locale **o** remoto.
+
+### Criteri di accettazione — stato
+
+| # | Criterio | Stato |
+|---|---|---|
+| 1 | 0 `drive_publish` su run a freddo | **provato live** nella run `9c79a502` (307 finalizzazioni, 0 upload) |
+| 2 | overlay da `LocalPath`/Objectstore, niente 422 | invariato nel codice; live già osservato |
+| 3 | riuso per SHA-256 nel catalogo | **corretto** in questa chiusura (il filtro `source` lo rendeva impossibile per le immagini entità); unit test sul lettore solo con PostgreSQL |
+| 4 | policy `all` = comportamento storico | coperto da `TestArtifactRequireDriveHonoursFamilyAndDeploymentPolicy` |
+| 5 | archivio Drive asincrono persistente e idempotente | **implementato**: `TestBuildImageArchiveEventQueuesOneIntentPerContentAddress` (80 immagini → 60 intenti), `TestImageDriveArchiveEventKeyIsStableAcrossRetries` |
+| 6 | `drive_file_id` persistito dopo conferma upload | **implementato**: handler esistente + projection corretta per `media_type='image'` |
+| 7 | GC non cancella immagini non archiviate | **implementato**: `TestSweepGCFilesKeepsProtectedContentAddresses`, `TestCmdGCRefusesToSweepCASWithoutArchiveProtection` |
+| 8 | recupero CAS svuotato senza nuova ricerca Internet | **implementato** CAS → Drive → Internet: `TestAcquireRecoversArchivedBytesFromDriveBeforeTheInternet`; manca la prova live con CAS svuotato |
+
+### Prova live ancora necessaria (regola di chiusura dell'indice)
+
+1. run `script.generate` con **≥80 immagini entità** e `PIPELINE_ARTIFACT_DRIVE_POLICY=deliverables`:
+   `run_operation_observations` resta a **0** `drive_publish` **e** il worker
+   media porta a `completed` N eventi `image.drive_delivery.requested`;
+2. rerun identico: **0** nuovi eventi (chiavi già presenti) e **0** download;
+3. test controllato con CAS svuotato: le immagini si recuperano da Drive, il
+   journal non mostra ricerche Internet né nuovi acquire di rete.
+
+Nessun ticket dichiara chiuso questo intervento sulla sola base del codice.

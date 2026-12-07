@@ -82,6 +82,10 @@ composite, so one delivery plan serves every destination. They are owned by
 | `publication_metadata.tags` | ≤ 500 characters in total, blanks trimmed. |
 | orphan metadata | `publication_metadata` without at least one target is rejected. |
 
+What the Master can and cannot forward today — and which M2M endpoints are
+missing for inventory, calendar, covers and metadata edits — is mapped in
+[`social-publishing-m2m-surface.md`](social-publishing-m2m-surface.md).
+
 The Google Drive copy stays a separate opt-in: `items[].output.publish_final_video_to_drive`.
 When both are set, the handoff builds **one** delivery plan (Drive plus one entry
 per channel) and the Master delivers each destination independently. The run
