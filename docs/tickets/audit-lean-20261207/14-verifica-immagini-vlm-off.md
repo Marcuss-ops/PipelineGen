@@ -5,7 +5,9 @@
 **Area:** `refactored/internal/capabilities/scripts/vidrush/entity_image_resolver.go`
 **Impatto:** nessuna verifica visiva nel percorso di serving; il punteggio
 0,75 è una soglia, non una misura.
-**Stato:** APERTO — non eseguito: richiede una coda di verifica offline e un modello di embedding.
+**Stato:** RINVIATO (2026-12-07) — non implementato di proposito: richiede una
+decisione di prodotto/ML (modello di embedding e immagini di riferimento) e una
+coda offline che oggi non esistono. Vedi “Perché resta com'è”.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 
 ## Sintomo
@@ -56,11 +58,44 @@ come "non verificata" nell'output.
 5. **Test**: un'immagine di una persona diversa ma con nome nel filename non
    deve essere marcata `verified`.
 
+## Perché resta com'è (2026-12-07)
+
+Il comportamento è **dichiarato e pinnato**, non un bug nascosto: il test
+`entity_image_optional_vlm_test.go` verifica il 0,75 e il commento nel resolver
+spiega che il VLM (~20 s/candidato) è escluso dal percorso sincrono. Non è una
+verifica visiva mancata per distrazione: è il compromesso scelto per non
+bloccare il serving.
+
+Un fix corretto richiede tre cose che **oggi non esistono e non sono decise**:
+
+1. un modello di embedding (ArcFace o simile) e un'immagine di riferimento per
+   ogni entità;
+2. una coda offline `image.verify` con storage e retry propri;
+3. un contratto di output `image_verification: verified|unverified|rejected`,
+   che cambia il risultato e i report consumati a valle.
+
+Senza queste tre, “implementare il ticket” significherebbe scegliere un modello
+a caso, scrivere una coda che nessuno esegue e cambiare la selezione immagini
+di tutti i video senza una misura. Sarebbe codice non validato che sembra
+chiuso: esattamente il lavoro inutile da evitare. Per questo il ticket resta
+aperto come **decisione**, non come task di codice.
+
+**Quando riaprirlo:** quando esiste una scelta approvata su modello/reference
+oppure quando un video reale esce con un'immagine sbagliata (il caso “foto
+della sorella” va confermato con l'output, non dedotto).
+
+**Interim possibile ma non fatto:** esporre `unverified` senza cambiare la
+selezione. Anche questo tocca il contratto di output, quindi attende la stessa
+decisione; non è stato aggiunto un campo che nessuno consuma.
+
 ## Criteri di accettazione
 
 - Ogni video `SUCCEEDED` ha un report immagini con stato per scena.
 - Le immagini non verificate sono contate e visibili, non silenziose.
 - Nessun `0.75` come unico segnale di qualità nell'output.
+
+Tutti e tre dipendono dalla decisione sopra: non sono verificabili finché non
+esistono `image_verification` e la coda.
 
 ## Verifica
 

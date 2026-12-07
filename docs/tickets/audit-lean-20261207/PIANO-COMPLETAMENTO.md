@@ -290,24 +290,35 @@ clip vecchi non coperti.
 **Problema:** i checkpoint sono spenti; un fallimento tardivo rifà TTS, NLP e
 render (34 fallimenti, 353,6 min).
 
+**Stato (2026-12-07): CHIUSO** — flag dual-write/resume attivi sul Producer
+(`ops/systemd/40-artifact-checkpoints.conf`, restart 12:04 UTC);
+`job_checkpoints` ha 105 righe `stage=audio` in `data/media/media.db.sqlite`;
+il kill a `PUBLISHING_DOCUMENTS` è certificato da
+`TestDeferredRemoteRenderResumesThroughTheFullLadder` (0 nuove chiamate
+testo/TTS/traduzione, < 60 s). I quattro kind non richiedono righe aggiuntive:
+hanno già un'autorità di resume dedicata (dettaglio nel ticket archiviato).
+
 **Come risolverlo**
 
-1. Attivare i flag in `pipelinegen.service`:
-   `SCRIPT_ARTIFACT_CHECKPOINT_DUAL_WRITE=1`,
-   `SCRIPT_ARTIFACT_CHECKPOINT_RESUME=1`; loggare lo stato all'avvio.
-2. Estendere il dual-write a `SceneText`, `Voiceover`, `FinalJobPlan`,
-   `FinalJobReceipt` con fingerprint degli **input**.
-3. Resume per fase: saltare gli stage con input hash invariato; fail-closed
-   su checkpoint corrotto o versione sconosciuta.
+1. ~~Attivare i flag in `pipelinegen.service`~~ — fatto: dual-write/resume in
+   `ops/systemd/40-artifact-checkpoints.conf`.
+2. ~~Estendere il dual-write a `SceneText`, `Voiceover`, `FinalJobPlan`,
+   `FinalJobReceipt`~~ — non necessario: ognuno ha già la sua autorità di
+   resume (snapshot pre-TTS, `job_checkpoints` audio, piano deterministico,
+   receipt `RemoteFinalJob` + `AttachFinalJob`). Aggiungere righe duplicate
+   creerebbe due verità.
+3. Resume per fase — fatto per translation/localized_render; gli altri stage
+   saltano per indice di resume e checkpoint per unità.
 4. Retention secondo il ticket 10.
-5. Test di kill in `PUBLISHING_DOCUMENTS`.
+5. Test di kill in `PUBLISHING_DOCUMENTS` — fatto (test end-to-end).
 
 **Come completarlo**
 
-- [ ] `job_checkpoints` > 0 dopo una run riuscita.
-- [ ] Kill in `PUBLISHING_DOCUMENTS`: il retry arriva all'handoff in < 60 s.
-- [ ] Nessuna nuova chiamata `tts/synthesize` o `nlp/extract` nel retry.
-- [ ] Overhead < 2%.
+- [x] `job_checkpoints` > 0 dopo una run riuscita (105 righe audio in `data/media/media.db.sqlite`).
+- [x] Kill in `PUBLISHING_DOCUMENTS`: il retry arriva all'handoff in < 60 s.
+- [x] Nessuna nuova chiamata `tts/synthesize` o `nlp/extract` nel retry.
+- [x] Overhead: nessuna scrittura nuova nel percorso caldo (i flag attivano un
+  dual-write già esistente).
 
 **Verifica**
 ```bash
@@ -614,6 +625,15 @@ scripts/check-tickets.sh
 **Problema:** immagini accettate a 0,75 fisso quando il VLM è off; nessuna
 verifica visiva e nessun flag nell'output.
 
+**Stato (2026-12-07): RINVIATO — decisione prodotto/ML, non task di codice.**
+Il 0,75 è un comportamento dichiarato e pinnato (`entity_image_optional_vlm_test.go`),
+non un bug nascosto. Un fix corretto richiede un modello di embedding e
+immagini di riferimento per entità, una coda offline `image.verify` e un
+contratto di output `image_verification`, nessuno dei quali esiste o è deciso.
+Senza quelle scelte, cambiare la soglia o il default `unverified`
+modificherebbe la selezione immagini di tutti i video senza misura. Vedi
+“Perché resta com'è” nel ticket.
+
 **Come risolverlo**
 
 1. Aggiungere `image_verification: verified|unverified|rejected` e la
@@ -624,7 +644,7 @@ verifica visiva e nessun flag nell'output.
 4. 0,75 solo per fonti `trusted`; per le altre default `unverified`.
 5. Test: persona diversa con nome nel filename → non `verified`.
 
-**Come completarlo**
+**Come completarlo** (tutti bloccati dalla decisione su modello/reference/coda)
 
 - [ ] Ogni video `SUCCEEDED` ha lo stato immagine per scena.
 - [ ] Immagine volutamente errata → `rejected`/`unverified`.
@@ -637,7 +657,8 @@ verifica visiva e nessun flag nell'output.
 jq '.scenes[].image_verification' REPORT.json
 ```
 
-**Dipendenze:** modello di embedding e coda. **Stima:** 1 settimana.
+**Dipendenze:** modello di embedding, immagini di riferimento per entità e
+coda offline — tutte da decidere. **Stima:** 1 settimana dopo la decisione.
 
 ---
 

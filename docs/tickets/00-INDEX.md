@@ -38,7 +38,7 @@ contengono copie di ticket e non vanno citati.
 | 11 | [pulizia disco](audit-lean-20261207/11-pulizia-disco-artefatti.md) | P2 | parziale | decidere su build dir e `/var/tmp` |
 | 12 | [payload/cartella Drive](audit-lean-20261207/12-template-payload-e-cartella-drive-unica.md) | P2 | parziale, committato (`622e0a873`); regola claim applicata: in corso 422, terminale warning (5/5 v30 warn); template + `velox payload render` + nome per SHA (`fda7134ac`) | adozione: rigenerare i 31 payload esistenti dal template |
 | 13 | [fonte unica ticket](audit-lean-20261207/archive/13-fonte-unica-ticket.md) | P2 | fatto (`9ef3f0231`), **archiviato** | `make verify-tickets` attivo; snapshot fuori dalle ricerche |
-| 14 | [immagini VLM off](audit-lean-20261207/14-verifica-immagini-vlm-off.md) | P2 | aperto | verifica offline + report |
+| 14 | [immagini VLM off](audit-lean-20261207/14-verifica-immagini-vlm-off.md) | P2 | rinviato di proposito: decisione prodotto/ML (modello embedding, reference, coda); 0,75 è pinnato e documentato | decidere modello/reference e contratto `image_verification`; nessuna modifica alla selezione senza misura |
 | 15 | [Master 51](audit-lean-20261207/15-verifica-master51-remoto.md) | P3 | verifica: il Master è raggiungibile (health 200, :22 aperta), manca la chiave SSH | credenziale SSH, copia del DB, controlli read-only |
 | 16 | [canali non pubblicabili](audit-lean-20261207/16-preflight-canali-non-pubblicabili.md) | P1 | deployato (`d1b758a65`) ma **bloccato**: il Master risponde 403 `m2m_scope_rejected`, manca lo scope `social.channels.read` alla chiave M2M | concedere lo scope al Producer sul Master, poi ripetere la prova live |
 
