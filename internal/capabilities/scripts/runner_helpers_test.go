@@ -110,6 +110,12 @@ func newStubTextGenerator(scenes []Scene) *stubTextGenerator {
 	}
 }
 
+func (g *stubTextGenerator) calls() int {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	return g.callCount
+}
+
 func (g *stubTextGenerator) GenerateSceneText(ctx context.Context, req GenerateRequest) ([]Scene, error) {
 	g.mu.Lock()
 	defer g.mu.Unlock()
@@ -211,6 +217,12 @@ func (v *stubVoiceoverGenerator) Generate(ctx context.Context, input VoiceoverIn
 	ref.ID = "vo-" + input.SceneID + "-" + string(input.Language)
 	ref.FilePath = "/tmp/voiceover-" + input.SceneID + "-" + string(input.Language) + ".mp3"
 	return ref, nil
+}
+
+func (v *stubVoiceoverGenerator) calls() int {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	return v.callCount
 }
 
 func (v *stubVoiceoverGenerator) capturedInputs() []VoiceoverInput {

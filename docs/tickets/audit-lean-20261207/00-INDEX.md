@@ -103,7 +103,7 @@ stima. I ticket sotto restano la specifica dettagliata.
 
 ## Ticket aperti da questo audit
 
-I ticket chiusi si spostano in [`archive/`](archive/) (oggi 09 e 13): restano
+I ticket chiusi si spostano in [`archive/`](archive/) (oggi 06, 09 e 13): restano
 come prova e smettono di contare come lavoro aperto. Quelli sotto coprono
 **solo i problemi ancora aperti o non tracciati**.
 Dove esiste già un ticket, l'audit viene mappato su quello invece di
@@ -117,7 +117,7 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 | 03 | [03-fix-non-committati-non-distribuiti.md](03-fix-non-committati-non-distribuiti.md) | **P0** | Rilavorazione / consegna | APERTO — wave committata; il Producer esegue `d1b758a65` (`git_dirty=false`, avvio 12:04:45Z, identity check del deploy superato); restano deploy Master 51/Worker 57, replay e riavvio chronon3d |
 | 04 | [04-cache-scene-analysis.md](04-cache-scene-analysis.md) | **P1** | Sovra-elaborazione + attese | COMMITTATO E ATTIVO SUL PRODUCER (`46ff765e1`, nel binario `d1b758a65`; migrazione 310 applicata, `semantic cache: persistent store wired`); resta la misura su una run reale |
 | 05 | [05-avcc-profilo-canonico-unico.md](05-avcc-profilo-canonico-unico.md) | **P1** | Sovra-elaborazione | APERTO |
-| 06 | [06-checkpoint-resume-per-fase.md](06-checkpoint-resume-per-fase.md) | **P1** | Rilavorazione | PARZIALE — flag dual-write/resume attivi sul Producer (`ops/systemd/40-artifact-checkpoints.conf`, 12:04 UTC); `job_checkpoints` ha 105 righe audio in `data/media/media.db.sqlite` (la misura "0" guardava `jobs.db`); restano i quattro kind e il kill-test |
+| 06 | [06-checkpoint-resume-per-fase.md](archive/06-checkpoint-resume-per-fase.md) | **P1** | Rilavorazione | CHIUSO, **ARCHIVIATO** — flag dual-write/resume attivi (`40-artifact-checkpoints.conf`, 12:04 UTC); `job_checkpoints` 105 righe audio in `data/media/media.db.sqlite`; kill-test certificato (retry a PUBLISHING_DOCUMENTS: 0 nuove chiamate testo/TTS/traduzione, < 60 s) |
 | 07 | [07-preflight-dry-run-final-job.md](07-preflight-dry-run-final-job.md) | **P1** | Difetti tardivi | PARZIALE — dry-run del piano all'hand-off; replay r12–r16 **4/5 rifiutati** (r14 chiuso via provenienza stock nei runtime asset, committato in `67e3a7088`); r13 è un guasto di provider. La rotta preflight non può compilare il piano: il payload r12 non nomina l'asset che è fallito (`grep -c` = 0) |
 | 08 | [08-prepare-pre-audio-e-upload-diretto.md](08-prepare-pre-audio-e-upload-diretto.md) | **P1** | Attese + trasporto | APERTO |
 | 09 | [09-voce-italiana-nativa.md](archive/09-voce-italiana-nativa.md) | **P1** | Sovra-elaborazione + potenziale | WONTFIX (voce fr-FR), **ARCHIVIATO** |

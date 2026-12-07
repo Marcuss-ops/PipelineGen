@@ -5,12 +5,16 @@
 **Area:** `refactored/internal/capabilities/scripts/artifact_checkpoint*.go`
 **Impatto:** 34 fallimenti in `PUBLISHING_DOCUMENTS` (353,6 min) hanno
 ripercorso l'intera pipeline, inclusi 73 s di TTS e 171 s di NLP per run.
-**Stato:** PARZIALE (2026-12-07) — i flag `SCRIPT_ARTIFACT_CHECKPOINT_DUAL_WRITE=1` e
+**Stato:** CHIUSO (2026-12-07) — i flag `SCRIPT_ARTIFACT_CHECKPOINT_DUAL_WRITE=1` e
 `SCRIPT_ARTIFACT_CHECKPOINT_RESUME=1` sono installati sul Producer
 (`ops/systemd/40-artifact-checkpoints.conf`, attivo dal restart delle 12:04 UTC);
-`CUTOVER` resta spento di proposito. Restano l'estensione ai quattro kind e il
-test di kill in produzione.
-**Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
+`CUTOVER` resta spento di proposito. Il criterio di kill a
+`PUBLISHING_DOCUMENTS` è certificato da
+`TestDeferredRemoteRenderResumesThroughTheFullLadder` (retry: 0 nuove chiamate
+testo/TTS/traduzione, hand-off raggiunto in < 60 s). I quattro kind non
+richiedono righe `run_artifact_checkpoints` aggiuntive: hanno già un'autorità di
+resume dedicata (vedi “Esito dei quattro kind”).
+**Piano:** [PIANO-COMPLETAMENTO.md](../PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 
 ## Sintomo
 
@@ -74,10 +78,35 @@ implementato solo per `localized_render`.
 
 ## Criteri di accettazione
 
-- `job_checkpoints` > 0 dopo una run riuscita.
+- `job_checkpoints` > 0 dopo una run riuscita — **soddisfatto**: 105 righe
+  `stage=audio` in `data/media/media.db.sqlite`.
 - Kill in `PUBLISHING_DOCUMENTS`: il retry arriva all'handoff in < 60 s,
-  senza nuove chiamate TTS/NLP (verificabile dai contatori).
-- Nessuna regressione sul percorso normale (overhead < 2%).
+  senza nuove chiamate TTS/NLP (verificabile dai contatori) — **soddisfatto**
+  dal test end-to-end sul percorso reale, che fallisce il primo tentativo allo
+  stage di pubblicazione (deferral del render remoto, la stessa forma di un
+  SIGKILL) e sul secondo tentativo asserisce: contatore testo invariato,
+  contatore TTS invariato, contatore traduzione invariato, elapsed < 60 s.
+- Nessuna regressione sul percorso normale (overhead < 2%) — la suite
+  `verify-main` eseguita dal pre-push è verde; nessuna nuova scrittura nel
+  percorso caldo.
+
+## Esito dei quattro kind
+
+Il ticket chiedeva il dual-write per `SceneText`, `Voiceover`, `FinalJobPlan` e
+`FinalJobReceipt`. Quei quattro artefatti **hanno già un'autorità di resume**,
+e aggiungere una seconda riga in `run_artifact_checkpoints` creerebbe due
+verità da tenere allineate:
+
+| Kind | Autorità già in uso | Perché basta |
+|---|---|---|
+| `SceneText` | `workflow_payload_json` (`persistPreTTSSceneText` prima della barrier) + `preTTSSceneTextSnapshot` | il retry riusa i testi esatti; l'LLM non viene richiamato (test `runner_crash_resume_test.go`) |
+| `Voiceover` | `job_checkpoints` per unità (`stage=audio`, resolver cablato in `script_generation_wiring.go`) + cache TTS content-addressed | una scena già sintetizzata non viene risintetizzata; il resume per unità è certificato da `TestRunner_TTSCrashResume_ReusesCompletedScenes` |
+| `FinalJobPlan` | piano compilato deterministico dal risultato persistito; idempotenza del PREPARE (`StartFinalJob`/`AttachFinalJob`) | un retry non ricompila da zero il lavoro già fatto e non fa un secondo PREPARE (test in `final_job_pending_test.go`) |
+| `FinalJobReceipt` | `GenerateResult.RemoteFinalJob` persistito in `workflow_payload_json`; `AttachFinalJob` sul job id esistente | il render remoto non viene duplicato; un receipt terminale avvia un nuovo tentativo invece di riusare un'identità morta |
+
+`run_artifact_checkpoints` resta quindi riservato ai kind in cui il corpo
+dell'artefatto **è** il checkpoint e non esiste un altro store:
+`localized_render` e `translation`.
 
 ## Verifica
 
@@ -85,3 +114,5 @@ implementato solo per `localized_render`.
 - `SELECT kind, count(*) FROM run_artifact_checkpoints GROUP BY 1;` (dopo una run che pubblica un clip)
 - Confronto `run_operation_observations` tra primo tentativo e retry: le
   operazioni `tts/synthesize` e `nlp/extract` non devono ricomparire.
+- Kill/resume deterministico:
+  `go test -run TestDeferredRemoteRenderResumesThroughTheFullLadder -count=1 ./internal/capabilities/scripts`

@@ -399,7 +399,7 @@ func TestPendingRemoteRenderErrorCodeIsStable(t *testing.T) {
 // already started — without a second PREPARE.
 func TestDeferredRemoteRenderResumesThroughTheFullLadder(t *testing.T) {
 	const runID = "run-ladder-final-job"
-	runner, repo, _, _, _, _ := newTestRunner()
+	runner, repo, textGen, translator, voiceoverGen, _ := newTestRunner()
 	req := defaultTestRequest()
 	req.GenerateTimeline = true
 	req.FinalJob = true
@@ -433,11 +433,44 @@ func TestDeferredRemoteRenderResumesThroughTheFullLadder(t *testing.T) {
 		t.Fatalf("attempt 1 durable result = %+v, want the Master handle", deferred.Result)
 	}
 
+	// Ticket 06 kill criterion: a failure at PUBLISHING_DOCUMENTS (here the
+	// deferred remote render, the same failure shape a SIGKILL leaves behind)
+	// must NOT redo the expensive phases. Snapshot the provider counters the
+	// first attempt produced; the retry must not move them.
+	firstAttemptTextCalls := textGen.calls()
+	firstAttemptVoiceoverCalls := voiceoverGen.calls()
+	firstAttemptTranslations := make(map[string]int, len(defaultTestScenes()))
+	for _, scene := range defaultTestScenes() {
+		firstAttemptTranslations[scene.ID] = translator.callsFor(scene.ID)
+	}
+	if firstAttemptTextCalls == 0 || firstAttemptVoiceoverCalls == 0 {
+		t.Fatalf("attempt 1 must run the ladder: text=%d tts=%d", firstAttemptTextCalls, firstAttemptVoiceoverCalls)
+	}
+
 	// Attempt 2 — exactly what the retry of the SAME run does: re-execute the
 	// job against the run the first attempt left FAILED, so the resume lands on
 	// the failed stage and reaches the final-job step again.
 	submitter.attachResult = RemoteFinalJobResult{JobID: "master-ladder", Status: "SUCCEEDED", ArtifactURL: "velox-drive://final"}
+	retryStarted := time.Now()
 	runner.Execute(context.Background(), runID, req)
+	retryElapsed := time.Since(retryStarted)
+
+	// No new scene-text generation, TTS or translation on the retry: the run
+	// resumes at the failed stage instead of replaying the pipeline.
+	if got := textGen.calls(); got != firstAttemptTextCalls {
+		t.Fatalf("scene text calls after retry = %d, want %d (no second LLM pass)", got, firstAttemptTextCalls)
+	}
+	if got := voiceoverGen.calls(); got != firstAttemptVoiceoverCalls {
+		t.Fatalf("TTS calls after retry = %d, want %d (no new TTS)", got, firstAttemptVoiceoverCalls)
+	}
+	for sceneID, want := range firstAttemptTranslations {
+		if got := translator.callsFor(sceneID); got != want {
+			t.Fatalf("translation calls for %s after retry = %d, want %d (no new NLP/translation)", sceneID, got, want)
+		}
+	}
+	if retryElapsed >= 60*time.Second {
+		t.Fatalf("retry took %s, want it to reach the hand-off in under 60s", retryElapsed)
+	}
 
 	completed := awaitCompletion(t, repo, runID, 5*time.Second)
 	if completed.Status != RunStatusCompleted {
