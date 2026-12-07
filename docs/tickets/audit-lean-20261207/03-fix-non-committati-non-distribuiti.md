@@ -1,19 +1,42 @@
-# 03 — La wave è committata e il Producer gira su HEAD; restano Master 51 e Worker 57
+# 03 — La wave è committata e distribuita; restano le verifiche live
 
-**Data:** 2026-12-07 (prima stesura 10:20 UTC; aggiornato 11:35 UTC)
+**Data:** 2026-12-07 (prima stesura 10:20 UTC; aggiornato 12:30 UTC)
 **Priorità:** P0 (il codice corretto è in `HEAD`, ma non è ancora su tutti i servizi)
 **Area:** `refactored/` (commit e binario live), `BrainRust/`,
 VeloxEditiingg (Master 51 / Worker 57), RenderingGen, Chronon3d
-**Impatto:** il Producer esegue i fix di oggi; Master 51 e Worker 57 no,
-quindi `youtube.upload` e la consegna finale restano sul codice precedente.
-**Stato:** APERTO — commit atomici eseguiti (11:15–11:19 UTC); il Producer
-esegue ora l'albero pulito a `d1b758a65` (`/health`: `git_commit=d1b758a65`,
-`git_dirty=false`, avvio 12:04:45Z, identity check del deploy superato) e il
-binario Rust è ricostruito da BrainRust `9177f42`. Restano il deploy verificato
-di Master 51 e Worker 57, il replay dei 60 `youtube.upload` falliti e il riavvio
-di `chronon3d`.
+**Impatto:** il Producer esegue i fix di oggi; Master 51 e Worker 57 sono
+stati aggiornati alle 11:24–11:27 UTC, quindi `youtube.upload` e la consegna
+finale non girano più sul codice precedente.
+**Stato:** APERTO solo per le verifiche — commit atomici eseguiti
+(11:15–11:19 UTC); Producer su `f4ca73c961c6` pulito (`/health`: build
+12:06:12Z, avvio 12:09:16Z); Master 51 `1.4.56` / `71e2936b` (digest
+`e4cbe03e…61c9`) e Worker `1f39a3f5` distribuiti con Level-D smoke 11:24Z
+(VeloxEditiingg `9dbb274a`); `chronon3d` `9d3db8485` installato e riavviato
+(11:51Z). Restano il replay dei 60 `youtube.upload` falliti e le verifiche
+live remote (ticket 15).
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
+
+## Aggiornamento 12:30 UTC — deploy completato
+
+| Componente | SHA / digest | Prova |
+|---|---|---|
+| Producer 77 | `f4ca73c961c6`, `git_dirty=false` | `/health`, build 12:06:12Z, avvio 12:09:16Z |
+| Master 51 | `71e2936b`, immagine `…@sha256:e4cbe03e…61c9` | `/health/ready` 11/11, gRPC 9000 |
+| Worker 57 | `1f39a3f5`, immagine `…@sha256:1f39a3f5…75c4e` | CONNECTED/HEALTHY, Level-D smoke 7.799 ms, drain/update/resume riusciti |
+| Chronon3d | `9d3db8485` | binario 2026-12-07 11:51:02Z, 2 render warm senza crash |
+| RenderingGen worker | commit `933c092`/`317eea6` (+ `6d4badb` locale) | binario 2026-12-07 12:25:01Z |
+
+Residuo Git al 12:30Z: `RenderingGen` ha **1 commit non pushato** (`6d4badb`,
+«export the lane's open state interval», 12:24Z — presente nella build ma non
+su `origin/main`); `refactored` e `BrainRust` sono `0 ahead`.
+
+Il deploy chiude la parte «non distribuito» di questo ticket. Restano
+**solo** le verifiche live: replay `youtube.upload` (ticket 02), coppia di
+lingue e telemetria sul Master (ticket 15), e le prove di latenza
+RenderingGen (RG-LAT-02/03).
+
 **Evidenza:** `git log --oneline` (commit sotto); `/health` del Producer;
+`VeloxEditiingg@9dbb274a` (docs/ops, rollout del 7/12);
 `make verify-tickets`; `cargo test -p pipelinegen-muscles --test
 render_audio_plan -- --skip benchmark`; `sqlite3 data/cache/cache.db.sqlite`
 (`schema_migrations` = 310); log di startup `semantic cache: persistent store

@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-02  
 **Priorità:** P0 — unico upload Google Drive rimasto sul critical path sincrono di `script.generate`  
-**Stato:** CHIUSO (2026-12-02) — implementato, deployato su host e verificato dove raggiungibile; restano solo le certificazioni live per-job.  
+**Stato:** CHIUSO CONDIZIONATAMENTE (2026-12-02) — implementato e deployato; **corretto il 2026-12-07:** la policy salta Drive solo quando il payload non chiede `entity_images.upload_to_drive: true`, e 128 payload lo chiedono ancora. Misura attuale: 401 `drive_publish`, 806,3 s, 125,7 MB. Residuo tracciato nel ticket [01 della wave Drive → locale](../drive-locale-20261207/01-immagini-entita-upload-drive-sincrono.md).  
 **Impatto stimato:** **-100% upload Google Drive a runtime**; risparmio fino a **5–15 minuti** di tempo cumulativo I/O sui job con nuove entità; elimina l'uso inutile di quota Drive per la libreria immagini.
 
 ---

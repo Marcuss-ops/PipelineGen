@@ -131,6 +131,12 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 
 ### Problemi già tracciati altrove (nessun nuovo ticket)
 
+- **Passaggi Drive che possono stare in locale** (immagini entità, doppio
+  download clip, listing pool senza cache, clip VidRush non-intermedie,
+  consegna finale sincrona) →
+  [`../drive-locale-20261207/00-INDEX.md`](../drive-locale-20261207/00-INDEX.md),
+  aperta il 2026-12-07 con le misure di questo audit (401 `drive_publish`,
+  806,3 s, 125,7 MB).
 - **GPU lane wait 72%, preparazione in tmpfs, tripla decodifica, finalizer
   doppio** → `RenderingGen/docs/tickets/pipeline-latency-2026-12-05/`
   (`RG-LAT-01`, `RG-LAT-02`, `RG-LAT-03`). Le misure dell'audit vengono da
@@ -148,11 +154,12 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 
 | Componente | Stato | Evidenza |
 |---|---|---|
-| Producer 77 | **su `HEAD` pulito** | `/health`: `git_commit 7bcf421c7`, `git_dirty false`, avviato 11:31:20Z; CPU/IO protetti dal drop-in; `pipelinegen-muscles` da BrainRust `9177f42` |
-| Daemon chronon3d | **non riavviato sul fix strutturale** | `/usr/local/bin/chronon3d_cli` mtime 2026-12-06 17:56; non può contenere `9d3db8485` (2026-12-07 09:55) |
-| Master 51 / Worker 57 | **non raggiungibili da qui** | `curl http://51.91.11.36/health` vuoto; `57.129.132.133` timeout (conferma il ticket 15) |
+| Producer 77 | **su `HEAD` pulito** | `/health`: `git_commit f4ca73c961c6`, `git_dirty false`, build 12:06:12Z, avviato 12:09:16Z; checkpoint e retention attivi; CPU/IO protetti dal drop-in |
+| Daemon chronon3d | **sul fix strutturale** | `/usr/local/bin/chronon3d_cli` mtime 2026-12-07 11:51:02Z (`9d3db8485`); due render warm consecutivi riusciti (ticket produzioni 21) |
+| Worker RenderingGen | **aggiornato** | `/usr/local/bin/renderinggen` mtime 2026-12-07 12:25:01Z; RG-LAT-01/03 e pin del backend nel binario, replay live ancora aperto |
+| Master 51 / Worker 57 | **distribuiti, non raggiungibili da qui** | VeloxEditiingg `9dbb274a`: Master `71e2936b` (digest `e4cbe03e…61c9`), Worker `1f39a3f5`, Level-D smoke 11:24Z; `curl` diretto da 77 ancora in timeout (ticket 15) |
 | Job di oggi (08:00+) | 1 `script.generate` SUCCEEDED (32,6 min), 1 FAILED (45,6 min, `GENERATING_VOICEOVERS`/`PROVIDER_TIMEOUT`), 1 `system.cleanup` | `jobs.db` in sola lettura; entrambe le run precedono i fix di oggi |
-| Disco | 234/319 GB (77%), 72 GB liberi | `df -h /`; `/var/tmp` 4,3 GB, `Chronon3d/build` 23 GB |
+| Disco | 235/319 GB (77%), 71 GB liberi | `df -h /`; `/var/tmp` 4,3 GB, `Chronon3d/build` 23 GB |
 
 ## Cosa non ho verificato
 

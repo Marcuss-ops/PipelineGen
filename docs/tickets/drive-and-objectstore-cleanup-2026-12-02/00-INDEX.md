@@ -14,9 +14,19 @@
 
 ---
 
-## 0. Esito (2026-12-02)
+## 0. Esito (2026-12-02) — superato in parte il 2026-12-07
 
 Tutti i 7 ticket sono **CHIUSI**: implementati, testati, deployati sul Producer 77 e verificati con misure reali.
+
+**Correzione del 2026-12-07.** La riga «0 upload salvo consegna richiesta»
+non descrive più il comportamento reale: la policy
+`PIPELINE_ARTIFACT_DRIVE_POLICY=deliverables` è attiva, ma 128 payload in
+`ops/jobs/` chiedono `entity_images.upload_to_drive: true` e il finalizer
+pubblica. Misura: **401 `drive_publish`, 806,3 s, 125,7 MB** tra il 5/12
+12:59 e il 7/12 10:00. La condizione chiusa dal ticket 01 vale solo per i
+payload che non chiedono Drive. Il residuo è tracciato in
+[`../drive-locale-20261207/`](../drive-locale-20261207/00-INDEX.md)
+(ticket 01 per le immagini; 02–05 per gli altri passaggi Drive evitabili).
 
 | Evidenza | Prima | Dopo |
 |---|---:|---:|

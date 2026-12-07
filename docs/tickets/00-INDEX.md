@@ -13,8 +13,9 @@ contengono copie di ticket e non vanno citati.
 | Area | Indice | Stato |
 |---|---|---|
 | Audit Lean 2026-12-07 | [audit-lean-20261207/00-INDEX.md](audit-lean-20261207/00-INDEX.md) | 1 chiuso (13 con commit `9ef3f0231`, più 09 WONTFIX) + 4 committati e attivi sul Producer (01 `f8a209bfe`, 02 `62106c09d`, 04 `46ff765e1`, speed-wave 08 `22ee66ac2`/BrainRust `1a590d9`) + 2 committati non distribuiti (10 `f23690b83`, 16 `622e0a873`), 3 parziali (07, 11, 12), 5 aperti e 15 in verifica |
-| Produzioni 2026-12-06 | [produzioni-20261206/00-INDEX.md](produzioni-20261206/00-INDEX.md) | 03 e 05–27 chiusi nel repo e in `HEAD` di VeloxEditiingg; 21 chiuso lato Chronon3d, da riavviare sul fix `9d3db8485` |
-| RenderingGen latenza | `../../../RenderingGen/docs/tickets/pipeline-latency-2026-12-05/` | RG-LAT-01/02/03 aperti nel repo RenderingGen |
+| Produzioni 2026-12-06 | [produzioni-20261206/00-INDEX.md](produzioni-20261206/00-INDEX.md) | 03 e 05–27 chiusi nel repo e distribuiti su Master 51 / Worker 57 (`71e2936b`, `1f39a3f5`); 21 chiuso e verificato live sul binario `9d3db8485` (installato 11:51Z) |
+| Drive → locale 2026-12-07 | [drive-locale-20261207/00-INDEX.md](drive-locale-20261207/00-INDEX.md) | 5 aperti: upload immagini entità (401 op / 806 s), doppio download clip, listing pool senza cache, clip VidRush non-intermedie, consegna finale sincrona |
+| RenderingGen latenza | `../../../RenderingGen/docs/tickets/pipeline-latency-2026-12-05/` | RG-LAT-01 chiuso (`8c1d5b9` + benchmark di crossover); RG-LAT-02/03 implementati offline, replay live aperto |
 | RenderingGen audit 2026-12-05 | `../../../RenderingGen/docs/tickets/audit-2026-12-05/` | tracciato in RenderingGen |
 | BrainRust / Chronon3d / VeloxEditiingg | `../../../BrainRust/docs/tickets/`, `../../../Chronon3d/docs/tickets/`, `../../../VeloxEditiingg/docs/tickets/` | VeloxEditiingg pulito e pushato; BrainRust pulito, audio a segmenti committato (`1a590d9`); BR-NEW-07 aperto |
 
@@ -27,7 +28,7 @@ contengono copie di ticket e non vanno citati.
 |---|---|---|---|---|
 | 01 | [build contention](audit-lean-20261207/01-build-contention-nodo-produzione.md) | P0 | installato sull'host e committato (`f8a209bfe`) | build sempre via `sudo scripts/build-isolated.sh`; resta la prova con payload live |
 | 02 | [InstaEdit 429/409](audit-lean-20261207/02-youtube-upload-instaedit-429-409.md) | P0 | committato (`62106c09d`), attivo sul Producer | deploy Master/Worker + replay dei 60 job falliti |
-| 03 | [fix non distribuiti](audit-lean-20261207/03-fix-non-committati-non-distribuiti.md) | P0 | wave committata, Producer su `d1b758a65` pulito | deploy Master 51 / Worker 57, replay, riavvio chronon3d |
+| 03 | [fix non distribuiti](audit-lean-20261207/03-fix-non-committati-non-distribuiti.md) | P0 | wave committata; Producer `f4ca73c961c6` pulito (12:09Z), Master 51 / Worker 57 su `71e2936b` / `1f39a3f5` (9dbb274a), chronon3d `9d3db8485` live (11:51Z) | replay dei job falliti e verifiche live remote |
 | 04 | [cache scene_analysis](audit-lean-20261207/04-cache-scene-analysis.md) | P1 | committato e attivo (`46ff765e1`; migrazione 310 applicata) | run reale con 6/6 `cache_hit` |
 | 05 | [avcC canonico](audit-lean-20261207/05-avcc-profilo-canonico-unico.md) | P1 | aperto | profilo unico alla fonte + preflight |
 | 06 | [checkpoint/resume](audit-lean-20261207/archive/06-checkpoint-resume-per-fase.md) | P1 | **chiuso, archiviato**: flag attivi; 105 checkpoint audio; kill-test certificato (retry senza nuove chiamate testo/TTS/traduzione, < 60 s) | — |
@@ -95,14 +96,15 @@ ticket restano aperti solo per la verifica live o per il deploy remoto.
 | 04 | cache NER/phrase persistente | `46ff765e1`: migrazione 310 applicata (`schema_migrations` = 310), `semantic cache: persistent store wired`; test `vidrush`, `semanticcache` e `scripts` verdi |
 | speed-wave 08 | audio a segmenti | Go `22ee66ac2`, BrainRust `1a590d9`; `audio_encode_segments` in `kernel/audio` e `rustexec`; `pipelinegen-muscles` da BrainRust `9177f42`; 6,87 s su 19m10s |
 
-## Stato live al 2026-12-07 11:35 UTC
+## Stato live al 2026-12-07 12:30 UTC
 
 | Componente | Stato |
 |---|---|
-| Producer 77 | `/health` su `7bcf421c7`, `git_dirty=false`, avviato 11:31:20Z, PID 879898. I fix di oggi (cache, InstaEdit, audio) sono in esecuzione. |
-| Daemon chronon3d | binario installato del 2026-12-06 17:56, non contiene `9d3db8485`; processo avviato 08:05 e mai riavviato dopo il commit. |
-| Master 51 / Worker 57 | non raggiungibili da questo host (timeout): stato di deploy non verificabile, ticket 15. |
-| Disco | 234/319 GB (77%, 72 GB liberi); era 67% alle 08:00. |
+| Producer 77 | `/health` su `f4ca73c961c6`, `git_dirty=false`, build 12:06:12Z, avviato 12:09:16Z (PID 1040444). Include cache NER persistente, InstaEdit, retention e checkpoint. |
+| Daemon chronon3d | binario installato 2026-12-07 11:51:02Z (`9d3db8485`), servizio attivo: due render warm consecutivi riusciti (prova nel ticket produzioni 21). |
+| Worker RenderingGen | binario installato 2026-12-07 12:25:01Z, servizio attivo: contiene RG-LAT-01/03 e il pin del backend; il replay live delle lane resta aperto. |
+| Master 51 / Worker 57 | deploy registrato in VeloxEditiingg `9dbb274a`: Master `1.4.56` / `71e2936b` (digest `e4cbe03e…61c9`), Worker `1f39a3f5` (digest `1f39a3f5…75c4e`), Level-D smoke 11:24Z. Non raggiungibili direttamente da 77 (ticket 15). |
+| Disco | 235/319 GB (77%, 71 GB liberi); era 67% alle 08:00. |
 | Job di oggi | 1 `script.generate` SUCCEEDED (32,6 min) e 1 FAILED (45,6 min, `PROVIDER_TIMEOUT` in `GENERATING_VOICEOVERS`): entrambi precedono i fix. |
 
 ## Problemi incontrati durante l'esecuzione (2026-12-07)

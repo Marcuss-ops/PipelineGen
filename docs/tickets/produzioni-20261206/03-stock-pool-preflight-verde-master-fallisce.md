@@ -96,6 +96,9 @@ verificando se `1MzozAnr…` è figlio diretto di `1QoY…`.
 
 ## Chiusura (2026-12-07)
 
+- **Deploy:** la normalizzazione `stockpool:` viaggia su Master 51 `1.4.56`
+  (`71e2936b`, digest `e4cbe03e…61c9`) e sul Worker `1f39a3f5` dal rollout
+  delle 11:24–11:27 UTC (VeloxEditiingg `9dbb274a`, Level-D smoke 11:24Z).
 - **Producer:** un pool folder-only che non produce scene concrete fallisce
   con `STOCK_POOL_NOT_EXPANDED` prima del FINALIZE
   (`final_job_payload_builder.go`); il piano non contiene più

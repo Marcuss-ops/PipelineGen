@@ -35,7 +35,7 @@ durata pianificata 38–47 minuti.
 | 18 | [18-libreria-stock-registrata-non-ingerita.md](18-libreria-stock-registrata-non-ingerita.md) | **P2** | Libreria stock registrata ma 0/132 asset indicizzati: pool non certificabile. **RESOLVED:** 132 manifest + ingestione (5 s misurati); comando bulk per cartella consegnato in `admin ingest-stock-folder` (ticket 20). |
 | 20 | [20-libreria-stock-non-assembly-ready.md](20-libreria-stock-non-assembly-ready.md) | **P1** | Il Master rifiuta la libreria: 132/132 clip level 4.1 con 2 B-frame, non copy-compatibili con `VELOX_ASSEMBLY_READY_V1`. **RESOLVED:** ricodifica una tantum con la ricetta canonica (`7201ce80…ae5a`), sostituzione in place su Drive (stessi file ID) e re-indicizzazione; run r4 SUCCEEDED con MP4 di 17:40. **Opzione 3 chiusa:** l'indicizzazione registra level/B-frame/avcC e il preflight rifiuta il pool non assembly-ready nominando i file; rimedio in un comando (`admin ingest-stock-folder`). **Sonda GOP (2026-12-07):** `assemblyready` misura anche griglia GOP 48, closed-GOP e primo frame keyframe dai packet flag; le righe precedenti restano fail-closed finché non vengono re-indicizzate. |
 | 19 | [19-pool-stock-non-espanso-dal-producer.md](19-pool-stock-non-espanso-dal-producer.md) | **P1** | `stockpool:<id>` delegato al Master → `asset not found` in `PUBLISHING_DOCUMENTS`. **RESOLVED:** il Producer espande il pool in scene concrete (4,8 s per finestra) e lista la libreria ricorsivamente; nessuno stock lavorato in locale. **Nessun fallback opaco:** un pool non listabile o vuoto fallisce in anticipo con `STOCK_POOL_*`. |
-| 21 | [21-chronon3d-crash-e-slot-bloccato.md](21-chronon3d-crash-e-slot-bloccato.md) | **P1** | Daemon chronon3d: 7 SIGSEGV in `libnvidia-eglcore` e abort del render che lascia il `job_id` in `running`, così il retry è respinto come duplicato. **RESOLVED:** il SIGSEGV non era del driver ma dell'interop Vulkan/CUDA (`make_image()` senza coppia di semafori, fix `913f189e1`, 12/12 render warm). L'abort hook pubblica `Failed` dall'attempt giusto; il retry è ammesso, la device session viene invalidata e `surface_contract_key` include la generazione del backend; `RENDER_JOB` duplicato si aggancia all'attempt in corso. Resta live la verifica del binario in produzione. |
+| 21 | [21-chronon3d-crash-e-slot-bloccato.md](21-chronon3d-crash-e-slot-bloccato.md) | **P1** | Daemon chronon3d: 7 SIGSEGV in `libnvidia-eglcore` e abort del render che lascia il `job_id` in `running`, così il retry è respinto come duplicato. **RESOLVED:** il SIGSEGV non era del driver ma dell'interop Vulkan/CUDA (`make_image()` senza coppia di semafori, fix `913f189e1`, 12/12 render warm). L'abort hook pubblica `Failed` dall'attempt giusto; il retry è ammesso, la device session viene invalidata e `surface_contract_key` include la generazione del backend; `RENDER_JOB` duplicato si aggancia all'attempt in corso. **Verificato live:** binario `9d3db8485` installato e riavviato alle 11:51Z, due render warm consecutivi senza crash. |
 | 22 | [22-font-sottotitoli-proiettato-in-silenzio.md](22-font-sottotitoli-proiettato-in-silenzio.md) | **P2** | Il font sottotitoli richiesto (`inter`) viene rasterizzato come Montserrat senza avviso; overlay e burn non condividono una famiglia (solo `poppins` è comune). **RESOLVED:** il renderer risolve `inter` e le altre famiglie bundle; il submit rifiuta `SUBTITLE_FONT_NOT_BURNABLE` e il vocabolario kernel/renderer è pinnato. |
 | 23 | [23-stock-only-azzera-immagini-generiche.md](23-stock-only-azzera-immagini-generiche.md) | **P2** | Con `media_mode=stock_only` `ImageFanout` è sempre 0: `images: enabled` produce solo ritratti di entità, le immagini senza entità non compaiono e nessun warning lo dice. **RESOLVED:** l'esito entity-only è un warning esplicito; una richiesta esplicita di immagini generiche è rifiutata (`IMAGES_UNAVAILABLE_IN_MEDIA_MODE`). |
 | 24 | [24-overlay-style-non-arriva-alle-caption.md](24-overlay-style-non-arriva-alle-caption.md) | **P2** | `overlay_style.font_family` non raggiungeva `caption_font_family`: i nomi sotto i ritratti restavano Playfair mentre il resto passava a Poppins. **RESOLVED:** proiezione unica in `ApplyPayloadOverlayStyleToItems` (fuori dal lock della frase) + test; run r9 con una sola famiglia. |
@@ -45,11 +45,16 @@ durata pianificata 38–47 minuti.
 | 27 | [27-final-job-coda-post-scena-non-allineata-alla-griglia-frame.md](27-final-job-coda-post-scena-non-allineata-alla-griglia-frame.md) | **P1** | La coda post-scena da 5 s riceveva 121 frame da una sorgente da 120. **RESOLVED (`4a6ea21ed`, rifinito in `db3691bfa`):** split frame-exact solo per sorgenti intere; il clip-only arrotondato mantiene il frame-hold. |
 
 **Stato criteri:** al 2026-12-07 i ticket 03 e 05–27 sono chiusi nel repository
-con l’evidenza nel ticket; il ticket 21 è chiuso lato Chronon3d per lo slot
-bloccato (il SIGSEGV EGL resta un difetto del driver, coperto dal restart
-della unit). Il ticket 26 ha chiuso il locatore V2 e la verifica Objectstore
-pre-FINALIZE; r17b resta l’evidenza di produzione. Il ticket 03 ha chiuso il
-pool non espanso lato Producer e la normalizzazione `stockpool:` lato Master.
+con l’evidenza nel ticket. Il ticket 21 non è un difetto del driver: il
+SIGSEGV a offset `0x111` era un bug di interop Vulkan/CUDA (`make_image()`
+senza coppia di semafori, fix `913f189e1`) ed è chiuso dal hardening
+strutturale `9d3db8485`, verificato live sul binario installato alle 11:51Z
+(due render warm consecutivi). Il ticket 26 ha chiuso il locatore V2 e la
+verifica Objectstore pre-FINALIZE; r17b resta l’evidenza di produzione. Il
+ticket 03 ha chiuso il pool non espanso lato Producer e la normalizzazione
+`stockpool:` lato Master. Entrambi i fix sono distribuiti su Master 51
+(`1.4.56` / `71e2936b`) e Worker 57 (`1f39a3f5`) dal rollout delle 11:24–11:27
+UTC (VeloxEditiingg `9dbb274a`).
 
 I ticket 16–18 nascono dalla run Al Bano/Romina delle 13:20
 (`ops/jobs/albano_romina_20261206/`, job `job_1796563001763706539_cac2682a` →

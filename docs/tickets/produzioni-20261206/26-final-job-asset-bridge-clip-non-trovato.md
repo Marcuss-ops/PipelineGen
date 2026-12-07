@@ -4,7 +4,7 @@
 **Area:** handoff `final_job` → Master / `master_asset_bridge`
 **Impatto:** bloccante — il run r12 ha completato tutti i render locali ma il
 Master ha rifiutato il piano con `asset not found`; nessun video pubblicato
-**Stato:** RISOLTO NEL CODICE (2026-12-07) — locatore V2 per task, fail-closed e verifica Objectstore pre-FINALIZE; r17b resta l'evidenza di produzione.
+**Stato:** RISOLTO E DISTRIBUITO (2026-12-07) — locatore V2 per task, fail-closed e verifica Objectstore pre-FINALIZE; r17b resta l'evidenza di produzione. Il fix `dd6d82b4` gira su Master 51 `1.4.56` / `71e2936b` e Worker `1f39a3f5` dal rollout 11:24–11:27 UTC (VeloxEditiingg `9dbb274a`).
 
 ## Sintomo
 
