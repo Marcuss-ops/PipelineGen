@@ -6,9 +6,17 @@
 `youtube.upload`
 **Impatto:** 1 successo, 60 falliti, 6 cancellati tra il 2026-12-06 14:01 e
 15:34 UTC. Nessun ticket precedente copriva questa classe.
-**Stato:** RISOLTO NEL CODICE (2026-12-07) — cache, retry e recupero 409 con test. Resta il deploy.
+**Stato:** COMMITTATO, NON ANCORA DISTRIBUITO SU MASTER/WORKER (`62106c09d`,
+2026-12-07) — cache del catalogo con TTL, retry con `Retry-After` e recupero
+409 con 4 test nuovi (`client_test.go` da 7 a 11 casi); `client.go` +306 righe,
+`catalog.go`, `wire.go` e `RecoveredFromConflict` in
+`capabilities/youtube/ports/upload.go`. Il Producer ricostruito da `HEAD`
+(`7bcf421c7`) esegue il fix; restano il deploy di Master 51/Worker 57 e il
+replay dei 60 `youtube.upload` falliti.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
-**Evidenza:** `go test ./internal/platform/instaeditpublishing/...` verde; 4 test nuovi.
+**Evidenza:** `go test -count=1 ./internal/platform/instaeditpublishing/`
+verde; `grep -c 'func Test'` = 11 in `HEAD` (`62106c09d`) contro 7 nel commit
+precedente.
 
 ## Sintomo
 

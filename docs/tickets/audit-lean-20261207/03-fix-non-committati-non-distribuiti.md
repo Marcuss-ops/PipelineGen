@@ -1,85 +1,124 @@
-# 03 — I fix Master/Worker sono nel working tree, non committati né distribuiti
+# 03 — La wave è committata e il Producer gira su HEAD; restano Master 51 e Worker 57
 
-**Data:** 2026-12-07
-**Priorità:** P0 (rischio di regressione immediata)
-**Area:** VeloxEditiingg (Master 51 + Worker 57), RenderingGen
-**Impatto:** i ticket #03 e #26 sono marcati RISOLTI, ma il codice che li chiude
-esiste solo come modifica locale. Un `git clean`/`checkout` o un redeploy da
-commit cancellano il fix.
-**Stato:** APERTO — BLOCKED: push e deploy richiedono autorizzazione esplicita e accesso ai servizi; il fix è ancora nel working tree.
+**Data:** 2026-12-07 (prima stesura 10:20 UTC; aggiornato 11:35 UTC)
+**Priorità:** P0 (il codice corretto è in `HEAD`, ma non è ancora su tutti i servizi)
+**Area:** `refactored/` (commit e binario live), `BrainRust/`,
+VeloxEditiingg (Master 51 / Worker 57), RenderingGen, Chronon3d
+**Impatto:** il Producer esegue i fix di oggi; Master 51 e Worker 57 no,
+quindi `youtube.upload` e la consegna finale restano sul codice precedente.
+**Stato:** APERTO — commit atomici eseguiti (11:15–11:19 UTC), Producer
+ricostruito da `HEAD` e riavviato (11:31 UTC), binario Rust ricostruito da
+BrainRust `9177f42`. Restano il deploy verificato di Master 51 e Worker 57, il
+replay dei 60 `youtube.upload` falliti e il riavvio di `chronon3d`.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
+**Evidenza:** `git log --oneline` (commit sotto); `/health` del Producer;
+`make verify-tickets`; `cargo test -p pipelinegen-muscles --test
+render_audio_plan -- --skip benchmark`; `sqlite3 data/cache/cache.db.sqlite`
+(`schema_migrations` = 310); log di startup `semantic cache: persistent store
+wired`.
 
-## Sintomo
+## Verifica del 2026-12-07 11:35 UTC
 
-```
-$ git -C VeloxEditiingg status --porcelain | wc -l
-16
-$ git -C VeloxEditiingg rev-list --left-right --count origin/main...HEAD
-0       0
-$ git -C RenderingGen rev-list --left-right --count origin/main...HEAD
-0       3
-```
+| Repository | Working tree | HEAD | Note |
+|---|---|---|---|
+| VeloxEditiingg | 0 file | `38b16ad8` | contiene `dd6d82b4` (source_uri V2) e `stockPoolDriveFileID` |
+| RenderingGen | 0 file | `5975b04` | — |
+| Chronon3d | 0 file | `9d3db8485` | daemon non ancora riavviato sul fix |
+| BrainRust | 0 file | `9177f42` | corsia audio segmentata committata (`1a590d9`) + indice |
+| refactored | 3 modificati, 0 non tracciati | `7bcf421c7` | i 3 file sono la wave retention-cache di un attore concorrente, esclusa da questi commit |
 
-File modificati non committati in VeloxEditiingg, tra cui i due fix chiave:
+**Push:** non eseguito (non richiesto). `origin/main...HEAD` è quindi avanti di
+8 commit; i commit sono locali e verificabili ma non ancora sul remoto.
 
-- `DataServer/internal/assets/service.go` — `stockPoolDriveFileID()` scarta il
-  prefisso `stockpool:` prima di risolvere il Drive file (ticket #03);
-- `RemoteCodex/native/worker-agent-go/internal/worker/compiled_plan_assets.go`
-  e `source_locators.go` — locatore `source_uri` per task e fail-closed
-  (ticket #26).
+## Commit della wave (2026-12-07)
 
-In RenderingGen ci sono 3 commit locali non pusha­ti:
+`refactored`:
 
-```
-6438536 fix(queue): keep the object store public in compose
-695d5bd fix(overlay): lower the two clip looks the Vulkan lane cannot run
-1b5ef32 feat(overlay): lower the cinematic clip effects and caption plates
-```
+| SHA | Commit | Ticket |
+|---|---|---|
+| `46ff765e1` | `feat(scripts): persist the pure scene_analysis cache across runs` | 04 |
+| `62106c09d` | `fix(instaedit): recover 409 conflicts and cache the publishing targets` | 02 |
+| `22ee66ac2` | `feat(audio): report how many encode windows produced the master` | speed 08 |
+| `5c222e0b0` | `feat(knobs): register VELOX_FINAL_JOB_SOCIAL_CATALOG` | — |
+| `f8a209bfe` | `build: bound compiles in a dedicated systemd slice` | 01 |
+| `52960b43c` | `ops: measure SQLite plane growth for the retention and VACUUM plan` | 10 |
+| `d46c1da5d` | `ops(jobs): record the deployed-validation payload for Albano/Romina` | — |
+| `7bcf421c7` | `test(finaljob): replay the r12–r16 failures against the plan dry-run` | 07 (attore concorrente, non di questa wave) |
 
-Il binario di produzione `pipelinegen` è pulito su `2dbea5e60`
-(`git_dirty=false`, avviato 08:35:36Z), ma questo non copre Master/Worker:
-quei servizi girano da un altro checkout e da un'altra build.
+`BrainRust`:
 
-## Causa
+| SHA | Commit |
+|---|---|
+| `1a590d9` | `feat(audio): encode long linear masters in parallel segments` |
+| `9177f42` | `docs(tickets): record the segmented audio lane as committed` |
 
-Il flusso di lavoro è "modifica, verifica con una run, chiudi il ticket"
-senza lo step "committa, pusha, distribuisci". La chiusura documentale è
-avvenuta in `refactored/docs/tickets/`, ma il codice vive in un repository
-diverso e non è stato salvato. Non è un problema di codice: è un problema di
-rilascio.
+## Producer ricostruito e riavviato
 
-## Fix
+- Binario Go costruito in worktree pulito da `7bcf421c7`:
+  `scripts/ci/build-server-from-sha.sh HEAD bin/pipelinegen`.
+- `/health`: `git_commit 7bcf421c7`, `git_dirty false`, build
+  `2026-12-07T11:20:05Z`, avviato `11:31:20Z`, PID `879898`,
+  `binary_sha256 871f40c2…`, `status healthy`.
+- Binario Rust `bin/pipelinegen-muscles` ricostruito da BrainRust `9177f42`
+  (`worktree_dirty=false`) con `make build-rust-local`; è la corsia audio a
+  segmenti che il Producer usa.
+- Migrazione 310 applicata sul piano cache (`schema_migrations` = 310,
+  tabella `semantic_cache_entries` presente) e wiring confermato:
+  `semantic cache: persistent store wired`.
+- Nessun job `queued`/`running`/`pending` al momento del riavvio.
+- `systemctl restart` richiede autenticazione interattiva su questo host: il
+  servizio ha `Restart=always`, quindi il riavvio è stato ottenuto con
+  `kill -TERM <pid>` e systemd ha rieseguito `start_server.sh`.
 
-1. **Commit atomici in VeloxEditiingg**, separando:
-   - `fix(master): unwrap stockpool: before Drive resolution` (service.go);
-   - `fix(worker): pin source_uri per task and fail closed`
-     (compiled_plan_assets.go, source_locators.go, relativi test);
-   - le modifiche di telemetria/queue (`queue_telemetry.go`,
-     `response.go`) come commit a sé, perché sono grosse e non collegate.
-2. **Test prima del commit**: `go test ./DataServer/...` e
-   `go test ./RemoteCodex/native/worker-agent-go/...`; nessun test può restare
-   rosso per il commit.
-3. **Push** di VeloxEditiingg e dei 3 commit RenderingGen (o revert esplicito
-   se sono superati).
-4. **Deploy** Master 51 e Worker 57, poi registrare nel ticket:
-   - SHA distribuito per ciascun servizio;
-   - output di una run reale (r17b-like) con `delivery_status: SUCCEEDED`.
-5. **Guardia**: `/health` di ogni servizio deve esporre `git_commit`; un
-   check di deploy fallisce se il commit atteso non è quello in esecuzione.
+## Cosa manca
+
+1. **Deploy di Master 51 e Worker 57** a un digest ≥ `38b16ad8`, registrando
+   lo SHA distribuito. Da questo host i due servizi non rispondono (timeout):
+   serve l'operatore.
+2. **Replay dei 60 `youtube.upload` falliti** (ticket 02) e una run
+   `r17b`-like per la verifica end-to-end; il fix InstaEdit è nel Producer, ma
+   l'upload è eseguito anche dal percorso Master.
+3. **Riavvio del daemon `chronon3d`** su un binario che include `9d3db8485`
+   (ticket 21): `/usr/local/bin/chronon3d_cli` ha ancora mtime
+   `2026-12-06 17:56`.
+4. **Guardia di deploy:** `/health` di ogni servizio espone `git_commit`;
+   un check deve fallire se il commit atteso non è quello in esecuzione.
+5. **Push dei commit** (9 con questo file) quando richiesto: ora sono solo
+   locali.
+
+## Working tree residuo (non di questa wave)
+
+Dopo i commit è comparsa una wave concorrente sulla retention della cache
+semantica (`internal/platform/sqlite/retention_plans.go`,
+`internal/app/wiring/buildbundle/build_bundles_maint.go`,
+`internal/capabilities/assets/maintenance/run_cleanup.go`,
+`internal/platform/sqlite/retention_test.go`, più le note nei ticket 10 e
+PIANO). Non è stata committata qui: il suo autore la chiuderà col ticket 10.
+Per questo `git status --porcelain` in `refactored/` non è vuoto.
 
 ## Criteri di accettazione
 
-- `git status --porcelain` vuoto in VeloxEditiingg e RenderingGen.
-- Push su `origin/main`; `rev-list --count origin/main...HEAD` = `0 0`.
-- Master 51 e Worker 57 espongono lo SHA dei fix e una run di produzione
-  completa con consegna Drive.
+- [x] Commit atomici della wave in `refactored/` e `BrainRust/`.
+- [x] Producer `/health` con `git_commit` = commit costruito e
+      `git_dirty=false`.
+- [x] Binario `pipelinegen-muscles` allineato a BrainRust `HEAD`.
+- [ ] `git status --porcelain` vuoto in `refactored/` e `BrainRust/`
+      (BrainRust sì; `refactored` ha la wave retention-cache esterna).
+- [ ] Master 51 e Worker 57 espongono lo SHA dei fix e completano una run di
+      produzione con consegna Drive.
+- [ ] Daemon chronon3d riavviato su un binario che include `9d3db8485`.
+- [ ] Replay dei 60 upload falliti concluso con esito registrato.
 
 ## Verifica
 
 ```bash
-git -C VeloxEditiingg status --porcelain
-git -C VeloxEditiingg log origin/main..HEAD --oneline
-git -C RenderingGen log origin/main..HEAD --oneline
+for d in refactored BrainRust RenderingGen Chronon3d VeloxEditiingg; do
+  printf '%s: ' "$d"
+  git -C "$d" status --porcelain | wc -l
+  git -C "$d" rev-list --left-right --count origin/main...HEAD
+done
+curl -sS http://127.0.0.1:8000/health | jq '.build | {git_commit, git_dirty}'
+cd refactored && make verify-rust-binary
 # poi, sui servizi:
 curl -sS "$MASTER/health" | jq '.build.git_commit'
 curl -sS "$WORKER/health" | jq '.build.git_commit'

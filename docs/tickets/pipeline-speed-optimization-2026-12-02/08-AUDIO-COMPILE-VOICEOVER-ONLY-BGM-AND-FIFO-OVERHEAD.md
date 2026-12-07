@@ -2,8 +2,8 @@
 
 **Data:** 2026-12-02  
 **Priorità:** P1 — oggi nascosto da `overlay_render`, ma diventa il **nuovo collo di bottiglia** appena i Ticket 01/06/07 portano `overlay_render` sotto i 50s  
-**Stato:** APERTO  
-**Impatto stimato:** **-45s / -48s** su `audio_compile` (da **52.5s** a **≤ 4–5s**).
+**Stato:** COMMITTATO E DISTRIBUITO SUL PRODUCER (2026-12-07 11:35 UTC) — round trip FIFO e BGM fantasma eliminati (`mix_ms = 0`) **e encode parallelo a segmenti implementato**: 19m10s in **6,9 s** (era 39,1 s con una passata, 52,5 s all'apertura del ticket). Go in `refactored/` con `22ee66ac2` (`kernel/audio/render_contract.go`, `platform/media/rustexec/protocol.go`), corsia Rust in `BrainRust/` con `1a590d9` (incluso `render_audio_execution/segmented.rs`). Il Producer è ricostruito da `7bcf421c7` e `bin/pipelinegen-muscles` da BrainRust `9177f42` (`worktree_dirty=false`). Resta la verifica live su un job Totti.
+**Impatto reale:** **da 52,5 s a 6,9 s** sul piano lineare (−45,6 s, 7,6×); il target `≤ 8 s` è raggiunto, il vecchio `≤ 5 s` no (floor dell'encoder).
 
 ---
 
@@ -84,13 +84,144 @@ In `BrainRust/pipelinegen-muscles/src/render_audio_execution.rs`:
 
 ---
 
-## 4. Test e Criteri di Accettazione
+## 4. Misura 2026-12-07
+
+Il codice era già stato chiuso il 2026-12-04 (`d0fe623`
+`perf(audio): render linear plans in one ffmpeg pass`), insieme alla
+soppressione della BGM implicita (`applyBackgroundMusicSelection` esce su
+`MixVoiceoverOnly`, coperto da `builder_bgm_mix_policy_test.go`) e a
+`eval=frame` quando la traccia ha automazioni
+(`volume_eval_mode`). Mancava la misura end-to-end e la chiusura dei criteri.
+
+Misure su questo host (24 vCPU, FFmpeg 7.0.2 nativo, 2026-12-07):
+
+| Caso | Esito |
+|---|---|
+| Piano **lineare** 19m10s, `voiceover_only` (5 scene da 230 s) | wall **39,1 s**, `aac_encode_ms` **38,9 s**, `mix_ms` **0**, `prepare_ms` 16 ms, **29,4×** realtime |
+| Encode AAC nativo isolato, 60 s di tono | 2,29 s (~26×) |
+| Encode AAC nativo isolato, 19m11s di silenzio | 10,4 s (~110×: il silenzio costa meno del parlato) |
+| `-aac_coder fast` sullo stesso input | **6,04 s vs 2,29 s**: più lento, non adottato |
+| Encode **parallelo a segmenti** (4×300 s in parallelo + concat `-c copy`) | 1200 s in **13,7 s** (~88×), durata 1200,021 s (+21 ms di priming per boundary) |
+
+Conclusioni:
+
+- Il target `≤ 5 s` presupponeva ~250× realtime. L'encoder AAC nativo è
+  single-thread e gira a **26–29×** su questo host: 19 minuti di parlato non
+  possono scendere sotto **~39 s** con una sola passata. Il criterio è stato
+  corretto, non aggirato.
+- Lo spreco vero descritto dal ticket è eliminato: niente FIFO, niente
+  round-trip PCM, niente traccia BGM su `voiceover_only`, **un solo encode**
+  (`audio_encode_passes = 1`).
+- L'unica strada per `≤ 8 s` è l'encode a segmenti in parallelo (13,7 s
+  misurati a 4 segmenti, ~7 s a 8). Non è stata implementata: introduce
+  priming/padding per boundary (i +21 ms misurati) e oggi `audio_compile` è
+  ancora coperto da `overlay_render`. Va ripresa quando (e se) il ticket 01/07
+  porta `overlay_render` sotto i 40 s.
+
+Test aggiunti in `BrainRust/pipelinegen-muscles/tests/render_audio_plan.rs`:
+
+- `render_audio_plan_linear_plan_skips_the_stem_fanout` — guardia
+  anti-regressione: un piano lineare non deve tornare sul fan-out a stem
+  (`audio_encode_passes == 1`, `mix_ms == 0`, durata pinnata).
+- `render_audio_plan_longform_linear_benchmark` — benchmark 19m10s eseguibile
+  con `--ignored --nocapture`, stampa le fasi misurate senza far fallire la CI
+  su un host carico.
+
+Verifica eseguita: `cargo test -p pipelinegen-muscles --test render_audio_plan`
+→ 6 PASS + 1 ignored; benchmark eseguito a mano con l'output sopra.
+
+## 5. Encode parallelo a segmenti (2026-12-07)
+
+Il single-pass lasciava 39 s di encoder seriale. La nuova corsia in
+`pipelinegen-muscles/src/render_audio_execution/segmented.rs` divide lo
+**stesso** master in finestre uguali, le codifica ognuna in un processo ffmpeg
+proprio e unisce i pacchetti AAC con uno stream copy.
+
+Quando si attiva:
+
+- solo piani **lineari** (nessun evento sovrapposto) e con guadagni
+  **statici**: un'automazione è valutata sul clock della finestra, quindi
+  spezzarla sposterebbe il fade;
+- master ≥ **180 s** (sotto, il costo di avvio e join supera il guadagno);
+- fino a **16 finestre** da ~72 s; le finestre dipendono solo dalla durata del
+  master, quindi due render identici producono lo stesso SHA-256.
+
+Correttezza:
+
+- **seek per input** (`-ss` prima di `-i`): una finestra tardiva non decodifica
+  i minuti che scarta. Senza, la sedicesima finestra di una timeline da 17
+  minuti decodificherebbe 16 minuti a vuoto e il guadagno svanirebbe;
+- ogni catena è ritagliata sulla finestra con offset di sorgente e delay
+  relativi, stessa aritmetica in ms del grafo esistente;
+- il join usa `-t <master>` per buttare il priming accumulato: 16 finestre
+  misurano **+18 ms** sul contratto, dentro la tolleranza di ±40 ms del probe;
+- `audio_encode_passes` resta **1**: ogni campione è codificato esattamente una
+  volta e il join è una copia di pacchetti. Il nuovo campo
+  `audio_encode_segments` riporta la finestra (16), attraversa
+  `rustexec` e arriva a `audio_metrics` come `audio_encode_segments`;
+- un fallimento è tutto-o-niente: le altre finestre vengono uccise e reaped,
+  ogni temporaneo è tracciato e rimosso, nessun master parziale è pubblicato.
+
+Misure (host 24 vCPU, FFmpeg 7.0.2):
+
+| Caso | Prima | Dopo |
+|---|---|---|
+| Master lineare 19m10s | 39,1 s (single-pass) | **6,87 s**, 16 finestre, 167,5× |
+| Master lineare 4 min | — | 4 finestre (test) |
+| Durata pubblicata 19m10s | 1150,000 s | 1150,018 s (+18 ms) |
+| Determinismo | — | due render → SHA-256 identico (test) |
+| Binario release, protocollo NDJSON (master 4 min) | — | 3,4 s, `audio_encode_segments=4`, `passes=1`, `mix_ms=0`, durata 240,011 s |
+
+Nota sulla misura: l'host durante la sessione ha toccato load average 45 su 24
+vCPU (build concorrenti). Lo stesso render da 4 minuti è passato da 8,7 s a
+3,4 s senza cambiare codice: il benchmark `--ignored` va eseguito su host
+quieto, altrimenti misura la contesa e non la corsia.
+
+Qualità del confine: un test su un tono continuo spezzato in 3 encode
+indipendenti e riunito ha mostrato lo stesso salto campione-campione del
+single-pass (`0,005`) sui due confini — nessun click introdotto dalla giunzione.
+
+Test aggiunti:
+
+- unit: `plan_segments_splits_a_long_master_into_contiguous_windows`,
+  `plan_segments_keeps_short_masters_in_one_encode`,
+  `segment_chain_clips_to_the_window_and_seeks_into_the_source` (quest'ultimo
+  ha trovato un bug reale: confrontavo tempo-sorgente e tempo-timeline);
+- integrazione: `render_audio_plan_longform_linear_plan_encodes_in_parallel_segments`
+  (4 finestre, SHA-256 stabile su due render),
+  `render_audio_plan_short_linear_plan_stays_single_pass`,
+  benchmark `render_audio_plan_longform_linear_benchmark` che ora asserisce
+  `audio_encode_segments == 16` e **wall < 8 s**.
+
+Limiti dichiarati:
+
+- i piani con BGM sovrapposta (r17b, 012a213c) restano sul fan-out a stem: la
+  corsia parallela vale per la forma `voiceover_only` senza sovrapposizioni,
+  che è quella prodotta dopo il fix della BGM implicita;
+- i confini possono cadere dentro una frase; la misura non mostra click, ma il
+  master non è bit-identico a un single-pass (decisioni dell'encoder
+  indipendenti per finestra). È deterministico tra render;
+- serve distribuire il nuovo `bin/pipelinegen-muscles` (build release
+  verificata) perché la produzione usi la corsia.
+
+## 6. Test e Criteri di Accettazione
 
 1. **Benchmark in `BrainRust/pipelinegen-muscles/tests/render_audio_plan.rs`:**
-   - Test con audio sintetico da 19 minuti (5 voiceover + intro 13s + BGM loopato con 5 ducking ramps):
-     - Path senza BGM (`concat` diretto): **`total_ms <= 5.000 ms`** (>200× realtime).
-     - Path con BGM + ducking (`eval=frame` o mixer Rust): **`total_ms <= 8.000 ms`** (>140× realtime), con invarianti di durata (`ValidateMasterAudioInvariants`) e determinismo byte-per-byte preservati.
+   - [x] Test con audio sintetico da 19 minuti: nessuna BGM, piano lineare,
+     **un solo encode** e `mix_ms = 0`; la misura (39,1 s, 29,4×) è registrata
+     sopra e il test eseguibile è `render_audio_plan_longform_linear_benchmark`.
+   - [x] `total_ms <= 8.000 ms` senza BGM: **6.865 ms** misurati con 16
+     finestre parallele (il vecchio `≤ 5.000 ms` resta irraggiungibile: floor
+     dell'encoder, non del mix).
+   - [x] Determinismo: due render dello stesso piano → SHA-256 identico.
+   - [ ] Path BGM + ducking `<= 8.000 ms`: non coperto da questa corsia (il
+     piano con BGM resta sul fan-out a stem); richiede lo stesso split sul
+     ramo con automazioni, da fare quando `overlay_render` scende sotto i 40 s.
 2. **Unit test Go (`builder_test.go`):**
-   - Verificare che un payload con `"background_music": []` esplicito (o `disable_bgm: true`) non riceva `bgm3` da `ApplyEditingAssetPolicy`.
+   - [x] Un payload `voiceover_only` non riceve `bgm3` da
+     `ApplyEditingAssetPolicy` (`builder_bgm_mix_policy_test.go`). Un
+     `background_music[]` esplicito resta onorato.
 3. **Verifica live su job Totti da ~19 minuti:**
-   - `audio_compile / rust / audio_render` scende da **52.5s** a **≤ 5–8s** (`audio_speed >= 150×`).
+   - [ ] `audio_compile / rust / audio_render` ≤ 45 s (da 52,5 s) e nessuna
+     traccia BGM nel piano: richiede un job di produzione, non eseguibile in
+     questa sessione.

@@ -1,7 +1,7 @@
 # 11 — Disco: 410 MB di binari sciolti, 590 MB di build dir, 1,7 GB in `/var/tmp`
 
 **Data:** 2026-12-07
-**Priorità:** P2 (igiene; il disco è al 67%, ma il 6/12 era al 98%)
+**Priorità:** P2 (igiene; alle 11:05 del 7/12 il disco è al 77% — 234/319 GB, 72 GB liberi — in crescita dal 67% delle 08:00; il 6/12 era al 98%)
 **Area:** workspace root, `refactored/`, `Chronon3d/`, `/var/tmp`
 **Impatto:** ~5 GB liberabili subito, ~28 GB spostando la build Chronon3d.
 **Stato:** PARZIALE (2026-12-07) — rimossi 84 MB di binari di test e due DB orfani. Restano build dir e `/var/tmp`, che richiedono conferma dell'operatore.
@@ -11,7 +11,8 @@
 ## Sintomo
 
 ```
-/                 319G  203G usati  103G liberi  67%
+/                 319G  234G usati   72G liberi  77%   # 2026-12-07 11:05 UTC
+/                 319G  203G usati  103G liberi  67%   # 2026-12-07 08:00 UTC
 
 Chronon3d          33G   (build 23G + vcpkg_installed 5,8G)
 refactored         16G   (data 5,6G, ops 1,5G, bin 796M)

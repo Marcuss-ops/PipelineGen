@@ -130,47 +130,51 @@ non va mai adottato alla cieca: meglio un job fallito che un video sbagliato.
 
 ---
 
-## 03 — Wave corrente nel working tree e servizi su binari vecchi
+## 03 — Wave committata; Producer su `HEAD`, Master/Worker da distribuire
 
-**Problema:** i fix Master/Worker sono ormai in `HEAD` di VeloxEditiingg
-(`dd6d82b4`, pushato) e RenderingGen è pulito, ma la wave di oggi in
-`refactored/` e `BrainRust/` è ancora locale e il Producer gira su un binario
-anteriore agli ultimi quattro commit. Un `git clean` cancella la wave; un
-riavvio del Producer non carica i fix.
+**Problema (risolto l'11:31 UTC):** i fix Master/Worker erano già in `HEAD` di
+VeloxEditiingg (`dd6d82b4`, pushato) e RenderingGen era pulito, ma la wave di
+oggi in `refactored/` e `BrainRust/` era locale e il Producer girava su un
+binario anteriore agli ultimi commit.
 
-**Come risolverlo**
+**Fatto (2026-12-07 11:15–11:31 UTC)**
 
-1. Rivedere il diff e separare i commit in `refactored/`:
-   - `feat(cache): persist scene analysis across runs` (ticket 04);
-   - `fix(instaedit): recover 409 and honor Retry-After` (ticket 02);
-   - `feat(audio): encode long linear masters in parallel segments` (speed
-     wave 08, con `rustexec`);
-   - `chore(build): isolate host builds in a systemd slice` (ticket 01);
-   - docs/ticket come commit separato.
-2. Committare la corsia audio in `BrainRust/` (8 file, incluso
-   `render_audio_execution/segmented.rs`) dopo
-   `cargo test -p pipelinegen-muscles --test render_audio_plan`.
-3. Test prima del commit: `go build ./...` e i pacchetti toccati
-   (`instaeditpublishing`, `vidrush`, `semanticcache`, `kernel/audio`,
-   `platform/media/rustexec`).
-4. Ricostruire e riavviare il Producer da `HEAD` in worktree pulito:
-   ```bash
-   make build-server-sha SHA=$(git rev-parse --short HEAD)
-   sudo systemctl restart pipelinegen
-   curl -sS http://127.0.0.1:8000/health | jq '.build | {git_commit, git_dirty}'
-   ```
-5. Deploy Master 51 e Worker 57 a un digest ≥ `38b16ad8`; registrare SHA e una
+1. Commit atomici in `refactored/`: `46ff765e1` (cache scene_analysis),
+   `62106c09d` (InstaEdit 429/409), `22ee66ac2` (metrica audio segmentata),
+   `5c222e0b0` (knob `VELOX_FINAL_JOB_SOCIAL_CATALOG`), `f8a209bfe` (systemd
+   slice), `52960b43c` (db-growth), `d46c1da5d` (payload di validazione).
+2. `BrainRust/`: `1a590d9` (corsia audio segmentata) e `9177f42` (indice),
+   dopo `cargo test -p pipelinegen-muscles --test render_audio_plan -- --skip
+   benchmark` (8 passed in 12,95 s).
+3. Verifica pre-commit: `go build ./cmd/server`, test di
+   `instaeditpublishing`, `vidrush`, `semanticcache`, `scripts` e `knobs`
+   verdi, `make verify-tickets` → 19 file OK.
+4. Producer ricostruito in worktree pulito da `7bcf421c7` con
+   `scripts/ci/build-server-from-sha.sh` e riavviato: `/health` →
+   `git_commit 7bcf421c7`, `git_dirty false`, avviato 11:31:20Z.
+   `pipelinegen-muscles` ricostruito da BrainRust `9177f42` con
+   `make build-rust-local` (`worktree_dirty=false`).
+5. Migrazione 310 applicata (`schema_migrations` = 310) e log
+   `semantic cache: persistent store wired`.
+
+**Cosa resta**
+
+1. Deploy Master 51 e Worker 57 a un digest ≥ `38b16ad8`; registrare SHA e una
    run reale. Da questo host i due servizi non rispondono (timeout): serve
    l'operatore.
-6. Riavviare il daemon chronon3d su un binario che include `9d3db8485`
+2. Replay dei 60 `youtube.upload` falliti.
+3. Riavviare il daemon chronon3d su un binario che include `9d3db8485`
    (ticket 21).
+4. Push dei commit, non eseguito in questa sessione.
 
 **Come completarlo**
 
-- [ ] `git status --porcelain` vuoto in `refactored/` e `BrainRust/`.
+- [ ] `git status --porcelain` vuoto in `refactored/` e `BrainRust/`
+      (BrainRust sì; `refactored` ha la wave retention-cache esterna).
 - [ ] `git rev-list --left-right --count origin/main...HEAD` = `0 0` per tutti
-      e cinque i repository.
-- [ ] Producer `/health`: `git_commit` = `HEAD`, `git_dirty=false`.
+      e cinque i repository (oggi `refactored` è avanti di 9 commit locali).
+- [x] Producer `/health`: `git_commit` = commit costruito, `git_dirty=false`
+      (`7bcf421c7`, all'atto del build).
 - [ ] `/health` di Master e Worker espone il `git_commit` distribuito.
 - [ ] Una run di produzione completa con consegna Drive.
 - [ ] Daemon chronon3d riavviato su `9d3db8485` o successivo.
@@ -189,7 +193,7 @@ curl -sS "$WORKER/health" | jq '.build.git_commit'
 
 ---
 
-## 04 — Cache `scene_analysis` (fase 2 persistente) — NEL WORKING TREE
+## 04 — Cache `scene_analysis` (fase 2 persistente) — COMMITTATA E ATTIVA SUL PRODUCER
 
 **Problema:** la cache NER/phrase era process-local: un riavvio la svuotava e
 due processi non la condividevano.
@@ -213,8 +217,8 @@ due processi non la condividevano.
 - [x] Tabella e adapter con test di round-trip/expiry/schema.
 - [x] Hit persistente tra due istanze della cache (NER e phrase).
 - [x] `cache_hit` per scena nell'osservazione `nlp.extract`.
-- [x] Migrazione 310 nell'allowlist del piano cache (file non ancora
-      tracciato: `git status` su `migrations/sqlite/310_*` e
+- [x] Migrazione 310 nell'allowlist del piano cache, committata in
+      `46ff765e1` (`migrations/sqlite/310_semantic_cache_entries.sql` e
       `internal/platform/sqlite/semanticcache/`).
 - [ ] Deploy e run reale: rerun identico con 6/6 `cache_hit`,
       `scene_analysis` < 2 s, `prepare_join` < 5 s.
@@ -222,16 +226,12 @@ due processi non la condividevano.
       `semantic_cache_entries` a 30 giorni su `stored_at`, piano `cache` tra i
       repository di manutenzione (`TestDefaultRetentionOpsPrunesSemanticCache`).
 
-**Verifica in produzione (2026-12-07 10:47Z): feature NON distribuita.** Il
-servizio attivo esegue `bin/pipelinegen` con mtime 09:18:19Z, mentre
-`semanticcache/store.go` è del 10:08Z: `strings bin/pipelinegen | grep -c
-semanticcache` → `0`. Il piano `cache` è al ledger **309**, la tabella
-`semantic_cache_entries` è **assente**, e `New(store)` sul DB reale restituisce
-`ErrSchemaMissing` (degrado previsto a cache process-local). Su una **copia**
-del DB di produzione la migrazione 310 si applica, `New` riesce e
-`Save`/`Load`/`DeleteExpired` funzionano: lo schema regge, manca solo il
-rilascio. Il ledger passerà a 310 al primo avvio del nuovo build
-(`DatabaseSet.Migrate`).
+**Verifica in produzione (2026-12-07 11:31Z): feature distribuita.** Il Producer
+è stato ricostruito da `7bcf421c7` e riavviato; `DatabaseSet.Migrate` ha portato
+il piano `cache` al ledger **310**, la tabella `semantic_cache_entries` esiste e
+il wiring logga `semantic cache: persistent store wired`. La verifica delle
+10:47Z (binario 09:18Z, ledger 309, `ErrSchemaMissing` sul DB reale) resta come
+prova del difetto precedente. Manca solo la misura su una run reale.
 
 **Verifica**
 ```bash
@@ -345,16 +345,27 @@ deterministici scoperti solo dopo TTS, NLP e render.
   asset locabile/SHA/dimensione, finestra dentro l'asset, griglia frame, binding
   esatto, codici stabili (`final_job_plan_dry_run.go`). La rotta preflight
   dichiara il dry-run del piano come `deferred`.
-- [x] Replay r12–r16 eseguito: 3/5 rifiutati (r12, r15, r16), r13 guasto
-  provider, r14 buco dichiarato nella
-  [matrice del ticket](07-preflight-dry-run-final-job.md). Il criterio "5/5"
-  non è raggiungibile senza un fatto stock/preparato sul wire.
+- [x] Replay r12–r16 eseguito: **4/5 rifiutati** (r12, r14, r15, r16), r13
+  guasto provider. r14 è stato chiuso senza toccare il wire: la provenienza
+  stock/preparato è già nei runtime asset (`role=stock` /
+  `stock_pool_member`), e il dry-run nega la tolleranza del frame clonato ai
+  segmenti che il Master copia interi (`STOCK_SEGMENT_FRAME_SHORTFALL`, vedi la
+  [matrice del ticket](07-preflight-dry-run-final-job.md)). Il criterio "5/5 al
+  preflight" resta non raggiungibile: la rotta non ha il piano e i payload
+  r12–r16 non nominano gli asset scelti a runtime.
 - [x] Nessun falso positivo su r17b/v30 (forme verdi, 5 replay di controllo).
 - [x] Dry-run < 10 s: la matrice completa costa ~40 ms.
 - [x] Errori con gli stessi codici del runtime (`MASTER_ASSET_LOCATOR_MISSING`,
   `MANIFEST_BINDING_NOT_EXACT`).
-- [ ] Buco r14: marcatore stock/preparato nel piano, poi la tolleranza
-  "un frame clonato" si applica solo ai clip preparati.
+- [x] Buco r14: chiuso. Non serve un marcatore sul piano — basta leggere la
+  provenienza sul runtime asset, che il dry-run già riceve. La tolleranza "un
+  frame clonato" ora si applica solo ai clip preparati, con il test
+  `TestFinalJobPlanReplayR14PreparedCloneTailStaysGreen` a pinna del non-falso
+  positivo.
+- [ ] Fail-fast per la classe "asset scelto a runtime": richiederebbe un piano
+  costruito da timeline sintetica, cioè una seconda verità da mantenere. È una
+  decisione di prodotto, non un bug; oggi la rotta dichiara la parte che non
+  può provare.
 
 **Verifica**
 ```bash

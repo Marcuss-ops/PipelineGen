@@ -145,6 +145,16 @@ riavviare il servizio per caricare gate e fix; un eventuale ritorno di crash
 nativi nel driver riaprirebbe l'isolamento per-processo (fork per job), che
 resta fuori da questo intervento.
 
+**Stato live al 2026-12-07 11:05 UTC.** `/usr/local/bin/chronon3d_cli` ha mtime
+`2026-12-06 17:56`, tre minuti prima del commit `913f189e1` (17:59): è
+plausibile che contenga quel fix, ma **non può** contenere `9d3db8485`
+(2026-12-07 09:55), che porta l'invalidazione della device session, la
+generazione del backend nella chiave e il `RENDER_JOB` idempotente. Il daemon è
+in esecuzione dalle 08:05 circa di oggi e non è stato riavviato dopo quel
+commit. Azione: ricostruire da `9d3db8485` (o successivo), registrare l'hash
+del binario in `ExecStart`, riavviare e verificare `systemctl status
+chronon3d` + un render reale.
+
 ## Verifica
 
 - Evidenza crash: `journalctl -u chronon3d` 14:43–15:31 e `dmesg` (7 righe

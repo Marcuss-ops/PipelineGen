@@ -110,18 +110,18 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 
 | # | Ticket | Priorità | Spreco | Stato |
 |---|---|---|---|---|
-| 01 | [01-build-contention-nodo-produzione.md](01-build-contention-nodo-produzione.md) | **P0** | Attese + potenziale inutilizzato | INSTALLATO SULL'HOST (slice + drop-in + `TasksMax=256`); `scripts/build-isolated.sh` e `ops/systemd/` sono nel working tree, non committati; restano payload live, swap e 24 h |
-| 02 | [02-youtube-upload-instaedit-429-409.md](02-youtube-upload-instaedit-429-409.md) | **P0** | Difetti (89,6% fail) | FATTO NEL WORKING TREE, NON COMMITTATO (4 test nuovi, da 7 a 11; `client.go` +306 righe) |
-| 03 | [03-fix-non-committati-non-distribuiti.md](03-fix-non-committati-non-distribuiti.md) | **P0** | Rilavorazione / consegna | APERTO — VeloxEditiingg è pulito e pushato (`dd6d82b4`); restano la wave locale, il rebuild del Producer e il deploy Master/Worker |
-| 04 | [04-cache-scene-analysis.md](04-cache-scene-analysis.md) | **P1** | Sovra-elaborazione + attese | FATTO NEL WORKING TREE, NON COMMITTATO (migrazione 310, pacchetto `semanticcache` e probe non tracciati; build live 09:18Z, ledger 309) |
+| 01 | [01-build-contention-nodo-produzione.md](01-build-contention-nodo-produzione.md) | **P0** | Attese + potenziale inutilizzato | INSTALLATO SULL'HOST (slice + drop-in + `TasksMax=256`) E COMMITTATO (`f8a209bfe`: `scripts/build-isolated.sh` + `ops/systemd/`); restano payload live, swap e 24 h |
+| 02 | [02-youtube-upload-instaedit-429-409.md](02-youtube-upload-instaedit-429-409.md) | **P0** | Difetti (89,6% fail) | COMMITTATO (`62106c09d`; 4 test nuovi, da 7 a 11); il Producer esegue il fix, restano deploy Master/Worker e replay dei 60 job falliti |
+| 03 | [03-fix-non-committati-non-distribuiti.md](03-fix-non-committati-non-distribuiti.md) | **P0** | Rilavorazione / consegna | APERTO — wave committata e Producer ricostruito/riavviato da `7bcf421c7` (`git_dirty=false`); restano deploy Master 51/Worker 57, replay e riavvio chronon3d |
+| 04 | [04-cache-scene-analysis.md](04-cache-scene-analysis.md) | **P1** | Sovra-elaborazione + attese | COMMITTATO E ATTIVO SUL PRODUCER (`46ff765e1`; migrazione 310 applicata, `semantic cache: persistent store wired`); resta la misura su una run reale |
 | 05 | [05-avcc-profilo-canonico-unico.md](05-avcc-profilo-canonico-unico.md) | **P1** | Sovra-elaborazione | APERTO |
 | 06 | [06-checkpoint-resume-per-fase.md](06-checkpoint-resume-per-fase.md) | **P1** | Rilavorazione | APERTO |
-| 07 | [07-preflight-dry-run-final-job.md](07-preflight-dry-run-final-job.md) | **P1** | Difetti tardivi | PARZIALE, COMMITTATO (`622e0a873`) — dry-run del piano all'hand-off; replay r12–r16 eseguito: 3/5 rifiutati, buco r14 |
+| 07 | [07-preflight-dry-run-final-job.md](07-preflight-dry-run-final-job.md) | **P1** | Difetti tardivi | PARZIALE — dry-run del piano all'hand-off; replay r12–r16 **4/5 rifiutati** (r14 chiuso via provenienza stock nei runtime asset); r13 è un guasto di provider. La rotta preflight non può compilare il piano: il payload r12 non nomina l'asset che è fallito (`grep -c` = 0) |
 | 08 | [08-prepare-pre-audio-e-upload-diretto.md](08-prepare-pre-audio-e-upload-diretto.md) | **P1** | Attese + trasporto | APERTO |
 | 09 | [09-voce-italiana-nativa.md](09-voce-italiana-nativa.md) | **P1** | Sovra-elaborazione + potenziale | WONTFIX (voce fr-FR) |
-| 10 | [10-retention-ttl-database.md](10-retention-ttl-database.md) | **P1** | Inventario + sovrapproduzione | COMMITTATO, NON ATTIVO IN PRODUZIONE (`f23690b83`; dry-run reale: 10.588 righe, buco `job_registry_metrics` chiuso); piano VACUUM + metriche di crescita pronto (`scripts/ops/db-growth.sh`); retention cache inclusa (`semantic_cache_entries` 30 g, piano `cache` tra i repo) |
+| 10 | [10-retention-ttl-database.md](10-retention-ttl-database.md) | **P1** | Inventario + sovrapproduzione | COMMITTATO, NON ATTIVO IN PRODUZIONE (`f23690b83`; dry-run reale: 10.588 righe, buco `job_registry_metrics` chiuso); piano VACUUM + metriche di crescita committati (`52960b43c`), non ancora eseguiti; retention cache inclusa (`semantic_cache_entries` 30 g, piano `cache` tra i repo) |
 | 11 | [11-pulizia-disco-artefatti.md](11-pulizia-disco-artefatti.md) | **P2** | Inventario | PARZIALE (84 MB + 2 DB); disco al 77% (234/319 GB), era 67% alle 08:00 |
-| 12 | [12-template-payload-e-cartella-drive-unica.md](12-template-payload-e-cartella-drive-unica.md) | **P2** | Movimento + difetti | PARZIALE, COMMITTATO (`622e0a873`) — unicità cartella al preflight |
+| 12 | [12-template-payload-e-cartella-drive-unica.md](12-template-payload-e-cartella-drive-unica.md) | **P2** | Movimento + difetti | PARZIALE, COMMITTATO (`622e0a873`) — unicità cartella al preflight; verifica su payload reali: 5/5 v30 rifiutati (falso positivo sui re-run, regola da decidere) |
 | 13 | [13-fonte-unica-ticket.md](13-fonte-unica-ticket.md) | **P2** | Movimento cognitivo | FATTO (`9ef3f0231`) — indice + gate CI + snapshot esclusi |
 | 14 | [14-verifica-immagini-vlm-off.md](14-verifica-immagini-vlm-off.md) | **P2** | Difetti silenziosi | APERTO |
 | 15 | [15-verifica-master51-remoto.md](15-verifica-master51-remoto.md) | **P3** | Da verificare | VERIFICA |
@@ -142,11 +142,11 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 - **Volumi bassi, non ticket**: `youtube_clip.extract` 8 fallimenti su 40
   (80% ok), `media.stock` 5 su 6 (campione troppo piccolo per una causa).
 
-## Stato live al 2026-12-07 11:05 UTC
+## Stato live al 2026-12-07 11:35 UTC
 
 | Componente | Stato | Evidenza |
 |---|---|---|
-| Producer 77 | **binario vecchio e dirty** | `/health`: `git_commit a15de0d08`, `git_dirty true`, avviato 09:19:15Z; `HEAD` è `9ef3f0231` (10:54:13Z) |
+| Producer 77 | **su `HEAD` pulito** | `/health`: `git_commit 7bcf421c7`, `git_dirty false`, avviato 11:31:20Z; CPU/IO protetti dal drop-in; `pipelinegen-muscles` da BrainRust `9177f42` |
 | Daemon chronon3d | **non riavviato sul fix strutturale** | `/usr/local/bin/chronon3d_cli` mtime 2026-12-06 17:56; non può contenere `9d3db8485` (2026-12-07 09:55) |
 | Master 51 / Worker 57 | **non raggiungibili da qui** | `curl http://51.91.11.36/health` vuoto; `57.129.132.133` timeout (conferma il ticket 15) |
 | Job di oggi (08:00+) | 1 `script.generate` SUCCEEDED (32,6 min), 1 FAILED (45,6 min, `GENERATING_VOICEOVERS`/`PROVIDER_TIMEOUT`), 1 `system.cleanup` | `jobs.db` in sola lettura; entrambe le run precedono i fix di oggi |
@@ -166,12 +166,13 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 
 ## Ordine di esecuzione consigliato
 
-1. **03** (committa la wave, ricostruisci il Producer da `HEAD`, distribuisci
-   Master/Worker) — sblocca tutto il resto e rende reali i ticket 02, 04, 10,
-   12 e 16.
-2. **01** (isola le build) — elimina la causa dei timeout TTS live; richiede
-   solo il commit dello script e della slice, più l'uso effettivo.
-3. **02** (upload InstaEdit) — commit + deploy + replay dei 60 job falliti.
+1. **03** (fatto il commit della wave e il rebuild del Producer; resta il
+   deploy di Master/Worker) — sblocca tutto il resto e rende reali i ticket
+   02, 10, 12 e 16 sui servizi remoti.
+2. **01** (isola le build) — slice e script sono committati (`f8a209bfe`);
+   restano l'uso effettivo, il payload live e la prova swap/24 h.
+3. **02** (upload InstaEdit) — deploy Master/Worker + replay dei 60 job
+   falliti; il codice è committato e il Producer lo esegue.
 4. **07** (preflight dry-run) + **06** (checkpoint) — ferma lo spreco dei
    fallimenti tardivi.
 5. **04** (cache NLP) + **05** (avcC) — taglia ~350 s per run riuscita.
