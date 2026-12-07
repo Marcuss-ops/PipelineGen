@@ -24,10 +24,12 @@ Le correzioni importanti sono di **stato**, non di sostanza:
 1. **I ticket #03 e #26 risultano già RISOLTI** in
    `refactored/docs/tickets/produzioni-20261206/` e il fix è nel codice.
    L'audit li presenta tra i primi interventi da fare: è disallineato.
-2. **VeloxEditiingg non è "7 commit indietro"**: è `0 ahead / 0 behind`
-   rispetto a `origin/main`. Il problema reale è diverso e più grave: il fix
-   Master/Worker vive in **16 file modificati non committati**. Il rischio
-   non è "codice vecchio", è "fix non distribuito".
+2. **VeloxEditiingg è pulito** (`0 ahead / 0 behind`) e i fix `#03`/`#26`
+   sono in `HEAD` (`dd6d82b4`). Il rischio di "fix non distribuito" si è
+   spostato su `refactored`/`BrainRust` (29 file modificati + 8 voci non
+   tracciate in `refactored`, 8 file in `BrainRust`) e sui binari in
+   esecuzione: il Producer gira su `a15de0d08` dirty, anteriore a `HEAD`
+   (`9ef3f0231` del 10:54:13Z).
 3. **`clip.render` 124/161 fallimenti IPC e il bucket sottotitoli sono
    storici**, non attuali: tutti precedenti ai fix `913f189e1`
    (2026-12-06 17:59) e `ce943d8ec` (17:34). L'audit in parte lo dice, ma
@@ -54,7 +56,7 @@ l'audit ha ragione a segnalarlo come buco.
 | 9 | Sottotitoli/.ass 15x / 178,6 m | **VERO ma storico** | ultimo 2026-12-06 13:46, prima di `ce943d8ec` (17:34) |
 | 10 | `chronon3d/IPC` 7x, 124/161 `clip.render` con `ipc dial` | **VERO ma storico** | IPC tra 14:43 e 15:59; fix `913f189e1` alle 17:59 |
 | 11 | `master_asset_bridge` 7x / 47,7 m, ticket #26 | **VERO ma risolto** | ticket #26 RISOLTO il 7/12; r17b è l'evidenza |
-| 12 | Stock binding 3–8x / 36,7–47,3 m, ticket #03 | **VERO ma risolto** | #03 RISOLTO; `stockPoolDriveFileID` è nel working tree |
+| 12 | Stock binding 3–8x / 36,7–47,3 m, ticket #03 | **VERO ma risolto** | #03 RISOLTO; `stockPoolDriveFileID` è in `HEAD` di VeloxEditiingg (`38b16ad8`) |
 | 13 | 1 fail da 38,5 m `INCOMPLETE_RENDER_SET: expected=43 successful=43 failed=2` | **VERO** | esatto |
 | 14 | 2 fail tardivi per 10 ms e 17 ms di scarto | **VERO** | 14,9 m e 14,5 m |
 | 15 | `job_checkpoints` = 0 righe | **VERO** | tabella vuota; flag `SCRIPT_ARTIFACT_CHECKPOINT_*` non impostati in systemd |
@@ -84,14 +86,14 @@ l'audit ha ragione a segnalarlo come buco.
 | 39 | 196 script, 63 Python | **VERO** | esatto |
 | 40 | 2.642 JSON / 1,4 GB in `ops/jobs`, 143 directory | **VERO** | esatto |
 | 41 | `youtube.upload`: 23×429 sui target, 21×409 idempotenza, 6×429 presign | **VERO** | 38 risposte 429 totali, di cui 23 sui target e 6 sul presign |
-| 42 | RenderingGen 3 commit locali non pushati | **VERO** | `6438536`, `695d5bd`, `1b5ef32` |
-| 43 | VeloxEditiingg 7 commit indietro con modifiche locali | **FALSO/OUTDATED** | 0 ahead / 0 behind; ma 16 file modificati non committati |
+| 42 | RenderingGen 3 commit locali non pushati | **SUPERATO** | `0 0` rispetto a `origin/main`; `6438536`, `695d5bd`, `1b5ef32` sono pushati |
+| 43 | VeloxEditiingg 7 commit indietro con modifiche locali | **FALSO/OUTDATED** | 0 ahead / 0 behind e 0 file modificati; i fix sono in `HEAD` |
 | 44 | Ticket #03 e #26 aperti | **FALSO/OUTDATED** | entrambi RISOLTI nel repo il 7/12 |
 | 45 | 954 ticket markdown | **IMPRECISO** | 833 attivi (1382 includendo gli snapshot) |
 | 46 | 142 eccezioni strutturali in BrainRust | **NON VERIFICABILE** | nessun riferimento trovato in `BrainRust/docs` o negli script |
 | 47 | 81/350 campi YAML senza riferimenti | **NON VERIFICABILE** | misura di un audit precedente, non riprodotta |
 | 48 | Master 51: DB 8,39 GB, 676 QUARANTINED, 8.362 DELETED, 1.406 FK | **NON VERIFICABILE** | host remoto `77.93.152.122`; serve verifica dedicata (ticket 15) |
-| 49 | Disco al 98% il 6/12 con 7,7 GB liberi | **NON VERIFICABILE** | dato storico; oggi 203/319 GB (67%) |
+| 49 | Disco al 98% il 6/12 con 7,7 GB liberi | **NON VERIFICABILE** | dato storico; alle 11:05 del 7/12: 234/319 GB (77%, 72 GB liberi) — in crescita |
 | 50 | Voce Remy `fr-FR` usata per l'italiano | **VERO** | `config.yaml:214` primaria `fr-FR-RemyMultilingualNeural`; fallback `it-IT-DiegoNeural` alla riga 461 |
 | 51 | Immagini entità con `semantic_score` fisso 0,75 a VLM spento | **VERO, ma dichiarato** | `entity_image_resolver.go:439-454`; è una scelta documentata ("too slow"), non un bug nascosto |
 
@@ -108,17 +110,17 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 
 | # | Ticket | Priorità | Spreco | Stato |
 |---|---|---|---|---|
-| 01 | [01-build-contention-nodo-produzione.md](01-build-contention-nodo-produzione.md) | **P0** | Attese + potenziale inutilizzato | INSTALLATO SULL'HOST (slice + drop-in + `TasksMax=256`); restano payload live, swap e 24 h |
-| 02 | [02-youtube-upload-instaedit-429-409.md](02-youtube-upload-instaedit-429-409.md) | **P0** | Difetti (89,6% fail) | RISOLTO NEL CODICE |
-| 03 | [03-fix-non-committati-non-distribuiti.md](03-fix-non-committati-non-distribuiti.md) | **P0** | Rilavorazione / consegna | APERTO |
-| 04 | [04-cache-scene-analysis.md](04-cache-scene-analysis.md) | **P1** | Sovra-elaborazione + attese | FATTO NEL CODICE, NON DISTRIBUITO (verificato in produzione il 2026-12-07: build 09:18Z, ledger 309, tabella assente) |
+| 01 | [01-build-contention-nodo-produzione.md](01-build-contention-nodo-produzione.md) | **P0** | Attese + potenziale inutilizzato | INSTALLATO SULL'HOST (slice + drop-in + `TasksMax=256`); `scripts/build-isolated.sh` e `ops/systemd/` sono nel working tree, non committati; restano payload live, swap e 24 h |
+| 02 | [02-youtube-upload-instaedit-429-409.md](02-youtube-upload-instaedit-429-409.md) | **P0** | Difetti (89,6% fail) | FATTO NEL WORKING TREE, NON COMMITTATO (4 test nuovi, da 7 a 11; `client.go` +306 righe) |
+| 03 | [03-fix-non-committati-non-distribuiti.md](03-fix-non-committati-non-distribuiti.md) | **P0** | Rilavorazione / consegna | APERTO — VeloxEditiingg è pulito e pushato (`dd6d82b4`); restano la wave locale, il rebuild del Producer e il deploy Master/Worker |
+| 04 | [04-cache-scene-analysis.md](04-cache-scene-analysis.md) | **P1** | Sovra-elaborazione + attese | FATTO NEL WORKING TREE, NON COMMITTATO (migrazione 310, pacchetto `semanticcache` e probe non tracciati; build live 09:18Z, ledger 309) |
 | 05 | [05-avcc-profilo-canonico-unico.md](05-avcc-profilo-canonico-unico.md) | **P1** | Sovra-elaborazione | APERTO |
 | 06 | [06-checkpoint-resume-per-fase.md](06-checkpoint-resume-per-fase.md) | **P1** | Rilavorazione | APERTO |
-| 07 | [07-preflight-dry-run-final-job.md](07-preflight-dry-run-final-job.md) | **P1** | Difetti tardivi | PARZIALE, COMMITTATO (`622e0a873`) — dry-run del piano all'hand-off |
+| 07 | [07-preflight-dry-run-final-job.md](07-preflight-dry-run-final-job.md) | **P1** | Difetti tardivi | PARZIALE, COMMITTATO (`622e0a873`) — dry-run del piano all'hand-off; replay r12–r16 eseguito: 3/5 rifiutati, buco r14 |
 | 08 | [08-prepare-pre-audio-e-upload-diretto.md](08-prepare-pre-audio-e-upload-diretto.md) | **P1** | Attese + trasporto | APERTO |
 | 09 | [09-voce-italiana-nativa.md](09-voce-italiana-nativa.md) | **P1** | Sovra-elaborazione + potenziale | WONTFIX (voce fr-FR) |
-| 10 | [10-retention-ttl-database.md](10-retention-ttl-database.md) | **P1** | Inventario + sovrapproduzione | COMMITTATO, NON ATTIVO IN PRODUZIONE (`f23690b83`; dry-run reale: 10.588 righe, buco `job_registry_metrics` chiuso) |
-| 11 | [11-pulizia-disco-artefatti.md](11-pulizia-disco-artefatti.md) | **P2** | Inventario | PARZIALE (84 MB + 2 DB) |
+| 10 | [10-retention-ttl-database.md](10-retention-ttl-database.md) | **P1** | Inventario + sovrapproduzione | COMMITTATO, NON ATTIVO IN PRODUZIONE (`f23690b83`; dry-run reale: 10.588 righe, buco `job_registry_metrics` chiuso); piano VACUUM + metriche di crescita pronto (`scripts/ops/db-growth.sh`); retention cache inclusa (`semantic_cache_entries` 30 g, piano `cache` tra i repo) |
+| 11 | [11-pulizia-disco-artefatti.md](11-pulizia-disco-artefatti.md) | **P2** | Inventario | PARZIALE (84 MB + 2 DB); disco al 77% (234/319 GB), era 67% alle 08:00 |
 | 12 | [12-template-payload-e-cartella-drive-unica.md](12-template-payload-e-cartella-drive-unica.md) | **P2** | Movimento + difetti | PARZIALE, COMMITTATO (`622e0a873`) — unicità cartella al preflight |
 | 13 | [13-fonte-unica-ticket.md](13-fonte-unica-ticket.md) | **P2** | Movimento cognitivo | FATTO (`9ef3f0231`) — indice + gate CI + snapshot esclusi |
 | 14 | [14-verifica-immagini-vlm-off.md](14-verifica-immagini-vlm-off.md) | **P2** | Difetti silenziosi | APERTO |
@@ -140,6 +142,16 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 - **Volumi bassi, non ticket**: `youtube_clip.extract` 8 fallimenti su 40
   (80% ok), `media.stock` 5 su 6 (campione troppo piccolo per una causa).
 
+## Stato live al 2026-12-07 11:05 UTC
+
+| Componente | Stato | Evidenza |
+|---|---|---|
+| Producer 77 | **binario vecchio e dirty** | `/health`: `git_commit a15de0d08`, `git_dirty true`, avviato 09:19:15Z; `HEAD` è `9ef3f0231` (10:54:13Z) |
+| Daemon chronon3d | **non riavviato sul fix strutturale** | `/usr/local/bin/chronon3d_cli` mtime 2026-12-06 17:56; non può contenere `9d3db8485` (2026-12-07 09:55) |
+| Master 51 / Worker 57 | **non raggiungibili da qui** | `curl http://51.91.11.36/health` vuoto; `57.129.132.133` timeout (conferma il ticket 15) |
+| Job di oggi (08:00+) | 1 `script.generate` SUCCEEDED (32,6 min), 1 FAILED (45,6 min, `GENERATING_VOICEOVERS`/`PROVIDER_TIMEOUT`), 1 `system.cleanup` | `jobs.db` in sola lettura; entrambe le run precedono i fix di oggi |
+| Disco | 234/319 GB (77%), 72 GB liberi | `df -h /`; `/var/tmp` 4,3 GB, `Chronon3d/build` 23 GB |
+
 ## Cosa non ho verificato
 
 - I numeri del DB Master 51 e lo stato di Worker 57 (host remoti).
@@ -154,9 +166,12 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 
 ## Ordine di esecuzione consigliato
 
-1. **03** (committa/pusha/distribuisci i fix già scritti) — sblocca tutto il resto.
-2. **01** (isola le build) — elimina la causa dei timeout TTS live.
-3. **02** (upload InstaEdit) — recupera 60/67 pubblicazioni.
+1. **03** (committa la wave, ricostruisci il Producer da `HEAD`, distribuisci
+   Master/Worker) — sblocca tutto il resto e rende reali i ticket 02, 04, 10,
+   12 e 16.
+2. **01** (isola le build) — elimina la causa dei timeout TTS live; richiede
+   solo il commit dello script e della slice, più l'uso effettivo.
+3. **02** (upload InstaEdit) — commit + deploy + replay dei 60 job falliti.
 4. **07** (preflight dry-run) + **06** (checkpoint) — ferma lo spreco dei
    fallimenti tardivi.
 5. **04** (cache NLP) + **05** (avcC) — taglia ~350 s per run riuscita.

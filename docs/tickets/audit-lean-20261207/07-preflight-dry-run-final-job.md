@@ -8,11 +8,13 @@ altri 46 in `GENERATING_SCENE_TEXT` (213,4 min) e 12 in `RENDERING_VIDEO`
 (133,9 min).
 **Stato:** PARZIALE — il dry-run del piano compilato esiste e gira all'hand-off
 prima della serializzazione e di ogni submit; non è eseguibile dentro
-`POST /api/script/preflight`, che non ha ancora un piano. Manca la suite di
-replay r12–r16. Il codice è committato e pushato su `origin/main`
-(`622e0a873`, 2026-12-07).
+`POST /api/script/preflight`, che non ha ancora un piano. Il replay r12–r16 è
+stato eseguito il 2026-12-07 (`final_job_plan_replay_r12_r16_test.go`): **3 dei
+5 run sono rifiutati**, r14 resta un buco dichiarato (serve un fatto sul wire
+stock/preparato) e r13 non è un difetto di piano (guasto Chronon3D). Il codice è
+committato e pushato su `origin/main` (`622e0a873`, 2026-12-07).
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
-**Evidenza:** `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `go test ./internal/capabilities/script/ -run FinalJob -count=1` verdi; `DryRunFinalJobPlan` è chiamato da `BuildFinalJobPayload` prima della serializzazione.
+**Evidenza:** `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `go test ./internal/capabilities/script/ -run FinalJob -count=1` verdi; `DryRunFinalJobPlan` è chiamato da `BuildFinalJobPayload` prima della serializzazione. Replay: `go test -count=1 -run TestFinalJobPlanReplay -v ./internal/capabilities/scripts/finaljob/` → 6 test, 6 PASS.
 **Altri parziali:** il gate di pubblicabilità dei canali è atterrato a parte
 ([ticket 16](16-preflight-canali-non-pubblicabili.md)): ferma un errore
 deterministico noto prima del render, ma non è il dry-run del compilatore.
@@ -111,9 +113,17 @@ durata audio certificata). Così un preflight verde non può più essere letto c
   (`final_job_plan_dry_run_test.go`, 9 casi).
 - [x] La rotta preflight dichiara il dry-run del piano come `deferred` invece di
   lasciare un verde ambiguo (`handler_preflight_final_job_test.go`).
-- [ ] Replay di r12–r16: 5/5 rifiutati al preflight, nessun TTS avviato.
-- Nessun falso positivo sui payload r17b/v30 che devono passare.
-- Tempo del dry-run < 10 s su 6 scene.
+- [x] Replay di r12–r16 eseguito sul dry-run del piano: **3/5 rifiutati con la
+  causa reale** (r12, r15, r16), r13 non decidibile dal piano, r14 buco
+  dichiarato. Nessun TTS avviato: il dry-run legge due documenti in memoria.
+- [x] Nessun falso positivo: le forme r17b/v30 restano verdi (5 replay di
+  controllo), e il test pinna che il dry-run non si arroghi controlli che non sa
+  fare (overlay/provider).
+- [x] Tempo: l'intera matrice r12–r16 + 5 replay di controllo costa ~40 ms
+  (budget 10 s).
+- [ ] Il criterio originale "5/5 rifiutati" non è raggiungibile: vedi l'esito
+  sotto. Va deciso se il buco r14 si chiude con un fatto sul wire o se resta
+  accettato con warning.
 
 ## Verifica
 
@@ -130,11 +140,44 @@ Confrontare il verdetto con l'errore storico del job corrispondente.
 cd refactored && go test -count=1 -run DryRun ./internal/capabilities/scripts/finaljob/
 ```
 
+## Replay r12–r16: esito reale (2026-12-07)
+
+Suite: `internal/capabilities/scripts/finaljob/final_job_plan_replay_r12_r16_test.go`.
+Ogni caso ricostruisce la forma consegnata alla produzione con i **valori
+registrati** in `jobs.error` (SHA, `segment_id`, `frame_count`,
+`source_duration_us`), non con numeri inventati.
+
+| Run | Job | Causa storica (ledger) | Dry-run | Codice | Tempo |
+|---|---|---|---|---|---|
+| r12 | `job_1796580843322177430_824084d6` | asset 17 non trovato dal `master_asset_bridge` (nessun locator) | **rifiutato** | `MASTER_ASSET_LOCATOR_MISSING` | 28 µs |
+| r13 | `job_1796581751753282761_a335dac3` | `ipc dial /run/chronon3d/chronon.sock: connection refused` in `COMPILING_AUDIO` | **non decidibile** (guasto provider, non difetto di piano) | — | — |
+| r14 | `job_1796582417288404551_7f3b09bb` | `source_duration_us=5000000` vs `frame_count=121` a 24/1 (atteso 5.041.666) | **NON rifiutato: buco** | — | — |
+| r15 | `job_1796583365632551776_80f62ea0` | runtime asset `d90175…8614` senza Drive identity | **rifiutato** | `MASTER_ASSET_LOCATOR_MISSING` | 48 µs |
+| r16 | `job_1796584099478799277_4c7110d0` | `segment-0005` manifest binding non esatto | **rifiutato** | `MANIFEST_BINDING_NOT_EXACT` | 31 µs |
+
+**Perché r14 non è rifiutato.** `frameDurationViolation`
+(`internal/kernel/script/finaljob/binding_rules.go`) ammette "un frame sorgente
+clonato" per **ogni** placement, perché il preparer misurа i byte e copia solo
+il frame mancante. Per un placement stock il Master packet-copia il file intero e
+rifiuta la stessa forma: la tolleranza esiste dal 2026-11-29 (`8b76ddf5a`),
+prima di r14, quindi non è una regressione ma una divergenza fra i due lati.
+Chiuderla richiede un fatto che il piano non porta: `PlanSegment` non dice
+stock o preparato, e `PlanAsset` porta solo `kind: "video"`. Stringere la regola
+senza quel marcatore rifiuterebbe i clip preparati per cui la tolleranza esiste.
+Il test
+`TestFinalJobPlanReplayR14FrameGridGapIsStillOpen` pinna il buco e fallirà nel
+momento in cui il dry-run diventerà capace di deciderlo, chiedendo di aggiornare
+la matrice.
+
+**r13** non è materia di questo ticket: il socket Chronon3D era chiuso. Un
+dry-run che lo rifiutasse starebbe indovinando lo stato di un demone; il test
+verifica anche che le `Checks` dichiarate non millantino un controllo overlay.
+
 ## Cosa manca
 
-1. **Replay r12–r16**: serve la suite che ricostruisce i payload e li spinge
-   attraverso l'hand-off; il dry-run rifiuterà i casi con asset non
-   localizzabile o finestra fuori asset, ma la prova 5/5 non è eseguita qui.
+1. **Buco r14**: aggiungere al wire il fatto stock/preparato (o
+   `clone_allowed`) e stringere `frameDurationViolation` di conseguenza; poi il
+   replay passa a 4/5 e r13 resta fuori per costruzione.
 2. **Dry-run nella rotta**: richiederebbe di compilare il piano da dati
    dichiarati (scene text e audio sintetici). Oggi la rotta dichiara il rinvio
    invece di fingere un verdetto; farlo davvero è un lavoro a sé e va deciso se

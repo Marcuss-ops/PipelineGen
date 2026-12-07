@@ -12,11 +12,11 @@ contengono copie di ticket e non vanno citati.
 
 | Area | Indice | Stato |
 |---|---|---|
-| Audit Lean 2026-12-07 | [audit-lean-20261207/00-INDEX.md](audit-lean-20261207/00-INDEX.md) | 2 chiusi nel codice (02, 13 — il 13 con commit `9ef3f0231`, più 09 WONTFIX) + 2 committati non distribuiti (10 `f23690b83`, 16 `622e0a873`) + 2 nel working tree (01, 04), 3 parziali (07, 11, 12), 5 aperti e 15 in verifica |
-| Produzioni 2026-12-06 | [produzioni-20261206/00-INDEX.md](produzioni-20261206/00-INDEX.md) | 03 e 05–27 chiusi nel repo; 21 chiuso lato Chronon3d |
+| Audit Lean 2026-12-07 | [audit-lean-20261207/00-INDEX.md](audit-lean-20261207/00-INDEX.md) | 1 chiuso (13 con commit `9ef3f0231`, più 09 WONTFIX) + 2 committati non distribuiti (10 `f23690b83`, 16 `622e0a873`) + 4 nel working tree (01, 02, 04, speed-wave 08), 3 parziali (07, 11, 12), 5 aperti e 15 in verifica |
+| Produzioni 2026-12-06 | [produzioni-20261206/00-INDEX.md](produzioni-20261206/00-INDEX.md) | 03 e 05–27 chiusi nel repo e in `HEAD` di VeloxEditiingg; 21 chiuso lato Chronon3d, da riavviare sul fix `9d3db8485` |
 | RenderingGen latenza | `../../../RenderingGen/docs/tickets/pipeline-latency-2026-12-05/` | RG-LAT-01/02/03 aperti nel repo RenderingGen |
 | RenderingGen audit 2026-12-05 | `../../../RenderingGen/docs/tickets/audit-2026-12-05/` | tracciato in RenderingGen |
-| BrainRust / Chronon3d / VeloxEditiingg | `../../../BrainRust/docs/tickets/`, `../../../Chronon3d/docs/tickets/`, `../../../VeloxEditiingg/docs/tickets/` | tracciati nei rispettivi repo |
+| BrainRust / Chronon3d / VeloxEditiingg | `../../../BrainRust/docs/tickets/`, `../../../Chronon3d/docs/tickets/`, `../../../VeloxEditiingg/docs/tickets/` | VeloxEditiingg pulito e pushato; BrainRust ha 8 file non committati (audio a segmenti); BR-NEW-07 aperto |
 
 **Piano operativo:** [audit-lean-20261207/PIANO-COMPLETAMENTO.md](audit-lean-20261207/PIANO-COMPLETAMENTO.md)
 — per ogni ticket: come risolverlo, come completarlo, verifica, dipendenze e stima.
@@ -26,15 +26,15 @@ contengono copie di ticket e non vanno citati.
 | # | Ticket | Priorità | Stato | Prossimo passo |
 |---|---|---|---|---|
 | 01 | [build contention](audit-lean-20261207/01-build-contention-nodo-produzione.md) | P0 | installato sull'host | build sempre via `sudo scripts/build-isolated.sh`; resta la prova con payload live |
-| 02 | [InstaEdit 429/409](audit-lean-20261207/02-youtube-upload-instaedit-429-409.md) | P0 | risolto nel codice | deploy e replay dei 60 job falliti |
-| 03 | [fix non distribuiti](audit-lean-20261207/03-fix-non-committati-non-distribuiti.md) | P0 | aperto | commit/push/deploy Master 51 e Worker 57 |
-| 04 | [cache scene_analysis](audit-lean-20261207/04-cache-scene-analysis.md) | P1 | fatto nel codice, non distribuito (verificato in produzione) | deploy + run reale con 6/6 `cache_hit` |
+| 02 | [InstaEdit 429/409](audit-lean-20261207/02-youtube-upload-instaedit-429-409.md) | P0 | nel working tree, non committato (4 test nuovi: 7 → 11) | commit + deploy + replay dei 60 job falliti |
+| 03 | [fix non distribuiti](audit-lean-20261207/03-fix-non-committati-non-distribuiti.md) | P0 | aperto: Velox pulito (`dd6d82b4`), restano wave locale e binari | commit della wave, rebuild Producer, deploy Master 51 / Worker 57 |
+| 04 | [cache scene_analysis](audit-lean-20261207/04-cache-scene-analysis.md) | P1 | nel working tree, non committato (migrazione 310 + `semanticcache` non tracciati) | commit + deploy + run reale con 6/6 `cache_hit` |
 | 05 | [avcC canonico](audit-lean-20261207/05-avcc-profilo-canonico-unico.md) | P1 | aperto | profilo unico alla fonte + preflight |
 | 06 | [checkpoint/resume](audit-lean-20261207/06-checkpoint-resume-per-fase.md) | P1 | aperto | attivare i flag e i checkpoint per fase |
-| 07 | [preflight dry-run](audit-lean-20261207/07-preflight-dry-run-final-job.md) | P1 | parziale, committato (`622e0a873`) | riprovare r12–r16; decidere se la rotta deve compilare un piano dichiarato |
+| 07 | [preflight dry-run](audit-lean-20261207/07-preflight-dry-run-final-job.md) | P1 | parziale, committato (`622e0a873`); replay r12–r16: 3/5 rifiutati, buco r14 | marcatore stock/preparato per r14; decidere se la rotta deve compilare un piano dichiarato |
 | 08 | [handoff pre-audio](audit-lean-20261207/08-prepare-pre-audio-e-upload-diretto.md) | P1 | aperto | separare PREPARE e trasferire una volta |
 | 09 | [voce italiana](audit-lean-20261207/09-voce-italiana-nativa.md) | P1 | WONTFIX | voce fr-FR confermata; gate lingua resta |
-| 10 | [retention/TTL](audit-lean-20261207/10-retention-ttl-database.md) | P1 | committato (`f23690b83`), non attivo in produzione (buco `job_registry_metrics` chiuso) | deploy del timer + `VACUUM` offline |
+| 10 | [retention/TTL](audit-lean-20261207/10-retention-ttl-database.md) | P1 | committato (`f23690b83`), non attivo in produzione (buco `job_registry_metrics` chiuso); retention cache (30 g) + piano VACUUM/metriche pronti | deploy del timer, campionamento giornaliero, `VACUUM` in finestra |
 | 11 | [pulizia disco](audit-lean-20261207/11-pulizia-disco-artefatti.md) | P2 | parziale | decidere su build dir e `/var/tmp` |
 | 12 | [payload/cartella Drive](audit-lean-20261207/12-template-payload-e-cartella-drive-unica.md) | P2 | parziale, committato (`622e0a873`) — unicità al preflight | template + generatore parametrico |
 | 13 | [fonte unica ticket](audit-lean-20261207/13-fonte-unica-ticket.md) | P2 | fatto (`9ef3f0231`) | `make verify-tickets` attivo; snapshot fuori dalle ricerche |
@@ -46,8 +46,11 @@ contengono copie di ticket e non vanno citati.
 
 | # | Ticket | Prova |
 |---|---|---|
-| 02 | InstaEdit cache/retry/409 | `go test ./internal/platform/instaeditpublishing/...` verde; 4 test nuovi |
 | 13 | fonte unica ticket | `make verify-tickets` → 19 file OK; script in `verify-foundation`; `.gitignore` di root esclude `.r15-build/`, `.pg-fixbuild/`, `.trash-cleanup-*/` (`git check-ignore -v`) |
+
+Il ticket 02 era elencato qui: i 4 test nuovi e `client.go` (+306 righe)
+sono ancora nel working tree, quindi per la regola di chiusura torna tra i
+non committati.
 
 ## Parziali e WONTFIX
 
@@ -66,7 +69,7 @@ resta la fonte dello stato; qui c'è solo la prova del commit.
 
 | # | Ticket | Commit | Prova |
 |---|---|---|---|
-| 07 | preflight dry-run | `622e0a873` | `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1`, `go test ./internal/capabilities/script/ -run FinalJob -count=1` verdi |
+| 07 | preflight dry-run | `622e0a873` | `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `-run TestFinalJobPlanReplay -v` verdi (6 test: r12/r15/r16 rifiutati, r14 gap pinnato, r13 fuori scope, forme r17b/v30 verdi; matrice ~40 ms) |
 | 10 | retention/TTL completo | `f23690b83` | `go test -count=1 ./internal/platform/sqlite/ ./internal/platform/jobs/local/ ./internal/capabilities/assets/maintenance/` verde; retention su `run_resource_*`/`monitor_enqueue_outbox`/`replay_bundles`, dedupe `coalesced_updates`, 18 tabelle vuote motivate senza `DROP` |
 | 12 | payload/cartella Drive | `622e0a873` | `go test -count=1 ./internal/capabilities/script ./internal/platform/sqlite/jobs ./internal/app/wiring/scriptpreflight` verde |
 | 16 | preflight canali non pubblicabili | `622e0a873` | `go test -count=1 ./internal/platform/veloxsocial ./internal/capabilities/script ./internal/app/wiring/scriptpreflight ./internal/app/modules/script` verde; 5 test sul preflight, 3 sul gate, 7 sul selettore |
@@ -82,8 +85,20 @@ richiede che il fix sia nel codice versionato.
 
 | # | Ticket | Prova |
 |---|---|---|
-| 01 | build contention | slice installata e provata: build in `/velox.slice/velox-build.slice/run-…scope`, `exit=0` in 17,69 s; drop-in caricati (attivi al prossimo restart) |
-| 04 | cache NER/phrase persistente | `go test ./internal/capabilities/scripts/vidrush/`, `.../semanticcache/`, `.../scripts/` verdi; migrazione 310 |
+| 01 | build contention | slice installata e provata: build in `/velox.slice/velox-build.slice/run-…scope`, `exit=0` in 17,69 s; drop-in caricati (attivi al prossimo restart); `scripts/build-isolated.sh` e `ops/systemd/` non tracciati |
+| 02 | InstaEdit 429/409 | `client.go` +306 righe, `catalog.go`, `wire.go`, `client_test.go` (7 → 11 test) e `RecoveredFromConflict`; `go test ./internal/platform/instaeditpublishing/...` verde |
+| 04 | cache NER/phrase persistente | `go test ./internal/capabilities/scripts/vidrush/`, `.../semanticcache/`, `.../scripts/` verdi; migrazione 310 e pacchetto `semanticcache/` non tracciati |
+| speed-wave 08 | audio a segmenti | `AudioEncodeSegments` in `kernel/audio` e `rustexec`; `BrainRust` 8 file (incluso `segmented.rs` untracked); 6,87 s misurati su 19m10s |
+
+## Stato live al 2026-12-07 11:05 UTC
+
+| Componente | Stato |
+|---|---|
+| Producer 77 | `/health` su `a15de0d08`, `git_dirty=true`, avviato 09:19:15Z; `HEAD` è `9ef3f0231` (10:54:13Z). Nessun fix di oggi è in esecuzione. |
+| Daemon chronon3d | binario installato del 2026-12-06 17:56, non contiene `9d3db8485`; processo avviato 08:05 e mai riavviato dopo il commit. |
+| Master 51 / Worker 57 | non raggiungibili da questo host (timeout): stato di deploy non verificabile, ticket 15. |
+| Disco | 234/319 GB (77%, 72 GB liberi); era 67% alle 08:00. |
+| Job di oggi | 1 `script.generate` SUCCEEDED (32,6 min) e 1 FAILED (45,6 min, `PROVIDER_TIMEOUT` in `GENERATING_VOICEOVERS`): entrambi precedono i fix. |
 
 ## Problemi incontrati durante l'esecuzione (2026-12-07)
 

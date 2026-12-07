@@ -130,32 +130,50 @@ non va mai adottato alla cieca: meglio un job fallito che un video sbagliato.
 
 ---
 
-## 03 — Fix nel working tree, non committati né distribuiti
+## 03 — Wave corrente nel working tree e servizi su binari vecchi
 
-**Problema:** i fix Master/Worker esistono solo in locale; un `git clean` o un
-redeploy da commit li cancella. RenderingGen ha 3 commit non pusha­ti.
+**Problema:** i fix Master/Worker sono ormai in `HEAD` di VeloxEditiingg
+(`dd6d82b4`, pushato) e RenderingGen è pulito, ma la wave di oggi in
+`refactored/` e `BrainRust/` è ancora locale e il Producer gira su un binario
+anteriore agli ultimi quattro commit. Un `git clean` cancella la wave; un
+riavvio del Producer non carica i fix.
 
 **Come risolverlo**
 
-1. Rivedere il diff e separare i commit:
-   - `fix(master): unwrap stockpool: before Drive resolution`;
-   - `fix(worker): pin source_uri per task and fail closed`;
-   - telemetria/queue come commit separato.
-2. Test prima del commit:
+1. Rivedere il diff e separare i commit in `refactored/`:
+   - `feat(cache): persist scene analysis across runs` (ticket 04);
+   - `fix(instaedit): recover 409 and honor Retry-After` (ticket 02);
+   - `feat(audio): encode long linear masters in parallel segments` (speed
+     wave 08, con `rustexec`);
+   - `chore(build): isolate host builds in a systemd slice` (ticket 01);
+   - docs/ticket come commit separato.
+2. Committare la corsia audio in `BrainRust/` (8 file, incluso
+   `render_audio_execution/segmented.rs`) dopo
+   `cargo test -p pipelinegen-muscles --test render_audio_plan`.
+3. Test prima del commit: `go build ./...` e i pacchetti toccati
+   (`instaeditpublishing`, `vidrush`, `semanticcache`, `kernel/audio`,
+   `platform/media/rustexec`).
+4. Ricostruire e riavviare il Producer da `HEAD` in worktree pulito:
    ```bash
-   go test ./DataServer/...
-   go test ./RemoteCodex/native/worker-agent-go/...
+   make build-server-sha SHA=$(git rev-parse --short HEAD)
+   sudo systemctl restart pipelinegen
+   curl -sS http://127.0.0.1:8000/health | jq '.build | {git_commit, git_dirty}'
    ```
-3. Commit e push su `origin/main`; per RenderingGen, testare e pushare i 3
-   commit (o revertirli se superati).
-4. Deploy Master 51 e Worker 57; registrare SHA e una run reale.
+5. Deploy Master 51 e Worker 57 a un digest ≥ `38b16ad8`; registrare SHA e una
+   run reale. Da questo host i due servizi non rispondono (timeout): serve
+   l'operatore.
+6. Riavviare il daemon chronon3d su un binario che include `9d3db8485`
+   (ticket 21).
 
 **Come completarlo**
 
-- [ ] `git status --porcelain` vuoto in VeloxEditiingg e RenderingGen.
-- [ ] `git rev-list --left-right --count origin/main...HEAD` = `0 0`.
+- [ ] `git status --porcelain` vuoto in `refactored/` e `BrainRust/`.
+- [ ] `git rev-list --left-right --count origin/main...HEAD` = `0 0` per tutti
+      e cinque i repository.
+- [ ] Producer `/health`: `git_commit` = `HEAD`, `git_dirty=false`.
 - [ ] `/health` di Master e Worker espone il `git_commit` distribuito.
 - [ ] Una run di produzione completa con consegna Drive.
+- [ ] Daemon chronon3d riavviato su `9d3db8485` o successivo.
 
 **Verifica**
 ```bash
@@ -171,7 +189,7 @@ curl -sS "$WORKER/health" | jq '.build.git_commit'
 
 ---
 
-## 04 — Cache `scene_analysis` (fase 2 persistente) — FATTO NEL CODICE
+## 04 — Cache `scene_analysis` (fase 2 persistente) — NEL WORKING TREE
 
 **Problema:** la cache NER/phrase era process-local: un riavvio la svuotava e
 due processi non la condividevano.
@@ -195,10 +213,14 @@ due processi non la condividevano.
 - [x] Tabella e adapter con test di round-trip/expiry/schema.
 - [x] Hit persistente tra due istanze della cache (NER e phrase).
 - [x] `cache_hit` per scena nell'osservazione `nlp.extract`.
-- [x] Migrazione 310 nell'allowlist del piano cache.
+- [x] Migrazione 310 nell'allowlist del piano cache (file non ancora
+      tracciato: `git status` su `migrations/sqlite/310_*` e
+      `internal/platform/sqlite/semanticcache/`).
 - [ ] Deploy e run reale: rerun identico con 6/6 `cache_hit`,
       `scene_analysis` < 2 s, `prepare_join` < 5 s.
-- [ ] Retention della tabella secondo il ticket 10.
+- [x] Retention della tabella secondo il ticket 10:
+      `semantic_cache_entries` a 30 giorni su `stored_at`, piano `cache` tra i
+      repository di manutenzione (`TestDefaultRetentionOpsPrunesSemanticCache`).
 
 **Verifica in produzione (2026-12-07 10:47Z): feature NON distribuita.** Il
 servizio attivo esegue `bin/pipelinegen` con mtime 09:18:19Z, mentre
@@ -323,10 +345,16 @@ deterministici scoperti solo dopo TTS, NLP e render.
   asset locabile/SHA/dimensione, finestra dentro l'asset, griglia frame, binding
   esatto, codici stabili (`final_job_plan_dry_run.go`). La rotta preflight
   dichiara il dry-run del piano come `deferred`.
-- [ ] 5/5 replay r12–r16 rifiutati al preflight, zero TTS avviati.
-- [ ] Nessun falso positivo su r17b/v30.
-- [ ] Dry-run < 10 s su 6 scene.
-- [ ] Errori identici a quelli storici del job.
+- [x] Replay r12–r16 eseguito: 3/5 rifiutati (r12, r15, r16), r13 guasto
+  provider, r14 buco dichiarato nella
+  [matrice del ticket](07-preflight-dry-run-final-job.md). Il criterio "5/5"
+  non è raggiungibile senza un fatto stock/preparato sul wire.
+- [x] Nessun falso positivo su r17b/v30 (forme verdi, 5 replay di controllo).
+- [x] Dry-run < 10 s: la matrice completa costa ~40 ms.
+- [x] Errori con gli stessi codici del runtime (`MASTER_ASSET_LOCATOR_MISSING`,
+  `MANIFEST_BINDING_NOT_EXACT`).
+- [ ] Buco r14: marcatore stock/preparato nel piano, poi la tolleranza
+  "un frame clonato" si applica solo ai clip preparati.
 
 **Verifica**
 ```bash
@@ -404,7 +432,7 @@ duplicati.
    outbox completate 7 g, `job_events` 30 g solo `progress`, `job_steps` 30 g,
    `job_results` 30 g con ultima riga per job, `run_*` e telemetria media 7 g.
 2. `system.cleanup` lo applica a ogni piano SQLite (primario, jobs,
-   observability), anche in dry-run; le tabelle di un altro piano sono
+   observability, cache), anche in dry-run; le tabelle di un altro piano sono
    saltate, non errore.
 3. `ApplyRetentionPlan` supporta predicato fisso e `KeepLatestPerJob`.
 4. `api_requests` resta sul percorso storico `DeleteOldAPIRequests`.
@@ -419,12 +447,20 @@ duplicati.
       (`ProgressCoalescer`, `coalesced_updates`).
 - [x] Telemetria dei resource report e del monitor YouTube nel piano
       (`run_resource_*`, `monitor_enqueue_outbox`, `replay_bundles`).
+- [x] Cache persistente nel piano: `semantic_cache_entries` a 30 giorni su
+      `stored_at` e piano `cache` tra i repository di manutenzione
+      (`TestDefaultRetentionOpsPrunesSemanticCache`).
 - [x] Le 18 tabelle vuote sono **motivate**: hanno tutte un writer vivo, un
       `DROP` romperebbe il primo run che attraversa quel percorso (o i ticket
       06/08). Vedi la tabella nel ticket 10.
 - [ ] Deploy e attivazione del cleanup giornaliero (verifica conteggi).
-- [ ] `VACUUM` offline del DB reale e metriche/alert di crescita
-      (< 500 MB/30 g): esercizio, non codice.
+- [x] Piano `VACUUM` offline e metriche di crescita: runbook con procedura,
+      verifica e rollback
+      ([db-offline-vacuum-and-growth.md](../../operations/db-offline-vacuum-and-growth.md))
+      e strumento `scripts/ops/db-growth.sh` (dimensione, WAL, freelist, righe,
+      età, MB/giorno; `--record`/`--check` per il timer giornaliero).
+- [ ] Esecuzione: timer di campionamento attivo e `VACUUM` in finestra quando
+      `reclaimable ≥ 10%` (oggi 0: non c'è spazio da reclamare).
 
 **Verifica in produzione (2026-12-07 10:47Z): piano nuovo non attivo, buco
 chiuso.** Il build attivo (09:18Z) non contiene `retention_db_*`; l'ultimo
@@ -440,14 +476,24 @@ il deployment ha dati di al più 3 giorni: il controllo con finestra di 1 giorno
 trova 13.184 `job_events`, 21.160 `job_steps`, 917 `job_results`, 812
 `outbox_events`, quindi le predicate funzionano e lo zero è solo età dei dati.
 
+**Rilevato durante la stesura del piano VACUUM:** tutti i piani hanno
+`auto_vacuum=0`, quindi `PRAGMA incremental_vacuum(500)` nel cleanup online è un
+no-op che ritorna successo: oggi l'unico percorso che restituisce spazio al
+filesystem è il full `VACUUM` del timer legacy (03:30). Il runbook lo copre e
+propone `auto_vacuum=INCREMENTAL` come opzione una-tantum in finestra. Il buco
+sulla cache persistente — `semantic_cache_entries` fuori dal piano e piano
+`cache` fuori dai repository di manutenzione — è stato chiuso: il piano unione
+gira sui quattro piani e pota l'entry più vecchia di 30 giorni (runbook §7).
+
 **Verifica**
 ```bash
 go test ./internal/platform/sqlite/ -run 'TestApplyRetentionPlan|TestDefaultRetentionOps' -count=1
 go test ./internal/capabilities/assets/maintenance/ -count=1
 sqlite3 data/jobs/jobs.db.sqlite "pragma freelist_count;"
+scripts/ops/db-growth.sh --check
 ```
 
-**Dipendenze:** deploy (03), finestra offline per il drop/VACUUM.
+**Dipendenze:** deploy (03), finestra offline per lo swap/VACUUM.
 **Stima residua:** 1 giorno + deploy.
 
 ---
