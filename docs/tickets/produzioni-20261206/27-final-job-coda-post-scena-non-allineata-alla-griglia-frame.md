@@ -63,6 +63,18 @@ clip`, non `stock`.
 Test: `TestFinalJobClipTailSplitsOverrun` in
 `internal/capabilities/scripts/finaljob/final_job_clip_tail_test.go`.
 
+### Correzione 2026-12-07 (commit `db3691bfa`)
+
+Lo split si applica solo quando la durata della sorgente è un numero intero di
+frame (es. `5.000.000 µs` = 120 frame a 24 fps): lì il frame in più non esiste.
+Una durata arrotondata dal container (`2.083.000 µs` per 50 frame) conserva
+invece l'ultimo frame e deve restare un hold clip-only, come pinna
+`TestFinalJobCompiledPlanCertifiesClipOnlyTail`. Senza questa distinzione il
+fix del ticket introduceva una regressione sul clip-only tail (r26b).
+
+Verifica: `TestFinalJobCompiledPlanCertifiesClipOnlyTail` e
+`TestFinalJobClipTailSplitsOverrun` PASS; `make verify-main` PASS.
+
 ## Evidenza
 
 - r14: `ops/jobs/albano_romina_20261206/submit-r14.log`, errore completo.

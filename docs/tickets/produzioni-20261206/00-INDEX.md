@@ -40,11 +40,16 @@ durata pianificata 38–47 minuti.
 | 23 | [23-stock-only-azzera-immagini-generiche.md](23-stock-only-azzera-immagini-generiche.md) | **P2** | Con `media_mode=stock_only` `ImageFanout` è sempre 0: `images: enabled` produce solo ritratti di entità, le immagini senza entità non compaiono e nessun warning lo dice. **RESOLVED:** l'esito entity-only è un warning esplicito; una richiesta esplicita di immagini generiche è rifiutata (`IMAGES_UNAVAILABLE_IN_MEDIA_MODE`). |
 | 24 | [24-overlay-style-non-arriva-alle-caption.md](24-overlay-style-non-arriva-alle-caption.md) | **P2** | `overlay_style.font_family` non raggiungeva `caption_font_family`: i nomi sotto i ritratti restavano Playfair mentre il resto passava a Poppins. **RESOLVED:** proiezione unica in `ApplyPayloadOverlayStyleToItems` (fuori dal lock della frase) + test; run r9 con una sola famiglia. |
 
-**Stato criteri:** al 2026-12-06 i ticket 05–24 sono chiusi nel repository con
-l’evidenza nel ticket; il ticket 21 è chiuso lato Chronon3d per lo slot
+| 25 | [25-velox-download-final-sha-mismatch.md](25-velox-download-final-sha-mismatch.md) | **P2** | `velox download-final` verificava lo SHA sul corpo di una pagina Drive “view”. **RESOLVED (`a97c32a5d`):** rewrite delle forme canoniche verso `drive.usercontent…&confirm=t`, bearer Master non inviato a Drive, HTML rifiutato come errore di download; test di regressione. |
+| 26 | [26-final-job-asset-bridge-clip-non-trovato.md](26-final-job-asset-bridge-clip-non-trovato.md) | **P1** | Un asset clip preparato localmente non è risolvibile dal `master_asset_bridge`. **APERTO (runtime):** fix e test Producer in `4a6ea21ed`/`db3691bfa`; manca la run sul binario deployato che certifichi la regressione `ce943d8`. |
+| 27 | [27-final-job-coda-post-scena-non-allineata-alla-griglia-frame.md](27-final-job-coda-post-scena-non-allineata-alla-griglia-frame.md) | **P1** | La coda post-scena da 5 s riceveva 121 frame da una sorgente da 120. **RESOLVED (`4a6ea21ed`, rifinito in `db3691bfa`):** split frame-exact solo per sorgenti intere; il clip-only arrotondato mantiene il frame-hold. |
+
+**Stato criteri:** al 2026-12-07 i ticket 05–25 e 27 sono chiusi nel repository
+con l’evidenza nel ticket; il ticket 21 è chiuso lato Chronon3d per lo slot
 bloccato (il SIGSEGV EGL resta un difetto del driver, coperto dal restart
-della unit). Resta esterno il residuo Master del ticket 03 (asset bridge
-fuori dal repository).
+della unit). Il ticket 26 resta aperto finché la run sul binario deployato non
+conferma la regressione `ce943d8`. Resta esterno il residuo Master del ticket
+03 (asset bridge fuori dal repository).
 
 I ticket 16–18 nascono dalla run Al Bano/Romina delle 13:20
 (`ops/jobs/albano_romina_20261206/`, job `job_1796563001763706539_cac2682a` →
