@@ -6,7 +6,7 @@ prodotto, non solo un flag)
 **Area:** delivery `final_video`, `DELIVERING`, outbox Drive
 **Impatto:** r17b e `012a213c`: ~18 s; video grandi fino a ~38 s. Il job
 resta `DELIVERING` finché Drive non conferma.
-**Stato:** IMPLEMENTATO nel working tree (2026-12-07) — verifica live pendente.
+**Stato:** IMPLEMENTATO in `c4fe57a93` (2026-12-07) — verifica live pendente.
 **Decisione:** opzione 2 del ticket, campo payload
 `items[].output.delivery.drive: required|optional|none` (default `required`),
 con `optional` servito dall'outbox del Producer già esistente
@@ -70,7 +70,7 @@ solo punto per responsabilità:
 | 4 | nessun file di staging resta su disco dopo l'esito | invariato: `none` non stagiona nulla (nessuna entry nel piano, `drive_publication: disabled`); `optional` passa dal broker/outbox già coperto da `TestDeferred...` in `internal/platform/jobs/local` |
 | 5 | `delivery.drive` non documentato/ignoto fallisce invece di scegliere | `TestParseDriveDeliveryModeRejectsUnknown`, `TestEnvelopeRejectsUnknownDriveDeliveryMode`, `TestEnvelopeRejectsNoneWithExplicitPublishFlag` |
 
-**Evidenza (working tree, non committato):**
+**Evidenza (commit `c4fe57a93`):**
 
 ```bash
 go test ./internal/kernel/script/ -run 'DriveDelivery' -count=1

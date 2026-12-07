@@ -57,13 +57,13 @@ regredire.
 | 02 | doppio download clip | implementato | indice `drive_file_id → sha256`, un solo store e GC che tiene la cache mentre un run è vivo; `go test -run 'CanonicalAssetMaterializer' ./internal/platform/drive/` + `go test -run 'TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive' ./cmd/velox/` |
 | 03 | listing pool stock | implementato | snapshot TTL 10 min, `InvalidateStockListing` e marker su disco per l'ingest cross-process; `go test -run 'ListFilesRecursive' ./internal/platform/drive/` |
 | 04 | clip VidRush intermediate | implementato | `artifactRequireDrive` per tutte le famiglie; `go test -run 'IntermediateArtifactMetadata' ./internal/app/modules/vidrush/` |
-| 05 | consegna finale sincrona | implementato (working tree) | `output.delivery.drive: required\|optional\|none`; `go test -run 'DriveDelivery' ./internal/kernel/script/` + `go test -run 'FinalVideo' ./internal/capabilities/scripts/adapters/processor/artifacts/` + `go test -run 'DeliveryPlan' ./internal/app/modules/script/` |
+| 05 | consegna finale sincrona | implementato in `c4fe57a93` | `output.delivery.drive: required\|optional\|none`; `go test -run 'DriveDelivery' ./internal/kernel/script/` + `go test -run 'FinalVideo' ./internal/capabilities/scripts/adapters/processor/artifacts/` + `go test -run 'DeliveryPlan' ./internal/app/modules/script/` |
 
 Nessuno dei cinque è `RISOLTO`: la regola di chiusura chiede anche la run
 live (0 `drive_publish`, `handoff_resolve_ms` < 1 s, un download per clip, una
 run con `delivery.drive: none` che arriva a `SUCCEEDED`), che non è stata
 fatta. Il codice di 01–04 è nel commit `cbd857251` (gate `make verify-main`
-verde); 05 è nel working tree e attende il proprio commit. Tutti i criteri
+verde) e quello di 05 in `c4fe57a93`. Tutti i criteri
 verificabili nel repository sono coperti da un test: restano le sole misure
 che richiedono una run `script.generate` sul Producer.
 
