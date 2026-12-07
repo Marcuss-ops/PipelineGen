@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -135,6 +136,57 @@ func TestDeleteFinalJobObjectIsBestEffort(t *testing.T) {
 		t.Fatal("a malformed content address must be reported")
 	}
 	server.Close()
+}
+
+// TestVerifyFinalJobRuntimeAssetAvailabilityChecksDirectSources pins the
+// pre-FINALIZE gate: a cached render can still name a content address the TTL
+// sweeper already removed. The handoff must fail with the asset identity
+// instead of signing a dead link. Stock stays on the Master's Drive path, and
+// several plan segments sharing one fragment cost one HEAD.
+func TestVerifyFinalJobRuntimeAssetAvailabilityChecksDirectSources(t *testing.T) {
+	const (
+		clipSHA  = "1111111111111111111111111111111111111111111111111111111111111111"
+		stockSHA = "2222222222222222222222222222222222222222222222222222222222222222"
+	)
+	present := map[string]bool{clipSHA: true}
+	var heads atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodHead {
+			t.Errorf("method = %s, want HEAD", r.Method)
+			w.WriteHeader(http.StatusMethodNotAllowed)
+			return
+		}
+		heads.Add(1)
+		sha := strings.TrimPrefix(r.URL.Path, "/objects/")
+		if !present[sha] {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Length", "10")
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer server.Close()
+	t.Setenv("RENDERINGGEN_STORE_URL", server.URL)
+	t.Setenv("OBJECTSTORE_PUBLIC_URL", "https://objects.example")
+	t.Setenv("OBJECTSTORE_TOKEN", "")
+
+	assets := []finaljob.RuntimeAssetV1{
+		{AssetID: "clip-1", Role: "clip", SHA256: clipSHA, SizeBytes: 10},
+		{AssetID: "clip-1-alias", Role: "clip", SHA256: clipSHA, SizeBytes: 10},
+		{AssetID: "stock-1", Role: "stock", SHA256: stockSHA, SizeBytes: 20},
+	}
+	if err := VerifyFinalJobRuntimeAssetAvailability(context.Background(), assets); err != nil {
+		t.Fatalf("VerifyFinalJobRuntimeAssetAvailability: %v", err)
+	}
+	if got := heads.Load(); got != 1 {
+		t.Fatalf("HEADs = %d, want 1 (deduplicated SHA, stock skipped)", got)
+	}
+
+	present[clipSHA] = false
+	err := VerifyFinalJobRuntimeAssetAvailability(context.Background(), assets)
+	if err == nil || !strings.Contains(err.Error(), `"clip-1"`) || !strings.Contains(err.Error(), "HEAD returned 404") {
+		t.Fatalf("missing object error = %v, want the asset identity and the 404", err)
+	}
 }
 
 func TestExposeFinalJobTypedSourceURLsMirrorsSignedLocatorIntoLegacyURL(t *testing.T) {

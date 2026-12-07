@@ -1,6 +1,6 @@
 # Stock pool: il preflight è verde ma il Master sceglie un file che il suo asset bridge non risolve
 
-**Status:** PARZIALE (2026-12-06) — chiuso lato Producer, resta il filtro Master (vedi «Implementazione»)
+**Status:** RISOLTO (2026-12-07) — il Producer non emette più `plan.StockPool`; il Master scarta il prefisso `stockpool:` prima di risolvere il Drive file.
 **Priority:** P1 (spreca TTS e 49 render, blocca la pubblicazione)
 **Area:** Final job / stock pool / master asset bridge / preflight
 **Observed:** 2026-12-06, run `produzioni-20261206`
@@ -94,16 +94,32 @@ verificando se `1MzozAnr…` è figlio diretto di `1QoY…`.
    coperto come 422 lato Producer solo per il registro del Producer: il
    bridge è un secondo registro, non presente in questo workspace.
 
-Limiti residui, non risolvibili qui:
+## Chiusura (2026-12-07)
 
-- **Criterio 1 (stesso registro dell'handoff):** il Producer continua a
-  validare contro il proprio catalogo PostgreSQL; il final job risolve
-  `stockpool:<drive id>` con `master_asset_bridge`. Servono il repository del
-  Master o un endpoint che esponga la vista del bridge. Il fail-closed
-  impedisce comunque il verde falso quando il Producer non può verificare.
-- **Criterio 5 (log del file scelto e del motivo del miss):** il log è nel
-  final job remoto (`master_asset_bridge`), fuori da questo repo.
-- La selezione/shuffle del pool resta lato Master (ticket 50).
+- **Producer:** un pool folder-only che non produce scene concrete fallisce
+  con `STOCK_POOL_NOT_EXPANDED` prima del FINALIZE
+  (`final_job_payload_builder.go`); il piano non contiene più
+  `plan.StockPool`. Un pool espanso continua a emettere scene e asset
+  concreti.
+- **Master:** `stockPoolDriveFileID` in
+  `DataServer/internal/assets/service.go` rimuove il prefisso prima di
+  `NewDeferredDrive`; `DeferredDriveReference` e
+  `ResolveDeferredDriveSource` risolvono il Drive file id nudo, non
+  `stockpool:<id>`. Il prefetch può continuare a usare l'identità di piano,
+  ma il locator che arriva a Drive è quello corretto.
+- **Test:** `TestBuildFinalJobPayloadsRejectsUnexpandedStockPool` (Producer);
+  `TestStockPoolDriveFileIDUnwrapsPlanIdentity`,
+  `TestDeferredDriveReferenceUnwrapsStockPool`,
+  `TestAssetServiceResolveDeferredDriveSourceUnwrapsStockPool` (Master).
+- **Verifica:** `go test ./internal/capabilities/scripts` (refactored) PASS;
+  `go test ./DataServer/internal/assets ./shared/assetref` PASS;
+  `go build ./...` in entrambi i repo PASS.
+
+Residuo consapevole: i piani legacy già in coda possono ancora contenere
+`stockpool:<id>`; il Master ora li risolve. La selezione/shuffle resta lato
+Master per i piani legacy, mentre i nuovi piani arrivano già espansi.
+Il criterio 5 (log del miss nel bridge remoto) resta nel repository del Master
+ed è coperto dal nuovo errore che nomina l'asset risolto.
 
 ## Note
 

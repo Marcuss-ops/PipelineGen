@@ -61,6 +61,27 @@ func TestBuildFinalJobPayloadsCarriesStockBindingWindow(t *testing.T) {
 	}
 }
 
+// TestBuildFinalJobPayloadsRejectsUnexpandedStockPool pins the last opaque
+// stockpool handoff: a folder that never produced concrete scenes must fail in
+// the Producer, not emit plan.StockPool for a Master that cannot resolve it.
+func TestBuildFinalJobPayloadsRejectsUnexpandedStockPool(t *testing.T) {
+	result := &GenerateResult{
+		Scenes: []Scene{{ID: "scene-1", Stock: concreteStockBinding("drive-asset-5000", 0, 3000)}},
+		AudioOutput: AudioOutput{
+			CanonicalTimeline: &capabilityaudio.CanonicalTimeline{DurationUS: 3_000_000, Segments: []capabilityaudio.TimelineSegment{{ID: "scene-1", DurationUS: 3_000_000}}},
+			FinalAudio:        certifiedFinalAudio(3000),
+		},
+	}
+	req := GenerateRequest{
+		Title: "A story", SourceLanguage: "pt",
+		StockBindings: []scriptpkg.StockBindingInput{{FolderID: "folder-1"}},
+	}
+	_, _, err := BuildFinalJobPayloads(context.Background(), "run-unexpanded-pool", req, result, finalJobPayloadResolver{})
+	if err == nil || !strings.Contains(err.Error(), "STOCK_POOL_NOT_EXPANDED") {
+		t.Fatalf("BuildFinalJobPayloads error = %v, want the opaque-pool rejection", err)
+	}
+}
+
 // TestFinalJobProducerDoesNotOwnStockPlanning is the forward-prevention gate:
 // the Producer final-job files must not reintroduce folder listing, file
 // selection or stock-duration alignment.

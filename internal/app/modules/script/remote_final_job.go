@@ -235,6 +235,13 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	if err := attachFinalJobDriveSourcesV1(&envelope.Finalize); err != nil {
 		return scriptgen.RemoteFinalJobResult{}, err
 	}
+	// A reused fragment may be certified by content address while the
+	// Objectstore sweeper has already removed the bytes. Probe every direct
+	// source before FINALIZE so the Producer fails with the asset identity
+	// instead of handing the Master a link that 404s.
+	if err := scriptgen.VerifyFinalJobRuntimeAssetAvailability(ctx, envelope.Finalize.RuntimeAssets); err != nil {
+		return scriptgen.RemoteFinalJobResult{}, err
+	}
 	for index, asset := range envelope.Finalize.RuntimeAssets {
 		if strings.EqualFold(asset.Role, "stock") {
 			continue

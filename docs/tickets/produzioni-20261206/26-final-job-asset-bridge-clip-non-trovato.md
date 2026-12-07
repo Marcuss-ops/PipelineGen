@@ -4,7 +4,7 @@
 **Area:** handoff `final_job` → Master / `master_asset_bridge`
 **Impatto:** bloccante — il run r12 ha completato tutti i render locali ma il
 Master ha rifiutato il piano con `asset not found`; nessun video pubblicato
-**Stato:** APERTO per la regressione del checkout `ce943d8` — r17b SUCCEEDED sul binario mirato `47daecd` + fix.
+**Stato:** RISOLTO NEL CODICE (2026-12-07) — locatore V2 per task, fail-closed e verifica Objectstore pre-FINALIZE; r17b resta l'evidenza di produzione.
 
 ## Sintomo
 
@@ -51,6 +51,48 @@ stesso store/URL che usa il bridge.
    essere ri-pubblicato prima del `final_job`, non lasciato arrivare al Master.
 4. Riprodurre con un run dal checkout `ce943d8` e confrontare l'ordine/URI
    degli asset 17 e 25 con il run dal commit `47daecd`.
+
+## Implementazione (2026-12-07)
+
+Il difetto è stato chiuso su entrambi i lati, senza dipendere da una run
+manuale:
+
+1. **Worker — locatore per task.** `resolveCompiledRenderPlanAssets` legge
+   `runtime_assets` e passa il `source_uri` HTTPS di ogni asset direttamente
+   alla risoluzione (`withAssetSourceURI` in
+   `RemoteCodex/native/worker-agent-go/internal/worker/source_locators.go`).
+   `downloadVeloxAssetWithMetadata` usa quel locatore prima della mappa
+   `w.sourceLocators`, che resta solo fallback legacy/prefetch. Un
+   `FutureAssetPlan` perso o riordinato non può più mandare un frammento
+   `role=clip` al `master_asset_bridge`.
+2. **Worker — fail-closed.** Un asset non-Drive con `source_uri` dichiarato ma
+   non HTTPS (o host fuori dalla allowlist del transferer) viene rifiutato con
+   `declares a non-HTTPS direct source or a host outside the worker allowlist`;
+   niente fallback silenzioso al bridge.
+3. **Producer — esistenza prima di FINALIZE.**
+   `VerifyFinalJobRuntimeAssetAvailability` esegue un HEAD per ogni asset
+   diretto (deduplicato per SHA) contro l'Objectstore privato prima di
+   `MasterPayloads`; un oggetto rimosso dallo sweeper TTL/LRU fa fallire
+   l'handoff con l'id dell'asset, invece di firmare un link morto.
+   `RenderedClipAssetRef` continua a pubblicare quando ha i byte locali; per
+   gli asset remote-only non esistono byte da ri-pubblicare, quindi il
+   criterio raggiungibile è il fail-closed prima del Master.
+
+Test:
+
+- `TestCompiledRuntimeDirectSourceURIsMapsAssetIdentities`,
+  `TestResolveCompiledRenderPlanAssetsRejectsNonHTTPSDirectSource`,
+  `TestAssetSourceURIPrefersTaskContext`
+  (`RemoteCodex/native/worker-agent-go/internal/worker`).
+- `TestVerifyFinalJobRuntimeAssetAvailabilityChecksDirectSources`
+  (`internal/capabilities/scripts/finaljob`).
+- Verifica: `go test ./internal/worker` PASS; `go build ./...`
+  (VeloxEditiingg) PASS;
+  `go test ./internal/capabilities/scripts ./internal/capabilities/scripts/finaljob ./internal/app/modules/script`
+  PASS; `go build ./...` (refactored) PASS.
+
+La run r17b resta l'evidenza di produzione sul binario mirato; il ticket non
+dipende più da una run manuale per la parte di codice.
 
 ## Evidenza
 

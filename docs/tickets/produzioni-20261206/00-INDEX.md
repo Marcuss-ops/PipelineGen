@@ -16,7 +16,7 @@ durata pianificata 38–47 minuti.
 |---|---|---|---|
 | 01 | [01-gemma-2b-contesto-massimo-35-parole.md](01-gemma-2b-contesto-massimo-35-parole.md) | **P1** | Gemma e4b/e2b produce 51–62 parole su un massimo di 35; tre tentativi identici, poi dead letter. **RESOLVED:** trim deterministico + provenienza per scena. |
 | 02 | [02-verbatim-stock-scena-clip-only.md](02-verbatim-stock-scena-clip-only.md) | **P1** | I binding usano `index: 22–27` invece di 44–49 e `segment_id` viene ignorato. **RESOLVED:** resolver per identità, preflight 422, `STOCK_BINDING_LOST`. |
-| 03 | [03-stock-pool-preflight-verde-master-fallisce.md](03-stock-pool-preflight-verde-master-fallisce.md) | **P1** | Preflight verde sulla cartella `1QoY…`, ma il Master estrae `stockpool:1MzozAnr…` e `master_asset_bridge` non lo risolve. **PARZIALE:** fail-closed + ricorsione lato Producer; filtro bridge lato Master aperto. |
+| 03 | [03-stock-pool-preflight-verde-master-fallisce.md](03-stock-pool-preflight-verde-master-fallisce.md) | **P1** | Preflight verde sulla cartella `1QoY…`, ma il Master estrae `stockpool:1MzozAnr…` e `master_asset_bridge` non lo risolve. **RESOLVED (2026-12-07):** il Producer rifiuta il pool non espanso (`STOCK_POOL_NOT_EXPANDED`) e il Master scarta il prefisso `stockpool:` prima di risolvere il Drive file. |
 | 04 | [04-preflight-only-non-esegue-preflight-api.md](04-preflight-only-non-esegue-preflight-api.md) | **P2** | `VELOX_PREFLIGHT_ONLY=1` esce prima di `POST /api/script/preflight`. **RESOLVED:** la modalità esegue il gate API ed esce col verdetto. |
 | 05 | [05-remy-audio-francese-ssml-en-us.md](05-remy-audio-francese-ssml-en-us.md) | **P1** | Remy `fr-FR` multilingue legge in francese. **RESOLVED:** SSML con locale, cache per locale, lingua rilevata nel risultato, retry con prosodia variabile; fallback italiano reale (`it-IT-DiegoNeural`) e guardia contro un fallback uguale alla voce primaria. |
 | 06 | [06-epilogo-totale-non-vincolato-massimo-blocco-rigido.md](06-epilogo-totale-non-vincolato-massimo-blocco-rigido.md) | **P1** | Epilogo da 1.787 parole; blocchi a 132/130. **RESOLVED:** `min/max_total_words` fail-closed, trim per blocco, conteggi nel messaggio. |
@@ -41,15 +41,15 @@ durata pianificata 38–47 minuti.
 | 24 | [24-overlay-style-non-arriva-alle-caption.md](24-overlay-style-non-arriva-alle-caption.md) | **P2** | `overlay_style.font_family` non raggiungeva `caption_font_family`: i nomi sotto i ritratti restavano Playfair mentre il resto passava a Poppins. **RESOLVED:** proiezione unica in `ApplyPayloadOverlayStyleToItems` (fuori dal lock della frase) + test; run r9 con una sola famiglia. |
 
 | 25 | [25-velox-download-final-sha-mismatch.md](25-velox-download-final-sha-mismatch.md) | **P2** | `velox download-final` verificava lo SHA sul corpo di una pagina Drive “view”. **RESOLVED (`a97c32a5d`):** rewrite delle forme canoniche verso `drive.usercontent…&confirm=t`, bearer Master non inviato a Drive, HTML rifiutato come errore di download; test di regressione. |
-| 26 | [26-final-job-asset-bridge-clip-non-trovato.md](26-final-job-asset-bridge-clip-non-trovato.md) | **P1** | Un asset clip preparato localmente non è risolvibile dal `master_asset_bridge`. **APERTO (runtime):** fix e test Producer in `4a6ea21ed`/`db3691bfa`; manca la run sul binario deployato che certifichi la regressione `ce943d8`. |
+| 26 | [26-final-job-asset-bridge-clip-non-trovato.md](26-final-job-asset-bridge-clip-non-trovato.md) | **P1** | Un asset clip preparato localmente non è risolvibile dal `master_asset_bridge`. **RESOLVED (2026-12-07):** il Worker usa il `source_uri` del task (niente race sul prefetch) e fallisce chiuso; il Producer verifica l'Objectstore con HEAD prima del FINALIZE. r17b resta l'evidenza di produzione. |
 | 27 | [27-final-job-coda-post-scena-non-allineata-alla-griglia-frame.md](27-final-job-coda-post-scena-non-allineata-alla-griglia-frame.md) | **P1** | La coda post-scena da 5 s riceveva 121 frame da una sorgente da 120. **RESOLVED (`4a6ea21ed`, rifinito in `db3691bfa`):** split frame-exact solo per sorgenti intere; il clip-only arrotondato mantiene il frame-hold. |
 
-**Stato criteri:** al 2026-12-07 i ticket 05–25 e 27 sono chiusi nel repository
+**Stato criteri:** al 2026-12-07 i ticket 03 e 05–27 sono chiusi nel repository
 con l’evidenza nel ticket; il ticket 21 è chiuso lato Chronon3d per lo slot
 bloccato (il SIGSEGV EGL resta un difetto del driver, coperto dal restart
-della unit). Il ticket 26 resta aperto finché la run sul binario deployato non
-conferma la regressione `ce943d8`. Resta esterno il residuo Master del ticket
-03 (asset bridge fuori dal repository).
+della unit). Il ticket 26 ha chiuso il locatore V2 e la verifica Objectstore
+pre-FINALIZE; r17b resta l’evidenza di produzione. Il ticket 03 ha chiuso il
+pool non espanso lato Producer e la normalizzazione `stockpool:` lato Master.
 
 I ticket 16–18 nascono dalla run Al Bano/Romina delle 13:20
 (`ops/jobs/albano_romina_20261206/`, job `job_1796563001763706539_cac2682a` →

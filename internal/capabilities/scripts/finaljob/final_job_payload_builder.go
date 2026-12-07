@@ -766,10 +766,14 @@ func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.Ge
 	// A pool that was expanded into concrete scenes keeps no remote shuffle: the
 	// scenes already carry their clips, and PlanStockPool would send the Master
 	// back to the `stockpool:` handoff its bridge rejects (tickets 03 and 18).
-	planStockPoolFolderID := builder.stockPoolFolderID
-	if builder.poolExpanded {
-		planStockPoolFolderID = ""
+	// A folder that produced no concrete scene is the same opaque handoff in a
+	// different shape: fail here, before voice/render are spent, rather than
+	// emitting plan.StockPool for a Master that cannot resolve the Producer's
+	// folder identity.
+	if folderID := strings.TrimSpace(builder.stockPoolFolderID); folderID != "" && !builder.poolExpanded {
+		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, fmt.Errorf("STOCK_POOL_NOT_EXPANDED: final_job stock pool %q produced no concrete scenes; the Master cannot resolve the opaque stockpool identity", folderID)
 	}
+	planStockPoolFolderID := ""
 	compiledPlanObject, stockAssetIDs, err := buildFinalJobCompiledPlanTyped(remoteScenes, typedOverlays, typedOverlayManifest, *result.FinalAudio, audioRef, result.CanonicalTimeline.DurationUS, planStockPoolFolderID, stockBoundWindowsMS)
 	if err != nil {
 		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, err

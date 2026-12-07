@@ -498,6 +498,7 @@ var (
 	ErrFinalJobSplitPrepareNotSent           = finaljob.ErrFinalJobSplitPrepareNotSent
 	GoldenOverlayCanvas                      = finaljob.GoldenOverlayCanvas
 	NormalizeFinalJobHTTPSRuntimeAssets      = finaljob.NormalizeFinalJobHTTPSRuntimeAssets
+	VerifyFinalJobRuntimeAssetAvailability   = finaljob.VerifyFinalJobRuntimeAssetAvailability
 	PublishFinalJobLocalObject               = finaljob.PublishFinalJobLocalObject
 	PublishFinalJobLocalObjectVerified       = finaljob.PublishFinalJobLocalObjectVerified
 	ValidateOverlayPlanRenderBinding         = finaljob.ValidateOverlayPlanRenderBinding

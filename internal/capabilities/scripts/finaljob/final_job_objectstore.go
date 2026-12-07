@@ -13,6 +13,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 )
 
@@ -270,6 +271,40 @@ func DeleteFinalJobObject(ctx context.Context, sha string) error {
 
 func FinalJobObjectStoreConfigured() bool {
 	return strings.TrimSpace(os.Getenv("OBJECTSTORE_PUBLIC_URL")) != ""
+}
+
+// VerifyFinalJobRuntimeAssetAvailability checks every direct-source runtime
+// asset against the private Objectstore before FINALIZE. A cached render can be
+// certified by its content address while the TTL/LRU sweeper has already
+// removed the bytes; signing that identity produces a dead link the Master can
+// only discover after it has accepted the job. The check is deduplicated by
+// content address because several plan segments can share one fragment.
+//
+// Stock assets are excluded: they live on Drive and their availability is the
+// Master's deferred-Drive responsibility. A miss here is a hard error naming
+// the asset, never a silent link to bytes that no longer exist.
+func VerifyFinalJobRuntimeAssetAvailability(ctx context.Context, assets []kerneljob.RuntimeAssetV1) error {
+	if !FinalJobObjectStoreConfigured() {
+		return nil
+	}
+	checked := make(map[string]int64, len(assets))
+	for _, asset := range assets {
+		if strings.EqualFold(strings.TrimSpace(asset.Role), "stock") {
+			continue
+		}
+		sha := strings.ToLower(strings.TrimSpace(asset.SHA256))
+		if len(sha) != 64 || asset.SizeBytes <= 0 {
+			continue
+		}
+		if size, seen := checked[sha]; seen && size == asset.SizeBytes {
+			continue
+		}
+		if err := ensureFinalJobObjectStored(ctx, sha, asset.SizeBytes); err != nil {
+			return fmt.Errorf("final_job runtime asset %q is not available for handoff: %w", asset.AssetID, err)
+		}
+		checked[sha] = asset.SizeBytes
+	}
+	return nil
 }
 
 type finalJobObjectStoreAssetResolver interface {
