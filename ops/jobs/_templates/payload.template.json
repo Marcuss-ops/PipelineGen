@@ -1,0 +1,25 @@
+{
+  "version": 3,
+  "final_job": true,
+  "items": [
+    {
+      "id": {{json .id}},
+      "language": {{json .language}},
+      "title": {{json .title}},
+      "source": {
+        "type": "text",
+        "topic": {{json .topic}},
+        "source_text": {{json .source_text}}
+      },
+      "script_params": {
+        "target_words": {{.target_words}}
+      },
+      "output": {
+        "render": {
+          "enabled": true,
+          "drive_subfolder_name": {{json .drive_folder}}
+        }
+      }
+    }
+  ]
+}

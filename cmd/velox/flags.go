@@ -26,6 +26,9 @@ Usage:
   velox jobs     [--json]
   velox gc       [--data-dir DIR] [--older-than 24h] [--include-cas] [--apply] [--json]
   velox types    --m2m [--json]
+  velox payload render [--template FILE] [--id ID] [--title TITLE] [--language LANG]
+                 [--source-text TEXT] [--topic TOPIC] [--folder DRIVE_FOLDER]
+                 [--target-words N] [--overrides FILE] [--out FILE|DIR] [--json]
 
 Environment:
   VELOX_BASE_URL      server base URL (default http://<loopback>:$VELOX_PORT or :8000)

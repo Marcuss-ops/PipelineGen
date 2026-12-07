@@ -79,6 +79,8 @@ func run(args []string) int {
 		return cmdGC(rest)
 	case "types":
 		return cmdTypes(rest)
+	case "payload":
+		return cmdPayload(rest)
 	default:
 		_, _ = os.Stderr.WriteString("velox: unknown command " + cmd + "\n\n")
 		usage(os.Stderr)
