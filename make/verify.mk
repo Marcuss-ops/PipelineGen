@@ -10,6 +10,19 @@
 verify-no-secrets:
 	@bash scripts/ci/ci-no-secrets-audit.sh
 
+# verify-tickets — fail-closed hygiene for the canonical ticket indexes: local
+# links resolve and every audit ticket declares Stato/Priorità/Area. Scoped to
+# the new indexes so legacy ticket directories can be migrated without turning
+# the gate red on day one. Ticket 13.
+verify-tickets:
+	@bash scripts/ci/check-tickets.sh
+
+# verify-artifacts — ticket 11 hygiene: no >1 MB test binary and no orphan
+# SQLite database in the repository root. Build dirs and /var/tmp are left to
+# the operator because they can contain uncommitted work.
+verify-artifacts:
+	@bash scripts/ci/check-artifacts.sh
+
 # verify-rust-muscles — Go consumer DTO validation for mediaexec.v2. The
 # BrainRust workspace and semantic workers are tested in BrainRust CI.
 verify-rust-muscles:
@@ -112,7 +125,7 @@ verify-base: go-version-check verify-no-secrets verify-format tidy-check
 # NOTE: verify-base and verify-foundation share 4 of 5 prereqs by design
 # (the "non sostitutivi" constraint of the refactor). When adding/removing
 # a prereq here, mirror it in verify-base above to prevent drift between
-verify-foundation: go-version-check verify-no-secrets verify-repository-integrity verify-format tidy-check
+verify-foundation: go-version-check verify-no-secrets verify-repository-integrity verify-format tidy-check verify-tickets verify-artifacts
 	@bash -n scripts/hooks/pre-push scripts/hooks/pre-commit
 	@echo "✅ Foundation verification passed"
 

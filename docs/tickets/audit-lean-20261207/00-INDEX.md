@@ -1,0 +1,165 @@
+# Audit Lean 2026-12-07 — verifica delle affermazioni e ticket aperti
+
+**Data della verifica:** 2026-12-07 (UTC)
+**Oggetto:** audit Lean a 8 categorie di *muda* sulla pipeline
+VeloxEditing (`refactored` / PipelineGen + RenderingGen + Chronon3d +
+BrainRust + VeloxEditiingg).
+**Metodo:** sola lettura. Query SQLite `mode=ro` su `refactored/data/jobs/jobs.db.sqlite`
+e `refactored/data/observability/api_requests.db.sqlite`, `du`/`ls` sul
+filesystem, `systemctl show`/`ps`/`nvidia-smi`/`free` sullo stato live,
+`git status`/`git log` sui cinque repository, lettura dei file citati.
+
+## Verdetto sintetico
+
+**L'audit è sostanzialmente veritiero.** Non ho trovato numeri inventati:
+le cifre dei database, dei tempi di stage, delle dimensioni su disco e dei
+riferimenti di codice corrispondono al dato reale, in genere entro l'1–2%
+(le differenze sono crescita fisiologica tra il momento dell'audit e ora).
+Su ~50 affermazioni quantitative campionate, la grande maggioranza è esatta
+alla cifra; 4 sono imprecise o superate e 4 non sono verificabili da questo
+host. L'unico totale che non torna è la somma dei file sorgente (vedi riga 34).
+
+Le correzioni importanti sono di **stato**, non di sostanza:
+
+1. **I ticket #03 e #26 risultano già RISOLTI** in
+   `refactored/docs/tickets/produzioni-20261206/` e il fix è nel codice.
+   L'audit li presenta tra i primi interventi da fare: è disallineato.
+2. **VeloxEditiingg non è "7 commit indietro"**: è `0 ahead / 0 behind`
+   rispetto a `origin/main`. Il problema reale è diverso e più grave: il fix
+   Master/Worker vive in **16 file modificati non committati**. Il rischio
+   non è "codice vecchio", è "fix non distribuito".
+3. **`clip.render` 124/161 fallimenti IPC e il bucket sottotitoli sono
+   storici**, non attuali: tutti precedenti ai fix `913f189e1`
+   (2026-12-06 17:59) e `ce943d8ec` (17:34). L'audit in parte lo dice, ma
+   l'effetto complessivo li fa sembrare aperti.
+4. Non verificabili da qui: "142 eccezioni strutturali in BrainRust",
+   "81/350 campi YAML senza riferimenti", i numeri del DB Master 51
+   (host remoto), lo stato del disco al 98% del 6/12.
+
+Nessun ticket esistente copriva `youtube.upload` (1/67 riusciti):
+l'audit ha ragione a segnalarlo come buco.
+
+## Verifica claim per claim
+
+| # | Affermazione dell'audit | Verdetto | Evidenza / nota |
+|---|---|---|---|
+| 1 | `script.generate`: 90 OK / 106 FAILED / 64 CANCELLED in ~73 h | **VERO** | Ora 91/106/64; il 91° è il job live completato alle 09:10 |
+| 2 | 1.204 job totali, range 2026-12-04 07:48 → 2026-12-07 08:37 | **VERO** | `jobs` = 1204 righe |
+| 3 | `clip.render` 300 OK / 161 FAILED / 3 CANCELLED | **VERO** | esatto |
+| 4 | `youtube.upload` 1 OK / 60 FAILED / 6 CANCELLED (1,5%) | **VERO** | esatto; 67 job tra 14:01 e 15:34 del 6/12 |
+| 5 | `youtube_clip.extract` 32/8, `media.stock` 1/5, `asset.text.materialize` 337/5/1 | **VERO** | esatto |
+| 6 | Flow efficiency 569,8 / 2.167,6 min = 26,3% | **VERO** | 1442,1 min FAILED+CANCELLED = 66,5% |
+| 7 | `script.generate` FAILED per stage: PUBLISHING 34 / 353,6 m, SCENE_TEXT 46 / 213,4 m, RENDERING 12 / 133,9 m, AUDIO 14 / 58,0 m | **VERO** | identico, inclusi i 46,6% dello spreco |
+| 8 | Word budget 25x / 108,1 m | **VERO ma storico** | ultimo 2026-12-05 22:43, prima del fix ticket 01 |
+| 9 | Sottotitoli/.ass 15x / 178,6 m | **VERO ma storico** | ultimo 2026-12-06 13:46, prima di `ce943d8ec` (17:34) |
+| 10 | `chronon3d/IPC` 7x, 124/161 `clip.render` con `ipc dial` | **VERO ma storico** | IPC tra 14:43 e 15:59; fix `913f189e1` alle 17:59 |
+| 11 | `master_asset_bridge` 7x / 47,7 m, ticket #26 | **VERO ma risolto** | ticket #26 RISOLTO il 7/12; r17b è l'evidenza |
+| 12 | Stock binding 3–8x / 36,7–47,3 m, ticket #03 | **VERO ma risolto** | #03 RISOLTO; `stockPoolDriveFileID` è nel working tree |
+| 13 | 1 fail da 38,5 m `INCOMPLETE_RENDER_SET: expected=43 successful=43 failed=2` | **VERO** | esatto |
+| 14 | 2 fail tardivi per 10 ms e 17 ms di scarto | **VERO** | 14,9 m e 14,5 m |
+| 15 | `job_checkpoints` = 0 righe | **VERO** | tabella vuota; flag `SCRIPT_ARTIFACT_CHECKPOINT_*` non impostati in systemd |
+| 16 | `dead_letter_jobs` 687, `outbox_events` 1.399 tutte completed | **VERO** | ora 1400 completed |
+| 17 | `jobs.db` 318 MB, `job_results` 3.091 righe / 151,5 MB | **VERO** | ora 333,3 MB e 3.093 righe / 155,9 MB |
+| 18 | `api_requests.db` 235 MB, 38.514 op, 23.606 stage, 4.363 snapshot | **VERO** | ora 248,9 MB, 38.524 / 23.619 / 4.364 |
+| 19 | 10 tabelle vuote nell'osservabilità, 8 in `jobs.db` | **VERO** | conteggio esatto |
+| 20 | `media.db` 0 B, `pipelinegen.db.sqlite` 16 KB fermo al 18/11 | **VERO** | `.sqlite-wal` presente, ma base ferma |
+| 21 | r17b: scene_analysis 171,2 s con 6/6 cache miss | **VERO** | 171.204 ms; 6 op `nlp/extract`, `cache_hit=0`, somma 319,2 s |
+| 22 | r17b: prepare_join 100,6 s di pura attesa | **VERO** | 100.609 ms `join_barrier` |
+| 23 | r17b: TTS 72,9 s, 6 scene in parallelo | **VERO** | 72.905 ms; la scena più lenta 65,9 s |
+| 24 | r17b: 35/74 segmenti ri-encodati per `source_decoder_configuration`, 175,3 s | **VERO** | `encode_ms=175.299`; 35 finestre `encode`, 33 `cache`, 5 `copy`, 1 `derived` |
+| 25 | r17b: handoff 68,5 s, attesa remota 40,1 s, download 37,4 s, encode 0, 33 poll, lag 2,1 s | **VERO** | identico |
+| 26 | Catena r12→r17b: 1.890 s falliti + 401,2 s buoni = 17,5% del tempo macchina | **VERO** | 377,7+544,8+244,3+369,6+353,6 = 1890,0 s |
+| 27 | Job live `0e9c9ef5`: 15m07s in voiceover, retry 528 s vs 72,9 s (7,2×) | **VERO** | timeout 08:52:46, retry 08:52:52→09:01:40; poi SUCCEEDED alle 09:10 |
+| 28 | Swap 87,5%, GPU 0%, 8+ `cc1plus`, TTS 769% | **VERO** | Oggi swap 100% (4,0/4,0 GiB), GPU 0%, 8+ `cc1plus`, TTS 529% |
+| 29 | Chronon3d 32 GB (23 build + 5,8 vcpkg) | **VERO** | 33 GB totali; 23 GB build, 5,8 GB vcpkg |
+| 30 | refactored 15 GB, `data/` 5,3 GB | **VERO** | 16 GB e 5,6 GB |
+| 31 | ~410 MB di binari sciolti nella root di `refactored/` | **VERO** | 409,5 MB (admin 86M, rehydrate 60M, scripts.test 44M, …) |
+| 32 | `.r15-build` 256M, `.pg-fixbuild` 255M, `.trash` 79M | **VERO** | esatto |
+| 33 | `/var/tmp` ~4,2 GB, 4 MP4 orfani da 1,24 GB | **VERO** | 4,3 GB; 3 `pipelinegen-final` + `gratteri-r9` |
+| 34 | 7.059 file sorgente non-test su 5 repo | **PARZIALE** | 3126 Go refactored + 1367 Velox + 359 RenderingGen + 1832 C++ Chronon3d sono esatti; BrainRust ha 754 `.rs` (637 in `src/`), non 375: il totale 7.059 non è riproducibile |
+| 35 | 2.587 `_test.go` in refactored | **VERO** | ora 2.619 |
+| 36 | 70 marker fallback/legacy/compat/deprecated in `finaljob/` | **VERO** | 70 esatti |
+| 37 | Deadcode baseline `MAX=211` | **VERO** | `check-deadcode-baseline.sh:31` |
+| 38 | `config.yaml` 481 righe | **VERO** | esatto |
+| 39 | 196 script, 63 Python | **VERO** | esatto |
+| 40 | 2.642 JSON / 1,4 GB in `ops/jobs`, 143 directory | **VERO** | esatto |
+| 41 | `youtube.upload`: 23×429 sui target, 21×409 idempotenza, 6×429 presign | **VERO** | 38 risposte 429 totali, di cui 23 sui target e 6 sul presign |
+| 42 | RenderingGen 3 commit locali non pushati | **VERO** | `6438536`, `695d5bd`, `1b5ef32` |
+| 43 | VeloxEditiingg 7 commit indietro con modifiche locali | **FALSO/OUTDATED** | 0 ahead / 0 behind; ma 16 file modificati non committati |
+| 44 | Ticket #03 e #26 aperti | **FALSO/OUTDATED** | entrambi RISOLTI nel repo il 7/12 |
+| 45 | 954 ticket markdown | **IMPRECISO** | 833 attivi (1382 includendo gli snapshot) |
+| 46 | 142 eccezioni strutturali in BrainRust | **NON VERIFICABILE** | nessun riferimento trovato in `BrainRust/docs` o negli script |
+| 47 | 81/350 campi YAML senza riferimenti | **NON VERIFICABILE** | misura di un audit precedente, non riprodotta |
+| 48 | Master 51: DB 8,39 GB, 676 QUARANTINED, 8.362 DELETED, 1.406 FK | **NON VERIFICABILE** | host remoto `77.93.152.122`; serve verifica dedicata (ticket 15) |
+| 49 | Disco al 98% il 6/12 con 7,7 GB liberi | **NON VERIFICABILE** | dato storico; oggi 203/319 GB (67%) |
+| 50 | Voce Remy `fr-FR` usata per l'italiano | **VERO** | `config.yaml:214` primaria `fr-FR-RemyMultilingualNeural`; fallback `it-IT-DiegoNeural` alla riga 461 |
+| 51 | Immagini entità con `semantic_score` fisso 0,75 a VLM spento | **VERO, ma dichiarato** | `entity_image_resolver.go:439-454`; è una scelta documentata ("too slow"), non un bug nascosto |
+
+**Piano operativo:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — per ogni
+problema: come risolverlo, come completarlo, comando di verifica, dipendenze e
+stima. I ticket sotto restano la specifica dettagliata.
+
+## Ticket aperti da questo audit
+
+I ticket sotto coprono **solo i problemi ancora aperti o non tracciati**.
+Dove esiste già un ticket, l'audit viene mappato su quello invece di
+duplicarlo.
+
+| # | Ticket | Priorità | Spreco | Stato |
+|---|---|---|---|---|
+| 01 | [01-build-contention-nodo-produzione.md](01-build-contention-nodo-produzione.md) | **P0** | Attese + potenziale inutilizzato | INSTALLATO SULL'HOST (slice + drop-in + `TasksMax=256`); restano payload live, swap e 24 h |
+| 02 | [02-youtube-upload-instaedit-429-409.md](02-youtube-upload-instaedit-429-409.md) | **P0** | Difetti (89,6% fail) | RISOLTO NEL CODICE |
+| 03 | [03-fix-non-committati-non-distribuiti.md](03-fix-non-committati-non-distribuiti.md) | **P0** | Rilavorazione / consegna | APERTO |
+| 04 | [04-cache-scene-analysis.md](04-cache-scene-analysis.md) | **P1** | Sovra-elaborazione + attese | FATTO NEL CODICE (deploy pending) |
+| 05 | [05-avcc-profilo-canonico-unico.md](05-avcc-profilo-canonico-unico.md) | **P1** | Sovra-elaborazione | APERTO |
+| 06 | [06-checkpoint-resume-per-fase.md](06-checkpoint-resume-per-fase.md) | **P1** | Rilavorazione | APERTO |
+| 07 | [07-preflight-dry-run-final-job.md](07-preflight-dry-run-final-job.md) | **P1** | Difetti tardivi | PARZIALE (dry-run del piano all'hand-off) |
+| 08 | [08-prepare-pre-audio-e-upload-diretto.md](08-prepare-pre-audio-e-upload-diretto.md) | **P1** | Attese + trasporto | APERTO |
+| 09 | [09-voce-italiana-nativa.md](09-voce-italiana-nativa.md) | **P1** | Sovra-elaborazione + potenziale | WONTFIX (voce fr-FR) |
+| 10 | [10-retention-ttl-database.md](10-retention-ttl-database.md) | **P1** | Inventario + sovrapproduzione | FATTO (retention completa, dedupe, tabelle motivate) |
+| 11 | [11-pulizia-disco-artefatti.md](11-pulizia-disco-artefatti.md) | **P2** | Inventario | PARZIALE (84 MB + 2 DB) |
+| 12 | [12-template-payload-e-cartella-drive-unica.md](12-template-payload-e-cartella-drive-unica.md) | **P2** | Movimento + difetti | PARZIALE (unicità cartella al preflight) |
+| 13 | [13-fonte-unica-ticket.md](13-fonte-unica-ticket.md) | **P2** | Movimento cognitivo | FATTO (indice + gate CI + snapshot esclusi) |
+| 14 | [14-verifica-immagini-vlm-off.md](14-verifica-immagini-vlm-off.md) | **P2** | Difetti silenziosi | APERTO |
+| 15 | [15-verifica-master51-remoto.md](15-verifica-master51-remoto.md) | **P3** | Da verificare | VERIFICA |
+| 16 | [16-preflight-canali-non-pubblicabili.md](16-preflight-canali-non-pubblicabili.md) | **P1** | Difetti tardivi | IMPLEMENTATO NEL WORKING TREE |
+
+### Problemi già tracciati altrove (nessun nuovo ticket)
+
+- **GPU lane wait 72%, preparazione in tmpfs, tripla decodifica, finalizer
+  doppio** → `RenderingGen/docs/tickets/pipeline-latency-2026-12-05/`
+  (`RG-LAT-01`, `RG-LAT-02`, `RG-LAT-03`). Le misure dell'audit vengono da
+  `RenderingGen/docs/evidence/pipeline-latency-20261205/measurements.md`,
+  che avverte esplicitamente di non citarle come speedup certificato.
+- **Difetti già chiusi**: word budget (#01), binding verbatim (#02), pool
+  stock (#03, #19), Remy SSML (#05), epilogo (#06), durata (#07), retry
+  (#08), cache `.ass` (#09), finestre (#10, #11, #16), job orfano (#13),
+  font (#22), stock-only (#23), caption (#24), download SHA (#25),
+  asset bridge (#26), griglia frame (#27).
+- **Volumi bassi, non ticket**: `youtube_clip.extract` 8 fallimenti su 40
+  (80% ok), `media.stock` 5 su 6 (campione troppo piccolo per una causa).
+
+## Cosa non ho verificato
+
+- I numeri del DB Master 51 e lo stato di Worker 57 (host remoti).
+- Le "142 eccezioni strutturali" di BrainRust: la cifra non è rintracciabile
+  nel repository.
+- I "375 file `.rs`" di BrainRust: il conteggio reale è 754 (637 in `src/`),
+  quindi anche il totale di 7.059 file sorgente non è confermato.
+- La mappa "81/350 campi YAML": era una misura di un audit precedente.
+- Il picco disco al 98% del 6/12: dato storico, non ricostruibile.
+- La qualità percettiva dei video (immagini sbagliate, voce francese):
+  verificata solo la parte strumentale (config, score, metadati).
+
+## Ordine di esecuzione consigliato
+
+1. **03** (committa/pusha/distribuisci i fix già scritti) — sblocca tutto il resto.
+2. **01** (isola le build) — elimina la causa dei timeout TTS live.
+3. **02** (upload InstaEdit) — recupera 60/67 pubblicazioni.
+4. **07** (preflight dry-run) + **06** (checkpoint) — ferma lo spreco dei
+   fallimenti tardivi.
+5. **04** (cache NLP) + **05** (avcC) — taglia ~350 s per run riuscita.
+6. **08** — latenza longform. (**09** non è in coda: WONTFIX, la voce resta
+   `fr-FR` perché l'operatore la trova migliore dell'italiana nativa.)
+7. **10**, **11**, **12**, **13**, **14** — igiene operativa e difetti silenziosi.
+8. **15** — verifica remota, prima di aprire remediation sul Master.

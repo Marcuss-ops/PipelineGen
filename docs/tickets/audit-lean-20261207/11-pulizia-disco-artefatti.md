@@ -1,0 +1,105 @@
+# 11 — Disco: 410 MB di binari sciolti, 590 MB di build dir, 1,7 GB in `/var/tmp`
+
+**Data:** 2026-12-07
+**Priorità:** P2 (igiene; il disco è al 67%, ma il 6/12 era al 98%)
+**Area:** workspace root, `refactored/`, `Chronon3d/`, `/var/tmp`
+**Impatto:** ~5 GB liberabili subito, ~28 GB spostando la build Chronon3d.
+**Stato:** PARZIALE (2026-12-07) — rimossi 84 MB di binari di test e due DB orfani. Restano build dir e `/var/tmp`, che richiedono conferma dell'operatore.
+**Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
+**Evidenza:** `.gitignore` copre già `*.test`, `*.db` e `*.db.sqlite`; `make verify-artifacts` (`scripts/ci/check-artifacts.sh`) fallisce su test binary > 1 MB e DB SQLite orfani nella root.
+
+## Sintomo
+
+```
+/                 319G  203G usati  103G liberi  67%
+
+Chronon3d          33G   (build 23G + vcpkg_installed 5,8G)
+refactored         16G   (data 5,6G, ops 1,5G, bin 796M)
+BrainRust         3,4G
+.r15-build        256M
+.pg-fixbuild      255M
+.trash-cleanup    79M
+```
+
+Binari eseguibili lasciati nella root di `refactored/` (409,5 MB):
+
+```
+86M admin            60M rehydrate_ovl06   44M scripts.test
+36M cliprender-gc    33M semantic-extract  32M renderinggen.test
+29M velox            29M payloadlint       26M verbatimcheck
+17M gen_baseline      9M archcheck          8,5M model.test
+```
+
+`/var/tmp` (4,3 GB):
+
+```
+2,6G  pipelinegen/
+478M  pipelinegen-media-db-before-ilary-cleanup-20261201.sqlite
+334M  gratteri-r9.mp4
+305M  pipelinegen-final-9bd57cb18dc3ff94.mp4
+299M  pipelinegen-final-eacb4aec82c32cc3.mp4
+299M  pipelinegen-final-787aa30f5dfbc373.mp4
+```
+
+DB orfani: `refactored/data/media/media.db` (0 B) e
+`refactored/data/pipelinegen.db.sqlite` (16 KB, fermo al 18/11).
+
+## Causa
+
+Nessuna politica di igiene: i binari di test finiscono nella root del repo
+invece che in `bin/` o in una directory temporanea; le directory di build
+"di emergenza" non vengono rimosse; `/var/tmp` non ha TTL; i DB orfani
+restano perché nessuno li possiede.
+
+## Fix
+
+1. **Binari**: spostare l'output in `refactored/bin/` o `$(mktemp -d)`, con
+   cleanup automatico. Aggiungere un check CI che fallisca se nella root
+   compare un eseguibile > 1 MB.
+2. **Build Chronon3d**: spostare `build/` e `vcpkg_installed/` su un disco
+   dedicato (o cancellare dopo il deploy conservando solo l'artefatto
+   finale). 23 GB su 319 non sono un problema oggi, ma lo sono durante una
+   build con swap pieno (ticket 01).
+3. **Directory residue**: rimuovere `.r15-build`, `.pg-fixbuild`,
+   `.trash-cleanup-20261205` dopo aver verificato che non siano worktree
+   attivi (`git worktree list`).
+4. **`/var/tmp`**: verificare che i 4 MP4 esistano su Drive, poi cancellarli;
+   spostare il backup SQLite in `data/backups/` con retention; aggiungere
+   `tmpfiles.d` con scadenza 7 giorni.
+5. **DB orfani**: backup, verifica che nessun servizio li apra, rimozione.
+
+## Criteri di accettazione
+
+- ≥ 30 GB liberi (da 103 GB liberi, ma con margine per 2 build + render).
+- Nessun eseguibile > 1 MB nella root di `refactored/`.
+- `/var/tmp` < 500 MB.
+- `git worktree list` non mostra directory residue.
+
+## Eseguito (2026-12-07)
+
+Verificato che nessun servizio usa i binari della root: gli eseguibili dei
+servizi sono `refactored/bin/pipelinegen`, `/usr/local/bin/renderinggen`,
+`/usr/local/bin/renderinggen-queue` e `/usr/local/bin/chronon3d_cli`.
+
+Rimosso (tutti untracked, rigenerabili, ~84 MB):
+
+- `scripts.test` (44 MB), `renderinggen.test` (32 MB), `model.test` (8,5 MB).
+
+Messo in quarantena in `/tmp/velox-audit-orphans-20261207/` e rimosso dal
+repository:
+
+- `data/media/media.db` (0 B);
+- `data/pipelinegen.db.sqlite` (16 KB, fermo al 18/11).
+
+Non toccati, perché richiedono una conferma esplicita dell'operatore:
+`.r15-build`, `.pg-fixbuild`, `.trash-cleanup-20261205` (potenziale lavoro
+non committato), i MP4 in `/var/tmp` (potrebbero essere l'unica copia prima
+di Drive) e `Chronon3d/build` (serve alla build successiva).
+
+## Verifica
+
+```bash
+find refactored -maxdepth 1 -type f -perm -u+x -size +1M -ls
+du -sh /var/tmp/* | sort -hr | head
+df -h /
+```
