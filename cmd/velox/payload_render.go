@@ -25,6 +25,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/pkg/atomicwrite"
 )
 
 const defaultPayloadTemplate = "ops/jobs/_templates/payload.template.json"
@@ -93,7 +94,7 @@ func cmdPayloadRender(args []string) int {
 		fmt.Fprintf(os.Stderr, "velox payload render: create output directory: %v\n", err)
 		return exitFailure
 	}
-	if err := os.WriteFile(outputPath, rendered, 0o644); err != nil {
+	if err := atomicwrite.WriteFile(outputPath, rendered, 0o644); err != nil {
 		fmt.Fprintf(os.Stderr, "velox payload render: write %s: %v\n", outputPath, err)
 		return exitFailure
 	}
