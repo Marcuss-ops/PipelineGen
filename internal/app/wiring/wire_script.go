@@ -5,6 +5,8 @@ package wiring
 import (
 	"context"
 	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 
 	scriptwiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/script"
@@ -36,10 +38,12 @@ import (
 	ollamaadapters "github.com/Marcuss-ops/PipelineGen/internal/platform/ollama/adapters"
 	ollamaclient "github.com/Marcuss-ops/PipelineGen/internal/platform/ollama/client"
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/remotejob"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/renderinggen"
 	sqlitescripts "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/scripts"
 	topicsourcecache "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/topicsourcecache"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/app/knobs"
 	"go.uber.org/zap"
 )
 
@@ -431,20 +435,39 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 	return tryRegisterModule(registry, log, sd)
 }
 
-// newFinalJobPublishingCatalog builds the InstaEdit catalog reader the final-job
-// handoff resolves channel names with, or nil when the workspace-scoped
-// publishing credentials are not configured.
-func newFinalJobPublishingCatalog(log *zap.Logger) (*instaeditpublishing.Client, error) {
-	cfg, err := instaeditpublishing.LoadConfig()
-	if err != nil {
-		if log != nil {
-			log.Info("final_job publishing catalog unavailable: InstaEdit publishing credentials are not configured; payloads must name destination ids explicitly", zap.Error(err))
+// newFinalJobPublishingCatalog resolves human channel names through the same
+// workspace-scoped catalog exposed by the Master that accepts the delivery
+// plan. InstaEdit remains the direct-upload adapter; it is not a second source
+// of truth for Master-orchestrated jobs.
+func newFinalJobPublishingCatalog(log *zap.Logger) (interface {
+	ResolveDestinationID(context.Context, int64, string, string) (string, error)
+}, error) {
+	token := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_M2M_SECRET"))
+	if token == "" {
+		path := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_CREDENTIALS_FILE"))
+		if path == "" {
+			home, _ := os.UserHomeDir()
+			path = filepath.Join(home, "creator-77-master.env")
 		}
-		return nil, nil
+		var err error
+		token, err = remotejob.ReadTokenFile(path)
+		if err != nil {
+			if log != nil {
+				log.Info("final_job Master catalog unavailable; payloads must name destination ids explicitly", zap.Error(err))
+			}
+			return nil, nil
+		}
 	}
-	client, err := instaeditpublishing.NewClient(cfg)
+	base := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_MASTER_URL"))
+	if base == "" {
+		base = strings.TrimSpace(os.Getenv("VELOX_MASTER_URL"))
+	}
+	if base == "" {
+		base = "https://veloxmanager.duckdns.org"
+	}
+	client, err := instaeditpublishing.NewMasterCatalogClient(base, token)
 	if err != nil {
-		return nil, fmt.Errorf("final_job publishing catalog: %w", err)
+		return nil, fmt.Errorf("final_job Master publishing catalog: %w", err)
 	}
 	return client, nil
 }
