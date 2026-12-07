@@ -6,7 +6,7 @@ catalogo PostgreSQL ha già)
 **Area:** `scriptpreflight` stock gate, `remote_final_job` resolve, Drive API
 **Impatto:** r17b: `handoff_resolve_ms = 17.438` con pool da 132 clip in 11
 sottocartelle; `012a213c`, che usa asset ID concreti, risolve in 430 ms.
-**Stato:** IMPLEMENTATO (working tree, non committato) — verifica `handoff_resolve_ms` pendente
+**Stato:** IMPLEMENTATO in `cbd857251` — verifica `handoff_resolve_ms` pendente
 **Evidenza:** `go test ./internal/platform/drive/ -run 'ListFilesRecursive' -count=1` → `ok` (snapshot condiviso e marker di refresh cross-process)
 
 ## Sintomo

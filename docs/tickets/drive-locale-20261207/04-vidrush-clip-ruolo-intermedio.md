@@ -6,7 +6,7 @@
 **Area:** `vidrush` materialization, `ArtifactDrivePolicy`
 **Impatto:** ogni candidato VidRush che non sia un'immagine pubblicata
 (es. clip da provider esterni) viene pubblicato su Drive in sincrono.
-**Stato:** IMPLEMENTATO (working tree, non committato) — verifica live pendente
+**Stato:** IMPLEMENTATO in `cbd857251` — verifica live pendente
 **Evidenza:** `go test ./internal/app/modules/vidrush/ -run 'IntermediateArtifactMetadata' -count=1` → `ok`
 
 ## Causa

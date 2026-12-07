@@ -49,7 +49,7 @@ regredire.
 | voiceover + `.timing` | locale | scritture 25–107 ms; il `Publisher` non carica su Drive |
 | clip finali riscaricate sul Producer | rimosso | relay Master 51 → Drive (`delivery_status: SUCCEEDED`) |
 
-## Stato implementazione (2026-12-07, working tree)
+## Stato implementazione (2026-12-07, commit `cbd857251`)
 
 | # | Ticket | Stato | Prova |
 |---|---|---|---|
@@ -60,10 +60,11 @@ regredire.
 | 05 | consegna finale sincrona | **aperto: decisione di prodotto** | nessun codice finché non si sceglie `delivery.drive` |
 
 Nessuno dei quattro è `RISOLTO`: la regola di chiusura chiede anche la run
-live (0 `drive_publish`, `handoff_resolve_ms` < 1 s, un download per clip) e
-lo SHA del commit, che non c'è ancora (modifiche non committate). Tutti i
-criteri verificabili nel repository sono però coperti da un test: restano le
-sole misure che richiedono una run `script.generate` sul Producer.
+live (0 `drive_publish`, `handoff_resolve_ms` < 1 s, un download per clip),
+che non è stata fatta. Il codice è nel commit `cbd857251` (gate
+`make verify-main` verde) e tutti i criteri verificabili nel repository sono
+coperti da un test: restano le sole misure che richiedono una run
+`script.generate` sul Producer.
 
 ## Ordine consigliato
 

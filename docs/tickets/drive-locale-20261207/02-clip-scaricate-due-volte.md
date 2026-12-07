@@ -6,7 +6,7 @@ da 30 clip sono decine di secondi di rete per run)
 **Area:** `clips` runtime, `script_generation` wiring, scratch dir
 **Impatto:** ~19 s per 5 clip nel job `0e9c9ef5`, in due finestre separate
 dello stesso run.
-**Stato:** IMPLEMENTATO (working tree, non committato) — verifica live pendente
+**Stato:** IMPLEMENTATO in `cbd857251` — verifica live pendente
 **Evidenza:** `go test ./internal/platform/drive/ -run 'CanonicalAssetMaterializer' -count=1` → `ok` (2 test nuovi); `go test ./cmd/velox/ -run 'TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive' -count=1` → `ok`
 
 ## Sintomo
