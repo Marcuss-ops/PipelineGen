@@ -109,8 +109,13 @@ stantio al confine di job.
    rimuove il `SoftwareRenderer` per-device da `m_device_sessions` (oltre a
    `m_video_render_states`): il renderer possiede gli handle EGL/Vulkan/CUDA, e
    lasciarlo vivo era l'altra metà del problema. Il distruttore gira fuori dal
-   lock della mappa; il job successivo riparte da una sessione fredda. Il test
-   `daemon admits a retry after the stall watchdog aborts a running job` ora
+   lock della mappa; il job successivo riparte da una sessione fredda. Il drop
+   scatta per abort o failure di device/render (inclusa l'eccezione del
+   dispatcher, ora classificata in `export_failure`), **non** per un rifiuto
+   `UnsupportedCapability`: quello non ha toccato la GPU e conserva la sessione
+   calda, altrimenti il prefetch immagini del job successivo perde il renderer
+   esistente (regressione coperta dal test esistente sul job rifiutato). Il test
+   `daemon admits a retry after the stall watchdog aborts a running job`
    asserisce che il retry riceve un renderer diverso.
 2. **Backend generation nella chiave delle superfici.**
    `make_surface_contract_key()` include `gen=<backend_generation>`; il valore
