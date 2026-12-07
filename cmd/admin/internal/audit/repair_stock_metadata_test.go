@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	pgbackfill "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media/backfill"
 	_ "github.com/mattn/go-sqlite3"
 )
@@ -215,6 +216,38 @@ func TestBackfillSearchText_DryRunCountsOnly(t *testing.T) {
 	_ = db.QueryRow(`SELECT search_text FROM media_assets WHERE id='stock-1'`).Scan(&text)
 	if text != "" {
 		t.Fatalf("dry-run must not write search_text, got %q", text)
+	}
+}
+
+// TestComposeRepairSearchText_ImageFallsBackToIdentity pins the missing
+// recovery for the 217 legacy images: the image strategy only reads
+// prompt/caption, so a row whose title is "Image for … found via duckduckgo"
+// composed to "" and the repair silently skipped it.
+func TestComposeRepairSearchText_ImageFallsBackToIdentity(t *testing.T) {
+	registry := detail.NewComposerRegistry()
+	candidate := pgbackfill.SearchTextBackfillCandidate{
+		ID: "img-1", Source: "image", Name: "robot.jpg",
+		Title:     "Image for intelligenza artificiale robot found via duckduckgo",
+		SourceURL: "https://example.com/robot.jpg",
+	}
+	text, err := composeRepairSearchText(registry, candidate, candidate.Title, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if text != candidate.Title {
+		t.Fatalf("fallback text = %q, want the row title %q", text, candidate.Title)
+	}
+
+	// The canonical strategy keeps priority when it produces text.
+	stock := pgbackfill.SearchTextBackfillCandidate{
+		ID: "stock-1", Source: "stock", Title: "Fight night", Category: "Boxe",
+	}
+	composed, err := composeRepairSearchText(registry, stock, stock.Title, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if composed == "" || composed == stock.Title {
+		t.Fatalf("canonical composer must win for stock, got %q", composed)
 	}
 }
 

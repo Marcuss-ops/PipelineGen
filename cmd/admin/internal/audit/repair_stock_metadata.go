@@ -341,12 +341,7 @@ func backfillSearchTextCanonical(ctx context.Context, src searchTextBackfillSour
 					candidate.ID, candidate.Source, err)
 			}
 		}
-		text, err := registry.Compose(detail.SearchTextInput{
-			AssetID: candidate.ID, Source: candidate.Source, Title: title,
-			Description: candidate.Description, Summary: candidate.Summary,
-			Transcript: candidate.Transcript, Tags: tags, Category: candidate.Category,
-			SourceURL: candidate.SourceURL,
-		})
+		text, err := composeRepairSearchText(registry, candidate, title, tags)
 		if err != nil {
 			continue
 		}
@@ -362,6 +357,40 @@ func backfillSearchTextCanonical(ctx context.Context, src searchTextBackfillSour
 		updated++
 	}
 	return matched, updated, nil
+}
+
+// composeRepairSearchText applies the canonical per-source composer, then
+// falls back to the row's own identity fields when that strategy produces
+// nothing.
+//
+// The image strategy is prompt/caption-based, while the legacy
+// `source=image` / `internet_images` rows carry their identity in
+// title/name/source_url. Without this fallback the repair matched 217 images
+// and updated none of them, so they could never become searchable.
+func composeRepairSearchText(
+	registry *detail.ComposerRegistry,
+	candidate pgbackfill.SearchTextBackfillCandidate,
+	title string,
+	tags []string,
+) (string, error) {
+	text, err := registry.Compose(detail.SearchTextInput{
+		AssetID: candidate.ID, Source: candidate.Source, Title: title,
+		Description: candidate.Description, Summary: candidate.Summary,
+		Transcript: candidate.Transcript, Tags: tags, Category: candidate.Category,
+		SourceURL: candidate.SourceURL,
+	})
+	if err != nil {
+		return "", err
+	}
+	if strings.TrimSpace(text) != "" {
+		return text, nil
+	}
+	for _, fallback := range []string{candidate.Title, candidate.Name, candidate.Description, candidate.SourceURL} {
+		if trimmed := strings.TrimSpace(fallback); trimmed != "" {
+			return trimmed, nil
+		}
+	}
+	return "", nil
 }
 
 // truncateSearchTextBytes bounds text to maxBytes at a word boundary so the

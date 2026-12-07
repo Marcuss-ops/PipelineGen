@@ -15,6 +15,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/drive"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/entityimages"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/maintenance"
+	adminoutbox "github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/outbox"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/rendering"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/soundeffects"
 )
@@ -94,6 +95,8 @@ var commandRegistry = map[string]commandHandler{
 	"keep-drive-folder-files":        drive.RunKeepDriveFolderFiles,
 	"list-drive-folder":              drive.RunListDriveFolder,
 	"normalize-sound-effects-drive":  soundeffects.RunNormalizeSoundEffectsDrive,
+	"outbox-replay":                  adminoutbox.RunReplayDeadLetter,
+	"media-embeddings-prune":         maintenance.RunPruneDeadEmbeddings,
 	"flatten-images-drive":           cleanup.RunFlattenImagesDrive,
 	"images-catalog-cleanup":         maintenance.RunImagesCatalogCleanup,
 	"organize-drive-folder":          cleanup.RunOrganizeDriveFolder,
