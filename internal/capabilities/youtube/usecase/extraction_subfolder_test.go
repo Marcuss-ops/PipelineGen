@@ -116,10 +116,11 @@ func TestExtract_CreateSubfolder_ResolvesChildFolderNotRoot(t *testing.T) {
 // two `require.Error` cases below pass silently, which is the regression.
 func TestValidateDriveDestination_FailsClosedOnUnresolvedRoot(t *testing.T) {
 	cases := []struct {
-		name    string
-		dest    Destination
-		req     *youtubetypes.ExtractRequest
-		wantErr bool
+		name            string
+		dest            Destination
+		req             *youtubetypes.ExtractRequest
+		wantErr         bool
+		wantErrContains string
 	}{
 		{
 			name: "group intent without a resolved root is refused",
@@ -158,13 +159,24 @@ func TestValidateDriveDestination_FailsClosedOnUnresolvedRoot(t *testing.T) {
 			req:     &youtubetypes.ExtractRequest{Destination: &youtubetypes.DestinationRequest{}},
 			wantErr: true,
 		},
+		{
+			name:            "a nil destination without local-only is rejected",
+			dest:            Destination{},
+			req:             &youtubetypes.ExtractRequest{},
+			wantErr:         true,
+			wantErrContains: "destination.folder_id is required unless local_only=true",
+		},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			err := validateDriveDestination(tc.dest, tc.req)
 			if tc.wantErr {
 				require.Error(t, err, "a Drive destination that did not resolve must be refused, never silently downgraded to a local-only extraction")
-				require.Contains(t, err.Error(), "Drive destination requested",
+				wantContains := tc.wantErrContains
+				if wantContains == "" {
+					wantContains = "Drive destination requested"
+				}
+				require.Contains(t, err.Error(), wantContains,
 					"the refusal must name the cause so the operator sees the missing root, not a generic failure")
 				return
 			}

@@ -71,8 +71,11 @@ func resolveDestination(req *youtubetypes.ExtractRequest) Destination {
 // group that the transport would have turned into a root), the resolved root
 // MUST exist.
 //
-// A nil destination, or a Destination whose fields are all empty, is NOT
-// intent: a local-only extraction stays legitimate.
+// A nil destination, or a Destination whose fields are all empty, carries no
+// Drive intent, but it is still NOT a local-only extraction: the caller must
+// opt out explicitly with local_only=true. This matches the pinned behaviour in
+// TestValidateDriveDestination_FailsClosedOnUnresolvedRoot ("no destination
+// requires explicit local-only opt-out").
 //
 // Pure and side-effect free so the rule is testable without a wired Drive
 // resolver (see the package doc of this file).
