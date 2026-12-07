@@ -5,9 +5,8 @@
 **Area:** `POST /api/script/preflight` + catalogo social del Master (`veloxsocial`)
 **Impatto:** un `channel_name` che risolve su un canale bloccato/inattivo passa
 tutto il preflight e fallisce in `PUBLISHING_DOCUMENTS`, dopo TTS, NLP e render.
-**Stato:** IMPLEMENTATO NEL WORKING TREE di `refactored` — test verdi, ma non
-committato, non distribuito, nessuna verifica live sul Master. Per questo non è
-chiuso.
+**Stato:** COMMITTATO E PUSHATO (2026-12-07, `622e0a873` su `origin/main`) —
+test verdi; mancano deploy e verifica live sul Master. Per questo non è chiuso.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — sezione 07.
 **Evidenza:** `go test -count=1 ./internal/platform/veloxsocial ./internal/capabilities/script ./internal/app/wiring/scriptpreflight ./internal/app/modules/script` verde.
 
@@ -94,7 +93,8 @@ inventare né un errore né un ok.
       totale), `publishing_gate_test.go` (3), `remote_final_job_catalog_test.go`
       (7). `gofmt`, `go build ./...`, `go vet`, `go test -count=1` verdi sui
       pacchetti toccati.
-- [ ] Commit in `refactored/` (oggi è solo working tree) — vedi ticket 03.
+- [x] Commit in `refactored/` e push su `origin/main` (`622e0a873`) — la
+      distribuzione resta nel ticket 03.
 - [ ] Deploy del binario che contiene il check, con SHA registrato.
 - [ ] Verifica live: la credenziale M2M ha `social.channels.read` e il Master
       restituisce `channels[]` (403 = scope mancante, non "canale assente").
@@ -125,8 +125,7 @@ nomi e senza catalogo risulta `unverified` e `submit-and-poll.sh` non lo invia
 
 ## Cosa resta
 
-1. **Commit + push** (ticket 03): finché il codice è nel working tree un
-   `git clean` lo cancella.
+1. ~~Commit + push~~ (fatto: `622e0a873`). La distribuzione resta nel ticket 03.
 2. **Deploy** e registrazione dello SHA distribuito.
 3. **Verifica live** dello scope `social.channels.read` e del warning su un
    canale realmente bloccato.

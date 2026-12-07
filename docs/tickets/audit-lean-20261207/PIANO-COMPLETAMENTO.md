@@ -619,7 +619,7 @@ asset in quarantena senza piano di ripristino.
 **Problema:** un `channel_name` che risolve su un canale bloccato/inattivo
 passa il preflight e fallisce solo alla consegna, dopo TTS, NLP e render.
 
-**Come risolverlo (già implementato nel working tree)**
+**Come risolverlo (implementato e committato in `622e0a873`)**
 
 1. Il catalogo Master espone `Publishable` e `BlockReason`
    (`internal/platform/veloxsocial/client.go`).
@@ -634,7 +634,7 @@ passa il preflight e fallisce solo alla consegna, dopo TTS, NLP e render.
 
 **Come completarlo**
 
-- [ ] Commit in `refactored/` (ticket 03).
+- [x] Commit in `refactored/` e push su `origin/main` (`622e0a873`).
 - [ ] Deploy del binario con lo SHA registrato.
 - [ ] Verifica live dello scope `social.channels.read` (403 = scope mancante,
       non canale assente).

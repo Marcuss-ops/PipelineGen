@@ -103,26 +103,27 @@ stima. I ticket sotto restano la specifica dettagliata.
 
 I ticket sotto coprono **solo i problemi ancora aperti o non tracciati**.
 Dove esiste già un ticket, l'audit viene mappato su quello invece di
-duplicarlo.
+duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
+(2026-12-07): il `.gitignore` di root vive nel repo VeloxEditing (`01816a1e`).
 
 | # | Ticket | Priorità | Spreco | Stato |
 |---|---|---|---|---|
 | 01 | [01-build-contention-nodo-produzione.md](01-build-contention-nodo-produzione.md) | **P0** | Attese + potenziale inutilizzato | INSTALLATO SULL'HOST (slice + drop-in + `TasksMax=256`); restano payload live, swap e 24 h |
 | 02 | [02-youtube-upload-instaedit-429-409.md](02-youtube-upload-instaedit-429-409.md) | **P0** | Difetti (89,6% fail) | RISOLTO NEL CODICE |
 | 03 | [03-fix-non-committati-non-distribuiti.md](03-fix-non-committati-non-distribuiti.md) | **P0** | Rilavorazione / consegna | APERTO |
-| 04 | [04-cache-scene-analysis.md](04-cache-scene-analysis.md) | **P1** | Sovra-elaborazione + attese | FATTO NEL CODICE (deploy pending) |
+| 04 | [04-cache-scene-analysis.md](04-cache-scene-analysis.md) | **P1** | Sovra-elaborazione + attese | FATTO NEL CODICE, NON DISTRIBUITO (verificato in produzione il 2026-12-07: build 09:18Z, ledger 309, tabella assente) |
 | 05 | [05-avcc-profilo-canonico-unico.md](05-avcc-profilo-canonico-unico.md) | **P1** | Sovra-elaborazione | APERTO |
 | 06 | [06-checkpoint-resume-per-fase.md](06-checkpoint-resume-per-fase.md) | **P1** | Rilavorazione | APERTO |
-| 07 | [07-preflight-dry-run-final-job.md](07-preflight-dry-run-final-job.md) | **P1** | Difetti tardivi | PARZIALE (dry-run del piano all'hand-off) |
+| 07 | [07-preflight-dry-run-final-job.md](07-preflight-dry-run-final-job.md) | **P1** | Difetti tardivi | PARZIALE, COMMITTATO (`622e0a873`) — dry-run del piano all'hand-off |
 | 08 | [08-prepare-pre-audio-e-upload-diretto.md](08-prepare-pre-audio-e-upload-diretto.md) | **P1** | Attese + trasporto | APERTO |
 | 09 | [09-voce-italiana-nativa.md](09-voce-italiana-nativa.md) | **P1** | Sovra-elaborazione + potenziale | WONTFIX (voce fr-FR) |
-| 10 | [10-retention-ttl-database.md](10-retention-ttl-database.md) | **P1** | Inventario + sovrapproduzione | FATTO (retention completa, dedupe, tabelle motivate) |
+| 10 | [10-retention-ttl-database.md](10-retention-ttl-database.md) | **P1** | Inventario + sovrapproduzione | COMMITTATO, NON ATTIVO IN PRODUZIONE (`f23690b83`; dry-run reale: 10.588 righe, buco `job_registry_metrics` chiuso) |
 | 11 | [11-pulizia-disco-artefatti.md](11-pulizia-disco-artefatti.md) | **P2** | Inventario | PARZIALE (84 MB + 2 DB) |
-| 12 | [12-template-payload-e-cartella-drive-unica.md](12-template-payload-e-cartella-drive-unica.md) | **P2** | Movimento + difetti | PARZIALE (unicità cartella al preflight) |
-| 13 | [13-fonte-unica-ticket.md](13-fonte-unica-ticket.md) | **P2** | Movimento cognitivo | FATTO (indice + gate CI + snapshot esclusi) |
+| 12 | [12-template-payload-e-cartella-drive-unica.md](12-template-payload-e-cartella-drive-unica.md) | **P2** | Movimento + difetti | PARZIALE, COMMITTATO (`622e0a873`) — unicità cartella al preflight |
+| 13 | [13-fonte-unica-ticket.md](13-fonte-unica-ticket.md) | **P2** | Movimento cognitivo | FATTO (`9ef3f0231`) — indice + gate CI + snapshot esclusi |
 | 14 | [14-verifica-immagini-vlm-off.md](14-verifica-immagini-vlm-off.md) | **P2** | Difetti silenziosi | APERTO |
 | 15 | [15-verifica-master51-remoto.md](15-verifica-master51-remoto.md) | **P3** | Da verificare | VERIFICA |
-| 16 | [16-preflight-canali-non-pubblicabili.md](16-preflight-canali-non-pubblicabili.md) | **P1** | Difetti tardivi | IMPLEMENTATO NEL WORKING TREE |
+| 16 | [16-preflight-canali-non-pubblicabili.md](16-preflight-canali-non-pubblicabili.md) | **P1** | Difetti tardivi | COMMITTATO E PUSHATO (`622e0a873`), NON DISTRIBUITO |
 
 ### Problemi già tracciati altrove (nessun nuovo ticket)
 

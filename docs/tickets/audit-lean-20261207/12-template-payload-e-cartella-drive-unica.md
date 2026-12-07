@@ -5,7 +5,7 @@
 **Area:** `refactored/ops/jobs/`, preflight, consegna Drive
 **Impatto:** 2.642 JSON / 1,4 GB in 143 directory; 31 versioni per 5 video;
 un run ha scritto nella cartella di un altro all'85%.
-**Stato:** PARZIALE (2026-12-07) — l'unicità della sottocartella Drive è al preflight (rifiuto 422 con il job precedente nominato). Restano template + generatore parametrico e payload content-addressed.
+**Stato:** PARZIALE (2026-12-07) — l'unicità della sottocartella Drive è al preflight (rifiuto 422 con il job precedente nominato). Restano template + generatore parametrico e payload content-addressed. Il codice è committato e pushato su `origin/main` (`622e0a873`, 2026-12-07).
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 **Evidenza:** `go test -count=1 ./internal/capabilities/script ./internal/platform/sqlite/jobs ./internal/app/wiring/scriptpreflight` verde; test `TestScriptPreflightRejectsAReusedDriveSubfolder`, `TestScriptPreflightRejectsDuplicateFoldersInsideOnePayload`, `TestClaimedDriveSubfolderFindsThePreviousJob`, `TestClaimedDriveSubfolderEscapesLikeMetacharacters`.
 

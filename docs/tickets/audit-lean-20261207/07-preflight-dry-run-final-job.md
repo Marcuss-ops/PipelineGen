@@ -9,7 +9,8 @@ altri 46 in `GENERATING_SCENE_TEXT` (213,4 min) e 12 in `RENDERING_VIDEO`
 **Stato:** PARZIALE — il dry-run del piano compilato esiste e gira all'hand-off
 prima della serializzazione e di ogni submit; non è eseguibile dentro
 `POST /api/script/preflight`, che non ha ancora un piano. Manca la suite di
-replay r12–r16.
+replay r12–r16. Il codice è committato e pushato su `origin/main`
+(`622e0a873`, 2026-12-07).
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 **Evidenza:** `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `go test ./internal/capabilities/script/ -run FinalJob -count=1` verdi; `DryRunFinalJobPlan` è chiamato da `BuildFinalJobPayload` prima della serializzazione.
 **Altri parziali:** il gate di pubblicabilità dei canali è atterrato a parte

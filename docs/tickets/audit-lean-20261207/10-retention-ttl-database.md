@@ -6,7 +6,7 @@
 `refactored/data/observability/api_requests.db.sqlite`, job `system.cleanup`
 **Impatto:** `jobs.db` 333,3 MB e `api_requests.db` 248,9 MB in 73 ore;
 687 dead letter, 1.400 outbox completate, 24.437 eventi, 3.093 risultati.
-**Stato:** FATTO (2026-12-07) — retention su tutte le tabelle telemetriche, dedupe dei progress attiva, 18 tabelle vuote motivate (nessun `DROP`: hanno tutte un writer vivo). Verifica in produzione eseguita il 2026-12-07: il build attivo è **anteriore** alle modifiche, quindi il piano nuovo non gira ancora; la verifica ha trovato e chiuso un buco del piano runtime (tre tabelle coperte solo dal timer legacy). Restano deploy, `VACUUM` offline e metriche di crescita, che sono operazioni d'esercizio.
+**Stato:** FATTO (2026-12-07) — retention su tutte le tabelle telemetriche, dedupe dei progress attiva, 18 tabelle vuote motivate (nessun `DROP`: hanno tutte un writer vivo). Verifica in produzione eseguita il 2026-12-07: il build attivo è **anteriore** alle modifiche, quindi il piano nuovo non gira ancora; la verifica ha trovato e chiuso un buco del piano runtime (tre tabelle coperte solo dal timer legacy). Restano deploy, `VACUUM` offline e metriche di crescita, che sono operazioni d'esercizio. Il codice è committato e pushato su `origin/main` (`f23690b83`, 2026-12-07): non è più "solo working tree", ma non è ancora il binario in esecuzione.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 **Evidenza:** `go test ./internal/platform/sqlite/ -run 'TestApplyRetentionPlan|TestDefaultRetentionOps'`, `go test ./internal/capabilities/assets/maintenance/` e `go test ./internal/platform/jobs/local/ -run ProgressCoalescer` verdi.
 

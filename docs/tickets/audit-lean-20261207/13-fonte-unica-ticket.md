@@ -8,7 +8,7 @@ cartelle di 5 repository, più le issue su
 `Marcuss-ops/VeloxEditiingg`, con stati non sincronizzati.
 **Stato:** FATTO (2026-12-07) — indice unico + `make verify-tickets` in `verify-foundation`; i ticket chiusi dichiarano l'evidenza.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
-**Evidenza:** `make verify-tickets` → `19 file(s) OK`; script `scripts/ci/check-tickets.sh`. Esclusioni: `.gitignore` di root, righe 278-280 (`.r15-build/`, `.pg-fixbuild/`, `.trash-cleanup-*/`) verificate con `git check-ignore -v`.
+**Evidenza:** `make verify-tickets` → `19 file(s) OK`; script `scripts/ci/check-tickets.sh`. Esclusioni: `.gitignore` di root, righe 278-280 (`.r15-build/`, `.pg-fixbuild/`, `.trash-cleanup-*/`) verificate con `git check-ignore -v`. Codice e indice committati e pushati su `origin/main` (`9ef3f0231`; il `.gitignore` di root è nel repo VeloxEditing, `01816a1e`).
 
 ## Sintomo
 
