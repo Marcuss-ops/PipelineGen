@@ -10,8 +10,6 @@
 package maintenance
 
 import (
-	"context"
-	"database/sql"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -20,6 +18,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cli"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
+	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 )
 
 type pruneEmbeddingsDeps struct {
@@ -95,18 +94,18 @@ func RunPruneDeadEmbeddings(args []string) error {
 		report.Mode = "apply"
 	}
 
-	if err := db.QueryRowContext(ctx, `
-		SELECT count(*)
-		FROM media_embeddings e
-		JOIN media_assets a ON a.id = e.asset_id
-		WHERE a.index_state = 'DELETED'
-	`).Scan(&report.DeadVectors); err != nil {
-		return fmt.Errorf("count dead embeddings: %w", err)
+	// MEDIA-SSOT: the query lives in the PostgreSQL media package, the only
+	// place a media_assets read is allowed to carry its engine by construction
+	// (see percheck_sqlite_media_reader_ban).
+	dead, err := pgmedia.CountEmbeddingsOnDeletedAssets(ctx, db)
+	if err != nil {
+		return err
 	}
+	report.DeadVectors = dead
 
 	if deps.Apply {
 		for report.DeadVectors > report.DeletedVectors {
-			batch, err := pruneDeadEmbeddingBatch(ctx, db, deps.Batch)
+			batch, err := pgmedia.PruneEmbeddingsOnDeletedAssets(ctx, db, deps.Batch)
 			if err != nil {
 				return err
 			}
@@ -136,30 +135,4 @@ func RunPruneDeadEmbeddings(args []string) error {
 		fmt.Println("\nRe-run with --apply to delete the derived vectors.")
 	}
 	return nil
-}
-
-// pruneDeadEmbeddingBatch deletes one bounded batch. Re-running after a crash
-// simply picks up whatever is still joined to a DELETED asset, so no cursor is
-// needed.
-func pruneDeadEmbeddingBatch(ctx context.Context, db *sql.DB, batch int) (int, error) {
-	result, err := db.ExecContext(ctx, `
-		WITH doomed AS (
-			SELECT e.asset_id
-			FROM media_embeddings e
-			JOIN media_assets a ON a.id = e.asset_id
-			WHERE a.index_state = 'DELETED'
-			LIMIT $1
-		)
-		DELETE FROM media_embeddings e
-		USING doomed d
-		WHERE e.asset_id = d.asset_id
-	`, batch)
-	if err != nil {
-		return 0, fmt.Errorf("prune dead embeddings batch: %w", err)
-	}
-	n, err := result.RowsAffected()
-	if err != nil {
-		return 0, fmt.Errorf("prune dead embeddings batch: rows affected: %w", err)
-	}
-	return int(n), nil
 }
