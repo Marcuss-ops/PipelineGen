@@ -5,7 +5,7 @@
 **Impatto:** medio — il download del master pubblicato fallisce con SHA mismatch
 anche quando il file Drive è corretto; l'unico workaround è costruire a mano
 l'URL `drive.usercontent.google.com/download?...&confirm=t`
-**Stato:** APERTO — workaround verificato sul master r17b; il CLI non è corretto.
+**Stato:** RISOLTO (2026-12-07) — URL Drive normalizzato, bearer non inviato a Drive, pagina HTML rifiutata con errore esplicito; test di regressione.
 
 ## Sintomo
 
@@ -38,6 +38,24 @@ binario), quindi l'hash calcolato non è quello del master. Il percorso M2M
    con un errore di download esplicito, non con “sha256 mismatch”.
 3. Aggiungere un test con un artifact_url Drive “view” e un corpo binario
    servito dal download diretto, così il contratto non regredisce.
+
+## Implementazione (2026-12-07)
+
+- `finalArtifactRequestURL` riscrive solo le forme canoniche
+  `/file/d/<id>`, `/file/d/<id>/view`, `/open?id=<id>` e `/uc?id=<id>` verso
+  `https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t`.
+  Un path più profondo o un id vuoto restano invariati (niente riscritture
+  lossy).
+- Il bearer del Master non viene inviato all'host Drive: non è una credenziale
+  Google e il download diretto funziona senza.
+- Il corpo viene sbirciato con `bufio.Reader`: `Content-Type: text/html` o un
+  prefisso `<!DOCTYPE html>`/`<html>` producono
+  `artifact URL returned an HTML page ...`, mai uno `sha256 mismatch`.
+- Test in `cmd/velox/download_final_test.go`:
+  `TestFinalArtifactRequestURL`, `TestDownloadFinalUsesDirectDriveDownload`
+  (verifica URL diretto e assenza di Authorization),
+  `TestDownloadFinalRejectsHTMLPage`.
+- Verifica: `go test ./cmd/velox -count=1` → PASS.
 
 ## Evidenza
 

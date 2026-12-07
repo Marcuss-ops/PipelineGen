@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"context"
 	"encoding/hex"
 	"encoding/json"
@@ -370,12 +371,75 @@ func downloadFinalArtifactM2M(ctx context.Context, cfg config, jobID, out string
 	return result, nil
 }
 
+// finalArtifactRequestURL normalizes the receipt URL before the download.
+// Google Drive "view"/"open"/"uc" links answer with an HTML page, not the
+// artifact bytes; the receipt SHA is the binary identity, so those URLs must be
+// rewritten to the direct-download endpoint (ticket 25). The boolean reports
+// whether the request targets Drive, whose download endpoint must NOT receive
+// the Master artifact bearer: it is not a Google credential, and the direct
+// download works without it.
+func finalArtifactRequestURL(raw string) (string, bool) {
+	parsed, err := url.Parse(raw)
+	if err != nil {
+		return raw, false
+	}
+	host := strings.ToLower(parsed.Hostname())
+	if host != "drive.google.com" && host != "www.drive.google.com" {
+		return raw, false
+	}
+	var id string
+	switch {
+	case strings.HasPrefix(parsed.Path, "/file/d/"):
+		// Only the canonical shapes are rewritten: /file/d/<id> and
+		// /file/d/<id>/view. Anything deeper would lose path segments.
+		rest := strings.TrimSuffix(strings.TrimPrefix(parsed.Path, "/file/d/"), "/")
+		parts := strings.Split(rest, "/")
+		if rest != "" && (len(parts) == 1 || (len(parts) == 2 && parts[1] == "view")) {
+			id = parts[0]
+		}
+	case parsed.Path == "/open", parsed.Path == "/uc":
+		id = parsed.Query().Get("id")
+	}
+	if !validDriveFileID(id) {
+		return raw, false
+	}
+	return "https://drive.usercontent.google.com/download?id=" + url.QueryEscape(id) + "&export=download&confirm=t", true
+}
+
+// validDriveFileID keeps the rewrite to opaque Drive ids. It deliberately does
+// not require a particular length: the contract is "no path, no query, no
+// injection", not a guess about the current id format.
+func validDriveFileID(id string) bool {
+	if id == "" {
+		return false
+	}
+	for _, r := range id {
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == '-' || r == '_' {
+			continue
+		}
+		return false
+	}
+	return true
+}
+
+// looksLikeHTML catches a Drive/Master HTML page even when the server does not
+// label it as text/html. The caller must fail with a download error, never with
+// a SHA mismatch on a page body.
+func looksLikeHTML(prefix []byte) bool {
+	text := strings.ToLower(strings.TrimSpace(string(prefix)))
+	text = strings.TrimPrefix(text, "\ufeff")
+	return strings.HasPrefix(text, "<!doctype html") || strings.HasPrefix(text, "<html")
+}
+
 func downloadFinalArtifact(ctx context.Context, artifact finalArtifact, token, out string) (finalDownload, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, artifact.URL, nil)
+	requestURL, isDrive := finalArtifactRequestURL(artifact.URL)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, requestURL, nil)
 	if err != nil {
 		return finalDownload{}, fmt.Errorf("build artifact request: %w", err)
 	}
-	req.Header.Set("Authorization", "Bearer "+token)
+	if !isDrive {
+		req.Header.Set("Authorization", "Bearer "+token)
+	}
 	req.Header.Set("Accept", "video/mp4,application/octet-stream")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -388,6 +452,17 @@ func downloadFinalArtifact(ctx context.Context, artifact finalArtifact, token, o
 			return finalDownload{}, fmt.Errorf("artifact bearer rejected (HTTP %d): %s; set VELOX_MASTER_ADMIN_TOKEN to a token authorized by the Master", resp.StatusCode, strings.TrimSpace(string(body)))
 		}
 		return finalDownload{}, fmt.Errorf("download artifact: HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
+	}
+
+	body := bufio.NewReader(resp.Body)
+	prefix, _ := body.Peek(512)
+	contentType := strings.ToLower(resp.Header.Get("Content-Type"))
+	if strings.Contains(contentType, "text/html") || looksLikeHTML(prefix) {
+		snippet := strings.TrimSpace(string(prefix))
+		if len(snippet) > 200 {
+			snippet = snippet[:200] + "…"
+		}
+		return finalDownload{}, fmt.Errorf("artifact URL returned an HTML page (content-type %q), not the video bytes: %s", resp.Header.Get("Content-Type"), snippet)
 	}
 
 	dir := filepath.Dir(out)
@@ -413,7 +488,7 @@ func downloadFinalArtifact(ctx context.Context, artifact finalArtifact, token, o
 	}()
 
 	hasher := digest.NewSHA256()
-	written, err := io.Copy(io.MultiWriter(tmp, hasher), resp.Body)
+	written, err := io.Copy(io.MultiWriter(tmp, hasher), body)
 	if err != nil {
 		return finalDownload{}, fmt.Errorf("read artifact body: %w", err)
 	}
