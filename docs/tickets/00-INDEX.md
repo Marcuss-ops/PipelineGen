@@ -69,9 +69,9 @@ resta la fonte dello stato; qui c'è solo la prova del commit.
 
 | # | Ticket | Commit | Prova |
 |---|---|---|---|
-| 07 | preflight dry-run | `622e0a873` + working tree | `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `-run TestFinalJobPlanReplay -v` verdi (7 test: r12/r14/r15/r16 rifiutati, forma preparata verde, r13 fuori scope, forme r17b/v30 verdi; matrice ~44 ms). La chiusura di r14 (`STOCK_SEGMENT_FRAME_SHORTFALL`) è **nel working tree, non committata**: commit `622e0a873` copre solo il dry-run all'hand-off |
+| 07 | preflight dry-run | `622e0a873` + `67e3a7088` | `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `-run TestFinalJobPlanReplay -v` verdi (7 test: r12/r14/r15/r16 rifiutati, forma preparata verde, r13 fuori scope, forme r17b/v30 verdi; matrice ~44 ms). La chiusura di r14 (`STOCK_SEGMENT_FRAME_SHORTFALL`) è **nel working tree, non committata**: commit `622e0a873` copre solo il dry-run all'hand-off |
 | 10 | retention/TTL completo | `f23690b83` | `go test -count=1 ./internal/platform/sqlite/ ./internal/platform/jobs/local/ ./internal/capabilities/assets/maintenance/` verde; retention su `run_resource_*`/`monitor_enqueue_outbox`/`replay_bundles`, dedupe `coalesced_updates`, 18 tabelle vuote motivate senza `DROP` |
-| 12 | payload/cartella Drive | `622e0a873` + working tree | `go test -count=1 -run 'DriveSubfolder\|PreflightReal' ./internal/capabilities/script` verde (in-flight 422, terminal warning, unknown 422, 5/5 v30 warn) |
+| 12 | payload/cartella Drive | `622e0a873` + `5387378fd` | `go test -count=1 -run 'DriveSubfolder\|PreflightReal' ./internal/capabilities/script` verde (in-flight 422, terminal warning, unknown 422, 5/5 v30 warn) e `-run TestClaimedDriveSubfolder ./internal/platform/sqlite/jobs` verde (il job RUNNING è visibile dal payload) |
 | 16 | preflight canali non pubblicabili | `622e0a873` | `go test -count=1 ./internal/platform/veloxsocial ./internal/capabilities/script ./internal/app/wiring/scriptpreflight ./internal/app/modules/script` verde; 5 test sul preflight, 3 sul gate, 7 sul selettore |
 
 Commit di riferimento: `622e0a873` (preflight/final_job), `f23690b83` (jobs),
