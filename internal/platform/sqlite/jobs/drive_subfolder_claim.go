@@ -19,23 +19,21 @@ type DriveSubfolderClaim struct {
 	CreatedAt string
 }
 
-// driveClaimLiveStatuses are the statuses in which a job can still write into
-// the folder it declared. The store uses them only to FIND such a job (its
-// payload is the only record of a run that has not finished); whether a claim
-// blocks or warns is decided by the preflight, which owns the message.
+// driveClaimTerminalStatuses are the only statuses in which a job is done
+// writing into the folder it declared. Everything else — including a status
+// this build does not know — is treated as a live writer.
 //
-// This map and the preflight predicate must name the same statuses. They are two
-// layers apart by design (the capability cannot import SQLite), and
-// TestClaimedDriveSubfolderSeesTheRunningJob is the test that fails when the
-// SQL side stops seeing a live writer.
-var driveClaimLiveStatuses = map[job.Status]bool{
-	job.StatusScheduled:       true,
-	job.StatusQueued:          true,
-	job.StatusLeased:          true,
-	job.StatusRunning:         true,
-	job.StatusWaitingChildren: true,
-	job.StatusFinalizing:      true,
-	job.StatusRetryWait:       true,
+// The store uses the list only to FIND a job still in flight (its payload is the
+// only record of a run that has not finished); whether a claim blocks or warns
+// is decided by the preflight, which owns the message. The two sides agree by
+// construction: both are "the complement of these four", so a new status cannot
+// be forgotten on one side. TestClaimedDriveSubfolderSeesTheRunningJob is the
+// test that fails when the SQL side stops seeing a live writer.
+var driveClaimTerminalStatuses = map[job.Status]bool{
+	job.StatusSucceeded:          true,
+	job.StatusPartiallySucceeded: true,
+	job.StatusFailed:             true,
+	job.StatusCancelled:          true,
 }
 
 // ClaimedDriveSubfolder reports the job whose payload declares this
@@ -92,17 +90,17 @@ func (r *SQLiteStore) ClaimedDriveSubfolder(ctx context.Context, name string) (D
 // have not finished. It is the only query that can see r5 while r5 is still
 // running, and it stays cheap because the payloads of live jobs are few.
 func (r *SQLiteStore) claimedDriveSubfolderInFlight(ctx context.Context, pattern string) (DriveSubfolderClaim, bool, error) {
-	// The status list is generated from driveClaimLiveStatuses so the SQL and the
-	// predicate in driveClaimIsActive cannot drift apart.
-	statuses := make([]string, 0, len(driveClaimLiveStatuses))
-	for status, live := range driveClaimLiveStatuses {
-		if live {
-			statuses = append(statuses, string(status))
+	// The terminal list is rendered into the SQL so the query and the preflight
+	// predicate cannot disagree about which status means "still writing".
+	terminal := make([]string, 0, len(driveClaimTerminalStatuses))
+	for status, done := range driveClaimTerminalStatuses {
+		if done {
+			terminal = append(terminal, string(status))
 		}
 	}
-	sort.Strings(statuses)
-	args := make([]any, 0, len(statuses)+1)
-	for _, status := range statuses {
+	sort.Strings(terminal)
+	args := make([]any, 0, len(terminal)+1)
+	for _, status := range terminal {
 		args = append(args, status)
 	}
 	args = append(args, pattern)
@@ -110,10 +108,10 @@ func (r *SQLiteStore) claimedDriveSubfolderInFlight(ctx context.Context, pattern
 		SELECT j.id, j.status, j.created_at
 		  FROM job_payloads p
 		  JOIN jobs j ON j.id = p.job_id
-		 WHERE j.status IN (%s)
+		 WHERE j.status NOT IN (%s)
 		   AND p.payload LIKE ? ESCAPE '\'
 		 ORDER BY j.created_at DESC
-		 LIMIT 1`, strings.TrimSuffix(strings.Repeat("?,", len(statuses)), ","))
+		 LIMIT 1`, strings.TrimSuffix(strings.Repeat("?,", len(terminal)), ","))
 	var claim DriveSubfolderClaim
 	err := r.db.QueryRowContext(ctx, query, args...).Scan(&claim.JobID, &claim.Status, &claim.CreatedAt)
 	if err != nil {

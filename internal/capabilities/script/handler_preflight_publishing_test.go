@@ -122,13 +122,14 @@ func TestScriptPreflightFailsAnUnresolvableChannelName(t *testing.T) {
 }
 
 // Without a wired catalog a payload that relies on name resolution is
-// unverified, never a green destination (the route answers 200 for an
-// unverified body: the contract was checked, the catalog was not).
+// unverified, never a green destination. The status is 422 all the same: the
+// report carries a hard error, and `unverified` explains the missing checks, it
+// does not turn that error into a 200 a client could read as accepted.
 func TestScriptPreflightReportsNamedTargetsAsUnverifiedWithoutACatalog(t *testing.T) {
 	body := publishingPreflightPayload(`{"workspace_id": 5, "channel_name": "Storie Italiane"}`)
 	rec := postPreflightWithPublishing(t, nil, body)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s, want 422 for a hard error on an unverified instance", rec.Code, rec.Body.String())
 	}
 	for _, want := range []string{`"ok":false`, `"unverified":true`, "catalogo social non collegato"} {
 		if !strings.Contains(rec.Body.String(), want) {

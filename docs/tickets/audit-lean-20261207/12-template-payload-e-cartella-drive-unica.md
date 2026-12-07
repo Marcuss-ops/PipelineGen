@@ -5,7 +5,7 @@
 **Area:** `refactored/ops/jobs/`, preflight, consegna Drive
 **Impatto:** 2.642 JSON / 1,4 GB in 143 directory; 31 versioni per 5 video;
 un run ha scritto nella cartella di un altro all'85%.
-**Stato:** PARZIALE (2026-12-07) — l'unicità della sottocartella Drive è al preflight (rifiuto con il job precedente nominato). Verifica su payload reali: **5/5 v30 rifiutati**, perché ogni cartella è già di un job SUCCEEDED dello stesso progetto — un falso positivo che chiede di distinguere claim in corso da claim terminale. Restano quella decisione, template + generatore parametrico e payload content-addressed. Il codice è committato e pushato su `origin/main` (`622e0a873`, 2026-12-07).
+**Stato:** PARZIALE (2026-12-07) — l'unicità della sottocartella Drive è al preflight: claim di un job **in corso** → 422, claim di un job **terminale** → warning che nomina il job (i 5/5 payload v30 reali passano, prima erano tutti rifiutati). Restano template + generatore parametrico e payload content-addressed. Il gate è committato e pushato su `origin/main` (`622e0a873`, 2026-12-07); la regola e il fix del ledger sono nel commit che accompagna questa verifica.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 **Evidenza:** `go test -count=1 ./internal/capabilities/script ./internal/platform/sqlite/jobs ./internal/app/wiring/scriptpreflight` verde; test `TestScriptPreflightRejectsAReusedDriveSubfolder`, `TestScriptPreflightRejectsDuplicateFoldersInsideOnePayload`, `TestClaimedDriveSubfolderFindsThePreviousJob`, `TestClaimedDriveSubfolderEscapesLikeMetacharacters`.
 
@@ -106,8 +106,16 @@ I cinque payload `contorno-inchiesta-2026`, `gratteri-saviano-potere`,
 
 Controprova live: lo stesso payload v30 con un nome libero
 (`…-replay-20261207`) risponde **HTTP 200, `ok:true`, zero errori**. Il gate
-quindi funziona come scritto e il resto del preflight è pulito; il problema è la
-regola, non l'implementazione.
+quindi funziona come scritto e il resto del preflight è pulito; il problema era
+la regola, non l'implementazione.
+
+**Dopo la regola (2026-12-07):** gli stessi cinque payload passano — nessun
+errore sulla cartella — e ognuno riporta un **warning** che nomina il job
+precedente (`… è già stato usato dal job job_… (SUCCEEDED, …); questo run
+sovrascriverà una consegna già chiusa`). Verificato con
+`TestPreflightRealV30PayloadsPassTheDeliveryFolderGate` sui payload e sul ledger
+veri; il caso "cartella libera" resta silenzioso
+(`TestPreflightRealFreeFolderPassesQuietly`).
 
 Stesso esito sui payload Al Bano/Romina: il file r12 (cartella
 `albano-romina-20261206`) risponde 422 nominando `job_1796584946542547978_b89578bf`
@@ -134,13 +142,30 @@ I test che pinnano la decisione sono
 `TestScriptPreflightRejectsAnInFlightDriveSubfolderClaim`,
 `TestScriptPreflightWarnsOnATerminalDriveSubfolderClaim`,
 `TestScriptPreflightTreatsAnUnknownClaimStatusAsInFlight` e, sul ledger vero,
-`TestPreflightRealV30PayloadsWarnOnTerminalFolderClaims` (5/5 warning, nessun
-errore di cartella).
+`TestPreflightRealV30PayloadsPassTheDeliveryFolderGate` (5/5 con warning, nessun
+errore di cartella) più `TestPreflightRealFreeFolderPassesQuietly`.
 
-**Nota secondaria trovata nella stessa verifica:** con reader non cablati (asset,
-stock) la rotta risponde **200 con `ok:false`**, perché `Preflight()` degrada a
-200 quando il report è `unverified` anche se `errors[]` non è vuoto. Sul
-Producer live, con tutti i reader cablati, la risposta è 422 (verificato).
+**Il pezzo che mancava: il ledger non vedeva il job in corso.**
+`ClaimedDriveSubfolder` leggeva solo `job_results`, che esiste a render finito.
+Il caso r5/r6 — r6 che scrive nella cartella di r5 mentre r5 è all'85% — è
+esattamente un job **senza** riga in `job_results`: con la query originale il
+ramo "non terminale" non si sarebbe mai attivato e la regola sarebbe stata
+decorativa. Il payload è invece scritto in `job_payloads` **al submit**, quindi
+lo store cerca prima lì (job non terminale) e solo dopo ricade su `job_results`,
+che resta l'unica fonte per un job terminale il cui payload la retention ha già
+potato. Le due liste di stato sono legate: lo store usa il **complemento dei
+quattro stati terminali**, esattamente come il predicato del preflight. Test:
+`TestClaimedDriveSubfolderSeesTheRunningJob`,
+`TestClaimedDriveSubfolderPrefersTheRunningJob`,
+`TestClaimedDriveSubfolderFallsBackToTheDeliveredResult`.
+
+**Nota secondaria, corretta il 2026-12-07.** `Preflight()` rispondeva 200 quando
+il report aveva `errors[]` **e** `unverified=true` (reader non cablati): un
+client che guardava lo status vedeva verde. Ora un errore hard è **422** a
+prescindere da `unverified`, che continua a spiegare i controlli mancanti. Allineati
+i tre test che codificavano il vecchio contratto (`TestScriptPreflightUnwiredCatalogIsNotGreen`,
+`TestScriptPreflightStockWithoutRegistryIsUnverified`,
+`TestScriptPreflightReportsNamedTargetsAsUnverifiedWithoutACatalog`).
 
 **Seconda nota, replay.** Il payload del run r17b salvato in `job_payloads` non
 si può ri-preflightare: risponde **HTTP 400** `items[0].output.audio: is

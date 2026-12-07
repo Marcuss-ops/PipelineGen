@@ -305,10 +305,11 @@ func TestScriptPreflightFailsWhenClipDurationDiffersFromCatalog(t *testing.T) {
 }
 
 func TestScriptPreflightStockWithoutRegistryIsUnverified(t *testing.T) {
-	// An unwired registry must never read as a clean stock inventory.
+	// An unwired registry must never read as a clean stock inventory, and the
+	// error it produces is a refusal (422) even though the rest is unverified.
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, nil, nil), preflightR14Payload)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s, want 422: the stock reader is missing, the payload is refused", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
 	for _, want := range []string{`"ok":false`, `"unverified":true`, `"verified":false`, "registro stock non collegato"} {

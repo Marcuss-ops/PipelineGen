@@ -19,15 +19,10 @@ import (
 )
 
 // These tests run the REAL payloads of the 2026-12-06 batch against the REAL
-// delivery ledger, through the production preflight handler.
-//
-// Why in-process instead of HTTP: the deployed Producer is `a15de0d08`
-// (2026-12-07 09:18Z) while the delivery-folder gate landed in `622e0a873`, so
-// `submit-and-poll.sh` refuses to preflight a drifted checkout
-// ("preflight: drift commit server=a15de0d08 checkout=…"). A verdict from that
-// binary would say nothing about this gate, and restarting it is a deploy, not
-// a test. The handler, the SQL and the payload bytes here are the production
-// ones, opened read-only.
+// delivery ledger, through the production preflight handler, opened read-only.
+// They are the regression that keeps the gate honest about the operator's
+// workflow: a delivered folder is a warning (overwriting it is their call), a
+// folder with a live writer is an error.
 const (
 	productionJobsDB   = "../../../data/jobs/jobs.db.sqlite"
 	productionJobsRoot = "../../../ops/jobs"
@@ -41,15 +36,11 @@ const (
 type replayLedgerReader struct {
 	store *sqljobs.SQLiteStore
 	asked []string
-	errs  []error
 }
 
 func (r *replayLedgerReader) ClaimedDriveSubfolder(ctx context.Context, name string) (DriveSubfolderClaim, bool, error) {
 	r.asked = append(r.asked, name)
 	claim, found, err := r.store.ClaimedDriveSubfolder(ctx, name)
-	if err != nil {
-		r.errs = append(r.errs, err)
-	}
 	if err != nil || !found {
 		return DriveSubfolderClaim{}, false, err
 	}
@@ -74,7 +65,7 @@ func openProductionLedger(t *testing.T) (*sql.DB, *replayLedgerReader) {
 	return db, &replayLedgerReader{store: sqljobs.NewSQLiteStore(db, zap.NewNop())}
 }
 
-func postRealPreflight(t *testing.T, reader DriveSubfolderPreflightReader, body string) *httptest.ResponseRecorder {
+func postRealPreflight(t *testing.T, reader DriveSubfolderPreflightReader, body string) (*httptest.ResponseRecorder, preflightVerdict) {
 	t.Helper()
 	gin.SetMode(gin.TestMode)
 	h := NewHandlerGenerate(nil, nil, nil, nil, nil)
@@ -85,7 +76,36 @@ func postRealPreflight(t *testing.T, reader DriveSubfolderPreflightReader, body 
 	req.Header.Set("Content-Type", "application/json")
 	rec := httptest.NewRecorder()
 	r.ServeHTTP(rec, req)
-	return rec
+
+	var verdict preflightVerdict
+	if err := json.Unmarshal(rec.Body.Bytes(), &verdict); err != nil {
+		t.Fatalf("response is not a preflight report: %v: %s", err, rec.Body.String())
+	}
+	return rec, verdict
+}
+
+// preflightVerdict keeps only the fields these tests judge.
+type preflightVerdict struct {
+	OK       bool     `json:"ok"`
+	Errors   []string `json:"errors"`
+	Warnings []string `json:"warnings"`
+}
+
+func (v preflightVerdict) folderError() string {
+	return firstContaining(v.Errors, "drive_subfolder_name")
+}
+
+func (v preflightVerdict) folderWarning() string {
+	return firstContaining(v.Warnings, "drive_subfolder_name")
+}
+
+func firstContaining(lines []string, needle string) string {
+	for _, line := range lines {
+		if strings.Contains(line, needle) {
+			return line
+		}
+	}
+	return ""
 }
 
 func readProductionPayload(t *testing.T, name string) string {
@@ -98,16 +118,13 @@ func readProductionPayload(t *testing.T, name string) string {
 	return string(raw)
 }
 
-// TestPreflightRealV30PayloadsWarnOnTerminalFolderClaims records the decision
-// ticket 12 had to make, measured on the real batch: every v30 payload of
-// 2026-12-06 declares a folder that the ledger already attributes to 2–4
-// earlier jobs of the SAME project, because "v30" is a re-run of a name that a
-// previous attempt used. All five owners are terminal (SUCCEEDED) deliveries,
-// so the gate now warns and lets them pass: refusing them turned every
-// legitimate iteration of a project into a rename, and the r5/r6 hazard is a
-// concurrent writer, which an in-flight claim still blocks.
-func TestPreflightRealV30PayloadsWarnOnTerminalFolderClaims(t *testing.T) {
-	db, store := openProductionLedger(t)
+// TestPreflightRealV30PayloadsPassTheDeliveryFolderGate is the batch that first
+// failed this gate: five v30 payloads whose folders belong to SUCCEEDED jobs of
+// the same project, from the same day. They are re-runs, not a race, so the gate
+// must consult the ledger, find the delivered job, and warn — refusing here
+// would turn every iteration of a project into a rename.
+func TestPreflightRealV30PayloadsPassTheDeliveryFolderGate(t *testing.T) {
+	_, store := openProductionLedger(t)
 	payloads := []string{
 		"produzioni-20261206/contorno-inchiesta-2026.v30-remy-it-20261206.generate.json",
 		"produzioni-20261206/gratteri-saviano-potere.v30-remy-it-20261206.generate.json",
@@ -115,91 +132,60 @@ func TestPreflightRealV30PayloadsWarnOnTerminalFolderClaims(t *testing.T) {
 		"produzioni-20261206/riina-jr-antimafia-potere.v30-remy-it-20261206.generate.json",
 		"produzioni-20261206/riina-jr-memoria-familiare.v30-remy-it-20261206.generate.json",
 	}
-	warned := 0
 	for _, name := range payloads {
 		body := readProductionPayload(t, name)
 		folder := driveFolderOf(t, body)
 		store.asked = nil
-		rec := postRealPreflight(t, store, body)
+		_, verdict := postRealPreflight(t, store, body)
 		if len(store.asked) == 0 {
-			t.Fatalf("%s: the gate never consulted the ledger; a green here would prove nothing", name)
+			t.Fatalf("%s: the gate never consulted the ledger", name)
 		}
-		// The harness has the asset/stock readers unwired, so errors[] is
-		// non-empty and ok=false whatever the folder gate says. The verdict
-		// under test is the ARRAY the folder message lands in: a terminal claim
-		// must warn, never error as a concurrent writer.
-		var verdict struct {
-			Errors   []string `json:"errors"`
-			Warnings []string `json:"warnings"`
+		if errLine := verdict.folderError(); errLine != "" {
+			t.Fatalf("%s: folder %q refused although its claim is terminal: %s", name, folder, errLine)
 		}
-		if err := json.Unmarshal(rec.Body.Bytes(), &verdict); err != nil {
-			t.Fatalf("%s: decode preflight report: %v", name, err)
+		warning := verdict.folderWarning()
+		if warning == "" {
+			t.Fatalf("%s: folder %q passed without warning; an overwrite must still be named", name, folder)
 		}
-		foundWarning := false
-		for _, warning := range verdict.Warnings {
-			if strings.Contains(warning, "già stato usato") {
-				foundWarning = true
-			}
+		if !strings.Contains(warning, "job_") {
+			t.Fatalf("%s: warning does not name the previous job: %s", name, warning)
 		}
-		if !foundWarning {
-			t.Fatalf("%s: passed without naming the previous delivery in warnings[]: %s", name, rec.Body.String())
-		}
-		for _, problem := range verdict.Errors {
-			if strings.Contains(problem, "già stato usato") || strings.Contains(problem, "in scrittura") {
-				t.Fatalf("%s: a terminal claim was reported as an error: %s", name, problem)
-			}
-		}
-		warned++
-		var owner, status string
-		if err := db.QueryRow(`SELECT j.id, j.status FROM job_results r JOIN jobs j ON j.id = r.job_id
-			WHERE r.result_payload LIKE ? ESCAPE '\' ORDER BY j.created_at DESC LIMIT 1`,
-			`%"drive_subfolder_name":"`+folder+`"%`).Scan(&owner, &status); err != nil {
-			t.Logf("%s: folder %q already claimed (owner lookup failed: %v)", name, folder, err)
-			continue
-		}
-		t.Logf("%s: folder %q refused; latest claim %s (%s)", name, folder, owner, status)
+		t.Logf("%s: pass with warning: %s", name, warning)
 	}
-	if warned == 0 {
-		t.Fatalf("expected the batch to hit the gate, measured none")
-	}
-	t.Logf("gate warned on %d/%d v30 payloads", warned, len(payloads))
 }
 
-// TestPreflightRealFreeFolderPassesTheGatePairwise proves the refusal is about
-// the ledger claim and not about the payload shape: the same bytes with a folder
-// no job owns must not produce a delivery-folder error.
-func TestPreflightRealFreeFolderPassesTheGatePairwise(t *testing.T) {
+// TestPreflightRealFreeFolderPassesQuietly is the pairwise check: the same bytes
+// with a folder no job owns must not produce any folder line at all, so the
+// warning above cannot be about the payload shape.
+func TestPreflightRealFreeFolderPassesQuietly(t *testing.T) {
 	_, store := openProductionLedger(t)
 	body := readProductionPayload(t, "produzioni-20261206/contorno-inchiesta-2026.v30-remy-it-20261206.generate.json")
 	folder := driveFolderOf(t, body)
-	free := folder + "-replay-20261207"
-	renamed := strings.Replace(body, `"drive_subfolder_name": "`+folder+`"`, `"drive_subfolder_name": "`+free+`"`, 1)
+	renamed := strings.Replace(body, `"drive_subfolder_name": "`+folder+`"`, `"drive_subfolder_name": "`+folder+`-replay-20261207"`, 1)
 	if renamed == body {
-		renamed = strings.Replace(body, `"drive_subfolder_name":"`+folder+`"`, `"drive_subfolder_name":"`+free+`"`, 1)
+		renamed = strings.Replace(body, `"drive_subfolder_name":"`+folder+`"`, `"drive_subfolder_name":"`+folder+`-replay-20261207"`, 1)
 	}
 	if renamed == body {
 		t.Fatalf("could not rename the folder in the v30 payload")
 	}
-	rec := postRealPreflight(t, store, renamed)
-	if strings.Contains(rec.Body.String(), "già stato usato") {
-		t.Fatalf("a folder no job owns must not be refused: %s", rec.Body.String())
+	_, verdict := postRealPreflight(t, store, renamed)
+	if line := verdict.folderError() + verdict.folderWarning(); line != "" {
+		t.Fatalf("a folder no job owns must stay silent, got: %s", line)
 	}
-	t.Logf("free folder %q: no delivery-folder error (status=%d)", free, rec.Code)
 }
 
 // TestPreflightRealR17bLedgerPayloadDoesNotDecode pins a separate fact found
 // while replaying: the stored payload of the successful r17b run is rejected at
-// decode time (400, "items[0].output.audio: is V2-only"), so no historical
-// Albano payload can be re-preflighted from the ledger at all. That is a
-// replay/portability gap, not a gate verdict, and it must not be lost inside a
-// green/red about folders.
+// decode time (400, "items[0].output.audio: is V2-only"), so a historical Albano
+// payload cannot be re-preflighted from the ledger at all. The gate runs no
+// lookup on a payload that never decodes.
 func TestPreflightRealR17bLedgerPayloadDoesNotDecode(t *testing.T) {
 	db, store := openProductionLedger(t)
 	var body string
 	if err := db.QueryRow(`SELECT payload FROM job_payloads WHERE job_id = ? LIMIT 1`, r17bJobID).Scan(&body); err != nil {
 		t.Skipf("r17b payload not in the ledger: %v", err)
 	}
-	rec := postRealPreflight(t, store, body)
+	rec, _ := postRealPreflight(t, store, body)
 	if rec.Code != http.StatusBadRequest {
 		t.Fatalf("status=%d body=%s, want the 400 recorded for the stored r17b payload", rec.Code, rec.Body.String())
 	}
@@ -208,6 +194,44 @@ func TestPreflightRealR17bLedgerPayloadDoesNotDecode(t *testing.T) {
 	}
 	if len(store.asked) != 0 {
 		t.Fatalf("the gate ran on a payload that does not decode: %v", store.asked)
+	}
+}
+
+// TestPreflightRefusesAFolderHeldByARunningJob is the r5/r6 case end to end: the
+// store reads a job that is still running (its payload is the only record, since
+// job_results appears at render end) and the handler refuses, because waiting
+// for that job is what removes the collision. Paired with the terminal case
+// above, this is the whole rule: status decides, not the existence of the name.
+func TestPreflightRefusesAFolderHeldByARunningJob(t *testing.T) {
+	db, err := sql.Open("sqlite3", ":memory:")
+	if err != nil {
+		t.Fatalf("open sqlite: %v", err)
+	}
+	t.Cleanup(func() { _ = db.Close() })
+	if _, err := db.Exec(`
+		CREATE TABLE jobs (id TEXT PRIMARY KEY, status TEXT NOT NULL, created_at TEXT NOT NULL);
+		CREATE TABLE job_payloads (job_id TEXT PRIMARY KEY, payload TEXT NOT NULL, created_at TEXT NOT NULL);
+		CREATE TABLE job_results (id INTEGER PRIMARY KEY AUTOINCREMENT, job_id TEXT NOT NULL, result_payload TEXT NOT NULL, created_at TEXT NOT NULL);
+		INSERT INTO jobs (id, status, created_at) VALUES ('job_r5', 'RUNNING', '2026-12-04T10:00:00Z');
+		INSERT INTO job_payloads (job_id, payload, created_at) VALUES
+			('job_r5', '{"output":{"render":{"drive_subfolder_name":"de-gennaro-r5"}}}', '2026-12-04T10:00:00Z');`); err != nil {
+		t.Fatalf("seed: %v", err)
+	}
+	reader := &replayLedgerReader{store: sqljobs.NewSQLiteStore(db, zap.NewNop())}
+
+	body := `{"version":3,"final_job":true,"items":[{"id":"item-1","language":"it","title":"r5/r6",
+		"source":{"type":"text","topic":"r5/r6","source_text":"testo"},"script_params":{"target_words":150},
+		"output":{"render":{"enabled":true,"drive_subfolder_name":"de-gennaro-r5"}}}]}`
+	rec, verdict := postRealPreflight(t, reader, body)
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s, want 422 while the folder has a live writer", rec.Code, rec.Body.String())
+	}
+	line := verdict.folderError()
+	if line == "" {
+		t.Fatalf("body=%s, want a drive_subfolder_name error naming job_r5", rec.Body.String())
+	}
+	if !strings.Contains(line, "job_r5") || !strings.Contains(line, "RUNNING") {
+		t.Fatalf("error = %s, want the live writer named with its status", line)
 	}
 }
 

@@ -209,11 +209,13 @@ func TestScriptPreflightUnknownClipIsAFailure(t *testing.T) {
 
 // TestScriptPreflightUnwiredCatalogIsNotGreen pins the false-green guard: with
 // no catalog reader the contract is checked but nothing is verified, and the
-// response says so instead of answering 200 ok=true.
+// response says so instead of answering ok=true. The status is 422 because the
+// report carries a hard error: an unwired reader must not downgrade a refusal
+// into a 200 that a client can read as accepted.
 func TestScriptPreflightUnwiredCatalogIsNotGreen(t *testing.T) {
 	rec := postPreflight(t, nil, preflightRoutePayload)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s, want 422 with unverified=true", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
 	if !strings.Contains(body, `"unverified":true`) || strings.Contains(body, `"ok":true`) {
