@@ -5,7 +5,7 @@
 **Area:** `refactored/ops/jobs/`, preflight, consegna Drive
 **Impatto:** 2.642 JSON / 1,4 GB in 143 directory; 31 versioni per 5 video;
 un run ha scritto nella cartella di un altro all'85%.
-**Stato:** PARZIALE (2026-12-07) — l'unicità della sottocartella Drive è al preflight (rifiuto 422 con il job precedente nominato). Restano template + generatore parametrico e payload content-addressed. Il codice è committato e pushato su `origin/main` (`622e0a873`, 2026-12-07).
+**Stato:** PARZIALE (2026-12-07) — l'unicità della sottocartella Drive è al preflight (rifiuto con il job precedente nominato). Verifica su payload reali: **5/5 v30 rifiutati**, perché ogni cartella è già di un job SUCCEEDED dello stesso progetto — un falso positivo che chiede di distinguere claim in corso da claim terminale. Restano quella decisione, template + generatore parametrico e payload content-addressed. Il codice è committato e pushato su `origin/main` (`622e0a873`, 2026-12-07).
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 **Evidenza:** `go test -count=1 ./internal/capabilities/script ./internal/platform/sqlite/jobs ./internal/app/wiring/scriptpreflight` verde; test `TestScriptPreflightRejectsAReusedDriveSubfolder`, `TestScriptPreflightRejectsDuplicateFoldersInsideOnePayload`, `TestClaimedDriveSubfolderFindsThePreviousJob`, `TestClaimedDriveSubfolderEscapesLikeMetacharacters`.
 
@@ -83,6 +83,62 @@ lettore in `internal/platform/sqlite/jobs/drive_subfolder_claim.go`, adattatore
 in `internal/app/wiring/scriptpreflight/drive_folder_gate.go`, wiring in
 `internal/app/wiring/wire_script.go`.
 
+## Verifica reale del gate (2026-12-07): 5/5 v30 rifiutati
+
+Verificato **sul Producer live** (`POST /api/script/preflight`, build
+`7bcf421c7`, `git_dirty=false`, avviato 11:31:20Z) e, in modo ripetibile, con il
+ledger vero in sola lettura (`handler_preflight_real_ledger_test.go`).
+I cinque payload `contorno-inchiesta-2026`, `gratteri-saviano-potere`,
+`gratteri-saviano-racconto-mafie`, `riina-jr-antimafia-potere`,
+`riina-jr-memoria-familiare` (`.v30-remy-it-20261206`) rispondono tutti
+**HTTP 422** con `ok:false` e un solo errore, sempre quello della cartella.
+
+**Esito: 5/5 rifiutati.** Ogni nome di cartella è già attribuito a un job
+**SUCCEEDED** dello stesso progetto, dalla stessa giornata:
+
+| Payload | Cartella dichiarata | Job precedente | Stato |
+|---|---|---|---|
+| contorno-inchiesta-2026 | `…-20261206-remy-it-r17` | `job_1796551367689501171_b283b420` | SUCCEEDED 10:02:47Z |
+| gratteri-saviano-potere | `…-20261206-remy-it-r17` | `job_1796551421974188033_bd22ecc9` | SUCCEEDED 10:03:41Z |
+| gratteri-saviano-racconto-mafie | `…-20261206-remy-it-r17` | `job_1796551421982097826_6cd56637` | SUCCEEDED 10:03:41Z |
+| riina-jr-antimafia-potere | `…-20261206-remy-it-r17` | `job_1796548182925858369_4dd6afa5` | SUCCEEDED 09:09:42Z |
+| riina-jr-memoria-familiare | `…-20261206-remy-it-r17` | `job_1796551421966115826_012a213c` | SUCCEEDED 10:03:41Z |
+
+Controprova live: lo stesso payload v30 con un nome libero
+(`…-replay-20261207`) risponde **HTTP 200, `ok:true`, zero errori**. Il gate
+quindi funziona come scritto e il resto del preflight è pulito; il problema è la
+regola, non l'implementazione.
+
+Stesso esito sui payload Al Bano/Romina: il file r12 (cartella
+`albano-romina-20261206`) risponde 422 nominando `job_1796584946542547978_b89578bf`
+(il run r17b andato a buon fine).
+
+**Perché è un falso positivo.** Il nome contiene la versione del run (`r17`), non
+un contatore unico, quindi ogni iterazione successiva di un progetto già
+consegnato viene bloccata per sempre dalla prima che è andata a buon fine. La
+lesione che questo gate deve evitare è la **sovrascrittura concorrente** (r6 che
+scriveva nella cartella di r5 mentre r5 era all'85%): quella si riconosce dal
+job *non terminale*, non dal fatto che il nome esista. Con la regola attuale
+l'operatore deve rinominare la cartella a ogni nuovo tentativo.
+
+**Regola proposta, non ancora applicata** (decisione di prodotto, non tecnica):
+claim con job `QUEUED`/`RUNNING`/`PENDING` → errore (collisione in corso); claim
+con job terminale → warning che nomina il job e lascia passare, perché
+sovrascrivere una consegna già chiusa è una scelta dell'operatore. Va deciso se
+applicarla prima del deploy del gate.
+
+**Nota secondaria trovata nella stessa verifica:** con reader non cablati (asset,
+stock) la rotta risponde **200 con `ok:false`**, perché `Preflight()` degrada a
+200 quando il report è `unverified` anche se `errors[]` non è vuoto. Sul
+Producer live, con tutti i reader cablati, la risposta è 422 (verificato).
+
+**Seconda nota, replay.** Il payload del run r17b salvato in `job_payloads` non
+si può ri-preflightare: risponde **HTTP 400** `items[0].output.audio: is
+V2-only: use the item-level "audio" block`. È un limite di replay dei payload
+storici, indipendente dal gate, e va tenuto presente per qualsiasi verifica
+futura fatta ricaricando un payload dal ledger invece che dal file in
+`ops/jobs/`.
+
 ## Cosa manca
 
 Il **template + generatore** (fix 1, 3, 4). Non è un dettaglio tecnico ma una
@@ -98,7 +154,9 @@ mano in `payloadlint`.
 
 - [ ] Un video = un payload generato da template, con SHA.
 - [x] Tentativo di riusare una cartella Drive esistente → rifiuto al preflight
-  con messaggio che nomina il job precedente.
+  con messaggio che nomina il job precedente (verificato su 5/5 payload v30
+  reali; vedi «Verifica reale del gate» e il falso positivo che ne deriva).
+- [ ] Decidere la regola claim-in-corso (errore) vs claim-terminale (warning).
 - [ ] Crescita di `ops/jobs` limitata ai payload inviati.
 
 ## Verifica
