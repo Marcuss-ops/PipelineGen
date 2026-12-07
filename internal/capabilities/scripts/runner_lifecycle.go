@@ -32,6 +32,13 @@ func (r *Runner) settleFinalJob(ctx context.Context, runID string, result *contr
 		reportReceipt = *result.RemoteFinalJob
 	}
 	recordFinalJobReport(ctx, &reportReceipt)
+	if finalJobReceiptTerminal(&reportReceipt) {
+		// Project the receipt's measured phases into the run's operation
+		// surface. Before this, `remote_final_job` was one opaque stage with
+		// zero operations in 90 of 105 runs, so handoff vs queue vs execution
+		// could not be attributed from observed data.
+		recordFinalJobTimingOperations(ctx, &reportReceipt)
+	}
 	if err != nil {
 		if errors.Is(err, ErrFinalJobPending) && result != nil {
 			receipt := remote
@@ -108,6 +115,50 @@ func (r *Runner) settleFinalJob(ctx context.Context, runID string, result *contr
 		r.log.Info("remote final job completed", fields...)
 	}
 	return true
+}
+
+// recordFinalJobTimingOperations projects the receipt's measured phase
+// durations into the canonical run-operation surface, under the
+// `remote_final_job` stage. It emits only phases the receipt actually
+// measured (> 0): a phase the Master did not report is never estimated.
+//
+// The receipt is the single owner of these numbers; this projection does not
+// re-time anything, it only makes the already-measured split visible to the
+// observability store.
+func recordFinalJobTimingOperations(ctx context.Context, receipt *contract.RemoteFinalJobResult) {
+	if receipt == nil || receipt.Timing == nil {
+		return
+	}
+	t := receipt.Timing
+	phases := []struct {
+		name  string
+		ms    int64
+		bytes int64
+	}{
+		{"handoff", t.HandoffMS, 0},
+		{"payload", t.PayloadMS, 0},
+		{"prepare", t.PrepareMS, 0},
+		{"queue", t.QueueMS, 0},
+		{"execution", t.ExecutionMS, 0},
+		{"wait", t.WaitMS, 0},
+		{"artifact_download", t.ArtifactDownloadMS, t.ArtifactDownloadBytes},
+	}
+	finished := time.Now()
+	for _, phase := range phases {
+		if phase.ms <= 0 {
+			continue
+		}
+		started := finished.Add(-time.Duration(phase.ms) * time.Millisecond)
+		kernobs.RecordOperation(ctx, kernobs.OperationInfo{
+			Stage:      kernobs.StageRunFinalJob,
+			Component:  kernobs.ComponentName("finaljob"),
+			Operation:  kernobs.OperationName("final_job." + phase.name),
+			Provider:   "renderinggen",
+			StartedAt:  started,
+			FinishedAt: finished,
+			Bytes:      phase.bytes,
+		}, phase.ms)
+	}
 }
 
 // recordFinalJobReport projects the capability receipt into the kernel report.
@@ -297,7 +348,15 @@ func (r *Runner) failRunWithRetry(ctx context.Context, runID string, failedStage
 
 	// Persist all failure metadata atomically via FailRun.
 	// AttemptCount is incremented to reflect this failed attempt.
-	if failErr := r.repo.FailRun(ctx, FailRunInput{
+	//
+	// The write is DETACHED from the job context: a user cancellation (or a
+	// deadline) cancels exactly the ctx that FailRun would otherwise be handed,
+	// so the verdict was lost with `error=context canceled` and the run stayed
+	// FAILED without finished_at, stage or code. The failure is the one fact
+	// that must survive the cancellation; the timeout bounds the detour.
+	persistCtx, cancelPersist := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancelPersist()
+	if failErr := r.repo.FailRun(persistCtx, FailRunInput{
 		RunID:        runID,
 		FailedStage:  failedStage,
 		ErrorCode:    errorCode,

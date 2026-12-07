@@ -27,6 +27,7 @@ package scriptgeneration
 
 import (
 	"context"
+	"errors"
 	"testing"
 	"time"
 
@@ -306,4 +307,43 @@ func TestObserveCheckpointWaitRecordsTheLockBarrier(t *testing.T) {
 	before := histogramSampleTotal(t, observability.ScriptCheckpointWaitSeconds)
 	observeCheckpointWait(time.Now())
 	require.Equal(t, before+1, histogramSampleTotal(t, observability.ScriptCheckpointWaitSeconds))
+}
+
+// failRunContextRepo records the context FailRun actually received. The
+// in-memory repository ignores ctx, which is exactly why the production bug was
+// invisible to tests: the call failed on a canceled ctx before reaching SQL.
+type failRunContextRepo struct {
+	*inMemRunRepository
+	ctxErr error
+}
+
+func (r *failRunContextRepo) FailRun(ctx context.Context, input FailRunInput) error {
+	r.ctxErr = ctx.Err()
+	return r.inMemRunRepository.FailRun(ctx, input)
+}
+
+// TestFailRunWithRetry_PersistsVerdictOnCanceledContext pins ticket 03: a user
+// cancellation cancels the job context, and the old code handed that same
+// canceled ctx to FailRun. The verdict was lost (`failed to persist run
+// failure error=context canceled`) and the run stayed FAILED without
+// finished_at, stage or error code.
+func TestFailRunWithRetry_PersistsVerdictOnCanceledContext(t *testing.T) {
+	repo := &failRunContextRepo{inMemRunRepository: newInMemRunRepository()}
+	runID := "run-canceled-persist"
+	require.NoError(t, repo.Create(context.Background(), &GenerationRun{
+		ID: runID, Status: RunStatusRunning, CurrentStage: StageGeneratingVoiceovers,
+	}))
+	runner := &Runner{repo: repo, log: zap.NewNop()}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	runner.failRunWithRetry(ctx, runID, StageGeneratingVoiceovers, errors.New("context canceled"))
+
+	require.NoError(t, repo.ctxErr,
+		"FailRun must receive a context detached from the canceled job context")
+	failed, err := repo.Get(context.Background(), runID)
+	require.NoError(t, err)
+	require.Equal(t, RunStatusFailed, failed.Status)
+	require.Equal(t, StageGeneratingVoiceovers, failed.FailedStage)
+	require.Equal(t, "context canceled", failed.ErrorMessage)
 }

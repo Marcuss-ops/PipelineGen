@@ -46,7 +46,6 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
 	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
-	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -934,14 +933,13 @@ func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg
 	if !check.Certified {
 		check.Problems = append(check.Problems, "SHA-256 assente nel registro: il riferimento non è certificabile dal Master")
 	}
-	extradataSHA256 := strings.TrimSpace(fact.ExtradataSHA256)
-	if extradataSHA256 == "" {
-		check.Warnings = append(check.Warnings, "extradata_sha256 assente in catalogo: compatibilità packet-copy non verificata")
-	} else if !strings.EqualFold(extradataSHA256, kernelmedia.CanonicalVideoExtradataSHA256) {
-		check.Problems = append(check.Problems, fmt.Sprintf(
-			"extradata codec incompatibile con VELOX_ASSEMBLY_READY_V1: %s (richiesto %s)",
-			extradataSHA256, kernelmedia.CanonicalVideoExtradataSHA256))
+	// The decoder configuration is refused, never warned about: see
+	// handler_preflight_extradata.go for the rule and the remedy.
+	source := strings.TrimSpace(fact.Name)
+	if source == "" {
+		source = ref.ID
 	}
+	check.Problems = append(check.Problems, stockExtradataProblems(source, fact.ExtradataSHA256)...)
 	return check
 }
 

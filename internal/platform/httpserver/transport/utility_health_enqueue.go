@@ -77,9 +77,13 @@ func EnqueueAsync(c *gin.Context, jobsSvc job.Service, in *EnqueueInput, msg str
 		Project:       in.Project,
 		ActiveKey:     in.ActiveKey,
 	}
-	jobID, err := jobsSvc.Enqueue(c.Request.Context(), req)
+	enqueued, err := jobsSvc.Enqueue(c.Request.Context(), req)
 	if err != nil {
 		apiutil.Error(c, http.StatusInternalServerError, msg+": "+err.Error())
+		return false
+	}
+	if enqueued == nil {
+		apiutil.Error(c, http.StatusInternalServerError, msg+": jobs service returned no job")
 		return false
 	}
 	// job_id is ADDITIVE to the historical {ok, message} ACK: callers that
@@ -87,6 +91,10 @@ func EnqueueAsync(c *gin.Context, jobsSvc job.Service, in *EnqueueInput, msg str
 	// the enqueued job can poll it by id instead of listing jobs and
 	// guessing which one their request produced (the clips/process ACK
 	// carried no id, so the operational e2e had to re-discover the job).
-	apiutil.OK(c, gin.H{"ok": true, "message": msg, "job_id": jobID})
+	//
+	// The job service returns *job.Job, but the wire contract is a STRING
+	// id: emitting the object here breaks every consumer that interpolates
+	// job_id into /api/jobs/{id} (the operational e2e does exactly that).
+	apiutil.OK(c, gin.H{"ok": true, "message": msg, "job_id": enqueued.ID})
 	return true
 }

@@ -186,6 +186,9 @@ func TestScriptPreflightAcceptsRegisteredStockDriveFile(t *testing.T) {
 			DurationUS:       5_000_000,
 			SizeBytes:        1024,
 			ContentSHA256Len: 64,
+			// A certifiable stock source carries the measured canonical avcC;
+			// an unmeasured row is now refused (ticket 05).
+			ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
 		},
 	}}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
@@ -234,18 +237,26 @@ func TestScriptPreflightAcceptsCanonicalStockExtradata(t *testing.T) {
 	}
 }
 
-func TestScriptPreflightWarnsWhenStockExtradataIsMissing(t *testing.T) {
+// An unmeasured decoder configuration is a refusal, not a warning: the packet
+// copy gate reads bytes, so a row indexed before the bitstream audit can only
+// cost a second encode at the end of the run or a late refusal. The remedy is
+// named in the sentence an operator reads (ticket audit-lean-20261207/05).
+func TestScriptPreflightRejectsStockWithoutMeasuredExtradata(t *testing.T) {
 	stock := fakeStockReader{facts: map[string]StockPreflightFact{
 		"13Hsr2UnregisteredDriveFile": {
-			DriveFileID: "13Hsr2UnregisteredDriveFile", DurationUS: 5_000_000, ContentSHA256Len: 64,
+			DriveFileID: "13Hsr2UnregisteredDriveFile", Name: "raw-interview.mp4",
+			DurationUS: 5_000_000, ContentSHA256Len: 64,
 		},
 	}}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
-	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"ok":true`) {
+	if rec.Code != http.StatusUnprocessableEntity {
 		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
 	}
-	if !strings.Contains(rec.Body.String(), "extradata_sha256 assente in catalogo") {
-		t.Fatalf("missing extradata warning: %s", rec.Body.String())
+	body := rec.Body.String()
+	for _, want := range []string{`"ok":false`, "extradata_sha256 assente in catalogo", "raw-interview.mp4", "admin ingest-stock-folder"} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("body missing %q: %s", want, body)
+		}
 	}
 }
 
