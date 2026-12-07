@@ -437,6 +437,15 @@ func finalizeSealedOverlayPlan(plan capmodel.OverlayPlan, result *contract.Gener
 	}
 	plan.RecapCards = countRecapItems(plan.Items)
 	plan.ChartCards = countChartItems(plan.Items)
+	// The canvas scale is part of the render document: a final job composites
+	// the source video through this plan, so dropping the request's scale here
+	// silently turned every requested card back into a full-canvas source.
+	// Zero and 100 are the same legacy full-canvas behaviour; keep the wire
+	// field empty for both so existing plans keep their fingerprint.
+	plan.ForegroundScalePercent = canvas.ForegroundScalePercent
+	if plan.ForegroundScalePercent == 100 {
+		plan.ForegroundScalePercent = 0
+	}
 	plan.Fingerprint = ""
 	// The output identity is stamped in ONE place: the certification profile the
 	// renderer will be held to, and the media contract derived from it. The

@@ -1,0 +1,77 @@
+{
+  "Trump": {
+    "parent": "1vg_jQwM7YCucDmcZXJAzeNeuyL0e4oYp",
+    "name": "Trump Sr",
+    "folder_id": "1yx7J2BxAQgpyaULWOrEHWtCHl0-HBSFs"
+  },
+  "Biden": {
+    "parent": "16X2ml87U-NH0HYAA0kH5pD4aZQtddPsI",
+    "name": "Biden Sr",
+    "folder_id": "19GTe7bxS6gO3gy9qGZo9cjYHJq78dJUo"
+  },
+  "Obama": {
+    "parent": "1hpN7YDenv-BpKOrTkVnknHiaAjNmPXyZ",
+    "name": "Obama Sr",
+    "folder_id": "1Pd8Xs7ISghmHiq_9LabcsJpJgPcGS6SK"
+  },
+  "Bush": {
+    "parent": "1Tqnq-F-CyjP1hGnWAUEKGtCLyNz4tU13",
+    "name": "Bush Sr",
+    "folder_id": "11tfLBm7df0-SJ7bqO_UNRJ9G1nz7p-QI"
+  },
+  "Clinton": {
+    "parent": "1uXZG03isnFhxwjKhrBLSXbJKc_cGezcH",
+    "name": "Clinton Sr",
+    "folder_id": "1gVyhhyt6NVTspE_appg7LBCXsAx4Yndk"
+  },
+  "Bush Sr": {
+    "parent": "1X1Blo5O_1o49cYrtSjjkvDJ3DCKjyo0K",
+    "name": "Bush Sr",
+    "folder_id": "1BakbPx0eJNvXeYE0kkzuZmNAFDbkSexF"
+  },
+  "Reagan": {
+    "parent": "1aeADZcytU2nafF8Mtbu5ZHeEsKTG6axY",
+    "name": "Reagan Sr",
+    "folder_id": "1ui0yMJliPShjxN_p3_nP0A8H3Ii8FErV"
+  },
+  "Carter": {
+    "parent": "1kJDoNayLQPB-WgkevsuY8QruDvhj8ye9",
+    "name": "Carter Sr",
+    "folder_id": "1oUjgUGaxtkmOmU6_sgI16vGT6kVI8HCI"
+  },
+  "Ford": {
+    "parent": "1jHuT6NITIxGuC-h7QlCKt89NOhoowZSH",
+    "name": "Ford Sr",
+    "folder_id": "1hq5S29Lr3HNNMdAtglWz7f3FcedefFAO"
+  },
+  "Nixon": {
+    "parent": "1Pi8Tcr9L6JOpI5bGxM8HRsENvXMMYnGV",
+    "name": "Nixon Sr",
+    "folder_id": "1bkABUh0rqPBa_VFaW8dXgJI61zS1V0QB"
+  },
+  "Johnson": {
+    "parent": "10zSm-Hp2gEtKQdGUr0RglOFL1ZEpabOB",
+    "name": "Johnson Sr",
+    "folder_id": "1Vq_rNoymC11CGgwogGFmLfKiRTzHMsH9"
+  },
+  "Kennedy": {
+    "parent": "1vY1SNbcUiKa4Um4OUUfGJN0w8BWJ_gRq",
+    "name": "Kennedy Sr",
+    "folder_id": "1xAvHA5cQTX_VOSN7O9WrfweJzSCyxHp-"
+  },
+  "Eisenhower": {
+    "parent": "1BgKWWpKocDRa69CJajaR23WG97srAdVM",
+    "name": "Eisenhower Sr",
+    "folder_id": "122BqfY7cGU1XysBTh5xFDt6Wk-kQn6sG"
+  },
+  "Truman": {
+    "parent": "1hTVel-LWX_Y9Z5ndvsp66WUwXDU9z28M",
+    "name": "Truman Sr",
+    "folder_id": "1xKtMjLVXNt7uSAXY5Us5vQy_GbyOkx_S"
+  },
+  "Roosevelt": {
+    "parent": "1T4As5GhJKOMVdXprZ9qPATadeSwcByZl",
+    "name": "Roosevelt Sr",
+    "folder_id": "1_BdR20YlN2bXR3X_p9jtD2V927bVhXRi"
+  }
+}

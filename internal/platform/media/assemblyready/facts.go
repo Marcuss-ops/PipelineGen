@@ -1,0 +1,214 @@
+// Package assemblyready owns the ONE definition of "this video file can be
+// packet-copied by the remote assembler" and the two operations that read and
+// produce it: an ffprobe facts probe and the canonical re-encode.
+//
+// Why it exists: until 2026-12-06 the only place that knew a stock library was
+// not VELOX_ASSEMBLY_READY_V1 was the remote worker, which discovered it in
+// PUBLISHING_DOCUMENTS after voice, overlays and the render had already been
+// spent (docs/tickets/produzioni-20261206/20-libreria-stock-non-assembly-ready.md).
+// The bitstream facts now land in the media registry at indexing time, so the
+// stock preflight can refuse the pool before submit.
+//
+// The canonical values are NOT re-declared here: they come from
+// internal/kernel/media/canonical_video.go, the same declaration the local
+// assemblers and the final-job certifier use.
+package assemblyready
+
+import (
+	"fmt"
+	"strconv"
+	"strings"
+
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
+)
+
+// Metadata keys written by the indexer and read by the stock preflight. They
+// are bare (pre-namespaced) on purpose: the existing `video_extradata_sha256`
+// row already used by the gate lives in that alphabet, and keeping one family
+// keeps the producer and the consumer in the same vocabulary.
+const (
+	MetaVideoCodec           = "video_codec"
+	MetaVideoProfile         = "video_profile"
+	MetaVideoLevel           = "video_level"
+	MetaVideoBFrames         = "video_has_b_frames"
+	MetaVideoWidth           = "video_width"
+	MetaVideoHeight          = "video_height"
+	MetaVideoPixelFormat     = "video_pix_fmt"
+	MetaVideoFPS             = "video_fps"
+	MetaVideoExtradataSHA256 = "video_extradata_sha256"
+	// MetaVideoProbe is the presence marker: its value names the tool that
+	// measured the facts. A row without it was indexed before the bitstream
+	// audit existed, so its facts are UNKNOWN — not canonical.
+	MetaVideoProbe = "video_probe"
+)
+
+// ProbeToolFFprobe is the MetaVideoProbe value written by this package.
+const ProbeToolFFprobe = "ffprobe"
+
+// VideoFacts is the measured video-stream profile of one file. Zero values
+// mean "not observed" and are reported as deficiencies, never assumed away.
+type VideoFacts struct {
+	Codec           string // ffprobe codec_name, lower-case ("h264")
+	Profile         string // ffprobe profile, lower-case ("high")
+	Level           int    // ffprobe level (40 == 4.0)
+	HasBFrames      int    // ffprobe has_b_frames
+	Width           int
+	Height          int
+	PixelFormat     string
+	FPSNum          int
+	FPSDen          int
+	ExtradataSHA256 string // ffprobe extradata_hash without the SHA256: prefix
+}
+
+// FPSLabel renders the measured frame rate as num/den.
+func (f VideoFacts) FPSLabel() string {
+	if f.FPSDen == 0 {
+		return strconv.Itoa(f.FPSNum)
+	}
+	return strconv.Itoa(f.FPSNum) + "/" + strconv.Itoa(f.FPSDen)
+}
+
+// LevelLabel renders the measured level the way the assembly contract writes
+// it ("4.0"), so a rejection names the same string the worker compares.
+func (f VideoFacts) LevelLabel() string {
+	if f.Level <= 0 {
+		return ""
+	}
+	return fmt.Sprintf("%d.%d", f.Level/10, f.Level%10)
+}
+
+// Deficiencies lists every reason the file is not VELOX_ASSEMBLY_READY_V1.
+// Empty means assembly-ready. Each entry names what was observed and what the
+// contract requires, because the operator sees these strings in the preflight
+// 422 and in the indexer log.
+func (f VideoFacts) Deficiencies() []string {
+	var problems []string
+	if want := kernelmedia.CanonicalVideoCodec; !strings.EqualFold(strings.TrimSpace(f.Codec), "h264") {
+		problems = append(problems, fmt.Sprintf("codec=%s (atteso %s)", orUnknown(f.Codec), want))
+	}
+	if want := kernelmedia.CanonicalVideoCodecProfile; !strings.EqualFold(strings.TrimSpace(f.Profile), want) {
+		problems = append(problems, fmt.Sprintf("profile=%s (atteso %s)", orUnknown(f.Profile), want))
+	}
+	if want := kernelmedia.CanonicalVideoCodecLevel; f.LevelLabel() != want {
+		problems = append(problems, fmt.Sprintf("level=%s (atteso %s)", orUnknown(f.LevelLabel()), want))
+	}
+	if f.HasBFrames != 0 {
+		problems = append(problems, fmt.Sprintf("b_frames=%d (atteso 0)", f.HasBFrames))
+	}
+	if f.Width != kernelmedia.CanonicalWidth || f.Height != kernelmedia.CanonicalHeight {
+		problems = append(problems, fmt.Sprintf("%dx%d (atteso %dx%d)", f.Width, f.Height, kernelmedia.CanonicalWidth, kernelmedia.CanonicalHeight))
+	}
+	if want := kernelmedia.CanonicalVideoPixelFormat; !strings.EqualFold(strings.TrimSpace(f.PixelFormat), want) {
+		problems = append(problems, fmt.Sprintf("pix_fmt=%s (atteso %s)", orUnknown(f.PixelFormat), want))
+	}
+	if f.FPSNum != kernelmedia.CanonicalFPSNum || f.FPSDen != kernelmedia.CanonicalFPSDen {
+		problems = append(problems, fmt.Sprintf(
+			"fps=%s (atteso %d/%d)", orUnknown(f.FPSLabel()), kernelmedia.CanonicalFPSNum, kernelmedia.CanonicalFPSDen))
+	}
+	switch got := strings.ToLower(strings.TrimSpace(f.ExtradataSHA256)); got {
+	case "":
+		problems = append(problems, "extradata assente (atteso l'avcC canonico "+shortSHA(kernelmedia.CanonicalVideoExtradataSHA256)+")")
+	case strings.ToLower(kernelmedia.CanonicalVideoExtradataSHA256):
+	default:
+		problems = append(problems, fmt.Sprintf(
+			"extradata=%s (atteso %s)", shortSHA(got), shortSHA(kernelmedia.CanonicalVideoExtradataSHA256)))
+	}
+	return problems
+}
+
+// AssemblyReady reports whether the file satisfies the whole contract.
+func (f VideoFacts) AssemblyReady() bool { return len(f.Deficiencies()) == 0 }
+
+// Metadata renders the facts as Asset.Metadata key/value pairs. Written in the
+// same transaction as the row, so the preflight never sees a half-audited file.
+func (f VideoFacts) Metadata() map[string]string {
+	return map[string]string{
+		MetaVideoProbe:           ProbeToolFFprobe,
+		MetaVideoCodec:           strings.ToLower(strings.TrimSpace(f.Codec)),
+		MetaVideoProfile:         strings.ToLower(strings.TrimSpace(f.Profile)),
+		MetaVideoLevel:           f.LevelLabel(),
+		MetaVideoBFrames:         strconv.Itoa(f.HasBFrames),
+		MetaVideoWidth:           strconv.Itoa(f.Width),
+		MetaVideoHeight:          strconv.Itoa(f.Height),
+		MetaVideoPixelFormat:     strings.ToLower(strings.TrimSpace(f.PixelFormat)),
+		MetaVideoFPS:             f.FPSLabel(),
+		MetaVideoExtradataSHA256: strings.ToLower(strings.TrimSpace(f.ExtradataSHA256)),
+	}
+}
+
+// FromMetadata rebuilds the facts a row recorded at indexing time. ok=false
+// means the row predates the bitstream audit: the facts are UNKNOWN, which is
+// a different answer from "non-canonical" and must be reported as such.
+func FromMetadata(get func(string) string) (VideoFacts, bool) {
+	if get == nil {
+		return VideoFacts{}, false
+	}
+	if strings.TrimSpace(get(MetaVideoProbe)) == "" {
+		return VideoFacts{}, false
+	}
+	return VideoFacts{
+		Codec:           get(MetaVideoCodec),
+		Profile:         get(MetaVideoProfile),
+		Level:           parseLevel(get(MetaVideoLevel)),
+		HasBFrames:      atoiOrZero(get(MetaVideoBFrames)),
+		Width:           atoiOrZero(get(MetaVideoWidth)),
+		Height:          atoiOrZero(get(MetaVideoHeight)),
+		PixelFormat:     get(MetaVideoPixelFormat),
+		FPSNum:          fpsPart(get(MetaVideoFPS), 0),
+		FPSDen:          fpsPart(get(MetaVideoFPS), 1),
+		ExtradataSHA256: get(MetaVideoExtradataSHA256),
+	}, true
+}
+
+// parseLevel turns "4.0" (or a bare "40") into the ffprobe integer form.
+func parseLevel(raw string) int {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return 0
+	}
+	if value, err := strconv.Atoi(raw); err == nil {
+		return value
+	}
+	whole, frac, found := strings.Cut(raw, ".")
+	if !found {
+		return 0
+	}
+	high, errHigh := strconv.Atoi(whole)
+	low, errLow := strconv.Atoi(frac)
+	if errHigh != nil || errLow != nil {
+		return 0
+	}
+	return high*10 + low
+}
+
+func fpsPart(raw string, index int) int {
+	parts := strings.Split(strings.TrimSpace(raw), "/")
+	if index >= len(parts) {
+		return 0
+	}
+	return atoiOrZero(parts[index])
+}
+
+func atoiOrZero(raw string) int {
+	value, err := strconv.Atoi(strings.TrimSpace(raw))
+	if err != nil {
+		return 0
+	}
+	return value
+}
+
+func orUnknown(value string) string {
+	value = strings.TrimSpace(value)
+	if value == "" {
+		return "sconosciuto"
+	}
+	return value
+}
+
+func shortSHA(value string) string {
+	value = strings.TrimSpace(value)
+	if len(value) <= 12 {
+		return value
+	}
+	return value[:12] + "…"
+}

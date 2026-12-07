@@ -131,14 +131,20 @@ type StockFolderPreflightReader interface {
 }
 
 // StockPoolPreflightFact is the resolvability verdict of a stock pool folder:
-// how many video files Drive lists and how many of them the media registry can
-// certify. The remote Master shuffles the raw folder, so one uncertified file
-// is enough to make the final job fail in PUBLISHING_DOCUMENTS after the
-// render (tickets 50/54).
+// how many video files Drive lists, how many of them the media registry can
+// certify, and — for the rest — whether the file is missing from the catalog or
+// present but encoded outside the assembly lane. The remote Master shuffles the
+// raw folder, so one uncertified file is enough to make the final job fail in
+// PUBLISHING_DOCUMENTS after the render (tickets 50/54), and since ticket 20 a
+// file can be indexed and still unusable (level 4.1, 2 B-frames, non-canonical
+// avcC).
 type StockPoolPreflightFact struct {
 	DriveFiles int
 	Certified  int
 	Unindexed  []string
+	// NotAssemblyReady names the indexed files whose measured bitstream is not
+	// VELOX_ASSEMBLY_READY_V1, with the deficiencies that refused them.
+	NotAssemblyReady []string
 }
 
 // StockPoolPreflightReader is the optional half of the folder gate that resolves

@@ -16,11 +16,17 @@
 //   - Local download under cfg.Storage.MediaDir/<local_subdir|category>
 //   - ffprobe duration + per-manifest fallback policy
 //   - sha256 of the downloaded file
+//   - video bitstream audit (codec/profile/level/B-frame/geometry/extradata)
 //   - Asset population: Name, Filename, Source, MediaType, Category,
 //     Group, Duration, Tags, SearchTerms, SearchText, LifecycleState,
 //     DriveFileID, DriveLink, DownloadLink, LocalPath, ContentSHA256,
-//     MetadataString (mime_type + free-form manifest.Metadata)
+//     MetadataString (mime_type + video facts + free-form manifest.Metadata)
 //   - Dispatcher.EnqueueAndIndex(ctx, clip, hash) + waitForAssetIndexOutbox
+//
+// The bitstream facts are the difference between a preflight that means
+// something and one that only means "a row exists": the stock pool gate
+// refuses a pool whose rows are not VELOX_ASSEMBLY_READY_V1, and it can only do
+// that by reading them from the catalog (ticket 20, 2026-12-06).
 //
 // Sprint 1.2 (per-event wait + IndexAssetAndWait application service)
 // is intentionally out of scope here: the goal of Sprint 2.2 is to
@@ -41,8 +47,12 @@ import (
 	"strings"
 	"time"
 
+	"go.uber.org/zap"
+
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/rustexec"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outboxevents"
 )
@@ -96,12 +106,58 @@ func RunIndexDriveClip(args []string) error {
 	go root.Outbox.EventsPool.Start(ctx, 1)
 	defer func() { _ = root.Outbox.EventsPool.Stop(15 * time.Second) }()
 
+	indexed, err := indexDriveClip(ctx, root, cfg, log, manifest, driveID, *allowDeclared, deadLettersBefore)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("Drive clip indexed: id=%s name=%s duration=%.3fs duration_source=%s level=%s b_frames=%d extradata=%s local=%s manifest=%s\n",
+		indexed.ID, indexed.Name, indexed.Duration.Seconds(), indexed.DurationSource,
+		indexed.Facts.LevelLabel(), indexed.Facts.HasBFrames, indexed.Facts.ExtradataSHA256,
+		indexed.LocalPath, *manifestPath)
+	return nil
+}
+
+// indexedClip is the outcome of one catalog write, so callers (the single-clip
+// command and the bulk folder ingest) can report the same facts.
+type indexedClip struct {
+	ID             string
+	Name           string
+	Duration       time.Duration
+	DurationSource string
+	LocalPath      string
+	Facts          assemblyready.VideoFacts
+}
+
+// indexDriveClip downloads ONE Drive file, audits its video bitstream, hashes
+// the served bytes and writes the catalog row. It is the single indexing path:
+// `index-drive-clip` and `ingest-stock-folder` both call it, so the metadata a
+// pool preflight reads is produced by exactly one implementation.
+//
+// The caller owns the composition, the outbox pool and the context.
+func indexDriveClip(
+	ctx context.Context,
+	root *wiring.ComposeRoot,
+	cfg *config.Config,
+	log *zap.Logger,
+	manifest *indexClipManifest,
+	driveID string,
+	allowDeclared bool,
+	deadLettersBefore int64,
+) (*indexedClip, error) {
+	driveID = strings.TrimSpace(driveID)
+	if driveID == "" {
+		return nil, fmt.Errorf("drive_file_id is required")
+	}
+	if manifest == nil {
+		return nil, fmt.Errorf("manifest is required")
+	}
+
 	meta, err := root.Drive.Reader.GetFileMeta(ctx, driveID)
 	if err != nil {
-		return fmt.Errorf("read Drive metadata: %w", err)
+		return nil, fmt.Errorf("read Drive metadata: %w", err)
 	}
 	if meta == nil || meta.Trashed {
-		return fmt.Errorf("drive file is missing or trashed")
+		return nil, fmt.Errorf("drive file is missing or trashed")
 	}
 
 	filename := strings.TrimSpace(meta.Name)
@@ -109,7 +165,7 @@ func RunIndexDriveClip(args []string) error {
 		filename = strings.TrimSpace(manifest.DefaultFilename)
 	}
 	if filename == "" {
-		return fmt.Errorf("drive file name is empty and manifest does not provide default_filename")
+		return nil, fmt.Errorf("drive file name is empty and manifest does not provide default_filename")
 	}
 
 	localSubdir := strings.TrimSpace(manifest.LocalSubdir)
@@ -117,46 +173,54 @@ func RunIndexDriveClip(args []string) error {
 		localSubdir = strings.TrimSpace(manifest.Category)
 	}
 	if localSubdir == "" {
-		return fmt.Errorf("manifest must declare local_subdir or category")
+		return nil, fmt.Errorf("manifest must declare local_subdir or category")
 	}
 	localDir := cfg.Storage.FullPath(filepath.Join(cfg.Storage.MediaDir, localSubdir))
 	if err := os.MkdirAll(localDir, 0o755); err != nil {
-		return fmt.Errorf("create local directory: %w", err)
+		return nil, fmt.Errorf("create local directory: %w", err)
 	}
 	localPath := filepath.Join(localDir, filepath.Base(filename))
 
 	reader, _, err := root.Drive.Reader.DownloadFile(ctx, driveID)
 	if err != nil {
-		return fmt.Errorf("download Drive clip: %w", err)
+		return nil, fmt.Errorf("download Drive clip: %w", err)
 	}
 	defer func() { _ = reader.Close() }()
 	out, err := os.Create(localPath)
 	if err != nil {
-		return fmt.Errorf("create local clip: %w", err)
+		return nil, fmt.Errorf("create local clip: %w", err)
 	}
 	if _, err := io.Copy(out, reader); err != nil {
 		_ = out.Close()
-		return fmt.Errorf("save local clip: %w", err)
+		return nil, fmt.Errorf("save local clip: %w", err)
 	}
 	if err := out.Close(); err != nil {
-		return fmt.Errorf("close local clip: %w", err)
+		return nil, fmt.Errorf("close local clip: %w", err)
+	}
+
+	// Bitstream audit. Fail closed: a video the probe cannot describe is a video
+	// whose assembly-readiness is unknown, and an unknown file must never enter
+	// a pool the preflight declares clean.
+	facts, err := assemblyready.ProbeVideo(ctx, assemblyready.FFprobePath(cfg.External.FfmpegPath), localPath)
+	if err != nil {
+		return nil, fmt.Errorf("audit clip bitstream: %w", err)
 	}
 
 	prober := rustexec.NewVideoProcessor(cfg.External.RustMusclesPath, cfg.External.FfmpegPath, log)
 	probeDuration, probeErr := cli.ProbeSoundEffectDuration(ctx, prober, localPath)
-	duration, durationSource, err := resolveClipDuration(probeDuration, probeErr, manifest.DurationFallbackSeconds, *allowDeclared)
+	duration, durationSource, err := resolveClipDuration(probeDuration, probeErr, manifest.DurationFallbackSeconds, allowDeclared)
 	if err != nil {
-		return err
+		return nil, err
 	}
 
 	hash, err := cli.Sha256File(localPath)
 	if err != nil {
-		return fmt.Errorf("hash clip: %w", err)
+		return nil, fmt.Errorf("hash clip: %w", err)
 	}
 
 	clip, err := root.GetMediaClip(ctx, driveID)
 	if err != nil {
-		return fmt.Errorf("look up existing clip: %w", err)
+		return nil, fmt.Errorf("look up existing clip: %w", err)
 	}
 	now := time.Now().UTC()
 	if clip == nil {
@@ -195,19 +259,29 @@ func RunIndexDriveClip(args []string) error {
 	// The key is set unconditionally so downstream consumers can
 	// filter on it without inspecting the asset's history.
 	clip.SetMetadataString("duration_source", durationSource)
+	// The bitstream facts the stock preflight gates on. Written in the same
+	// row update as the hash, so a visible row always has a measured profile.
+	for key, value := range facts.Metadata() {
+		clip.SetMetadataString(key, value)
+	}
 	for k, v := range manifest.Metadata {
 		clip.SetMetadataString(k, v)
 	}
 
 	if err := root.Outbox.Dispatcher.EnqueueAndIndex(ctx, clip, hash); err != nil {
-		return fmt.Errorf("save and index drive clip: %w", err)
+		return nil, fmt.Errorf("save and index drive clip: %w", err)
 	}
 	if err := cli.WaitForAssetIndexOutbox(ctx, root, deadLettersBefore); err != nil {
-		return err
+		return nil, err
 	}
-	fmt.Printf("Drive clip indexed: id=%s name=%s duration=%.3fs duration_source=%s local=%s manifest=%s\n",
-		clip.ID, clip.Name, duration.Seconds(), durationSource, localPath, *manifestPath)
-	return nil
+	return &indexedClip{
+		ID:             clip.ID,
+		Name:           clip.Name,
+		Duration:       duration,
+		DurationSource: durationSource,
+		LocalPath:      localPath,
+		Facts:          facts,
+	}, nil
 }
 
 // resolveClipDuration decides which duration to use for the indexed clip

@@ -23,6 +23,34 @@ func TestEditorialGateConfigExcludesFixedMediaFromSceneDensityFloor(t *testing.T
 	}
 }
 
+func TestFinalizeSealedOverlayPlanCarriesForegroundScale(t *testing.T) {
+	plan := capmodel.OverlayPlan{
+		SchemaVersion: capmodel.SchemaVersionPlan,
+		PlanID:        "scale-plan",
+		VideoID:       "scale-video",
+		Width:         1920,
+		Height:        1080,
+		FPSNum:        25,
+		FPSDen:        1,
+		DurationMS:    1000,
+	}
+	sealed, err := finalizeSealedOverlayPlan(plan, &contract.GenerateResult{}, "it", nil, OverlayCanvasSpec{ForegroundScalePercent: 75})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if sealed.ForegroundScalePercent != 75 {
+		t.Fatalf("foreground scale = %d, want 75", sealed.ForegroundScalePercent)
+	}
+
+	full, err := finalizeSealedOverlayPlan(plan, &contract.GenerateResult{}, "it", nil, OverlayCanvasSpec{ForegroundScalePercent: 100})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if full.ForegroundScalePercent != 0 {
+		t.Fatalf("full-canvas scale = %d, want the legacy empty field", full.ForegroundScalePercent)
+	}
+}
+
 func TestNormalizeLegacyChainSegmentTemplates(t *testing.T) {
 	brand := capmodel.OverlayItem{
 		ID: "brand", Kind: string(capmodel.KindBrandText), TemplateID: "logo_default",
@@ -117,6 +145,56 @@ func TestApplyPayloadOverlayStyleStylesTextOnlyEntityCard(t *testing.T) {
 	}
 	if got := items[0].Style["fill"]; got != "#FFFFFF" {
 		t.Fatalf("text-only entity card effective style fill=%v", got)
+	}
+}
+
+// The caption family travels on its own wire field, so a run-level font that
+// only reached params would leave every name under a portrait on the planner
+// preset while the rest of the video followed the payload.
+func TestApplyPayloadOverlayStyleProjectsRunFontOntoCaptions(t *testing.T) {
+	canvas := OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{FontFamily: "poppins"}}
+	items := []capmodel.OverlayItem{
+		{
+			ID: "captioned", Kind: "entity_image", EntityCaption: "Al Bano",
+			CaptionFontFamily: "playfair_display_italic",
+			AssetRefs:         []capmodel.OverlayAssetRef{{AssetID: "asset-portrait"}},
+		},
+		{
+			ID: "uncaptioned", Kind: "entity_image",
+			CaptionFontFamily: "playfair_display_italic",
+			AssetRefs:         []capmodel.OverlayAssetRef{{AssetID: "asset-portrait-2"}},
+		},
+	}
+	chain := capmodel.OverlayItem{ID: "chain", Kind: capmodel.KindMixedChain, TemplateID: capmodel.TemplateMixedChain}
+	chain.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "entity_image", EntityCaption: "Romina Power", CaptionFontFamily: "playfair_display_italic", AssetID: "asset-portrait-3"},
+	})
+	items = append(items, chain)
+
+	ApplyPayloadOverlayStyleToItems(items, canvas)
+
+	if got := items[0].CaptionFontFamily; got != "poppins" {
+		t.Fatalf("captioned item caption family = %q, want the run-level poppins", got)
+	}
+	if got := items[1].CaptionFontFamily; got != "playfair_display_italic" {
+		t.Fatalf("an uncaptioned item must keep its family, got %q", got)
+	}
+	segments, ok := items[2].Segments()
+	if !ok || len(segments) != 1 {
+		t.Fatalf("chain segments = %#v, want one", segments)
+	}
+	if got := segments[0].CaptionFontFamily; got != "poppins" {
+		t.Fatalf("chain segment caption family = %q, want the run-level poppins", got)
+	}
+	if got := items[2].CaptionFontFamily; got != "poppins" {
+		t.Fatalf("chain container caption family = %q, want the run-level poppins", got)
+	}
+
+	// A payload that chooses no family must not invent one.
+	kept := []capmodel.OverlayItem{{ID: "kept", Kind: "entity_image", EntityCaption: "Yari", CaptionFontFamily: "playfair_display_italic"}}
+	ApplyPayloadOverlayStyleToItems(kept, OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{Color: []float64{1, 1, 1, 1}}})
+	if got := kept[0].CaptionFontFamily; got != "playfair_display_italic" {
+		t.Fatalf("caption family rewritten without a run-level choice: %q", got)
 	}
 }
 

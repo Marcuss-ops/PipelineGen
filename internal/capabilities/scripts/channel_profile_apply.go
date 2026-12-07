@@ -188,6 +188,15 @@ func applyOverlayBackgroundSelection(req *contract.GenerateRequest, policy media
 		if assetID == "" {
 			return fmt.Errorf("apply editing asset policy: overlay background: render background mode=asset requires asset_id")
 		}
+		if kind == "" {
+			// output.render.background is a video treatment. A caller can point
+			// it at any indexed media asset, not only a curated editorial
+			// alias; the overlay background resolver is the authority that
+			// materializes the asset and rejects a non-video/image media type.
+			// Defaulting the kind here keeps the shared-background contract
+			// working for user-supplied Drive plates (r12).
+			kind = overlayBackgroundPlateKind
+		}
 		if kind != "image" && kind != "video" {
 			return fmt.Errorf("apply editing asset policy: overlay background: render background asset %q requires kind=image or kind=video", assetID)
 		}

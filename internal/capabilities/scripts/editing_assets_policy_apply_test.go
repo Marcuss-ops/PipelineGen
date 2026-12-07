@@ -375,6 +375,27 @@ func TestApplyEditingAssetPolicyUsesRenderBackgroundAsOverlaySourceOfTruth(t *te
 	}
 }
 
+func TestApplyEditingAssetPolicyAcceptsIndexedRenderBackground(t *testing.T) {
+	policy := mediaregistry.DefaultEditingAssetsPolicy()
+	req := combinedTimelineRequest("indexed-render-background")
+	req.Render.Enabled = true
+	req.Render.Background = &scriptpkg.VideoBackgroundSpec{
+		Mode: "asset", AssetID: "1n4ARj8yw1xTie201EQJq4w3TFTTLm54u",
+	}
+	if err := ApplyEditingAssetPolicy(&req, policy); err != nil {
+		t.Fatalf("ApplyEditingAssetPolicy: %v", err)
+	}
+	if req.OverlayBackground == nil {
+		t.Fatal("overlay background is missing")
+	}
+	if req.OverlayBackground.Kind != overlayBackgroundPlateKind || req.OverlayBackground.AssetID != "1n4ARj8yw1xTie201EQJq4w3TFTTLm54u" {
+		t.Fatalf("overlay background = %+v, want the indexed render video", req.OverlayBackground)
+	}
+	if req.OverlayBackground.Fit != overlayBackgroundPlateFit || !req.OverlayBackground.Loop {
+		t.Errorf("shared render background contract not applied: %+v", req.OverlayBackground)
+	}
+}
+
 func TestApplyEditingAssetPolicyFailsClosed(t *testing.T) {
 	if err := ApplyEditingAssetPolicy(nil, mediaregistry.DefaultEditingAssetsPolicy()); err == nil {
 		t.Fatal("nil request must fail closed")

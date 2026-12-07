@@ -5,6 +5,13 @@
 > canonica oggi è il comando Go `cmd/admin/index-drive-clip`, invocato una volta
 > per manifest; le sezioni che descrivono il wrapper vanno lette come
 > procedura manuale (pre-build del binario + loop per clip).
+>
+> **Stock (2026-12-06)**: per un'intera libreria stock non servono manifest né
+> loop. `./bin/admin ingest-stock-folder --folder-id <id>` percorre la cartella
+> Drive, sonda ogni clip (level/B-frame/avcC), ricodifica in lane canonica solo
+> quelle fuori profilo, le ricarica in place e le indicizza con i fatti misurati
+> (ticket `docs/tickets/produzioni-20261206/20-libreria-stock-non-assembly-ready.md`).
+> Il preflight rifiuta un pool con file non assembly-ready o non misurati.
 
 End-to-end: nuovi clip su Google Drive → indicizzati in `refactored`'s `media_assets` via
 manifest JSON strict-validated. Nessun nuovo codice Go viene scritto: si riusa

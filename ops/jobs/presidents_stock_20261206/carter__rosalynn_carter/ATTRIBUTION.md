@@ -1,0 +1,20 @@
+# Attribuzione — Rosalynn Carter
+
+Immagini da Wikimedia Commons, riuso con attribuzione.
+
+| # | File | Titolo | Autore | Licenza | Pagina |
+|---|---|---|---|---|---|
+| 01 | `images/01.jpg` | Rosalynn Carter and Eugene Callender, New York Amsterdam News 1977 12 17 29.jpg | Unknown authorUnknown author | Public domain | https://commons.wikimedia.org/wiki/File:Rosalynn_Carter_and_Eugene_Callender,_New_York_Amsterdam_News_1977_12_17_29.jpg |
+| 02 | `images/02.jpg` | Mother Teresa and Rosalynn Carter.jpg | Manfredo Ferrari — File:Mutter Teresa von Kalkutta.jpg
+The White House/Executive Office of the President of the United States — File:Rose Carter, official color photo, 1977-cropped.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Mother_Teresa_and_Rosalynn_Carter.jpg |
+| 03 | `images/03.jpg` | Jimmy & Rosalynn Carter1965.jpg | The Columbus Ledger | Public domain | https://commons.wikimedia.org/wiki/File:Jimmy_%26_Rosalynn_Carter1965.jpg |
+| 04 | `images/04.jpg` | USA President Jimmy Carter arrived in Israel for a few days' visit (FL45854413).jpg | IPPA photographer | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:USA_President_Jimmy_Carter_arrived_in_Israel_for_a_few_days%27_visit_(FL45854413).jpg |
+| 05 | `images/05.jpg` | Rosalyn Carter in bw (49094907018).jpg | John Mathew Smith &amp; www.celebrity-photos.com from Laurel  Maryland, USA | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Rosalyn_Carter_in_bw_(49094907018).jpg |
+| 06 | `images/06.jpg` | Prime Minister Begin welcomes President Carter and First Lady Rosalynn Carter in Tel Aviv, March 10, 1979 (10729873273).jpg | Central Intelligence Agency from Washington, D.C. | Public domain | https://commons.wikimedia.org/wiki/File:Prime_Minister_Begin_welcomes_President_Carter_and_First_Lady_Rosalynn_Carter_in_Tel_Aviv,_March_10,_1979_(10729873273).jpg |
+| 07 | `images/07.jpg` | President Sadat at the arrival of President Jimmy Carter and Mrs. Rosalynn Carter in Cairo, March 8, 1979 (10729693614).jpg | Central Intelligence Agency from Washington, D.C. | Public domain | https://commons.wikimedia.org/wiki/File:President_Sadat_at_the_arrival_of_President_Jimmy_Carter_and_Mrs._Rosalynn_Carter_in_Cairo,_March_8,_1979_(10729693614).jpg |
+| 08 | `images/08.jpg` | First Lady Rosalynn Carter Visits a Refugee Camp in Sa Kas, Thailand - DPLA - e0d3efac89a94105c6de3ec84a9fcd36.jpg | President (1977-1981 : Carter). White House Staff Photographers. 1/20/1977-1/20/1981 | Public domain | https://commons.wikimedia.org/wiki/File:First_Lady_Rosalynn_Carter_Visits_a_Refugee_Camp_in_Sa_Kas,_Thailand_-_DPLA_-_e0d3efac89a94105c6de3ec84a9fcd36.jpg |
+| 09 | `images/09.jpg` | President Jimmy Carter and First Lady Rosalynn Carter with British Prime Minister Margaret Thatcher.jpg | Marion S. Trikosko | Public domain | https://commons.wikimedia.org/wiki/File:President_Jimmy_Carter_and_First_Lady_Rosalynn_Carter_with_British_Prime_Minister_Margaret_Thatcher.jpg |
+| 10 | `images/10.jpg` | Rosalynn Carter in 2013 (1).jpg | White House/Lawrence Jackson | Public domain | https://commons.wikimedia.org/wiki/File:Rosalynn_Carter_in_2013_(1).jpg |
+| 11 | `images/11.jpg` | Rosalynn Carter with her Birthday Cake and Young Girls - DPLA - 0148d1c7e541da2dadf3a53f48cb8597.jpg | President (1977-1981 : Carter). White House Staff Photographers. 1/20/1977-1/20/1981 | Public domain | https://commons.wikimedia.org/wiki/File:Rosalynn_Carter_with_her_Birthday_Cake_and_Young_Girls_-_DPLA_-_0148d1c7e541da2dadf3a53f48cb8597.jpg |
+| 12 | `images/12.jpg` | Rosalynn Carter, Valdosta.JPG | Michael Rivera | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rosalynn_Carter,_Valdosta.JPG |
+| 13 | `images/13.jpg` | Rosalynn Carter and Amy Carter Pardoning the Turkey - DPLA - 4bb8073bd0410d82ae8acdb89b95a1bb.jpg | President (1977-1981 : Carter). White House Staff Photographers. 1/20/1977-1/20/1981 | Public domain | https://commons.wikimedia.org/wiki/File:Rosalynn_Carter_and_Amy_Carter_Pardoning_the_Turkey_-_DPLA_-_4bb8073bd0410d82ae8acdb89b95a1bb.jpg |

@@ -10,6 +10,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 )
 
 // tickets 50/54: the pool gate joins the Drive folder listing to the catalog
@@ -47,6 +48,8 @@ func (s poolRegistryStub) ResolveByDriveFileIDs(_ context.Context, ids []string)
 	return out, nil
 }
 
+// certifiedStockAsset builds a row exactly as index-drive-clip writes it: a
+// measured, canonical video profile plus the delivery facts the handoff needs.
 func certifiedStockAsset(driveID string) *asset.Asset {
 	saved := &asset.Asset{
 		ID:             "asset-" + driveID,
@@ -56,6 +59,21 @@ func certifiedStockAsset(driveID string) *asset.Asset {
 	}
 	saved.SetDriveFileID(driveID)
 	saved.SetContentHash(strings.Repeat("a", 64))
+	facts := assemblyready.VideoFacts{
+		Codec:           "h264",
+		Profile:         "high",
+		Level:           40,
+		HasBFrames:      0,
+		Width:           1920,
+		Height:          1080,
+		PixelFormat:     "yuv420p",
+		FPSNum:          24,
+		FPSDen:          1,
+		ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+	}
+	for key, value := range facts.Metadata() {
+		saved.SetMetadataString(key, value)
+	}
 	return saved
 }
 
@@ -107,13 +125,12 @@ func TestScriptStockFoldersGateRejectsUncertifiedCatalogRows(t *testing.T) {
 	noHash := certifiedStockAsset("no-hash")
 	noHash.SetContentHash("")
 	nonCanonical := certifiedStockAsset("bad-codec")
-	nonCanonical.SetMetadataString("video_extradata_sha256", "fee62853c6f6e500c24bf2b83b4c0f7b4a9a143fc7b747da0f2410d7e4bddd4d")
+	nonCanonical.SetMetadataString(assemblyready.MetaVideoExtradataSHA256, "fee62853c6f6e500c24bf2b83b4c0f7b4a9a143fc7b747da0f2410d7e4bddd4d")
 	notActive := certifiedStockAsset("staging")
 	notActive.LifecycleState = asset.StateProcessing
 	noDuration := certifiedStockAsset("no-duration")
 	noDuration.Duration = 0
 	canonical := certifiedStockAsset("canonical")
-	canonical.SetMetadataString("video_extradata_sha256", kernelmedia.CanonicalVideoExtradataSHA256)
 
 	gate := scriptStockFoldersGate{
 		lister: poolListerStub{files: []drive.DriveFileInfo{
@@ -132,8 +149,61 @@ func TestScriptStockFoldersGateRejectsUncertifiedCatalogRows(t *testing.T) {
 	if err != nil || !found {
 		t.Fatalf("PreflightStockPool = found %v, err %v", found, err)
 	}
-	if fact.Certified != 1 || len(fact.Unindexed) != 4 {
-		t.Fatalf("pool fact = %+v, want only the canonical row certified", fact)
+	// A row that exists but cannot be certified is NOT "unindexed": the
+	// operator must see the actual defect, not a missing-row verdict.
+	if fact.Certified != 1 || len(fact.Unindexed) != 0 || len(fact.NotAssemblyReady) != 4 {
+		t.Fatalf("pool fact = %+v, want 1 certified and 4 non-assembly-ready", fact)
+	}
+	joined := strings.Join(fact.NotAssemblyReady, " | ")
+	for _, want := range []string{"sha256 del contenuto non registrato", "extradata=fee62853c6f6…", "asset non attivo", "durata non registrata"} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("verdict %q missing %q", joined, want)
+		}
+	}
+}
+
+// Ticket 20: the exact library that killed run r3. Every row exists, so the
+// pre-2026-12-06 gate (which only asked "is there a row with a hash?") said ok;
+// the worker then refused the first file in PUBLISHING_DOCUMENTS with
+// level=41, b_frames=2, non-canonical avcC. The gate must now name all three.
+func TestScriptStockFoldersGateRejectsNonAssemblyReadyProfile(t *testing.T) {
+	level41 := certifiedStockAsset("level-41")
+	level41.SetMetadataString(assemblyready.MetaVideoLevel, "4.1")
+	bFrames := certifiedStockAsset("b-frames")
+	bFrames.SetMetadataString(assemblyready.MetaVideoBFrames, "2")
+	wrongAvcc := certifiedStockAsset("wrong-avcc")
+	wrongAvcc.SetMetadataString(assemblyready.MetaVideoExtradataSHA256, "0556bdf2"+strings.Repeat("0", 56))
+	legacy := certifiedStockAsset("legacy-row")
+	legacy.SetMetadataString(assemblyready.MetaVideoProbe, "") // indexed before the audit
+
+	gate := scriptStockFoldersGate{
+		lister: poolListerStub{files: []drive.DriveFileInfo{
+			{ID: "level-41", Name: "a.mp4", MimeType: "video/mp4"},
+			{ID: "b-frames", Name: "b.mp4", MimeType: "video/mp4"},
+			{ID: "wrong-avcc", Name: "c.mp4", MimeType: "video/mp4"},
+			{ID: "legacy-row", Name: "d.mp4", MimeType: "video/mp4"},
+		}},
+		registry: poolRegistryStub{saved: map[string]*asset.Asset{
+			"level-41": level41, "b-frames": bFrames, "wrong-avcc": wrongAvcc, "legacy-row": legacy,
+		}},
+	}
+	fact, found, err := gate.PreflightStockPool(context.Background(), "folder-1")
+	if err != nil || !found {
+		t.Fatalf("PreflightStockPool = found %v, err %v", found, err)
+	}
+	if fact.Certified != 0 || len(fact.NotAssemblyReady) != 4 {
+		t.Fatalf("pool fact = %+v, want 4 non-assembly-ready and 0 certified", fact)
+	}
+	joined := strings.Join(fact.NotAssemblyReady, " | ")
+	for _, want := range []string{
+		"level=4.1 (atteso 4.0)",
+		"b_frames=2 (atteso 0)",
+		"extradata=0556bdf20000…",
+		"profilo video non misurato",
+	} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("verdict %q missing %q", joined, want)
+		}
 	}
 }
 

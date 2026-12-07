@@ -50,9 +50,9 @@ func writeStockSubmissionError(c *gin.Context, problems []string) {
 	})
 }
 
-// stockPoolUnindexedSampleLimit bounds how many unindexed file names a 422
-// repeats. The operator needs a representative sample and the count, not a
-// 492-line error body.
+// stockPoolUnindexedSampleLimit bounds how many file names a 422 repeats. The
+// operator needs a representative sample and the count, not a 492-line error
+// body.
 const stockPoolUnindexedSampleLimit = 5
 
 // checkStockPool resolves the declared pool folder against the catalog before
@@ -86,22 +86,41 @@ func (h *HandlerGenerate) checkStockPool(ctx context.Context, ref scriptpkg.Stoc
 		check.Problems = append(check.Problems, "la cartella stock "+ref.ID+" non contiene file video: il pool non può fornire alcuna scena")
 		return
 	}
-	if fact.Certified == 0 {
+	if fact.Certified == 0 && len(fact.NotAssemblyReady) == 0 {
 		check.Problems = append(check.Problems, fmt.Sprintf(
 			"la cartella stock %s non contiene asset indicizzati nel catalogo (%d file video, 0 certificati): il pool shuffle del Master fallirebbe in PUBLISHING_DOCUMENTS",
 			ref.ID, fact.DriveFiles))
 		return
 	}
-	if len(fact.Unindexed) == 0 {
-		return
+	if len(fact.Unindexed) > 0 {
+		check.Problems = append(check.Problems, fmt.Sprintf(
+			"la cartella stock %s contiene %d file video non indicizzati su %d (es. %s%s): il pool shuffle può selezionarli e il final job fallirebbe in PUBLISHING_DOCUMENTS; indicizza i file o usa stock_bindings concreti",
+			ref.ID, len(fact.Unindexed), fact.DriveFiles, sampleList(fact.Unindexed), sampleTail(fact.Unindexed)))
 	}
-	sample := fact.Unindexed
-	tail := ""
-	if len(sample) > stockPoolUnindexedSampleLimit {
-		tail = fmt.Sprintf(" e altri %d", len(sample)-stockPoolUnindexedSampleLimit)
-		sample = sample[:stockPoolUnindexedSampleLimit]
+	if len(fact.NotAssemblyReady) > 0 {
+		// Ticket 20: the row exists, so the old "unindexed" verdict was green,
+		// but the bitstream cannot be packet-copied by the assembler. The remote
+		// worker refuses it in PUBLISHING_DOCUMENTS with
+		// SOURCE_CERTIFICATION_INCOMPATIBLE after the whole render.
+		check.Problems = append(check.Problems, fmt.Sprintf(
+			"la cartella stock %s contiene %d file video indicizzati ma non assembly-ready su %d (es. %s%s): il Master li rifiuterebbe in PUBLISHING_DOCUMENTS; normalizzali e re-indicizza la cartella con `admin ingest-stock-folder --folder-id %s`",
+			ref.ID, len(fact.NotAssemblyReady), fact.DriveFiles, sampleList(fact.NotAssemblyReady), sampleTail(fact.NotAssemblyReady), ref.ID))
 	}
-	check.Problems = append(check.Problems, fmt.Sprintf(
-		"la cartella stock %s contiene %d file video non indicizzati su %d (es. %s%s): il pool shuffle può selezionarli e il final job fallirebbe in PUBLISHING_DOCUMENTS; indicizza i file o usa stock_bindings concreti",
-		ref.ID, len(fact.Unindexed), fact.DriveFiles, strings.Join(sample, ", "), tail))
+}
+
+// sampleList renders at most stockPoolUnindexedSampleLimit entries.
+func sampleList(entries []string) string {
+	limit := len(entries)
+	if limit > stockPoolUnindexedSampleLimit {
+		limit = stockPoolUnindexedSampleLimit
+	}
+	return strings.Join(entries[:limit], ", ")
+}
+
+// sampleTail counts the entries left out of sampleList.
+func sampleTail(entries []string) string {
+	if len(entries) <= stockPoolUnindexedSampleLimit {
+		return ""
+	}
+	return fmt.Sprintf(" e altri %d", len(entries)-stockPoolUnindexedSampleLimit)
 }

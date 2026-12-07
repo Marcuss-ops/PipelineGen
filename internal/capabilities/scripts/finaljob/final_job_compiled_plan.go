@@ -577,6 +577,43 @@ func finalJobAppendBaseSegments(base []FinalJobBaseSegment, startUS, endUS int64
 		}
 		sourceInUS := source.SourceInUS + (inUS - source.StartUS)
 		sourceDurationUS := outUS - inUS
+		// A fixed-media clip can outlast its own source by the one frame the
+		// output grid adds at a scene boundary. Split the overrun into a full
+		// source pass plus a frame-exact tail pass so the remote clip executor
+		// renders it; a stock copy manifest is never asked for an unprepared
+		// frame (r14/r16).
+		if !source.SourceLocked && source.SourceDurationUS > 0 {
+			availableUS := source.SourceInUS + source.SourceDurationUS - sourceInUS
+			windowFrames := availableUS * fpsNum / (1_000_000 * fpsDen)
+			if windowFrames > 0 && kerneljob.FrameDurationUSAtFPS(windowFrames+1, fpsNum, fpsDen) <= availableUS {
+				windowFrames++
+			}
+			timelineFrames := endFrame - startFrame
+			if windowFrames > 0 && timelineFrames > windowFrames {
+				remaining := timelineFrames
+				cursorFrame := startFrame
+				for remaining > 0 {
+					chunkFrames := min(remaining, windowFrames)
+					chunkDurationUS := kerneljob.FrameDurationUSAtFPS(chunkFrames, fpsNum, fpsDen)
+					chunkInUS := sourceInUS
+					if chunkFrames < windowFrames {
+						chunkInUS = source.SourceInUS + source.SourceDurationUS - chunkDurationUS
+					}
+					if chunkInUS < sourceInUS || chunkInUS+chunkDurationUS > source.SourceInUS+source.SourceDurationUS {
+						return nil, nextFrame, fmt.Errorf("final_job clip segment %q frame-exact window exceeds the selected source range", source.AssetID)
+					}
+					segments = append(segments, FinalJobPlanSegment{
+						SegmentID: fmt.Sprintf("segment-%04d", len(segments)), AssetID: source.AssetID, SHA256: source.SHA256,
+						TimelineStartFrame: cursorFrame, FrameCount: chunkFrames,
+						SourceInUS: chunkInUS, SourceDurationUS: chunkDurationUS,
+					})
+					cursorFrame += chunkFrames
+					remaining -= chunkFrames
+				}
+				nextFrame = endFrame
+				continue
+			}
+		}
 		if source.SourceDurationUS > 0 {
 			if source.SourceLocked {
 				// Overlay splits keep the immutable stock binding and let the worker

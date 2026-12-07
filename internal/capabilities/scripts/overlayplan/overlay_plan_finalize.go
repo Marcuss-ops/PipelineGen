@@ -227,6 +227,55 @@ func applyTextStyleToItem(item *capmodel.OverlayItem, styleParams map[string]any
 	item.RenderKey = ""
 }
 
+// captionFontFamily reads the run-level family the payload selected. An empty
+// value keeps the planner's caption default: the projection never invents a
+// family the caller did not choose.
+func captionFontFamily(styleParams map[string]any) string {
+	if styleParams == nil {
+		return ""
+	}
+	family, _ := styleParams["font_family"].(string)
+	return strings.TrimSpace(family)
+}
+
+// applyCaptionFamily projects the run-level family onto the caption wire field.
+// The caption is not a text lane: `font_family` in params styles the card body,
+// while the name under a portrait travels on `caption_font_family` and would
+// otherwise keep the planner preset. It runs once per item/segment, outside the
+// phrase-family lock, because that lock protects the phrase copy the planner
+// chose (Oswald for display, Playfair for editorial) and says nothing about the
+// caption under a portrait.
+func applyCaptionFamily(item *capmodel.OverlayItem, runStyle map[string]any) {
+	if item == nil {
+		return
+	}
+	family := captionFontFamily(runStyle)
+	if family == "" {
+		return
+	}
+	// A chain container draws no caption of its own (each segment carries the
+	// visible name), but it still ships a caption family in the wire plan. When
+	// the payload chose one, the container must not keep advertising the planner
+	// preset: a plan whose parts disagree is what later audits read.
+	if _, chained := item.Segments(); chained {
+		item.CaptionFontFamily = family
+		return
+	}
+	if strings.TrimSpace(item.EntityCaption) != "" {
+		item.CaptionFontFamily = family
+	}
+}
+
+// applyCaptionFamilyToSegment is the chain-segment mirror of applyCaptionFamily.
+func applyCaptionFamilyToSegment(segment *capmodel.ChainSegment, runStyle map[string]any) {
+	if segment == nil || strings.TrimSpace(segment.EntityCaption) == "" {
+		return
+	}
+	if family := captionFontFamily(runStyle); family != "" {
+		segment.CaptionFontFamily = family
+	}
+}
+
 func applyTextStyleToChainSegment(segment *capmodel.ChainSegment, styleParams map[string]any) {
 	if segment == nil || len(styleParams) == 0 {
 		return
@@ -297,6 +346,7 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 		if item.Map != nil {
 			continue
 		}
+		applyCaptionFamily(item, runStyle)
 		if transitions != nil {
 			capabilityoverlay.ApplyOverlayTransitions(item, transitions)
 		}
@@ -307,6 +357,7 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 			changed := false
 			for n := range segments {
 				segment := &segments[n]
+				applyCaptionFamilyToSegment(segment, runStyle)
 				// Chains lower one layer per segment, so the entrance/exit
 				// windows belong on each segment rather than on the container
 				// item the renderer never draws directly.

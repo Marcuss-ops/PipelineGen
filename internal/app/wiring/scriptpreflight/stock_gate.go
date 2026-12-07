@@ -21,6 +21,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 )
 
 // StockRegistryReader is the narrow read surface of the media registry: the
@@ -214,16 +215,12 @@ func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID
 		if id == "" {
 			continue
 		}
-		if prior, exists := byDrive[id]; exists && stockPoolAssetCertified(prior) && !stockPoolAssetCertified(candidate) {
+		if prior, exists := byDrive[id]; exists && stockPoolAssetVerdict(prior) == "" && stockPoolAssetVerdict(candidate) != "" {
 			continue
 		}
 		byDrive[id] = candidate
 	}
 	for _, file := range video {
-		if stockPoolAssetCertified(byDrive[strings.TrimSpace(file.ID)]) {
-			fact.Certified++
-			continue
-		}
 		name := strings.TrimSpace(file.Name)
 		switch {
 		case name == "":
@@ -231,9 +228,20 @@ func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID
 		case file.ID != "":
 			name = name + " (" + file.ID + ")"
 		}
-		fact.Unindexed = append(fact.Unindexed, name)
+		saved, indexed := byDrive[strings.TrimSpace(file.ID)]
+		if !indexed || saved == nil {
+			fact.Unindexed = append(fact.Unindexed, name)
+			continue
+		}
+		reason := stockPoolAssetVerdict(saved)
+		if reason == "" {
+			fact.Certified++
+			continue
+		}
+		fact.NotAssemblyReady = append(fact.NotAssemblyReady, name+": "+reason)
 	}
 	sort.Strings(fact.Unindexed)
+	sort.Strings(fact.NotAssemblyReady)
 	return fact, true, nil
 }
 
@@ -262,30 +270,46 @@ func stockPoolVideoFile(file drive.DriveFileInfo) bool {
 	return false
 }
 
-// stockPoolAssetCertified mirrors the per-binding verdict in the preflight
-// handler: an ACTIVE catalog row with a duration, a 64-char content hash and a
-// canonical (or absent) video extradata digest is what the remote handoff can
-// certify. `asset_state` is not part of the asset read projection; the columns
-// that actually gate packet-copy resolution are checked here.
-func stockPoolAssetCertified(saved *asset.Asset) bool {
+// stockPoolAssetVerdict returns "" when the row can be packet-copied by the
+// remote assembler, or the reason it cannot. One string per source of refusal:
+// the operator sees it in the 422 and needs to know whether the file is
+// unindexed, half-indexed or simply encoded in a different lane.
+//
+// Ticket 20 (2026-12-06): the remote worker refuses a source whose level,
+// B-frame count or avcC differ from VELOX_ASSEMBLY_READY_V1
+// (SOURCE_CERTIFICATION_INCOMPATIBLE) after voice, overlays and the render have
+// been spent. The facts now come from the catalog: index-drive-clip measures
+// them at write time, so the preflight can refuse the pool up front. A row
+// without the measurement is UNKNOWN, which is not the same as canonical and is
+// therefore refused — with a reason that tells the operator to re-index.
+func stockPoolAssetVerdict(saved *asset.Asset) string {
 	if saved == nil {
-		return false
+		return "nessuna riga di catalogo"
 	}
 	if strings.TrimSpace(saved.DriveFileID()) == "" {
-		return false
-	}
-	if saved.Duration <= 0 || len(strings.TrimSpace(saved.ContentHash())) != 64 {
-		return false
+		return "riga di catalogo senza drive_file_id"
 	}
 	if saved.LifecycleState != asset.StateActive {
-		return false
+		return "asset non attivo (stato " + string(saved.LifecycleState) + ")"
 	}
-	extradata := strings.TrimSpace(saved.GetMetadataString("video_extradata_sha256"))
-	if extradata == "" {
-		extradata = strings.TrimSpace(saved.GetMetadataString("extradata_sha256"))
+	if saved.Duration <= 0 {
+		return "durata non registrata"
 	}
-	if extradata != "" && !strings.EqualFold(extradata, kernelmedia.CanonicalVideoExtradataSHA256) {
-		return false
+	if len(strings.TrimSpace(saved.ContentHash())) != 64 {
+		return "sha256 del contenuto non registrato"
 	}
-	return true
+	facts, measured := assemblyready.FromMetadata(saved.GetMetadataString)
+	if !measured {
+		return "profilo video non misurato: riga indicizzata prima dell'audit del bitstream, re-indicizza il file con index-drive-clip o ingest-stock-folder"
+	}
+	// A legacy row may carry only the extradata digest written by the older
+	// build of this gate's counterpart; treat it as part of the facts rather
+	// than ignoring evidence the worker would use.
+	if strings.TrimSpace(facts.ExtradataSHA256) == "" {
+		facts.ExtradataSHA256 = firstNonempty(saved.GetMetadataString("video_extradata_sha256"), saved.GetMetadataString("extradata_sha256"))
+	}
+	if problems := facts.Deficiencies(); len(problems) > 0 {
+		return "non assembly-ready (" + kernelmedia.CanonicalVideoCodecProfile + " " + kernelmedia.CanonicalVideoCodecLevel + "): " + strings.Join(problems, "; ")
+	}
+	return ""
 }

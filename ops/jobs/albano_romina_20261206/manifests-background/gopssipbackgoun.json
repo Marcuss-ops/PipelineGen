@@ -1,0 +1,28 @@
+{
+  "drive_file_id": "1n4ARj8yw1xTie201EQJq4w3TFTTLm54u",
+  "name": "Gossip background — murale di volti (loop)",
+  "description": "Sfondo video per produzioni di cronaca e gossip: murale di volti celebri su fondo bordeaux con movimento continuo. Usato come overlay_background full-canvas nelle produzioni Al Bano/Romina.",
+  "tags": [
+    "background",
+    "gossip",
+    "celebrity",
+    "loop",
+    "bordeaux",
+    "sfondo",
+    "volti",
+    "cronaca"
+  ],
+  "source": "clip_drive",
+  "category": "backgrounds",
+  "group": "gossip_background",
+  "local_subdir": "backgrounds/gossip",
+  "default_filename": "gopssipbackgoun.mp4",
+  "metadata": {
+    "content_type": "background_video",
+    "subject": "Volti celebri / gossip",
+    "usage": "overlay_background",
+    "audio_policy": "strip",
+    "drive_folder": "Gossip/Background",
+    "source_url": "https://drive.google.com/file/d/1n4ARj8yw1xTie201EQJq4w3TFTTLm54u/view"
+  }
+}

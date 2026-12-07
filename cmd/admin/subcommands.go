@@ -86,6 +86,7 @@ var commandRegistry = map[string]commandHandler{
 	"folder-path-backfill":           backfill.RunFolderPathBackfill,
 	"gen-api-docs":                   rendering.RunGenAPIDocs,
 	"index-drive-clip":               drive.RunIndexDriveClip,
+	"ingest-stock-folder":            drive.RunIngestStockFolder,
 	"import-clip-manifest":           drive.RunImportClipManifest,
 	"rehydrate-clip":                 drive.RunRehydrateClip,
 	"index-provided-sound-effects":   soundeffects.RunIndexProvidedSoundEffects,

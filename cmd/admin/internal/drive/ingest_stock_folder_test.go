@@ -1,0 +1,152 @@
+// cmd/admin/ingest_stock_folder_test.go — pure-function tests for the bulk
+// stock ingest: the Drive-tree walk and the synthesized catalog manifest. The
+// encode/upload/index runtime needs a live Drive, ffmpeg and the outbox, and is
+// exercised by the command itself against a real library.
+
+package drive
+
+import (
+	"context"
+	"errors"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
+)
+
+type stubFolderTree map[string][]drive.DriveFileInfo
+
+func (s stubFolderTree) list(_ context.Context, parentID string) ([]drive.DriveFileInfo, error) {
+	files, ok := s[parentID]
+	if !ok {
+		return nil, errors.New("unexpected folder " + parentID)
+	}
+	return files, nil
+}
+
+func TestWalkStockFolderKeepsRelativePathsAndSkipsNonVideo(t *testing.T) {
+	tree := stubFolderTree{
+		"root": {
+			{ID: "folder-a", Name: "lib-a", MimeType: "application/vnd.google-apps.folder"},
+			{ID: "root-clip", Name: "root_clip.mp4", MimeType: "video/mp4"},
+			{ID: "notes", Name: "notes.txt", MimeType: "text/plain"},
+		},
+		"folder-a": {
+			{ID: "child-clip", Name: "child_clip.mp4", MimeType: "video/mp4"},
+			{ID: "orphan", Name: "orphan.bin"},
+		},
+	}
+	files, err := walkStockFolder(context.Background(), "root", tree.list)
+	if err != nil {
+		t.Fatalf("walk: %v", err)
+	}
+	if len(files) != 2 {
+		t.Fatalf("files = %+v, want the two video files", files)
+	}
+	byID := map[string]stockFile{}
+	for _, file := range files {
+		byID[file.info.ID] = file
+	}
+	if got := byID["root-clip"]; got.relPath != "root_clip.mp4" || got.parentID != "root" {
+		t.Fatalf("root clip = %+v", got)
+	}
+	if got := byID["child-clip"]; got.relPath != "lib-a/child_clip.mp4" || got.parentID != "folder-a" {
+		t.Fatalf("nested clip = %+v", got)
+	}
+}
+
+func TestWalkStockFolderRejectsNamesWithPathSeparators(t *testing.T) {
+	tree := stubFolderTree{"root": {{ID: "x", Name: "../escape.mp4", MimeType: "video/mp4"}}}
+	if _, err := walkStockFolder(context.Background(), "root", tree.list); err == nil || !strings.Contains(err.Error(), "path separator") {
+		t.Fatalf("err = %v, want a path-separator rejection", err)
+	}
+}
+
+func TestWalkStockFolderStopsAtTheDepthCeiling(t *testing.T) {
+	folder := func(id string) drive.DriveFileInfo {
+		return drive.DriveFileInfo{ID: id, Name: id, MimeType: "application/vnd.google-apps.folder"}
+	}
+	tree := stubFolderTree{}
+	prev := "root"
+	for _, id := range []string{"d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8"} {
+		tree[prev] = []drive.DriveFileInfo{folder(id)}
+		prev = id
+	}
+	if _, err := walkStockFolder(context.Background(), "root", tree.list); err == nil || !strings.Contains(err.Error(), "nesting exceeds") {
+		t.Fatalf("err = %v, want a nesting rejection", err)
+	}
+}
+
+func TestManifestForDescribesTheDriveLocation(t *testing.T) {
+	cfg := &config.Config{}
+	cfg.Storage.MediaDir = "media"
+	ing := &stockFolderIngest{
+		cfg: cfg,
+		opts: stockFolderOptions{
+			folderID:    "folder-root",
+			localSubdir: "stock",
+			category:    "stock",
+			group:       "albano",
+			source:      "clip_drive",
+			tags:        []string{"Al Bano"},
+		},
+	}
+	file := stockFile{
+		info:     drive.DriveFileInfo{ID: "drive-1", Name: "5mi4ZM_kKPU_main_02_part01.mp4", MimeType: "video/mp4"},
+		relPath:  "5mi4ZM_kKPU/5mi4ZM_kKPU_main_02_part01.mp4",
+		parentID: "folder-lib",
+	}
+	manifest := ing.manifestFor(file)
+	if err := manifest.Validate(); err != nil {
+		t.Fatalf("synthesized manifest is invalid: %v", err)
+	}
+	if manifest.Name != "5mi4ZM kKPU main 02 part01" {
+		t.Fatalf("name = %q", manifest.Name)
+	}
+	if manifest.LocalSubdir != filepath.Join("stock", "5mi4ZM_kKPU") {
+		t.Fatalf("local_subdir = %q, want the library subfolder preserved", manifest.LocalSubdir)
+	}
+	if !strings.Contains(manifest.Description, "folder-root") || !strings.Contains(manifest.Description, file.relPath) {
+		t.Fatalf("description = %q, want the Drive path and folder", manifest.Description)
+	}
+	joined := strings.Join(manifest.Tags, ",")
+	for _, want := range []string{"stock", "5mi4zm kkpu", "al bano"} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("tags %q missing %q", joined, want)
+		}
+	}
+	if got, want := ing.localPath(file.relPath), cfg.Storage.FullPath(filepath.Join("media", "stock", "5mi4ZM_kKPU", "5mi4ZM_kKPU_main_02_part01.mp4")); got != want {
+		t.Fatalf("localPath = %q, want %q", got, want)
+	}
+}
+
+func TestManifestForRootLevelFileUsesTheRootSubdir(t *testing.T) {
+	ing := &stockFolderIngest{
+		cfg:  &config.Config{},
+		opts: stockFolderOptions{folderID: "f", localSubdir: "stock", category: "stock", group: "g", source: "clip_drive"},
+	}
+	manifest := ing.manifestFor(stockFile{info: drive.DriveFileInfo{ID: "d", Name: "clip.mp4"}})
+	if manifest.LocalSubdir != "stock" {
+		t.Fatalf("local_subdir = %q, want stock", manifest.LocalSubdir)
+	}
+	if manifest.Group != "g" || manifest.Category != "stock" || manifest.Source != "clip_drive" {
+		t.Fatalf("manifest = %+v", manifest)
+	}
+	if len(manifest.Tags) == 0 {
+		t.Fatal("root-level manifest has no tags; the indexer requires a non-empty list")
+	}
+}
+
+func TestIsStockVideoInfoMatchesThePoolGate(t *testing.T) {
+	if !isStockVideoInfo(drive.DriveFileInfo{Name: "a.MP4"}) {
+		t.Fatal("uppercase .MP4 must be a stock candidate")
+	}
+	if !isStockVideoInfo(drive.DriveFileInfo{Name: "noext", MimeType: "video/quicktime"}) {
+		t.Fatal("video MIME type must be a stock candidate")
+	}
+	if isStockVideoInfo(drive.DriveFileInfo{Name: "notes.txt", MimeType: "text/plain"}) {
+		t.Fatal("text file was treated as a stock candidate")
+	}
+}

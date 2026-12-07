@@ -1,0 +1,2252 @@
+{
+  "generated_at": "2026-12-06",
+  "source_library": "19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2",
+  "clip_count": 132,
+  "normalized_by": "ops/jobs/albano_romina_20261206/normalize_stock_library.sh",
+  "clips": [
+    {
+      "drive_file_id": "1o5defbT70Wdc2gAsuj5Wepmq4r6RwCRy",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 00",
+      "path": "5mi4ZM_kKPU/clip_00.mp4",
+      "sha256": "171db50550fcbe421aa1ff1a043b06ccc973d58dd9f88739f7f01a6e2d32166e",
+      "size_bytes": 1423490,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1EWyFZA0LIzhtS1okcJAJeNSgG_PdHxRy",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 01",
+      "path": "5mi4ZM_kKPU/clip_01.mp4",
+      "sha256": "e08f40ba8aacac728e6a74d7e23d2ae108f3235be7510beba02536e694202cc0",
+      "size_bytes": 1504523,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1quFnGDcWtMjON-q1QNk3PCJt4iw9vJJr",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 02",
+      "path": "5mi4ZM_kKPU/clip_02.mp4",
+      "sha256": "8a3cf58b8599bf878251ad01d8b41dd8715b71a071f8979eb29ab39c16101b11",
+      "size_bytes": 1131153,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1p2NijQo_GtIAU4ppLUGAb6rYB6D4HLMO",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 03",
+      "path": "5mi4ZM_kKPU/clip_03.mp4",
+      "sha256": "466ad57dbdd5543662b1c4c4d8ad49209604aacf3401d3d8c0ad072fa2c9b81e",
+      "size_bytes": 1553723,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1p-l2PBhi0awwo-ChcRC79gfTjFs9ZgiZ",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 04",
+      "path": "5mi4ZM_kKPU/clip_04.mp4",
+      "sha256": "8fb54f5e93d2bb3b84250574adf4218d8151c28041a83b11014d8f0dc0f60b72",
+      "size_bytes": 1265157,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1-PTxEmkrwL0UEXevy-91qtz3G13n6mtK",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 05",
+      "path": "5mi4ZM_kKPU/clip_05.mp4",
+      "sha256": "45b260c810c04c2104b117c0af4135c4030292a2f58102ce2fd18c88c4e2d5d1",
+      "size_bytes": 1188384,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1ptaSlDwcK7qdX5eK5yRXga0OJ4zeqfg1",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 06",
+      "path": "5mi4ZM_kKPU/clip_06.mp4",
+      "sha256": "80d8cf79c8cc0c5b2289c1a56c43ff5fcba0eaa9c1244e11fd2f7a61b1b79baf",
+      "size_bytes": 2516942,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1fB-07R7qSa-tYDB--ahfaMyZhHKEYMFU",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 07",
+      "path": "5mi4ZM_kKPU/clip_07.mp4",
+      "sha256": "350351ba62bf6b45a36f012c8ace1da9c333879a53127f2567ede4d3c9c5ce0b",
+      "size_bytes": 2192884,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1BtPokwLFGT4Sqmuxm_Dgx-MMrCat1haK",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 08",
+      "path": "5mi4ZM_kKPU/clip_08.mp4",
+      "sha256": "4a45a7d49a2a9c017ef435405b3e007c9786f4d0fbf810ef9b7128fa21834840",
+      "size_bytes": 2291384,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "15uOOKxZBCN-UXrbTu0JoBv-RqXpeIGRf",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 09",
+      "path": "5mi4ZM_kKPU/clip_09.mp4",
+      "sha256": "a622f779adc2e5c953a97aabdb6ee767e820aec0f7402abfd096579049ef2a33",
+      "size_bytes": 2381026,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "11n6DCpSMWj7MRpUxgMjJsKA00jtpd4Kf",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 10",
+      "path": "5mi4ZM_kKPU/clip_10.mp4",
+      "sha256": "fdc7059c2fd30a311d302067c026cd7a52bed7a5cc1d5db17c6751a0408ce20d",
+      "size_bytes": 1418180,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1wvURSw7elQ7B0bTaEYpehP_Duc7E8Oad",
+      "name": "Al Bano & Romina Power - Canzone blu (Der Montagsmaler, 30.10.1984) \u2014 clip 11",
+      "path": "5mi4ZM_kKPU/clip_11.mp4",
+      "sha256": "660c47eb3f069829adb067e4c2c5ce344d225474f5abb2b7f45bf3b53b8e8faf",
+      "size_bytes": 1366507,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "11SFlJpwa1r6qtRSLOZSklTuB9r9S8Suz",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 00",
+      "path": "9PZGRJrLerI/clip_00.mp4",
+      "sha256": "d901753c97fc25dc70af574f7fd1186ac0f782d4f0f0bed8f63090890ece8614",
+      "size_bytes": 1564404,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1-Pz-WlWyJuZH6L-O3mqcDje2M_3w_pVR",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 01",
+      "path": "9PZGRJrLerI/clip_01.mp4",
+      "sha256": "4aa2cb494efcf12ba32e77bc3e9e232ea68e8dd4a24123986ab8b46752b6a301",
+      "size_bytes": 2714153,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1L0DZhmGviav__468hDsWJi1mF-3_Pbra",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 02",
+      "path": "9PZGRJrLerI/clip_02.mp4",
+      "sha256": "23f8f2ff5149fcd087f76eab757ff43fcd90c122fb82e420b1d08e3f40e3845b",
+      "size_bytes": 1778842,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1jH_b5hGw_v1Z0xAX74zTGbvUJvWelmeI",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 03",
+      "path": "9PZGRJrLerI/clip_03.mp4",
+      "sha256": "4d331ff35100812e56b67cb1dc79c969a794cbab471f4078d9c77790f50ebc14",
+      "size_bytes": 2209369,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1-JYmqjSMJoGow94RoqwiTdeTehe4DWcy",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 04",
+      "path": "9PZGRJrLerI/clip_04.mp4",
+      "sha256": "7deb066c68462fee9aa41bf26fb450eadf2e61a8f50b9c4d0d1710c2dd5915d8",
+      "size_bytes": 1814154,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1klMHdRBvXDGCl4VN1zpNUHV9U3_MQUKo",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 05",
+      "path": "9PZGRJrLerI/clip_05.mp4",
+      "sha256": "d317c78cc63df5d778b30efa5b5bba3793972f0b2a1fca9311d3e29e2a5bc6f3",
+      "size_bytes": 1852602,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1pAzUYdguuP6rzHXcuzx2rUGFZM9t6L1F",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 06",
+      "path": "9PZGRJrLerI/clip_06.mp4",
+      "sha256": "f705503d08f8f6f8d25d924c514c2c48964dc6a96700be3de81ec913244190ce",
+      "size_bytes": 1705932,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1S-4mlmilS7i7pbDEvNPhyyF_NbJryOhs",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 07",
+      "path": "9PZGRJrLerI/clip_07.mp4",
+      "sha256": "aa3c02098b1e8648f5f27d8569abfba8e7f104c5f4933dbc82ec05067ceed611",
+      "size_bytes": 1803992,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1eQnjLfzoZNZ621pCnfTjgZWj727nOtvl",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 08",
+      "path": "9PZGRJrLerI/clip_08.mp4",
+      "sha256": "5bad515d49b7324e57c2df2c859af776b8f2a857bdcd59b4db16849b922222d7",
+      "size_bytes": 2362206,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1Oarogb17umxAb93rrz1wgyYzEvi9MdM3",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 09",
+      "path": "9PZGRJrLerI/clip_09.mp4",
+      "sha256": "9fc9ab0e33482056ddc439710ab549b53640fb170406228ba6335cfacb21c0d4",
+      "size_bytes": 1763396,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1400vSRHvwZ1_JZ45qpOnRXGK2pEnh-tj",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 10",
+      "path": "9PZGRJrLerI/clip_10.mp4",
+      "sha256": "e6b96a15716ccf4fb6039b9f11860e96d04a801b64e6f893599cd999aeb237c0",
+      "size_bytes": 1958089,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1KLVeAtkunhSZjF8UU1LclAbnrzxGHQyB",
+      "name": "Al Bano & Romina Power - Ci sar\u00e0 (Euro-Show 12.05.1984) \u2014 clip 11",
+      "path": "9PZGRJrLerI/clip_11.mp4",
+      "sha256": "ec07bf16bb91e9e9d5c45714152811a503554c08617105e7811cb40da32cf643",
+      "size_bytes": 1817199,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1_cX7WlP34IwTwB-i1uGiDPRExr8A9O2Y",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 00",
+      "path": "D5mWWim_LXQ/clip_00.mp4",
+      "sha256": "27c0b4e2b6f8b041726830dc23294d244cf91cf9903dca83e963b928b4545dd7",
+      "size_bytes": 1858521,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1gfDvSigjAMgePaPxZZpaVI-Jq-w1g3UZ",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 01",
+      "path": "D5mWWim_LXQ/clip_01.mp4",
+      "sha256": "781ff06ae72a0770534b0aad3ef9d4d44ed9c54c061b1c04104df3eac0c9398e",
+      "size_bytes": 2720428,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1YyY3UwpPiL2HH_y0vcQCeQ4ZVjwHsSBP",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 02",
+      "path": "D5mWWim_LXQ/clip_02.mp4",
+      "sha256": "44f25bea45da7c68bdd3deae8798ca949ee254136ee73b90465ecea50828193c",
+      "size_bytes": 2712886,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1E5TiN1pVXWRm0KsKzC6YCRnA_NF7B4cc",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 03",
+      "path": "D5mWWim_LXQ/clip_03.mp4",
+      "sha256": "19b309bbc712ee94b703949d4490ba8eb717224594b585c7115ab11d889a42fe",
+      "size_bytes": 2549306,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1ISIMBxzoCFYvS3cshv-k-V7pzn-ZsZ-Q",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 04",
+      "path": "D5mWWim_LXQ/clip_04.mp4",
+      "sha256": "7ffbc835b5a8b0df7d547193dd429b717dbb714bf003e2bbf4fa5309cc159c91",
+      "size_bytes": 3034260,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1nB06AOk_ULRARvZ7k-e2J5skq4XbiqpB",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 05",
+      "path": "D5mWWim_LXQ/clip_05.mp4",
+      "sha256": "96a84bc95f9fdc38021b56f4070e7578be40fa099101fdec24e6c0a9dea62fc3",
+      "size_bytes": 2679370,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1g5I1h5c1QgNNwL5u10cakm-ZXieVvZUF",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 06",
+      "path": "D5mWWim_LXQ/clip_06.mp4",
+      "sha256": "7ef6ecffcc39cfec2762721a36d9f520a1ddbb94d30ac8afcf0323fd31eb6038",
+      "size_bytes": 2152942,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1LTcyHcF4QNLKNAMRCUB-j9vKmGw_0Q2i",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 07",
+      "path": "D5mWWim_LXQ/clip_07.mp4",
+      "sha256": "5d7aa117074660fb56c8226197f540e0c6af718233ca1d56a742bb870af2cd8c",
+      "size_bytes": 1871762,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1ea4HMXUDP1-BtHca-gkh5QUYYbRZMojc",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 08",
+      "path": "D5mWWim_LXQ/clip_08.mp4",
+      "sha256": "21b99f70617f30cb68156f3fe803969c9841250849c23f3b869dc42b4f943e0f",
+      "size_bytes": 1808553,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "19nPNyHormxsWkXzf_mXxwdIPieto-zC2",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 09",
+      "path": "D5mWWim_LXQ/clip_09.mp4",
+      "sha256": "fc1aa2945e0959c6d819e0286e867646dea3667edb9b82bd7039aa01e4779ed8",
+      "size_bytes": 1822483,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "158nT_wWkn8yJjDPG9UlhZtBaxxzSC-xN",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 10",
+      "path": "D5mWWim_LXQ/clip_10.mp4",
+      "sha256": "c2c2a059a4c9b59734cf6e050cd2f7ddd6eb5fa47d5133a9ed2e7a99e7f0d643",
+      "size_bytes": 1877007,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1feihI55Ufu8IjwQSiGZP9sHQNrax6ZMN",
+      "name": "Le Invasioni Barbariche - L'intervista barbarica ad Albano Carrisi \u2014 clip 11",
+      "path": "D5mWWim_LXQ/clip_11.mp4",
+      "sha256": "01e9280976641afb25e2350485895abe8b6578dc5335f75d45ae3219e55cdecb",
+      "size_bytes": 2474297,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1Oq9lBO0hOCaqCZwP89A_7DD-QXJSR67k",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 00",
+      "path": "FDoSs3bS0Fg/clip_00.mp4",
+      "sha256": "151a594aac312ce0806d29f771b9c0e7dd0ae7f439486d591cad9bf061ca3c26",
+      "size_bytes": 1785971,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1XPLqIhI_oUbxTBlahVUXhCHvnAHQ1IWm",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 01",
+      "path": "FDoSs3bS0Fg/clip_01.mp4",
+      "sha256": "0f8f96bf7d16df43b069e6d03e303f5f77f8f69da77fb726a4749a48223a12ca",
+      "size_bytes": 2460854,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1AhKfmCYDTcWu6DSo7D19cN9vawZjNYBM",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 02",
+      "path": "FDoSs3bS0Fg/clip_02.mp4",
+      "sha256": "f02a6a26248d3a29e715775b7c050b14fb023cf99be6129fd0c968ff78d9a1aa",
+      "size_bytes": 2135917,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1Or-51nI7rkTOsBlD--OvbV-VIFcczewM",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 03",
+      "path": "FDoSs3bS0Fg/clip_03.mp4",
+      "sha256": "6d43657083fa7c0e286d6311d13dae79cae32762d2b2ed734d1f6d73aa922735",
+      "size_bytes": 1631862,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1pti_wVHQQJk6xULjT4kLgst9MzDDw0IA",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 04",
+      "path": "FDoSs3bS0Fg/clip_04.mp4",
+      "sha256": "f0adff3ba066f3718ecaafa418202b281860d2a622e2658d28b9df736f9f1e33",
+      "size_bytes": 1979542,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "12JFjrL5HxX2AH3N9ne4N8UxD1-jzP506",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 05",
+      "path": "FDoSs3bS0Fg/clip_05.mp4",
+      "sha256": "b448f18c0950fa8a1e620ab470580267836a1d42c7b81002cd1198f71dca871b",
+      "size_bytes": 2037607,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1-TP-7VrkonBYhJpJdTRIRnmS7Ytqyda9",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 06",
+      "path": "FDoSs3bS0Fg/clip_06.mp4",
+      "sha256": "43587a9402f54dd7b68a7fbd98498b8d4c9eeeb7167a3b6f28f199996828a991",
+      "size_bytes": 2158658,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1m6LPeWT-bZ1ZLqeVvYlW2AU0hb92ZNlm",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 07",
+      "path": "FDoSs3bS0Fg/clip_07.mp4",
+      "sha256": "5e2c6a26bdf09de1d3cb2edc7da5f23563371f963499aaddc5eb3d747babaa31",
+      "size_bytes": 2009555,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1O0fH_r8VsnFohIN40o7XxiZalrUTZY9p",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 08",
+      "path": "FDoSs3bS0Fg/clip_08.mp4",
+      "sha256": "266e9c3e790bb5ccd0adb2e86cc8d77c50dc059faf59a2ded1e929b0a9659371",
+      "size_bytes": 2450016,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "10hFowwyEOippyzZnBF3uTzTsQM9wlCaZ",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 09",
+      "path": "FDoSs3bS0Fg/clip_09.mp4",
+      "sha256": "4048999b3eaa349a934d83269a5f74145867efd42235ca4c6311d4925f46d965",
+      "size_bytes": 2558131,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1w1K0ygHhm4T7v-kDwA70LDJ5D7FrSp0Z",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 10",
+      "path": "FDoSs3bS0Fg/clip_10.mp4",
+      "sha256": "1668b7529bd950db6617ea57f54d84fa5f78db7120eb5ed62e672e27b1db9dd4",
+      "size_bytes": 2491174,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1h_kmTaFt20DAb0Vfrxx-Xb6K--pz4OVN",
+      "name": "Al Bano & Romina Power - Tu soltanto tu (Mi hai fatto innamorare) (ZDF Disco 22.11.1982) \u2014 clip 11",
+      "path": "FDoSs3bS0Fg/clip_11.mp4",
+      "sha256": "d76746c63c76e6f134371b208686506fc58adf71b87c1be75e67d2bffe2dceb2",
+      "size_bytes": 2013475,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1xoZLV5JVxsE6G5XOHp2tkkKF0YrhpyZb",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 00",
+      "path": "QSYafEIkQOQ/clip_00.mp4",
+      "sha256": "bfdcb68f8a7aa45741a0215d859a1f3b77e078d2e46349ab4e14bbd22f996aa1",
+      "size_bytes": 1662402,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1VKTUpx721vsWu9L8fRtxWTr0ZwVCzTI0",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 01",
+      "path": "QSYafEIkQOQ/clip_01.mp4",
+      "sha256": "739e2ecabec8f39aafc1c7782b9a49a6a0736b80c926da82c385e2ad6b0e434e",
+      "size_bytes": 2979411,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1Jq6U7qFX9ZmaiYEdd8EXyLKXnQbJr1hD",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 02",
+      "path": "QSYafEIkQOQ/clip_02.mp4",
+      "sha256": "1b81f0a74b2f5a645e6b1c78d69124a418c1a7af9054c1765e76ed57ca2adacb",
+      "size_bytes": 2346348,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "14driTVhkKruzKKH1-bEoL2e9S_Tbpq4a",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 03",
+      "path": "QSYafEIkQOQ/clip_03.mp4",
+      "sha256": "92bd41d51114075420ad37f7a08df06d6d3ad4398c914225477cee76b34680a6",
+      "size_bytes": 2334001,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1_GhMXS1aOi9n7HMK40IHcNhvrUaCtSFA",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 04",
+      "path": "QSYafEIkQOQ/clip_04.mp4",
+      "sha256": "4ac06560972e4ff31882a39ccc3924219e36cba69bae55ea684ce92d9bfd3440",
+      "size_bytes": 2537942,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1uai-gFEAHdu59qkbJ8VZ4SbWDhG4Qopu",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 05",
+      "path": "QSYafEIkQOQ/clip_05.mp4",
+      "sha256": "f225f16b431f734717139f92263c303c348f72cfc62cbba1d2f0ea070557b038",
+      "size_bytes": 2439783,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1vWszu4cUb-6owsqsVjZg_6iqiSc5NxoH",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 06",
+      "path": "QSYafEIkQOQ/clip_06.mp4",
+      "sha256": "dc4ccc316c0706835d98c1f524b56e05cd7112058b37f7e06a815e1f302038e1",
+      "size_bytes": 2416237,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "14cnfjt6fna5AwL7LHwj23zJCmae3gXOx",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 07",
+      "path": "QSYafEIkQOQ/clip_07.mp4",
+      "sha256": "2c3266367944716330b8f32d8995c41740afee761baea62ed1ff359f9a29034e",
+      "size_bytes": 2432878,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1LZ9agLWw6xAdgTUQm_zKBzBATGfW9zwq",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 08",
+      "path": "QSYafEIkQOQ/clip_08.mp4",
+      "sha256": "9284418e4143de838d77f27ba1228ccb771ce0ab17bec0a9d731129a9ce205a0",
+      "size_bytes": 2423812,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1kM1dlqA4ogk2PX8odmw0ecEzWvqYczmb",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 09",
+      "path": "QSYafEIkQOQ/clip_09.mp4",
+      "sha256": "31f6ccf8728d08ff36bf7c540e05f412d7458e6410db5bed136f0b7f05f22249",
+      "size_bytes": 2131490,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "14F_I1qaJlKG3RQ1NY0b-qZp0dprw-GPD",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 10",
+      "path": "QSYafEIkQOQ/clip_10.mp4",
+      "sha256": "63d7482603df8d3b888a003c8273d06c92a776ddb2e08a0bea683e956cee6347",
+      "size_bytes": 2906350,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1l-NOMCnqf8DfigS2E3D63546AH-YO9Q6",
+      "name": "AL BANO: \u00abROMINA ESAGERA: QUEI SUOI ATTACCHI CONTRO DI ME NON DOVREBBERO ESISTERE\u00bb (4 di 4) \u2014 clip 11",
+      "path": "QSYafEIkQOQ/clip_11.mp4",
+      "sha256": "903906f2fe2ca7318adf04ff38988c7c66ca8bb5805d64640a72a48a31771d3d",
+      "size_bytes": 2919394,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1XkBpjHtdzjRsPS2tN2oacLTiEYq_ue5W",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 00",
+      "path": "YY4DVtE4irg/clip_00.mp4",
+      "sha256": "ef2819cd998f685529ae09a37f5602c5bb00263b5e5638271b0a9ae0a44f595e",
+      "size_bytes": 1249059,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1jVb3wpg9SLc8UgVLn4fPy5JixByqvz1Q",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 01",
+      "path": "YY4DVtE4irg/clip_01.mp4",
+      "sha256": "0a8bb9d81f3629c8b82996c39b2f6bb5a534b9284502de8dccf2e111017b25cb",
+      "size_bytes": 1097729,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1QlzFTVD-vQgW1kaCY8jKS6fns-kno5D4",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 02",
+      "path": "YY4DVtE4irg/clip_02.mp4",
+      "sha256": "bb35dfae12da247a95fc7bc3ae96f081b56cd87b0439549ff16b3db3441fcbee",
+      "size_bytes": 1140589,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1O7hLC1bjjacgLyWsRNFRFir3Gqiu35Uw",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 03",
+      "path": "YY4DVtE4irg/clip_03.mp4",
+      "sha256": "699587a7e5928802322762cbd2f1b8266e6bf1366020726447c5a793da08aa33",
+      "size_bytes": 1415095,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1ZRkL1eNIFNVMssVy7iwafH3nyODCsbEu",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 04",
+      "path": "YY4DVtE4irg/clip_04.mp4",
+      "sha256": "1bcd456a4397eb26386df4d795beecb256ca519514036ee719faf6b6e2feee96",
+      "size_bytes": 1418075,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1nTpd9GiFs6pqubFAW4U5JhoMoQki05_k",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 05",
+      "path": "YY4DVtE4irg/clip_05.mp4",
+      "sha256": "0f2815e7bca359ab44c0fbef737690b8d7f30c03ff01883a5dc89f6c9ff105a5",
+      "size_bytes": 1182411,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1lm44MQEJ-CRlUBeQShBpPSXUKTlGs_Zx",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 06",
+      "path": "YY4DVtE4irg/clip_06.mp4",
+      "sha256": "bede7ea3e9a3f3909f19b653b321a27d05613db50beec92b7c237aa8154ca367",
+      "size_bytes": 1108486,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "12h9MWO2zTOhva_y_E60obd6EUOn7lDkN",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 07",
+      "path": "YY4DVtE4irg/clip_07.mp4",
+      "sha256": "593cfd442608b241f737fcb13ba6e728cfc224d0eab451e8201dcfe67edd399a",
+      "size_bytes": 1225776,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1bvsjo42KftHfwz9_rW0y7CMSN2ZiloAf",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 08",
+      "path": "YY4DVtE4irg/clip_08.mp4",
+      "sha256": "1a71df763a0ead72be04398593da498cfebd1c81b7d9c9a5de95aad3c58697e3",
+      "size_bytes": 1552370,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1wMAb55M1BR9otO4mpEQ6BSRK4M3NXW8O",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 09",
+      "path": "YY4DVtE4irg/clip_09.mp4",
+      "sha256": "abea3de2c43efea655b0ccbd0ca1f11fae225e651eb239753eb7c5d824ae8e22",
+      "size_bytes": 2690589,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1b5DpIkbjonolUUtog5yhphPwW-ynPuHU",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 10",
+      "path": "YY4DVtE4irg/clip_10.mp4",
+      "sha256": "53e7ee3be11b8e5fb62850faa4b24f9acfb3e973d0486e23ab95b3d89200a02f",
+      "size_bytes": 1784880,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "11pPSpHhyduEYszbqQNQ64BODCwQcy4Dp",
+      "name": "PUTIN, SANREMO, MICHAEL JACKSON E TRAP - con Albano Carrisi \u2014 clip 11",
+      "path": "YY4DVtE4irg/clip_11.mp4",
+      "sha256": "3dc5021fa11dff161fe620bb9f7a9f34d0f05f04938cded340259363cdc4436c",
+      "size_bytes": 1528266,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1oDsCwt0vyu33l3uwZYL-dKjz5-0FN-Am",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 00",
+      "path": "mQfIrh50SfY/clip_00.mp4",
+      "sha256": "a024e33a3d5bf290e807404ef85789b635e02060ca366dffe55a37bced2f30c2",
+      "size_bytes": 1106464,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1VvL45TkzuK0orqLvK-2dXcWdO6QVmDGz",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 01",
+      "path": "mQfIrh50SfY/clip_01.mp4",
+      "sha256": "6f83472618b21ef83fcda08c87cf0c5f1ef9a54626aec5cd61bb71a98d3db6f8",
+      "size_bytes": 1494335,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1AE5Xf3MGtmORjWU8pmqG8aSXxDU7DufJ",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 02",
+      "path": "mQfIrh50SfY/clip_02.mp4",
+      "sha256": "48da12879b3d0f1e241520604dff2cb246b0d1880cd63de866321a006a9ce57b",
+      "size_bytes": 1307383,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1GMIOxzYyMqtqBLkcW8yOg9NPJ3qQs2KN",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 03",
+      "path": "mQfIrh50SfY/clip_03.mp4",
+      "sha256": "c84531e51a034b38fc2548792957eebdec35b812ae06f4b3dacb0187cc7526d9",
+      "size_bytes": 1348994,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1gDcrYg_MqZ0HkVE3cgOx8s75FCtZMV_3",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 04",
+      "path": "mQfIrh50SfY/clip_04.mp4",
+      "sha256": "40deda950d9295903d899b16e61a41057bb9ab9c2e428a0e77263407535bf3f6",
+      "size_bytes": 1335685,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1CbceeiUdPTvR35TGQ5n7FzHJcKsiMxex",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 05",
+      "path": "mQfIrh50SfY/clip_05.mp4",
+      "sha256": "1a873b55a23156c0b042c5193a85ef4a62f1a042deda118958c982f8f22236da",
+      "size_bytes": 1193421,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1Ss8gSqeKw9__P8e7-BefiT4b4yBOb-D8",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 06",
+      "path": "mQfIrh50SfY/clip_06.mp4",
+      "sha256": "345f6f467220e41ee416a1122f853b6ac03e854c87060e1c45122d6ad14620a2",
+      "size_bytes": 1342842,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1MPLdLuEnoqTPe634gBUgGlU1sZn_Xins",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 07",
+      "path": "mQfIrh50SfY/clip_07.mp4",
+      "sha256": "bfc330c1b8f10f9e01586bcb78f6e7523a759a01120e02c453a2981b9b7607c6",
+      "size_bytes": 1275859,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1vEexKQ_4oeL6NR_I_9TrIOkjgRbs9wjJ",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 08",
+      "path": "mQfIrh50SfY/clip_08.mp4",
+      "sha256": "cd41d89e0bfe16bf89c6b4d8347616e38a1624350eb775145e5e42a62418884f",
+      "size_bytes": 1128353,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1bZ3-xVRBJA3JjAqrm_bXN_RKhBAX5yr2",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 09",
+      "path": "mQfIrh50SfY/clip_09.mp4",
+      "sha256": "795cad57ffe1ffe560d3bdfdf5eb5a8d038e8675a2b08534f897cfba40241e6c",
+      "size_bytes": 1132890,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1zMQCnT8XFX-xF2tmAVzxtpN5q8-JO0ix",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 10",
+      "path": "mQfIrh50SfY/clip_10.mp4",
+      "sha256": "1dc1bf874a02decafa517c7a39d55eac2aa5db0610cdacd12e313d14668949e1",
+      "size_bytes": 935081,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "13jfYPcHfzcGeGWE_PPFz_ae0un6mI8MN",
+      "name": "Al Bano & Romina Power - \u00c0ngel Casas Show (09.07.1985) \u2014 clip 11",
+      "path": "mQfIrh50SfY/clip_11.mp4",
+      "sha256": "d236416ca56696265b48ce106d209d4e57e99623a7ea444c0965f631313c3bd1",
+      "size_bytes": 987599,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "16Jzza4H0KpmeNFSo-bNAeJKQgtn7cG7-",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 00",
+      "path": "pnY0NfDxyio/clip_00.mp4",
+      "sha256": "9313bc05987b654ec49b1a5c4ff0b44601bafb5ac76b50ed75adddb224259e33",
+      "size_bytes": 85429,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "15HyDjNYcR03uPnmlKjhMlsTb_c6qHX2h",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 01",
+      "path": "pnY0NfDxyio/clip_01.mp4",
+      "sha256": "b2985894f64d90a3bd370d942a3cb5da23d53cb19dc72e01f54e7990eadb37ca",
+      "size_bytes": 1902436,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "15OSgK80BYKY9gSnOcJHHA4IW0pdqnk3l",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 02",
+      "path": "pnY0NfDxyio/clip_02.mp4",
+      "sha256": "27d0a80f404d088f22418d8403bfbe21e13790b7e6708b2db15d0c8b911c20fe",
+      "size_bytes": 1804480,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1GfYF0wj1Hmfv5GwsCRjMkNzjsl9RuINl",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 03",
+      "path": "pnY0NfDxyio/clip_03.mp4",
+      "sha256": "c18fcdd80d341a133fd4521753c960a7277cd9660ccd1e6b844d97c6d8d5fb41",
+      "size_bytes": 1747151,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1aQ1DvKTisaON68FX1zGCE1enUVgT4l4X",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 04",
+      "path": "pnY0NfDxyio/clip_04.mp4",
+      "sha256": "1a4735253e85a54ed2e171348977249fde1737834a3b2df5c4c1e493e3a49269",
+      "size_bytes": 1951575,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1D_4jgdXIm2hReq-fK880Lxa_ly4rqUwS",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 05",
+      "path": "pnY0NfDxyio/clip_05.mp4",
+      "sha256": "312a2a18bce76eb323e9d11b8f313b34aa6e1423372947964509ae36f0230311",
+      "size_bytes": 2089487,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1rKEAW6iNszeQEjNrMDP8cwO0hoka9uNu",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 06",
+      "path": "pnY0NfDxyio/clip_06.mp4",
+      "sha256": "9b7ebaa4d1c7f0612ca4c14f7734352b124834c9d94e53f70e5a02209d3f94cd",
+      "size_bytes": 2086663,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1Vl6dr-W-7XljlhNz56DBaBkOlDjolClP",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 07",
+      "path": "pnY0NfDxyio/clip_07.mp4",
+      "sha256": "d31c450165e12e7c64fca4eecca9519bd2f35d9f0aa90cd0136c906b25b20aab",
+      "size_bytes": 898910,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1rdcMQ-FI-b1339zXXHJ1XyMgsvIdsbpE",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 08",
+      "path": "pnY0NfDxyio/clip_08.mp4",
+      "sha256": "f17eedabd9adc09df9d4d8bd07d3768902451b42173c84889e4f89d6dbd8174d",
+      "size_bytes": 1984434,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1IrMYpB-mr8bAludZEhxBIrnDeEPbfO-S",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 09",
+      "path": "pnY0NfDxyio/clip_09.mp4",
+      "sha256": "74f76686d1f3e20384ab4e7f298a3b39d7bf245f1c539c68c94854383a686562",
+      "size_bytes": 1851417,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1uKQGZiLtGctwYfU9BgJVrlRqXG2eVrRp",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 10",
+      "path": "pnY0NfDxyio/clip_10.mp4",
+      "sha256": "dab6010c0f01c5c9e3975da766c081e06357d269bb4b4630152a7713ab5a3984",
+      "size_bytes": 1916754,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1NJraeYcgpp7XZfjiKRSZ67531rJfDvoP",
+      "name": "AL BANO, IL CANTANTE CONTADINO | Perfide Interviste \u2014 clip 11",
+      "path": "pnY0NfDxyio/clip_11.mp4",
+      "sha256": "0071f283f030e950f73cb4ef1b6ce0898811c79e25cd2798b7958846a439c978",
+      "size_bytes": 2358686,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1q83FYOMe9KklaWVmYQcXZyEixM5bdQiK",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 00",
+      "path": "v_4TiA3fqc8/clip_00.mp4",
+      "sha256": "556c1d5ef79e066d1aa059d04854bfe8f60f7431e6190566b6e07a17dcde3470",
+      "size_bytes": 824018,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1_xkenVVKdKRkGP_3My9N-hxHSwb8ljXl",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 01",
+      "path": "v_4TiA3fqc8/clip_01.mp4",
+      "sha256": "dd5343566a6fdeb8a55c8a212ede17fa53715b7dd9842a356741e38b20971070",
+      "size_bytes": 1521995,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1wicf0YwN4POXotWb8SoC3vFqcUYxN6Gl",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 02",
+      "path": "v_4TiA3fqc8/clip_02.mp4",
+      "sha256": "8c66a4d0bb87e6aa838bc811a2528c7289ebc5c100222d55fa4f110859c752a9",
+      "size_bytes": 1927318,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1Nib54rCk7Dv3J4IT2MPmDJizwCqFBAbX",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 03",
+      "path": "v_4TiA3fqc8/clip_03.mp4",
+      "sha256": "e997a98d6a42de5cbe118246208cd17d1a1b81f05dc912ade7136c041af3e1bf",
+      "size_bytes": 2338732,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "13N2xCVgSHX01PJg7uyPAyYroLDTbAsUW",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 04",
+      "path": "v_4TiA3fqc8/clip_04.mp4",
+      "sha256": "d1f4465631d93e4ef74b1a02bc28a8f785509e292cf054fd4e2f55e24ccc76b9",
+      "size_bytes": 2175739,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1nrvmiFB6LMtCnCfxGOu_myI5jxH2a6xI",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 05",
+      "path": "v_4TiA3fqc8/clip_05.mp4",
+      "sha256": "119b5e3bbc86fd93b0e8a2bc2aff84891eb3be5b9e8c1c9481b42c4037a31a70",
+      "size_bytes": 1928732,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1Ynbgvx1ohahXfFJBm-lvRJtRvbvCo3VK",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 06",
+      "path": "v_4TiA3fqc8/clip_06.mp4",
+      "sha256": "9a44c445737795550d7ca1d1340c747d2ae2ada049c08eccc92065699aa07f2c",
+      "size_bytes": 945468,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1x6hJ4oRDoKGn2vN2FOWqa3mOK0u7qeO1",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 07",
+      "path": "v_4TiA3fqc8/clip_07.mp4",
+      "sha256": "db805c3ced035d91c28bbaadacb99e566130fdaa4245c72b6792f90fbfcf1ca8",
+      "size_bytes": 2104011,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1jkTXhYJWou3Aivmud5agKlfTusqzSSih",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 08",
+      "path": "v_4TiA3fqc8/clip_08.mp4",
+      "sha256": "688c3e4cac1e38a552586564e9c4470a5422ec1b7b4bd28f24f5b86f5d51da7b",
+      "size_bytes": 1915217,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1OY4rxK2ibxSQrtOooxvXVHHMuSmWntpm",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 09",
+      "path": "v_4TiA3fqc8/clip_09.mp4",
+      "sha256": "a58a22728645443e96993db839482dafaac228558455d3679fdbf83a0e4dd951",
+      "size_bytes": 1984023,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1wMpNBfRo1ixfLVPcHNoZTX12yOgonIKf",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 10",
+      "path": "v_4TiA3fqc8/clip_10.mp4",
+      "sha256": "2ff4bf23e688887a4499c62206804c5b89235ff1376058752639fb68ba1cb23a",
+      "size_bytes": 1985692,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1n35d9HPm0qqL2sjnvhrqNcDk0_yGBwdf",
+      "name": "In ESCLUSIVA Video Intervista 2009 con Al Bano a Zurigo per www.tuttoitalia.ch \u2014 clip 11",
+      "path": "v_4TiA3fqc8/clip_11.mp4",
+      "sha256": "f12be094c37836caf1a7e951bd2dcd46e3feedc642a1c4cfd5ec4effe1fa49b3",
+      "size_bytes": 1749757,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1ihkVuYrZPOlrE4yDWA-5Vr26Fid0GfD2",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 00",
+      "path": "xUj-lfx6vbo/clip_00.mp4",
+      "sha256": "36b9a7b2806fd980c9553d7932575691a7762b5ab78256a8595357d6c909abb7",
+      "size_bytes": 2005460,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1ug2_LRXL12hh_-OHzIpf-3SyB1qlBri7",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 01",
+      "path": "xUj-lfx6vbo/clip_01.mp4",
+      "sha256": "72e43b238cb5fba6c9216431a0157bd63acc89991df14a76fb779aa3df5a7a46",
+      "size_bytes": 2999907,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1YFdM6ljDNYB6a8bnE7HE-Dn323qBcV84",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 02",
+      "path": "xUj-lfx6vbo/clip_02.mp4",
+      "sha256": "968944e2e3898d1e9ae496c9e28444a88c4bca592064f962e012bc884093cccb",
+      "size_bytes": 3615068,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1Jq_Njz6obD9SRrffd35TEfOOUuQv3vSX",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 03",
+      "path": "xUj-lfx6vbo/clip_03.mp4",
+      "sha256": "83e687228e7e807e54ad69aae3dc2655081c58cf7a4d419a9ceefa962e15b837",
+      "size_bytes": 3523194,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1zBs1iIoChgdqWchcGPoqnyktiBPYr2KZ",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 04",
+      "path": "xUj-lfx6vbo/clip_04.mp4",
+      "sha256": "5da1b317103bf7c213ed807c888253699233b4ef99150003a0066660574554a2",
+      "size_bytes": 3344236,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1od996f30qEYK9Wmufyt6dUyZkZIP-h7M",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 05",
+      "path": "xUj-lfx6vbo/clip_05.mp4",
+      "sha256": "b8ca57080ac2a8cfa3bf82585a8983c7ac430ac5005c62c6dfa8a70eca609e72",
+      "size_bytes": 2951104,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1OWjoXjSBMG-VqYiRcTqqQdZ-QlkhqSz_",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 06",
+      "path": "xUj-lfx6vbo/clip_06.mp4",
+      "sha256": "f8c6fb0cfa2da04ed3585331729ada912334cf810bac4360f9482a047622cb9e",
+      "size_bytes": 3115359,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1pFHJ5LvZAF-WMENUyPOjaOzTUsApHNcH",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 07",
+      "path": "xUj-lfx6vbo/clip_07.mp4",
+      "sha256": "f384c569c741197e7ce3dd9f49f02b64b3b424dcfd44e548b1fbdcb038c4c429",
+      "size_bytes": 3183420,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "10dQ0BghW_u4FaRE1uSRLjbNYocMQSU_i",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 08",
+      "path": "xUj-lfx6vbo/clip_08.mp4",
+      "sha256": "aaad2eb74d1cd8377f61400a9481747c8bf4849cd870954696319ee13365db29",
+      "size_bytes": 3470730,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1Qn5dFpG6tAPLwsXluueeUXjoQ5BhpoTw",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 09",
+      "path": "xUj-lfx6vbo/clip_09.mp4",
+      "sha256": "100b0b4091fac10cbad3680139bdf5dfd43b346f5f43afa82be96a10559668b5",
+      "size_bytes": 3383668,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1WIxCzTCA7SrHD0JOGmYHybOUNqlvIyDG",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 10",
+      "path": "xUj-lfx6vbo/clip_10.mp4",
+      "sha256": "27a8bcc81b7036130a8e32b68774879c27dac9bdb2525e4066e11e9b22f3aa03",
+      "size_bytes": 3250613,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1veWaaYNhkjzURxsDsQn-X5MirEIaxEMh",
+      "name": "Al Bano & Romina Power - Felicit\u00e0 (Musikladen 11.03.1982) \u2014 clip 11",
+      "path": "xUj-lfx6vbo/clip_11.mp4",
+      "sha256": "1cc96844bc62012a1e9e64cfeb6d521686f3ae13cc804c5ecb983971231fc8f1",
+      "size_bytes": 3552195,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1QI1VYX14CSS0gXcbmZRjT4EKpsHlWQtX",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 00",
+      "path": "zbZ-fSBqCK4/clip_00.mp4",
+      "sha256": "6f35d395786c079be67b4f9e1e625c4a23c9d438fbc0166832a80296fc78da74",
+      "size_bytes": 1231361,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1xfGCBTNUGEMgehpVrRojHyWcFFUKDw2O",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 01",
+      "path": "zbZ-fSBqCK4/clip_01.mp4",
+      "sha256": "2a91fb6e07351f440ef5a0294d56bda4197a4849221c24ab30b2ee2802f04cb3",
+      "size_bytes": 1539046,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "18Bo01u-EzOkIMZYahPzCmpI7SSvZj9T-",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 02",
+      "path": "zbZ-fSBqCK4/clip_02.mp4",
+      "sha256": "449a41dbee39b4134e47d0e66d4220df461611e74f413e6ea613cbe2a1a4ba58",
+      "size_bytes": 1350475,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1TTNzydzzU-upt3w6mASI1gtm8VYxY7Hm",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 03",
+      "path": "zbZ-fSBqCK4/clip_03.mp4",
+      "sha256": "c41fb25f13b7057d27025c8349bb9d52b824b52474dc66fa929296cffee16a9d",
+      "size_bytes": 1352389,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1K2KNpzjoky-oNxZvJ3_6AO_xM9aE4HzU",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 04",
+      "path": "zbZ-fSBqCK4/clip_04.mp4",
+      "sha256": "6f3a71397fc4b0d4cb05b676d2f2af1ab7a94d19c92957fef544633b63a5fd7e",
+      "size_bytes": 1335836,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1-60EFjVZvvap96hHYODUoA2dYPAmciz1",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 05",
+      "path": "zbZ-fSBqCK4/clip_05.mp4",
+      "sha256": "c0decb4c0becd369f79cee7fddeb41fb2a96d9d6caf9d47eb62967fb27a456d9",
+      "size_bytes": 1458871,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1Ra4VR8BstatsfgSRb4e8zzHT1a54iF0J",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 06",
+      "path": "zbZ-fSBqCK4/clip_06.mp4",
+      "sha256": "17a669706eee07aa534571691bf2e56cb69c7f46bd522c35b37bed0680372131",
+      "size_bytes": 1379699,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1glw9Wy7DeBzFaIYBaJOYYbDuuoPzqq19",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 07",
+      "path": "zbZ-fSBqCK4/clip_07.mp4",
+      "sha256": "e8fd5224348af3a4f2080c47bd5bc3f28fac8d755f0759a2c819fe903c448e1c",
+      "size_bytes": 1263991,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1R7D0xvZjIBflePV8vcxgWOIemZfLbdWZ",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 08",
+      "path": "zbZ-fSBqCK4/clip_08.mp4",
+      "sha256": "ab3176fb047518cb6872ef29ab314b0b2809f98f229cd637e18b43795ef34e42",
+      "size_bytes": 1176887,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1dfRAxofp5GYAeRLj7k7xXEQ_VqXc1ezM",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 09",
+      "path": "zbZ-fSBqCK4/clip_09.mp4",
+      "sha256": "cd884c1a9af2773dfbcf0c938656bda459caa0541cb6202898444aa89399ea81",
+      "size_bytes": 1699849,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1AhzcfA9y-4RS2IK8ji1ELSfu2mr_KTv2",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 10",
+      "path": "zbZ-fSBqCK4/clip_10.mp4",
+      "sha256": "91faf7e5fb2d531846625c1b6f878dba743f63c05ff602a5d263bd8b7122febf",
+      "size_bytes": 1112772,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    },
+    {
+      "drive_file_id": "1l3RxhXrvFpjwLduxZt_YYXPaj1cjVzhK",
+      "name": "Al Bano & Romina Power - Sharazan (ZDF Disco 04.01.1982) \u2014 clip 11",
+      "path": "zbZ-fSBqCK4/clip_11.mp4",
+      "sha256": "e7ca83ed7187290f944745b4c16afba6c36b8cc6bff1eba16025429e4cc0c90f",
+      "size_bytes": 1012476,
+      "profile": {
+        "codec": "h264",
+        "profile": "high",
+        "level": "4.0",
+        "bframes": 0,
+        "gop": 48,
+        "fps": "24/1",
+        "pix_fmt": "yuv420p",
+        "extradata_sha256": "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
+      }
+    }
+  ]
+}

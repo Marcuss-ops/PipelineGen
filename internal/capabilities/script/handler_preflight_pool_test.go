@@ -107,6 +107,39 @@ func TestScriptPreflightRejectsStockPoolWithoutAnyCertifiedAsset(t *testing.T) {
 	}
 }
 
+// Ticket 20: every file can have a catalog row and still be unusable. The
+// remote worker refuses a non-canonical bitstream (level 4.1, 2 B-frames,
+// foreign avcC) in PUBLISHING_DOCUMENTS, so a pool of indexed-but-not-ready
+// files must be refused here, naming the files and the remedy.
+func TestScriptPreflightRejectsStockPoolOfNonAssemblyReadyFiles(t *testing.T) {
+	folders := fakePoolFolderReader{
+		names: map[string]string{"1augiasOnlyFolderId001": "De Gennaro - Gratteri"},
+		facts: map[string]StockPoolPreflightFact{
+			"1augiasOnlyFolderId001": {
+				DriveFiles:       2,
+				Certified:        0,
+				NotAssemblyReady: []string{"a.mp4 (drive-a): non assembly-ready: level=4.1 (atteso 4.0)", "b.mp4 (drive-b): non assembly-ready: b_frames=2 (atteso 0)"},
+			},
+		},
+	}
+	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, fakeStockReader{}, folders), preflightR12Payload)
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	body := rec.Body.String()
+	for _, want := range []string{
+		`"ok":false`,
+		"non assembly-ready",
+		"level=4.1 (atteso 4.0)",
+		"b_frames=2 (atteso 0)",
+		"ingest-stock-folder --folder-id 1augiasOnlyFolderId001",
+	} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("body missing %q: %s", want, body)
+		}
+	}
+}
+
 // Ticket 03: an unverifiable pool is not a green pool. The run that cost 49
 // renders had preflight ok=true while the Master bridge could not resolve the
 // chosen file, so an outage or a missing reader now refuses the submit.
