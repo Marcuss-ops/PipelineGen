@@ -30,7 +30,7 @@ contengono copie di ticket e non vanno citati.
 | 03 | [fix non distribuiti](audit-lean-20261207/03-fix-non-committati-non-distribuiti.md) | P0 | wave committata, Producer su `7bcf421c7` pulito | deploy Master 51 / Worker 57, replay, riavvio chronon3d |
 | 04 | [cache scene_analysis](audit-lean-20261207/04-cache-scene-analysis.md) | P1 | committato e attivo (`46ff765e1`; migrazione 310 applicata) | run reale con 6/6 `cache_hit` |
 | 05 | [avcC canonico](audit-lean-20261207/05-avcc-profilo-canonico-unico.md) | P1 | aperto | profilo unico alla fonte + preflight |
-| 06 | [checkpoint/resume](audit-lean-20261207/06-checkpoint-resume-per-fase.md) | P1 | aperto | attivare i flag e i checkpoint per fase |
+| 06 | [checkpoint/resume](audit-lean-20261207/06-checkpoint-resume-per-fase.md) | P1 | parziale: flag dual-write/resume attivi (`40-artifact-checkpoints.conf`); audio checkpoints già 105 in media.db | estendere ai quattro kind + kill-test |
 | 07 | [preflight dry-run](audit-lean-20261207/07-preflight-dry-run-final-job.md) | P1 | parziale; replay r12–r16: **4/5 rifiutati** (r14 chiuso il 2026-12-07, working tree); r13 è un guasto di provider | `avcC` (05) e sottocartella Drive (12); la rotta non può compilare il piano (l'asset di r12 non è nel payload) |
 | 08 | [handoff pre-audio](audit-lean-20261207/08-prepare-pre-audio-e-upload-diretto.md) | P1 | aperto | separare PREPARE e trasferire una volta |
 | 09 | [voce italiana](audit-lean-20261207/09-voce-italiana-nativa.md) | P1 | WONTFIX | voce fr-FR confermata; gate lingua resta |

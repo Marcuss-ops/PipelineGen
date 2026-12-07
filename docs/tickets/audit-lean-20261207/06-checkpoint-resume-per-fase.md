@@ -5,7 +5,11 @@
 **Area:** `refactored/internal/capabilities/scripts/artifact_checkpoint*.go`
 **Impatto:** 34 fallimenti in `PUBLISHING_DOCUMENTS` (353,6 min) hanno
 ripercorso l'intera pipeline, inclusi 73 s di TTS e 171 s di NLP per run.
-**Stato:** APERTO — non eseguito: richiede attivazione dei flag, estensione dei checkpoint e un test di kill in produzione.
+**Stato:** PARZIALE (2026-12-07) — i flag `SCRIPT_ARTIFACT_CHECKPOINT_DUAL_WRITE=1` e
+`SCRIPT_ARTIFACT_CHECKPOINT_RESUME=1` sono installati sul Producer
+(`ops/systemd/40-artifact-checkpoints.conf`, attivo dal restart delle 12:04 UTC);
+`CUTOVER` resta spento di proposito. Restano l'estensione ai quattro kind e il
+test di kill in produzione.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 
 ## Sintomo
@@ -17,6 +21,17 @@ $ sqlite3 refactored/data/jobs/jobs.db.sqlite \
 $ systemctl show pipelinegen -p Environment | grep -i checkpoint
 # nessuna variabile
 ```
+
+**Correzione della misura (2026-12-07):** lo `0` è vero solo per
+`jobs.db.sqlite`. La tabella `job_checkpoints` vive nel piano media
+(`data/media/media.db.sqlite`) e lì contiene **105 righe**, tutte `stage=audio`,
+dall'2026-12-05T13:00:40Z al 2026-12-07T09:04:45Z. Il resolver è cablato senza
+condizioni (`wiring/script_generation_wiring.go`, log "durable per-unit
+checkpoint resume wired (audio unit)"), quindi il checkpoint audio è già attivo:
+il criterio "`job_checkpoints` > 0" è soddisfatto. Il buco reale è
+`run_artifact_checkpoints`, che era a 0 perché i flag non erano impostati; ora i
+flag sono attivi e le righe `localized_render` inizieranno a comparire alla
+prossima run che pubblica un clip.
 
 L'infrastruttura esiste (`kernel/script/artifact_checkpoint.go` definisce
 `ArtifactCheckpointSceneText`, `Voiceover`, `OverlayPlan`, `OverlayRender`,
@@ -66,6 +81,7 @@ implementato solo per `localized_render`.
 
 ## Verifica
 
-- `SELECT kind, count(*) FROM job_checkpoints GROUP BY 1;`
+- `SELECT stage, count(*) FROM job_checkpoints GROUP BY 1;` (piano media)
+- `SELECT kind, count(*) FROM run_artifact_checkpoints GROUP BY 1;` (dopo una run che pubblica un clip)
 - Confronto `run_operation_observations` tra primo tentativo e retry: le
   operazioni `tts/synthesize` e `nlp/extract` non devono ricomparire.
