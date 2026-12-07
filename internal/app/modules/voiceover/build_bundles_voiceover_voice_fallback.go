@@ -18,6 +18,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"strings"
 
 	voiceover "github.com/Marcuss-ops/PipelineGen/internal/capabilities/voiceover/service"
@@ -69,6 +70,13 @@ func (p *fallbackVoiceTTSProvider) Synthesize(ctx context.Context, in voiceover.
 	out, err := p.inner.Synthesize(ctx, in)
 	if err == nil {
 		return out, nil
+	}
+	// A production run may require a specific voice. When this switch is set,
+	// preserve the primary voice's error instead of silently changing the
+	// speaker; the caller's language gate remains authoritative.
+	disableFallback := strings.TrimSpace(os.Getenv("VELOX_TTS_DISABLE_VOICE_FALLBACK"))
+	if strings.EqualFold(disableFallback, "true") || disableFallback == "1" {
+		return out, err
 	}
 	// A cancelled or expired caller context is not a voice problem: retrying
 	// with another voice would spend the same dead budget and double-count the
