@@ -6,7 +6,10 @@ da 30 clip sono decine di secondi di rete per run)
 **Area:** `clips` runtime, `script_generation` wiring, scratch dir
 **Impatto:** ~19 s per 5 clip nel job `0e9c9ef5`, in due finestre separate
 dello stesso run.
-**Stato:** IMPLEMENTATO in `cbd857251` — verifica live pendente
+**Stato:** RISOLTO — `cbd857251`, verificato live nella run `9c79a502`
+(2026-12-07 14:44–14:54Z): 7 rami `registered_local` + 6 `cas_cache` nel
+journal `canonical_materializer.materialize.done`, **zero** rami
+`drive_download` — nessuna clip scaricata due volte, nessuna riscaricata.
 **Evidenza:** `go test ./internal/platform/drive/ -run 'CanonicalAssetMaterializer' -count=1` → `ok` (2 test nuovi); `go test ./cmd/velox/ -run 'TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive' -count=1` → `ok`
 
 ## Sintomo

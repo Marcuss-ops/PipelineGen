@@ -6,7 +6,12 @@ catalogo PostgreSQL ha già)
 **Area:** `scriptpreflight` stock gate, `remote_final_job` resolve, Drive API
 **Impatto:** r17b: `handoff_resolve_ms = 17.438` con pool da 132 clip in 11
 sottocartelle; `012a213c`, che usa asset ID concreti, risolve in 430 ms.
-**Stato:** IMPLEMENTATO in `cbd857251` — verifica `handoff_resolve_ms` pendente
+**Stato:** IMPLEMENTATO in `cbd857251` — criterio `handoff_resolve_ms` **non
+provato**: la run live `9c79a502` non ha listato alcuna cartella Drive (zero
+righe `listing`/`stock` nel journal) e i suoi 28.031 ms di `handoff_resolve_ms`
+sono 7 `resolve` di `cliprender_pg_asset_resolver` (~5 s ciascuno), cioè
+catalogo PostgreSQL, non Drive. Serve una run con pool stock multi-cartella,
+possibilmente due entro il TTL di 10 minuti.
 **Evidenza:** `go test ./internal/platform/drive/ -run 'ListFilesRecursive' -count=1` → `ok` (snapshot condiviso e marker di refresh cross-process)
 
 ## Sintomo

@@ -189,13 +189,35 @@ dal template (uno per volta, confrontando il diff), e `payloadlint` deve
 rifiutare un `vN` manuale. Finché le due strade convivono, la copia a mano resta
 possibile — che è la causa del r6/r5.
 
+**Perché l'adozione non è chiusa in questo giro:** i 31 payload sono record
+storici di run già eseguite e in parte riusati come replay (r12–r16).
+Rigenerarli dal template cambierebbe i byte della prova, non il comporta-
+mento del gate: il criterio che conta (nessun `vN` nuovo scritto a mano) si
+chiude con il rifiuto di `payloadlint`, che è una modifica al linter e va
+decisa insieme all'adozione, non prima.
+
 ## Criteri di accettazione
 
 - [ ] Un video = un payload generato da template, con SHA.
 - [x] Tentativo di riusare una cartella Drive esistente → rifiuto al preflight
   con messaggio che nomina il job precedente (verificato su 5/5 payload v30
   reali; vedi «Verifica reale del gate» e il falso positivo che ne deriva).
-- [ ] Decidere la regola claim-in-corso (errore) vs claim-terminale (warning).
+- [x] Decidere la regola claim-in-corso (errore) vs claim-terminale (warning).
+  **Decisa il 2026-12-07:** claim di un job **non terminale** → 422 (il run r6
+  che scriveva nella cartella di r5 è esattamente questo caso); claim di un job
+  nei quattro stati terminali → warning che nomina il job precedente, perché
+  una cartella già consegnata non impedisce un nuovo video ma va dichiarata.
+  Lo store legge prima `job_payloads` (claim al submit) e ricade su
+  `job_results` per i job terminali, cioè il complemento esatto dei quattro
+  stati terminali usato dal predicato del preflight
+  (`internal/platform/sqlite/jobs/drive_subfolder_claim.go`,
+  `internal/app/wiring/scriptpreflight/drive_folder_gate.go`). Test:
+  `TestClaimedDriveSubfolderSeesTheRunningJob`,
+  `TestClaimedDriveSubfolderPrefersTheRunningJob`,
+  `TestClaimedDriveSubfolderFallsBackToTheDeliveredResult`,
+  `TestPreflightRealV30PayloadsPassTheDeliveryFolderGate` (5/5 v30 con
+  warning, nessun falso rosso). Commit `622e0a873` (gate) e `d8bc9476f`/
+  `5387378fd` (ledger).
 - [ ] Crescita di `ops/jobs` limitata ai payload inviati.
 
 ## Verifica

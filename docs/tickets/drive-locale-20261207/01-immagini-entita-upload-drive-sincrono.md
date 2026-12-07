@@ -6,7 +6,10 @@ byte che RenderingGen legge già da disco)
 **Area:** `vidrush` materialization → `finalization.ArtifactDrivePolicy`
 **Impatto:** 401 upload sincroni / 806,3 s / 125,7 MB nella finestra
 2026-12-05 12:59 → 2026-12-07 10:00.
-**Stato:** IMPLEMENTATO in `cbd857251` — verifica live pendente
+**Stato:** RISOLTO — `cbd857251`, verificato live nella run `9c79a502`
+(2026-12-07 14:44–14:54Z): 324 `acquire` / 314 `verify` / 307 `finalize` di
+immagini entità, **0** righe `drive_publish` su 1.709 osservazioni, 43 overlay
+saliti sull'Objectstore in 4.215 ms.
 **Evidenza:** `go test ./internal/app/modules/vidrush/ -run 'ArtifactRequireDrive|IntermediateArtifactMetadata' -count=1` → `ok`; `go build ./...` pulito
 **Relazione:** riapre di fatto la condizione dichiarata chiusa nel
 [ticket 01 del 2026-12-02](../drive-and-objectstore-cleanup-2026-12-02/01-VIDRUSH-ENTITY-IMAGES-RUNTIME-DRIVE-UPLOADS.md);

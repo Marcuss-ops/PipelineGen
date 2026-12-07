@@ -103,23 +103,42 @@ wired`.
 2. **Replay dei 60 `youtube.upload` falliti** (ticket 02) e una run
    `r17b`-like per la verifica end-to-end; il fix InstaEdit è nel Producer, ma
    l'upload è eseguito anche dal percorso Master.
-3. **Riavvio del daemon `chronon3d`** su un binario che include `9d3db8485`
-   (ticket 21): `/usr/local/bin/chronon3d_cli` ha ancora mtime
-   `2026-12-06 17:56`.
+3. ~~Riavvio del daemon `chronon3d` su un binario che include `9d3db8485`~~
+   **fatto il 2026-12-07:** `/usr/local/bin/chronon3d_cli` ha mtime
+   `2026-12-07 11:51:02Z` (successivo al commit `9d3db8485`, 09:55:37Z) e il
+   servizio è stato riavviato alle `12:57:47Z` (`NRestarts=0` da allora).
 4. **Guardia di deploy:** `/health` di ogni servizio espone `git_commit`;
    un check deve fallire se il commit atteso non è quello in esecuzione.
-5. **Push dei commit** (9 con questo file) quando richiesto: ora sono solo
-   locali.
+5. **Push dei commit:** `refactored` è a `0 3` da `origin/main`
+   (`cbd857251`, `8acd2aebe`, `9321c9904`). Il push non passa perché il gate
+   `pre-push` (`make verify-main`) verifica il **working tree**, non il commit,
+   e il tree ospita la wave concorrente in corso (vedi sotto): appena quel
+   lavoro è committato o stabilito, `git push origin main` passa con lo stesso
+   gate verde già misurato qui. `RenderingGen` è a `0 1` (`6d4badb`) e il push
+   è bloccato dall'accesso: il token in `~/.git-credentials` autentica
+   PipelineGen ma non il repo RenderingGen (GitHub risponde come credenziale
+   assente).
 
 ## Working tree residuo (non di questa wave)
 
-Dopo i commit è comparsa una wave concorrente sulla retention della cache
-semantica (`internal/platform/sqlite/retention_plans.go`,
-`internal/app/wiring/buildbundle/build_bundles_maint.go`,
-`internal/capabilities/assets/maintenance/run_cleanup.go`,
-`internal/platform/sqlite/retention_test.go`, più le note nei ticket 10 e
-PIANO). Non è stata committata qui: il suo autore la chiuderà col ticket 10.
-Per questo `git status --porcelain` in `refactored/` non è vuoto.
+Il tree non è vuoto perché un secondo agente sta completando **il ticket 05
+della wave Drive → locale** (`items[].output.delivery.drive`, decisione già presa:
+`required|optional|none`): 10 file modificati
+(`internal/capabilities/scripts/contract/model.go`,
+`internal/kernel/script/output_spec.go`,
+`internal/kernel/script/generation_validation.go`,
+`internal/capabilities/finalization/types_drive_delivery.go`,
+`internal/app/modules/script/remote_final_job_config.go`,
+`internal/capabilities/scripts/adapters/processor/artifacts/artifacts_persistence.go`,
+`internal/capabilities/scripts/builder.go`,
+`internal/capabilities/scripts/jobs/generation_handler.go`,
+`internal/capabilities/scripts/jobs/generation_single_executor.go`,
+`internal/capabilities/scripts/jobs/generation_final_job_languages.go`) più il
+nuovo `internal/kernel/script/delivery_spec.go`. Non è roba di questa wave e
+non va committata qui: la chiude il suo autore. È anche la ragione per cui
+`go vet ./...` può fallire a metà edit (visto su
+`internal/platform/jobs/local/zero_runtime_drive_budget_test.go:62`, firma di
+`artifactstore.PersistOptionsFromFlags` non ancora aggiornata).
 
 ## Criteri di accettazione
 
@@ -128,11 +147,18 @@ Per questo `git status --porcelain` in `refactored/` non è vuoto.
       `git_dirty=false`.
 - [x] Binario `pipelinegen-muscles` allineato a BrainRust `HEAD`.
 - [ ] `git status --porcelain` vuoto in `refactored/` e `BrainRust/`
-      (BrainRust sì; `refactored` ha la wave retention-cache esterna).
+      (BrainRust sì; `refactored` ha la wave `delivery_spec` di un secondo
+      agente in corso d'opera: 10 modificati + 1 nuovo, nessuno di questa
+      wave).
 - [ ] Master 51 e Worker 57 espongono lo SHA dei fix e completano una run di
       produzione con consegna Drive.
-- [ ] Daemon chronon3d riavviato su un binario che include `9d3db8485`.
+- [x] Daemon chronon3d riavviato su un binario che include `9d3db8485`:
+      binario `2026-12-07 11:51:02Z` (commit 09:55:37Z), servizio riavviato
+      alle `12:57:47Z`.
 - [ ] Replay dei 60 upload falliti concluso con esito registrato.
+- [ ] Push su `origin/main`: `refactored` `0 3`, bloccato dal gate che legge
+      il tree sporco della wave concorrente; `RenderingGen` `0 1`, bloccato
+      dal token che non ha accesso a quel repo.
 
 ## Verifica
 

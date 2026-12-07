@@ -53,19 +53,52 @@ regredire.
 
 | # | Ticket | Stato | Prova |
 |---|---|---|---|
-| 01 | immagini entità | implementato | policy `deliverables` autorevole sul flag; `go test -run 'ArtifactRequireDrive' ./internal/app/modules/vidrush/` |
-| 02 | doppio download clip | implementato | indice `drive_file_id → sha256`, un solo store e GC che tiene la cache mentre un run è vivo; `go test -run 'CanonicalAssetMaterializer' ./internal/platform/drive/` + `go test -run 'TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive' ./cmd/velox/` |
-| 03 | listing pool stock | implementato | snapshot TTL 10 min, `InvalidateStockListing` e marker su disco per l'ingest cross-process; `go test -run 'ListFilesRecursive' ./internal/platform/drive/` |
+| 01 | immagini entità | **RISOLTO** (`cbd857251` + live `9c79a502`: 0 `drive_publish`) | policy `deliverables` autorevole sul flag; `go test -run 'ArtifactRequireDrive' ./internal/app/modules/vidrush/` |
+| 02 | doppio download clip | **RISOLTO** (`cbd857251` + live `9c79a502`: 0 rami `drive_download`) | indice `drive_file_id → sha256`, un solo store e GC che tiene la cache mentre un run è vivo; `go test -run 'CanonicalAssetMaterializer' ./internal/platform/drive/` + `go test -run 'TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive' ./cmd/velox/` |
+| 03 | listing pool stock | implementato; **live non provato** (nessun listing nella run) | snapshot TTL 10 min, `InvalidateStockListing` e marker su disco per l'ingest cross-process; `go test -run 'ListFilesRecursive' ./internal/platform/drive/` |
 | 04 | clip VidRush intermediate | implementato | `artifactRequireDrive` per tutte le famiglie; `go test -run 'IntermediateArtifactMetadata' ./internal/app/modules/vidrush/` |
 | 05 | consegna finale sincrona | implementato in `c4fe57a93` | `output.delivery.drive: required\|optional\|none`; `go test -run 'DriveDelivery' ./internal/kernel/script/` + `go test -run 'FinalVideo' ./internal/capabilities/scripts/adapters/processor/artifacts/` + `go test -run 'DeliveryPlan' ./internal/app/modules/script/` |
 
-Nessuno dei cinque è `RISOLTO`: la regola di chiusura chiede anche la run
-live (0 `drive_publish`, `handoff_resolve_ms` < 1 s, un download per clip, una
-run con `delivery.drive: none` che arriva a `SUCCEEDED`), che non è stata
-fatta. Il codice di 01–04 è nel commit `cbd857251` (gate `make verify-main`
-verde) e quello di 05 in `c4fe57a93`. Tutti i criteri
-verificabili nel repository sono coperti da un test: restano le sole misure
-che richiedono una run `script.generate` sul Producer.
+Il codice di 01–04 è nel commit `cbd857251` (gate `make verify-main` verde) e
+quello di 05 in `c4fe57a93`. Tutti i criteri verificabili nel repository sono
+coperti da un test.
+
+## Evidenza live — job `9c79a502` (2026-12-07 14:44:14 → 14:54:17Z)
+
+Prima run `script.generate` eseguita da un binario che contiene `cbd857251`
+(Producer `9321c9904`, build 14:41:25Z, `git_dirty=false`): 6 scene, 43
+overlay, `SUCCEEDED` in 602,4 s, consegna Drive `delivery_status: SUCCEEDED`.
+
+| Misura | Valore | Letto da |
+|---|---|---|
+| righe `operation='drive_publish'` | **0** su 1.709 osservazioni (26 tipi) | `run_operation_observations`, run `run_1796654654739630923_49831068765d` |
+| immagini entità (acquire / verify / finalize) | 324 / 314 / 307, tutte su Objectstore | idem |
+| upload overlay `.mp4` | 43 `objectstore_upload` = 4.215 ms (su Drive sarebbero ~86 s, r17b) | idem |
+| materialize degli asset clip/background | 7 rami `registered_local` + 6 `cas_cache`, **zero** `drive_download` | journal `pipelinegen`, `canonical_materializer.materialize.done` |
+| `handoff_resolve_ms` | 28.031 ms — **non** < 1 s | `job_results.result_payload.result.remote_final_job.timing` |
+| `segment_prep` | 73 segmenti: 35 `cache` + 1 `derived` + 1 `copy` + 36 `encode`, `encode_ms` 206.134 | idem |
+| worker remoto | `download_ms` 23.711, `encode_ms` 0, `wait_ms` 44.179, 37 poll | idem |
+
+Conseguenze per ticket:
+
+- **01** — criterio 1 soddisfatto: 307 finalizzazioni di immagini entità con
+  zero `drive_publish`. È l'intera quota che il ticket attribuiva agli upload
+  di immagini (401 op / 806,3 s / 125,7 MB in tre giorni).
+- **02** — criteri 1 e 2 soddisfatti nella forma più forte: non "un solo"
+  download per clip, **nessuno**: ogni asset è stato servito dal path
+  registrato o dal CAS.
+- **03** — criterio **non provato**: la run non ha listato alcuna cartella
+  Drive (zero righe `listing`/`stock` nel journal), quindi la cache TTL non è
+  stata esercitata. I 7 `resolve` che compongono i 28 s di
+  `handoff_resolve_ms` sono `cliprender_pg_asset_resolver` (~5 s ciascuno):
+  è latenza del catalogo PostgreSQL, non del listing Drive. Serve una run con
+  un pool stock multi-cartella, meglio due entro il TTL di 10 min.
+- **05** — la run usa il default `delivery.drive: required`, quindi non prova
+  la consegna senza attesa: manca una run con `optional`/`none`.
+- **fuori wave, misurato qui**: 36/73 segmenti ancora ri-encodati per il
+  profilo decoder (`encode_ms` 206.134) — è il ticket
+  [05 dell'audit Lean](../audit-lean-20261207/05-avcc-profilo-canonico-unico.md),
+  che resta aperto con questa misura.
 
 ## Ordine consigliato
 
