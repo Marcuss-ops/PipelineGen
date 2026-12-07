@@ -130,6 +130,15 @@ stantio al confine di job.
    verifica che il dispatcher esegua **una sola** volta e che le due risposte
    coincidano.
 
+**Verifica eseguita (2026-12-07 10:14).** Binario `chronon3d_cli_tests`
+ricompilato sul commit `9d3db8485` con il tree pulito:
+`daemon socket survives a rejected render job and accepts the next one` → 1/1
+casi, 51/51 assertions. Il filtro sui casi toccati
+(`*surface contract*`, `daemon IPC*`, `daemon socket*`, `daemon attaches*`,
+`daemon admits*`, `daemon runs the deferred*`, `daemon RENDER_BATCH*`) →
+**10/10 casi, 164/164 assertions, SUCCESS**. Resta solo la verifica del
+binario live.
+
 **Cosa resta (live, non eseguibile dal checkout).** Verificare che il daemon in
 produzione stia eseguendo il binario `913f189e1` (systemd `ExecStart`/hash) e
 riavviare il servizio per caricare gate e fix; un eventuale ritorno di crash
