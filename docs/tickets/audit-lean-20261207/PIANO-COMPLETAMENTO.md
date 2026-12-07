@@ -449,7 +449,10 @@ duplicati.
       (`run_resource_*`, `monitor_enqueue_outbox`, `replay_bundles`).
 - [x] Cache persistente nel piano: `semantic_cache_entries` a 30 giorni su
       `stored_at` e piano `cache` tra i repository di manutenzione
-      (`TestDefaultRetentionOpsPrunesSemanticCache`).
+      (`TestDefaultRetentionOpsPrunesSemanticCache`,
+      `TestRunRetentionAppliesUnionPlanToCachePlane` e la variante dry-run
+      `TestRunRetentionDryRunCountsWithoutDeleting`; commit `1b66c0b99` e
+      `69f982039`).
 - [x] Le 18 tabelle vuote sono **motivate**: hanno tutte un writer vivo, un
       `DROP` romperebbe il primo run che attraversa quel percorso (o i ticket
       06/08). Vedi la tabella nel ticket 10.

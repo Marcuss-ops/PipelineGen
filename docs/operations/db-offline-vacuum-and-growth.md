@@ -79,8 +79,10 @@ Ingest misurato sui 3,14 giorni di dati presenti (2026-12-04T07:48Z →
 | `run_stage_observations` + indici | 7,5 MB | 2,4 | 7 g | 17 MB |
 | **`observability` totale** | **240 MB** | **~53** | — | **~525 MB** |
 
-**Totale a regime ≈ 4,0 GB** (oggi 806 MB con la cache). Il piano `cache` non
-ha ancora retention (vedi §7), quindi cresce lineare e non ha un a regime.
+**Totale a regime ≈ 4,0 GB** (oggi 806 MB con la cache). La tabella
+`semantic_cache_entries` ha una finestra di 30 giorni dal 2026-12-07 (vedi
+§7); le altre tabelle del piano `cache` (`overlay_render_cache_entries`,
+`vidrush_provider_cache`) restano senza retention e crescono lineari.
 
 Conseguenze operative:
 
@@ -383,20 +385,34 @@ la soglia la valuta `--check` sull'history TSV.
 
 ---
 
-## 7. Copertura mancante rilevata: `semantic_cache_entries`
+## 7. Copertura cache: `semantic_cache_entries` (chiuso 2026-12-07)
 
-Il piano `cache` **non è** tra i repository di manutenzione
-(`BuildMaintBundle` registra primary, jobs, logs) e
-`DefaultRetentionOps` non contiene `semantic_cache_entries`. L'adapter ha
-`DeleteExpired`, ma **nessun chiamante in produzione**: dopo il deploy del
-ticket 04 la tabella cresce senza limite e nessuna finestra la pota.
-La misura lo mostrerà come crescita lineare del piano `cache`.
+Il buco rilevato scrivendo questo piano — piano `cache` fuori dai repository di
+manutenzione e `semantic_cache_entries` fuori da `DefaultRetentionOps`, con
+`DeleteExpired` senza chiamanti — è stato chiuso nel codice:
 
-Fix minimo (decisione a parte, tocca wiring e test): aggiungere
-`{Table: "semantic_cache_entries", TimeColumn: "stored_at", Cutoff: now-30d}`
-al piano e registrare il piano cache tra i repo di manutenzione, oppure
-chiamare `DeleteExpired` dal cleanup. Senza questo, il “a regime” della cache
-non esiste.
+- `DefaultRetentionOps` contiene
+  `{Table: "semantic_cache_entries", TimeColumn: "stored_at", Cutoff: now-30d}`;
+  la finestra è quella della storia job, non quella della telemetria, perché
+  l'entry è un artefatto ricostruibile che vale come acceleratore di run
+  ripetute.
+- `BuildMaintBundle` registra anche `dbs.Cache` tra i repository di
+  manutenzione: il piano unione gira su **quattro** piani (primary, jobs, logs,
+  cache), le tabelle degli altri piani risultano `skipped`, non errore.
+  `TestRunRetentionAppliesUnionPlanToCachePlane` blocca la regressione: due
+  piani registrati, un solo `semantic_cache_entries` potato, e ogni altra voce
+  `table not present` sul piano cache. La variante
+  `TestRunRetentionDryRunCountsWithoutDeleting` pinna il dry-run: stessi
+  conteggi, zero cancellazioni, nessun `VACUUM`.
+
+Effetto: dopo il deploy del ticket 04, un `system.cleanup` pota la cache per
+`stored_at` e la misura `db-growth.sh --verbose` deve mostrare l'età della riga
+più vecchia ferma a 30 giorni invece di crescere.
+
+Il piano `cache` resta a rischio per le **altre** tabelle:
+`overlay_render_cache_entries` (13,1 MB) e `vidrush_provider_cache` (8,7 MB)
+non hanno TTL e non sono in `DefaultRetentionOps`. Se crescono, la leva è una
+loro finestra o il `DeleteExpired` del rispettivo store, non il `VACUUM`.
 
 ---
 

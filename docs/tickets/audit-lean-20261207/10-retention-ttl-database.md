@@ -6,9 +6,9 @@
 `refactored/data/observability/api_requests.db.sqlite`, job `system.cleanup`
 **Impatto:** `jobs.db` 333,3 MB e `api_requests.db` 248,9 MB in 73 ore;
 687 dead letter, 1.400 outbox completate, 24.437 eventi, 3.093 risultati.
-**Stato:** FATTO (2026-12-07) — retention su tutte le tabelle telemetriche, dedupe dei progress attiva, 18 tabelle vuote motivate (nessun `DROP`: hanno tutte un writer vivo). Verifica in produzione eseguita il 2026-12-07: il build attivo è **anteriore** alle modifiche, quindi il piano nuovo non gira ancora; la verifica ha trovato e chiuso un buco del piano runtime (tre tabelle coperte solo dal timer legacy). Restano deploy, `VACUUM` offline e metriche di crescita, che sono operazioni d'esercizio. Il codice è committato e pushato su `origin/main` (`f23690b83`, 2026-12-07): non è più "solo working tree", ma non è ancora il binario in esecuzione.
+**Stato:** FATTO (2026-12-07) — retention su tutte le tabelle telemetriche, dedupe dei progress attiva, 18 tabelle vuote motivate (nessun `DROP`: hanno tutte un writer vivo). Verifica in produzione eseguita il 2026-12-07: il build attivo è **anteriore** alle modifiche, quindi il piano nuovo non gira ancora; la verifica ha trovato e chiuso un buco del piano runtime (tre tabelle coperte solo dal timer legacy). Restano deploy, `VACUUM` offline e metriche di crescita, che sono operazioni d'esercizio: il piano operativo e lo strumento di misura sono pronti ([db-offline-vacuum-and-growth.md](../../operations/db-offline-vacuum-and-growth.md)), l'esecuzione no. Il codice è committato e pushato su `origin/main` (`f23690b83`, 2026-12-07): non è più "solo working tree", ma non è ancora il binario in esecuzione. La cache persistente (`semantic_cache_entries`, 30 giorni su `stored_at`) e il piano `cache` tra i repository di manutenzione sono coperti dal piano unico dal 2026-12-07.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
-**Evidenza:** `go test ./internal/platform/sqlite/ -run 'TestApplyRetentionPlan|TestDefaultRetentionOps'`, `go test ./internal/capabilities/assets/maintenance/` e `go test ./internal/platform/jobs/local/ -run ProgressCoalescer` verdi.
+**Evidenza:** `go test ./internal/platform/sqlite/ -run 'TestApplyRetentionPlan|TestDefaultRetentionOps'` (incluso `TestDefaultRetentionOpsPrunesSemanticCache`), `go test ./internal/capabilities/assets/maintenance/` e `go test ./internal/platform/jobs/local/ -run ProgressCoalescer` verdi.
 
 ## Sintomo
 
@@ -144,7 +144,9 @@ tabelle sono vuote, quindi non pesano. L'igiene vera è la retention, che ora le
 copre tutte.
 
 **Restano aperti (esercizio, non codice):** il deploy del timer `system.cleanup`
-con il piano nuovo, il `VACUUM` offline e le metriche/alert di crescita del DB.
+con il piano nuovo e l'esecuzione del `VACUUM` offline in finestra; piano,
+soglie e strumento di misura sono pronti in
+[db-offline-vacuum-and-growth.md](../../operations/db-offline-vacuum-and-growth.md).
 
 ## Verifica in produzione (2026-12-07 10:47Z) — piano nuovo non ancora attivo
 
@@ -191,6 +193,74 @@ il servizio non viene ricostruito e riavviato; dopo il restart il primo
 riportare `retention_db_0/1/2` nel risultato e 10.588 righe da
 `job_registry_metrics`.
 
+## Piano VACUUM offline e metriche di crescita (2026-12-07) — pronto, non eseguito
+
+Runbook completo: [db-offline-vacuum-and-growth.md](../../operations/db-offline-vacuum-and-growth.md).
+Strumento: `scripts/ops/db-growth.sh` (sola lettura; `--record` per
+l'history, `--check` con exit 1 sulle soglie).
+
+**Baseline misurata (11:05Z, `mode=ro`):** `media` 216,0 MB (WAL 9,8),
+`jobs` 327,3 MB (WAL 34,9), `observability` 239,9 MB (WAL 4,5), `cache`
+22,9 MB. `freelist_count` = **0 su tutti i piani principali**: il timer legacy
+ha già fatto il full `VACUUM` alle 03:33Z, quindi oggi un `VACUUM` reclamerebbe
+0,3 MB su `jobs.db`. Costo del rewrite misurato su copia: **1,68 s** per
+343 MB (`jobs`) e **1,22 s** per 251 MB (`observability`), integrità `ok` e
+parità righe esatta.
+
+**Due scoperte che il piano deve coprire:**
+
+1. `auto_vacuum=0` su tutti i piani ⇒ `PRAGMA incremental_vacuum(500)` in
+   `runDBOptimize` è un **no-op che ritorna successo**. Oggi l'unico percorso
+   che restituisce spazio al filesystem è il full `VACUUM` del timer legacy;
+   se il timer viene ritirato dopo il deploy, il freelist cresce e nessuno lo
+   reclama. Il runbook include il cambio `auto_vacuum=INCREMENTAL` come opzione
+   una-tantum (richiede comunque un `VACUUM` completo).
+2. `job_registry_metrics` contiene righe a `1970-01-01T00:00:00Z` (orologio
+   zero): la retention a 7 giorni le pota, ma falsano la metrica “riga più
+   vecchia”. `db-growth.sh` ignora i timestamp anteriori al 2000.
+
+**Modello di crescita** (rate dei 3,14 giorni presenti × finestra): a regime
+`jobs` ≈ 3,0 GB (dominato da `job_results` 1,44 GB e `job_registry_events`
+686 MB a 30 g), `media` ≈ 430 MB (82% `resource_observations` + indici, 7 g),
+`observability` ≈ 525 MB (7 g), totale ≈ **4,0 GB**. Conseguenza: la soglia di
+alert da 1 GB per `jobs.db` è **sotto il livello di regime** e suonerebbe a
+metà rampa (~giorno 15). Il piano propone di alzarla al modello o di accorciare
+le finestre, decisione dell'operatore; il criterio “< 500 MB di crescita in
+30 giorni” vale a regime, non durante la rampa.
+
+**Copertura cache chiusa (2026-12-07):** il piano `cache` non era tra i
+repository di manutenzione (`BuildMaintBundle` registrava primary, jobs, logs)
+e `DefaultRetentionOps` non conteneva `semantic_cache_entries`; `DeleteExpired`
+non aveva chiamanti, quindi dopo il deploy del ticket 04 la tabella sarebbe
+cresciuta senza limite. Ora:
+
+- `DefaultRetentionOps` include
+  `semantic_cache_entries` su `stored_at` con finestra **30 giorni** (stessa
+  finestra della storia job: la cache è ricostruibile, un'entry scaduta è un
+  miss, non un fatto perso);
+- `BuildMaintBundle` registra anche `dbs.Cache`, quindi `system.cleanup`
+  applica il piano unione ai **quattro** piani (primary, jobs, logs, cache) e
+  salta le tabelle assenti invece di fallire;
+- `TestDefaultRetentionOpsPrunesSemanticCache` pinna il comportamento: riga a
+  40 giorni cancellata su un piano che non ha né `jobs` né tabelle `run_*`,
+  entry a 20 giorni conservata.
+- `TestRunRetentionAppliesUnionPlanToCachePlane` verifica l'integrazione: due
+  piani registrati nel `Service`, il piano unione pota `semantic_cache_entries`
+  **solo** sul piano cache, riporta `table not present` per `run_observability`
+  e lascia il piano primario intatto (dove la stessa tabella è `skipped`).
+- `TestRunRetentionDryRunCountsWithoutDeleting` è la variante dry-run:
+  `DryRun=true`, `Vacuumed=false`, stesso conteggio di righe eleggibili (1 su
+  `job_registry_metrics`, 1 su `semantic_cache_entries`) e **nessuna** riga
+  cancellata su nessuno dei due piani.
+
+Evidenza: `go test ./internal/platform/sqlite/ -run 'Retention' -count=1`,
+`go test ./internal/capabilities/assets/maintenance/ -count=1` e
+`go build ./internal/app/wiring/buildbundle/` verdi. Committata in
+`1b66c0b99` (op di piano + test unitario) e `69f982039` (piano `cache` tra i
+repository di manutenzione + test di integrazione). Restano
+senza TTL le altre tabelle del piano `cache` (`overlay_render_cache_entries`,
+`vidrush_provider_cache`): decisione separata, annotata nel runbook §7.
+
 ## Criteri di accettazione
 
 - Dopo il cleanup: `dead_letter_jobs` e `outbox_events` limitati alla
@@ -198,7 +268,15 @@ riportare `retention_db_0/1/2` nel risultato e 10.588 righe da
 - [x] 18 tabelle vuote motivate, con il writer di ciascuna (nessun `DROP`).
 - [x] Nessun evento `still working` duplicato nello stesso secondo: il coalescer
   sopprime l'aggiornamento identico entro 1 s e riporta il conteggio.
-- `VACUUM` eseguito, `PRAGMA freelist_count` basso.
+- [x] Metriche di crescita strumentate (`scripts/ops/db-growth.sh`: dimensione,
+  WAL, freelist, righe per tabella, età della riga più vecchia, crescita MB/g)
+  e soglie/azioni definite; piano VACUUM offline con procedura, verifica e
+  rollback.
+- `VACUUM` eseguito in finestra quando `reclaimable ≥ 10%`, `PRAGMA
+  freelist_count` basso dopo. **Non eseguito**: oggi il freelist è 0 e non c'è
+  spazio da reclamare.
+- [x] Cache persistente coperta dalla retention: `semantic_cache_entries` a
+  30 giorni su `stored_at`, piano `cache` tra i repository di manutenzione.
 
 ## Verifica
 
@@ -206,5 +284,7 @@ riportare `retention_db_0/1/2` nel risultato e 10.588 righe da
 sqlite3 refactored/data/jobs/jobs.db.sqlite \
   "select name, (select count(*) from pragma_table_info(name)) from sqlite_master where type='table';"
 sqlite3 refactored/data/jobs/jobs.db.sqlite "pragma freelist_count;"
+scripts/ops/db-growth.sh --check          # soglie di crescita, exit 1 su breach
+scripts/ops/db-growth.sh --verbose        # righe ed età per tabella
 systemctl start system.cleanup   # o il timer equivalente
 ```
