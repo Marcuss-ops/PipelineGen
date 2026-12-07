@@ -101,6 +101,15 @@ type HandlerGenerate struct {
 	// preflightFolders resolves Drive folder names so a folder from another
 	// project can be named in a warning (r12). Optional: nil skips the check.
 	preflightFolders StockFolderPreflightReader
+	// preflightPublishing resolves a payload's channel_name against the catalog
+	// the final-job handoff delivers through, so a channel the Master blocks is
+	// named before a render is paid for. Optional: nil reports the named
+	// targets as unverified (the handoff would refuse them anyway).
+	preflightPublishing PublishingTargetPreflightReader
+	// preflightDriveFolders answers whether an output.render.drive_subfolder_name
+	// was already claimed by an earlier job on this instance. Optional: nil
+	// downgrades the uniqueness check to a warning, never to a pass.
+	preflightDriveFolders DriveSubfolderPreflightReader
 }
 
 // NewHandlerGenerate constructs the handler from the canonical deps.

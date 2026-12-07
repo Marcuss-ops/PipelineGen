@@ -805,6 +805,30 @@ func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.Ge
 		// back to master_asset_bridge for the velox-asset:// placeholder.
 		exposeFinalJobTypedSourceURLs(runtimeAssets)
 	}
+	// DRY-RUN OF THE COMPILER (ticket 07). At this point both documents the
+	// Master needs are final: the sealed, prepared plan and the runtime asset
+	// list that carries its bytes. Nothing has been serialized or submitted, so
+	// this is the last moment to refuse a plan the Master would fail in
+	// PUBLISHING_DOCUMENTS. The check reads the same validators the seal used and
+	// adds the one fact the seal cannot see: whether every plan asset is
+	// locatable and consistent in the payload beside it.
+	dryRun := DryRunFinalJobPlan(*compiledPlanObject, runtimeAssets)
+	if err := dryRun.Error(); err != nil {
+		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, err
+	}
+	if len(dryRun.Warnings) > 0 || len(dryRun.Unverified) > 0 {
+		notes := make([]string, 0, len(dryRun.Warnings)+len(dryRun.Unverified))
+		for _, warning := range dryRun.Warnings {
+			notes = append(notes, warning.String())
+		}
+		notes = append(notes, dryRun.Unverified...)
+		overlaystatus.Update(runID, func(status *overlaystatus.Status) {
+			if status.Preflight == nil {
+				status.Preflight = &overlaystatus.Preflight{Passed: true}
+			}
+			status.Preflight.Warnings = append(status.Preflight.Warnings, notes...)
+		})
+	}
 	compiledPlan, compiledPlanSHA, err := marshalFinalJobCompiledPlan(compiledPlanObject)
 	if err != nil {
 		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, err

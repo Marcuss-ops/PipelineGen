@@ -30,7 +30,6 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	module "github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver/middleware"
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/instaeditpublishing"
 	mediafinaljob "github.com/Marcuss-ops/PipelineGen/internal/platform/media/finaljob"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/rustexec"
 	ollamaadapters "github.com/Marcuss-ops/PipelineGen/internal/platform/ollama/adapters"
@@ -249,6 +248,8 @@ type scriptFlowRuntime struct {
 	preflightAssets       scriptapi.AssetPreflightReader
 	preflightStock        scriptapi.StockPreflightReader
 	preflightStockFolders scriptapi.StockFolderPreflightReader
+	preflightPublishing   scriptapi.PublishingTargetPreflightReader
+	preflightDriveFolders scriptapi.DriveSubfolderPreflightReader
 	adminToken            string
 }
 
@@ -282,6 +283,29 @@ func buildScriptFlowRuntime(cfg *config.Config, root *ComposeRoot, log *zap.Logg
 		// it can join every pool candidate to a certified catalog row before
 		// submit (tickets 50/54).
 		preflightStockFolders = scriptpreflight.NewScriptStockFoldersGate(driveFolderNamer(root), stockPoolFolderLister(root), searcher)
+	}
+
+	// A payload that selects a channel by name is delivered through the Master's
+	// catalog, so the preflight asks that same catalog whether the name resolves
+	// and whether the Master will publish to it. The gate stays unwired — and the
+	// named targets are reported unverified — when this deployment resolves names
+	// with another catalog (the InstaEdit escape hatch cannot report
+	// publishability), because a preflight reading a different view would be the
+	// divergence the Master catalog removes.
+	// A reused drive_subfolder_name is a delivery collision: the renderer
+	// creates-or-reuses the child folder, so the second run writes into the
+	// first run's delivery (r6 into r5's folder). The ledger is this instance's
+	// own stored result payloads — no Drive read, no second truth.
+	var preflightDriveFolders scriptapi.DriveSubfolderPreflightReader
+	if root.Jobs != nil && root.Jobs.Repo != nil {
+		preflightDriveFolders = scriptpreflight.NewScriptDriveSubfolderPreflightGate(root.Jobs.Repo)
+	}
+
+	var preflightPublishing scriptapi.PublishingTargetPreflightReader
+	if catalog, catalogErr := scriptwiring.MasterSocialCatalogFromEnvironment(log); catalogErr != nil {
+		log.Info("wireScriptFlow: publishing preflight catalog unavailable; channel names are not verified before delivery", zap.Error(catalogErr))
+	} else if catalog != nil {
+		preflightPublishing = scriptpreflight.NewScriptPublishingPreflightGate(catalog)
 	}
 
 	adminToken := ""
@@ -354,6 +378,8 @@ func buildScriptFlowRuntime(cfg *config.Config, root *ComposeRoot, log *zap.Logg
 		preflightAssets:       preflightAssets,
 		preflightStock:        preflightStock,
 		preflightStockFolders: preflightStockFolders,
+		preflightPublishing:   preflightPublishing,
+		preflightDriveFolders: preflightDriveFolders,
 		adminToken:            adminToken,
 	}, nil
 }
@@ -385,6 +411,8 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 	preflightAssets := runtime.preflightAssets
 	preflightStock := runtime.preflightStock
 	preflightStockFolders := runtime.preflightStockFolders
+	preflightPublishing := runtime.preflightPublishing
+	preflightDriveFolders := runtime.preflightDriveFolders
 	adminToken := runtime.adminToken
 
 	scriptDeps := scriptapi.Dependencies{
@@ -409,9 +437,11 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 		},
 		ClipsSearcher: clipsSearcher,
 		Preflight: scriptapi.PreflightDeps{
-			Assets:  preflightAssets,
-			Stock:   preflightStock,
-			Folders: preflightStockFolders,
+			Assets:       preflightAssets,
+			Stock:        preflightStock,
+			Folders:      preflightStockFolders,
+			Publishing:   preflightPublishing,
+			DriveFolders: preflightDriveFolders,
 		},
 		AdminToken:  adminToken,
 		EnabledFunc: func() bool { return scriptGenerationEnabled(cfg) },
@@ -431,22 +461,15 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 	return tryRegisterModule(registry, log, sd)
 }
 
-// newFinalJobPublishingCatalog builds the InstaEdit catalog reader the final-job
-// handoff resolves channel names with, or nil when the workspace-scoped
-// publishing credentials are not configured.
-func newFinalJobPublishingCatalog(log *zap.Logger) (*instaeditpublishing.Client, error) {
-	cfg, err := instaeditpublishing.LoadConfig()
-	if err != nil {
-		if log != nil {
-			log.Info("final_job publishing catalog unavailable: InstaEdit publishing credentials are not configured; payloads must name destination ids explicitly", zap.Error(err))
-		}
+// newFinalJobPublishingCatalog builds the catalog the final-job handoff resolves
+// channel names with. There is no second choice here on purpose: a Master-
+// orchestrated job must resolve names against the Master's own catalog, and the
+// script module owns which source that is.
+func newFinalJobPublishingCatalog(adapter *scriptwiring.RemoteFinalJobAdapter, log *zap.Logger) (scriptwiring.PublishingCatalog, error) {
+	if adapter == nil {
 		return nil, nil
 	}
-	client, err := instaeditpublishing.NewClient(cfg)
-	if err != nil {
-		return nil, fmt.Errorf("final_job publishing catalog: %w", err)
-	}
-	return client, nil
+	return adapter.PublishingCatalog(log)
 }
 
 func newRemoteFinalJobAdapter(root *ComposeRoot, tempRoot string) (*scriptwiring.RemoteFinalJobAdapter, error) {
@@ -476,11 +499,11 @@ func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, 
 		remoteFinalJob.SetRendererCapabilitySource(renderinggen.New(queueURL))
 	}
 	// Resolving a channel name to the opaque destination the Master delivers to
-	// needs the InstaEdit publishing catalog. It is optional on purpose: a
-	// deployment without publishing credentials still accepts payloads that
-	// name destination ids explicitly, and fails closed only when a payload
-	// actually asks for a name.
-	if catalog, err := newFinalJobPublishingCatalog(log); err != nil {
+	// reads the Master's unified social catalog, using the handoff's own M2M
+	// credential. The catalog is optional on purpose: a deployment that does not
+	// wire it still accepts payloads naming destination ids explicitly, and
+	// fails closed only when a payload actually asks for a name.
+	if catalog, err := newFinalJobPublishingCatalog(remoteFinalJob, log); err != nil {
 		return err
 	} else if catalog != nil {
 		remoteFinalJob.SetPublishingCatalog(catalog)

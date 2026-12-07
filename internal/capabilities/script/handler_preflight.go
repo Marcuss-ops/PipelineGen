@@ -155,13 +155,55 @@ type StockPoolPreflightReader interface {
 	PreflightStockPool(ctx context.Context, folderID string) (fact StockPoolPreflightFact, found bool, err error)
 }
 
+// PublishingTargetPreflightFact is the narrow publishing-catalog view the gate
+// reads: the opaque destination a channel name resolves to, and — when the
+// Master refuses that destination — why. It mirrors the final-job handoff's
+// resolution without importing it, so preflight and delivery can never consult
+// two different social catalogs.
+type PublishingTargetPreflightFact struct {
+	DestinationID string
+	Publishable   bool
+	BlockReason   string
+}
+
+// PublishingTargetPreflightReader resolves one channel selection against the
+// catalog the final-job handoff delivers through. An error means the selection
+// is not resolvable at all (unknown, ambiguous, wrong workspace, catalog down)
+// and carries the sentence the handoff would refuse with; a fact with
+// Publishable=false is a channel that resolves but the Master currently blocks,
+// which is a state an operator can lift and therefore a warning here.
+type PublishingTargetPreflightReader interface {
+	PreflightPublishingTarget(ctx context.Context, workspaceID int64, platform, channelName string) (fact PublishingTargetPreflightFact, err error)
+}
+
+// DriveSubfolderClaim is the local record of a Drive subfolder already used by
+// a job. The name is the only thing that ties a run to its delivery folder, so
+// two jobs sharing one name means the second run writes into the first run's
+// folder — which is exactly what happened when r6 started delivering into r5's
+// folder and r5 was deleted at 85%.
+type DriveSubfolderClaim struct {
+	JobID     string
+	Status    string
+	CreatedAt string
+}
+
+// DriveSubfolderPreflightReader answers whether a Drive subfolder name was
+// already claimed by an earlier job, from the local delivery ledger (the stored
+// result payloads). It reads no Drive state: the ledger says which names this
+// instance has already delivered into, which is the fact the preflight needs.
+type DriveSubfolderPreflightReader interface {
+	ClaimedDriveSubfolder(ctx context.Context, name string) (claim DriveSubfolderClaim, found bool, err error)
+}
+
 // PreflightDeps is the optional dependency bag for POST /preflight. A nil
 // Assets reader keeps the route mounted (contract-only) and reports
-// unverified=true; the same rule applies to Stock.
+// unverified=true; the same rule applies to Stock and Publishing.
 type PreflightDeps struct {
-	Assets  AssetPreflightReader
-	Stock   StockPreflightReader
-	Folders StockFolderPreflightReader
+	Assets       AssetPreflightReader
+	Stock        StockPreflightReader
+	Folders      StockFolderPreflightReader
+	Publishing   PublishingTargetPreflightReader
+	DriveFolders DriveSubfolderPreflightReader
 }
 
 // assetPreflightCheck is the per-clip JSON verdict.
@@ -206,6 +248,22 @@ type stockPreflightCheck struct {
 	Problems       []string `json:"problems,omitempty"`
 }
 
+// finalJobPreflightSection states, for a final_job payload, WHERE the compiled
+// plan is verified. The route cannot compile the plan: scene text comes from the
+// generator and the timeline from certified audio, both after this call. Saying
+// so explicitly keeps a green preflight from reading as "the plan is valid" —
+// the verdict that matters is produced at hand-off by the plan dry-run, before
+// any fragment is prepared or submitted.
+type finalJobPreflightSection struct {
+	// PlanDryRun is "deferred": the dry-run exists, it runs later.
+	PlanDryRun string `json:"plan_dry_run"`
+	Reason     string `json:"reason,omitempty"`
+	// Checks run at hand-off, before the Master sees the plan.
+	Checks []string `json:"checks,omitempty"`
+	// Deferred checks need facts this route does not have.
+	Deferred []string `json:"deferred,omitempty"`
+}
+
 // preflightReport is the JSON body of the route.
 type preflightReport struct {
 	OK           bool   `json:"ok"`
@@ -235,6 +293,11 @@ type preflightReport struct {
 	// was checked, the sources were not. It is explicit so a green contract can
 	// never be read as a verified catalog.
 	Unverified bool `json:"unverified,omitempty"`
+
+	// FinalJob is present only for a final_job payload and reports where the
+	// compiled plan is verified. It never turns a green contract into a plan
+	// verdict nor a plan verdict into a contract error.
+	FinalJob *finalJobPreflightSection `json:"final_job,omitempty"`
 }
 
 // PreflightRoute registers POST /preflight on the script router group.
@@ -267,6 +330,28 @@ func (h *HandlerGenerate) SetStockPreflight(reader StockPreflightReader, folders
 	h.preflightFolders = folders
 }
 
+// SetPublishingPreflight wires the social-catalog reader used by POST
+// /preflight for publishing_targets that name a channel. A nil reader is
+// reported as unverified when a payload relies on name resolution, never as a
+// verified destination.
+func (h *HandlerGenerate) SetPublishingPreflight(reader PublishingTargetPreflightReader) {
+	if h == nil {
+		return
+	}
+	h.preflightPublishing = reader
+}
+
+// SetDriveSubfolderPreflight wires the delivery-ledger reader used by POST
+// /preflight to refuse a drive_subfolder_name another job already used. A nil
+// reader degrades to a warning: the uniqueness cannot be proven, so it is never
+// reported as a pass.
+func (h *HandlerGenerate) SetDriveSubfolderPreflight(reader DriveSubfolderPreflightReader) {
+	if h == nil {
+		return
+	}
+	h.preflightDriveFolders = reader
+}
+
 // Preflight handles POST /api/script/preflight.
 func (h *HandlerGenerate) Preflight(c *gin.Context) {
 	// Same binding + validator as POST /generate: identical 400s, identical
@@ -297,6 +382,9 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	report.Clips = len(reqs)
 	h.collectPreflightAssets(ctx, reqs, &report)
 	h.collectPreflightStock(ctx, env, &report)
+	h.collectPreflightPublishing(ctx, env, &report)
+	h.collectPreflightDriveFolders(ctx, env, &report)
+	collectFinalJobPlanDryRun(env, &report)
 	collectFixedSectionWindows(env, &report)
 	collectStockSubtitleWarnings(env, &report)
 	// The submit path is the boundary where a statistically impossible
@@ -392,6 +480,37 @@ func (h *HandlerGenerate) collectPreflightAssets(ctx context.Context, reqs []scr
 	}
 }
 
+// collectFinalJobPlanDryRun publishes the boundary of the final-job verdict.
+//
+// The route validates what the payload DECLARES; the compiled plan is a product
+// of the run (scene text, overlay planning, certified audio). The dry-run itself
+// therefore lives at hand-off, where the sealed plan and its runtime assets both
+// exist and nothing has been submitted yet. This section exists so a caller
+// reading a green preflight knows which part of the promise it got, instead of
+// assuming the plan was checked.
+func collectFinalJobPlanDryRun(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil || !env.FinalJob {
+		return
+	}
+	report.FinalJob = &finalJobPreflightSection{
+		PlanDryRun: "deferred",
+		Reason: "il piano compilato esiste solo dopo il testo delle scene e l'audio certificato; " +
+			"questa rotta verifica gli ingressi che il payload dichiara, non il piano",
+		Checks: []string{
+			"ogni asset del piano presente nei runtime assets con Drive id, URL o source_uri",
+			"SHA-256 e dimensione dell'asset coerenti con il piano",
+			"finestra sorgente dentro la durata dichiarata dell'asset",
+			"copertura della griglia frame e continuità dei segmenti",
+			"binding esatto asset/segmento (ValidateFinalJobPlanBindingRules)",
+		},
+		Deferred: []string{
+			"binding degli overlay: richiede il piano overlay, prodotto dopo il testo delle scene",
+			"profilo avcC canonico sui byte: ticket 05",
+			"durata dell'audio certificato contro la timeline dichiarata: richiede il TTS",
+		},
+	}
+}
+
 // collectFixedSectionWindows compares every protected intro/outro window with
 // the clip durations the asset gate just measured. The section applies one
 // window to all of its clips, so a window longer than the shortest clip makes
@@ -452,6 +571,140 @@ func (h *HandlerGenerate) collectPreflightStock(ctx context.Context, env *script
 			report.Errors = append(report.Errors, "stock "+stockCheckLabel(check)+": "+strings.Join(check.Problems, "; "))
 		}
 	}
+}
+
+// collectPreflightPublishing resolves every publishing_target that names a
+// channel against the same catalog the final-job handoff delivers through.
+//
+// The two verdicts are deliberately different. A name that does not resolve
+// (unknown, ambiguous, wrong workspace, unreadable catalog) is an ERROR: the
+// handoff will refuse that target no matter what happens between now and
+// delivery, so a green preflight would be a lie. A name that resolves to a
+// destination the Master marks not publishable is a WARNING: the destination is
+// correct and the block (quota, reauthorisation, an inactive account) is a
+// state an operator can lift before the run, so the gate names it without
+// refusing a payload that may be perfectly intentional.
+//
+// A target that carries destination_id is authoritative and reads no catalog:
+// it is the same opaque identity the Master's planner hydrates, so a lookup
+// could only disagree with the caller.
+func (h *HandlerGenerate) collectPreflightPublishing(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil {
+		return
+	}
+	for index, target := range env.PublishingTargets {
+		if strings.TrimSpace(target.DestinationID) != "" {
+			continue
+		}
+		label := publishingTargetLabel(index, target)
+		if h.preflightPublishing == nil {
+			report.Unverified = true
+			report.Errors = append(report.Errors, label+
+				": catalogo social non collegato a questa istanza — il nome del canale non è verificabile, e il handoff rifiuta un target senza destination_id")
+			continue
+		}
+		fact, err := h.preflightPublishing.PreflightPublishingTarget(ctx, target.WorkspaceID, target.Platform, target.ChannelName)
+		if err != nil {
+			report.Errors = append(report.Errors, label+": "+err.Error())
+			continue
+		}
+		if fact.Publishable {
+			continue
+		}
+		reason := strings.TrimSpace(fact.BlockReason)
+		if reason == "" {
+			reason = "motivo non dichiarato"
+		}
+		name := strings.TrimSpace(target.ChannelName)
+		destination := strings.TrimSpace(fact.DestinationID)
+		if destination == "" {
+			report.Warnings = append(report.Warnings, fmt.Sprintf(
+				"%s: il canale %q non ha una destinazione nel catalogo Master del workspace %d (%s); il handoff non ha un piano di consegna per quel nome",
+				label, name, target.WorkspaceID, reason))
+			continue
+		}
+		report.Warnings = append(report.Warnings, fmt.Sprintf(
+			"%s: il canale %q risolve su %s ma il Master lo segna non pubblicabile (%s); il handoff rifiuterà la consegna finché il blocco resta",
+			label, name, destination, reason))
+	}
+}
+
+// collectPreflightDriveFolders refuses a delivery folder another job already
+// owns. Two jobs sharing one drive_subfolder_name is not a naming taste: the
+// renderer creates-or-reuses the child folder, so the second run writes into
+// the first run's delivery — r6 started writing into r5's folder and r5 was
+// deleted at 85%. A name that the local ledger cannot be read for is a warning
+// (uniqueness unproven), and a name already claimed is an ERROR: the ledger
+// proves the collision, so the submit must not start.
+//
+// The ledger is the stored result payloads, so it covers the window
+// job_results retention keeps (ticket 10). A folder claimed before that window
+// is not visible here; the payload still carries the folder's job identity when
+// the operator includes it in the name.
+func (h *HandlerGenerate) collectPreflightDriveFolders(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil {
+		return
+	}
+	seen := make(map[string]int)
+	for index, item := range env.Items {
+		name := strings.TrimSpace(item.Output.Render.DriveSubfolderName)
+		if name == "" {
+			continue
+		}
+		label := strings.TrimSpace(item.ID)
+		if label == "" {
+			label = fmt.Sprintf("items[%d]", index)
+		}
+		if first, duplicate := seen[name]; duplicate {
+			report.Errors = append(report.Errors, fmt.Sprintf(
+				"%s: drive_subfolder_name %q è dichiarato anche da items[%d]; due item scriverebbero nella stessa cartella Drive",
+				label, name, first))
+			continue
+		}
+		seen[name] = index
+		if h.preflightDriveFolders == nil {
+			report.Warnings = append(report.Warnings, fmt.Sprintf(
+				"%s: unicità della sottocartella Drive %q non verificabile — nessun ledger delle consegne collegato a questa istanza; se la cartella appartiene a un altro job, questo run ci scrive sopra",
+				label, name))
+			continue
+		}
+		claim, found, err := h.preflightDriveFolders.ClaimedDriveSubfolder(ctx, name)
+		if err != nil {
+			report.Warnings = append(report.Warnings, fmt.Sprintf(
+				"%s: unicità della sottocartella Drive %q non verificata — lettura del ledger fallita: %v",
+				label, name, err))
+			continue
+		}
+		if !found {
+			continue
+		}
+		owner := claim.JobID
+		if owner == "" {
+			owner = "job sconosciuto"
+		}
+		details := make([]string, 0, 2)
+		if claim.Status != "" {
+			details = append(details, claim.Status)
+		}
+		if claim.CreatedAt != "" {
+			details = append(details, claim.CreatedAt)
+		}
+		suffix := ""
+		if len(details) > 0 {
+			suffix = " (" + strings.Join(details, ", ") + ")"
+		}
+		report.Errors = append(report.Errors, fmt.Sprintf(
+			"%s: drive_subfolder_name %q è già stato usato dal job %s%s; il renderer riusa la cartella esistente, quindi questo run scriverebbe sopra una consegna precedente — scegli un nome nuovo (o includi l'id del job nel nome)",
+			label, name, owner, suffix))
+	}
+}
+
+func publishingTargetLabel(index int, target scriptpkg.PublishingTarget) string {
+	label := fmt.Sprintf("publishing_targets[%d]", index)
+	if name := strings.TrimSpace(target.ChannelName); name != "" {
+		label += " (" + name + ")"
+	}
+	return label
 }
 
 // collectStockSubtitleWarnings names the contract mismatch that made the

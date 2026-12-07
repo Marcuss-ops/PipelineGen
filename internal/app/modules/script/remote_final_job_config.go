@@ -292,7 +292,7 @@ type RemoteFinalJobAdapter struct {
 	hits       int
 	// publishingCatalog resolves channel names to opaque destinations. Nil is a
 	// valid configuration: payloads may name destinations explicitly.
-	publishingCatalog finalJobPublishingCatalog
+	publishingCatalog PublishingCatalog
 	// resolvedRunID scopes the cache to ONE run. An earlier attempt of the SAME
 	// run keeps what was already resolved; a different run (or a retry reusing
 	// this adapter) must never inherit another run's identities.
@@ -328,18 +328,19 @@ type finalJobRendererCapabilitySource interface {
 	Capabilities(context.Context) ([]string, error)
 }
 
-// finalJobPublishingCatalog maps a human channel selection to the opaque
-// destination id the Master's delivery plan resolves. The handoff owns only
-// this interface: the producer contract must not depend on a social provider's
-// SDK, and a deployment without publishing credentials can still resolve
-// targets that already carry an explicit destination_id.
-type finalJobPublishingCatalog interface {
+// PublishingCatalog maps a human channel selection to the opaque destination id
+// the Master's delivery plan resolves. The handoff owns only this interface: the
+// producer contract must not depend on a social provider's SDK, and a deployment
+// without publishing credentials can still resolve targets that already carry an
+// explicit destination_id. The source (the Master's unified catalog by default)
+// is chosen at wiring time by NewFinalJobPublishingCatalog.
+type PublishingCatalog interface {
 	ResolveDestinationID(ctx context.Context, workspaceID int64, platform, channelName string) (string, error)
 }
 
 // SetPublishingCatalog installs the catalog used to resolve channel names.
 // Without it a payload must name destinations by their opaque id.
-func (a *RemoteFinalJobAdapter) SetPublishingCatalog(catalog finalJobPublishingCatalog) {
+func (a *RemoteFinalJobAdapter) SetPublishingCatalog(catalog PublishingCatalog) {
 	if a != nil {
 		a.publishingCatalog = catalog
 	}
@@ -462,6 +463,36 @@ func (a *RemoteFinalJobAdapter) BaseURL() string {
 	return a.client.BaseURL
 }
 
+// masterHandoffCredential reads the M2M token and Master URL the final-job
+// handoff uses. It is the ONE place that knows the two spellings of the token
+// (inline secret or credentials file) and the HTTPS requirement, because the
+// catalog read and the job submit must present the same credential: a
+// deployment that lists channels with a token that cannot deliver is the
+// failure this selector removes.
+func masterHandoffCredential() (baseURL, token string, err error) {
+	token = strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_M2M_SECRET"))
+	if token == "" {
+		path := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_CREDENTIALS_FILE"))
+		if path == "" {
+			home, _ := os.UserHomeDir()
+			path = filepath.Join(home, "creator-77-master.env")
+		}
+		token, err = remotejob.ReadTokenFile(path)
+		if err != nil {
+			return "", "", err
+		}
+	}
+	baseURL = strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_MASTER_URL"))
+	if baseURL == "" {
+		baseURL = defaultFinalJobMasterURL
+	}
+	masterURL, parseErr := url.Parse(baseURL)
+	if parseErr != nil || masterURL == nil || masterURL.Scheme != "https" || masterURL.Host == "" {
+		return "", "", fmt.Errorf("remote final-job master URL must use HTTPS")
+	}
+	return baseURL, token, nil
+}
+
 func NewRemoteFinalJobAdapterFromEnvironment(media *pgmedia.MediaSearcher, stock drive.Reader, tempRoot string) (*RemoteFinalJobAdapter, error) {
 	if media == nil || stock == nil {
 		return nil, fmt.Errorf("remote final-job handoff requires the media SSOT and Drive stock reader")
@@ -469,26 +500,9 @@ func NewRemoteFinalJobAdapterFromEnvironment(media *pgmedia.MediaSearcher, stock
 	if strings.TrimSpace(os.Getenv("OBJECTSTORE_PUBLIC_URL")) == "" {
 		return nil, fmt.Errorf("remote final-job HTTPS handoff requires OBJECTSTORE_PUBLIC_URL; only stock assets may use Drive")
 	}
-	token := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_M2M_SECRET"))
-	if token == "" {
-		path := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_CREDENTIALS_FILE"))
-		if path == "" {
-			home, _ := os.UserHomeDir()
-			path = filepath.Join(home, "creator-77-master.env")
-		}
-		var err error
-		token, err = remotejob.ReadTokenFile(path)
-		if err != nil {
-			return nil, err
-		}
-	}
-	base := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_MASTER_URL"))
-	if base == "" {
-		base = defaultFinalJobMasterURL
-	}
-	masterURL, err := url.Parse(base)
-	if err != nil || masterURL == nil || masterURL.Scheme != "https" || masterURL.Host == "" {
-		return nil, fmt.Errorf("remote final-job master URL must use HTTPS")
+	base, token, err := masterHandoffCredential()
+	if err != nil {
+		return nil, err
 	}
 	budget, err := finalJobAttachBudget()
 	if err != nil {

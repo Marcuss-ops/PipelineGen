@@ -72,8 +72,8 @@ composite, so one delivery plan serves every destination. They are owned by
 | Field | Rules |
 |---|---|
 | `publishing_targets[]` | Requires `final_job: true`: the Master owns the composite, so without it nothing would be published. |
-| `publishing_targets[].destination_id` | The opaque destination id (`extdst_…`). Authoritative: no catalog lookup happens. |
-| `publishing_targets[].workspace_id` + `.channel_name` | The human selection. Resolved to a destination id through the InstaEdit publishing catalog at handoff time; a name that is unknown, inactive, unpublished, destination-less or ambiguous fails the handoff instead of guessing. |
+| `publishing_targets[].destination_id` | The opaque destination id the Master's delivery planner hydrates (`instaedit_…`). Authoritative: no catalog lookup happens. |
+| `publishing_targets[].workspace_id` + `.channel_name` | The human selection. Resolved at handoff time through the **Master's** unified social catalog (`GET /api/v1/social/channels`), the same view the direct-publish path uses; a name that is unknown, inactive, not publishable, destination-less or ambiguous fails the handoff instead of guessing. |
 | `publishing_targets[].platform` | `youtube` (or omitted). Only the platform the catalog actually serves is accepted. |
 | duplicates | Rejected before the run starts, both by destination id and by resolved channel. One destination is delivered once. |
 | `publication_metadata.title` | ≤ 100 characters. May be omitted only when `items[0].title` is set; the run title is then used. |
@@ -87,6 +87,72 @@ When both are set, the handoff builds **one** delivery plan (Drive plus one entr
 per channel) and the Master delivers each destination independently. The run
 result reports a `deliveries[]` entry per destination plus a `publication_status`
 of `published`, `partially_published`, `failed` or `pending`.
+
+### Catalog source
+
+The name→destination catalog is the Master's, not a second read of the InstaEdit
+account list: a render job must only accept a channel the Master's own delivery
+planner can route to, otherwise the payload validates and the run fails after the
+whole render. The catalog read uses the handoff's M2M credential and therefore
+needs the `social.channels.read` scope; a `403` names the missing scope instead
+of falling back to another catalog.
+
+`VELOX_FINAL_JOB_SOCIAL_CATALOG` exists only as an escape hatch for a Master that
+does not serve `GET /api/v1/social/channels` yet:
+
+| value | behaviour |
+|---|---|
+| unset, `master` | Resolve names against the Master catalog (default). |
+| `instaedit` | Resolve against the legacy InstaEdit `/api/v1/publishing/targets` view. It can accept a channel the Master later blocks; use it only while rolling out. |
+
+Without a Master M2M credential no catalog is wired at all, and every target must
+name its `destination_id` explicitly.
+
+### Preflight (`POST /api/script/preflight`)
+
+The preflight resolves every target that names `channel_name` through the same
+catalog the handoff delivers with, so a name is judged before a render is paid
+for. The two verdicts differ on purpose:
+
+| verdict | reported as | why |
+|---|---|---|
+| unknown, ambiguous, wrong `workspace_id`, unsupported `platform`, catalog unreadable | **error** (`422`) with the sentence the handoff would refuse with | the target cannot become usable before delivery, so a green preflight would be a lie |
+| channel resolves but the Master marks it not publishable (`can_publish=false`, `status` other than `active`, no destination) | **warning** naming the destination and the `block_reason` | the destination is correct and the block is a state that can be lifted; the handoff still refuses the target until it is |
+| `destination_id` only | nothing (no lookup) | the opaque id is authoritative — the planner hydrates it directly |
+| named target with no catalog wired | `unverified` (no `ok`) | the contract was checked, the catalog was not |
+
+`VELOX_FINAL_JOB_SOCIAL_CATALOG=instaedit` leaves the preflight without a
+catalog that can answer publishability: named targets are then reported
+`unverified` rather than checked against a different view.
+
+A `final_job=true` body also carries a `final_job` section. The compiled plan
+does not exist yet when this route runs (scene text comes from the generator and
+the timeline from certified audio), so the section reports the plan verdict as
+**deferred** and splits the checks into two lists: the ones the hand-off executes
+on the sealed plan before anything is submitted, and the ones that still need a
+fact this route cannot know (overlay bindings, canonical `avcC` byte profile,
+certified audio duration). A green preflight therefore means "the body is
+admissible and the inputs the payload declares were read", never "the compiled
+plan is valid".
+
+`items[].output.render.drive_subfolder_name` is checked before submit: the name
+is looked up in this instance's delivery ledger (the stored result payloads of
+finished jobs) and a name another job already used is an **error** (`422`) that
+names that job, because the renderer creates-or-reuses the child folder and the
+new run would write over the previous delivery. The same name twice in one body
+is an error for the same reason. Without a ledger the verdict is a **warning**:
+the uniqueness is unproven, never a pass. The ledger window is whatever
+`job_results` retention keeps (30 days), so a much older folder is not visible
+there.
+
+The plan dry-run itself lives at hand-off: it joins the sealed plan with the
+runtime asset list that travels beside it, reuses the seal's own validators and
+refuses the hand-off with stable codes (`MASTER_ASSET_NOT_FOUND`,
+`MASTER_ASSET_LOCATOR_MISSING`, `MASTER_ASSET_SHA_MISMATCH`,
+`MASTER_ASSET_SIZE_MISSING`, `SOURCE_WINDOW_BEYOND_ASSET`,
+`FRAME_GRID_OVERFLOW`, `MANIFEST_BINDING_NOT_EXACT`) before the payload is
+serialized or a job is submitted. Its warnings (for example a declared `copy_eligible=false`) and the
+checks it could not run are published in the run's preflight status.
 
 `channel_id` is **not** a publishing selector: it chooses the editorial profile
 (fonts, subtitles, watermark, overlay style).
