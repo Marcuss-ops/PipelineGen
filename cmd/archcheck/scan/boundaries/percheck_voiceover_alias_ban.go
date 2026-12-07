@@ -158,6 +158,7 @@ var retiredVoiceoverSkipDirs = map[string]bool{
 	"archivist":    true,
 	"docs":         true,
 	"data":         true,
+	"tmp":          true,
 }
 
 // retiredVoiceoverSkipPathPrefixes is the nested-prefix skip slice.

@@ -58,6 +58,7 @@ var assetStateShadowSkipDirs = map[string]bool{
 	"archivist":    true,
 	"docs":         true,
 	"data":         true,
+	"tmp":          true,
 }
 
 // assetStateShadowSkipPathPrefixes is the scan's own package

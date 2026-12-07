@@ -21,6 +21,12 @@ import "strings"
 
 // StandardSkipDirs is the canonical directory-basename skip set shared by
 // every asset-commit scanner.
+//
+// tmp/ is gitignored operator scratch that routinely holds whole build copies
+// of this tree (tmp/r4-build, tmp/head-build). Those copies contain the
+// package sources verbatim, so walking them reports the live tree against a
+// stale snapshot the repository does not own — and blocks every push until the
+// copy is deleted. The directory is never a source of the repository.
 var StandardSkipDirs = map[string]bool{
 	".git":         true,
 	"vendor":       true,
@@ -30,6 +36,7 @@ var StandardSkipDirs = map[string]bool{
 	"archivist":    true,
 	"docs":         true,
 	"data":         true,
+	"tmp":          true,
 }
 
 // SkipDirs returns a copy of StandardSkipDirs plus any scanner-specific

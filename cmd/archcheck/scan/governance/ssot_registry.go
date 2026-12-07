@@ -56,10 +56,13 @@ var ssotRules = []ssotRule{
 	{
 		Name:        observabilityOperationSSOTRule,
 		MatchedRule: "observability_operation_single_writer",
-		// No scope, no dir skips and //-only comments: this rule deliberately
-		// walks the whole tree exactly as the original scanner did.
-		SkipDirs:        ssotNoDirSkips,
-		CommentPrefixes: []string{"//"},
+		// No dir skips and //-only comments: this rule deliberately walks the
+		// whole tree exactly as the original scanner did. The one path it does
+		// not own is tmp/, the gitignored scratch tree that holds build
+		// copies of this repository — a stale copy is not a second writer.
+		SkipDirs:         ssotNoDirSkips,
+		SkipPathPrefixes: []string{"tmp/"},
+		CommentPrefixes:  []string{"//"},
 		Detect: func(_ any, relPath, line string) []string {
 			var notes []string
 			if strings.Contains(line, "MeasuredOperationRecorder") {

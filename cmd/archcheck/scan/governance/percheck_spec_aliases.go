@@ -97,6 +97,7 @@ var specAliasesSkipDirs = map[string]bool{
 	"node-scraper": true,
 	"examples":     true,
 	"scripts":      true,
+	"tmp":          true,
 }
 
 // specAliasesScanNote is the violation Note string. The message

@@ -87,6 +87,7 @@ var playerClientSkipDirs = map[string]bool{
 	"node-scraper": true,
 	"examples":     true,
 	"scripts":      true,
+	"tmp":          true,
 }
 
 // playerClientSkipPathPrefixes covers NESTED path prefixes

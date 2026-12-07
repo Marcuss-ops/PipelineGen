@@ -56,10 +56,16 @@ import (
 var ssotCommentPrefixes = []string{"//", "/*", "*"}
 
 // ssotStandardSkipDirs is the standard skip-dir set for the family.
+//
+// tmp/ is gitignored operator scratch that routinely holds whole build copies
+// of this tree (tmp/r4-build, tmp/head-build): walking them reports the live
+// tree's own retired symbols against a stale snapshot the repository does not
+// own.
 var ssotStandardSkipDirs = map[string]bool{
 	".git":         true,
 	"vendor":       true,
 	"node_modules": true,
+	"tmp":          true,
 }
 
 // ssotScannerSourcePrefix is the scanner's own package. Its declarations name
