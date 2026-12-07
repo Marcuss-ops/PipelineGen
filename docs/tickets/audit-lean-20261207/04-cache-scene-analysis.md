@@ -5,7 +5,7 @@
 **Area:** `refactored/internal/capabilities/scripts/incremental_coordinator.go`
 **Impatto:** 171,2 s per run su r17b (25,1% del wall), 0 cache hit su 6 scene,
 anche al sesto run con lo stesso testo verbatim.
-**Stato:** COMMITTATO E ATTIVO SUL PRODUCER (`46ff765e1`, 2026-12-07) — cache process-local + persistente cross-process, con `cache_hit`/`cache_status` per scena. Il Producer ricostruito da `main` (`d1b758a65`, avviato 12:04:45Z) ha applicato la migrazione 310 (`schema_migrations` = 310, tabella `semantic_cache_entries` presente) e il log di startup conferma `semantic cache: persistent store wired`. Resta la misura su una run reale (rerun identico con 6/6 `cache_hit`).
+**Stato:** **RISOLTO** (2026-12-07) — cache process-local + persistente cross-process, con `cache_hit`/`cache_status` per scena; rerun identico misurato alle 15:14Z: **6/6 `cache_hit` `store_hit`** (2–3 ms contro 23,2–82,7 s), `scene_analysis` 224,4 s → 146,6 s, `prepare_join` 0 ms, job `SUCCEEDED` (vedi **Misura di chiusura**, sotto). Il residuo di `scene_analysis` non è più NLP: è la latenza catalogo/`acquire` del ticket 03 di drive-locale.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 **Evidenza:** `go test -count=1 ./internal/capabilities/scripts/vidrush/ ./internal/platform/sqlite/semanticcache/ ./internal/capabilities/scripts/` verdi (incluso `TestRunner_ConcurrentRuns_IsolateVidRushWiring`, che ora pinna 3 chiamate su testo identico); migrazione 310 pinnata da `TestMigrations_307_308...`; `sqlite3 -readonly data/cache/cache.db.sqlite 'select version from schema_migrations'` → 310.
 
@@ -128,6 +128,47 @@ cache plane accetta la migrazione senza errori.
 Conclusione: in produzione **non esiste ancora** cache persistente né la
 colonna `cache_hit` popolata dallo store. Il criterio "6/6 `cache_hit`" resta
 non verificabile finché il servizio non viene ricostruito e riavviato.
+
+## Misura di chiusura (2026-12-07 15:14 → 15:22 UTC)
+
+Rerun **identico** del payload che aveva misurato 6/6 `miss`:
+`ops/jobs/generated/albano-romina-20261207-6scenes-r1.d6b9123a2914.json`
+(stessi 6 segmenti verbatim, stesso `stock_folder_id`, `force_refresh: true`).
+Il payload salvato in `job_payloads` è la forma normalizzata (`output.audio`)
+che il contratto V3 rifiuta; l'originale d'invio è il file in `ops/jobs`, ed è
+quello che è stato rilanciato con `scripts/submit-and-poll.sh`.
+
+Binario: checkout `71fca1a0c` distribuito con
+`scripts/deploy/pipelinegen_deploy.sh` (build `2026-12-07T15:12:11Z`,
+sha256 `79081c23…`, avviato `15:12:40Z`); il submit è stato rifiutato prima
+del deploy perché il Producer era ancora a `9321c9904` (drift di codice).
+
+| | Run a freddo `9c79a502` | Rerun caldo `ccfa656e` |
+|---|---|---|
+| Job / run | `job_1796654654546404603_9c79a502` / `run_1796654654739630923_49831068765d` | `job_1796656448641728090_ccfa656e` / `run_1796656448716963482_6891ce483341` |
+| Esito | SUCCEEDED, 602.419 ms | SUCCEEDED, **492.212 ms** (−110,2 s, −18,3%) |
+| `scene_analysis` | 224.409 ms | **146.646 ms** (−77,8 s) |
+| `nlp.extract` (6 scene) | 6/6 `miss`; 67.746 / 82.706 / 82.694 / 82.729 / 28.834 / 23.188 ms | **6/6 `cache_hit=1`, `cache_status=store_hit`**; 2 / 2 / 2 / 3 / 2 / 2 ms (somma 13 ms) |
+| `prepare_join` | 1 ms | **0 ms** |
+| `voiceover` | 301.210 ms | 274.525 ms |
+
+- La cache persistente non è stata riscritta: `semantic_cache_entries` resta
+  a **6 righe `ner`** (scritte alle 14:46:01Z dal run a freddo), quindi le sei
+  letture sono hit reali dallo store, non hit di memoria di processo.
+- Il report della run espone il campo per scena: in
+  `run_observability.report_json` le sei operazioni `scene_analysis/nlp/extract`
+  hanno `cache_hit: true` e `cache_status: "store_hit"`.
+- **Criterio `scene_analysis` < 2 s: NON raggiunto come stage.** I 146,6 s
+  residui non sono NLP (13 ms): nello stage restano 6 `resolve` per 54,4 s
+  (max 13,9 s) e l'attesa delle `acquire`/`verify`/`finalize` del fanout
+  (346/336/331 chiamate, 239,9 s sommati, ultima alle 15:16:35) — è la latenza
+  catalogo di [drive-locale 03](../drive-locale-20261207/03-listing-pool-stock-senza-cache.md),
+  non la cache semantica.
+- **Criterio "nessuna regressione a freddo" (< 5% overhead): non isolabile.**
+  Il run a freddo con la cache attiva è `9c79a502` (6/6 `miss`, SUCCEEDED,
+  nessun errore); manca una baseline pre-cache dello stesso payload e dello
+  stesso binario con cui separare il costo della scrittura su store.
+- **Criterio `cache_hit` nel report: raggiunto** (vedi sopra).
 
 ## Verifica
 
