@@ -1,0 +1,4340 @@
+{
+  "channel_id": "",
+  "correlation_id": "20261207-173222-48be15aca1158a62",
+  "created_at": "2026-12-07T17:32:22Z",
+  "current_attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+  "current_correlation_id": "20261207-173222-48be15aca1158a62",
+  "current_detail": "job completed successfully",
+  "current_kind": "youtube_clip.extract",
+  "current_micro_kind": "job.complete",
+  "current_parent_run_id": "",
+  "current_payload": {},
+  "current_run_id": "run_1796666330513126992_aa1048b1a64c",
+  "current_sequence": 62,
+  "current_stage": "job_completed",
+  "current_status": "completed",
+  "current_step": "SUCCEEDED",
+  "current_sub_kind": "job.complete",
+  "current_trace": {
+    "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+    "correlation_id": "20261207-173222-48be15aca1158a62",
+    "parent_run_id": "",
+    "run_id": "run_1796666330513126992_aa1048b1a64c",
+    "sequence": 62
+  },
+  "drive_file_id": "",
+  "drive_folder_id": "",
+  "drive_publication": "",
+  "drive_subfolder_name": "",
+  "error": "",
+  "events": [
+    {
+      "id": "evt_1796664742341018598_617c5f",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796666330511004801_ccce79",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796666330510196740_5b668da7",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796666330510196740_5b668da7",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_414514_1"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_414514_1"
+      },
+      "created_at": "2026-12-07T17:58:50Z"
+    },
+    {
+      "id": "evt_1796666330520299567_65d132",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_414514_1",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796666330510196740_5b668da7",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796666330510196740_5b668da7",
+          "revision": 2,
+          "worker_id": "YOutube_414514_1"
+        },
+        "revision": 2,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_414514_1"
+      },
+      "created_at": "2026-12-07T17:58:50Z"
+    },
+    {
+      "id": "evt_1796666330528837894_39894d",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-07T17:58:50Z"
+    },
+    {
+      "id": "evt_1796666844581207334_98ff41",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Downloading source sections: 1/2 blocks",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Downloading source sections: 1/2 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/2 blocks",
+        "micro_kind": "1_2",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/2 blocks",
+          "progress": 15
+        },
+        "progress": 15,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_2",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-07T18:07:24Z"
+    },
+    {
+      "id": "evt_1796666924697259734_cfa829",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Downloading source sections: 2/2 blocks",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Downloading source sections: 2/2 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 2/2 blocks",
+        "micro_kind": "2_2",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 2/2 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 4,
+        "status": "running",
+        "sub_kind": "2_2",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 4
+        }
+      },
+      "created_at": "2026-12-07T18:08:44Z"
+    },
+    {
+      "id": "evt_1796667006167978203_70a9f6",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 1/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 1/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/28 segments done",
+        "micro_kind": "1_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/28 segments done",
+          "progress": 27
+        },
+        "progress": 27,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 6,
+        "status": "running",
+        "sub_kind": "1_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 6
+        }
+      },
+      "created_at": "2026-12-07T18:10:06Z"
+    },
+    {
+      "id": "evt_1796667008465135204_d59698",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 2/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 2/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/28 segments done",
+        "micro_kind": "2_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/28 segments done",
+          "progress": 30
+        },
+        "progress": 30,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 8,
+        "status": "running",
+        "sub_kind": "2_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 8
+        }
+      },
+      "created_at": "2026-12-07T18:10:08Z"
+    },
+    {
+      "id": "evt_1796667019683606905_9e0e0d",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 3/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 3/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/28 segments done",
+        "micro_kind": "3_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/28 segments done",
+          "progress": 32
+        },
+        "progress": 32,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 10,
+        "status": "running",
+        "sub_kind": "3_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 10
+        }
+      },
+      "created_at": "2026-12-07T18:10:19Z"
+    },
+    {
+      "id": "evt_1796667027765252674_03cb94",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 4/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 4/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/28 segments done",
+        "micro_kind": "4_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/28 segments done",
+          "progress": 35
+        },
+        "progress": 35,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 12,
+        "status": "running",
+        "sub_kind": "4_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 12
+        }
+      },
+      "created_at": "2026-12-07T18:10:27Z"
+    },
+    {
+      "id": "evt_1796667112008433922_7ff7c9",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 5/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 5/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/28 segments done",
+        "micro_kind": "5_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/28 segments done",
+          "progress": 37
+        },
+        "progress": 37,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 14,
+        "status": "running",
+        "sub_kind": "5_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 14
+        }
+      },
+      "created_at": "2026-12-07T18:11:52Z"
+    },
+    {
+      "id": "evt_1796667117618146190_b34c63",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 6/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 6/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/28 segments done",
+        "micro_kind": "6_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/28 segments done",
+          "progress": 40
+        },
+        "progress": 40,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 16,
+        "status": "running",
+        "sub_kind": "6_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 16
+        }
+      },
+      "created_at": "2026-12-07T18:11:57Z"
+    },
+    {
+      "id": "evt_1796667123781883874_004487",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 7/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 7/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/28 segments done",
+        "micro_kind": "7_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/28 segments done",
+          "progress": 42
+        },
+        "progress": 42,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 18,
+        "status": "running",
+        "sub_kind": "7_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 18
+        }
+      },
+      "created_at": "2026-12-07T18:12:03Z"
+    },
+    {
+      "id": "evt_1796667131771096836_dc03db",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 8/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 8/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/28 segments done",
+        "micro_kind": "8_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/28 segments done",
+          "progress": 45
+        },
+        "progress": 45,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 20,
+        "status": "running",
+        "sub_kind": "8_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 20
+        }
+      },
+      "created_at": "2026-12-07T18:12:11Z"
+    },
+    {
+      "id": "evt_1796667179463738811_827346",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 9/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 9/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/28 segments done",
+        "micro_kind": "9_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/28 segments done",
+          "progress": 47
+        },
+        "progress": 47,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 22,
+        "status": "running",
+        "sub_kind": "9_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 22
+        }
+      },
+      "created_at": "2026-12-07T18:12:59Z"
+    },
+    {
+      "id": "evt_1796667189082612540_391548",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 10/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 10/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/28 segments done",
+        "micro_kind": "10_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/28 segments done",
+          "progress": 50
+        },
+        "progress": 50,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 24,
+        "status": "running",
+        "sub_kind": "10_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 24
+        }
+      },
+      "created_at": "2026-12-07T18:13:09Z"
+    },
+    {
+      "id": "evt_1796667190104493579_94cef7",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 11/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 11/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/28 segments done",
+        "micro_kind": "11_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/28 segments done",
+          "progress": 52
+        },
+        "progress": 52,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 26,
+        "status": "running",
+        "sub_kind": "11_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 26
+        }
+      },
+      "created_at": "2026-12-07T18:13:10Z"
+    },
+    {
+      "id": "evt_1796667198054524725_336b18",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 12/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 12/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/28 segments done",
+        "micro_kind": "12_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/28 segments done",
+          "progress": 55
+        },
+        "progress": 55,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 28,
+        "status": "running",
+        "sub_kind": "12_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 28
+        }
+      },
+      "created_at": "2026-12-07T18:13:18Z"
+    },
+    {
+      "id": "evt_1796667241104263007_eb4d6e",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 13/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 13/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/28 segments done",
+        "micro_kind": "13_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/28 segments done",
+          "progress": 57
+        },
+        "progress": 57,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 30,
+        "status": "running",
+        "sub_kind": "13_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 30
+        }
+      },
+      "created_at": "2026-12-07T18:14:01Z"
+    },
+    {
+      "id": "evt_1796667241356072003_c03d95",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 14/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 14/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/28 segments done",
+        "micro_kind": "14_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/28 segments done",
+          "progress": 60
+        },
+        "progress": 60,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 32,
+        "status": "running",
+        "sub_kind": "14_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 32
+        }
+      },
+      "created_at": "2026-12-07T18:14:01Z"
+    },
+    {
+      "id": "evt_1796667246762544431_98ff47",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 15/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 15/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/28 segments done",
+        "micro_kind": "15_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/28 segments done",
+          "progress": 62
+        },
+        "progress": 62,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 34,
+        "status": "running",
+        "sub_kind": "15_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 34
+        }
+      },
+      "created_at": "2026-12-07T18:14:06Z"
+    },
+    {
+      "id": "evt_1796667254152467696_a02aa5",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 16/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 16/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 16/28 segments done",
+        "micro_kind": "16_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 16/28 segments done",
+          "progress": 65
+        },
+        "progress": 65,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 36,
+        "status": "running",
+        "sub_kind": "16_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 36
+        }
+      },
+      "created_at": "2026-12-07T18:14:14Z"
+    },
+    {
+      "id": "evt_1796667285498624335_95579c",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 17/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 17/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 17/28 segments done",
+        "micro_kind": "17_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 17/28 segments done",
+          "progress": 67
+        },
+        "progress": 67,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 38,
+        "status": "running",
+        "sub_kind": "17_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 38
+        }
+      },
+      "created_at": "2026-12-07T18:14:45Z"
+    },
+    {
+      "id": "evt_1796667287875885102_438bec",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 18/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 18/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 18/28 segments done",
+        "micro_kind": "18_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 18/28 segments done",
+          "progress": 70
+        },
+        "progress": 70,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 40,
+        "status": "running",
+        "sub_kind": "18_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 40
+        }
+      },
+      "created_at": "2026-12-07T18:14:47Z"
+    },
+    {
+      "id": "evt_1796667293022075979_0197b9",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 19/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 19/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 19/28 segments done",
+        "micro_kind": "19_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 19/28 segments done",
+          "progress": 72
+        },
+        "progress": 72,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 42,
+        "status": "running",
+        "sub_kind": "19_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 42
+        }
+      },
+      "created_at": "2026-12-07T18:14:53Z"
+    },
+    {
+      "id": "evt_1796667297619024221_885ceb",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 20/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 20/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 20/28 segments done",
+        "micro_kind": "20_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 20/28 segments done",
+          "progress": 75
+        },
+        "progress": 75,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 44,
+        "status": "running",
+        "sub_kind": "20_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 44
+        }
+      },
+      "created_at": "2026-12-07T18:14:57Z"
+    },
+    {
+      "id": "evt_1796667336032068137_44a4a2",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 21/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 21/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 21/28 segments done",
+        "micro_kind": "21_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 21/28 segments done",
+          "progress": 77
+        },
+        "progress": 77,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 46,
+        "status": "running",
+        "sub_kind": "21_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 46
+        }
+      },
+      "created_at": "2026-12-07T18:15:36Z"
+    },
+    {
+      "id": "evt_1796667336468043753_155973",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 22/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 22/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 22/28 segments done",
+        "micro_kind": "22_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 22/28 segments done",
+          "progress": 80
+        },
+        "progress": 80,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 48,
+        "status": "running",
+        "sub_kind": "22_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 48
+        }
+      },
+      "created_at": "2026-12-07T18:15:36Z"
+    },
+    {
+      "id": "evt_1796667337174325265_23fbda",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 23/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 23/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 23/28 segments done",
+        "micro_kind": "23_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 23/28 segments done",
+          "progress": 82
+        },
+        "progress": 82,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 50,
+        "status": "running",
+        "sub_kind": "23_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 50
+        }
+      },
+      "created_at": "2026-12-07T18:15:37Z"
+    },
+    {
+      "id": "evt_1796667344790713751_844621",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 24/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 24/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 24/28 segments done",
+        "micro_kind": "24_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 24/28 segments done",
+          "progress": 85
+        },
+        "progress": 85,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 52,
+        "status": "running",
+        "sub_kind": "24_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 52
+        }
+      },
+      "created_at": "2026-12-07T18:15:44Z"
+    },
+    {
+      "id": "evt_1796667399966036311_1011c9",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 25/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 25/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 25/28 segments done",
+        "micro_kind": "25_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 25/28 segments done",
+          "progress": 87
+        },
+        "progress": 87,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 54,
+        "status": "running",
+        "sub_kind": "25_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 54
+        }
+      },
+      "created_at": "2026-12-07T18:16:39Z"
+    },
+    {
+      "id": "evt_1796667401214573147_dd50d1",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 26/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 26/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 26/28 segments done",
+        "micro_kind": "26_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 26/28 segments done",
+          "progress": 90
+        },
+        "progress": 90,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 56,
+        "status": "running",
+        "sub_kind": "26_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 56
+        }
+      },
+      "created_at": "2026-12-07T18:16:41Z"
+    },
+    {
+      "id": "evt_1796667402124986970_a00cbe",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 27/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 27/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 27/28 segments done",
+        "micro_kind": "27_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 27/28 segments done",
+          "progress": 92
+        },
+        "progress": 92,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 58,
+        "status": "running",
+        "sub_kind": "27_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 58
+        }
+      },
+      "created_at": "2026-12-07T18:16:42Z"
+    },
+    {
+      "id": "evt_1796667411733025912_519a1f",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 28/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 28/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 28/28 segments done",
+        "micro_kind": "28_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 28/28 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 60,
+        "status": "running",
+        "sub_kind": "28_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 60
+        }
+      },
+      "created_at": "2026-12-07T18:16:51Z"
+    },
+    {
+      "id": "evt_1796667411782972251_b8f557",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 61,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 61
+        }
+      },
+      "created_at": "2026-12-07T18:16:51Z"
+    },
+    {
+      "id": "evt_1796667411797704067_b2d748",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 62,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 62
+        }
+      },
+      "created_at": "2026-12-07T18:16:51Z"
+    }
+  ],
+  "final_job": false,
+  "final_video_delivered": false,
+  "id": "job_1796664742341287853_58fe239a",
+  "job": {
+    "id": "job_1796664742341287853_58fe239a",
+    "type": "youtube_clip.extract",
+    "status": "SUCCEEDED",
+    "priority": 0,
+    "payload": {
+      "destination": {
+        "create_subfolder": false,
+        "folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      "force_keyframes": false,
+      "segments": [
+        {
+          "category": "main",
+          "end": "00:30",
+          "name": "Pronostico di Charleston White su uno scontro fisico tra Vlad e Meek Mill",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "00:05",
+          "summary": "Charleston White sostiene che DJ Vlad avrebbe la meglio in un confronto fisico con Meek Mill, osservando che entrambi hanno corporatura simile ma il rapper ha una forma fisica sgraziata.",
+          "tags": [
+            "Charleston",
+            "White",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "scontro",
+            "fisico",
+            "stazza",
+            "altezza",
+            "peso"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "scontro",
+            "fisico",
+            "stazza",
+            "altezza",
+            "peso"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "01:28",
+          "name": "L'anticipo da 20 milioni di Live Nation e i concerti cancellati",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "00:30",
+          "summary": "Vlad ricostruisce l'origine della faida: l'anticipo da 20 milioni ricevuto da Live Nation, l'annullamento dei concerti fuori Philadelphia per scarse vendite e il tweet sui debitori che inventano scuse.",
+          "tags": [
+            "Meek",
+            "Mill",
+            "Live",
+            "Nation",
+            "anticipo",
+            "20",
+            "milioni",
+            "dollari",
+            "cancellazione",
+            "concerti",
+            "Philadelphia",
+            "Los",
+            "Angeles",
+            "Atlanta",
+            "Boston",
+            "Twitter",
+            "debito"
+          ],
+          "topics": [
+            "Meek",
+            "Mill",
+            "Live",
+            "Nation",
+            "anticipo",
+            "20",
+            "milioni",
+            "dollari",
+            "cancellazione",
+            "concerti",
+            "Philadelphia",
+            "Los",
+            "Angeles",
+            "Atlanta",
+            "Boston",
+            "Twitter",
+            "debito"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "02:31",
+          "name": "La minaccia di sputo, il bunny hop e la replica sulla cultura nera",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "01:38",
+          "summary": "Viene mostrato il post in cui Meek Mill minaccia di sputare in faccia a Vlad invocando la difesa della cultura nera, mentre Charleston White replica ricordando il video del bunny hop e accusando i rapper di promuovere violenza.",
+          "tags": [
+            "Meek",
+            "Mill",
+            "DJ",
+            "Vlad",
+            "Charleston",
+            "White",
+            "Twitter",
+            "minaccia",
+            "sputo",
+            "black",
+            "culture",
+            "bunny",
+            "hop",
+            "violenza",
+            "rap"
+          ],
+          "topics": [
+            "Meek",
+            "Mill",
+            "DJ",
+            "Vlad",
+            "Charleston",
+            "White",
+            "Twitter",
+            "minaccia",
+            "sputo",
+            "black",
+            "culture",
+            "bunny",
+            "hop",
+            "violenza",
+            "rap"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "03:56",
+          "name": "Il presunto scontro sfiorato all'MGM Grand di Detroit",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "03:01",
+          "summary": "Charleston White racconta un faccia a faccia avuto quattro o cinque anni fa all'MGM Grand di Detroit, quando Meek Mill avrebbe inviato un gruppo di uomini privi di gioielli per intimidirlo nella hall.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Detroit",
+            "MGM",
+            "Grand",
+            "hotel",
+            "entourage",
+            "intimidazione",
+            "Enzo",
+            "Smith"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Detroit",
+            "MGM",
+            "Grand",
+            "hotel",
+            "entourage",
+            "intimidazione",
+            "Enzo",
+            "Smith"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "05:17",
+          "name": "I precedenti con l'entourage: Quentin Miller e Safaree",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "04:18",
+          "summary": "Vlad collega l'episodio di Detroit alle aggressioni di gruppo subite da Quentin Miller in un negozio Nike a Los Angeles e da Safaree, ex compagno di Nicki Minaj.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Quentin",
+            "Miller",
+            "Drake",
+            "ghostwriting",
+            "Los",
+            "Angeles",
+            "Nike",
+            "Store",
+            "Safaree",
+            "Nicki",
+            "Minaj",
+            "aggressione",
+            "entourage"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Quentin",
+            "Miller",
+            "Drake",
+            "ghostwriting",
+            "Los",
+            "Angeles",
+            "Nike",
+            "Store",
+            "Safaree",
+            "Nicki",
+            "Minaj",
+            "aggressione",
+            "entourage"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "06:13",
+          "name": "L'intervento dei locali a Detroit e le critiche alla leadership",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "05:17",
+          "summary": "Charleston White racconta l'intervento dei suoi contatti locali a Detroit che misero in fuga il gruppo di Meek Mill e contesta il ruolo di leader di quest'ultimo richiamando l'episodio con Robert Kraft.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Detroit",
+            "soccorso",
+            "Meek",
+            "Mill",
+            "leadership",
+            "comunitaria",
+            "bunny",
+            "hop",
+            "Robert",
+            "Kraft",
+            "Capitol",
+            "Hill",
+            "riforma",
+            "leggi"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Detroit",
+            "soccorso",
+            "Meek",
+            "Mill",
+            "leadership",
+            "comunitaria",
+            "bunny",
+            "hop",
+            "Robert",
+            "Kraft",
+            "Capitol",
+            "Hill",
+            "riforma",
+            "leggi"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "07:14",
+          "name": "Il silenzio su Diddy e l'occasione sprecata sulla riforma carceraria",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "06:20",
+          "summary": "Si discute il silenzio di Meek Mill sulle vicende di Diddy e il mancato impegno concreto per la riforma della giustizia nonostante il sostegno ricevuto da Robert Kraft e Michael Rubin.",
+          "tags": [
+            "Charleston",
+            "White",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Diddy",
+            "Sean",
+            "Combs",
+            "Robert",
+            "Kraft",
+            "Michael",
+            "Rubin",
+            "riforma",
+            "giustizia",
+            "carcere",
+            "Philadelphia"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Diddy",
+            "Sean",
+            "Combs",
+            "Robert",
+            "Kraft",
+            "Michael",
+            "Rubin",
+            "riforma",
+            "giustizia",
+            "carcere",
+            "Philadelphia"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "08:02",
+          "name": "L'assenza di iniziative a Philadelphia e la mancanza di responsabilità",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "07:14",
+          "summary": "Charleston White cita la collaborazione con Big Reed a Philadelphia per denunciare l'assenza di programmi giovanili creati da Meek Mill, mentre Vlad critica la sua totale mancanza di responsabilità.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Big",
+            "Reed",
+            "Philadelphia",
+            "programmi",
+            "giovanili",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "mancanza",
+            "responsabilità"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Big",
+            "Reed",
+            "Philadelphia",
+            "programmi",
+            "giovanili",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "mancanza",
+            "responsabilità"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "09:04",
+          "name": "L'assist sprecato con Michael Rubin e il caso delle armi su Clubhouse",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "08:11",
+          "summary": "Charleston White sottolinea come Meek Mill abbia sprecato l'assist ricevuto da Robert Kraft e Michael Rubin, mentre Vlad ricorda la polemica su Clubhouse con DJ Akademiks sulle foto con armi durante la libertà vigilata.",
+          "tags": [
+            "Charleston",
+            "White",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Robert",
+            "Kraft",
+            "Michael",
+            "Rubin",
+            "riforma",
+            "penale",
+            "Akademiks",
+            "Clubhouse",
+            "armi",
+            "libertà",
+            "vigilata",
+            "parole"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Robert",
+            "Kraft",
+            "Michael",
+            "Rubin",
+            "riforma",
+            "penale",
+            "Akademiks",
+            "Clubhouse",
+            "armi",
+            "libertà",
+            "vigilata",
+            "parole"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "00:25",
+          "hook": "Charleston White afferma senza esitazioni che DJ Vlad batterebbe Meek Mill in uno scontro fisico perché hanno la stessa stazza ma Meek ha una corporatura sgraziata.",
+          "name": "Hook: Charleston White scommette su Vlad contro Meek Mill",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "00:11",
+          "summary": "Charleston White afferma senza esitazioni che DJ Vlad batterebbe Meek Mill in uno scontro fisico perché hanno la stessa stazza ma Meek ha una corporatura sgraziata.",
+          "tags": [
+            "Charleston",
+            "White",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "pronostico",
+            "scontro",
+            "fisico"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "pronostico",
+            "scontro",
+            "fisico"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "01:28",
+          "hook": "Vlad legge la stoccata pubblicata su Twitter sui debitori che inventano scuse pur di non restituire i soldi ricevuti.",
+          "name": "Hook: Il tweet sui debitori che inventano scuse",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "01:14",
+          "summary": "Vlad legge la stoccata pubblicata su Twitter sui debitori che inventano scuse pur di non restituire i soldi ricevuti.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Twitter",
+            "prestito",
+            "denaro",
+            "debito"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Twitter",
+            "prestito",
+            "denaro",
+            "debito"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "02:07",
+          "hook": "Viene mostrata la minaccia diretta di Meek Mill di sputare in faccia a Vlad per aver scherzato sulla cultura nera.",
+          "name": "Hook: La minaccia di sputare in faccia a Vlad",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "01:52",
+          "summary": "Viene mostrata la minaccia diretta di Meek Mill di sputare in faccia a Vlad per aver scherzato sulla cultura nera.",
+          "tags": [
+            "Meek",
+            "Mill",
+            "DJ",
+            "Vlad",
+            "minaccia",
+            "sputo",
+            "black",
+            "culture"
+          ],
+          "topics": [
+            "Meek",
+            "Mill",
+            "DJ",
+            "Vlad",
+            "minaccia",
+            "sputo",
+            "black",
+            "culture"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "02:22",
+          "hook": "Charleston White smonta l'indignazione di Meek Mill ricordando quando fu filmato mentre faceva il bunny hop su un letto.",
+          "name": "Hook: La frecciata sul video del bunny hop",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "02:13",
+          "summary": "Charleston White smonta l'indignazione di Meek Mill ricordando quando fu filmato mentre faceva il bunny hop su un letto.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "bunny",
+            "hop",
+            "letto"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "bunny",
+            "hop",
+            "letto"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "03:13",
+          "hook": "Charleston White introduce l'aneddoto inedito sul faccia a faccia avuto con Meek Mill all'MGM Grand di Detroit.",
+          "name": "Hook: L'incontro teso all'MGM Grand di Detroit",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "03:01",
+          "summary": "Charleston White introduce l'aneddoto inedito sul faccia a faccia avuto con Meek Mill all'MGM Grand di Detroit.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Detroit",
+            "MGM",
+            "Grand"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Detroit",
+            "MGM",
+            "Grand"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "03:56",
+          "hook": "Descrizione diretta della squadra d'assalto senza gioielli mandata avanti con i pugni stretti nella hall dell'hotel.",
+          "name": "Hook: La squadra d'assalto senza gioielli",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "03:44",
+          "summary": "Descrizione diretta della squadra d'assalto senza gioielli mandata avanti con i pugni stretti nella hall dell'hotel.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "entourage",
+            "Detroit",
+            "hotel"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "entourage",
+            "Detroit",
+            "hotel"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "05:52",
+          "hook": "Charleston White dichiara che gli uomini di Meek Mill si aprirono come il Mar Rosso e che nessun afroamericano lo considera un leader.",
+          "name": "Hook: Si aprirono come il Mar Rosso",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "05:37",
+          "summary": "Charleston White dichiara che gli uomini di Meek Mill si aprirono come il Mar Rosso e che nessun afroamericano lo considera un leader.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Detroit",
+            "Mar",
+            "Rosso",
+            "leadership"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Detroit",
+            "Mar",
+            "Rosso",
+            "leadership"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "06:35",
+          "hook": "Attacco frontale sull'ipocrisia di invocare la difesa della comunità nera restando in silenzio su ciò che ha fatto Diddy.",
+          "name": "Hook: Il silenzio di Meek Mill su Diddy",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "06:20",
+          "summary": "Attacco frontale sull'ipocrisia di invocare la difesa della comunità nera restando in silenzio su ciò che ha fatto Diddy.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Diddy",
+            "silenzio",
+            "comunità",
+            "nera"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Diddy",
+            "silenzio",
+            "comunità",
+            "nera"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "08:57",
+          "hook": "Vlad ricorda quando Meek Mill accusò DJ Akademiks di essere irresponsabile per aver ripubblicato sue foto con armi mentre era in libertà vigilata.",
+          "name": "Hook: La polemica sulle foto con armi durante la libertà vigilata",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "08:42",
+          "summary": "Vlad ricorda quando Meek Mill accusò DJ Akademiks di essere irresponsabile per aver ripubblicato sue foto con armi mentre era in libertà vigilata.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Akademiks",
+            "armi",
+            "parole",
+            "libertà",
+            "vigilata"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Akademiks",
+            "armi",
+            "parole",
+            "libertà",
+            "vigilata"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "00:25",
+          "name": "Giudizio sulla corporatura di Meek Mill",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "00:15",
+          "summary": "Charleston White paragona la propria stazza a quella di Meek Mill definendo la sua corporatura bizzarra.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "corporatura",
+            "peso",
+            "altezza"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "corporatura",
+            "peso",
+            "altezza"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "01:38",
+          "name": "Richiamo sarcastico al bunny hop",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "01:28",
+          "summary": "Richiamo sarcastico all'episodio del bunny hop prima di mostrare la minaccia pubblicata su Twitter.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "bunny",
+            "hop",
+            "Twitter"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "bunny",
+            "hop",
+            "Twitter"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "03:01",
+          "name": "Accusa di ipocrisia culturale",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "02:45",
+          "summary": "Accusa diretta di ipocrisia culturale rivolta ai rapper che invocano la difesa della comunità dopo aver promosso comportamenti distruttivi.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "cultura",
+            "nera",
+            "degenerazione",
+            "comunità"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "cultura",
+            "nera",
+            "degenerazione",
+            "comunità"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "03:49",
+          "name": "Il dettaglio dei gioielli mancanti",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "03:44",
+          "summary": "Dettaglio rivelatore sul codice di strada: i membri dell'entourage mandati avanti erano gli unici a non indossare gioielli.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "entourage",
+            "gioielli",
+            "strategia",
+            "strada"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "entourage",
+            "gioielli",
+            "strategia",
+            "strada"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "05:42",
+          "name": "La metafora del Mar Rosso",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "05:37",
+          "summary": "Sentenza lapidaria sull'episodio di Detroit in cui la folla si aprì lasciando campo libero ai suoi difensori.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Detroit",
+            "Mar",
+            "Rosso",
+            "codardia"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Detroit",
+            "Mar",
+            "Rosso",
+            "codardia"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "06:13",
+          "name": "Confronto sull'attivismo a Capitol Hill",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "06:02",
+          "summary": "Rivendicazione del proprio impegno legislativo a Capitol Hill contrapposto al salvataggio mediatico ottenuto da Meek Mill.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Capitol",
+            "Hill",
+            "riforma",
+            "leggi",
+            "elicottero",
+            "Meek",
+            "Mill"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Capitol",
+            "Hill",
+            "riforma",
+            "leggi",
+            "elicottero",
+            "Meek",
+            "Mill"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "07:41",
+          "name": "Nessun programma giovanile a Philadelphia",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "07:28",
+          "summary": "Critica secca sul ritorno a Philadelphia senza aver avviato alcun doposcuola o programma per i giovani.",
+          "tags": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Philadelphia",
+            "doposcuola",
+            "programmi",
+            "giovanili"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "Meek",
+            "Mill",
+            "Philadelphia",
+            "doposcuola",
+            "programmi",
+            "giovanili"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "08:02",
+          "name": "Quattro giorni a incolpare gli altri",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "07:41",
+          "summary": "Osservazione tagliente sulla mancanza di responsabilità personale dopo quattro giorni passati a incolpare chiunque altro.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "responsabilità",
+            "personale",
+            "polemica"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "responsabilità",
+            "personale",
+            "polemica"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "08:36",
+          "name": "Voleva solo uscire dai guai",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "08:30",
+          "summary": "Stoccata finale sul reale interesse di Meek Mill per la riforma carceraria: voleva soltanto uscire dai guai.",
+          "tags": [
+            "Charleston",
+            "White",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "riforma",
+            "carceraria",
+            "opportunismo"
+          ],
+          "topics": [
+            "Charleston",
+            "White",
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "riforma",
+            "carceraria",
+            "opportunismo"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "09:04",
+          "name": "Incolpare chi segnala i propri reati",
+          "source_title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+          "start": "08:57",
+          "summary": "Chiusura di Vlad sull'assurdità di prendersela con chi condivide online i propri comportamenti illegali.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "reati",
+            "social",
+            "media",
+            "responsabilità"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "reati",
+            "social",
+            "media",
+            "responsabilità"
+          ]
+        }
+      ],
+      "url": "https://www.youtube.com/watch?v=nJEvj5lXRzw"
+    },
+    "result": {
+      "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO",
+      "drive_folder_path": "",
+      "folder": null,
+      "items": [
+        {
+          "id": "yt_nJEvj5lXRzw_5_30_v1",
+          "name": "Pronostico di Charleston White su uno scontro fisico tra Vlad e Meek Mill",
+          "start": "00:05",
+          "end": "00:30",
+          "start_seconds": 5,
+          "end_seconds": 30,
+          "duration_seconds": 25,
+          "filename": "yt_nJEvj5lXRzw_5_30_v1_pronostico-di-charleston-white-su-uno-sc.mp4",
+          "content_sha256": "213525fe1d4892f64d63079ab338a4ac20b6533d2cb957b15c07769018e3ff63",
+          "size_bytes": 5639867,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_5_30_v1_pronostico-di-charleston-white-su-uno-sc.mp4",
+          "drive_link": "https://drive.google.com/file/d/14mQguV4Ot-OjBw6Ybym1ZzbpH4xxnbmv/view?usp=drivesdk",
+          "drive_file_id": "14mQguV4Ot-OjBw6Ybym1ZzbpH4xxnbmv",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_30_88_v1",
+          "name": "L anticipo da 20 milioni di Live Nation e i concerti cancellati",
+          "start": "00:30",
+          "end": "01:28",
+          "start_seconds": 30,
+          "end_seconds": 88,
+          "duration_seconds": 58,
+          "filename": "yt_nJEvj5lXRzw_30_88_v1_l-anticipo-da-20-milioni-di-live-nation.mp4",
+          "content_sha256": "ee3ad7e85d6da6f2d8700419f718c0b11505b75f1ee2636deddc740e7303ecd5",
+          "size_bytes": 10623586,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_30_88_v1_l-anticipo-da-20-milioni-di-live-nation.mp4",
+          "drive_link": "https://drive.google.com/file/d/1FXlN-CgzxibrNQ3ML8urhJnKWaDWDUhk/view?usp=drivesdk",
+          "drive_file_id": "1FXlN-CgzxibrNQ3ML8urhJnKWaDWDUhk",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_98_151_v1",
+          "name": "La minaccia di sputo il bunny hop e la replica sulla cultura nera",
+          "start": "01:38",
+          "end": "02:31",
+          "start_seconds": 98,
+          "end_seconds": 151,
+          "duration_seconds": 53,
+          "filename": "yt_nJEvj5lXRzw_98_151_v1_la-minaccia-di-sputo-il-bunny-hop-e-la-r.mp4",
+          "content_sha256": "61c2d41ac2aed90bd0c8875b62e0534ed94f55b35dc18d83cbd4c28861d46217",
+          "size_bytes": 10121368,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_98_151_v1_la-minaccia-di-sputo-il-bunny-hop-e-la-r.mp4",
+          "drive_link": "https://drive.google.com/file/d/16eMomX7TO9AEmYBFfkuwW6BsoSx_zax8/view?usp=drivesdk",
+          "drive_file_id": "16eMomX7TO9AEmYBFfkuwW6BsoSx_zax8",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_181_236_v1",
+          "name": "Il presunto scontro sfiorato all MGM Grand di Detroit",
+          "start": "03:01",
+          "end": "03:56",
+          "start_seconds": 181,
+          "end_seconds": 236,
+          "duration_seconds": 55,
+          "filename": "yt_nJEvj5lXRzw_181_236_v1_il-presunto-scontro-sfiorato-all-mgm-gra.mp4",
+          "content_sha256": "3e2d45eaffc9ee88c6c733ea226dcc420f5ac50662cabc7d32937156f00e51f1",
+          "size_bytes": 12487665,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_181_236_v1_il-presunto-scontro-sfiorato-all-mgm-gra.mp4",
+          "drive_link": "https://drive.google.com/file/d/1GkwgO22DFnLSaO3HwKEXoi4HQu_9zlgb/view?usp=drivesdk",
+          "drive_file_id": "1GkwgO22DFnLSaO3HwKEXoi4HQu_9zlgb",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_258_317_v1",
+          "name": "I precedenti con l entourage Quentin Miller e Safaree",
+          "start": "04:18",
+          "end": "05:17",
+          "start_seconds": 258,
+          "end_seconds": 317,
+          "duration_seconds": 59,
+          "filename": "yt_nJEvj5lXRzw_258_317_v1_i-precedenti-con-l-entourage-quentin-mil.mp4",
+          "content_sha256": "c14b996d86eb17ddae4d8e7791fd6414f9d464f2d9b3ede2fb07158a8343f938",
+          "size_bytes": 9870331,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_258_317_v1_i-precedenti-con-l-entourage-quentin-mil.mp4",
+          "drive_link": "https://drive.google.com/file/d/1Dsmi0wrdYCESCMZvdwfloKKjmY8RNUAe/view?usp=drivesdk",
+          "drive_file_id": "1Dsmi0wrdYCESCMZvdwfloKKjmY8RNUAe",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_317_373_v1",
+          "name": "L intervento dei locali a Detroit e le critiche alla leadership",
+          "start": "05:17",
+          "end": "06:13",
+          "start_seconds": 317,
+          "end_seconds": 373,
+          "duration_seconds": 56,
+          "filename": "yt_nJEvj5lXRzw_317_373_v1_l-intervento-dei-locali-a-detroit-e-le-c.mp4",
+          "content_sha256": "7befdbc7d13f06f964d81b684bcb6f2496d9f6f60fb85203c3518537b863f4a9",
+          "size_bytes": 14141552,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_317_373_v1_l-intervento-dei-locali-a-detroit-e-le-c.mp4",
+          "drive_link": "https://drive.google.com/file/d/1m5V7ZktZ1WK41FoowHWB4A9bmQtJb7ae/view?usp=drivesdk",
+          "drive_file_id": "1m5V7ZktZ1WK41FoowHWB4A9bmQtJb7ae",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_380_434_v1",
+          "name": "Il silenzio su Diddy e l occasione sprecata sulla riforma carceraria",
+          "start": "06:20",
+          "end": "07:14",
+          "start_seconds": 380,
+          "end_seconds": 434,
+          "duration_seconds": 54,
+          "filename": "yt_nJEvj5lXRzw_380_434_v1_il-silenzio-su-diddy-e-l-occasione-sprec.mp4",
+          "content_sha256": "95e6825ed19139e13de69d64cd5566dce38a10035d595c577a6732d9d3bcca6c",
+          "size_bytes": 10197846,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_380_434_v1_il-silenzio-su-diddy-e-l-occasione-sprec.mp4",
+          "drive_link": "https://drive.google.com/file/d/1v4aUFU8MF3dVu2ZFKVWYfwF132kv_5SJ/view?usp=drivesdk",
+          "drive_file_id": "1v4aUFU8MF3dVu2ZFKVWYfwF132kv_5SJ",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_434_482_v1",
+          "name": "L assenza di iniziative a Philadelphia e la mancanza di responsabilità",
+          "start": "07:14",
+          "end": "08:02",
+          "start_seconds": 434,
+          "end_seconds": 482,
+          "duration_seconds": 48,
+          "filename": "yt_nJEvj5lXRzw_434_482_v1_l-assenza-di-iniziative-a-philadelphia-e.mp4",
+          "content_sha256": "ad257387556e5350fecd5a28b66748e6e2eead3ba578e8467e39e4440e95c7c9",
+          "size_bytes": 10500824,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_434_482_v1_l-assenza-di-iniziative-a-philadelphia-e.mp4",
+          "drive_link": "https://drive.google.com/file/d/177xVT5ft2h7el55YvTGqbk3iwcIyNFzL/view?usp=drivesdk",
+          "drive_file_id": "177xVT5ft2h7el55YvTGqbk3iwcIyNFzL",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_491_544_v1",
+          "name": "L assist sprecato con Michael Rubin e il caso delle armi su Clubhouse",
+          "start": "08:11",
+          "end": "09:04",
+          "start_seconds": 491,
+          "end_seconds": 544,
+          "duration_seconds": 53,
+          "filename": "yt_nJEvj5lXRzw_491_544_v1_l-assist-sprecato-con-michael-rubin-e-il.mp4",
+          "content_sha256": "76555369519b662c9be40165ef667b2fc1d4e6ae28105fd9d524190706e1eda9",
+          "size_bytes": 9690896,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_491_544_v1_l-assist-sprecato-con-michael-rubin-e-il.mp4",
+          "drive_link": "https://drive.google.com/file/d/1m82HTiulvVyoh-AjKRqvYsGagUhgTf-h/view?usp=drivesdk",
+          "drive_file_id": "1m82HTiulvVyoh-AjKRqvYsGagUhgTf-h",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_11_25_v1",
+          "name": "Hook Charleston White scommette su Vlad contro Meek Mill",
+          "start": "00:11",
+          "end": "00:25",
+          "start_seconds": 11,
+          "end_seconds": 25,
+          "duration_seconds": 14,
+          "filename": "yt_nJEvj5lXRzw_11_25_v1_hook-charleston-white-scommette-su-vlad.mp4",
+          "content_sha256": "c7ecb4fb0e208f8761ddcdcf5cae4624d1123e8c28c7b016db19a7f3787c353d",
+          "size_bytes": 2858761,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_11_25_v1_hook-charleston-white-scommette-su-vlad.mp4",
+          "drive_link": "https://drive.google.com/file/d/1zmHJMtkYpiTFtD22OS95qju6CzJSOved/view?usp=drivesdk",
+          "drive_file_id": "1zmHJMtkYpiTFtD22OS95qju6CzJSOved",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_74_88_v1",
+          "name": "Hook Il tweet sui debitori che inventano scuse",
+          "start": "01:14",
+          "end": "01:28",
+          "start_seconds": 74,
+          "end_seconds": 88,
+          "duration_seconds": 14,
+          "filename": "yt_nJEvj5lXRzw_74_88_v1_hook-il-tweet-sui-debitori-che-inventano.mp4",
+          "content_sha256": "9d41068b255aadc28bede70ba3d73cadedf4b112345df719992bb637404a7630",
+          "size_bytes": 3049957,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_74_88_v1_hook-il-tweet-sui-debitori-che-inventano.mp4",
+          "drive_link": "https://drive.google.com/file/d/1Kd_2NIPtrp4duqmw4eoNBlVaDM7-vuqb/view?usp=drivesdk",
+          "drive_file_id": "1Kd_2NIPtrp4duqmw4eoNBlVaDM7-vuqb",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_112_127_v1",
+          "name": "Hook La minaccia di sputare in faccia a Vlad",
+          "start": "01:52",
+          "end": "02:07",
+          "start_seconds": 112,
+          "end_seconds": 127,
+          "duration_seconds": 15,
+          "filename": "yt_nJEvj5lXRzw_112_127_v1_hook-la-minaccia-di-sputare-in-faccia-a.mp4",
+          "content_sha256": "ba0efd3efc4a408eccc1e0b6a0f93c8c2d92a2a43285bf92f98b808346180fef",
+          "size_bytes": 3159896,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_112_127_v1_hook-la-minaccia-di-sputare-in-faccia-a.mp4",
+          "drive_link": "https://drive.google.com/file/d/1tUbBT2oa-HVLvY12_BuODQbxB7GrQ_wX/view?usp=drivesdk",
+          "drive_file_id": "1tUbBT2oa-HVLvY12_BuODQbxB7GrQ_wX",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_133_142_v1",
+          "name": "Hook La frecciata sul video del bunny hop",
+          "start": "02:13",
+          "end": "02:22",
+          "start_seconds": 133,
+          "end_seconds": 142,
+          "duration_seconds": 9,
+          "filename": "yt_nJEvj5lXRzw_133_142_v1_hook-la-frecciata-sul-video-del-bunny-ho.mp4",
+          "content_sha256": "d6b5b8cef7f15532052939f7568ab4735b2a824f497821e2df438dbe1c61fb42",
+          "size_bytes": 1949024,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_133_142_v1_hook-la-frecciata-sul-video-del-bunny-ho.mp4",
+          "drive_link": "https://drive.google.com/file/d/16_mk5nidDwvWlOQWxDmBnxshAoT2lx3d/view?usp=drivesdk",
+          "drive_file_id": "16_mk5nidDwvWlOQWxDmBnxshAoT2lx3d",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_181_193_v1",
+          "name": "Hook L incontro teso all MGM Grand di Detroit",
+          "start": "03:01",
+          "end": "03:13",
+          "start_seconds": 181,
+          "end_seconds": 193,
+          "duration_seconds": 12,
+          "filename": "yt_nJEvj5lXRzw_181_193_v1_hook-l-incontro-teso-all-mgm-grand-di-de.mp4",
+          "content_sha256": "631e8c112cae50a8d7ccdc2ed17ab2f8edb54636637df22d9f2b28e762ff80a2",
+          "size_bytes": 2606410,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_181_193_v1_hook-l-incontro-teso-all-mgm-grand-di-de.mp4",
+          "drive_link": "https://drive.google.com/file/d/1-qlNSpDbN6kc5rCSn--nfKkAwEqxs2qb/view?usp=drivesdk",
+          "drive_file_id": "1-qlNSpDbN6kc5rCSn--nfKkAwEqxs2qb",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_224_236_v1",
+          "name": "Hook La squadra d assalto senza gioielli",
+          "start": "03:44",
+          "end": "03:56",
+          "start_seconds": 224,
+          "end_seconds": 236,
+          "duration_seconds": 12,
+          "filename": "yt_nJEvj5lXRzw_224_236_v1_hook-la-squadra-d-assalto-senza-gioielli.mp4",
+          "content_sha256": "d4ddc49867ae803a5dfdeccd96f530dca31ff8baeb757e565ac463a38881fef2",
+          "size_bytes": 3486237,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_224_236_v1_hook-la-squadra-d-assalto-senza-gioielli.mp4",
+          "drive_link": "https://drive.google.com/file/d/1hzGP1yDTyHlryF4qR_NfgtXWpYIPIi6L/view?usp=drivesdk",
+          "drive_file_id": "1hzGP1yDTyHlryF4qR_NfgtXWpYIPIi6L",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_337_352_v1",
+          "name": "Hook Si aprirono come il Mar Rosso",
+          "start": "05:37",
+          "end": "05:52",
+          "start_seconds": 337,
+          "end_seconds": 352,
+          "duration_seconds": 15,
+          "filename": "yt_nJEvj5lXRzw_337_352_v1_hook-si-aprirono-come-il-mar-rosso.mp4",
+          "content_sha256": "d45546a80611afc13c4a466c81bc3b84b4c854d35e59eca1555dc85499eccba0",
+          "size_bytes": 4479072,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_337_352_v1_hook-si-aprirono-come-il-mar-rosso.mp4",
+          "drive_link": "https://drive.google.com/file/d/1HrsIRbI080wBO8kNjEwMSGdF9Lyb2hNp/view?usp=drivesdk",
+          "drive_file_id": "1HrsIRbI080wBO8kNjEwMSGdF9Lyb2hNp",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_380_395_v1",
+          "name": "Hook Il silenzio di Meek Mill su Diddy",
+          "start": "06:20",
+          "end": "06:35",
+          "start_seconds": 380,
+          "end_seconds": 395,
+          "duration_seconds": 15,
+          "filename": "yt_nJEvj5lXRzw_380_395_v1_hook-il-silenzio-di-meek-mill-su-diddy.mp4",
+          "content_sha256": "9f1767e3e5c5f32329279f3884a03df0c74d889cd074fe393764186c15121483",
+          "size_bytes": 3951478,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_380_395_v1_hook-il-silenzio-di-meek-mill-su-diddy.mp4",
+          "drive_link": "https://drive.google.com/file/d/1R3h0bWY5onRi6Z6um_Y6hcep4B6uZ0lq/view?usp=drivesdk",
+          "drive_file_id": "1R3h0bWY5onRi6Z6um_Y6hcep4B6uZ0lq",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_522_537_v1",
+          "name": "Hook La polemica sulle foto con armi durante la libertà vigilata",
+          "start": "08:42",
+          "end": "08:57",
+          "start_seconds": 522,
+          "end_seconds": 537,
+          "duration_seconds": 15,
+          "filename": "yt_nJEvj5lXRzw_522_537_v1_hook-la-polemica-sulle-foto-con-armi-dur.mp4",
+          "content_sha256": "cb7499ade93dddaabfe4a25a5a550891ad5426b2a1ef6fa8f9c472169d42d281",
+          "size_bytes": 2570001,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_522_537_v1_hook-la-polemica-sulle-foto-con-armi-dur.mp4",
+          "drive_link": "https://drive.google.com/file/d/1L8DOt1SY59JGF0ZXno1Q-TOkBpyG7Npo/view?usp=drivesdk",
+          "drive_file_id": "1L8DOt1SY59JGF0ZXno1Q-TOkBpyG7Npo",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_15_25_v1",
+          "name": "Giudizio sulla corporatura di Meek Mill",
+          "start": "00:15",
+          "end": "00:25",
+          "start_seconds": 15,
+          "end_seconds": 25,
+          "duration_seconds": 10,
+          "filename": "yt_nJEvj5lXRzw_15_25_v1_giudizio-sulla-corporatura-di-meek-mill.mp4",
+          "content_sha256": "bfd29102a46065743d5f0db3c1160526ef8d1848c36093a4ae1b566035625fb6",
+          "size_bytes": 1843457,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_15_25_v1_giudizio-sulla-corporatura-di-meek-mill.mp4",
+          "drive_link": "https://drive.google.com/file/d/15fjvXz1yZn10OltluY8YI_9Cq0xWRe_V/view?usp=drivesdk",
+          "drive_file_id": "15fjvXz1yZn10OltluY8YI_9Cq0xWRe_V",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_88_98_v1",
+          "name": "Richiamo sarcastico al bunny hop",
+          "start": "01:28",
+          "end": "01:38",
+          "start_seconds": 88,
+          "end_seconds": 98,
+          "duration_seconds": 10,
+          "filename": "yt_nJEvj5lXRzw_88_98_v1_richiamo-sarcastico-al-bunny-hop.mp4",
+          "content_sha256": "9e9d88280530d9608baf53cdb737878709aceec5762d5f4953b6c3593ef11feb",
+          "size_bytes": 1684672,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_88_98_v1_richiamo-sarcastico-al-bunny-hop.mp4",
+          "drive_link": "https://drive.google.com/file/d/1RrZ8tu060fqDxJBxJJQp_FMSpqPjk9zG/view?usp=drivesdk",
+          "drive_file_id": "1RrZ8tu060fqDxJBxJJQp_FMSpqPjk9zG",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_165_181_v1",
+          "name": "Accusa di ipocrisia culturale",
+          "start": "02:45",
+          "end": "03:01",
+          "start_seconds": 165,
+          "end_seconds": 181,
+          "duration_seconds": 16,
+          "filename": "yt_nJEvj5lXRzw_165_181_v1_accusa-di-ipocrisia-culturale.mp4",
+          "content_sha256": "15908f071bcff400cb909f0de6337b5497d3b62710eabe8017f752ed08c2e487",
+          "size_bytes": 3485152,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_165_181_v1_accusa-di-ipocrisia-culturale.mp4",
+          "drive_link": "https://drive.google.com/file/d/1KgywNVQWdP0sk6m074KLKI9kpZdA7t-9/view?usp=drivesdk",
+          "drive_file_id": "1KgywNVQWdP0sk6m074KLKI9kpZdA7t-9",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_224_229_v1",
+          "name": "Il dettaglio dei gioielli mancanti",
+          "start": "03:44",
+          "end": "03:49",
+          "start_seconds": 224,
+          "end_seconds": 229,
+          "duration_seconds": 5,
+          "filename": "yt_nJEvj5lXRzw_224_229_v1_il-dettaglio-dei-gioielli-mancanti.mp4",
+          "content_sha256": "53a5552b681d1a8ca7739085c0691b8b7bf22493f00d0f844ab3307dbadf23ee",
+          "size_bytes": 1483031,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_224_229_v1_il-dettaglio-dei-gioielli-mancanti.mp4",
+          "drive_link": "https://drive.google.com/file/d/1tb7y3BEpZqqYrmq-5wm8p4lfjqph62RF/view?usp=drivesdk",
+          "drive_file_id": "1tb7y3BEpZqqYrmq-5wm8p4lfjqph62RF",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_337_342_v1",
+          "name": "La metafora del Mar Rosso",
+          "start": "05:37",
+          "end": "05:42",
+          "start_seconds": 337,
+          "end_seconds": 342,
+          "duration_seconds": 5,
+          "filename": "yt_nJEvj5lXRzw_337_342_v1_la-metafora-del-mar-rosso.mp4",
+          "content_sha256": "0f6bd9a9960578bb51ac4cad4fbf3e77d409c83e73fe0bd4d9ddb3ccc9e49be1",
+          "size_bytes": 1978358,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_337_342_v1_la-metafora-del-mar-rosso.mp4",
+          "drive_link": "https://drive.google.com/file/d/1ScO4gIqZBYYde5Oe6k0Zb6RhrgWmZCGe/view?usp=drivesdk",
+          "drive_file_id": "1ScO4gIqZBYYde5Oe6k0Zb6RhrgWmZCGe",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_362_373_v1",
+          "name": "Confronto sull attivismo a Capitol Hill",
+          "start": "06:02",
+          "end": "06:13",
+          "start_seconds": 362,
+          "end_seconds": 373,
+          "duration_seconds": 11,
+          "filename": "yt_nJEvj5lXRzw_362_373_v1_confronto-sull-attivismo-a-capitol-hill.mp4",
+          "content_sha256": "a001821734021d1867e58932d4b911844a23cac059f3473cbbab0a1ef23c22cd",
+          "size_bytes": 2747427,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_362_373_v1_confronto-sull-attivismo-a-capitol-hill.mp4",
+          "drive_link": "https://drive.google.com/file/d/1tkYcTB6mir603OiroLkfOXCvEvECsQ0z/view?usp=drivesdk",
+          "drive_file_id": "1tkYcTB6mir603OiroLkfOXCvEvECsQ0z",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_448_461_v1",
+          "name": "Nessun programma giovanile a Philadelphia",
+          "start": "07:28",
+          "end": "07:41",
+          "start_seconds": 448,
+          "end_seconds": 461,
+          "duration_seconds": 13,
+          "filename": "yt_nJEvj5lXRzw_448_461_v1_nessun-programma-giovanile-a-philadelphi.mp4",
+          "content_sha256": "543e41b436e9439c1b2ea793a877068a646a4d901a32d5af1af674a1093b28de",
+          "size_bytes": 3587007,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_448_461_v1_nessun-programma-giovanile-a-philadelphi.mp4",
+          "drive_link": "https://drive.google.com/file/d/1nc1uBzEw80F66rzvn6B9ztDT4cZF5Dp4/view?usp=drivesdk",
+          "drive_file_id": "1nc1uBzEw80F66rzvn6B9ztDT4cZF5Dp4",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_461_482_v1",
+          "name": "Quattro giorni a incolpare gli altri",
+          "start": "07:41",
+          "end": "08:02",
+          "start_seconds": 461,
+          "end_seconds": 482,
+          "duration_seconds": 21,
+          "filename": "yt_nJEvj5lXRzw_461_482_v1_quattro-giorni-a-incolpare-gli-altri.mp4",
+          "content_sha256": "2885f8bcba93ba27f6b51e9ad7d10506992240f510ed4ef28882274a8bcbc6fa",
+          "size_bytes": 3259582,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_461_482_v1_quattro-giorni-a-incolpare-gli-altri.mp4",
+          "drive_link": "https://drive.google.com/file/d/1ufkEIaglPgg_7qB_BDiZ0weq2QcoQ2bt/view?usp=drivesdk",
+          "drive_file_id": "1ufkEIaglPgg_7qB_BDiZ0weq2QcoQ2bt",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_510_516_v1",
+          "name": "Voleva solo uscire dai guai",
+          "start": "08:30",
+          "end": "08:36",
+          "start_seconds": 510,
+          "end_seconds": 516,
+          "duration_seconds": 6,
+          "filename": "yt_nJEvj5lXRzw_510_516_v1_voleva-solo-uscire-dai-guai.mp4",
+          "content_sha256": "3385e97a98cd159ef80f7e85e2788e0725e36b910ca15c625819420b2cafb7eb",
+          "size_bytes": 1334550,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_510_516_v1_voleva-solo-uscire-dai-guai.mp4",
+          "drive_link": "https://drive.google.com/file/d/1silxWugemsbHXcmYvZeT1bR0gkxXrtm9/view?usp=drivesdk",
+          "drive_file_id": "1silxWugemsbHXcmYvZeT1bR0gkxXrtm9",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_nJEvj5lXRzw_537_544_v1",
+          "name": "Incolpare chi segnala i propri reati",
+          "start": "08:57",
+          "end": "09:04",
+          "start_seconds": 537,
+          "end_seconds": 544,
+          "duration_seconds": 7,
+          "filename": "yt_nJEvj5lXRzw_537_544_v1_incolpare-chi-segnala-i-propri-reati.mp4",
+          "content_sha256": "9111e7d984e1a559e56b887736fc90b6f7e325ebafd4b5c259a0822bcf248ab5",
+          "size_bytes": 1471401,
+          "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_537_544_v1_incolpare-chi-segnala-i-propri-reati.mp4",
+          "drive_link": "https://drive.google.com/file/d/1RqPsay8iQJKod33rqkRrLTkVrMqPHe-I/view?usp=drivesdk",
+          "drive_file_id": "1RqPsay8iQJKod33rqkRrLTkVrMqPHe-I",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        }
+      ],
+      "message": "YouTube clip extraction completed",
+      "ok": true,
+      "source_url": "https://www.youtube.com/watch?v=nJEvj5lXRzw",
+      "stats": {
+        "requested": 28,
+        "processed": 28,
+        "skipped": 0,
+        "failed": 0
+      },
+      "video_id": "nJEvj5lXRzw"
+    },
+    "progress": 100,
+    "retry_count": 0,
+    "max_retries": 2,
+    "worker_id": "YOutube_414514_1",
+    "revision": 3,
+    "correlation_id": "20261207-173222-48be15aca1158a62",
+    "created_at": "2026-12-07T17:32:22Z",
+    "updated_at": "2026-12-07T18:16:51.815333092Z",
+    "started_at": "2026-12-07T17:58:50.51312509Z",
+    "completed_at": "2026-12-07T18:16:51.815333092Z",
+    "scheduling": {
+      "job_type": "youtube_clip.extract",
+      "available_at": "2026-12-07T17:32:22Z",
+      "priority": 0
+    }
+  },
+  "lease_expiry": null,
+  "progress": 100,
+  "remote_final_job_id": "",
+  "remote_final_job_status": "",
+  "remote_final_job_timing": null,
+  "render_status": "",
+  "result": {
+    "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO",
+    "drive_folder_path": "",
+    "folder": null,
+    "items": [
+      {
+        "id": "yt_nJEvj5lXRzw_5_30_v1",
+        "name": "Pronostico di Charleston White su uno scontro fisico tra Vlad e Meek Mill",
+        "start": "00:05",
+        "end": "00:30",
+        "start_seconds": 5,
+        "end_seconds": 30,
+        "duration_seconds": 25,
+        "filename": "yt_nJEvj5lXRzw_5_30_v1_pronostico-di-charleston-white-su-uno-sc.mp4",
+        "content_sha256": "213525fe1d4892f64d63079ab338a4ac20b6533d2cb957b15c07769018e3ff63",
+        "size_bytes": 5639867,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_5_30_v1_pronostico-di-charleston-white-su-uno-sc.mp4",
+        "drive_link": "https://drive.google.com/file/d/14mQguV4Ot-OjBw6Ybym1ZzbpH4xxnbmv/view?usp=drivesdk",
+        "drive_file_id": "14mQguV4Ot-OjBw6Ybym1ZzbpH4xxnbmv",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_30_88_v1",
+        "name": "L anticipo da 20 milioni di Live Nation e i concerti cancellati",
+        "start": "00:30",
+        "end": "01:28",
+        "start_seconds": 30,
+        "end_seconds": 88,
+        "duration_seconds": 58,
+        "filename": "yt_nJEvj5lXRzw_30_88_v1_l-anticipo-da-20-milioni-di-live-nation.mp4",
+        "content_sha256": "ee3ad7e85d6da6f2d8700419f718c0b11505b75f1ee2636deddc740e7303ecd5",
+        "size_bytes": 10623586,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_30_88_v1_l-anticipo-da-20-milioni-di-live-nation.mp4",
+        "drive_link": "https://drive.google.com/file/d/1FXlN-CgzxibrNQ3ML8urhJnKWaDWDUhk/view?usp=drivesdk",
+        "drive_file_id": "1FXlN-CgzxibrNQ3ML8urhJnKWaDWDUhk",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_98_151_v1",
+        "name": "La minaccia di sputo il bunny hop e la replica sulla cultura nera",
+        "start": "01:38",
+        "end": "02:31",
+        "start_seconds": 98,
+        "end_seconds": 151,
+        "duration_seconds": 53,
+        "filename": "yt_nJEvj5lXRzw_98_151_v1_la-minaccia-di-sputo-il-bunny-hop-e-la-r.mp4",
+        "content_sha256": "61c2d41ac2aed90bd0c8875b62e0534ed94f55b35dc18d83cbd4c28861d46217",
+        "size_bytes": 10121368,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_98_151_v1_la-minaccia-di-sputo-il-bunny-hop-e-la-r.mp4",
+        "drive_link": "https://drive.google.com/file/d/16eMomX7TO9AEmYBFfkuwW6BsoSx_zax8/view?usp=drivesdk",
+        "drive_file_id": "16eMomX7TO9AEmYBFfkuwW6BsoSx_zax8",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_181_236_v1",
+        "name": "Il presunto scontro sfiorato all MGM Grand di Detroit",
+        "start": "03:01",
+        "end": "03:56",
+        "start_seconds": 181,
+        "end_seconds": 236,
+        "duration_seconds": 55,
+        "filename": "yt_nJEvj5lXRzw_181_236_v1_il-presunto-scontro-sfiorato-all-mgm-gra.mp4",
+        "content_sha256": "3e2d45eaffc9ee88c6c733ea226dcc420f5ac50662cabc7d32937156f00e51f1",
+        "size_bytes": 12487665,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_181_236_v1_il-presunto-scontro-sfiorato-all-mgm-gra.mp4",
+        "drive_link": "https://drive.google.com/file/d/1GkwgO22DFnLSaO3HwKEXoi4HQu_9zlgb/view?usp=drivesdk",
+        "drive_file_id": "1GkwgO22DFnLSaO3HwKEXoi4HQu_9zlgb",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_258_317_v1",
+        "name": "I precedenti con l entourage Quentin Miller e Safaree",
+        "start": "04:18",
+        "end": "05:17",
+        "start_seconds": 258,
+        "end_seconds": 317,
+        "duration_seconds": 59,
+        "filename": "yt_nJEvj5lXRzw_258_317_v1_i-precedenti-con-l-entourage-quentin-mil.mp4",
+        "content_sha256": "c14b996d86eb17ddae4d8e7791fd6414f9d464f2d9b3ede2fb07158a8343f938",
+        "size_bytes": 9870331,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_258_317_v1_i-precedenti-con-l-entourage-quentin-mil.mp4",
+        "drive_link": "https://drive.google.com/file/d/1Dsmi0wrdYCESCMZvdwfloKKjmY8RNUAe/view?usp=drivesdk",
+        "drive_file_id": "1Dsmi0wrdYCESCMZvdwfloKKjmY8RNUAe",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_317_373_v1",
+        "name": "L intervento dei locali a Detroit e le critiche alla leadership",
+        "start": "05:17",
+        "end": "06:13",
+        "start_seconds": 317,
+        "end_seconds": 373,
+        "duration_seconds": 56,
+        "filename": "yt_nJEvj5lXRzw_317_373_v1_l-intervento-dei-locali-a-detroit-e-le-c.mp4",
+        "content_sha256": "7befdbc7d13f06f964d81b684bcb6f2496d9f6f60fb85203c3518537b863f4a9",
+        "size_bytes": 14141552,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_317_373_v1_l-intervento-dei-locali-a-detroit-e-le-c.mp4",
+        "drive_link": "https://drive.google.com/file/d/1m5V7ZktZ1WK41FoowHWB4A9bmQtJb7ae/view?usp=drivesdk",
+        "drive_file_id": "1m5V7ZktZ1WK41FoowHWB4A9bmQtJb7ae",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_380_434_v1",
+        "name": "Il silenzio su Diddy e l occasione sprecata sulla riforma carceraria",
+        "start": "06:20",
+        "end": "07:14",
+        "start_seconds": 380,
+        "end_seconds": 434,
+        "duration_seconds": 54,
+        "filename": "yt_nJEvj5lXRzw_380_434_v1_il-silenzio-su-diddy-e-l-occasione-sprec.mp4",
+        "content_sha256": "95e6825ed19139e13de69d64cd5566dce38a10035d595c577a6732d9d3bcca6c",
+        "size_bytes": 10197846,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_380_434_v1_il-silenzio-su-diddy-e-l-occasione-sprec.mp4",
+        "drive_link": "https://drive.google.com/file/d/1v4aUFU8MF3dVu2ZFKVWYfwF132kv_5SJ/view?usp=drivesdk",
+        "drive_file_id": "1v4aUFU8MF3dVu2ZFKVWYfwF132kv_5SJ",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_434_482_v1",
+        "name": "L assenza di iniziative a Philadelphia e la mancanza di responsabilità",
+        "start": "07:14",
+        "end": "08:02",
+        "start_seconds": 434,
+        "end_seconds": 482,
+        "duration_seconds": 48,
+        "filename": "yt_nJEvj5lXRzw_434_482_v1_l-assenza-di-iniziative-a-philadelphia-e.mp4",
+        "content_sha256": "ad257387556e5350fecd5a28b66748e6e2eead3ba578e8467e39e4440e95c7c9",
+        "size_bytes": 10500824,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_434_482_v1_l-assenza-di-iniziative-a-philadelphia-e.mp4",
+        "drive_link": "https://drive.google.com/file/d/177xVT5ft2h7el55YvTGqbk3iwcIyNFzL/view?usp=drivesdk",
+        "drive_file_id": "177xVT5ft2h7el55YvTGqbk3iwcIyNFzL",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_491_544_v1",
+        "name": "L assist sprecato con Michael Rubin e il caso delle armi su Clubhouse",
+        "start": "08:11",
+        "end": "09:04",
+        "start_seconds": 491,
+        "end_seconds": 544,
+        "duration_seconds": 53,
+        "filename": "yt_nJEvj5lXRzw_491_544_v1_l-assist-sprecato-con-michael-rubin-e-il.mp4",
+        "content_sha256": "76555369519b662c9be40165ef667b2fc1d4e6ae28105fd9d524190706e1eda9",
+        "size_bytes": 9690896,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_491_544_v1_l-assist-sprecato-con-michael-rubin-e-il.mp4",
+        "drive_link": "https://drive.google.com/file/d/1m82HTiulvVyoh-AjKRqvYsGagUhgTf-h/view?usp=drivesdk",
+        "drive_file_id": "1m82HTiulvVyoh-AjKRqvYsGagUhgTf-h",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_11_25_v1",
+        "name": "Hook Charleston White scommette su Vlad contro Meek Mill",
+        "start": "00:11",
+        "end": "00:25",
+        "start_seconds": 11,
+        "end_seconds": 25,
+        "duration_seconds": 14,
+        "filename": "yt_nJEvj5lXRzw_11_25_v1_hook-charleston-white-scommette-su-vlad.mp4",
+        "content_sha256": "c7ecb4fb0e208f8761ddcdcf5cae4624d1123e8c28c7b016db19a7f3787c353d",
+        "size_bytes": 2858761,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_11_25_v1_hook-charleston-white-scommette-su-vlad.mp4",
+        "drive_link": "https://drive.google.com/file/d/1zmHJMtkYpiTFtD22OS95qju6CzJSOved/view?usp=drivesdk",
+        "drive_file_id": "1zmHJMtkYpiTFtD22OS95qju6CzJSOved",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_74_88_v1",
+        "name": "Hook Il tweet sui debitori che inventano scuse",
+        "start": "01:14",
+        "end": "01:28",
+        "start_seconds": 74,
+        "end_seconds": 88,
+        "duration_seconds": 14,
+        "filename": "yt_nJEvj5lXRzw_74_88_v1_hook-il-tweet-sui-debitori-che-inventano.mp4",
+        "content_sha256": "9d41068b255aadc28bede70ba3d73cadedf4b112345df719992bb637404a7630",
+        "size_bytes": 3049957,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_74_88_v1_hook-il-tweet-sui-debitori-che-inventano.mp4",
+        "drive_link": "https://drive.google.com/file/d/1Kd_2NIPtrp4duqmw4eoNBlVaDM7-vuqb/view?usp=drivesdk",
+        "drive_file_id": "1Kd_2NIPtrp4duqmw4eoNBlVaDM7-vuqb",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_112_127_v1",
+        "name": "Hook La minaccia di sputare in faccia a Vlad",
+        "start": "01:52",
+        "end": "02:07",
+        "start_seconds": 112,
+        "end_seconds": 127,
+        "duration_seconds": 15,
+        "filename": "yt_nJEvj5lXRzw_112_127_v1_hook-la-minaccia-di-sputare-in-faccia-a.mp4",
+        "content_sha256": "ba0efd3efc4a408eccc1e0b6a0f93c8c2d92a2a43285bf92f98b808346180fef",
+        "size_bytes": 3159896,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_112_127_v1_hook-la-minaccia-di-sputare-in-faccia-a.mp4",
+        "drive_link": "https://drive.google.com/file/d/1tUbBT2oa-HVLvY12_BuODQbxB7GrQ_wX/view?usp=drivesdk",
+        "drive_file_id": "1tUbBT2oa-HVLvY12_BuODQbxB7GrQ_wX",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_133_142_v1",
+        "name": "Hook La frecciata sul video del bunny hop",
+        "start": "02:13",
+        "end": "02:22",
+        "start_seconds": 133,
+        "end_seconds": 142,
+        "duration_seconds": 9,
+        "filename": "yt_nJEvj5lXRzw_133_142_v1_hook-la-frecciata-sul-video-del-bunny-ho.mp4",
+        "content_sha256": "d6b5b8cef7f15532052939f7568ab4735b2a824f497821e2df438dbe1c61fb42",
+        "size_bytes": 1949024,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_133_142_v1_hook-la-frecciata-sul-video-del-bunny-ho.mp4",
+        "drive_link": "https://drive.google.com/file/d/16_mk5nidDwvWlOQWxDmBnxshAoT2lx3d/view?usp=drivesdk",
+        "drive_file_id": "16_mk5nidDwvWlOQWxDmBnxshAoT2lx3d",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_181_193_v1",
+        "name": "Hook L incontro teso all MGM Grand di Detroit",
+        "start": "03:01",
+        "end": "03:13",
+        "start_seconds": 181,
+        "end_seconds": 193,
+        "duration_seconds": 12,
+        "filename": "yt_nJEvj5lXRzw_181_193_v1_hook-l-incontro-teso-all-mgm-grand-di-de.mp4",
+        "content_sha256": "631e8c112cae50a8d7ccdc2ed17ab2f8edb54636637df22d9f2b28e762ff80a2",
+        "size_bytes": 2606410,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_181_193_v1_hook-l-incontro-teso-all-mgm-grand-di-de.mp4",
+        "drive_link": "https://drive.google.com/file/d/1-qlNSpDbN6kc5rCSn--nfKkAwEqxs2qb/view?usp=drivesdk",
+        "drive_file_id": "1-qlNSpDbN6kc5rCSn--nfKkAwEqxs2qb",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_224_236_v1",
+        "name": "Hook La squadra d assalto senza gioielli",
+        "start": "03:44",
+        "end": "03:56",
+        "start_seconds": 224,
+        "end_seconds": 236,
+        "duration_seconds": 12,
+        "filename": "yt_nJEvj5lXRzw_224_236_v1_hook-la-squadra-d-assalto-senza-gioielli.mp4",
+        "content_sha256": "d4ddc49867ae803a5dfdeccd96f530dca31ff8baeb757e565ac463a38881fef2",
+        "size_bytes": 3486237,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_224_236_v1_hook-la-squadra-d-assalto-senza-gioielli.mp4",
+        "drive_link": "https://drive.google.com/file/d/1hzGP1yDTyHlryF4qR_NfgtXWpYIPIi6L/view?usp=drivesdk",
+        "drive_file_id": "1hzGP1yDTyHlryF4qR_NfgtXWpYIPIi6L",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_337_352_v1",
+        "name": "Hook Si aprirono come il Mar Rosso",
+        "start": "05:37",
+        "end": "05:52",
+        "start_seconds": 337,
+        "end_seconds": 352,
+        "duration_seconds": 15,
+        "filename": "yt_nJEvj5lXRzw_337_352_v1_hook-si-aprirono-come-il-mar-rosso.mp4",
+        "content_sha256": "d45546a80611afc13c4a466c81bc3b84b4c854d35e59eca1555dc85499eccba0",
+        "size_bytes": 4479072,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_337_352_v1_hook-si-aprirono-come-il-mar-rosso.mp4",
+        "drive_link": "https://drive.google.com/file/d/1HrsIRbI080wBO8kNjEwMSGdF9Lyb2hNp/view?usp=drivesdk",
+        "drive_file_id": "1HrsIRbI080wBO8kNjEwMSGdF9Lyb2hNp",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_380_395_v1",
+        "name": "Hook Il silenzio di Meek Mill su Diddy",
+        "start": "06:20",
+        "end": "06:35",
+        "start_seconds": 380,
+        "end_seconds": 395,
+        "duration_seconds": 15,
+        "filename": "yt_nJEvj5lXRzw_380_395_v1_hook-il-silenzio-di-meek-mill-su-diddy.mp4",
+        "content_sha256": "9f1767e3e5c5f32329279f3884a03df0c74d889cd074fe393764186c15121483",
+        "size_bytes": 3951478,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_380_395_v1_hook-il-silenzio-di-meek-mill-su-diddy.mp4",
+        "drive_link": "https://drive.google.com/file/d/1R3h0bWY5onRi6Z6um_Y6hcep4B6uZ0lq/view?usp=drivesdk",
+        "drive_file_id": "1R3h0bWY5onRi6Z6um_Y6hcep4B6uZ0lq",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_522_537_v1",
+        "name": "Hook La polemica sulle foto con armi durante la libertà vigilata",
+        "start": "08:42",
+        "end": "08:57",
+        "start_seconds": 522,
+        "end_seconds": 537,
+        "duration_seconds": 15,
+        "filename": "yt_nJEvj5lXRzw_522_537_v1_hook-la-polemica-sulle-foto-con-armi-dur.mp4",
+        "content_sha256": "cb7499ade93dddaabfe4a25a5a550891ad5426b2a1ef6fa8f9c472169d42d281",
+        "size_bytes": 2570001,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_522_537_v1_hook-la-polemica-sulle-foto-con-armi-dur.mp4",
+        "drive_link": "https://drive.google.com/file/d/1L8DOt1SY59JGF0ZXno1Q-TOkBpyG7Npo/view?usp=drivesdk",
+        "drive_file_id": "1L8DOt1SY59JGF0ZXno1Q-TOkBpyG7Npo",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_15_25_v1",
+        "name": "Giudizio sulla corporatura di Meek Mill",
+        "start": "00:15",
+        "end": "00:25",
+        "start_seconds": 15,
+        "end_seconds": 25,
+        "duration_seconds": 10,
+        "filename": "yt_nJEvj5lXRzw_15_25_v1_giudizio-sulla-corporatura-di-meek-mill.mp4",
+        "content_sha256": "bfd29102a46065743d5f0db3c1160526ef8d1848c36093a4ae1b566035625fb6",
+        "size_bytes": 1843457,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_15_25_v1_giudizio-sulla-corporatura-di-meek-mill.mp4",
+        "drive_link": "https://drive.google.com/file/d/15fjvXz1yZn10OltluY8YI_9Cq0xWRe_V/view?usp=drivesdk",
+        "drive_file_id": "15fjvXz1yZn10OltluY8YI_9Cq0xWRe_V",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_88_98_v1",
+        "name": "Richiamo sarcastico al bunny hop",
+        "start": "01:28",
+        "end": "01:38",
+        "start_seconds": 88,
+        "end_seconds": 98,
+        "duration_seconds": 10,
+        "filename": "yt_nJEvj5lXRzw_88_98_v1_richiamo-sarcastico-al-bunny-hop.mp4",
+        "content_sha256": "9e9d88280530d9608baf53cdb737878709aceec5762d5f4953b6c3593ef11feb",
+        "size_bytes": 1684672,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_88_98_v1_richiamo-sarcastico-al-bunny-hop.mp4",
+        "drive_link": "https://drive.google.com/file/d/1RrZ8tu060fqDxJBxJJQp_FMSpqPjk9zG/view?usp=drivesdk",
+        "drive_file_id": "1RrZ8tu060fqDxJBxJJQp_FMSpqPjk9zG",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_165_181_v1",
+        "name": "Accusa di ipocrisia culturale",
+        "start": "02:45",
+        "end": "03:01",
+        "start_seconds": 165,
+        "end_seconds": 181,
+        "duration_seconds": 16,
+        "filename": "yt_nJEvj5lXRzw_165_181_v1_accusa-di-ipocrisia-culturale.mp4",
+        "content_sha256": "15908f071bcff400cb909f0de6337b5497d3b62710eabe8017f752ed08c2e487",
+        "size_bytes": 3485152,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_165_181_v1_accusa-di-ipocrisia-culturale.mp4",
+        "drive_link": "https://drive.google.com/file/d/1KgywNVQWdP0sk6m074KLKI9kpZdA7t-9/view?usp=drivesdk",
+        "drive_file_id": "1KgywNVQWdP0sk6m074KLKI9kpZdA7t-9",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_224_229_v1",
+        "name": "Il dettaglio dei gioielli mancanti",
+        "start": "03:44",
+        "end": "03:49",
+        "start_seconds": 224,
+        "end_seconds": 229,
+        "duration_seconds": 5,
+        "filename": "yt_nJEvj5lXRzw_224_229_v1_il-dettaglio-dei-gioielli-mancanti.mp4",
+        "content_sha256": "53a5552b681d1a8ca7739085c0691b8b7bf22493f00d0f844ab3307dbadf23ee",
+        "size_bytes": 1483031,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_224_229_v1_il-dettaglio-dei-gioielli-mancanti.mp4",
+        "drive_link": "https://drive.google.com/file/d/1tb7y3BEpZqqYrmq-5wm8p4lfjqph62RF/view?usp=drivesdk",
+        "drive_file_id": "1tb7y3BEpZqqYrmq-5wm8p4lfjqph62RF",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_337_342_v1",
+        "name": "La metafora del Mar Rosso",
+        "start": "05:37",
+        "end": "05:42",
+        "start_seconds": 337,
+        "end_seconds": 342,
+        "duration_seconds": 5,
+        "filename": "yt_nJEvj5lXRzw_337_342_v1_la-metafora-del-mar-rosso.mp4",
+        "content_sha256": "0f6bd9a9960578bb51ac4cad4fbf3e77d409c83e73fe0bd4d9ddb3ccc9e49be1",
+        "size_bytes": 1978358,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_337_342_v1_la-metafora-del-mar-rosso.mp4",
+        "drive_link": "https://drive.google.com/file/d/1ScO4gIqZBYYde5Oe6k0Zb6RhrgWmZCGe/view?usp=drivesdk",
+        "drive_file_id": "1ScO4gIqZBYYde5Oe6k0Zb6RhrgWmZCGe",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_362_373_v1",
+        "name": "Confronto sull attivismo a Capitol Hill",
+        "start": "06:02",
+        "end": "06:13",
+        "start_seconds": 362,
+        "end_seconds": 373,
+        "duration_seconds": 11,
+        "filename": "yt_nJEvj5lXRzw_362_373_v1_confronto-sull-attivismo-a-capitol-hill.mp4",
+        "content_sha256": "a001821734021d1867e58932d4b911844a23cac059f3473cbbab0a1ef23c22cd",
+        "size_bytes": 2747427,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_362_373_v1_confronto-sull-attivismo-a-capitol-hill.mp4",
+        "drive_link": "https://drive.google.com/file/d/1tkYcTB6mir603OiroLkfOXCvEvECsQ0z/view?usp=drivesdk",
+        "drive_file_id": "1tkYcTB6mir603OiroLkfOXCvEvECsQ0z",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_448_461_v1",
+        "name": "Nessun programma giovanile a Philadelphia",
+        "start": "07:28",
+        "end": "07:41",
+        "start_seconds": 448,
+        "end_seconds": 461,
+        "duration_seconds": 13,
+        "filename": "yt_nJEvj5lXRzw_448_461_v1_nessun-programma-giovanile-a-philadelphi.mp4",
+        "content_sha256": "543e41b436e9439c1b2ea793a877068a646a4d901a32d5af1af674a1093b28de",
+        "size_bytes": 3587007,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_448_461_v1_nessun-programma-giovanile-a-philadelphi.mp4",
+        "drive_link": "https://drive.google.com/file/d/1nc1uBzEw80F66rzvn6B9ztDT4cZF5Dp4/view?usp=drivesdk",
+        "drive_file_id": "1nc1uBzEw80F66rzvn6B9ztDT4cZF5Dp4",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_461_482_v1",
+        "name": "Quattro giorni a incolpare gli altri",
+        "start": "07:41",
+        "end": "08:02",
+        "start_seconds": 461,
+        "end_seconds": 482,
+        "duration_seconds": 21,
+        "filename": "yt_nJEvj5lXRzw_461_482_v1_quattro-giorni-a-incolpare-gli-altri.mp4",
+        "content_sha256": "2885f8bcba93ba27f6b51e9ad7d10506992240f510ed4ef28882274a8bcbc6fa",
+        "size_bytes": 3259582,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_461_482_v1_quattro-giorni-a-incolpare-gli-altri.mp4",
+        "drive_link": "https://drive.google.com/file/d/1ufkEIaglPgg_7qB_BDiZ0weq2QcoQ2bt/view?usp=drivesdk",
+        "drive_file_id": "1ufkEIaglPgg_7qB_BDiZ0weq2QcoQ2bt",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_510_516_v1",
+        "name": "Voleva solo uscire dai guai",
+        "start": "08:30",
+        "end": "08:36",
+        "start_seconds": 510,
+        "end_seconds": 516,
+        "duration_seconds": 6,
+        "filename": "yt_nJEvj5lXRzw_510_516_v1_voleva-solo-uscire-dai-guai.mp4",
+        "content_sha256": "3385e97a98cd159ef80f7e85e2788e0725e36b910ca15c625819420b2cafb7eb",
+        "size_bytes": 1334550,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_510_516_v1_voleva-solo-uscire-dai-guai.mp4",
+        "drive_link": "https://drive.google.com/file/d/1silxWugemsbHXcmYvZeT1bR0gkxXrtm9/view?usp=drivesdk",
+        "drive_file_id": "1silxWugemsbHXcmYvZeT1bR0gkxXrtm9",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_nJEvj5lXRzw_537_544_v1",
+        "name": "Incolpare chi segnala i propri reati",
+        "start": "08:57",
+        "end": "09:04",
+        "start_seconds": 537,
+        "end_seconds": 544,
+        "duration_seconds": 7,
+        "filename": "yt_nJEvj5lXRzw_537_544_v1_incolpare-chi-segnala-i-propri-reati.mp4",
+        "content_sha256": "9111e7d984e1a559e56b887736fc90b6f7e325ebafd4b5c259a0822bcf248ab5",
+        "size_bytes": 1471401,
+        "local_path": "data/media/clips/general/yt_nJEvj5lXRzw/yt_nJEvj5lXRzw_537_544_v1_incolpare-chi-segnala-i-propri-reati.mp4",
+        "drive_link": "https://drive.google.com/file/d/1RqPsay8iQJKod33rqkRrLTkVrMqPHe-I/view?usp=drivesdk",
+        "drive_file_id": "1RqPsay8iQJKod33rqkRrLTkVrMqPHe-I",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      }
+    ],
+    "message": "YouTube clip extraction completed",
+    "ok": true,
+    "source_url": "https://www.youtube.com/watch?v=nJEvj5lXRzw",
+    "stats": {
+      "requested": 28,
+      "processed": 28,
+      "skipped": 0,
+      "failed": 0
+    },
+    "video_id": "nJEvj5lXRzw"
+  },
+  "retryable": false,
+  "stages": [],
+  "started_at": "2026-12-07T17:58:50.51312509Z",
+  "status": "SUCCEEDED",
+  "timeline": [
+    {
+      "id": "evt_1796664742341018598_617c5f",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796666330511004801_ccce79",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796666330510196740_5b668da7",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796666330510196740_5b668da7",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_414514_1"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_414514_1"
+      },
+      "created_at": "2026-12-07T17:58:50Z"
+    },
+    {
+      "id": "evt_1796666330520299567_65d132",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_414514_1",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796666330510196740_5b668da7",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796666330510196740_5b668da7",
+          "revision": 2,
+          "worker_id": "YOutube_414514_1"
+        },
+        "revision": 2,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_414514_1"
+      },
+      "created_at": "2026-12-07T17:58:50Z"
+    },
+    {
+      "id": "evt_1796666330528837894_39894d",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-07T17:58:50Z"
+    },
+    {
+      "id": "evt_1796666844581207334_98ff41",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Downloading source sections: 1/2 blocks",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Downloading source sections: 1/2 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/2 blocks",
+        "micro_kind": "1_2",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/2 blocks",
+          "progress": 15
+        },
+        "progress": 15,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_2",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-07T18:07:24Z"
+    },
+    {
+      "id": "evt_1796666924697259734_cfa829",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Downloading source sections: 2/2 blocks",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Downloading source sections: 2/2 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 2/2 blocks",
+        "micro_kind": "2_2",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 2/2 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 4,
+        "status": "running",
+        "sub_kind": "2_2",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 4
+        }
+      },
+      "created_at": "2026-12-07T18:08:44Z"
+    },
+    {
+      "id": "evt_1796667006167978203_70a9f6",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 1/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 1/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/28 segments done",
+        "micro_kind": "1_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/28 segments done",
+          "progress": 27
+        },
+        "progress": 27,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 6,
+        "status": "running",
+        "sub_kind": "1_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 6
+        }
+      },
+      "created_at": "2026-12-07T18:10:06Z"
+    },
+    {
+      "id": "evt_1796667008465135204_d59698",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 2/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 2/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/28 segments done",
+        "micro_kind": "2_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/28 segments done",
+          "progress": 30
+        },
+        "progress": 30,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 8,
+        "status": "running",
+        "sub_kind": "2_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 8
+        }
+      },
+      "created_at": "2026-12-07T18:10:08Z"
+    },
+    {
+      "id": "evt_1796667019683606905_9e0e0d",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 3/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 3/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/28 segments done",
+        "micro_kind": "3_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/28 segments done",
+          "progress": 32
+        },
+        "progress": 32,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 10,
+        "status": "running",
+        "sub_kind": "3_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 10
+        }
+      },
+      "created_at": "2026-12-07T18:10:19Z"
+    },
+    {
+      "id": "evt_1796667027765252674_03cb94",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 4/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 4/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/28 segments done",
+        "micro_kind": "4_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/28 segments done",
+          "progress": 35
+        },
+        "progress": 35,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 12,
+        "status": "running",
+        "sub_kind": "4_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 12
+        }
+      },
+      "created_at": "2026-12-07T18:10:27Z"
+    },
+    {
+      "id": "evt_1796667112008433922_7ff7c9",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 5/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 5/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/28 segments done",
+        "micro_kind": "5_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/28 segments done",
+          "progress": 37
+        },
+        "progress": 37,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 14,
+        "status": "running",
+        "sub_kind": "5_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 14
+        }
+      },
+      "created_at": "2026-12-07T18:11:52Z"
+    },
+    {
+      "id": "evt_1796667117618146190_b34c63",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 6/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 6/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/28 segments done",
+        "micro_kind": "6_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/28 segments done",
+          "progress": 40
+        },
+        "progress": 40,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 16,
+        "status": "running",
+        "sub_kind": "6_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 16
+        }
+      },
+      "created_at": "2026-12-07T18:11:57Z"
+    },
+    {
+      "id": "evt_1796667123781883874_004487",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 7/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 7/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/28 segments done",
+        "micro_kind": "7_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/28 segments done",
+          "progress": 42
+        },
+        "progress": 42,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 18,
+        "status": "running",
+        "sub_kind": "7_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 18
+        }
+      },
+      "created_at": "2026-12-07T18:12:03Z"
+    },
+    {
+      "id": "evt_1796667131771096836_dc03db",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 8/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 8/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/28 segments done",
+        "micro_kind": "8_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/28 segments done",
+          "progress": 45
+        },
+        "progress": 45,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 20,
+        "status": "running",
+        "sub_kind": "8_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 20
+        }
+      },
+      "created_at": "2026-12-07T18:12:11Z"
+    },
+    {
+      "id": "evt_1796667179463738811_827346",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 9/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 9/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/28 segments done",
+        "micro_kind": "9_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/28 segments done",
+          "progress": 47
+        },
+        "progress": 47,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 22,
+        "status": "running",
+        "sub_kind": "9_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 22
+        }
+      },
+      "created_at": "2026-12-07T18:12:59Z"
+    },
+    {
+      "id": "evt_1796667189082612540_391548",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 10/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 10/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/28 segments done",
+        "micro_kind": "10_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/28 segments done",
+          "progress": 50
+        },
+        "progress": 50,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 24,
+        "status": "running",
+        "sub_kind": "10_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 24
+        }
+      },
+      "created_at": "2026-12-07T18:13:09Z"
+    },
+    {
+      "id": "evt_1796667190104493579_94cef7",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 11/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 11/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/28 segments done",
+        "micro_kind": "11_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/28 segments done",
+          "progress": 52
+        },
+        "progress": 52,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 26,
+        "status": "running",
+        "sub_kind": "11_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 26
+        }
+      },
+      "created_at": "2026-12-07T18:13:10Z"
+    },
+    {
+      "id": "evt_1796667198054524725_336b18",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 12/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 12/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/28 segments done",
+        "micro_kind": "12_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/28 segments done",
+          "progress": 55
+        },
+        "progress": 55,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 28,
+        "status": "running",
+        "sub_kind": "12_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 28
+        }
+      },
+      "created_at": "2026-12-07T18:13:18Z"
+    },
+    {
+      "id": "evt_1796667241104263007_eb4d6e",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 13/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 13/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/28 segments done",
+        "micro_kind": "13_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/28 segments done",
+          "progress": 57
+        },
+        "progress": 57,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 30,
+        "status": "running",
+        "sub_kind": "13_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 30
+        }
+      },
+      "created_at": "2026-12-07T18:14:01Z"
+    },
+    {
+      "id": "evt_1796667241356072003_c03d95",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 14/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 14/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/28 segments done",
+        "micro_kind": "14_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/28 segments done",
+          "progress": 60
+        },
+        "progress": 60,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 32,
+        "status": "running",
+        "sub_kind": "14_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 32
+        }
+      },
+      "created_at": "2026-12-07T18:14:01Z"
+    },
+    {
+      "id": "evt_1796667246762544431_98ff47",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 15/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 15/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/28 segments done",
+        "micro_kind": "15_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/28 segments done",
+          "progress": 62
+        },
+        "progress": 62,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 34,
+        "status": "running",
+        "sub_kind": "15_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 34
+        }
+      },
+      "created_at": "2026-12-07T18:14:06Z"
+    },
+    {
+      "id": "evt_1796667254152467696_a02aa5",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 16/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 16/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 16/28 segments done",
+        "micro_kind": "16_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 16/28 segments done",
+          "progress": 65
+        },
+        "progress": 65,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 36,
+        "status": "running",
+        "sub_kind": "16_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 36
+        }
+      },
+      "created_at": "2026-12-07T18:14:14Z"
+    },
+    {
+      "id": "evt_1796667285498624335_95579c",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 17/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 17/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 17/28 segments done",
+        "micro_kind": "17_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 17/28 segments done",
+          "progress": 67
+        },
+        "progress": 67,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 38,
+        "status": "running",
+        "sub_kind": "17_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 38
+        }
+      },
+      "created_at": "2026-12-07T18:14:45Z"
+    },
+    {
+      "id": "evt_1796667287875885102_438bec",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 18/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 18/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 18/28 segments done",
+        "micro_kind": "18_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 18/28 segments done",
+          "progress": 70
+        },
+        "progress": 70,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 40,
+        "status": "running",
+        "sub_kind": "18_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 40
+        }
+      },
+      "created_at": "2026-12-07T18:14:47Z"
+    },
+    {
+      "id": "evt_1796667293022075979_0197b9",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 19/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 19/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 19/28 segments done",
+        "micro_kind": "19_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 19/28 segments done",
+          "progress": 72
+        },
+        "progress": 72,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 42,
+        "status": "running",
+        "sub_kind": "19_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 42
+        }
+      },
+      "created_at": "2026-12-07T18:14:53Z"
+    },
+    {
+      "id": "evt_1796667297619024221_885ceb",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 20/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 20/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 20/28 segments done",
+        "micro_kind": "20_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 20/28 segments done",
+          "progress": 75
+        },
+        "progress": 75,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 44,
+        "status": "running",
+        "sub_kind": "20_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 44
+        }
+      },
+      "created_at": "2026-12-07T18:14:57Z"
+    },
+    {
+      "id": "evt_1796667336032068137_44a4a2",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 21/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 21/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 21/28 segments done",
+        "micro_kind": "21_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 21/28 segments done",
+          "progress": 77
+        },
+        "progress": 77,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 46,
+        "status": "running",
+        "sub_kind": "21_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 46
+        }
+      },
+      "created_at": "2026-12-07T18:15:36Z"
+    },
+    {
+      "id": "evt_1796667336468043753_155973",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 22/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 22/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 22/28 segments done",
+        "micro_kind": "22_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 22/28 segments done",
+          "progress": 80
+        },
+        "progress": 80,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 48,
+        "status": "running",
+        "sub_kind": "22_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 48
+        }
+      },
+      "created_at": "2026-12-07T18:15:36Z"
+    },
+    {
+      "id": "evt_1796667337174325265_23fbda",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 23/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 23/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 23/28 segments done",
+        "micro_kind": "23_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 23/28 segments done",
+          "progress": 82
+        },
+        "progress": 82,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 50,
+        "status": "running",
+        "sub_kind": "23_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 50
+        }
+      },
+      "created_at": "2026-12-07T18:15:37Z"
+    },
+    {
+      "id": "evt_1796667344790713751_844621",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 24/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 24/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 24/28 segments done",
+        "micro_kind": "24_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 24/28 segments done",
+          "progress": 85
+        },
+        "progress": 85,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 52,
+        "status": "running",
+        "sub_kind": "24_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 52
+        }
+      },
+      "created_at": "2026-12-07T18:15:44Z"
+    },
+    {
+      "id": "evt_1796667399966036311_1011c9",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 25/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 25/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 25/28 segments done",
+        "micro_kind": "25_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 25/28 segments done",
+          "progress": 87
+        },
+        "progress": 87,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 54,
+        "status": "running",
+        "sub_kind": "25_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 54
+        }
+      },
+      "created_at": "2026-12-07T18:16:39Z"
+    },
+    {
+      "id": "evt_1796667401214573147_dd50d1",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 26/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 26/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 26/28 segments done",
+        "micro_kind": "26_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 26/28 segments done",
+          "progress": 90
+        },
+        "progress": 90,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 56,
+        "status": "running",
+        "sub_kind": "26_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 56
+        }
+      },
+      "created_at": "2026-12-07T18:16:41Z"
+    },
+    {
+      "id": "evt_1796667402124986970_a00cbe",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 27/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 27/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 27/28 segments done",
+        "micro_kind": "27_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 27/28 segments done",
+          "progress": 92
+        },
+        "progress": 92,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 58,
+        "status": "running",
+        "sub_kind": "27_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 58
+        }
+      },
+      "created_at": "2026-12-07T18:16:42Z"
+    },
+    {
+      "id": "evt_1796667411733025912_519a1f",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "Extracting clips: 28/28 segments done",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "Extracting clips: 28/28 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 28/28 segments done",
+        "micro_kind": "28_28",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 28/28 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 60,
+        "status": "running",
+        "sub_kind": "28_28",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 60
+        }
+      },
+      "created_at": "2026-12-07T18:16:51Z"
+    },
+    {
+      "id": "evt_1796667411782972251_b8f557",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 61,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 61
+        }
+      },
+      "created_at": "2026-12-07T18:16:51Z"
+    },
+    {
+      "id": "evt_1796667411797704067_b2d748",
+      "job_id": "job_1796664742341287853_58fe239a",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+        "correlation_id": "20261207-173222-48be15aca1158a62",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796666330513126992_aa1048b1a64c",
+        "sequence": 62,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796666330512716346_69a6f94c59fc0da3",
+          "correlation_id": "20261207-173222-48be15aca1158a62",
+          "parent_run_id": "",
+          "run_id": "run_1796666330513126992_aa1048b1a64c",
+          "sequence": 62
+        }
+      },
+      "created_at": "2026-12-07T18:16:51Z"
+    }
+  ],
+  "timing": {
+    "wall_ms": 1081288,
+    "execution_wall_ms": 1081288,
+    "queue_wait_ms": 1588000,
+    "attributed_ms": 1079918,
+    "unattributed_ms": 1370,
+    "unattributed_percent": 0.1267007494765502,
+    "overlapped_ms": 0,
+    "bottleneck_stage": "youtube.section_staging",
+    "bottleneck_percent": 54.83136777620763,
+    "critical_path": [
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 592885,
+        "percent": 54.83136777620763,
+        "anchored": true,
+        "start_offset_ms": 1298,
+        "end_offset_ms": 594184,
+        "gap_before_ms": 1298
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 487027,
+        "percent": 45.04137658052249,
+        "anchored": true,
+        "start_offset_ms": 594184,
+        "end_offset_ms": 1081212
+      },
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 4,
+        "percent": 0.0003699291955519714,
+        "anchored": true,
+        "start_offset_ms": 1081283,
+        "end_offset_ms": 1081287,
+        "gap_before_ms": 71
+      }
+    ],
+    "stages": [
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 4
+      },
+      {
+        "name": "youtube.commit",
+        "duration_ms": 2222
+      },
+      {
+        "name": "youtube.cut",
+        "duration_ms": 1209444
+      },
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 592885
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 487027
+      },
+      {
+        "name": "youtube.transcript",
+        "duration_ms": 516975
+      },
+      {
+        "name": "youtube.upload",
+        "duration_ms": 77207
+      }
+    ],
+    "run_mode": "warm",
+    "force_refresh": false
+  },
+  "type": "youtube_clip.extract",
+  "updated_at": "2026-12-07T18:16:51.815333092Z",
+  "warnings": [],
+  "worker_id": "YOutube_414514_1"
+}

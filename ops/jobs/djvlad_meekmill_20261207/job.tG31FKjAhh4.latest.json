@@ -1,0 +1,3952 @@
+{
+  "channel_id": "",
+  "correlation_id": "20261207-173222-db0aa90731f41b06",
+  "created_at": "2026-12-07T17:32:22Z",
+  "current_attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+  "current_correlation_id": "20261207-173222-db0aa90731f41b06",
+  "current_detail": "job completed successfully",
+  "current_kind": "youtube_clip.extract",
+  "current_micro_kind": "job.complete",
+  "current_parent_run_id": "",
+  "current_payload": {},
+  "current_run_id": "run_1796668367202192383_1a02b381cfd8",
+  "current_sequence": 56,
+  "current_stage": "job_completed",
+  "current_status": "completed",
+  "current_step": "SUCCEEDED",
+  "current_sub_kind": "job.complete",
+  "current_trace": {
+    "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+    "correlation_id": "20261207-173222-db0aa90731f41b06",
+    "parent_run_id": "",
+    "run_id": "run_1796668367202192383_1a02b381cfd8",
+    "sequence": 56
+  },
+  "drive_file_id": "",
+  "drive_folder_id": "",
+  "drive_publication": "",
+  "drive_subfolder_name": "",
+  "error": "",
+  "events": [
+    {
+      "id": "evt_1796664742374937587_ecd7ce",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796668367181229136_d4ef43",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796668367179805774_330c4a2e",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796668367179805774_330c4a2e",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_414514_1"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_414514_1"
+      },
+      "created_at": "2026-12-07T18:32:47Z"
+    },
+    {
+      "id": "evt_1796668367234323703_98a666",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_414514_1",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796668367179805774_330c4a2e",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796668367179805774_330c4a2e",
+          "revision": 2,
+          "worker_id": "YOutube_414514_1"
+        },
+        "revision": 2,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_414514_1"
+      },
+      "created_at": "2026-12-07T18:32:47Z"
+    },
+    {
+      "id": "evt_1796668367288214311_ab86a9",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-07T18:32:47Z"
+    },
+    {
+      "id": "evt_1796668703017270863_122c62",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Downloading source sections: 1/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Downloading source sections: 1/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/4 blocks",
+        "micro_kind": "1_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/4 blocks",
+          "progress": 10
+        },
+        "progress": 10,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_4",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-07T18:38:23Z"
+    },
+    {
+      "id": "evt_1796668896725695832_91adbf",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Downloading source sections: 2/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Downloading source sections: 2/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 2/4 blocks",
+        "micro_kind": "2_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 2/4 blocks",
+          "progress": 15
+        },
+        "progress": 15,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 4,
+        "status": "running",
+        "sub_kind": "2_4",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 4
+        }
+      },
+      "created_at": "2026-12-07T18:41:36Z"
+    },
+    {
+      "id": "evt_1796669043933146123_115880",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Downloading source sections: 3/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Downloading source sections: 3/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 3/4 blocks",
+        "micro_kind": "3_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 3/4 blocks",
+          "progress": 20
+        },
+        "progress": 20,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 5,
+        "status": "running",
+        "sub_kind": "3_4",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 5
+        }
+      },
+      "created_at": "2026-12-07T18:44:03Z"
+    },
+    {
+      "id": "evt_1796669050100329871_ca9219",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Downloading source sections: 4/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Downloading source sections: 4/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 4/4 blocks",
+        "micro_kind": "4_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 4/4 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 6,
+        "status": "running",
+        "sub_kind": "4_4",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 6
+        }
+      },
+      "created_at": "2026-12-07T18:44:10Z"
+    },
+    {
+      "id": "evt_1796669126795929562_3da23b",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 1/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 1/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/24 segments done",
+        "micro_kind": "1_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/24 segments done",
+          "progress": 27
+        },
+        "progress": 27,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 8,
+        "status": "running",
+        "sub_kind": "1_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 8
+        }
+      },
+      "created_at": "2026-12-07T18:45:26Z"
+    },
+    {
+      "id": "evt_1796669127370092365_3950ce",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 2/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 2/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/24 segments done",
+        "micro_kind": "2_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/24 segments done",
+          "progress": 30
+        },
+        "progress": 30,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 10,
+        "status": "running",
+        "sub_kind": "2_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 10
+        }
+      },
+      "created_at": "2026-12-07T18:45:27Z"
+    },
+    {
+      "id": "evt_1796669128866121758_4f7c77",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 3/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 3/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/24 segments done",
+        "micro_kind": "3_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/24 segments done",
+          "progress": 33
+        },
+        "progress": 33,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 12,
+        "status": "running",
+        "sub_kind": "3_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 12
+        }
+      },
+      "created_at": "2026-12-07T18:45:28Z"
+    },
+    {
+      "id": "evt_1796669146136048997_8352a8",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 4/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 4/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/24 segments done",
+        "micro_kind": "4_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/24 segments done",
+          "progress": 36
+        },
+        "progress": 36,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 14,
+        "status": "running",
+        "sub_kind": "4_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 14
+        }
+      },
+      "created_at": "2026-12-07T18:45:46Z"
+    },
+    {
+      "id": "evt_1796669195968560617_aecf5e",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 5/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 5/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/24 segments done",
+        "micro_kind": "5_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/24 segments done",
+          "progress": 39
+        },
+        "progress": 39,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 16,
+        "status": "running",
+        "sub_kind": "5_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 16
+        }
+      },
+      "created_at": "2026-12-07T18:46:35Z"
+    },
+    {
+      "id": "evt_1796669199477556297_f92f26",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 6/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 6/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/24 segments done",
+        "micro_kind": "6_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/24 segments done",
+          "progress": 42
+        },
+        "progress": 42,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 18,
+        "status": "running",
+        "sub_kind": "6_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 18
+        }
+      },
+      "created_at": "2026-12-07T18:46:39Z"
+    },
+    {
+      "id": "evt_1796669204150989002_1d17d7",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 7/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 7/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/24 segments done",
+        "micro_kind": "7_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/24 segments done",
+          "progress": 45
+        },
+        "progress": 45,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 20,
+        "status": "running",
+        "sub_kind": "7_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 20
+        }
+      },
+      "created_at": "2026-12-07T18:46:44Z"
+    },
+    {
+      "id": "evt_1796669214150121497_dff861",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 8/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 8/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/24 segments done",
+        "micro_kind": "8_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/24 segments done",
+          "progress": 48
+        },
+        "progress": 48,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 22,
+        "status": "running",
+        "sub_kind": "8_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 22
+        }
+      },
+      "created_at": "2026-12-07T18:46:54Z"
+    },
+    {
+      "id": "evt_1796669237303561538_3bec43",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 9/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 9/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/24 segments done",
+        "micro_kind": "9_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/24 segments done",
+          "progress": 51
+        },
+        "progress": 51,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 24,
+        "status": "running",
+        "sub_kind": "9_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 24
+        }
+      },
+      "created_at": "2026-12-07T18:47:17Z"
+    },
+    {
+      "id": "evt_1796669253043043367_6a69f2",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 10/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 10/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/24 segments done",
+        "micro_kind": "10_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/24 segments done",
+          "progress": 54
+        },
+        "progress": 54,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 26,
+        "status": "running",
+        "sub_kind": "10_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 26
+        }
+      },
+      "created_at": "2026-12-07T18:47:33Z"
+    },
+    {
+      "id": "evt_1796669253756633485_6f7302",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 11/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 11/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/24 segments done",
+        "micro_kind": "11_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/24 segments done",
+          "progress": 57
+        },
+        "progress": 57,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 28,
+        "status": "running",
+        "sub_kind": "11_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 28
+        }
+      },
+      "created_at": "2026-12-07T18:47:33Z"
+    },
+    {
+      "id": "evt_1796669262584013985_397b9d",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 12/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 12/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/24 segments done",
+        "micro_kind": "12_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/24 segments done",
+          "progress": 60
+        },
+        "progress": 60,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 30,
+        "status": "running",
+        "sub_kind": "12_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 30
+        }
+      },
+      "created_at": "2026-12-07T18:47:42Z"
+    },
+    {
+      "id": "evt_1796669265819784300_a45810",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 13/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 13/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/24 segments done",
+        "micro_kind": "13_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/24 segments done",
+          "progress": 62
+        },
+        "progress": 62,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 32,
+        "status": "running",
+        "sub_kind": "13_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 32
+        }
+      },
+      "created_at": "2026-12-07T18:47:45Z"
+    },
+    {
+      "id": "evt_1796669334611093624_dad9b8",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 14/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 14/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/24 segments done",
+        "micro_kind": "14_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/24 segments done",
+          "progress": 65
+        },
+        "progress": 65,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 34,
+        "status": "running",
+        "sub_kind": "14_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 34
+        }
+      },
+      "created_at": "2026-12-07T18:48:54Z"
+    },
+    {
+      "id": "evt_1796669343882089730_846069",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 15/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 15/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/24 segments done",
+        "micro_kind": "15_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/24 segments done",
+          "progress": 68
+        },
+        "progress": 68,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 36,
+        "status": "running",
+        "sub_kind": "15_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 36
+        }
+      },
+      "created_at": "2026-12-07T18:49:03Z"
+    },
+    {
+      "id": "evt_1796669364363474744_96b353",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 16/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 16/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 16/24 segments done",
+        "micro_kind": "16_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 16/24 segments done",
+          "progress": 71
+        },
+        "progress": 71,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 38,
+        "status": "running",
+        "sub_kind": "16_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 38
+        }
+      },
+      "created_at": "2026-12-07T18:49:24Z"
+    },
+    {
+      "id": "evt_1796669370067955270_c8563c",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 17/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 17/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 17/24 segments done",
+        "micro_kind": "17_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 17/24 segments done",
+          "progress": 74
+        },
+        "progress": 74,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 40,
+        "status": "running",
+        "sub_kind": "17_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 40
+        }
+      },
+      "created_at": "2026-12-07T18:49:30Z"
+    },
+    {
+      "id": "evt_1796669408609934848_f93bf9",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 18/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 18/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 18/24 segments done",
+        "micro_kind": "18_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 18/24 segments done",
+          "progress": 77
+        },
+        "progress": 77,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 42,
+        "status": "running",
+        "sub_kind": "18_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 42
+        }
+      },
+      "created_at": "2026-12-07T18:50:08Z"
+    },
+    {
+      "id": "evt_1796669415675494530_14a409",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 19/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 19/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 19/24 segments done",
+        "micro_kind": "19_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 19/24 segments done",
+          "progress": 80
+        },
+        "progress": 80,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 44,
+        "status": "running",
+        "sub_kind": "19_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 44
+        }
+      },
+      "created_at": "2026-12-07T18:50:15Z"
+    },
+    {
+      "id": "evt_1796669416915639794_221c6e",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 20/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 20/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 20/24 segments done",
+        "micro_kind": "20_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 20/24 segments done",
+          "progress": 83
+        },
+        "progress": 83,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 46,
+        "status": "running",
+        "sub_kind": "20_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 46
+        }
+      },
+      "created_at": "2026-12-07T18:50:16Z"
+    },
+    {
+      "id": "evt_1796669432907458710_c1f72c",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 21/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 21/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 21/24 segments done",
+        "micro_kind": "21_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 21/24 segments done",
+          "progress": 86
+        },
+        "progress": 86,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 48,
+        "status": "running",
+        "sub_kind": "21_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 48
+        }
+      },
+      "created_at": "2026-12-07T18:50:32Z"
+    },
+    {
+      "id": "evt_1796669433772190206_895555",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 22/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 22/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 22/24 segments done",
+        "micro_kind": "22_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 22/24 segments done",
+          "progress": 89
+        },
+        "progress": 89,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 50,
+        "status": "running",
+        "sub_kind": "22_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 50
+        }
+      },
+      "created_at": "2026-12-07T18:50:33Z"
+    },
+    {
+      "id": "evt_1796669438407419183_24b1c9",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 23/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 23/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 23/24 segments done",
+        "micro_kind": "23_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 23/24 segments done",
+          "progress": 92
+        },
+        "progress": 92,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 52,
+        "status": "running",
+        "sub_kind": "23_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 52
+        }
+      },
+      "created_at": "2026-12-07T18:50:38Z"
+    },
+    {
+      "id": "evt_1796669459748157396_05f228",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 24/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 24/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 24/24 segments done",
+        "micro_kind": "24_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 24/24 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 54,
+        "status": "running",
+        "sub_kind": "24_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 54
+        }
+      },
+      "created_at": "2026-12-07T18:50:59Z"
+    },
+    {
+      "id": "evt_1796669459784603745_a5559b",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 55,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 55
+        }
+      },
+      "created_at": "2026-12-07T18:50:59Z"
+    },
+    {
+      "id": "evt_1796669459797251984_19fab8",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 56,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 56
+        }
+      },
+      "created_at": "2026-12-07T18:50:59Z"
+    }
+  ],
+  "final_job": false,
+  "final_video_delivered": false,
+  "id": "job_1796664742375268214_8654164b",
+  "job": {
+    "id": "job_1796664742375268214_8654164b",
+    "type": "youtube_clip.extract",
+    "status": "SUCCEEDED",
+    "priority": 0,
+    "payload": {
+      "destination": {
+        "create_subfolder": false,
+        "folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      "force_keyframes": false,
+      "segments": [
+        {
+          "category": "main",
+          "end": "01:14",
+          "name": "Wack100 sul nuovo ruolo in prima linea di DJ Vlad",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "00:18",
+          "summary": "Wack100 scherza sul fatto che per una volta Vlad sia al centro di più faide di lui, riconoscendogli di aver conquistato i social e di poter contare su una cerchia leale pronta a sostenerlo.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "beef",
+            "Instagram",
+            "timeline",
+            "supporto",
+            "alleanza",
+            "hip-hop",
+            "media"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "beef",
+            "Instagram",
+            "timeline",
+            "supporto",
+            "alleanza",
+            "hip-hop",
+            "media"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "02:21",
+          "name": "Il soprannome Colonel Sanders e la postura di Vlad",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "01:48",
+          "summary": "Wack100 ribattezza ironicamente Vlad Colonel Sanders per la sua barba rossa e il suo atteggiamento diretto, sottolineando come molti nell'ambiente abbiano smesso di provocarlo.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Colonel",
+            "Sanders",
+            "barba",
+            "rossa",
+            "prima",
+            "linea",
+            "scontri",
+            "rap"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Colonel",
+            "Sanders",
+            "barba",
+            "rossa",
+            "prima",
+            "linea",
+            "scontri",
+            "rap"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "03:13",
+          "name": "Il doxxing su Twitter e i reali numeri dell'accordo da 30 milioni",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "02:21",
+          "summary": "Vlad svela che Meek Mill ha pubblicato il suo numero di telefono su Twitter, mentre Wack100 bolla il gesto come infantile e precisa che l'anticipo di Live Nation ammontava a 30 milioni di dollari, di cui 20 ancora da restituire.",
+          "tags": [
+            "Meek",
+            "Mill",
+            "DJ",
+            "Vlad",
+            "doxxing",
+            "numero",
+            "telefono",
+            "Twitter",
+            "Wack100",
+            "Live",
+            "Nation",
+            "30",
+            "milioni",
+            "anticipo",
+            "debito"
+          ],
+          "topics": [
+            "Meek",
+            "Mill",
+            "DJ",
+            "Vlad",
+            "doxxing",
+            "numero",
+            "telefono",
+            "Twitter",
+            "Wack100",
+            "Live",
+            "Nation",
+            "30",
+            "milioni",
+            "anticipo",
+            "debito"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "04:32",
+          "name": "La strategia dei tour all'estero e il caso del festival in Ghana",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "03:32",
+          "summary": "Wack100 sostiene che il management di Meek Mill dovrebbe negoziare tappe internazionali con Live Nation anziché lamentarsi online, ridimensionando i numeri di un festival in Ghana con Davido rispetto a un tour da headliner.",
+          "tags": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Live",
+            "Nation",
+            "tour",
+            "estero",
+            "Ghana",
+            "Davido",
+            "festival",
+            "vendita",
+            "biglietti",
+            "management"
+          ],
+          "topics": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Live",
+            "Nation",
+            "tour",
+            "estero",
+            "Ghana",
+            "Davido",
+            "festival",
+            "vendita",
+            "biglietti",
+            "management"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "05:45",
+          "name": "I rischi di attaccare Live Nation e come è stato speso l'anticipo",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "04:53",
+          "summary": "Wack100 avverte che attaccare pubblicamente un colosso come Live Nation rischia di chiudere molte porte nel settore, mentre Vlad osserva che l'anticipo è già stato speso tra jet privati, auto e gioielli.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Live",
+            "Nation",
+            "multinazionale",
+            "boicottaggio",
+            "Meek",
+            "Mill",
+            "jet",
+            "privati",
+            "gioielli",
+            "lusso"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Live",
+            "Nation",
+            "multinazionale",
+            "boicottaggio",
+            "Meek",
+            "Mill",
+            "jet",
+            "privati",
+            "gioielli",
+            "lusso"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "06:30",
+          "name": "La scintilla su Twitter e la crisi dei concerti post-pandemia",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "05:45",
+          "summary": "Vlad ricostruisce lo scambio su Twitter sui cartelloni mancanti a Los Angeles che ha scatenato la minaccia di Meek Mill, e Wack100 cita persino i biglietti scontati di Jay-Z per spiegare il calo di spesa del pubblico.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Twitter",
+            "cartelloni",
+            "Los",
+            "Angeles",
+            "minaccia",
+            "sputo",
+            "Wack100",
+            "Jay-Z",
+            "biglietti",
+            "20",
+            "dollari",
+            "crisi",
+            "economica"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Twitter",
+            "cartelloni",
+            "Los",
+            "Angeles",
+            "minaccia",
+            "sputo",
+            "Wack100",
+            "Jay-Z",
+            "biglietti",
+            "20",
+            "dollari",
+            "crisi",
+            "economica"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "07:29",
+          "name": "Lo storico dei tour cancellati e il confronto con il tour di Nicki Minaj",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "06:47",
+          "summary": "Wack100 e Vlad ricordano che Meek Mill ha suonato nelle grandi arene solo al fianco di Nicki Minaj, elencando le numerose tournée annullate negli anni con Yo Gotti, Future e in Europa.",
+          "tags": [
+            "Meek",
+            "Mill",
+            "Nicki",
+            "Minaj",
+            "tour",
+            "arene",
+            "cancellazioni",
+            "Yo",
+            "Gotti",
+            "Future",
+            "europeo",
+            "DJ",
+            "Vlad",
+            "Wack100"
+          ],
+          "topics": [
+            "Meek",
+            "Mill",
+            "Nicki",
+            "Minaj",
+            "tour",
+            "arene",
+            "cancellazioni",
+            "Yo",
+            "Gotti",
+            "Future",
+            "europeo",
+            "DJ",
+            "Vlad",
+            "Wack100"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "08:25",
+          "name": "Gli unici rapper capaci di riempire le arene oggi",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "07:29",
+          "summary": "Dopo aver ironizzato su possibili esibizioni nelle carceri o alle fiere di paese, Wack100 elenca i pochi artisti con un seguito tale da riempire le arene oggi, tra cui Kendrick Lamar, Drake, J. Cole, Tyler, the Creator e Rod Wave.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Kendrick",
+            "Lamar",
+            "Drake",
+            "J",
+            "Cole",
+            "Tyler",
+            "the",
+            "Creator",
+            "Rod",
+            "Wave",
+            "Frank",
+            "Ocean",
+            "arene",
+            "concerti",
+            "culto"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Kendrick",
+            "Lamar",
+            "Drake",
+            "J",
+            "Cole",
+            "Tyler",
+            "the",
+            "Creator",
+            "Rod",
+            "Wave",
+            "Frank",
+            "Ocean",
+            "arene",
+            "concerti",
+            "culto"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "00:30",
+          "hook": "Wack100 apre l'intervista scherzando sul fatto che per la prima volta DJ Vlad abbia più faide aperte di lui.",
+          "name": "Hook: Vlad ha più faide di Wack100",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "00:18",
+          "summary": "Wack100 apre l'intervista scherzando sul fatto che per la prima volta DJ Vlad abbia più faide aperte di lui.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "beef",
+            "scontri",
+            "hip-hop",
+            "apertura"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "beef",
+            "scontri",
+            "hip-hop",
+            "apertura"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "02:00",
+          "hook": "Wack100 afferma che Vlad non ha paura di dire ciò che pensa e lo soprannomina Colonel Sanders in prima linea.",
+          "name": "Hook: Colonel Sanders in prima linea",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "01:48",
+          "summary": "Wack100 afferma che Vlad non ha paura di dire ciò che pensa e lo soprannomina Colonel Sanders in prima linea.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Colonel",
+            "Sanders",
+            "prima",
+            "linea",
+            "provocazione"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Colonel",
+            "Sanders",
+            "prima",
+            "linea",
+            "provocazione"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "02:42",
+          "hook": "Vlad svela che Meek Mill ha diffuso il suo numero privato su Twitter, scatenando la reazione sprezzante di Wack100.",
+          "name": "Hook: Meek Mill pubblica il numero di telefono di Vlad",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "02:30",
+          "summary": "Vlad svela che Meek Mill ha diffuso il suo numero privato su Twitter, scatenando la reazione sprezzante di Wack100.",
+          "tags": [
+            "Meek",
+            "Mill",
+            "DJ",
+            "Vlad",
+            "doxxing",
+            "numero",
+            "telefono",
+            "Twitter",
+            "Wack100"
+          ],
+          "topics": [
+            "Meek",
+            "Mill",
+            "DJ",
+            "Vlad",
+            "doxxing",
+            "numero",
+            "telefono",
+            "Twitter",
+            "Wack100"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "03:13",
+          "hook": "Wack100 corregge i conti in diretta rivelando che Live Nation ha versato 30 milioni di dollari a Meek Mill, di cui 20 ancora da saldare.",
+          "name": "Hook: La cifra reale dell'anticipo da 30 milioni",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "02:59",
+          "summary": "Wack100 corregge i conti in diretta rivelando che Live Nation ha versato 30 milioni di dollari a Meek Mill, di cui 20 ancora da saldare.",
+          "tags": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Live",
+            "Nation",
+            "30",
+            "milioni",
+            "anticipo",
+            "debito",
+            "COVID"
+          ],
+          "topics": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Live",
+            "Nation",
+            "30",
+            "milioni",
+            "anticipo",
+            "debito",
+            "COVID"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "05:45",
+          "hook": "Vlad elenca come l'anticipo milionario sia stato bruciato tra voli su jet privati, auto di lusso e gioielli personalizzati.",
+          "name": "Hook: Dove sono finiti i 30 milioni di dollari",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "05:30",
+          "summary": "Vlad elenca come l'anticipo milionario sia stato bruciato tra voli su jet privati, auto di lusso e gioielli personalizzati.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "30",
+            "milioni",
+            "jet",
+            "privati",
+            "auto",
+            "gioielli",
+            "spese"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "30",
+            "milioni",
+            "jet",
+            "privati",
+            "auto",
+            "gioielli",
+            "spese"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "06:30",
+          "hook": "Wack100 rivela che persino per l'ultimo concerto di Jay-Z i prezzi dei biglietti sono stati ribassati a 20 dollari.",
+          "name": "Hook: Anche i biglietti di Jay-Z scesi a 20 dollari",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "06:15",
+          "summary": "Wack100 rivela che persino per l'ultimo concerto di Jay-Z i prezzi dei biglietti sono stati ribassati a 20 dollari.",
+          "tags": [
+            "Wack100",
+            "Jay-Z",
+            "biglietti",
+            "concerti",
+            "20",
+            "dollari",
+            "crisi",
+            "economica"
+          ],
+          "topics": [
+            "Wack100",
+            "Jay-Z",
+            "biglietti",
+            "concerti",
+            "20",
+            "dollari",
+            "crisi",
+            "economica"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "07:20",
+          "hook": "Vlad sfida a indicare un solo tour nelle arene guidato da Meek Mill che non sia stato cancellato.",
+          "name": "Hook: Nessun tour nelle arene portato a termine",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "07:10",
+          "summary": "Vlad sfida a indicare un solo tour nelle arene guidato da Meek Mill che non sia stato cancellato.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "tour",
+            "arene",
+            "cancellati",
+            "Yo",
+            "Gotti",
+            "Future"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "tour",
+            "arene",
+            "cancellati",
+            "Yo",
+            "Gotti",
+            "Future"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "07:44",
+          "hook": "Wack100 ironizza sul fatto che Meek Mill potrebbe organizzare un tour di 90 giorni esibendosi nei cortili delle prigioni.",
+          "name": "Hook: La provocazione sui concerti nelle carceri",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "07:29",
+          "summary": "Wack100 ironizza sul fatto che Meek Mill potrebbe organizzare un tour di 90 giorni esibendosi nei cortili delle prigioni.",
+          "tags": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "concerti",
+            "carceri",
+            "fiere",
+            "provocazione"
+          ],
+          "topics": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "concerti",
+            "carceri",
+            "fiere",
+            "provocazione"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "01:29",
+          "name": "Battuta su Black 100 e dominio su Instagram",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "01:14",
+          "summary": "Wack100 riconosce a Vlad di aver dominato Instagram più di lui, spingendo il conduttore a ribattezzarsi ironicamente Black 100.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Black",
+            "100",
+            "Instagram",
+            "timeline",
+            "viralità"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Black",
+            "100",
+            "Instagram",
+            "timeline",
+            "viralità"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "02:21",
+          "name": "Perché Vlad viene chiamato Colonel Sanders",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "02:06",
+          "summary": "Wack100 spiega il paragone con Colonel Sanders legato alla barba rossa di Vlad, osservando che molti altri artisti hanno ormai scelto di lasciarlo stare.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Colonel",
+            "Sanders",
+            "barba",
+            "rossa",
+            "rivali",
+            "hip-hop"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Colonel",
+            "Sanders",
+            "barba",
+            "rossa",
+            "rivali",
+            "hip-hop"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "03:32",
+          "name": "Massima sul prendere soldi e lamentarsi al momento del conto",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "03:25",
+          "summary": "Stoccata diretta di Wack100 sull'incoerenza di accettare 30 milioni senza battere ciglio per poi lamentarsi solo al momento di restituirli.",
+          "tags": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "30",
+            "milioni",
+            "contratto",
+            "rimborso",
+            "responsabilità"
+          ],
+          "topics": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "30",
+            "milioni",
+            "contratto",
+            "rimborso",
+            "responsabilità"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "05:25",
+          "name": "Avvertimento criptico sulle società controllate da Live Nation",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "05:05",
+          "summary": "Avvertimento velato sulle dinamiche nascoste del music business: attaccare Live Nation significa inimicarsi silenziosamente decine di società collegate che chiuderanno ogni porta.",
+          "tags": [
+            "Wack100",
+            "Live",
+            "Nation",
+            "controllate",
+            "industria",
+            "musicale",
+            "porte",
+            "chiuse",
+            "avvertimento"
+          ],
+          "topics": [
+            "Wack100",
+            "Live",
+            "Nation",
+            "controllate",
+            "industria",
+            "musicale",
+            "porte",
+            "chiuse",
+            "avvertimento"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "06:02",
+          "name": "La frase sui debitori che inventano scuse",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "05:51",
+          "summary": "Vlad ripete l'osservazione tagliente su chi riceve denaro in prestito e inventa giustificazioni pur di non restituirlo.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "tweet",
+            "prestito",
+            "scuse",
+            "rimborso",
+            "Meek",
+            "Mill"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "tweet",
+            "prestito",
+            "scuse",
+            "rimborso",
+            "Meek",
+            "Mill"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "06:15",
+          "name": "Domanda diretta sul tirare in ballo la cultura nera",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "06:08",
+          "summary": "Domanda secca di Wack100 che smonta l'argomento razziale chiedendo cosa c'entri la cultura nera con un debito contrattuale.",
+          "tags": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "black",
+            "culture",
+            "debito",
+            "Live",
+            "Nation"
+          ],
+          "topics": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "black",
+            "culture",
+            "debito",
+            "Live",
+            "Nation"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "07:00",
+          "name": "Stoccata sulle arene riempite solo grazie a Nicki Minaj",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "06:47",
+          "summary": "Battuta velenosa secondo cui l'unica occasione in cui Meek Mill ha calcato quei grandi palchi è stata durante il tour della sua ex compagna.",
+          "tags": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Nicki",
+            "Minaj",
+            "world",
+            "tour",
+            "girls",
+            "arene"
+          ],
+          "topics": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Nicki",
+            "Minaj",
+            "world",
+            "tour",
+            "girls",
+            "arene"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "08:25",
+          "name": "Il fattore cult following per riempire le arene",
+          "source_title": "Wack100 on Meek Mill Threatening to Spit in Vlad's Face (Part 1)",
+          "start": "08:18",
+          "summary": "Chiusura analitica sul fatto che solo pochi artisti dotati di un seguito quasi settario riescono davvero a riempire le arene.",
+          "tags": [
+            "Wack100",
+            "Rod",
+            "Wave",
+            "Frank",
+            "Ocean",
+            "cult",
+            "following",
+            "fan",
+            "base",
+            "arene"
+          ],
+          "topics": [
+            "Wack100",
+            "Rod",
+            "Wave",
+            "Frank",
+            "Ocean",
+            "cult",
+            "following",
+            "fan",
+            "base",
+            "arene"
+          ]
+        }
+      ],
+      "url": "https://www.youtube.com/watch?v=tG31FKjAhh4"
+    },
+    "result": {
+      "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO",
+      "drive_folder_path": "",
+      "folder": null,
+      "items": [
+        {
+          "id": "yt_tG31FKjAhh4_18_74_v1",
+          "name": "Wack100 sul nuovo ruolo in prima linea di DJ Vlad",
+          "start": "00:18",
+          "end": "01:14",
+          "start_seconds": 18,
+          "end_seconds": 74,
+          "duration_seconds": 56,
+          "filename": "yt_tG31FKjAhh4_18_74_v1_wack100-sul-nuovo-ruolo-in-prima-linea-d.mp4",
+          "content_sha256": "c54c4366f240e32f7b7b57249767fb97121d202112f00186019a51183f9f80a6",
+          "size_bytes": 8857115,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_18_74_v1_wack100-sul-nuovo-ruolo-in-prima-linea-d.mp4",
+          "drive_link": "https://drive.google.com/file/d/1HbDBLRuyJ0cQhoK9LKrO9m9pkMFe6kQP/view?usp=drivesdk",
+          "drive_file_id": "1HbDBLRuyJ0cQhoK9LKrO9m9pkMFe6kQP",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_108_141_v1",
+          "name": "Il soprannome Colonel Sanders e la postura di Vlad",
+          "start": "01:48",
+          "end": "02:21",
+          "start_seconds": 108,
+          "end_seconds": 141,
+          "duration_seconds": 33,
+          "filename": "yt_tG31FKjAhh4_108_141_v1_il-soprannome-colonel-sanders-e-la-postu.mp4",
+          "content_sha256": "835d4bb83080b1264d444325cff48d9a310a4c2dbc982938567fae3bfa004011",
+          "size_bytes": 4723454,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_108_141_v1_il-soprannome-colonel-sanders-e-la-postu.mp4",
+          "drive_link": "https://drive.google.com/file/d/1UDB0uc8c4v6b7Bpc8QTdEPwVrbc0gLHL/view?usp=drivesdk",
+          "drive_file_id": "1UDB0uc8c4v6b7Bpc8QTdEPwVrbc0gLHL",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_141_193_v1",
+          "name": "Il doxxing su Twitter e i reali numeri dell accordo da 30 milioni",
+          "start": "02:21",
+          "end": "03:13",
+          "start_seconds": 141,
+          "end_seconds": 193,
+          "duration_seconds": 52,
+          "filename": "yt_tG31FKjAhh4_141_193_v1_il-doxxing-su-twitter-e-i-reali-numeri-d.mp4",
+          "content_sha256": "01a5354676b1163e66f138d1f040f5757ae1eb99b775f670498f70f015d2a1be",
+          "size_bytes": 10537190,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_141_193_v1_il-doxxing-su-twitter-e-i-reali-numeri-d.mp4",
+          "drive_link": "https://drive.google.com/file/d/183TemrSJH9vv_urPSumVRc96l6te-bkz/view?usp=drivesdk",
+          "drive_file_id": "183TemrSJH9vv_urPSumVRc96l6te-bkz",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_212_272_v1",
+          "name": "La strategia dei tour all estero e il caso del festival in Ghana",
+          "start": "03:32",
+          "end": "04:32",
+          "start_seconds": 212,
+          "end_seconds": 272,
+          "duration_seconds": 60,
+          "filename": "yt_tG31FKjAhh4_212_272_v1_la-strategia-dei-tour-all-estero-e-il-ca.mp4",
+          "content_sha256": "cf956df599e54bc0e9cc740415608cf7c9a6879c725e9b0ce05d1dcc994baa34",
+          "size_bytes": 10720987,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_212_272_v1_la-strategia-dei-tour-all-estero-e-il-ca.mp4",
+          "drive_link": "https://drive.google.com/file/d/14mWtFHXeO0Xu1zMm8fSDECt1qUXs77jv/view?usp=drivesdk",
+          "drive_file_id": "14mWtFHXeO0Xu1zMm8fSDECt1qUXs77jv",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_293_345_v1",
+          "name": "I rischi di attaccare Live Nation e come è stato speso l anticipo",
+          "start": "04:53",
+          "end": "05:45",
+          "start_seconds": 293,
+          "end_seconds": 345,
+          "duration_seconds": 52,
+          "filename": "yt_tG31FKjAhh4_293_345_v1_i-rischi-di-attaccare-live-nation-e-come.mp4",
+          "content_sha256": "0e8e11a97fdb2818d79e30d723925ddb4c98acb7ec2fad1a230bacfbe8f40e6d",
+          "size_bytes": 6797500,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_293_345_v1_i-rischi-di-attaccare-live-nation-e-come.mp4",
+          "drive_link": "https://drive.google.com/file/d/1FeYK-B9sdncbXoPbjcMTmj0sBkw_F8Ca/view?usp=drivesdk",
+          "drive_file_id": "1FeYK-B9sdncbXoPbjcMTmj0sBkw_F8Ca",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_345_390_v1",
+          "name": "La scintilla su Twitter e la crisi dei concerti post pandemia",
+          "start": "05:45",
+          "end": "06:30",
+          "start_seconds": 345,
+          "end_seconds": 390,
+          "duration_seconds": 45,
+          "filename": "yt_tG31FKjAhh4_345_390_v1_la-scintilla-su-twitter-e-la-crisi-dei-c.mp4",
+          "content_sha256": "1daaaa6d4d42ae02a67e1eecc9faac4b75af4080ddfafbfb5e0f13e219c690af",
+          "size_bytes": 8873593,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_345_390_v1_la-scintilla-su-twitter-e-la-crisi-dei-c.mp4",
+          "drive_link": "https://drive.google.com/file/d/1c0rxAL8OnmYX3l5A9zOiv8KzOD8oYL1w/view?usp=drivesdk",
+          "drive_file_id": "1c0rxAL8OnmYX3l5A9zOiv8KzOD8oYL1w",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_407_449_v1",
+          "name": "Lo storico dei tour cancellati e il confronto con il tour di Nicki Minaj",
+          "start": "06:47",
+          "end": "07:29",
+          "start_seconds": 407,
+          "end_seconds": 449,
+          "duration_seconds": 42,
+          "filename": "yt_tG31FKjAhh4_407_449_v1_lo-storico-dei-tour-cancellati-e-il-conf.mp4",
+          "content_sha256": "416063cc9f126765b62c92a280275e9cdd7615fd818ba1b30f3548c49b66f447",
+          "size_bytes": 8530547,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_407_449_v1_lo-storico-dei-tour-cancellati-e-il-conf.mp4",
+          "drive_link": "https://drive.google.com/file/d/1lUkXI8Kndr0PRtIEek42Au-I_Jr237tG/view?usp=drivesdk",
+          "drive_file_id": "1lUkXI8Kndr0PRtIEek42Au-I_Jr237tG",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_449_505_v1",
+          "name": "Gli unici rapper capaci di riempire le arene oggi",
+          "start": "07:29",
+          "end": "08:25",
+          "start_seconds": 449,
+          "end_seconds": 505,
+          "duration_seconds": 56,
+          "filename": "yt_tG31FKjAhh4_449_505_v1_gli-unici-rapper-capaci-di-riempire-le-a.mp4",
+          "content_sha256": "cbd9192862506b4b7afde38b5725f321f54b4067eba0fd49ebf35541883637de",
+          "size_bytes": 10856999,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_449_505_v1_gli-unici-rapper-capaci-di-riempire-le-a.mp4",
+          "drive_link": "https://drive.google.com/file/d/1-OtrZ1fKRS5s9o1FC5Ys0zDoWIUDVg_T/view?usp=drivesdk",
+          "drive_file_id": "1-OtrZ1fKRS5s9o1FC5Ys0zDoWIUDVg_T",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_18_30_v1",
+          "name": "Hook Vlad ha più faide di Wack100",
+          "start": "00:18",
+          "end": "00:30",
+          "start_seconds": 18,
+          "end_seconds": 30,
+          "duration_seconds": 12,
+          "filename": "yt_tG31FKjAhh4_18_30_v1_hook-vlad-ha-più-faide-di-wack100.mp4",
+          "content_sha256": "dcf44516c1815a0c849ba2935a2d554b798047c23aed0ca8afbad698cb478ff1",
+          "size_bytes": 2044424,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_18_30_v1_hook-vlad-ha-più-faide-di-wack100.mp4",
+          "drive_link": "https://drive.google.com/file/d/1obdg7orO5I_5A_OUxOOmNyh_x6ryrC3G/view?usp=drivesdk",
+          "drive_file_id": "1obdg7orO5I_5A_OUxOOmNyh_x6ryrC3G",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_108_120_v1",
+          "name": "Hook Colonel Sanders in prima linea",
+          "start": "01:48",
+          "end": "02:00",
+          "start_seconds": 108,
+          "end_seconds": 120,
+          "duration_seconds": 12,
+          "filename": "yt_tG31FKjAhh4_108_120_v1_hook-colonel-sanders-in-prima-linea.mp4",
+          "content_sha256": "a3beaad384541b9dab769f339e05c4926d10202c8f7525b422d6f196916fc59c",
+          "size_bytes": 1391787,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_108_120_v1_hook-colonel-sanders-in-prima-linea.mp4",
+          "drive_link": "https://drive.google.com/file/d/1id_6zQ_J7XegXPu4DhksLu1mbNmvKgzl/view?usp=drivesdk",
+          "drive_file_id": "1id_6zQ_J7XegXPu4DhksLu1mbNmvKgzl",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_150_162_v1",
+          "name": "Hook Meek Mill pubblica il numero di telefono di Vlad",
+          "start": "02:30",
+          "end": "02:42",
+          "start_seconds": 150,
+          "end_seconds": 162,
+          "duration_seconds": 12,
+          "filename": "yt_tG31FKjAhh4_150_162_v1_hook-meek-mill-pubblica-il-numero-di-tel.mp4",
+          "content_sha256": "8e92693b8e8dd64d5267107e5fe2792587d6448de82c2e9291fbea028296da52",
+          "size_bytes": 2462238,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_150_162_v1_hook-meek-mill-pubblica-il-numero-di-tel.mp4",
+          "drive_link": "https://drive.google.com/file/d/1P2qauk-pSCsXxz9rkE1XJuBUhRxriYWo/view?usp=drivesdk",
+          "drive_file_id": "1P2qauk-pSCsXxz9rkE1XJuBUhRxriYWo",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_179_193_v1",
+          "name": "Hook La cifra reale dell anticipo da 30 milioni",
+          "start": "02:59",
+          "end": "03:13",
+          "start_seconds": 179,
+          "end_seconds": 193,
+          "duration_seconds": 14,
+          "filename": "yt_tG31FKjAhh4_179_193_v1_hook-la-cifra-reale-dell-anticipo-da-30.mp4",
+          "content_sha256": "7f86251668fee83e6ea9ea64bcfdbd84be611ba85caaf2e6d097fe9dffedc4e1",
+          "size_bytes": 3067865,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_179_193_v1_hook-la-cifra-reale-dell-anticipo-da-30.mp4",
+          "drive_link": "https://drive.google.com/file/d/1kShlMQgcVviZm5Xo2jv010Q-hujypNUu/view?usp=drivesdk",
+          "drive_file_id": "1kShlMQgcVviZm5Xo2jv010Q-hujypNUu",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_330_345_v1",
+          "name": "Hook Dove sono finiti i 30 milioni di dollari",
+          "start": "05:30",
+          "end": "05:45",
+          "start_seconds": 330,
+          "end_seconds": 345,
+          "duration_seconds": 15,
+          "filename": "yt_tG31FKjAhh4_330_345_v1_hook-dove-sono-finiti-i-30-milioni-di-do.mp4",
+          "content_sha256": "59ac244a05e224f009ac129466500ff01dc60676fc0d791282af749aed1ec130",
+          "size_bytes": 2283849,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_330_345_v1_hook-dove-sono-finiti-i-30-milioni-di-do.mp4",
+          "drive_link": "https://drive.google.com/file/d/1W7AznQfgMYcCIpp6QLGQXbu4WakbA0-1/view?usp=drivesdk",
+          "drive_file_id": "1W7AznQfgMYcCIpp6QLGQXbu4WakbA0-1",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_375_390_v1",
+          "name": "Hook Anche i biglietti di Jay Z scesi a 20 dollari",
+          "start": "06:15",
+          "end": "06:30",
+          "start_seconds": 375,
+          "end_seconds": 390,
+          "duration_seconds": 15,
+          "filename": "yt_tG31FKjAhh4_375_390_v1_hook-anche-i-biglietti-di-jay-z-scesi-a.mp4",
+          "content_sha256": "828e2159609a199e0a2897f7301c919eb2b518736817c436a5c971a96b990c99",
+          "size_bytes": 3595342,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_375_390_v1_hook-anche-i-biglietti-di-jay-z-scesi-a.mp4",
+          "drive_link": "https://drive.google.com/file/d/1txEoR_d1EjL4CRu3H2EAIFEyKlz2KXCL/view?usp=drivesdk",
+          "drive_file_id": "1txEoR_d1EjL4CRu3H2EAIFEyKlz2KXCL",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_430_440_v1",
+          "name": "Hook Nessun tour nelle arene portato a termine",
+          "start": "07:10",
+          "end": "07:20",
+          "start_seconds": 430,
+          "end_seconds": 440,
+          "duration_seconds": 10,
+          "filename": "yt_tG31FKjAhh4_430_440_v1_hook-nessun-tour-nelle-arene-portato-a-t.mp4",
+          "content_sha256": "64600e657e334b62dbf4548d8b5ac2585dbfdc4664adf4b93d5c051b1e29ff85",
+          "size_bytes": 1987162,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_430_440_v1_hook-nessun-tour-nelle-arene-portato-a-t.mp4",
+          "drive_link": "https://drive.google.com/file/d/14xugGeWn1YeL7RL6--iFlXhbVPpVCt37/view?usp=drivesdk",
+          "drive_file_id": "14xugGeWn1YeL7RL6--iFlXhbVPpVCt37",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_449_464_v1",
+          "name": "Hook La provocazione sui concerti nelle carceri",
+          "start": "07:29",
+          "end": "07:44",
+          "start_seconds": 449,
+          "end_seconds": 464,
+          "duration_seconds": 15,
+          "filename": "yt_tG31FKjAhh4_449_464_v1_hook-la-provocazione-sui-concerti-nelle.mp4",
+          "content_sha256": "a99e3c7d89de8a7fb194eb8875ed70919792497877f0c4fb8885a17adf3f264d",
+          "size_bytes": 2582370,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_449_464_v1_hook-la-provocazione-sui-concerti-nelle.mp4",
+          "drive_link": "https://drive.google.com/file/d/1Bn0riu16kWxevixD_IRDjtu20g6CgJq_/view?usp=drivesdk",
+          "drive_file_id": "1Bn0riu16kWxevixD_IRDjtu20g6CgJq_",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_74_89_v1",
+          "name": "Battuta su Black 100 e dominio su Instagram",
+          "start": "01:14",
+          "end": "01:29",
+          "start_seconds": 74,
+          "end_seconds": 89,
+          "duration_seconds": 15,
+          "filename": "yt_tG31FKjAhh4_74_89_v1_battuta-su-black-100-e-dominio-su-instag.mp4",
+          "content_sha256": "d736c2b895ead3a41af70444ee55f636b29709b96a49ecc24817ed8240f01b89",
+          "size_bytes": 1971502,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_74_89_v1_battuta-su-black-100-e-dominio-su-instag.mp4",
+          "drive_link": "https://drive.google.com/file/d/1RqFmbE5belePLmF8YlO1mtp5QFpftl-b/view?usp=drivesdk",
+          "drive_file_id": "1RqFmbE5belePLmF8YlO1mtp5QFpftl-b",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_126_141_v1",
+          "name": "Perché Vlad viene chiamato Colonel Sanders",
+          "start": "02:06",
+          "end": "02:21",
+          "start_seconds": 126,
+          "end_seconds": 141,
+          "duration_seconds": 15,
+          "filename": "yt_tG31FKjAhh4_126_141_v1_perché-vlad-viene-chiamato-colonel-sande.mp4",
+          "content_sha256": "f3e352e42d759feda44d23fabb8269174a658cbce34e7dabd3fc467641ffcecb",
+          "size_bytes": 2622998,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_126_141_v1_perché-vlad-viene-chiamato-colonel-sande.mp4",
+          "drive_link": "https://drive.google.com/file/d/1HIYfCJhGQRBYXZntoYh0QpnYa2UbycXf/view?usp=drivesdk",
+          "drive_file_id": "1HIYfCJhGQRBYXZntoYh0QpnYa2UbycXf",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_205_212_v1",
+          "name": "Massima sul prendere soldi e lamentarsi al momento del conto",
+          "start": "03:25",
+          "end": "03:32",
+          "start_seconds": 205,
+          "end_seconds": 212,
+          "duration_seconds": 7,
+          "filename": "yt_tG31FKjAhh4_205_212_v1_massima-sul-prendere-soldi-e-lamentarsi.mp4",
+          "content_sha256": "4c1ea76dbca1cfebf57130aece6daff91ef9853dbba193fc6a6b3503b3f5245f",
+          "size_bytes": 1585619,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_205_212_v1_massima-sul-prendere-soldi-e-lamentarsi.mp4",
+          "drive_link": "https://drive.google.com/file/d/1jlu-KZICqb4XEK3XNtHgWszZz4LqQ93s/view?usp=drivesdk",
+          "drive_file_id": "1jlu-KZICqb4XEK3XNtHgWszZz4LqQ93s",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_305_325_v1",
+          "name": "Avvertimento criptico sulle società controllate da Live Nation",
+          "start": "05:05",
+          "end": "05:25",
+          "start_seconds": 305,
+          "end_seconds": 325,
+          "duration_seconds": 20,
+          "filename": "yt_tG31FKjAhh4_305_325_v1_avvertimento-criptico-sulle-società-cont.mp4",
+          "content_sha256": "0c4d65350159c1d9dee93d38816ef2755b2999f925f17192556546b7b44034e2",
+          "size_bytes": 2112378,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_305_325_v1_avvertimento-criptico-sulle-società-cont.mp4",
+          "drive_link": "https://drive.google.com/file/d/1PKstcC8SMntIJWXWcq7cHEPvW-MQn9Rm/view?usp=drivesdk",
+          "drive_file_id": "1PKstcC8SMntIJWXWcq7cHEPvW-MQn9Rm",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_351_362_v1",
+          "name": "La frase sui debitori che inventano scuse",
+          "start": "05:51",
+          "end": "06:02",
+          "start_seconds": 351,
+          "end_seconds": 362,
+          "duration_seconds": 11,
+          "filename": "yt_tG31FKjAhh4_351_362_v1_la-frase-sui-debitori-che-inventano-scus.mp4",
+          "content_sha256": "50b7aa71a653a7b242011ff8285a8d32fffe23d439c3ba97f2dc589299b0d8ad",
+          "size_bytes": 1913863,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_351_362_v1_la-frase-sui-debitori-che-inventano-scus.mp4",
+          "drive_link": "https://drive.google.com/file/d/1ksftfloMazyjgof3JDSZQPEnaDBnSitr/view?usp=drivesdk",
+          "drive_file_id": "1ksftfloMazyjgof3JDSZQPEnaDBnSitr",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_368_375_v1",
+          "name": "Domanda diretta sul tirare in ballo la cultura nera",
+          "start": "06:08",
+          "end": "06:15",
+          "start_seconds": 368,
+          "end_seconds": 375,
+          "duration_seconds": 7,
+          "filename": "yt_tG31FKjAhh4_368_375_v1_domanda-diretta-sul-tirare-in-ballo-la-c.mp4",
+          "content_sha256": "bfa94fd0b979fbd77526d20cd652c0e74451ab1fad2e92a32fef4160549ef4b9",
+          "size_bytes": 1333811,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_368_375_v1_domanda-diretta-sul-tirare-in-ballo-la-c.mp4",
+          "drive_link": "https://drive.google.com/file/d/1qNuEMF3_x8RbCRO4nX_S3RsoaxfLPReQ/view?usp=drivesdk",
+          "drive_file_id": "1qNuEMF3_x8RbCRO4nX_S3RsoaxfLPReQ",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_407_420_v1",
+          "name": "Stoccata sulle arene riempite solo grazie a Nicki Minaj",
+          "start": "06:47",
+          "end": "07:00",
+          "start_seconds": 407,
+          "end_seconds": 420,
+          "duration_seconds": 13,
+          "filename": "yt_tG31FKjAhh4_407_420_v1_stoccata-sulle-arene-riempite-solo-grazi.mp4",
+          "content_sha256": "5bed321d6e0db14dc111b45d02384b0cc9c66638ca3cec1497b8196a664b3d2f",
+          "size_bytes": 2509797,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_407_420_v1_stoccata-sulle-arene-riempite-solo-grazi.mp4",
+          "drive_link": "https://drive.google.com/file/d/1nX68e-UoUE4WKbrJZwtf9ViDwAFdeitv/view?usp=drivesdk",
+          "drive_file_id": "1nX68e-UoUE4WKbrJZwtf9ViDwAFdeitv",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_tG31FKjAhh4_498_505_v1",
+          "name": "Il fattore cult following per riempire le arene",
+          "start": "08:18",
+          "end": "08:25",
+          "start_seconds": 498,
+          "end_seconds": 505,
+          "duration_seconds": 7,
+          "filename": "yt_tG31FKjAhh4_498_505_v1_il-fattore-cult-following-per-riempire-l.mp4",
+          "content_sha256": "c7fb86a1bc47e03be2ab0dabfc584f8126d0da0f19075f76bf69cc24fc1736d0",
+          "size_bytes": 1669538,
+          "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_498_505_v1_il-fattore-cult-following-per-riempire-l.mp4",
+          "drive_link": "https://drive.google.com/file/d/1cvAAxg-UCwTZD975lKmggTkzyS1wXRsq/view?usp=drivesdk",
+          "drive_file_id": "1cvAAxg-UCwTZD975lKmggTkzyS1wXRsq",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        }
+      ],
+      "message": "YouTube clip extraction completed",
+      "ok": true,
+      "source_url": "https://www.youtube.com/watch?v=tG31FKjAhh4",
+      "stats": {
+        "requested": 24,
+        "processed": 24,
+        "skipped": 0,
+        "failed": 0
+      },
+      "video_id": "tG31FKjAhh4"
+    },
+    "progress": 100,
+    "retry_count": 0,
+    "max_retries": 2,
+    "worker_id": "YOutube_414514_1",
+    "revision": 3,
+    "correlation_id": "20261207-173222-db0aa90731f41b06",
+    "created_at": "2026-12-07T17:32:22Z",
+    "updated_at": "2026-12-07T18:50:59.838658409Z",
+    "started_at": "2026-12-07T18:32:47.202185417Z",
+    "completed_at": "2026-12-07T18:50:59.838658409Z",
+    "scheduling": {
+      "job_type": "youtube_clip.extract",
+      "available_at": "2026-12-07T17:32:22Z",
+      "priority": 0
+    }
+  },
+  "lease_expiry": null,
+  "progress": 100,
+  "remote_final_job_id": "",
+  "remote_final_job_status": "",
+  "remote_final_job_timing": null,
+  "render_status": "",
+  "result": {
+    "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO",
+    "drive_folder_path": "",
+    "folder": null,
+    "items": [
+      {
+        "id": "yt_tG31FKjAhh4_18_74_v1",
+        "name": "Wack100 sul nuovo ruolo in prima linea di DJ Vlad",
+        "start": "00:18",
+        "end": "01:14",
+        "start_seconds": 18,
+        "end_seconds": 74,
+        "duration_seconds": 56,
+        "filename": "yt_tG31FKjAhh4_18_74_v1_wack100-sul-nuovo-ruolo-in-prima-linea-d.mp4",
+        "content_sha256": "c54c4366f240e32f7b7b57249767fb97121d202112f00186019a51183f9f80a6",
+        "size_bytes": 8857115,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_18_74_v1_wack100-sul-nuovo-ruolo-in-prima-linea-d.mp4",
+        "drive_link": "https://drive.google.com/file/d/1HbDBLRuyJ0cQhoK9LKrO9m9pkMFe6kQP/view?usp=drivesdk",
+        "drive_file_id": "1HbDBLRuyJ0cQhoK9LKrO9m9pkMFe6kQP",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_108_141_v1",
+        "name": "Il soprannome Colonel Sanders e la postura di Vlad",
+        "start": "01:48",
+        "end": "02:21",
+        "start_seconds": 108,
+        "end_seconds": 141,
+        "duration_seconds": 33,
+        "filename": "yt_tG31FKjAhh4_108_141_v1_il-soprannome-colonel-sanders-e-la-postu.mp4",
+        "content_sha256": "835d4bb83080b1264d444325cff48d9a310a4c2dbc982938567fae3bfa004011",
+        "size_bytes": 4723454,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_108_141_v1_il-soprannome-colonel-sanders-e-la-postu.mp4",
+        "drive_link": "https://drive.google.com/file/d/1UDB0uc8c4v6b7Bpc8QTdEPwVrbc0gLHL/view?usp=drivesdk",
+        "drive_file_id": "1UDB0uc8c4v6b7Bpc8QTdEPwVrbc0gLHL",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_141_193_v1",
+        "name": "Il doxxing su Twitter e i reali numeri dell accordo da 30 milioni",
+        "start": "02:21",
+        "end": "03:13",
+        "start_seconds": 141,
+        "end_seconds": 193,
+        "duration_seconds": 52,
+        "filename": "yt_tG31FKjAhh4_141_193_v1_il-doxxing-su-twitter-e-i-reali-numeri-d.mp4",
+        "content_sha256": "01a5354676b1163e66f138d1f040f5757ae1eb99b775f670498f70f015d2a1be",
+        "size_bytes": 10537190,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_141_193_v1_il-doxxing-su-twitter-e-i-reali-numeri-d.mp4",
+        "drive_link": "https://drive.google.com/file/d/183TemrSJH9vv_urPSumVRc96l6te-bkz/view?usp=drivesdk",
+        "drive_file_id": "183TemrSJH9vv_urPSumVRc96l6te-bkz",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_212_272_v1",
+        "name": "La strategia dei tour all estero e il caso del festival in Ghana",
+        "start": "03:32",
+        "end": "04:32",
+        "start_seconds": 212,
+        "end_seconds": 272,
+        "duration_seconds": 60,
+        "filename": "yt_tG31FKjAhh4_212_272_v1_la-strategia-dei-tour-all-estero-e-il-ca.mp4",
+        "content_sha256": "cf956df599e54bc0e9cc740415608cf7c9a6879c725e9b0ce05d1dcc994baa34",
+        "size_bytes": 10720987,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_212_272_v1_la-strategia-dei-tour-all-estero-e-il-ca.mp4",
+        "drive_link": "https://drive.google.com/file/d/14mWtFHXeO0Xu1zMm8fSDECt1qUXs77jv/view?usp=drivesdk",
+        "drive_file_id": "14mWtFHXeO0Xu1zMm8fSDECt1qUXs77jv",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_293_345_v1",
+        "name": "I rischi di attaccare Live Nation e come è stato speso l anticipo",
+        "start": "04:53",
+        "end": "05:45",
+        "start_seconds": 293,
+        "end_seconds": 345,
+        "duration_seconds": 52,
+        "filename": "yt_tG31FKjAhh4_293_345_v1_i-rischi-di-attaccare-live-nation-e-come.mp4",
+        "content_sha256": "0e8e11a97fdb2818d79e30d723925ddb4c98acb7ec2fad1a230bacfbe8f40e6d",
+        "size_bytes": 6797500,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_293_345_v1_i-rischi-di-attaccare-live-nation-e-come.mp4",
+        "drive_link": "https://drive.google.com/file/d/1FeYK-B9sdncbXoPbjcMTmj0sBkw_F8Ca/view?usp=drivesdk",
+        "drive_file_id": "1FeYK-B9sdncbXoPbjcMTmj0sBkw_F8Ca",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_345_390_v1",
+        "name": "La scintilla su Twitter e la crisi dei concerti post pandemia",
+        "start": "05:45",
+        "end": "06:30",
+        "start_seconds": 345,
+        "end_seconds": 390,
+        "duration_seconds": 45,
+        "filename": "yt_tG31FKjAhh4_345_390_v1_la-scintilla-su-twitter-e-la-crisi-dei-c.mp4",
+        "content_sha256": "1daaaa6d4d42ae02a67e1eecc9faac4b75af4080ddfafbfb5e0f13e219c690af",
+        "size_bytes": 8873593,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_345_390_v1_la-scintilla-su-twitter-e-la-crisi-dei-c.mp4",
+        "drive_link": "https://drive.google.com/file/d/1c0rxAL8OnmYX3l5A9zOiv8KzOD8oYL1w/view?usp=drivesdk",
+        "drive_file_id": "1c0rxAL8OnmYX3l5A9zOiv8KzOD8oYL1w",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_407_449_v1",
+        "name": "Lo storico dei tour cancellati e il confronto con il tour di Nicki Minaj",
+        "start": "06:47",
+        "end": "07:29",
+        "start_seconds": 407,
+        "end_seconds": 449,
+        "duration_seconds": 42,
+        "filename": "yt_tG31FKjAhh4_407_449_v1_lo-storico-dei-tour-cancellati-e-il-conf.mp4",
+        "content_sha256": "416063cc9f126765b62c92a280275e9cdd7615fd818ba1b30f3548c49b66f447",
+        "size_bytes": 8530547,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_407_449_v1_lo-storico-dei-tour-cancellati-e-il-conf.mp4",
+        "drive_link": "https://drive.google.com/file/d/1lUkXI8Kndr0PRtIEek42Au-I_Jr237tG/view?usp=drivesdk",
+        "drive_file_id": "1lUkXI8Kndr0PRtIEek42Au-I_Jr237tG",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_449_505_v1",
+        "name": "Gli unici rapper capaci di riempire le arene oggi",
+        "start": "07:29",
+        "end": "08:25",
+        "start_seconds": 449,
+        "end_seconds": 505,
+        "duration_seconds": 56,
+        "filename": "yt_tG31FKjAhh4_449_505_v1_gli-unici-rapper-capaci-di-riempire-le-a.mp4",
+        "content_sha256": "cbd9192862506b4b7afde38b5725f321f54b4067eba0fd49ebf35541883637de",
+        "size_bytes": 10856999,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_449_505_v1_gli-unici-rapper-capaci-di-riempire-le-a.mp4",
+        "drive_link": "https://drive.google.com/file/d/1-OtrZ1fKRS5s9o1FC5Ys0zDoWIUDVg_T/view?usp=drivesdk",
+        "drive_file_id": "1-OtrZ1fKRS5s9o1FC5Ys0zDoWIUDVg_T",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_18_30_v1",
+        "name": "Hook Vlad ha più faide di Wack100",
+        "start": "00:18",
+        "end": "00:30",
+        "start_seconds": 18,
+        "end_seconds": 30,
+        "duration_seconds": 12,
+        "filename": "yt_tG31FKjAhh4_18_30_v1_hook-vlad-ha-più-faide-di-wack100.mp4",
+        "content_sha256": "dcf44516c1815a0c849ba2935a2d554b798047c23aed0ca8afbad698cb478ff1",
+        "size_bytes": 2044424,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_18_30_v1_hook-vlad-ha-più-faide-di-wack100.mp4",
+        "drive_link": "https://drive.google.com/file/d/1obdg7orO5I_5A_OUxOOmNyh_x6ryrC3G/view?usp=drivesdk",
+        "drive_file_id": "1obdg7orO5I_5A_OUxOOmNyh_x6ryrC3G",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_108_120_v1",
+        "name": "Hook Colonel Sanders in prima linea",
+        "start": "01:48",
+        "end": "02:00",
+        "start_seconds": 108,
+        "end_seconds": 120,
+        "duration_seconds": 12,
+        "filename": "yt_tG31FKjAhh4_108_120_v1_hook-colonel-sanders-in-prima-linea.mp4",
+        "content_sha256": "a3beaad384541b9dab769f339e05c4926d10202c8f7525b422d6f196916fc59c",
+        "size_bytes": 1391787,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_108_120_v1_hook-colonel-sanders-in-prima-linea.mp4",
+        "drive_link": "https://drive.google.com/file/d/1id_6zQ_J7XegXPu4DhksLu1mbNmvKgzl/view?usp=drivesdk",
+        "drive_file_id": "1id_6zQ_J7XegXPu4DhksLu1mbNmvKgzl",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_150_162_v1",
+        "name": "Hook Meek Mill pubblica il numero di telefono di Vlad",
+        "start": "02:30",
+        "end": "02:42",
+        "start_seconds": 150,
+        "end_seconds": 162,
+        "duration_seconds": 12,
+        "filename": "yt_tG31FKjAhh4_150_162_v1_hook-meek-mill-pubblica-il-numero-di-tel.mp4",
+        "content_sha256": "8e92693b8e8dd64d5267107e5fe2792587d6448de82c2e9291fbea028296da52",
+        "size_bytes": 2462238,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_150_162_v1_hook-meek-mill-pubblica-il-numero-di-tel.mp4",
+        "drive_link": "https://drive.google.com/file/d/1P2qauk-pSCsXxz9rkE1XJuBUhRxriYWo/view?usp=drivesdk",
+        "drive_file_id": "1P2qauk-pSCsXxz9rkE1XJuBUhRxriYWo",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_179_193_v1",
+        "name": "Hook La cifra reale dell anticipo da 30 milioni",
+        "start": "02:59",
+        "end": "03:13",
+        "start_seconds": 179,
+        "end_seconds": 193,
+        "duration_seconds": 14,
+        "filename": "yt_tG31FKjAhh4_179_193_v1_hook-la-cifra-reale-dell-anticipo-da-30.mp4",
+        "content_sha256": "7f86251668fee83e6ea9ea64bcfdbd84be611ba85caaf2e6d097fe9dffedc4e1",
+        "size_bytes": 3067865,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_179_193_v1_hook-la-cifra-reale-dell-anticipo-da-30.mp4",
+        "drive_link": "https://drive.google.com/file/d/1kShlMQgcVviZm5Xo2jv010Q-hujypNUu/view?usp=drivesdk",
+        "drive_file_id": "1kShlMQgcVviZm5Xo2jv010Q-hujypNUu",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_330_345_v1",
+        "name": "Hook Dove sono finiti i 30 milioni di dollari",
+        "start": "05:30",
+        "end": "05:45",
+        "start_seconds": 330,
+        "end_seconds": 345,
+        "duration_seconds": 15,
+        "filename": "yt_tG31FKjAhh4_330_345_v1_hook-dove-sono-finiti-i-30-milioni-di-do.mp4",
+        "content_sha256": "59ac244a05e224f009ac129466500ff01dc60676fc0d791282af749aed1ec130",
+        "size_bytes": 2283849,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_330_345_v1_hook-dove-sono-finiti-i-30-milioni-di-do.mp4",
+        "drive_link": "https://drive.google.com/file/d/1W7AznQfgMYcCIpp6QLGQXbu4WakbA0-1/view?usp=drivesdk",
+        "drive_file_id": "1W7AznQfgMYcCIpp6QLGQXbu4WakbA0-1",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_375_390_v1",
+        "name": "Hook Anche i biglietti di Jay Z scesi a 20 dollari",
+        "start": "06:15",
+        "end": "06:30",
+        "start_seconds": 375,
+        "end_seconds": 390,
+        "duration_seconds": 15,
+        "filename": "yt_tG31FKjAhh4_375_390_v1_hook-anche-i-biglietti-di-jay-z-scesi-a.mp4",
+        "content_sha256": "828e2159609a199e0a2897f7301c919eb2b518736817c436a5c971a96b990c99",
+        "size_bytes": 3595342,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_375_390_v1_hook-anche-i-biglietti-di-jay-z-scesi-a.mp4",
+        "drive_link": "https://drive.google.com/file/d/1txEoR_d1EjL4CRu3H2EAIFEyKlz2KXCL/view?usp=drivesdk",
+        "drive_file_id": "1txEoR_d1EjL4CRu3H2EAIFEyKlz2KXCL",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_430_440_v1",
+        "name": "Hook Nessun tour nelle arene portato a termine",
+        "start": "07:10",
+        "end": "07:20",
+        "start_seconds": 430,
+        "end_seconds": 440,
+        "duration_seconds": 10,
+        "filename": "yt_tG31FKjAhh4_430_440_v1_hook-nessun-tour-nelle-arene-portato-a-t.mp4",
+        "content_sha256": "64600e657e334b62dbf4548d8b5ac2585dbfdc4664adf4b93d5c051b1e29ff85",
+        "size_bytes": 1987162,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_430_440_v1_hook-nessun-tour-nelle-arene-portato-a-t.mp4",
+        "drive_link": "https://drive.google.com/file/d/14xugGeWn1YeL7RL6--iFlXhbVPpVCt37/view?usp=drivesdk",
+        "drive_file_id": "14xugGeWn1YeL7RL6--iFlXhbVPpVCt37",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_449_464_v1",
+        "name": "Hook La provocazione sui concerti nelle carceri",
+        "start": "07:29",
+        "end": "07:44",
+        "start_seconds": 449,
+        "end_seconds": 464,
+        "duration_seconds": 15,
+        "filename": "yt_tG31FKjAhh4_449_464_v1_hook-la-provocazione-sui-concerti-nelle.mp4",
+        "content_sha256": "a99e3c7d89de8a7fb194eb8875ed70919792497877f0c4fb8885a17adf3f264d",
+        "size_bytes": 2582370,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_449_464_v1_hook-la-provocazione-sui-concerti-nelle.mp4",
+        "drive_link": "https://drive.google.com/file/d/1Bn0riu16kWxevixD_IRDjtu20g6CgJq_/view?usp=drivesdk",
+        "drive_file_id": "1Bn0riu16kWxevixD_IRDjtu20g6CgJq_",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_74_89_v1",
+        "name": "Battuta su Black 100 e dominio su Instagram",
+        "start": "01:14",
+        "end": "01:29",
+        "start_seconds": 74,
+        "end_seconds": 89,
+        "duration_seconds": 15,
+        "filename": "yt_tG31FKjAhh4_74_89_v1_battuta-su-black-100-e-dominio-su-instag.mp4",
+        "content_sha256": "d736c2b895ead3a41af70444ee55f636b29709b96a49ecc24817ed8240f01b89",
+        "size_bytes": 1971502,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_74_89_v1_battuta-su-black-100-e-dominio-su-instag.mp4",
+        "drive_link": "https://drive.google.com/file/d/1RqFmbE5belePLmF8YlO1mtp5QFpftl-b/view?usp=drivesdk",
+        "drive_file_id": "1RqFmbE5belePLmF8YlO1mtp5QFpftl-b",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_126_141_v1",
+        "name": "Perché Vlad viene chiamato Colonel Sanders",
+        "start": "02:06",
+        "end": "02:21",
+        "start_seconds": 126,
+        "end_seconds": 141,
+        "duration_seconds": 15,
+        "filename": "yt_tG31FKjAhh4_126_141_v1_perché-vlad-viene-chiamato-colonel-sande.mp4",
+        "content_sha256": "f3e352e42d759feda44d23fabb8269174a658cbce34e7dabd3fc467641ffcecb",
+        "size_bytes": 2622998,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_126_141_v1_perché-vlad-viene-chiamato-colonel-sande.mp4",
+        "drive_link": "https://drive.google.com/file/d/1HIYfCJhGQRBYXZntoYh0QpnYa2UbycXf/view?usp=drivesdk",
+        "drive_file_id": "1HIYfCJhGQRBYXZntoYh0QpnYa2UbycXf",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_205_212_v1",
+        "name": "Massima sul prendere soldi e lamentarsi al momento del conto",
+        "start": "03:25",
+        "end": "03:32",
+        "start_seconds": 205,
+        "end_seconds": 212,
+        "duration_seconds": 7,
+        "filename": "yt_tG31FKjAhh4_205_212_v1_massima-sul-prendere-soldi-e-lamentarsi.mp4",
+        "content_sha256": "4c1ea76dbca1cfebf57130aece6daff91ef9853dbba193fc6a6b3503b3f5245f",
+        "size_bytes": 1585619,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_205_212_v1_massima-sul-prendere-soldi-e-lamentarsi.mp4",
+        "drive_link": "https://drive.google.com/file/d/1jlu-KZICqb4XEK3XNtHgWszZz4LqQ93s/view?usp=drivesdk",
+        "drive_file_id": "1jlu-KZICqb4XEK3XNtHgWszZz4LqQ93s",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_305_325_v1",
+        "name": "Avvertimento criptico sulle società controllate da Live Nation",
+        "start": "05:05",
+        "end": "05:25",
+        "start_seconds": 305,
+        "end_seconds": 325,
+        "duration_seconds": 20,
+        "filename": "yt_tG31FKjAhh4_305_325_v1_avvertimento-criptico-sulle-società-cont.mp4",
+        "content_sha256": "0c4d65350159c1d9dee93d38816ef2755b2999f925f17192556546b7b44034e2",
+        "size_bytes": 2112378,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_305_325_v1_avvertimento-criptico-sulle-società-cont.mp4",
+        "drive_link": "https://drive.google.com/file/d/1PKstcC8SMntIJWXWcq7cHEPvW-MQn9Rm/view?usp=drivesdk",
+        "drive_file_id": "1PKstcC8SMntIJWXWcq7cHEPvW-MQn9Rm",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_351_362_v1",
+        "name": "La frase sui debitori che inventano scuse",
+        "start": "05:51",
+        "end": "06:02",
+        "start_seconds": 351,
+        "end_seconds": 362,
+        "duration_seconds": 11,
+        "filename": "yt_tG31FKjAhh4_351_362_v1_la-frase-sui-debitori-che-inventano-scus.mp4",
+        "content_sha256": "50b7aa71a653a7b242011ff8285a8d32fffe23d439c3ba97f2dc589299b0d8ad",
+        "size_bytes": 1913863,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_351_362_v1_la-frase-sui-debitori-che-inventano-scus.mp4",
+        "drive_link": "https://drive.google.com/file/d/1ksftfloMazyjgof3JDSZQPEnaDBnSitr/view?usp=drivesdk",
+        "drive_file_id": "1ksftfloMazyjgof3JDSZQPEnaDBnSitr",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_368_375_v1",
+        "name": "Domanda diretta sul tirare in ballo la cultura nera",
+        "start": "06:08",
+        "end": "06:15",
+        "start_seconds": 368,
+        "end_seconds": 375,
+        "duration_seconds": 7,
+        "filename": "yt_tG31FKjAhh4_368_375_v1_domanda-diretta-sul-tirare-in-ballo-la-c.mp4",
+        "content_sha256": "bfa94fd0b979fbd77526d20cd652c0e74451ab1fad2e92a32fef4160549ef4b9",
+        "size_bytes": 1333811,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_368_375_v1_domanda-diretta-sul-tirare-in-ballo-la-c.mp4",
+        "drive_link": "https://drive.google.com/file/d/1qNuEMF3_x8RbCRO4nX_S3RsoaxfLPReQ/view?usp=drivesdk",
+        "drive_file_id": "1qNuEMF3_x8RbCRO4nX_S3RsoaxfLPReQ",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_407_420_v1",
+        "name": "Stoccata sulle arene riempite solo grazie a Nicki Minaj",
+        "start": "06:47",
+        "end": "07:00",
+        "start_seconds": 407,
+        "end_seconds": 420,
+        "duration_seconds": 13,
+        "filename": "yt_tG31FKjAhh4_407_420_v1_stoccata-sulle-arene-riempite-solo-grazi.mp4",
+        "content_sha256": "5bed321d6e0db14dc111b45d02384b0cc9c66638ca3cec1497b8196a664b3d2f",
+        "size_bytes": 2509797,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_407_420_v1_stoccata-sulle-arene-riempite-solo-grazi.mp4",
+        "drive_link": "https://drive.google.com/file/d/1nX68e-UoUE4WKbrJZwtf9ViDwAFdeitv/view?usp=drivesdk",
+        "drive_file_id": "1nX68e-UoUE4WKbrJZwtf9ViDwAFdeitv",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_tG31FKjAhh4_498_505_v1",
+        "name": "Il fattore cult following per riempire le arene",
+        "start": "08:18",
+        "end": "08:25",
+        "start_seconds": 498,
+        "end_seconds": 505,
+        "duration_seconds": 7,
+        "filename": "yt_tG31FKjAhh4_498_505_v1_il-fattore-cult-following-per-riempire-l.mp4",
+        "content_sha256": "c7fb86a1bc47e03be2ab0dabfc584f8126d0da0f19075f76bf69cc24fc1736d0",
+        "size_bytes": 1669538,
+        "local_path": "data/media/clips/general/yt_tG31FKjAhh4/yt_tG31FKjAhh4_498_505_v1_il-fattore-cult-following-per-riempire-l.mp4",
+        "drive_link": "https://drive.google.com/file/d/1cvAAxg-UCwTZD975lKmggTkzyS1wXRsq/view?usp=drivesdk",
+        "drive_file_id": "1cvAAxg-UCwTZD975lKmggTkzyS1wXRsq",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      }
+    ],
+    "message": "YouTube clip extraction completed",
+    "ok": true,
+    "source_url": "https://www.youtube.com/watch?v=tG31FKjAhh4",
+    "stats": {
+      "requested": 24,
+      "processed": 24,
+      "skipped": 0,
+      "failed": 0
+    },
+    "video_id": "tG31FKjAhh4"
+  },
+  "retryable": false,
+  "stages": [],
+  "started_at": "2026-12-07T18:32:47.202185417Z",
+  "status": "SUCCEEDED",
+  "timeline": [
+    {
+      "id": "evt_1796664742374937587_ecd7ce",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796668367181229136_d4ef43",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796668367179805774_330c4a2e",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796668367179805774_330c4a2e",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_414514_1"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_414514_1"
+      },
+      "created_at": "2026-12-07T18:32:47Z"
+    },
+    {
+      "id": "evt_1796668367234323703_98a666",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_414514_1",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796668367179805774_330c4a2e",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796668367179805774_330c4a2e",
+          "revision": 2,
+          "worker_id": "YOutube_414514_1"
+        },
+        "revision": 2,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_414514_1"
+      },
+      "created_at": "2026-12-07T18:32:47Z"
+    },
+    {
+      "id": "evt_1796668367288214311_ab86a9",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-07T18:32:47Z"
+    },
+    {
+      "id": "evt_1796668703017270863_122c62",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Downloading source sections: 1/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Downloading source sections: 1/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/4 blocks",
+        "micro_kind": "1_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/4 blocks",
+          "progress": 10
+        },
+        "progress": 10,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_4",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-07T18:38:23Z"
+    },
+    {
+      "id": "evt_1796668896725695832_91adbf",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Downloading source sections: 2/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Downloading source sections: 2/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 2/4 blocks",
+        "micro_kind": "2_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 2/4 blocks",
+          "progress": 15
+        },
+        "progress": 15,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 4,
+        "status": "running",
+        "sub_kind": "2_4",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 4
+        }
+      },
+      "created_at": "2026-12-07T18:41:36Z"
+    },
+    {
+      "id": "evt_1796669043933146123_115880",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Downloading source sections: 3/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Downloading source sections: 3/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 3/4 blocks",
+        "micro_kind": "3_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 3/4 blocks",
+          "progress": 20
+        },
+        "progress": 20,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 5,
+        "status": "running",
+        "sub_kind": "3_4",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 5
+        }
+      },
+      "created_at": "2026-12-07T18:44:03Z"
+    },
+    {
+      "id": "evt_1796669050100329871_ca9219",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Downloading source sections: 4/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Downloading source sections: 4/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 4/4 blocks",
+        "micro_kind": "4_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 4/4 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 6,
+        "status": "running",
+        "sub_kind": "4_4",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 6
+        }
+      },
+      "created_at": "2026-12-07T18:44:10Z"
+    },
+    {
+      "id": "evt_1796669126795929562_3da23b",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 1/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 1/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/24 segments done",
+        "micro_kind": "1_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/24 segments done",
+          "progress": 27
+        },
+        "progress": 27,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 8,
+        "status": "running",
+        "sub_kind": "1_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 8
+        }
+      },
+      "created_at": "2026-12-07T18:45:26Z"
+    },
+    {
+      "id": "evt_1796669127370092365_3950ce",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 2/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 2/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/24 segments done",
+        "micro_kind": "2_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/24 segments done",
+          "progress": 30
+        },
+        "progress": 30,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 10,
+        "status": "running",
+        "sub_kind": "2_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 10
+        }
+      },
+      "created_at": "2026-12-07T18:45:27Z"
+    },
+    {
+      "id": "evt_1796669128866121758_4f7c77",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 3/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 3/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/24 segments done",
+        "micro_kind": "3_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/24 segments done",
+          "progress": 33
+        },
+        "progress": 33,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 12,
+        "status": "running",
+        "sub_kind": "3_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 12
+        }
+      },
+      "created_at": "2026-12-07T18:45:28Z"
+    },
+    {
+      "id": "evt_1796669146136048997_8352a8",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 4/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 4/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/24 segments done",
+        "micro_kind": "4_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/24 segments done",
+          "progress": 36
+        },
+        "progress": 36,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 14,
+        "status": "running",
+        "sub_kind": "4_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 14
+        }
+      },
+      "created_at": "2026-12-07T18:45:46Z"
+    },
+    {
+      "id": "evt_1796669195968560617_aecf5e",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 5/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 5/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/24 segments done",
+        "micro_kind": "5_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/24 segments done",
+          "progress": 39
+        },
+        "progress": 39,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 16,
+        "status": "running",
+        "sub_kind": "5_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 16
+        }
+      },
+      "created_at": "2026-12-07T18:46:35Z"
+    },
+    {
+      "id": "evt_1796669199477556297_f92f26",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 6/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 6/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/24 segments done",
+        "micro_kind": "6_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/24 segments done",
+          "progress": 42
+        },
+        "progress": 42,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 18,
+        "status": "running",
+        "sub_kind": "6_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 18
+        }
+      },
+      "created_at": "2026-12-07T18:46:39Z"
+    },
+    {
+      "id": "evt_1796669204150989002_1d17d7",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 7/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 7/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/24 segments done",
+        "micro_kind": "7_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/24 segments done",
+          "progress": 45
+        },
+        "progress": 45,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 20,
+        "status": "running",
+        "sub_kind": "7_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 20
+        }
+      },
+      "created_at": "2026-12-07T18:46:44Z"
+    },
+    {
+      "id": "evt_1796669214150121497_dff861",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 8/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 8/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/24 segments done",
+        "micro_kind": "8_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/24 segments done",
+          "progress": 48
+        },
+        "progress": 48,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 22,
+        "status": "running",
+        "sub_kind": "8_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 22
+        }
+      },
+      "created_at": "2026-12-07T18:46:54Z"
+    },
+    {
+      "id": "evt_1796669237303561538_3bec43",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 9/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 9/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/24 segments done",
+        "micro_kind": "9_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/24 segments done",
+          "progress": 51
+        },
+        "progress": 51,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 24,
+        "status": "running",
+        "sub_kind": "9_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 24
+        }
+      },
+      "created_at": "2026-12-07T18:47:17Z"
+    },
+    {
+      "id": "evt_1796669253043043367_6a69f2",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 10/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 10/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/24 segments done",
+        "micro_kind": "10_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/24 segments done",
+          "progress": 54
+        },
+        "progress": 54,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 26,
+        "status": "running",
+        "sub_kind": "10_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 26
+        }
+      },
+      "created_at": "2026-12-07T18:47:33Z"
+    },
+    {
+      "id": "evt_1796669253756633485_6f7302",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 11/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 11/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/24 segments done",
+        "micro_kind": "11_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/24 segments done",
+          "progress": 57
+        },
+        "progress": 57,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 28,
+        "status": "running",
+        "sub_kind": "11_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 28
+        }
+      },
+      "created_at": "2026-12-07T18:47:33Z"
+    },
+    {
+      "id": "evt_1796669262584013985_397b9d",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 12/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 12/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/24 segments done",
+        "micro_kind": "12_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/24 segments done",
+          "progress": 60
+        },
+        "progress": 60,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 30,
+        "status": "running",
+        "sub_kind": "12_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 30
+        }
+      },
+      "created_at": "2026-12-07T18:47:42Z"
+    },
+    {
+      "id": "evt_1796669265819784300_a45810",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 13/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 13/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/24 segments done",
+        "micro_kind": "13_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/24 segments done",
+          "progress": 62
+        },
+        "progress": 62,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 32,
+        "status": "running",
+        "sub_kind": "13_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 32
+        }
+      },
+      "created_at": "2026-12-07T18:47:45Z"
+    },
+    {
+      "id": "evt_1796669334611093624_dad9b8",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 14/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 14/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/24 segments done",
+        "micro_kind": "14_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/24 segments done",
+          "progress": 65
+        },
+        "progress": 65,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 34,
+        "status": "running",
+        "sub_kind": "14_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 34
+        }
+      },
+      "created_at": "2026-12-07T18:48:54Z"
+    },
+    {
+      "id": "evt_1796669343882089730_846069",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 15/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 15/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/24 segments done",
+        "micro_kind": "15_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/24 segments done",
+          "progress": 68
+        },
+        "progress": 68,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 36,
+        "status": "running",
+        "sub_kind": "15_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 36
+        }
+      },
+      "created_at": "2026-12-07T18:49:03Z"
+    },
+    {
+      "id": "evt_1796669364363474744_96b353",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 16/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 16/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 16/24 segments done",
+        "micro_kind": "16_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 16/24 segments done",
+          "progress": 71
+        },
+        "progress": 71,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 38,
+        "status": "running",
+        "sub_kind": "16_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 38
+        }
+      },
+      "created_at": "2026-12-07T18:49:24Z"
+    },
+    {
+      "id": "evt_1796669370067955270_c8563c",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 17/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 17/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 17/24 segments done",
+        "micro_kind": "17_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 17/24 segments done",
+          "progress": 74
+        },
+        "progress": 74,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 40,
+        "status": "running",
+        "sub_kind": "17_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 40
+        }
+      },
+      "created_at": "2026-12-07T18:49:30Z"
+    },
+    {
+      "id": "evt_1796669408609934848_f93bf9",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 18/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 18/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 18/24 segments done",
+        "micro_kind": "18_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 18/24 segments done",
+          "progress": 77
+        },
+        "progress": 77,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 42,
+        "status": "running",
+        "sub_kind": "18_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 42
+        }
+      },
+      "created_at": "2026-12-07T18:50:08Z"
+    },
+    {
+      "id": "evt_1796669415675494530_14a409",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 19/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 19/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 19/24 segments done",
+        "micro_kind": "19_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 19/24 segments done",
+          "progress": 80
+        },
+        "progress": 80,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 44,
+        "status": "running",
+        "sub_kind": "19_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 44
+        }
+      },
+      "created_at": "2026-12-07T18:50:15Z"
+    },
+    {
+      "id": "evt_1796669416915639794_221c6e",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 20/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 20/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 20/24 segments done",
+        "micro_kind": "20_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 20/24 segments done",
+          "progress": 83
+        },
+        "progress": 83,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 46,
+        "status": "running",
+        "sub_kind": "20_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 46
+        }
+      },
+      "created_at": "2026-12-07T18:50:16Z"
+    },
+    {
+      "id": "evt_1796669432907458710_c1f72c",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 21/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 21/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 21/24 segments done",
+        "micro_kind": "21_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 21/24 segments done",
+          "progress": 86
+        },
+        "progress": 86,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 48,
+        "status": "running",
+        "sub_kind": "21_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 48
+        }
+      },
+      "created_at": "2026-12-07T18:50:32Z"
+    },
+    {
+      "id": "evt_1796669433772190206_895555",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 22/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 22/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 22/24 segments done",
+        "micro_kind": "22_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 22/24 segments done",
+          "progress": 89
+        },
+        "progress": 89,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 50,
+        "status": "running",
+        "sub_kind": "22_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 50
+        }
+      },
+      "created_at": "2026-12-07T18:50:33Z"
+    },
+    {
+      "id": "evt_1796669438407419183_24b1c9",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 23/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 23/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 23/24 segments done",
+        "micro_kind": "23_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 23/24 segments done",
+          "progress": 92
+        },
+        "progress": 92,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 52,
+        "status": "running",
+        "sub_kind": "23_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 52
+        }
+      },
+      "created_at": "2026-12-07T18:50:38Z"
+    },
+    {
+      "id": "evt_1796669459748157396_05f228",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "Extracting clips: 24/24 segments done",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "Extracting clips: 24/24 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 24/24 segments done",
+        "micro_kind": "24_24",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 24/24 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 54,
+        "status": "running",
+        "sub_kind": "24_24",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 54
+        }
+      },
+      "created_at": "2026-12-07T18:50:59Z"
+    },
+    {
+      "id": "evt_1796669459784603745_a5559b",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 55,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 55
+        }
+      },
+      "created_at": "2026-12-07T18:50:59Z"
+    },
+    {
+      "id": "evt_1796669459797251984_19fab8",
+      "job_id": "job_1796664742375268214_8654164b",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+        "correlation_id": "20261207-173222-db0aa90731f41b06",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796668367202192383_1a02b381cfd8",
+        "sequence": 56,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796668367201663843_0ab1415442cebd80",
+          "correlation_id": "20261207-173222-db0aa90731f41b06",
+          "parent_run_id": "",
+          "run_id": "run_1796668367202192383_1a02b381cfd8",
+          "sequence": 56
+        }
+      },
+      "created_at": "2026-12-07T18:50:59Z"
+    }
+  ],
+  "timing": {
+    "wall_ms": 1092600,
+    "execution_wall_ms": 1092600,
+    "queue_wait_ms": 3625000,
+    "attributed_ms": 1090933,
+    "unattributed_ms": 1667,
+    "unattributed_percent": 0.15257184697052903,
+    "overlapped_ms": 0,
+    "bottleneck_stage": "youtube.section_staging",
+    "bottleneck_percent": 62.356123009335526,
+    "critical_path": [
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 681303,
+        "percent": 62.356123009335526,
+        "anchored": true,
+        "start_offset_ms": 1596,
+        "end_offset_ms": 682900,
+        "gap_before_ms": 1596
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 409623,
+        "percent": 37.49066447007139,
+        "anchored": true,
+        "start_offset_ms": 682920,
+        "end_offset_ms": 1092544,
+        "gap_before_ms": 20
+      },
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 5,
+        "percent": 0.00045762401610836536,
+        "anchored": true,
+        "start_offset_ms": 1092593,
+        "end_offset_ms": 1092598,
+        "gap_before_ms": 49
+      }
+    ],
+    "stages": [
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 5
+      },
+      {
+        "name": "youtube.commit",
+        "duration_ms": 2556
+      },
+      {
+        "name": "youtube.cut",
+        "duration_ms": 936122
+      },
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 681303
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 409623
+      },
+      {
+        "name": "youtube.transcript",
+        "duration_ms": 451237
+      },
+      {
+        "name": "youtube.upload",
+        "duration_ms": 58177
+      }
+    ],
+    "run_mode": "warm",
+    "force_refresh": false
+  },
+  "type": "youtube_clip.extract",
+  "updated_at": "2026-12-07T18:50:59.838658409Z",
+  "warnings": [],
+  "worker_id": "YOutube_414514_1"
+}

@@ -1,0 +1,234 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=nJEvj5lXRzw",
+  "title": "Charleston White on Meek Mill Threatening to Spit on Vlad for Trolling His Failing Career (Part 2)",
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:05",
+      "end": "00:30",
+      "topic": "Pronostico di Charleston White su uno scontro fisico tra Vlad e Meek Mill",
+      "vector_description": "Charleston White DJ Vlad Meek Mill scontro fisico stazza altezza peso",
+      "summary": "Charleston White sostiene che DJ Vlad avrebbe la meglio in un confronto fisico con Meek Mill, osservando che entrambi hanno corporatura simile ma il rapper ha una forma fisica sgraziata."
+    },
+    {
+      "clip_id": 2,
+      "start": "00:30",
+      "end": "01:28",
+      "topic": "L'anticipo da 20 milioni di Live Nation e i concerti cancellati",
+      "vector_description": "Meek Mill Live Nation anticipo 20 milioni dollari cancellazione concerti Philadelphia Los Angeles Atlanta Boston Twitter debito",
+      "summary": "Vlad ricostruisce l'origine della faida: l'anticipo da 20 milioni ricevuto da Live Nation, l'annullamento dei concerti fuori Philadelphia per scarse vendite e il tweet sui debitori che inventano scuse."
+    },
+    {
+      "clip_id": 3,
+      "start": "01:38",
+      "end": "02:31",
+      "topic": "La minaccia di sputo, il bunny hop e la replica sulla cultura nera",
+      "vector_description": "Meek Mill DJ Vlad Charleston White Twitter minaccia sputo black culture bunny hop violenza rap",
+      "summary": "Viene mostrato il post in cui Meek Mill minaccia di sputare in faccia a Vlad invocando la difesa della cultura nera, mentre Charleston White replica ricordando il video del bunny hop e accusando i rapper di promuovere violenza."
+    },
+    {
+      "clip_id": 4,
+      "start": "03:01",
+      "end": "03:56",
+      "topic": "Il presunto scontro sfiorato all'MGM Grand di Detroit",
+      "vector_description": "Charleston White Meek Mill Detroit MGM Grand hotel entourage intimidazione Enzo Smith",
+      "summary": "Charleston White racconta un faccia a faccia avuto quattro o cinque anni fa all'MGM Grand di Detroit, quando Meek Mill avrebbe inviato un gruppo di uomini privi di gioielli per intimidirlo nella hall."
+    },
+    {
+      "clip_id": 5,
+      "start": "04:18",
+      "end": "05:17",
+      "topic": "I precedenti con l'entourage: Quentin Miller e Safaree",
+      "vector_description": "DJ Vlad Meek Mill Quentin Miller Drake ghostwriting Los Angeles Nike Store Safaree Nicki Minaj aggressione entourage",
+      "summary": "Vlad collega l'episodio di Detroit alle aggressioni di gruppo subite da Quentin Miller in un negozio Nike a Los Angeles e da Safaree, ex compagno di Nicki Minaj."
+    },
+    {
+      "clip_id": 6,
+      "start": "05:17",
+      "end": "06:13",
+      "topic": "L'intervento dei locali a Detroit e le critiche alla leadership",
+      "vector_description": "Charleston White Detroit soccorso Meek Mill leadership comunitaria bunny hop Robert Kraft Capitol Hill riforma leggi",
+      "summary": "Charleston White racconta l'intervento dei suoi contatti locali a Detroit che misero in fuga il gruppo di Meek Mill e contesta il ruolo di leader di quest'ultimo richiamando l'episodio con Robert Kraft."
+    },
+    {
+      "clip_id": 7,
+      "start": "06:20",
+      "end": "07:14",
+      "topic": "Il silenzio su Diddy e l'occasione sprecata sulla riforma carceraria",
+      "vector_description": "Charleston White DJ Vlad Meek Mill Diddy Sean Combs Robert Kraft Michael Rubin riforma giustizia carcere Philadelphia",
+      "summary": "Si discute il silenzio di Meek Mill sulle vicende di Diddy e il mancato impegno concreto per la riforma della giustizia nonostante il sostegno ricevuto da Robert Kraft e Michael Rubin."
+    },
+    {
+      "clip_id": 8,
+      "start": "07:14",
+      "end": "08:02",
+      "topic": "L'assenza di iniziative a Philadelphia e la mancanza di responsabilità",
+      "vector_description": "Charleston White Big Reed Philadelphia programmi giovanili DJ Vlad Meek Mill mancanza responsabilità",
+      "summary": "Charleston White cita la collaborazione con Big Reed a Philadelphia per denunciare l'assenza di programmi giovanili creati da Meek Mill, mentre Vlad critica la sua totale mancanza di responsabilità."
+    },
+    {
+      "clip_id": 9,
+      "start": "08:11",
+      "end": "09:04",
+      "topic": "L'assist sprecato con Michael Rubin e il caso delle armi su Clubhouse",
+      "vector_description": "Charleston White DJ Vlad Meek Mill Robert Kraft Michael Rubin riforma penale DJ Akademiks Clubhouse armi libertà vigilata parole",
+      "summary": "Charleston White sottolinea come Meek Mill abbia sprecato l'assist ricevuto da Robert Kraft e Michael Rubin, mentre Vlad ricorda la polemica su Clubhouse con DJ Akademiks sulle foto con armi durante la libertà vigilata."
+    }
+  ],
+  "hook_clips_max_15s": [
+    {
+      "clip_id": 1,
+      "start": "00:11",
+      "end": "00:25",
+      "topic": "Hook: Charleston White scommette su Vlad contro Meek Mill",
+      "vector_description": "Charleston White DJ Vlad Meek Mill pronostico scontro fisico",
+      "summary": "Charleston White afferma senza esitazioni che DJ Vlad batterebbe Meek Mill in uno scontro fisico perché hanno la stessa stazza ma Meek ha una corporatura sgraziata."
+    },
+    {
+      "clip_id": 2,
+      "start": "01:14",
+      "end": "01:28",
+      "topic": "Hook: Il tweet sui debitori che inventano scuse",
+      "vector_description": "DJ Vlad Meek Mill Twitter prestito denaro debito",
+      "summary": "Vlad legge la stoccata pubblicata su Twitter sui debitori che inventano scuse pur di non restituire i soldi ricevuti."
+    },
+    {
+      "clip_id": 3,
+      "start": "01:52",
+      "end": "02:07",
+      "topic": "Hook: La minaccia di sputare in faccia a Vlad",
+      "vector_description": "Meek Mill DJ Vlad minaccia sputo black culture",
+      "summary": "Viene mostrata la minaccia diretta di Meek Mill di sputare in faccia a Vlad per aver scherzato sulla cultura nera."
+    },
+    {
+      "clip_id": 4,
+      "start": "02:13",
+      "end": "02:22",
+      "topic": "Hook: La frecciata sul video del bunny hop",
+      "vector_description": "Charleston White Meek Mill bunny hop letto",
+      "summary": "Charleston White smonta l'indignazione di Meek Mill ricordando quando fu filmato mentre faceva il bunny hop su un letto."
+    },
+    {
+      "clip_id": 5,
+      "start": "03:01",
+      "end": "03:13",
+      "topic": "Hook: L'incontro teso all'MGM Grand di Detroit",
+      "vector_description": "Charleston White Meek Mill Detroit MGM Grand",
+      "summary": "Charleston White introduce l'aneddoto inedito sul faccia a faccia avuto con Meek Mill all'MGM Grand di Detroit."
+    },
+    {
+      "clip_id": 6,
+      "start": "03:44",
+      "end": "03:56",
+      "topic": "Hook: La squadra d'assalto senza gioielli",
+      "vector_description": "Charleston White Meek Mill entourage Detroit hotel",
+      "summary": "Descrizione diretta della squadra d'assalto senza gioielli mandata avanti con i pugni stretti nella hall dell'hotel."
+    },
+    {
+      "clip_id": 7,
+      "start": "05:37",
+      "end": "05:52",
+      "topic": "Hook: Si aprirono come il Mar Rosso",
+      "vector_description": "Charleston White Meek Mill Detroit Mar Rosso leadership",
+      "summary": "Charleston White dichiara che gli uomini di Meek Mill si aprirono come il Mar Rosso e che nessun afroamericano lo considera un leader."
+    },
+    {
+      "clip_id": 8,
+      "start": "06:20",
+      "end": "06:35",
+      "topic": "Hook: Il silenzio di Meek Mill su Diddy",
+      "vector_description": "Charleston White Meek Mill Diddy silenzio comunità nera",
+      "summary": "Attacco frontale sull'ipocrisia di invocare la difesa della comunità nera restando in silenzio su ciò che ha fatto Diddy."
+    },
+    {
+      "clip_id": 9,
+      "start": "08:42",
+      "end": "08:57",
+      "topic": "Hook: La polemica sulle foto con armi durante la libertà vigilata",
+      "vector_description": "DJ Vlad Meek Mill DJ Akademiks armi parole libertà vigilata",
+      "summary": "Vlad ricorda quando Meek Mill accusò DJ Akademiks di essere irresponsabile per aver ripubblicato sue foto con armi mentre era in libertà vigilata."
+    }
+  ],
+  "micro_clips": [
+    {
+      "clip_id": 1,
+      "start": "00:15",
+      "end": "00:25",
+      "topic": "Giudizio sulla corporatura di Meek Mill",
+      "vector_description": "Charleston White Meek Mill corporatura peso altezza",
+      "summary": "Charleston White paragona la propria stazza a quella di Meek Mill definendo la sua corporatura bizzarra."
+    },
+    {
+      "clip_id": 2,
+      "start": "01:28",
+      "end": "01:38",
+      "topic": "Richiamo sarcastico al bunny hop",
+      "vector_description": "DJ Vlad Charleston White Meek Mill bunny hop Twitter",
+      "summary": "Richiamo sarcastico all'episodio del bunny hop prima di mostrare la minaccia pubblicata su Twitter."
+    },
+    {
+      "clip_id": 3,
+      "start": "02:45",
+      "end": "03:01",
+      "topic": "Accusa di ipocrisia culturale",
+      "vector_description": "Charleston White Meek Mill cultura nera degenerazione comunità",
+      "summary": "Accusa diretta di ipocrisia culturale rivolta ai rapper che invocano la difesa della comunità dopo aver promosso comportamenti distruttivi."
+    },
+    {
+      "clip_id": 4,
+      "start": "03:44",
+      "end": "03:49",
+      "topic": "Il dettaglio dei gioielli mancanti",
+      "vector_description": "Charleston White Meek Mill entourage gioielli strategia strada",
+      "summary": "Dettaglio rivelatore sul codice di strada: i membri dell'entourage mandati avanti erano gli unici a non indossare gioielli."
+    },
+    {
+      "clip_id": 5,
+      "start": "05:37",
+      "end": "05:42",
+      "topic": "La metafora del Mar Rosso",
+      "vector_description": "Charleston White Meek Mill Detroit Mar Rosso codardia",
+      "summary": "Sentenza lapidaria sull'episodio di Detroit in cui la folla si aprì lasciando campo libero ai suoi difensori."
+    },
+    {
+      "clip_id": 6,
+      "start": "06:02",
+      "end": "06:13",
+      "topic": "Confronto sull'attivismo a Capitol Hill",
+      "vector_description": "Charleston White Capitol Hill riforma leggi elicottero Meek Mill",
+      "summary": "Rivendicazione del proprio impegno legislativo a Capitol Hill contrapposto al salvataggio mediatico ottenuto da Meek Mill."
+    },
+    {
+      "clip_id": 7,
+      "start": "07:28",
+      "end": "07:41",
+      "topic": "Nessun programma giovanile a Philadelphia",
+      "vector_description": "Charleston White Meek Mill Philadelphia doposcuola programmi giovanili",
+      "summary": "Critica secca sul ritorno a Philadelphia senza aver avviato alcun doposcuola o programma per i giovani."
+    },
+    {
+      "clip_id": 8,
+      "start": "07:41",
+      "end": "08:02",
+      "topic": "Quattro giorni a incolpare gli altri",
+      "vector_description": "DJ Vlad Meek Mill responsabilità personale polemica",
+      "summary": "Osservazione tagliente sulla mancanza di responsabilità personale dopo quattro giorni passati a incolpare chiunque altro."
+    },
+    {
+      "clip_id": 9,
+      "start": "08:30",
+      "end": "08:36",
+      "topic": "Voleva solo uscire dai guai",
+      "vector_description": "Charleston White DJ Vlad Meek Mill riforma carceraria opportunismo",
+      "summary": "Stoccata finale sul reale interesse di Meek Mill per la riforma carceraria: voleva soltanto uscire dai guai."
+    },
+    {
+      "clip_id": 10,
+      "start": "08:57",
+      "end": "09:04",
+      "topic": "Incolpare chi segnala i propri reati",
+      "vector_description": "DJ Vlad Meek Mill reati social media responsabilità",
+      "summary": "Chiusura di Vlad sull'assurdità di prendersela con chi condivide online i propri comportamenti illegali."
+    }
+  ]
+}

@@ -1,0 +1,4048 @@
+{
+  "channel_id": "",
+  "correlation_id": "20261207-173222-ea50760905b2dccb",
+  "created_at": "2026-12-07T17:32:22Z",
+  "current_attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+  "current_correlation_id": "20261207-173222-ea50760905b2dccb",
+  "current_detail": "job completed successfully",
+  "current_kind": "youtube_clip.extract",
+  "current_micro_kind": "job.complete",
+  "current_parent_run_id": "",
+  "current_payload": {},
+  "current_run_id": "run_1796664742391807813_ec473e65960d",
+  "current_sequence": 58,
+  "current_stage": "job_completed",
+  "current_status": "completed",
+  "current_step": "SUCCEEDED",
+  "current_sub_kind": "job.complete",
+  "current_trace": {
+    "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+    "correlation_id": "20261207-173222-ea50760905b2dccb",
+    "parent_run_id": "",
+    "run_id": "run_1796664742391807813_ec473e65960d",
+    "sequence": 58
+  },
+  "drive_file_id": "",
+  "drive_folder_id": "",
+  "drive_publication": "",
+  "drive_subfolder_name": "",
+  "error": "",
+  "events": [
+    {
+      "id": "evt_1796664742272040227_b7ebde",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796664742359445278_776884",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796664742342310431_5d42a425",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796664742342310431_5d42a425",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_414514_2"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_414514_2"
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796664742406500242_449d61",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_414514_2",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796664742342310431_5d42a425",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796664742342310431_5d42a425",
+          "revision": 2,
+          "worker_id": "YOutube_414514_2"
+        },
+        "revision": 2,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_414514_2"
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796664742424541476_749d3d",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796664966066865448_b32635",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Downloading source sections: 1/2 blocks",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Downloading source sections: 1/2 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/2 blocks",
+        "micro_kind": "1_2",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/2 blocks",
+          "progress": 15
+        },
+        "progress": 15,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_2",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-07T17:36:06Z"
+    },
+    {
+      "id": "evt_1796665098444697027_a90f18",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Downloading source sections: 2/2 blocks",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Downloading source sections: 2/2 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 2/2 blocks",
+        "micro_kind": "2_2",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 2/2 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 4,
+        "status": "running",
+        "sub_kind": "2_2",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 4
+        }
+      },
+      "created_at": "2026-12-07T17:38:18Z"
+    },
+    {
+      "id": "evt_1796665161271151200_ce9415",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 1/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 1/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/26 segments done",
+        "micro_kind": "1_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/26 segments done",
+          "progress": 27
+        },
+        "progress": 27,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 6,
+        "status": "running",
+        "sub_kind": "1_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 6
+        }
+      },
+      "created_at": "2026-12-07T17:39:21Z"
+    },
+    {
+      "id": "evt_1796665161276113173_00d9e2",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 2/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 2/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/26 segments done",
+        "micro_kind": "2_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/26 segments done",
+          "progress": 30
+        },
+        "progress": 30,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 8,
+        "status": "running",
+        "sub_kind": "2_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 8
+        }
+      },
+      "created_at": "2026-12-07T17:39:21Z"
+    },
+    {
+      "id": "evt_1796665171424246812_6932fc",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 3/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 3/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/26 segments done",
+        "micro_kind": "3_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/26 segments done",
+          "progress": 33
+        },
+        "progress": 33,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 10,
+        "status": "running",
+        "sub_kind": "3_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 10
+        }
+      },
+      "created_at": "2026-12-07T17:39:31Z"
+    },
+    {
+      "id": "evt_1796665206493039641_5ed6d0",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 4/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 4/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/26 segments done",
+        "micro_kind": "4_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/26 segments done",
+          "progress": 35
+        },
+        "progress": 35,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 12,
+        "status": "running",
+        "sub_kind": "4_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 12
+        }
+      },
+      "created_at": "2026-12-07T17:40:06Z"
+    },
+    {
+      "id": "evt_1796665206612524472_58d927",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 5/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 5/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/26 segments done",
+        "micro_kind": "5_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/26 segments done",
+          "progress": 38
+        },
+        "progress": 38,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 14,
+        "status": "running",
+        "sub_kind": "5_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 14
+        }
+      },
+      "created_at": "2026-12-07T17:40:06Z"
+    },
+    {
+      "id": "evt_1796665225397245008_957064",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 6/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 6/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/26 segments done",
+        "micro_kind": "6_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/26 segments done",
+          "progress": 41
+        },
+        "progress": 41,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 16,
+        "status": "running",
+        "sub_kind": "6_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 16
+        }
+      },
+      "created_at": "2026-12-07T17:40:25Z"
+    },
+    {
+      "id": "evt_1796665238589086520_3be547",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 7/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 7/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/26 segments done",
+        "micro_kind": "7_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/26 segments done",
+          "progress": 43
+        },
+        "progress": 43,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 18,
+        "status": "running",
+        "sub_kind": "7_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 18
+        }
+      },
+      "created_at": "2026-12-07T17:40:38Z"
+    },
+    {
+      "id": "evt_1796665240730782990_3ee374",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 8/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 8/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/26 segments done",
+        "micro_kind": "8_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/26 segments done",
+          "progress": 46
+        },
+        "progress": 46,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 20,
+        "status": "running",
+        "sub_kind": "8_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 20
+        }
+      },
+      "created_at": "2026-12-07T17:40:40Z"
+    },
+    {
+      "id": "evt_1796665294249498333_029933",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 9/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 9/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/26 segments done",
+        "micro_kind": "9_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/26 segments done",
+          "progress": 49
+        },
+        "progress": 49,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 22,
+        "status": "running",
+        "sub_kind": "9_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 22
+        }
+      },
+      "created_at": "2026-12-07T17:41:34Z"
+    },
+    {
+      "id": "evt_1796665295163764925_fc6cb8",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 10/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 10/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/26 segments done",
+        "micro_kind": "10_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/26 segments done",
+          "progress": 51
+        },
+        "progress": 51,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 24,
+        "status": "running",
+        "sub_kind": "10_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 24
+        }
+      },
+      "created_at": "2026-12-07T17:41:35Z"
+    },
+    {
+      "id": "evt_1796665298025587395_68298a",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 11/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 11/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/26 segments done",
+        "micro_kind": "11_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/26 segments done",
+          "progress": 54
+        },
+        "progress": 54,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 26,
+        "status": "running",
+        "sub_kind": "11_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 26
+        }
+      },
+      "created_at": "2026-12-07T17:41:38Z"
+    },
+    {
+      "id": "evt_1796665362353255747_5a4a9d",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 12/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 12/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/26 segments done",
+        "micro_kind": "12_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/26 segments done",
+          "progress": 57
+        },
+        "progress": 57,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 28,
+        "status": "running",
+        "sub_kind": "12_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 28
+        }
+      },
+      "created_at": "2026-12-07T17:42:42Z"
+    },
+    {
+      "id": "evt_1796665367320240439_c48e17",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 13/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 13/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/26 segments done",
+        "micro_kind": "13_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/26 segments done",
+          "progress": 60
+        },
+        "progress": 60,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 30,
+        "status": "running",
+        "sub_kind": "13_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 30
+        }
+      },
+      "created_at": "2026-12-07T17:42:47Z"
+    },
+    {
+      "id": "evt_1796665378176689186_60a31d",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 14/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 14/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/26 segments done",
+        "micro_kind": "14_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/26 segments done",
+          "progress": 62
+        },
+        "progress": 62,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 32,
+        "status": "running",
+        "sub_kind": "14_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 32
+        }
+      },
+      "created_at": "2026-12-07T17:42:58Z"
+    },
+    {
+      "id": "evt_1796665399016267242_03edb7",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 15/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 15/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/26 segments done",
+        "micro_kind": "15_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/26 segments done",
+          "progress": 65
+        },
+        "progress": 65,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 34,
+        "status": "running",
+        "sub_kind": "15_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 34
+        }
+      },
+      "created_at": "2026-12-07T17:43:19Z"
+    },
+    {
+      "id": "evt_1796665455330895134_7565a3",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 16/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 16/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 16/26 segments done",
+        "micro_kind": "16_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 16/26 segments done",
+          "progress": 68
+        },
+        "progress": 68,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 36,
+        "status": "running",
+        "sub_kind": "16_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 36
+        }
+      },
+      "created_at": "2026-12-07T17:44:15Z"
+    },
+    {
+      "id": "evt_1796665458689352740_ce2936",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 17/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 17/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 17/26 segments done",
+        "micro_kind": "17_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 17/26 segments done",
+          "progress": 70
+        },
+        "progress": 70,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 38,
+        "status": "running",
+        "sub_kind": "17_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 38
+        }
+      },
+      "created_at": "2026-12-07T17:44:18Z"
+    },
+    {
+      "id": "evt_1796665459274856916_36798e",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 18/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 18/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 18/26 segments done",
+        "micro_kind": "18_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 18/26 segments done",
+          "progress": 73
+        },
+        "progress": 73,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 40,
+        "status": "running",
+        "sub_kind": "18_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 40
+        }
+      },
+      "created_at": "2026-12-07T17:44:19Z"
+    },
+    {
+      "id": "evt_1796665485959177070_0ed4bd",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 19/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 19/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 19/26 segments done",
+        "micro_kind": "19_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 19/26 segments done",
+          "progress": 76
+        },
+        "progress": 76,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 42,
+        "status": "running",
+        "sub_kind": "19_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 42
+        }
+      },
+      "created_at": "2026-12-07T17:44:45Z"
+    },
+    {
+      "id": "evt_1796665486253296316_180390",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 20/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 20/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 20/26 segments done",
+        "micro_kind": "20_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 20/26 segments done",
+          "progress": 78
+        },
+        "progress": 78,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 44,
+        "status": "running",
+        "sub_kind": "20_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 44
+        }
+      },
+      "created_at": "2026-12-07T17:44:46Z"
+    },
+    {
+      "id": "evt_1796665494053548800_8874ad",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 21/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 21/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 21/26 segments done",
+        "micro_kind": "21_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 21/26 segments done",
+          "progress": 81
+        },
+        "progress": 81,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 46,
+        "status": "running",
+        "sub_kind": "21_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 46
+        }
+      },
+      "created_at": "2026-12-07T17:44:54Z"
+    },
+    {
+      "id": "evt_1796665540309049637_ac9cff",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 22/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 22/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 22/26 segments done",
+        "micro_kind": "22_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 22/26 segments done",
+          "progress": 84
+        },
+        "progress": 84,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 48,
+        "status": "running",
+        "sub_kind": "22_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 48
+        }
+      },
+      "created_at": "2026-12-07T17:45:40Z"
+    },
+    {
+      "id": "evt_1796665540607697221_7d8dc1",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 23/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 23/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 23/26 segments done",
+        "micro_kind": "23_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 23/26 segments done",
+          "progress": 86
+        },
+        "progress": 86,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 50,
+        "status": "running",
+        "sub_kind": "23_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 50
+        }
+      },
+      "created_at": "2026-12-07T17:45:40Z"
+    },
+    {
+      "id": "evt_1796665549121276951_7e8100",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 24/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 24/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 24/26 segments done",
+        "micro_kind": "24_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 24/26 segments done",
+          "progress": 89
+        },
+        "progress": 89,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 52,
+        "status": "running",
+        "sub_kind": "24_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 52
+        }
+      },
+      "created_at": "2026-12-07T17:45:49Z"
+    },
+    {
+      "id": "evt_1796665559874819532_b7003c",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 25/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 25/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 25/26 segments done",
+        "micro_kind": "25_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 25/26 segments done",
+          "progress": 92
+        },
+        "progress": 92,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 54,
+        "status": "running",
+        "sub_kind": "25_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 54
+        }
+      },
+      "created_at": "2026-12-07T17:45:59Z"
+    },
+    {
+      "id": "evt_1796665571150629831_0d8aa2",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 26/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 26/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 26/26 segments done",
+        "micro_kind": "26_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 26/26 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 56,
+        "status": "running",
+        "sub_kind": "26_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 56
+        }
+      },
+      "created_at": "2026-12-07T17:46:11Z"
+    },
+    {
+      "id": "evt_1796665571201796786_3e5b79",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 57,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 57
+        }
+      },
+      "created_at": "2026-12-07T17:46:11Z"
+    },
+    {
+      "id": "evt_1796665571247118907_ae50c2",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 58,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 58
+        }
+      },
+      "created_at": "2026-12-07T17:46:11Z"
+    }
+  ],
+  "final_job": false,
+  "final_video_delivered": false,
+  "id": "job_1796664742272387770_07f4eacc",
+  "job": {
+    "id": "job_1796664742272387770_07f4eacc",
+    "type": "youtube_clip.extract",
+    "status": "SUCCEEDED",
+    "priority": 0,
+    "payload": {
+      "destination": {
+        "create_subfolder": false,
+        "folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      "force_keyframes": false,
+      "segments": [
+        {
+          "category": "main",
+          "end": "00:53",
+          "name": "Il dibattito sul miglior rapper di Philadelphia e il peso di Will Smith",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "00:05",
+          "summary": "Vlad racconta di essere stato sommerso di chiamate da Philadelphia dopo il suo sondaggio sui migliori rapper della città, mentre Wack100 difende il peso discografico multi-platino di Will Smith.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Philadelphia",
+            "GOAT",
+            "rapper",
+            "Meek",
+            "Mill",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "Will",
+            "Smith",
+            "Black",
+            "Thought",
+            "Beanie",
+            "Sigel",
+            "multi-platino"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Philadelphia",
+            "GOAT",
+            "rapper",
+            "Meek",
+            "Mill",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "Will",
+            "Smith",
+            "Black",
+            "Thought",
+            "Beanie",
+            "Sigel",
+            "multi-platino"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "01:46",
+          "name": "Il confronto sugli ascolti Spotify tra Will Smith e Lil Uzi Vert",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "00:53",
+          "summary": "Wack100 mette in dubbio che Meek Mill sia più grande di Lil Uzi Vert e mostra che Will Smith supera gli 8,9 milioni di ascoltatori mensili con 590 milioni di stream su Miami a decenni dall'uscita.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Will",
+            "Smith",
+            "Miami",
+            "Spotify",
+            "ascoltatori",
+            "mensili",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "Meek",
+            "Mill",
+            "streaming"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "Will",
+            "Smith",
+            "Miami",
+            "Spotify",
+            "ascoltatori",
+            "mensili",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "Meek",
+            "Mill",
+            "streaming"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "02:32",
+          "name": "I numeri di Going Bad, Dreams and Nightmares e l'era Spotify",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "01:46",
+          "summary": "Vlad cita i miliardi di ascolti di Going Bad e i 521 milioni di Dreams and Nightmares, ma Wack100 ribatte che il primo è un brano trainato da Drake e discute la diffusione di Spotify nel 2012.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Drake",
+            "Going",
+            "Bad",
+            "Dreams",
+            "and",
+            "Nightmares",
+            "Spotify",
+            "streaming",
+            "2012"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Drake",
+            "Going",
+            "Bad",
+            "Dreams",
+            "and",
+            "Nightmares",
+            "Spotify",
+            "streaming",
+            "2012"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "03:55",
+          "name": "La sfida sulle vendite globali tramite ChatGPT e i tour esteri",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "03:00",
+          "summary": "Wack100 chiede a Vlad di verificare su ChatGPT le vendite complessive dei tre artisti di Philadelphia, sottolineando come Lil Uzi Vert riesca ancora a riempire i locali all'estero.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "ChatGPT",
+            "vendite",
+            "dischi",
+            "Meek",
+            "Mill",
+            "Will",
+            "Smith",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "concerti",
+            "estero"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "ChatGPT",
+            "vendite",
+            "dischi",
+            "Meek",
+            "Mill",
+            "Will",
+            "Smith",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "concerti",
+            "estero"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "04:48",
+          "name": "La classifica delle unità equivalenti: Lil Uzi Vert batte tutti",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "03:55",
+          "summary": "I dati sulle unità equivalenti vendute nel mondo vedono Lil Uzi Vert primo con 44 milioni, Will Smith secondo con 38 milioni e Meek Mill terzo con 14 milioni, spingendo Wack100 a elogiare l'impatto globale di Uzi.",
+          "tags": [
+            "Lil",
+            "Uzi",
+            "Vert",
+            "Will",
+            "Smith",
+            "Meek",
+            "Mill",
+            "unità",
+            "album",
+            "equivalenti",
+            "vendite",
+            "globali",
+            "moda",
+            "pubblico",
+            "giovane"
+          ],
+          "topics": [
+            "Lil",
+            "Uzi",
+            "Vert",
+            "Will",
+            "Smith",
+            "Meek",
+            "Mill",
+            "unità",
+            "album",
+            "equivalenti",
+            "vendite",
+            "globali",
+            "moda",
+            "pubblico",
+            "giovane"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "05:46",
+          "name": "Le critiche al management di Meek Mill e lo scontro con i media",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "04:53",
+          "summary": "Wack100 esclude che dietro le scelte di Meek Mill ci sia Jay-Z, ricordando i tempi di Rap Snacks e avvertendo che attaccare podcaster come Joe Budden, Akademiks e Flakko alimenta solo i loro guadagni.",
+          "tags": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Jay-Z",
+            "management",
+            "Rap",
+            "Snacks",
+            "Joe",
+            "Budden",
+            "DJ",
+            "Akademiks",
+            "Poetik",
+            "Flakko",
+            "media",
+            "hip-hop"
+          ],
+          "topics": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Jay-Z",
+            "management",
+            "Rap",
+            "Snacks",
+            "Joe",
+            "Budden",
+            "DJ",
+            "Akademiks",
+            "Poetik",
+            "Flakko",
+            "media",
+            "hip-hop"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "06:41",
+          "name": "Le visualizzazioni gratis per Vlad e il rischio di isolare Michael Rubin",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "05:46",
+          "summary": "Vlad ringrazia ironicamente Meek Mill per avergli regalato mezzo milione di visualizzazioni, mentre Wack100 avverte che attaccare certi ambienti rischia di mettere in difficoltà persino alleati come Michael Rubin.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Wack100",
+            "visualizzazioni",
+            "YouTube",
+            "Meek",
+            "Mill",
+            "Michael",
+            "Rubin",
+            "Live",
+            "Nation",
+            "poteri",
+            "industria",
+            "musicale"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Wack100",
+            "visualizzazioni",
+            "YouTube",
+            "Meek",
+            "Mill",
+            "Michael",
+            "Rubin",
+            "Live",
+            "Nation",
+            "poteri",
+            "industria",
+            "musicale"
+          ]
+        },
+        {
+          "category": "main",
+          "end": "07:01",
+          "name": "Il boicottaggio silenzioso nell'industria musicale",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "06:41",
+          "summary": "Wack100 spiega come nei piani alti dell'industria musicale le porte si chiudano in silenzio quando i dirigenti vedono un artista attaccare pubblicamente persone legate alla loro cerchia.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "industria",
+            "musicale",
+            "boicottaggio",
+            "silenzioso",
+            "Adam22",
+            "Poetik",
+            "Flakko",
+            "relazioni"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "industria",
+            "musicale",
+            "boicottaggio",
+            "silenzioso",
+            "Adam22",
+            "Poetik",
+            "Flakko",
+            "relazioni"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "00:16",
+          "hook": "Vlad racconta di essere stato sommerso di chiamate da numeri di Philadelphia dopo aver discusso il primato cittadino di Meek Mill.",
+          "name": "Hook: Il telefono di Vlad intasato da Philadelphia",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "00:05",
+          "summary": "Vlad racconta di essere stato sommerso di chiamate da numeri di Philadelphia dopo aver discusso il primato cittadino di Meek Mill.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Philadelphia",
+            "telefono",
+            "chiamate",
+            "Meek",
+            "Mill",
+            "sondaggio"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Philadelphia",
+            "telefono",
+            "chiamate",
+            "Meek",
+            "Mill",
+            "sondaggio"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "00:53",
+          "hook": "Wack100 difende la carriera musicale di Will Smith citando i suoi singoli multi-platino storici.",
+          "name": "Hook: Wack100 rivendica i dischi multi-platino di Will Smith",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "00:40",
+          "summary": "Wack100 difende la carriera musicale di Will Smith citando i suoi singoli multi-platino storici.",
+          "tags": [
+            "Wack100",
+            "Will",
+            "Smith",
+            "multi-platino",
+            "Gettin",
+            "Jiggy",
+            "wit",
+            "It",
+            "Miami",
+            "Summertime"
+          ],
+          "topics": [
+            "Wack100",
+            "Will",
+            "Smith",
+            "multi-platino",
+            "Gettin",
+            "Jiggy",
+            "wit",
+            "It",
+            "Miami",
+            "Summertime"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "01:03",
+          "hook": "Wack100 mette in dubbio la superiorità di Meek Mill su Lil Uzi Vert e sfida Vlad a controllare i numeri.",
+          "name": "Hook: Meek Mill non supera Lil Uzi Vert",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "00:53",
+          "summary": "Wack100 mette in dubbio la superiorità di Meek Mill su Lil Uzi Vert e sfida Vlad a controllare i numeri.",
+          "tags": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "confronto",
+            "numeri"
+          ],
+          "topics": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "confronto",
+            "numeri"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "02:07",
+          "hook": "Wack100 ridimensiona la hit più ascoltata di Meek Mill sostenendo che sia a tutti gli effetti una canzone di Drake.",
+          "name": "Hook: Going Bad è in realtà un brano di Drake",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "01:55",
+          "summary": "Wack100 ridimensiona la hit più ascoltata di Meek Mill sostenendo che sia a tutti gli effetti una canzone di Drake.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Drake",
+            "Going",
+            "Bad",
+            "streaming"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Drake",
+            "Going",
+            "Bad",
+            "streaming"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "04:08",
+          "hook": "I numeri sulle vendite mondiali relegano Meek Mill al terzo posto con 14 milioni di unità contro i 38 di Will Smith.",
+          "name": "Hook: Meek Mill ultimo nella classifica delle vendite globali",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "03:55",
+          "summary": "I numeri sulle vendite mondiali relegano Meek Mill al terzo posto con 14 milioni di unità contro i 38 di Will Smith.",
+          "tags": [
+            "Meek",
+            "Mill",
+            "Will",
+            "Smith",
+            "vendite",
+            "globali",
+            "unità",
+            "album",
+            "classifica"
+          ],
+          "topics": [
+            "Meek",
+            "Mill",
+            "Will",
+            "Smith",
+            "vendite",
+            "globali",
+            "unità",
+            "album",
+            "classifica"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "04:15",
+          "hook": "Lil Uzi Vert conquista il primo posto assoluto tra i rapper di Philadelphia con 44 milioni di unità equivalenti.",
+          "name": "Hook: Lil Uzi Vert domina con 44 milioni di unità",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "04:08",
+          "summary": "Lil Uzi Vert conquista il primo posto assoluto tra i rapper di Philadelphia con 44 milioni di unità equivalenti.",
+          "tags": [
+            "Lil",
+            "Uzi",
+            "Vert",
+            "vendite",
+            "globali",
+            "44",
+            "milioni",
+            "primo",
+            "posto",
+            "Philadelphia"
+          ],
+          "topics": [
+            "Lil",
+            "Uzi",
+            "Vert",
+            "vendite",
+            "globali",
+            "44",
+            "milioni",
+            "primo",
+            "posto",
+            "Philadelphia"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "05:46",
+          "hook": "Vlad avverte che scontrarsi con tutti i podcaster hip-hop significa soltanto fornire loro contenuti gratuiti da monetizzare.",
+          "name": "Hook: Attaccare i media regala solo soldi ai podcaster",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "05:33",
+          "summary": "Vlad avverte che scontrarsi con tutti i podcaster hip-hop significa soltanto fornire loro contenuti gratuiti da monetizzare.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Joe",
+            "Budden",
+            "Akademiks",
+            "podcaster",
+            "guadagni"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "Joe",
+            "Budden",
+            "Akademiks",
+            "podcaster",
+            "guadagni"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "05:58",
+          "hook": "Vlad ringrazia sarcasticamente Meek Mill per avergli regalato mezzo milione di visualizzazioni non pianificate.",
+          "name": "Hook: Mezzo milione di visualizzazioni gratis per Vlad",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "05:46",
+          "summary": "Vlad ringrazia sarcasticamente Meek Mill per avergli regalato mezzo milione di visualizzazioni non pianificate.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "visualizzazioni",
+            "YouTube",
+            "content"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "Meek",
+            "Mill",
+            "visualizzazioni",
+            "YouTube",
+            "content"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "06:32",
+          "hook": "Wack100 avvisa che persino un alleato influente come Michael Rubin riceverà telefonate scomode per via delle polemiche di Meek Mill.",
+          "name": "Hook: Anche Michael Rubin inizierà a ricevere telefonate",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "06:23",
+          "summary": "Wack100 avvisa che persino un alleato influente come Michael Rubin riceverà telefonate scomode per via delle polemiche di Meek Mill.",
+          "tags": [
+            "Wack100",
+            "Michael",
+            "Rubin",
+            "Meek",
+            "Mill",
+            "telefonate",
+            "pressioni"
+          ],
+          "topics": [
+            "Wack100",
+            "Michael",
+            "Rubin",
+            "Meek",
+            "Mill",
+            "telefonate",
+            "pressioni"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "00:53",
+          "name": "I classici multi-platino di Will Smith",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "00:45",
+          "summary": "Richiamo secco ai successi multi-platino di Will Smith che dimostrano il suo impatto ben prima dell'era digitale.",
+          "tags": [
+            "Wack100",
+            "Will",
+            "Smith",
+            "Miami",
+            "Summertime",
+            "multi-platino"
+          ],
+          "topics": [
+            "Wack100",
+            "Will",
+            "Smith",
+            "Miami",
+            "Summertime",
+            "multi-platino"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "01:55",
+          "name": "590 milioni di stream vent'anni dopo l'uscita",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "01:40",
+          "summary": "Osservazione sulla longevità musicale di Will Smith, capace di accumulare centinaia di milioni di ascolti vent'anni dopo l'uscita dei brani.",
+          "tags": [
+            "Wack100",
+            "Will",
+            "Smith",
+            "Spotify",
+            "streaming",
+            "cataloghi",
+            "storici"
+          ],
+          "topics": [
+            "Wack100",
+            "Will",
+            "Smith",
+            "Spotify",
+            "streaming",
+            "cataloghi",
+            "storici"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "02:08",
+          "name": "Quella è una canzone di Drake",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "02:04",
+          "summary": "Sentenza lapidaria di Wack100 che attribuisce a Drake il merito del brano più ascoltato di Meek Mill.",
+          "tags": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Drake",
+            "Going",
+            "Bad"
+          ],
+          "topics": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Drake",
+            "Going",
+            "Bad"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "03:23",
+          "name": "Lil Uzi Vert fa ancora il tutto esaurito all'estero",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "03:16",
+          "summary": "Confronto diretto sulla tenuta dal vivo: Lil Uzi Vert riesce ancora a riempire le venue internazionali.",
+          "tags": [
+            "Wack100",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "tour",
+            "estero",
+            "sold",
+            "out"
+          ],
+          "topics": [
+            "Wack100",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "tour",
+            "estero",
+            "sold",
+            "out"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "04:48",
+          "name": "L'influenza globale e la moda di Lil Uzi Vert",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "04:43",
+          "summary": "Sintesi sull'appeal trasversale di Lil Uzi Vert, capace di dettare stile e conquistare il pubblico globale.",
+          "tags": [
+            "Wack100",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "moda",
+            "pubblico",
+            "internazionale"
+          ],
+          "topics": [
+            "Wack100",
+            "Lil",
+            "Uzi",
+            "Vert",
+            "moda",
+            "pubblico",
+            "internazionale"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "05:06",
+          "name": "Questa strategia non porta la firma di Jay-Z",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "04:53",
+          "summary": "Giudizio netto sulla gestione comunicativa di Meek Mill, lontana dalla lucidità strategica di Jay-Z.",
+          "tags": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Jay-Z",
+            "management",
+            "strategia"
+          ],
+          "topics": [
+            "Wack100",
+            "Meek",
+            "Mill",
+            "Jay-Z",
+            "management",
+            "strategia"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "05:46",
+          "name": "I podcaster monetizzano le tue polemiche",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "05:40",
+          "summary": "Realtà spietata dei media rap: ogni attacco pubblico dei rapper si trasforma in guadagni per i podcaster.",
+          "tags": [
+            "DJ",
+            "Vlad",
+            "media",
+            "hip-hop",
+            "monetizzazione",
+            "polemiche"
+          ],
+          "topics": [
+            "DJ",
+            "Vlad",
+            "media",
+            "hip-hop",
+            "monetizzazione",
+            "polemiche"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "06:41",
+          "name": "Devi sapere in quali stanze si siedono le persone",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "06:32",
+          "summary": "Avvertimento criptico sulle gerarchie invisibili del business e sulle connessioni dei dirigenti colpiti indirettamente.",
+          "tags": [
+            "Wack100",
+            "industria",
+            "musicale",
+            "gerarchie",
+            "stanze",
+            "potere"
+          ],
+          "topics": [
+            "Wack100",
+            "industria",
+            "musicale",
+            "gerarchie",
+            "stanze",
+            "potere"
+          ]
+        },
+        {
+          "category": "micro",
+          "end": "07:01",
+          "name": "Il boicottaggio silenzioso nei salotti del potere",
+          "source_title": "Wack 100 & Vlad Argue Who’s the GOAT Philly Rapper: Meek Mill, Will Smith, or Lil Uzi Vert (Part 2)",
+          "start": "06:41",
+          "summary": "Spiegazione velata di come i vertici dell'industria chiudano ogni collaborazione in silenzio quando vengono toccati membri della loro cerchia.",
+          "tags": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "boicottaggio",
+            "silenzioso",
+            "industria",
+            "musicale"
+          ],
+          "topics": [
+            "Wack100",
+            "DJ",
+            "Vlad",
+            "boicottaggio",
+            "silenzioso",
+            "industria",
+            "musicale"
+          ]
+        }
+      ],
+      "url": "https://www.youtube.com/watch?v=SmQVtzHoU0U"
+    },
+    "result": {
+      "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO",
+      "drive_folder_path": "",
+      "folder": null,
+      "items": [
+        {
+          "id": "yt_SmQVtzHoU0U_5_53_v1",
+          "name": "Il dibattito sul miglior rapper di Philadelphia e il peso di Will Smith",
+          "start": "00:05",
+          "end": "00:53",
+          "start_seconds": 5,
+          "end_seconds": 53,
+          "duration_seconds": 48,
+          "filename": "yt_SmQVtzHoU0U_5_53_v1_il-dibattito-sul-miglior-rapper-di-phila.mp4",
+          "content_sha256": "2edec5007f8c89c112033d855830042bc77f1880b6f80f6edc5c5e66434127fa",
+          "size_bytes": 8956841,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_5_53_v1_il-dibattito-sul-miglior-rapper-di-phila.mp4",
+          "drive_link": "https://drive.google.com/file/d/1klqiRkQ1B9jTOFsAVFgyRq3HQbKGSPaV/view?usp=drivesdk",
+          "drive_file_id": "1klqiRkQ1B9jTOFsAVFgyRq3HQbKGSPaV",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_53_106_v1",
+          "name": "Il confronto sugli ascolti Spotify tra Will Smith e Lil Uzi Vert",
+          "start": "00:53",
+          "end": "01:46",
+          "start_seconds": 53,
+          "end_seconds": 106,
+          "duration_seconds": 53,
+          "filename": "yt_SmQVtzHoU0U_53_106_v1_il-confronto-sugli-ascolti-spotify-tra-w.mp4",
+          "content_sha256": "ebb258a2116d28e097e094677c35549e145c034f87cb8e07b540e719d9a04728",
+          "size_bytes": 11050187,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_53_106_v1_il-confronto-sugli-ascolti-spotify-tra-w.mp4",
+          "drive_link": "https://drive.google.com/file/d/1NvbKnttNunt5Q-FABabk_qYZv8rxFnZh/view?usp=drivesdk",
+          "drive_file_id": "1NvbKnttNunt5Q-FABabk_qYZv8rxFnZh",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_106_152_v1",
+          "name": "I numeri di Going Bad Dreams and Nightmares e l era Spotify",
+          "start": "01:46",
+          "end": "02:32",
+          "start_seconds": 106,
+          "end_seconds": 152,
+          "duration_seconds": 46,
+          "filename": "yt_SmQVtzHoU0U_106_152_v1_i-numeri-di-going-bad-dreams-and-nightma.mp4",
+          "content_sha256": "4b2c82ca93c957f3954ae8bcb5063acbbefd85ba738e9be25ff881d5f407693c",
+          "size_bytes": 9618599,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_106_152_v1_i-numeri-di-going-bad-dreams-and-nightma.mp4",
+          "drive_link": "https://drive.google.com/file/d/1XvXmCgKevmWoDKqNoVv22oujzjvVjCXp/view?usp=drivesdk",
+          "drive_file_id": "1XvXmCgKevmWoDKqNoVv22oujzjvVjCXp",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_180_235_v1",
+          "name": "La sfida sulle vendite globali tramite ChatGPT e i tour esteri",
+          "start": "03:00",
+          "end": "03:55",
+          "start_seconds": 180,
+          "end_seconds": 235,
+          "duration_seconds": 55,
+          "filename": "yt_SmQVtzHoU0U_180_235_v1_la-sfida-sulle-vendite-globali-tramite-c.mp4",
+          "content_sha256": "8c992d5be2aff861b7ffe32e81e8b418773a5023319a0d1aeae2f96ea43de3ca",
+          "size_bytes": 11405713,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_180_235_v1_la-sfida-sulle-vendite-globali-tramite-c.mp4",
+          "drive_link": "https://drive.google.com/file/d/1J3-oOtFOXh15yEOn6oMxwm696cinzoQr/view?usp=drivesdk",
+          "drive_file_id": "1J3-oOtFOXh15yEOn6oMxwm696cinzoQr",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_235_288_v1",
+          "name": "La classifica delle unità equivalenti Lil Uzi Vert batte tutti",
+          "start": "03:55",
+          "end": "04:48",
+          "start_seconds": 235,
+          "end_seconds": 288,
+          "duration_seconds": 53,
+          "filename": "yt_SmQVtzHoU0U_235_288_v1_la-classifica-delle-unità-equivalenti-li.mp4",
+          "content_sha256": "f6be6b4e2d847b9a0a927e86cb59a87fe942f7a3c4ff582d7cb25c2a3f837774",
+          "size_bytes": 12138749,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_235_288_v1_la-classifica-delle-unità-equivalenti-li.mp4",
+          "drive_link": "https://drive.google.com/file/d/1CvtsM6Sel0NZ5BFxKhLD5w4U_riGh8r3/view?usp=drivesdk",
+          "drive_file_id": "1CvtsM6Sel0NZ5BFxKhLD5w4U_riGh8r3",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_293_346_v1",
+          "name": "Le critiche al management di Meek Mill e lo scontro con i media",
+          "start": "04:53",
+          "end": "05:46",
+          "start_seconds": 293,
+          "end_seconds": 346,
+          "duration_seconds": 53,
+          "filename": "yt_SmQVtzHoU0U_293_346_v1_le-critiche-al-management-di-meek-mill-e.mp4",
+          "content_sha256": "95e77a57a65f084d110caceccc26b52e7f022bdf34dcce7985fd9d29ef9df99a",
+          "size_bytes": 11552317,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_293_346_v1_le-critiche-al-management-di-meek-mill-e.mp4",
+          "drive_link": "https://drive.google.com/file/d/1BSztYb50xRL7wEMQnGQatNUbMtmHyh_z/view?usp=drivesdk",
+          "drive_file_id": "1BSztYb50xRL7wEMQnGQatNUbMtmHyh_z",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_346_401_v1",
+          "name": "Le visualizzazioni gratis per Vlad e il rischio di isolare Michael Rubin",
+          "start": "05:46",
+          "end": "06:41",
+          "start_seconds": 346,
+          "end_seconds": 401,
+          "duration_seconds": 55,
+          "filename": "yt_SmQVtzHoU0U_346_401_v1_le-visualizzazioni-gratis-per-vlad-e-il.mp4",
+          "content_sha256": "29d599c84f5877eb55d2f46ea2eac1e72d4af7a8133235b7a8d86095e36772dc",
+          "size_bytes": 11188418,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_346_401_v1_le-visualizzazioni-gratis-per-vlad-e-il.mp4",
+          "drive_link": "https://drive.google.com/file/d/1NtLOIY9uSqZ0ahS-utRFILpjP3VIKdr9/view?usp=drivesdk",
+          "drive_file_id": "1NtLOIY9uSqZ0ahS-utRFILpjP3VIKdr9",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_401_421_v1",
+          "name": "Il boicottaggio silenzioso nell industria musicale",
+          "start": "06:41",
+          "end": "07:01",
+          "start_seconds": 401,
+          "end_seconds": 421,
+          "duration_seconds": 20,
+          "filename": "yt_SmQVtzHoU0U_401_421_v1_il-boicottaggio-silenzioso-nell-industri.mp4",
+          "content_sha256": "bec26b56efb45c9b856a28d12a4ab35f4d6ec54a41bb55d75049728990577c97",
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_401_421_v1_il-boicottaggio-silenzioso-nei-salotti-d.mp4",
+          "drive_link": "https://drive.google.com/file/d/1s2xy3C5P-x5X2Obbqn0Sa6kMwBjG8H8d/view?usp=drivesdk",
+          "drive_file_id": "1s2xy3C5P-x5X2Obbqn0Sa6kMwBjG8H8d",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_5_16_v1",
+          "name": "Hook Il telefono di Vlad intasato da Philadelphia",
+          "start": "00:05",
+          "end": "00:16",
+          "start_seconds": 5,
+          "end_seconds": 16,
+          "duration_seconds": 11,
+          "filename": "yt_SmQVtzHoU0U_5_16_v1_hook-il-telefono-di-vlad-intasato-da-phi.mp4",
+          "content_sha256": "10b4c99ef959eb2e6a5e1196accd91e195bacdf65fe3648f67acb592c9676bef",
+          "size_bytes": 2104624,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_5_16_v1_hook-il-telefono-di-vlad-intasato-da-phi.mp4",
+          "drive_link": "https://drive.google.com/file/d/1uAqWY3r0wLKZ7G9HpRcoCGWBMnpVBagd/view?usp=drivesdk",
+          "drive_file_id": "1uAqWY3r0wLKZ7G9HpRcoCGWBMnpVBagd",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_40_53_v1",
+          "name": "Hook Wack100 rivendica i dischi multi platino di Will Smith",
+          "start": "00:40",
+          "end": "00:53",
+          "start_seconds": 40,
+          "end_seconds": 53,
+          "duration_seconds": 13,
+          "filename": "yt_SmQVtzHoU0U_40_53_v1_hook-wack100-rivendica-i-dischi-multi-pl.mp4",
+          "content_sha256": "c5e053c55fcfe9af3004cfb8673b7973a5063720c0df5c6475f7608a9c2fb0f5",
+          "size_bytes": 2248102,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_40_53_v1_hook-wack100-rivendica-i-dischi-multi-pl.mp4",
+          "drive_link": "https://drive.google.com/file/d/1qoA9E7XeT5YzEDFeVEOCGBOccqUPa8uo/view?usp=drivesdk",
+          "drive_file_id": "1qoA9E7XeT5YzEDFeVEOCGBOccqUPa8uo",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_53_63_v1",
+          "name": "Hook Meek Mill non supera Lil Uzi Vert",
+          "start": "00:53",
+          "end": "01:03",
+          "start_seconds": 53,
+          "end_seconds": 63,
+          "duration_seconds": 10,
+          "filename": "yt_SmQVtzHoU0U_53_63_v1_hook-meek-mill-non-supera-lil-uzi-vert.mp4",
+          "content_sha256": "66c5d7516a9172bbd59d4a145e16755a15ed3528935c9e4eee508375730dce20",
+          "size_bytes": 2403042,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_53_63_v1_hook-meek-mill-non-supera-lil-uzi-vert.mp4",
+          "drive_link": "https://drive.google.com/file/d/13dzLG420KAHvFQU-a8hW074PIsl-ZoNZ/view?usp=drivesdk",
+          "drive_file_id": "13dzLG420KAHvFQU-a8hW074PIsl-ZoNZ",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_115_127_v1",
+          "name": "Hook Going Bad è in realtà un brano di Drake",
+          "start": "01:55",
+          "end": "02:07",
+          "start_seconds": 115,
+          "end_seconds": 127,
+          "duration_seconds": 12,
+          "filename": "yt_SmQVtzHoU0U_115_127_v1_hook-going-bad-è-in-realtà-un-brano-di-d.mp4",
+          "content_sha256": "6810e5f374cf2a4b72b3b4a6af7ff9a05cdc94942bda767ba7a8ab325d604dbe",
+          "size_bytes": 2224673,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_115_127_v1_hook-going-bad-è-in-realtà-un-brano-di-d.mp4",
+          "drive_link": "https://drive.google.com/file/d/1vPcF0uGunaL4AQcRzSubSgoRUojJl4Xp/view?usp=drivesdk",
+          "drive_file_id": "1vPcF0uGunaL4AQcRzSubSgoRUojJl4Xp",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_235_248_v1",
+          "name": "Hook Meek Mill ultimo nella classifica delle vendite globali",
+          "start": "03:55",
+          "end": "04:08",
+          "start_seconds": 235,
+          "end_seconds": 248,
+          "duration_seconds": 13,
+          "filename": "yt_SmQVtzHoU0U_235_248_v1_hook-meek-mill-ultimo-nella-classifica-d.mp4",
+          "content_sha256": "9d716d33c66a3cee55c6a01ff238f09123f27a9b78b7e87cf7a35291ec397af6",
+          "size_bytes": 2562182,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_235_248_v1_hook-meek-mill-ultimo-nella-classifica-d.mp4",
+          "drive_link": "https://drive.google.com/file/d/1hnJluMXQ-VOTLlHVQbid94o3pkqfEiC6/view?usp=drivesdk",
+          "drive_file_id": "1hnJluMXQ-VOTLlHVQbid94o3pkqfEiC6",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_248_255_v1",
+          "name": "Hook Lil Uzi Vert domina con 44 milioni di unità",
+          "start": "04:08",
+          "end": "04:15",
+          "start_seconds": 248,
+          "end_seconds": 255,
+          "duration_seconds": 7,
+          "filename": "yt_SmQVtzHoU0U_248_255_v1_hook-lil-uzi-vert-domina-con-44-milioni.mp4",
+          "content_sha256": "be371e38145644fa64f5659d2a17ca7accb667a794cfa960b6bc9770be631c52",
+          "size_bytes": 1693552,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_248_255_v1_hook-lil-uzi-vert-domina-con-44-milioni.mp4",
+          "drive_link": "https://drive.google.com/file/d/1iFfK6qRfvmd_VVVNyTcZ6XxPV4lsJeMJ/view?usp=drivesdk",
+          "drive_file_id": "1iFfK6qRfvmd_VVVNyTcZ6XxPV4lsJeMJ",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_333_346_v1",
+          "name": "Hook Attaccare i media regala solo soldi ai podcaster",
+          "start": "05:33",
+          "end": "05:46",
+          "start_seconds": 333,
+          "end_seconds": 346,
+          "duration_seconds": 13,
+          "filename": "yt_SmQVtzHoU0U_333_346_v1_hook-attaccare-i-media-regala-solo-soldi.mp4",
+          "content_sha256": "6936e66339fb65d0695d13720df87f577cc8bb988127b7328a1ab564be8409ab",
+          "size_bytes": 2963724,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_333_346_v1_hook-attaccare-i-media-regala-solo-soldi.mp4",
+          "drive_link": "https://drive.google.com/file/d/1wPMRbU2Axz0w_VkArQBUzdluSJGVHzaY/view?usp=drivesdk",
+          "drive_file_id": "1wPMRbU2Axz0w_VkArQBUzdluSJGVHzaY",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_346_358_v1",
+          "name": "Hook Mezzo milione di visualizzazioni gratis per Vlad",
+          "start": "05:46",
+          "end": "05:58",
+          "start_seconds": 346,
+          "end_seconds": 358,
+          "duration_seconds": 12,
+          "filename": "yt_SmQVtzHoU0U_346_358_v1_hook-mezzo-milione-di-visualizzazioni-gr.mp4",
+          "content_sha256": "2d9aec51dbc7402999313ba8303d40f5f6c8f84b28d4ae233f67ef3f9dc3a215",
+          "size_bytes": 2657141,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_346_358_v1_hook-mezzo-milione-di-visualizzazioni-gr.mp4",
+          "drive_link": "https://drive.google.com/file/d/1VmSmqV5ZY1cIaTswjXyA1e0aLkHir9wx/view?usp=drivesdk",
+          "drive_file_id": "1VmSmqV5ZY1cIaTswjXyA1e0aLkHir9wx",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_383_392_v1",
+          "name": "Hook Anche Michael Rubin inizierà a ricevere telefonate",
+          "start": "06:23",
+          "end": "06:32",
+          "start_seconds": 383,
+          "end_seconds": 392,
+          "duration_seconds": 9,
+          "filename": "yt_SmQVtzHoU0U_383_392_v1_hook-anche-michael-rubin-inizierà-a-rice.mp4",
+          "content_sha256": "04dc96ad81e1f0ddd73060ca83be8b3c4503c7b605f36ac1290f52f9382710d9",
+          "size_bytes": 2207800,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_383_392_v1_hook-anche-michael-rubin-inizierà-a-rice.mp4",
+          "drive_link": "https://drive.google.com/file/d/1mQngMfIOVS_FrsfnIVnoPxe-aOQPO1Vv/view?usp=drivesdk",
+          "drive_file_id": "1mQngMfIOVS_FrsfnIVnoPxe-aOQPO1Vv",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_45_53_v1",
+          "name": "I classici multi platino di Will Smith",
+          "start": "00:45",
+          "end": "00:53",
+          "start_seconds": 45,
+          "end_seconds": 53,
+          "duration_seconds": 8,
+          "filename": "yt_SmQVtzHoU0U_45_53_v1_i-classici-multi-platino-di-will-smith.mp4",
+          "content_sha256": "f0395e83794fb48a2b6b6f6974d659e71f38044413a12d826c979c619a32fb23",
+          "size_bytes": 1340920,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_45_53_v1_i-classici-multi-platino-di-will-smith.mp4",
+          "drive_link": "https://drive.google.com/file/d/12_RpJIDfi_UmVfYc40C_iS9_BjfcKNMy/view?usp=drivesdk",
+          "drive_file_id": "12_RpJIDfi_UmVfYc40C_iS9_BjfcKNMy",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_100_115_v1",
+          "name": "590 milioni di stream vent anni dopo l uscita",
+          "start": "01:40",
+          "end": "01:55",
+          "start_seconds": 100,
+          "end_seconds": 115,
+          "duration_seconds": 15,
+          "filename": "yt_SmQVtzHoU0U_100_115_v1_c_590-milioni-di-stream-vent-anni-dopo-l-u.mp4",
+          "content_sha256": "0374915098ef366267e3247dff952078f5c55ac2192573c1729c294b6b05c792",
+          "size_bytes": 3985985,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_100_115_v1_c_590-milioni-di-stream-vent-anni-dopo-l-u.mp4",
+          "drive_link": "https://drive.google.com/file/d/1u_CbJvEQzWmCmLojZ9rHFKuXf_N4XrOa/view?usp=drivesdk",
+          "drive_file_id": "1u_CbJvEQzWmCmLojZ9rHFKuXf_N4XrOa",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_124_128_v1",
+          "name": "Quella è una canzone di Drake",
+          "start": "02:04",
+          "end": "02:08",
+          "start_seconds": 124,
+          "end_seconds": 128,
+          "duration_seconds": 4,
+          "filename": "yt_SmQVtzHoU0U_124_128_v1_quella-è-una-canzone-di-drake.mp4",
+          "content_sha256": "eac7dd653d5750269f8936bb5793ddf5214241891b6518cc1da7a14734dd648e",
+          "size_bytes": 652335,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_124_128_v1_quella-è-una-canzone-di-drake.mp4",
+          "drive_link": "https://drive.google.com/file/d/1w8xBMZrpM8cWAQbfik63qfCVCPpybqtp/view?usp=drivesdk",
+          "drive_file_id": "1w8xBMZrpM8cWAQbfik63qfCVCPpybqtp",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_196_203_v1",
+          "name": "Lil Uzi Vert fa ancora il tutto esaurito all estero",
+          "start": "03:16",
+          "end": "03:23",
+          "start_seconds": 196,
+          "end_seconds": 203,
+          "duration_seconds": 7,
+          "filename": "yt_SmQVtzHoU0U_196_203_v1_lil-uzi-vert-fa-ancora-il-tutto-esaurito.mp4",
+          "content_sha256": "d171fad69ed84a8debac4d6041781c500df03d168eb221d359d1152b0b76b2f6",
+          "size_bytes": 1537143,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_196_203_v1_lil-uzi-vert-fa-ancora-il-tutto-esaurito.mp4",
+          "drive_link": "https://drive.google.com/file/d/102zaoPjKp71TQnagWpX-nAF3gxKEmvzd/view?usp=drivesdk",
+          "drive_file_id": "102zaoPjKp71TQnagWpX-nAF3gxKEmvzd",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_283_288_v1",
+          "name": "L influenza globale e la moda di Lil Uzi Vert",
+          "start": "04:43",
+          "end": "04:48",
+          "start_seconds": 283,
+          "end_seconds": 288,
+          "duration_seconds": 5,
+          "filename": "yt_SmQVtzHoU0U_283_288_v1_l-influenza-globale-e-la-moda-di-lil-uzi.mp4",
+          "content_sha256": "6b543f37ffe5ffdd8e0a4a895259c539d69964bdc64e372c56498c08b5c20211",
+          "size_bytes": 1004279,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_283_288_v1_l-influenza-globale-e-la-moda-di-lil-uzi.mp4",
+          "drive_link": "https://drive.google.com/file/d/1_GPaYW1gYYF-EmtOwWBx_pbKDL2qarb4/view?usp=drivesdk",
+          "drive_file_id": "1_GPaYW1gYYF-EmtOwWBx_pbKDL2qarb4",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_293_306_v1",
+          "name": "Questa strategia non porta la firma di Jay Z",
+          "start": "04:53",
+          "end": "05:06",
+          "start_seconds": 293,
+          "end_seconds": 306,
+          "duration_seconds": 13,
+          "filename": "yt_SmQVtzHoU0U_293_306_v1_questa-strategia-non-porta-la-firma-di-j.mp4",
+          "content_sha256": "1827088bee8e4e286fd31da23e80f1516ae01c062abd6e4d4bc52dd793c71f80",
+          "size_bytes": 2559113,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_293_306_v1_questa-strategia-non-porta-la-firma-di-j.mp4",
+          "drive_link": "https://drive.google.com/file/d/18kfe3S4VDIV2rTWHn1NykJ25yPvxL_BX/view?usp=drivesdk",
+          "drive_file_id": "18kfe3S4VDIV2rTWHn1NykJ25yPvxL_BX",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_340_346_v1",
+          "name": "I podcaster monetizzano le tue polemiche",
+          "start": "05:40",
+          "end": "05:46",
+          "start_seconds": 340,
+          "end_seconds": 346,
+          "duration_seconds": 6,
+          "filename": "yt_SmQVtzHoU0U_340_346_v1_i-podcaster-monetizzano-le-tue-polemiche.mp4",
+          "content_sha256": "61ce804c00f98e1b552ca1894b6947264bbfd572e7eccaa0a5cd25992f80e832",
+          "size_bytes": 1290953,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_340_346_v1_i-podcaster-monetizzano-le-tue-polemiche.mp4",
+          "drive_link": "https://drive.google.com/file/d/1FbP3NFYq8sPF-UA0PlYwlVqmvkrNzHcL/view?usp=drivesdk",
+          "drive_file_id": "1FbP3NFYq8sPF-UA0PlYwlVqmvkrNzHcL",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_392_401_v1",
+          "name": "Devi sapere in quali stanze si siedono le persone",
+          "start": "06:32",
+          "end": "06:41",
+          "start_seconds": 392,
+          "end_seconds": 401,
+          "duration_seconds": 9,
+          "filename": "yt_SmQVtzHoU0U_392_401_v1_devi-sapere-in-quali-stanze-si-siedono-l.mp4",
+          "content_sha256": "bafc87572d72a43e56ae472ca68d9c868acb32e9b293cf73cb42b86cdb88c634",
+          "size_bytes": 2287721,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_392_401_v1_devi-sapere-in-quali-stanze-si-siedono-l.mp4",
+          "drive_link": "https://drive.google.com/file/d/1ekA0sCT5KDPuGulIm_AcXnpl2LeQPspE/view?usp=drivesdk",
+          "drive_file_id": "1ekA0sCT5KDPuGulIm_AcXnpl2LeQPspE",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        },
+        {
+          "id": "yt_SmQVtzHoU0U_401_421_v1",
+          "name": "Il boicottaggio silenzioso nei salotti del potere",
+          "start": "06:41",
+          "end": "07:01",
+          "start_seconds": 401,
+          "end_seconds": 421,
+          "duration_seconds": 20,
+          "filename": "yt_SmQVtzHoU0U_401_421_v1_il-boicottaggio-silenzioso-nei-salotti-d.mp4",
+          "content_sha256": "bec26b56efb45c9b856a28d12a4ab35f4d6ec54a41bb55d75049728990577c97",
+          "size_bytes": 4920886,
+          "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_401_421_v1_il-boicottaggio-silenzioso-nei-salotti-d.mp4",
+          "drive_link": "https://drive.google.com/file/d/18BF_ogkg1gImYZFrPYfclKNvwbk-11Af/view?usp=drivesdk",
+          "drive_file_id": "18BF_ogkg1gImYZFrPYfclKNvwbk-11Af",
+          "status": "processed",
+          "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+        }
+      ],
+      "message": "YouTube clip extraction completed",
+      "ok": true,
+      "source_url": "https://www.youtube.com/watch?v=SmQVtzHoU0U",
+      "stats": {
+        "requested": 26,
+        "processed": 26,
+        "skipped": 0,
+        "failed": 0
+      },
+      "video_id": "SmQVtzHoU0U"
+    },
+    "progress": 100,
+    "retry_count": 0,
+    "max_retries": 2,
+    "worker_id": "YOutube_414514_2",
+    "revision": 3,
+    "correlation_id": "20261207-173222-ea50760905b2dccb",
+    "created_at": "2026-12-07T17:32:22Z",
+    "updated_at": "2026-12-07T17:46:11.296829948Z",
+    "started_at": "2026-12-07T17:32:22.3918006Z",
+    "completed_at": "2026-12-07T17:46:11.296829948Z",
+    "scheduling": {
+      "job_type": "youtube_clip.extract",
+      "available_at": "2026-12-07T17:32:22Z",
+      "priority": 0
+    }
+  },
+  "lease_expiry": null,
+  "progress": 100,
+  "remote_final_job_id": "",
+  "remote_final_job_status": "",
+  "remote_final_job_timing": null,
+  "render_status": "",
+  "result": {
+    "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO",
+    "drive_folder_path": "",
+    "folder": null,
+    "items": [
+      {
+        "id": "yt_SmQVtzHoU0U_5_53_v1",
+        "name": "Il dibattito sul miglior rapper di Philadelphia e il peso di Will Smith",
+        "start": "00:05",
+        "end": "00:53",
+        "start_seconds": 5,
+        "end_seconds": 53,
+        "duration_seconds": 48,
+        "filename": "yt_SmQVtzHoU0U_5_53_v1_il-dibattito-sul-miglior-rapper-di-phila.mp4",
+        "content_sha256": "2edec5007f8c89c112033d855830042bc77f1880b6f80f6edc5c5e66434127fa",
+        "size_bytes": 8956841,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_5_53_v1_il-dibattito-sul-miglior-rapper-di-phila.mp4",
+        "drive_link": "https://drive.google.com/file/d/1klqiRkQ1B9jTOFsAVFgyRq3HQbKGSPaV/view?usp=drivesdk",
+        "drive_file_id": "1klqiRkQ1B9jTOFsAVFgyRq3HQbKGSPaV",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_53_106_v1",
+        "name": "Il confronto sugli ascolti Spotify tra Will Smith e Lil Uzi Vert",
+        "start": "00:53",
+        "end": "01:46",
+        "start_seconds": 53,
+        "end_seconds": 106,
+        "duration_seconds": 53,
+        "filename": "yt_SmQVtzHoU0U_53_106_v1_il-confronto-sugli-ascolti-spotify-tra-w.mp4",
+        "content_sha256": "ebb258a2116d28e097e094677c35549e145c034f87cb8e07b540e719d9a04728",
+        "size_bytes": 11050187,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_53_106_v1_il-confronto-sugli-ascolti-spotify-tra-w.mp4",
+        "drive_link": "https://drive.google.com/file/d/1NvbKnttNunt5Q-FABabk_qYZv8rxFnZh/view?usp=drivesdk",
+        "drive_file_id": "1NvbKnttNunt5Q-FABabk_qYZv8rxFnZh",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_106_152_v1",
+        "name": "I numeri di Going Bad Dreams and Nightmares e l era Spotify",
+        "start": "01:46",
+        "end": "02:32",
+        "start_seconds": 106,
+        "end_seconds": 152,
+        "duration_seconds": 46,
+        "filename": "yt_SmQVtzHoU0U_106_152_v1_i-numeri-di-going-bad-dreams-and-nightma.mp4",
+        "content_sha256": "4b2c82ca93c957f3954ae8bcb5063acbbefd85ba738e9be25ff881d5f407693c",
+        "size_bytes": 9618599,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_106_152_v1_i-numeri-di-going-bad-dreams-and-nightma.mp4",
+        "drive_link": "https://drive.google.com/file/d/1XvXmCgKevmWoDKqNoVv22oujzjvVjCXp/view?usp=drivesdk",
+        "drive_file_id": "1XvXmCgKevmWoDKqNoVv22oujzjvVjCXp",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_180_235_v1",
+        "name": "La sfida sulle vendite globali tramite ChatGPT e i tour esteri",
+        "start": "03:00",
+        "end": "03:55",
+        "start_seconds": 180,
+        "end_seconds": 235,
+        "duration_seconds": 55,
+        "filename": "yt_SmQVtzHoU0U_180_235_v1_la-sfida-sulle-vendite-globali-tramite-c.mp4",
+        "content_sha256": "8c992d5be2aff861b7ffe32e81e8b418773a5023319a0d1aeae2f96ea43de3ca",
+        "size_bytes": 11405713,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_180_235_v1_la-sfida-sulle-vendite-globali-tramite-c.mp4",
+        "drive_link": "https://drive.google.com/file/d/1J3-oOtFOXh15yEOn6oMxwm696cinzoQr/view?usp=drivesdk",
+        "drive_file_id": "1J3-oOtFOXh15yEOn6oMxwm696cinzoQr",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_235_288_v1",
+        "name": "La classifica delle unità equivalenti Lil Uzi Vert batte tutti",
+        "start": "03:55",
+        "end": "04:48",
+        "start_seconds": 235,
+        "end_seconds": 288,
+        "duration_seconds": 53,
+        "filename": "yt_SmQVtzHoU0U_235_288_v1_la-classifica-delle-unità-equivalenti-li.mp4",
+        "content_sha256": "f6be6b4e2d847b9a0a927e86cb59a87fe942f7a3c4ff582d7cb25c2a3f837774",
+        "size_bytes": 12138749,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_235_288_v1_la-classifica-delle-unità-equivalenti-li.mp4",
+        "drive_link": "https://drive.google.com/file/d/1CvtsM6Sel0NZ5BFxKhLD5w4U_riGh8r3/view?usp=drivesdk",
+        "drive_file_id": "1CvtsM6Sel0NZ5BFxKhLD5w4U_riGh8r3",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_293_346_v1",
+        "name": "Le critiche al management di Meek Mill e lo scontro con i media",
+        "start": "04:53",
+        "end": "05:46",
+        "start_seconds": 293,
+        "end_seconds": 346,
+        "duration_seconds": 53,
+        "filename": "yt_SmQVtzHoU0U_293_346_v1_le-critiche-al-management-di-meek-mill-e.mp4",
+        "content_sha256": "95e77a57a65f084d110caceccc26b52e7f022bdf34dcce7985fd9d29ef9df99a",
+        "size_bytes": 11552317,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_293_346_v1_le-critiche-al-management-di-meek-mill-e.mp4",
+        "drive_link": "https://drive.google.com/file/d/1BSztYb50xRL7wEMQnGQatNUbMtmHyh_z/view?usp=drivesdk",
+        "drive_file_id": "1BSztYb50xRL7wEMQnGQatNUbMtmHyh_z",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_346_401_v1",
+        "name": "Le visualizzazioni gratis per Vlad e il rischio di isolare Michael Rubin",
+        "start": "05:46",
+        "end": "06:41",
+        "start_seconds": 346,
+        "end_seconds": 401,
+        "duration_seconds": 55,
+        "filename": "yt_SmQVtzHoU0U_346_401_v1_le-visualizzazioni-gratis-per-vlad-e-il.mp4",
+        "content_sha256": "29d599c84f5877eb55d2f46ea2eac1e72d4af7a8133235b7a8d86095e36772dc",
+        "size_bytes": 11188418,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_346_401_v1_le-visualizzazioni-gratis-per-vlad-e-il.mp4",
+        "drive_link": "https://drive.google.com/file/d/1NtLOIY9uSqZ0ahS-utRFILpjP3VIKdr9/view?usp=drivesdk",
+        "drive_file_id": "1NtLOIY9uSqZ0ahS-utRFILpjP3VIKdr9",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_401_421_v1",
+        "name": "Il boicottaggio silenzioso nell industria musicale",
+        "start": "06:41",
+        "end": "07:01",
+        "start_seconds": 401,
+        "end_seconds": 421,
+        "duration_seconds": 20,
+        "filename": "yt_SmQVtzHoU0U_401_421_v1_il-boicottaggio-silenzioso-nell-industri.mp4",
+        "content_sha256": "bec26b56efb45c9b856a28d12a4ab35f4d6ec54a41bb55d75049728990577c97",
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_401_421_v1_il-boicottaggio-silenzioso-nei-salotti-d.mp4",
+        "drive_link": "https://drive.google.com/file/d/1s2xy3C5P-x5X2Obbqn0Sa6kMwBjG8H8d/view?usp=drivesdk",
+        "drive_file_id": "1s2xy3C5P-x5X2Obbqn0Sa6kMwBjG8H8d",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_5_16_v1",
+        "name": "Hook Il telefono di Vlad intasato da Philadelphia",
+        "start": "00:05",
+        "end": "00:16",
+        "start_seconds": 5,
+        "end_seconds": 16,
+        "duration_seconds": 11,
+        "filename": "yt_SmQVtzHoU0U_5_16_v1_hook-il-telefono-di-vlad-intasato-da-phi.mp4",
+        "content_sha256": "10b4c99ef959eb2e6a5e1196accd91e195bacdf65fe3648f67acb592c9676bef",
+        "size_bytes": 2104624,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_5_16_v1_hook-il-telefono-di-vlad-intasato-da-phi.mp4",
+        "drive_link": "https://drive.google.com/file/d/1uAqWY3r0wLKZ7G9HpRcoCGWBMnpVBagd/view?usp=drivesdk",
+        "drive_file_id": "1uAqWY3r0wLKZ7G9HpRcoCGWBMnpVBagd",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_40_53_v1",
+        "name": "Hook Wack100 rivendica i dischi multi platino di Will Smith",
+        "start": "00:40",
+        "end": "00:53",
+        "start_seconds": 40,
+        "end_seconds": 53,
+        "duration_seconds": 13,
+        "filename": "yt_SmQVtzHoU0U_40_53_v1_hook-wack100-rivendica-i-dischi-multi-pl.mp4",
+        "content_sha256": "c5e053c55fcfe9af3004cfb8673b7973a5063720c0df5c6475f7608a9c2fb0f5",
+        "size_bytes": 2248102,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_40_53_v1_hook-wack100-rivendica-i-dischi-multi-pl.mp4",
+        "drive_link": "https://drive.google.com/file/d/1qoA9E7XeT5YzEDFeVEOCGBOccqUPa8uo/view?usp=drivesdk",
+        "drive_file_id": "1qoA9E7XeT5YzEDFeVEOCGBOccqUPa8uo",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_53_63_v1",
+        "name": "Hook Meek Mill non supera Lil Uzi Vert",
+        "start": "00:53",
+        "end": "01:03",
+        "start_seconds": 53,
+        "end_seconds": 63,
+        "duration_seconds": 10,
+        "filename": "yt_SmQVtzHoU0U_53_63_v1_hook-meek-mill-non-supera-lil-uzi-vert.mp4",
+        "content_sha256": "66c5d7516a9172bbd59d4a145e16755a15ed3528935c9e4eee508375730dce20",
+        "size_bytes": 2403042,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_53_63_v1_hook-meek-mill-non-supera-lil-uzi-vert.mp4",
+        "drive_link": "https://drive.google.com/file/d/13dzLG420KAHvFQU-a8hW074PIsl-ZoNZ/view?usp=drivesdk",
+        "drive_file_id": "13dzLG420KAHvFQU-a8hW074PIsl-ZoNZ",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_115_127_v1",
+        "name": "Hook Going Bad è in realtà un brano di Drake",
+        "start": "01:55",
+        "end": "02:07",
+        "start_seconds": 115,
+        "end_seconds": 127,
+        "duration_seconds": 12,
+        "filename": "yt_SmQVtzHoU0U_115_127_v1_hook-going-bad-è-in-realtà-un-brano-di-d.mp4",
+        "content_sha256": "6810e5f374cf2a4b72b3b4a6af7ff9a05cdc94942bda767ba7a8ab325d604dbe",
+        "size_bytes": 2224673,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_115_127_v1_hook-going-bad-è-in-realtà-un-brano-di-d.mp4",
+        "drive_link": "https://drive.google.com/file/d/1vPcF0uGunaL4AQcRzSubSgoRUojJl4Xp/view?usp=drivesdk",
+        "drive_file_id": "1vPcF0uGunaL4AQcRzSubSgoRUojJl4Xp",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_235_248_v1",
+        "name": "Hook Meek Mill ultimo nella classifica delle vendite globali",
+        "start": "03:55",
+        "end": "04:08",
+        "start_seconds": 235,
+        "end_seconds": 248,
+        "duration_seconds": 13,
+        "filename": "yt_SmQVtzHoU0U_235_248_v1_hook-meek-mill-ultimo-nella-classifica-d.mp4",
+        "content_sha256": "9d716d33c66a3cee55c6a01ff238f09123f27a9b78b7e87cf7a35291ec397af6",
+        "size_bytes": 2562182,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_235_248_v1_hook-meek-mill-ultimo-nella-classifica-d.mp4",
+        "drive_link": "https://drive.google.com/file/d/1hnJluMXQ-VOTLlHVQbid94o3pkqfEiC6/view?usp=drivesdk",
+        "drive_file_id": "1hnJluMXQ-VOTLlHVQbid94o3pkqfEiC6",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_248_255_v1",
+        "name": "Hook Lil Uzi Vert domina con 44 milioni di unità",
+        "start": "04:08",
+        "end": "04:15",
+        "start_seconds": 248,
+        "end_seconds": 255,
+        "duration_seconds": 7,
+        "filename": "yt_SmQVtzHoU0U_248_255_v1_hook-lil-uzi-vert-domina-con-44-milioni.mp4",
+        "content_sha256": "be371e38145644fa64f5659d2a17ca7accb667a794cfa960b6bc9770be631c52",
+        "size_bytes": 1693552,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_248_255_v1_hook-lil-uzi-vert-domina-con-44-milioni.mp4",
+        "drive_link": "https://drive.google.com/file/d/1iFfK6qRfvmd_VVVNyTcZ6XxPV4lsJeMJ/view?usp=drivesdk",
+        "drive_file_id": "1iFfK6qRfvmd_VVVNyTcZ6XxPV4lsJeMJ",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_333_346_v1",
+        "name": "Hook Attaccare i media regala solo soldi ai podcaster",
+        "start": "05:33",
+        "end": "05:46",
+        "start_seconds": 333,
+        "end_seconds": 346,
+        "duration_seconds": 13,
+        "filename": "yt_SmQVtzHoU0U_333_346_v1_hook-attaccare-i-media-regala-solo-soldi.mp4",
+        "content_sha256": "6936e66339fb65d0695d13720df87f577cc8bb988127b7328a1ab564be8409ab",
+        "size_bytes": 2963724,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_333_346_v1_hook-attaccare-i-media-regala-solo-soldi.mp4",
+        "drive_link": "https://drive.google.com/file/d/1wPMRbU2Axz0w_VkArQBUzdluSJGVHzaY/view?usp=drivesdk",
+        "drive_file_id": "1wPMRbU2Axz0w_VkArQBUzdluSJGVHzaY",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_346_358_v1",
+        "name": "Hook Mezzo milione di visualizzazioni gratis per Vlad",
+        "start": "05:46",
+        "end": "05:58",
+        "start_seconds": 346,
+        "end_seconds": 358,
+        "duration_seconds": 12,
+        "filename": "yt_SmQVtzHoU0U_346_358_v1_hook-mezzo-milione-di-visualizzazioni-gr.mp4",
+        "content_sha256": "2d9aec51dbc7402999313ba8303d40f5f6c8f84b28d4ae233f67ef3f9dc3a215",
+        "size_bytes": 2657141,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_346_358_v1_hook-mezzo-milione-di-visualizzazioni-gr.mp4",
+        "drive_link": "https://drive.google.com/file/d/1VmSmqV5ZY1cIaTswjXyA1e0aLkHir9wx/view?usp=drivesdk",
+        "drive_file_id": "1VmSmqV5ZY1cIaTswjXyA1e0aLkHir9wx",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_383_392_v1",
+        "name": "Hook Anche Michael Rubin inizierà a ricevere telefonate",
+        "start": "06:23",
+        "end": "06:32",
+        "start_seconds": 383,
+        "end_seconds": 392,
+        "duration_seconds": 9,
+        "filename": "yt_SmQVtzHoU0U_383_392_v1_hook-anche-michael-rubin-inizierà-a-rice.mp4",
+        "content_sha256": "04dc96ad81e1f0ddd73060ca83be8b3c4503c7b605f36ac1290f52f9382710d9",
+        "size_bytes": 2207800,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_383_392_v1_hook-anche-michael-rubin-inizierà-a-rice.mp4",
+        "drive_link": "https://drive.google.com/file/d/1mQngMfIOVS_FrsfnIVnoPxe-aOQPO1Vv/view?usp=drivesdk",
+        "drive_file_id": "1mQngMfIOVS_FrsfnIVnoPxe-aOQPO1Vv",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_45_53_v1",
+        "name": "I classici multi platino di Will Smith",
+        "start": "00:45",
+        "end": "00:53",
+        "start_seconds": 45,
+        "end_seconds": 53,
+        "duration_seconds": 8,
+        "filename": "yt_SmQVtzHoU0U_45_53_v1_i-classici-multi-platino-di-will-smith.mp4",
+        "content_sha256": "f0395e83794fb48a2b6b6f6974d659e71f38044413a12d826c979c619a32fb23",
+        "size_bytes": 1340920,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_45_53_v1_i-classici-multi-platino-di-will-smith.mp4",
+        "drive_link": "https://drive.google.com/file/d/12_RpJIDfi_UmVfYc40C_iS9_BjfcKNMy/view?usp=drivesdk",
+        "drive_file_id": "12_RpJIDfi_UmVfYc40C_iS9_BjfcKNMy",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_100_115_v1",
+        "name": "590 milioni di stream vent anni dopo l uscita",
+        "start": "01:40",
+        "end": "01:55",
+        "start_seconds": 100,
+        "end_seconds": 115,
+        "duration_seconds": 15,
+        "filename": "yt_SmQVtzHoU0U_100_115_v1_c_590-milioni-di-stream-vent-anni-dopo-l-u.mp4",
+        "content_sha256": "0374915098ef366267e3247dff952078f5c55ac2192573c1729c294b6b05c792",
+        "size_bytes": 3985985,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_100_115_v1_c_590-milioni-di-stream-vent-anni-dopo-l-u.mp4",
+        "drive_link": "https://drive.google.com/file/d/1u_CbJvEQzWmCmLojZ9rHFKuXf_N4XrOa/view?usp=drivesdk",
+        "drive_file_id": "1u_CbJvEQzWmCmLojZ9rHFKuXf_N4XrOa",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_124_128_v1",
+        "name": "Quella è una canzone di Drake",
+        "start": "02:04",
+        "end": "02:08",
+        "start_seconds": 124,
+        "end_seconds": 128,
+        "duration_seconds": 4,
+        "filename": "yt_SmQVtzHoU0U_124_128_v1_quella-è-una-canzone-di-drake.mp4",
+        "content_sha256": "eac7dd653d5750269f8936bb5793ddf5214241891b6518cc1da7a14734dd648e",
+        "size_bytes": 652335,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_124_128_v1_quella-è-una-canzone-di-drake.mp4",
+        "drive_link": "https://drive.google.com/file/d/1w8xBMZrpM8cWAQbfik63qfCVCPpybqtp/view?usp=drivesdk",
+        "drive_file_id": "1w8xBMZrpM8cWAQbfik63qfCVCPpybqtp",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_196_203_v1",
+        "name": "Lil Uzi Vert fa ancora il tutto esaurito all estero",
+        "start": "03:16",
+        "end": "03:23",
+        "start_seconds": 196,
+        "end_seconds": 203,
+        "duration_seconds": 7,
+        "filename": "yt_SmQVtzHoU0U_196_203_v1_lil-uzi-vert-fa-ancora-il-tutto-esaurito.mp4",
+        "content_sha256": "d171fad69ed84a8debac4d6041781c500df03d168eb221d359d1152b0b76b2f6",
+        "size_bytes": 1537143,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_196_203_v1_lil-uzi-vert-fa-ancora-il-tutto-esaurito.mp4",
+        "drive_link": "https://drive.google.com/file/d/102zaoPjKp71TQnagWpX-nAF3gxKEmvzd/view?usp=drivesdk",
+        "drive_file_id": "102zaoPjKp71TQnagWpX-nAF3gxKEmvzd",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_283_288_v1",
+        "name": "L influenza globale e la moda di Lil Uzi Vert",
+        "start": "04:43",
+        "end": "04:48",
+        "start_seconds": 283,
+        "end_seconds": 288,
+        "duration_seconds": 5,
+        "filename": "yt_SmQVtzHoU0U_283_288_v1_l-influenza-globale-e-la-moda-di-lil-uzi.mp4",
+        "content_sha256": "6b543f37ffe5ffdd8e0a4a895259c539d69964bdc64e372c56498c08b5c20211",
+        "size_bytes": 1004279,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_283_288_v1_l-influenza-globale-e-la-moda-di-lil-uzi.mp4",
+        "drive_link": "https://drive.google.com/file/d/1_GPaYW1gYYF-EmtOwWBx_pbKDL2qarb4/view?usp=drivesdk",
+        "drive_file_id": "1_GPaYW1gYYF-EmtOwWBx_pbKDL2qarb4",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_293_306_v1",
+        "name": "Questa strategia non porta la firma di Jay Z",
+        "start": "04:53",
+        "end": "05:06",
+        "start_seconds": 293,
+        "end_seconds": 306,
+        "duration_seconds": 13,
+        "filename": "yt_SmQVtzHoU0U_293_306_v1_questa-strategia-non-porta-la-firma-di-j.mp4",
+        "content_sha256": "1827088bee8e4e286fd31da23e80f1516ae01c062abd6e4d4bc52dd793c71f80",
+        "size_bytes": 2559113,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_293_306_v1_questa-strategia-non-porta-la-firma-di-j.mp4",
+        "drive_link": "https://drive.google.com/file/d/18kfe3S4VDIV2rTWHn1NykJ25yPvxL_BX/view?usp=drivesdk",
+        "drive_file_id": "18kfe3S4VDIV2rTWHn1NykJ25yPvxL_BX",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_340_346_v1",
+        "name": "I podcaster monetizzano le tue polemiche",
+        "start": "05:40",
+        "end": "05:46",
+        "start_seconds": 340,
+        "end_seconds": 346,
+        "duration_seconds": 6,
+        "filename": "yt_SmQVtzHoU0U_340_346_v1_i-podcaster-monetizzano-le-tue-polemiche.mp4",
+        "content_sha256": "61ce804c00f98e1b552ca1894b6947264bbfd572e7eccaa0a5cd25992f80e832",
+        "size_bytes": 1290953,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_340_346_v1_i-podcaster-monetizzano-le-tue-polemiche.mp4",
+        "drive_link": "https://drive.google.com/file/d/1FbP3NFYq8sPF-UA0PlYwlVqmvkrNzHcL/view?usp=drivesdk",
+        "drive_file_id": "1FbP3NFYq8sPF-UA0PlYwlVqmvkrNzHcL",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_392_401_v1",
+        "name": "Devi sapere in quali stanze si siedono le persone",
+        "start": "06:32",
+        "end": "06:41",
+        "start_seconds": 392,
+        "end_seconds": 401,
+        "duration_seconds": 9,
+        "filename": "yt_SmQVtzHoU0U_392_401_v1_devi-sapere-in-quali-stanze-si-siedono-l.mp4",
+        "content_sha256": "bafc87572d72a43e56ae472ca68d9c868acb32e9b293cf73cb42b86cdb88c634",
+        "size_bytes": 2287721,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_392_401_v1_devi-sapere-in-quali-stanze-si-siedono-l.mp4",
+        "drive_link": "https://drive.google.com/file/d/1ekA0sCT5KDPuGulIm_AcXnpl2LeQPspE/view?usp=drivesdk",
+        "drive_file_id": "1ekA0sCT5KDPuGulIm_AcXnpl2LeQPspE",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      },
+      {
+        "id": "yt_SmQVtzHoU0U_401_421_v1",
+        "name": "Il boicottaggio silenzioso nei salotti del potere",
+        "start": "06:41",
+        "end": "07:01",
+        "start_seconds": 401,
+        "end_seconds": 421,
+        "duration_seconds": 20,
+        "filename": "yt_SmQVtzHoU0U_401_421_v1_il-boicottaggio-silenzioso-nei-salotti-d.mp4",
+        "content_sha256": "bec26b56efb45c9b856a28d12a4ab35f4d6ec54a41bb55d75049728990577c97",
+        "size_bytes": 4920886,
+        "local_path": "data/media/clips/general/yt_SmQVtzHoU0U/yt_SmQVtzHoU0U_401_421_v1_il-boicottaggio-silenzioso-nei-salotti-d.mp4",
+        "drive_link": "https://drive.google.com/file/d/18BF_ogkg1gImYZFrPYfclKNvwbk-11Af/view?usp=drivesdk",
+        "drive_file_id": "18BF_ogkg1gImYZFrPYfclKNvwbk-11Af",
+        "status": "processed",
+        "drive_folder_id": "1loE_sDBtmxss1c4XozteZnCtOkFKvmaO"
+      }
+    ],
+    "message": "YouTube clip extraction completed",
+    "ok": true,
+    "source_url": "https://www.youtube.com/watch?v=SmQVtzHoU0U",
+    "stats": {
+      "requested": 26,
+      "processed": 26,
+      "skipped": 0,
+      "failed": 0
+    },
+    "video_id": "SmQVtzHoU0U"
+  },
+  "retryable": false,
+  "stages": [],
+  "started_at": "2026-12-07T17:32:22.3918006Z",
+  "status": "SUCCEEDED",
+  "timeline": [
+    {
+      "id": "evt_1796664742272040227_b7ebde",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796664742359445278_776884",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796664742342310431_5d42a425",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796664742342310431_5d42a425",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_414514_2"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_414514_2"
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796664742406500242_449d61",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_414514_2",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796664742342310431_5d42a425",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796664742342310431_5d42a425",
+          "revision": 2,
+          "worker_id": "YOutube_414514_2"
+        },
+        "revision": 2,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_414514_2"
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796664742424541476_749d3d",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-07T17:32:22Z"
+    },
+    {
+      "id": "evt_1796664966066865448_b32635",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Downloading source sections: 1/2 blocks",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Downloading source sections: 1/2 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/2 blocks",
+        "micro_kind": "1_2",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/2 blocks",
+          "progress": 15
+        },
+        "progress": 15,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_2",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-07T17:36:06Z"
+    },
+    {
+      "id": "evt_1796665098444697027_a90f18",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Downloading source sections: 2/2 blocks",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Downloading source sections: 2/2 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 2/2 blocks",
+        "micro_kind": "2_2",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 2/2 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 4,
+        "status": "running",
+        "sub_kind": "2_2",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 4
+        }
+      },
+      "created_at": "2026-12-07T17:38:18Z"
+    },
+    {
+      "id": "evt_1796665161271151200_ce9415",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 1/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 1/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/26 segments done",
+        "micro_kind": "1_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/26 segments done",
+          "progress": 27
+        },
+        "progress": 27,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 6,
+        "status": "running",
+        "sub_kind": "1_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 6
+        }
+      },
+      "created_at": "2026-12-07T17:39:21Z"
+    },
+    {
+      "id": "evt_1796665161276113173_00d9e2",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 2/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 2/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/26 segments done",
+        "micro_kind": "2_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/26 segments done",
+          "progress": 30
+        },
+        "progress": 30,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 8,
+        "status": "running",
+        "sub_kind": "2_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 8
+        }
+      },
+      "created_at": "2026-12-07T17:39:21Z"
+    },
+    {
+      "id": "evt_1796665171424246812_6932fc",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 3/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 3/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/26 segments done",
+        "micro_kind": "3_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/26 segments done",
+          "progress": 33
+        },
+        "progress": 33,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 10,
+        "status": "running",
+        "sub_kind": "3_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 10
+        }
+      },
+      "created_at": "2026-12-07T17:39:31Z"
+    },
+    {
+      "id": "evt_1796665206493039641_5ed6d0",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 4/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 4/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/26 segments done",
+        "micro_kind": "4_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/26 segments done",
+          "progress": 35
+        },
+        "progress": 35,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 12,
+        "status": "running",
+        "sub_kind": "4_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 12
+        }
+      },
+      "created_at": "2026-12-07T17:40:06Z"
+    },
+    {
+      "id": "evt_1796665206612524472_58d927",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 5/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 5/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/26 segments done",
+        "micro_kind": "5_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/26 segments done",
+          "progress": 38
+        },
+        "progress": 38,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 14,
+        "status": "running",
+        "sub_kind": "5_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 14
+        }
+      },
+      "created_at": "2026-12-07T17:40:06Z"
+    },
+    {
+      "id": "evt_1796665225397245008_957064",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 6/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 6/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/26 segments done",
+        "micro_kind": "6_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/26 segments done",
+          "progress": 41
+        },
+        "progress": 41,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 16,
+        "status": "running",
+        "sub_kind": "6_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 16
+        }
+      },
+      "created_at": "2026-12-07T17:40:25Z"
+    },
+    {
+      "id": "evt_1796665238589086520_3be547",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 7/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 7/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/26 segments done",
+        "micro_kind": "7_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/26 segments done",
+          "progress": 43
+        },
+        "progress": 43,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 18,
+        "status": "running",
+        "sub_kind": "7_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 18
+        }
+      },
+      "created_at": "2026-12-07T17:40:38Z"
+    },
+    {
+      "id": "evt_1796665240730782990_3ee374",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 8/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 8/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/26 segments done",
+        "micro_kind": "8_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/26 segments done",
+          "progress": 46
+        },
+        "progress": 46,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 20,
+        "status": "running",
+        "sub_kind": "8_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 20
+        }
+      },
+      "created_at": "2026-12-07T17:40:40Z"
+    },
+    {
+      "id": "evt_1796665294249498333_029933",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 9/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 9/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/26 segments done",
+        "micro_kind": "9_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/26 segments done",
+          "progress": 49
+        },
+        "progress": 49,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 22,
+        "status": "running",
+        "sub_kind": "9_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 22
+        }
+      },
+      "created_at": "2026-12-07T17:41:34Z"
+    },
+    {
+      "id": "evt_1796665295163764925_fc6cb8",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 10/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 10/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/26 segments done",
+        "micro_kind": "10_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/26 segments done",
+          "progress": 51
+        },
+        "progress": 51,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 24,
+        "status": "running",
+        "sub_kind": "10_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 24
+        }
+      },
+      "created_at": "2026-12-07T17:41:35Z"
+    },
+    {
+      "id": "evt_1796665298025587395_68298a",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 11/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 11/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/26 segments done",
+        "micro_kind": "11_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/26 segments done",
+          "progress": 54
+        },
+        "progress": 54,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 26,
+        "status": "running",
+        "sub_kind": "11_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 26
+        }
+      },
+      "created_at": "2026-12-07T17:41:38Z"
+    },
+    {
+      "id": "evt_1796665362353255747_5a4a9d",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 12/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 12/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/26 segments done",
+        "micro_kind": "12_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/26 segments done",
+          "progress": 57
+        },
+        "progress": 57,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 28,
+        "status": "running",
+        "sub_kind": "12_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 28
+        }
+      },
+      "created_at": "2026-12-07T17:42:42Z"
+    },
+    {
+      "id": "evt_1796665367320240439_c48e17",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 13/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 13/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/26 segments done",
+        "micro_kind": "13_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/26 segments done",
+          "progress": 60
+        },
+        "progress": 60,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 30,
+        "status": "running",
+        "sub_kind": "13_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 30
+        }
+      },
+      "created_at": "2026-12-07T17:42:47Z"
+    },
+    {
+      "id": "evt_1796665378176689186_60a31d",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 14/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 14/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/26 segments done",
+        "micro_kind": "14_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/26 segments done",
+          "progress": 62
+        },
+        "progress": 62,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 32,
+        "status": "running",
+        "sub_kind": "14_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 32
+        }
+      },
+      "created_at": "2026-12-07T17:42:58Z"
+    },
+    {
+      "id": "evt_1796665399016267242_03edb7",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 15/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 15/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/26 segments done",
+        "micro_kind": "15_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/26 segments done",
+          "progress": 65
+        },
+        "progress": 65,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 34,
+        "status": "running",
+        "sub_kind": "15_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 34
+        }
+      },
+      "created_at": "2026-12-07T17:43:19Z"
+    },
+    {
+      "id": "evt_1796665455330895134_7565a3",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 16/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 16/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 16/26 segments done",
+        "micro_kind": "16_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 16/26 segments done",
+          "progress": 68
+        },
+        "progress": 68,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 36,
+        "status": "running",
+        "sub_kind": "16_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 36
+        }
+      },
+      "created_at": "2026-12-07T17:44:15Z"
+    },
+    {
+      "id": "evt_1796665458689352740_ce2936",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 17/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 17/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 17/26 segments done",
+        "micro_kind": "17_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 17/26 segments done",
+          "progress": 70
+        },
+        "progress": 70,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 38,
+        "status": "running",
+        "sub_kind": "17_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 38
+        }
+      },
+      "created_at": "2026-12-07T17:44:18Z"
+    },
+    {
+      "id": "evt_1796665459274856916_36798e",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 18/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 18/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 18/26 segments done",
+        "micro_kind": "18_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 18/26 segments done",
+          "progress": 73
+        },
+        "progress": 73,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 40,
+        "status": "running",
+        "sub_kind": "18_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 40
+        }
+      },
+      "created_at": "2026-12-07T17:44:19Z"
+    },
+    {
+      "id": "evt_1796665485959177070_0ed4bd",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 19/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 19/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 19/26 segments done",
+        "micro_kind": "19_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 19/26 segments done",
+          "progress": 76
+        },
+        "progress": 76,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 42,
+        "status": "running",
+        "sub_kind": "19_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 42
+        }
+      },
+      "created_at": "2026-12-07T17:44:45Z"
+    },
+    {
+      "id": "evt_1796665486253296316_180390",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 20/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 20/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 20/26 segments done",
+        "micro_kind": "20_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 20/26 segments done",
+          "progress": 78
+        },
+        "progress": 78,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 44,
+        "status": "running",
+        "sub_kind": "20_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 44
+        }
+      },
+      "created_at": "2026-12-07T17:44:46Z"
+    },
+    {
+      "id": "evt_1796665494053548800_8874ad",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 21/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 21/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 21/26 segments done",
+        "micro_kind": "21_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 21/26 segments done",
+          "progress": 81
+        },
+        "progress": 81,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 46,
+        "status": "running",
+        "sub_kind": "21_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 46
+        }
+      },
+      "created_at": "2026-12-07T17:44:54Z"
+    },
+    {
+      "id": "evt_1796665540309049637_ac9cff",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 22/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 22/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 22/26 segments done",
+        "micro_kind": "22_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 22/26 segments done",
+          "progress": 84
+        },
+        "progress": 84,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 48,
+        "status": "running",
+        "sub_kind": "22_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 48
+        }
+      },
+      "created_at": "2026-12-07T17:45:40Z"
+    },
+    {
+      "id": "evt_1796665540607697221_7d8dc1",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 23/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 23/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 23/26 segments done",
+        "micro_kind": "23_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 23/26 segments done",
+          "progress": 86
+        },
+        "progress": 86,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 50,
+        "status": "running",
+        "sub_kind": "23_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 50
+        }
+      },
+      "created_at": "2026-12-07T17:45:40Z"
+    },
+    {
+      "id": "evt_1796665549121276951_7e8100",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 24/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 24/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 24/26 segments done",
+        "micro_kind": "24_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 24/26 segments done",
+          "progress": 89
+        },
+        "progress": 89,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 52,
+        "status": "running",
+        "sub_kind": "24_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 52
+        }
+      },
+      "created_at": "2026-12-07T17:45:49Z"
+    },
+    {
+      "id": "evt_1796665559874819532_b7003c",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 25/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 25/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 25/26 segments done",
+        "micro_kind": "25_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 25/26 segments done",
+          "progress": 92
+        },
+        "progress": 92,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 54,
+        "status": "running",
+        "sub_kind": "25_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 54
+        }
+      },
+      "created_at": "2026-12-07T17:45:59Z"
+    },
+    {
+      "id": "evt_1796665571150629831_0d8aa2",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "Extracting clips: 26/26 segments done",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "Extracting clips: 26/26 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 26/26 segments done",
+        "micro_kind": "26_26",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 26/26 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 56,
+        "status": "running",
+        "sub_kind": "26_26",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 56
+        }
+      },
+      "created_at": "2026-12-07T17:46:11Z"
+    },
+    {
+      "id": "evt_1796665571201796786_3e5b79",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 57,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 57
+        }
+      },
+      "created_at": "2026-12-07T17:46:11Z"
+    },
+    {
+      "id": "evt_1796665571247118907_ae50c2",
+      "job_id": "job_1796664742272387770_07f4eacc",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+        "correlation_id": "20261207-173222-ea50760905b2dccb",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796664742391807813_ec473e65960d",
+        "sequence": 58,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796664742391276687_6510313f543ed7cc",
+          "correlation_id": "20261207-173222-ea50760905b2dccb",
+          "parent_run_id": "",
+          "run_id": "run_1796664742391807813_ec473e65960d",
+          "sequence": 58
+        }
+      },
+      "created_at": "2026-12-07T17:46:11Z"
+    }
+  ],
+  "timing": {
+    "wall_ms": 828873,
+    "execution_wall_ms": 828873,
+    "attributed_ms": 827281,
+    "unattributed_ms": 1592,
+    "unattributed_percent": 0.19206802489645577,
+    "overlapped_ms": 0,
+    "bottleneck_stage": "youtube.segment_fanout",
+    "bottleneck_percent": 57.028157510257905,
+    "critical_path": [
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 354575,
+        "percent": 42.777964778681415,
+        "anchored": true,
+        "start_offset_ms": 1478,
+        "end_offset_ms": 356053,
+        "gap_before_ms": 1478
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 472691,
+        "percent": 57.028157510257905,
+        "anchored": true,
+        "start_offset_ms": 356055,
+        "end_offset_ms": 828747,
+        "gap_before_ms": 2
+      },
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 13,
+        "percent": 0.0015683946756620132,
+        "anchored": true,
+        "start_offset_ms": 828849,
+        "end_offset_ms": 828863,
+        "gap_before_ms": 102
+      }
+    ],
+    "stages": [
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 13
+      },
+      {
+        "name": "youtube.commit",
+        "duration_ms": 4344
+      },
+      {
+        "name": "youtube.cut",
+        "duration_ms": 1143465
+      },
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 354575
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 472691
+      },
+      {
+        "name": "youtube.transcript",
+        "duration_ms": 576846
+      },
+      {
+        "name": "youtube.upload",
+        "duration_ms": 68131
+      }
+    ],
+    "run_mode": "warm",
+    "force_refresh": false
+  },
+  "type": "youtube_clip.extract",
+  "updated_at": "2026-12-07T17:46:11.296829948Z",
+  "warnings": [],
+  "worker_id": "YOutube_414514_2"
+}
