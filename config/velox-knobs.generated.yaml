@@ -115,6 +115,12 @@ knobs:
     safe_production: "180"
     owner: "internal/app/modules/script/remote_final_job_config.go"
     description: "How long a handoff may sit NOT-STARTED before it is handed back (0 disables the budget)."
+  VELOX_FINAL_JOB_SOCIAL_CATALOG:
+    kind: env
+    default: ""
+    safe_production: "master"
+    owner: "internal/app/modules/script/remote_final_job_catalog.go"
+    description: "Catalog a final job resolves publishing_targets channel names with: master (the Master's unified catalog, default) or instaedit (legacy view the Master's delivery planner does not own)."
   VELOX_FINAL_JOB_SPLIT_PREPARE:
     kind: env
     default: ""

@@ -199,6 +199,12 @@ var registry = []Knob{
 	},
 
 	{
+		Name: "VELOX_FINAL_JOB_SOCIAL_CATALOG", Kind: KindEnv, Default: "",
+		Owner:          "internal/app/modules/script/remote_final_job_catalog.go",
+		SafeProduction: "master",
+		Description:    "Catalog a final job resolves publishing_targets channel names with: master (the Master's unified catalog, default) or instaedit (legacy view the Master's delivery planner does not own).",
+	},
+	{
 		Name: "VELOX_FINAL_JOB_SPLIT_PREPARE", Kind: KindEnv, Default: "",
 		Owner:          "internal/app/modules/script/remote_final_job_split.go",
 		SafeProduction: "unset until the Master advertises overlay_projection_finalize",
