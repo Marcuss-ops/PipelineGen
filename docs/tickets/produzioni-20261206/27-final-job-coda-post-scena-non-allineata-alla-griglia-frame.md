@@ -75,6 +75,23 @@ fix del ticket introduceva una regressione sul clip-only tail (r26b).
 Verifica: `TestFinalJobCompiledPlanCertifiesClipOnlyTail` e
 `TestFinalJobClipTailSplitsOverrun` PASS; `make verify-main` PASS.
 
+### Sorveglianza dal 2026-12-07 (ticket 07)
+
+La guardia che rifiutò r14 viveva solo nel Master, quindi il Producer la
+scopriva dopo il submit. Ora la stessa classe è rifiutata **prima** di ogni
+submit dal dry-run del piano all'hand-off, con un codice suo:
+`STOCK_SEGMENT_FRAME_SHORTFALL` (`final_job_plan_dry_run.go`). La provenienza
+stock/preparato non serve sul piano: sta già nel runtime asset (`role: "stock"`
+/ `stock_pool_member`), e per un placement stock non vale la tolleranza del
+frame clonato che il preparer usa sui clip preparati
+(`FrameDurationViolation(..., cloneAllowed bool)`).
+
+Il fix di questo ticket (split della coda in clip-only) resta la correzione
+giusta: la nuova guardia non lo sostituisce, blocca la regressione. Test:
+`TestFinalJobPlanReplayR14StockFrameGridShortfallIsRefused` (rifiuta la forma
+di r14) e `TestFinalJobPlanReplayR14PreparedCloneTailStaysGreen` (nessun falso
+positivo sui clip preparati).
+
 ## Evidenza
 
 - r14: `ops/jobs/albano_romina_20261206/submit-r14.log`, errore completo.

@@ -494,13 +494,22 @@ func collectFinalJobPlanDryRun(env *scriptpkg.GenerationEnvelopeV2, report *pref
 	}
 	report.FinalJob = &finalJobPreflightSection{
 		PlanDryRun: "deferred",
+		// The reason is measured, not generic: the compiled plan needs scene
+		// text and the certified audio timeline (both produced after this call),
+		// and on a stock_only payload the assets themselves are chosen by the
+		// run. r12 died on an asset the payload never named (grep -c = 0), so a
+		// plan synthesized here would be a second truth, not this payload.
 		Reason: "il piano compilato esiste solo dopo il testo delle scene e l'audio certificato; " +
-			"questa rotta verifica gli ingressi che il payload dichiara, non il piano",
+			"questa rotta verifica gli ingressi che il payload dichiara, non il piano. " +
+			"Su un payload stock_only gli asset del piano sono scelti dalla run: r12 è morto su " +
+			"un asset che il payload non nomina, quindi un piano sintetizzato qui sarebbe una " +
+			"seconda verità da mantenere allineata al compilatore vero",
 		Checks: []string{
 			"ogni asset del piano presente nei runtime assets con Drive id, URL o source_uri",
 			"SHA-256 e dimensione dell'asset coerenti con il piano",
 			"finestra sorgente dentro la durata dichiarata dell'asset",
 			"copertura della griglia frame e continuità dei segmenti",
+			"griglia frame esatta per i segmenti trasportati come stock, che il Master copia interi (STOCK_SEGMENT_FRAME_SHORTFALL)",
 			"binding esatto asset/segmento (ValidateFinalJobPlanBindingRules)",
 		},
 		Deferred: []string{

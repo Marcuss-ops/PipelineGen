@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 )
 
 // Ticket 07 replay matrix: the five Al Bano/Romina runs r12–r16 died late (four
@@ -19,9 +21,12 @@ import (
 //	r15 job_1796583365632551776_80f62ea0  "final_job stock runtime asset \"d90175…8614\" has no Drive identity"
 //	r16 job_1796584099478799277_4c7110d0  "video.assemble.copy.v1: prepared asset certification failed: segment \"segment-0005\" manifest binding is not exact"
 //
-// The matrix is deliberately split by what a plan CAN decide. Three cases are
-// refused, one is a known gap pinned as a gap, and r13 is not a plan defect at
-// all: refusing it would mean inventing a verdict about a daemon's socket.
+// The matrix is split by what a plan CAN decide. Four of the five are refused
+// from the plan plus the runtime asset list; r13 is not a plan defect at all —
+// refusing it would mean inventing a verdict about a daemon's socket. r14 was
+// the last open cell: it needed the stock/prepared provenance, which the plan
+// does not carry but the runtime asset does (see
+// TestFinalJobPlanReplayR14StockFrameGridShortfallIsRefused).
 const (
 	replayR12AssetID = "1ab722c570ce0cdddf4cedf2c88a751d3ce866011f5f5a0e6a171f6dadbf307b"
 	replayR15SHA     = "d901753c97fc25dc70af574f7fd1186ac0f782d4f0f0bed8f63090890ece8614"
@@ -67,25 +72,17 @@ func TestFinalJobPlanReplayR12AssetWithoutLocatorIsRefused(t *testing.T) {
 	t.Logf("r12 refused in %s: %v", elapsed, report.Error())
 }
 
-// TestFinalJobPlanReplayR14FrameGridGapIsStillOpen pins the one case the
-// dry-run does NOT decide. r14 certified a stock window exactly one frame
-// shorter than its placement (121 frames vs 5,000,000µs = 120 frames at 24/1).
-// The Master's copy executor refuses that for a stock placement, but
-// frameDurationViolation allows "one cloned source frame" for every placement,
-// and the plan carries no fact that says stock vs prepared. Tightening the rule
-// without that marker would refuse the prepared clips the allowance exists for,
-// so the gap is recorded here instead of hidden: when the plan gains the
-// marker, this test must flip to expecting a refusal.
-func TestFinalJobPlanReplayR14FrameGridGapIsStillOpen(t *testing.T) {
+// r14ReplayPlan builds r14's production shape: a stock placement of 121 frames
+// certified against a 5,000,000µs window (120 frames at 24/1 fps). The timeline
+// is widened so the placement's overrun does not mask the question with an
+// unrelated coverage error.
+func r14ReplayPlan(t *testing.T) (FinalJobCompiledPlan, []kerneljob.RuntimeAssetV1) {
+	t.Helper()
 	plan, assets := dryRunFixture(t)
 	segment := &plan.VideoTracks[0].Segments[0]
 	segment.SegmentID = replayR14Segment
 	segment.FrameCount = replayR14Frames
 	segment.SourceDurationUS = replaySourceDurationUS
-	// Keep coverage valid: the production timeline held 121 frames, the
-	// fixture's 5s audio only holds 120, so the overrun would mask the real
-	// question with an unrelated FRAME_GRID_OVERFLOW. 5,083,333µs rounds to
-	// 122 frames, leaving exactly the one-frame hold the seal allows.
 	plan.DurationUS = replayR14TimelineUS
 	plan.FinalAudio.DurationUS = replayR14TimelineUS
 	for i := range plan.Assets {
@@ -93,13 +90,47 @@ func TestFinalJobPlanReplayR14FrameGridGapIsStillOpen(t *testing.T) {
 			plan.Assets[i].DurationUS = replayR14TimelineUS
 		}
 	}
+	return plan, assets
+}
 
+// TestFinalJobPlanReplayR14StockFrameGridShortfallIsRefused closes the one gap
+// the matrix carried on 2026-12-07. The seal cannot decide it — the compiled
+// plan does not record stock vs prepared, and the cloned-trailing-frame
+// tolerance exists for prepared fragments the Producer trims itself. The dry-run
+// can decide it, because the runtime asset says how the Master transports the
+// bytes: for a stock placement the segment is packet-copied whole and must span
+// the exact frame grid.
+func TestFinalJobPlanReplayR14StockFrameGridShortfallIsRefused(t *testing.T) {
+	plan, assets := r14ReplayPlan(t)
+
+	start := time.Now()
 	report := DryRunFinalJobPlan(plan, assets)
-	if err := report.Error(); err != nil {
-		t.Fatalf("r14 is now decided by the dry-run (%v): update the replay matrix, the gap closed", err)
+	elapsed := time.Since(start)
+	if !hasDryRunIssue(report, DryRunCodeStockFrameGrid, replayR14Segment) {
+		t.Fatalf("r14 must be refused with %s, got %+v", DryRunCodeStockFrameGrid, report.Issues)
 	}
-	t.Logf("r14 NOT refused at its production shape: %d frames over %dµs, expected %dµs at 24/1 fps",
-		segment.FrameCount, segment.SourceDurationUS, replayR14Frames*1_000_000/24)
+	t.Logf("r14 refused in %s: %v", elapsed, report.Error())
+}
+
+// TestFinalJobPlanReplayR14PreparedCloneTailStaysGreen is the other half of the
+// same decision: the identical frame grid is legitimate when the Producer
+// prepares the fragment, because the preparer clones the missing tail frame.
+// Denying the tolerance to everything would be a false positive on the prepared
+// clips the allowance exists for.
+func TestFinalJobPlanReplayR14PreparedCloneTailStaysGreen(t *testing.T) {
+	plan, assets := r14ReplayPlan(t)
+	for i := range assets {
+		if assets[i].AssetID == "base-video" {
+			assets[i].Role = "video"
+		}
+	}
+	report := DryRunFinalJobPlan(plan, assets)
+	if hasDryRunIssue(report, DryRunCodeStockFrameGrid, replayR14Segment) {
+		t.Fatalf("a prepared placement keeps the cloned-tail tolerance: %+v", report.Issues)
+	}
+	if err := report.Error(); err != nil {
+		t.Fatalf("a prepared placement with a cloned tail must stay green: %v", err)
+	}
 }
 
 // TestFinalJobPlanReplayR15StockAssetWithoutDriveIdentityIsRefused replays r15:

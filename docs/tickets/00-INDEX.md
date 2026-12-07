@@ -31,7 +31,7 @@ contengono copie di ticket e non vanno citati.
 | 04 | [cache scene_analysis](audit-lean-20261207/04-cache-scene-analysis.md) | P1 | committato e attivo (`46ff765e1`; migrazione 310 applicata) | run reale con 6/6 `cache_hit` |
 | 05 | [avcC canonico](audit-lean-20261207/05-avcc-profilo-canonico-unico.md) | P1 | aperto | profilo unico alla fonte + preflight |
 | 06 | [checkpoint/resume](audit-lean-20261207/06-checkpoint-resume-per-fase.md) | P1 | aperto | attivare i flag e i checkpoint per fase |
-| 07 | [preflight dry-run](audit-lean-20261207/07-preflight-dry-run-final-job.md) | P1 | parziale, committato (`622e0a873`); replay r12–r16: 3/5 rifiutati, buco r14 | marcatore stock/preparato per r14; decidere se la rotta deve compilare un piano dichiarato |
+| 07 | [preflight dry-run](audit-lean-20261207/07-preflight-dry-run-final-job.md) | P1 | parziale; replay r12–r16: **4/5 rifiutati** (r14 chiuso il 2026-12-07, working tree); r13 è un guasto di provider | `avcC` (05) e sottocartella Drive (12); la rotta non può compilare il piano (l'asset di r12 non è nel payload) |
 | 08 | [handoff pre-audio](audit-lean-20261207/08-prepare-pre-audio-e-upload-diretto.md) | P1 | aperto | separare PREPARE e trasferire una volta |
 | 09 | [voce italiana](audit-lean-20261207/09-voce-italiana-nativa.md) | P1 | WONTFIX | voce fr-FR confermata; gate lingua resta |
 | 10 | [retention/TTL](audit-lean-20261207/10-retention-ttl-database.md) | P1 | committato (`f23690b83`), non attivo in produzione (buco `job_registry_metrics` chiuso); retention cache (30 g) + piano VACUUM/metriche pronti | deploy del timer, campionamento giornaliero, `VACUUM` in finestra |
@@ -69,7 +69,7 @@ resta la fonte dello stato; qui c'è solo la prova del commit.
 
 | # | Ticket | Commit | Prova |
 |---|---|---|---|
-| 07 | preflight dry-run | `622e0a873` | `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `-run TestFinalJobPlanReplay -v` verdi (6 test: r12/r15/r16 rifiutati, r14 gap pinnato, r13 fuori scope, forme r17b/v30 verdi; matrice ~40 ms) |
+| 07 | preflight dry-run | `622e0a873` + working tree | `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `-run TestFinalJobPlanReplay -v` verdi (7 test: r12/r14/r15/r16 rifiutati, forma preparata verde, r13 fuori scope, forme r17b/v30 verdi; matrice ~44 ms). La chiusura di r14 (`STOCK_SEGMENT_FRAME_SHORTFALL`) è **nel working tree, non committata**: commit `622e0a873` copre solo il dry-run all'hand-off |
 | 10 | retention/TTL completo | `f23690b83` | `go test -count=1 ./internal/platform/sqlite/ ./internal/platform/jobs/local/ ./internal/capabilities/assets/maintenance/` verde; retention su `run_resource_*`/`monitor_enqueue_outbox`/`replay_bundles`, dedupe `coalesced_updates`, 18 tabelle vuote motivate senza `DROP` |
 | 12 | payload/cartella Drive | `622e0a873` | `go test -count=1 ./internal/capabilities/script ./internal/platform/sqlite/jobs ./internal/app/wiring/scriptpreflight` verde |
 | 16 | preflight canali non pubblicabili | `622e0a873` | `go test -count=1 ./internal/platform/veloxsocial ./internal/capabilities/script ./internal/app/wiring/scriptpreflight ./internal/app/modules/script` verde; 5 test sul preflight, 3 sul gate, 7 sul selettore |

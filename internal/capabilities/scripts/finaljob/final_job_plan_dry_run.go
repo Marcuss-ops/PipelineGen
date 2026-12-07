@@ -43,6 +43,12 @@ const (
 	DryRunCodeSourceWindow    = "SOURCE_WINDOW_BEYOND_ASSET"
 	DryRunCodeSegmentShape    = "SEGMENT_SHAPE_INVALID"
 	DryRunCodeCopyEligibility = "ASSET_NOT_COPY_ELIGIBLE"
+	// DryRunCodeStockFrameGrid is the r14 divergence: a segment the Master
+	// packet-copies whole cannot lean on the preparer's cloned trailing frame,
+	// so its source window must span the exact frame grid. The seal cannot see
+	// that distinction (the plan does not record stock vs prepared); the dry-run
+	// can, because the runtime asset carries the role.
+	DryRunCodeStockFrameGrid = "STOCK_SEGMENT_FRAME_SHORTFALL"
 )
 
 // DryRunIssue is one concrete reason the hand-off would fail. Field names the
@@ -111,6 +117,7 @@ func DryRunFinalJobPlan(plan FinalJobCompiledPlan, runtimeAssets []kerneljob.Run
 	report := DryRunReport{Checks: []string{
 		"plan_shape", "frame_grid_coverage", "manifest_binding",
 		"asset_locator", "asset_sha256", "asset_size", "source_window",
+		"stock_frame_grid",
 	}}
 	if plan.DurationUS <= 0 {
 		report.add(DryRunCodePlanShape, "duration_us", "compiled plan has no positive duration")
@@ -142,6 +149,7 @@ func DryRunFinalJobPlan(plan FinalJobCompiledPlan, runtimeAssets []kerneljob.Run
 	}
 
 	runtimeByID, runtimeBySHA := indexRuntimeAssets(runtimeAssets, &report)
+	stockTransported := stockTransportedAssets(runtimeAssets)
 	planByID := make(map[string]kerneljob.PlanAsset, len(plan.Assets))
 	for _, asset := range plan.Assets {
 		id := strings.TrimSpace(asset.AssetID)
@@ -213,6 +221,21 @@ func DryRunFinalJobPlan(plan FinalJobCompiledPlan, runtimeAssets []kerneljob.Run
 				report.add(DryRunCodeSegmentShape, field, "segment has no positive source window")
 				continue
 			}
+			// The seal already held this segment to the prepared rule. For a
+			// stock placement the Master packet-copies the bytes whole, so the
+			// one-cloned-frame tolerance the seal allowed is the divergence: the
+			// window must cover the exact frame grid. Report ONLY the gap the
+			// permissive rule let through, so one defect is never printed twice.
+			// It runs before the duration lookup: the frame grid needs only the
+			// fps, and an asset with no declared duration must not hide it.
+			fpsNum, fpsDen := int64(plan.Output.FPSNum), int64(plan.Output.FPSDen)
+			if fpsNum > 0 && fpsDen > 0 && stockTransported[strings.ToLower(strings.TrimSpace(segment.AssetID))] {
+				strict := kerneljob.FrameDurationViolation(segment, trackIndex, segmentIndex, fpsNum, fpsDen, false)
+				permissive := kerneljob.FrameDurationViolation(segment, trackIndex, segmentIndex, fpsNum, fpsDen, true)
+				if strict != "" && permissive == "" {
+					report.add(DryRunCodeStockFrameGrid, field, "%s: this asset is transported as stock and the Master packet-copies the segment whole, so the prepared-clip trailing-frame tolerance does not apply", strict)
+				}
+			}
 			duration, known := durations[strings.TrimSpace(segment.AssetID)]
 			if !known {
 				continue
@@ -223,6 +246,31 @@ func DryRunFinalJobPlan(plan FinalJobCompiledPlan, runtimeAssets []kerneljob.Run
 		}
 	}
 	return report
+}
+
+// stockTransportedAssets names the assets the Master copies rather than the
+// Producer preparing: an explicit stock role, or a pool member. That fact lives
+// only on the runtime asset list, which is why the frame-grid decision cannot
+// live in the seal.
+func stockTransportedAssets(assets []kerneljob.RuntimeAssetV1) map[string]bool {
+	set := make(map[string]bool, len(assets))
+	for _, asset := range assets {
+		id := strings.ToLower(strings.TrimSpace(asset.AssetID))
+		if id == "" {
+			continue
+		}
+		if strings.EqualFold(strings.TrimSpace(asset.Role), "stock") {
+			set[id] = true
+			continue
+		}
+		if raw, ok := asset.Additional["stock_pool_member"]; ok {
+			var member bool
+			if json.Unmarshal(raw, &member) == nil && member {
+				set[id] = true
+			}
+		}
+	}
+	return set
 }
 
 // indexRuntimeAssets builds the two identities the alignment step can produce:

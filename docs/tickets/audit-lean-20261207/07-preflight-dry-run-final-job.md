@@ -6,15 +6,15 @@
 **Impatto:** 34 job falliti in `PUBLISHING_DOCUMENTS` su 106 (353,6 min);
 altri 46 in `GENERATING_SCENE_TEXT` (213,4 min) e 12 in `RENDERING_VIDEO`
 (133,9 min).
-**Stato:** PARZIALE — il dry-run del piano compilato esiste e gira all'hand-off
-prima della serializzazione e di ogni submit; non è eseguibile dentro
-`POST /api/script/preflight`, che non ha ancora un piano. Il replay r12–r16 è
-stato eseguito il 2026-12-07 (`final_job_plan_replay_r12_r16_test.go`): **3 dei
-5 run sono rifiutati**, r14 resta un buco dichiarato (serve un fatto sul wire
-stock/preparato) e r13 non è un difetto di piano (guasto Chronon3D). Il codice è
-committato e pushato su `origin/main` (`622e0a873`, 2026-12-07).
+**Stato:** PARZIALE, CON REPLAY CHIUSO A 4/5 — il dry-run del piano compilato
+esiste e gira all'hand-off prima della serializzazione e di ogni submit; il
+replay r12–r16 (`final_job_plan_replay_r12_r16_test.go`) rifiuta ora **4 dei 5
+run** (r12, r14, r15, r16); r13 non è un difetto di piano (guasto Chronon3D) e
+resta fuori per costruzione. Il dry-run **non** è eseguibile dentro
+`POST /api/script/preflight`: la rotta non ha un piano, e il payload non lo
+contiene (vedi «Perché la rotta non può compilare il piano» qui sotto).
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
-**Evidenza:** `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `go test ./internal/capabilities/script/ -run FinalJob -count=1` verdi; `DryRunFinalJobPlan` è chiamato da `BuildFinalJobPayload` prima della serializzazione. Replay: `go test -count=1 -run TestFinalJobPlanReplay -v ./internal/capabilities/scripts/finaljob/` → 6 test, 6 PASS.
+**Evidenza:** `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `go test ./internal/capabilities/script/ -run FinalJob -count=1` verdi; `DryRunFinalJobPlan` è chiamato da `BuildFinalJobPayload` prima della serializzazione. Replay: `go test -count=1 -run TestFinalJobPlanReplay -v ./internal/capabilities/scripts/finaljob/` → 7 test, 7 PASS (4 rifiuti r12/r14/r15/r16, 1 forma preparata verde, r13 fuori scope, forme r17b/v30 verdi). La chiusura di r14 è **nel working tree, non committata**.
 **Altri parziali:** il gate di pubblicabilità dei canali è atterrato a parte
 ([ticket 16](16-preflight-canali-non-pubblicabili.md)): ferma un errore
 deterministico noto prima del render, ma non è il dry-run del compilatore.
@@ -89,7 +89,9 @@ prima della serializzazione e del submit.
 - emette codici stabili: `MASTER_ASSET_NOT_FOUND`,
   `MASTER_ASSET_LOCATOR_MISSING`, `MASTER_ASSET_SHA_MISMATCH`,
   `MASTER_ASSET_SIZE_MISSING`, `SOURCE_WINDOW_BEYOND_ASSET`,
-  `FRAME_GRID_OVERFLOW`, `MANIFEST_BINDING_NOT_EXACT`;
+  `FRAME_GRID_OVERFLOW`, `MANIFEST_BINDING_NOT_EXACT`,
+  `STOCK_SEGMENT_FRAME_SHORTFALL` (aggiunto il 2026-12-07: griglia frame
+  esatta per un segmento che il Master copia intero come stock);
 - non blocca su ciò che non può provare: `copy_eligible=false` dichiarato è un
   warning, una durata non dichiarata è `unverified`, non un verde.
 
@@ -113,17 +115,23 @@ durata audio certificata). Così un preflight verde non può più essere letto c
   (`final_job_plan_dry_run_test.go`, 9 casi).
 - [x] La rotta preflight dichiara il dry-run del piano come `deferred` invece di
   lasciare un verde ambiguo (`handler_preflight_final_job_test.go`).
-- [x] Replay di r12–r16 eseguito sul dry-run del piano: **3/5 rifiutati con la
-  causa reale** (r12, r15, r16), r13 non decidibile dal piano, r14 buco
-  dichiarato. Nessun TTS avviato: il dry-run legge due documenti in memoria.
+- [x] Replay di r12–r16 eseguito sul dry-run del piano: **4/5 rifiutati con la
+  causa reale** (r12, r14, r15, r16); r13 non è decidibile dal piano (guasto
+  provider). Nessun TTS avviato: il dry-run legge due documenti in memoria.
 - [x] Nessun falso positivo: le forme r17b/v30 restano verdi (5 replay di
   controllo), e il test pinna che il dry-run non si arroghi controlli che non sa
   fare (overlay/provider).
 - [x] Tempo: l'intera matrice r12–r16 + 5 replay di controllo costa ~40 ms
   (budget 10 s).
-- [ ] Il criterio originale "5/5 rifiutati" non è raggiungibile: vedi l'esito
-  sotto. Va deciso se il buco r14 si chiude con un fatto sul wire o se resta
-  accettato con warning.
+- [x] Il buco r14 è chiuso senza toccare il wire: la provenienza stock/preparato
+  che serviva e' gia' nei runtime asset (`role=stock` / `stock_pool_member`),
+  quindi il dry-run la usa per negare la tolleranza del frame clonato
+  (`STOCK_SEGMENT_FRAME_SHORTFALL`). Replay: 4/5 rifiutati; il quinto (r13) e'
+  un guasto di provider, non un difetto di piano.
+- [ ] "5/5 rifiutati al preflight" resta non raggiungibile per costruzione: la
+  rotta non ha il piano e i payload r12–r16 non lo dichiarano. Vedi la sezione
+  dedicata; la decisione residua e' se il piano "dichiarato" (timeline
+  sintetica) debba esistere come seconda verita'.
 
 ## Verifica
 
@@ -151,11 +159,12 @@ registrati** in `jobs.error` (SHA, `segment_id`, `frame_count`,
 |---|---|---|---|---|---|
 | r12 | `job_1796580843322177430_824084d6` | asset 17 non trovato dal `master_asset_bridge` (nessun locator) | **rifiutato** | `MASTER_ASSET_LOCATOR_MISSING` | 28 µs |
 | r13 | `job_1796581751753282761_a335dac3` | `ipc dial /run/chronon3d/chronon.sock: connection refused` in `COMPILING_AUDIO` | **non decidibile** (guasto provider, non difetto di piano) | — | — |
-| r14 | `job_1796582417288404551_7f3b09bb` | `source_duration_us=5000000` vs `frame_count=121` a 24/1 (atteso 5.041.666) | **NON rifiutato: buco** | — | — |
+| r14 | `job_1796582417288404551_7f3b09bb` | `source_duration_us=5000000` vs `frame_count=121` a 24/1 (atteso 5.041.666) | **rifiutato** | `STOCK_SEGMENT_FRAME_SHORTFALL` | 140 µs |
 | r15 | `job_1796583365632551776_80f62ea0` | runtime asset `d90175…8614` senza Drive identity | **rifiutato** | `MASTER_ASSET_LOCATOR_MISSING` | 48 µs |
 | r16 | `job_1796584099478799277_4c7110d0` | `segment-0005` manifest binding non esatto | **rifiutato** | `MANIFEST_BINDING_NOT_EXACT` | 31 µs |
 
-**Perché r14 non è rifiutato.** `frameDurationViolation`
+**Perché r14 non era rifiutato (chiuso il 2026-12-07, vedi sotto).**
+`frameDurationViolation`
 (`internal/kernel/script/finaljob/binding_rules.go`) ammette "un frame sorgente
 clonato" per **ogni** placement, perché il preparer misurа i byte e copia solo
 il frame mancante. Per un placement stock il Master packet-copia il file intero e
@@ -173,14 +182,61 @@ la matrice.
 dry-run che lo rifiutasse starebbe indovinando lo stato di un demone; il test
 verifica anche che le `Checks` dichiarate non millantino un controllo overlay.
 
+## r14 chiuso: la provenienza era già sul documento giusto (2026-12-07)
+
+La diagnosi del ticket precedente chiedeva un fatto **nuovo sul wire**
+(`stock` vs `preparato`, o `clone_allowed`). Non serve: il fatto esiste già, ma
+sul documento complementare. `DryRunFinalJobPlan` riceve la lista dei runtime
+asset, e ogni asset dice come il Master lo trasporta (`role: "stock"`, oppure
+`stock_pool_member: true`). Il piano non lo dice, la coppia piano+asset sì.
+
+- `kernel/script/finaljob.FrameDurationViolation(..., cloneAllowed bool)`:
+  la tolleranza del frame clonato vale **solo** per un placement preparato. Lo
+  stesso predicato resta unico; il seal continua a chiamarlo con
+  `cloneAllowed=true` (non ha la provenienza), il dry-run lo chiama con
+  `false` per gli asset trasportati come stock.
+- Codice dedicato `STOCK_SEGMENT_FRAME_SHORTFALL`, emesso **solo** per lo
+  scarto che la regola permissiva lasciava passare: un difetto non viene
+  stampato due volte.
+- Controllo aggiunto alle `Checks` del dry-run (`stock_frame_grid`) e valutato
+  prima della lettura della durata dell'asset: la griglia frame dipende dagli
+  fps, non dalla durata, quindi un asset senza durata dichiarata non lo nasconde.
+
+Esito: **4/5 rifiutati** (r12, r14, r15, r16). r13 resta fuori perché il socket
+Chronon3D era chiuso: rifiutarlo sarebbe indovinare lo stato di un demone.
+Nessun falso positivo: `TestFinalJobPlanReplayR14PreparedCloneTailStaysGreen`
+pinna che lo stesso scarto di griglia resta verde quando l'asset è preparato,
+perché lì il preparer clona davvero il frame mancante.
+
+## Perché la rotta non può compilare il piano (verificato sui payload reali)
+
+Richiesta: eseguire il dry-run dentro `POST /api/script/preflight`. Non è
+realizzabile senza inventare una seconda verità, e ora c'è la prova sul dato:
+
+```bash
+grep -c '1ab722c570ce0cdddf4cedf2c88a751d3ce866011f5f5a0e6a171f6dadbf307b' \
+  ops/jobs/albano_romina_20261206/albano-romina-20261206-5scene-epilogo-postscene-bg-r12.generate.json
+# → 0
+```
+
+Il payload r12 non nomina l'asset che è fallito: l'asset lo sceglie la run
+(`media_mode=stock_only`, pool stock, `stock_bindings: null`). Lo stesso vale per
+r15. Il payload dichiara `script_params.segments` con `topic`/`source_text` ma
+**nessuna durata**: le durate nascono dal TTS, e la griglia frame e la timeline
+dal mix certificato. Un piano costruito alla rotta avrebbe durate sintetiche,
+cioè un secondo piano da mantenere, che può divergere da quello vero —
+esattamente il rischio che questo ticket doveva togliere.
+
+La rotta quindi continua a dichiarare il rinvio, ma con la ragione misurata
+invece che generica, e il verdetto vero resta all'hand-off: su r12–r16 vale 4/5,
+deciso in microsecondi e prima di ogni submit.
+
 ## Cosa manca
 
-1. **Buco r14**: aggiungere al wire il fatto stock/preparato (o
-   `clone_allowed`) e stringere `frameDurationViolation` di conseguenza; poi il
-   replay passa a 4/5 e r13 resta fuori per costruzione.
-2. **Dry-run nella rotta**: richiederebbe di compilare il piano da dati
-   dichiarati (scene text e audio sintetici). Oggi la rotta dichiara il rinvio
-   invece di fingere un verdetto; farlo davvero è un lavoro a sé e va deciso se
-   il piano "dichiarato" debba essere una seconda verità da mantenere.
-3. **`avcC` byte-level** (ticket 05) e **sottocartella Drive** (ticket 12):
+1. **`avcC` byte-level** (ticket 05) e **sottocartella Drive** (ticket 12):
    restano i due controlli che il piano non può decidere.
+2. **Decisione sul piano dichiarato**: se si vuole un fail-fast anche per la
+   classe "asset scelto a runtime", serve compilare un piano da timeline
+   sintetica e mantenerlo allineato al compilatore vero. È una scelta di
+   prodotto, non un fix: oggi la rotta dichiara la parte che non può provare
+   invece di fingere un verde.

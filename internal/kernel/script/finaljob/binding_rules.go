@@ -93,7 +93,11 @@ func ValidatePlanBindingRules(plan CompiledPlanV2) error {
 				violations = append(violations, fmt.Errorf("invalid_compiled_render_plan: %s", violation))
 			}
 			if plan.Output.FPSNum > 0 && plan.Output.FPSDen > 0 {
-				if violation := frameDurationViolation(id, trackIndex, segmentIndex, segment, int64(plan.Output.FPSNum), int64(plan.Output.FPSDen)); violation != "" {
+				// The seal cannot tell a stock placement from a prepared one, so
+				// it keeps the prepared tolerance; the dry-run (which sees the
+				// runtime role) is where a stock window is held to the exact
+				// span.
+				if violation := frameDurationViolation(id, trackIndex, segmentIndex, segment, int64(plan.Output.FPSNum), int64(plan.Output.FPSDen), true); violation != "" {
 					violations = append(violations, fmt.Errorf("invalid_compiled_render_plan: %s", violation))
 				}
 			}
@@ -120,21 +124,24 @@ func FrameDurationUSAtFPS(frameCount, fpsNum, fpsDen int64) int64 {
 //   - one microsecond of slack, because a window quantized on the frame grid
 //     (source_in_us + n frames) and the floored frame span differ by that tick
 //     whenever frames/fps is not a whole number of microseconds;
-//   - one cloned source frame on a prepared placement. The fragment preparer
+//   - one cloned source frame on a PREPARED placement. The fragment preparer
 //     measures the source bytes and clones only the missing tail frame, so the
 //     source window can be a full frame shorter than the timeline placement,
 //     plus up to 1ms because manifest durations are truncated to milliseconds.
+//     cloneAllowed=false denies this tolerance: a segment the Master
+//     packet-copies whole (a stock placement) has no preparer that could clone
+//     the tail, and admitting it here is the r14 divergence.
 //
 // Anything else is a real source/timeline mismatch: the r15 (179 frames over
 // 5,000,000us) and r22/r28 (a window longer than its frame count) failures stay
 // fail-closed here, before PREPARE.
-func frameDurationViolation(segmentID string, trackIndex, segmentIndex int, segment PlanSegment, fpsNum, fpsDen int64) string {
+func frameDurationViolation(segmentID string, trackIndex, segmentIndex int, segment PlanSegment, fpsNum, fpsDen int64, cloneAllowed bool) string {
 	expectedUS := FrameDurationUSAtFPS(segment.FrameCount, fpsNum, fpsDen)
 	delta := segment.SourceDurationUS - expectedUS
 	if delta >= -1 && delta <= 1 {
 		return ""
 	}
-	if delta < 0 && segment.FrameCount > 1 {
+	if cloneAllowed && delta < 0 && segment.FrameCount > 1 {
 		// A prepared placement may clone at most one trailing source frame.
 		// Allow the source window to cover the first frame_count-1 frames plus
 		// the millisecond truncation the manifest applies to asset durations
@@ -151,6 +158,16 @@ func frameDurationViolation(segmentID string, trackIndex, segmentIndex int, segm
 		segmentID, trackIndex, segmentIndex, segment.AssetID, segment.SourceDurationUS,
 		segment.FrameCount, fpsNum, fpsDen, expectedUS,
 	)
+}
+
+// FrameDurationViolation is the exported form of the packet-copy frame-grid
+// rule. The seal has no provenance fact, so it calls it with cloneAllowed=true;
+// the plan dry-run knows which segments the Master transports as stock and
+// calls it with cloneAllowed=false for those, which is the only place the r14
+// divergence can be decided (the plan document itself does not say stock or
+// prepared).
+func FrameDurationViolation(segment PlanSegment, trackIndex, segmentIndex int, fpsNum, fpsDen int64, cloneAllowed bool) string {
+	return frameDurationViolation(segment.SegmentID, trackIndex, segmentIndex, segment, fpsNum, fpsDen, cloneAllowed)
 }
 
 // finalJobSourceRangeViolation mirrors the Master's source_range_out_of_bounds
