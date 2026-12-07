@@ -419,6 +419,68 @@ func TestBroker_CompleteWithArtifacts_AcceptsPrepublishedArtifactWithoutLocalPat
 	}
 }
 
+// TestBroker_CompleteWithArtifacts_AcceptsMasterPendingArtifactWithoutLocalPath
+// is the optional-delivery contract: the Master uploads the composite from its
+// own delivery plan, so this host holds neither the bytes nor a Drive identity
+// yet. The broker must register the claim (pending, not published) without
+// staging, publishing or synthesising a local location it never had.
+func TestBroker_CompleteWithArtifacts_AcceptsMasterPendingArtifactWithoutLocalPath(t *testing.T) {
+	sha := strings.Repeat("c", 64)
+	stagedBytes, err := json.Marshal(remote.StagedArtifacts{{
+		ArtifactID:  "job-master-pending:final_video",
+		Destination: "youtube_clip",
+		Path:        "", // never downloaded: the Master owns the copy
+		Filename:    "Titolo.mp4",
+		MIMEType:    "video/mp4",
+		SizeBytes:   4321,
+		SHA256:      sha,
+		Required:    false,
+		DriveGroup:  "job-master-pending",
+		ArtifactMetadata: map[string]any{
+			finalization.DrivePublicationMetadataKey:   finalization.DrivePublicationMasterPending,
+			finalization.DriveDeliveryStateMetadataKey: finalization.DriveDeliveryPending,
+			"remote_job_id": "master-job-9",
+		},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	publisher := &failPublisher{failOn: 1}
+	fin := &stubJobFinalizer{}
+	b := &Broker{
+		jobs: &stubJobStore{job: &job.Job{
+			ID: "job-master-pending", Type: job.TypeScriptGenerate, WorkerID: "w-1", LeaseID: "lease-1",
+			Revision: 3, RetryCount: 0,
+		}},
+		finalizer:   fin,
+		preparation: assetfinalizer.NewArtifactPreparation(publisher, nil),
+		log:         zap.NewNop(),
+	}
+
+	if _, err := b.CompleteWithArtifacts(context.Background(), appjobs.CompleteWithArtifactsCommand{
+		WorkerID: "w-1", LeaseID: "lease-1", JobID: "job-master-pending", ExpectedRevision: 3,
+		StagedArtifacts: stagedBytes,
+	}); err != nil {
+		t.Fatalf("CompleteWithArtifacts: %v", err)
+	}
+	if got := publisher.callCount(); got != 0 {
+		t.Fatalf("publisher calls = %d, want 0 (the Master delivers this copy)", got)
+	}
+	if fin.calls != 1 || len(fin.gotIDs) != 1 || fin.gotIDs[0] != "job-master-pending:final_video" {
+		t.Fatalf("finalizer received %+v, want the master-pending artifact", fin.gotIDs)
+	}
+	published := fin.lastArtifacts[0]
+	if published.Location.Provider != "" || published.Location.FileID != "" {
+		t.Fatalf("location = %+v, want no local or Drive identity", published.Location)
+	}
+	if published.Requirement != finalization.ArtifactRequirementOptional {
+		t.Fatalf("requirement = %s, want optional", published.Requirement)
+	}
+	if got := published.ArtifactMetadata[finalization.DriveDeliveryStateMetadataKey]; got != finalization.DriveDeliveryPending {
+		t.Fatalf("drive_delivery = %v, want pending", got)
+	}
+}
+
 // TestBroker_CompleteWithArtifacts_BoundedParallelism pins the P0
 // post_writer_finalize optimization: with 8 staged artifacts and a
 // blocking publisher, the bound (4 workers) is reached — proving real

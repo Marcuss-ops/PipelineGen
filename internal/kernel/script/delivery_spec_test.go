@@ -32,7 +32,7 @@ func TestDriveDeliveryDefaultsToRequired(t *testing.T) {
 	if got := (DeliverySpec{}).ResolveDrive(); got != DriveDeliveryRequired {
 		t.Fatalf("empty delivery.drive = %q, want %q", got, DriveDeliveryRequired)
 	}
-	if !(DeliverySpec{}).DrivesThroughMaster() {
+	if !(DeliverySpec{}).WaitsForDriveDelivery() {
 		t.Fatal("an omitted delivery block must keep the Master delivery in the critical path")
 	}
 	if err := deliveryTestEnvelope(DeliverySpec{}, false).Validate(); err != nil {
@@ -91,6 +91,31 @@ func TestEnvelopeRejectsNoneWithExplicitPublishFlag(t *testing.T) {
 	}
 	if !strings.Contains(err.Error(), "contradicts") {
 		t.Fatalf("error = %q, want the contradiction named", err.Error())
+	}
+}
+
+// TestDriveDeliveryOwnershipPinsWhoUploadsAndWhoWaits keeps the two questions
+// apart, because confusing them is what produced the byte round trip: every
+// mode that wants a copy hands it to the Master (so the bytes leave the render
+// host once), and only `required` makes the run's terminal state wait for it.
+func TestDriveDeliveryOwnershipPinsWhoUploadsAndWhoWaits(t *testing.T) {
+	cases := []struct {
+		mode  DriveDeliveryMode
+		owner bool
+		waits bool
+	}{
+		{DriveDeliveryRequired, true, true},
+		{DriveDeliveryOptional, true, false},
+		{DriveDeliveryNone, false, false},
+	}
+	for _, tc := range cases {
+		delivery := DeliverySpec{Drive: tc.mode}
+		if got := delivery.DeliversThroughMaster(); got != tc.owner {
+			t.Fatalf("delivery.drive=%q DeliversThroughMaster() = %v, want %v", tc.mode, got, tc.owner)
+		}
+		if got := delivery.WaitsForDriveDelivery(); got != tc.waits {
+			t.Fatalf("delivery.drive=%q WaitsForDriveDelivery() = %v, want %v", tc.mode, got, tc.waits)
+		}
 	}
 }
 

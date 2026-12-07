@@ -98,6 +98,16 @@ type FinalJobAttacher interface {
 	AttachFinalJob(ctx context.Context, jobID string, waitToCompletion bool) (contract.RemoteFinalJobResult, error)
 }
 
+// FinalJobDeliveryAttacher is the OPTIONAL half of FinalJobAttacher for a job
+// submitted under a delivery contract. The plain AttachFinalJob keeps the
+// historical `required` meaning (the wait covers the Master's Drive upload and
+// the composite is materialized locally); a submitter that implements this
+// interface resumes an `optional` job without downloading the composite or
+// waiting for an upload the run does not depend on.
+type FinalJobDeliveryAttacher interface {
+	AttachFinalJobForDelivery(ctx context.Context, jobID string, waitToCompletion bool, req contract.GenerateRequest) (contract.RemoteFinalJobResult, error)
+}
+
 // FinalJobStater is the OPTIONAL read-only half used when a local cancel
 // interrupts an attach: one status read decides whether the Master finished a
 // render that must be adopted instead of discarded.

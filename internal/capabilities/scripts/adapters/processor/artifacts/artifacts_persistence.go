@@ -387,6 +387,9 @@ func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.Generati
 				ArtifactMetadata: metadata,
 			}, true, nil
 		}
+		if delivery.ResolveDrive() == domainScript.DriveDeliveryOptional {
+			return persistMasterPendingFinalVideoArtifact(jobID, result, language, remote)
+		}
 		if isHTTPArtifactURL(remote.ArtifactURL) {
 			return job.Artifact{}, false, fmt.Errorf("artifacts_persistence: remote final video %s was not downloaded; configure VELOX_ARTIFACT_TOKEN or VELOX_MASTER_ADMIN_TOKEN", remote.JobID)
 		}
@@ -430,6 +433,45 @@ func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.Generati
 	}, true, nil
 }
 
+// persistMasterPendingFinalVideoArtifact registers a composite the Master is
+// still delivering under `delivery.drive: optional`. The run never pulled the
+// bytes back, so this artifact has no local path and no Drive identity yet: what
+// it has is the Master's certified digest/size plus the job that owns the
+// upload. Recording THAT instead of a deferred local publication is the whole
+// point — the deferred intent would need the file on this host, and fetching it
+// merely to upload it again is the Master → Producer → Drive double hop.
+//
+// A receipt with no certified identity cannot describe an artifact, so it is
+// reported as absent rather than as an empty promise.
+func persistMasterPendingFinalVideoArtifact(jobID string, result *domainScript.GenerationResult, language string, remote *domainScript.RemoteFinalVideoArtifact) (job.Artifact, bool, error) {
+	if remote == nil || !validSHA256(remote.SHA256) || remote.SizeBytes <= 0 {
+		return job.Artifact{}, false, nil
+	}
+	metadata := map[string]any{
+		"remote_job_id":                            remote.JobID,
+		"artifact_url":                             remote.ArtifactURL,
+		"delivery_status":                          remote.DeliveryStatus,
+		finalization.DrivePublicationMetadataKey:   finalization.DrivePublicationMasterPending,
+		finalization.DriveDeliveryStateMetadataKey: driveDeliveryState(finalization.DrivePublicationMasterPending, remote),
+	}
+	if folderID := strings.TrimSpace(remote.DriveFolderID); folderID != "" {
+		metadata["resolved_folder_id"] = folderID
+		metadata["drive_folder_id"] = folderID
+	}
+	for key, value := range languageRoutingMetadata(language) {
+		metadata[key] = value
+	}
+	return job.Artifact{
+		ID: jobID + ":final_video", Kind: job.ArtifactKindFinalVideo,
+		Filename: finaljob.FinalVideoFilename(result.Title), MIMEType: "video/mp4",
+		SizeBytes: remote.SizeBytes, SHA256: strings.ToLower(strings.TrimSpace(remote.SHA256)),
+		// Required stays false: a required artifact must carry local bytes, and
+		// these bytes were deliberately never materialized on this host. The
+		// broker recognizes the Master-pending claim instead of staging a file.
+		Required: false, DriveLanguage: language, ArtifactMetadata: metadata,
+	}, true, nil
+}
+
 // resolveFinalVideoDrivePublication maps the delivery contract and the
 // artifact's own asks onto the publication intent the broker understands.
 // `none` wins over every other signal: the run explicitly asked for no Drive
@@ -455,6 +497,11 @@ func driveDeliveryState(publication string, remote *domainScript.RemoteFinalVide
 	case finalization.DrivePublicationPublished:
 		return finalization.DriveDeliveryDelivered
 	case finalization.DrivePublicationDeferred:
+		return finalization.DriveDeliveryPending
+	case finalization.DrivePublicationMasterPending:
+		if remote != nil && finalVideoDeliveryFailed(remote.DeliveryStatus) {
+			return finalization.DriveDeliveryFailed
+		}
 		return finalization.DriveDeliveryPending
 	}
 	if remote != nil && finalVideoDeliveryFailed(remote.DeliveryStatus) {

@@ -39,6 +39,12 @@ const (
 	// another actor (the Master 51 direct delivery). The Producer records that
 	// identity; it never stages, uploads or downloads the bytes.
 	DrivePublicationPublished = "published"
+	// DrivePublicationMasterPending marks an artifact whose Drive copy the
+	// Master is uploading right now (the optional delivery contract). The bytes
+	// exist only on the render host and on the Master, so the Producer neither
+	// stages them nor emits a local delivery intent: the value exists to keep
+	// the broker from asking for a local path this host never had.
+	DrivePublicationMasterPending = "master_pending"
 
 	// DriveDeliveryStateMetadataKey names the NORMALIZED outcome recorded next
 	// to the publication intent: the intent says what this process will do, the
@@ -57,8 +63,9 @@ const (
 	// fetch it now.
 	DriveDeliveryDelivered = "delivered"
 	// DriveDeliveryPending: a copy is queued or in flight (the Master is still
-	// delivering, or the Producer outbox owns the upload). The bytes exist
-	// locally and on the Master; they may not be on Drive yet.
+	// delivering, or the Producer outbox owns the upload). The bytes exist on
+	// the Master (and locally when this host owns the upload); they may not be
+	// on Drive yet.
 	DriveDeliveryPending = "pending"
 	// DriveDeliveryFailed: a delivery was attempted and did not complete, and
 	// no further attempt is queued by this artifact's own intent.

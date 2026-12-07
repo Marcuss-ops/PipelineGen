@@ -261,6 +261,35 @@ func TestPollWaitsForVerifiedDriveDelivery(t *testing.T) {
 	}
 }
 
+// TestPollRenderDoesNotWaitForTheDelivery pins the optional contract: the
+// Master reports SUCCEEDED as soon as the artifact exists and keeps uploading
+// it afterwards, so a run that does not depend on the copy must be able to take
+// the artifact and leave. The blocking Poll is unchanged.
+func TestPollRenderDoesNotWaitForTheDelivery(t *testing.T) {
+	polls := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		polls++
+		_, _ = w.Write([]byte(`{"job_id":"master-job-1","status":"SUCCEEDED","delivery_status":"RUNNING","artifact_url":"https://master/artifact","artifact_size_bytes":99,"sha256":"` + strings.Repeat("a", 64) + `"}`))
+	}))
+	defer server.Close()
+	client := New(server.URL, "test-token")
+	client.PollInterval = time.Millisecond
+
+	render, err := client.PollRender(context.Background(), "master-job-1")
+	if err != nil {
+		t.Fatalf("PollRender on a rendered job with a pending delivery: %v", err)
+	}
+	if render.Status != "SUCCEEDED" || render.DeliveryStatus != "RUNNING" || render.DriveFileID != "" {
+		t.Fatalf("render receipt = %#v, want the rendered composite and no Drive identity yet", render)
+	}
+
+	polls = 0
+	blocking, err := client.Poll(context.Background(), "master-job-1")
+	if !errors.Is(err, ErrRemotePending) || blocking.DeliveryStatus != "RUNNING" {
+		t.Fatalf("blocking poll = %#v, %v; want the historical wait", blocking, err)
+	}
+}
+
 // TestPollSeparatesTerminalFailureFromPending pins that a dead job is NOT
 // reported as "still running": the two decisions need different handling, and
 // only one of them is worth retrying.

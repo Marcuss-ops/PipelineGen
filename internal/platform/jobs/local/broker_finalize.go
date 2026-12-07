@@ -96,6 +96,10 @@ func (b *Broker) CompleteWithArtifacts(ctx context.Context, cmd appjobs.Complete
 		// delivery events and the legacy normalization stay deterministic.
 		var deferredDrive []bool
 		var deferredArtifacts []finalization.OutboxEvent
+		// masterPending marks an artifact the Master is delivering itself
+		// (delivery.drive=optional). It has no local bytes on purpose, so the
+		// legacy local-Location synthesis below must skip it.
+		var masterPending []bool
 		if isStaged {
 			if b.preparation == nil {
 				return nil, fmt.Errorf("broker: staged artifacts require canonical ArtifactPreparation")
@@ -109,6 +113,7 @@ func (b *Broker) CompleteWithArtifacts(ctx context.Context, cmd appjobs.Complete
 			verified := make([]finalization.VerifiedArtifact, 0, len(staged))
 			prepublished := make([]finalization.PublishedArtifact, len(staged))
 			isPrepublished := make([]bool, len(staged))
+			masterPending = make([]bool, len(staged))
 			for i, ref := range staged {
 				// The Master 51 can deliver the composite DIRECTLY to Drive. Such
 				// an artifact has a Drive identity and a certified sha256 but no
@@ -118,6 +123,14 @@ func (b *Broker) CompleteWithArtifacts(ctx context.Context, cmd appjobs.Complete
 				// bypass could never be enabled.
 				if published, ok := prepublishedStagedArtifact(cmd.JobID, ref); ok {
 					prepublished[i], isPrepublished[i] = published, true
+					verified = append(verified, finalization.VerifiedArtifact{})
+					continue
+				}
+				// The optional delivery contract leaves the composite on the Master
+				// and on Drive: this host never held it, so there is nothing to
+				// stage, upload or download. Register the claim instead.
+				if pending, ok := masterPendingStagedArtifact(ref); ok {
+					prepublished[i], isPrepublished[i], masterPending[i] = pending, true, true
 					verified = append(verified, finalization.VerifiedArtifact{})
 					continue
 				}
@@ -223,6 +236,9 @@ func (b *Broker) CompleteWithArtifacts(ctx context.Context, cmd appjobs.Complete
 			// bogus asset_locations row and claim an action=created identity that
 			// does not exist yet. The outbox consumer reconciles the real one.
 			if i < len(deferredDrive) && deferredDrive[i] {
+				continue
+			}
+			if i < len(masterPending) && masterPending[i] {
 				continue
 			}
 			if artifacts[i].Location.Provider == "" {
@@ -454,6 +470,64 @@ func prepublishedStagedArtifact(jobID string, ref *remote.StagedArtifactReferenc
 			WebViewLink: driveLink,
 			Action:      finalization.PublishReused,
 		},
+	}, true
+}
+
+// masterPendingStagedArtifact recognizes a composite whose Drive copy the Master
+// is delivering itself: `delivery.drive: optional` uploads the finished bytes
+// straight from the render host, so the Producer deliberately holds no local
+// copy. Without this branch the staged pipeline would reject the artifact for
+// having no local path and fail the whole finalize.
+//
+// The claim is narrow on purpose: no local path, not required, the
+// master-pending publication intent, a normalized pending/failed state, and a
+// certified 64-hex digest with a size. Anything less stays on the normal path,
+// which needs bytes this host can actually publish.
+func masterPendingStagedArtifact(ref *remote.StagedArtifactReference) (finalization.PublishedArtifact, bool) {
+	if ref == nil || strings.TrimSpace(ref.Path) != "" || ref.Required {
+		return finalization.PublishedArtifact{}, false
+	}
+	publication, _ := ref.ArtifactMetadata[finalization.DrivePublicationMetadataKey].(string)
+	if !strings.EqualFold(strings.TrimSpace(publication), finalization.DrivePublicationMasterPending) {
+		return finalization.PublishedArtifact{}, false
+	}
+	state, _ := ref.ArtifactMetadata[finalization.DriveDeliveryStateMetadataKey].(string)
+	switch strings.ToLower(strings.TrimSpace(state)) {
+	case finalization.DriveDeliveryPending, finalization.DriveDeliveryFailed:
+	default:
+		return finalization.PublishedArtifact{}, false
+	}
+	sha := strings.ToLower(strings.TrimSpace(ref.SHA256))
+	if ref.SizeBytes <= 0 || len(sha) != 64 {
+		return finalization.PublishedArtifact{}, false
+	}
+	if _, err := hex.DecodeString(sha); err != nil {
+		return finalization.PublishedArtifact{}, false
+	}
+	kind, err := publishedKind(ref.Destination)
+	if err != nil {
+		return finalization.PublishedArtifact{}, false
+	}
+	metadata := make(map[string]any, len(ref.ArtifactMetadata))
+	for key, value := range ref.ArtifactMetadata {
+		metadata[key] = value
+	}
+	return finalization.PublishedArtifact{
+		ArtifactID:     ref.ArtifactID,
+		Kind:           kind,
+		Filename:       ref.Filename,
+		MIMEType:       ref.MIMEType,
+		SizeBytes:      ref.SizeBytes,
+		SHA256:         sha,
+		SourceVersion:  1,
+		Requirement:    finalization.ArtifactRequirementOptional,
+		IdempotencyKey: strings.TrimSpace(ref.ArtifactID),
+		Source:         string(kind),
+		ProjectID:      ref.DriveGroup,
+		Language:       ref.DriveLanguage,
+		// No Location: the Drive identity belongs to the Master's delivery and
+		// this host never saw a file id. /full reports the copy as pending.
+		ArtifactMetadata: metadata,
 	}, true
 }
 

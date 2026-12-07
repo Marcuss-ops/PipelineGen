@@ -438,10 +438,11 @@ var (
 )
 
 type (
-	FinalJobAttacher       = finaljob.FinalJobAttacher
-	FinalJobStarter        = finaljob.FinalJobStarter
-	FinalJobSplitPreparer  = finaljob.FinalJobSplitPreparer
-	FinalJobSplitFinalizer = finaljob.FinalJobSplitFinalizer
+	FinalJobAttacher         = finaljob.FinalJobAttacher
+	FinalJobDeliveryAttacher = finaljob.FinalJobDeliveryAttacher
+	FinalJobStarter          = finaljob.FinalJobStarter
+	FinalJobSplitPreparer    = finaljob.FinalJobSplitPreparer
+	FinalJobSplitFinalizer   = finaljob.FinalJobSplitFinalizer
 )
 
 const ()

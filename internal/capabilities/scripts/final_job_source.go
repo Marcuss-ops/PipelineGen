@@ -163,7 +163,7 @@ func (r *Runner) submitFinalJob(ctx context.Context, runID string, req GenerateR
 				zap.String("run_id", runID), zap.String("remote_job_id", jobID),
 				zap.Int("yields", receipt.Yields), zap.Bool("wait_to_completion", receipt.Yields > 0))
 		}
-		remote, err := attacher.AttachFinalJob(ctx, jobID, receipt.Yields > 0)
+		remote, err := attachFinalJobForDelivery(ctx, attacher, jobID, receipt.Yields > 0, req)
 		if err != nil && ctx.Err() != nil {
 			// A local cancel interrupted the wait. The Master may have finished
 			// the render: ask before turning the run into CANCELLED.
@@ -216,7 +216,7 @@ func (r *Runner) submitFinalJob(ctx context.Context, runID string, req GenerateR
 		if !ok {
 			return r.settleFinalJob(ctx, runID, result, remote, 0, fmt.Errorf("remote final job starter cannot attach to job %s", remote.JobID))
 		}
-		attached, err := attacher.AttachFinalJob(ctx, remote.JobID, false)
+		attached, err := attachFinalJobForDelivery(ctx, attacher, remote.JobID, false, req)
 		if err != nil && ctx.Err() != nil {
 			attached, err = reconcileInterruptedFinalJob(ctx, attacher, remote.JobID)
 		}
@@ -233,6 +233,17 @@ func (r *Runner) submitFinalJob(ctx context.Context, runID string, req GenerateR
 	}
 	remote, err := r.finalJobSubmitter.SubmitFinalJob(ctx, runID, req, result)
 	return r.settleFinalJob(ctx, runID, result, remote, 0, err)
+}
+
+// attachFinalJobForDelivery resumes a pending Master job under the SAME delivery
+// contract that submitted it. A submitter that cannot take the contract keeps
+// the historical attach, which is the `required` behaviour: it is never wrong to
+// wait, only wasteful, so an unwired submitter degrades instead of failing.
+func attachFinalJobForDelivery(ctx context.Context, attacher FinalJobAttacher, jobID string, waitToCompletion bool, req GenerateRequest) (RemoteFinalJobResult, error) {
+	if aware, ok := attacher.(FinalJobDeliveryAttacher); ok {
+		return aware.AttachFinalJobForDelivery(ctx, jobID, waitToCompletion, req)
+	}
+	return attacher.AttachFinalJob(ctx, jobID, waitToCompletion)
 }
 
 // A clip-only run has no stock folder to chunk: its video IS the certified

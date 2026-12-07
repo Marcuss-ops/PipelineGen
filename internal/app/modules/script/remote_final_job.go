@@ -25,13 +25,13 @@ func (a *RemoteFinalJobAdapter) SubmitFinalJob(ctx context.Context, runID string
 		return started, err
 	}
 	attachStarted := time.Now()
-	remote, waitErr := a.client.Attach(ctx, started.JobID, a.attachBudget)
+	remote, waitErr := a.attachFinalJob(ctx, started.JobID, a.attachBudget, req)
 	recordRemoteFinalJobWait(ctx, attachStarted)
 	receipt := finalJobResult(started.JobID, remote)
 	// The attach result only knows Master-clock phases; the locally measured
 	// handoff belongs to the receipt the submission produced.
 	receipt.Timing = mergeFinalJobTiming(started.Timing, receipt.Timing)
-	receipt, downloadErr := a.withDownloadedArtifact(ctx, receipt)
+	receipt, downloadErr := a.materializeFinalReceipt(ctx, req, receipt)
 	if downloadErr != nil {
 		return receipt, errors.Join(finalJobWaitError(waitErr), downloadErr)
 	}
@@ -42,6 +42,33 @@ func (a *RemoteFinalJobAdapter) SubmitFinalJob(ctx context.Context, runID string
 		releaseFinalJobOneShotObjects(ctx, result)
 	}
 	return receipt, finalJobWaitError(waitErr)
+}
+
+// attachFinalJob waits on the job this attempt submitted. The delivery contract
+// decides the wait: `required` waits for the Master's upload too, `optional`
+// stops at the rendered composite, and `none` has nothing to wait for.
+//
+// A social publication is part of the run's result, so an optional run that also
+// publishes to a channel still waits for the delivery plan: what it refuses to
+// wait for is the Drive copy, not a post the caller asked for.
+func (a *RemoteFinalJobAdapter) attachFinalJob(ctx context.Context, jobID string, budget time.Duration, req scriptgen.GenerateRequest) (remotejob.Result, error) {
+	if req.Delivery.WaitsForDriveDelivery() || len(req.PublishingTargets) > 0 {
+		return a.client.Attach(ctx, jobID, budget)
+	}
+	return a.client.AttachRender(ctx, jobID, budget)
+}
+
+// materializeFinalReceipt pulls the composite back to this host, unless the
+// Master owns the copy. Under `optional` the bytes stay where they are: the
+// Master uploads them to Drive from its own delivery plan, and downloading
+// 200–450 MB only to hand them back would move the file twice for a copy this
+// run never reads. The artifact record still names the Master's certified
+// identity and reports the delivery as pending.
+func (a *RemoteFinalJobAdapter) materializeFinalReceipt(ctx context.Context, req scriptgen.GenerateRequest, receipt scriptgen.RemoteFinalJobResult) (scriptgen.RemoteFinalJobResult, error) {
+	if finalJobMasterOwnsCompositeDelivery(req) && strings.EqualFold(strings.TrimSpace(receipt.Status), "SUCCEEDED") {
+		return receipt, nil
+	}
+	return a.withDownloadedArtifact(ctx, receipt)
 }
 
 // CheckFinalJobCapabilities is called from the initial media-preflight stage,
@@ -392,6 +419,16 @@ func remoteJobInFlight(status string) bool {
 // phase of the split, with no PREPARE and no FINALIZE, so resuming cannot ask
 // the Master for a second render.
 func (a *RemoteFinalJobAdapter) AttachFinalJob(ctx context.Context, jobID string, waitToCompletion bool) (scriptgen.RemoteFinalJobResult, error) {
+	// No request means the historical contract (`required`): the wait covers
+	// the Master's upload and the composite is materialized locally.
+	return a.AttachFinalJobForDelivery(ctx, jobID, waitToCompletion, scriptgen.GenerateRequest{})
+}
+
+// AttachFinalJobForDelivery is the resuming half of the delivery contract: a
+// run restarted mid-render must reach the same decision as the attempt that
+// submitted the job. Under `optional` the resume neither waits for the Master's
+// upload nor downloads the composite, exactly like the submitting attempt.
+func (a *RemoteFinalJobAdapter) AttachFinalJobForDelivery(ctx context.Context, jobID string, waitToCompletion bool, req scriptgen.GenerateRequest) (scriptgen.RemoteFinalJobResult, error) {
 	if a == nil || a.client == nil {
 		return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("remote final-job adapter is not configured")
 	}
@@ -413,9 +450,9 @@ func (a *RemoteFinalJobAdapter) AttachFinalJob(ctx context.Context, jobID string
 	// so the interval stops landing in the run's unattributed bucket. The
 	// download that follows is a separate operation and is not double-counted.
 	attachStarted := time.Now()
-	remote, err := a.client.Attach(ctx, id, budget)
+	remote, err := a.attachFinalJob(ctx, id, budget, req)
 	recordRemoteFinalJobWait(ctx, attachStarted)
-	receipt, downloadErr := a.withDownloadedArtifact(ctx, finalJobResult(id, remote))
+	receipt, downloadErr := a.materializeFinalReceipt(ctx, req, finalJobResult(id, remote))
 	if downloadErr != nil {
 		return receipt, errors.Join(finalJobWaitError(err), downloadErr)
 	}

@@ -374,6 +374,20 @@ func (c *Client) Finalize(ctx context.Context, jobID string, finalize map[string
 //   - terminal failure -> (result, error)
 //   - still running    -> (result carrying the RAW status, ErrRemotePending)
 func (c *Client) Poll(ctx context.Context, jobID string) (Result, error) {
+	return c.poll(ctx, jobID, true)
+}
+
+// PollRender reads the job's RENDER state once, without waiting for its
+// delivery plan. The Master reports SUCCEEDED as soon as the artifact exists
+// and keeps uploading it to the requested destinations afterwards; a run that
+// asked for an optional delivery must be able to take the artifact and leave,
+// instead of holding its worker for an upload it does not depend on. Every
+// other caller keeps the blocking contract through Poll.
+func (c *Client) PollRender(ctx context.Context, jobID string) (Result, error) {
+	return c.poll(ctx, jobID, false)
+}
+
+func (c *Client) poll(ctx context.Context, jobID string, awaitDelivery bool) (Result, error) {
 	if err := c.ready(); err != nil {
 		return Result{}, err
 	}
@@ -418,7 +432,7 @@ func (c *Client) Poll(ctx context.Context, jobID string) (Result, error) {
 	switch strings.ToUpper(strings.TrimSpace(state.Status)) {
 	case "SUCCEEDED", "SUCCESS", "COMPLETED":
 		state.Status = "SUCCEEDED"
-		if deliveryPending(state.DeliveryStatus) {
+		if awaitDelivery && deliveryPending(state.DeliveryStatus) {
 			return resultFrom(jobID, state), fmt.Errorf("remote job %s is awaiting artifact delivery: %w", jobID, ErrRemotePending)
 		}
 		return resultFrom(jobID, state), nil
@@ -447,6 +461,19 @@ func deliveryPending(status string) bool {
 // failure: it returns the last observed Result plus ErrRemotePending, so the
 // caller decides whether to yield, defer, or poll again.
 func (c *Client) Attach(ctx context.Context, jobID string, budget time.Duration) (Result, error) {
+	return c.attach(ctx, jobID, budget, true)
+}
+
+// AttachRender is Attach with the delivery plan off the wait: the job is done
+// when the render reaches SUCCEEDED, whatever the Master's delivery is still
+// doing. The deployment budgets (attach, queue) and the poll pacing stay
+// identical, so an optional delivery cannot outlive its own render by more than
+// one observation.
+func (c *Client) AttachRender(ctx context.Context, jobID string, budget time.Duration) (Result, error) {
+	return c.attach(ctx, jobID, budget, false)
+}
+
+func (c *Client) attach(ctx context.Context, jobID string, budget time.Duration, awaitDelivery bool) (Result, error) {
 	if err := c.ready(); err != nil {
 		return Result{}, err
 	}
@@ -485,7 +512,7 @@ func (c *Client) Attach(ctx context.Context, jobID string, budget time.Duration)
 		return result, err
 	}
 	for {
-		result, err := c.Poll(ctx, jobID)
+		result, err := c.poll(ctx, jobID, awaitDelivery)
 		polls++
 		last = result
 		if err == nil {

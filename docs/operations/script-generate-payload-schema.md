@@ -97,19 +97,32 @@ job waits for it**, i.e. what `SUCCEEDED` means for this run.
 | Value | `SUCCEEDED` means | Who uploads | Observed cost |
 |---|---|---|---|
 | `required` (default, or omitted) | the MP4 is on Drive; the run stays `DELIVERING` until Drive confirms | the Master, inside the job | 18 s typical, up to ~38 s on a large composite |
-| `optional` | the MP4 exists; the copy is queued | the Producer outbox (`finalize.drive_delivery.requested.v1`), after the run, with retry | 0 s on the critical path; the copy lands later |
+| `optional` | the MP4 exists; the Master is uploading the copy | the Master, from the delivery plan it already received; the Producer never downloads the composite | 0 s on the critical path; the copy lands while the run finishes |
 | `none` | the MP4 exists and no copy was requested | nobody: `render.drive_folder_id` is ignored for the composite | 0 s |
 
 - An unknown value is rejected at ingress (`422`) instead of silently becoming
   one of the three modes.
 - `none` together with `publish_final_video_to_drive: true` is rejected: one
   payload cannot both demand and forbid the same upload.
-- `optional` still hands the composite back to the Producer before the outbox
-  uploads it, so the Master→Producer hop of ticket 08 stays.
+- `required` and `optional` both put the Drive destination in the Master's
+  delivery plan: the render host already holds the finished bytes, so the copy
+  leaves it once. `optional` differs in the **wait**: the run stops at the
+  rendered composite and reports the copy as pending, instead of holding
+  `DELIVERING` until Drive confirms. The Master→Producer→Drive double hop of
+  ticket 08 cannot happen on this path because the Producer never pulls the
+  composite back. A run that also names `publishing_targets` still waits for
+  the delivery plan: the channel post is part of the requested result, so only
+  the Drive copy's wait is dropped.
+- If the deployment has no `VELOX_FINAL_JOB_DRIVE_DESTINATION_ID`, the Master
+  has nowhere to deliver: `optional` then falls back to the historical deferred
+  Producer outbox, because dropping the copy silently would be worse than the
+  extra hop.
 - The final-video artifact records the normalized outcome in
   `artifact_metadata.drive_delivery`: `delivered`, `pending`, `failed` or
   `not_required`. `artifact_metadata.delivery_status` keeps the provider's raw
-  vocabulary so the two are never confused.
+  vocabulary so the two are never confused. A copy the Master is still
+  uploading is recorded as `drive_publication: master_pending` with no local
+  path, so the local finalizer does not ask for bytes this host never had.
 
 ### Catalog source
 

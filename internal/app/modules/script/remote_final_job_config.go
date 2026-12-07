@@ -57,21 +57,57 @@ func finalJobWorkerPin() (string, error) {
 	return pin, nil
 }
 
-// finalJobDriveDeliveryRequested reports whether THIS job hands the composite
-// to the Master for a Drive delivery inside the run's critical path. Two
-// independent facts decide it, and both must hold:
+// finalJobDriveCopyRequested reports whether THIS payload asked for a Drive copy
+// of the composite at all: the explicit flag, or the job folder that routes the
+// run's deliverables.
+func finalJobDriveCopyRequested(req scriptgen.GenerateRequest) bool {
+	return req.PublishFinalVideoToDrive || strings.TrimSpace(req.Render.DriveFolderID) != ""
+}
+
+// finalJobDriveDeliveryRequested reports whether THIS job hands the composite to
+// the Master to be delivered. Two independent facts decide it, and both must
+// hold:
 //
 //   - the destination id is a deployment fact (where Drive files go), so a
 //     certification or URL-only run must never create a Drive file just
 //     because the operator configured a destination: the payload has to ask;
-//   - the delivery contract has to be `required`, because `optional` and `none`
-//     exist precisely to stop SUCCEEDED from depending on Drive. optional still
-//     delivers, but through the Producer's deferred outbox after the run.
+//   - the delivery contract has to want a copy. `required` and `optional` both
+//     want one and both hand it to the Master, which is the only actor already
+//     holding the finished bytes; they differ in whether the run WAITS for the
+//     upload, which is a poll decision, not a plan decision. `none` asks for no
+//     copy and gets no destination.
 func finalJobDriveDeliveryRequested(req scriptgen.GenerateRequest) bool {
-	if !req.Delivery.DrivesThroughMaster() {
+	if !req.Delivery.DeliversThroughMaster() {
 		return false
 	}
-	return req.PublishFinalVideoToDrive || strings.TrimSpace(req.Render.DriveFolderID) != ""
+	return finalJobDriveCopyRequested(req)
+}
+
+// finalJobDriveDestinationID is the deployment-wide Drive destination the plan
+// delivers to. Empty means this deployment cannot deliver from the Master, which
+// is why the Producer keeps its own deferred publication as the fallback.
+func finalJobDriveDestinationID() string {
+	return strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_DRIVE_DESTINATION_ID"))
+}
+
+// finalJobMasterOwnsCompositeDelivery reports whether the Master is the ONLY
+// actor that will handle the composite's bytes. It is true only when the
+// contract does not wait (optional), a copy was asked for, and the plan can
+// actually carry a Drive destination: in that case the Producer must not
+// download the composite at all — the Master uploads it once, and a Producer
+// download followed by a Producer upload would move the whole file twice for a
+// copy the run does not even read.
+//
+// With no destination configured the Master has nothing to deliver to, so the
+// Producer keeps the old deferred path instead of silently dropping the copy.
+func finalJobMasterOwnsCompositeDelivery(req scriptgen.GenerateRequest) bool {
+	if req.Delivery.WaitsForDriveDelivery() {
+		return false
+	}
+	if !finalJobDriveDeliveryRequested(req) {
+		return false
+	}
+	return finalJobDriveDestinationID() != ""
 }
 
 // finalJobDeliveryRetryBudget is the per-destination retry budget this producer
@@ -106,7 +142,7 @@ func attachFinalJobDeliveryPlan(prepare *scriptgen.FinalJobPrepareV1, req script
 	seen := make(map[string]struct{}, len(targets)+1)
 
 	if driveRequested {
-		if destinationID := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_DRIVE_DESTINATION_ID")); destinationID != "" {
+		if destinationID := finalJobDriveDestinationID(); destinationID != "" {
 			retryBudget := finalJobDeliveryRetryBudget
 			priority := 0
 			title := ""

@@ -24,10 +24,12 @@ const (
 	DriveDeliveryRequired DriveDeliveryMode = "required"
 
 	// DriveDeliveryOptional keeps the Drive copy best-effort: the run reaches
-	// SUCCEEDED as soon as the composite exists, the local artifact manifest
-	// marks the publication deferred, and the Producer's own outbox uploads and
-	// retries it. The result reports the copy as pending until that happens, and
-	// as failed when the outbox gives up.
+	// SUCCEEDED as soon as the composite exists, while the Master — which
+	// already holds the finished bytes — uploads the copy to Drive from its own
+	// delivery plan. The Producer never pulls the composite back to upload it
+	// itself: that round trip (Master → Producer → Drive) costs the full file
+	// twice for a copy the run does not even wait for. The result reports the
+	// copy as pending while the Master is still delivering it.
 	DriveDeliveryOptional DriveDeliveryMode = "optional"
 
 	// DriveDeliveryNone asks for no Drive copy at all. It wins over
@@ -88,10 +90,18 @@ func (d DeliverySpec) ResolveDrive() DriveDeliveryMode {
 	return mode
 }
 
-// DrivesThroughMaster reports whether the Master owns the delivery inside the
-// job's critical path. Only the required contract does: optional and none both
-// leave the Master with no DestinationID for the composite, which is what makes
-// SUCCEEDED independent of Drive.
-func (d DeliverySpec) DrivesThroughMaster() bool {
+// DeliversThroughMaster reports whether the Master owns the Drive copy of the
+// composite: `required` and `optional` both hand it the destination, so the
+// finished bytes leave the render host exactly once. `none` asks for no copy at
+// all and therefore hands over nothing.
+func (d DeliverySpec) DeliversThroughMaster() bool {
+	return d.ResolveDrive() != DriveDeliveryNone
+}
+
+// WaitsForDriveDelivery reports whether the run's terminal state depends on the
+// Master's upload. Only `required` does. `optional` deliberately stops at the
+// rendered composite: the Master keeps delivering, and SUCCEEDED never waits
+// for Drive. `none` has nothing to wait for.
+func (d DeliverySpec) WaitsForDriveDelivery() bool {
 	return d.ResolveDrive() == DriveDeliveryRequired
 }

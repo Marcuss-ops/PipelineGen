@@ -57,7 +57,7 @@ regredire.
 | 02 | doppio download clip | **RISOLTO** (`cbd857251` + live `9c79a502`: 0 rami `drive_download`) | indice `drive_file_id → sha256`, un solo store e GC che tiene la cache mentre un run è vivo; `go test -run 'CanonicalAssetMaterializer' ./internal/platform/drive/` + `go test -run 'TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive' ./cmd/velox/` |
 | 03 | listing pool stock | implementato; **live non provato** (nessun listing nella run) | snapshot TTL 10 min, `InvalidateStockListing` e marker su disco per l'ingest cross-process; `go test -run 'ListFilesRecursive' ./internal/platform/drive/` |
 | 04 | clip VidRush intermediate | implementato | `artifactRequireDrive` per tutte le famiglie; `go test -run 'IntermediateArtifactMetadata' ./internal/app/modules/vidrush/` |
-| 05 | consegna finale sincrona | implementato in `c4fe57a93` | `output.delivery.drive: required\|optional\|none`; `go test -run 'DriveDelivery' ./internal/kernel/script/` + `go test -run 'FinalVideo' ./internal/capabilities/scripts/adapters/processor/artifacts/` + `go test -run 'DeliveryPlan' ./internal/app/modules/script/` |
+| 05 | consegna finale sincrona | implementato in `c4fe57a93` + hop rimosso da `optional` nel commit seguente | `output.delivery.drive: required\|optional\|none`; `optional` consegna dal Master senza attesa e senza download (`go test -run 'DriveDelivery' ./internal/kernel/script/`, `-run 'PollRender' ./internal/platform/remotejob/`, `-run 'FinalVideo' ./internal/capabilities/scripts/adapters/processor/artifacts/`, `./internal/platform/jobs/local/`) |
 
 Il codice di 01–04 è nel commit `cbd857251` (gate `make verify-main` verde) e
 quello di 05 in `c4fe57a93`. Tutti i criteri verificabili nel repository sono
@@ -94,7 +94,8 @@ Conseguenze per ticket:
   è latenza del catalogo PostgreSQL, non del listing Drive. Serve una run con
   un pool stock multi-cartella, meglio due entro il TTL di 10 min.
 - **05** — la run usa il default `delivery.drive: required`, quindi non prova
-  la consegna senza attesa: manca una run con `optional`/`none`.
+  né la consegna senza attesa né l'assenza del download sul ramo `optional`:
+  manca una run con `optional`/`none`.
 - **fuori wave, misurato qui**: 36/73 segmenti ancora ri-encodati per il
   profilo decoder (`encode_ms` 206.134) — è il ticket
   [05 dell'audit Lean](../audit-lean-20261207/05-avcc-profilo-canonico-unico.md),
