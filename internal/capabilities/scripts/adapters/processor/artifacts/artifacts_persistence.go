@@ -60,15 +60,21 @@ type PersistOptions struct {
 	// without render.drive_folder_id) the video stays local; it must never
 	// fall back to the youtube_clip catalog folder.
 	PublishFinalVideoToDrive bool
+	// Delivery is the run's delivery contract (output.delivery). Only `none`
+	// changes what is persisted here: required and optional both queue the copy
+	// on the deferred publisher, they differ in WHO delivers it (the Master
+	// inside the job's path, or the Producer outbox after it).
+	Delivery domainScript.DeliverySpec
 }
 
 // PersistOptionsFromFlags projects the request-level delivery flags onto the
 // persistence options. A nil skip flag means "not stated" and therefore keeps
 // the local-only default.
-func PersistOptionsFromFlags(skipScriptJSON *bool, publishFinalAudio, publishFinalVideo bool) PersistOptions {
+func PersistOptionsFromFlags(skipScriptJSON *bool, publishFinalAudio, publishFinalVideo bool, delivery domainScript.DeliverySpec) PersistOptions {
 	options := PersistOptions{
 		PublishFinalAudioToDrive: publishFinalAudio,
 		PublishFinalVideoToDrive: publishFinalVideo,
+		Delivery:                 delivery,
 		// An unstated flag means "local only": the builder resolves the
 		// pointer for every real request, so nil at this boundary is a caller
 		// that did not opt in, not a request to publish.
@@ -129,7 +135,7 @@ func PersistGeneratedArtifactsWithOptions(
 	// The local lane's joined video is the job's deliverable when no remote
 	// master exists. A remote master wins when both exist.
 	if result.RemoteFinalVideo == nil && result.LocalFinalVideo != nil {
-		videoArtifact, err := persistLocalFinalVideoArtifact(jobID, result, language, options.PublishFinalVideoToDrive)
+		videoArtifact, err := persistLocalFinalVideoArtifact(jobID, result, language, options.PublishFinalVideoToDrive, options.Delivery)
 		if err != nil {
 			return nil, err
 		}
@@ -137,7 +143,7 @@ func PersistGeneratedArtifactsWithOptions(
 	}
 
 	if result.RemoteFinalVideo != nil {
-		videoArtifact, present, err := persistRemoteFinalVideoArtifact(jobID, result, language, options.PublishFinalVideoToDrive)
+		videoArtifact, present, err := persistRemoteFinalVideoArtifact(jobID, result, language, options.PublishFinalVideoToDrive, options.Delivery)
 		if err != nil {
 			return nil, err
 		}
@@ -285,7 +291,7 @@ func finalAudioMetadata(result *domainScript.GenerationResult, language string) 
 
 // persistLocalFinalVideoArtifact registers the job's own joined video exactly
 // like a remote master, with deferred Drive publication.
-func persistLocalFinalVideoArtifact(jobID string, result *domainScript.GenerationResult, language string, publishToDrive bool) (job.Artifact, error) {
+func persistLocalFinalVideoArtifact(jobID string, result *domainScript.GenerationResult, language string, publishToDrive bool, delivery domainScript.DeliverySpec) (job.Artifact, error) {
 	local := result.LocalFinalVideo
 	videoPath := strings.TrimSpace(local.Path)
 	if videoPath == "" {
@@ -318,11 +324,9 @@ func persistLocalFinalVideoArtifact(jobID string, result *domainScript.Generatio
 	// Drive copy. Deferring it unconditionally sent 200–452 MB into the CAS and
 	// then into the youtube_clip catalog folder, which is where source clips
 	// live — never where a finished video belongs.
-	drivePublication := finalization.DrivePublicationDisabled
-	if publishToDrive {
-		drivePublication = finalization.DrivePublicationDeferred
-	}
+	drivePublication := resolveFinalVideoDrivePublication(delivery, "", publishToDrive)
 	metadata[finalization.DrivePublicationMetadataKey] = drivePublication
+	metadata[finalization.DriveDeliveryStateMetadataKey] = driveDeliveryState(drivePublication, result.RemoteFinalVideo)
 	for key, value := range languageRoutingMetadata(language) {
 		metadata[key] = value
 	}
@@ -338,7 +342,7 @@ func persistLocalFinalVideoArtifact(jobID string, result *domainScript.Generatio
 // with a verified direct Drive delivery is the published artifact; an empty
 // path with only a downloadable URL is a hard failure; an empty opaque receipt
 // carries no artifact. The bool reports whether an artifact was produced.
-func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.GenerationResult, language string, publishToDrive bool) (job.Artifact, bool, error) {
+func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.GenerationResult, language string, publishToDrive bool, delivery domainScript.DeliverySpec) (job.Artifact, bool, error) {
 	remote := result.RemoteFinalVideo
 	artifactPath := strings.TrimSpace(remote.Path)
 	if artifactPath == "" {
@@ -363,6 +367,9 @@ func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.Generati
 				"drive_link":                             driveLink,
 				"delivery_status":                        "SUCCEEDED",
 				finalization.DrivePublicationMetadataKey: finalization.DrivePublicationPublished,
+				// The Master delivered these exact bytes, so the artifact is
+				// delivered no matter which contract the run asked for.
+				finalization.DriveDeliveryStateMetadataKey: finalization.DriveDeliveryDelivered,
 			}
 			for key, value := range languageRoutingMetadata(language) {
 				metadata[key] = value
@@ -408,22 +415,64 @@ func persistRemoteFinalVideoArtifact(jobID string, result *domainScript.Generati
 	// video stays local — and it is NEVER deferred into the youtube_clip
 	// catalog folder, which is a source library, not a delivery surface.
 	folderID := strings.TrimSpace(remote.DriveFolderID)
-	switch {
-	case folderID != "":
+	if folderID != "" {
 		metadata["resolved_folder_id"] = folderID
 		metadata["drive_folder_id"] = folderID
-		metadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationDeferred
-	case publishToDrive:
-		metadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationDeferred
-	default:
-		metadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationDisabled
 	}
+	publication := resolveFinalVideoDrivePublication(delivery, folderID, publishToDrive)
+	metadata[finalization.DrivePublicationMetadataKey] = publication
+	metadata[finalization.DriveDeliveryStateMetadataKey] = driveDeliveryState(publication, remote)
 	return job.Artifact{
 		ID: jobID + ":final_video", Kind: job.ArtifactKindFinalVideo,
 		Path: artifactPath, Filename: finaljob.FinalVideoFilename(result.Title),
 		MIMEType: "video/mp4", SizeBytes: info.Size(), SHA256: videoSHA,
 		Required: true, DriveLanguage: language, ArtifactMetadata: metadata,
 	}, true, nil
+}
+
+// resolveFinalVideoDrivePublication maps the delivery contract and the
+// artifact's own asks onto the publication intent the broker understands.
+// `none` wins over every other signal: the run explicitly asked for no Drive
+// copy, so a folder that routes the run's other artifacts must not resurrect
+// one for the composite.
+func resolveFinalVideoDrivePublication(delivery domainScript.DeliverySpec, resolvedFolderID string, publishToDrive bool) string {
+	if delivery.ResolveDrive() == domainScript.DriveDeliveryNone {
+		return finalization.DrivePublicationDisabled
+	}
+	if strings.TrimSpace(resolvedFolderID) != "" || publishToDrive {
+		return finalization.DrivePublicationDeferred
+	}
+	return finalization.DrivePublicationDisabled
+}
+
+// driveDeliveryState normalizes the publication intent into the one word a
+// caller reads: where the deliverable is, not what this process planned to do.
+// A deferred copy is pending (the Master is uploading it or the Producer outbox
+// owns it), and a disabled copy that a provider already rejected is failed
+// rather than hidden behind "not required".
+func driveDeliveryState(publication string, remote *domainScript.RemoteFinalVideoArtifact) string {
+	switch publication {
+	case finalization.DrivePublicationPublished:
+		return finalization.DriveDeliveryDelivered
+	case finalization.DrivePublicationDeferred:
+		return finalization.DriveDeliveryPending
+	}
+	if remote != nil && finalVideoDeliveryFailed(remote.DeliveryStatus) {
+		return finalization.DriveDeliveryFailed
+	}
+	return finalization.DriveDeliveryNotRequired
+}
+
+// finalVideoDeliveryFailed reports a terminal provider refusal of the composite
+// delivery. It is deliberately narrower than "not OK": an in-flight delivery
+// is pending, not failed.
+func finalVideoDeliveryFailed(status string) bool {
+	switch strings.ToUpper(strings.TrimSpace(status)) {
+	case "FAILED", "BLOCKED_AUTH", "CANCELLED", "CANCELED":
+		return true
+	default:
+		return false
+	}
 }
 
 // finalVideoPublishedDirectly reports whether the receipt is a verified direct

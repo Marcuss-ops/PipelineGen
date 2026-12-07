@@ -457,6 +457,17 @@ type (
 	// consumes scriptgen.X, not the kernel package directly.
 	PublishingTarget    = scriptpkg.PublishingTarget
 	PublicationMetadata = scriptpkg.PublicationMetadata
+	// DeliverySpec and its modes are the kernel's output.delivery contract.
+	// The handoff and the artifact persister read them through scriptgen, so
+	// the three modes have one definition reachable from both.
+	DeliverySpec      = scriptpkg.DeliverySpec
+	DriveDeliveryMode = scriptpkg.DriveDeliveryMode
+)
+
+const (
+	DriveDeliveryRequired = scriptpkg.DriveDeliveryRequired
+	DriveDeliveryOptional = scriptpkg.DriveDeliveryOptional
+	DriveDeliveryNone     = scriptpkg.DriveDeliveryNone
 )
 
 type (

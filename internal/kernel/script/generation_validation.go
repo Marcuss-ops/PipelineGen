@@ -122,6 +122,18 @@ func validateEnvelopeOutput(item *GenerationItemV2, ref string) error {
 	if details := ValidateAuthoredNarration(item.ScriptParams); len(details) > 0 {
 		return &PlanInvalidError{ItemID: item.ID, Details: details}
 	}
+	// The delivery contract changes what SUCCEEDED means, so an unreadable
+	// selector must fail here rather than silently become one of the three
+	// modes. A payload that both demands and forbids the composite's Drive
+	// copy is rejected instead of letting one spelling win in silence.
+	if err := item.Output.Delivery.Validate(); err != nil {
+		return &PlanInvalidError{ItemID: item.ID, Details: []string{ref + ": output." + err.Error()}}
+	}
+	if item.Output.Delivery.ResolveDrive() == DriveDeliveryNone && item.Output.PublishFinalVideoToDrive {
+		return &PlanInvalidError{ItemID: item.ID, Details: []string{
+			ref + ": output.delivery.drive=none contradicts output.publish_final_video_to_drive=true: drop the flag or ask for deliverable delivery",
+		}}
+	}
 	return nil
 }
 

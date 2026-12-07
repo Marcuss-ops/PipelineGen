@@ -154,7 +154,7 @@ func (e *singleGenerationExecutor) Execute(
 	}
 
 	artifacts, persistErr := processor.PersistGeneratedArtifactsWithOptions(ctx, e.tempRoot, j.ID, result,
-		processor.PersistOptionsFromFlags(item.Output.SkipScriptJSONDrivePublication, item.Output.PublishFinalAudioToDrive, item.Output.PublishFinalVideoToDrive),
+		processor.PersistOptionsFromFlags(item.Output.SkipScriptJSONDrivePublication, item.Output.PublishFinalAudioToDrive, item.Output.PublishFinalVideoToDrive, item.Output.Delivery),
 		e.log)
 	if persistErr != nil {
 		// FASE 1 (c) — typed-error contract: the handler MUST NOT

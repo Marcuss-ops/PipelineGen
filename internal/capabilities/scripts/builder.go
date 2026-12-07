@@ -435,6 +435,7 @@ func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.Ge
 		PublishScriptJSONToDrive:       item.Output.PublishScriptJSONToDrive,
 		PublishFinalAudioToDrive:       item.Output.PublishFinalAudioToDrive,
 		PublishFinalVideoToDrive:       item.Output.PublishFinalVideoToDrive,
+		Delivery:                       item.Output.Delivery,
 		OverlayBackground:              item.OverlayBackground,
 		OverlayStyle:                   item.OverlayStyle,
 		MapType:                        mapCfg.typ,

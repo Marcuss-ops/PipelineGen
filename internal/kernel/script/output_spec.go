@@ -31,6 +31,12 @@ type OutputSpec struct {
 	// not resolve render.drive_folder_id. The default (false) keeps it local
 	// instead of falling back to the youtube_clip catalog folder.
 	PublishFinalVideoToDrive bool `json:"publish_final_video_to_drive,omitempty"`
+	// Delivery says whether the job's terminal state depends on the composite
+	// reaching Drive. Omitted means required (the historical contract);
+	// optional keeps the copy best-effort on the Producer outbox; none asks for
+	// no Drive copy at all. It is separate from the two flags above because
+	// those answer WHERE a copy belongs, this answers WHETHER the run waits.
+	Delivery DeliverySpec `json:"delivery,omitempty"`
 
 	// VideoRender requests reconstruction of every resolved clip with the
 	// selected subtitle/watermark layers. It is opt-in and is carried through

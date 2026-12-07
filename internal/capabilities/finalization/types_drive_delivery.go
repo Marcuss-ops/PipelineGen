@@ -39,6 +39,32 @@ const (
 	// another actor (the Master 51 direct delivery). The Producer records that
 	// identity; it never stages, uploads or downloads the bytes.
 	DrivePublicationPublished = "published"
+
+	// DriveDeliveryStateMetadataKey names the NORMALIZED outcome recorded next
+	// to the publication intent: the intent says what this process will do, the
+	// state says whether the Drive copy exists. A caller that only needs to know
+	// where the deliverable is reads one word instead of intersecting the intent
+	// with the provider's raw status vocabulary.
+	DriveDeliveryStateMetadataKey = "drive_delivery"
+)
+
+// Normalized Drive delivery states. They are the three answers a caller can
+// act on (plus "no copy was ever requested"), and they deliberately do not
+// reuse the Master's SUCCEEDED/PENDING/PUBLISHING spelling: that vocabulary
+// belongs to the transport and is kept verbatim in delivery_status.
+const (
+	// DriveDeliveryDelivered: the artifact exists on Drive and a reader can
+	// fetch it now.
+	DriveDeliveryDelivered = "delivered"
+	// DriveDeliveryPending: a copy is queued or in flight (the Master is still
+	// delivering, or the Producer outbox owns the upload). The bytes exist
+	// locally and on the Master; they may not be on Drive yet.
+	DriveDeliveryPending = "pending"
+	// DriveDeliveryFailed: a delivery was attempted and did not complete, and
+	// no further attempt is queued by this artifact's own intent.
+	DriveDeliveryFailed = "failed"
+	// DriveDeliveryNotRequired: no Drive copy was requested for this artifact.
+	DriveDeliveryNotRequired = "not_required"
 )
 
 // FinalizeDriveDeliveryRequest is the durable outbox payload for one deferred

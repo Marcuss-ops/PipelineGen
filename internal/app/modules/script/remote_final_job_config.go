@@ -57,12 +57,20 @@ func finalJobWorkerPin() (string, error) {
 	return pin, nil
 }
 
-// finalJobDriveDeliveryRequested reports whether THIS job asked for a Drive
-// delivery. The destination id is a deployment fact (where Drive files go); the
-// decision to deliver at all belongs to the payload, so a certification or
-// URL-only run must never create a Drive file just because the operator
-// configured a destination.
+// finalJobDriveDeliveryRequested reports whether THIS job hands the composite
+// to the Master for a Drive delivery inside the run's critical path. Two
+// independent facts decide it, and both must hold:
+//
+//   - the destination id is a deployment fact (where Drive files go), so a
+//     certification or URL-only run must never create a Drive file just
+//     because the operator configured a destination: the payload has to ask;
+//   - the delivery contract has to be `required`, because `optional` and `none`
+//     exist precisely to stop SUCCEEDED from depending on Drive. optional still
+//     delivers, but through the Producer's deferred outbox after the run.
 func finalJobDriveDeliveryRequested(req scriptgen.GenerateRequest) bool {
+	if !req.Delivery.DrivesThroughMaster() {
+		return false
+	}
 	return req.PublishFinalVideoToDrive || strings.TrimSpace(req.Render.DriveFolderID) != ""
 }
 

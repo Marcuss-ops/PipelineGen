@@ -103,7 +103,7 @@ func (h *GenerateJobHandler) executeFinalJobLanguageRuns(
 				fmt.Errorf("language %s run %s has no complete scene-text projection", language, childID))
 		}
 		languageArtifacts, persistErr := processor.PersistGeneratedArtifactsWithOptions(ctx, h.tempRoot, j.ID+"-"+language, domainResult,
-			processor.PersistOptionsFromFlags(request.SkipScriptJSONDrivePublication, request.PublishFinalAudioToDrive, request.PublishFinalVideoToDrive),
+			processor.PersistOptionsFromFlags(request.SkipScriptJSONDrivePublication, request.PublishFinalAudioToDrive, request.PublishFinalVideoToDrive, request.Delivery),
 			h.log)
 		if persistErr != nil {
 			return h.failLanguageParent(ctx, parent.ID, language, fmt.Errorf("persist language artifacts: %w", persistErr))

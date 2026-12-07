@@ -30,6 +30,10 @@ type GenerateRequest struct {
 	// PublishFinalVideoToDrive opts the composite into Drive when no delivery
 	// folder was resolved.
 	PublishFinalVideoToDrive bool `json:"publish_final_video_to_drive,omitempty"`
+	// Delivery carries the item's delivery contract (output.delivery). The
+	// zero value means required, so every recorded payload keeps the historical
+	// "SUCCEEDED means the MP4 is on Drive" behaviour.
+	Delivery scriptpkg.DeliverySpec `json:"delivery,omitempty"`
 
 	// PublishingTargets is the social destination selection of this run's
 	// final composite. It is copied from the envelope because a per-item copy

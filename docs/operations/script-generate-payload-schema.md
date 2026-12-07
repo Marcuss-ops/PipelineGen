@@ -88,6 +88,29 @@ per channel) and the Master delivers each destination independently. The run
 result reports a `deliveries[]` entry per destination plus a `publication_status`
 of `published`, `partially_published`, `failed` or `pending`.
 
+### Drive delivery contract (`items[].output.delivery.drive`)
+
+`output.publish_final_video_to_drive` and `output.render.drive_folder_id` answer
+**where** a Drive copy belongs. `output.delivery.drive` answers **whether the
+job waits for it**, i.e. what `SUCCEEDED` means for this run.
+
+| Value | `SUCCEEDED` means | Who uploads | Observed cost |
+|---|---|---|---|
+| `required` (default, or omitted) | the MP4 is on Drive; the run stays `DELIVERING` until Drive confirms | the Master, inside the job | 18 s typical, up to ~38 s on a large composite |
+| `optional` | the MP4 exists; the copy is queued | the Producer outbox (`finalize.drive_delivery.requested.v1`), after the run, with retry | 0 s on the critical path; the copy lands later |
+| `none` | the MP4 exists and no copy was requested | nobody: `render.drive_folder_id` is ignored for the composite | 0 s |
+
+- An unknown value is rejected at ingress (`422`) instead of silently becoming
+  one of the three modes.
+- `none` together with `publish_final_video_to_drive: true` is rejected: one
+  payload cannot both demand and forbid the same upload.
+- `optional` still hands the composite back to the Producer before the outbox
+  uploads it, so the Master→Producer hop of ticket 08 stays.
+- The final-video artifact records the normalized outcome in
+  `artifact_metadata.drive_delivery`: `delivered`, `pending`, `failed` or
+  `not_required`. `artifact_metadata.delivery_status` keeps the provider's raw
+  vocabulary so the two are never confused.
+
 ### Catalog source
 
 The name→destination catalog is the Master's, not a second read of the InstaEdit
