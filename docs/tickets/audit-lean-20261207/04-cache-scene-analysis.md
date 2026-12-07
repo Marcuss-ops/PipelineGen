@@ -5,7 +5,7 @@
 **Area:** `refactored/internal/capabilities/scripts/incremental_coordinator.go`
 **Impatto:** 171,2 s per run su r17b (25,1% del wall), 0 cache hit su 6 scene,
 anche al sesto run con lo stesso testo verbatim.
-**Stato:** COMMITTATO E ATTIVO SUL PRODUCER (`46ff765e1`, 2026-12-07) — cache process-local + persistente cross-process, con `cache_hit`/`cache_status` per scena. Il Producer ricostruito da `HEAD` (`7bcf421c7`, avviato 11:31:20Z) ha applicato la migrazione 310 (`schema_migrations` = 310, tabella `semantic_cache_entries` presente) e il log di startup conferma `semantic cache: persistent store wired`. Resta la misura su una run reale (rerun identico con 6/6 `cache_hit`).
+**Stato:** COMMITTATO E ATTIVO SUL PRODUCER (`46ff765e1`, 2026-12-07) — cache process-local + persistente cross-process, con `cache_hit`/`cache_status` per scena. Il Producer ricostruito da `main` (`d1b758a65`, avviato 12:04:45Z) ha applicato la migrazione 310 (`schema_migrations` = 310, tabella `semantic_cache_entries` presente) e il log di startup conferma `semantic cache: persistent store wired`. Resta la misura su una run reale (rerun identico con 6/6 `cache_hit`).
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 **Evidenza:** `go test -count=1 ./internal/capabilities/scripts/vidrush/ ./internal/platform/sqlite/semanticcache/ ./internal/capabilities/scripts/` verdi (incluso `TestRunner_ConcurrentRuns_IsolateVidRushWiring`, che ora pinna 3 chiamate su testo identico); migrazione 310 pinnata da `TestMigrations_307_308...`; `sqlite3 -readonly data/cache/cache.db.sqlite 'select version from schema_migrations'` → 310.
 

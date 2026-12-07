@@ -14,7 +14,7 @@ resta fuori per costruzione. Il dry-run **non** è eseguibile dentro
 `POST /api/script/preflight`: la rotta non ha un piano, e il payload non lo
 contiene (vedi «Perché la rotta non può compilare il piano» qui sotto).
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
-**Evidenza:** `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `go test ./internal/capabilities/script/ -run FinalJob -count=1` verdi; `DryRunFinalJobPlan` è chiamato da `BuildFinalJobPayload` prima della serializzazione. Replay: `go test -count=1 -run TestFinalJobPlanReplay -v ./internal/capabilities/scripts/finaljob/` → 7 test, 7 PASS (4 rifiuti r12/r14/r15/r16, 1 forma preparata verde, r13 fuori scope, forme r17b/v30 verdi). La chiusura di r14 è **nel working tree, non committata**.
+**Evidenza:** `go test ./internal/capabilities/scripts/finaljob/ -run DryRun -count=1` e `go test ./internal/capabilities/script/ -run FinalJob -count=1` verdi; `DryRunFinalJobPlan` è chiamato da `BuildFinalJobPayload` prima della serializzazione. Replay: `go test -count=1 -run TestFinalJobPlanReplay -v ./internal/capabilities/scripts/finaljob/` → 7 test, 7 PASS (4 rifiuti r12/r14/r15/r16, 1 forma preparata verde, r13 fuori scope, forme r17b/v30 verdi). La chiusura di r14 (provenienza stock nei runtime asset → `STOCK_SEGMENT_FRAME_SHORTFALL`) è committata su `main` (`67e3a7088`), non più solo nel working tree.
 **Altri parziali:** il gate di pubblicabilità dei canali è atterrato a parte
 ([ticket 16](16-preflight-canali-non-pubblicabili.md)): ferma un errore
 deterministico noto prima del render, ma non è il dry-run del compilatore.

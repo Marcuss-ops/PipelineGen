@@ -27,25 +27,29 @@ contengono copie di ticket e non vanno citati.
 |---|---|---|---|---|
 | 01 | [build contention](audit-lean-20261207/01-build-contention-nodo-produzione.md) | P0 | installato sull'host e committato (`f8a209bfe`) | build sempre via `sudo scripts/build-isolated.sh`; resta la prova con payload live |
 | 02 | [InstaEdit 429/409](audit-lean-20261207/02-youtube-upload-instaedit-429-409.md) | P0 | committato (`62106c09d`), attivo sul Producer | deploy Master/Worker + replay dei 60 job falliti |
-| 03 | [fix non distribuiti](audit-lean-20261207/03-fix-non-committati-non-distribuiti.md) | P0 | wave committata, Producer su `7bcf421c7` pulito | deploy Master 51 / Worker 57, replay, riavvio chronon3d |
+| 03 | [fix non distribuiti](audit-lean-20261207/03-fix-non-committati-non-distribuiti.md) | P0 | wave committata, Producer su `d1b758a65` pulito | deploy Master 51 / Worker 57, replay, riavvio chronon3d |
 | 04 | [cache scene_analysis](audit-lean-20261207/04-cache-scene-analysis.md) | P1 | committato e attivo (`46ff765e1`; migrazione 310 applicata) | run reale con 6/6 `cache_hit` |
 | 05 | [avcC canonico](audit-lean-20261207/05-avcc-profilo-canonico-unico.md) | P1 | aperto | profilo unico alla fonte + preflight |
 | 06 | [checkpoint/resume](audit-lean-20261207/06-checkpoint-resume-per-fase.md) | P1 | parziale: flag dual-write/resume attivi (`40-artifact-checkpoints.conf`); audio checkpoints già 105 in media.db | estendere ai quattro kind + kill-test |
-| 07 | [preflight dry-run](audit-lean-20261207/07-preflight-dry-run-final-job.md) | P1 | parziale; replay r12–r16: **4/5 rifiutati** (r14 chiuso il 2026-12-07, working tree); r13 è un guasto di provider | `avcC` (05) e sottocartella Drive (12); la rotta non può compilare il piano (l'asset di r12 non è nel payload) |
+| 07 | [preflight dry-run](audit-lean-20261207/07-preflight-dry-run-final-job.md) | P1 | parziale; replay r12–r16: **4/5 rifiutati** (r14 chiuso in `67e3a7088`); r13 è un guasto di provider | `avcC` (05) e sottocartella Drive (12); la rotta non può compilare il piano (l'asset di r12 non è nel payload) |
 | 08 | [handoff pre-audio](audit-lean-20261207/08-prepare-pre-audio-e-upload-diretto.md) | P1 | aperto | separare PREPARE e trasferire una volta |
-| 09 | [voce italiana](audit-lean-20261207/09-voce-italiana-nativa.md) | P1 | WONTFIX | voce fr-FR confermata; gate lingua resta |
-| 10 | [retention/TTL](audit-lean-20261207/10-retention-ttl-database.md) | P1 | committato (`f23690b83`), non attivo in produzione (buco `job_registry_metrics` chiuso); retention cache (30 g) + piano VACUUM/metriche pronti | deploy del timer, campionamento giornaliero, `VACUUM` in finestra |
+| 09 | [voce italiana](audit-lean-20261207/archive/09-voce-italiana-nativa.md) | P1 | WONTFIX, **archiviato** | voce fr-FR confermata; gate lingua resta |
+| 10 | [retention/TTL](audit-lean-20261207/10-retention-ttl-database.md) | P1 | committato (`f23690b83`) e **nel binario dal 12:04** (`d1b758a65`, buco `job_registry_metrics` chiuso); retention cache (30 g) + piano VACUUM/metriche pronti | prima esecuzione del timer (`2026-12-08 03:33Z`), campionamento giornaliero, `VACUUM` in finestra |
 | 11 | [pulizia disco](audit-lean-20261207/11-pulizia-disco-artefatti.md) | P2 | parziale | decidere su build dir e `/var/tmp` |
 | 12 | [payload/cartella Drive](audit-lean-20261207/12-template-payload-e-cartella-drive-unica.md) | P2 | parziale, committato (`622e0a873`); regola claim applicata: in corso 422, terminale warning (5/5 v30 warn) | template + generatore parametrico |
-| 13 | [fonte unica ticket](audit-lean-20261207/13-fonte-unica-ticket.md) | P2 | fatto (`9ef3f0231`) | `make verify-tickets` attivo; snapshot fuori dalle ricerche |
+| 13 | [fonte unica ticket](audit-lean-20261207/archive/13-fonte-unica-ticket.md) | P2 | fatto (`9ef3f0231`), **archiviato** | `make verify-tickets` attivo; snapshot fuori dalle ricerche |
 | 14 | [immagini VLM off](audit-lean-20261207/14-verifica-immagini-vlm-off.md) | P2 | aperto | verifica offline + report |
-| 15 | [Master 51](audit-lean-20261207/15-verifica-master51-remoto.md) | P3 | verifica | eseguire i controlli read-only sul Master |
-| 16 | [canali non pubblicabili](audit-lean-20261207/16-preflight-canali-non-pubblicabili.md) | P1 | committato (`622e0a873`), non distribuito | deploy e verifica live dello scope `social.channels.read` |
+| 15 | [Master 51](audit-lean-20261207/15-verifica-master51-remoto.md) | P3 | verifica: il Master è raggiungibile (health 200, :22 aperta), manca la chiave SSH | credenziale SSH, copia del DB, controlli read-only |
+| 16 | [canali non pubblicabili](audit-lean-20261207/16-preflight-canali-non-pubblicabili.md) | P1 | deployato (`d1b758a65`) ma **bloccato**: il Master risponde 403 `m2m_scope_rejected`, manca lo scope `social.channels.read` alla chiave M2M | concedere lo scope al Producer sul Master, poi ripetere la prova live |
 
 ## Chiusi il 2026-12-07
 
+I ticket chiusi si spostano in [`audit-lean-20261207/archive/`](audit-lean-20261207/archive/):
+restano come prova e smettono di contare come lavoro aperto.
+
 | # | Ticket | Prova |
 |---|---|---|
+| 09 | voce italiana (WONTFIX) | decisione di prodotto: voce `fr-FR-RemyMultilingualNeural` confermata; il gate lingua resta |
 | 13 | fonte unica ticket | `make verify-tickets` → 19 file OK; script in `verify-foundation`; `.gitignore` di root esclude `.r15-build/`, `.pg-fixbuild/`, `.trash-cleanup-*/` (`git check-ignore -v`) |
 
 Il ticket 02 era elencato qui: i 4 test nuovi e `client.go` (+306 righe) sono

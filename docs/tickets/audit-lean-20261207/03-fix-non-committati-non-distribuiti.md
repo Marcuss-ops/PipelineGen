@@ -6,10 +6,12 @@
 VeloxEditiingg (Master 51 / Worker 57), RenderingGen, Chronon3d
 **Impatto:** il Producer esegue i fix di oggi; Master 51 e Worker 57 no,
 quindi `youtube.upload` e la consegna finale restano sul codice precedente.
-**Stato:** APERTO — commit atomici eseguiti (11:15–11:19 UTC), Producer
-ricostruito da `HEAD` e riavviato (11:31 UTC), binario Rust ricostruito da
-BrainRust `9177f42`. Restano il deploy verificato di Master 51 e Worker 57, il
-replay dei 60 `youtube.upload` falliti e il riavvio di `chronon3d`.
+**Stato:** APERTO — commit atomici eseguiti (11:15–11:19 UTC); il Producer
+esegue ora l'albero pulito a `d1b758a65` (`/health`: `git_commit=d1b758a65`,
+`git_dirty=false`, avvio 12:04:45Z, identity check del deploy superato) e il
+binario Rust è ricostruito da BrainRust `9177f42`. Restano il deploy verificato
+di Master 51 e Worker 57, il replay dei 60 `youtube.upload` falliti e il riavvio
+di `chronon3d`.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 **Evidenza:** `git log --oneline` (commit sotto); `/health` del Producer;
 `make verify-tickets`; `cargo test -p pipelinegen-muscles --test

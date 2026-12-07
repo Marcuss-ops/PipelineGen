@@ -103,7 +103,9 @@ stima. I ticket sotto restano la specifica dettagliata.
 
 ## Ticket aperti da questo audit
 
-I ticket sotto coprono **solo i problemi ancora aperti o non tracciati**.
+I ticket chiusi si spostano in [`archive/`](archive/) (oggi 09 e 13): restano
+come prova e smettono di contare come lavoro aperto. Quelli sotto coprono
+**solo i problemi ancora aperti o non tracciati**.
 Dove esiste già un ticket, l'audit viene mappato su quello invece di
 duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 (2026-12-07): il `.gitignore` di root vive nel repo VeloxEditing (`01816a1e`).
@@ -111,21 +113,21 @@ duplicarlo. Gli SHA citati sono commit su `origin/main` di PipelineGen
 | # | Ticket | Priorità | Spreco | Stato |
 |---|---|---|---|---|
 | 01 | [01-build-contention-nodo-produzione.md](01-build-contention-nodo-produzione.md) | **P0** | Attese + potenziale inutilizzato | INSTALLATO SULL'HOST (slice + drop-in + `TasksMax=256`) E COMMITTATO (`f8a209bfe`: `scripts/build-isolated.sh` + `ops/systemd/`); restano payload live, swap e 24 h |
-| 02 | [02-youtube-upload-instaedit-429-409.md](02-youtube-upload-instaedit-429-409.md) | **P0** | Difetti (89,6% fail) | COMMITTATO (`62106c09d`; 4 test nuovi, da 7 a 11); il Producer esegue il fix, restano deploy Master/Worker e replay dei 60 job falliti |
-| 03 | [03-fix-non-committati-non-distribuiti.md](03-fix-non-committati-non-distribuiti.md) | **P0** | Rilavorazione / consegna | APERTO — wave committata e Producer ricostruito/riavviato da `7bcf421c7` (`git_dirty=false`); restano deploy Master 51/Worker 57, replay e riavvio chronon3d |
-| 04 | [04-cache-scene-analysis.md](04-cache-scene-analysis.md) | **P1** | Sovra-elaborazione + attese | COMMITTATO E ATTIVO SUL PRODUCER (`46ff765e1`; migrazione 310 applicata, `semantic cache: persistent store wired`); resta la misura su una run reale |
+| 02 | [02-youtube-upload-instaedit-429-409.md](02-youtube-upload-instaedit-429-409.md) | **P0** | Difetti (89,6% fail) | COMMITTATO (`62106c09d`; 4 test nuovi, da 7 a 11); il Producer esegue il fix da `d1b758a65` (12:04:45Z), restano deploy Master/Worker e replay dei 60 job falliti |
+| 03 | [03-fix-non-committati-non-distribuiti.md](03-fix-non-committati-non-distribuiti.md) | **P0** | Rilavorazione / consegna | APERTO — wave committata; il Producer esegue `d1b758a65` (`git_dirty=false`, avvio 12:04:45Z, identity check del deploy superato); restano deploy Master 51/Worker 57, replay e riavvio chronon3d |
+| 04 | [04-cache-scene-analysis.md](04-cache-scene-analysis.md) | **P1** | Sovra-elaborazione + attese | COMMITTATO E ATTIVO SUL PRODUCER (`46ff765e1`, nel binario `d1b758a65`; migrazione 310 applicata, `semantic cache: persistent store wired`); resta la misura su una run reale |
 | 05 | [05-avcc-profilo-canonico-unico.md](05-avcc-profilo-canonico-unico.md) | **P1** | Sovra-elaborazione | APERTO |
 | 06 | [06-checkpoint-resume-per-fase.md](06-checkpoint-resume-per-fase.md) | **P1** | Rilavorazione | PARZIALE — flag dual-write/resume attivi sul Producer (`ops/systemd/40-artifact-checkpoints.conf`, 12:04 UTC); `job_checkpoints` ha 105 righe audio in `data/media/media.db.sqlite` (la misura "0" guardava `jobs.db`); restano i quattro kind e il kill-test |
-| 07 | [07-preflight-dry-run-final-job.md](07-preflight-dry-run-final-job.md) | **P1** | Difetti tardivi | PARZIALE — dry-run del piano all'hand-off; replay r12–r16 **4/5 rifiutati** (r14 chiuso via provenienza stock nei runtime asset, **working tree non committato**); r13 è un guasto di provider. La rotta preflight non può compilare il piano: il payload r12 non nomina l'asset che è fallito (`grep -c` = 0) |
+| 07 | [07-preflight-dry-run-final-job.md](07-preflight-dry-run-final-job.md) | **P1** | Difetti tardivi | PARZIALE — dry-run del piano all'hand-off; replay r12–r16 **4/5 rifiutati** (r14 chiuso via provenienza stock nei runtime asset, committato in `67e3a7088`); r13 è un guasto di provider. La rotta preflight non può compilare il piano: il payload r12 non nomina l'asset che è fallito (`grep -c` = 0) |
 | 08 | [08-prepare-pre-audio-e-upload-diretto.md](08-prepare-pre-audio-e-upload-diretto.md) | **P1** | Attese + trasporto | APERTO |
-| 09 | [09-voce-italiana-nativa.md](09-voce-italiana-nativa.md) | **P1** | Sovra-elaborazione + potenziale | WONTFIX (voce fr-FR) |
-| 10 | [10-retention-ttl-database.md](10-retention-ttl-database.md) | **P1** | Inventario + sovrapproduzione | COMMITTATO, NON ATTIVO IN PRODUZIONE (`f23690b83`; dry-run reale: 10.588 righe, buco `job_registry_metrics` chiuso); piano VACUUM + metriche di crescita committati (`52960b43c`), non ancora eseguiti; retention cache inclusa (`semantic_cache_entries` 30 g, piano `cache` tra i repo) |
-| 11 | [11-pulizia-disco-artefatti.md](11-pulizia-disco-artefatti.md) | **P2** | Inventario | PARZIALE (84 MB + 2 DB); disco al 77% (234/319 GB), era 67% alle 08:00 |
+| 09 | [09-voce-italiana-nativa.md](archive/09-voce-italiana-nativa.md) | **P1** | Sovra-elaborazione + potenziale | WONTFIX (voce fr-FR), **ARCHIVIATO** |
+| 10 | [10-retention-ttl-database.md](10-retention-ttl-database.md) | **P1** | Inventario + sovrapproduzione | NEL BINARIO DAL 12:04 (`f23690b83` dentro `d1b758a65`; dry-run reale: 10.588 righe, buco `job_registry_metrics` chiuso), **prima esecuzione del timer attesa per il 2026-12-08 03:33Z**; DB ancora 323 MB + 240 MB; piano VACUUM + metriche committati (`52960b43c`), non eseguiti |
+| 11 | [11-pulizia-disco-artefatti.md](11-pulizia-disco-artefatti.md) | **P2** | Inventario | PARZIALE (84 MB + 2 DB); disco al 77% (234/319 GB), invariato alle 12:15Z |
 | 12 | [12-template-payload-e-cartella-drive-unica.md](12-template-payload-e-cartella-drive-unica.md) | **P2** | Movimento + difetti | PARZIALE, COMMITTATO (`622e0a873`) — unicità cartella al preflight; **regola applicata il 2026-12-07**: claim non terminale = 422, claim terminale = warning (i 5/5 v30 ora passano con warning); restano template + generatore parametrico |
-| 13 | [13-fonte-unica-ticket.md](13-fonte-unica-ticket.md) | **P2** | Movimento cognitivo | FATTO (`9ef3f0231`) — indice + gate CI + snapshot esclusi |
+| 13 | [13-fonte-unica-ticket.md](archive/13-fonte-unica-ticket.md) | **P2** | Movimento cognitivo | FATTO (`9ef3f0231`), **ARCHIVIATO** — indice + gate CI + snapshot esclusi |
 | 14 | [14-verifica-immagini-vlm-off.md](14-verifica-immagini-vlm-off.md) | **P2** | Difetti silenziosi | APERTO |
-| 15 | [15-verifica-master51-remoto.md](15-verifica-master51-remoto.md) | **P3** | Da verificare | VERIFICA |
-| 16 | [16-preflight-canali-non-pubblicabili.md](16-preflight-canali-non-pubblicabili.md) | **P1** | Difetti tardivi | COMMITTATO E PUSHATO (`622e0a873`), NON DISTRIBUITO |
+| 15 | [15-verifica-master51-remoto.md](15-verifica-master51-remoto.md) | **P3** | Da verificare | VERIFICA — il Master è raggiungibile (HTTPS `health` 200, porta 22 aperta); manca una chiave SSH per copiare il DB (`Permission denied (publickey,password)`) |
+| 16 | [16-preflight-canali-non-pubblicabili.md](16-preflight-canali-non-pubblicabili.md) | **P1** | Difetti tardivi | DEPLOYATO (`d1b758a65`) E BLOCCATO: il Master rifiuta la lettura del catalogo con **403 `m2m_scope_rejected`** (manca `social.channels.read` alla chiave M2M), quindi ogni payload con `publishing_targets` risponde 422 senza verificare nulla |
 
 ### Problemi già tracciati altrove (nessun nuovo ticket)
 

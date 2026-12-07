@@ -5,8 +5,32 @@
 **Area:** `POST /api/script/preflight` + catalogo social del Master (`veloxsocial`)
 **Impatto:** un `channel_name` che risolve su un canale bloccato/inattivo passa
 tutto il preflight e fallisce in `PUBLISHING_DOCUMENTS`, dopo TTS, NLP e render.
-**Stato:** COMMITTATO E PUSHATO (2026-12-07, `622e0a873` su `origin/main`) —
-test verdi; mancano deploy e verifica live sul Master. Per questo non è chiuso.
+**Stato:** DEPLOYATO, MA BLOCCATO DAL MASTER (2026-12-07 12:12Z) — il gate è nel
+binario in esecuzione (`d1b758a65`, avvio 12:04:45Z) e il catalogo social è
+cablato al Master (`final_job social catalog wired to the Master`,
+`master_url=https://veloxmanager.duckdns.org`). La verifica live, fatta su un
+payload con `publishing_targets`, **non ha potuto verificare nessun canale**:
+
+```
+POST /api/script/preflight  {"publishing_targets":[{"workspace_id":5,"platform":"youtube","channel_name":"Storie Italiane"}]}
+→ HTTP 422
+  publishing_targets[0] (Storie Italiane): read Master social catalog:
+  Master returned HTTP 403: {"error":"m2m_scope_rejected",
+  "message":"social.channels.read scope required","ok":false}
+```
+
+Stesso esito con un nome inesistente: il gate **fallisce chiuso su ogni
+payload che pubblica**, quindi in produzione non distingue un canale buono da
+uno non pubblicabile — non è un falso positivo del gate, è una credenziale
+incompleta. La stessa `m2m_scope_rejected` è sul submit del Master
+(`VeloxEditiingg/DataServer/internal/handlers/server/pipeline/job_submit_core.go:151`),
+quindi oggi anche un submit reale con `publishing_targets` viene rifiutato 403.
+
+**Fix richiesto (sul Master, non in questo repo):** concedere lo scope
+`social.channels.read` alla chiave M2M con cui il Producer chiama il Master,
+poi ripetere la prova qui sopra: un canale reale deve dare un verdetto
+(pubblicabile / non pubblicabile) e un nome inesistente un errore esplicito su
+quel nome. Il ticket si chiude con quella risposta, non con il deploy.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — sezione 07.
 **Evidenza:** `go test -count=1 ./internal/platform/veloxsocial ./internal/capabilities/script ./internal/app/wiring/scriptpreflight ./internal/app/modules/script` verde.
 

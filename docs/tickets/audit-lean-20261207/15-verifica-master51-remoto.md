@@ -5,7 +5,7 @@
 **Area:** Master 51 (`77.93.152.122`), SQLite degli asset
 **Impatto:** se confermati, sono un rischio di integrità per la risoluzione
 asset e per lo spazio.
-**Stato:** VERIFICA — BLOCKED: host Master remoto non raggiungibile da questo host.
+**Stato:** VERIFICA — BLOCKED, ma il blocco è cambiato: il Master **è** raggiungibile da questo host (HTTPS `https://veloxmanager.duckdns.org/health` → 200; porta 22 aperta su `77.93.152.122`), manca però una credenziale SSH (`root@77.93.152.122: Permission denied (publickey,password)`), quindi non posso copiare il DB né leggere le tre cifre. L'affermazione precedente ("non raggiungibile") era sbagliata.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 
 ## Affermazioni da verificare

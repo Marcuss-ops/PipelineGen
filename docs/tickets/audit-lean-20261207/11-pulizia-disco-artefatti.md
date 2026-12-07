@@ -4,7 +4,7 @@
 **Priorità:** P2 (igiene; alle 11:05 del 7/12 il disco è al 77% — 234/319 GB, 72 GB liberi — in crescita dal 67% delle 08:00; il 6/12 era al 98%)
 **Area:** workspace root, `refactored/`, `Chronon3d/`, `/var/tmp`
 **Impatto:** ~5 GB liberabili subito, ~28 GB spostando la build Chronon3d.
-**Stato:** PARZIALE (2026-12-07) — rimossi 84 MB di binari di test e due DB orfani. Restano build dir e `/var/tmp`, che richiedono conferma dell'operatore.
+**Stato:** PARZIALE (2026-12-07) — rimossi 84 MB di binari di test e due DB orfani. Rilevazione 12:15Z: `/` 234/319 GB, **77%**, invariato dal mattino. Restano build dir e `/var/tmp`, che richiedono conferma dell'operatore.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 **Evidenza:** `.gitignore` copre già `*.test`, `*.db` e `*.db.sqlite`; `make verify-artifacts` (`scripts/ci/check-artifacts.sh`) fallisce su test binary > 1 MB e DB SQLite orfani nella root.
 

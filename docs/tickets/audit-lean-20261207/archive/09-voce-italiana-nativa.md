@@ -7,7 +7,7 @@
 `fr-FR-RemyMultilingualNeural`; il gate faster-whisper costa centinaia di %
 di CPU e allunga il voiceover.
 **Stato:** WONTFIX (2026-12-07) — decisione di prodotto: la voce resta `fr-FR-RemyMultilingualNeural`. Il gate lingua resta necessario.
-**Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
+**Piano:** [PIANO-COMPLETAMENTO.md](../PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 
 ## Sintomo
 
