@@ -27,7 +27,10 @@ import "time"
 //     the unused ApplyResourceRetention path pruned them);
 //   - monitor_enqueue_outbox: 7 days, settled rows only (pending and
 //     dispatching rows are live work);
-//   - replay_bundles: 30 days (replay evidence, same window as job history).
+//   - replay_bundles: 30 days (replay evidence, same window as job history);
+//   - semantic_cache_entries: 30 days, keyed on stored_at (the observation
+//     time, not the write time) — the cache plane is a rebuildable store, so
+//     an expired entry is a miss, never a lost fact.
 //
 // Tables that are empty on this deployment and stay empty under this plan are
 // documented in docs/tickets/audit-lean-20261207/10-retention-ttl-database.md:
@@ -76,5 +79,8 @@ func DefaultRetentionOps(now time.Time) []RetentionOp {
 			Predicate:  `"state" NOT IN ('pending', 'dispatching')`,
 		},
 		{Table: "replay_bundles", TimeColumn: "created_at", Cutoff: history},
+		// The cache plane is rebuildable derived state: pruning an entry costs
+		// one recomputation, so it follows the same 30-day window as history.
+		{Table: "semantic_cache_entries", TimeColumn: "stored_at", Cutoff: history},
 	}
 }

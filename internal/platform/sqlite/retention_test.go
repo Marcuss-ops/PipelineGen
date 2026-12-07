@@ -453,3 +453,61 @@ func TestDefaultRetentionOpsPrunesTelemetryAndMonitorOutbox(t *testing.T) {
 		t.Fatalf("monitor_enqueue_outbox remaining = %d, want 2 (pending + recent)", n)
 	}
 }
+
+// semantic_cache_entries lives in the cache plane, which has no jobs, run or
+// media tables: the union plan must prune it there and skip everything else.
+// It is keyed on stored_at (the observation time), and 30 days is the window
+// that keeps the persistent cache useful without letting it grow forever.
+func TestDefaultRetentionOpsPrunesSemanticCache(t *testing.T) {
+	db := openRetentionTestDB(t)
+	ctx := context.Background()
+	if _, err := db.Exec(`CREATE TABLE semantic_cache_entries (
+		cache_key TEXT PRIMARY KEY,
+		kind TEXT NOT NULL,
+		payload BLOB NOT NULL,
+		schema_version TEXT NOT NULL,
+		stored_at TEXT NOT NULL
+	)`); err != nil {
+		t.Fatalf("ddl: %v", err)
+	}
+
+	now := time.Now().UTC()
+	insert := func(key, storedAt string) {
+		t.Helper()
+		if _, err := db.Exec(`INSERT INTO semantic_cache_entries (cache_key, kind, payload, schema_version, stored_at)
+			VALUES (?, 'ner', x'00', 'semantic-cache/v1', ?)`, key, storedAt); err != nil {
+			t.Fatalf("insert %s: %v", key, err)
+		}
+	}
+	insert("old", now.AddDate(0, 0, -40).Format(time.RFC3339Nano))
+	insert("inside-window", now.AddDate(0, 0, -20).Format(time.RFC3339Nano))
+
+	res, err := ApplyRetentionPlan(ctx, db, RetentionPlan{Name: "system.cleanup", Ops: DefaultRetentionOps(now)}, false, false)
+	if err != nil {
+		t.Fatalf("apply retention: %v", err)
+	}
+	var cacheRow *TableRetentionResult
+	for i := range res.Tables {
+		if res.Tables[i].Table == "semantic_cache_entries" {
+			cacheRow = &res.Tables[i]
+			break
+		}
+	}
+	if cacheRow == nil {
+		t.Fatal("semantic_cache_entries missing from retention result")
+	}
+	if cacheRow.Skipped {
+		t.Fatalf("semantic_cache_entries unexpectedly skipped: %s", cacheRow.SkipReason)
+	}
+	if cacheRow.DeletedRows != 1 {
+		t.Fatalf("semantic_cache_entries deleted = %d, want 1 (40-day-old row only)", cacheRow.DeletedRows)
+	}
+
+	var remaining string
+	if err := db.QueryRow(`SELECT cache_key FROM semantic_cache_entries`).Scan(&remaining); err != nil {
+		t.Fatalf("read remaining row: %v", err)
+	}
+	if remaining != "inside-window" {
+		t.Fatalf("remaining row = %q, want the 20-day-old entry", remaining)
+	}
+}
