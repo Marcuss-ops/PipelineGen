@@ -59,7 +59,7 @@ func TestZeroRuntimeDriveBudget(t *testing.T) {
 	// Resolve the options exactly like every generation handler does: an
 	// omitted legacy skip flag means script.json stays local.
 	persisted, err := artifactstore.PersistGeneratedArtifactsWithOptions(context.Background(), tempRoot, jobID, result,
-		artifactstore.PersistOptionsFromFlags(nil, false, false), nil)
+		artifactstore.PersistOptionsFromFlags(nil, false, false, script.DeliverySpec{}), nil)
 	if err != nil {
 		t.Fatalf("persist artifacts: %v", err)
 	}
