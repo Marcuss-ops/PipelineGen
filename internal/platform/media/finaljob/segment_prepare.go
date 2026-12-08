@@ -486,7 +486,7 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 		if sourceDriveID == "" {
 			sourceDriveID = strings.TrimSpace(stringValue(source["drive_file_id"]))
 		}
-		return nil, fmt.Errorf("LOCAL_ENCODE_FORBIDDEN: segment %q asset %s drive_file_id %s source_sha256 %s is not copyable (%s); normalize and certify the source off-runtime", request.SegmentID, sourceAssetID, sourceDriveID, inputSHA, reason)
+		return nil, finalJobLocalEncodeForbidden(request, sourceAssetID, sourceDriveID, inputSHA, reason)
 	}
 	sha, size, err := p.verifyLocalFile(outPath)
 	if err != nil {
@@ -539,6 +539,15 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 			s.publishMS += published.Milliseconds()
 			s.bytes += size
 		}), nil
+}
+
+// finalJobLocalEncodeForbidden is the copy-only lane's ONE refusal. Runtime
+// preparation never re-encodes: a source that is not copyable must be
+// normalized and certified off-runtime, then retried with a new source SHA.
+// The message names the segment, the asset and the bounded reason so an
+// operator can act without opening the receipt.
+func finalJobLocalEncodeForbidden(request segment.VideoSegmentRequest, assetID, driveID, sha, reason string) error {
+	return fmt.Errorf("LOCAL_ENCODE_FORBIDDEN: segment %q asset %s drive_file_id %s source_sha256 %s is not copyable (%s); normalize and certify the source off-runtime", request.SegmentID, assetID, driveID, sha, reason)
 }
 
 // finishFragment is the ONE exit of every fragment-producing lane: it stamps the
