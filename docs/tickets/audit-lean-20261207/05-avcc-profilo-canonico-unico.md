@@ -137,10 +137,13 @@ Il veto della negoziazione ora arriva anche al receipt del handoff
 stesso fatto da due lati: il rifiuto della lane copy e la rinuncia della
 negoziazione a monte.
 
-**Criterio 5 — test con fixture non canonica: PARZIALE.** Coperto il rifiuto nel
-preflight (fixture con `fee62853…`); non esiste ancora un test che, su un piano,
-pretenda la normalizzazione invece dell'encode, perché il piano non esiste in
-quel punto del flusso.
+**Criterio 5 — test con fixture non canonica: FATTO (2026-12-08).** Coperto il
+rifiuto nel preflight (fixture con `fee62853…`); il rifiuto copy-only è ora un
+helper unico e un test pinna il contratto: una configurazione di decoder estranea
+chiede `normalize and certify the source off-runtime`, non un encode locale
+(`copy_refusal_test.go`, commit `9948c91c8`). Il piano compilato non può chiedere
+la normalizzazione perché nasce dopo la certificazione: la richiesta vive nel
+rifiuto della lane copy, l'unico punto in cui il fatto è noto.
 
 **Residuo per chiudere:**
 

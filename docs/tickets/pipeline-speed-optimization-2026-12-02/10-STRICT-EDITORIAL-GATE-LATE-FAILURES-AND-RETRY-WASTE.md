@@ -2,7 +2,12 @@
 
 **Data:** 2026-12-02  
 **Priorità:** P2 — enorme moltiplicatore di tempo sprecato in retry end-to-end  
-**Stato:** APERTO *(correlato ai ticket [`07-OVERLAY-DENSITY-GATE-FAILS-R5.md`](../totti-ilary-certification-2026-11-30/07-OVERLAY-DENSITY-GATE-FAILS-R5.md) e [`31-MULTILANG-WORD-BUDGET-AND-VRAM-TIMEOUT.md`](../totti-ilary-certification-2026-11-30/31-MULTILANG-WORD-BUDGET-AND-VRAM-TIMEOUT.md))*  
+**Stato:** PARZIALE (2026-12-08) — il repair deterministico dei gap esiste
+(`overlayplan/gap_repair.go`, `auto_repaired_gaps`) e la policy
+`repair_then_warn` è stata aggiunta (commit `2ef6a2fe5`): esegue lo stesso
+repair di strict e pubblica il residuo senza abortire. Restano la misura del
+first-attempt pass rate su un batch multilingua e l'adozione della policy nei
+run nuovi. *(correlato ai ticket [`07-OVERLAY-DENSITY-GATE-FAILS-R5.md`](../totti-ilary-certification-2026-11-30/07-OVERLAY-DENSITY-GATE-FAILS-R5.md) e [`31-MULTILANG-WORD-BUDGET-AND-VRAM-TIMEOUT.md`](../totti-ilary-certification-2026-11-30/31-MULTILANG-WORD-BUDGET-AND-VRAM-TIMEOUT.md))*  
 **Impatto stimato:** Elimina **ore di lavoro bruciato** (35 job falliti su ~60 in 36h, ognuno costato 3–8 minuti prima di abortire) e azzera la necessità di rigenerare testo+TTS da zero per un singolo buco visivo.
 
 ---

@@ -31,7 +31,7 @@ duplicati: sono elencati in fondo con il rimando.
 | # | Ticket | Priorità | Muda | Evidenza sintetica | Stato |
 |---|---|---|---|---|---|
 | 01 | [location_kind `objectstore` viola il CHECK](01-asset-location-kind-objectstore-viola-check.md) | **P0** | Difetti + Inventario | 176 commit falliti/run, ~113 s; 0 immagini nuove in catalogo dopo le 14:00 | **CHIUSO** — 155 immagini, 524 eventi Drive, 0 CHECK |
-| 02 | [TTS 907 s per scena e secondo run intero](02-tts-timeout-per-tentativo-e-preflight-remy.md) | **P1** | Attese + Difetti | job `0e9c9ef5`: 15m07s persi + 300 s; job 32,6 min | APERTO |
+| 02 | [TTS 907 s per scena e secondo run intero](02-tts-timeout-per-tentativo-e-preflight-remy.md) | **P1** | Attese + Difetti | job `0e9c9ef5`: 15m07s persi + 300 s; job 32,6 min | PARZIALE — probe pre-fan-out `14e44879f`; resta il fallback whole-scene |
 | 03 | [Run duplicate e failure non persistita](03-run-duplicati-e-failure-non-persistita.md) | **P1** | Difetti + Inventario | 266 run wrapper senza stage; 174 FAILED senza `finished_at`; `UNKNOWN_STAGE` | **CHIUSO** — 268 righe chiuse, fallimento live con `finished_at` |
 | 04 | [450 dead letter `asset.index` / 441 asset](04-indice-asset-dead-letter-search-text-vuoto.md) | **P1** | Difetti + Inventario | 155 asset ancora `DISCOVERED`; 217 immagini con `search_text` vuoto | **CHIUSO** — 0 dead letter, 0 immagini vuote, 0 immagini `DISCOVERED` |
 | 05 | [12.810 embedding di asset `DELETED`](05-embedding-asset-cancellati.md) | P2 | Inventario + Potenziale | 33,6% dell'indice ANN è su asset cancellati | **CHIUSO** — prune 12.810 vettori, join su `DELETED` = 0 |

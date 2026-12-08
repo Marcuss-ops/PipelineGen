@@ -5,8 +5,14 @@
 **Area:** `refactored/internal/app/modules/voiceover/build_bundles_voiceover_rate_limits.go`
 (`retryableTTSProvider`), timeout `VELOX_VOICEOVER_TTS_TIMEOUT_SEC`
 **Spreco:** Attese (Waiting) + Difetti (Rigenerazioni)
-**Stato:** APERTO — cronologia misurata; nessun preflight né retry a livello di
-chunk
+**Stato:** PARZIALE (2026-12-08) — il probe pre-fan-out esiste (commit
+`14e44879f`): una sintesi di prefisso con la voce reale, budget 30 s
+(`VELOX_VOICEOVER_TTS_PROBE_TIMEOUT_SEC`, 0 disabilita), e il fanout fallisce
+tutte le scene con `PROVIDER_UNAVAILABLE` prima di eseguirne una. Il retry è
+già per chunk (`chunkedTTSProvider` avvolge il provider retryable), ma un chunk
+che esaurisce i tentativi ricade ancora sulla sintesi dell'intera scena: il
+criterio “1+1 chiamate” resta aperto perché cambiare quel fallback richiede la
+certificazione byte/loudness prevista dal ticket.
 **Impatto misurato:** job `0e9c9ef5` 32,6 min, di cui **15 min 07 s** spesi nel
 primo tentativo fallito e **300 s** in un chunk fallito al secondo tentativo.
 
@@ -128,8 +134,23 @@ timeout breve.
 
 ## Stato
 
-APERTO — non eseguito in questa sessione. Serve un provider TTS simulato e
-bloccabile per dimostrare i criteri (fallimento entro 60 s, 1+1 chiamate per
-chunk); il retry per chunk cambia inoltre il contratto dell'audio finale e va
-certificato con un confronto byte/loudness. Non è stato toccato il provider in
-produzione senza quella prova.
+PARZIALE — il probe pre-fan-out è implementato e testato con un executor
+simulato bloccabile; il retry per chunk esiste già nella catena, ma il suo
+fallback whole-scene non è stato cambiato perché tocca il contratto dell'audio
+finale e richiede un confronto byte/loudness.
+
+## Evidenza 2026-12-08
+
+- `RunVoiceoverSceneFanout` chiama `ProbeTTSProvider` **una volta** prima di
+  eseguire qualsiasi scena; su errore restituisce un `SceneOutcome` failed per
+  ogni input con `PROVIDER_UNAVAILABLE`, nell'ordine di input.
+- Budget 30 s (`VELOX_VOICEOVER_TTS_PROBE_TIMEOUT_SEC`); `0` disabilita il probe,
+  un valore malformato o oltre 60 s torna al default invece di spegnere il gate.
+- Il probe usa la voce del batch e un prefisso del testo reale (max 12 parole),
+  così il gate lingua ascolta la lingua che il run parlerà davvero.
+- Test: `go test ./internal/capabilities/scripts/adapters/processor/voiceover/
+  -run TestSceneFanoutProbe -count=1` e `go test
+  ./internal/capabilities/voiceover/service/ -count=1`.
+- Limite onesto: il test usa un executor fake, non il provider Remy reale; la
+  prova live con provider bloccato e la certificazione del fallback per-chunk
+  restano da fare.
