@@ -73,29 +73,17 @@ func newFinalJobSceneBuilder(ctx context.Context, req contract.GenerateRequest, 
 
 func (b *finalJobSceneBuilder) appendSegments() error {
 	matchedPostSegments := make(map[string]bool, len(b.req.MediaPlan.PostSegments))
+	seenCanonicalScenes := make(map[string]bool, len(b.result.CanonicalTimeline.Segments))
+	lastCanonicalSceneID := ""
 	for _, segment := range b.result.CanonicalTimeline.Segments {
-		postClips, postMS, err := b.resolvePostSegmentClips(segment.ID)
-		if err != nil {
-			return err
-		}
-		if postMS > 0 {
-			matchedPostSegments[strings.TrimSpace(segment.ID)] = true
-			sceneMS := segment.DurationUS / 1000
-			if sceneMS <= 0 {
-				return fmt.Errorf("final_job scene %q has no positive duration for its post_segments", segment.ID)
+		if sourceID, isPostSegment := finalJobPostSegmentSourceSceneID(segment.ID); isPostSegment {
+			if !seenCanonicalScenes[sourceID] || lastCanonicalSceneID != sourceID {
+				return fmt.Errorf("final_job post-segment audio scene %q is not immediately after its narration scene", segment.ID)
 			}
-			if postMS >= sceneMS || sceneMS-postMS < 100 {
-				return fmt.Errorf("final_job post_segments for scene %q need %dms but the scene is only %dms", segment.ID, postMS, sceneMS)
-			}
-			shortened := segment
-			shortened.DurationUS = (sceneMS - postMS) * 1000
-			if err := b.appendSegment(shortened); err != nil {
-				return err
-			}
-			if err := b.appendPostSegmentClips(postClips); err != nil {
-				return err
-			}
-			continue
+			matchedPostSegments[sourceID] = true
+		} else {
+			seenCanonicalScenes[strings.TrimSpace(segment.ID)] = true
+			lastCanonicalSceneID = strings.TrimSpace(segment.ID)
 		}
 		if err := b.appendSegment(segment); err != nil {
 			return err
@@ -107,7 +95,7 @@ func (b *finalJobSceneBuilder) appendSegments() error {
 			return fmt.Errorf("final_job post_segments entry has no segment_id")
 		}
 		if !matchedPostSegments[segmentID] {
-			return fmt.Errorf("final_job post_segments reference %q, which has no canonical timeline segment", segmentID)
+			return fmt.Errorf("final_job post_segments reference %q, which has no clip-only coda on the canonical timeline", segmentID)
 		}
 	}
 	return nil
@@ -247,6 +235,9 @@ func (b *finalJobSceneBuilder) appendPostSegmentClips(clips []finalJobPostClip) 
 
 func (b *finalJobSceneBuilder) appendSegment(segment capabilityaudio.TimelineSegment) error {
 	localScene, sceneExists := b.scenesByID[segment.ID]
+	if _, isPostSegment := finalJobPostSegmentSourceSceneID(segment.ID); isPostSegment {
+		return b.appendFixedSegment(segment, localScene)
+	}
 	fixedMedia := segment.FixedMedia || (sceneExists && localScene.ExecutionMode.IsFixedMedia())
 	if !fixedMedia && !sceneExists {
 		return fmt.Errorf("final_job scene %q has no generated scene", segment.ID)

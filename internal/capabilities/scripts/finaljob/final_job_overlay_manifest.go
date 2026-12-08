@@ -392,8 +392,10 @@ func finalJobManifestWire(ctx context.Context, result *contract.GenerateResult, 
 				return nil, fmt.Errorf("final_job overlay manifest references unknown overlay %q (plan item ids: %s)", entry.ItemID, strings.Join(known, ","))
 			}
 		}
-		startFrame := (entry.InUS*int64(fpsNum) + frameDenominator - 1) / frameDenominator
-		endFrame := (entry.OutUS*int64(fpsNum) + frameDenominator - 1) / frameDenominator
+		sceneShiftUS := finalJobOverlaySceneTimelineShiftUS(result, item.SceneID)
+		placementInUS, placementOutUS := entry.InUS+sceneShiftUS, entry.OutUS+sceneShiftUS
+		startFrame := (placementInUS*int64(fpsNum) + frameDenominator - 1) / frameDenominator
+		endFrame := (placementOutUS*int64(fpsNum) + frameDenominator - 1) / frameDenominator
 		if endFrame <= startFrame {
 			return nil, fmt.Errorf("final_job overlay %q has an empty frame interval", entry.ItemID)
 		}
@@ -435,9 +437,16 @@ func finalJobManifestWire(ctx context.Context, result *contract.GenerateResult, 
 		}
 		track := entry.Track
 		wireEntry := kerneljob.OverlayRowV1{
-			ItemID: entry.ItemID, Track: &track, InUS: entry.InUS, OutUS: entry.OutUS,
+			ItemID: entry.ItemID, Track: &track, InUS: placementInUS, OutUS: placementOutUS,
 			ContentHash: entry.ContentHash, ArtifactInUS: entry.ArtifactInUS,
 			ArtifactOutUS: entry.ArtifactOutUS,
+		}
+		if sceneShiftUS > 0 && wireEntry.ArtifactInUS == nil && wireEntry.ArtifactOutUS == nil {
+			// The classic overlay artifact uses timeline coordinates as its source
+			// window. Keep reading the original rendered frames while moving their
+			// placement after the coda that was inserted before this scene.
+			artifactInUS, artifactOutUS := entry.InUS, entry.OutUS
+			wireEntry.ArtifactInUS, wireEntry.ArtifactOutUS = &artifactInUS, &artifactOutUS
 		}
 		entries = append(entries, wireEntry)
 	}
@@ -455,6 +464,37 @@ func finalJobManifestWire(ctx context.Context, result *contract.GenerateResult, 
 		TimelineSHA256: strings.ToLower(strings.TrimSpace(manifest.TimelineSHA256)),
 		Asset:          &asset, Entries: entries, Stream: stream,
 	}, nil
+}
+
+// finalJobOverlaySceneTimelineShiftUS maps an overlay's original scene-local
+// placement onto the expanded final-job timeline. Coda scenes are inserted
+// after narration scenes in the audio projection; every later scene moves by
+// the cumulative coda duration while its already-rendered overlay frames stay
+// at their original artifact offsets.
+func finalJobOverlaySceneTimelineShiftUS(result *contract.GenerateResult, sceneID string) int64 {
+	if result == nil || result.CanonicalTimeline == nil || strings.TrimSpace(sceneID) == "" {
+		return 0
+	}
+	var originalStartUS int64
+	foundOriginal := false
+	for _, scene := range result.ResolvedScenes {
+		if strings.TrimSpace(scene.ID) == strings.TrimSpace(sceneID) {
+			originalStartUS, foundOriginal = scene.TimelineStartUS, true
+			break
+		}
+	}
+	if !foundOriginal {
+		return 0
+	}
+	for _, segment := range result.CanonicalTimeline.Segments {
+		if strings.TrimSpace(segment.ID) == strings.TrimSpace(sceneID) {
+			if shift := segment.TimelineStartUS - originalStartUS; shift > 0 {
+				return shift
+			}
+			return 0
+		}
+	}
+	return 0
 }
 
 // FinalJobDedicatedOverlayRows builds the independent replace rows for the
@@ -515,6 +555,17 @@ func finalJobDedicatedOverlayRowsTyped(ctx context.Context, result *contract.Gen
 		assetRef, refErr := finalJobRenderArtifactRef(ctx, &artifact)
 		if refErr != nil || len(sha) != 64 {
 			return nil, fmt.Errorf("final_job overlay %q is not a certified downloadable artifact: %w", id, refErr)
+		}
+		if shiftUS := finalJobOverlaySceneTimelineShiftUS(result, item.SceneID); shiftUS > 0 {
+			if item.DurationUS > 0 {
+				item.StartUS += shiftUS
+				item.StartMs = item.StartUS / 1000
+				item.EndMs = (item.StartUS + item.DurationUS + 999) / 1000
+			} else {
+				shiftMS := (shiftUS + 999) / 1000
+				item.StartMs += shiftMS
+				item.EndMs += shiftMS
+			}
 		}
 		StartUS, EndUS := item.StartUSValue(), item.EndUSValue()
 		startFrame := (StartUS*int64(fpsNum) + frameDenominator - 1) / frameDenominator
