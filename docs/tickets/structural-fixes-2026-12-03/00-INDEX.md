@@ -10,6 +10,11 @@
 > dettaglio puntuale, i comandi eseguiti e i criteri che richiedono Master 51 o
 > un job live sono in
 > [`09-IMPLEMENTATION-STATUS-2026-12-03.md`](./09-IMPLEMENTATION-STATUS-2026-12-03.md).
+>
+> **Aggiornamento live (2026-12-08):** il ticket 01 ha una run reale con
+> `encode=0` e 61/61 segmenti dalla lane copy
+> (`job_1796760179697284029_6a086c6e`, output 718 MB su Drive); restano
+> `split_prepare_ms` e la verifica frame-by-frame.
 
 ## 1. Sintesi dei Problemi e Impatto Misurato
 

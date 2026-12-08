@@ -148,6 +148,14 @@ finale e richiede un confronto byte/loudness.
   un valore malformato o oltre 60 s torna al default invece di spegnere il gate.
 - Il probe usa la voce del batch e un prefisso del testo reale (max 12 parole),
   così il gate lingua ascolta la lingua che il run parlerà davvero.
+- Cablaggio: `ProcessVoiceoverItemUseCase.ProbeTTSProvider` sintetizza in una
+  directory temporanea (rimossa a fine probe) e `RunVoiceoverSceneFanout` lo
+  invoca una sola volta prima di eseguire qualunque scena; su errore nessuna
+  scena parte e tutte ricevono `PROVIDER_UNAVAILABLE`.
+- Con il budget di default 30 s, il criterio «provider bloccato → fallisce entro
+  60 s» è certificato a livello unitario dal test con executor che fallisce
+  subito (0 esecuzioni di scena); la prova con Remy reale bloccato resta
+  esterna al repository.
 - Test: `go test ./internal/capabilities/scripts/adapters/processor/voiceover/
   -run TestSceneFanoutProbe -count=1` e `go test
   ./internal/capabilities/voiceover/service/ -count=1`.

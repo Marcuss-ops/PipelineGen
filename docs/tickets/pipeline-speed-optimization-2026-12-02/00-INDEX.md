@@ -50,7 +50,7 @@ Analisi su **25 job `script.generate` SUCCEEDED** e **35 job FAILED/CANCELLED** 
 | 07 | [07-OVERLAY-GPU-SERIALIZATION-AND-IMAGE-CLIP-OVERHEAD.md](./07-OVERLAY-GPU-SERIALIZATION-AND-IMAGE-CLIP-OVERHEAD.md) | **P1** | **-100s / -180s** (`gpu_lanes: 2`, batching, offload `image_overlay` semplici) | APERTO |
 | 08 | [08-AUDIO-COMPILE-VOICEOVER-ONLY-BGM-AND-FIFO-OVERHEAD.md](./08-AUDIO-COMPILE-VOICEOVER-ONLY-BGM-AND-FIFO-OVERHEAD.md) | **P1** | **-13s/−45s** (BGM soppressa su `voiceover_only` + single-pass lineare; `mix_ms = 0`) | COMMITTATO E DISTRIBUITO (Go `22ee66ac2`, BrainRust `1a590d9`; Producer + `pipelinegen-muscles` ricostruiti, 19m10s → **6,9 s** con 16 finestre parallele, 167×; `≤8 s` raggiunto); resta la verifica live su un job Totti |
 | 09 | [09-BACKGROUND-JOB-CONTENTION-AND-IDLE-SWEEPERS.md](./09-BACKGROUND-JOB-CONTENTION-AND-IDLE-SWEEPERS.md) | **P2** | Elimina contesa Ollama/CPU da `asset.text.materialize` e sweeper VLM a vuoto | PASSO 3 NEL CODICE (sweeper VLM gated su `vlm.enabled`, con test); restano priorità job e dedup `system.cleanup` |
-| 10 | [10-STRICT-EDITORIAL-GATE-LATE-FAILURES-AND-RETRY-WASTE.md](./10-STRICT-EDITORIAL-GATE-LATE-FAILURES-AND-RETRY-WASTE.md) | **P2** | Abbatte il **58% di failure rate** (`max_gap` / `maps` gate dopo 3–8 min) | APERTO |
+| 10 | [10-STRICT-EDITORIAL-GATE-LATE-FAILURES-AND-RETRY-WASTE.md](./10-STRICT-EDITORIAL-GATE-LATE-FAILURES-AND-RETRY-WASTE.md) | **P2** | Abbatte il **58% di failure rate** (`max_gap` / `maps` gate dopo 3–8 min) | PARZIALE — `repair_then_warn` committato (`2ef6a2fe5`), cablato end-to-end e documentato nello schema payload; restano first-attempt pass rate e adozione su un batch live |
 
 ---
 

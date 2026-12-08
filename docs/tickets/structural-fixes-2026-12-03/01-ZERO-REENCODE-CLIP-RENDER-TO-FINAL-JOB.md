@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-03
 **Priorità:** **P0** — principale spreco CPU e wall-clock sui job `final_job: true`
-**Stato:** PARZIALE — lato PipelineGen implementato e coperto da test; resta la certificazione live su Master 51 (vedi [09-IMPLEMENTATION-STATUS-2026-12-03.md](./09-IMPLEMENTATION-STATUS-2026-12-03.md))
+**Stato:** PARZIALE (2026-12-08) — lato PipelineGen implementato e coperto da test; la run live `job_1796760179697284029_6a086c6e` certifica `encode=0` e 61/61 segmenti dalla lane copy su final job remoto (Worker 57), con output reale su Drive. Restano la misura di `split_prepare_ms` (non emessa da quella run) e la verifica frame-by-frame del video assemblato. Vedi [09-IMPLEMENTATION-STATUS-2026-12-03.md](./09-IMPLEMENTATION-STATUS-2026-12-03.md)
 **Repository coinvolti:** `refactored/` (PipelineGen), `RenderingGen/`, `Chronon3d/`
 **Impatto misurato:** **-5m / -9m 11s di wall-clock** per job longform (`split_prepare_ms`), **-16m 33s di CPU `libx264`**, eliminazione del doppio upload su ObjectStore (~200–400 MB/job) e dei **6,9 GB** di cache duplicata in `data/final-job-fragments`.
 
@@ -102,3 +102,24 @@ Cosa resta fuori da questo repository: RenderingGen deve mappare `duration_ms` s
    - `segment_prep.reused + segment_prep.copied + segment_prep.derived == segments`.
    - `split_prepare_ms` scende da **`312s–551s`** a **`< 5s`**.
    - Il video finale assemblato su Master 51 passa `ffprobe` completo e decode frame-by-frame senza flash o errori di decodifica alle giunzioni.
+
+## 6. Evidenza live 2026-12-08
+
+Job `job_1796760179697284029_6a086c6e` (`script.generate`, 6 scene, asset reali
+Albano/Romina), SUCCEEDED in 210,9 s; final job remoto
+`job_d599c4af900f77da` su Worker 57:
+
+| Campo | Valore |
+|---|---|
+| `timing.worker.encode_ms` | **0** |
+| `timing.worker.frames` | **0** |
+| `timing.segment_prep.segments` | 61 |
+| `timing.segment_prep.cached` | **61** |
+| `timing.segment_prep.windows[*].path` | `cache` su tutte le finestre |
+| output | 718.243.063 B, SHA `abdd8eb7…3a81`, Drive `1cPFkKlY…OUYh`, `delivery_status=SUCCEEDED` |
+
+Criteri coperti: `segment_prep.encode == 0` e nessuna finestra ricodificata
+(61/61 dalla lane copy). Limiti onesti: tutte le finestre erano già in cache
+(`cached=61`), quindi resta non certificata la copia **a freddo**; la run non
+emette `split_prepare_ms`, che quindi non è misurabile da questo job; la
+verifica frame-by-frame del file Drive non è stata eseguita.

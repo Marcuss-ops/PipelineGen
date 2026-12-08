@@ -1074,9 +1074,12 @@ The gate report includes `visual_moments_per_scene`, and `strict` policy refuses
 the render if any scene is below the requested minimum. Zero or omission leaves
 the density criterion disabled for jobs without a per-scene target.
 
-`editorial_gate_policy` accepts `warn` or `strict` for the job. `strict` upgrades
-the server's warning policy; `warn` cannot weaken a server-side strict policy.
-Invalid values fail closed as strict.
+`editorial_gate_policy` accepts `warn`, `strict`, or `repair_then_warn` for the
+job. `strict` and `repair_then_warn` upgrade the server's warning policy;
+`repair_then_warn` runs the same deterministic gap repair as `strict` but
+publishes the residual violations instead of aborting the render. A per-job
+value can never weaken an operator-enforced `strict` policy. Invalid values fail
+closed as strict.
 
 `max_overlays_per_scene` caps selected overlay items in each scene before
 composition. For example, `2` retains at most two items per scene. Nearby
