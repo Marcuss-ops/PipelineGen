@@ -24,7 +24,7 @@ func protectedFixedTimeline() CanonicalTimeline {
 		DurationUS: 10_000_000,
 		Segments: []TimelineSegment{
 			{
-				ID: "intro", Index: 0, TimelineStartUS: 0, DurationUS: 3_000_000,
+				ID: "intro", Index: 0, TimelineStartUS: 0, DurationUS: 3_000_000, FixedMedia: true,
 				AudioIntents: []AudioIntent{
 					{Mode: AudioVoiceover, VoiceoverAssetID: "fixed-vo-forbidden", SourceDurationUS: 3_000_000, TimelineDurationUS: 3_000_000},
 					{Mode: AudioClip, ClipAssetID: "intro-clip", SourceDurationUS: 3_000_000, TimelineDurationUS: 3_000_000, UseOriginalAudio: true, ProtectedOriginalAudio: true},

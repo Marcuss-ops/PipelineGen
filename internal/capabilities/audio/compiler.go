@@ -53,7 +53,7 @@ func compilePlan(t CanonicalTimeline, profile CanonicalAudioProfile, bgm, sfx []
 	}
 	for _, s := range t.Segments {
 		intents := s.EffectiveAudioIntents()
-		fixedMedia := hasProtectedOriginalAudio(intents)
+		fixedMedia := s.FixedMedia
 		for i, intent := range intents {
 			// A protected fixed-media scene is authoritative: an accidental
 			// generated voiceover intent must not reach the plan.
@@ -121,14 +121,6 @@ func compilePlan(t CanonicalTimeline, profile CanonicalAudioProfile, bgm, sfx []
 	return p, nil
 }
 
-// applyMixPolicy mutates the compiled plan in place to honour its recorded
-// mix policy. It runs after all primary and layer events are materialized so
-// it can see whether a voiceover is actually present before ducking the clip.
-type audioWindow struct {
-	start int64
-	end   int64
-}
-
 func hasProtectedOriginalAudio(intents []AudioIntent) bool {
 	for _, intent := range intents {
 		if intent.ProtectedOriginalAudio {
@@ -138,10 +130,18 @@ func hasProtectedOriginalAudio(intents []AudioIntent) bool {
 	return false
 }
 
+// applyMixPolicy mutates the compiled plan in place to honour its recorded
+// mix policy. It runs after all primary and layer events are materialized so
+// it can see whether a voiceover is actually present before ducking the clip.
+type audioWindow struct {
+	start int64
+	end   int64
+}
+
 func protectedAudioWindows(t CanonicalTimeline) []audioWindow {
 	var out []audioWindow
 	for _, segment := range t.Segments {
-		if !hasProtectedOriginalAudio(segment.EffectiveAudioIntents()) {
+		if !segment.FixedMedia {
 			continue
 		}
 		out = append(out, audioWindow{start: segment.TimelineStartUS, end: segment.TimelineStartUS + segment.DurationUS})
