@@ -53,8 +53,9 @@ func compileDucking(t *testing.T, timeline audio.CanonicalTimeline, bgm []audio.
 // TestCompileBGMDucking_PlanExample pins the plan's ducking contract: BGM
 // covering the whole video, voiceover speaking 0-8s → one entry lowering
 // the bgm track to six dB below its own bed (120ms attack, 350ms release)
-// while speech is present. A quieter requested duck level is clamped to the
-// per-layer six-dB floor instead of a global loudness floor.
+// while speech is present. An explicitly requested deeper duck survives
+// compilation: the six-dB reduction is only the default, and the result may
+// never be louder than the layer's own gain.
 func TestCompileBGMDucking_PlanExample(t *testing.T) {
 	out := compileDucking(t, duckTimeline(), []audio.ResolvedBGM{{
 		AssetID:            "bgm_01",
@@ -71,7 +72,7 @@ func TestCompileBGMDucking_PlanExample(t *testing.T) {
 		TriggerTrackID: "voiceover",
 		StartUS:        0,
 		EndUS:          8_000_000, // speech ends at min(window 10s, certified 8s)
-		GainDB:         -28,
+		GainDB:         -30,
 		AttackUS:       120_000,
 		ReleaseUS:      350_000,
 	}}

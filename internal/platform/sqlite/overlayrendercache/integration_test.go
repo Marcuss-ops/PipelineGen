@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/overlayrendercache"
 	migration "github.com/Marcuss-ops/PipelineGen/migrations/sqlite"
 	_ "github.com/mattn/go-sqlite3"
@@ -104,6 +105,8 @@ func TestConsecutiveRunsReuseTheRealSQLiteCache(t *testing.T) {
 	client := &countingQueueClient{artifact: scriptgen.RenderArtifact{
 		ID: "render-job", URL: "https://store.example/objects/" + integrationArtifactSHA,
 		SHA256: integrationArtifactSHA, SizeBytes: 4096, RenderMS: 900, EncodeMS: 200,
+		// The store accepts only artifacts certified for the cache lane.
+		ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
 	}}
 	ctx := context.Background()
 
@@ -176,6 +179,7 @@ func TestKillSwitchBypassesTheRealSQLiteCache(t *testing.T) {
 	client := &countingQueueClient{artifact: scriptgen.RenderArtifact{
 		URL:    "https://store.example/objects/" + integrationArtifactSHA,
 		SHA256: integrationArtifactSHA, SizeBytes: 4096,
+		ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
 	}}
 	ctx := context.Background()
 	plan := integrationPlan("CIAO MONDO")

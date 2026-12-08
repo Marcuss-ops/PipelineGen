@@ -30,8 +30,11 @@ func TestPromoteVisualSlotsMaterializesManualIntro(t *testing.T) {
 	if item.Intro.Playback.SourceInMS != 1000 || item.Intro.Playback.SourceOutMS != 4000 {
 		t.Fatalf("intro playback = %+v, want the declared 1000..4000 window", item.Intro.Playback)
 	}
-	if item.Intro.Playback.AudioMode != scriptpkg.FixedPlaybackSilence {
-		t.Fatalf("intro audio mode = %q, want silence for ClipRender assets", item.Intro.Playback.AudioMode)
+	// ClipRender outputs resolve their audio through the same canonical
+	// materializer as other clips, including the content-addressed fallback
+	// (commit 999c31416), so the slot keeps its source audio.
+	if item.Intro.Playback.AudioMode != scriptpkg.FixedPlaybackOriginalClip {
+		t.Fatalf("intro audio mode = %q, want the source clip audio", item.Intro.Playback.AudioMode)
 	}
 	if item.MediaPlan.Intro != nil {
 		t.Fatal("media_plan.intro survived promotion; the final job would see an unmaterialized slot")

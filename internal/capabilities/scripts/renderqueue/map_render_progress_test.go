@@ -2,6 +2,7 @@ package renderqueue
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -96,11 +97,16 @@ func TestExecuteMapRendererTimeoutKillsProcessGroup(t *testing.T) {
 	deadline := time.Now().Add(2 * time.Second)
 	for time.Now().Before(deadline) {
 		stat, statErr := os.ReadFile(filepath.Join("/proc", strconv.Itoa(childPID), "stat"))
-		if os.IsNotExist(statErr) || (statErr == nil && processState(stat) == 'Z') {
-			return
-		}
-		if statErr != nil && !os.IsNotExist(statErr) {
+		if statErr != nil {
+			// ENOENT is the normal case; some kernels answer ESRCH once the
+			// process is gone. Both mean the child did not survive.
+			if os.IsNotExist(statErr) || errors.Is(statErr, syscall.ESRCH) {
+				return
+			}
 			t.Fatalf("inspect renderer child: %v", statErr)
+		}
+		if processState(stat) == 'Z' {
+			return
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
