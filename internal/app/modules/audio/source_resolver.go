@@ -323,7 +323,7 @@ func (r *AudioAssetSourceAdapter) ResolveClipAudioAsset(ctx context.Context, ass
 	result, err := r.canonical.Materialize(ctx, drivepkg.MaterializeRequest{
 		AssetID:        assetID,
 		DriveFileID:    a.DriveFileID(),
-		ExpectedSHA256: a.Sha256(),
+		ExpectedSHA256: a.BinarySHA256(),
 		Extension:      ext,
 		RegisteredPath: strings.TrimSpace(a.LocalPath()),
 	})
