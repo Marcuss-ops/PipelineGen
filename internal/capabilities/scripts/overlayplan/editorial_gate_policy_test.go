@@ -26,4 +26,25 @@ func TestEditorialGatePolicyJobOverrideAndServerFallback(t *testing.T) {
 	if got := editorialGatePolicy("warn"); got != editorialgate.PolicyStrict {
 		t.Fatalf("warn job override weakened server strict policy to %q", got)
 	}
+
+	// repair_then_warn is a real policy: a request may strengthen warn to it,
+	// and it may not weaken an operator-enforced strict policy.
+	t.Setenv("PIPELINEGEN_EDITORIAL_GATE_POLICY", editorialgate.PolicyWarn)
+	if got := editorialGatePolicy(editorialgate.PolicyRepairThenWarn); got != editorialgate.PolicyRepairThenWarn {
+		t.Fatalf("repair job override = %q, want %q", got, editorialgate.PolicyRepairThenWarn)
+	}
+	t.Setenv("PIPELINEGEN_EDITORIAL_GATE_POLICY", editorialgate.PolicyRepairThenWarn)
+	if got := editorialGatePolicy(""); got != editorialgate.PolicyRepairThenWarn {
+		t.Fatalf("server repair fallback = %q, want %q", got, editorialgate.PolicyRepairThenWarn)
+	}
+	if got := editorialGatePolicy("warn"); got != editorialgate.PolicyRepairThenWarn {
+		t.Fatalf("warn job override weakened server repair policy to %q", got)
+	}
+	if got := editorialGatePolicy("strict"); got != editorialgate.PolicyStrict {
+		t.Fatalf("strict job override = %q, want strict", got)
+	}
+	t.Setenv("PIPELINEGEN_EDITORIAL_GATE_POLICY", editorialgate.PolicyStrict)
+	if got := editorialGatePolicy(editorialgate.PolicyRepairThenWarn); got != editorialgate.PolicyStrict {
+		t.Fatalf("repair job override weakened server strict policy to %q", got)
+	}
 }

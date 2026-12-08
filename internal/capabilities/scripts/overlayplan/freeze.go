@@ -108,7 +108,10 @@ func CompileResultOverlayPlan(ctx context.Context, result *contract.GenerateResu
 		// real error and fails closed.
 		gateConfig := editorialGateConfig(result, language, canvas, plan)
 		var repair GapRepairReport
-		if gateConfig.Policy == editorialgate.PolicyStrict {
+		// Both strict and repair_then_warn get one deterministic repair attempt.
+		// The difference is what happens to the residual: strict refuses the
+		// render, repair_then_warn publishes the report and continues.
+		if gateConfig.Policy != editorialgate.PolicyWarn {
 			repaired, repairErr := RepairOverlayPlanGaps(result, plan, language, gateConfig.MaxGapMS)
 			if repairErr != nil {
 				overlaystatus.Update(planID, func(status *overlaystatus.Status) {
@@ -197,30 +200,36 @@ func CompileResultOverlayPlan(ctx context.Context, result *contract.GenerateResu
 func editorialGatePolicy(override string) string {
 	serverPolicy := editorialgate.PolicyWarn
 	for _, key := range []string{"PIPELINEGEN_EDITORIAL_GATE_POLICY", "VELOX_EDITORIAL_GATE_POLICY"} {
-		if value := strings.ToLower(strings.TrimSpace(os.Getenv(key))); value != "" {
-			serverPolicy = value
+		if value := strings.TrimSpace(os.Getenv(key)); value != "" {
+			if normalized := editorialgate.NormalizePolicy(value); normalized != "" {
+				serverPolicy = normalized
+			}
 			break
 		}
 	}
-	if serverPolicy != editorialgate.PolicyWarn && serverPolicy != editorialgate.PolicyStrict {
-		serverPolicy = editorialgate.PolicyWarn
-	}
 
 	switch strings.ToLower(strings.TrimSpace(override)) {
-	case editorialgate.PolicyStrict:
-		return editorialgate.PolicyStrict
-	case editorialgate.PolicyWarn:
-		// A request can strengthen warn to strict, but cannot weaken an
-		// operator-enforced strict policy.
-		return serverPolicy
 	case "":
 		// Fall back to the operator policy configured for this server.
+		return serverPolicy
+	case editorialgate.PolicyStrict:
+		return editorialgate.PolicyStrict
+	case editorialgate.PolicyRepairThenWarn:
+		// A request can strengthen warn to repair, but cannot weaken an
+		// operator-enforced strict policy.
+		if serverPolicy == editorialgate.PolicyStrict {
+			return editorialgate.PolicyStrict
+		}
+		return editorialgate.PolicyRepairThenWarn
+	case editorialgate.PolicyWarn:
+		// A request can strengthen warn to strict or repair, but cannot weaken
+		// an operator-enforced policy.
+		return serverPolicy
 	default:
 		// Invalid per-job values fail closed as strict. The invalid value is
 		// reported in the gate result detail so it cannot silently weaken QA.
 		return editorialgate.PolicyStrict
 	}
-	return serverPolicy
 }
 
 // editorialGateConfig gathers the certified facts the gate measures. Source

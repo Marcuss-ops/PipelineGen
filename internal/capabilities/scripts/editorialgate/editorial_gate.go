@@ -23,8 +23,9 @@ import (
 // Gate policies. Warn is the compatibility default: the run keeps rendering and
 // the persisted report explains what would fail. Strict refuses the render.
 const (
-	PolicyWarn   = "warn"
-	PolicyStrict = "strict"
+	PolicyWarn           = "warn"
+	PolicyStrict         = "strict"
+	PolicyRepairThenWarn = "repair_then_warn"
 )
 
 // SchemaVersion is the wire version of the persisted report.
@@ -115,15 +116,33 @@ func (r Report) OK() bool { return r.Status == StatusPass }
 // the policy is strict. A warn report is always enforced as a no-op: the report
 // itself is the warning.
 func (r Report) Enforce() error {
+	// Only strict fails the run. Warn publishes the report and continues;
+	// repair_then_warn runs the deterministic repair and then behaves like
+	// warn for whatever the repair could not close.
 	if r.OK() || r.Policy != PolicyStrict {
 		return nil
 	}
 	return fmt.Errorf("%w: %s", ErrEditorialQualityGate, strings.Join(r.Violations, "; "))
 }
 
+// NormalizePolicy maps a configured value onto the accepted policies. Unknown
+// values return the empty string so the caller owns the fallback (the gate's
+// config defaults to warn; a per-job override fails closed as strict).
+func NormalizePolicy(value string) string {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case PolicyWarn:
+		return PolicyWarn
+	case PolicyStrict:
+		return PolicyStrict
+	case PolicyRepairThenWarn:
+		return PolicyRepairThenWarn
+	}
+	return ""
+}
+
 func (cfg Config) normalized() Config {
-	policy := strings.ToLower(strings.TrimSpace(cfg.Policy))
-	if policy != PolicyStrict {
+	policy := NormalizePolicy(cfg.Policy)
+	if policy == "" {
 		policy = PolicyWarn
 	}
 	cfg.Policy = policy
