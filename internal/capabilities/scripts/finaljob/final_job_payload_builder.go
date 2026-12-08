@@ -13,6 +13,7 @@ import (
 	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
+	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 )
 
 // finalJobSceneBuilder owns one pass over the canonical timeline. It keeps the
@@ -570,6 +571,15 @@ func (b *finalJobSceneBuilder) stockPoolAsset(id string) (map[string]any, int64,
 	visibleMS := durationMS - 200
 	if visibleMS > finalJobPoolChunkMS {
 		visibleMS = finalJobPoolChunkMS
+	}
+	// A positive millisecond window can still contain no complete output
+	// frame (for example, a 20 ms tail after the safety margin). Skip that pool
+	// entry before plan compilation; the caller will try the next certified
+	// file instead of handing the Master a source window it cannot packet-copy.
+	delivery := finalJobPlanDelivery()
+	minFrameUS := kerneljob.FrameDurationUSAtFPS(1, int64(delivery.FPS.Num), int64(delivery.FPS.Den))
+	if visibleMS*1000 < minFrameUS {
+		visibleMS = 0
 	}
 	// Same rule as post_segments: a bound stock window is a placement, never a
 	// mutation of the asset's physical duration.
