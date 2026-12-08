@@ -44,7 +44,9 @@ package voiceover
 import (
 	"context"
 	"fmt"
+	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -111,6 +113,64 @@ type SceneOutcome struct {
 	Timing *voiceoversvc.VoiceoverTimingResult
 }
 
+// VoiceoverProviderProbe is the optional port a per-item executor implements
+// when it can prove the TTS provider is reachable before the fanout commits N
+// scenes to it. An executor that does not implement it is never probed, so
+// existing callers and test doubles keep their behaviour unchanged.
+type VoiceoverProviderProbe interface {
+	ProbeTTSProvider(ctx context.Context, language, voice, text string) error
+}
+
+// sceneFanoutProbeBudget reads VELOX_VOICEOVER_TTS_PROBE_TIMEOUT_SEC. The probe
+// exists to turn a blocked provider into a fast, explicit failure instead of a
+// full fanout of 300 s timeouts. Zero disables it for a provider incident;
+// malformed values keep the conservative default rather than silently
+// disabling a safety gate.
+func sceneFanoutProbeBudget() (time.Duration, bool) {
+	const fallback = 30 * time.Second
+	raw := strings.TrimSpace(os.Getenv("VELOX_VOICEOVER_TTS_PROBE_TIMEOUT_SEC"))
+	if raw == "" {
+		return fallback, true
+	}
+	seconds, err := strconv.Atoi(raw)
+	if err != nil || seconds < 0 || seconds > 60 {
+		return fallback, true
+	}
+	if seconds == 0 {
+		return 0, false
+	}
+	return time.Duration(seconds) * time.Second, true
+}
+
+// sceneFanoutProbeText is the longest scene prefix, sanitized exactly as the
+// fanout will speak it. Using real text keeps the language gate honest: a fixed
+// probe string in another language would be refused for the wrong reason.
+func sceneFanoutProbeText(items []VoiceoverSceneInput) string {
+	for _, index := range voiceoverLaunchOrder(items) {
+		text := strings.TrimSpace(scriptpkg.SanitizeForSpeech(items[index].Text))
+		if text == "" {
+			continue
+		}
+		words := strings.Fields(text)
+		if len(words) > 12 {
+			words = words[:12]
+		}
+		return strings.Join(words, " ")
+	}
+	return ""
+}
+
+// failedSceneOutcomes marks every scene failed without executing any of them.
+// It preserves input order, which is the processor's contract for attaching
+// outcomes back to scenes.
+func failedSceneOutcomes(items []VoiceoverSceneInput, err error) []*SceneOutcome {
+	outcomes := make([]*SceneOutcome, len(items))
+	for index, item := range items {
+		outcomes[index] = &SceneOutcome{SceneIndex: item.SceneIndex, Status: "failed", Error: err.Error()}
+	}
+	return outcomes
+}
+
 // RunVoiceoverSceneFanout fans out a slice of VoiceoverSceneInput to
 // the canonical voiceoversvc.VoiceoverItemExecutor port with bounded
 // concurrency, returning one *SceneOutcome per input (in the SAME
@@ -151,6 +211,23 @@ func RunVoiceoverSceneFanout(ctx context.Context, executor voiceoversvc.Voiceove
 		concurrency = 1
 	}
 	requestID := resolveSceneFanoutRequestID(ctx)
+
+	// Probe the provider ONCE before the fanout. Six scenes discovering the same
+	// blocked provider in parallel cost the full timeout to learn one fact; a
+	// short prefix synthesis turns that into a bounded, explicit failure. The
+	// probe is optional so an executor that cannot probe keeps its old contract.
+	if probe, ok := executor.(VoiceoverProviderProbe); ok {
+		if budget, enabled := sceneFanoutProbeBudget(); enabled {
+			if text := sceneFanoutProbeText(items); text != "" {
+				probeCtx, cancel := context.WithTimeout(ctx, budget)
+				probeErr := probe.ProbeTTSProvider(probeCtx, language, items[voiceoverLaunchOrder(items)[0]].Voice, text)
+				cancel()
+				if probeErr != nil {
+					return failedSceneOutcomes(items, fmt.Errorf("PROVIDER_UNAVAILABLE: voiceover TTS preflight probe failed: %w", probeErr))
+				}
+			}
+		}
+	}
 
 	// P7a (anti-muda): launch longest-text-first (LPT — same pattern as
 	// the localization clip fan-out). TTS cost scales with text length,

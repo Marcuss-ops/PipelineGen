@@ -41,6 +41,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
+	"strings"
 
 	"go.uber.org/zap"
 
@@ -458,6 +460,36 @@ func buildProcessSegmentCommand(
 		// Per-item path (child pipeline): no old-row swap context.
 		// ShouldSwap stays false (no cleanup event).
 	}
+}
+
+// ProbeTTSProvider proves the provider is reachable before a scene fanout
+// commits every scene to it. The probe speaks a short prefix of the real scene
+// text with the real voice: the language gate must hear the language the run
+// will speak, and a fixed foreign-language string would be rejected for the
+// wrong reason. The synthesized audio is discarded.
+func (u *ProcessVoiceoverItemUseCase) ProbeTTSProvider(ctx context.Context, language, voice, text string) error {
+	if u == nil || u.deps.Pipeline.TTSProvider == nil {
+		return fmt.Errorf("voiceover TTS provider is not wired")
+	}
+	text = strings.TrimSpace(text)
+	if text == "" {
+		return nil
+	}
+	dir, err := os.MkdirTemp("", "velox-tts-probe-")
+	if err != nil {
+		return fmt.Errorf("create TTS probe directory: %w", err)
+	}
+	defer func() { _ = os.RemoveAll(dir) }()
+	if _, err := u.deps.Pipeline.TTSProvider.Synthesize(ctx, TTSInput{
+		Text:      text,
+		Language:  Language(language),
+		Voice:     voice,
+		Filename:  "tts-provider-probe.mp3",
+		OutputDir: dir,
+	}); err != nil {
+		return fmt.Errorf("synthesize TTS probe: %w", err)
+	}
+	return nil
 }
 
 // Compile-time assertion (AGENTS.md Pattern 0): the production concrete
