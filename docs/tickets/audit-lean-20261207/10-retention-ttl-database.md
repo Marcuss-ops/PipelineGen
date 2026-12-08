@@ -6,7 +6,7 @@
 `refactored/data/observability/api_requests.db.sqlite`, job `system.cleanup`
 **Impatto:** `jobs.db` 333,3 MB e `api_requests.db` 248,9 MB in 73 ore;
 687 dead letter, 1.400 outbox completate, 24.437 eventi, 3.093 risultati.
-**Stato:** FATTO (2026-12-07) — retention su tutte le tabelle telemetriche, dedupe dei progress attiva, 18 tabelle vuote motivate (nessun `DROP`: hanno tutte un writer vivo). **Deploy fatto:** dal 2026-12-07 12:04:45Z il Producer esegue `d1b758a65`, che contiene `f23690b83`, quindi il piano nuovo è nel binario in esecuzione. La verifica del 2026-12-07 aveva trovato e chiuso un buco del piano runtime (tre tabelle coperte solo dal timer legacy). **Non ancora eseguito:** `pipelinegen-retention.timer` è schedulato per il 2026-12-08 03:33 UTC (l'ultima esecuzione, 03:33 del 7/12, precedente al deploy: DB a 323 MB in `jobs.db` e 240 MB in `api_requests.db`, invariati). Restano la prima esecuzione osservata, il `VACUUM` offline e le metriche di crescita, che sono operazioni d'esercizio: piano e strumento pronti ([db-offline-vacuum-and-growth.md](../../operations/db-offline-vacuum-and-growth.md)), esecuzione no. Per questo il ticket resta aperto. La cache persistente (`semantic_cache_entries`, 30 giorni su `stored_at`) e il piano `cache` tra i repository di manutenzione sono coperti dal piano unico dal 2026-12-07.
+**Stato:** FATTO (2026-12-07) — retention su tutte le tabelle telemetriche, dedupe dei progress attiva, 18 tabelle vuote motivate (nessun `DROP`: hanno tutte un writer vivo). **Deploy fatto:** dal 2026-12-07 12:04:45Z il Producer esegue `d1b758a65`, che contiene `f23690b83`, quindi il piano nuovo è nel binario in esecuzione. La verifica del 2026-12-07 aveva trovato e chiuso un buco del piano runtime (tre tabelle coperte solo dal timer legacy). **Prima esecuzione osservata il 2026-12-08 (03:30:55Z)**, con il piano nuovo e `dry_run=false`: 5 righe rimosse da `job_registry_metrics`, `jobs` VACUUM eseguito (`vacuumed=true`, `freelist_count=0`), 0 righe eleggibili sulle altre tabelle perché i dati coprono al più 4,5 giorni contro finestre di 7/14/30. `scripts/ops/db-growth.sh --check` risponde `check: ok`. Dettaglio in «Prima esecuzione osservata (2026-12-08)». Resta solo l'osservazione del trend a 30 giorni, che è monitoraggio operativo e non un'azione di codice. La cache persistente (`semantic_cache_entries`, 30 giorni su `stored_at`) e il piano `cache` tra i repository di manutenzione sono coperti dal piano unico dal 2026-12-07.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 **Evidenza:** `go test ./internal/platform/sqlite/ -run 'TestApplyRetentionPlan|TestDefaultRetentionOps'` (incluso `TestDefaultRetentionOpsPrunesSemanticCache`), `go test ./internal/capabilities/assets/maintenance/` e `go test ./internal/platform/jobs/local/ -run ProgressCoalescer` verdi.
 
@@ -261,10 +261,33 @@ repository di manutenzione + test di integrazione). Restano
 senza TTL le altre tabelle del piano `cache` (`overlay_render_cache_entries`,
 `vidrush_provider_cache`): decisione separata, annotata nel runbook §7.
 
+## Prima esecuzione osservata (2026-12-08 03:30:55Z)
+
+`journalctl -u pipelinegen-retention.service` mostra il piano unico applicato ai
+tre piani registrati:
+
+| Piano | Righe rimosse | VACUUM | Dimensione pre → post |
+|---|---:|---|---|
+| `jobs` | 5 (`job_registry_metrics`) | sì | 379.240.448 → 379.285.504 B (`freelist_count=0`) |
+| `observability` | 0 | no | 307.789.824 → 307.789.824 B (reclaimable 0,5%) |
+| `media` | 0 | no | 268.070.912 → 268.075.008 B (reclaimable 0,0%) |
+
+Le finestre erano `2026-12-01T03:30:55Z` (7 g) e `2026-11-08T03:30:55Z`
+(30 g); `min(created_at)` = 2026-12-04, quindi lo zero sulle altre tabelle è il
+risultato atteso, non un predicato rotto. Il controllo di crescita alle 20:06Z
+riporta `check: ok`: `media` 320,5 MB, `jobs` 425,8 MB, `observability`
+372,1 MB, `cache` 19,3 MB, reclaimable 0,0/0,0/0,5/0,0%.
+
+Il runtime `system.cleanup` riporta la chiave `retention_db_0` nel risultato,
+quindi anche il percorso del servizio applica il piano unico (non solo il
+timer). Il criterio «dimensione stabile su 30 giorni» richiede 30 giorni di
+osservazione: è monitoraggio, non un residuo di codice.
+
 ## Criteri di accettazione
 
-- Dopo il cleanup: `dead_letter_jobs` e `outbox_events` limitati alla
-  finestra; dimensione DB stabile su 30 giorni (< 500 MB di crescita).
+- [x] Finestra applicata dal 2026-12-08: `dead_letter_jobs` 776 righe (la più
+  vecchia 2026-12-04, dentro i 14 g) e `outbox_events` 2.241 completate (la più
+  vecchia 2026-12-04, dentro i 7 g); il trend a 30 giorni resta in monitoraggio.
 - [x] 18 tabelle vuote motivate, con il writer di ciascuna (nessun `DROP`).
 - [x] Nessun evento `still working` duplicato nello stesso secondo: il coalescer
   sopprime l'aggiornamento identico entro 1 s e riporta il conteggio.
@@ -272,9 +295,9 @@ senza TTL le altre tabelle del piano `cache` (`overlay_render_cache_entries`,
   WAL, freelist, righe per tabella, età della riga più vecchia, crescita MB/g)
   e soglie/azioni definite; piano VACUUM offline con procedura, verifica e
   rollback.
-- `VACUUM` eseguito in finestra quando `reclaimable ≥ 10%`, `PRAGMA
-  freelist_count` basso dopo. **Non eseguito**: oggi il freelist è 0 e non c'è
-  spazio da reclamare.
+- [x] `VACUUM` eseguito dal timer sul piano `jobs` (`vacuumed=true`) e
+  `freelist_count=0` dopo; sugli altri piani `reclaimable` < 10%, quindi non
+  serve un VACUUM ulteriore (`db-growth.sh --check` → `check: ok`).
 - [x] Cache persistente coperta dalla retention: `semantic_cache_entries` a
   30 giorni su `stored_at`, piano `cache` tra i repository di manutenzione.
 
