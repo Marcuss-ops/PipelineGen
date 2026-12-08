@@ -171,7 +171,7 @@ func promoteFinalJobVisualSlots(env *scriptpkg.GenerationEnvelopeV2, item *scrip
 			ClipIDs: ids,
 			Title:   strings.TrimSpace(item.MediaPlan.Intro.Goal),
 			Playback: scriptpkg.FixedPlaybackPolicy{
-				AudioMode:   scriptpkg.FixedPlaybackOriginalClip,
+				AudioMode:   finalJobVisualSlotAudioMode(ids),
 				SourceInMS:  first.StartMs,
 				SourceOutMS: first.StartMs + first.DurationMs,
 			},
@@ -183,6 +183,22 @@ func promoteFinalJobVisualSlots(env *scriptpkg.GenerationEnvelopeV2, item *scrip
 	// ScriptParams.Segments makes source_text_verbatim treat visual cutaways as
 	// authored narration and fail when those synthetic segments have no text.
 	return nil
+}
+
+// ClipRender outputs are finalized video assets owned by the render store,
+// while clip-audio prefetch resolves registered originals from local/Drive.
+// Do not make intro audio compilation depend on a source that ClipRender does
+// not expose through the clip registry; the timeline BGM/SFX remain in charge.
+func finalJobVisualSlotAudioMode(ids []string) scriptpkg.FixedPlaybackAudioMode {
+	if len(ids) == 0 {
+		return scriptpkg.FixedPlaybackOriginalClip
+	}
+	for _, id := range ids {
+		if !strings.HasPrefix(strings.ToLower(strings.TrimSpace(id)), "cliprender_") {
+			return scriptpkg.FixedPlaybackOriginalClip
+		}
+	}
+	return scriptpkg.FixedPlaybackSilence
 }
 
 // normalizeBuilderItem validates the envelope shape and applies the input

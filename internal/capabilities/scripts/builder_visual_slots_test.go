@@ -18,20 +18,29 @@ func TestPromoteVisualSlotsMaterializesManualIntro(t *testing.T) {
 		MediaPlan: mediadomain.MediaPlanSpec{Intro: &mediadomain.VisualSlotPlan{
 			Mode:  mediadomain.VisualSelectionManual,
 			Goal:  "Cold open",
-			Clips: []mediadomain.VisualClip{manualClip("asset-intro", 1000, 3000)},
+			Clips: []mediadomain.VisualClip{manualClip("cliprender_intro", 1000, 3000)},
 		}},
 	}
 	if err := promoteFinalJobVisualSlots(env, item); err != nil {
 		t.Fatalf("promote: %v", err)
 	}
-	if item.Intro == nil || len(item.Intro.ClipIDs) != 1 || item.Intro.ClipIDs[0] != "asset-intro" {
-		t.Fatalf("intro = %+v, want a fixed scene carrying asset-intro", item.Intro)
+	if item.Intro == nil || len(item.Intro.ClipIDs) != 1 || item.Intro.ClipIDs[0] != "cliprender_intro" {
+		t.Fatalf("intro = %+v, want a fixed scene carrying the ClipRender intro", item.Intro)
 	}
 	if item.Intro.Playback.SourceInMS != 1000 || item.Intro.Playback.SourceOutMS != 4000 {
 		t.Fatalf("intro playback = %+v, want the declared 1000..4000 window", item.Intro.Playback)
 	}
+	if item.Intro.Playback.AudioMode != scriptpkg.FixedPlaybackSilence {
+		t.Fatalf("intro audio mode = %q, want silence for ClipRender assets", item.Intro.Playback.AudioMode)
+	}
 	if item.MediaPlan.Intro != nil {
 		t.Fatal("media_plan.intro survived promotion; the final job would see an unmaterialized slot")
+	}
+}
+
+func TestFinalJobVisualSlotAudioModeKeepsRegisteredClipAudio(t *testing.T) {
+	if got := finalJobVisualSlotAudioMode([]string{"drive-clip-id"}); got != scriptpkg.FixedPlaybackOriginalClip {
+		t.Fatalf("audio mode = %q, want original clip audio", got)
 	}
 }
 
