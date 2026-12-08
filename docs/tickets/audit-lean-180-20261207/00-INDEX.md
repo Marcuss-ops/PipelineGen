@@ -30,12 +30,12 @@ duplicati: sono elencati in fondo con il rimando.
 
 | # | Ticket | Priorità | Muda | Evidenza sintetica | Stato |
 |---|---|---|---|---|---|
-| 01 | [location_kind `objectstore` viola il CHECK](01-asset-location-kind-objectstore-viola-check.md) | **P0** | Difetti + Inventario | 176 commit falliti/run, ~113 s; 0 immagini nuove in catalogo dopo le 14:00 | FIX DISTRIBUITO — prova su run nuova pendente |
+| 01 | [location_kind `objectstore` viola il CHECK](01-asset-location-kind-objectstore-viola-check.md) | **P0** | Difetti + Inventario | 176 commit falliti/run, ~113 s; 0 immagini nuove in catalogo dopo le 14:00 | **CHIUSO** — 155 immagini, 524 eventi Drive, 0 CHECK |
 | 02 | [TTS 907 s per scena e secondo run intero](02-tts-timeout-per-tentativo-e-preflight-remy.md) | **P1** | Attese + Difetti | job `0e9c9ef5`: 15m07s persi + 300 s; job 32,6 min | APERTO |
-| 03 | [Run duplicate e failure non persistita](03-run-duplicati-e-failure-non-persistita.md) | **P1** | Difetti + Inventario | 266 run wrapper senza stage; 174 FAILED senza `finished_at`; `UNKNOWN_STAGE` | FIX DISTRIBUITO — kill-test e backfill pendenti |
+| 03 | [Run duplicate e failure non persistita](03-run-duplicati-e-failure-non-persistita.md) | **P1** | Difetti + Inventario | 266 run wrapper senza stage; 174 FAILED senza `finished_at`; `UNKNOWN_STAGE` | **CHIUSO** — 268 righe chiuse, fallimento live con `finished_at` |
 | 04 | [450 dead letter `asset.index` / 441 asset](04-indice-asset-dead-letter-search-text-vuoto.md) | **P1** | Difetti + Inventario | 155 asset ancora `DISCOVERED`; 217 immagini con `search_text` vuoto | **CHIUSO** — 0 dead letter, 0 immagini vuote, 0 immagini `DISCOVERED` |
 | 05 | [12.810 embedding di asset `DELETED`](05-embedding-asset-cancellati.md) | P2 | Inventario + Potenziale | 33,6% dell'indice ANN è su asset cancellati | **CHIUSO** — prune 12.810 vettori, join su `DELETED` = 0 |
-| 06 | [Fasi non misurate: `remote_final_job`, `scene_analysis`](06-fasi-non-misurate-remote-final-job-scene-analysis.md) | P2 | Potenziale + Attese | 12.198 s di handoff, 86% dei run senza operation; 92 s su 146 non attribuiti | FIX DISTRIBUITO — verifica live e `ollama/generate` pendenti |
+| 06 | [Fasi non misurate: `remote_final_job`, `scene_analysis`](06-fasi-non-misurate-remote-final-job-scene-analysis.md) | P2 | Potenziale + Attese | 12.198 s di handoff, 86% dei run senza operation; 92 s su 146 non attribuiti | **PARZIALE** — `remote_final_job` CHIUSO (5 op, 183%); `ollama/generate` aperto |
 | 07 | [482 file Drive ridondanti per content hash](07-duplicati-contenuto-libreria-immagini.md) | P3 | Trasporto + Inventario | 325 gruppi, 807 righe, 807 file Drive distinti | APERTO |
 
 ## Esecuzione del 2026-12-07 18:40–19:10 UTC
@@ -50,8 +50,25 @@ duplicati: sono elencati in fondo con il rimando.
 | Proiezione receipt final job (ticket 06) | 7 fasi misurabili → operation sotto `remote_final_job`; test verde |
 | Verifica ANN | ricerca `robot intelligenza artificiale` restituisce immagini `internet_images` riparate (score 0.815) |
 
-Prova live ancora mancante: una **run nuova** per i ticket 01, 03 e 06. Non è
-stata lanciata perché comporta chiamate provider e upload Drive esterni.
+## Prova live del 2026-12-07 19:10–19:30 UTC
+
+Due run reali sullo stesso payload a 6 scene, con il binario che contiene i fix
+(la seconda anche con `FailRun` che chiude `finished_at`):
+
+| Criterio | Misura | Ticket | Esito |
+|---|---|---|---|
+| `location_kind_check` su run nuove | **0** | 01 | ✅ |
+| immagini nuove in `media_assets` | **155** (`internet_images`) | 01 | ✅ |
+| eventi `image.drive_delivery.requested` | **524** (373 pending, 138 completed, 13 processing) | 01 | ✅ |
+| operation su `remote_final_job` | **5** su 123.944 ms di stage (183% nominale) | 06 | ✅ |
+| run terminale con `finished_at` | FAILED `ENQUEUE_FAILED` a 19:29:05.132 | 03 | ✅ |
+| righe terminali senza `finished_at` dopo backfill | **0** (268 chiuse) | 03 | ✅ |
+| `failed to persist run failure` / `UNKNOWN_STAGE` | **0 / 0** | 03 | ✅ |
+
+Le due run sono finite FAILED sul renderer remoto (`video.assemble.copy.v1`,
+`PACKET_COPY_FAILED` in `staging_copy_inputs`), dopo che il percorso immagini e
+l'outbox Drive avevano già scritto. Il rosso è dell'executor remoto, non dei fix
+verificati.
 
 ## Pareto dello spreco misurato (solo ciò che è misurato qui)
 

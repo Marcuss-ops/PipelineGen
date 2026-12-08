@@ -178,7 +178,15 @@ func (r *SQLiteRunRepository) FailRun(ctx context.Context, input runport.FailRun
 	if err != nil {
 		return err
 	}
-	_, err = r.db.ExecContext(ctx, `UPDATE run_observability SET status='FAILED',error_code=?,error=?,workflow_payload_json=?,updated_at=? WHERE run_id=?`, input.ErrorCode, input.ErrorMessage, string(body), formatTime(run.UpdatedAt), input.RunID)
+	// A TERMINAL failure closes the run: without finished_at the ledger kept
+	// 174 rows that looked "still running" (ticket audit-lean-180/03). A
+	// failure with a retry scheduled stays open, because the same run may be
+	// resumed and must not look complete.
+	var finishedAt any
+	if input.NextRetryAt == nil {
+		finishedAt = formatTime(run.UpdatedAt)
+	}
+	_, err = r.db.ExecContext(ctx, `UPDATE run_observability SET status='FAILED',error_code=?,error=?,workflow_payload_json=?,updated_at=?,finished_at=COALESCE(finished_at,?) WHERE run_id=?`, input.ErrorCode, input.ErrorMessage, string(body), formatTime(run.UpdatedAt), finishedAt, input.RunID)
 	return err
 }
 

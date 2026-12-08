@@ -191,15 +191,29 @@ Verifiche eseguite:
 - deploy: `bin/pipelinegen` ricostruito e installato, `systemctl restart pipelinegen`, unit **active**, `/health` risponde (PID 881429).
 - **prova PostgreSQL live in transazione con `ROLLBACK`**: con `location_kind='object_storage'` l'INSERT in `asset_locations` passa; con `'objectstore'` fallisce con `asset_locations_location_kind_check` (SQLSTATE 23514). Residuo in tabella dopo il rollback: **0** righe. È esattamente la coppia «valore prodotto dal fix / valore che violava il CHECK».
 
-Criteri ancora aperti (richiedono una run nuova):
+## Prova live (2026-12-07 19:12–19:29 UTC)
 
-- `grep -c location_kind_check` sulle observation di una run successiva al deploy = 0.
-- nuove righe `media_assets` immagine e almeno un evento `image.drive_delivery.requested` in outbox.
+Due run reali sullo stesso payload a 6 scene, dopo il deploy del fix:
 
-Non è stata lanciata una run di produzione: comporta chiamate ai provider e upload
-Drive esterni, quindi richiede un go-ahead esplicito.
+| Job | Finestra | Esito del job |
+|---|---|---|
+| `job_1796670757384889684_62f35900` | 19:12:37–19:18:45 | FAILED sul render remoto (`PACKET_COPY_FAILED`), **dopo** la fase immagini |
+| `job_1796671353456245246_0bd0502c` | 19:22:33–19:29:05 | FAILED sullo stesso executor remoto |
+
+Misure prese su PostgreSQL e sull'observability DB, con `created_at >= 19:10`:
+
+| Criterio | Misura | Esito |
+|---|---|---|
+| `location_kind_check` nelle operation | **0** | ✅ |
+| nuove righe `media_assets` immagine | **155** (tutte `source='internet_images'`) | ✅ |
+| eventi `image.drive_delivery.requested` | **524** (373 `pending`, 138 `completed`, 13 `processing`) | ✅ |
+
+Il fallimento finale è del renderer remoto (`video.assemble.copy.v1`: `PACKET_COPY_FAILED` in
+`staging_copy_inputs`), non del percorso di commit degli asset: le 155 immagini e i 524
+eventi Drive sono stati scritti prima. Il criterio «0 errori CHECK su run nuova» è
+soddisfatto; il job rosso non riapre il P0.
 
 ## Stato
 
-FIX DISTRIBUITO. Il difetto non può più raggiungere il CHECK (mapping + validazione
-fail-closed prima dell'adapter); la prova end-to-end resta da fare su una run nuova.
+**CHIUSO** — mapping canonico + validazione fail-closed, e prova end-to-end su due run
+nuove: 155 immagini catalogate, 524 eventi Drive, 0 violazioni del CHECK.

@@ -169,15 +169,45 @@ journalctl -u pipelinegen --since '10 min ago' | grep -c 'failed to persist run 
   `runner_lifecycle_test.go`; un repository wrapper registra `ctx.Err()` e
   verifica che `FailRun` riceva un ctx vivo. → **ok**.
 - distribuito con lo stesso riavvio del ticket 01 (18:52).
+- **secondo difetto trovato dalla prova live**: `SQLiteRunRepository.FailRun`
+  scriveva `status='FAILED'` ma **non** `finished_at`. Era questa la ragione
+  delle 174 righe FAILED «senza fine». Ora `FailRun` valorizza
+  `finished_at=COALESCE(finished_at, ?)` solo quando `NextRetryAt == nil`
+  (un fallimento con retry programmato resta aperto):
+  `internal/platform/sqlite/scripts/run_repository.go`.
+  Test: `TestFailRunClosesTerminalFailure` e `TestFailRunLeavesRetryOpen` in
+  `run_repository_failrun_test.go` → **ok**. Deploy 19:20 (PID 938580) e
+  ri-deploy 19:39 dopo che un rebuild da HEAD alle 19:30 aveva rimosso la
+  modifica non committata: `strings bin/pipelinegen | grep -c
+  'finished_at=COALESCE(finished_at,?)'` = **1**, PID 1022931.
 
-Criteri ancora aperti:
+## Prova live (2026-12-07 19:22–19:29 UTC)
 
-- kill-test su una run reale durante `voiceover`: una sola riga run con
-  `finished_at`, stage e codice, 0 `UNKNOWN_STAGE`.
-- backfill delle 174 run FAILED senza `finished_at` non eseguito: è una modifica
-  dati storici e va decisa a parte.
+Run reale `job_1796671353456245246_0bd0502c`, terminata FAILED sul renderer
+remoto (`PACKET_COPY_FAILED`), quindi un fallimento terminale vero:
+
+| Riga | Stato | `finished_at` | Codice |
+|---|---|---|---|
+| `run_b79c28fe-39ad-4c3a-a5a3-7ca934e309c2` (wrapper) | FAILED | **19:29:05.132** | `ENQUEUE_FAILED` |
+| `run_1796671353550241317_2dd3264a5cf8` (attempt) | FAILED | **19:29:05.853** | `error` |
+
+Misure:
+
+- `failed to persist run failure` nei log dal 19:10: **0**.
+- `UNKNOWN_STAGE` su run nuove: **0**.
+- `select count(*) ... where finished_at is null and status in ('FAILED','SUCCEEDED','ABANDONED')`
+  dopo il backfill: **0**.
+- Backfill eseguito su `data/observability/api_requests.db.sqlite`: **268 righe**
+  terminali senza `finished_at` (176 FAILED/ABANDONED + 92 SUCCEEDED) chiuse con
+  `finished_at = updated_at`, dopo aver verificato che nessuna avesse un job
+  ancora `RUNNING`/`QUEUED`.
+
+La doppia riga per job resta: è il contratto attuale (riga di submission + riga
+dell'observability recorder), documentato nei Rischi e non unificato in questo
+intervento. Entrambe le righe ora chiudono con `finished_at`.
 
 ## Stato
 
-FIX DISTRIBUITO. La failure sopravvive ora alla cancellazione del job; la prova
-live (kill-test) e il backfill restano aperti.
+**CHIUSO** per persistenza del fallimento e backfill: un fallimento terminale
+reale scrive stage, codice e `finished_at`; 0 righe terminali aperte. La
+duplicazione submission/attempt resta by-design e tracciata.

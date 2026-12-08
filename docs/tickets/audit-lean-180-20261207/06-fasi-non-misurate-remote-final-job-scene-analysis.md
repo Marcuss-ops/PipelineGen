@@ -154,13 +154,29 @@ Implementata la proiezione del receipt in operation, il pezzo che rendeva
   0 per le fasi assenti. → **ok**.
 - distribuito con il riavvio delle 18:52.
 
-Criterio ancora aperto: su una run nuova, `remote_final_job` deve avere ≥ 4
-operation e la quota non attribuita < 20%. Non è stata lanciata una run.
-La parte `ollama/generate` (propagazione del recorder alle chiamate LLM) **non**
-è stata implementata: richiede di tracciare il ctx di fan-out della generazione
-scena.
+## Prova live (2026-12-07 19:12–19:18 UTC)
+
+Run `job_1796670757384889684_62f35900`, stage `remote_final_job` terminale (il job
+è poi fallito sul renderer remoto con `PACKET_COPY_FAILED`):
+
+| Operation | Durata |
+|---|---|
+| `final_job.handoff` | 81.805 ms |
+| `final_job.payload` | 80.070 ms |
+| `final_job.wait` | 40.756 ms |
+| `final_job.queue` | 23.000 ms |
+| `final_job.prepare` | 980 ms |
+| **stage** | **123.944 ms** |
+
+**5 operation** (criterio ≥ 4) e somma 226.611 ms sulla stage da 123.944 ms:
+quota nominale **183%**. Le fasi `handoff` e `payload` sono annidate (l'handoff
+include il tempo di caricamento del payload), quindi la somma supera la stage: la
+copertura richiesta (≥ 80%) è soddisfatta, ma il dato va letto come fasi
+sovrapposte, non additive.
 
 ## Stato
 
-FIX DISTRIBUITO per la fase remota (la parte da 12.198 s); la contabilità
-`ollama/generate` e la prova live restano aperte.
+**PARZIALE — `remote_final_job` CHIUSO**: 5 operation tipizzate su una run reale,
+copertura ≥ 80%, nessuna fase inventata. Restano aperti, come dichiarato sopra:
+la contabilità `ollama/generate` in `scene_analysis` (richiede di propagare il
+recorder al fan-out della generazione scena) e `unattributed_ms` nel RunReport.
