@@ -315,6 +315,7 @@ func probeFinalJobFragment(ctx context.Context, path string) (finalJobFragmentPr
 			PixelFmt  string `json:"pix_fmt"`
 			AvgFPS    string `json:"avg_frame_rate"`
 			Frames    string `json:"nb_frames"`
+			Duration  string `json:"duration"`
 			BFrames   int    `json:"has_b_frames"`
 			TimeBase  string `json:"time_base"`
 			StartTime string `json:"start_time"`
@@ -346,7 +347,9 @@ func probeFinalJobFragment(ctx context.Context, path string) (finalJobFragmentPr
 	if count, parseErr := strconv.ParseInt(probe.declaredFrames, 10, 64); parseErr == nil {
 		probe.declaredCount, probe.declaredKnown = count, true
 	}
-	if seconds, parseErr := strconv.ParseFloat(strings.TrimSpace(decoded.Format.Duration), 64); parseErr == nil {
+	// The final mux discards source audio, so AAC padding in the container
+	// duration must not invalidate an otherwise frame-exact video stream.
+	if seconds, parseErr := strconv.ParseFloat(strings.TrimSpace(s.Duration), 64); parseErr == nil {
 		probe.durationUS = int64(seconds * float64(time.Second) / float64(time.Microsecond))
 	}
 	probe.keyframeAt = make(map[int64]bool, len(decoded.Packets))
@@ -356,5 +359,8 @@ func probeFinalJobFragment(ctx context.Context, path string) (finalJobFragmentPr
 		}
 	}
 	probe.packets = int64(len(decoded.Packets))
+	if probe.durationUS == 0 && probe.packets > 0 {
+		probe.durationUS = kernelmedia.FrameDurationUS(probe.packets)
+	}
 	return probe, nil
 }
