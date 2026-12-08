@@ -300,7 +300,7 @@ func appendPostSegmentAudio(scene *contract.Scene, language contract.Language, p
 			Mode: capabilityaudio.AudioClip, ClipAssetID: id,
 			SourceInUS: clip.StartMs * 1000, SourceDurationUS: durationUS,
 			TimelineOffsetUS: offsetUS, TimelineDurationUS: durationUS,
-			UseOriginalAudio: true,
+			UseOriginalAudio: true, ProtectedOriginalAudio: clip.Locked,
 		})
 		clipRef := &contract.ClipReference{ID: id, AudioAssetID: id, SourceInMS: clip.StartMs, SourceOutMS: clip.StartMs + clip.DurationMs}
 		scene.Clips = append(scene.Clips, clipRef)
