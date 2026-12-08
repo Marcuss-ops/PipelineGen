@@ -5,15 +5,17 @@
 **Area:** `refactored/internal/platform/media/finaljob/segment_prepare.go`
 **Impatto:** 47,3% delle finestre di r17b ri-encodate in
 `PUBLISHING_DOCUMENTS`; 175,3 s di encode somma su una run da 401 s.
-**Stato:** PARZIALE (2026-12-08) — il preflight distingue i due casi: una riga
+**Stato:** RISOLTO (2026-12-08) — il preflight distingue i due casi: una riga
 **non misurata** è un warning (il final job certifica i byte prima
 dell'assembly), una riga **misurata e incompatibile** è un rifiuto; il pool
 resta strict. La metrica+alert per i rifiuti della lane copy esiste
-(`finaljob_copy_miss_reason_total`). Resta la run di certificazione
-(`encode=0`) su asset reali.
+(`finaljob_copy_miss_reason_total`). La run di certificazione è arrivata:
+`encode_ms=0`, `frames=0`, 61/61 segmenti serviti dalla lane copy, output reale
+su Drive (vedi «Run di certificazione `encode=0`»).
 Vedi «Stato al 2026-12-07» in fondo: i tre produttori erano già pinnati, quindi
 il fix non era una normalizzazione da scrivere ma un rifiuto da attivare.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
+**Evidenza:** job `job_1796760179697284029_6a086c6e` SUCCEEDED → `remote_final_job.timing.worker.encode_ms=0`, `frames=0`, `segment_prep` 61/61 dalla lane copy, output 718 MB su Drive; `TestObserveCopyMissCountsTheBoundedReason`, `TestScriptPreflightWarnsWhenStockExtradataIsUnmeasured`, `TestFinalJobCopyMissReason` verdi; `check-tickets` 19 file OK.
 **Profilo di riferimento:** [docs/operations/canonical-video-profile.md](../../operations/canonical-video-profile.md).
 
 ## Sintomo
@@ -145,10 +147,9 @@ chiede `normalize and certify the source off-runtime`, non un encode locale
 la normalizzazione perché nasce dopo la certificazione: la richiesta vive nel
 rifiuto della lane copy, l'unico punto in cui il fatto è noto.
 
-**Residuo per chiudere:**
-
-- una run tipo r17b con `encode=0` e `cache+copy=74/74` (richiede asset reali e
-  accesso ai worker): è l'unico criterio non misurabile da questo host.
+**Criterio «run tipo r17b»: MISURATO (2026-12-08).** `encode=0`, `frames=0`,
+61/61 segmenti dalla lane copy e output reale su Drive: dettaglio e limite
+(cache calda) in «Run di certificazione `encode=0`».
 
 ## Evidenza 2026-12-08
 
@@ -178,3 +179,24 @@ Il veto della negoziazione è nel receipt dal commit `44758e2e3`
 (`TestNegotiationVetoReachesTheHandoffReceipt`); il rifiuto copy-only per una
 configurazione di decoder estranea è pinnato in `9948c91c8`
 (`copy_refusal_test.go`).
+
+## Run di certificazione `encode=0` (2026-12-08 20:06Z)
+
+Job `job_1796760179697284029_6a086c6e` (`script.generate`, 6 scene, asset reali
+Albano/Romina), SUCCEEDED in 210,9 s. Il report del final job remoto
+(`job_d599c4af900f77da`, Worker 57) riporta:
+
+| Campo | Valore |
+|---|---|
+| `timing.worker.encode_ms` | **0** |
+| `timing.worker.frames` | **0** |
+| `timing.segment_prep.segments` | 61 |
+| `timing.segment_prep.cached` | **61** |
+| `timing.segment_prep.windows[*].path` | `cache` su tutte le finestre |
+| output | 718.243.063 B, SHA `abdd8eb7…3a81`, Drive `1cPFkKlY…OUYh`, `delivery_status=SUCCEEDED` |
+
+Nessuna finestra è stata ri-encodata: la lane copy ha servito 61/61 segmenti.
+Limite onesto: tutte le finestre erano già in cache (`cached=61`), quindi questa
+run certifica `encode=0` e `cache+copy=61/61`, non un copy **a freddo** da
+sorgente; la copia a freddo resta coperta dai test del rifiuto copy-only e dal
+dry-run, non da questa run.

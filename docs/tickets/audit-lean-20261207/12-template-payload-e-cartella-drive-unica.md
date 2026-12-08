@@ -189,6 +189,10 @@ dal template (uno per volta, confrontando il diff), e `payloadlint` deve
 rifiutare un `vN` manuale. Finché le due strade convivono, la copia a mano resta
 possibile — che è la causa del r6/r5.
 
+**Adozione osservata il 2026-12-08:** `ops/jobs/generated/` contiene 48 payload
+con il prefisso SHA-256 nel nome (la forma del generatore), quindi le run nuove
+passano già dal template; i 112 file con `vN` restano record storici.
+
 **Perché l'adozione non è chiusa in questo giro:** i 31 payload sono record
 storici di run già eseguite e in parte riusati come replay (r12–r16).
 Rigenerarli dal template cambierebbe i byte della prova, non il comporta-
