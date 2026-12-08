@@ -138,12 +138,9 @@ func BuildGenerateRequest(env *scriptpkg.GenerationEnvelopeV2, idempotencyKey st
 	return req, nil
 }
 
-// promoteFinalJobVisualSlots turns manual timeline clips into actual fixed
-// media scenes before generation. A visual-slot declaration alone is not a
-// rendered timeline segment: without this projection, final-job assembly can
-// omit the intro and append raw post clips after the ClipRender stage has
-// already finished. Fixed scenes enter the normal localized-render fan-out,
-// so every clip is styled and certified before the Master assembles it.
+// promoteFinalJobVisualSlots turns a manual intro into a fixed media section
+// before generation. Post-segment clips remain timeline placement metadata:
+// the final-job builder resolves and appends them after narration generation.
 func promoteFinalJobVisualSlots(env *scriptpkg.GenerationEnvelopeV2, item *scriptpkg.GenerationItemV2) error {
 	if env == nil || item == nil || !env.FinalJob {
 		return nil
@@ -181,59 +178,10 @@ func promoteFinalJobVisualSlots(env *scriptpkg.GenerationEnvelopeV2, item *scrip
 		}
 		item.MediaPlan.Intro = nil
 	}
-	if len(item.MediaPlan.PostSegments) == 0 {
-		return nil
-	}
-	posts := make(map[string][]mediadomain.VisualClip, len(item.MediaPlan.PostSegments))
-	for _, post := range item.MediaPlan.PostSegments {
-		segmentID := strings.TrimSpace(post.SegmentID)
-		if segmentID == "" || len(post.Clips) == 0 {
-			return fmt.Errorf("final_job media_plan.post_segments requires segment_id and at least one manual clip")
-		}
-		clips := append([]mediadomain.VisualClip(nil), post.Clips...)
-		sort.SliceStable(clips, func(i, j int) bool {
-			if clips[i].Position == nil {
-				return false
-			}
-			if clips[j].Position == nil {
-				return true
-			}
-			return *clips[i].Position < *clips[j].Position
-		})
-		posts[segmentID] = append(posts[segmentID], clips...)
-	}
-	segments := make([]scriptpkg.ScriptSegment, 0, len(item.ScriptParams.Segments)+18)
-	consumed := make(map[string]bool, len(posts))
-	for _, segment := range item.ScriptParams.Segments {
-		segments = append(segments, segment)
-		segmentID := strings.TrimSpace(segment.ID)
-		clips, ok := posts[segmentID]
-		if !ok {
-			continue
-		}
-		consumed[segmentID] = true
-		for i, clip := range clips {
-			assetID := strings.TrimSpace(clip.AssetID)
-			if assetID == "" || clip.DurationMs <= 0 || clip.StartMs < 0 {
-				return fmt.Errorf("final_job post segment %q clip %d requires asset_id, positive duration_ms, and non-negative start_ms", segmentID, i+1)
-			}
-			segments = append(segments, scriptpkg.ScriptSegment{
-				ID:          fmt.Sprintf("%s-clip-%02d", segmentID, i+1),
-				Kind:        "clip",
-				Topic:       fmt.Sprintf("Clip d'archivio %d collegata alla scena %s", i+1, segmentID),
-				ClipIDs:     []string{assetID},
-				DurationMS:  clip.DurationMs,
-				NoVoiceover: true,
-			})
-		}
-	}
-	for segmentID := range posts {
-		if !consumed[segmentID] {
-			return fmt.Errorf("final_job post segment %q does not match a script_params.segments entry", segmentID)
-		}
-	}
-	item.ScriptParams.Segments = segments
-	item.MediaPlan.PostSegments = nil
+	// Keep post_segments as timeline placement instructions. They are consumed by
+	// finaljob.appendSegments after narration is generated; projecting them into
+	// ScriptParams.Segments makes source_text_verbatim treat visual cutaways as
+	// authored narration and fail when those synthetic segments have no text.
 	return nil
 }
 

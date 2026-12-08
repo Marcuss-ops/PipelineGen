@@ -35,7 +35,7 @@ func TestPromoteVisualSlotsMaterializesManualIntro(t *testing.T) {
 	}
 }
 
-func TestPromoteVisualSlotsAppendsPostSegmentsAfterTheScene(t *testing.T) {
+func TestPromoteVisualSlotsKeepsPostSegmentsOutOfNarrationPlan(t *testing.T) {
 	env := &scriptpkg.GenerationEnvelopeV2{FinalJob: true}
 	item := &scriptpkg.GenerationItemV2{
 		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{ID: "scene-1", Topic: "Narration"}}},
@@ -49,18 +49,11 @@ func TestPromoteVisualSlotsAppendsPostSegmentsAfterTheScene(t *testing.T) {
 	if err := promoteFinalJobVisualSlots(env, item); err != nil {
 		t.Fatalf("promote: %v", err)
 	}
-	if len(item.ScriptParams.Segments) != 2 {
-		t.Fatalf("segments = %d, want the scene plus one coda segment", len(item.ScriptParams.Segments))
+	if len(item.ScriptParams.Segments) != 1 || item.ScriptParams.Segments[0].ID != "scene-1" {
+		t.Fatalf("narration segments = %+v, want only the authored scene", item.ScriptParams.Segments)
 	}
-	coda := item.ScriptParams.Segments[1]
-	if coda.ID != "scene-1-clip-01" || coda.Kind != "clip" || len(coda.ClipIDs) != 1 || coda.ClipIDs[0] != "asset-coda" {
-		t.Fatalf("coda = %+v, want an additive clip segment", coda)
-	}
-	if !coda.NoVoiceover || coda.DurationMS != 2000 {
-		t.Fatalf("coda narration/duration = %v/%d, want no voiceover, 2000ms", coda.NoVoiceover, coda.DurationMS)
-	}
-	if item.MediaPlan.PostSegments != nil {
-		t.Fatal("post_segments survived promotion; the final job would shorten the scene again")
+	if len(item.MediaPlan.PostSegments) != 1 || item.MediaPlan.PostSegments[0].Clips[0].AssetID != "asset-coda" {
+		t.Fatalf("post_segments = %+v, want the coda retained for final timeline assembly", item.MediaPlan.PostSegments)
 	}
 }
 
