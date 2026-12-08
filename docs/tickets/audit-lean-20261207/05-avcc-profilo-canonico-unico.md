@@ -132,9 +132,10 @@ suggerirebbe un fallback che non esiste più. La metrica emessa è
 punto di rifiuto (`segment_prepare.go`), con alert `FinalJobCopyLaneRefused` in
 `config/alerting_rules.yml` (`increase(...[15m]) > 0`). Test:
 `TestObserveCopyMissCountsTheBoundedReason`.
-Nota conservata: `NegotiateVideoSegmentIdentity` restituisce la lane canonica
-senza registrare il veto, quindi la metrica misura il **rifiuto della lane
-copy**, non la rinuncia della negoziazione a monte.
+Il veto della negoziazione ora arriva anche al receipt del handoff
+(`NegotiationVeto`, commit `44758e2e3`), quindi metrica e receipt raccontano lo
+stesso fatto da due lati: il rifiuto della lane copy e la rinuncia della
+negoziazione a monte.
 
 **Criterio 5 — test con fixture non canonica: PARZIALE.** Coperto il rifiuto nel
 preflight (fixture con `fee62853…`); non esiste ancora un test che, su un piano,
@@ -144,9 +145,7 @@ quel punto del flusso.
 **Residuo per chiudere:**
 
 - una run tipo r17b con `encode=0` e `cache+copy=74/74` (richiede asset reali e
-  accesso ai worker): è l'unico criterio non misurabile da questo host;
-- resta valida la nota sul veto della negoziazione: la metrica misura il
-  rifiuto della lane copy, non la rinuncia della negoziazione a monte.
+  accesso ai worker): è l'unico criterio non misurabile da questo host.
 
 ## Evidenza 2026-12-08
 
@@ -171,3 +170,8 @@ Test verdi: `go test ./cmd/admin/internal/drive/ -count=1`, `go test
 ./internal/capabilities/script/ -run 'TestScriptPreflight.*Stock|TestGenerate.*Stock'
 -count=1`, `go test ./internal/platform/media/finaljob/ -run
 'TestObserveCopyMissCountsTheBoundedReason|TestFinalJobCopyMissReason' -count=1`.
+
+Il veto della negoziazione è nel receipt dal commit `44758e2e3`
+(`TestNegotiationVetoReachesTheHandoffReceipt`); il rifiuto copy-only per una
+configurazione di decoder estranea è pinnato in `9948c91c8`
+(`copy_refusal_test.go`).
