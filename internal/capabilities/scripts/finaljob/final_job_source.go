@@ -152,7 +152,7 @@ func FinalJobAudioInput(result contract.GenerateResult, language contract.Langua
 			intents = []capabilityaudio.AudioIntent{scene.Audio}
 		}
 		if !fixedMedia {
-			appendPostSegmentAudio(scene, postSegments, &intents)
+			appendPostSegmentAudio(scene, language, postSegments, &intents)
 		}
 		// Ordinary scenes bound to an editorial clip must contribute that
 		// clip's source audio to the same canonical master as their narration.
@@ -240,8 +240,20 @@ func FinalJobAudioInput(result contract.GenerateResult, language contract.Langua
 // tail of its canonical narration scene. The remote video builder replaces
 // that same tail with the coda clips, so the audio and picture stay on one
 // timeline while voiceover continues under the clip's ducking policy.
-func appendPostSegmentAudio(scene *contract.Scene, plans []mediadomain.PostSegmentVisualPlan, intents *[]capabilityaudio.AudioIntent) {
-	if scene == nil || intents == nil || scene.DurationUS <= 0 {
+func appendPostSegmentAudio(scene *contract.Scene, language contract.Language, plans []mediadomain.PostSegmentVisualPlan, intents *[]capabilityaudio.AudioIntent) {
+	if scene == nil || intents == nil {
+		return
+	}
+	// Audio compilation happens after TTS, and the canonical narration window
+	// is governed by the certified voiceover duration. Scene.DurationUS can
+	// still describe the longer visual planning window here; using it placed
+	// post-segment audio beyond the canonical audio timeline and silently
+	// omitted those intents from the compiled mix.
+	sceneDurationUS := scene.DurationUS
+	if voiceover, ok := scene.Voiceover[language]; ok && voiceover.Duration > 0 {
+		sceneDurationUS = int64(math.Round(voiceover.Duration * 1_000_000))
+	}
+	if sceneDurationUS <= 0 {
 		return
 	}
 	var clips []mediadomain.VisualClip
@@ -273,10 +285,10 @@ func appendPostSegmentAudio(scene *contract.Scene, plans []mediadomain.PostSegme
 		}
 		totalUS += clip.DurationMs * 1000
 	}
-	if totalUS <= 0 || totalUS > scene.DurationUS {
+	if totalUS <= 0 || totalUS > sceneDurationUS {
 		return // the final-job builder reports a coda longer than its scene
 	}
-	offsetUS := scene.DurationUS - totalUS
+	offsetUS := sceneDurationUS - totalUS
 	for _, clip := range clips {
 		id := strings.TrimSpace(clip.AssetID)
 		if id == "" || hasClipAudioIntent(*intents, id) {
