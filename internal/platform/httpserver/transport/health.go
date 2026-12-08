@@ -167,7 +167,7 @@ func (h *HealthHandler) Health(c *gin.Context) {
 	if h.svc == nil {
 		unwired := gin.H{"ok": false, "status": "unhealthy", "error": "health service not initialized"}
 		if identity := h.buildInfo(); identity != nil {
-			unwired["build"] = identity
+			h.attachBuildIdentity(unwired, identity)
 		}
 		if h.toolchainInfo != nil {
 			unwired["toolchain"] = h.toolchainInfo()
@@ -227,7 +227,7 @@ func (h *HealthHandler) healthPayload(resp systemhealth.HealthResponse) gin.H {
 		payload["checks"] = resp.Checks
 	}
 	if identity := h.buildInfo(); identity != nil {
-		payload["build"] = identity
+		h.attachBuildIdentity(payload, identity)
 	}
 	if h.toolchainInfo != nil {
 		payload["toolchain"] = h.toolchainInfo()
@@ -269,7 +269,7 @@ func (h *HealthHandler) Ready(c *gin.Context) {
 			"wire":   h.wireMap(),
 		}
 		if identity := h.buildInfo(); identity != nil {
-			unwired["build"] = identity
+			h.attachBuildIdentity(unwired, identity)
 		}
 		if status := h.renderCacheStatus(); status != nil {
 			unwired["render_cache"] = status
@@ -297,7 +297,7 @@ func (h *HealthHandler) Ready(c *gin.Context) {
 		// /ready is the endpoint a canary waits on, so the build identity
 		// must travel with the readiness verdict: one poll answers both
 		// "is it up?" and "is it the code I deployed?".
-		payload["build"] = identity
+		h.attachBuildIdentity(payload, identity)
 		// A binary built from a modified tree cannot be attributed to a
 		// revision. Liveness (/health) stays 200 so the process is still
 		// diagnosable, but readiness fails closed: this is the runtime half
@@ -328,6 +328,23 @@ func (h *HealthHandler) Ready(c *gin.Context) {
 // /ready JSON shape is stable for operator tooling.
 func (h *HealthHandler) wireMap() map[string]string {
 	return h.wire.All()
+}
+
+// attachBuildIdentity publishes the canonical build object plus the flat
+// aliases deploy scripts read (release_sha, git_dirty). The nested object is
+// the typed contract; the aliases exist so an operator does not have to parse
+// a nested document to answer "which release is running?".
+func (h *HealthHandler) attachBuildIdentity(payload gin.H, identity *buildinfo.Identity) {
+	if payload == nil || identity == nil {
+		return
+	}
+	payload["build"] = identity
+	releaseSHA := identity.GitCommitFull
+	if releaseSHA == "" {
+		releaseSHA = identity.GitCommit
+	}
+	payload["release_sha"] = releaseSHA
+	payload["git_dirty"] = identity.GitDirty
 }
 
 func statusString(ok bool) string {

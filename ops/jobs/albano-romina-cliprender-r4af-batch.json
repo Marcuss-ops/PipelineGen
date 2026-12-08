@@ -1,0 +1,1604 @@
+{
+  "items": [
+    {
+      "source_asset_id": "1MgBtQhIcws5dz88DoCpAJztAiKxEzFUN",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "10wcnEocuMZLhH5H_h6ZQRbVe8E5ar6I0",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "1z9kvesOsVCAKDuqJ6HFyeTZSu7K9B0_m",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "19KlgcJKOFEdKtx4Zi344ELh_84ZTyI_S",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "1OydZR1-WPQnw9hLQKkXA4AuipuKSLO5W",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "128795TMCnsXpL_Y4-sYbQUyYOaZETrKj",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "19wmm-kmaM_RmUVObkB0Jk6VARkZW__nu",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "1WZCxncBFsU_pcLpv6GsSM_T4eHElzaVT",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "1UH9JwOnqzG2d1Hx1iXmVSJiJt6GPyrgv",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "1Y6TsXJBBz3bxEScK4oMTKbrTEOVwfd4M",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "1mSViHHoQoYkHhphwrVtR1lFGcEZovuq8",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "1NgIfQbvlcdLkKC6bqIfD7ytHHBwI6e0g",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "1DZxJcGFKv40YJBr9CYRID4yw8Ra2HAk0",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "1TSO-DDliegNVYHwCFn9-MgS8UFT3mxVR",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "1xclJS744iPb3106dNPTMoOG23_pT2LLS",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    },
+    {
+      "source_asset_id": "17j2BZwDo_Nc7XbAiakapeWNrSljObXl9",
+      "transcript": {
+        "mode": "reuse",
+        "language": "it",
+        "persist": false
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "Gossipando",
+        "position": "top_right",
+        "opacity": 0.82,
+        "margin_px": 36,
+        "style": {
+          "font": "inter_bold",
+          "font_size_px": 32,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#101820",
+            "width": 2
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.7,
+            "blur_px": 8,
+            "offset_y": 3
+          }
+        }
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "Poppins",
+          "font_size_px": 58,
+          "color": "#FFFFFF",
+          "stroke": {
+            "color": "#000000",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.55,
+            "blur_px": 4,
+            "offset_y": 2
+          }
+        }
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps_num": 24,
+        "fps_den": 1,
+        "foreground_scale_percent": 75,
+        "source_frame": {
+          "stroke": {
+            "color": "#000000",
+            "width_px": 3
+          }
+        },
+        "grid": {
+          "color": "#7FA8C8",
+          "line_width_px": 1,
+          "opacity": 0.08,
+          "scope": "foreground",
+          "spacing_px": 96,
+          "style": "lines"
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.1,
+            "wavelength": 0.12
+          },
+          {
+            "type": "chromatic_aberration",
+            "amount": 3
+          }
+        ]
+      },
+      "audio": {
+        "mode": "copy_if_compatible",
+        "sound_effects": [
+          {
+            "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+            "at_ms": 0,
+            "duration_ms": 250,
+            "gain_db": -6
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+      }
+    }
+  ]
+}
