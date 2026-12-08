@@ -43,7 +43,9 @@ type ClipRequirement struct {
 //     carry the no_voiceover flag (a no_voiceover cutaway shows the clip with
 //     its original audio and burns no subtitles);
 //   - item.intro / item.outro fixed sections — protected verbatim media whose
-//     playback policy selects the original clip audio.
+//     playback policy selects the original clip audio;
+//   - item.media_plan intro, post-segment clips and clip/video assignments —
+//     timeline references used by final-job composition.
 func CollectClipRequirements(env *GenerationEnvelopeV2) []ClipRequirement {
 	if env == nil {
 		return nil
@@ -101,6 +103,27 @@ func CollectClipRequirements(env *GenerationEnvelopeV2) []ClipRequirement {
 			for _, clipID := range section.ClipIDs {
 				add(clipID, false, "", 0)
 			}
+		}
+		if intro := item.MediaPlan.Intro; intro != nil {
+			for _, clip := range intro.Clips {
+				add(clip.AssetID, false, "intro", clip.DurationMs)
+			}
+		}
+		for _, post := range item.MediaPlan.PostSegments {
+			for _, clip := range post.Clips {
+				add(clip.AssetID, false, post.SegmentID, clip.DurationMs)
+			}
+		}
+		for _, assignment := range item.MediaPlan.Assignments {
+			kind := strings.ToLower(strings.TrimSpace(assignment.Asset.Kind))
+			if kind != "clip" && kind != "video" {
+				continue
+			}
+			clipID := strings.TrimSpace(assignment.Asset.ClipID)
+			if clipID == "" {
+				clipID = strings.TrimSpace(assignment.Asset.AssetID)
+			}
+			add(clipID, false, assignment.SegmentID, max(assignment.Asset.EndMs-assignment.Asset.StartMs, 0))
 		}
 	}
 
