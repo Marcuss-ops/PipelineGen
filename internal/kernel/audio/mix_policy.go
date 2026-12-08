@@ -27,9 +27,9 @@ const (
 	// is SOURCE-INDEPENDENT: the renderer (pipelinegen-muscles
 	// BGM_SOURCE_LOUDNESS_TARGET_DB) measures each BGM source once per render
 	// and trims it to the canonical loudness BEFORE this gain and the duck
-	// automation apply. Keep normalized music clearly below narration; the
-	// previous near-unity setting made the bed too prominent.
-	BackgroundMusicGainDB = -30.0
+	// automation apply. At -10 dB the normalized bed stays clearly under
+	// narration while remaining audible on ordinary playback systems.
+	BackgroundMusicGainDB = -10.0
 	// SoundEffectGainDB remains a canonical absolute level relative to unity.
 	SoundEffectGainDB = -10.0
 

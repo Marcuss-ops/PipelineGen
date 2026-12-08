@@ -125,13 +125,11 @@ func (r *AudioAutomationCompiler) CompileBGMDucking(timeline audio.CanonicalTime
 		if gain == 0 {
 			gain = layer.GainDB - 6
 		}
-		// Keep the ducked track no louder than its base level and clamp it to
-		// six dB below this layer, preserving the requested bed level.
+		// Keep the ducked track no louder than its base level. The six-dB
+		// reduction is the default only; an explicitly requested deeper duck
+		// must survive compilation instead of being raised to a fixed floor.
 		if gain > layer.GainDB {
 			gain = layer.GainDB
-		}
-		if floor := layer.GainDB - 6; gain < floor {
-			gain = floor
 		}
 		attack := layer.DuckAttackUS
 		if attack == 0 {

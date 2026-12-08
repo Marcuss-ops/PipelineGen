@@ -9,6 +9,8 @@ package wiring
 
 import (
 	"fmt"
+	"os"
+	"strings"
 	"time"
 
 	wiringaudio "github.com/Marcuss-ops/PipelineGen/internal/app/modules/audio"
@@ -202,6 +204,21 @@ func wireScriptGenerationMediaPreflight(runner *scriptgen.Runner, cfg *config.Co
 		canonical, matErr := drive.NewCanonicalAssetMaterializer(driveReader, scratchDir, log)
 		if matErr != nil {
 			return fmt.Errorf("audio asset resolver: wire canonical materializer: %w", matErr)
+		}
+		// ClipRender outputs can be published only to the content-addressed
+		// object store. Give audio prefetch the same fallback that the video
+		// materializer uses, so cliprender_* audio is read from the same bytes.
+		if cfg != nil {
+			storeURL := strings.TrimSpace(cfg.External.RenderingGenStoreURL)
+			if storeURL != "" {
+				store, storeErr := drive.NewHTTPObjectStoreSource(storeURL, os.Getenv("OBJECTSTORE_TOKEN"))
+				if storeErr != nil {
+					log.Warn("audio asset resolver: object-store fallback NOT wired (invalid store URL)", zap.Error(storeErr))
+				} else {
+					canonical.WithObjectStore(store)
+					log.Info("audio asset resolver: object-store fallback wired for rendered clips", zap.String("object_store", storeURL))
+				}
+			}
 		}
 		// The indexed SFX library (media SSOT) feeds the clip-start/overlay
 		// selection pool. Without it the selector keeps the built-in whoosh

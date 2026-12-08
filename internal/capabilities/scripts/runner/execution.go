@@ -438,6 +438,16 @@ func (e *Execution) parallelFanOut() bool {
 			for _, s := range e.snapshot {
 				clipIDs = append(clipIDs, s.ClipIDs...)
 			}
+			// Final-job post-segment clips are audio sources as well as visual
+			// placements. Prefetch them alongside the scene clips so the coda
+			// audio is ready before the canonical master is compiled.
+			if e.req.FinalJob {
+				for _, post := range e.req.MediaPlan.PostSegments {
+					for _, clip := range post.Clips {
+						clipIDs = append(clipIDs, clip.AssetID)
+					}
+				}
+			}
 			var clipAudioSource contract.ClipAudioAssetSource
 			if candidate, ok := e.host.AudioAssetSource().(contract.ClipAudioAssetSource); ok {
 				clipAudioSource = candidate

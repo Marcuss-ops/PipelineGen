@@ -185,20 +185,11 @@ func promoteFinalJobVisualSlots(env *scriptpkg.GenerationEnvelopeV2, item *scrip
 	return nil
 }
 
-// ClipRender outputs are finalized video assets owned by the render store,
-// while clip-audio prefetch resolves registered originals from local/Drive.
-// Do not make intro audio compilation depend on a source that ClipRender does
-// not expose through the clip registry; the timeline BGM/SFX remain in charge.
+// Fixed visual slots use their source audio by default. Their audio bytes are
+// resolved through the same canonical materializer as other clip audio,
+// including its content-addressed object-store fallback for ClipRender assets.
 func finalJobVisualSlotAudioMode(ids []string) scriptpkg.FixedPlaybackAudioMode {
-	if len(ids) == 0 {
-		return scriptpkg.FixedPlaybackOriginalClip
-	}
-	for _, id := range ids {
-		if !strings.HasPrefix(strings.ToLower(strings.TrimSpace(id)), "cliprender_") {
-			return scriptpkg.FixedPlaybackOriginalClip
-		}
-	}
-	return scriptpkg.FixedPlaybackSilence
+	return scriptpkg.FixedPlaybackOriginalClip
 }
 
 // normalizeBuilderItem validates the envelope shape and applies the input

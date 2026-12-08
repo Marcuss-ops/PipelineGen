@@ -4,12 +4,14 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"sort"
 	"strings"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
+	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -129,8 +131,12 @@ var ErrFinalJobCapabilityMissing = errors.New("remote final job is missing a req
 // artifacts earlier attempts produced instead of regenerating them; these are
 // the exact counts the handoff reuses, so an operator can tell a reuse from a
 // regeneration (and a stuck run from a slow one) from the run log alone.
-func FinalJobAudioInput(result contract.GenerateResult, language contract.Language) contract.GenerateResult {
+func FinalJobAudioInput(result contract.GenerateResult, language contract.Language, postPlans ...[]mediadomain.PostSegmentVisualPlan) contract.GenerateResult {
 	result.Scenes = append([]contract.Scene(nil), result.Scenes...)
+	var postSegments []mediadomain.PostSegmentVisualPlan
+	if len(postPlans) > 0 {
+		postSegments = postPlans[0]
+	}
 	for i := range result.Scenes {
 		scene := &result.Scenes[i]
 		fixedMedia := scene.ExecutionMode.IsFixedMedia()
@@ -144,6 +150,9 @@ func FinalJobAudioInput(result contract.GenerateResult, language contract.Langua
 		intents := scene.AudioIntents
 		if len(intents) == 0 && scene.Audio.Mode != "" {
 			intents = []capabilityaudio.AudioIntent{scene.Audio}
+		}
+		if !fixedMedia {
+			appendPostSegmentAudio(scene, postSegments, &intents)
 		}
 		// Ordinary scenes bound to an editorial clip must contribute that
 		// clip's source audio to the same canonical master as their narration.
@@ -225,6 +234,69 @@ func FinalJobAudioInput(result contract.GenerateResult, language contract.Langua
 		scene.Audio = filtered[0]
 	}
 	return result
+}
+
+// appendPostSegmentAudio projects the audio of each final-job coda onto the
+// tail of its canonical narration scene. The remote video builder replaces
+// that same tail with the coda clips, so the audio and picture stay on one
+// timeline while voiceover continues under the clip's ducking policy.
+func appendPostSegmentAudio(scene *contract.Scene, plans []mediadomain.PostSegmentVisualPlan, intents *[]capabilityaudio.AudioIntent) {
+	if scene == nil || intents == nil || scene.DurationUS <= 0 {
+		return
+	}
+	var clips []mediadomain.VisualClip
+	for _, plan := range plans {
+		if strings.TrimSpace(plan.SegmentID) == strings.TrimSpace(scene.ID) {
+			clips = append(clips, plan.Clips...)
+		}
+	}
+	if len(clips) == 0 {
+		return
+	}
+	sort.SliceStable(clips, func(i, j int) bool {
+		left, right := clips[i].Position, clips[j].Position
+		switch {
+		case left == nil && right == nil:
+			return false
+		case left == nil:
+			return false
+		case right == nil:
+			return true
+		default:
+			return *left < *right
+		}
+	})
+	var totalUS int64
+	for _, clip := range clips {
+		if clip.DurationMs <= 0 {
+			return // the final-job builder reports the malformed visual window
+		}
+		totalUS += clip.DurationMs * 1000
+	}
+	if totalUS <= 0 || totalUS > scene.DurationUS {
+		return // the final-job builder reports a coda longer than its scene
+	}
+	offsetUS := scene.DurationUS - totalUS
+	for _, clip := range clips {
+		id := strings.TrimSpace(clip.AssetID)
+		if id == "" || hasClipAudioIntent(*intents, id) {
+			offsetUS += clip.DurationMs * 1000
+			continue
+		}
+		durationUS := clip.DurationMs * 1000
+		*intents = append(*intents, capabilityaudio.AudioIntent{
+			Mode: capabilityaudio.AudioClip, ClipAssetID: id,
+			SourceInUS: clip.StartMs * 1000, SourceDurationUS: durationUS,
+			TimelineOffsetUS: offsetUS, TimelineDurationUS: durationUS,
+			UseOriginalAudio: true,
+		})
+		clipRef := &contract.ClipReference{ID: id, AudioAssetID: id, SourceInMS: clip.StartMs, SourceOutMS: clip.StartMs + clip.DurationMs}
+		scene.Clips = append(scene.Clips, clipRef)
+		if scene.Clip == nil {
+			scene.Clip = clipRef
+		}
+		offsetUS += durationUS
+	}
 }
 
 func hasClipAudioIntent(intents []capabilityaudio.AudioIntent, clipID string) bool {

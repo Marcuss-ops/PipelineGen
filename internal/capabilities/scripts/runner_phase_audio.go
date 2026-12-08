@@ -120,6 +120,7 @@ func (r *Runner) runAudioCompilePhase(ctx context.Context, runID string, req con
 			planBranch = r.startOverlayPlanBranch(ctx, runID, req, exec, result, mode)
 			var compileTimings AudioCompileTimings
 			policy, clipAudioSource := r.combinedAudioInputs(result, req)
+			audioInput := audioCompileInput(result, req)
 			// Clip audio is materialized in EVERY lane since the 2026-09-30
 			// final-job fix: the remote master mixes the restored clip track, so
 			// the compiled plan must carry verified local clip audio paths. The
@@ -129,7 +130,7 @@ func (r *Runner) runAudioCompilePhase(ctx context.Context, runID string, req con
 			// ONE producer: this call resolves and probes every clip once and
 			// publishes the immutable snapshot; the overlay plan branch applies
 			// the same facts instead of re-materializing them.
-			clipPrepareMS, prepareErr := planBranch.clipAudio.Produce(ctx, result, clipAudioSource, policy)
+			clipPrepareMS, prepareErr := planBranch.clipAudio.Produce(ctx, &audioInput, clipAudioSource, policy)
 			if prepareErr != nil {
 				cause := fmt.Errorf("prepare original clip audio failed: %w", prepareErr)
 				r.failExecutionStepBestEffort(ctx, exec, audioStep, cause)
@@ -154,12 +155,10 @@ func (r *Runner) runAudioCompilePhase(ctx context.Context, runID string, req con
 					r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
 					return false
 				}
-				audioInput := audioCompileInput(result, req)
 				// ONE listing serves both the flat pool and the family pools.
 				sfxPool, sfxFamilyPools := r.soundEffectPools(ctx, runID)
 				canonicalTimeline, compiledAudioPlan, audioAssets, compileTimings, err = CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(ctx, audioInput, audioLanguage, capabilityaudio.DefaultAudioProfile(), audioSource, policy, req.BackgroundMusic, req.SoundEffects, req.ClipStartSoundEffects, req.RandomSFXOnClipStart, req.OverlayGroupSFX, sfxPool, sfxFamilyPools)
 			} else {
-				audioInput := audioCompileInput(result, req)
 				canonicalTimeline, compiledAudioPlan, audioAssets, compileTimings, err = CompileCanonicalAudioPlanAudioOnly(audioInput, audioLanguage, capabilityaudio.DefaultAudioProfile())
 			}
 			if err != nil {
@@ -495,7 +494,7 @@ func (r *Runner) compileTimelineOnlyAudio(ctx context.Context, runID string, req
 
 func audioCompileInput(result *contract.GenerateResult, req contract.GenerateRequest) contract.GenerateResult {
 	if req.FinalJob {
-		return finalJobAudioInput(*result, primaryVoiceoverLanguage(req))
+		return finalJobAudioInput(*result, primaryVoiceoverLanguage(req), req.MediaPlan.PostSegments)
 	}
 	return *result
 }
@@ -571,7 +570,7 @@ func (r *Runner) ensureResolvedScenesForAudioCompile(ctx context.Context, runID 
 	}
 	scenes := result.Scenes
 	if req.FinalJob {
-		scenes = finalJobAudioInput(*result, primaryVoiceoverLanguage(req)).Scenes
+		scenes = finalJobAudioInput(*result, primaryVoiceoverLanguage(req), req.MediaPlan.PostSegments).Scenes
 	}
 	resolved, err := ResolveScenes(scenes, primaryVoiceoverLanguage(req), mode, false)
 	if err != nil {
