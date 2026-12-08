@@ -160,7 +160,29 @@ func finalJobStockBindingAsset(ctx context.Context, resolver FinalJobAssetResolv
 	if windowMS <= 0 {
 		return nil, 0, fmt.Errorf("stock binding %q has no positive window duration", driveID)
 	}
-	asset["start_ms"] = binding.StartMs
+	startMS := binding.StartMs
+	delivery := finalJobPlanDelivery()
+	frameUS := finaljob.FrameDurationUSAtFPS(1, int64(delivery.FPS.Num), int64(delivery.FPS.Den))
+	windowUS := windowMS * 1000
+	if windowUS < frameUS {
+		// Stock selections can describe a positive millisecond range that still
+		// contains no complete output frame. Expand that range to one frame when
+		// the source allows it; the Master can only packet-copy whole frames.
+		durationUS := finalJobInt64(asset["duration_us"])
+		if durationUS <= 0 {
+			durationUS = finalJobInt64(asset["duration_ms"]) * 1000
+		}
+		if durationUS < frameUS {
+			return nil, 0, fmt.Errorf("stock binding %q has no complete source frame", driveID)
+		}
+		startUS := max(int64(0), startMS*1000)
+		if startUS+frameUS > durationUS {
+			startUS = durationUS - frameUS
+		}
+		startMS = startUS / 1000
+		windowMS = (frameUS + 999) / 1000
+	}
+	asset["start_ms"] = startMS
 	return asset, windowMS, nil
 }
 
