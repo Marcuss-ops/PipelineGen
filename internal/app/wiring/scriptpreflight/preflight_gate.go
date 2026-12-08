@@ -15,6 +15,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/operator"
 	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	"github.com/Marcuss-ops/PipelineGen/pkg/urlutil"
 )
 
@@ -59,8 +60,24 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 			driveLink = urlutil.DriveFileURL(metadataString(inspection.Metadata, "drive_file_id"))
 		}
 	}
+	var videoReady *bool
+	var videoProblems []string
+	if strings.EqualFold(strings.TrimSpace(inspection.MediaType), "video") {
+		facts, measured := assemblyready.FromMetadata(func(key string) string {
+			if value, ok := inspection.Metadata[key].(string); ok {
+				return value
+			}
+			return ""
+		})
+		if measured {
+			ready := facts.AssemblyReady()
+			videoReady = &ready
+			videoProblems = facts.Deficiencies()
+		}
+	}
 	return scriptapi.AssetPreflightFact{
 		ClipID:         inspection.ID,
+		MediaType:      inspection.MediaType,
 		LifecycleState: string(inspection.LifecycleState),
 		AssetState:     string(inspection.AssetState),
 		DurationMS:     inspection.DurationMS,
@@ -70,10 +87,12 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 		// operator list uses) and the raw metadata (local_path / drive_link).
 		// Reading both here is what lets the preflight separate "media
 		// assente" from "drive link assente" instead of collapsing them.
-		HasLocalFile: inspection.HasLocalFile,
-		HasDriveFile: inspection.HasDriveFile,
-		LocalPath:    localPath,
-		DriveLink:    driveLink,
+		HasLocalFile:       inspection.HasLocalFile,
+		HasDriveFile:       inspection.HasDriveFile,
+		LocalPath:          localPath,
+		DriveLink:          driveLink,
+		VideoAssemblyReady: videoReady,
+		VideoProblems:      videoProblems,
 	}, true, nil
 }
 

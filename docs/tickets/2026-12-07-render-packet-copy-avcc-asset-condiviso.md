@@ -99,6 +99,47 @@ Il fatto che lo SHA sia identico su 4 job con piani diversi (594–596 scene) in
 sorgente **fissa e riusata** — per esempio una clip intro o un plate di background — non
 un artefatto generato dal singolo payload.
 
+## Follow-up Albano r4s — 2026-12-08
+
+Il task remoto `job_91a4091db7b9f6c1`, lanciato dal Producer `job_1796714587697819928_7e226fd5`,
+ha fallito sullo stesso SHA durante `staging_copy_inputs`: il record del worker identifica
+il **segmento 299 di 580** e l'asset `cb391896…a3abdc68`, dichiarato MP4 video di 5 secondi.
+Il Producer conferma nel log `final_job producer asset index=50 … kind=video role=clip`;
+`index=50` è l'indice della lista runtime degli asset, non il numero del segmento.
+La directory worker `asset-cache/assets/audio/` è quindi solo un namespace di cache
+fuorviante: non classifica il contenuto come audio. Il piano e il record del worker
+concordano che qui si tratta di un clip video.
+
+La firma H.264 (`avcC`/SPS/PPS) dell'asset consegnato non coincide con quella richiesta
+dal mux packet-copy. L'errore emerge nell'assemblaggio remoto; questa run non prova una
+ricodifica locale dello stock e non è un problema del voiceover Giuseppe. Il mismatch
+resta un difetto di preflight/materializzazione del percorso copy-only: va intercettato
+dal Master prima dell'handoff, oppure la sorgente va corretta e certificata prima di
+costruire il piano. Non rilanciare il payload invariato.
+
+Il record indicato dall'operatore riporta worker `1.4.56` e Master `1.4.58`. I log
+Producer locali non riportano queste due versioni, perciò la differenza è registrata come
+contesto da verificare, non come causa dimostrata. La versione diversa da sola non spiega
+il mismatch: per chiudere la diagnosi servono la firma `avcC` dei byte effettivamente
+materializzati sul worker e quella attesa dal piano, con provenienza del clip (ID/URL
+Drive o catalogo) collegata al segmento 299.
+
+### Retry dopo certificazione sorgenti — 2026-12-08
+
+Dopo l'aggiornamento dichiarato a Master/worker `1.4.61`, il retry con chiave
+`albano-romina-20261208-r4s-giuseppe-v1461-retry1` ha raggiunto la certificazione
+sorgenti e si è fermato **prima dell'assembly**:
+
+| Job | Final job remoto | Segmento | Asset/SHA-256 | `avcC` osservato | `avcC` richiesto |
+|---|---|---|---|---|---|
+| `job_1796720023147363342_1856db1f` | `job_45e2f1c1958a4f8a` | `segment-0299` | `cb391896925b5a4555d7687bc86948c300fb0d0d97e404e6e34bdc36a3abdc68` | `19491ca1f3d2e512ccc80fb86a21f1c945ce0e133076086991948fbbfead1519` | `7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a` |
+
+Il codice `SOURCE_CERTIFICATION_INCOMPATIBLE` conferma che non è partita alcuna codifica
+o ricodifica. La certificazione ora restituisce segmento, asset, SHA e firme, ma non la
+provenienza Drive/catalogo del contenuto: la mappa asset SHA → sorgente è ancora necessaria
+per sostituire il clip con byte già certificati. Non reinviare questo SHA e non disabilitare
+la certificazione.
+
 ## Ipotesi e come verificarle
 
 | # | Ipotesi | Verifica |
@@ -193,3 +234,29 @@ Il voiceover delle run è in
   verifica del punto 1 vanno fatte nel repository del Master.
 - Il worker è fail-closed di proposito: non va allentato il pin per far passare il job.
   Un MP4 con decoder configuration mista sarebbe peggio di un job rosso.
+
+## Aggiornamento Producer locale — 2026-12-08
+
+L'errore `segment-0299` del job Albano r4s non proveniva da un asset condiviso
+alterato dal Master. Il Producer aveva creato a runtime il frammento
+`cb391896…a3abdc68` dal clip Drive `1C83J9yAfugKqeJGRQhGHWpCTt1hvdLG5`
+(`post_segments[2]`, scena `scene-3-sanremo`, 5 s). La sorgente catalogata ha SHA
+`29b6e14f…b1` e il frammento non certificato non era entrato nella cache locale.
+
+Correzioni applicate al Producer:
+
+- Il `SegmentPreparer` ora rifiuta la preparazione quando il packet-copy
+  certificato non è possibile; non ripiega sulla codifica locale. L'errore
+  riporta segmento, asset, Drive file ID e SHA sorgente. La versione della cache
+  è stata incrementata per non riusare frammenti creati dal vecchio fallback.
+- Il frammento viene sondato e certificato prima di pubblicazione o inserimento
+  in cache; il fallimento della certificazione è ora bloccante.
+- Il preflight dei clip video legge i fatti `assemblyready` dal catalogo e
+  rifiuta le righe non misurate o non conformi prima di TTS e rendering.
+- `DefaultCutModeResolver` ammette il packet-copy YouTube solo quando l'hash
+  dell'extradata corrisponde al profilo canonico.
+
+Questo chiude i percorsi fail-open osservati, ma non rende assembly-ready i clip
+YouTube preesistenti: vanno normalizzati e re-indicizzati off-runtime prima di
+un nuovo job. I byte del file Drive non sono stati modificati in questo
+intervento.

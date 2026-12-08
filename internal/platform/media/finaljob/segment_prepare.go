@@ -60,7 +60,9 @@ const (
 	// constant, so the same window can now legitimately produce either lane's
 	// bytes. Keeping them apart stops a canonical entry from answering a
 	// negotiated copy (and vice versa).
-	finalJobFragmentFormatVersion = 11
+	// v12: runtime encoding is forbidden; discard fragments produced by the
+	// previous encode fallback and only reuse/copy certified source bytes.
+	finalJobFragmentFormatVersion = 12
 )
 
 // finalJobDelivery is the ONE declaration of a fragment's delivery geometry.
@@ -99,8 +101,9 @@ func finalJobDeliveryMatches(width, height int, avgFPS, pixelFmt string) bool {
 
 // SegmentPreparer creates only timeline fragments, never the final
 // video. Inputs that already carry a complete, trusted assembly certificate
-// are reused; incompatible windows are cut and encoded once locally, then
-// uploaded to Objectstore. Worker 51 receives only HTTPS, copy-ready pieces.
+// are reused or packet-copied; incompatible sources fail closed and must be
+// normalized before a job is submitted. Worker 51 receives only HTTPS,
+// copy-ready pieces.
 // ObjectPublisher is the platform-side port for the HTTPS Objectstore
 // publication the fragment lane already performs. The composition root
 // injects the scripts implementation so the adapter never imports it.
@@ -461,53 +464,40 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 	reason := ""
 	if !copied {
 		reason = finalJobCopyMissReason(request, census, censusOK, identity)
-		// A negotiated handoff promised these bytes were packet-copyable. The
-		// local encoder can only emit the canonical libx264 stream, so encoding
-		// here would publish a fragment whose avcC contradicts the rest of the
-		// assembly. Fail with the sentinel and let the plan builder re-run the
-		// whole handoff in the canonical lane.
-		if identity != kernelmedia.CanonicalVideoExtradataSHA256 {
-			return nil, fmt.Errorf("%w: segment %q from %s (%s)", segment.ErrFragmentNotCopyable, request.SegmentID, inputSHA, reason)
+		// Runtime preparation is copy-only. Normalizing a source here would
+		// consume local CPU and could produce bytes whose SPS/PPS differs from
+		// the handoff identity. Normalize and certify sources during ingest;
+		// then retry with a new source SHA.
+		sourceAssetID := strings.TrimSpace(stringValue(source["source_asset_id"]))
+		if sourceAssetID == "" {
+			sourceAssetID = assetID
 		}
-		// The delivery geometry is inspected once per source (the census above
-		// already answered it when it ran).
-		normalizeGeometry, err := p.sourceNeedsNormalization(ctx, sourcePath, inputSHA)
-		if err != nil {
-			return nil, err
+		sourceDriveID := strings.TrimSpace(stringValue(source["source_drive_file_id"]))
+		if sourceDriveID == "" {
+			sourceDriveID = strings.TrimSpace(stringValue(source["drive_file_id"]))
 		}
-		normalized = normalizeGeometry
-		// Pad only what the source cannot supply. A window fully inside the
-		// source is encoded without tpad, so reaching the frame cap can no
-		// longer freeze a tail that was already there.
-		paddedFrames = finalJobSourceShortfall(census, censusOK, request)
-		encodeStarted := time.Now()
-		if err := p.encodeFragment(ctx, sourcePath, outPath, request, normalizeGeometry, paddedFrames); err != nil {
-			return nil, err
-		}
-		encoded += time.Since(encodeStarted)
-		// No per-fragment probe: the command itself pins the contract (High 4.0,
-		// 1920x1080, yuv420p, 24/1, bf=0, closed GOP 48, PTS 0) and the tests
-		// certify a real encoded fragment. Probing every encode at runtime
-		// repeats a build-time proof on our own output.
+		return nil, fmt.Errorf("LOCAL_ENCODE_FORBIDDEN: segment %q asset %s drive_file_id %s source_sha256 %s is not copyable (%s); normalize and certify the source off-runtime", request.SegmentID, sourceAssetID, sourceDriveID, inputSHA, reason)
 	}
 	sha, size, err := p.verifyLocalFile(outPath)
 	if err != nil {
 		return nil, fmt.Errorf("hash prepared fragment: %w", err)
 	}
+	// Certify the exact bytes before either publication or cache insertion.
+	// Hash integrity alone says nothing about the decoder configuration.
+	probe, probeErr := probeFinalJobFragment(ctx, outPath)
+	if probeErr != nil {
+		return nil, fmt.Errorf("certify prepared fragment before publication: %w", probeErr)
+	}
+	if err := probe.certifyFragment(identity, request.FrameCount); err != nil {
+		return nil, fmt.Errorf("certify prepared fragment before publication: %w", err)
+	}
 	publishStarted := time.Now()
-	// sha/size were computed from this exact file one line above.
 	ref, err := p.publishVerified(ctx, assetID, outPath, sha, size)
 	if err != nil {
 		return nil, fmt.Errorf("publish prepared fragment to HTTPS Objectstore: %w", err)
 	}
 	published := time.Since(publishStarted)
-	// Only a fragment whose decoder configuration is THIS handoff's identity may
-	// enter the cache. The publish above proves the bytes were transferred
-	// intact, not which SPS/PPS they carry; storing an uncertified fragment
-	// would poison every later run and the corpus gate.
-	if probe, probeErr := probeFinalJobFragment(ctx, outPath); probeErr == nil && probe.certifyFragment(identity, probe.frames()) == nil {
-		p.storeFragment(cacheKey, outPath, sha, size, request.FrameCount, durationUS, identity)
-	}
+	p.storeFragment(cacheKey, outPath, sha, size, request.FrameCount, durationUS, identity)
 	if p.cacheDir != "" {
 		p.rememberFragmentPath(sha, filepath.Join(p.cacheDir, cacheKey[:2], cacheKey+".mp4"))
 	}

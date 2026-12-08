@@ -54,6 +54,7 @@ import (
 // it: the script capability must not depend on another capability's DTO.
 type AssetPreflightFact struct {
 	ClipID         string
+	MediaType      string
 	LifecycleState string
 	AssetState     string
 	DurationMS     int64
@@ -68,6 +69,10 @@ type AssetPreflightFact struct {
 	DriveLink    string
 	HasLocalFile bool
 	HasDriveFile bool
+	// VideoAssemblyReady is nil when bitstream facts were never measured. An
+	// empty slice means the source was measured and meets the copy-only profile.
+	VideoAssemblyReady *bool
+	VideoProblems      []string
 }
 
 // AssetPreflightReader resolves one clip's catalog facts. found=false means the
@@ -815,6 +820,17 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 		return check
 	}
 	check.DurationMS = fact.DurationMS
+	if strings.EqualFold(strings.TrimSpace(fact.MediaType), "video") {
+		if fact.VideoAssemblyReady == nil {
+			check.Problems = append(check.Problems, "profilo video non misurato: certificare/normalizzare il file off-runtime prima di avviare il job")
+		} else if !*fact.VideoAssemblyReady {
+			detail := strings.Join(fact.VideoProblems, "; ")
+			if detail == "" {
+				detail = "bitstream non conforme"
+			}
+			check.Problems = append(check.Problems, "video non assembly-ready: "+detail+"; certificare/normalizzare il file off-runtime")
+		}
+	}
 	if !strings.EqualFold(strings.TrimSpace(fact.LifecycleState), "ACTIVE") {
 		check.Problems = append(check.Problems, "lifecycle_state="+fallbackValue(fact.LifecycleState, "sconosciuto")+" (serve ACTIVE)")
 	}

@@ -14,22 +14,27 @@
 // compares immutable source facts against the canonical target profile.
 package mediaexec
 
-import "strings"
+import (
+	"strings"
+
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
+)
 
 // MediaFacts is the immutable, capability-neutral description of a source
 // media file that cut-eligibility decisions need. It is produced ONCE per
 // extraction (probe of the staged full source) and never mutated afterwards.
 type MediaFacts struct {
-	VideoCodec  string
-	PixelFormat string
-	Width       int
-	Height      int
-	FPSNum      int
-	FPSDen      int
-	HasAudio    bool
-	AudioCodec  string
-	SampleRate  int
-	Channels    int
+	VideoCodec           string
+	PixelFormat          string
+	Width                int
+	Height               int
+	FPSNum               int
+	FPSDen               int
+	VideoExtradataSHA256 string
+	HasAudio             bool
+	AudioCodec           string
+	SampleRate           int
+	Channels             int
 }
 
 // CutMode is the single decision the resolver produces: copy the stream or
@@ -102,6 +107,7 @@ func (DefaultCutModeResolver) ResolveCutMode(in CutEligibilityInput) CutMode {
 
 	videoConformant := strings.EqualFold(strings.TrimSpace(f.VideoCodec), "h264") &&
 		strings.EqualFold(strings.TrimSpace(f.PixelFormat), "yuv420p") &&
+		strings.EqualFold(strings.TrimSpace(f.VideoExtradataSHA256), kernelmedia.CanonicalVideoExtradataSHA256) &&
 		f.Width == target.Width &&
 		f.Height == target.Height &&
 		f.FPSNum == target.FPSNum &&

@@ -51,16 +51,17 @@ func factsFromInfo(info *mediaexec.MediaInfo) *mediaexec.MediaFacts {
 		return nil
 	}
 	return &mediaexec.MediaFacts{
-		VideoCodec:  info.VideoCodec,
-		PixelFormat: info.PixelFormat,
-		Width:       info.Width,
-		Height:      info.Height,
-		FPSNum:      info.FPSNum,
-		FPSDen:      info.FPSDen,
-		HasAudio:    info.HasAudio,
-		AudioCodec:  info.AudioCodec,
-		SampleRate:  info.SampleRate,
-		Channels:    info.Channels,
+		VideoCodec:           info.VideoCodec,
+		PixelFormat:          info.PixelFormat,
+		VideoExtradataSHA256: info.VideoExtradataSHA256,
+		Width:                info.Width,
+		Height:               info.Height,
+		FPSNum:               info.FPSNum,
+		FPSDen:               info.FPSDen,
+		HasAudio:             info.HasAudio,
+		AudioCodec:           info.AudioCodec,
+		SampleRate:           info.SampleRate,
+		Channels:             info.Channels,
 	}
 }
 
