@@ -18,6 +18,23 @@ var (
 		Help: "Total number of video rendering attempts",
 	}, []string{"status", "fallback"})
 
+	// FinalJobCopyMissReasonTotal counts every final-job segment that could not
+	// enter the packet-copy lane, by the bounded reason the gate returned
+	// (source_decoder_configuration, source_stream_contract,
+	// source_gop_not_closed, off_gop_grid, window_past_source,
+	// source_probe_failed, copy_disabled, copy_failed).
+	//
+	// Runtime preparation is COPY-ONLY: a miss is refused with
+	// LOCAL_ENCODE_FORBIDDEN, never re-encoded, so there is no
+	// "finaljob_encode_reason_total" to emit — that series would be permanently
+	// zero and would falsely suggest the re-encode fallback still exists. A
+	// non-zero rate here is the alertable signal that a source needs
+	// normalization/certification off-runtime before a retry.
+	FinalJobCopyMissReasonTotal = promauto.NewCounterVec(prometheus.CounterOpts{
+		Name: "finaljob_copy_miss_reason_total",
+		Help: "Total final-job segments that could not be packet-copied, by bounded reason",
+	}, []string{"reason"})
+
 	// Media execution-plane counters. The copy-only mux (mux_audio_copy) runs
 	// exactly one ffmpeg invocation with `-c:v copy -c:a copy`, so on that path
 	// ffprobe_exec_count does not move and frames_decoded/frames_encoded stay 0

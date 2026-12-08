@@ -16,6 +16,7 @@ import (
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	segment "github.com/Marcuss-ops/PipelineGen/internal/kernel/media/finaljob"
 	scriptfinaljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	"golang.org/x/sync/singleflight"
 )
 
@@ -201,6 +202,16 @@ const (
 	finalJobReasonSourceDecoder    = "source_decoder_configuration"
 	finalJobReasonSourceGOP        = "source_gop_not_closed"
 )
+
+// observeCopyMiss records the bounded reason a segment was refused by the copy
+// lane. It is the alertable half of the receipt: the metric answers "how often,
+// by which fact" without parsing job errors.
+func observeCopyMiss(reason string) {
+	if strings.TrimSpace(reason) == "" {
+		return
+	}
+	observability.FinalJobCopyMissReasonTotal.WithLabelValues(reason).Inc()
+}
 
 // finalJobCopyMissReason names the fact that forced a window out of the copy
 // lane. It reads the same facts the gate above read, so the receipt can never
@@ -458,6 +469,7 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 	reason := ""
 	if !copied {
 		reason = finalJobCopyMissReason(request, census, censusOK, identity)
+		observeCopyMiss(reason)
 		// Runtime preparation is copy-only. Normalizing a source here would
 		// consume local CPU and could produce bytes whose SPS/PPS differs from
 		// the handoff identity. Normalize and certify sources during ingest;

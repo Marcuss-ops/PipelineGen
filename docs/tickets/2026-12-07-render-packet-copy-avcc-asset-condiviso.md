@@ -258,5 +258,14 @@ Correzioni applicate al Producer:
 
 Questo chiude i percorsi fail-open osservati, ma non rende assembly-ready i clip
 YouTube preesistenti: vanno normalizzati e re-indicizzati off-runtime prima di
-un nuovo job. I byte del file Drive non sono stati modificati in questo
-intervento.
+un nuovo job. I byte del file Drive non stati modificati in questo intervento.
+
+### Reindex in place delle clip Bolloré — 2026-12-08
+
+Separato da questo blocco, ma chiude il residuo «i clip YouTube preesistenti
+vanno re-indicizzati»: 5 righe `yt_*` del payload `bollore-clip-verify` sono
+state ri-indicizzate **in place** con `admin index-drive-clip --asset-id`
+(conservano l'asset ID), passano da extradata assente a `7201ce80…ae5a` e il
+preflight risponde `ok:true` con 0 problemi. Il clip
+`1C83J9yAfugKqeJGRQhGHWpCTt1hvdLG5` di r4s **non** è stato toccato: la sua
+normalizzazione e il replay r4e restano aperti.

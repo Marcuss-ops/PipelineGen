@@ -169,7 +169,7 @@ func RunOnboardFolder(args []string) error {
 			continue
 		}
 		manifest := syntheticOnboardManifest(file, *project)
-		indexed, indexErr := indexDriveClip(ctx, root, cfg, log, manifest, file.ID, false, deadLettersBefore)
+		indexed, indexErr := indexDriveClip(ctx, root, cfg, log, manifest, file.ID, false, deadLettersBefore, nil)
 		if indexErr != nil {
 			entry.Reason = indexErr.Error()
 			if strings.Contains(indexErr.Error(), "audit clip bitstream") {

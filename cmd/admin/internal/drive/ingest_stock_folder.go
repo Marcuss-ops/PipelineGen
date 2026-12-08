@@ -422,7 +422,7 @@ func (ing *stockFolderIngest) indexOne(ctx context.Context, file stockFile) erro
 	}
 	ing.indexMu.Lock()
 	defer ing.indexMu.Unlock()
-	_, err := indexDriveClip(ctx, ing.root, ing.cfg, ing.log, manifest, file.info.ID, false, ing.deadLettersBefore)
+	_, err := indexDriveClip(ctx, ing.root, ing.cfg, ing.log, manifest, file.info.ID, false, ing.deadLettersBefore, nil)
 	return err
 }
 

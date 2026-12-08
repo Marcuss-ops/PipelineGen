@@ -12,27 +12,33 @@ import (
 // refusal is only useful if it carries the fix, not just the diagnosis.
 const stockExtradataRemedy = "re-indicizza il file con `admin ingest-stock-folder` (o `index-drive-clip`) così il bitstream viene misurato e normalizzato"
 
-// stockExtradataProblems is the decoder-configuration verdict for ONE bound
-// stock source, and it is a REFUSAL, not a warning.
+// stockExtradataVerdict is the decoder-configuration verdict for ONE bound
+// stock source. It separates two facts that a single boolean used to collapse:
 //
-// `concat -c copy` writes only the first segment's avcC, so a source whose bytes
-// were never measured — or that carries a foreign encoder's parameter sets —
-// becomes either a second encode at the end of the run or a late refusal in
-// PUBLISHING_DOCUMENTS. Both are decided here, before TTS and before the render,
-// naming the file and the command that fixes it (ticket
-// audit-lean-20261207/05, criteria 3 and 5).
-func stockExtradataProblems(source, extradataSHA256 string) []string {
+//   - the row was never measured (`extradata_sha256` empty): the clip is
+//     resolved and certified, but packet-copy compatibility is unknown. This is
+//     a WARNING, because the final job probes and certifies the bytes before
+//     assembly and fails closed on a foreign configuration. Refusing here would
+//     turn a concrete, playable clip into a dead payload — the belt must not
+//     become a straitjacket.
+//   - the row WAS measured and carries a foreign configuration: a REFUSAL. The
+//     run would certainly re-encode or die late, so there is no point starting
+//     it. The remedy is named (ticket audit-lean-20261207/05, criteria 3 and 5).
+//
+// The POOL gate is deliberately not relaxed: the Master picks a pool file at
+// random, so one unmeasured member is still a refusal (stock_gate.go).
+func stockExtradataVerdict(source, extradataSHA256 string) (problems, warnings []string) {
 	source = strings.TrimSpace(source)
 	measured := strings.TrimSpace(extradataSHA256)
 	switch {
 	case measured == "":
-		return []string{fmt.Sprintf(
-			"%s: extradata_sha256 assente in catalogo — la compatibilità packet-copy non è misurata, quindi il final job ricodificherebbe o rifiuterebbe il file a fine run; %s",
+		return nil, []string{fmt.Sprintf(
+			"%s: extradata_sha256 assente in catalogo — la compatibilità packet-copy non è misurata; il final job certifica i byte prima dell'assembly e li rifiuta se non sono canonici. %s",
 			source, stockExtradataRemedy)}
 	case !strings.EqualFold(measured, media.CanonicalVideoExtradataSHA256):
 		return []string{fmt.Sprintf(
 			"%s: extradata codec incompatibile con VELOX_ASSEMBLY_READY_V1: %s (richiesto %s); %s",
-			source, measured, media.CanonicalVideoExtradataSHA256, stockExtradataRemedy)}
+			source, measured, media.CanonicalVideoExtradataSHA256, stockExtradataRemedy)}, nil
 	}
-	return nil
+	return nil, nil
 }

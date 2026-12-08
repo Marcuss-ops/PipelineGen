@@ -237,11 +237,13 @@ func TestScriptPreflightAcceptsCanonicalStockExtradata(t *testing.T) {
 	}
 }
 
-// An unmeasured decoder configuration is a refusal, not a warning: the packet
-// copy gate reads bytes, so a row indexed before the bitstream audit can only
-// cost a second encode at the end of the run or a late refusal. The remedy is
-// named in the sentence an operator reads (ticket audit-lean-20261207/05).
-func TestScriptPreflightRejectsStockWithoutMeasuredExtradata(t *testing.T) {
+// An unmeasured decoder configuration is a WARNING on a concrete binding: the
+// row is resolved and certified, and the final job certifies the bytes before
+// assembly, so a working clip must not be blocked by a fact the preflight
+// cannot measure. The remedy is still named for the operator. A MEASURED
+// foreign configuration stays a refusal (test above); the pool gate stays
+// strict (handler_preflight_pool_test.go).
+func TestScriptPreflightWarnsWhenStockExtradataIsUnmeasured(t *testing.T) {
 	stock := fakeStockReader{facts: map[string]StockPreflightFact{
 		"13Hsr2UnregisteredDriveFile": {
 			DriveFileID: "13Hsr2UnregisteredDriveFile", Name: "raw-interview.mp4",
@@ -249,14 +251,17 @@ func TestScriptPreflightRejectsStockWithoutMeasuredExtradata(t *testing.T) {
 		},
 	}}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
-	if rec.Code != http.StatusUnprocessableEntity {
-		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status=%d body=%s, want 200: an unmeasured avcC is a warning, not a block", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
-	for _, want := range []string{`"ok":false`, "extradata_sha256 assente in catalogo", "raw-interview.mp4", "admin ingest-stock-folder"} {
+	for _, want := range []string{`"ok":true`, `"resolved":true`, "extradata_sha256 assente in catalogo", "raw-interview.mp4", "admin ingest-stock-folder"} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)
 		}
+	}
+	if strings.Contains(body, `"ok":false`) {
+		t.Fatalf("body refused an unmeasured binding: %s", body)
 	}
 }
 

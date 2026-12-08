@@ -589,3 +589,27 @@ groups:
             chronon_encode_seconds (NVENC) and
             chronon_frames_rendered_total to separate a render regression
             from an encode/backpressure one.
+
+  # ── Final-job copy lane ──────────────────────────────────────────────
+  # Family owned by internal/platform/observability/metrics_media.go and
+  # incremented at the ONE refusal site in segment_prepare.go. Runtime
+  # preparation is copy-only: a miss is refused, not re-encoded.
+  - name: velox_final_job
+    interval: 30s
+    rules:
+      - alert: FinalJobCopyLaneRefused
+        expr: increase(finaljob_copy_miss_reason_total[15m]) > 0
+        for: 2m
+        labels:
+          severity: warning
+          team: backend
+          service: velox-go
+          pipeline: final-job
+        annotations:
+          summary: "⚠️ A final-job segment left the packet-copy lane"
+          description: |
+            finaljob_copy_miss_reason_total{reason="{{ $labels.reason }}"}
+            increased by {{ $value }} in the last 15 minutes. The runtime is
+            copy-only, so the segment was refused (LOCAL_ENCODE_FORBIDDEN),
+            not re-encoded. Normalize and certify the source off-runtime,
+            then retry with a new source SHA.

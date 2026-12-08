@@ -10,6 +10,14 @@
 //
 //	admin index-drive-clip --manifest <path.json>
 //	admin index-drive-clip --manifest <path.json> --drive-file-id <override>
+//	admin index-drive-clip --asset-id <asset-id> [--drive-file-id <override>]
+//
+// The --asset-id form re-indexes an EXISTING row in place: it refreshes the
+// measured bitstream facts, duration and CAS location while preserving the
+// asset ID and editorial identity. It is the fix for a row indexed before the
+// bitstream audit (extradata_sha256 empty) — creating a second row with the
+// Drive file ID as its asset ID would split the identity the payloads and the
+// pool already reference.
 //
 // Behaviour preserved from the retired commands:
 //   - Drive metadata fetch + non-trashed guard
@@ -60,27 +68,30 @@ import (
 func RunIndexDriveClip(args []string) error {
 	fs := flag.NewFlagSet("index-drive-clip", flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
-	manifestPath := fs.String("manifest", "", "Path to the index-clip JSON manifest (required)")
+	manifestPath := fs.String("manifest", "", "Path to the index-clip JSON manifest (required unless --asset-id is set)")
 	driveIDOverride := fs.String("drive-file-id", "", "Override the manifest's drive_file_id (optional)")
+	assetID := fs.String("asset-id", "", "Re-index this existing asset in place, preserving its ID and editorial fields (optional)")
 	allowDeclared := fs.Bool("allow-declared-duration", false, "Permit using the manifest's duration_fallback_seconds when ffprobe fails. The asset is then tagged metadata.duration_source=declared_fallback. Without this flag, probe failure fails closed.")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
-	if strings.TrimSpace(*manifestPath) == "" {
-		return fmt.Errorf("--manifest is required")
+	reindexAssetID := strings.TrimSpace(*assetID)
+	if strings.TrimSpace(*manifestPath) == "" && reindexAssetID == "" {
+		return fmt.Errorf("--manifest is required unless --asset-id is set")
 	}
 
-	manifest, err := loadIndexClipManifest(*manifestPath)
-	if err != nil {
-		return fmt.Errorf("load manifest %s: %w", *manifestPath, err)
+	var manifest *indexClipManifest
+	if strings.TrimSpace(*manifestPath) != "" {
+		loaded, err := loadIndexClipManifest(*manifestPath)
+		if err != nil {
+			return fmt.Errorf("load manifest %s: %w", *manifestPath, err)
+		}
+		manifest = loaded
 	}
 
 	driveID := strings.TrimSpace(*driveIDOverride)
-	if driveID == "" {
+	if driveID == "" && manifest != nil {
 		driveID = strings.TrimSpace(manifest.DriveFileID)
-	}
-	if driveID == "" {
-		return fmt.Errorf("drive_file_id is required (set in manifest or pass --drive-file-id)")
 	}
 
 	cfg, log, cleanup, err := cli.AppLogger()
@@ -99,6 +110,29 @@ func RunIndexDriveClip(args []string) error {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Minute)
 	defer cancel()
+	var target *asset.Asset
+	if reindexAssetID != "" {
+		existing, err := root.GetMediaClip(ctx, reindexAssetID)
+		if err != nil {
+			return fmt.Errorf("read asset %s: %w", reindexAssetID, err)
+		}
+		if existing == nil {
+			return fmt.Errorf("asset %s not found in the media catalog", reindexAssetID)
+		}
+		if driveID == "" {
+			driveID = strings.TrimSpace(existing.DriveFileID())
+		}
+		if err := validateReindexBinding(existing, driveID); err != nil {
+			return err
+		}
+		if manifest == nil {
+			manifest = reindexManifest(existing, driveID)
+		}
+		target = existing
+	}
+	if driveID == "" {
+		return fmt.Errorf("drive_file_id is required (set in manifest, pass --drive-file-id, or use --asset-id on a row with a Drive file)")
+	}
 	// The clip index is the authoritative source of assembly metadata; a stale
 	// ffprobe would certify field_order=unknown. Refuse before touching Drive.
 	if _, err := toolchain.Verify(ctx, cfg.External.FfmpegPath, cfg.External.ResolvedFFprobePath()); err != nil {
@@ -111,7 +145,7 @@ func RunIndexDriveClip(args []string) error {
 	go root.Outbox.EventsPool.Start(ctx, 1)
 	defer func() { _ = root.Outbox.EventsPool.Stop(15 * time.Second) }()
 
-	indexed, err := indexDriveClip(ctx, root, cfg, log, manifest, driveID, *allowDeclared, deadLettersBefore)
+	indexed, err := indexDriveClip(ctx, root, cfg, log, manifest, driveID, *allowDeclared, deadLettersBefore, target)
 	if err != nil {
 		return err
 	}
@@ -122,6 +156,47 @@ func RunIndexDriveClip(args []string) error {
 		indexed.Facts.FirstFrameKeyframe, indexed.Facts.ClosedGOP,
 		indexed.LocalPath, *manifestPath)
 	return nil
+}
+
+// reindexManifest derives the minimum manifest for an in-place reindex from the
+// row being refreshed. It intentionally invents no description and no search
+// text: those are editorial fields the operator owns, and indexDriveClip keeps
+// them untouched when a target asset is supplied.
+func reindexManifest(existing *asset.Asset, driveID string) *indexClipManifest {
+	category := strings.TrimSpace(existing.Category)
+	if category == "" {
+		category = "stock"
+	}
+	source := strings.TrimSpace(string(existing.Source))
+	if source == "" {
+		source = "clip_drive"
+	}
+	return &indexClipManifest{
+		DriveFileID:     strings.TrimSpace(driveID),
+		Name:            existing.Name,
+		Tags:            append([]string{}, existing.Tags...),
+		Source:          source,
+		Category:        category,
+		Group:           existing.Group,
+		LocalSubdir:     category,
+		DefaultFilename: existing.Filename,
+	}
+}
+
+// validateReindexBinding refuses to rebind an existing asset to a different
+// Drive file. A reindex measures the bytes of the row's own source; silently
+// pointing the row at another file would rewrite the identity every payload
+// and pool reference already uses.
+func validateReindexBinding(existing *asset.Asset, driveID string) error {
+	if existing == nil {
+		return fmt.Errorf("reindex target is required")
+	}
+	bound := strings.TrimSpace(existing.DriveFileID())
+	requested := strings.TrimSpace(driveID)
+	if bound == "" || requested == "" || strings.EqualFold(bound, requested) {
+		return nil
+	}
+	return fmt.Errorf("asset %s is bound to Drive file %s, not %s: reindex refuses to silently rebind a different file", existing.ID, bound, requested)
 }
 
 // indexedClip is the outcome of one catalog write, so callers (the single-clip
@@ -140,6 +215,10 @@ type indexedClip struct {
 // `index-drive-clip` and `ingest-stock-folder` both call it, so the metadata a
 // pool preflight reads is produced by exactly one implementation.
 //
+// target, when non-nil, is an existing row to refresh in place: the caller has
+// already validated its ID and Drive binding (see validateReindexBinding), so
+// editorial fields stay as they are and only the measured facts are rewritten.
+//
 // The caller owns the composition, the outbox pool and the context.
 func indexDriveClip(
 	ctx context.Context,
@@ -150,6 +229,7 @@ func indexDriveClip(
 	driveID string,
 	allowDeclared bool,
 	deadLettersBefore int64,
+	target *asset.Asset,
 ) (*indexedClip, error) {
 	driveID = strings.TrimSpace(driveID)
 	if driveID == "" {
@@ -212,31 +292,36 @@ func indexDriveClip(
 		return nil, err
 	}
 
-	clip, err := root.GetMediaClip(ctx, driveID)
-	if err != nil {
-		return nil, fmt.Errorf("look up existing clip: %w", err)
+	clip := target
+	if clip == nil {
+		clip, err = root.GetMediaClip(ctx, driveID)
+		if err != nil {
+			return nil, fmt.Errorf("look up existing clip: %w", err)
+		}
 	}
 	now := time.Now().UTC()
 	if clip == nil {
 		clip = &asset.Asset{ID: driveID, CreatedAt: now}
 	}
-	clip.Name = manifest.Name
-	clip.Filename = filename
-	clip.Source = asset.Source(manifest.Source)
-	clip.MediaType = asset.MediaType("video")
-	clip.Category = manifest.Category
-	clip.Group = manifest.Group
-	clip.Duration = duration
-	clip.Tags = append([]string{}, manifest.Tags...)
-	clip.SearchTerms = append([]string{}, clip.Tags...)
+	if target == nil {
+		// New row: the manifest is the editorial source.
+		clip.Name = manifest.Name
+		clip.Source = asset.Source(manifest.Source)
+		clip.Category = manifest.Category
+		clip.Group = manifest.Group
+		clip.Tags = append([]string{}, manifest.Tags...)
+		clip.SearchTerms = append([]string{}, clip.Tags...)
 
-	searchTextParts := []string{clip.Name, manifest.Description}
-	if alt := strings.TrimSpace(manifest.DescriptionAlt); alt != "" {
-		searchTextParts = append(searchTextParts, alt)
+		searchTextParts := []string{clip.Name, manifest.Description}
+		if alt := strings.TrimSpace(manifest.DescriptionAlt); alt != "" {
+			searchTextParts = append(searchTextParts, alt)
+		}
+		searchTextParts = append(searchTextParts, strings.Join(clip.Tags, " "))
+		clip.SearchText = strings.Join(searchTextParts, " ")
 	}
-	searchTextParts = append(searchTextParts, strings.Join(clip.Tags, " "))
-	clip.SearchText = strings.Join(searchTextParts, " ")
-
+	clip.Filename = filename
+	clip.MediaType = asset.MediaType("video")
+	clip.Duration = duration
 	clip.LifecycleState = asset.StateActive
 	clip.UpdatedAt = now
 	clip.SetDriveFileID(driveID)

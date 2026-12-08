@@ -5,8 +5,12 @@
 **Area:** `refactored/internal/platform/media/finaljob/segment_prepare.go`
 **Impatto:** 47,3% delle finestre di r17b ri-encodate in
 `PUBLISHING_DOCUMENTS`; 175,3 s di encode somma su una run da 401 s.
-**Stato:** APERTO — il rifiuto nel preflight è implementato e verificato; restano
-la metrica con alert e la run di certificazione (`encode=0`) su asset reali.
+**Stato:** PARZIALE (2026-12-08) — il preflight distingue i due casi: una riga
+**non misurata** è un warning (il final job certifica i byte prima
+dell'assembly), una riga **misurata e incompatibile** è un rifiuto; il pool
+resta strict. La metrica+alert per i rifiuti della lane copy esiste
+(`finaljob_copy_miss_reason_total`). Resta la run di certificazione
+(`encode=0`) su asset reali.
 Vedi «Stato al 2026-12-07» in fondo: i tre produttori erano già pinnati, quindi
 il fix non era una normalizzazione da scrivere ma un rifiuto da attivare.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
@@ -96,25 +100,41 @@ La verifica sul codice trova i tre produttori già pinnati:
 | RenderingGen | `renderinggen/internal/media/profile.go` (`canonicalAssemblyCodecConfigSHA256`, `VELOX_OVERLAY_VIDEO_ONLY_V3` pinnato su avcC + 1/90000) e `processor/canonical_encode.go` (pass di canonicalizzazione nel `FinalizeJob`); allowlist `native_avcc_sha256` per le identità NVENC misurate; mirror test `overlay_v3_pipelinegen_mirror_test.go` |
 | Stock | `cmd/admin/internal/drive/ingest_stock_folder.go` (`-normalize`) + `internal/platform/media/assemblyready` (`ProbeVideo`, `NormalizeVerified`, sonda GOP/chiusura) + `index-drive-clip` |
 
-**Criterio 3 — preflight fail-closed: FATTO per le sorgenti dichiarate.**
-`HandlerGenerate.preflightStockCheck` ora **rifiuta** (422) sia
-`extradata_sha256` assente sia un'identità diversa dalla canonica; la frase
-nomina il file e il comando di rimedio (`admin ingest-stock-folder` /
-`index-drive-clip`). Prima era un warning: la riga indicizzata senza misura
-passava il preflight e diventava una ricodifica o un rifiuto a fine run. Il pool
-stock era già coperto (`handler_stock_pool.go`, `NotAssemblyReady`). Test:
-`TestScriptPreflightRejectsStockWithoutMeasuredExtradata`,
-`TestScriptPreflightRejectsIncompatibleStockExtradata`.
+**Criterio 3 — preflight proporzionato al fatto: FATTO (2026-12-08).**
+`HandlerGenerate.preflightStockCheck` distingue due fatti diversi, invece di
+collassarli in un unico rifiuto:
+
+- `extradata_sha256` **assente** (riga mai misurata) → **warning**: il clip è
+  risolto e certificato, e il final job sonda e certifica i byte prima
+  dell'assembly, fallendo chiuso se non sono canonici. Rifiutarlo qui rendeva
+  inutilizzabile un clip concreto senza misurare nulla in più — la cintura
+  diventava una camicia di forza.
+- `extradata_sha256` **misurata e diversa** dalla canonica → **rifiuto** (422),
+  con nome file e comando di rimedio.
+
+Il **pool** resta strict: il Master sceglie un file a caso, quindi un membro
+non misurato resta un rifiuto (`handler_stock_pool.go`, `NotAssemblyReady`).
+Test: `TestScriptPreflightWarnsWhenStockExtradataIsUnmeasured`,
+`TestScriptPreflightRejectsIncompatibleStockExtradata`,
+`TestScriptPreflightRejectsStockPoolOfNonAssemblyReadyFiles`.
 Il **piano compilato** resta `deferred` per costruzione (nasce dopo testo e audio
 certificato) e viene verificato dal dry-run di hand-off.
 
-**Criterio 4 — metrica e alert: NON FATTO.** `finaljob_encode_reason_total` e la
-soglia 5% non esistono. Nota misurata: `finalJobCopyMissReason` controlla
-l'identità di decoder **prima** di contratto e GOP, e
-`NegotiateVideoSegmentIdentity` restituisce la lane canonica **senza registrare
-il veto**: il `35/35 source_decoder_configuration` di r17b non distingue «avcC
-davvero diverso» da «la negoziazione ha rinunciato per un altro fatto». Finché
-manca quel dato, la metrica non sarebbe interpretabile.
+**Criterio 4 — metrica e alert: FATTO con nome corretto (2026-12-08).**
+Il runtime è **copy-only**: una finestra che non può essere copiata viene
+**rifiutata** (`LOCAL_ENCODE_FORBIDDEN`), non ricodificata. Una serie
+`finaljob_encode_reason_total` sarebbe quindi permanentemente zero e
+suggerirebbe un fallback che non esiste più. La metrica emessa è
+`finaljob_copy_miss_reason_total{reason=...}` (ragioni bounded:
+`source_decoder_configuration`, `source_stream_contract`,
+`source_gop_not_closed`, `off_gop_grid`, `window_past_source`,
+`source_probe_failed`, `copy_disabled`, `copy_failed`), incrementata all'unico
+punto di rifiuto (`segment_prepare.go`), con alert `FinalJobCopyLaneRefused` in
+`config/alerting_rules.yml` (`increase(...[15m]) > 0`). Test:
+`TestObserveCopyMissCountsTheBoundedReason`.
+Nota conservata: `NegotiateVideoSegmentIdentity` restituisce la lane canonica
+senza registrare il veto, quindi la metrica misura il **rifiuto della lane
+copy**, non la rinuncia della negoziazione a monte.
 
 **Criterio 5 — test con fixture non canonica: PARZIALE.** Coperto il rifiuto nel
 preflight (fixture con `fee62853…`); non esiste ancora un test che, su un piano,
@@ -124,8 +144,30 @@ quel punto del flusso.
 **Residuo per chiudere:**
 
 - una run tipo r17b con `encode=0` e `cache+copy=74/74` (richiede asset reali e
-  accesso ai worker);
-- il veto della negoziazione nel receipt, prerequisito dell'alert;
-- la riga di catalogo per file indicizzati prima dell'audit: senza
-  `video_extradata_sha256` ora il preflight li **rifiuta**, quindi vanno
-  re-indicizzati prima della prossima run stock.
+  accesso ai worker): è l'unico criterio non misurabile da questo host;
+- resta valida la nota sul veto della negoziazione: la metrica misura il
+  rifiuto della lane copy, non la rinuncia della negoziazione a monte.
+
+## Evidenza 2026-12-08
+
+**Righe non misurate reindicizzate in place, senza cambiare asset ID.**
+`admin index-drive-clip` ha un nuovo `--asset-id`: riusa la riga esistente,
+rifiuta un rebind a un Drive file diverso e riscrive solo i fatti misurati e la
+posizione CAS. Le 5 clip Bolloré del payload `bollore-clip-verify` sono passate
+da `extradata_sha256` assente a `7201ce80…ae5a` (High 4.0, GOP 48 chiuso, 0
+B-frame), conservando gli ID `yt_*`:
+
+| Asset ID | Durata | `avcC` |
+|---|---:|---|
+| `yt_NBttSMRwBAk_951_1043_v1` | 92 s | `7201ce80…ae5a` |
+| `yt_NBttSMRwBAk_365_379_v1` | 14 s | `7201ce80…ae5a` |
+| `yt_NBttSMRwBAk_223_231_v1` | 8 s | `7201ce80…ae5a` |
+| `yt_NBttSMRwBAk_105_117_v1` | 12 s | `7201ce80…ae5a` |
+| `yt_NBttSMRwBAk_952_960_v1` | 8 s | `7201ce80…ae5a` |
+
+`VELOX_PREFLIGHT_ONLY=1 scripts/submit-and-poll.sh /tmp/bollore-clip-verify.json
+produzioni-20261207 …` → `ok:true`, `verified:true`, 0 problemi extradata.
+Test verdi: `go test ./cmd/admin/internal/drive/ -count=1`, `go test
+./internal/capabilities/script/ -run 'TestScriptPreflight.*Stock|TestGenerate.*Stock'
+-count=1`, `go test ./internal/platform/media/finaljob/ -run
+'TestObserveCopyMissCountsTheBoundedReason|TestFinalJobCopyMissReason' -count=1`.

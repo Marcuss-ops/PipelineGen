@@ -1245,13 +1245,16 @@ func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg
 	if !check.Certified {
 		check.Problems = append(check.Problems, "SHA-256 assente nel registro: il riferimento non è certificabile dal Master")
 	}
-	// The decoder configuration is refused, never warned about: see
-	// handler_preflight_extradata.go for the rule and the remedy.
+	// The decoder configuration separates the two cases: an unmeasured row is a
+	// warning (the final job certifies the bytes), a measured foreign one is a
+	// refusal. See handler_preflight_extradata.go for the rule and the remedy.
 	source := strings.TrimSpace(fact.Name)
 	if source == "" {
 		source = ref.ID
 	}
-	check.Problems = append(check.Problems, stockExtradataProblems(source, fact.ExtradataSHA256)...)
+	problems, warnings := stockExtradataVerdict(source, fact.ExtradataSHA256)
+	check.Problems = append(check.Problems, problems...)
+	check.Warnings = append(check.Warnings, warnings...)
 	return check
 }
 
