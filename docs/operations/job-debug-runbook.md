@@ -548,10 +548,19 @@ mechanism from the JOB-level deferral in §11: here the run fails with
   `placement_pin_worker_id`, so the artifact says who was asked.
 - The queue budget is a *not-started* budget: a job the Master has not leased
   cannot finish, so spending the whole 50-minute render budget on it only pins a
-  local worker for nothing. On expiry the wait ends with `ErrRemotePending` and
+  local worker for nothing. A job still in the Master's prefetch phase
+  (`dispatch_status` `prefetch_*`, even with a non-null `started_at`) counts as
+  not started. On expiry the wait ends with `ErrRemotePending` and
   the handle is still persisted — the next attempt resumes the **same** Master
   job. The rule applies only to the first, bounded wait; `VELOX_FINAL_JOB_ATTACH_SECONDS=0`
   (the resume path) ignores it, because by then the render exists.
+- The r4w run (2026-12-08) is the regression this rule exists for: the Master
+  job was still `prefetch_queued`, the queue budget was re-applied to the resume
+  wait, every retry re-read the same old `created_at` and yielded in under a
+  second, and the run's three attempts were spent in ~20 s (`REMOTE_RENDER_PENDING`
+  dead letter) on a render that had not started. `remotejob` applies the queue
+  budget only when `budget > 0`; the resume wait is bounded by the attach
+  budget, not by the queue.
 - Triage: `REMOTE_RENDER_PENDING` with `timing.queue_ms` frozen and
   `timing.started_at` empty is a placement/lease problem on the Master — check
   `final_job placement pin=` in the log and the worker's health, not the renderer.

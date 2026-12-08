@@ -23,9 +23,10 @@ type Client struct {
 	PollInterval   time.Duration
 	PollTimeout    time.Duration
 	// QueueTimeout bounds the Master's prefetch/dispatch phase using the
-	// Master's creation time, including across resumed attaches. A bounded
-	// attach also applies it to a job that has not received started_at. Zero
-	// disables both watchdogs.
+	// Master's creation time, including across resumed attaches. It applies
+	// only to a BOUNDED attach: a wait-to-completion resume (budget <= 0) has
+	// already handed the wait back once and waits the job out, so its prefetch
+	// phase is bounded by the attach budget instead. Zero disables the rule.
 	QueueTimeout time.Duration
 }
 
@@ -538,38 +539,36 @@ func (c *Client) attach(ctx context.Context, jobID string, budget time.Duration,
 			// Terminal failure or a transport fault: the wait is over either way.
 			return finish(result, err)
 		}
-		// A job that has not been STARTED cannot finish, so a bounded wait must
-		// not spend the render budget on it. This is the r9 failure mode: the
-		// Master kept the job PENDING for 46 minutes and then cancelled it, and
-		// the local run held its worker for the whole time. The handle is still
-		// returned, so the next attempt resumes the SAME Master job.
-		if c.QueueTimeout > 0 && remoteJobStillPrefetching(result.DispatchStatus) {
+		// A job that has not begun rendering cannot finish, so a BOUNDED wait
+		// must not spend the render budget on it. This is the r9 failure mode:
+		// the Master kept the job PENDING for 46 minutes and then cancelled it,
+		// and the local run held its worker for the whole time. The handle is
+		// still returned, so the next attempt resumes the SAME Master job.
+		//
+		// The rule belongs to the first, bounded wait ONLY. A resume
+		// (budget <= 0) is the caller saying "the wait was already handed back
+		// once; wait this job out", and its prefetch phase is bounded by the
+		// attach budget. Enforcing the queue budget there is the 2026-12-08 r4w
+		// failure: the Master job was still prefetching, every retry re-read
+		// the same old created_at and yielded in under a second, and the three
+		// run attempts were spent in ~20 s on a render that never started.
+		// docs/operations/job-debug-runbook.md owns the contract ("the run-level
+		// hand-off contract", "placement and the queue budget").
+		if budget > 0 && c.QueueTimeout > 0 &&
+			(result.Timing.StartedAt.IsZero() || remoteJobStillPrefetching(result.DispatchStatus)) {
 			queuedFor := time.Since(started)
 			if !result.Timing.CreatedAt.IsZero() {
-				queuedFor = time.Since(result.Timing.CreatedAt)
-			}
-			if queuedFor < 0 {
-				queuedFor = 0
-			}
-			if queuedFor > c.QueueTimeout {
-				return finish(last, fmt.Errorf("remote job %s remains in prefetch phase %q for %s (cumulative prefetch watchdog): %w",
-					jobID, result.DispatchStatus, queuedFor, ErrRemotePending))
-			}
-		}
-		if budget > 0 && c.QueueTimeout > 0 && result.Timing.StartedAt.IsZero() {
-			queuedFor := time.Since(started)
-			if !result.Timing.CreatedAt.IsZero() {
-				queuedFor = time.Since(result.Timing.CreatedAt)
-			}
-			if queuedFor < 0 {
-				queuedFor = 0
-			}
-			if queuedFor > c.QueueTimeout {
 				// A per-attach timer resets on every local retry. Use the Master's
-				// creation time when available so a job stuck in prefetch cannot
-				// remain pending forever across repeated resumes.
-				return finish(last, fmt.Errorf("remote job %s stalled in %s for %s without a worker (queue budget): %w",
-					jobID, last.Status, queuedFor, ErrRemotePending))
+				// creation time when available so a job stuck before rendering
+				// cannot stay pending across repeated bounded attaches.
+				queuedFor = time.Since(result.Timing.CreatedAt)
+			}
+			if queuedFor < 0 {
+				queuedFor = 0
+			}
+			if queuedFor > c.QueueTimeout {
+				return finish(last, fmt.Errorf("remote job %s has not started rendering after %s (status %q, dispatch %q; queue budget): %w",
+					jobID, queuedFor, last.Status, last.DispatchStatus, ErrRemotePending))
 			}
 		}
 		// A QUEUED job cannot complete, so a long gap there costs nothing; a

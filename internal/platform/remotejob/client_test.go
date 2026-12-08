@@ -236,6 +236,76 @@ func TestAttachQueueBudgetDoesNotCutAStartedRender(t *testing.T) {
 	}
 }
 
+// prefetchStub answers the first `prefetchPolls` status reads with a job that
+// has a start time and is still in the Master's prefetch phase, then SUCCEEDED.
+// The timestamps are old on purpose: a resume must not measure the prefetch
+// phase from the job's creation time.
+func prefetchStub(t *testing.T, prefetchPolls int) *httptest.Server {
+	t.Helper()
+	created := time.Now().UTC().Add(-45 * time.Minute).Format(time.RFC3339Nano)
+	startedAt := time.Now().UTC().Add(-44 * time.Minute).Format(time.RFC3339Nano)
+	polls := 0
+	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		polls++
+		if polls <= prefetchPolls {
+			_, _ = w.Write([]byte(`{"job_id":"master-job-1","status":"RUNNING","started_at":"` + startedAt + `","created_at":"` + created + `","dispatch_status":"prefetch_queued"}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"job_id":"master-job-1","status":"SUCCEEDED","artifact_url":"https://master/final.mp4","started_at":"` + startedAt + `","created_at":"` + created + `"}`))
+	}))
+}
+
+// TestBoundedWaitYieldsWhileTheMasterStillPrefetches pins the r9 half of the
+// queue rule for a job that HAS a start time: a bounded wait hands the handle
+// back at the queue budget instead of holding the worker while the Master is
+// still prefetching.
+func TestBoundedWaitYieldsWhileTheMasterStillPrefetches(t *testing.T) {
+	server := prefetchStub(t, 1_000)
+	defer server.Close()
+	client := New(server.URL, "test-token")
+	client.PollInterval = time.Millisecond
+	client.PollTimeout = time.Hour
+	client.QueueTimeout = 20 * time.Millisecond
+
+	started := time.Now()
+	result, err := client.Attach(context.Background(), "master-job-1", 5*time.Second)
+	if !errors.Is(err, ErrRemotePending) {
+		t.Fatalf("bounded Attach on a prefetching job = %v, want ErrRemotePending", err)
+	}
+	if !strings.Contains(err.Error(), "queue budget") {
+		t.Fatalf("error %q does not identify the queue budget", err)
+	}
+	if result.JobID != "master-job-1" {
+		t.Fatalf("yielded result = %#v, want the job handle preserved", result)
+	}
+	if elapsed := time.Since(started); elapsed > 5*time.Second {
+		t.Fatalf("bounded Attach held the caller for %s, want about the 20ms queue budget", elapsed)
+	}
+}
+
+// TestResumeWaitOutlastsThePrefetchPhase pins the 2026-12-08 r4w failure: the
+// resume wait (budget 0) must NOT re-apply the queue budget. The job carries an
+// old created_at and is still prefetching, which is exactly the state that made
+// every retry yield in under a second and spend the run's three attempts in
+// ~20 s. The resume has to wait the prefetch out and reach the render's real
+// outcome.
+func TestResumeWaitOutlastsThePrefetchPhase(t *testing.T) {
+	server := prefetchStub(t, 3)
+	defer server.Close()
+	client := New(server.URL, "test-token")
+	client.PollInterval = time.Millisecond
+	client.PollTimeout = 5 * time.Second
+	client.QueueTimeout = time.Nanosecond
+
+	got, err := client.Attach(context.Background(), "master-job-1", 0)
+	if err != nil {
+		t.Fatalf("resume Attach on a prefetching job = %v, want it to wait the prefetch out", err)
+	}
+	if got.Status != "SUCCEEDED" {
+		t.Fatalf("resume Attach result = %#v, want the completed render", got)
+	}
+}
+
 func TestPollWaitsForVerifiedDriveDelivery(t *testing.T) {
 	polls := 0
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
