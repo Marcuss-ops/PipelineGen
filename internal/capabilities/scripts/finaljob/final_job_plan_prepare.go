@@ -560,6 +560,13 @@ func prepareFinalJobSegmentMap(ctx context.Context, preparer FinalJobVideoSegmen
 	}
 	prepared, err := preparer.PrepareFinalJobVideoSegment(ctx, sourceAsset, request)
 	if err != nil {
+		// CommandContext reports a killed ffprobe/ffmpeg child as an
+		// ExitError, even when a sibling segment canceled this worker lane.
+		// Preserve the cancellation identity so the coordinator can report the
+		// actual segment failure instead of whichever child was killed first.
+		if ctxErr := ctx.Err(); ctxErr != nil {
+			return nil, ctxErr
+		}
 		return nil, err
 	}
 	if prepared.AssetID == "" && prepared.SHA256 == "" {
