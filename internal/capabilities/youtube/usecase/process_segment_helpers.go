@@ -1,11 +1,15 @@
 package usecase
 
 import (
+	"context"
 	"fmt"
 	"strings"
 
+	"go.uber.org/zap"
+
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	youtubeports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/ports"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	textutil "github.com/Marcuss-ops/PipelineGen/pkg/textutil"
 )
 
@@ -134,6 +138,35 @@ func buildClipAsset(
 		Metadata: md,
 		Texts:    cmd.Segment.Texts,
 	}
+}
+
+// measureAssemblyFacts reads the bitstream facts of the clip that was just cut
+// and uploaded, in the assemblyready.Metadata() alphabet.
+//
+// Why at commit time: a clip row used to declare codec/geometry/cadence but
+// nothing about the decoder configuration, so the stock preflight could only
+// discover an anamorphic or open-GOP artifact after a production had already
+// spent voice, overlays and a render on it
+// (docs/tickets/produzioni-20261206/20-libreria-stock-non-assembly-ready.md).
+// The facts are measured, never assumed: a non-canonical result is STILL
+// written, because "known and not assembly-ready" is exactly the answer the
+// preflight needs in order to refuse the file by name.
+//
+// A failed probe returns nil and the clip commits anyway: the bytes are already
+// on disk and on Drive, and a row with no video_probe is UNKNOWN to the
+// consumer — a different, honest answer from "verified canonical".
+func (u *ProcessYouTubeSegmentUseCase) measureAssemblyFacts(ctx context.Context, clipID, localPath string) map[string]string {
+	facts, err := assemblyready.ProbeVideo(ctx, assemblyready.FFprobePath(u.media.FFmpegPath), localPath)
+	if err != nil {
+		u.core.Log.Warn("youtube clip: assembly-ready probe failed; the row declares no video facts",
+			zap.String("clip_id", clipID), zap.String("path", localPath), zap.Error(err))
+		return nil
+	}
+	if problems := facts.Deficiencies(); len(problems) > 0 {
+		u.core.Log.Warn("youtube clip is not assembly-ready",
+			zap.String("clip_id", clipID), zap.Strings("deficiencies", problems))
+	}
+	return facts.Metadata()
 }
 
 // segmentDescription returns the caller-supplied clip description from the

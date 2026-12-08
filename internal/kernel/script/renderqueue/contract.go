@@ -38,23 +38,28 @@ type RenderArtifact struct {
 	// They never inherit the mirror's structural facts or Drive identity.
 	BatchSegments []OverlayItemRenderReference `json:"batch_segments,omitempty"`
 
-	ID           string `json:"id,omitempty"`
-	Kind         string `json:"kind,omitempty"`
-	StorageKey   string `json:"storage_key,omitempty"`
-	URL          string `json:"url,omitempty"`
-	SHA256       string `json:"sha256,omitempty"`
-	MimeType     string `json:"mime_type,omitempty"`
-	SizeBytes    int64  `json:"size_bytes,omitempty"`
-	Width        int    `json:"width,omitempty"`
-	Height       int    `json:"height,omitempty"`
-	FPSNum       int    `json:"fps_num,omitempty"`
-	FPSDen       int    `json:"fps_den,omitempty"`
-	FrameCount   int    `json:"frame_count,omitempty"`
-	DurationUS   int64  `json:"duration_us,omitempty"`
-	ProfileID    string `json:"profile_id,omitempty"`
-	CopyEligible bool   `json:"copy_eligible,omitempty"`
-	Codec        string `json:"codec,omitempty"`
-	CodecProfile string `json:"codec_profile,omitempty"`
+	ID         string `json:"id,omitempty"`
+	Kind       string `json:"kind,omitempty"`
+	StorageKey string `json:"storage_key,omitempty"`
+	URL        string `json:"url,omitempty"`
+	SHA256     string `json:"sha256,omitempty"`
+	MimeType   string `json:"mime_type,omitempty"`
+	SizeBytes  int64  `json:"size_bytes,omitempty"`
+	Width      int    `json:"width,omitempty"`
+	Height     int    `json:"height,omitempty"`
+	FPSNum     int    `json:"fps_num,omitempty"`
+	FPSDen     int    `json:"fps_den,omitempty"`
+	FrameCount int    `json:"frame_count,omitempty"`
+	DurationUS int64  `json:"duration_us,omitempty"`
+	ProfileID  string `json:"profile_id,omitempty"`
+	// ExtradataSHA256 is the exact avcC (decoder configuration) identity of
+	// the artifact. Packet-copy concatenation writes only the first source's
+	// configuration, so a cached artifact is only reusable when this matches
+	// the lane the key was built for.
+	ExtradataSHA256 string `json:"extradata_sha256,omitempty"`
+	CopyEligible    bool   `json:"copy_eligible,omitempty"`
+	Codec           string `json:"codec,omitempty"`
+	CodecProfile    string `json:"codec_profile,omitempty"`
 	// Container, PixelFormat and AudioStreams are the remaining structural
 	// facts RenderingGen already certifies on its artifact wire. They used to
 	// be dropped by this projection, which meant the clip.render contract gate

@@ -45,6 +45,10 @@ func TestOverlayStyleTransitionSpecValidation(t *testing.T) {
 			duration := MaxEntranceSFXDurationMS + 1
 			s.TransitionIn.SoundEffect = &OverlayImageSoundEffect{AssetID: "whoosh1", DurationMS: &duration}
 		}, "duration_ms"},
+		{"sfx source trim cannot be negative", func(s *OverlayStyleSpec) {
+			trim := int64(-1)
+			s.TransitionIn.SoundEffect = &OverlayImageSoundEffect{AssetID: "whoosh1", SourceInMS: &trim}
+		}, "source_in_ms"},
 	}
 	for _, tc := range cases {
 		style := &OverlayStyleSpec{

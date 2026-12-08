@@ -24,6 +24,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"sort"
 	"strings"
 
 	audiocap "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
@@ -33,6 +34,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/overlayplan"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -59,6 +61,9 @@ func BuildGenerateRequest(env *scriptpkg.GenerationEnvelopeV2, idempotencyKey st
 
 	item, err := normalizeBuilderItem(env, idempotencyKey)
 	if err != nil {
+		return contract.GenerateRequest{}, err
+	}
+	if err := promoteFinalJobVisualSlots(env, &item); err != nil {
 		return contract.GenerateRequest{}, err
 	}
 	// Publishing intent is validated at the ingress, before translation, media
@@ -131,6 +136,105 @@ func BuildGenerateRequest(env *scriptpkg.GenerationEnvelopeV2, idempotencyKey st
 	// budget (CFG-05).
 	normalizeImageToggleCoherence(&req)
 	return req, nil
+}
+
+// promoteFinalJobVisualSlots turns manual timeline clips into actual fixed
+// media scenes before generation. A visual-slot declaration alone is not a
+// rendered timeline segment: without this projection, final-job assembly can
+// omit the intro and append raw post clips after the ClipRender stage has
+// already finished. Fixed scenes enter the normal localized-render fan-out,
+// so every clip is styled and certified before the Master assembles it.
+func promoteFinalJobVisualSlots(env *scriptpkg.GenerationEnvelopeV2, item *scriptpkg.GenerationItemV2) error {
+	if env == nil || item == nil || !env.FinalJob {
+		return nil
+	}
+	if item.Intro == nil && item.MediaPlan.Intro != nil && strings.EqualFold(strings.TrimSpace(string(item.MediaPlan.Intro.Mode)), "manual") && len(item.MediaPlan.Intro.Clips) > 0 {
+		clips := append([]mediadomain.VisualClip(nil), item.MediaPlan.Intro.Clips...)
+		sort.SliceStable(clips, func(i, j int) bool {
+			if clips[i].Position == nil {
+				return false
+			}
+			if clips[j].Position == nil {
+				return true
+			}
+			return *clips[i].Position < *clips[j].Position
+		})
+		first := clips[0]
+		if strings.TrimSpace(first.AssetID) == "" || first.DurationMs <= 0 || first.StartMs < 0 {
+			return fmt.Errorf("final_job media_plan.intro manual clips require asset_id, positive duration_ms, and non-negative start_ms")
+		}
+		ids := make([]string, 0, len(clips))
+		for _, clip := range clips {
+			if strings.TrimSpace(clip.AssetID) == "" || clip.DurationMs != first.DurationMs || clip.StartMs != first.StartMs {
+				return fmt.Errorf("final_job media_plan.intro manual clips must share a source window so ClipRender can certify the ordered fixed section")
+			}
+			ids = append(ids, strings.TrimSpace(clip.AssetID))
+		}
+		item.Intro = &scriptpkg.FixedSection{
+			ClipIDs: ids,
+			Title:   strings.TrimSpace(item.MediaPlan.Intro.Goal),
+			Playback: scriptpkg.FixedPlaybackPolicy{
+				AudioMode:   scriptpkg.FixedPlaybackOriginalClip,
+				SourceInMS:  first.StartMs,
+				SourceOutMS: first.StartMs + first.DurationMs,
+			},
+		}
+		item.MediaPlan.Intro = nil
+	}
+	if len(item.MediaPlan.PostSegments) == 0 {
+		return nil
+	}
+	posts := make(map[string][]mediadomain.VisualClip, len(item.MediaPlan.PostSegments))
+	for _, post := range item.MediaPlan.PostSegments {
+		segmentID := strings.TrimSpace(post.SegmentID)
+		if segmentID == "" || len(post.Clips) == 0 {
+			return fmt.Errorf("final_job media_plan.post_segments requires segment_id and at least one manual clip")
+		}
+		clips := append([]mediadomain.VisualClip(nil), post.Clips...)
+		sort.SliceStable(clips, func(i, j int) bool {
+			if clips[i].Position == nil {
+				return false
+			}
+			if clips[j].Position == nil {
+				return true
+			}
+			return *clips[i].Position < *clips[j].Position
+		})
+		posts[segmentID] = append(posts[segmentID], clips...)
+	}
+	segments := make([]scriptpkg.ScriptSegment, 0, len(item.ScriptParams.Segments)+18)
+	consumed := make(map[string]bool, len(posts))
+	for _, segment := range item.ScriptParams.Segments {
+		segments = append(segments, segment)
+		segmentID := strings.TrimSpace(segment.ID)
+		clips, ok := posts[segmentID]
+		if !ok {
+			continue
+		}
+		consumed[segmentID] = true
+		for i, clip := range clips {
+			assetID := strings.TrimSpace(clip.AssetID)
+			if assetID == "" || clip.DurationMs <= 0 || clip.StartMs < 0 {
+				return fmt.Errorf("final_job post segment %q clip %d requires asset_id, positive duration_ms, and non-negative start_ms", segmentID, i+1)
+			}
+			segments = append(segments, scriptpkg.ScriptSegment{
+				ID:          fmt.Sprintf("%s-clip-%02d", segmentID, i+1),
+				Kind:        "clip",
+				Topic:       fmt.Sprintf("Clip d'archivio %d collegata alla scena %s", i+1, segmentID),
+				ClipIDs:     []string{assetID},
+				DurationMS:  clip.DurationMs,
+				NoVoiceover: true,
+			})
+		}
+	}
+	for segmentID := range posts {
+		if !consumed[segmentID] {
+			return fmt.Errorf("final_job post segment %q does not match a script_params.segments entry", segmentID)
+		}
+	}
+	item.ScriptParams.Segments = segments
+	item.MediaPlan.PostSegments = nil
+	return nil
 }
 
 // normalizeBuilderItem validates the envelope shape and applies the input

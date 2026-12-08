@@ -7,7 +7,6 @@ import (
 	"io"
 	"net/http"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -257,78 +256,6 @@ type finalJobFragmentLock struct {
 
 // Source staging: download, verify and lock one immutable source once, then hand every
 // window of it the same path instead of re-reading it per fragment.
-// sourceNeedsNormalization probes a source ONCE and reports whether the encode
-// still has to rebuild the delivery geometry (resolution, frame rate, chroma)
-// or only has to cut the window. The answer is memoized by content hash: a
-// fragment is a window of bytes we already looked at, so paying a probe per
-// fragment would redo the same inspection N times.
-func (p *SegmentPreparer) sourceNeedsNormalization(ctx context.Context, path, sha string) (bool, error) {
-	if path == "" || sha == "" {
-		return true, nil
-	}
-	// The census probe already read width/height/fps/pix_fmt. On the copy
-	// fallback it has run moments earlier for the same bytes, so reuse its
-	// answer instead of spawning a second ffprobe for the same stream header.
-	key := strings.ToLower(strings.TrimSpace(sha))
-	p.certificatesMu.Lock()
-	if census, ok := p.certificates[key]; ok {
-		p.certificatesMu.Unlock()
-		return census.needsNormalization, nil
-	}
-	p.certificatesMu.Unlock()
-	value, err, _ := p.geometryFlights.Do(key, func() (any, error) {
-		p.geometryMu.Lock()
-		if needs, ok := p.geometry[key]; ok {
-			p.geometryMu.Unlock()
-			return needs, nil
-		}
-		p.geometryMu.Unlock()
-		ffprobe, err := exec.LookPath("ffprobe")
-		if err != nil {
-			return nil, fmt.Errorf("ffprobe is required to inspect final-job sources: %w", err)
-		}
-		cmd := exec.CommandContext(ctx, ffprobe, "-v", "error", "-select_streams", "v:0",
-			"-show_entries", "stream=width,height,avg_frame_rate,pix_fmt", "-of", "json", path)
-		data, err := cmd.Output()
-		if err != nil {
-			return nil, fmt.Errorf("probe final-job source: %w", err)
-		}
-		var probe struct {
-			Streams []struct {
-				Width    int    `json:"width"`
-				Height   int    `json:"height"`
-				AvgFPS   string `json:"avg_frame_rate"`
-				PixelFmt string `json:"pix_fmt"`
-			} `json:"streams"`
-		}
-		if err := json.Unmarshal(data, &probe); err != nil {
-			return nil, fmt.Errorf("decode final-job source probe: %w", err)
-		}
-		if len(probe.Streams) != 1 {
-			return nil, fmt.Errorf("final-job source must expose exactly one video stream")
-		}
-		stream := probe.Streams[0]
-		needs := !finalJobDeliveryMatches(stream.Width, stream.Height, stream.AvgFPS, stream.PixelFmt)
-		if err := ctx.Err(); err != nil {
-			return nil, err
-		}
-		p.geometryMu.Lock()
-		if p.geometry == nil {
-			p.geometry = make(map[string]bool)
-		}
-		p.geometry[key] = needs
-		p.geometryMu.Unlock()
-		return needs, nil
-	})
-	if err != nil {
-		return false, err
-	}
-	needs, ok := value.(bool)
-	if !ok {
-		return false, fmt.Errorf("final-job source geometry probe returned an invalid result")
-	}
-	return needs, nil
-}
 
 // lockSource serializes preparation of the same source bytes across lanes: the
 // first fragment downloads them, every other lane waits and reads the verified

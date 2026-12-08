@@ -104,6 +104,16 @@ const (
 	// It is NOT asset.index.requested: semantic indexing and the permanent
 	// archive are different readers with different failure semantics.
 	ImageDriveDeliveryRequested = "image.drive_delivery.requested"
+
+	// ClipDriveDeliveryRequested asks the media outbox worker to publish one
+	// EXTRACTED YouTube clip (video + transcript sidecar) to Google Drive and
+	// project the resulting drive_file_id back onto the clip row. In the
+	// deferred delivery mode the clip commit emits it in the SAME transaction
+	// as media_assets, so /api/clips/process does not pay the Drive
+	// create+upload+verify round-trips. It is not asset.index.requested: the
+	// semantic index and the Drive archive are different readers with
+	// different failure semantics.
+	ClipDriveDeliveryRequested = "youtube.clip.drive_delivery.requested.v1"
 )
 
 // Canonical envelope schema_version values.

@@ -112,8 +112,24 @@ func (b *finalJobSceneBuilder) appendSegments() error {
 	return nil
 }
 
+// cloneFinalJobAssetMap copies a shared asset reference before a placement
+// adds fields to it. The map is reused by every scene bound to the same SHA;
+// mutating it in place made one scene's cut the asset's duration for all.
+func cloneFinalJobAssetMap(asset map[string]any) map[string]any {
+	if asset == nil {
+		return nil
+	}
+	cloned := make(map[string]any, len(asset)+4)
+	for key, value := range asset {
+		cloned[key] = value
+	}
+	return cloned
+}
+
 type finalJobPostClip struct {
 	asset      map[string]any
+	segmentID  string
+	sourceID   string
 	durationMS int64
 }
 
@@ -169,10 +185,14 @@ func (b *finalJobSceneBuilder) resolvePostSegmentClips(segmentID string) ([]fina
 			if startMS < 0 || startMS+durationMS > sourceMS {
 				return nil, 0, fmt.Errorf("post_segment clip %q window [%d,%d] exceeds source duration %dms", assetID, startMS, startMS+durationMS, sourceMS)
 			}
+			// The cut window belongs to the placement, not to the asset. Writing
+			// duration_ms here used to shrink the shared map for every other use
+			// of the same SHA (last writer wins in the runtime ref map), which
+			// broke `source window ... exceeds saved file duration` (r4ab).
+			asset = cloneFinalJobAssetMap(asset)
 			asset["source_in_ms"] = startMS
 			asset["source_out_ms"] = startMS + durationMS
-			asset["duration_ms"] = durationMS
-			clips = append(clips, finalJobPostClip{asset: asset, durationMS: durationMS})
+			clips = append(clips, finalJobPostClip{asset: asset, segmentID: segmentID, sourceID: assetID, durationMS: durationMS})
 			totalMS += durationMS
 		}
 	}
@@ -181,6 +201,38 @@ func (b *finalJobSceneBuilder) resolvePostSegmentClips(segmentID string) ([]fina
 
 func (b *finalJobSceneBuilder) appendPostSegmentClips(clips []finalJobPostClip) error {
 	for _, clip := range clips {
+		// Unrendered editorial clips already selected from Drive follow the same
+		// Master-owned source path as stock. Sending their certified Drive
+		// identity avoids downloading and fragmenting them in the Producer, and
+		// lets the Master certify the original source bytes before assembly.
+		_, hasLocalizedRender := CertifiedLocalizedRenderForClip(b.result, clip.segmentID, clip.sourceID, b.renderLanguage)
+		if stockResolver, ok := b.resolver.(FinalJobStockAssetResolver); ok && !hasLocalizedRender &&
+			!strings.HasPrefix(strings.ToLower(strings.TrimSpace(clip.sourceID)), "cliprender_") &&
+			len(clip.sourceID) >= 20 && len(clip.sourceID) < 64 {
+			runtimeAsset, err := stockResolver.ResolveFinalJobStockAsset(b.ctx, clip.sourceID)
+			if err != nil {
+				return fmt.Errorf("resolve post_segment Drive source %q: %w", clip.sourceID, err)
+			}
+			asset, err := runtimeAsset.Map()
+			if err != nil {
+				return fmt.Errorf("map post_segment Drive source %q: %w", clip.sourceID, err)
+			}
+			assetDurationMS := finalJobInt64(asset["duration_ms"])
+			startMS := finalJobInt64(clip.asset["source_in_ms"])
+			if startMS < 0 || startMS+clip.durationMS > assetDurationMS {
+				return fmt.Errorf("post_segment Drive source %q window [%d,%d] exceeds certified duration %dms", clip.sourceID, startMS, startMS+clip.durationMS, assetDurationMS)
+			}
+			asset["start_ms"] = startMS
+			sceneID := fmt.Sprintf("scene-%04d", b.clipOrdinal)
+			b.stockBoundWindowsMS[sceneID] = clip.durationMS
+			b.remoteScenes = append(b.remoteScenes, CompositeVideoScene(sceneID, b.clipOrdinal, "stock", asset, clip.durationMS, ""))
+			if err := appendFinalJobRuntimeAssetTyped(&b.runtimeAssets, b.seenRuntimeAssets, "stock", asset); err != nil {
+				return err
+			}
+			b.plannedDurationMS += clip.durationMS
+			b.clipOrdinal++
+			continue
+		}
 		b.remoteScenes = append(b.remoteScenes, CompositeVideoScene(
 			fmt.Sprintf("scene-%04d", b.clipOrdinal), b.clipOrdinal, "clip", clip.asset, clip.durationMS, ""))
 		if err := appendFinalJobRuntimeAssetTyped(&b.runtimeAssets, b.seenRuntimeAssets, "clip", clip.asset); err != nil {
@@ -345,6 +397,9 @@ func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.Timeli
 				sceneMS = remainingMS
 			}
 		}
+		// The fixed-section resolver can return a shared reference; the window
+		// belongs to this placement, so never write it into the shared map.
+		asset = cloneFinalJobAssetMap(asset)
 		if fixed.SourceInUS > 0 {
 			asset["source_in_ms"] = fixed.SourceInUS / 1000
 		}
@@ -492,7 +547,14 @@ func (b *finalJobSceneBuilder) stockPoolAsset(id string) (map[string]any, int64,
 		return nil, 0, fmt.Errorf("final_job stock pool entry has no file id")
 	}
 	if asset, ok := b.stockAssets[id]; ok {
-		return asset, finalJobInt64(asset["duration_ms"]), nil
+		// The asset's duration_ms is the physical file. The playable window of
+		// this pool entry is the bound field, so a cached lookup cannot widen
+		// the scene back to the whole source.
+		windowMS := finalJobInt64(asset["bound_duration_ms"])
+		if windowMS <= 0 {
+			windowMS = finalJobInt64(asset["duration_ms"])
+		}
+		return asset, windowMS, nil
 	}
 	asset, err := resolveFinalJobStockAsset(b.ctx, b.resolver, id)
 	if err != nil {
@@ -509,8 +571,11 @@ func (b *finalJobSceneBuilder) stockPoolAsset(id string) (map[string]any, int64,
 	if visibleMS > finalJobPoolChunkMS {
 		visibleMS = finalJobPoolChunkMS
 	}
+	// Same rule as post_segments: a bound stock window is a placement, never a
+	// mutation of the asset's physical duration.
+	asset = cloneFinalJobAssetMap(asset)
 	asset["start_ms"] = int64(0)
-	asset["duration_ms"] = visibleMS
+	asset["bound_duration_ms"] = visibleMS
 	b.stockAssets[id] = asset
 	return asset, visibleMS, nil
 }

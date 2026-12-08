@@ -122,6 +122,26 @@ func finalJobSourceIsExactPreparedFragment(source map[string]any, request segmen
 	profile := strings.TrimSpace(stringValue(source["profile_id"]))
 	profileCertified := strings.EqualFold(profile, finalJobSegmentProfile) ||
 		strings.EqualFold(profile, kernelmedia.OverlayVideoOnlyProfileID)
+	// A declared time base is authoritative when present: the reuse lane
+	// republishes the source container as-is (no remux), so a source carrying a
+	// scale the plan does not declare would make the plan's identity statement
+	// false. An absent fact falls through to the copy lane, which forces the
+	// delivery scale.
+	if timeBase := strings.TrimSpace(stringValue(source["time_base"])); timeBase != "" && !finalJobSourceTimeBaseCertified(timeBase) {
+		return false
+	}
+	// Reuse AS-IS is allowed only when the certificate says the bytes are
+	// video-only: the fragment stream never carries audio, and this lane does
+	// not remux, so an audio track would be republished untouched. The V1
+	// profile is the assembly input profile and does not by itself mean
+	// video-only, so a V1 source must declare audio_streams=0 (our own prepared
+	// refs do). Anything else falls through to the copy lane, which drops audio
+	// with -an and re-certifies the result.
+	if !strings.EqualFold(profile, kernelmedia.OverlayVideoOnlyProfileID) {
+		if _, declared := source["audio_streams"]; !declared || int64Value(source["audio_streams"]) != 0 {
+			return false
+		}
+	}
 	return profileCertified &&
 		strings.EqualFold(strings.TrimSpace(stringValue(source["extradata_sha256"])), finalJobFragmentExtradata(request)) &&
 		boolFromAny(source["copy_eligible"]) && boolFromAny(source["first_frame_keyframe"]) && boolFromAny(source["closed_gop"]) &&
@@ -148,6 +168,10 @@ func finalJobPreparedRef(base map[string]any, sha string, size, durationUS int64
 	// libx264 stream unless the whole plan was proven to be one copyable lane.
 	ref["extradata_sha256"] = finalJobFragmentExtradata(request)
 	ref["first_frame_keyframe"], ref["closed_gop"] = true, true
+	// The fragment is video-only (the final audio is a separate asset), so the
+	// reference SAYS so instead of leaving a consumer to infer it from the
+	// profile: reuse-as-is and the remote gate both key on this fact.
+	ref["audio_streams"] = int64(0)
 	ref["width"], ref["height"] = finalJobDelivery.Width, finalJobDelivery.Height
 	ref["fps_num"], ref["fps_den"] = finalJobSegmentFPS, int64(1)
 	ref["timeline_revision"], ref["timeline_sha256"] = request.TimelineRevision, strings.ToLower(request.TimelineSHA256)
@@ -182,8 +206,20 @@ func finalJobPreparedAssetID(request segment.VideoSegmentRequest, sourceSHA stri
 // -video_track_timescale 90000 before it is published, while GOP, B-frames,
 // start time and duration remain the gate. Any other time base fails closed.
 func finalJobSourceTimeBaseCertified(timeBase string) bool {
-	timeBase = strings.TrimSpace(timeBase)
-	return timeBase == fmt.Sprintf("1/%d", finalJobDelivery.VideoTimeBase.Den) || timeBase == fmt.Sprintf("1/%d", finalJobSegmentFPS*512)
+	raw := strings.TrimSpace(timeBase)
+	num, den, found := strings.Cut(raw, "/")
+	if !found {
+		return false
+	}
+	n, numErr := strconv.Atoi(strings.TrimSpace(num))
+	d, denErr := strconv.Atoi(strings.TrimSpace(den))
+	if numErr != nil || denErr != nil {
+		return false
+	}
+	// The accepted scales are one kernel declaration: the stock probe asks the
+	// same question, and a lane that admits a third scale must admit it there
+	// too or a source can be certified at ingest and refused at handoff.
+	return kernelmedia.AssemblyVideoTimeBaseAccepted(n, d)
 }
 
 // --- fragment probe: the facts the copy and reuse gates read ---
@@ -214,6 +250,14 @@ func (p finalJobFragmentProbe) certify(frameCount int64) error {
 func (p finalJobFragmentProbe) certifyFragment(identity string, frameCount int64) error {
 	if !p.streamOK {
 		return fmt.Errorf("prepared fragment stream does not match %s", finalJobSegmentProfile)
+	}
+	if p.videoStreams != 1 {
+		return fmt.Errorf("prepared fragment carries %d video streams; an assembly input is exactly one", p.videoStreams)
+	}
+	if p.audioStreams != 0 {
+		// The final audio is a separate asset: an audio track inside a fragment
+		// would be inherited by the packet-copy mux and duplicated per segment.
+		return fmt.Errorf("prepared fragment carries %d audio stream(s); an assembly input is video-only", p.audioStreams)
 	}
 	// The stream facts above are what the profile DECLARES; the avcC is what
 	// the bytes actually carry, and it is the one identity the copy-only mux
@@ -277,16 +321,22 @@ type finalJobFragmentProbe struct {
 	streamOK        bool
 	extradataSHA256 string
 	startAtZero     bool
-	declaredFrames  string
-	declaredCount   int64
-	declaredKnown   bool
-	durationUS      int64
-	keyframeAt      map[int64]bool
-	packets         int64
-	width           int
-	height          int
-	avgFPS          string
-	pixelFmt        string
+	// videoStreams/audioStreams are the container's stream counts. A fragment
+	// is video-only by contract, and the probe sees the WHOLE container so the
+	// certificate can enforce it: selecting v:0 before counting streams made the
+	// "no audio streams" half of the certificate unreachable.
+	videoStreams   int
+	audioStreams   int
+	declaredFrames string
+	declaredCount  int64
+	declaredKnown  bool
+	durationUS     int64
+	keyframeAt     map[int64]bool
+	packets        int64
+	width          int
+	height         int
+	avgFPS         string
+	pixelFmt       string
 }
 
 func probeFinalJobFragment(ctx context.Context, path string) (finalJobFragmentProbe, error) {
@@ -295,8 +345,11 @@ func probeFinalJobFragment(ctx context.Context, path string) (finalJobFragmentPr
 	if err != nil {
 		return probe, fmt.Errorf("ffprobe is required to certify prepared final-job fragments: %w", err)
 	}
-	cmd := exec.CommandContext(ctx, ffprobe, "-v", "error", "-select_streams", "v:0",
-		"-show_streams", "-show_format", "-show_entries", "packet=flags",
+	// No -select_streams: the certificate must also see the streams it forbids.
+	// The packet list is filtered by stream_index below, so the frame count still
+	// comes from the video stream alone.
+	cmd := exec.CommandContext(ctx, ffprobe, "-v", "error",
+		"-show_streams", "-show_format", "-show_entries", "packet=flags,stream_index",
 		// The data hash covers the decoder configuration, so the probe can
 		// answer the exact question the remote mux asks instead of trusting
 		// the stream header's opinion of itself.
@@ -307,6 +360,8 @@ func probeFinalJobFragment(ctx context.Context, path string) (finalJobFragmentPr
 	}
 	var decoded struct {
 		Streams []struct {
+			Index     int    `json:"index"`
+			CodecType string `json:"codec_type"`
 			CodecName string `json:"codec_name"`
 			Profile   string `json:"profile"`
 			Level     int    `json:"level"`
@@ -325,16 +380,29 @@ func probeFinalJobFragment(ctx context.Context, path string) (finalJobFragmentPr
 			Duration string `json:"duration"`
 		} `json:"format"`
 		Packets []struct {
-			Flags string `json:"flags"`
+			Flags       string `json:"flags"`
+			StreamIndex int    `json:"stream_index"`
 		} `json:"packets"`
 	}
 	if err := json.Unmarshal(data, &decoded); err != nil {
 		return probe, fmt.Errorf("decode prepared fragment probe: %w", err)
 	}
-	if len(decoded.Streams) != 1 {
-		return probe, fmt.Errorf("prepared fragment must contain one video stream and no audio streams")
+	videoPos := -1
+	for pos, candidate := range decoded.Streams {
+		switch strings.ToLower(strings.TrimSpace(candidate.CodecType)) {
+		case "video":
+			probe.videoStreams++
+			if videoPos < 0 {
+				videoPos = pos
+			}
+		case "audio":
+			probe.audioStreams++
+		}
 	}
-	s := decoded.Streams[0]
+	if videoPos < 0 {
+		return probe, fmt.Errorf("prepared fragment carries no video stream")
+	}
+	s := decoded.Streams[videoPos]
 	probe.width, probe.height = s.Width, s.Height
 	probe.avgFPS, probe.pixelFmt = s.AvgFPS, s.PixelFmt
 	probe.streamOK = strings.EqualFold(s.CodecName, finalJobDelivery.VideoCodec) &&
@@ -347,19 +415,28 @@ func probeFinalJobFragment(ctx context.Context, path string) (finalJobFragmentPr
 	if count, parseErr := strconv.ParseInt(probe.declaredFrames, 10, 64); parseErr == nil {
 		probe.declaredCount, probe.declaredKnown = count, true
 	}
-	// The final mux discards source audio, so AAC padding in the container
-	// duration must not invalidate an otherwise frame-exact video stream.
+	// The assembly drops source audio and carries one separate final audio
+	// track. Use the video stream duration here: MP4 format duration can be
+	// slightly longer when AAC packet padding extends past the last video frame,
+	// which does not make the video source non-copyable.
 	if seconds, parseErr := strconv.ParseFloat(strings.TrimSpace(s.Duration), 64); parseErr == nil {
 		probe.durationUS = int64(seconds * float64(time.Second) / float64(time.Microsecond))
 	}
 	probe.keyframeAt = make(map[int64]bool, len(decoded.Packets))
-	for index, packet := range decoded.Packets {
-		if strings.Contains(strings.ToUpper(strings.TrimSpace(packet.Flags)), "K") {
-			probe.keyframeAt[int64(index)] = true
+	var videoPackets int64
+	for _, packet := range decoded.Packets {
+		if packet.StreamIndex != s.Index {
+			continue
 		}
+		if strings.Contains(strings.ToUpper(strings.TrimSpace(packet.Flags)), "K") {
+			probe.keyframeAt[videoPackets] = true
+		}
+		videoPackets++
 	}
-	probe.packets = int64(len(decoded.Packets))
+	probe.packets = videoPackets
 	if probe.durationUS == 0 && probe.packets > 0 {
+		// With no stream duration in the container, the certified fixed 24 fps
+		// stream's packet count is the duration authority.
 		probe.durationUS = kernelmedia.FrameDurationUS(probe.packets)
 	}
 	return probe, nil

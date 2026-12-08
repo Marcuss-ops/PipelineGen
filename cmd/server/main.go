@@ -36,6 +36,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/buildinfo"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	logging "github.com/Marcuss-ops/PipelineGen/internal/platform/logging"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
 )
 
 // `--mode` semantics (matches `app.startBackgroundJobs`):
@@ -84,6 +85,14 @@ func main() {
 	logging.Init(cfg.Logging.Level, cfg.Logging.Format)
 	log := logging.Get().Named("server")
 	defer func() { _ = logging.Sync() }()
+
+	// The media toolchain is part of the process contract: a stale probe
+	// silently changes assembly decisions, so refuse to start instead of
+	// discovering the drift on the next ingest. /health publishes the verified
+	// pair through the build object's sibling "toolchain" entry.
+	if _, err := toolchain.Verify(context.Background(), cfg.External.FfmpegPath, cfg.External.ResolvedFFprobePath()); err != nil {
+		log.Fatal("media toolchain verification failed", zap.Error(err))
+	}
 
 	// Publish the process identity BEFORE the composition root builds the
 	// server: buildinfo.Current is served on /health and /ready as the

@@ -99,15 +99,15 @@ func (s *BatchSequence) request(assetIDs []string, cacheHit []bool, positions []
 	}
 	request := &SequenceRequest{RenderPhase: RenderPhaseSequence, Output: s.Output, Clips: make([]SequenceClip, items), Recovery: recovery}
 	for i := 0; i < items; i++ {
+		canonical := positions[i] // a cache hit is recorded only at the canonical (first-occurrence) position
+		if canonical < 0 || canonical >= items {
+			return nil, fmt.Errorf("sequence projection: position %d is outside 0..%d", canonical, items-1)
+		}
 		clip := SequenceClip{}
-		if cacheHit[i] {
-			clip.AssetID = assetIDs[i]
+		if cacheHit[canonical] {
+			clip.AssetID = assetIDs[canonical]
 		} else {
-			position := positions[i]
-			if position < 0 || position >= items {
-				return nil, fmt.Errorf("sequence projection: position %d is outside 0..%d", position, items-1)
-			}
-			clip.BatchPosition = &position
+			clip.BatchPosition = &canonical
 		}
 		if transition, ok := byPosition[i]; ok {
 			transition := transition

@@ -54,6 +54,18 @@ func NewClipRenderMaterializer(drive drivepkg.Reader, scratchDir string, log *za
 	return &ClipRenderMaterializer{canonical: canonical, log: log}, nil
 }
 
+// WithObjectStore attaches the content-addressed object store as the fallback
+// source for rendered assets: a clip.render output or an awaited sequence
+// artifact has no local copy and no Drive original, so the sequence phase can
+// only assemble its siblings if the materializer can fetch them by digest.
+// Returns the receiver for chaining at the composition root.
+func (m *ClipRenderMaterializer) WithObjectStore(source drivepkg.ObjectSource) *ClipRenderMaterializer {
+	if m != nil && m.canonical != nil {
+		m.canonical.WithObjectStore(source)
+	}
+	return m
+}
+
 func (m *ClipRenderMaterializer) Materialize(ctx context.Context, ref cliprender.AssetRef) (*cliprender.MaterializedAsset, error) {
 	if m == nil || m.canonical == nil {
 		return nil, errors.New("clip.render: Drive reader not wired (asset materialization requires it)")

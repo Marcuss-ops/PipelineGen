@@ -99,6 +99,14 @@ type stagedSection struct {
 	Path         string
 	Facts        *mediaexec.MediaFacts
 	CleanupToken string
+	// WholeSource is true when the staged bytes are the COMPLETE raw source
+	// (acquisition reported a certified SourceWindow) instead of the block.
+	// It is not cosmetic: a whole source maps segment seconds to the SAME
+	// absolute seconds in the file, while a block maps them to (start - block
+	// start). Mixing the two silently publishes the wrong seconds of the
+	// video, so the offset every consumer uses is derived from this flag and
+	// nowhere else.
+	WholeSource bool
 }
 
 // segmentSource is the per-segment resolution of stagedSection: the file the
@@ -323,11 +331,15 @@ func (s *ExtractionService) stageSectionBlocks(ctx context.Context, req *youtube
 			} else {
 				facts = probed
 			}
+			// The acquisition layer certifies a SourceWindow ONLY when the staged
+			// bytes are the whole source (mirror hit). Without it the file starts at
+			// the block, and consumers must seek block-relative instead.
 			staged[i] = &stagedSection{
 				Block:        block,
 				Path:         prepareCtx.LocalPath,
 				Facts:        facts,
 				CleanupToken: prepareCtx.CleanupToken,
+				WholeSource:  prepareCtx.SourceWindow != nil,
 			}
 			if s.log != nil {
 				s.log.Info("youtube section staged",
@@ -335,7 +347,10 @@ func (s *ExtractionService) stageSectionBlocks(ctx context.Context, req *youtube
 					zap.String("section", section),
 					zap.String("local_path", prepareCtx.LocalPath),
 					zap.Int64("size_bytes", prepareCtx.SizeBytes),
-					zap.Int("segments", len(block.SegmentIndexes)))
+					zap.Int("segments", len(block.SegmentIndexes)),
+					// whole_source=true means the block was served by the full-source
+					// mirror: no block encode happened and segments seek absolutely.
+					zap.Bool("whole_source", prepareCtx.SourceWindow != nil))
 			}
 		}()
 	}
@@ -362,9 +377,16 @@ func segmentSourcesFromStaged(segmentCount int, staged []stagedSection) []segmen
 			if idx < 0 || idx >= segmentCount {
 				continue
 			}
+			// Whole source: t=0 of the file is t=0 of the video, so the segment is
+			// cut at its ABSOLUTE second. Block file: it starts at the block, so the
+			// seek is relative to the block start.
+			offsetSec := sec.Block.StartSec
+			if sec.WholeSource {
+				offsetSec = 0
+			}
 			sources[idx] = segmentSource{
 				Path:      sec.Path,
-				OffsetSec: sec.Block.StartSec,
+				OffsetSec: offsetSec,
 				Facts:     sec.Facts,
 			}
 		}

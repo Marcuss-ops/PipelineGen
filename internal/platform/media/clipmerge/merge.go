@@ -25,6 +25,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/color"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media/clipsequence"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 )
 
 // ErrPresetNotExecutable means the group needs a transition the local assembler
@@ -80,6 +81,17 @@ func (o Options) timeout() time.Duration {
 	return 20 * time.Minute
 }
 
+// ffprobe resolves the probe binary the certification step reads the produced
+// bytes with. It follows the same "configured path, else PATH" rule as the
+// encoder: a merge that was encoded by a specific toolchain must be certified
+// by that toolchain's probe.
+func (o Options) ffprobe() string {
+	if probe := strings.TrimSpace(o.FFprobe); probe != "" {
+		return probe
+	}
+	return "ffprobe"
+}
+
 func (o Options) validateEncoder() error {
 	if strings.TrimSpace(o.Encoder.Codec) == "" {
 		return fmt.Errorf("clipmerge: encoder policy codec is required")
@@ -128,6 +140,14 @@ func mergeGroup(ctx context.Context, sequence clipsequence.Sequence, group clips
 		if err := copyFile(clips[0].Path, outPath); err != nil {
 			return Artifact{}, fmt.Errorf("clipmerge: %s: %w", group.ID, err)
 		}
+		// A verbatim copy is still an artifact of a canonical sequence: the
+		// bytes were not re-encoded, so their decoder configuration is
+		// whatever the source carried. Certify them instead of trusting the
+		// group shape, or the sequence hands the assembler a foreign avcC.
+		if err := certifyCanonicalArtifact(ctx, opts, outPath); err != nil {
+			_ = os.Remove(outPath)
+			return Artifact{}, fmt.Errorf("clipmerge: %s: %w", group.ID, err)
+		}
 		if opts.Logf != nil {
 			opts.Logf("clipmerge: %s is the standalone clip %s", group.ID, clips[0].AssetID)
 		}
@@ -149,10 +169,17 @@ func mergeGroup(ctx context.Context, sequence clipsequence.Sequence, group clips
 	}
 	var size videoSize
 	if needsSize {
-		var err error
-		size, err = probeVideoSize(ctx, opts, clips[0].Path)
-		if err != nil {
-			return Artifact{}, fmt.Errorf("clipmerge: %s: %w", group.ID, err)
+		if opts.CanonicalVideo {
+			// The canonical lane normalizes every input to the delivery canvas
+			// before joining, so a full-frame plate must cover that canvas and
+			// not whatever geometry the first source happened to carry.
+			size = videoSize{width: media.CanonicalWidth, height: media.CanonicalHeight}
+		} else {
+			var err error
+			size, err = probeVideoSize(ctx, opts, clips[0].Path)
+			if err != nil {
+				return Artifact{}, fmt.Errorf("clipmerge: %s: %w", group.ID, err)
+			}
 		}
 	}
 	args, err := mergeArgs(clips, group, opts, size, outPath)
@@ -166,6 +193,15 @@ func mergeGroup(ctx context.Context, sequence clipsequence.Sequence, group clips
 	cmd.Stderr = &stderr
 	if err := cmd.Run(); err != nil {
 		return Artifact{}, fmt.Errorf("clipmerge: %s: ffmpeg failed: %w: %s", group.ID, err, strings.TrimSpace(stderr.String()))
+	}
+	// The encoder block does not decide the avcC on its own: the SPS also
+	// carries the geometry and the sample aspect ratio of the frames that reach
+	// the encoder. A graph that normalizes the timebase but not the pixels can
+	// therefore emit a stream whose declared profile is canonical and whose
+	// bytes are not. Certify the produced file, never the argument list.
+	if err := certifyCanonicalArtifact(ctx, opts, outPath); err != nil {
+		_ = os.Remove(outPath)
+		return Artifact{}, fmt.Errorf("clipmerge: %s: %w", group.ID, err)
 	}
 	if opts.Logf != nil {
 		opts.Logf("clipmerge: %s merged %d clips with %d transitions", group.ID, len(clips), len(group.Transitions))
@@ -342,6 +378,39 @@ func leakFilters(baseLabel, incomingLabel, outLabel string, index int, preset cl
 // across the overlap. The k-th offset is the running output length before that
 // join minus the join itself, which is exactly where xfade expects the
 // transition to start.
+// canonicalVideoFilter is the geometry half of the canonical lane. It is the
+// same rule the stock normalizer and the fragment encoder apply: cover the
+// delivery canvas, force square pixels, force the delivery cadence and the
+// chroma format. setsar=1 is load-bearing, not cosmetic — a source whose pixels
+// are anamorphic (Rai delivers 1281:1280) otherwise writes that ratio into the
+// SPS/VUI and the emitted avcC stops matching the certified one while every
+// declared property still looks canonical.
+func canonicalVideoFilter() string {
+	return fmt.Sprintf("scale=%d:%d:force_original_aspect_ratio=decrease,pad=%d:%d:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=%d/%d,format=%s",
+		media.CanonicalWidth, media.CanonicalHeight,
+		media.CanonicalWidth, media.CanonicalHeight,
+		media.CanonicalFPSNum, media.CanonicalFPSDen,
+		media.CanonicalVideoPixelFormat)
+}
+
+// certifyCanonicalArtifact proves the bytes the lane just produced carry the
+// certified decoder configuration. It is a no-op for the explicit non-canonical
+// lane, which never claims assembly readiness.
+func certifyCanonicalArtifact(ctx context.Context, opts Options, path string) error {
+	if !opts.CanonicalVideo {
+		return nil
+	}
+	facts, err := assemblyready.ProbeVideo(ctx, opts.ffprobe(), path)
+	if err != nil {
+		return fmt.Errorf("certify canonical artifact: %w", err)
+	}
+	if problems := facts.Deficiencies(); len(problems) > 0 {
+		return fmt.Errorf("canonical merge produced a non assembly-ready artifact %s: %s",
+			filepath.Base(path), strings.Join(problems, "; "))
+	}
+	return nil
+}
+
 func mergeArgs(clips []clipsequence.Clip, group clipsequence.Group, opts Options, size videoSize, outPath string) ([]string, error) {
 	args := []string{"-y", "-hide_banner", "-loglevel", "error"}
 	for _, clip := range clips {
@@ -351,9 +420,14 @@ func mergeArgs(clips []clipsequence.Clip, group clipsequence.Group, opts Options
 	// Every join filter refuses inputs whose timebases differ, and delivered
 	// artifacts do not share one (a stream-copied clip can be 1/90000 while a
 	// re-encoded one is 1/12288). Normalising to AVTB before joining is what
-	// makes a merge work across differently produced clips. Only settb is
-	// applied: setpts would leave xfade unable to detect a frame rate.
+	// makes a merge work across differently produced clips. setpts would leave
+	// xfade unable to detect a frame rate, so only the timebase and (on the
+	// canonical lane) the geometry are normalized.
 	for i := range clips {
+		if opts.CanonicalVideo {
+			filters = append(filters, fmt.Sprintf("[%d:v]%s,settb=AVTB[clipv%d]", i, canonicalVideoFilter(), i))
+			continue
+		}
 		filters = append(filters, fmt.Sprintf("[%d:v]settb=AVTB[clipv%d]", i, i))
 	}
 	videoIn := "[clipv0]"

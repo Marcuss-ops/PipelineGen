@@ -8,12 +8,10 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	segment "github.com/Marcuss-ops/PipelineGen/internal/kernel/media/finaljob"
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 )
 
 // The copy-only mux pins the FIRST copied source's SPS/PPS as the output
@@ -25,6 +23,7 @@ func TestFinalJobCertificateRequiresTheCanonicalDecoderConfiguration(t *testing.
 	probe := finalJobFragmentProbe{
 		streamOK:        true,
 		extradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+		videoStreams:    1,
 		startAtZero:     true,
 		durationUS:      kernelmedia.FrameDurationUS(96),
 		keyframeAt:      map[int64]bool{0: true, 48: true},
@@ -125,92 +124,137 @@ func TestFinalJobFragmentCacheMissesNonCanonicalEntries(t *testing.T) {
 	}
 }
 
-// Regeneration proof: the staged source that produced a foreign fragment is
-// handed to the SAME encoder command production uses, and must come out
-// carrying the canonical decoder configuration. That is what makes the
-// invalidated cache entries regenerate into muxable bytes instead of the same
-// poison the remote mux rejects.
-func TestFinalJobForeignSourceRegeneratesToTheCanonicalConfiguration(t *testing.T) {
-	if testing.Short() {
-		t.Skip("regeneration encodes from the staged source corpus")
-	}
+// The fragment certificate must also enforce the two facts a packet-copy mux
+// cannot repair: the stream count and the absence of audio. Before this rule the
+// probe selected v:0 BEFORE counting streams, so the "no audio streams" half of
+// its own error message could never fire.
+func TestFinalJobFragmentCertificateRefusesAudioTracks(t *testing.T) {
 	if _, err := exec.LookPath("ffmpeg"); err != nil {
 		t.Skip("ffmpeg is not installed")
 	}
-	dir := FragmentCacheDir(filepath.Join("..", "..", "..", "data"))
-	if dir == "" {
-		t.Skip("fragment cache is disabled")
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Minute)
-	defer cancel()
-	sourcePath, sourceSHA := foreignStagedSource(t, ctx, dir)
-	// The production policy, not a convenient one: the canonical avcC is the
-	// output of THIS lane (libx264/veryfast, ref=1), and a different preset
-	// emits different SPS/PPS for the same pictures.
-	preparer := &SegmentPreparer{
-		policy: kernelmedia.EncoderPolicy{
-			Codec:  "libx264",
-			Preset: config.CanonicalStockEncoderPreset,
-			CRF:    23,
-		},
-		lanes: 1,
-	}
-
-	// 1. The census refuses to call these bytes copyable, which is what sends
-	// the window to the encoder instead of to the silent packet copy.
-	census, ok := preparer.sourceCensus(ctx, sourceSHA, sourcePath)
-	if !ok {
-		t.Fatalf("census of %s failed", sourcePath)
-	}
-	if census.certifiedFor(kernelmedia.CanonicalVideoExtradataSHA256) {
-		t.Fatalf("%s still certifies for packet copy although its avcC is not canonical", sourcePath)
-	}
-
-	// 2. The production encoder command turns it into a certifiable fragment.
-	request := segment.VideoSegmentRequest{
-		SegmentID: "regenerated-0000", FrameCount: 24, TimelineRevision: 1,
-		TimelineSHA256: strings.Repeat("a", 64), TimelineStartFrame: 0,
-	}
-	output := filepath.Join(t.TempDir(), "regenerated.mp4")
-	if err := preparer.encodeFragment(ctx, sourcePath, output, request, census.needsNormalization, 0); err != nil {
-		t.Fatalf("encode %s: %v", sourcePath, err)
-	}
-	regenerated, err := probeFinalJobFragment(ctx, output)
+	ctx := context.Background()
+	dir := t.TempDir()
+	videoOnly := writeFragmentFixture(t, dir, "video-only.mp4", true)
+	probe, err := probeFinalJobFragment(ctx, videoOnly)
 	if err != nil {
-		t.Fatalf("probe regenerated fragment: %v", err)
+		t.Fatalf("probe video-only fragment: %v", err)
 	}
-	if !strings.EqualFold(regenerated.extradataSHA256, kernelmedia.CanonicalVideoExtradataSHA256) {
-		t.Fatalf("regenerated avcC = %s, want the canonical %s",
-			regenerated.extradataSHA256, kernelmedia.CanonicalVideoExtradataSHA256)
+	if probe.audioStreams != 0 || probe.videoStreams != 1 {
+		t.Fatalf("video-only fixture probed as video=%d audio=%d", probe.videoStreams, probe.audioStreams)
 	}
-	if err := regenerated.certify(request.FrameCount); err != nil {
-		t.Fatalf("regenerated fragment does not certify: %v", err)
+	if err := probe.certify(48); err != nil {
+		t.Fatalf("video-only fragment must certify: %v", err)
+	}
+
+	withAudio := writeFragmentFixture(t, dir, "with-audio.mp4", false)
+	probe, err = probeFinalJobFragment(ctx, withAudio)
+	if err != nil {
+		t.Fatalf("probe fragment with audio: %v", err)
+	}
+	if probe.audioStreams != 1 {
+		t.Fatalf("audioStreams = %d, want 1", probe.audioStreams)
+	}
+	err = probe.certify(48)
+	if err == nil {
+		t.Fatal("a fragment carrying an audio track must not certify")
+	}
+	if !strings.Contains(err.Error(), "audio stream") {
+		t.Fatalf("certificate reason = %q, want the audio track named", err)
 	}
 }
 
-// foreignStagedSource returns one staged source whose decoder configuration is
-// not the canonical one, with its content hash as the census key.
-func foreignStagedSource(t *testing.T, ctx context.Context, cacheDir string) (string, string) {
+// writeFragmentFixture renders one 48-frame canonical H.264 fragment, optionally
+// muxing one AAC track so the certificate has something to refuse.
+func writeFragmentFixture(t *testing.T, dir, name string, videoOnly bool) string {
 	t.Helper()
-	matches, err := filepath.Glob(filepath.Join(cacheDir, "sources", "*", "*.mp4"))
-	if err != nil || len(matches) == 0 {
-		t.Skipf("no staged sources under %s", filepath.Join(cacheDir, "sources"))
+	path := filepath.Join(dir, name)
+	args := []string{"-hide_banner", "-loglevel", "error", "-y",
+		"-f", "lavfi", "-i", "testsrc2=size=1920x1080:rate=24:duration=2",
+		"-frames:v", "48", "-an"}
+	args = append(args, kernelmedia.CanonicalVideoEncoderArgs()...)
+	args = append(args, path)
+	if output, err := exec.Command("ffmpeg", args...).CombinedOutput(); err != nil {
+		t.Fatalf("write %s: %v: %s", name, err, output)
 	}
-	if len(matches) > 40 {
-		matches = matches[:40]
+	if videoOnly {
+		return path
 	}
-	for _, path := range matches {
-		probe, err := probeFinalJobFragment(ctx, path)
-		if err != nil || probe.extradataSHA256 == "" {
-			continue
-		}
-		if strings.EqualFold(probe.extradataSHA256, kernelmedia.CanonicalVideoExtradataSHA256) {
-			continue
-		}
-		return path, strings.TrimSuffix(filepath.Base(path), ".mp4")
+	muxed := filepath.Join(dir, "audio-"+name)
+	audio := []string{"-hide_banner", "-loglevel", "error", "-y",
+		"-i", path,
+		"-f", "lavfi", "-i", "sine=frequency=440:duration=3",
+		"-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-shortest", muxed}
+	if output, err := exec.Command("ffmpeg", audio...).CombinedOutput(); err != nil {
+		t.Fatalf("mux audio into %s: %v: %s", name, err, output)
 	}
-	t.Skipf("no staged source under %s carries a foreign decoder configuration", cacheDir)
-	return "", ""
+	return muxed
+}
+
+// Reuse-as-is is the only lane that publishes a source container without
+// re-reading its streams, so it must be allowed only for bytes the producer
+// declared video-only. Our own prepared refs declare audio_streams=0; a V1
+// source that does not is sent to the copy lane, which drops audio with -an.
+func TestFinalJobReuseRequiresAVideoOnlyCertificate(t *testing.T) {
+	request := segment.VideoSegmentRequest{
+		SegmentID: "segment-0001", FrameCount: 24, TimelineRevision: 3,
+		TimelineSHA256: strings.Repeat("b", 64), TimelineStartFrame: 0,
+	}
+	durationUS := kernelmedia.FrameDurationUS(request.FrameCount)
+	base := finalJobPreparedRef(map[string]any{"role": "clip"}, strings.Repeat("c", 64), 4096, durationUS, request)
+	if !finalJobSourceIsExactPreparedFragment(base, request, durationUS) {
+		t.Fatal("a prepared ref (audio_streams=0) must be reusable as-is")
+	}
+
+	legacy := make(map[string]any, len(base))
+	for key, value := range base {
+		legacy[key] = value
+	}
+	delete(legacy, "audio_streams")
+	if finalJobSourceIsExactPreparedFragment(legacy, request, durationUS) {
+		t.Fatal("a ref that does not declare its streams must not be reused as-is")
+	}
+
+	videoOnlyProfile := make(map[string]any, len(legacy))
+	for key, value := range legacy {
+		videoOnlyProfile[key] = value
+	}
+	videoOnlyProfile["profile_id"] = kernelmedia.OverlayVideoOnlyProfileID
+	if !finalJobSourceIsExactPreparedFragment(videoOnlyProfile, request, durationUS) {
+		t.Fatal("the video-only profile certifies its own stream count")
+	}
+}
+
+// A declared time base is a fact the reuse lane cannot fix without a remux, so
+// it must agree with the accepted delivery scales before the source is
+// republished untouched.
+func TestFinalJobReuseRefusesAForeignTimeBase(t *testing.T) {
+	request := segment.VideoSegmentRequest{
+		SegmentID: "segment-0002", FrameCount: 24, TimelineRevision: 3,
+		TimelineSHA256: strings.Repeat("b", 64), TimelineStartFrame: 0,
+	}
+	durationUS := kernelmedia.FrameDurationUS(request.FrameCount)
+	ref := finalJobPreparedRef(map[string]any{"role": "clip"}, strings.Repeat("c", 64), 4096, durationUS, request)
+	ref["time_base"] = "1/24000"
+	if finalJobSourceIsExactPreparedFragment(ref, request, durationUS) {
+		t.Fatal("a source declaring a foreign time base must not be reused as-is")
+	}
+	ref["time_base"] = "1/90000"
+	if !finalJobSourceIsExactPreparedFragment(ref, request, durationUS) {
+		t.Fatal("the delivery time base must be reusable")
+	}
+}
+
+// TestFragmentSettingsRejectANonCanonicalPolicy pins the early gate: the
+// preparer normalises the constructor policy, but an explicit policy mutation
+// must still fail before any work starts instead of emitting bytes the remote
+// mux will reject.
+func TestFragmentSettingsRejectANonCanonicalPolicy(t *testing.T) {
+	preparer := &SegmentPreparer{policy: kernelmedia.EncoderPolicy{
+		Codec: "h264_nvenc", Preset: "p1", CRF: 23,
+	}}
+	if _, _, err := preparer.fragmentEncoderSettings(); err == nil {
+		t.Fatal("a non-canonical encoder policy must fail closed")
+	}
 }
 
 // Corpus regression: every fragment the Producer has certified as

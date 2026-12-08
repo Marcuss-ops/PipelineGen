@@ -513,6 +513,7 @@ var (
 	VerifyFinalJobRuntimeAssetAvailability   = finaljob.VerifyFinalJobRuntimeAssetAvailability
 	PublishFinalJobLocalObject               = finaljob.PublishFinalJobLocalObject
 	PublishFinalJobLocalObjectVerified       = finaljob.PublishFinalJobLocalObjectVerified
+	PublishFinalJobExistingObject            = finaljob.PublishFinalJobExistingObject
 	ValidateOverlayPlanRenderBinding         = finaljob.ValidateOverlayPlanRenderBinding
 	alignFinalJobCompiledPlanAssetIDs        = finaljob.AlignFinalJobCompiledPlanAssetIDs
 	alignFinalJobSegmentSourceWindows        = finaljob.AlignFinalJobSegmentSourceWindows

@@ -36,6 +36,18 @@ const (
 	MetaVideoPixelFormat     = "video_pix_fmt"
 	MetaVideoFPS             = "video_fps"
 	MetaVideoExtradataSHA256 = "video_extradata_sha256"
+	// Pixel-geometry and VUI facts. They are part of the avcC (the SPS carries
+	// the sample aspect ratio and the colour tags), so a file can match on
+	// codec/level/geometry and still describe different pixels. Storing them is
+	// what lets the preflight NAME an anamorphic or mistagged source instead of
+	// only reporting a decoder-configuration mismatch.
+	MetaVideoSAR            = "video_sar"
+	MetaVideoTimeBase       = "video_time_base"
+	MetaVideoColorRange     = "video_color_range"
+	MetaVideoColorSpace     = "video_color_space"
+	MetaVideoColorTransfer  = "video_color_transfer"
+	MetaVideoColorPrimaries = "video_color_primaries"
+	MetaVideoFieldOrder     = "video_field_order"
 	// GOP facts. The remote certifier refuses a window whose first packet is
 	// not a keyframe or whose GOP boundaries are not keyframes at the
 	// canonical 48-frame grid; measuring them at ingest is what makes the
@@ -56,15 +68,30 @@ const ProbeToolFFprobe = "ffprobe"
 // VideoFacts is the measured video-stream profile of one file. Zero values
 // mean "not observed" and are reported as deficiencies, never assumed away.
 type VideoFacts struct {
-	Codec           string // ffprobe codec_name, lower-case ("h264")
-	Profile         string // ffprobe profile, lower-case ("high")
-	Level           int    // ffprobe level (40 == 4.0)
-	HasBFrames      int    // ffprobe has_b_frames
-	Width           int
-	Height          int
-	PixelFormat     string
-	FPSNum          int
-	FPSDen          int
+	Codec       string // ffprobe codec_name, lower-case ("h264")
+	Profile     string // ffprobe profile, lower-case ("high")
+	Level       int    // ffprobe level (40 == 4.0)
+	HasBFrames  int    // ffprobe has_b_frames
+	Width       int
+	Height      int
+	PixelFormat string
+	FPSNum      int
+	FPSDen      int
+	// SAR is the sample (pixel) aspect ratio. 1:1 is the only shape the
+	// delivery contract accepts: a non-square ratio makes the same 1920x1080
+	// frame describe different pixels.
+	SARNum int
+	SARDen int
+	// TimeBase is the video track time base. 0/0 means unmeasured.
+	TimeBaseNum int
+	TimeBaseDen int
+	// Color* and FieldOrder are the VUI facts the contract pins to
+	// tv/bt709/bt709/bt709 and progressive.
+	ColorRange      string
+	ColorSpace      string
+	ColorTransfer   string
+	ColorPrimaries  string
+	FieldOrder      string
 	ExtradataSHA256 string // ffprobe extradata_hash without the SHA256: prefix
 	// GOPFrames is the observed distance between the first two keyframe
 	// packets. 0 means a single-GOP file, not "unknown".
@@ -86,6 +113,22 @@ func (f VideoFacts) FPSLabel() string {
 		return strconv.Itoa(f.FPSNum)
 	}
 	return strconv.Itoa(f.FPSNum) + "/" + strconv.Itoa(f.FPSDen)
+}
+
+// SARLabel renders the sample aspect ratio with ffprobe's colon spelling.
+func (f VideoFacts) SARLabel() string {
+	if f.SARDen == 0 {
+		return ""
+	}
+	return strconv.Itoa(f.SARNum) + ":" + strconv.Itoa(f.SARDen)
+}
+
+// TimeBaseLabel renders the container time base as num/den.
+func (f VideoFacts) TimeBaseLabel() string {
+	if f.TimeBaseDen == 0 {
+		return ""
+	}
+	return strconv.Itoa(f.TimeBaseNum) + "/" + strconv.Itoa(f.TimeBaseDen)
 }
 
 // LevelLabel renders the measured level the way the assembly contract writes
@@ -133,6 +176,36 @@ func (f VideoFacts) Deficiencies() []string {
 		problems = append(problems, fmt.Sprintf(
 			"extradata=%s (atteso %s)", shortSHA(got), shortSHA(kernelmedia.CanonicalVideoExtradataSHA256)))
 	}
+	if f.SARNum <= 0 || f.SARDen <= 0 {
+		problems = append(problems, "SAR non misurata (atteso 1:1); re-indicizza il file")
+	} else if f.SARNum != 1 || f.SARDen != 1 {
+		problems = append(problems, fmt.Sprintf("SAR %d:%d (atteso 1:1)", f.SARNum, f.SARDen))
+	}
+	if f.TimeBaseNum <= 0 || f.TimeBaseDen <= 0 {
+		problems = append(problems, fmt.Sprintf(
+			"timebase video non misurata (atteso 1/%d o 1/%d); re-indicizza il file",
+			kernelmedia.CanonicalVideoTimescale, kernelmedia.CanonicalFPSNum*512))
+	} else if !kernelmedia.AssemblyVideoTimeBaseAccepted(f.TimeBaseNum, f.TimeBaseDen) {
+		problems = append(problems, fmt.Sprintf(
+			"timebase video %d/%d (atteso 1/%d o 1/%d)",
+			f.TimeBaseNum, f.TimeBaseDen, kernelmedia.CanonicalVideoTimescale, kernelmedia.CanonicalFPSNum*512))
+	}
+	if f.ColorRange == "" || f.ColorSpace == "" || f.ColorTransfer == "" || f.ColorPrimaries == "" {
+		problems = append(problems, "colore non misurato (atteso tv/bt709/bt709/bt709); re-indicizza il file")
+	} else if f.ColorRange != kernelmedia.CanonicalVideoColorRange ||
+		f.ColorSpace != kernelmedia.CanonicalVideoColorSpace ||
+		f.ColorTransfer != kernelmedia.CanonicalVideoColorTransfer ||
+		f.ColorPrimaries != kernelmedia.CanonicalVideoColorPrimaries {
+		problems = append(problems, fmt.Sprintf("colore %s/%s/%s/%s (atteso %s/%s/%s/%s)",
+			f.ColorRange, f.ColorSpace, f.ColorTransfer, f.ColorPrimaries,
+			kernelmedia.CanonicalVideoColorRange, kernelmedia.CanonicalVideoColorSpace,
+			kernelmedia.CanonicalVideoColorTransfer, kernelmedia.CanonicalVideoColorPrimaries))
+	}
+	if f.FieldOrder == "" {
+		problems = append(problems, "field_order non misurato (atteso progressive); re-indicizza il file")
+	} else if f.FieldOrder != "progressive" {
+		problems = append(problems, fmt.Sprintf("field_order=%s (atteso progressive)", f.FieldOrder))
+	}
 	if !f.FirstFrameKeyframe {
 		problems = append(problems, "primo frame non keyframe")
 	}
@@ -163,6 +236,13 @@ func (f VideoFacts) Metadata() map[string]string {
 		MetaVideoHeight:             strconv.Itoa(f.Height),
 		MetaVideoPixelFormat:        strings.ToLower(strings.TrimSpace(f.PixelFormat)),
 		MetaVideoFPS:                f.FPSLabel(),
+		MetaVideoSAR:                f.SARLabel(),
+		MetaVideoTimeBase:           f.TimeBaseLabel(),
+		MetaVideoColorRange:         strings.ToLower(strings.TrimSpace(f.ColorRange)),
+		MetaVideoColorSpace:         strings.ToLower(strings.TrimSpace(f.ColorSpace)),
+		MetaVideoColorTransfer:      strings.ToLower(strings.TrimSpace(f.ColorTransfer)),
+		MetaVideoColorPrimaries:     strings.ToLower(strings.TrimSpace(f.ColorPrimaries)),
+		MetaVideoFieldOrder:         strings.ToLower(strings.TrimSpace(f.FieldOrder)),
 		MetaVideoExtradataSHA256:    strings.ToLower(strings.TrimSpace(f.ExtradataSHA256)),
 		MetaVideoGOPFrames:          strconv.Itoa(f.GOPFrames),
 		MetaVideoGOPAligned:         strconv.FormatBool(f.GOPAligned),
@@ -191,6 +271,15 @@ func FromMetadata(get func(string) string) (VideoFacts, bool) {
 		PixelFormat:        get(MetaVideoPixelFormat),
 		FPSNum:             fpsPart(get(MetaVideoFPS), 0),
 		FPSDen:             fpsPart(get(MetaVideoFPS), 1),
+		SARNum:             ratioPart(get(MetaVideoSAR), 0),
+		SARDen:             ratioPart(get(MetaVideoSAR), 1),
+		TimeBaseNum:        ratioPart(get(MetaVideoTimeBase), 0),
+		TimeBaseDen:        ratioPart(get(MetaVideoTimeBase), 1),
+		ColorRange:         get(MetaVideoColorRange),
+		ColorSpace:         get(MetaVideoColorSpace),
+		ColorTransfer:      get(MetaVideoColorTransfer),
+		ColorPrimaries:     get(MetaVideoColorPrimaries),
+		FieldOrder:         get(MetaVideoFieldOrder),
 		ExtradataSHA256:    get(MetaVideoExtradataSHA256),
 		GOPFrames:          atoiOrZero(get(MetaVideoGOPFrames)),
 		GOPAligned:         parseBool(get(MetaVideoGOPAligned)),
@@ -226,6 +315,14 @@ func fpsPart(raw string, index int) int {
 		return 0
 	}
 	return atoiOrZero(parts[index])
+}
+
+// ratioPart reads one side of a stored rational. SAR is written with ffprobe's
+// colon spelling and the time base with a slash; both are accepted so a row
+// written by either producer still parses.
+func ratioPart(raw string, index int) int {
+	raw = strings.ReplaceAll(strings.TrimSpace(raw), ":", "/")
+	return fpsPart(raw, index)
 }
 
 func atoiOrZero(raw string) int {

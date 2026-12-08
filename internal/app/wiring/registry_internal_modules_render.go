@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	clipswiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/clips"
@@ -114,6 +115,20 @@ func buildClipRenderPreparer(cfg *config.Config, root *ComposeRoot, log *zap.Log
 	materializer, err := clipadapters.NewClipRenderMaterializer(driveReader, clipswiring.AssetMaterializationRoot(cfg), log)
 	if err != nil {
 		return nil, fmt.Errorf("registerClipRender: build asset materializer: %w", err)
+	}
+	// Rendered clip/sequence assets exist ONLY in the content-addressed object
+	// store when delivery_mode=object_store: no local copy, no Drive original.
+	// Attaching the store is what lets a sequence join its sibling renders
+	// without an operator copying the bytes and registering a local_path.
+	if storeURL := strings.TrimSpace(cfg.External.RenderingGenStoreURL); storeURL != "" {
+		store, storeErr := drivepkg.NewHTTPObjectStoreSource(storeURL, os.Getenv("OBJECTSTORE_TOKEN"))
+		if storeErr != nil {
+			log.Warn("registerClipRender: object-store fallback NOT wired (invalid store URL)", zap.Error(storeErr))
+		} else {
+			materializer.WithObjectStore(store)
+			log.Info("registerClipRender: object-store fallback wired for rendered assets",
+				zap.String("object_store", storeURL))
+		}
 	}
 	preparedResolver, err := cliprender.NewPreparedAssetResolver(clipswiring.AssetMaterializationResolverRoot(cfg), materializer)
 	if err != nil {

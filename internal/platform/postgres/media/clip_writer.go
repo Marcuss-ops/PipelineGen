@@ -168,6 +168,23 @@ func (c *PostgresMediaCommitter) CommitClipTextAndIndexEvent(
 		})
 	}
 
+	// Deferred Drive delivery (Dec 2026): the clip row and the obligation to
+	// archive it on Drive become ONE durable fact. The upload leaves the
+	// extraction critical path (two create+upload+verify round-trips per
+	// clip) without the failure mode of a fire-and-forget goroutine: the
+	// intent is in the same tx, so a committed clip can never be silently
+	// missing from Drive, and the outbox worker retries the upload instead of
+	// failing a job whose bytes are already correct on disk.
+	if cmd.DriveDeliveryJSON != "" {
+		req.AdditionalOutboxEvents = append(req.AdditionalOutboxEvents, assetspersistence.OutboxEvent{
+			EventType:     EventClipDriveDeliveryRequested,
+			AggregateID:   cmd.Clip.ID,
+			AggregateType: "media_asset",
+			PayloadJSON:   cmd.DriveDeliveryJSON,
+			EventKey:      BuildClipDriveDeliveryEventKey(cmd.Clip.ID, cmd.Clip.ContentSHA256),
+		})
+	}
+
 	res, err := c.CommitTx(ctx, tx, req)
 	if err != nil {
 		return fmt.Errorf("PostgresMediaCommitter.CommitClipTextAndIndexEvent: commit asset: %w", err)

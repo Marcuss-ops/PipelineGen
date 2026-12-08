@@ -7,7 +7,7 @@
 // godlike/06 SSOT (one canonical owner per fact):
 //   - ProcessSegmentPolicyVersion const                       → THIS file (canonical SSOT)
 //   - ProcessSegmentCoreDeps{7 fields}                        → THIS file (canonical runtime + required ports)
-//   - ProcessSegmentMediaDeps{7 fields}                       → THIS file (canonical external I/O surface)
+//   - ProcessSegmentMediaDeps{8 fields}                       → THIS file (canonical external I/O surface)
 //   - ProcessSegmentMetadataDeps{3 fields}                    → THIS file (canonical metadata-enrichment surface)
 //   - ProcessSegmentObservabilityDeps{2 fields}               → THIS file (canonical metrics + policy surface)
 //   - NewProcessYouTubeSegmentFromSubBundles                   → THIS file (canonical ctor)
@@ -140,7 +140,7 @@ type MaterializeFanOutPort interface {
 }
 
 // ProcessSegmentMediaDeps bundles the external I/O + stager ports.
-// 7 fields, all optional (nil-port safe at runtime — no
+// 8 fields, all optional (nil-port safe at runtime — no
 // fail-closed panic, no Validate() check).
 //
 // godlike/06 SSOT: this sub-bundle owns the optional external
@@ -154,6 +154,21 @@ type ProcessSegmentMediaDeps struct {
 	// DriveFolderMgr is the OPTIONAL Drive-folder management
 	// port. nil → Drive upload step uses StageSource fallback.
 	DriveFolderMgr youtubeports.DriveFolderManagerPort
+	// DeferDriveDelivery moves the clip's Drive upload OFF the extraction
+	// critical path. When true, Step 8 no longer uploads the video or its
+	// transcript sidecar: it verifies the bytes and serializes a durable
+	// delivery intent that Step 9 commits in the SAME transaction as the
+	// clip. The media outbox worker then publishes the files and reconciles
+	// the row (see dto.ClipDriveDeliveryRequest). The clip row is durable and
+	// searchable immediately, but its drive_file_id arrives shortly after the
+	// job reports success.
+	//
+	// False (default) keeps the historical contract: the upload happens
+	// before the commit and a Drive failure fails the segment with a typed
+	// retryable error. The mode is operator-selected
+	// (jobs.youtube_clip_delivery_mode) so it can be rolled back with
+	// config + restart, without a rebuild.
+	DeferDriveDelivery bool
 	// Stager is the canonical acquisition.SourceStager port. Optional.
 	// nil → Step 4 falls through to the per-segment yt-dlp path.
 	Stager acquisition.SourceStager
@@ -179,6 +194,11 @@ type ProcessSegmentMediaDeps struct {
 	// composition keeps working). Production wires it late, from
 	// wireLateBindings, once the jobs broker exists.
 	MaterializeFanOut MaterializeFanOutPort
+	// FFmpegPath is the configured ffmpeg binary. The assembly-ready probe
+	// derives ffprobe from its directory so the bitstream facts recorded by
+	// the commit are measured by the same toolchain build the cut used. Empty
+	// falls back to PATH resolution.
+	FFmpegPath string
 }
 
 // ProcessSegmentMetadataDeps bundles the metadata-enrichment ports.

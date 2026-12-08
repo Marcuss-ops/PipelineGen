@@ -16,6 +16,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	ytcfg "github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/process"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/ytdlp"
@@ -39,11 +40,24 @@ done
 cp "$src" "$dest"
 `
 
+// fakeFFPROBEScript stands in for the real probe the cut path uses to
+// certify the produced avcC: it reports exactly the canonical digest, which
+// is what a correctly encoded cut yields on the real binary. Without this
+// sibling the cut fails its certification and every window silently falls
+// back to the per-section network path.
+func fakeFFPROBEScript() string {
+	return fmt.Sprintf("#!/usr/bin/env bash\nprintf '{\"streams\":[{\"extradata_hash\":\"SHA256:%s\"}]}'\n", media.CanonicalVideoExtradataSHA256)
+}
+
 func writeFakeFFMPEG(t *testing.T, dir string) string {
 	t.Helper()
 	path := filepath.Join(dir, "ffmpeg")
 	if err := os.WriteFile(path, []byte(fakeFFMPEGScript), 0o755); err != nil {
 		t.Fatalf("write fake ffmpeg: %v", err)
+	}
+	probe := filepath.Join(dir, "ffprobe")
+	if err := os.WriteFile(probe, []byte(fakeFFPROBEScript()), 0o755); err != nil {
+		t.Fatalf("write fake ffprobe: %v", err)
 	}
 	return path
 }
@@ -84,21 +98,41 @@ func TestParseSectionRange(t *testing.T) {
 func TestFullSourceMirrorAllowedByVideoBlockCount(t *testing.T) {
 	cases := []struct {
 		blocks int
+		warm   bool
 		want   bool
 	}{
-		{0, true},  // legacy caller: no declared block count
-		{1, false}, // one block is cheaper as a single network section
-		{2, true},
-		{10, true},
+		{0, false, true}, // legacy caller: no declared block count
+		{0, true, true},
+		{1, false, false}, // cold one block is cheaper as a single network section
+		{1, true, true},   // hot one block costs no network and drops the re-encode
+		{2, false, true},
+		{10, true, true},
 	}
 	for _, tc := range cases {
-		if got := fullSourceMirrorAllowed(tc.blocks); got != tc.want {
-			t.Fatalf("fullSourceMirrorAllowed(%d) = %v, want %v", tc.blocks, got, tc.want)
+		if got := fullSourceMirrorAllowed(tc.blocks, tc.warm); got != tc.want {
+			t.Fatalf("fullSourceMirrorAllowed(%d, warm=%v) = %v, want %v", tc.blocks, tc.warm, got, tc.want)
 		}
 	}
 }
 
-func TestTryDownloadSectionsViaMirror_SingleBlockSkipsFullSource(t *testing.T) {
+func TestFFprobePathFallsBackToPathWhenSiblingMissing(t *testing.T) {
+	dir := t.TempDir()
+	if got := ffprobePath(filepath.Join(dir, "ffmpeg")); got != "ffprobe" {
+		t.Fatalf("missing sibling must fall back to PATH, got %q", got)
+	}
+	sibling := filepath.Join(dir, "ffprobe")
+	if err := os.WriteFile(sibling, []byte("#!/bin/sh\n"), 0o755); err != nil {
+		t.Fatalf("write sibling: %v", err)
+	}
+	if got := ffprobePath(filepath.Join(dir, "ffmpeg")); got != sibling {
+		t.Fatalf("existing sibling must win, got %q want %q", got, sibling)
+	}
+	if got := ffprobePath("ffmpeg"); got != "ffprobe" {
+		t.Fatalf("bare binary name must use PATH, got %q", got)
+	}
+}
+
+func TestTryDownloadSectionsViaMirror_SingleBlockColdCacheSkipsFullSource(t *testing.T) {
 	t.Setenv(EnvYTDLPMirrorRoot, t.TempDir())
 	t.Setenv(EnvYTDLPMirrorSections, "")
 	d := &YTDLPDownloader{}
@@ -112,8 +146,42 @@ func TestTryDownloadSectionsViaMirror_SingleBlockSkipsFullSource(t *testing.T) {
 		t.Fatalf("tryDownloadSectionsViaMirror: %v", err)
 	}
 	if ok {
-		t.Fatal("single-block video must not use the full-source mirror")
+		t.Fatal("single-block video with a cold cache must not pay the full-source fetch")
 	}
+}
+
+// TestTryDownloadSectionsViaMirror_SingleBlockWarmCacheServed pins the reverse
+// case: once the video's full source is mirrored, a one-block job must cut
+// locally instead of re-downloading the window (no network at all).
+func TestTryDownloadSectionsViaMirror_SingleBlockWarmCacheServed(t *testing.T) {
+	setupTestAllowlist(t)
+	root := t.TempDir()
+	t.Setenv(EnvYTDLPMirrorRoot, root)
+	t.Setenv(EnvYTDLPMirrorSections, "")
+	workDir := t.TempDir()
+	t.Setenv("FFMPEG_PATH", writeFakeFFMPEG(t, workDir))
+
+	d := newTestDownloaderCfg(t, &ytcfg.Config{}, defaultRunner{})
+	// Any network fetch here is a failure: the warm entry must be enough.
+	d.path = writeFakeYTDLPWithArgv(t, workDir)
+
+	key := mirrorKey(youtubeVideoID(youTubeWatchURL), d.fullSourceFormatSignature("", "mp4"))
+	source := filepath.Join(root, key+".mp4")
+	require.NoError(t, os.WriteFile(source, []byte("mirrored-full-source"), 0o644))
+	metaPath := filepath.Join(root, key+".json")
+	require.NoError(t, os.WriteFile(metaPath, []byte(fmt.Sprintf(`{"ext":"mp4","size":%d}`, len("mirrored-full-source"))), 0o644))
+
+	dest := filepath.Join(workDir, "clip.mp4")
+	ok, err := d.tryDownloadSectionsViaMirror(context.Background(), &DownloadRequest{
+		URL:              youTubeWatchURL,
+		DownloadSections: []string{"*00:01:00-00:01:05"},
+		VideoBlockCount:  1,
+	}, []string{dest})
+	require.NoError(t, err)
+	assert.True(t, ok, "warm single-block request must be served from the mirror")
+	info, err := os.Stat(dest)
+	require.NoError(t, err)
+	assert.Positive(t, info.Size())
 }
 
 func TestSectionDestPathsMirrorNetworkNaming(t *testing.T) {

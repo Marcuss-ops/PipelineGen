@@ -43,7 +43,7 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 	if inspection == nil {
 		return scriptapi.AssetPreflightFact{}, false, nil
 	}
-	localPath, driveLink := resolveInspectionLocations(inspection)
+	localPath, driveLink, objectStoreSHA256 := resolveInspectionLocations(inspection)
 	if localPath == "" {
 		localPath = metadataString(inspection.Metadata, "local_path")
 	}
@@ -89,6 +89,8 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 		// assente" from "drive link assente" instead of collapsing them.
 		HasLocalFile:       inspection.HasLocalFile,
 		HasDriveFile:       inspection.HasDriveFile,
+		HasObjectStore:     objectStoreSHA256 != "",
+		ObjectStoreSHA256:  objectStoreSHA256,
 		LocalPath:          localPath,
 		DriveLink:          driveLink,
 		VideoAssemblyReady: videoReady,
@@ -96,9 +98,9 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 	}, true, nil
 }
 
-func resolveInspectionLocations(inspection *operator.AssetInspection) (localPath, driveLink string) {
+func resolveInspectionLocations(inspection *operator.AssetInspection) (localPath, driveLink, objectStoreSHA256 string) {
 	if inspection == nil {
-		return "", ""
+		return "", "", ""
 	}
 	for _, location := range inspection.Locations {
 		if location == nil {
@@ -132,9 +134,16 @@ func resolveInspectionLocations(inspection *operator.AssetInspection) (localPath
 				// was recorded for this legacy row.
 				driveLink = strings.TrimSpace(location.DownloadURL)
 			}
+		case "object_storage", "objectstore", "object-storage":
+			if objectStoreSHA256 == "" {
+				objectStoreSHA256 = strings.TrimSpace(location.ContentSHA256)
+				if objectStoreSHA256 == "" {
+					objectStoreSHA256 = strings.TrimSpace(location.ExternalID)
+				}
+			}
 		}
 	}
-	return localPath, driveLink
+	return localPath, driveLink, objectStoreSHA256
 }
 
 // metadataString reads one string entry from the raw metadata_json map. The

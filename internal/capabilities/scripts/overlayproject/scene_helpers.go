@@ -36,11 +36,14 @@ func AnnotationsForLanguage(scene contract.Scene, language contract.Language, so
 	return nil
 }
 
-// groupImageSFXByScene keeps declaration order for scenes while grouping the
-// cue entries of the same scene. contract.Scene keys are compared case-insensitively,
+// groupImageSFXPinsByScene keeps declaration order for scenes while grouping
+// the pinned images of the same scene. The whole pin travels (not only its
+// cue) because the binder matches a cue to the planned image by the pin's
+// asset id, which is the only stable identity when several images fuse into
+// one image_chain. contract.Scene keys are compared case-insensitively,
 // exactly like the planner's scene identity.
-func groupImageSFXByScene(pins []scriptpkg.OverlayImageAsset) (map[string][]scriptpkg.OverlayImageSoundEffect, []string) {
-	cues := make(map[string][]scriptpkg.OverlayImageSoundEffect)
+func groupImageSFXPinsByScene(pins []scriptpkg.OverlayImageAsset) (map[string][]scriptpkg.OverlayImageAsset, []string) {
+	byScene := make(map[string][]scriptpkg.OverlayImageAsset)
 	order := make([]string, 0)
 	seen := make(map[string]struct{}, len(pins))
 	for _, pin := range pins {
@@ -55,9 +58,9 @@ func groupImageSFXByScene(pins []scriptpkg.OverlayImageAsset) (map[string][]scri
 			seen[scene] = struct{}{}
 			order = append(order, scene)
 		}
-		cues[scene] = append(cues[scene], *pin.SoundEffect)
+		byScene[scene] = append(byScene[scene], pin)
 	}
-	return cues, order
+	return byScene, order
 }
 
 // ImageOverlayItemsBySceneWhere is the shared positional matcher: per scene,

@@ -143,12 +143,6 @@ type SegmentPreparer struct {
 	// again for each window is a repeated identical transfer, not work.
 	sourcesMu sync.Mutex
 	sources   map[string]*sync.Mutex
-	// geometry memoizes whether a source already matches the delivery geometry
-	// (1920x1080, 24 fps, yuv420p). Probing it once per source is what lets the
-	// encoder skip rebuilding a picture that is already built.
-	geometryMu      sync.Mutex
-	geometry        map[string]bool
-	geometryFlights singleflight.Group
 	// certificates memoizes the source census by content hash. Every window of
 	// one source asks the same question ("are these bytes really
 	// VELOX_ASSEMBLY_READY_V1 with a closed fixed GOP?") and the answer cannot

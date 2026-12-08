@@ -129,6 +129,24 @@ func RandomClipStartSFXIntentsWithPool(timeline capabilityaudio.CanonicalTimelin
 	return RandomClipStartSFXIntentsWithPoolExcluding(timeline, pool, nil)
 }
 
+// clipStartAttackSkipMS is the attack-skip default for a generated clip-start
+// cue. Only the bound whoosh family carries the long lead-in this trim exists
+// for, and only the short default window needs it: a longer window already
+// contains the body of the effect. A caller-supplied pool id or a longer
+// policy window keeps playing the sample from its start.
+func clipStartAttackSkipMS(assetID string, windowMS int64) int64 {
+	if windowMS <= 0 || windowMS > scriptpkg.DefaultClipStartSFXDurationMS {
+		return 0
+	}
+	id := strings.ToLower(strings.TrimSpace(assetID))
+	for _, alias := range scriptpkg.BuiltInWhooshAliases() {
+		if id == alias {
+			return scriptpkg.DefaultClipStartSFXSourceInMS
+		}
+	}
+	return 0
+}
+
 // RandomClipStartSFXIntentsWithPoolExcluding is the random clip-start lane
 // with a set of clip IDs that already carry an explicit cue. It keeps the
 // explicit choice authoritative while still covering every other real clip.
@@ -156,7 +174,8 @@ func RandomClipStartSFXIntentsWithPoolExcluding(timeline capabilityaudio.Canonic
 			intent.AssetID = RandomSFXID(timeline, len(intents), intent, pool)
 			// Keep the cue short and clearly below the voice/music bed.
 			// The canonical SFX bus is -10 dB, so -6 dB here yields -16 dB.
-			intent.DurationMS = 250
+			intent.DurationMS = scriptpkg.DefaultClipStartSFXDurationMS
+			intent.SourceInMS = clipStartAttackSkipMS(intent.AssetID, intent.DurationMS)
 			intents = append(intents, intent)
 		}
 	}
@@ -217,6 +236,7 @@ func ClipStartGroupSFXIntents(timeline capabilityaudio.CanonicalTimeline, polici
 			if policy.DurationMS != nil {
 				intent.DurationMS = *policy.DurationMS
 			}
+			intent.SourceInMS = clipStartAttackSkipMS(intent.AssetID, intent.DurationMS)
 			intents = append(intents, intent)
 		}
 	}
@@ -260,12 +280,14 @@ func ClipStartSFXIntents(timeline capabilityaudio.CanonicalTimeline, cues []scri
 			if startUS < 0 || startUS >= timeline.DurationUS {
 				return nil, fmt.Errorf("clip-start SFX: clip %q starts at %dus outside the %dus timeline", clipID, startUS, timeline.DurationUS)
 			}
-			intents = append(intents, scriptpkg.SoundEffectIntent{
+			intent := scriptpkg.SoundEffectIntent{
 				AssetID:    strings.TrimSpace(cue.AssetID),
 				AtMS:       startUS / 1000,
 				DurationMS: cue.EffectiveDurationMS(),
 				GainDB:     cue.EffectiveGainDB(),
-			})
+			}
+			intent.SourceInMS = clipStartAttackSkipMS(intent.AssetID, intent.DurationMS)
+			intents = append(intents, intent)
 			seen[clipID] = struct{}{}
 		}
 	}

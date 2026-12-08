@@ -155,5 +155,12 @@ func BuildVoiceoverTTSProvider(
 	}
 	ttsProvider = NewRateLimitedTTSProvider(ttsProvider, cfg.Voiceover, log)
 
+	// Voice/language gate (2026-12-08): the matrix is the single source of
+	// truth, and it sits OUTSIDE the retry/fallback wrappers so a certified
+	// impossibility (Remy + Italian on Edge) consumes zero attempts and zero
+	// provider calls. The fallback voice must never mask it as a different
+	// speaker without the preflight having refused first.
+	ttsProvider = newVoiceLanguageGateTTSProvider(ttsProvider, log)
+
 	return audioProcessor, ttsProvider
 }

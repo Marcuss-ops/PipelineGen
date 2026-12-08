@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
 // TestResolveMapEncodeProfileDefaultsToNVENC pins the production encoder.
@@ -73,9 +74,19 @@ func TestMapEncodeVideoArgsCarryTheDeclaredCodec(t *testing.T) {
 			t.Fatalf("CPU args %q must not carry GPU shaping %q", cpuJoined, forbidden)
 		}
 	}
+	// The CPU diagnostic lane IS the certified encoder lane: restating its argv
+	// here is how an overlay silently stops producing the avcC the assembly
+	// certifies, and open-GOP or a scene-cut keyframe is exactly the difference.
+	if got, want := cpuJoined, strings.Join(kernelmedia.CanonicalVideoEncoderArgs(), " "); got != want {
+		t.Fatalf("CPU args %q != certified lane %q", got, want)
+	}
+	if !strings.Contains(cpuJoined, "-video_track_timescale 90000") {
+		t.Fatalf("CPU args %q must declare the contract timescale", cpuJoined)
+	}
 	gpu := DefaultMapEncodeProfile()
 	joined := strings.Join(MapEncodeVideoArgs(gpu), " ")
-	for _, want := range []string{"-c:v h264_nvenc", "-gpu 0", "-preset p6", "-tune hq", "-rc vbr", "-cq 15", "-b:v 0"} {
+	for _, want := range []string{"-c:v h264_nvenc", "-gpu 0", "-preset p6", "-tune hq", "-rc vbr", "-cq 15", "-b:v 0",
+		"-level:v " + kernelmedia.CanonicalVideoCodecLevel, "-bf 0", "-color_primaries bt709", "-video_track_timescale 90000"} {
 		if !strings.Contains(joined, want) {
 			t.Fatalf("legacy GPU args %q miss %q", joined, want)
 		}

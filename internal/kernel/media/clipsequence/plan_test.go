@@ -351,3 +351,38 @@ func TestLeakOverridesAreRejectedWhereTheyCannotApply(t *testing.T) {
 		}
 	}
 }
+
+// TestPlanMergesEveryDeclaredJoinIntoOneArtifact pins the "all joins" case: a
+// transition on every boundary produces ONE merged artifact carrying one
+// resolved transition per join, not one transition and N-1 hard cuts.
+func TestPlanMergesEveryDeclaredJoinIntoOneArtifact(t *testing.T) {
+	sequence := Sequence{Clips: []Clip{
+		clip("a", 4_000, nil),
+		clip("b", 5_000, &Transition{Preset: PresetFlashWhite, DurationMS: 200}),
+		clip("c", 6_000, &Transition{Preset: PresetWhipLeft, DurationMS: 160}),
+	}}
+	plan, err := sequence.Plan()
+	if err != nil {
+		t.Fatalf("plan: %v", err)
+	}
+	if len(plan.Groups) != 1 {
+		t.Fatalf("groups = %+v, want exactly one merged artifact", plan.Groups)
+	}
+	group := plan.Groups[0]
+	if !group.Merged || len(group.ClipIndexes) != 3 {
+		t.Fatalf("group = %+v, want a merged three-clip artifact", group)
+	}
+	if len(group.Transitions) != 2 {
+		t.Fatalf("transitions = %+v, want one per declared join", group.Transitions)
+	}
+	if group.Transitions[0].FromClip != 0 || group.Transitions[0].ToClip != 1 || group.Transitions[0].Preset != PresetFlashWhite {
+		t.Fatalf("join 0 -> 1 = %+v", group.Transitions[0])
+	}
+	if group.Transitions[1].FromClip != 1 || group.Transitions[1].ToClip != 2 || group.Transitions[1].Preset != PresetWhipLeft {
+		t.Fatalf("join 1 -> 2 = %+v", group.Transitions[1])
+	}
+	// 4.0 + 5.0 - 0.2 + 6.0 - 0.16 = 14.64s
+	if group.DurationMS != 14_640 || plan.DurationMS != 14_640 {
+		t.Fatalf("duration = %d/%d, want 14640", group.DurationMS, plan.DurationMS)
+	}
+}

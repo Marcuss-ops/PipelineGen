@@ -30,12 +30,20 @@ type OverlayImageAsset struct {
 }
 
 // OverlayImageSoundEffect is the per-image cue declaration. DurationMS is
-// optional: omitted keeps the certified 250 ms editorial cue; a value longer
-// than the image's visible window is clamped by the planner.
+// optional: omitted keeps the natural cue length (OverlaySFXCueDurationMS,
+// 900 ms); an explicit value is capped at MaxEntranceSFXDurationMS (300 ms)
+// at ingress, and a value longer than the image's visible window is clamped
+// by the projection.
 type OverlayImageSoundEffect struct {
 	AssetID    string   `json:"asset_id" yaml:"asset_id"`
 	GainDB     *float64 `json:"gain_db,omitempty" yaml:"gain_db,omitempty"`
 	DurationMS *int64   `json:"duration_ms,omitempty" yaml:"duration_ms,omitempty"`
+	// SourceInMS skips the leading part of the effect. Some indexed whooshes
+	// have a slow attack (whoosh1 reaches 10% of its peak only at ~310 ms), so
+	// a short entrance cue that starts at 0 plays only the silent ramp and is
+	// inaudible. Naming the trim makes the cue start inside the audible body.
+	// Zero (the default) plays the source from its beginning.
+	SourceInMS *int64 `json:"source_in_ms,omitempty" yaml:"source_in_ms,omitempty"`
 }
 
 // Validate checks the cue before it reaches the audio asset resolver. The
@@ -54,6 +62,9 @@ func (s *OverlayImageSoundEffect) Validate() error {
 	}
 	if s.DurationMS != nil && (*s.DurationMS <= 0 || *s.DurationMS > MaxEntranceSFXDurationMS) {
 		return fmt.Errorf("sound_effect.duration_ms must be greater than 0 and at most %d", MaxEntranceSFXDurationMS)
+	}
+	if s.SourceInMS != nil && *s.SourceInMS < 0 {
+		return fmt.Errorf("sound_effect.source_in_ms must be >= 0")
 	}
 	return nil
 }

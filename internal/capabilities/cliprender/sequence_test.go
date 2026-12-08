@@ -182,6 +182,11 @@ func TestSequenceHandlerEnqueuesTheSequencePhase(t *testing.T) {
 	if payload.RenderPhase != RenderPhaseSequence {
 		t.Fatalf("payload phase = %q, want sequence", payload.RenderPhase)
 	}
+	// The queue accepts an enqueue only when execution_lane equals the payload
+	// render_phase, so the sequence job must not be scheduled on the submit lane.
+	if svc.enqueued.Scheduling == nil || svc.enqueued.Scheduling.ExecutionLane != string(payload.RenderPhase) {
+		t.Fatalf("scheduling = %+v, want execution_lane %q to match the payload phase", svc.enqueued.Scheduling, payload.RenderPhase)
+	}
 	if payload.Clips[1].TransitionIn == nil || payload.Clips[1].TransitionIn.Leak == nil {
 		t.Fatalf("payload lost the leak override: %+v", payload.Clips[1])
 	}
@@ -577,5 +582,100 @@ func TestRenderBatchEnqueuesTheAssemblyInOneRequest(t *testing.T) {
 	}
 	if len(bad.requests) != 0 {
 		t.Fatalf("bad sequence enqueued %d jobs; a rejected batch must create nothing", len(bad.requests))
+	}
+}
+
+// TestBatchSequenceProjectsDuplicateCacheHitItems pins that a duplicate cache-hit item resolves through its canonical position (the only place a hit is recorded).
+func TestBatchSequenceProjectsDuplicateCacheHitItems(t *testing.T) {
+	batch := &BatchSequence{Transitions: []BatchSequenceTransition{{Position: 1, Preset: clipsequence.PresetFlashWhite, DurationMS: 200}}}
+	request, err := batch.request([]string{"asset-a", ""}, []bool{true, false}, []int{0, 0}, nil, 2)
+	if err != nil {
+		t.Fatalf("projection: %v", err)
+	}
+	for i, clip := range request.Clips {
+		if clip.AssetID != "asset-a" || clip.BatchPosition != nil {
+			t.Fatalf("clip %d = %+v, want the cached asset and no batch position", i, clip)
+		}
+	}
+	if request.Clips[1].TransitionIn == nil || request.Clips[1].TransitionIn.Preset != clipsequence.PresetFlashWhite {
+		t.Fatalf("duplicate clip lost the join transition: %+v", request.Clips[1])
+	}
+
+	// A cold duplicate still resolves through the canonical position carried by recovery.
+	recovery := &SequenceBatchRecovery{BatchID: strings.Repeat("a", 64)}
+	cold, err := batch.request([]string{"", ""}, []bool{false, false}, []int{0, 0}, recovery, 2)
+	if err != nil {
+		t.Fatalf("cold projection: %v", err)
+	}
+	for i, clip := range cold.Clips {
+		if clip.AssetID != "" || clip.BatchPosition == nil || *clip.BatchPosition != 0 {
+			t.Fatalf("cold clip %d = %+v, want the canonical batch position", i, clip)
+		}
+	}
+}
+
+// TestBatchSequenceProjectsEveryDeclaredJoin pins that every declared transition reaches its own position and an undeclared join stays a hard cut.
+func TestBatchSequenceProjectsEveryDeclaredJoin(t *testing.T) {
+	batch := &BatchSequence{Transitions: []BatchSequenceTransition{
+		{Position: 1, Preset: clipsequence.PresetFlashWhite},
+		{Position: 2, Preset: clipsequence.PresetWhipLeft},
+	}}
+	recovery := &SequenceBatchRecovery{BatchID: strings.Repeat("b", 64)}
+	request, err := batch.request([]string{"", "", ""}, []bool{false, false, false}, []int{0, 1, 2}, recovery, 3)
+	if err != nil {
+		t.Fatalf("projection: %v", err)
+	}
+	if request.Clips[0].TransitionIn != nil {
+		t.Fatalf("the first clip cannot carry a join: %+v", request.Clips[0])
+	}
+	if request.Clips[1].TransitionIn == nil || request.Clips[1].TransitionIn.Preset != clipsequence.PresetFlashWhite {
+		t.Fatalf("join 1 = %+v, want flash_white", request.Clips[1].TransitionIn)
+	}
+	if request.Clips[2].TransitionIn == nil || request.Clips[2].TransitionIn.Preset != clipsequence.PresetWhipLeft {
+		t.Fatalf("join 2 = %+v, want whip_left", request.Clips[2].TransitionIn)
+	}
+}
+
+// TestSequenceJobArtifactFollowsTheSettleContinuation pins the submit → settle
+// artifact lookup: a submit-phase clip.render job reports only child_job_id,
+// and the published asset lives in the settle child. Reading the submit result
+// alone failed every batch sequence with "reported no published asset" while
+// all its item renders had succeeded.
+func TestSequenceJobArtifactFollowsTheSettleContinuation(t *testing.T) {
+	jobs := &stubSequenceJobs{jobs: map[string]*job.Job{
+		"job-submit": {
+			ID: "job-submit", Status: job.StatusSucceeded,
+			Result: json.RawMessage(`{"phase":"submitted","parent_state":"waiting_children","child_job_id":"job-settle"}`),
+		},
+		"job-settle": {
+			ID: "job-settle", Status: job.StatusSucceeded,
+			Result: json.RawMessage(`{"asset":{"asset_id":"asset-settled"},"render":{"duration_sec":4.25}}`),
+		},
+		"job-settle-running": {ID: "job-settle-running", Status: job.StatusRunning},
+		"job-waiting": {
+			ID: "job-waiting", Status: job.StatusSucceeded,
+			Result: json.RawMessage(`{"child_job_id":"job-settle-running"}`),
+		},
+		"job-broken-child": {
+			ID: "job-broken-child", Status: job.StatusSucceeded,
+			Result: json.RawMessage(`{"child_job_id":"job-settle-failed"}`),
+		},
+		"job-settle-failed": {ID: "job-settle-failed", Status: job.StatusFailed, Error: "remote render failed"},
+	}}
+
+	assetID, durationMS, pending, err := sequenceJobArtifact(context.Background(), jobs, jobs.jobs["job-submit"])
+	if err != nil || pending != "" {
+		t.Fatalf("artifact = %q/%d pending=%q err=%v, want the settle asset", assetID, durationMS, pending, err)
+	}
+	if assetID != "asset-settled" || durationMS != 4250 {
+		t.Fatalf("artifact = %q/%dms, want asset-settled/4250ms", assetID, durationMS)
+	}
+
+	if _, _, pending, err = sequenceJobArtifact(context.Background(), jobs, jobs.jobs["job-waiting"]); err != nil || pending == "" {
+		t.Fatalf("pending = %q err = %v, want a waiting reason while the continuation renders", pending, err)
+	}
+
+	if _, _, _, err = sequenceJobArtifact(context.Background(), jobs, jobs.jobs["job-broken-child"]); err == nil {
+		t.Fatal("a failed continuation must fail the lookup, not resolve an artifact")
 	}
 }

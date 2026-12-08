@@ -57,6 +57,11 @@ const (
 	// media outbox worker consumes it, runs the analyzer, and writes the
 	// semantic snapshot + asset.index.requested atomically.
 	EventMetadataEnrichRequested = event.MetadataEnrichRequested
+	// EventClipDriveDeliveryRequested is the canonical durable deferred
+	// Drive delivery of an extracted YouTube clip (video + transcript
+	// sidecar). Emitted by the clip commit in the SAME transaction; the
+	// media outbox worker performs the upload and reconciles the row.
+	EventClipDriveDeliveryRequested = event.ClipDriveDeliveryRequested
 	// ReindexEnvelopeV1Schema is the schema_version stamped in the payload.
 	ReindexEnvelopeV1Schema = event.AssetIndexRequestedV1Schema
 	// SupersedeStatus is the terminal "skipped" status. Re-export of the

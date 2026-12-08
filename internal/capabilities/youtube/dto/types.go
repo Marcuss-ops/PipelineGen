@@ -246,10 +246,18 @@ type ExtractItem struct {
 	// stat of the local file. It is the same byte stream whose SHA-256 is
 	// ContentSHA256 and the same artifact Step 8 uploads to Drive, so it is
 	// the canonical size of the Drive object (threaded into asset_locations).
-	SizeBytes       int64  `json:"size_bytes,omitempty"`
-	LocalPath       string `json:"local_path,omitempty"`
-	DriveLink       string `json:"drive_link,omitempty"`
-	DriveFileID     string `json:"drive_file_id,omitempty"`
+	SizeBytes   int64  `json:"size_bytes,omitempty"`
+	LocalPath   string `json:"local_path,omitempty"`
+	DriveLink   string `json:"drive_link,omitempty"`
+	DriveFileID string `json:"drive_file_id,omitempty"`
+	// DeliveryStatus reports the state of the clip's Drive archive when the
+	// upload was deferred past the commit (jobs.youtube_clip_delivery_mode
+	// = deferred). "pending" means the clip row is durable and the delivery
+	// intent is committed in the same transaction, but the outbox worker has
+	// not published the bytes yet — so DriveFileID/DriveLink are legitimately
+	// empty at this point. Empty means the historical synchronous contract:
+	// a successful job already uploaded the bytes.
+	DeliveryStatus  string `json:"delivery_status,omitempty"`
 	DownloadLink    string `json:"download_link,omitempty"`
 	Status          string `json:"status"`
 	Error           string `json:"error,omitempty"`
@@ -476,6 +484,14 @@ type ClipAsset struct {
 	Coordinates   ClipAssetCoordinates
 	Metadata      CanonicalClipMetadata
 	PolicyVersion string
+	// VideoFacts carries the bitstream facts measured on the artifact this
+	// row points at, in the assemblyready.Metadata() alphabet
+	// (video_probe, video_extradata_sha256, video_sar, …). They are written
+	// into metadata_json in the SAME commit as the row, so a consumer reads
+	// what the bytes are instead of re-probing the file (or guessing: a row
+	// without video_probe is UNKNOWN, which the preflight reports as such).
+	// Empty means the probe failed; the clip still commits.
+	VideoFacts map[string]string
 	// Texts carries the payload-provided localized texts (transcripts,
 	// descriptions, etc.) that the ClipAtomicWriter persists as
 	// asset_text_tracks in the same transaction as media_assets.

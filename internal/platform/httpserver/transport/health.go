@@ -25,6 +25,7 @@ import (
 
 	systemhealth "github.com/Marcuss-ops/PipelineGen/internal/capabilities/system/health"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/buildinfo"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/rendercacheinfo"
 	"github.com/gin-gonic/gin"
 )
@@ -61,6 +62,10 @@ type HealthHandler struct {
 	// once and memoized, and a live accessor keeps the handler free of
 	// construction-order coupling.
 	build func() buildinfo.Identity
+	// toolchainInfo publishes the verified ffmpeg/ffprobe pair (path, version,
+	// field-order check). A stale probe is a process-contract violation, not an
+	// inference: the startup check records the verdict here.
+	toolchainInfo func() toolchain.Info
 	// renderCache, when set, publishes the overlay render cache's runtime
 	// status (enabled/wired/epoch/reason) on /health and /ready. A cache that
 	// silently failed to wire was previously only visible by grepping the
@@ -93,6 +98,13 @@ func (h *HealthHandler) SetWireRegistry(r *WireRegistry) {
 // root wires buildinfo.Current; tests may pass a fixed tuple.
 func (h *HealthHandler) SetBuildInfo(fn func() buildinfo.Identity) {
 	h.build = fn
+}
+
+// SetToolchainInfo installs the verified media-toolchain accessor. nil keeps
+// the historical payload shape for fixtures that construct the handler
+// directly.
+func (h *HealthHandler) SetToolchainInfo(fn func() toolchain.Info) {
+	h.toolchainInfo = fn
 }
 
 // SetTempRoot publishes the configured scratch location and filesystem free
@@ -157,6 +169,9 @@ func (h *HealthHandler) Health(c *gin.Context) {
 		if identity := h.buildInfo(); identity != nil {
 			unwired["build"] = identity
 		}
+		if h.toolchainInfo != nil {
+			unwired["toolchain"] = h.toolchainInfo()
+		}
 		if status := h.renderCacheStatus(); status != nil {
 			unwired["render_cache"] = status
 		}
@@ -213,6 +228,9 @@ func (h *HealthHandler) healthPayload(resp systemhealth.HealthResponse) gin.H {
 	}
 	if identity := h.buildInfo(); identity != nil {
 		payload["build"] = identity
+	}
+	if h.toolchainInfo != nil {
+		payload["toolchain"] = h.toolchainInfo()
 	}
 	h.addTempInfo(payload)
 	if status := h.renderCacheStatus(); status != nil {

@@ -35,11 +35,13 @@
 package youtube
 
 import (
+	"bufio"
 	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net"
 	"os"
 	"os/exec"
 	"strings"
@@ -58,12 +60,32 @@ import (
 // at startup, not at first-clip time.
 var ErrWhisperBridgeUnavailable = errors.New("whisper bridge unavailable")
 
+// errWhisperDaemonUnavailable marks a transport-level miss of the resident ASR
+// daemon (no socket, refused connection, truncated reply). It is NEVER
+// surfaced to the caller: the adapter falls back to the subprocess bridge, so
+// the daemon stays a pure accelerator.
+var errWhisperDaemonUnavailable = errors.New("whisper daemon unavailable")
+
+// EnvWhisperDaemonSocket names the resident ASR daemon socket
+// (scripts/services/whisper_daemon.py). Empty falls back to the documented
+// default path; "off" disables the daemon transport entirely.
+const EnvWhisperDaemonSocket = "VELOX_WHISPER_DAEMON_SOCKET"
+
+// DefaultWhisperDaemonSocket is where the systemd unit binds the daemon.
+const DefaultWhisperDaemonSocket = "/run/velox-whisper/whisper.sock"
+
+// whisperDaemonDialTimeout bounds the connect attempt. The daemon is local and
+// already listening; anything slower than this is a dead socket, and waiting
+// for it would cost more than the subprocess fallback it is trying to avoid.
+const whisperDaemonDialTimeout = 500 * time.Millisecond
+
 // WhisperTranscriberAdapter is the concrete implementation of
-// the WhisperTranscriber interface. Spawns the Python bridge
-// script via subprocess.
+// the WhisperTranscriber interface. Prefers the resident ASR daemon
+// and falls back to spawning the Python bridge script per call.
 type WhisperTranscriberAdapter struct {
 	pythonBin      string
 	scriptPath     string
+	daemonSocket   string
 	defaultTimeout time.Duration
 	log            *zap.Logger
 }
@@ -72,6 +94,7 @@ type WhisperTranscriberAdapter struct {
 type WhisperTranscriberConfig struct {
 	PythonBin      string        // default: "python3"
 	ScriptPath     string        // default: "scripts/bridges/whisper_transcriber.py"
+	DaemonSocket   string        // default: $VELOX_WHISPER_DAEMON_SOCKET, else DefaultWhisperDaemonSocket; "off" disables
 	DefaultTimeout time.Duration // default: 5 * time.Minute
 }
 
@@ -108,9 +131,28 @@ func NewWhisperTranscriberAdapter(cfg WhisperTranscriberConfig, log *zap.Logger)
 	return &WhisperTranscriberAdapter{
 		pythonBin:      cfg.PythonBin,
 		scriptPath:     cfg.ScriptPath,
+		daemonSocket:   resolveWhisperDaemonSocket(cfg.DaemonSocket),
 		defaultTimeout: cfg.DefaultTimeout,
 		log:            log,
 	}, nil
+}
+
+// resolveWhisperDaemonSocket picks the socket the adapter should try before
+// spawning a Python process. Explicit config wins, then the environment, then
+// the unit's default path; "off"/"0"/"false"/"disabled" opts out.
+func resolveWhisperDaemonSocket(configured string) string {
+	raw := strings.TrimSpace(configured)
+	if raw == "" {
+		raw = strings.TrimSpace(os.Getenv(EnvWhisperDaemonSocket))
+	}
+	if raw == "" {
+		raw = DefaultWhisperDaemonSocket
+	}
+	switch strings.ToLower(raw) {
+	case "off", "0", "false", "no", "disabled":
+		return ""
+	}
+	return raw
 }
 
 // TranscribeAudio is the legacy plain-string method. RETAINED
@@ -171,46 +213,13 @@ func (a *WhisperTranscriberAdapter) transcribe(ctx context.Context, localPath, f
 		return detail.TranscriptResult{}, fmt.Errorf("whisper.TranscribeAudioWithDetection: localPath is empty")
 	}
 
-	// Subprocess with a bounded timeout (godlike/07
-	// fail-closed: the chain never hangs on a stuck Whisper
-	// subprocess).
-	execCtx, cancel := context.WithTimeout(ctx, a.defaultTimeout)
-	defer cancel()
-
-	args := []string{a.scriptPath, localPath}
-	if forcedLanguage != "" {
-		args = append(args, "--language", forcedLanguage)
+	raw, err := a.transcribeRaw(ctx, localPath, forcedLanguage)
+	if err != nil {
+		return detail.TranscriptResult{}, err
 	}
-	cmd := exec.CommandContext(execCtx, a.pythonBin, args...)
-	var stdout, stderr bytes.Buffer
-	cmd.Stdout = &stdout
-	cmd.Stderr = &stderr
-
-	if err := cmd.Run(); err != nil {
-		a.log.Warn("whisper: subprocess failed",
-			zap.String("local_path", localPath),
-			zap.String("stderr", stderr.String()),
-			zap.Error(err))
-		return detail.TranscriptResult{}, fmt.Errorf("whisper subprocess: %w (stderr: %s)", err, stderr.String())
-	}
-
-	var res struct {
-		Text             string  `json:"text"`
-		Language         string  `json:"language"`
-		DetectedLanguage string  `json:"detected_language"`
-		LanguageForced   bool    `json:"language_forced"`
-		Confidence       float64 `json:"confidence"`
-		LanguageProb     float64 `json:"language_probability"`
-		DurationMs       int64   `json:"duration_ms"`
-		Cues             []struct {
-			StartMs int64  `json:"start_ms"`
-			EndMs   int64  `json:"end_ms"`
-			Text    string `json:"text"`
-		} `json:"cues"`
-		Error string `json:"error"`
-	}
-	if err := json.Unmarshal(stdout.Bytes(), &res); err != nil {
-		return detail.TranscriptResult{}, fmt.Errorf("whisper: parse JSON output: %w (raw: %s)", err, stdout.String())
+	res, err := parseWhisperPayload(raw)
+	if err != nil {
+		return detail.TranscriptResult{}, err
 	}
 	if res.Error != "" {
 		return detail.TranscriptResult{}, fmt.Errorf("whisper: script error: %s", res.Error)
@@ -303,6 +312,120 @@ func (a *WhisperTranscriberAdapter) transcribe(ctx context.Context, localPath, f
 		DurationMs:       res.DurationMs,
 		Cues:             cues,
 	}, nil
+}
+
+// transcribeRaw returns the bridge-shaped JSON for one media file, preferring
+// the resident ASR daemon and falling back to the per-call Python subprocess.
+//
+// The daemon is a pure accelerator: only TRANSPORT failures (no socket,
+// refused connection, torn reply) fall back. A daemon that answers with a
+// typed error is telling us the transcription itself failed, and re-running
+// the same model in a cold subprocess would just fail again — slower.
+func (a *WhisperTranscriberAdapter) transcribeRaw(ctx context.Context, localPath, forcedLanguage string) ([]byte, error) {
+	if a.daemonSocket != "" {
+		raw, daemonErr := a.transcribeViaDaemon(ctx, localPath, forcedLanguage)
+		if daemonErr == nil {
+			return raw, nil
+		}
+		if !errors.Is(daemonErr, errWhisperDaemonUnavailable) {
+			return nil, daemonErr
+		}
+		a.log.Debug("whisper daemon miss; using the subprocess bridge",
+			zap.String("socket", a.daemonSocket),
+			zap.Error(daemonErr))
+	}
+
+	// Subprocess with a bounded timeout (godlike/07
+	// fail-closed: the chain never hangs on a stuck Whisper
+	// subprocess).
+	execCtx, cancel := context.WithTimeout(ctx, a.defaultTimeout)
+	defer cancel()
+
+	args := []string{a.scriptPath, localPath}
+	if forcedLanguage != "" {
+		args = append(args, "--language", forcedLanguage)
+	}
+	cmd := exec.CommandContext(execCtx, a.pythonBin, args...)
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+
+	if err := cmd.Run(); err != nil {
+		a.log.Warn("whisper: subprocess failed",
+			zap.String("local_path", localPath),
+			zap.String("stderr", stderr.String()),
+			zap.Error(err))
+		return nil, fmt.Errorf("whisper subprocess: %w (stderr: %s)", err, stderr.String())
+	}
+	return stdout.Bytes(), nil
+}
+
+// transcribeViaDaemon asks the resident ASR daemon
+// (scripts/services/whisper_daemon.py) for one transcript. The reply is the
+// same JSON shape the subprocess bridge prints, so both transports share one
+// parser and one ASR-cleanup path.
+func (a *WhisperTranscriberAdapter) transcribeViaDaemon(ctx context.Context, localPath, forcedLanguage string) ([]byte, error) {
+	deadline := time.Now().Add(a.defaultTimeout)
+	if ctxDeadline, ok := ctx.Deadline(); ok && ctxDeadline.Before(deadline) {
+		deadline = ctxDeadline
+	}
+
+	dialer := net.Dialer{Timeout: whisperDaemonDialTimeout}
+	conn, err := dialer.DialContext(ctx, "unix", a.daemonSocket)
+	if err != nil {
+		return nil, fmt.Errorf("%w: dial %s: %v", errWhisperDaemonUnavailable, a.daemonSocket, err)
+	}
+	defer func() { _ = conn.Close() }()
+	if err := conn.SetDeadline(deadline); err != nil {
+		return nil, fmt.Errorf("%w: set deadline: %v", errWhisperDaemonUnavailable, err)
+	}
+
+	request, err := json.Marshal(map[string]string{
+		"op":       "transcribe",
+		"path":     localPath,
+		"language": forcedLanguage,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("whisper daemon: encode request: %w", err)
+	}
+	if _, err := conn.Write(append(request, '\n')); err != nil {
+		return nil, fmt.Errorf("%w: write request: %v", errWhisperDaemonUnavailable, err)
+	}
+
+	reply, readErr := bufio.NewReaderSize(conn, 1<<20).ReadBytes('\n')
+	if len(reply) == 0 {
+		if readErr != nil {
+			return nil, fmt.Errorf("%w: read reply: %v", errWhisperDaemonUnavailable, readErr)
+		}
+		return nil, fmt.Errorf("%w: empty reply", errWhisperDaemonUnavailable)
+	}
+	return reply, nil
+}
+
+// whisperPayload is the transport-neutral bridge payload: the subprocess
+// bridge prints it and the resident daemon sends it. One parser serves both.
+type whisperPayload struct {
+	Text             string  `json:"text"`
+	Language         string  `json:"language"`
+	DetectedLanguage string  `json:"detected_language"`
+	LanguageForced   bool    `json:"language_forced"`
+	Confidence       float64 `json:"confidence"`
+	LanguageProb     float64 `json:"language_probability"`
+	DurationMs       int64   `json:"duration_ms"`
+	Cues             []struct {
+		StartMs int64  `json:"start_ms"`
+		EndMs   int64  `json:"end_ms"`
+		Text    string `json:"text"`
+	} `json:"cues"`
+	Error string `json:"error"`
+}
+
+func parseWhisperPayload(raw []byte) (whisperPayload, error) {
+	var res whisperPayload
+	if err := json.Unmarshal(bytes.TrimSpace(raw), &res); err != nil {
+		return whisperPayload{}, fmt.Errorf("whisper: parse JSON output: %w (raw: %s)", err, string(raw))
+	}
+	return res, nil
 }
 
 // Compile-time assertion: WhisperTranscriberAdapter satisfies

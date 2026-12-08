@@ -2,6 +2,7 @@ package config
 
 import (
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/pkg/defaults"
@@ -44,8 +45,11 @@ type ExternalConfig struct {
 	YoutubeGlobalConcurrency    int      `yaml:"youtube_global_concurrency" env:"VELOX_YOUTUBE_GLOBAL_YTDLP_CONCURRENCY" default:"3"`
 	Youtube429CooldownSeconds   int      `yaml:"youtube_429_cooldown_seconds" env:"VELOX_YOUTUBE_429_COOLDOWN_SECONDS" default:"60"`
 	FfmpegPath                  string   `yaml:"ffmpeg_path" env:"FFMPEG_PATH" default:"ffmpeg"`
-	RustMusclesPath             string   `yaml:"rust_muscles_path" env:"VELOX_RUST_MUSCLES_PATH" default:"bin/pipelinegen-muscles"`
-	RustVisualNERPath           string   `yaml:"rust_visualner_path" env:"VELOX_RUST_VISUALNER_PATH" default:"bin/visualner"`
+	// FFprobePath is the probe that must come from the same build as
+	// FFmpegPath. Empty derives the sibling of FFmpegPath.
+	FFprobePath       string `yaml:"ffprobe_path" env:"FFPROBE_PATH" default:""`
+	RustMusclesPath   string `yaml:"rust_muscles_path" env:"VELOX_RUST_MUSCLES_PATH" default:"bin/pipelinegen-muscles"`
+	RustVisualNERPath string `yaml:"rust_visualner_path" env:"VELOX_RUST_VISUALNER_PATH" default:"bin/visualner"`
 	// RustSemanticEnginePath is the unified semantic worker
 	// (semantic_manifest.v3): one analyze call per script replaces the
 	// per-category VisualNER bullet/chart calls.
@@ -217,6 +221,23 @@ type ExternalConfig struct {
 	// basemap plates at the script locations instead of requiring a static map
 	// manifest. Empty preserves the static-manifest path above.
 	GeoMapPlateGeneratorPath string `yaml:"geo_map_plate_generator_path" env:"VELOX_GEO_MAP_PLATE_GENERATOR_PATH" default:""`
+}
+
+// ResolvedFFprobePath returns the configured probe binary, deriving the
+// sibling of FFmpegPath when unset. Deriving from the configured ffmpeg (not
+// PATH) is what keeps the probe and the encoder on the same build.
+func (c *ExternalConfig) ResolvedFFprobePath() string {
+	if c != nil {
+		if path := strings.TrimSpace(c.FFprobePath); path != "" {
+			return path
+		}
+		if path := strings.TrimSpace(c.FfmpegPath); path != "" {
+			if dir := filepath.Dir(path); dir != "" && dir != "." {
+				return filepath.Join(dir, "ffprobe")
+			}
+		}
+	}
+	return "ffprobe"
 }
 
 // ResolveYouTubeCookiesPath returns the one canonical cookie path used by

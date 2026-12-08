@@ -34,8 +34,8 @@ func main() {
 	sequencePath := flags.String("sequence", "", "clip sequence JSON")
 	outDir := flags.String("outdir", "", "output directory (merge only)")
 	crf := flags.Int("crf", 0, "crf for merged groups (0 = encoder default)")
-	codec := flags.String("codec", "", "resolved video encoder for merged groups, e.g. the codec your config resolves (required for merge)")
-	preset := flags.String("preset", "", "optional encoder preset")
+	codec := flags.String("codec", "", "resolved video encoder for merged groups; merge pins the canonical assembly lane, so this must be libx264 (required for merge)")
+	preset := flags.String("preset", "", "optional encoder preset; the canonical lane requires veryfast")
 	_ = flags.Parse(os.Args[2:])
 	if *sequencePath == "" {
 		fail("velox-clipseq: -sequence is required")
@@ -62,9 +62,10 @@ func main() {
 		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Hour)
 		defer cancel()
 		artifacts, err := clipmerge.Merge(ctx, sequence, plan, clipmerge.Options{
-			OutputDir: *outDir,
-			Encoder:   media.EncoderPolicy{Codec: *codec, Preset: *preset, CRF: *crf},
-			Logf:      func(format string, args ...any) { fmt.Fprintf(os.Stderr, format+"\n", args...) },
+			OutputDir:      *outDir,
+			Encoder:        media.EncoderPolicy{Codec: *codec, Preset: *preset, CRF: *crf},
+			CanonicalVideo: true,
+			Logf:           func(format string, args ...any) { fmt.Fprintf(os.Stderr, format+"\n", args...) },
 		})
 		if err != nil {
 			fail("velox-clipseq: %v", err)

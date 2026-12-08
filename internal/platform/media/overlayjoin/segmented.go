@@ -2,6 +2,7 @@ package overlayjoin
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -73,7 +74,17 @@ func runSegmented(ctx context.Context, spec Spec, ffmpeg string) (Result, error)
 	}
 
 	fps := spec.fps()
-	segmentUS := int64(segmentDuration / time.Microsecond)
+	// A part boundary is a FRAME index, never an arbitrary microsecond: the
+	// concat demuxer advances by each part's real duration while the master
+	// audio stays fixed, so a boundary that is not a whole number of frames
+	// shifts every following part by up to one frame. Over a longform timeline
+	// that is a visible A/V drift, not a rounding detail.
+	frameUS := int64(time.Second / time.Microsecond)
+	cappedFrames := int64(segmentDuration/time.Microsecond) * int64(fps) / frameUS
+	totalFrames := spec.DurationUS * int64(fps) / frameUS
+	if totalFrames < 1 {
+		totalFrames = 1
+	}
 
 	backgroundPath := ""
 	if spec.BackgroundPath != "" {
@@ -84,47 +95,63 @@ func runSegmented(ctx context.Context, spec Spec, ffmpeg string) (Result, error)
 	}
 
 	type part struct {
-		path  string
-		durUS int64
+		path   string
+		frames int64
 	}
-	parts := make([]part, 0, spec.DurationUS/segmentUS+1)
-	for start := int64(0); start < spec.DurationUS; {
+	parts := make([]part, 0, int(totalFrames/cappedFrames)+1)
+	for startFrame := int64(0); startFrame < totalFrames; {
 		// Split only where the active clip set changes. Sparse active windows
 		// and blank gaps each become one process, regardless of duration. Keep
 		// the 15-second cap only when a segment would open more inputs than the
 		// single-graph memory threshold.
-		end := spec.DurationUS
+		endFrame := totalFrames
 		for _, clip := range spec.Clips {
-			for _, boundary := range []int64{clip.StartUS, clip.StartUS + clip.DurationUS} {
-				if boundary > start && boundary < end {
-					end = boundary
+			for _, boundaryUS := range []int64{clip.StartUS, clip.StartUS + clip.DurationUS} {
+				boundaryFrame := boundaryUS * int64(fps) / frameUS
+				if boundaryFrame > startFrame && boundaryFrame < endFrame {
+					endFrame = boundaryFrame
 				}
 			}
 		}
-		active := activeClipIndices(spec.Clips, start, end)
-		if len(active) >= segmentedInputThreshold && end-start > segmentUS {
-			end = start + segmentUS
+		active := activeClipIndices(spec.Clips, frameGridUS(startFrame, fps), frameGridUS(endFrame, fps))
+		if len(active) >= segmentedInputThreshold && endFrame-startFrame > cappedFrames {
+			endFrame = startFrame + cappedFrames
 		}
+		if endFrame <= startFrame {
+			endFrame = startFrame + 1
+		}
+		frames := endFrame - startFrame
 		path := filepath.Join(workDir, fmt.Sprintf("part-%03d.mp4", len(parts)))
 		if err := runFFmpeg(ctx, ffmpeg, 20*time.Minute,
-			segmentArgs(spec, backgroundPath, start, end, path)); err != nil {
+			segmentArgs(spec, backgroundPath, frameGridUS(startFrame, fps), frameGridUS(endFrame, fps), frames, path)); err != nil {
 			return Result{}, fmt.Errorf("overlayjoin: segment %d: %w", len(parts), err)
 		}
-		parts = append(parts, part{path: path, durUS: end - start})
-		start = end
+		parts = append(parts, part{path: path, frames: frames})
+		startFrame = endFrame
 	}
 
-	// The concat demuxer offsets the next file by the previous file's duration.
-	// Pin each segment's explicit duration so frame-aligned H.264 packet concat
-	// preserves the timeline span at every boundary.
+	// A part is an assembly input of the concat demuxer: `concat -c copy` writes
+	// the FIRST part's parameter sets and applies them to every later part, so
+	// one part with a different avcC turns the whole deliverable into a decode
+	// defect with no local error. Certify every part, and declare the duration
+	// the bytes really carry instead of the window we asked for.
+	partPaths := make([]string, len(parts))
+	for index := range parts {
+		partPaths[index] = parts[index].path
+	}
+	measured, err := certifyJoinParts(ctx, partPaths, expectedJoinIdentity(spec))
+	if err != nil {
+		return Result{}, fmt.Errorf("overlayjoin: certify intermediates: %w", err)
+	}
 	listPath := filepath.Join(workDir, "parts.txt")
 	var list strings.Builder
-	for _, p := range parts {
-		fmt.Fprintf(&list, "file '%s'\nduration %s\n", strings.ReplaceAll(p.path, "'", "'\\''"), seconds(p.durUS))
+	for index, p := range parts {
+		fmt.Fprintf(&list, "file '%s'\nduration %s\n", strings.ReplaceAll(p.path, "'", "'\\''"), framesSeconds(measured[index], fps))
 	}
 	if err := os.WriteFile(listPath, []byte(list.String()), 0o600); err != nil {
 		return Result{}, fmt.Errorf("overlayjoin: write parts list: %w", err)
 	}
+
 	if err := runFFmpeg(ctx, ffmpeg, 30*time.Minute, concatArgs(spec, listPath, fps)); err != nil {
 		return Result{}, fmt.Errorf("overlayjoin: final encode: %w", err)
 	}
@@ -213,7 +240,7 @@ func backgroundArgs(spec Spec, out string, loop time.Duration) []string {
 // segmentArgs renders [start,end) with only the clips that intersect it. A clip
 // crossing the boundary is trimmed to the part inside the segment on the frame
 // grid, which is what `overlay` shows for that part of the window anyway.
-func segmentArgs(spec Spec, background string, start, end int64, out string) []string {
+func segmentArgs(spec Spec, background string, start, end, frames int64, out string) []string {
 	active := activeClipIndices(spec.Clips, start, end)
 
 	args := []string{"-y", "-hide_banner", "-loglevel", "error",
@@ -261,7 +288,11 @@ func segmentArgs(spec Spec, background string, start, end int64, out string) []s
 		video = next
 	}
 
-	args = append(args, "-filter_complex", strings.Join(filters, ";"), "-map", video, "-an", "-t", seconds(end-start))
+	args = append(args, "-filter_complex", strings.Join(filters, ";"), "-map", video, "-an",
+		// Exactly the frames this part owns. `-t` compares a float timestamp
+		// against the frame grid and can drop the last frame; the concat list
+		// would then declare a duration the file does not carry.
+		"-frames:v", strconv.FormatInt(frames, 10))
 	args = append(args, kernelmedia.CanonicalVideoEncoderArgs()...)
 	return append(args, "-r", fmt.Sprint(spec.fps()), "-an", "-movflags", "+faststart", out)
 }
@@ -300,6 +331,86 @@ func runFFmpeg(ctx context.Context, ffmpeg string, timeout time.Duration, args [
 
 func seconds(us int64) string {
 	return fmt.Sprintf("%.6f", float64(us)/1e6)
+}
+
+// frameGridUS maps a frame index onto the timeline in microseconds. It floors,
+// so a boundary never lands after the frame it names.
+func frameGridUS(frame int64, fps int) int64 {
+	if frame <= 0 || fps <= 0 {
+		return 0
+	}
+	return frame * int64(time.Second/time.Microsecond) / int64(fps)
+}
+
+// framesSeconds renders a frame count as the wall-clock duration the concat
+// demuxer expects. Declaring frames/fps keeps the list and the encoded part on
+// the same grid instead of restating a rounded microsecond span.
+func framesSeconds(frames int64, fps int) string {
+	if fps <= 0 || frames < 0 {
+		return "0.000000"
+	}
+	return strconv.FormatFloat(float64(frames)/float64(fps), 'f', 6, 64)
+}
+
+// ffprobeBinary is the probe that certifies the join intermediates. It is a
+// variable so a test can drive the topology with a stub renderer.
+var ffprobeBinary = "ffprobe"
+
+// expectedJoinIdentity is the avcC a part of this canvas must carry when the
+// canvas is the delivery one. The canonical hash was measured at 1920x1080 and
+// the SPS encodes the resolution, so a smaller canvas has a legitimate identity
+// of its own; there the gate is homogeneity across the parts instead.
+func expectedJoinIdentity(spec Spec) string {
+	if spec.Width == kernelmedia.CanonicalWidth && spec.Height == kernelmedia.CanonicalHeight {
+		return kernelmedia.CanonicalVideoExtradataSHA256
+	}
+	return ""
+}
+
+// certifyJoinParts measures every intermediate before the concat demuxer joins
+// them and returns their frame counts. The decoder configuration is the gate:
+// `concat -c copy` applies the first part's SPS/PPS to every later part, so a
+// part that diverges is a decode defect with no local error. The frame count is
+// returned so the list declares the bytes that exist, not the window requested.
+func certifyJoinParts(ctx context.Context, paths []string, expected string) ([]int64, error) {
+	frames := make([]int64, 0, len(paths))
+	shared := ""
+	for index, path := range paths {
+		probeCtx, cancel := context.WithTimeout(ctx, time.Minute)
+		out, err := exec.CommandContext(probeCtx, ffprobeBinary, "-v", "error", "-select_streams", "v:0",
+			"-count_packets", "-show_entries", "stream=extradata_hash,nb_read_packets",
+			"-show_data_hash", "sha256", "-of", "json", path).Output()
+		cancel()
+		if err != nil {
+			return nil, fmt.Errorf("part %d (%s): probe: %w", index, filepath.Base(path), err)
+		}
+		var report struct {
+			Streams []struct {
+				Extradata string `json:"extradata_hash"`
+				Packets   string `json:"nb_read_packets"`
+			} `json:"streams"`
+		}
+		if err := json.Unmarshal(out, &report); err != nil || len(report.Streams) != 1 {
+			return nil, fmt.Errorf("part %d (%s): unreadable probe response", index, filepath.Base(path))
+		}
+		got := strings.ToLower(strings.TrimPrefix(strings.TrimSpace(report.Streams[0].Extradata), "SHA256:"))
+		if shared == "" {
+			shared = got
+		} else if got != shared {
+			return nil, fmt.Errorf("part %d (%s) carries avcC %s while part 0 carries %s: concat -c copy would apply one part's parameter sets to another",
+				index, filepath.Base(path), got, shared)
+		}
+		if expected != "" && got != expected {
+			return nil, fmt.Errorf("part %d (%s) carries avcC %s, want the canonical %s",
+				index, filepath.Base(path), got, expected)
+		}
+		count, parseErr := strconv.ParseInt(strings.TrimSpace(report.Streams[0].Packets), 10, 64)
+		if parseErr != nil || count <= 0 {
+			return nil, fmt.Errorf("part %d (%s): no measurable video frames", index, filepath.Base(path))
+		}
+		frames = append(frames, count)
+	}
+	return frames, nil
 }
 
 func floorFrame(seconds float64, fps int) float64 {

@@ -129,7 +129,7 @@ func buildFinalJobCompiledPlanTyped(scenes []FinalJobRemoteScene, overlayRows []
 	if err != nil {
 		return nil, nil, err
 	}
-	segments, err := FinalJobComposePlanSegments(base, windows, timelineDurationUS, fpsNum, fpsDen)
+	segments, err := finalJobComposePlanSegments(base, windows, timelineDurationUS, fpsNum, fpsDen, finalJobPhysicalAssetsFromRegistry(scenes, assets))
 	if err != nil {
 		return nil, nil, err
 	}
@@ -458,6 +458,14 @@ func finalJobMergeOverlayWindows(input []FinalJobOverlayWindow) ([]FinalJobOverl
 }
 
 func FinalJobComposePlanSegments(base []FinalJobBaseSegment, overlays []FinalJobOverlayWindow, durationUS, fpsNum, fpsDen int64) ([]FinalJobPlanSegment, error) {
+	return finalJobComposePlanSegments(base, overlays, durationUS, fpsNum, fpsDen, nil)
+}
+
+// finalJobComposePlanSegments is the compose path with the physical extent of
+// each source. physical[name] is the WHOLE FILE (frames and duration), never
+// the selected window: a one-frame tail overrun may only be absorbed by
+// extending the window when the file really carries the next frame (r4aa).
+func finalJobComposePlanSegments(base []FinalJobBaseSegment, overlays []FinalJobOverlayWindow, durationUS, fpsNum, fpsDen int64, physical map[string]finalJobPhysicalExtent) ([]FinalJobPlanSegment, error) {
 	segments := make([]FinalJobPlanSegment, 0, len(base)+2*len(overlays))
 	cursorUS := int64(0)
 	// nextFrame is the output-frame cursor. Every segment starts where the
@@ -469,7 +477,7 @@ func FinalJobComposePlanSegments(base []FinalJobBaseSegment, overlays []FinalJob
 		if overlay.StartUS < cursorUS || overlay.EndUS > durationUS {
 			return nil, fmt.Errorf("final_job overlay windows are not ordered within the output timeline")
 		}
-		segments, nextFrame, err = finalJobAppendBaseSegments(base, cursorUS, overlay.StartUS, segments, nextFrame, fpsNum, fpsDen)
+		segments, nextFrame, err = finalJobAppendBaseSegmentsWithPhysical(base, cursorUS, overlay.StartUS, segments, nextFrame, fpsNum, fpsDen, physical)
 		if err != nil {
 			return nil, err
 		}
@@ -501,7 +509,7 @@ func FinalJobComposePlanSegments(base []FinalJobBaseSegment, overlays []FinalJob
 		}
 		cursorUS = overlay.EndUS
 	}
-	segments, _, err = finalJobAppendBaseSegments(base, cursorUS, durationUS, segments, nextFrame, fpsNum, fpsDen)
+	segments, _, err = finalJobAppendBaseSegmentsWithPhysical(base, cursorUS, durationUS, segments, nextFrame, fpsNum, fpsDen, physical)
 	if err != nil {
 		return nil, err
 	}
@@ -515,6 +523,10 @@ func FinalJobComposePlanSegments(base []FinalJobBaseSegment, overlays []FinalJob
 }
 
 func finalJobAppendBaseSegments(base []FinalJobBaseSegment, startUS, endUS int64, segments []FinalJobPlanSegment, nextFrame, fpsNum, fpsDen int64) ([]FinalJobPlanSegment, int64, error) {
+	return finalJobAppendBaseSegmentsWithPhysical(base, startUS, endUS, segments, nextFrame, fpsNum, fpsDen, nil)
+}
+
+func finalJobAppendBaseSegmentsWithPhysical(base []FinalJobBaseSegment, startUS, endUS int64, segments []FinalJobPlanSegment, nextFrame, fpsNum, fpsDen int64, physical map[string]finalJobPhysicalExtent) ([]FinalJobPlanSegment, int64, error) {
 	if endUS <= startUS {
 		return segments, nextFrame, nil
 	}
@@ -595,6 +607,42 @@ func finalJobAppendBaseSegments(base []FinalJobBaseSegment, startUS, endUS int64
 			// fps) still carries the final frame, and the clip-only tail contract
 			// holds it instead of splitting the placement (r26b).
 			exactFrames := windowFrames > 0 && kerneljob.FrameDurationUSAtFPS(windowFrames, fpsNum, fpsDen) == availableUS
+			// One frame past a whole-frame selection is the muxer's final hold,
+			// not a second placement. A sub-window segment appended after the
+			// full pass had to start at sourceOut minus one frame, which is off
+			// the 2s GOP grid by construction: SegmentPreparer rejected it with
+			// LOCAL_ENCODE_FORBIDDEN/off_gop_grid (r4aa). Prefer the physical
+			// frame that follows the selection; only a genuinely exhausted file
+			// falls through to the hold that final_job_plan_source_range.go
+			// already certifies.
+			if exactFrames && timelineFrames == windowFrames+1 {
+				// Extend only inside the file's certified physical extent. When
+				// the file is exhausted (or its extent is unknown) keep the
+				// selected window and let the trailing hold absorb the frame:
+				// the coverage pass certifies exactly one held frame and never
+				// asks the preparer for an off-GOP sub-window.
+				extendUS := int64(0)
+				if extent, ok := physical[source.AssetID]; ok &&
+					sourceInUS+availableUS+extent.FrameDurationUS(fpsNum, fpsDen) <= extent.EndUS(fpsNum, fpsDen) {
+					extendUS = extent.FrameDurationUS(fpsNum, fpsDen)
+				}
+				if len(segments) > 0 &&
+					segments[len(segments)-1].AssetID == source.AssetID &&
+					segments[len(segments)-1].FrameCount == windowFrames {
+					last := &segments[len(segments)-1]
+					last.FrameCount++
+					last.SourceDurationUS += extendUS
+					nextFrame = endFrame
+					continue
+				}
+				segments = append(segments, FinalJobPlanSegment{
+					SegmentID: fmt.Sprintf("segment-%04d", len(segments)), AssetID: source.AssetID, SHA256: source.SHA256,
+					TimelineStartFrame: startFrame, FrameCount: timelineFrames,
+					SourceInUS: sourceInUS, SourceDurationUS: availableUS + extendUS,
+				})
+				nextFrame = endFrame
+				continue
+			}
 			if exactFrames && timelineFrames > windowFrames {
 				remaining := timelineFrames
 				cursorFrame := startFrame

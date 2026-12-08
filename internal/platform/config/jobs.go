@@ -34,6 +34,38 @@ func NormalizeClipRenderDeliveryMode(raw string) (string, error) {
 	}
 }
 
+// YouTube clip Drive delivery modes (Dec 2026).
+const (
+	// YouTubeClipDeliverySync is the historical behaviour: the extraction
+	// segment uploads the clip video + transcript sidecar to Drive BEFORE the
+	// clip row is committed, and a Drive failure fails the segment with a
+	// typed retryable error. The job therefore reports success only when the
+	// bytes are already on Drive.
+	YouTubeClipDeliverySync = "sync"
+	// YouTubeClipDeliveryDeferred commits the clip row together with a durable
+	// delivery intent (same PostgreSQL transaction) and lets the media outbox
+	// worker perform the upload. It removes two Drive create+upload+verify
+	// round-trips from the per-clip critical path; the row's drive_file_id
+	// arrives shortly after the job reports success and the clip exposes
+	// delivery_status="pending" until then.
+	YouTubeClipDeliveryDeferred = "deferred"
+)
+
+// NormalizeYouTubeClipDeliveryMode validates the operator-selected YouTube
+// clip delivery mode. An empty value is `sync` (the historical, safest
+// default), anything else is a fail-closed configuration error — a typo must
+// not silently move every clip to deferred delivery.
+func NormalizeYouTubeClipDeliveryMode(raw string) (string, error) {
+	switch mode := strings.ToLower(strings.TrimSpace(raw)); mode {
+	case "":
+		return YouTubeClipDeliverySync, nil
+	case YouTubeClipDeliverySync, YouTubeClipDeliveryDeferred:
+		return mode, nil
+	default:
+		return "", fmt.Errorf("invalid youtube clip delivery mode %q (want sync or deferred)", raw)
+	}
+}
+
 // JobsConfig holds job-related configuration.
 type JobsConfig struct {
 	LeaseTTLSeconds       int `yaml:"lease_ttl_seconds" default:"300"`
@@ -70,9 +102,15 @@ type JobsConfig struct {
 	// `drive` default silently uploaded every standalone clip.render run to
 	// Google Drive. See CR-19.
 	ClipRenderDeliveryMode string `yaml:"clip_render_delivery_mode" env:"VELOX_CLIP_RENDER_DELIVERY_MODE" default:"object_store"`
-	AutoCleanupHours       int    `yaml:"auto_cleanup_hours" default:"24"`
-	CatalogSyncInterval    string `yaml:"catalog_sync_interval" env:"VELOX_CATALOG_SYNC_INTERVAL" default:"6h"`
-	YouTubeExtractTimeout  int    `yaml:"youtube_extract_timeout_seconds" env:"VELOX_YOUTUBE_EXTRACT_TIMEOUT" default:"1200"`
+	// YouTubeClipDeliveryMode selects whether an extracted YouTube clip is
+	// uploaded to Drive INSIDE the extraction job (`sync`, historical) or
+	// committed with a durable outbox intent and delivered afterwards
+	// (`deferred`). Deferred removes the Drive round-trips from the per-clip
+	// critical path; see NormalizeYouTubeClipDeliveryMode.
+	YouTubeClipDeliveryMode string `yaml:"youtube_clip_delivery_mode" env:"VELOX_YOUTUBE_CLIP_DELIVERY_MODE" default:"sync"`
+	AutoCleanupHours        int    `yaml:"auto_cleanup_hours" default:"24"`
+	CatalogSyncInterval     string `yaml:"catalog_sync_interval" env:"VELOX_CATALOG_SYNC_INTERVAL" default:"6h"`
+	YouTubeExtractTimeout   int    `yaml:"youtube_extract_timeout_seconds" env:"VELOX_YOUTUBE_EXTRACT_TIMEOUT" default:"1200"`
 	// YoutubeMaxSegmentDurationSeconds caps the per-clip duration the
 	// YouTube segment pipeline accepts (SegmentPolicy.MaxDuration). The
 	// canonical default is 60s (DefaultSegmentPolicy); production may

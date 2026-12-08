@@ -2,6 +2,7 @@ package script
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -14,6 +15,43 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/pkg/urlutil"
 	"go.uber.org/zap"
 )
+
+// ErrFinalJobLocalAssetMismatch marks a registered local copy whose bytes do
+// not match the certified SHA-256/size and cannot be restored. The code is
+// stable so operators and tests can distinguish it from a transient I/O error.
+var ErrFinalJobLocalAssetMismatch = errors.New("LOCAL_ASSET_MISMATCH")
+
+// verifyFinalJobLocalSource hashes the file and compares it with the certified
+// identity. A missing/non-regular file and any mismatch are the same
+// actionable condition: these are not the certified bytes. expectedSize <= 0
+// means the size is unknown and only the hash is checked.
+func verifyFinalJobLocalSource(path, expectedSHA string, expectedSize int64) error {
+	expectedSHA = strings.ToLower(strings.TrimSpace(expectedSHA))
+	if len(expectedSHA) != 64 {
+		return fmt.Errorf("certified SHA-256 is not canonical: %q", expectedSHA)
+	}
+	info, err := os.Stat(path)
+	if err != nil {
+		return fmt.Errorf("%w: %v", ErrFinalJobLocalAssetMismatch, err)
+	}
+	if !info.Mode().IsRegular() {
+		return fmt.Errorf("%w: %q is not a regular file", ErrFinalJobLocalAssetMismatch, path)
+	}
+	if expectedSize > 0 && info.Size() != expectedSize {
+		return fmt.Errorf("%w: size %d, certified %d", ErrFinalJobLocalAssetMismatch, info.Size(), expectedSize)
+	}
+	computed, size, err := digest.SHA256File(path)
+	if err != nil {
+		return fmt.Errorf("hash Creator-local source %q: %w", path, err)
+	}
+	if !strings.EqualFold(computed, expectedSHA) {
+		return fmt.Errorf("%w: sha256 %s, certified %s", ErrFinalJobLocalAssetMismatch, computed, expectedSHA)
+	}
+	if size <= 0 {
+		return fmt.Errorf("%w: zero-length source", ErrFinalJobLocalAssetMismatch)
+	}
+	return nil
+}
 
 // ResolveFinalJobObjectStoreAsset publishes Creator-local media bytes into the
 // shared Objectstore and returns a signed worker source. If the registered
@@ -55,12 +93,16 @@ func (a *RemoteFinalJobAdapter) ResolveFinalJobObjectStoreAsset(ctx context.Cont
 		return nil, fmt.Errorf("asset %q has no canonical SHA-256", id)
 	}
 	path := strings.TrimSpace(mediaAsset.LocalPath())
-	// A registered local_path can outlive its file (for example after media
-	// cleanup). Treat a missing path like an empty one: if this asset still has
-	// a Drive identity, restore its verified bytes before handing it to the
-	// Objectstore publisher.
+	// A registered local_path can outlive its file, and a filename can be
+	// overwritten by a different clip. Existence is not integrity: verify the
+	// bytes against the certified address before they can become an
+	// Objectstore source. A mismatch is treated like a missing file so the
+	// canonical Drive identity can restore it below (r4z).
 	if path != "" {
-		if info, statErr := os.Stat(path); statErr != nil || !info.Mode().IsRegular() {
+		if verifyErr := verifyFinalJobLocalSource(path, sha, mediaAsset.SizeBytes()); verifyErr != nil {
+			if !errors.Is(verifyErr, ErrFinalJobLocalAssetMismatch) {
+				return nil, fmt.Errorf("asset %q Creator-local source %q: %w", id, path, verifyErr)
+			}
 			path = ""
 		}
 	}
@@ -87,10 +129,37 @@ func (a *RemoteFinalJobAdapter) ResolveFinalJobObjectStoreAsset(ctx context.Cont
 		if matErr != nil {
 			return nil, fmt.Errorf("asset %q materialize from Drive: %w", id, matErr)
 		}
+		if verifyErr := verifyFinalJobLocalSource(res.LocalPath, sha, mediaAsset.SizeBytes()); verifyErr != nil {
+			return nil, fmt.Errorf("asset %q materialized bytes: %w", id, verifyErr)
+		}
 		path = res.LocalPath
 	}
 	if path == "" {
-		return nil, fmt.Errorf("asset %q has no Creator-local bytes; direct Objectstore mode does not pass Drive references to Velox", id)
+		// ClipRender may publish a complete, certified rendition directly into
+		// Objectstore without creating a Producer-local or Drive copy. Trust only
+		// assets carrying the explicit contract marker written by the publisher,
+		// then physically HEAD the exact content address before signing it.
+		if driveID == "" && strings.EqualFold(strings.TrimSpace(mediaAsset.GetMetadataString("origin")), "clip.render") &&
+			strings.TrimSpace(mediaAsset.GetMetadataString("video_contract_id")) != "" &&
+			strings.TrimSpace(mediaAsset.GetMetadataString("video_probe")) == "clip.render.output_contract" {
+			size := mediaAsset.SizeBytes()
+			ref, publishErr := scriptgen.PublishFinalJobExistingObject(ctx, mediaAsset.ID, sha, size)
+			if publishErr != nil {
+				return nil, fmt.Errorf("verify ClipRender object %q in Objectstore: %w", id, publishErr)
+			}
+			durationMS := mediaAsset.Duration.Milliseconds()
+			if durationMS <= 0 {
+				durationMS = int64(mediaAsset.LegacyDurationMSMirror())
+			}
+			if durationMS > 0 {
+				ref["duration_ms"] = durationMS
+			}
+			return ref, nil
+		}
+		// No valid local bytes and no Drive identity to restore them. Retrying
+		// the same corrupted path would only burn attempts: fail with a stable,
+		// actionable code.
+		return nil, fmt.Errorf("%w: asset %q has no verified Creator-local bytes and no Drive identity; direct Objectstore mode does not pass Drive references to Velox", ErrFinalJobLocalAssetMismatch, id)
 	}
 	info, err := os.Stat(path)
 	if err != nil {

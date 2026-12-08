@@ -72,7 +72,7 @@ func (h *Handler) RenderSequence(c *gin.Context) {
 		Type:          TypeClipRender,
 		CorrelationID: "cliprender:seq:" + fp,
 		Payload:       &req,
-		Scheduling:    &job.SchedulingDescriptor{JobType: TypeClipRender, ResourceClass: SchedulingResourceClass, ExecutionLane: ExecutionLaneSubmit},
+		Scheduling:    &job.SchedulingDescriptor{JobType: TypeClipRender, ResourceClass: SchedulingResourceClass, ExecutionLane: ExecutionLaneSequence},
 	})
 	if err != nil {
 		h.log.Error("clip.render sequence enqueue failed", zap.Error(err))

@@ -26,6 +26,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/usecase"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/usecase/gencore"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/audio/voicelanguage"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	module "github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver"
@@ -448,6 +449,20 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 			Folders:      preflightStockFolders,
 			Publishing:   preflightPublishing,
 			DriveFolders: preflightDriveFolders,
+			Background: scriptpreflight.NewBackgroundAvailabilityGate(
+				root.Drive.Reader,
+				cfg.Storage.FullPath("cas/sha256"),
+				cfg.Storage.FullPath(cfg.Storage.MediaDir+"/backgrounds"),
+			),
+			VoiceForLanguage: func(language string) string {
+				base := voicelanguage.Base(language)
+				for _, spec := range cfg.Media.Multilingual.Languages {
+					if voicelanguage.Base(spec.Code) == base {
+						return spec.EdgeTTSVoice
+					}
+				}
+				return ""
+			},
 		},
 		AdminToken:  adminToken,
 		EnabledFunc: func() bool { return scriptGenerationEnabled(cfg) },

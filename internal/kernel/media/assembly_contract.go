@@ -239,7 +239,14 @@ func DefaultAssemblyMediaContractV2() AssemblyMediaContract {
 	c := DefaultAssemblyMediaContract()
 	c.ID = AssemblyMediaContractV2ID
 	c.Version = AssemblyMediaContractV2Version
-	c.VideoLevel = "4.1"
+	// V2 does NOT raise the H.264 level. The level is coded inside the SPS, so
+	// it is part of CanonicalVideoExtradataSHA256: declaring 4.1 here while the
+	// one certified decoder configuration is High 4.0 made the contract
+	// unsatisfiable (either the level or the extradata had to fail) and any
+	// producer pinned to the canonical lane would have been rejected by its own
+	// contract. A future 4.1 lane needs its own measured extradata constant
+	// before it can declare this field.
+	c.VideoLevel = CanonicalVideoCodecLevel
 	// The delivery audio is 128k: see the audio profile SSOT note above.
 	c.AudioBitrate = "128k"
 	return c
@@ -250,7 +257,6 @@ func (c AssemblyMediaContract) ValidateExact() error {
 	if c.ID != AssemblyMediaContractID && c.ID != AssemblyMediaContractV2ID {
 		return fmt.Errorf("contract id %q is not a supported assembly contract", c.ID)
 	}
-	isV2 := c.ID == AssemblyMediaContractV2ID
 	if c.Version != AssemblyMediaContractVersion && c.Version != AssemblyMediaContractV2Version {
 		return fmt.Errorf("contract version %d is unsupported", c.Version)
 	}
@@ -281,12 +287,10 @@ func (c AssemblyMediaContract) ValidateExact() error {
 	if c.KeyframeInterval != 48 {
 		return fmt.Errorf("GOP %d != 48", c.KeyframeInterval)
 	}
-	expectedLevel, expectedBitrate := "4.0", "128k"
-	if isV2 {
-		// V2 keeps the 4.1 video level but shares the 128k audio delivery
-		// profile with V1; the bitrate is no longer a version discriminator.
-		expectedLevel = "4.1"
-	}
+	// Both contracts share the certified video identity, level included: the
+	// level lives in the SPS that CanonicalVideoExtradataSHA256 pins, so a
+	// contract cannot declare a level the certified bytes do not carry.
+	expectedLevel, expectedBitrate := CanonicalVideoCodecLevel, "128k"
 	if c.VideoLevel != expectedLevel {
 		return fmt.Errorf("level %q != %s", c.VideoLevel, expectedLevel)
 	}

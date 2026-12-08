@@ -73,3 +73,57 @@ func TestRandomClipStartSFXIntentsUsesPoolOncePerClipStart(t *testing.T) {
 		}
 	}
 }
+
+// TestClipStartWhooshCuesSkipTheAttack pins the attack-skip default: a bound
+// whoosh selected for the 250 ms clip-start window plays from 280 ms, because
+// the sample's own lead-in is longer than the window and a cue taken from the
+// sample start is silence. A longer window, or an effect outside the bound
+// whoosh family, keeps playing from its start.
+func TestClipStartWhooshCuesSkipTheAttack(t *testing.T) {
+	timeline := capabilityaudio.CanonicalTimeline{
+		Version:    capabilityaudio.TimelineVersion,
+		DurationUS: 6_000_000,
+		Segments: []capabilityaudio.TimelineSegment{
+			{
+				ID: "scene_1", Index: 0, TimelineStartUS: 0, DurationUS: 6_000_000,
+				VideoSegments: []capabilityaudio.VideoSegment{
+					{AssetID: "clip-a", TimelineOffsetUS: 0, TimelineDurationUS: 6_000_000},
+				},
+			},
+		},
+	}
+	for _, intent := range RandomClipStartSFXIntents(timeline) {
+		if intent.DurationMS != scriptpkg.DefaultClipStartSFXDurationMS {
+			t.Fatalf("cue = %+v, want the 250ms default window", intent)
+		}
+		if intent.SourceInMS != scriptpkg.DefaultClipStartSFXSourceInMS {
+			t.Fatalf("cue %q plays from %dms, want the %dms attack skip", intent.AssetID, intent.SourceInMS, scriptpkg.DefaultClipStartSFXSourceInMS)
+		}
+	}
+
+	// A caller-supplied pool is not the bound whoosh family: nothing is known
+	// about its lead-in, so the sample keeps playing from its start.
+	for _, intent := range RandomClipStartSFXIntentsWithPool(timeline, []string{"sfx_whoosh_fast"}) {
+		if intent.SourceInMS != 0 {
+			t.Fatalf("pool cue = %+v, want no attack skip for an unknown asset", intent)
+		}
+	}
+
+	long := int64(900)
+	policies := map[string]scriptpkg.GroupSFXPolicy{
+		"clips": {Mode: "fixed", AssetID: "whoosh1", DurationMS: &long},
+	}
+	for _, intent := range ClipStartGroupSFXIntents(timeline, policies, false, nil, nil, nil) {
+		if intent.SourceInMS != 0 {
+			t.Fatalf("long-window cue = %+v, want no attack skip: the window already contains the body", intent)
+		}
+	}
+	short := map[string]scriptpkg.GroupSFXPolicy{
+		"clips": {Mode: "fixed", AssetID: "whoosh1"},
+	}
+	for _, intent := range ClipStartGroupSFXIntents(timeline, short, false, nil, nil, nil) {
+		if intent.SourceInMS != scriptpkg.DefaultClipStartSFXSourceInMS {
+			t.Fatalf("clip-start group cue = %+v, want the attack skip", intent)
+		}
+	}
+}

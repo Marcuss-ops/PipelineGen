@@ -55,14 +55,15 @@ type overlaySFXCueWindow struct {
 }
 
 // OverlaySFXIntentsForPlan projects the cues of one overlay plan. It fails
-// closed: a scene that declares more cues than planned image items, a cue that
-// does not fit its item, or an invalid cue is a job error, never a silent
-// drop. Plans without image items legitimately return no cues.
+// closed: a scene that declares more cues than visible images, a cue that does
+// not fit its image, or an invalid cue is a job error, never a silent drop.
+// Plans without image items legitimately return no cues.
 //
-// ONE cue per image item, anchored at the item start: a chain of photos is a
-// single clip, so repeating the effect on every chain segment made the same
-// sound play several times inside one clip. pool is the indexed SFX library
-// projection; nil keeps the built-in whoosh vocabulary.
+// ONE cue per visible image, anchored at its first frame: a standalone image
+// item gets one cue, and every image inside an image_chain gets its own cue at
+// the segment start, so a fused five-photo chain scores five entrances instead
+// of one. pool is the indexed SFX library projection; nil keeps the built-in
+// whoosh vocabulary.
 func OverlaySFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.OverlayPlan, pool []string) ([]scriptpkg.SoundEffectIntent, error) {
 	return OverlayGroupSFXIntentsForPlan(req, plan, pool, nil)
 }
@@ -74,11 +75,11 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 	if plan == nil {
 		return nil, nil
 	}
-	explicit, err := explicitImageSFXCues(req.OverlayImages, plan)
+	explicit, explicitEntranceClaimed, err := explicitImageSFXCues(req.OverlayImages, plan)
 	if err != nil {
 		return nil, err
 	}
-	transitionIntents, transitionInClaimed, err := transitionSFXCues(req.OverlayStyle, plan, explicit)
+	transitionIntents, transitionInClaimed, err := transitionSFXCues(req.OverlayStyle, plan, explicitEntranceClaimed)
 	if err != nil {
 		return nil, err
 	}
@@ -106,23 +107,19 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 		if isPhrase && len(phraseWindows) == 0 {
 			continue
 		}
-		windows := []overlaySFXCueWindow{{durationMS: item.EndMs - item.StartMs}}
+		surfaces := []overlaySFXCueSurface{{itemID: item.ID, window: overlaySFXCueWindow{durationMS: item.EndMs - item.StartMs}}}
 		if isPhrase {
-			windows = phraseWindows
+			surfaces = overlaySFXCueSurfacesFromWindows(item.ID, phraseWindows)
 		}
 		if isImage {
-			windows = overlaySFXCueWindows(*item)
+			surfaces = imageSFXCueSurfaces(*item)
 		}
-		if len(windows) == 0 {
+		if len(surfaces) == 0 {
 			continue
 		}
-		// Image chains are one visual clip and keep one cue at their start;
-		// phrase chains emit one cue for each phrase segment that enters.
-		if isImage && len(windows) > 1 {
-			windows = windows[:1]
-		}
-		for windowIndex, window := range windows {
-			cue := explicit[item.ID]
+		for windowIndex, surface := range surfaces {
+			window := surface.window
+			cue := explicit[overlaySFXCueKey{itemID: item.ID, windowIndex: windowIndex}]
 			// The transition-in cue is the caller's explicit choice for this
 			// item's entrance; the group/legacy lane must not double it. A pin
 			// is still more specific and already owns the cue in that case.
@@ -172,6 +169,7 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 			intents = append(intents, scriptpkg.SoundEffectIntent{
 				AssetID:    assetID,
 				AtMS:       item.StartMs + window.startOffsetMS,
+				SourceInMS: soundEffectSourceInMS(cue),
 				DurationMS: durationMS,
 				GainDB:     gainDB,
 			})
@@ -194,7 +192,7 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 // entrance cue for that item (an image pin remains the most specific choice and
 // keeps its own cue). The exit cue is anchored so it ENDS with the overlay,
 // which is where a transition-out sound is perceived.
-func transitionSFXCues(style *scriptpkg.OverlayStyleSpec, plan *capmodel.OverlayPlan, explicit map[string]*scriptpkg.OverlayImageSoundEffect) ([]scriptpkg.SoundEffectIntent, map[string]struct{}, error) {
+func transitionSFXCues(style *scriptpkg.OverlayStyleSpec, plan *capmodel.OverlayPlan, explicitEntrance map[string]struct{}) ([]scriptpkg.SoundEffectIntent, map[string]struct{}, error) {
 	if style == nil || plan == nil {
 		return nil, nil, nil
 	}
@@ -211,7 +209,7 @@ func transitionSFXCues(style *scriptpkg.OverlayStyleSpec, plan *capmodel.Overlay
 			continue
 		}
 		if inSpec != nil {
-			if explicit[item.ID] == nil {
+			if _, explicit := explicitEntrance[item.ID]; !explicit {
 				intent, err := transitionSFXIntent(item.ID, "transition_in", *inSpec, item.StartMs, visibleMS)
 				if err != nil {
 					return nil, nil, err
@@ -256,9 +254,19 @@ func transitionSFXIntent(itemID, edge string, spec scriptpkg.OverlayImageSoundEf
 	return scriptpkg.SoundEffectIntent{
 		AssetID:    strings.TrimSpace(spec.AssetID),
 		AtMS:       atMS,
+		SourceInMS: soundEffectSourceInMS(&spec),
 		DurationMS: durationMS,
 		GainDB:     gainDB,
 	}, nil
+}
+
+// soundEffectSourceInMS returns the declared source trim, zero when the cue
+// plays from the start. A nil cue is the group/legacy lane, which never trims.
+func soundEffectSourceInMS(cue *scriptpkg.OverlayImageSoundEffect) int64 {
+	if cue == nil || cue.SourceInMS == nil {
+		return 0
+	}
+	return *cue.SourceInMS
 }
 
 func transitionSFXCueBounds(spec scriptpkg.OverlayImageSoundEffect, visibleMS int64) (int64, float64, error) {
@@ -286,7 +294,7 @@ func overlaySFXGroup(item capmodel.OverlayItem) string {
 	// Every group returned here is one of the kernel's SFXGroup values, so the
 	// payload validation and this projection cannot disagree about the
 	// vocabulary (kernel/script/sfx_vocabulary.go).
-	if capoverlay.IsImageOverlayItem(item) {
+	if isImageSFXCueItem(item) {
 		return string(scriptpkg.SFXGroupImages)
 	}
 	kind := strings.ToLower(strings.TrimSpace(item.Kind))
@@ -386,31 +394,262 @@ func numberInt64(value any) int64 {
 	}
 }
 
-// explicitImageSFXCues binds each scene's pin cues positionally, in start
-// order, exactly like the removed item-level attach did: cue N of a scene goes
-// to the Nth planned image item of that scene.
-func explicitImageSFXCues(pins []scriptpkg.OverlayImageAsset, plan *capmodel.OverlayPlan) (map[string]*scriptpkg.OverlayImageSoundEffect, error) {
-	sceneCues, sceneOrder := groupImageSFXByScene(pins)
+// overlaySFXCueKey identifies one visible image inside one plan item. The
+// window index is the image's position among that item's cue surfaces: always
+// 0 for a standalone image, and the chain segment index for an image_chain.
+type overlaySFXCueKey struct {
+	itemID      string
+	windowIndex int
+}
+
+// overlaySFXCueSurface is one image that becomes visible inside one plan item.
+// assetIDs is the plan's image identity for that surface, used to bind a
+// per-image pin to the right photo when the planner fused it into a chain.
+type overlaySFXCueSurface struct {
+	itemID          string
+	windowIndex     int
+	window          overlaySFXCueWindow
+	absoluteStartMS int64
+	assetIDs        []string
+}
+
+// explicitImageSFXCues binds each scene's pins to its visible images in start
+// order. A pin is matched by its image asset id first, so a photo fused into an
+// image_chain keeps its own cue; when the id is not in the plan the binder
+// falls back to the next unclaimed surface, which preserves the original
+// positional contract. Returns the per-surface cues and the items whose
+// entrance is already claimed by a pin (so transition_in does not double it).
+func explicitImageSFXCues(pins []scriptpkg.OverlayImageAsset, plan *capmodel.OverlayPlan) (map[overlaySFXCueKey]*scriptpkg.OverlayImageSoundEffect, map[string]struct{}, error) {
+	scenePins, sceneOrder := groupImageSFXPinsByScene(pins)
 	if len(sceneOrder) == 0 {
-		return nil, nil
+		return nil, nil, nil
 	}
-	itemsByScene := ImageOverlayItemsBySceneWhere(plan, func(*capmodel.OverlayItem) bool { return true })
-	bound := make(map[string]*scriptpkg.OverlayImageSoundEffect)
+	surfacesByScene := imageSFXCueSurfacesByScene(plan)
+	bound := make(map[overlaySFXCueKey]*scriptpkg.OverlayImageSoundEffect)
+	entranceClaimed := make(map[string]struct{})
 	for _, scene := range sceneOrder {
-		cues := sceneCues[scene]
-		candidates := itemsByScene[scene]
-		if len(cues) > len(candidates) {
-			return nil, fmt.Errorf("overlay_images.sound_effect: scene %q declares %d cues but the overlay plan has %d image items", scene, len(cues), len(candidates))
+		cues := scenePins[scene]
+		surfaces := surfacesByScene[scene]
+		if len(cues) > len(surfaces) {
+			return nil, nil, fmt.Errorf("overlay_images.sound_effect: scene %q declares %d cues but the overlay plan has %d visible images", scene, len(cues), len(surfaces))
 		}
-		for cueIndex, cue := range cues {
-			item := candidates[cueIndex]
-			if err := cue.Validate(); err != nil {
-				return nil, fmt.Errorf("overlay_images.sound_effect: item %q: %w", item.ID, err)
+		used := make([]bool, len(surfaces))
+		for pinIndex := range cues {
+			pin := cues[pinIndex]
+			if err := pin.SoundEffect.Validate(); err != nil {
+				return nil, nil, fmt.Errorf("overlay_images.sound_effect: image %q: %w", pin.AssetID, err)
 			}
-			bound[item.ID] = &cues[cueIndex]
+			surfaceIndex := bindImageSFXCue(pin, surfaces, used)
+			if surfaceIndex < 0 {
+				continue
+			}
+			used[surfaceIndex] = true
+			surface := surfaces[surfaceIndex]
+			bound[overlaySFXCueKey{itemID: surface.itemID, windowIndex: surface.windowIndex}] = pin.SoundEffect
+			if surface.windowIndex == 0 {
+				entranceClaimed[surface.itemID] = struct{}{}
+			}
 		}
 	}
-	return bound, nil
+	return bound, entranceClaimed, nil
+}
+
+// bindImageSFXCue returns the surface a pin owns: the first unclaimed image
+// with the same asset id, or the next unclaimed image in start order.
+func bindImageSFXCue(pin scriptpkg.OverlayImageAsset, surfaces []overlaySFXCueSurface, used []bool) int {
+	assetID := strings.TrimSpace(pin.AssetID)
+	if assetID != "" {
+		for index := range surfaces {
+			if used[index] || !containsString(surfaces[index].assetIDs, assetID) {
+				continue
+			}
+			return index
+		}
+	}
+	for index := range surfaces {
+		if !used[index] {
+			return index
+		}
+	}
+	return -1
+}
+
+// imageSFXCueSurfacesByScene lists every visible image of the plan in scene
+// order, so pins and chain segments share one chronological surface list.
+func imageSFXCueSurfacesByScene(plan *capmodel.OverlayPlan) map[string][]overlaySFXCueSurface {
+	surfacesByScene := make(map[string][]overlaySFXCueSurface)
+	if plan == nil {
+		return surfacesByScene
+	}
+	for index := range plan.Items {
+		item := &plan.Items[index]
+		if !isImageSFXCueItem(*item) {
+			continue
+		}
+		scene := strings.ToLower(strings.TrimSpace(item.SceneID))
+		surfacesByScene[scene] = append(surfacesByScene[scene], imageSFXCueSurfaces(*item)...)
+	}
+	for scene := range surfacesByScene {
+		surfaces := surfacesByScene[scene]
+		sort.SliceStable(surfaces, func(i, j int) bool {
+			if surfaces[i].absoluteStartMS != surfaces[j].absoluteStartMS {
+				return surfaces[i].absoluteStartMS < surfaces[j].absoluteStartMS
+			}
+			if surfaces[i].itemID != surfaces[j].itemID {
+				return surfaces[i].itemID < surfaces[j].itemID
+			}
+			return surfaces[i].windowIndex < surfaces[j].windowIndex
+		})
+	}
+	return surfacesByScene
+}
+
+// imageSFXCueSurfaces lists the entrance surfaces of one image item. A chain
+// contributes one surface per image segment; a standalone image or a composite
+// contributes one entrance, because its layers appear together.
+func imageSFXCueSurfaces(item capmodel.OverlayItem) []overlaySFXCueSurface {
+	if strings.EqualFold(strings.TrimSpace(item.Kind), capmodel.KindImageChain) {
+		if surfaces := imageChainSFXCueSurfaces(item); len(surfaces) > 0 {
+			return surfaces
+		}
+	}
+	windows := overlaySFXCueWindows(item)
+	if len(windows) > 1 {
+		windows = windows[:1]
+	}
+	assetIDs := itemImageAssetIDs(item)
+	surfaces := make([]overlaySFXCueSurface, 0, len(windows))
+	for windowIndex, window := range windows {
+		surfaces = append(surfaces, overlaySFXCueSurface{
+			itemID:          item.ID,
+			windowIndex:     windowIndex,
+			window:          window,
+			absoluteStartMS: item.StartMs + window.startOffsetMS,
+			assetIDs:        assetIDs,
+		})
+	}
+	return surfaces
+}
+
+// imageChainSFXCueSurfaces reads the fused chain segments instead of the item
+// window: each segment that carries an image is one visible image and gets its
+// own entrance cue at its absolute segment start.
+func imageChainSFXCueSurfaces(item capmodel.OverlayItem) []overlaySFXCueSurface {
+	segments, ok := item.Segments()
+	if !ok || len(segments) == 0 {
+		return nil
+	}
+	itemDurationMS := item.EndMs - item.StartMs
+	if itemDurationMS <= 0 {
+		return nil
+	}
+	baseUS := item.StartUS
+	if baseUS == 0 {
+		baseUS = item.StartMs * 1000
+	}
+	surfaces := make([]overlaySFXCueSurface, 0, len(segments))
+	for _, segment := range segments {
+		assetIDs := chainSegmentImageAssetIDs(segment)
+		if len(assetIDs) == 0 {
+			continue
+		}
+		startMS := (segment.StartUS - baseUS) / 1000
+		durationMS := segment.DurationUS / 1000
+		if startMS < 0 {
+			startMS = 0
+		}
+		if durationMS <= 0 || startMS >= itemDurationMS {
+			continue
+		}
+		if startMS+durationMS > itemDurationMS {
+			durationMS = itemDurationMS - startMS
+		}
+		surfaces = append(surfaces, overlaySFXCueSurface{
+			itemID:          item.ID,
+			windowIndex:     len(surfaces),
+			window:          overlaySFXCueWindow{startOffsetMS: startMS, durationMS: durationMS},
+			absoluteStartMS: item.StartMs + startMS,
+			assetIDs:        assetIDs,
+		})
+	}
+	return surfaces
+}
+
+// overlaySFXCueSurfacesFromWindows wraps phrase windows in the shared surface
+// shape so the projection loop has one path for every overlay kind.
+func overlaySFXCueSurfacesFromWindows(itemID string, windows []overlaySFXCueWindow) []overlaySFXCueSurface {
+	surfaces := make([]overlaySFXCueSurface, 0, len(windows))
+	for windowIndex, window := range windows {
+		surfaces = append(surfaces, overlaySFXCueSurface{itemID: itemID, windowIndex: windowIndex, window: window})
+	}
+	return surfaces
+}
+
+// isImageSFXCueItem reports whether the item contributes image entrances to
+// the SFX lanes. Image chains are included explicitly: the shared image
+// classifier only knows primitive image kinds.
+func isImageSFXCueItem(item capmodel.OverlayItem) bool {
+	return capoverlay.IsImageOverlayItem(item) || strings.EqualFold(strings.TrimSpace(item.Kind), capmodel.KindImageChain)
+}
+
+// itemImageAssetIDs lists the image identities a standalone or composite item
+// carries; used to bind an explicit pin to its planned image.
+func itemImageAssetIDs(item capmodel.OverlayItem) []string {
+	ids := make([]string, 0, len(item.AssetRefs)+len(item.ImageLayers))
+	seen := make(map[string]struct{}, cap(ids))
+	add := func(id string) {
+		id = strings.TrimSpace(id)
+		if id == "" {
+			return
+		}
+		if _, exists := seen[id]; exists {
+			return
+		}
+		seen[id] = struct{}{}
+		ids = append(ids, id)
+	}
+	for _, ref := range item.AssetRefs {
+		add(ref.AssetID)
+	}
+	for _, layer := range item.ImageLayers {
+		add(layer.AssetID)
+	}
+	return ids
+}
+
+// chainSegmentImageAssetIDs lists the image identities of one chain segment.
+// A segment without images (text or map) returns nil and contributes no cue.
+func chainSegmentImageAssetIDs(segment capmodel.ChainSegment) []string {
+	ids := make([]string, 0, 1+len(segment.Assets)+len(segment.ImageLayers))
+	seen := make(map[string]struct{}, cap(ids))
+	add := func(id string) {
+		id = strings.TrimSpace(id)
+		if id == "" {
+			return
+		}
+		if _, exists := seen[id]; exists {
+			return
+		}
+		seen[id] = struct{}{}
+		ids = append(ids, id)
+	}
+	add(segment.AssetID)
+	for _, ref := range segment.Assets {
+		add(ref.AssetID)
+	}
+	for _, layer := range segment.ImageLayers {
+		add(layer.AssetID)
+	}
+	return ids
+}
+
+func containsString(values []string, want string) bool {
+	for _, value := range values {
+		if value == want {
+			return true
+		}
+	}
+	return false
 }
 
 // overlaySFXCueWindows lists the visible windows of one image item. A

@@ -117,7 +117,7 @@ func RenderUnitsForScene(scene contract.Scene) []SceneRenderUnit {
 		}
 		units := make([]SceneRenderUnit, 0, len(clips))
 		for i, clip := range clips {
-			if clip == nil || clip.UsedAsStock() {
+			if clip == nil || clip.UsedAsStock() || isClipRenderAsset(clip.ID) {
 				continue
 			}
 			units = append(units, SceneRenderUnit{Scene: scene, ClipIndex: i, Clip: clip})
@@ -133,10 +133,17 @@ func RenderUnitsForScene(scene contract.Scene) []SceneRenderUnit {
 		return nil
 	}
 	clip := PrimaryVisualClip(scene)
-	if clip == nil {
+	if clip == nil || isClipRenderAsset(clip.ID) {
 		return nil
 	}
 	return []SceneRenderUnit{{Scene: scene, Clip: clip}}
+}
+
+// clip.render assets already contain their certified visual treatment and
+// assembly-ready encode. Re-rendering them as final-job inputs would burn the
+// same card twice and create an unnecessary lossy generation.
+func isClipRenderAsset(id string) bool {
+	return strings.HasPrefix(strings.ToLower(strings.TrimSpace(id)), "cliprender_")
 }
 
 // SceneRenderSpec applies the subtitle policy at the per-scene render seam.

@@ -138,9 +138,12 @@ func (w *Worker) resolveSequenceClips(ctx context.Context, req SequenceRequest, 
 			if child.Status != job.StatusSucceeded {
 				return nil, "", fmt.Errorf("clip.render: sequence clip %d: job %s ended %s: %s", i, clip.JobID, child.Status, child.Error)
 			}
-			assetID, durationMS, err := sequenceChildArtifact(child)
+			assetID, durationMS, pending, err := sequenceJobArtifact(ctx, assembly.Jobs, child)
 			if err != nil {
 				return nil, "", fmt.Errorf("clip.render: sequence clip %d: %w", i, err)
+			}
+			if pending != "" {
+				return nil, pending, nil
 			}
 			resolved.assetID = assetID
 			if resolved.durationMS == 0 {
@@ -174,28 +177,65 @@ func (w *Worker) resolveSequenceClips(ctx context.Context, req SequenceRequest, 
 	return clips, "", nil
 }
 
-// sequenceChildArtifact reads what a finished clip.render job produced: the
+// maxSequenceContinuationHops bounds how far the artifact lookup follows a
+// submit → settle chain. The async split is one hop; anything deeper is a bug
+// and must fail instead of walking a cycle.
+const maxSequenceContinuationHops = 4
+
+// sequenceChildResult is the slice of a clip.render result this package reads:
+// the published asset of a finished render, or the continuation that points at
+// the settle child which publishes it (submit phase).
+type sequenceChildResult struct {
+	Asset *struct {
+		AssetID string `json:"asset_id"`
+	} `json:"asset"`
+	Render *struct {
+		DurationSec float64 `json:"duration_sec"`
+	} `json:"render"`
+	ChildJobID string `json:"child_job_id"`
+}
+
+// sequenceJobArtifact reads what a finished clip.render job produced: the
 // published asset identity and its certified length.
-func sequenceChildArtifact(child *job.Job) (string, int64, error) {
-	var result struct {
-		Asset *struct {
-			AssetID string `json:"asset_id"`
-		} `json:"asset"`
-		Render *struct {
-			DurationSec float64 `json:"duration_sec"`
-		} `json:"render"`
-	}
-	if len(child.Result) > 0 {
-		if err := json.Unmarshal(child.Result, &result); err != nil {
-			return "", 0, fmt.Errorf("job %s result is not readable: %w", child.ID, err)
+//
+// A submit-phase job does not own the artifact — it reports the settle child
+// that finishes the render — so the lookup follows that continuation. Without
+// it every batch sequence failed with "reported no published asset" while all
+// of its item renders had succeeded. A non-terminal continuation returns a
+// waiting reason: the assembly retries instead of failing the sequence.
+func sequenceJobArtifact(ctx context.Context, jobs SequenceJobLookup, child *job.Job) (string, int64, string, error) {
+	current := child
+	for hop := 0; hop < maxSequenceContinuationHops; hop++ {
+		var result sequenceChildResult
+		if len(current.Result) > 0 {
+			if err := json.Unmarshal(current.Result, &result); err != nil {
+				return "", 0, "", fmt.Errorf("job %s result is not readable: %w", current.ID, err)
+			}
 		}
+		if result.Asset != nil && result.Asset.AssetID != "" {
+			var durationMS int64
+			if result.Render != nil && result.Render.DurationSec > 0 {
+				durationMS = int64(result.Render.DurationSec*1000 + 0.5)
+			}
+			return result.Asset.AssetID, durationMS, "", nil
+		}
+		if strings.TrimSpace(result.ChildJobID) == "" {
+			return "", 0, "", fmt.Errorf("job %s reported no published asset", current.ID)
+		}
+		next, err := jobs.Get(ctx, result.ChildJobID)
+		if err != nil {
+			return "", 0, "", fmt.Errorf("job %s: load continuation %s: %w", current.ID, result.ChildJobID, err)
+		}
+		if next == nil {
+			return "", 0, "", fmt.Errorf("job %s: continuation %s does not exist", current.ID, result.ChildJobID)
+		}
+		if !jobs.IsTerminal(next.Status) {
+			return "", 0, fmt.Sprintf("job %s: continuation %s is still %s", current.ID, next.ID, next.Status), nil
+		}
+		if next.Status != job.StatusSucceeded {
+			return "", 0, "", fmt.Errorf("job %s: continuation %s ended %s: %s", current.ID, next.ID, next.Status, next.Error)
+		}
+		current = next
 	}
-	if result.Asset == nil || result.Asset.AssetID == "" {
-		return "", 0, fmt.Errorf("job %s reported no published asset", child.ID)
-	}
-	var durationMS int64
-	if result.Render != nil && result.Render.DurationSec > 0 {
-		durationMS = int64(result.Render.DurationSec*1000 + 0.5)
-	}
-	return result.Asset.AssetID, durationMS, nil
+	return "", 0, "", fmt.Errorf("job %s: continuation chain deeper than %d hops", child.ID, maxSequenceContinuationHops)
 }

@@ -88,14 +88,14 @@ func (h *HandlerGenerate) checkStockPool(ctx context.Context, ref scriptpkg.Stoc
 	}
 	if fact.Certified == 0 && len(fact.NotAssemblyReady) == 0 {
 		check.Problems = append(check.Problems, fmt.Sprintf(
-			"la cartella stock %s non contiene asset indicizzati nel catalogo (%d file video, 0 certificati): il pool shuffle del Master fallirebbe in PUBLISHING_DOCUMENTS",
-			ref.ID, fact.DriveFiles))
+			"FOLDER_ONBOARDING_REQUIRED: la cartella stock %s non contiene asset indicizzati nel catalogo (%d file video, 0 certificati): esegui `bin/admin onboard-folder --folder-id %s --project <project> --report <report.json>` e ripeti il preflight",
+			ref.ID, fact.DriveFiles, ref.ID))
 		return
 	}
 	if len(fact.Unindexed) > 0 {
 		check.Problems = append(check.Problems, fmt.Sprintf(
-			"la cartella stock %s contiene %d file video non indicizzati su %d (es. %s%s): il pool shuffle può selezionarli e il final job fallirebbe in PUBLISHING_DOCUMENTS; indicizza i file o usa stock_bindings concreti",
-			ref.ID, len(fact.Unindexed), fact.DriveFiles, sampleList(fact.Unindexed), sampleTail(fact.Unindexed)))
+			"FOLDER_ONBOARDING_REQUIRED: la cartella stock %s contiene %d file video non indicizzati su %d (es. %s%s): il pool shuffle può selezionarli e il final job fallirebbe in PUBLISHING_DOCUMENTS; esegui `bin/admin onboard-folder --folder-id %s --project <project> --report <report.json>` oppure usa stock_bindings concreti",
+			ref.ID, len(fact.Unindexed), fact.DriveFiles, sampleList(fact.Unindexed), sampleTail(fact.Unindexed), ref.ID))
 	}
 	if len(fact.NotAssemblyReady) > 0 {
 		// Ticket 20: the row exists, so the old "unindexed" verdict was green,

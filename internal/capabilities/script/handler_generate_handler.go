@@ -110,6 +110,13 @@ type HandlerGenerate struct {
 	// was already claimed by an earlier job on this instance. Optional: nil
 	// downgrades the uniqueness check to a warning, never to a pass.
 	preflightDriveFolders DriveSubfolderPreflightReader
+	// preflightBackground answers whether the policy-selected plate is
+	// materializable. Optional: nil reports the plate as unverified.
+	preflightBackground BackgroundAvailabilityReader
+	// voiceForLanguage returns the configured voice for an item language so
+	// the preflight can refuse a certified impossibility (Remy + it-IT) before
+	// TTS. nil leaves the check to the runner's fail-closed gate.
+	voiceForLanguage func(language string) string
 }
 
 // NewHandlerGenerate constructs the handler from the canonical deps.

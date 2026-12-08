@@ -41,7 +41,6 @@ import (
 	"context"
 	"flag"
 	"fmt"
-	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -54,6 +53,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/rustexec"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outboxevents"
 )
 
@@ -99,6 +99,11 @@ func RunIndexDriveClip(args []string) error {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Minute)
 	defer cancel()
+	// The clip index is the authoritative source of assembly metadata; a stale
+	// ffprobe would certify field_order=unknown. Refuse before touching Drive.
+	if _, err := toolchain.Verify(ctx, cfg.External.FfmpegPath, cfg.External.ResolvedFFprobePath()); err != nil {
+		return fmt.Errorf("media toolchain check: %w", err)
+	}
 	deadLettersBefore, err := root.Outbox.EventsRepo.CountByEventTypeAndStatus(ctx, outboxevents.EventAssetIndexRequested, "dead_letter")
 	if err != nil {
 		return fmt.Errorf("read outbox baseline: %w", err)
@@ -177,27 +182,19 @@ func indexDriveClip(
 	if localSubdir == "" {
 		return nil, fmt.Errorf("manifest must declare local_subdir or category")
 	}
-	localDir := cfg.Storage.FullPath(filepath.Join(cfg.Storage.MediaDir, localSubdir))
-	if err := os.MkdirAll(localDir, 0o755); err != nil {
-		return nil, fmt.Errorf("create local directory: %w", err)
-	}
-	localPath := filepath.Join(localDir, filepath.Base(filename))
+	// localSubdir remains an editorial recommendation, not a storage key.
+	// The bytes live under their content address so two Drive files with the
+	// same name can never overwrite each other (r4z).
+	casDir := cfg.Storage.FullPath(filepath.Join("cas", "sha256"))
 
 	reader, _, err := root.Drive.Reader.DownloadFile(ctx, driveID)
 	if err != nil {
 		return nil, fmt.Errorf("download Drive clip: %w", err)
 	}
 	defer func() { _ = reader.Close() }()
-	out, err := os.Create(localPath)
+	localPath, hash, size, err := downloadDriveClipToCAS(casDir, reader, filepath.Ext(filename), meta.Size)
 	if err != nil {
-		return nil, fmt.Errorf("create local clip: %w", err)
-	}
-	if _, err := io.Copy(out, reader); err != nil {
-		_ = out.Close()
-		return nil, fmt.Errorf("save local clip: %w", err)
-	}
-	if err := out.Close(); err != nil {
-		return nil, fmt.Errorf("close local clip: %w", err)
+		return nil, fmt.Errorf("store Drive clip in CAS: %w", err)
 	}
 
 	// Bitstream audit. Fail closed: a video the probe cannot describe is a video
@@ -213,11 +210,6 @@ func indexDriveClip(
 	duration, durationSource, err := resolveClipDuration(probeDuration, probeErr, manifest.DurationFallbackSeconds, allowDeclared)
 	if err != nil {
 		return nil, err
-	}
-
-	hash, err := cli.Sha256File(localPath)
-	if err != nil {
-		return nil, fmt.Errorf("hash clip: %w", err)
 	}
 
 	clip, err := root.GetMediaClip(ctx, driveID)
@@ -252,6 +244,7 @@ func indexDriveClip(
 	clip.SetDownloadLink("https://drive.google.com/uc?export=download&id=" + driveID)
 	clip.SetLocalPath(localPath)
 	clip.SetContentHash(hash)
+	clip.SetMetadataString("size_bytes", fmt.Sprintf("%d", size))
 	clip.SetMetadataString("mime_type", meta.MimeType)
 	// duration_source tags how the duration above was obtained:
 	//   "measured"           — ffprobe succeeded

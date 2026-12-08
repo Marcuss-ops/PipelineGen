@@ -24,13 +24,15 @@ import (
 )
 
 type flakyEnqueueStub struct {
-	failAt int
-	calls  int
-	ids    []string
+	failAt   int
+	calls    int
+	ids      []string
+	requests []*job.EnqueueRequest
 }
 
-func (s *flakyEnqueueStub) Enqueue(_ context.Context, _ *job.EnqueueRequest) (*job.Job, error) {
+func (s *flakyEnqueueStub) Enqueue(_ context.Context, req *job.EnqueueRequest) (*job.Job, error) {
 	s.calls++
+	s.requests = append(s.requests, req)
 	if s.calls == s.failAt {
 		return nil, errors.New("queue unavailable")
 	}
@@ -104,6 +106,23 @@ func TestRenderBatchReportsJobsCreatedBeforeAFailedEnqueue(t *testing.T) {
 	}
 	if svc.calls != 4 {
 		t.Fatalf("enqueue calls = %d, want the sequence + three item attempts", svc.calls)
+	}
+	// The queue rejects a job whose execution_lane disagrees with the payload
+	// render_phase, so the sequence manifest must ride the sequence lane. On
+	// the submit lane the enqueue fails and the batch creates no item jobs at
+	// all (regression: batch sequence enqueue always errored).
+	if len(svc.requests) == 0 || svc.requests[0].Scheduling == nil {
+		t.Fatal("first enqueue carries no scheduling descriptor")
+	}
+	seqReq, ok := svc.requests[0].Payload.(*SequenceRequest)
+	if !ok {
+		t.Fatalf("first enqueue payload = %T, want *SequenceRequest", svc.requests[0].Payload)
+	}
+	if lane := svc.requests[0].Scheduling.ExecutionLane; lane != string(seqReq.RenderPhase) {
+		t.Fatalf("sequence execution_lane = %q, want it to match the payload phase %q", lane, seqReq.RenderPhase)
+	}
+	if svc.requests[0].Scheduling.ExecutionLane != ExecutionLaneSequence {
+		t.Fatalf("sequence execution_lane = %q, want %q", svc.requests[0].Scheduling.ExecutionLane, ExecutionLaneSequence)
 	}
 	if !strings.Contains(resp.Error, "WERE created") || !strings.Contains(resp.Error, "WILL recover") {
 		t.Fatalf("error = %q, want it to state that the listed jobs exist and the sequence recovers the gap", resp.Error)

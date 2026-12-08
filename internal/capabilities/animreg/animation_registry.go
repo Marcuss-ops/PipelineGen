@@ -97,6 +97,11 @@ var automaticFamilyGroupExclusions = map[string]map[string]struct{}{
 // date-motion exclusions), but no automatic picker may select it until the GPU
 // path is certified.
 var retiredAutomaticMotions = map[string]struct{}{
+	// image_border_draw_in lowers to shape_repeater_0, which the deployed
+	// Vulkan renderer rejects with UnsupportedCapability. Keep the catalog
+	// entry available for explicit use, but never let an automatic image plan
+	// select it until that node exists on Vulkan.
+	"image_border_draw_in":       {},
 	"image_neon_trace":           {},
 	"entity_yaw_caption":         {},
 	"entity_parallax_caption":    {},
@@ -540,7 +545,8 @@ func (r *AnimationRegistry) AutomaticallySelectable(id string) bool {
 		return false
 	}
 	_, retired := retiredAutomaticMotions[id]
-	return !retired
+	_, vulkanQuarantined := VulkanUnsupported(id)
+	return !retired && !vulkanQuarantined
 }
 
 func (r *AnimationRegistry) IsRetired(id string) bool {

@@ -101,6 +101,10 @@ func buildYouTubeCommitRequest(clipID string, clipAsset youtubetypes.ClipAsset) 
 			SourceChannel:   clipAsset.Metadata.SourceChannel,
 			StartSec:        float64(clipAsset.Metadata.ClipStartSec),
 			EndSec:          float64(clipAsset.Metadata.ClipEndSec),
+			// The measured bitstream facts travel with the row that points at
+			// the artifact, so the stock preflight reads the committed truth
+			// instead of probing a file that may already be moving.
+			Extra: videoFactsExtra(clipAsset.VideoFacts),
 		},
 		SourceURL:      clipAsset.Metadata.SourceURL,
 		SourceProvider: clipAsset.Metadata.SourceProvider,
@@ -119,6 +123,22 @@ func buildYouTubeCommitRequest(clipID string, clipAsset youtubetypes.ClipAsset) 
 		EmitIndexEvent: true,
 		RequestedAt:    time.Now(),
 	}, nil
+}
+
+// videoFactsExtra projects the measured assembly-ready facts onto the metadata
+// bag. TypedMetadata.ToMap merges Extra only for keys the typed fields do not
+// already own, so the canonical keys still win on conflict.
+func videoFactsExtra(facts map[string]string) map[string]any {
+	if len(facts) == 0 {
+		return nil
+	}
+	extra := make(map[string]any, len(facts))
+	for key, value := range facts {
+		if key = strings.TrimSpace(key); key != "" {
+			extra[key] = value
+		}
+	}
+	return extra
 }
 
 // clipLocations projects a clip's PHYSICAL identity into asset_locations.

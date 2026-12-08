@@ -9,6 +9,7 @@ package renderinggen
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	renderqueue "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/renderqueue"
@@ -46,6 +47,7 @@ func toScriptArtifact(in *queueclient.Artifact) (*renderqueue.RenderArtifact, er
 		FrameCount:         in.FrameCount,
 		DurationUS:         in.DurationUS,
 		ProfileID:          in.ProfileID,
+		ExtradataSHA256:    outputFactsExtradata(in.OutputFacts),
 		CopyEligible:       in.CopyEligible,
 		Codec:              in.Codec,
 		CodecProfile:       in.CodecProfile,
@@ -95,6 +97,7 @@ func toScriptArtifact(in *queueclient.Artifact) (*renderqueue.RenderArtifact, er
 				artifact.ProfileID = in.ProfileID
 			}
 			if facts := segment.OutputFacts; facts != nil {
+				artifact.ExtradataSHA256 = strings.ToLower(strings.TrimSpace(facts.CodecConfigSHA256))
 				artifact.FPSNum, artifact.FPSDen = facts.FPSNum, facts.FPSDen
 				artifact.Container, artifact.Codec = facts.Container, facts.VideoCodec
 				artifact.CodecProfile, artifact.PixelFormat = facts.VideoProfile, facts.PixelFormat
@@ -110,6 +113,16 @@ func toScriptArtifact(in *queueclient.Artifact) (*renderqueue.RenderArtifact, er
 
 // rawArtifactProvenance relays the import-item provenance verbatim. A nil
 // provenance stays nil (the worker sent none); a marshal failure is an error.
+// outputFactsExtradata projects the certified avcC identity. A legacy worker
+// that sent no fact set yields empty, which the overlay cache treats as
+// "unverifiable" and refuses to store.
+func outputFactsExtradata(facts *queueclient.OutputFacts) string {
+	if facts == nil {
+		return ""
+	}
+	return strings.ToLower(strings.TrimSpace(facts.CodecConfigSHA256))
+}
+
 func rawArtifactProvenance(provenance *queueclient.ArtifactProvenance) (json.RawMessage, error) {
 	if provenance == nil {
 		return nil, nil

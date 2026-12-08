@@ -1,0 +1,25 @@
+-- database: cache
+-- 311_cache_stock_source_schema_repair.sql
+--
+-- Repair the cache-plane stock_source_cache drift observed on 2026-12-08:
+-- `stocksourcecache.Upsert: table stock_source_cache has no column named
+-- content_sha256` on every stock stage, i.e. the staging cache never stores.
+--
+-- Origin: the table was created in three eras —
+--   160 (file_hash) → 229/269 (legacy_file_md5) → 282 (content_sha256).
+-- 299's cache-plane repair declares file_hash directly and is a no-op on a
+-- table created by 268/269, so a cache database built through 299 can miss 282
+-- (its lower version is already covered by the ledger) and never rename the
+-- column.
+--
+-- This file is the numbered repair, same pattern as 299 and 309. It is
+-- idempotent by the runner's soft-skip for duplicate ADD COLUMN, and it must
+-- stay valid on every table era: that is why the backfill is done in Go
+-- (RepairStockSourceCacheSchema) with PRAGMA table_info instead of SQL that
+-- hard-references a column an era may not have.
+--
+-- The column keeps the honest name content_sha256. A non-SHA value is a legacy
+-- record, not a content address: the repair clears it (as 282 does) so the row
+-- is invalidated at first use instead of reused with a wrong hash.
+
+ALTER TABLE stock_source_cache ADD COLUMN content_sha256 TEXT NOT NULL DEFAULT '';

@@ -17,17 +17,32 @@ import (
 const probeTimeout = 2 * time.Minute
 
 // ffprobeStream is the subset of `ffprobe -show_streams` this package reads.
+//
+// The VUI facts are read because the SPS/VUI carries the pixel aspect ratio and
+// the colour tags as well as the profile: two streams can agree on codec,
+// geometry and cadence and still describe different pixels. The decoder
+// configuration hash covers them for the canonical lane, but the gate must be
+// able to NAME an anamorphic or mistagged source instead of reporting an
+// opaque "extradata mismatch", and the negotiated non-canonical lane has no
+// canonical hash to compare at all.
 type ffprobeStream struct {
-	CodecName     string `json:"codec_name"`
-	Profile       string `json:"profile"`
-	Level         int    `json:"level"`
-	Width         int    `json:"width"`
-	Height        int    `json:"height"`
-	PixFmt        string `json:"pix_fmt"`
-	HasBFrames    int    `json:"has_b_frames"`
-	RFrameRate    string `json:"r_frame_rate"`
-	AvgFrameRate  string `json:"avg_frame_rate"`
-	ExtradataHash string `json:"extradata_hash"`
+	CodecName         string `json:"codec_name"`
+	Profile           string `json:"profile"`
+	Level             int    `json:"level"`
+	Width             int    `json:"width"`
+	Height            int    `json:"height"`
+	PixFmt            string `json:"pix_fmt"`
+	HasBFrames        int    `json:"has_b_frames"`
+	RFrameRate        string `json:"r_frame_rate"`
+	AvgFrameRate      string `json:"avg_frame_rate"`
+	ExtradataHash     string `json:"extradata_hash"`
+	SampleAspectRatio string `json:"sample_aspect_ratio"`
+	TimeBase          string `json:"time_base"`
+	ColorRange        string `json:"color_range"`
+	ColorSpace        string `json:"color_space"`
+	ColorTransfer     string `json:"color_transfer"`
+	ColorPrimaries    string `json:"color_primaries"`
+	FieldOrder        string `json:"field_order"`
 }
 
 // ffprobePacket is the packet-level view used for the GOP audit. Packet flags
@@ -91,6 +106,8 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 	if fpsNum <= 0 || fpsDen <= 0 {
 		fpsNum, fpsDen = parseFrameRate(stream.RFrameRate)
 	}
+	sarNum, sarDen := parseSampleAspectRatio(stream.SampleAspectRatio)
+	timeBaseNum, timeBaseDen := parseFrameRate(stream.TimeBase)
 	facts := VideoFacts{
 		Codec:           strings.ToLower(strings.TrimSpace(stream.CodecName)),
 		Profile:         strings.ToLower(strings.TrimSpace(stream.Profile)),
@@ -101,6 +118,15 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 		PixelFormat:     strings.ToLower(strings.TrimSpace(stream.PixFmt)),
 		FPSNum:          fpsNum,
 		FPSDen:          fpsDen,
+		SARNum:          sarNum,
+		SARDen:          sarDen,
+		TimeBaseNum:     timeBaseNum,
+		TimeBaseDen:     timeBaseDen,
+		ColorRange:      strings.ToLower(strings.TrimSpace(stream.ColorRange)),
+		ColorSpace:      strings.ToLower(strings.TrimSpace(stream.ColorSpace)),
+		ColorTransfer:   strings.ToLower(strings.TrimSpace(stream.ColorTransfer)),
+		ColorPrimaries:  strings.ToLower(strings.TrimSpace(stream.ColorPrimaries)),
+		FieldOrder:      strings.ToLower(strings.TrimSpace(stream.FieldOrder)),
 		ExtradataSHA256: strings.ToLower(strings.TrimPrefix(strings.TrimSpace(stream.ExtradataHash), "SHA256:")),
 	}
 	facts.GOPFrames, facts.GOPAligned = gopCadence(report.Packets)
@@ -139,6 +165,21 @@ func gopCadence(packets []ffprobePacket) (int, bool) {
 
 func packetIsKeyframe(flags string) bool {
 	return strings.Contains(strings.ToUpper(strings.TrimSpace(flags)), "K")
+}
+
+// parseSampleAspectRatio turns ffprobe's "num:den" spelling into integers. The
+// probe reports "N/A" for a stream that declares none, which is unmeasured (0/0),
+// never square by accident.
+func parseSampleAspectRatio(raw string) (int, int) {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return 0, 0
+	}
+	parts := strings.Split(raw, ":")
+	if len(parts) != 2 {
+		return 0, 0
+	}
+	return atoiOrZero(parts[0]), atoiOrZero(parts[1])
 }
 
 // parseFrameRate turns ffprobe's "num/den" string into integers. "0/0" (which

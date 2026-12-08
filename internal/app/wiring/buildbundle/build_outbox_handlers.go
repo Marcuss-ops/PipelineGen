@@ -305,12 +305,24 @@ func registerPostgresMediaOutboxHandlers(
 	if err := worker.RegisterHandler(cliprender.EventClipRenderDriveDeliveryRequested, clipHandler); err != nil {
 		return fmt.Errorf("register clip.render PostgreSQL Drive delivery handler: %w", err)
 	}
+	// Deferred YouTube clip delivery: the extraction commit emits the intent,
+	// this consumer uploads the bytes afterwards. Registered unconditionally
+	// because the producer side is the one that decides (jobs.
+	// youtube_clip_delivery_mode); a consumer with no events is idle.
+	ytClipHandler, ytClipErr := clipswiring.NewYouTubeClipDriveDeliveryHandler(drivePublisher, mutator, log)
+	if ytClipErr != nil {
+		return fmt.Errorf("youtube clip PostgreSQL Drive delivery handler: %w", ytClipErr)
+	}
+	if err := worker.RegisterHandler(pgmedia.EventClipDriveDeliveryRequested, ytClipHandler); err != nil {
+		return fmt.Errorf("register youtube clip PostgreSQL Drive delivery handler: %w", err)
+	}
 	// One adapter backs both the outbox-status gauges and the DB-05 retention
 	// projections; the worker's two ports stay narrow and separately nil-safe.
 	outboxMetrics := observability.NewMediaOutboxStatusCountAdapter()
 	worker.WithOutboxStatusMetrics(
 		outboxMetrics,
 		cliprender.EventClipRenderDriveDeliveryRequested,
+		pgmedia.EventClipDriveDeliveryRequested,
 	)
 	worker.WithRetentionMetrics(outboxMetrics)
 	imageHandler, imageErr := assetswiring.NewImageDriveDeliveryPGHandler(mutator, drivePublisher, log)

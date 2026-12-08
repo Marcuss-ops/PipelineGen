@@ -18,6 +18,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline"
@@ -52,6 +53,52 @@ func NewRepository(db *sql.DB) *Repository {
 		panic("stocksourcecache.NewRepository: nil *sql.DB (composition root must wire root.DB.DB)")
 	}
 	return &Repository{db: db}
+}
+
+// ErrSchemaStale reports a cache database whose stock_source_cache predates
+// migration 282/311. Every stock stage would otherwise log
+// "no column named content_sha256" and silently miss the cache.
+var ErrSchemaStale = fmt.Errorf("stock_source_cache schema is stale: missing content_sha256 (run `admin db migrate` on the cache plane)")
+
+// CheckSchema verifies the cache table carries the content address column.
+// A missing table is not an error: it is created by the cache-plane
+// migrations on a fresh deployment, and a missing table already fails at the
+// first query with a clear message.
+func (r *Repository) CheckSchema(ctx context.Context) error {
+	rows, err := r.db.QueryContext(ctx, `PRAGMA table_info(stock_source_cache)`)
+	if err != nil {
+		// A database without the table is a fresh cache, not a stale one.
+		if strings.Contains(err.Error(), "no such table") {
+			return nil
+		}
+		return fmt.Errorf("stocksourcecache.CheckSchema: %w", err)
+	}
+	defer func() { _ = rows.Close() }()
+	hasTable, hasContent := false, false
+	for rows.Next() {
+		var (
+			cid       int
+			name      string
+			typeName  string
+			notNull   int
+			dfltValue sql.NullString
+			pk        int
+		)
+		if err := rows.Scan(&cid, &name, &typeName, &notNull, &dfltValue, &pk); err != nil {
+			return fmt.Errorf("stocksourcecache.CheckSchema: scan column: %w", err)
+		}
+		hasTable = true
+		if name == "content_sha256" {
+			hasContent = true
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return fmt.Errorf("stocksourcecache.CheckSchema: %w", err)
+	}
+	if hasTable && !hasContent {
+		return ErrSchemaStale
+	}
+	return nil
 }
 
 // GetByCacheKey returns the active cache entry for the given key.

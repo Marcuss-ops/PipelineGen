@@ -34,6 +34,11 @@ const (
 	SchedulingResourceClass = "render"
 	ExecutionLaneSubmit     = "submit"
 	ExecutionLaneSettle     = "settle"
+	// ExecutionLaneSequence is the assembly phase's lane. The queue requires a
+	// job's execution_lane to equal its payload render_phase, so a sequence
+	// job cannot ride the submit lane: the enqueue is rejected and a batch
+	// ends up with no item jobs at all.
+	ExecutionLaneSequence = "sequence"
 )
 
 // DefaultDriveRootFolderID is the canonical certification TMP root.
@@ -225,6 +230,10 @@ func (r *RenderRequest) Normalize() {
 		r.Subtitles.Style = defaultOverlayTextStyle(58, 3, 6)
 	}
 	if r.Subtitles.Style != nil && r.Subtitles.Style.Background != nil {
+		// Geometry is the renderer's call: RenderingGen measures the burned cue
+		// with the real font and scales the side margin with the line, using
+		// this padding as a ceiling. The request layer cannot measure a glyph
+		// run, so it must not invent a pixel floor here.
 		r.Subtitles.Style.Background.ApplyDefaults()
 	}
 	if r.Output == nil {

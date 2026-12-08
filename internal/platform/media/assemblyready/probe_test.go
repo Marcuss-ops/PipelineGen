@@ -77,7 +77,7 @@ func TestProbeVideoAcceptsShortSingleGOPClip(t *testing.T) {
 func fakeFFprobe(t *testing.T, packets string) string {
 	t.Helper()
 	stream := fmt.Sprintf(
-		`{"codec_name":"h264","profile":"High","level":40,"width":1920,"height":1080,"pix_fmt":"yuv420p","has_b_frames":0,"avg_frame_rate":"24/1","r_frame_rate":"24/1","extradata_hash":"SHA256:%s"}`,
+		`{"codec_name":"h264","profile":"High","level":40,"width":1920,"height":1080,"pix_fmt":"yuv420p","has_b_frames":0,"avg_frame_rate":"24/1","r_frame_rate":"24/1","sample_aspect_ratio":"1:1","time_base":"1/90000","color_range":"tv","color_space":"bt709","color_transfer":"bt709","color_primaries":"bt709","field_order":"progressive","extradata_hash":"SHA256:%s"}`,
 		kernelmedia.CanonicalVideoExtradataSHA256)
 	body := `{"streams":[` + stream + `],"packets":` + packets + `}`
 	path := filepath.Join(t.TempDir(), "ffprobe")

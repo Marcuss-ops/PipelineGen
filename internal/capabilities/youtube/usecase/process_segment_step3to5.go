@@ -17,6 +17,7 @@ package usecase
 import (
 	"context"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"strings"
@@ -52,6 +53,14 @@ import (
 // fall back to a per-segment sectioned download when it did not. Either way the
 // pipeline downloads only the seconds the run publishes — never the full source
 // (see extraction_staging.go).
+// stagedBoundaryKeyframeAligned reports whether a segment starting at startSec
+// begins exactly at the staged source's origin (stagedOffsetSec). Only then is
+// a stream copy guaranteed to start on the staged file's opening IDR rather
+// than on the nearest preceding keyframe.
+func stagedBoundaryKeyframeAligned(startSec int, stagedOffsetSec float64) bool {
+	return math.Abs(float64(startSec)-stagedOffsetSec) < 1e-3
+}
+
 func (u *ProcessYouTubeSegmentUseCase) step3to5_CutRetryHash(
 	ctx context.Context,
 	cmd youtubetypes.ProcessSegmentCommand,
@@ -80,17 +89,21 @@ func (u *ProcessYouTubeSegmentUseCase) step3to5_CutRetryHash(
 	// the API).
 	cutMode := mediaexec.CutModeNormalize
 	if cmd.PreDownloadedPath != "" && cmd.SourceFacts != nil {
-		// The ingest path never applies effects/watermarks to source clips
-		// and tolerates the same keyframe drift the pre-existing
-		// cut_copy→normalize chain accepted, so the boundary is treated as
-		// stream-copy safe here (conservative callers pass false).
+		// Copy is eligible only when the boundary is PROVABLY keyframe
+		// aligned. Every staged section opens with an IDR at its own t=0
+		// (yt-dlp rewrites the cut with --force-keyframes-at-cuts, the
+		// mirror path encodes it locally), so the single segment that
+		// starts exactly at the staged origin is aligned; any segment
+		// starting mid-file would be a stream-copy at an arbitrary GOP
+		// offset, which shifts the clip start by up to one GOP and still
+		// emits a "valid" file with the wrong seconds. Those render once.
 		cutMode = mediaexec.ResolveCutMode(mediaexec.CutEligibilityInput{
 			Source:         *cmd.SourceFacts,
 			Target:         u.media.CutProfile,
 			StartSec:       float64(startSec),
 			EndSec:         float64(endSec),
 			KeepAudio:      keepAudio,
-			StreamCopySafe: true,
+			StreamCopySafe: stagedBoundaryKeyframeAligned(startSec, cmd.PreDownloadedOffsetSec),
 		})
 	}
 	cutReq := youtubeports.VideoCutRequest{

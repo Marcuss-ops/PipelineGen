@@ -24,6 +24,7 @@ package usecase
 
 import (
 	"context"
+	"fmt"
 
 	"go.uber.org/zap"
 
@@ -92,16 +93,35 @@ func (u *ProcessYouTubeSegmentUseCase) step6to9_SubtitlesDriveWriter(
 		return nil, u.subtitleDestinationMissing(out)
 	}
 
-	// Step 8 — subtitle sidecar + video uploaded concurrently. The helper
-	// never mutates `out`; u.fail runs on this goroutine after Wait.
-	subtitleUploadErr, videoUploadRes, videoUploadErr := u.uploadSegmentArtifacts(ctx, cmd, out, bundle, txtPath, localPath)
-	if subtitleUploadErr != nil {
-		return nil, u.uploadFailure(out, "upload subtitle sidecar", true, subtitleUploadErr)
+	// Step 8 — subtitle sidecar + video delivered to Drive.
+	//
+	// Sync mode (default): the uploads happen here, before the commit, and a
+	// Drive failure fails the segment with a typed retryable error.
+	// Deferred mode: no Drive call happens on this path at all. The intent is
+	// serialized now (bytes verified) and committed with the clip, so the
+	// extraction job never pays the create+upload+verify round-trips.
+	var driveDeliveryJSON string
+	if u.deferDriveDeliveryEnabled() {
+		intent, intentErr := u.buildClipDriveDeliveryIntent(cmd, out, bundle, txtPath, localPath, fileHash, clipID)
+		if intentErr != nil {
+			return nil, u.fail(out, NewExtractionError(
+				FailureCodeDriveUploadFailed, false,
+				fmt.Sprintf("deferred drive delivery intent: %v", intentErr), intentErr))
+		}
+		driveDeliveryJSON = intent
+		if driveDeliveryJSON != "" {
+			out.Item.DeliveryStatus = youtubetypes.DeliveryStatusPending
+		}
+	} else {
+		subtitleUploadErr, videoUploadRes, videoUploadErr := u.uploadSegmentArtifacts(ctx, cmd, out, bundle, txtPath, localPath)
+		if subtitleUploadErr != nil {
+			return nil, u.uploadFailure(out, "upload subtitle sidecar", true, subtitleUploadErr)
+		}
+		if videoUploadErr != nil {
+			return nil, u.videoUploadFailure(out, clipID, bundle, videoUploadErr)
+		}
+		u.applyVideoUploadResult(out, videoUploadRes)
 	}
-	if videoUploadErr != nil {
-		return nil, u.videoUploadFailure(out, clipID, bundle, videoUploadErr)
-	}
-	u.applyVideoUploadResult(out, videoUploadRes)
 
 	// Step 9 — metadata analysis + localized atomic super-tx.
 	sourceLanguage := ""
@@ -109,12 +129,18 @@ func (u *ProcessYouTubeSegmentUseCase) step6to9_SubtitlesDriveWriter(
 		sourceLanguage = bundle.LanguageCode
 	}
 	clipAsset := buildClipAsset(clipID, cmd, *out, fileHash, policyVer, sourceLanguage)
+	// The row declares what the committed bytes ARE: the bitstream facts are
+	// measured here, on the artifact that was just cut and uploaded, and land
+	// in metadata_json in the SAME commit. A consumer then reads them instead
+	// of re-probing the file (or discovering the defect after a production
+	// spent voice, overlays and a render on it).
+	clipAsset.VideoFacts = u.measureAssemblyFacts(ctx, clipID, localPath)
 	clipAsset, metadataEnrichmentJSON, prepErr := u.prepareCommitMetadata(ctx, clipAsset, cmd, clipID, startSec, endSec, bundle)
 	if prepErr != nil {
 		return nil, u.fail(out, prepErr)
 	}
 
-	eventID, trackCount, handled, commitErr := u.commitLocalizedClip(ctx, cmd, out, clipID, clipAsset, bundle, metadataEnrichmentJSON)
+	eventID, trackCount, handled, commitErr := u.commitLocalizedClip(ctx, cmd, out, clipID, clipAsset, bundle, metadataEnrichmentJSON, driveDeliveryJSON)
 	if commitErr != nil {
 		return nil, u.fail(out, commitErr)
 	}

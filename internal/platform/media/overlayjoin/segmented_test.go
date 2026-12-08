@@ -97,6 +97,16 @@ func TestSegmentedLongform27OverlayUsesConfiguredRootAndCompressedCanvas(t *test
 	if err := os.WriteFile(fakeFFmpeg, []byte(stub), 0o755); err != nil {
 		t.Fatal(err)
 	}
+	// The topology test drives a stub renderer, so it must also drive a stub
+	// probe: the join certifies every intermediate before it concatenates them.
+	fakeProbe := filepath.Join(root, "ffprobe-stub")
+	probeStub := "#!/bin/sh\ncat <<'JSON'\n{\"streams\":[{\"extradata_hash\":\"SHA256:" + kernelmedia.CanonicalVideoExtradataSHA256 + "\",\"nb_read_packets\":\"360\"}]}\nJSON\n"
+	if err := os.WriteFile(fakeProbe, []byte(probeStub), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	oldProbe := ffprobeBinary
+	ffprobeBinary = fakeProbe
+	defer func() { ffprobeBinary = oldProbe }()
 	t.Setenv("TRACE", tracePath)
 	audioPath := filepath.Join(root, "audio.m4a")
 	if err := os.WriteFile(audioPath, []byte("fixture"), 0o600); err != nil {
@@ -196,7 +206,7 @@ func TestSegmentArgsBudgetsFilterThreadsByActiveClips(t *testing.T) {
 		DurationUS: 10_000_000,
 		Clips:      clips,
 	}
-	args := segmentArgs(spec, filepath.Join(dir, "bg.mov"), 0, 2_000_000, filepath.Join(dir, "part.mov"))
+	args := segmentArgs(spec, filepath.Join(dir, "bg.mov"), 0, 2_000_000, 48, filepath.Join(dir, "part.mov"))
 	if got := args[indexOf(args, "-filter_complex_threads")+1]; got != "2" {
 		t.Fatalf("2-active-clip segment filter threads = %q, want 2", got)
 	}
@@ -217,7 +227,7 @@ func TestSegmentArgsTrimASegmentCrossingClip(t *testing.T) {
 	// clip belong to the previous segment and the overlay starts at local 0.
 	// 0.2 s is frame 4.8 at 24 fps, and overlay shows floor(4.8) = frame 4 in the
 	// continuous graph, so the trim starts on that frame boundary (0.166667 s).
-	args := segmentArgs(spec, filepath.Join(dir, "bg.mov"), 1_000_000, 2_000_000, filepath.Join(dir, "part.mov"))
+	args := segmentArgs(spec, filepath.Join(dir, "bg.mov"), 1_000_000, 2_000_000, 24, filepath.Join(dir, "part.mov"))
 	graph := args[indexOf(args, "-filter_complex")+1]
 	for _, want := range []string{
 		"trim=start=0.166667:duration=0.800000",
@@ -228,8 +238,35 @@ func TestSegmentArgsTrimASegmentCrossingClip(t *testing.T) {
 			t.Fatalf("segment graph missing %q:\n%s", want, graph)
 		}
 	}
-	if got := args[indexOf(args, "-t")+1]; got != "1.000000" {
-		t.Fatalf("segment length = %q, want 1.000000", got)
+	// The part is bounded by a FRAME COUNT, not by a float timestamp: `-t` can
+	// drop the last frame, and the concat list would then declare a duration the
+	// file does not carry.
+	if indexOf(args, "-t") >= 0 {
+		t.Fatalf("segment args still bound the part with -t: %v", args)
+	}
+	if got := args[indexOf(args, "-frames:v")+1]; got != "24" {
+		t.Fatalf("segment frame bound = %q, want 24", got)
+	}
+}
+
+// TestFrameGridKeepsPartsAndDeclaredDurationsOnOneGrid pins the arithmetic the
+// concat demuxer relies on: a part boundary is a frame index converted with a
+// floor, and the declared duration is the frame count divided by the rate.
+func TestFrameGridKeepsPartsAndDeclaredDurationsOnOneGrid(t *testing.T) {
+	if got := frameGridUS(0, 24); got != 0 {
+		t.Fatalf("frameGridUS(0) = %d, want 0", got)
+	}
+	if got := frameGridUS(1, 24); got != 41_666 {
+		t.Fatalf("frameGridUS(1) = %d, want 41666 (floor)", got)
+	}
+	if got := frameGridUS(360, 24); got != 15_000_000 {
+		t.Fatalf("frameGridUS(360) = %d, want 15000000", got)
+	}
+	if got := framesSeconds(360, 24); got != "15.000000" {
+		t.Fatalf("framesSeconds(360) = %q, want 15.000000", got)
+	}
+	if got := framesSeconds(1, 24); got != "0.041667" {
+		t.Fatalf("framesSeconds(1) = %q, want 0.041667", got)
 	}
 }
 

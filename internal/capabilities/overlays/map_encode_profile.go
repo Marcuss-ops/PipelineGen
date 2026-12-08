@@ -2,7 +2,10 @@ package overlays
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
+
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
 // MapEncodeProfile is the DECLARED execution profile for a map render: which
@@ -75,21 +78,48 @@ func RequireNativeServableProfile(profile MapEncodeProfile) error {
 // MapEncodeVideoArgs renders the declared profile as ffmpeg video-encoder
 // arguments. The codec, preset and quality are one contract shared with the
 // Python renderer and any later upscale; callers never restate encoder knobs.
+//
+// Every SPS-affecting value comes from the kernel media contract instead of a
+// literal in this file: profile, level, reference count, GOP, B-frames, colour
+// VUI and the container timescale are exactly what the certified avcC encodes,
+// and a second copy of them here is how an overlay lane silently stops matching
+// the assembly it feeds.
 func MapEncodeVideoArgs(profile MapEncodeProfile) []string {
 	quality := fmt.Sprint(profile.Quality)
+	gop := strconv.Itoa(kernelmedia.CanonicalVideoGOP)
+	timescale := strconv.Itoa(kernelmedia.CanonicalVideoTimescale)
 	if profile.ExpectGPU {
 		return []string{"-c:v", profile.Codec, "-gpu", "0", "-preset", profile.Preset, "-tune", "hq", "-rc", "vbr", "-cq", quality, "-b:v", "0",
-			"-profile:v", "high", "-level:v", "4.0", "-refs", "1", "-g", "48", "-keyint_min", "48", "-sc_threshold", "0", "-bf", "0", "-flags", "+cgop",
-			"-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"}
+			"-profile:v", kernelmedia.CanonicalVideoCodecProfile, "-level:v", kernelmedia.CanonicalVideoCodecLevel,
+			"-refs", "1", "-g", gop, "-keyint_min", gop, "-sc_threshold", "0", "-bf", "0", "-flags", "+cgop",
+			"-color_primaries", kernelmedia.CanonicalVideoColorPrimaries, "-color_trc", kernelmedia.CanonicalVideoColorTransfer,
+			"-colorspace", kernelmedia.CanonicalVideoColorSpace, "-color_range", kernelmedia.CanonicalVideoColorRange,
+			// The delivery contract pins 1/90000; declaring it here removes a
+			// remux from every overlay that would otherwise carry x264's default.
+			"-video_track_timescale", timescale}
 	}
-	return []string{
+	if kernelmedia.IsCanonicalVideoEncoder(profile.Codec, profile.Preset, profile.Quality) {
+		// The certified lane is not restated: the same argv the fragment
+		// certifier and the local assemblers use is what produces the avcC they
+		// compare.
+		return kernelmedia.CanonicalVideoEncoderArgs()
+	}
+	args := []string{
 		"-c:v", profile.Codec, "-preset", profile.Preset, "-crf", quality,
-		"-profile:v", "high", "-level:v", "4.0", "-refs", "1",
-		"-color_primaries", "bt709", "-color_trc", "bt709",
-		"-colorspace", "bt709", "-color_range", "tv",
-		"-g", "48", "-keyint_min", "48", "-sc_threshold", "0",
+		"-profile:v", kernelmedia.CanonicalVideoCodecProfile, "-level:v", kernelmedia.CanonicalVideoCodecLevel, "-refs", "1",
+		"-color_primaries", kernelmedia.CanonicalVideoColorPrimaries, "-color_trc", kernelmedia.CanonicalVideoColorTransfer,
+		"-colorspace", kernelmedia.CanonicalVideoColorSpace, "-color_range", kernelmedia.CanonicalVideoColorRange,
+		"-g", gop, "-keyint_min", gop, "-sc_threshold", "0",
 		"-bf", "0", "-flags", "+cgop",
+		"-video_track_timescale", timescale,
 	}
+	if strings.EqualFold(strings.TrimSpace(profile.Codec), kernelmedia.CanonicalVideoCodec) {
+		// -sc_threshold and -keyint_min alone do not disable scene cuts or
+		// open-GOP in libx264: the private options do, and they are what the
+		// certified SPS was measured with.
+		args = append(args, "-x264-params", kernelmedia.CanonicalVideoX264Params)
+	}
+	return args
 }
 
 // ValidateMapEncoderTelemetry certifies that the renderer's observed encoder

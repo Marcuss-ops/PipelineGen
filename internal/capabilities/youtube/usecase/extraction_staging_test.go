@@ -33,6 +33,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	youtubeports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/ports"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	textutil "github.com/Marcuss-ops/PipelineGen/pkg/textutil"
 )
 
@@ -50,6 +51,10 @@ type sectionStager struct {
 	// emptyPath makes Prepare succeed with a receipt carrying no local path,
 	// the shape a misbehaving stager would return.
 	emptyPath bool
+	// wholeSource makes Prepare return the FULL-SOURCE receipt shape: the
+	// staged bytes are the whole video and the receipt certifies the absolute
+	// window, which is what a full-source mirror hit produces.
+	wholeSource bool
 }
 
 func (s *sectionStager) Prepare(_ context.Context, req acquisition.PrepareRequest) (*acquisition.PrepareContext, error) {
@@ -63,12 +68,22 @@ func (s *sectionStager) Prepare(_ context.Context, req acquisition.PrepareReques
 	if s.emptyPath {
 		return &acquisition.PrepareContext{}, nil
 	}
-	return &acquisition.PrepareContext{
+	prepared := &acquisition.PrepareContext{
 		LocalPath:    "/cache/yt/" + sectionSlug(req.Source.DownloadSection) + ".mp4",
 		CleanupToken: "token-" + req.Source.DownloadSection,
 		SizeBytes:    1024,
 		SHA256:       "deadbeef",
-	}, nil
+	}
+	if s.wholeSource {
+		prepared.LocalPath = "/cache/yt/full-source.mp4"
+		prepared.SourceWindow = &media.SourceWindow{
+			AssetSHA256: "deadbeef",
+			SizeBytes:   1024,
+			StartUS:     600_000_000,
+			EndUS:       630_000_000,
+		}
+	}
+	return prepared, nil
 }
 
 func (s *sectionStager) Release(_ context.Context, cleanupToken string) error {
@@ -438,5 +453,55 @@ func TestStageSectionBlocks_SkipsWhenNotApplicable(t *testing.T) {
 	}
 	if len(stager.prepares) != 0 {
 		t.Fatalf("no Prepare may be attempted for a no-op case; got %d", len(stager.prepares))
+	}
+}
+
+// TestStageSectionBlocks_WholeSourceUsesAbsoluteOffsets pins the SourceWindow
+// contract (2026-12-08): when the acquisition layer certifies that the staged
+// bytes are the COMPLETE source, every segment of the block must be cut at its
+// ABSOLUTE second (offset 0), not at (start - blockStart). Getting this wrong
+// produces clips that are formally canonical but contain the wrong seconds of
+// the video, which is the failure mode this test exists to prevent.
+func TestStageSectionBlocks_WholeSourceUsesAbsoluteOffsets(t *testing.T) {
+	stager := &sectionStager{wholeSource: true}
+	svc := newStagingTestService(stager)
+	segments := []youtubetypes.Segment{segment(600, 630), segment(700, 730)}
+
+	staged := svc.stageSectionBlocks(context.Background(), stagingRequest(), "vid123", sectionBlocksForSegments(segments))
+	if len(staged) != 2 {
+		t.Fatalf("staged sections = %d, want 2", len(staged))
+	}
+	for _, sec := range staged {
+		if !sec.WholeSource {
+			t.Fatalf("block starting at %.0fs: WholeSource = false, want true for a certified source window", sec.Block.StartSec)
+		}
+		if sec.Path != "/cache/yt/full-source.mp4" {
+			t.Fatalf("block starting at %.0fs staged %q, want the full source", sec.Block.StartSec, sec.Path)
+		}
+	}
+
+	sources := segmentSourcesFromStaged(len(segments), staged)
+	for i, src := range sources {
+		if src.Path != "/cache/yt/full-source.mp4" {
+			t.Fatalf("segment %d path = %q, want the full source", i, src.Path)
+		}
+		if src.OffsetSec != 0 {
+			t.Fatalf("segment %d offset = %v, want 0: a whole source maps t=0 of the file to t=0 of the video", i, src.OffsetSec)
+		}
+	}
+}
+
+// The block-relative path must stay exactly as it was: a section download
+// starts at the block, so its segments seek relative to the block start.
+func TestSegmentSourcesFromStaged_BlockRelativeOffsetsUnchanged(t *testing.T) {
+	staged := []stagedSection{{
+		Block: sectionBlock{StartSec: 600, EndSec: 700, SegmentIndexes: []int{0, 1}},
+		Path:  "/cache/yt/00_10_00-00_11_40.mp4",
+	}}
+	sources := segmentSourcesFromStaged(2, staged)
+	for i, src := range sources {
+		if src.OffsetSec != 600 {
+			t.Fatalf("segment %d offset = %v, want the block start 600", i, src.OffsetSec)
+		}
 	}
 }

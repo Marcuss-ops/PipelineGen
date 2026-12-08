@@ -20,6 +20,12 @@ import (
 	"google.golang.org/api/googleapi"
 )
 
+// ErrObjectNotFound is the canonical sentinel for "the content-addressed
+// object store holds no object at this SHA-256". The materializer's
+// object-store fallback wraps it so a missing rendered artifact is
+// distinguishable from a transport, auth, or hash-verification failure.
+var ErrObjectNotFound = errors.New("drive: object store has no object at this content address")
+
 // ErrAmbiguousDriveFolder is the canonical sentinel returned when
 // a Drive Files.List query finds more than one non-trashed folder
 // with the same name under the same parent. This is the folder-level

@@ -12,6 +12,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
 // retryReuseCache is an in-memory OverlayRenderCache. It returns a miss until
@@ -70,6 +72,7 @@ func TestRetryWithUnchangedPlanReusesCertifiedArtifactWithoutReencoding(t *testi
 		URL:        "https://objects.example/objects/" + strings.Repeat("a", 64),
 		DurationUS: 2_000_000,
 		Width:      1920, Height: 1080, FPSNum: 30, FPSDen: 1,
+		ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
 	}
 	client := &retryReuseQueueClient{artifact: artifact}
 	cache := &retryReuseCache{}

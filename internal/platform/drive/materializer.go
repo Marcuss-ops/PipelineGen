@@ -38,6 +38,11 @@ import (
 )
 
 // MaterializeRequest is the input for a single asset materialization.
+//
+// The bytes are resolved from the registered local copy, the content-addressed
+// cache, the Drive original, or — for assets that have no local copy and no
+// Drive original — the content-addressed object store attached with
+// WithObjectStore.
 // All fields except AssetID and DriveFileID are optional; the
 // materializer degrades gracefully when expectedSHA256 or extension is
 // unknown.
@@ -101,6 +106,10 @@ type CanonicalAssetMaterializer struct {
 	// protocol below remains safe across processes by using unique temp files
 	// and no-overwrite winner adoption.
 	downloads singleflight.Group
+	// objects is the content-addressed object-store fallback. It is optional:
+	// rendered clip/sequence artifacts live only there (no local copy, no Drive
+	// original), while Drive-backed media never needs it.
+	objects ObjectSource
 }
 
 // NewCanonicalAssetMaterializer builds the materializer. reader is the
@@ -122,6 +131,18 @@ func NewCanonicalAssetMaterializer(reader Reader, scratchDir string, log *zap.Lo
 	}, nil
 }
 
+// WithObjectStore attaches the content-addressed object store as the fallback
+// source for assets whose only location is the store (rendered clips and
+// assembled sequences). A nil source disables the fallback, so a deployment
+// without a store behaves exactly as before. Returns the receiver for
+// chaining at the composition root.
+func (m *CanonicalAssetMaterializer) WithObjectStore(source ObjectSource) *CanonicalAssetMaterializer {
+	if m != nil {
+		m.objects = source
+	}
+	return m
+}
+
 // Materialize ensures the asset bytes are local and content-verified.
 //
 // Precedence:
@@ -132,12 +153,15 @@ func NewCanonicalAssetMaterializer(reader Reader, scratchDir string, log *zap.Lo
 //     match.
 //  3. Legacy asset_id cache: check scratch/assets/<assetID><ext> — hash
 //     it, return it.
-//  4. Download: fetch from Drive into a .part file, hash-verify against
+//  4. Object store: when there is no Drive source but the content address
+//     is known and a store is attached, fetch scratch/assets/<sha256>/
+//     source.<ext> from the store, verify the hash, adopt the bytes.
+//  5. Download: fetch from Drive into a .part file, hash-verify against
 //     ExpectedSHA256 (when known), fsync, rename into the cache.
 //
-// Fail-closed: an asset with neither a local copy nor a Drive source, a
-// hash mismatch against ExpectedSHA256, or a zero-length output is a
-// typed error.
+// Fail-closed: an asset with no local copy, no Drive source and no
+// resolvable content address, a hash mismatch against ExpectedSHA256, or a
+// zero-length output is a typed error.
 func (m *CanonicalAssetMaterializer) Materialize(ctx context.Context, req MaterializeRequest) (*MaterializeResult, error) {
 	if m == nil || m.reader == nil {
 		return nil, errors.New("canonical asset materializer: Drive reader not wired")
@@ -244,14 +268,23 @@ func (m *CanonicalAssetMaterializer) Materialize(ctx context.Context, req Materi
 		}
 	}
 
-	// (5) Drive download.
+	// (5) Object-store fallback. A rendered clip or awaited sequence artifact has
+	// no local copy and no Drive original: its only location is the
+	// content-addressed store, and the digest is enough to fetch and verify it.
+	// Without this branch a sequence could join its sibling renders only after
+	// an operator copied the bytes and registered a local_path.
+	if req.DriveFileID == "" && expected != "" && m.objects != nil {
+		return m.downloadFromObjectStore(ctx, req, expected, t0)
+	}
+
+	// (6) Drive download.
 	if req.DriveFileID == "" {
 		m.log.Error("canonical_materializer.materialize.failed",
 			zap.String("asset_id", req.AssetID),
 			zap.String("branch", "no_drive_source"),
 			zap.Int64("duration_ms", time.Since(t0).Milliseconds()),
 		)
-		return nil, fmt.Errorf("asset %q has neither a local copy nor a Drive source", req.AssetID)
+		return nil, fmt.Errorf("asset %q has neither a local copy, a Drive source, nor a content-addressed object-store fallback", req.AssetID)
 	}
 	return m.downloadAndVerify(ctx, req, expected, t0)
 }
@@ -530,6 +563,149 @@ func (m *CanonicalAssetMaterializer) downloadAndVerifyLeader(ctx context.Context
 		SHA256:    computed,
 		SizeBytes: n,
 		FromCache: false,
+	}, nil
+}
+
+// downloadFromObjectStore resolves one content address from the object store.
+// It mirrors the Drive path's safety protocol: singleflight per content
+// address, unique .part file, hash verification, and no-overwrite adoption of
+// a concurrent winner.
+func (m *CanonicalAssetMaterializer) downloadFromObjectStore(ctx context.Context, req MaterializeRequest, expected string, t0 time.Time) (*MaterializeResult, error) {
+	key := "objectstore\x00" + expected + "\x00" + req.Extension
+	value, err, _ := m.downloads.Do(key, func() (any, error) {
+		return m.downloadFromObjectStoreLeader(ctx, req, expected, t0)
+	})
+	if err != nil {
+		return nil, err
+	}
+	result, ok := value.(*MaterializeResult)
+	if !ok || result == nil {
+		return nil, fmt.Errorf("materialize asset %q: object store singleflight returned an invalid result", req.AssetID)
+	}
+	return result, nil
+}
+
+// downloadFromObjectStoreLeader performs one object-store miss resolution. The
+// bytes land in the same content-addressed cache the Drive path uses, so the
+// two sources are interchangeable for every later consumer.
+func (m *CanonicalAssetMaterializer) downloadFromObjectStoreLeader(ctx context.Context, req MaterializeRequest, expected string, t0 time.Time) (*MaterializeResult, error) {
+	finalPath := m.contentAddressedPath(expected, req.Extension)
+	if info, statErr := os.Stat(finalPath); statErr == nil && !info.IsDir() {
+		computed, size, hashErr := m.contentVerifier().Verify(finalPath)
+		if hashErr == nil && computed == expected {
+			m.log.Info("canonical_materializer.materialize.done",
+				zap.String("asset_id", req.AssetID),
+				zap.String("branch", "objectstore_concurrent_cache"),
+				zap.Bool("cache_hit", true),
+				zap.Bool("from_cache", true),
+				zap.String("local_path", finalPath),
+				zap.Int64("size_bytes", size),
+				zap.Int64("total_ms", time.Since(t0).Milliseconds()),
+			)
+			return &MaterializeResult{
+				LocalPath: finalPath,
+				SHA256:    computed,
+				SizeBytes: size,
+				FromCache: true,
+				Branch:    "objectstore_concurrent_cache",
+			}, nil
+		}
+	}
+	downloadDir := filepath.Dir(finalPath)
+	if err := os.MkdirAll(downloadDir, 0o755); err != nil {
+		return nil, fmt.Errorf("create materializer cache path: %w", err)
+	}
+
+	downloadStart := time.Now()
+	rc, _, err := m.objects.DownloadObject(ctx, expected)
+	if err != nil {
+		m.log.Error("canonical_materializer.objectstore_download.failed",
+			zap.String("asset_id", req.AssetID),
+			zap.String("expected_sha256", expected),
+			zap.Int64("duration_ms", time.Since(downloadStart).Milliseconds()),
+			zap.Error(err),
+		)
+		return nil, fmt.Errorf("asset %q materialize from object store: %w", req.AssetID, err)
+	}
+	defer func() { _ = rc.Close() }()
+
+	out, err := os.CreateTemp(downloadDir, ".source-*.part")
+	if err != nil {
+		return nil, fmt.Errorf("create part file in %q: %w", downloadDir, err)
+	}
+	partPath := out.Name()
+	defer func() { _ = os.Remove(partPath) }()
+
+	n, copyErr := io.Copy(out, rc)
+	syncErr := out.Sync()
+	closeErr := out.Close()
+
+	computed, _, hashErr := m.contentVerifier().Verify(partPath)
+	if copyErr == nil && hashErr != nil {
+		copyErr = hashErr
+	}
+	if copyErr != nil {
+		m.log.Error("canonical_materializer.objectstore_download.failed",
+			zap.String("asset_id", req.AssetID),
+			zap.String("branch", "write_part"),
+			zap.Int64("bytes_written", n),
+			zap.Error(copyErr),
+		)
+		return nil, fmt.Errorf("write object store part file %q: %w", partPath, copyErr)
+	}
+	if syncErr != nil {
+		return nil, fmt.Errorf("sync object store part file %q: %w", partPath, syncErr)
+	}
+	if closeErr != nil {
+		return nil, fmt.Errorf("close object store part file %q: %w", partPath, closeErr)
+	}
+	if n <= 0 {
+		return nil, fmt.Errorf("asset %q downloaded empty from object store", req.AssetID)
+	}
+	if computed != expected {
+		m.log.Error("canonical_materializer.objectstore_download.failed",
+			zap.String("asset_id", req.AssetID),
+			zap.String("branch", "hash_mismatch"),
+			zap.String("expected_sha256", expected),
+			zap.String("computed_sha256", computed),
+		)
+		return nil, fmt.Errorf("asset %q: object store hash %s does not match expected %s", req.AssetID, computed, expected)
+	}
+
+	if err := os.Link(partPath, finalPath); err != nil {
+		if !os.IsExist(err) {
+			return nil, fmt.Errorf("adopt object store download %q as %q: %w", partPath, finalPath, err)
+		}
+		winnerSHA, winnerSize, winnerErr := m.contentVerifier().Verify(finalPath)
+		if winnerErr == nil && winnerSHA == expected {
+			return &MaterializeResult{
+				LocalPath: finalPath,
+				SHA256:    winnerSHA,
+				SizeBytes: winnerSize,
+				FromCache: true,
+				Branch:    "objectstore_concurrent_cache",
+			}, nil
+		}
+		return nil, fmt.Errorf("materialize asset %q: existing object store cache winner %q is invalid (sha=%q err=%v)", req.AssetID, finalPath, winnerSHA, winnerErr)
+	}
+
+	m.log.Info("canonical_materializer.materialize.done",
+		zap.String("asset_id", req.AssetID),
+		zap.String("branch", "objectstore_download"),
+		zap.Bool("cache_hit", false),
+		zap.Bool("from_cache", false),
+		zap.String("local_path", finalPath),
+		zap.String("computed_sha256", computed),
+		zap.Int64("size_bytes", n),
+		zap.Int64("download_ms", time.Since(downloadStart).Milliseconds()),
+		zap.Int64("total_ms", time.Since(t0).Milliseconds()),
+	)
+	return &MaterializeResult{
+		LocalPath: finalPath,
+		SHA256:    computed,
+		SizeBytes: n,
+		FromCache: false,
+		Branch:    "objectstore_download",
 	}, nil
 }
 

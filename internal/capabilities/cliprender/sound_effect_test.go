@@ -177,3 +177,53 @@ func TestMixSoundEffectsProducesAudio(t *testing.T) {
 		t.Errorf("mixed output missing: %v", statErr)
 	}
 }
+
+// TestBatchItemsKeepIndependentSoundEffects pins that an SFX block belongs to one RenderRequest and never leaks between batch items.
+func TestBatchItemsKeepIndependentSoundEffects(t *testing.T) {
+	items := []RenderRequest{
+		{SourceAssetID: "clip:shared", Audio: &AudioSpec{SoundEffects: []SoundEffectSpec{{AtMS: 0}}}},
+		{SourceAssetID: "clip:shared", Audio: &AudioSpec{SoundEffects: []SoundEffectSpec{
+			{AtMS: 0},
+			{AtMS: 1500, DurationMS: 200, GainDB: -6},
+		}}},
+		{SourceAssetID: "clip:shared"},
+	}
+	fingerprints := make([]string, len(items))
+	for i := range items {
+		items[i].Normalize()
+		if err := items[i].Validate(); err != nil {
+			t.Fatalf("item %d: %v", i, err)
+		}
+		fingerprint, err := items[i].Fingerprint()
+		if err != nil {
+			t.Fatalf("item %d fingerprint: %v", i, err)
+		}
+		fingerprints[i] = fingerprint
+	}
+	if got := len(items[0].Audio.SoundEffects); got != 1 {
+		t.Fatalf("item 0 cues = %d, want its own single cue", got)
+	}
+	if got := len(items[1].Audio.SoundEffects); got != 2 {
+		t.Fatalf("item 1 cues = %d, want its own two cues", got)
+	}
+	if got := len(items[2].Audio.SoundEffects); got != 0 {
+		t.Fatalf("item 2 cues = %d, want no inherited cue", got)
+	}
+	for i := range items {
+		for j := range items {
+			if i != j && fingerprints[i] == fingerprints[j] {
+				t.Fatalf("items %d and %d share a fingerprint; the cue set must be part of the identity", i, j)
+			}
+		}
+	}
+	for i := range items[0].Audio.SoundEffects {
+		if strings.TrimSpace(items[0].Audio.SoundEffects[i].AssetID) == "" {
+			t.Fatalf("item 0 cue %d was not resolved", i)
+		}
+	}
+	for i := range items[1].Audio.SoundEffects {
+		if strings.TrimSpace(items[1].Audio.SoundEffects[i].AssetID) == "" {
+			t.Fatalf("item 1 cue %d was not resolved", i)
+		}
+	}
+}

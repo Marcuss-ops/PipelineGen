@@ -200,6 +200,21 @@ func PublishFinalJobLocalObjectVerified(ctx context.Context, preferredID, path, 
 	return signStoredFinalJobObject(preferredID, sha, sha, sizeBytes)
 }
 
+// PublishFinalJobExistingObject references a previously published immutable
+// object after verifying that the physical object still exists with the
+// catalogued size. It is for certified object-store assets that have no local
+// or Drive copy, such as ClipRender outputs.
+func PublishFinalJobExistingObject(ctx context.Context, preferredID, sha string, sizeBytes int64) (map[string]any, error) {
+	sha = strings.ToLower(strings.TrimSpace(sha))
+	if len(sha) != 64 || sizeBytes <= 0 {
+		return nil, fmt.Errorf("existing objectstore asset requires canonical SHA-256 and positive size")
+	}
+	if err := ensureFinalJobObjectStored(ctx, sha, sizeBytes); err != nil {
+		return nil, err
+	}
+	return signStoredFinalJobObject(preferredID, sha, sha, sizeBytes)
+}
+
 func finalJobPrivateObjectStoreURL() string {
 	storeURL := strings.TrimRight(strings.TrimSpace(os.Getenv("RENDERINGGEN_STORE_URL")), "/")
 	if storeURL == "" {

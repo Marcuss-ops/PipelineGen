@@ -6,8 +6,11 @@
 package youtube
 
 import (
+	"bufio"
 	"context"
+	"encoding/json"
 	"errors"
+	"net"
 	"os"
 	"path/filepath"
 	"strings"
@@ -68,6 +71,10 @@ print(json.dumps({"text": "hello world from bridge", "detected_language": "en", 
 	adapter, err := NewWhisperTranscriberAdapter(WhisperTranscriberConfig{
 		PythonBin:  "python3",
 		ScriptPath: script,
+		// These tests pin the SUBPROCESS transport; the host may well have the
+		// resident daemon running, and a test that silently answered from it
+		// would stop proving anything about the bridge script.
+		DaemonSocket: "off",
 	}, log)
 	if err != nil {
 		t.Fatalf("NewWhisperTranscriberAdapter: %v", err)
@@ -105,6 +112,10 @@ sys.exit(1)
 	adapter, err := NewWhisperTranscriberAdapter(WhisperTranscriberConfig{
 		PythonBin:  "python3",
 		ScriptPath: script,
+		// These tests pin the SUBPROCESS transport; the host may well have the
+		// resident daemon running, and a test that silently answered from it
+		// would stop proving anything about the bridge script.
+		DaemonSocket: "off",
 	}, log)
 	if err != nil {
 		t.Fatalf("NewWhisperTranscriberAdapter: %v", err)
@@ -137,6 +148,10 @@ print(json.dumps({"text": "", "detected_language": "und", "confidence": 0.0}))
 	adapter, err := NewWhisperTranscriberAdapter(WhisperTranscriberConfig{
 		PythonBin:  "python3",
 		ScriptPath: script,
+		// These tests pin the SUBPROCESS transport; the host may well have the
+		// resident daemon running, and a test that silently answered from it
+		// would stop proving anything about the bridge script.
+		DaemonSocket: "off",
 	}, log)
 	if err != nil {
 		t.Fatalf("NewWhisperTranscriberAdapter: %v", err)
@@ -179,6 +194,10 @@ print(json.dumps({
 	adapter, err := NewWhisperTranscriberAdapter(WhisperTranscriberConfig{
 		PythonBin:  "python3",
 		ScriptPath: script,
+		// These tests pin the SUBPROCESS transport; the host may well have the
+		// resident daemon running, and a test that silently answered from it
+		// would stop proving anything about the bridge script.
+		DaemonSocket: "off",
 	}, zap.NewNop())
 	if err != nil {
 		t.Fatalf("NewWhisperTranscriberAdapter: %v", err)
@@ -213,6 +232,10 @@ print(json.dumps({"text": "ok", "detected_language": "en", "confidence": 0.9}))
 	adapter, err := NewWhisperTranscriberAdapter(WhisperTranscriberConfig{
 		PythonBin:  "python3",
 		ScriptPath: script,
+		// These tests pin the SUBPROCESS transport; the host may well have the
+		// resident daemon running, and a test that silently answered from it
+		// would stop proving anything about the bridge script.
+		DaemonSocket: "off",
 	}, log)
 	if err != nil {
 		t.Fatalf("NewWhisperTranscriberAdapter: %v", err)
@@ -225,4 +248,130 @@ print(json.dumps({"text": "ok", "detected_language": "en", "confidence": 0.9}))
 	if !strings.Contains(err.Error(), "localPath is empty") {
 		t.Fatalf("expected 'localPath is empty' error, got: %v", err)
 	}
+}
+
+// startStubDaemon listens on a fake ASR daemon socket and answers one request
+// with the given bridge-shaped payload, recording the request it received.
+func startStubDaemon(t *testing.T, payload string) (socketPath string, requests chan map[string]string) {
+	t.Helper()
+	socketPath = filepath.Join(t.TempDir(), "whisper.sock")
+	listener, err := net.Listen("unix", socketPath)
+	if err != nil {
+		t.Fatalf("listen unix: %v", err)
+	}
+	t.Cleanup(func() { _ = listener.Close() })
+	requests = make(chan map[string]string, 1)
+	go func() {
+		conn, acceptErr := listener.Accept()
+		if acceptErr != nil {
+			return
+		}
+		defer func() { _ = conn.Close() }()
+		line, _ := bufio.NewReader(conn).ReadBytes('\n')
+		var request map[string]string
+		_ = json.Unmarshal(line, &request)
+		requests <- request
+		_, _ = conn.Write([]byte(payload + "\n"))
+	}()
+	return socketPath, requests
+}
+
+// The daemon is the fast path: it must be used when reachable, and it must
+// receive the clip path plus any forced language verbatim.
+func TestWhisperTranscriberAdapter_UsesResidentDaemon(t *testing.T) {
+	socketPath, requests := startStubDaemon(t,
+		`{"text":"trascrizione dal daemon","language":"it","detected_language":"it","cues":[{"start_ms":0,"end_ms":900,"text":"trascrizione dal daemon"}]}`)
+
+	// A bridge script that would fail the test if the subprocess ran at all.
+	script := writeStubScript(t, `
+import sys
+sys.exit(7)
+`)
+	adapter, err := NewWhisperTranscriberAdapter(WhisperTranscriberConfig{
+		PythonBin:    "python3",
+		ScriptPath:   script,
+		DaemonSocket: socketPath,
+	}, zap.NewNop())
+	if err != nil {
+		t.Fatalf("NewWhisperTranscriberAdapter: %v", err)
+	}
+
+	tmpFile := filepath.Join(t.TempDir(), "clip.mp4")
+	if err := os.WriteFile(tmpFile, []byte("fake"), 0o644); err != nil {
+		t.Fatalf("write tmp file: %v", err)
+	}
+
+	res, err := adapter.TranscribeAudioWithLanguage(context.Background(), tmpFile, "it")
+	if err != nil {
+		t.Fatalf("daemon transport must succeed, got: %v", err)
+	}
+	if res.Text != "Trascrizione dal daemon" {
+		t.Fatalf("text = %q, want the daemon transcript (sentence-cased)", res.Text)
+	}
+	if len(res.Cues) != 1 {
+		t.Fatalf("cues = %d, want 1 from the daemon payload", len(res.Cues))
+	}
+	select {
+	case request := <-requests:
+		if request["path"] != tmpFile {
+			t.Fatalf("daemon path = %q, want %q", request["path"], tmpFile)
+		}
+		if request["language"] != "it" {
+			t.Fatalf("daemon language = %q, want the forced 'it'", request["language"])
+		}
+		if request["op"] != "transcribe" {
+			t.Fatalf("daemon op = %q, want transcribe", request["op"])
+		}
+	default:
+		t.Fatalf("the daemon never received a request")
+	}
+}
+
+// Fail-soft: a dead socket must cost nothing but a dial attempt, and the
+// subprocess bridge must still produce the transcript.
+func TestWhisperTranscriberAdapter_FallsBackWhenDaemonSocketMissing(t *testing.T) {
+	script := writeStubScript(t, `
+import json, sys
+print(json.dumps({"text": "fallback transcript", "detected_language": "en", "confidence": 0.9}))
+`)
+	adapter, err := NewWhisperTranscriberAdapter(WhisperTranscriberConfig{
+		PythonBin:    "python3",
+		ScriptPath:   script,
+		DaemonSocket: filepath.Join(t.TempDir(), "not-listening.sock"),
+	}, zap.NewNop())
+	if err != nil {
+		t.Fatalf("NewWhisperTranscriberAdapter: %v", err)
+	}
+
+	tmpFile := filepath.Join(t.TempDir(), "clip.mp4")
+	if err := os.WriteFile(tmpFile, []byte("fake"), 0o644); err != nil {
+		t.Fatalf("write tmp file: %v", err)
+	}
+
+	res, err := adapter.TranscribeAudioWithDetection(context.Background(), tmpFile)
+	if err != nil {
+		t.Fatalf("missing daemon must fall back to the bridge, got: %v", err)
+	}
+	if res.Text != "Fallback transcript" {
+		t.Fatalf("text = %q, want the subprocess transcript", res.Text)
+	}
+}
+
+func TestResolveWhisperDaemonSocket(t *testing.T) {
+	t.Run("off disables", func(t *testing.T) {
+		if got := resolveWhisperDaemonSocket("off"); got != "" {
+			t.Fatalf("resolveWhisperDaemonSocket(off) = %q, want empty", got)
+		}
+	})
+	t.Run("explicit path wins", func(t *testing.T) {
+		if got := resolveWhisperDaemonSocket("/tmp/x.sock"); got != "/tmp/x.sock" {
+			t.Fatalf("resolveWhisperDaemonSocket = %q, want /tmp/x.sock", got)
+		}
+	})
+	t.Run("default when unset", func(t *testing.T) {
+		t.Setenv(EnvWhisperDaemonSocket, "")
+		if got := resolveWhisperDaemonSocket(""); got != DefaultWhisperDaemonSocket {
+			t.Fatalf("resolveWhisperDaemonSocket = %q, want %q", got, DefaultWhisperDaemonSocket)
+		}
+	})
 }

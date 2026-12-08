@@ -16,6 +16,16 @@ func NewProcessRunnerAdapter() *ProcessRunnerAdapter {
 	return &ProcessRunnerAdapter{}
 }
 
+// maxYTDLPOutputBytes bounds ONE subprocess capture. The old 4 MB cap was
+// measured against a single video: `yt-dlp --dump-json` for a 45-minute video
+// is 4.5 MB, so the JSON was truncated mid-object and
+// /api/clips/info answered "metadata: parse yt-dlp dump-json: unexpected end of
+// JSON input" (JmUgSGAi1I8, 2026-12-08). Metadata JSON grows with the number
+// of formats and chapters, so the ceiling must clear a full-length video with
+// margin while still refusing a runaway process: 32 MB is ~7x the largest
+// observed payload.
+const maxYTDLPOutputBytes = 32 * 1024 * 1024
+
 // Run executes a subprocess and returns its stdout/stderr verbatim.
 // CombinedOutput=FALSE is the canonical behaviour: yt-dlp prints JSON
 // to stdout and diagnostics to stderr and the two MUST NOT mix.
@@ -23,7 +33,7 @@ func (a *ProcessRunnerAdapter) Run(ctx context.Context, name string, args []stri
 	opts := process.Options{
 		Timeout:        process.DefaultTimeout,
 		CombinedOutput: false,
-		MaxOutputBytes: 4 * 1024 * 1024, // 4MB cap to prevent OOM on runaway yt-dlp
+		MaxOutputBytes: maxYTDLPOutputBytes,
 	}
 	res, err := process.Run(ctx, name, args, opts)
 	if res == nil {

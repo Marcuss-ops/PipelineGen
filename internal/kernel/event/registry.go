@@ -40,6 +40,7 @@ func Canonical() []Identity {
 		{"JobCompleted", JobCompleted},
 		{"MetadataEnrichRequested", MetadataEnrichRequested},
 		{"ImageDriveDeliveryRequested", ImageDriveDeliveryRequested},
+		{"ClipDriveDeliveryRequested", ClipDriveDeliveryRequested},
 		{"ArtifactStagedV1", ArtifactStagedV1},
 
 		// Envelope schema versions.

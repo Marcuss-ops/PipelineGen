@@ -66,6 +66,19 @@ func CanonicalVideoEncoderArgs() []string {
 	}
 }
 
+// AssemblyVideoTimeBaseAccepted reports whether a 24 fps delivery stream may
+// carry this container time base. Two authorities are accepted: the delivery
+// grid (1/90000) and x264's container default (1/(fps*512) = 1/12288 at 24 fps).
+// The rule is one declaration because three layers ask it — the stock bitstream
+// probe, the final-job source census and the fragment certificate — and a lane
+// that accepts a third scale must accept it everywhere.
+func AssemblyVideoTimeBaseAccepted(num, den int) bool {
+	if num <= 0 || den <= 0 {
+		return false
+	}
+	return num == 1 && (den == CanonicalVideoTimescale || den == CanonicalFPSNum*512)
+}
+
 // IsCanonicalVideoEncoder reports whether a resolved encoder policy names the
 // canonical lane. Case and surrounding whitespace are ignored because the
 // policy crosses JSON and YAML boundaries; the quality is exact because the

@@ -632,15 +632,25 @@ func buildProcessYouTubeSegment(
 		SegmentPolicy: segmentPolicy,
 		Log:           log,
 	}
+	// Deferred Drive delivery (jobs.youtube_clip_delivery_mode): the use case
+	// commits a durable delivery intent instead of uploading before the
+	// commit. Config.Validate already rejected an unknown value, so anything
+	// but the explicit "deferred" token keeps the historical sync contract.
+	youtubeClipDeliveryMode, _ := config.NormalizeYouTubeClipDeliveryMode(cfg.Jobs.YouTubeClipDeliveryMode)
 	processSegMedia := youtube.ProcessSegmentMediaDeps{
-		DriveFolderMgr:    youtubePubAdapter,
-		TextTrackResolver: textTrackResolver,
-		FFProbe:           ytinfra.NewFFProbeAdapter(clipProcessor),
-		Stager:            youtubeSourceStager,
+		DriveFolderMgr:     youtubePubAdapter,
+		DeferDriveDelivery: youtubeClipDeliveryMode == config.YouTubeClipDeliveryDeferred,
+		TextTrackResolver:  textTrackResolver,
+		FFProbe:            ytinfra.NewFFProbeAdapter(clipProcessor),
+		Stager:             youtubeSourceStager,
 		// Sept 2026 single-pass cut contract: the CutModeResolver compares
 		// probed source facts against this canonical profile to decide
 		// copy-vs-render exactly once per segment.
 		CutProfile: mediaConfig.Profile,
+		// The commit-time assembly-ready probe derives ffprobe from this path,
+		// so the facts on the row are measured by the same toolchain the cut
+		// used rather than by whatever ffprobe happens to be on PATH.
+		FFmpegPath: cfg.External.FfmpegPath,
 	}
 	processSegMetadata := youtube.ProcessSegmentMetadataDeps{
 		// Phase 2.b atomic super-tx — LocalizedWriter is the SOLE commit

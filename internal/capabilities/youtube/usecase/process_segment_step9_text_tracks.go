@@ -120,6 +120,7 @@ func (u *ProcessYouTubeSegmentUseCase) commitLocalizedClip(
 	clipAsset youtubetypes.ClipAsset,
 	bundle *detail.ResolvedTextBundle,
 	metadataEnrichmentJSON string,
+	driveDeliveryJSON string,
 ) (string, int, bool, *ExtractionError) {
 	if u.metadata.LocalizedWriter == nil {
 		return "", 0, true, nil
@@ -172,6 +173,10 @@ func (u *ProcessYouTubeSegmentUseCase) commitLocalizedClip(
 		RequireAllLanguagesBeforeVideo: requireAllLanguages,
 		PreferredLanguages:             u.observability.PreferredLanguages,
 		MetadataEnrichmentJSON:         metadataEnrichmentJSON,
+		// Deferred Drive delivery: committed in the SAME tx as the clip row,
+		// so the archive obligation and the clip are one durable fact. Empty
+		// in sync mode (the bytes were already uploaded).
+		DriveDeliveryJSON: driveDeliveryJSON,
 	}
 
 	commitStarted := time.Now()

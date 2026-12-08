@@ -40,12 +40,17 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"sort"
 	"strings"
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/animreg"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
 	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/audio/voicelanguage"
+	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -69,6 +74,10 @@ type AssetPreflightFact struct {
 	DriveLink    string
 	HasLocalFile bool
 	HasDriveFile bool
+	// ObjectStoreSHA256 identifies a durable content-addressed copy. The
+	// final-job handoff performs a physical HEAD + size check before signing it.
+	ObjectStoreSHA256 string
+	HasObjectStore    bool
 	// VideoAssemblyReady is nil when bitstream facts were never measured. An
 	// empty slice means the source was measured and meets the copy-only profile.
 	VideoAssemblyReady *bool
@@ -208,6 +217,11 @@ type PreflightDeps struct {
 	Folders      StockFolderPreflightReader
 	Publishing   PublishingTargetPreflightReader
 	DriveFolders DriveSubfolderPreflightReader
+	Background   BackgroundAvailabilityReader
+	// VoiceForLanguage resolves the configured Edge voice for a language.
+	// nil leaves the voice/language check unverified (it is then enforced by
+	// the TTS runner gate, but the preflight cannot name the pair early).
+	VoiceForLanguage func(language string) string
 }
 
 // assetPreflightCheck is the per-clip JSON verdict.
@@ -302,6 +316,19 @@ type preflightReport struct {
 	// compiled plan is verified. It never turns a green contract into a plan
 	// verdict nor a plan verdict into a contract error.
 	FinalJob *finalJobPreflightSection `json:"final_job,omitempty"`
+
+	// AutomaticMotionsExcluded lists automatic-pool motions removed because
+	// the deployed Vulkan backend has no native node for them. Explicit pins
+	// are errors, never silently replaced.
+	AutomaticMotionsExcluded []string `json:"automatic_motions_excluded,omitempty"`
+
+	// RenderUnits counts the fixed sections that will enter ClipRender, so an
+	// operator can tell "4 intro clips" from "4 intro clips rendered".
+	RenderUnits map[string]int `json:"render_units,omitempty"`
+
+	// BackgroundResolved names the plate the selection policy would use, so
+	// the operator sees the choice before the render.
+	BackgroundResolved string `json:"background_resolved,omitempty"`
 }
 
 // PreflightRoute registers POST /preflight on the script router group.
@@ -356,6 +383,16 @@ func (h *HandlerGenerate) SetDriveSubfolderPreflight(reader DriveSubfolderPrefli
 	h.preflightDriveFolders = reader
 }
 
+// SetVoiceLanguagePreflight wires the configured voice lookup used by POST
+// /preflight to refuse a certified voice/language impossibility (Remy + it-IT
+// on Edge) before TTS spends attempts or produces French audio.
+func (h *HandlerGenerate) SetVoiceLanguagePreflight(voiceForLanguage func(language string) string) {
+	if h == nil {
+		return
+	}
+	h.voiceForLanguage = voiceForLanguage
+}
+
 // Preflight handles POST /api/script/preflight.
 func (h *HandlerGenerate) Preflight(c *gin.Context) {
 	// Same binding + validator as POST /generate: identical 400s, identical
@@ -386,6 +423,10 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 			"output.render.enabled=true renders scene assets only; set top-level final_job=true to request final MP4 composition and delivery")
 	}
 	collectPreflightTTSRate(env, &report)
+	h.collectPreflightVoiceLanguages(env, &report)
+	h.collectPreflightMotions(env, &report)
+	h.collectPreflightEditorialSlots(env, &report)
+	h.collectPreflightBackground(ctx, env, &report)
 	reqs := scriptpkg.CollectClipRequirements(env)
 	report.Clips = len(reqs)
 	h.collectPreflightAssets(ctx, reqs, &report)
@@ -445,6 +486,259 @@ func collectPreflightTTSRate(env *scriptpkg.GenerationEnvelopeV2, report *prefli
 	default:
 		report.EffectiveTTSRate = "mixed"
 		report.TTSRateSource = kernelaudio.TTSRateSourceExplicit
+	}
+}
+
+// BackgroundAvailabilityReader answers whether a selected plate can be
+// materialized (CAS bytes with the certified hash, or a reachable Drive
+// identity). A nil reader leaves the plate unverified, never green.
+type BackgroundAvailabilityReader interface {
+	BackgroundAvailable(ctx context.Context, assetID string) (bool, string, error)
+}
+
+// SetBackgroundPreflight wires the plate availability reader. A nil reader
+// keeps the route contract-only and reports the resolved plate as unverified.
+func (h *HandlerGenerate) SetBackgroundPreflight(reader BackgroundAvailabilityReader) {
+	if h == nil {
+		return
+	}
+	h.preflightBackground = reader
+}
+
+// collectPreflightBackground resolves the plate the SAME policy the builder
+// will use (seed + channel, explicit asset wins) and refuses an unavailable
+// one before TTS. mode=none and blur_source have no catalog plate to check.
+func (h *HandlerGenerate) collectPreflightBackground(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil {
+		return
+	}
+	policy := mediaregistry.DefaultEditingAssetsPolicy()
+	for index, item := range env.Items {
+		label := strings.TrimSpace(item.ID)
+		if label == "" {
+			label = fmt.Sprintf("items[%d]", index)
+		}
+		mode := ""
+		assetID := ""
+		if background := item.Output.Render.Background; background != nil {
+			mode = strings.ToLower(strings.TrimSpace(background.Mode))
+			assetID = strings.TrimSpace(background.AssetID)
+		}
+		if mode == "none" || mode == "blur_source" {
+			continue
+		}
+		if assetID == "" {
+			plate, err := policy.SelectBackgroundForChannel(item.MotionSeed, item.ChannelID)
+			if err != nil {
+				report.Errors = append(report.Errors, fmt.Sprintf("%s: BACKGROUND_PLATE_UNAVAILABLE: %v", label, err))
+				continue
+			}
+			assetID = plate.ID
+		}
+		if report.BackgroundResolved == "" {
+			report.BackgroundResolved = assetID
+		}
+		if h.preflightBackground == nil {
+			// The plate is still named (background_resolved), but without a
+			// reader this route cannot prove availability. No warning: every
+			// payload has a policy plate, and a per-job warning on all of them
+			// would be noise that hides the real ones.
+			continue
+		}
+		available, reason, err := h.preflightBackground.BackgroundAvailable(ctx, assetID)
+		if err != nil {
+			report.Unverified = true
+			report.Errors = append(report.Errors, fmt.Sprintf("%s: BACKGROUND_PLATE_UNAVAILABLE: %s: %v", label, assetID, err))
+			continue
+		}
+		if !available {
+			if reason == "" {
+				reason = "bytes non materializzabili"
+			}
+			report.Errors = append(report.Errors, fmt.Sprintf("%s: BACKGROUND_PLATE_UNAVAILABLE: %s: %s", label, assetID, reason))
+		}
+	}
+}
+
+// collectPreflightEditorialSlots validates media_plan.intro/post_segments
+// before the builder promotes them into fixed scenes. The promotion is the
+// only path that makes these clips visible to TTS, SFX and ClipRender; a
+// payload that cannot be promoted must fail here, not produce a master whose
+// intro is raw footage and whose coda shortened the scene.
+func (h *HandlerGenerate) collectPreflightEditorialSlots(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil {
+		return
+	}
+	introClips, postClips := 0, 0
+	for index, item := range env.Items {
+		label := strings.TrimSpace(item.ID)
+		if label == "" {
+			label = fmt.Sprintf("items[%d]", index)
+		}
+		if !env.FinalJob && (item.MediaPlan.Intro != nil || len(item.MediaPlan.PostSegments) > 0) {
+			report.Warnings = append(report.Warnings, fmt.Sprintf(
+				"%s: EDITORIAL_SLOTS_REQUIRE_FINAL_JOB: media_plan.intro/post_segments sono materializzati solo con final_job=true", label))
+		}
+		segments := make(map[string]struct{}, len(item.ScriptParams.Segments))
+		for _, segment := range item.ScriptParams.Segments {
+			if id := strings.TrimSpace(segment.ID); id != "" {
+				segments[id] = struct{}{}
+			}
+		}
+		if intro := item.MediaPlan.Intro; intro != nil {
+			if err := validateEditorialClips(label, "intro", intro.Clips); err != nil {
+				report.Errors = append(report.Errors, err.Error())
+			}
+			introClips += len(intro.Clips)
+			if item.Intro != nil && !sameClipSequence(item.Intro.ClipIDs, visualClipIDs(intro.Clips)) {
+				report.Errors = append(report.Errors, fmt.Sprintf(
+					"%s: INTRO_CONFLICT: intro envelope e media_plan.intro dichiarano clip diverse", label))
+			}
+		}
+		posts := make(map[string]struct{}, len(item.MediaPlan.PostSegments))
+		for i, post := range item.MediaPlan.PostSegments {
+			segmentID := strings.TrimSpace(post.SegmentID)
+			if segmentID == "" {
+				report.Errors = append(report.Errors, fmt.Sprintf("%s: POST_SEGMENT_UNKNOWN: post_segments[%d] senza segment_id", label, i))
+				continue
+			}
+			if _, duplicate := posts[segmentID]; duplicate {
+				report.Errors = append(report.Errors, fmt.Sprintf("%s: POST_SEGMENT_UNKNOWN: coda duplicata per %q", label, segmentID))
+			}
+			posts[segmentID] = struct{}{}
+			if _, ok := segments[segmentID]; !ok {
+				report.Errors = append(report.Errors, fmt.Sprintf("%s: POST_SEGMENT_UNKNOWN: %q non è in script_params.segments", label, segmentID))
+			}
+			if err := validateEditorialClips(label, "post_segments["+segmentID+"]", post.Clips); err != nil {
+				report.Errors = append(report.Errors, err.Error())
+			}
+			postClips += len(post.Clips)
+		}
+	}
+	if introClips+postClips > 0 {
+		report.RenderUnits = map[string]int{
+			"intro": introClips, "post": postClips, "scenes": len(env.Items),
+		}
+	}
+}
+
+func validateEditorialClips(label, section string, clips []mediadomain.VisualClip) error {
+	if len(clips) == 0 {
+		return fmt.Errorf("%s: %s: POST_SEGMENT_EMPTY/INTRO_CLIP_UNRESOLVED: nessuna clip dichiarata", label, section)
+	}
+	for i, clip := range clips {
+		if strings.TrimSpace(clip.AssetID) == "" || clip.DurationMs <= 0 || clip.StartMs < 0 {
+			return fmt.Errorf("%s: %s[%d]: asset_id, duration_ms positivo e start_ms non negativo sono obbligatori", label, section, i)
+		}
+	}
+	return nil
+}
+
+func visualClipIDs(clips []mediadomain.VisualClip) []string {
+	ids := make([]string, len(clips))
+	for i, clip := range clips {
+		ids[i] = strings.TrimSpace(clip.AssetID)
+	}
+	return ids
+}
+
+func sameClipSequence(a, b []string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if strings.TrimSpace(a[i]) != strings.TrimSpace(b[i]) {
+			return false
+		}
+	}
+	return true
+}
+
+// collectPreflightMotions refuses an explicit motion the Vulkan backend cannot
+// draw, and filters automatic pools instead of failing the whole payload. The
+// check runs before TTS/render so a deterministic capability error costs zero
+// attempts and never opens a GPU session.
+func (h *HandlerGenerate) collectPreflightMotions(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil {
+		return
+	}
+	for index, item := range env.Items {
+		label := strings.TrimSpace(item.ID)
+		if label == "" {
+			label = fmt.Sprintf("items[%d]", index)
+		}
+		// An explicit pin is the operator's choice: rejecting it is the only
+		// honest answer. The automatic pools below are filtered instead.
+		if motion := strings.TrimSpace(item.ShortPhraseMotion); motion != "" {
+			reportMotionUnsupported(report, label, motion)
+		}
+		for _, directive := range item.AnimationDirectives {
+			if motion := strings.TrimSpace(directive.MotionID); motion != "" {
+				reportMotionUnsupported(report, label, motion)
+			}
+		}
+		pools := []struct {
+			name    string
+			motions []string
+		}{
+			{"image_motions", item.ImageMotions},
+			{"image_with_text_motions", item.ImageWithTextMotions},
+			{"entity_image_motions", item.EntityImageMotions},
+			{"entity_caption_motions", item.EntityCaptionMotions},
+		}
+		for _, pool := range pools {
+			kept, excluded := animreg.FilterVulkanSupported(pool.motions)
+			for motion, reason := range excluded {
+				report.AutomaticMotionsExcluded = append(report.AutomaticMotionsExcluded, motion)
+				report.Warnings = append(report.Warnings, fmt.Sprintf(
+					"%s: %s: MOTION_VULKAN_UNSUPPORTED motion=%s (%s) rimossa dal pool automatico",
+					label, pool.name, motion, reason))
+			}
+			if len(pool.motions) > 0 && len(kept) == 0 {
+				report.Errors = append(report.Errors, fmt.Sprintf(
+					"%s: %s: MOTION_POOL_EMPTY: tutte le motion richieste non sono supportate da Vulkan", label, pool.name))
+			}
+		}
+	}
+	sort.Strings(report.AutomaticMotionsExcluded)
+}
+
+func reportMotionUnsupported(report *preflightReport, label, motion string) {
+	if reason, unsupported := animreg.VulkanUnsupported(motion); unsupported {
+		report.Errors = append(report.Errors, fmt.Sprintf(
+			"%s: MOTION_VULKAN_UNSUPPORTED motion=%s: %s", label, motion, reason))
+	}
+}
+
+// collectPreflightVoiceLanguages applies the same certification matrix as the
+// TTS runner. It runs once per item language with the configured voice; an
+// unsupported pair is a hard error, so the route answers 422 before any work.
+func (h *HandlerGenerate) collectPreflightVoiceLanguages(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if h == nil || h.voiceForLanguage == nil || env == nil || report == nil {
+		return
+	}
+	seen := make(map[string]struct{})
+	for index, item := range env.Items {
+		language := strings.TrimSpace(item.Language)
+		if language == "" {
+			continue
+		}
+		voice := strings.TrimSpace(h.voiceForLanguage(language))
+		if voice == "" {
+			continue
+		}
+		key := strings.ToLower(language) + "|" + strings.ToLower(voice)
+		if _, ok := seen[key]; ok {
+			continue
+		}
+		seen[key] = struct{}{}
+		if err := voicelanguage.Validate(language, voice); err != nil {
+			label := strings.TrimSpace(item.ID)
+			if label == "" {
+				label = fmt.Sprintf("items[%d]", index)
+			}
+			report.Errors = append(report.Errors, fmt.Sprintf("%s: %v", label, err))
+		}
 	}
 }
 
@@ -859,11 +1153,13 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 	// resolver expects; a Drive-only clip is a warning, not a pass and not a
 	// block.
 	reachProblems, reachWarnings := scriptpkg.ClipMediaProblems(scriptpkg.ClipMediaReachability{
-		ClipID:       req.ClipID,
-		LocalPath:    fact.LocalPath,
-		DriveLink:    fact.DriveLink,
-		HasLocalFile: fact.HasLocalFile,
-		HasDriveFile: fact.HasDriveFile,
+		ClipID:            req.ClipID,
+		LocalPath:         fact.LocalPath,
+		DriveLink:         fact.DriveLink,
+		HasLocalFile:      fact.HasLocalFile,
+		HasDriveFile:      fact.HasDriveFile,
+		ObjectStoreSHA256: fact.ObjectStoreSHA256,
+		HasObjectStore:    fact.HasObjectStore,
 	})
 	check.Problems = append(check.Problems, reachProblems...)
 	check.Warnings = append(check.Warnings, reachWarnings...)

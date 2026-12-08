@@ -15,6 +15,7 @@ package script
 // are looking at.
 
 import (
+	"encoding/hex"
 	"fmt"
 	"strings"
 )
@@ -30,6 +31,11 @@ type ClipMediaReachability struct {
 	DriveLink    string
 	HasLocalFile bool
 	HasDriveFile bool
+	// ObjectStoreSHA256 is the immutable content address of a durable object
+	// store location. The final-job publisher verifies its physical presence and
+	// byte size with HEAD before emitting the signed worker reference.
+	ObjectStoreSHA256 string
+	HasObjectStore    bool
 }
 
 // ClipMediaProblems returns the fatal reachability problems for one clip.
@@ -53,6 +59,9 @@ func ClipMediaProblems(f ClipMediaReachability) (problems, warnings []string) {
 	if strings.TrimSpace(f.DriveLink) != "" {
 		return nil, nil
 	}
+	if f.HasObjectStore && isSHA256(f.ObjectStoreSHA256) {
+		return nil, nil
+	}
 
 	var reason string
 	switch {
@@ -74,4 +83,13 @@ func ClipMediaProblems(f ClipMediaReachability) (problems, warnings []string) {
 			f.ClipID, reason))
 	}
 	return problems, warnings
+}
+
+func isSHA256(raw string) bool {
+	raw = strings.TrimSpace(raw)
+	if len(raw) != 64 {
+		return false
+	}
+	_, err := hex.DecodeString(raw)
+	return err == nil
 }

@@ -6,7 +6,11 @@ import (
 	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 )
 
-func TestFinalJobClipTailSplitsOverrun(t *testing.T) {
+// A one-frame overrun is the muxer's final hold, not a second placement.
+// Before 2026-12-08 this split into 120 + 1 frame and the tail started at
+// sourceOut-1 frame, which is off the 2s GOP grid: SegmentPreparer rejected it
+// with LOCAL_ENCODE_FORBIDDEN/off_gop_grid (r4aa).
+func TestFinalJobClipTailSingleFrameOverrunStaysOnePlacement(t *testing.T) {
 	const fpsNum, fpsDen = int64(24), int64(1)
 	endUS := kerneljob.FrameDurationUSAtFPS(121, fpsNum, fpsDen)
 	base := []FinalJobBaseSegment{{
@@ -21,16 +25,10 @@ func TestFinalJobClipTailSplitsOverrun(t *testing.T) {
 	if nextFrame != 121 {
 		t.Fatalf("next frame = %d, want 121", nextFrame)
 	}
-	if len(segments) != 2 {
-		t.Fatalf("segments = %d, want 2 (120-frame source + 1-frame clip tail)", len(segments))
+	if len(segments) != 1 {
+		t.Fatalf("segments = %d, want one placement (120-frame source + held final frame)", len(segments))
 	}
-	if segments[0].FrameCount != 120 || segments[0].SourceInUS != 0 || segments[0].SourceDurationUS != 5_000_000 {
-		t.Fatalf("full chunk = %+v, want 120 frames from the source start", segments[0])
-	}
-	if segments[1].FrameCount != 1 {
-		t.Fatalf("tail frames = %d, want 1", segments[1].FrameCount)
-	}
-	if got := segments[1].SourceInUS + segments[1].SourceDurationUS; got != 5_000_000 {
-		t.Fatalf("tail source extent = %d, want the clip source end 5000000", got)
+	if segments[0].FrameCount != 121 || segments[0].SourceInUS != 0 || segments[0].SourceDurationUS != 5_000_000 {
+		t.Fatalf("placement = %+v, want 121 output frames over the 5000000us source window", segments[0])
 	}
 }

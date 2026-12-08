@@ -402,3 +402,180 @@ func TestOverlayImageSFXPayloadValidation(t *testing.T) {
 		t.Fatalf("scene-less cue must be rejected, got %v", err)
 	}
 }
+
+// imageChainSFXTestPlan is a classic fused image chain: five photos, each
+// visible for one second, starting at 10s in the plan. The item-level window
+// spans the whole chain; only the segments identify the individual images.
+func imageChainSFXTestPlan() *capmodel.OverlayPlan {
+	segments := make([]any, 0, 5)
+	for index, assetID := range []string{"img-a", "img-b", "img-c", "img-d", "img-e"} {
+		segments = append(segments, map[string]any{
+			"kind":        "image",
+			"asset_id":    assetID,
+			"start_us":    float64(10_000_000 + index*1_000_000),
+			"duration_us": float64(1_000_000),
+		})
+	}
+	return &capmodel.OverlayPlan{
+		PlanID: "plan-image-chain-sfx", VideoID: "video",
+		Items: []capmodel.OverlayItem{{
+			ID: "chain-1", SceneID: "scene_1", Kind: capmodel.KindImageChain, TemplateID: capmodel.TemplateImageChain,
+			StartMs: 10_000, EndMs: 15_000,
+			Params: map[string]any{"chain_segments": segments},
+		}},
+	}
+}
+
+func TestOverlaySFXIntentsImageChainCuesEveryImage(t *testing.T) {
+	pool := []string{"chain_a", "chain_b", "chain_c", "chain_d", "chain_e"}
+	req := GenerateRequest{AudioConfig: AudioConfig{RandomSFXOnImageOverlay: true}}
+	intents, err := overlaySFXIntentsForPlan(req, imageChainSFXTestPlan(), pool)
+	if err != nil {
+		t.Fatalf("project image-chain SFX: %v", err)
+	}
+	if len(intents) != 5 {
+		t.Fatalf("intents = %+v, want one cue per chain image (5)", intents)
+	}
+	for index, intent := range intents {
+		wantStart := int64(10_000 + index*1_000)
+		if intent.AtMS != wantStart {
+			t.Errorf("intent %d starts at %dms, want the segment start %dms", index, intent.AtMS, wantStart)
+		}
+		if intent.DurationMS != overlaySFXCueDurationMS || intent.GainDB != overlaySFXCueGainDB {
+			t.Errorf("intent %d = %+v, want the natural cue length at the canonical gain", index, intent)
+		}
+		if !containsSFXTestString(pool, intent.AssetID) {
+			t.Errorf("intent %d asset %q is outside the indexed pool", index, intent.AssetID)
+		}
+	}
+	again, err := overlaySFXIntentsForPlan(req, imageChainSFXTestPlan(), pool)
+	if err != nil {
+		t.Fatalf("re-project image-chain SFX: %v", err)
+	}
+	for index := range intents {
+		if intents[index] != again[index] {
+			t.Fatalf("intent %d is not deterministic: %+v vs %+v", index, intents[index], again[index])
+		}
+	}
+}
+
+func TestOverlaySFXIntentsImageChainBindsEachPinToItsImage(t *testing.T) {
+	assetIDs := []string{"img-a", "img-b", "img-c", "img-d", "img-e"}
+	pins := make([]scriptpkg.OverlayImageAsset, 0, len(assetIDs))
+	for _, assetID := range assetIDs {
+		pins = append(pins, scriptpkg.OverlayImageAsset{
+			SceneID:     "scene_1",
+			AssetID:     assetID,
+			SoundEffect: &scriptpkg.OverlayImageSoundEffect{AssetID: "cue-" + assetID},
+		})
+	}
+	req := GenerateRequest{
+		OverlayImages: pins,
+		AudioConfig:   AudioConfig{OverlayGroupSFX: map[string]scriptpkg.GroupSFXPolicy{"default": {Mode: "none"}}},
+	}
+	intents, err := overlaySFXIntentsForPlan(req, imageChainSFXTestPlan(), nil)
+	if err != nil {
+		t.Fatalf("project pinned image-chain SFX: %v", err)
+	}
+	if len(intents) != len(assetIDs) {
+		t.Fatalf("intents = %+v, want one pinned cue per chain image", intents)
+	}
+	for index, intent := range intents {
+		if want := "cue-" + assetIDs[index]; intent.AssetID != want {
+			t.Errorf("intent %d asset = %q, want the pin of its own image %q", index, intent.AssetID, want)
+		}
+		if want := int64(10_000 + index*1_000); intent.AtMS != want {
+			t.Errorf("intent %d starts at %dms, want %dms", index, intent.AtMS, want)
+		}
+		if intent.DurationMS != overlaySFXCueDurationMS {
+			t.Errorf("intent %d duration = %dms, want the natural cue length inside the 1000ms window", index, intent.DurationMS)
+		}
+	}
+}
+
+func TestOverlayImageChainSFXReachesMasterAudioPlan(t *testing.T) {
+	duration := int64(300)
+	style := &scriptpkg.OverlayStyleSpec{
+		TransitionIn: &scriptpkg.OverlayTransitionSpec{
+			Preset: "fade_in", DurationFrames: 8,
+			SoundEffect: &scriptpkg.OverlayImageSoundEffect{AssetID: "chain-in", DurationMS: &duration},
+		},
+	}
+	req := GenerateRequest{
+		OverlayStyle: style,
+		AudioConfig:  AudioConfig{OverlayGroupSFX: map[string]scriptpkg.GroupSFXPolicy{"images": {Mode: "fixed", AssetID: "chain-hit"}}},
+	}
+	plan := imageChainSFXTestPlan()
+	timeline := capabilityaudio.CanonicalTimeline{
+		Version: capabilityaudio.TimelineVersion, DurationUS: 20_000_000,
+		Segments: []capabilityaudio.TimelineSegment{{ID: "scene_1", Index: 0, TimelineStartUS: 0, DurationUS: 20_000_000}},
+	}
+	compiled, err := capabilityaudio.Compile(timeline, capabilityaudio.DefaultAudioProfile())
+	if err != nil {
+		t.Fatalf("compile fixture plan: %v", err)
+	}
+	source := newFakeAudioAssetSource(nil)
+	for _, assetID := range []string{"chain-in", "chain-hit"} {
+		canonical := capabilityaudio.CanonicalAssetID(assetID)
+		source.assets[canonical] = capabilityaudio.ResolvedAudioAsset{AssetID: canonical, Path: "/p/" + assetID + ".m4a", DurationUS: 1_000_000}
+	}
+	runner := &Runner{audioAssetSource: source, log: zap.NewNop()}
+	extended, assets, err := runner.extendAudioPlanWithOverlaySFX(
+		context.Background(), "run", req, &GenerateResult{OverlayPlan: plan}, timeline, compiled, nil)
+	if err != nil {
+		t.Fatalf("extend master plan with chain cues: %v", err)
+	}
+	starts := []int64{}
+	for _, track := range extended.Tracks {
+		if track.Role != capabilityaudio.TrackSFX {
+			continue
+		}
+		for _, event := range track.Events {
+			starts = append(starts, event.TimelineStartUS)
+		}
+	}
+	// The transition-in cue owns the chain entrance, then one cue per image
+	// segment: the entry image is not doubled by the group lane.
+	wantStarts := []int64{10_000_000, 11_000_000, 12_000_000, 13_000_000, 14_000_000}
+	if len(starts) != len(wantStarts) {
+		t.Fatalf("sealed SFX starts = %v, want %v", starts, wantStarts)
+	}
+	for index, start := range starts {
+		if start != wantStarts[index] {
+			t.Errorf("sealed SFX %d starts at %dus, want %dus", index, start, wantStarts[index])
+		}
+	}
+	if len(assets) == 0 {
+		t.Fatal("the merged asset table must carry the chain cues")
+	}
+}
+
+// The planner may rewrite a segment's asset id (entity cards carry a display
+// key), so a pin whose image asset id is absent from the plan must still bind
+// in declaration order instead of failing the job.
+func TestOverlaySFXIntentsImageChainFallsBackToPinOrder(t *testing.T) {
+	pins := make([]scriptpkg.OverlayImageAsset, 0, 5)
+	for index := 0; index < 5; index++ {
+		pins = append(pins, scriptpkg.OverlayImageAsset{
+			SceneID:     "scene_1",
+			AssetID:     "pin-" + string(rune('a'+index)),
+			SoundEffect: &scriptpkg.OverlayImageSoundEffect{AssetID: "cue-" + string(rune('a'+index))},
+		})
+	}
+	req := GenerateRequest{
+		OverlayImages: pins,
+		AudioConfig:   AudioConfig{OverlayGroupSFX: map[string]scriptpkg.GroupSFXPolicy{"default": {Mode: "none"}}},
+	}
+	intents, err := overlaySFXIntentsForPlan(req, imageChainSFXTestPlan(), nil)
+	if err != nil {
+		t.Fatalf("project positional image-chain pins: %v", err)
+	}
+	if len(intents) != len(pins) {
+		t.Fatalf("intents = %+v, want one cue per chain image", intents)
+	}
+	for index, intent := range intents {
+		if want := "cue-" + string(rune('a'+index)); intent.AssetID != want {
+			t.Errorf("intent %d asset = %q, want the pin in declaration order %q", index, intent.AssetID, want)
+		}
+	}
+}

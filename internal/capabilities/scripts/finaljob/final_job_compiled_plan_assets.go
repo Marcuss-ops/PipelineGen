@@ -39,6 +39,25 @@ func AlignFinalJobCompiledPlanAssetIDs(rawPlan string, runtimeAssets []any) (str
 	return string(aligned), nil
 }
 
+// finalJobRefsAgree checks that two runtime references for one SHA describe the
+// same physical object. Only identity fields are compared: the placement window
+// (source_in/duration) is allowed to differ, because two cuts of one file are
+// two segments, not two assets.
+func finalJobRefsAgree(prior, next map[string]any) error {
+	for _, key := range []string{"size_bytes", "duration_us", "frame_count", "width", "height"} {
+		before, after := finalJobInt64(prior[key]), finalJobInt64(next[key])
+		if before > 0 && after > 0 && before != after {
+			return fmt.Errorf("conflicting physical metadata %s: %d vs %d", key, before, after)
+		}
+	}
+	if before := FinalJobStringValue(prior["kind"]); before != "" {
+		if after := FinalJobStringValue(next["kind"]); after != "" && !strings.EqualFold(before, after) {
+			return fmt.Errorf("conflicting kind %q vs %q", before, after)
+		}
+	}
+	return nil
+}
+
 // alignFinalJobCompiledPlanAssetIDs binds the runtime identities to the plan
 // IN MEMORY and mutates it: the caller serializes once, at the end of the
 // hand-off chain.
@@ -52,6 +71,20 @@ func alignFinalJobCompiledPlanAssetIDs(plan *FinalJobCompiledPlan, runtimeAssets
 		}
 		sha := strings.ToLower(strings.TrimSpace(FinalJobStringValue(ref["sha256"])))
 		if len(sha) == 64 {
+			// The same SHA can legitimately appear several times (two cuts of
+			// one source, a stock file reused by a post segment). Their PHYSICAL
+			// metadata must agree; a disagreement means a certificate is wrong
+			// and silently keeping the last writer made a valid window fail the
+			// Master's `exceeds saved file duration` check (r4ab).
+			if prior, exists := refs[sha]; exists {
+				if err := finalJobRefsAgree(prior, ref); err != nil {
+					return fmt.Errorf("final_job runtime asset %s: %w", sha, err)
+				}
+				if strings.EqualFold(FinalJobStringValue(ref["role"]), "stock") {
+					stockSHAs[sha] = struct{}{}
+				}
+				continue
+			}
 			refs[sha] = ref
 			if strings.EqualFold(FinalJobStringValue(ref["role"]), "stock") {
 				stockSHAs[sha] = struct{}{}

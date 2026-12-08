@@ -51,6 +51,17 @@ const OverlayRenderCacheKillSwitch = rendercacheinfo.KillSwitchEnv
 // pipeline binary (for example a new Chronon build on the render worker).
 const OverlayRenderCacheEpochEnv = "PIPELINEGEN_OVERLAY_CACHE_EPOCH"
 
+// OverlayRenderCacheBitstreamLaneEnv overrides the decoder-configuration lane
+// the cache is allowed to store and serve. Default is the canonical libx264
+// avcC; a deployment that produces another lane must set it explicitly, and
+// the value is part of the key so the two lanes can never alias.
+const OverlayRenderCacheBitstreamLaneEnv = "VELOX_OVERLAY_CACHE_BITSTREAM_LANE"
+
+// OverlayRenderCacheEncoderPolicyEnv is the hash of RenderingGen's encoder
+// policy (native_avcc_sha256 + profile), read from /health. Mixing it into the
+// epoch invalidates rows when the worker's policy changes.
+const OverlayRenderCacheEncoderPolicyEnv = "PIPELINEGEN_OVERLAY_CACHE_ENCODER_POLICY_SHA256"
+
 // OverlayRenderCacheKey and its methods are owned by the kernel renderqueue
 // package so the SQLite adapter implements the port without a capability import.
 type OverlayRenderCacheKey = renderqueue.OverlayRenderCacheKey
@@ -86,10 +97,32 @@ func OverlayRenderCacheEnabled() bool {
 // Chronon upgrades invisible to this binary remain the operator's lever (the
 // env var).
 func OverlayRenderCacheEpoch() string {
-	if epoch := strings.TrimSpace(os.Getenv(OverlayRenderCacheEpochEnv)); epoch != "" {
-		return epoch
+	epoch := strings.TrimSpace(os.Getenv(OverlayRenderCacheEpochEnv))
+	if epoch == "" {
+		epoch = overlayRenderCacheEpochFromIdentity(buildinfo.Current())
 	}
-	return overlayRenderCacheEpochFromIdentity(buildinfo.Current())
+	if policy := strings.ToLower(strings.TrimSpace(os.Getenv(OverlayRenderCacheEncoderPolicyEnv))); policy != "" {
+		return epoch + "+enc:" + policy
+	}
+	return epoch
+}
+
+// OverlayRenderCacheBitstreamLane is the only decoder configuration this cache
+// may store or serve. A malformed override is ignored rather than allowed to
+// poison the index with an unverifiable lane.
+func OverlayRenderCacheBitstreamLane() string {
+	lane := strings.ToLower(strings.TrimSpace(os.Getenv(OverlayRenderCacheBitstreamLaneEnv)))
+	if len(lane) == 64 && digest.IsCanonicalSHA256(lane) {
+		return lane
+	}
+	return kernelmedia.CanonicalVideoExtradataSHA256
+}
+
+func overlayArtifactMatchesLane(artifact *contract.RenderArtifact, lane string) bool {
+	if artifact == nil || len(strings.TrimSpace(lane)) != 64 {
+		return false
+	}
+	return strings.EqualFold(strings.TrimSpace(artifact.ExtradataSHA256), strings.TrimSpace(lane))
 }
 
 // overlayRenderCacheEpochFromIdentity is the pure half of
@@ -289,7 +322,10 @@ func overlayPlanRenderContextDigest(plan capmodel.OverlayPlan) string {
 		// params instead of the right-anchored preset, maps hold 2 s and entity
 		// cards are capped at 5 s. Rows written with the old pixels must not be
 		// reused.
-		CacheVersion:    14,
+		// 15 requires the certified avcC identity on every stored artifact:
+		// before it, a row could be served to a copy-only lane whose decoder
+		// configuration it did not match (fee628… vs 7201ce…).
+		CacheVersion:    15,
 		SchemaVersion:   strings.TrimSpace(plan.SchemaVersion),
 		Renderer:        renderer,
 		Width:           plan.Width,
@@ -301,7 +337,7 @@ func overlayPlanRenderContextDigest(plan capmodel.OverlayPlan) string {
 		EntitySeed:      strings.TrimSpace(plan.EntityVariationSeed),
 		MediaContract:   strings.TrimSpace(plan.MediaContract),
 		OutputProfileID: strings.TrimSpace(plan.OutputProfileID),
-		BitstreamLane:   kernelmedia.CanonicalVideoExtradataSHA256,
+		BitstreamLane:   OverlayRenderCacheBitstreamLane(),
 		Background:      overlayCacheBackground(plan.Background),
 	}
 	if plan.Source != nil {
@@ -510,6 +546,12 @@ func (e *QueueRenderEnqueuer) lookupOverlayRenderCacheTimed(ctx context.Context,
 		e.invalidateOverlayRenderCache(ctx, key, "cached locator failed certification")
 		return nil, false, timing
 	}
+	if !overlayArtifactMatchesLane(artifact, OverlayRenderCacheBitstreamLane()) {
+		timing.outcome = "invalid"
+		observability.OverlayRenderCacheTotal.WithLabelValues("invalid").Inc()
+		e.invalidateOverlayRenderCache(ctx, key, "cached extradata lane mismatch")
+		return nil, false, timing
+	}
 	if e.renderCacheProber != nil {
 		probeStarted := time.Now()
 		present, probeErr := e.renderCacheProber.Present(ctx, *artifact)
@@ -538,6 +580,10 @@ func (e *QueueRenderEnqueuer) storeOverlayRenderCacheTimed(ctx context.Context, 
 	started := time.Now()
 	if e == nil || e.renderCache == nil || !OverlayRenderCacheEnabled() || !validCachedOverlayArtifact(artifact) {
 		return time.Since(started), "skipped"
+	}
+	if !overlayArtifactMatchesLane(artifact, OverlayRenderCacheBitstreamLane()) {
+		observability.OverlayRenderCacheTotal.WithLabelValues("store_lane_mismatch").Inc()
+		return time.Since(started), "skipped_lane_mismatch"
 	}
 	if err := e.renderCache.Store(ctx, key, *artifact); err != nil {
 		observability.OverlayRenderCacheTotal.WithLabelValues("store_error").Inc()

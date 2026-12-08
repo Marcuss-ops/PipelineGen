@@ -164,7 +164,7 @@ func (h *Handler) enqueueBatchSequence(ctx context.Context, f *batchFanout, seq 
 		Type:          TypeClipRender,
 		CorrelationID: f.batchID + ":sequence:" + sequenceFP,
 		Payload:       sequenceRequest,
-		Scheduling:    &job.SchedulingDescriptor{JobType: TypeClipRender, ResourceClass: SchedulingResourceClass, ExecutionLane: ExecutionLaneSubmit},
+		Scheduling:    &job.SchedulingDescriptor{JobType: TypeClipRender, ResourceClass: SchedulingResourceClass, ExecutionLane: ExecutionLaneSequence},
 	})
 	if err != nil {
 		h.log.Error("clip.render batch sequence enqueue failed",

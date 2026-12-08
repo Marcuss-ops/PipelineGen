@@ -160,6 +160,12 @@ type BackgroundMusicIntent struct {
 const (
 	DefaultClipStartSFXDurationMS int64   = 250
 	DefaultClipStartSFXGainDB     float64 = -6
+	// DefaultClipStartSFXSourceInMS is the attack-skip applied to a generated
+	// clip-start whoosh bounded to the 250 ms default window. The bound whoosh
+	// samples carry roughly 300 ms of lead-in, so a window taken from the
+	// sample start plays silence; skipping 280 ms — the same trim the overlay
+	// transition cues use — lands the transient inside the window.
+	DefaultClipStartSFXSourceInMS int64 = 280
 	// MaxEntranceSFXDurationMS caps every entrance cue — clip start, overlay
 	// entrance/exit and overlay-group cue. An entrance accent is a short hit
 	// on the cut, not a bed: a longer tail would run under the spoken line and

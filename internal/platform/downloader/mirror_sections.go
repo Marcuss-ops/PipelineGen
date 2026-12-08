@@ -167,6 +167,22 @@ func ffmpegPath() string {
 	return "ffmpeg"
 }
 
+// ffprobePath resolves the ffprobe used to certify a local cut's avcC. When
+// ffmpeg is configured by absolute path, its sibling ffprobe is preferred (the
+// two binaries of one build share demuxers/parsers), but only if that file
+// actually exists: a sibling miss must degrade to PATH instead of failing the
+// probe — a failed probe silently sends every window of the video back to the
+// slow per-section network path.
+func ffprobePath(ffmpeg string) string {
+	if strings.ContainsRune(ffmpeg, filepath.Separator) {
+		sibling := filepath.Join(filepath.Dir(ffmpeg), "ffprobe")
+		if info, err := os.Stat(sibling); err == nil && !info.IsDir() {
+			return sibling
+		}
+	}
+	return "ffprobe"
+}
+
 // EnvNVENCPreset is the operator knob for the NVENC speed/quality tradeoff
 // on local section cuts (PIPELINEGEN_YTDLP_NVENC_PRESET). NVENC presets run
 // p1 (fastest) .. p7 (slowest/best); p1 is the default because a section cut
@@ -303,11 +319,7 @@ func (d *YTDLPDownloader) cutSectionLocal(ctx context.Context, srcPath, destPath
 		_ = os.Remove(destPath)
 		return verifyErr
 	}
-	probePath := "ffprobe"
-	if strings.ContainsRune(ff, filepath.Separator) {
-		probePath = filepath.Join(filepath.Dir(ff), "ffprobe")
-	}
-	probe, err := d.runner.Run(ctx, probePath, []string{"-v", "error", "-select_streams", "v:0", "-show_streams", "-show_data_hash", "sha256", "-of", "json", destPath}, process.Options{Timeout: time.Minute, CombinedOutput: false})
+	probe, err := d.runner.Run(ctx, ffprobePath(ff), []string{"-v", "error", "-select_streams", "v:0", "-show_streams", "-show_data_hash", "sha256", "-of", "json", destPath}, process.Options{Timeout: time.Minute, CombinedOutput: false})
 	if err != nil {
 		_ = os.Remove(destPath)
 		return fmt.Errorf("probe canonical section output: %w", err)
@@ -334,11 +346,25 @@ func (d *YTDLPDownloader) cutSectionLocal(ctx context.Context, srcPath, destPath
 }
 
 // fullSourceMirrorAllowed gates the full-source section mirror. A single-block
-// video is already one sectioned yt-dlp call; downloading the full source to
-// cut that one window locally is a pessimization. 0 is the legacy "caller did
-// not declare a block count" value and keeps the historical mirror behavior.
-func fullSourceMirrorAllowed(videoBlockCount int) bool {
-	return videoBlockCount != 1
+// video is already one sectioned yt-dlp call, so fetching its full source to
+// cut that one window locally is a pessimization — unless the entry is already
+// warm (warmEntry): then the source costs no network at all and cutting
+// locally still removes the yt-dlp-side re-encode, which is exactly what a
+// repeated single-window job (a re-run, a one-clip batch) pays today.
+// 0 is the legacy "caller did not declare a block count" value and keeps the
+// historical mirror behavior.
+func fullSourceMirrorAllowed(videoBlockCount int, warmEntry bool) bool {
+	if videoBlockCount == 1 {
+		return warmEntry
+	}
+	return true
+}
+
+// mirrorFullSourceWarmAt reports whether key already has a usable full-source
+// entry, i.e. whether a single-block request can be served with zero network.
+func mirrorFullSourceWarmAt(root, key string) bool {
+	_, warm := mirrorFullSourceEntry(root, key)
+	return warm
 }
 
 // tryDownloadSectionsViaMirror serves every requested section from the
@@ -349,11 +375,19 @@ func (d *YTDLPDownloader) tryDownloadSectionsViaMirror(ctx context.Context, req 
 	if !mirrorSectionsEnabled() || req == nil || len(req.DownloadSections) == 0 || len(destPaths) != len(req.DownloadSections) {
 		return false, nil
 	}
-	if !fullSourceMirrorAllowed(req.VideoBlockCount) {
-		return false, nil
-	}
 	videoID := youtubeVideoID(req.URL)
 	if videoID == "" {
+		return false, nil
+	}
+	mergeFormat := req.MergeFormat
+	if mergeFormat == "" {
+		mergeFormat = "mp4"
+	}
+	warm := false
+	if root, ok := d.mirrorRoot(); ok {
+		warm = mirrorFullSourceWarmAt(root, mirrorKey(videoID, d.fullSourceFormatSignature(req.Format, mergeFormat)))
+	}
+	if !fullSourceMirrorAllowed(req.VideoBlockCount, warm) {
 		return false, nil
 	}
 	ranges := make([]sectionRange, len(req.DownloadSections))
@@ -363,10 +397,6 @@ func (d *YTDLPDownloader) tryDownloadSectionsViaMirror(ctx context.Context, req 
 			return false, nil
 		}
 		ranges[i] = r
-	}
-	mergeFormat := req.MergeFormat
-	if mergeFormat == "" {
-		mergeFormat = "mp4"
 	}
 	src, err := d.ensureFullSourceCached(ctx, req.URL, videoID, req.Format, mergeFormat, req.UseCookies, d.effectiveDownloadTimeout(req.Timeout))
 	if err != nil {
@@ -392,20 +422,9 @@ func (d *YTDLPDownloader) sourceWindowsViaMirror(ctx context.Context, req *Downl
 	if req == nil || len(req.DownloadSections) == 0 || !mirrorSectionsEnabled() {
 		return nil, false
 	}
-	if !fullSourceMirrorAllowed(req.VideoBlockCount) {
-		return nil, false
-	}
 	videoID := youtubeVideoID(req.URL)
 	if videoID == "" {
 		return nil, false
-	}
-	ranges := make([]sectionRange, len(req.DownloadSections))
-	for i, section := range req.DownloadSections {
-		r, ok := parseSectionRange(section)
-		if !ok {
-			return nil, false
-		}
-		ranges[i] = r
 	}
 	mergeFormat := req.MergeFormat
 	if mergeFormat == "" {
@@ -416,6 +435,17 @@ func (d *YTDLPDownloader) sourceWindowsViaMirror(ctx context.Context, req *Downl
 		return nil, false
 	}
 	key := mirrorKey(videoID, d.fullSourceFormatSignature(req.Format, mergeFormat))
+	if !fullSourceMirrorAllowed(req.VideoBlockCount, mirrorFullSourceWarmAt(root, key)) {
+		return nil, false
+	}
+	ranges := make([]sectionRange, len(req.DownloadSections))
+	for i, section := range req.DownloadSections {
+		r, ok := parseSectionRange(section)
+		if !ok {
+			return nil, false
+		}
+		ranges[i] = r
+	}
 	source, err := d.ensureFullSourceCached(ctx, req.URL, videoID, req.Format, mergeFormat, req.UseCookies, d.effectiveDownloadTimeout(req.Timeout))
 	if err != nil {
 		log.Printf("downloader: mirror source-window unavailable for %s (%v); using section path", videoID, err)

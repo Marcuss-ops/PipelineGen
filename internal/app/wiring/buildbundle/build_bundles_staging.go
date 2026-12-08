@@ -165,16 +165,28 @@ func WireAcquisitionStager(cfg *config.Config, log *zap.Logger, fetch infacq.Fet
 	return stager, nil
 }
 
-// buildYouTubeSourceStager wires the sections-only acquisition SourceStager
-// used by the YouTube fanout: the fetcher downloads ONE contiguous block with
-// a single yt-dlp --download-sections call (and a single cookie-authenticated
-// invocation) instead of the whole source. Fail-soft by design: a staging
-// error only logs — the fanout keeps the per-segment yt-dlp path (backwards
-// compatible).
+// buildYouTubeSourceStager wires the acquisition SourceStager used by the
+// YouTube fanout. Two outcomes are possible for one block:
+//
+//   - the full-source mirror serves it: the staged file is the COMPLETE source
+//     plus a certified absolute window, so the acquisition layer reports a
+//     SourceWindow and the fan-out cuts every segment once, at its absolute
+//     second, straight from the raw source. No intermediate encode exists.
+//   - otherwise (mirror off/cold-fail/one-block video): ONE contiguous block is
+//     downloaded with a single yt-dlp --download-sections call, and the
+//     SourceWindow stays nil so consumers keep block-relative offsets.
+//
+// The window is the ONLY thing that tells a consumer which timeline the staged
+// bytes are on; that is why it is forwarded instead of swallowed (2026-12-08:
+// this closure used to call Download and drop onFetchResult, so YouTube was
+// structurally unable to take the single-pass path StockPipeline already used).
+//
+// Fail-soft by design: a staging error only logs — the fanout keeps the
+// per-segment yt-dlp path (backwards compatible).
 func buildYouTubeSourceStager(cfg *config.Config, log *zap.Logger) appacq.SourceStager {
 	var youtubeSourceStager appacq.SourceStager
 	ytdlpDL := downloader.NewYTDLP(cfg)
-	fetch := func(ctx context.Context, req appacq.PrepareRequest, dstPath string, _ func(infacq.FetchResult)) error {
+	fetch := func(ctx context.Context, req appacq.PrepareRequest, dstPath string, onFetchResult func(infacq.FetchResult)) error {
 		dlReq := &downloader.DownloadRequest{
 			URL:             req.Source.URL,
 			OutputPath:      dstPath + ".%(ext)s",
@@ -190,8 +202,13 @@ func buildYouTubeSourceStager(cfg *config.Config, log *zap.Logger) appacq.Source
 		if req.Source.DownloadSection != "" {
 			dlReq.DownloadSections = []string{req.Source.DownloadSection}
 			dlReq.ForceKeyframes = req.Source.ForceKeyframes
+			// Ask the downloader for the certified source window: a mirror hit
+			// then returns the WHOLE raw source (no block re-encode) and the
+			// window that says which absolute seconds were requested.
+			dlReq.ReturnSourceWindows = true
 		}
-		if err := ytdlpDL.Download(ctx, dlReq); err != nil {
+		sourceWindow, err := ytdlpDL.DownloadWithSourceWindow(ctx, dlReq)
+		if err != nil {
 			return err
 		}
 		tmpl := dstPath + ".%(ext)s"
@@ -203,6 +220,9 @@ func buildYouTubeSourceStager(cfg *config.Config, log *zap.Logger) appacq.Source
 			if err := os.Rename(resolved, dstPath); err != nil {
 				return err
 			}
+		}
+		if sourceWindow != nil && onFetchResult != nil {
+			onFetchResult(infacq.FetchResult{SHA256: sourceWindow.AssetSHA256, SourceWindow: sourceWindow})
 		}
 		return nil
 	}

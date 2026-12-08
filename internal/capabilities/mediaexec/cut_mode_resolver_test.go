@@ -2,6 +2,8 @@ package mediaexec
 
 import (
 	"testing"
+
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
 // canonicalTarget is the frozen assembly-contract target the resolver
@@ -25,6 +27,10 @@ func TestResolveCutMode_CopyEligibleCanonicalSource(t *testing.T) {
 			AudioCodec:  "aac",
 			SampleRate:  target.SampleRate,
 			Channels:    target.Channels,
+			// Copy eligibility compares the DECODER CONFIGURATION, not just
+			// codec/geometry: a source with another avcC would make the cut
+			// stream-copy parameter sets the assembly does not certify.
+			VideoExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
 		},
 		Target:         target,
 		StartSec:       10,
@@ -43,12 +49,13 @@ func TestResolveCutMode_CopyWhenAudioDropped(t *testing.T) {
 	// alone is enough to stream-copy.
 	got := ResolveCutMode(CutEligibilityInput{
 		Source: MediaFacts{
-			VideoCodec:  "h264",
-			PixelFormat: "yuv420p",
-			Width:       target.Width,
-			Height:      target.Height,
-			FPSNum:      target.FPSNum,
-			FPSDen:      target.FPSDen,
+			VideoCodec:           "h264",
+			PixelFormat:          "yuv420p",
+			VideoExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+			Width:                target.Width,
+			Height:               target.Height,
+			FPSNum:               target.FPSNum,
+			FPSDen:               target.FPSDen,
 		},
 		Target:         target,
 		StartSec:       0,
@@ -233,16 +240,17 @@ func TestResolveCutMode_ZeroTargetDefaultsToFrozenContract(t *testing.T) {
 	// producing a deterministic (not panicking) decision.
 	got := ResolveCutMode(CutEligibilityInput{
 		Source: MediaFacts{
-			VideoCodec:  "h264",
-			PixelFormat: "yuv420p",
-			Width:       1920,
-			Height:      1080,
-			FPSNum:      24,
-			FPSDen:      1,
-			HasAudio:    true,
-			AudioCodec:  "aac",
-			SampleRate:  48000,
-			Channels:    2,
+			VideoCodec:           "h264",
+			PixelFormat:          "yuv420p",
+			VideoExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+			Width:                1920,
+			Height:               1080,
+			FPSNum:               24,
+			FPSDen:               1,
+			HasAudio:             true,
+			AudioCodec:           "aac",
+			SampleRate:           48000,
+			Channels:             2,
 		},
 		StartSec: 0, EndSec: 4, KeepAudio: true, StreamCopySafe: true,
 	})

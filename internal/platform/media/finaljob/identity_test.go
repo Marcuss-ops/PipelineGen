@@ -18,6 +18,7 @@ func TestFinalJobCertificateIsRelativeToTheHandoffIdentity(t *testing.T) {
 	probe := finalJobFragmentProbe{
 		streamOK:        true,
 		extradataSHA256: native,
+		videoStreams:    1,
 		startAtZero:     true,
 		durationUS:      kernelmedia.FrameDurationUS(96),
 		keyframeAt:      map[int64]bool{0: true, 48: true},

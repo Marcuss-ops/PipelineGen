@@ -71,11 +71,7 @@ func (r *Runner) extendAudioPlanWithOverlaySFX(
 				zap.Int64("master_duration_us", timeline.DurationUS))
 			continue
 		}
-		durationUS := intent.DurationMS * 1000
-		if remaining := timeline.DurationUS - startUS; durationUS > remaining {
-			durationUS = remaining
-		}
-		if durationUS <= 0 {
+		if intent.DurationMS <= 0 {
 			continue
 		}
 		publicID := strings.TrimSpace(intent.AssetID)
@@ -97,20 +93,57 @@ func (r *Runner) extendAudioPlanWithOverlaySFX(
 			}
 			resolvedByID[publicID] = struct{}{}
 		}
-		if natural := naturalDurationUS[publicID]; natural > 0 && durationUS > natural {
-			durationUS = natural
+		layer, err := overlaySFXLayer(intent, naturalDurationUS[publicID], timeline.DurationUS-startUS)
+		if err != nil {
+			return plan, assets, err
 		}
-		layers = append(layers, capabilityaudio.AudioLayer{
-			AssetID:         publicID,
-			TimelineStartUS: startUS,
-			DurationUS:      durationUS,
-			GainDB:          intent.GainDB,
-		})
+		layers = append(layers, layer)
 	}
 	if err := plan.AppendSFXLayers(timeline, layers); err != nil {
 		return plan, assets, err
 	}
 	return plan, merged, nil
+}
+
+// overlaySFXLayer projects one resolved cue onto the master plan. The declared
+// source trim is honoured instead of dropped (an asset with a slow attack is
+// skipped, not played and truncated), and the window is clamped to the
+// remaining timeline and to the resolved file, so a cue can never read past the
+// end of its own source.
+func overlaySFXLayer(intent scriptpkg.SoundEffectIntent, naturalDurationUS, timelineRemainingUS int64) (capabilityaudio.AudioLayer, error) {
+	startUS := intent.AtMS * 1000
+	if startUS < 0 {
+		return capabilityaudio.AudioLayer{}, fmt.Errorf("overlay SFX %q: cue at %dms is before the timeline start", intent.AssetID, intent.AtMS)
+	}
+	if timelineRemainingUS <= 0 {
+		return capabilityaudio.AudioLayer{}, fmt.Errorf("overlay SFX %q: cue at %dms has no remaining timeline", intent.AssetID, intent.AtMS)
+	}
+	sourceInUS := intent.SourceInMS * 1000
+	if sourceInUS < 0 {
+		return capabilityaudio.AudioLayer{}, fmt.Errorf("overlay SFX %q: source_in_ms must be >= 0", intent.AssetID)
+	}
+	durationUS := intent.DurationMS * 1000
+	if durationUS > timelineRemainingUS {
+		durationUS = timelineRemainingUS
+	}
+	if naturalDurationUS > 0 {
+		if sourceInUS >= naturalDurationUS {
+			return capabilityaudio.AudioLayer{}, fmt.Errorf("overlay SFX %q: source_in_ms %d is past the resolved %dus source", intent.AssetID, intent.SourceInMS, naturalDurationUS)
+		}
+		if remaining := naturalDurationUS - sourceInUS; durationUS > remaining {
+			durationUS = remaining
+		}
+	}
+	if durationUS <= 0 {
+		return capabilityaudio.AudioLayer{}, fmt.Errorf("overlay SFX %q: cue has no positive duration", intent.AssetID)
+	}
+	return capabilityaudio.AudioLayer{
+		AssetID:         strings.TrimSpace(intent.AssetID),
+		TimelineStartUS: startUS,
+		DurationUS:      durationUS,
+		SourceInUS:      sourceInUS,
+		GainDB:          intent.GainDB,
+	}, nil
 }
 
 // soundEffectPools resolves the indexed one-shots ONCE per run and returns

@@ -6,6 +6,7 @@ import (
 
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -15,7 +16,9 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	"github.com/Marcuss-ops/PipelineGen/pkg/textutil"
 	"go.uber.org/zap"
 )
@@ -131,6 +134,65 @@ func (p *ClipRenderPublisher) publishPhase(phase, runID string, fields ...zap.Fi
 		zap.String("run_id", runID),
 	}, fields...)
 	p.log.Debug("clip.render.publish.phase", all...)
+}
+
+// clipRenderAssemblyMetadata records the output certificate checked by
+// worker_completion before publication. The marker names the RenderingGen
+// contract boundary explicitly; it does not claim these facts came from
+// ffprobe.
+func clipRenderAssemblyMetadata(in cliprender.RenderPublishInput) map[string]any {
+	if in.Contract == nil || in.Outcome == nil || !in.Contract.AssemblyReady ||
+		in.Contract.ID != kernelmedia.AssemblyMediaContractID ||
+		in.Contract.VideoExtradataSHA256 != kernelmedia.CanonicalVideoExtradataSHA256 {
+		return nil
+	}
+	probe, err := cliprender.OutputProbeFromCertified(in.Outcome)
+	if err != nil || cliprender.ValidateContract(in.Contract, probe) != nil {
+		return nil
+	}
+	certified := cliprender.RenderOutcomeFacts(in.Outcome)
+	if certified == nil || !in.Outcome.CopyEligible || !in.Outcome.FirstFrameKeyframe || !in.Outcome.ClosedGOP {
+		return nil
+	}
+	c := in.Contract
+	facts := assemblyready.VideoFacts{
+		Codec:              c.VideoCodec,
+		Profile:            c.VideoProfile,
+		Width:              c.Width,
+		Height:             c.Height,
+		PixelFormat:        c.PixelFormat,
+		FPSNum:             c.FPS.Num,
+		FPSDen:             c.FPS.Den,
+		SARNum:             c.SAR.Num,
+		SARDen:             c.SAR.Den,
+		TimeBaseNum:        c.VideoTimeBase.Num,
+		TimeBaseDen:        c.VideoTimeBase.Den,
+		ColorRange:         c.ColorRange,
+		ColorSpace:         c.ColorSpace,
+		ColorTransfer:      c.ColorTransfer,
+		ColorPrimaries:     c.ColorPrimaries,
+		FieldOrder:         c.FieldOrder,
+		ExtradataSHA256:    c.VideoExtradataSHA256,
+		GOPFrames:          c.KeyframeInterval,
+		GOPAligned:         certified.KeyframeInterval == c.KeyframeInterval && c.KeyframeInterval == kernelmedia.CanonicalVideoGOP,
+		FirstFrameKeyframe: in.Outcome.FirstFrameKeyframe,
+		ClosedGOP:          in.Outcome.ClosedGOP && c.ClosedGOP,
+	}
+	if level, parseErr := strconv.ParseFloat(c.VideoLevel, 64); parseErr == nil {
+		facts.Level = int(level * 10)
+	}
+	if c.BFrames == 0 && facts.ClosedGOP {
+		facts.HasBFrames = 0
+	} else if c.BFrames > 0 {
+		facts.HasBFrames = c.BFrames
+	}
+	metadata := make(map[string]any, len(facts.Metadata())+2)
+	for key, value := range facts.Metadata() {
+		metadata[key] = value
+	}
+	metadata[assemblyready.MetaVideoProbe] = "clip.render.output_contract"
+	metadata["video_contract_id"] = c.ID
+	return metadata
 }
 
 // publishMetrics tracks the wall-clock duration of each publish phase.
@@ -400,6 +462,13 @@ func (p *ClipRenderPublisher) publishAsyncDrive(
 		// row is the durable secondary copy used by the content route.
 		locations = append(locations, objectStorageLocation(in, contentHash, size, false))
 	}
+	metadataExtra := map[string]any{
+		"source_asset_id": in.SourceAssetID, "plan_run_id": in.RunID,
+		"delivery_status": "pending", "drive_folder_id": in.DriveFolderID,
+	}
+	for key, value := range clipRenderAssemblyMetadata(in) {
+		metadataExtra[key] = value
+	}
 	commitRequest := persistence.AssetCommitRequest{
 		AssetID: assetID, Source: "clip.render", Name: driveFilename, Locations: locations,
 		// The derived asset MUST carry a search_text: the index worker reads it
@@ -414,10 +483,7 @@ func (p *ClipRenderPublisher) publishAsyncDrive(
 		AssetVersion: contentHash, Rendition: "rendered", Title: driveFilename,
 		SourceProvider: "pipelinegen", Taxonomy: taxonomy,
 		Metadata: persistence.TypedMetadata{Title: driveFilename, Origin: "clip.render", SourceVersion: contentHash,
-			PublishAction: "clip.render", SizeBytes: size, Extra: map[string]any{
-				"source_asset_id": in.SourceAssetID, "plan_run_id": in.RunID,
-				"delivery_status": "pending", "drive_folder_id": in.DriveFolderID,
-			}},
+			PublishAction: "clip.render", SizeBytes: size, Extra: metadataExtra},
 		EmitIndexEvent: true,
 		AdditionalOutboxEvents: []persistence.OutboxEvent{{
 			EventType:   cliprender.EventClipRenderDriveDeliveryRequested,
@@ -487,6 +553,13 @@ func (p *ClipRenderPublisher) publishObjectStore(
 		return nil, fmt.Errorf("resolve rendered taxonomy: %w", err)
 	}
 	contentURL := clipContentURL(assetID)
+	metadataExtra := map[string]any{
+		"source_asset_id": in.SourceAssetID, "plan_run_id": in.RunID,
+		"delivery_status": "not_required", "content_url": contentURL,
+	}
+	for key, value := range clipRenderAssemblyMetadata(in) {
+		metadataExtra[key] = value
+	}
 	commitRequest := persistence.AssetCommitRequest{
 		AssetID: assetID, Source: "clip.render", Name: driveFilename,
 		SearchText: clipSearchText(in.SourceTitle, in.Transcript),
@@ -497,10 +570,7 @@ func (p *ClipRenderPublisher) publishObjectStore(
 		Title: driveFilename, SourceProvider: "pipelinegen", Taxonomy: taxonomy,
 		Locations: []persistence.LocationCommit{objectStorageLocation(in, contentHash, size, true)},
 		Metadata: persistence.TypedMetadata{Title: driveFilename, Origin: "clip.render", SourceVersion: contentHash,
-			PublishAction: "clip.render", SizeBytes: size, Extra: map[string]any{
-				"source_asset_id": in.SourceAssetID, "plan_run_id": in.RunID,
-				"delivery_status": "not_required", "content_url": contentURL,
-			}},
+			PublishAction: "clip.render", SizeBytes: size, Extra: metadataExtra},
 		EmitIndexEvent: true,
 	}
 	commitStart := time.Now()

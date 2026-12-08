@@ -242,6 +242,11 @@ func (c *Config) Validate() error {
 	if err := c.MediaPostgreSQL.Validate(); err != nil {
 		return err
 	}
+	// A typo in the YouTube clip delivery mode must not silently change where
+	// every extracted clip is archived: reject it at boot.
+	if _, err := NormalizeYouTubeClipDeliveryMode(c.Jobs.YouTubeClipDeliveryMode); err != nil {
+		return err
+	}
 	if c.Server.Port <= 0 || c.Server.Port > 65535 {
 		return fmt.Errorf("invalid server port: %d", c.Server.Port)
 	}

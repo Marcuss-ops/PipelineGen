@@ -91,6 +91,15 @@ type CommitLocalizedClipCommand struct {
 	// synchronous behavior (the caller folds the enrichment in-place).
 	MetadataEnrichmentJSON string
 
+	// DriveDeliveryJSON, when non-empty, requests DURABLE DEFERRED Drive
+	// delivery: the writer emits a clip-drive-delivery outbox event
+	// (payload = this JSON) in the SAME transaction as the clip commit, so
+	// the extraction job never waits for the Drive round-trips. The
+	// application layer owns the payload shape; the writer owns only the
+	// event envelope + idempotency key. Empty keeps the historical
+	// synchronous behavior (the caller uploaded before committing).
+	DriveDeliveryJSON string
+
 	// RequireTranscriptReady, when true, makes the writer fail
 	// with ErrClipLocaleNotReady BEFORE the tx (no rows written)
 	// if no transcript-origin track (text_kind=transcript,

@@ -38,6 +38,9 @@ func TestNormalizeDefaultsSubtitleBackground(t *testing.T) {
 	request.Normalize()
 
 	background := request.Subtitles.Style.Background
+	// The classic plate defaults are [14,8]. The renderer scales the visible
+	// side margin with the measured line, so the request keeps the declared
+	// padding verbatim.
 	if background == nil || background.Color != "#000000" || background.Opacity == nil ||
 		*background.Opacity != 0.65 || background.Radius == nil || *background.Radius != 12 ||
 		len(background.Padding) != 2 || background.Padding[0] != 14 || background.Padding[1] != 8 {

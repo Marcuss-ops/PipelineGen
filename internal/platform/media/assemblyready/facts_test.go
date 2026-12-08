@@ -18,6 +18,15 @@ func canonicalFacts() VideoFacts {
 		PixelFormat:        "yuv420p",
 		FPSNum:             24,
 		FPSDen:             1,
+		SARNum:             1,
+		SARDen:             1,
+		TimeBaseNum:        1,
+		TimeBaseDen:        kernelmedia.CanonicalVideoTimescale,
+		ColorRange:         "tv",
+		ColorSpace:         "bt709",
+		ColorTransfer:      "bt709",
+		ColorPrimaries:     "bt709",
+		FieldOrder:         "progressive",
 		ExtradataSHA256:    kernelmedia.CanonicalVideoExtradataSHA256,
 		GOPFrames:          48,
 		GOPAligned:         true,
@@ -118,7 +127,10 @@ func TestFromMetadataLegacyRowNeedsGOPReindex(t *testing.T) {
 			t.Errorf("legacy deficiencies %q missing %q", joined, want)
 		}
 	}
-	if got := (VideoFacts{Codec: "h264", Profile: "high", Level: 40, Width: 1920, Height: 1080, PixelFormat: "yuv420p", FPSNum: 24, FPSDen: 1, ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256, GOPAligned: true, FirstFrameKeyframe: true, ClosedGOP: true}).AssemblyReady(); !got {
+	if got := (VideoFacts{Codec: "h264", Profile: "high", Level: 40, Width: 1920, Height: 1080, PixelFormat: "yuv420p", FPSNum: 24, FPSDen: 1,
+		SARNum: 1, SARDen: 1, TimeBaseNum: 1, TimeBaseDen: kernelmedia.CanonicalVideoTimescale,
+		ColorRange: "tv", ColorSpace: "bt709", ColorTransfer: "bt709", ColorPrimaries: "bt709", FieldOrder: "progressive",
+		ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256, GOPAligned: true, FirstFrameKeyframe: true, ClosedGOP: true}).AssemblyReady(); !got {
 		t.Fatal("the parsed profile facts must not be the reason the legacy row is refused")
 	}
 	if got := (VideoFacts{Level: 41}).LevelLabel(); got != "4.1" {
@@ -126,6 +138,50 @@ func TestFromMetadataLegacyRowNeedsGOPReindex(t *testing.T) {
 	}
 	if got := parseLevel("40"); got != 40 {
 		t.Fatalf("parseLevel(40) = %d, want 40", got)
+	}
+}
+
+// The three pixel facts that the decoder-configuration hash covers only
+// indirectly — and that the negotiated non-canonical lane does not hash at all —
+// must be named on their own, because each one is a real defect with a real
+// remedy.
+func TestDeficienciesNameThePixelAspectTimeBaseAndColour(t *testing.T) {
+	facts := canonicalFacts()
+	facts.SARNum, facts.SARDen = 16, 15
+	facts.TimeBaseNum, facts.TimeBaseDen = 1, 24000
+	facts.ColorTransfer = "iec61966-2-1"
+	facts.FieldOrder = "tt"
+	joined := strings.Join(facts.Deficiencies(), "; ")
+	for _, want := range []string{
+		"SAR 16:15 (atteso 1:1)",
+		"timebase video 1/24000 (atteso 1/90000 o 1/12288)",
+		"colore tv/bt709/iec61966-2-1/bt709 (atteso tv/bt709/bt709/bt709)",
+		"field_order=tt (atteso progressive)",
+	} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("deficiencies %q missing %q", joined, want)
+		}
+	}
+}
+
+// A row measured before these facts existed is UNKNOWN, not canonical: the gate
+// says so once, with the remedy, instead of silently accepting the file.
+func TestDeficienciesNameUnmeasuredPixelFacts(t *testing.T) {
+	facts := canonicalFacts()
+	facts.SARNum, facts.SARDen = 0, 0
+	facts.TimeBaseNum, facts.TimeBaseDen = 0, 0
+	facts.ColorRange, facts.ColorSpace, facts.ColorTransfer, facts.ColorPrimaries = "", "", "", ""
+	facts.FieldOrder = ""
+	joined := strings.Join(facts.Deficiencies(), "; ")
+	for _, want := range []string{
+		"SAR non misurata",
+		"timebase video non misurata",
+		"colore non misurato",
+		"field_order non misurato",
+	} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("deficiencies %q missing %q", joined, want)
+		}
 	}
 }
 

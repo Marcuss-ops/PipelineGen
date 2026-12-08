@@ -12,6 +12,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/buildinfo"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver/transport"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
 	infraoverlays "github.com/Marcuss-ops/PipelineGen/internal/platform/overlays"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/rendercacheinfo"
 )
@@ -52,6 +53,7 @@ func (r *Router) registerHealthRoutes(engine *gin.Engine, log *zap.Logger) *tran
 	// port owners. Wired unconditionally — identity is process-local state,
 	// not an optional capability.
 	healthHandler.SetBuildInfo(buildinfo.Current)
+	healthHandler.SetToolchainInfo(toolchain.Current)
 	healthHandler.SetTempRoot(r.cfg.TempPath)
 	// Overlay render cache runtime status (enabled/wired/epoch/reason). The
 	// accessor is process-local state set by the composition root while wiring
