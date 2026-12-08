@@ -361,7 +361,15 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 	// Cert-time invariant: the recorded VO source_duration_us must match
 	// the certified probe durations (modulo the scene-window clamp).
 	// Runs for both freshly rendered and checkpointed final audio.
-	if err := ValidateVoiceoverSourceDurations(*result, audioLanguage, canonicalTimeline, compiledAudioPlan); err != nil {
+	voiceoverSourceResult := *result
+	if req.FinalJob {
+		// Final jobs add clip-only post-segment scenes to the audio timeline.
+		// Validate against the same projected scene list that produced the
+		// timeline so narration assets stay aligned while clip-only coda scenes
+		// contribute no voiceover source.
+		voiceoverSourceResult = audioCompileInput(result, req)
+	}
+	if err := ValidateVoiceoverSourceDurations(voiceoverSourceResult, audioLanguage, canonicalTimeline, compiledAudioPlan); err != nil {
 		cause := fmt.Errorf("voiceover source-duration certification failed: %w", err)
 		r.failExecutionStepBestEffort(ctx, exec, audioStep, cause)
 		r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
