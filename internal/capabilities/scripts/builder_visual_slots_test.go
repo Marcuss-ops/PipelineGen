@@ -57,7 +57,7 @@ func TestPromoteVisualSlotsKeepsPostSegmentsOutOfNarrationPlan(t *testing.T) {
 	}
 }
 
-func TestPromoteVisualSlotsRejectsUnknownPostSegment(t *testing.T) {
+func TestPromoteVisualSlotsRetainsPostSegmentForDownstreamValidation(t *testing.T) {
 	env := &scriptpkg.GenerationEnvelopeV2{FinalJob: true}
 	item := &scriptpkg.GenerationItemV2{
 		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{ID: "scene-1"}}},
@@ -68,8 +68,15 @@ func TestPromoteVisualSlotsRejectsUnknownPostSegment(t *testing.T) {
 			},
 		}}},
 	}
-	if err := promoteFinalJobVisualSlots(env, item); err == nil {
-		t.Fatal("unknown post segment accepted")
+	if err := promoteFinalJobVisualSlots(env, item); err != nil {
+		t.Fatalf("promote: %v", err)
+	}
+	// The builder no longer projects post_segments into narration, so it cannot
+	// decide whether the segment exists. It must retain the declaration: the
+	// preflight names the unknown segment and the final-job scene builder
+	// refuses it instead of silently dropping the coda.
+	if len(item.MediaPlan.PostSegments) != 1 || item.MediaPlan.PostSegments[0].SegmentID != "missing" {
+		t.Fatalf("post_segments = %+v, want the unknown declaration retained for the downstream gate", item.MediaPlan.PostSegments)
 	}
 }
 
