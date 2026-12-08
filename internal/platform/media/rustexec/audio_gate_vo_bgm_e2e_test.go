@@ -119,8 +119,10 @@ func TestListenGateVOPlusBGM25s(t *testing.T) {
 		t.Fatalf("fade automation = %+v", fade)
 	}
 	duck := plan.Automation[1]
-	if duck.TargetTrackID != "bgm" || duck.TriggerTrackID != "voiceover" || duck.StartUS != 0 || duck.EndUS != 15_000_000 || duck.GainDB != -24 {
-		t.Fatalf("duck automation = %+v, want [0,15s) at this layer's floor (-24dB)", duck)
+	// The layer's explicit duck gain (-30) survives compilation; the six-dB
+	// reduction is only the default, not a floor over an explicit request.
+	if duck.TargetTrackID != "bgm" || duck.TriggerTrackID != "voiceover" || duck.StartUS != 0 || duck.EndUS != 15_000_000 || duck.GainDB != -30 {
+		t.Fatalf("duck automation = %+v, want [0,15s) at the requested -30dB", duck)
 	}
 	if plan.DurationUS != 25_000_000 || plan.MixPolicy != audio.MixVoiceoverWithDuckedClip || plan.PlanSHA256 == "" {
 		t.Fatalf("plan contract broken: duration=%d policy=%q sealed=%v", plan.DurationUS, plan.MixPolicy, plan.PlanSHA256 != "")
