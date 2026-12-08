@@ -480,7 +480,20 @@ func (b *finalJobSceneBuilder) appendExpandedStockPoolScene(segment capabilityau
 	}
 	remaining := sceneMS
 	placed, tried := 0, 0
+	delivery := finalJobPlanDelivery()
+	minFrameUS := kerneljob.FrameDurationUSAtFPS(1, int64(delivery.FPS.Num), int64(delivery.FPS.Den))
+	minFrameMS := (minFrameUS + 999) / 1000
 	for remaining > 0 {
+		if placed > 0 && remaining < minFrameMS {
+			// The final canonical millisecond range can end partway through an
+			// output frame. Keep it on the preceding stock placement so the plan
+			// never asks the Master to packet-copy a sub-frame source window.
+			last := &b.remoteScenes[len(b.remoteScenes)-1]
+			last.DurationSeconds += float64(remaining) / 1000
+			b.plannedDurationMS += remaining
+			remaining = 0
+			break
+		}
 		if tried >= len(files) {
 			return fmt.Errorf("final_job stock pool %q: no resolvable asset for the remaining %dms of scene %q", b.stockPoolFolderID, remaining, segment.ID)
 		}
