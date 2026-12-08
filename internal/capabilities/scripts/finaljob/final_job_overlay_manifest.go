@@ -394,6 +394,25 @@ func finalJobManifestWire(ctx context.Context, result *contract.GenerateResult, 
 		}
 		sceneShiftUS := finalJobOverlaySceneTimelineShiftUS(result, item.SceneID)
 		placementInUS, placementOutUS := entry.InUS+sceneShiftUS, entry.OutUS+sceneShiftUS
+		// Coda clips are inserted after the narration scene. An overlay whose
+		// planned window ends past that scene boundary would otherwise split the
+		// following clip at an arbitrary source timestamp (often off its GOP
+		// grid). Keep the rendered overlay frames inside their owning scene.
+		if sceneEndUS, ok := finalJobOverlaySceneTimelineEndUS(result, item.SceneID); ok {
+			if placementOutUS > sceneEndUS {
+				trimUS := placementOutUS - sceneEndUS
+				placementOutUS = sceneEndUS
+				if entry.ArtifactOutUS != nil {
+					artifactOutUS := *entry.ArtifactOutUS - trimUS
+					entry.ArtifactOutUS = &artifactOutUS
+				}
+			}
+		}
+		if placementOutUS <= placementInUS {
+			continue
+		}
+		// Use the clamped semantic window for frame accounting and wire output.
+		entry.OutUS = placementOutUS - sceneShiftUS
 		startFrame := (placementInUS*int64(fpsNum) + frameDenominator - 1) / frameDenominator
 		endFrame := (placementOutUS*int64(fpsNum) + frameDenominator - 1) / frameDenominator
 		if endFrame <= startFrame {
@@ -497,6 +516,21 @@ func finalJobOverlaySceneTimelineShiftUS(result *contract.GenerateResult, sceneI
 	return 0
 }
 
+// finalJobOverlaySceneTimelineEndUS returns the owning canonical scene's end
+// on the expanded timeline. Overlay windows must not bleed into an appended
+// post segment, because that would cut its source clip at a non-GOP boundary.
+func finalJobOverlaySceneTimelineEndUS(result *contract.GenerateResult, sceneID string) (int64, bool) {
+	if result == nil || result.CanonicalTimeline == nil || strings.TrimSpace(sceneID) == "" {
+		return 0, false
+	}
+	for _, segment := range result.CanonicalTimeline.Segments {
+		if strings.TrimSpace(segment.ID) == strings.TrimSpace(sceneID) && segment.DurationUS > 0 {
+			return segment.TimelineStartUS + segment.DurationUS, true
+		}
+	}
+	return 0, false
+}
+
 // FinalJobDedicatedOverlayRows builds the independent replace rows for the
 // dedicated-path items (maps, chain): their renderers publish one certified
 // artifact per item and the worker keeps replacing those windows one clip at
@@ -568,6 +602,12 @@ func finalJobDedicatedOverlayRowsTyped(ctx context.Context, result *contract.Gen
 			}
 		}
 		StartUS, EndUS := item.StartUSValue(), item.EndUSValue()
+		if sceneEndUS, ok := finalJobOverlaySceneTimelineEndUS(result, item.SceneID); ok && EndUS > sceneEndUS {
+			EndUS = sceneEndUS
+		}
+		if EndUS <= StartUS {
+			continue
+		}
 		startFrame := (StartUS*int64(fpsNum) + frameDenominator - 1) / frameDenominator
 		endFrame := (EndUS*int64(fpsNum) + frameDenominator - 1) / frameDenominator
 		if artifact.FrameCount > 0 && endFrame-startFrame > int64(artifact.FrameCount) {
