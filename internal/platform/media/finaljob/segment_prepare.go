@@ -201,6 +201,10 @@ const (
 	finalJobReasonSourceContract   = "source_stream_contract"
 	finalJobReasonSourceDecoder    = "source_decoder_configuration"
 	finalJobReasonSourceGOP        = "source_gop_not_closed"
+	// Negotiation-only vetoes: they explain why a handoff never even asked the
+	// copy lane, so they are distinct from a window's copy-miss reason.
+	finalJobReasonNegotiationSource = "source_identity_unusable"
+	finalJobReasonNegotiationMixed  = "mixed_extradata"
 )
 
 // observeCopyMiss records the bounded reason a segment was refused by the copy

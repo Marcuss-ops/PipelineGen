@@ -88,8 +88,9 @@ func TestFinalJobNegotiatesTheSingleCopyableSourceIdentity(t *testing.T) {
 		{SourceSHA256: strings.Repeat("1", 64), SourceInUS: 0, FrameCount: 144},
 		{SourceSHA256: strings.Repeat("2", 64), SourceInUS: 2_000_000, FrameCount: 24},
 	}
-	if got := finalJobNegotiateIdentity(sources, requests); got != native {
-		t.Fatalf("negotiated identity = %q, want the shared source avcC %q", got, native)
+	got, veto := finalJobNegotiateIdentity(sources, requests)
+	if got != native || veto != "" {
+		t.Fatalf("negotiated identity = %q (veto %q), want the shared source avcC %q with no veto", got, veto, native)
 	}
 }
 
@@ -142,8 +143,12 @@ func TestFinalJobNegotiationFallsBackToTheCanonicalIdentity(t *testing.T) {
 	}
 	for _, test := range cases {
 		t.Run(test.name, func(t *testing.T) {
-			if got := finalJobNegotiateIdentity(test.sources, test.requests); got != canonical {
+			got, veto := finalJobNegotiateIdentity(test.sources, test.requests)
+			if got != canonical {
 				t.Fatalf("negotiated identity = %q, want the canonical %q", got, canonical)
+			}
+			if veto == "" && test.name != "nothing to negotiate" {
+				t.Fatalf("a canonical fallback must name its veto, got none for %q", test.name)
 			}
 		})
 	}

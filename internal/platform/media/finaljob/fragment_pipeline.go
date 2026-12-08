@@ -51,6 +51,18 @@ func (p *SegmentPreparer) Timing(scope uint64) segment.SegmentPrepTiming {
 	return stats.timing()
 }
 
+// recordNegotiationVeto attributes one negotiation fallback to this handoff.
+// The canonical lane is always executable, so a veto is not an error; without
+// this record the receipt could only say "canonical", never why.
+func (p *SegmentPreparer) recordNegotiationVeto(ctx context.Context, reason string) {
+	if p == nil || strings.TrimSpace(reason) == "" {
+		return
+	}
+	p.record(ctx, func(s *finalJobSegmentStats) {
+		s.negotiationVeto = reason
+	})
+}
+
 func (p *SegmentPreparer) recordWindow(ctx context.Context, window finalJobSegmentWindow) {
 	if p == nil {
 		return
@@ -68,17 +80,18 @@ func (p *SegmentPreparer) recordWindow(ctx context.Context, window finalJobSegme
 // recorded under this scope, so there is nothing to filter out here.
 func (s finalJobSegmentStats) timing() segment.SegmentPrepTiming {
 	timing := segment.SegmentPrepTiming{
-		Segments:     s.segments,
-		Reused:       s.reused,
-		Cached:       s.cached,
-		Derived:      s.derived,
-		Copied:       s.copied,
-		DownloadMS:   s.downloadMS,
-		EncodeMS:     s.encodeMS,
-		VerifyMS:     s.verifyMS,
-		PublishMS:    s.publishMS,
-		Bytes:        s.bytes,
-		PaddedFrames: s.paddedFrames,
+		Segments:        s.segments,
+		Reused:          s.reused,
+		Cached:          s.cached,
+		Derived:         s.derived,
+		Copied:          s.copied,
+		DownloadMS:      s.downloadMS,
+		EncodeMS:        s.encodeMS,
+		VerifyMS:        s.verifyMS,
+		PublishMS:       s.publishMS,
+		Bytes:           s.bytes,
+		PaddedFrames:    s.paddedFrames,
+		NegotiationVeto: s.negotiationVeto,
 	}
 	for _, window := range s.windows {
 		timing.Windows = append(timing.Windows, segment.SegmentPrepWindow{
@@ -179,6 +192,8 @@ type finalJobSegmentStats struct {
 	// paddedFrames counts tail frames cloned to reach a window the source could
 	// not supply. It stays zero when every requested frame existed.
 	paddedFrames int64
+	// negotiationVeto names why this handoff fell back to the canonical lane.
+	negotiationVeto string
 	// windows is the per-fragment attribution behind the aggregate above.
 	windows []finalJobSegmentWindow
 }

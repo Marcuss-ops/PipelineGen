@@ -171,3 +171,26 @@ func TestStagedSourceLocalFirstRejectsAStaleLocalFile(t *testing.T) {
 		t.Fatal("a mismatched local file must not be trusted in place of the HTTPS stage")
 	}
 }
+
+// A handoff that never asks the copy lane still owes the operator the fact that
+// made the canonical identity necessary. The canonical lane is executable, so
+// this is a receipt veto, not an error.
+func TestNegotiationVetoReachesTheHandoffReceipt(t *testing.T) {
+	t.Setenv("VELOX_FINAL_JOB_COPY_CERTIFIED_WINDOWS", "false")
+	preparer := &SegmentPreparer{client: &http.Client{}}
+	ctx, scope := preparer.BeginHandoff(context.Background())
+	identity, err := preparer.NegotiateVideoSegmentIdentity(ctx,
+		[]scriptfinaljob.RuntimeAssetV1{{
+			SHA256: strings.Repeat("a", 64), SizeBytes: 1, SourceURI: "https://objects.example/a.mp4",
+		}},
+		[]segment.VideoSegmentRequest{{SourceSHA256: strings.Repeat("a", 64), SourceInUS: 0, FrameCount: 48}})
+	if err != nil {
+		t.Fatalf("negotiate: %v", err)
+	}
+	if identity != kernelmedia.CanonicalVideoExtradataSHA256 {
+		t.Fatalf("identity = %q, want the canonical lane", identity)
+	}
+	if got := preparer.Timing(scope).NegotiationVeto; got != finalJobReasonCopyDisabled {
+		t.Fatalf("receipt veto = %q, want %q", got, finalJobReasonCopyDisabled)
+	}
+}

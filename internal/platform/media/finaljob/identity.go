@@ -59,18 +59,20 @@ type finalJobSourceIdentity struct {
 
 // finalJobNegotiateIdentity picks the avcC the whole handoff will carry, falling
 // back to the canonical identity whenever no single non-canonical stream can
-// serve every window. It is pure, so the rule is pinned without ffmpeg.
-func finalJobNegotiateIdentity(sources []finalJobSourceIdentity, requests []segment.VideoSegmentRequest) string {
+// serve every window. It is pure, so the rule is pinned without ffmpeg. The
+// second return is the veto: empty when a shared identity was found, otherwise
+// the fact that made the canonical lane necessary.
+func finalJobNegotiateIdentity(sources []finalJobSourceIdentity, requests []segment.VideoSegmentRequest) (string, string) {
 	canonical := kernelmedia.CanonicalVideoExtradataSHA256
 	if len(sources) == 0 || len(requests) == 0 {
-		return canonical
+		return canonical, ""
 	}
 	bySHA := make(map[string]finalJobSourceIdentity, len(sources))
 	shared := ""
 	for _, source := range sources {
 		sha := strings.ToLower(strings.TrimSpace(source.SHA256))
 		if !source.Copyable || source.Frames <= 0 || !kerneldigest.IsCanonicalSHA256(source.Extradata) {
-			return canonical
+			return canonical, finalJobReasonNegotiationSource
 		}
 		bySHA[sha] = source
 		if shared == "" {
@@ -78,26 +80,26 @@ func finalJobNegotiateIdentity(sources []finalJobSourceIdentity, requests []segm
 		} else if shared != source.Extradata {
 			// Two producers rendered this plan: one of the two lanes has to be
 			// re-encoded, and only the local encoder knows how to emit x264.
-			return canonical
+			return canonical, finalJobReasonNegotiationMixed
 		}
 	}
 	if shared == "" {
-		return canonical
+		return canonical, finalJobReasonNegotiationMixed
 	}
 	// A packet copy can only start on a GOP boundary and only read bytes that
 	// exist. Any other window needs a real encode, which the copy lane cannot do
 	// under a foreign identity, so the whole handoff drops to the canonical one.
 	for _, request := range requests {
 		if !finalJobWindowOnGOPGrid(request) {
-			return canonical
+			return canonical, finalJobReasonOffGOPGrid
 		}
 		source := bySHA[strings.ToLower(strings.TrimSpace(request.SourceSHA256))]
 		start := (request.SourceInUS / 2_000_000) * finalJobSegmentGOP
 		if source.Frames <= 0 || start+request.FrameCount > source.Frames {
-			return canonical
+			return canonical, finalJobReasonWindowPastSource
 		}
 	}
-	return shared
+	return shared, ""
 }
 
 // finalJobNegotiationProbe is one UNCERTIFIED source that must be inspected
@@ -235,12 +237,14 @@ func (p *SegmentPreparer) NegotiateVideoSegmentIdentity(ctx context.Context, sou
 	// An A/B run that disabled the copy lane must not negotiate an identity only
 	// the copy lane can serve: the retry would pay the download twice.
 	if !finalJobCopyWindowsEnabled() {
+		p.recordNegotiationVeto(ctx, finalJobReasonCopyDisabled)
 		return canonical, nil
 	}
 	// Refuse before fetching a byte: a single off-grid window makes the copy
 	// lane unusable for the whole plan.
 	for _, request := range requests {
 		if !finalJobWindowOnGOPGrid(request) {
+			p.recordNegotiationVeto(ctx, finalJobReasonOffGOPGrid)
 			return canonical, nil
 		}
 	}
@@ -259,6 +263,7 @@ func (p *SegmentPreparer) NegotiateVideoSegmentIdentity(ctx context.Context, sou
 		}
 		size := source.SizeBytes
 		if len(sha) != 64 || size <= 0 || !strings.HasPrefix(strings.ToLower(url), "https://") {
+			p.recordNegotiationVeto(ctx, finalJobReasonNegotiationSource)
 			return canonical, nil
 		}
 		seen[sha] = true
@@ -272,7 +277,9 @@ func (p *SegmentPreparer) NegotiateVideoSegmentIdentity(ctx context.Context, sou
 		})
 	}
 	if len(pending) == 0 {
-		return finalJobNegotiateIdentity(identities, requests), nil
+		identity, veto := finalJobNegotiateIdentity(identities, requests)
+		p.recordNegotiationVeto(ctx, veto)
+		return identity, nil
 	}
 	staging, err := os.MkdirTemp("", "velox-final-negotiate-")
 	if err != nil {
@@ -330,5 +337,7 @@ func (p *SegmentPreparer) NegotiateVideoSegmentIdentity(ctx context.Context, sou
 		return canonical, fatal
 	}
 	identities = append(identities, probed...)
-	return finalJobNegotiateIdentity(identities, requests), nil
+	identity, veto := finalJobNegotiateIdentity(identities, requests)
+	p.recordNegotiationVeto(ctx, veto)
+	return identity, nil
 }

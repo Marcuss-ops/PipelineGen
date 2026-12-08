@@ -64,18 +64,23 @@ type VideoSegmentIdentityNegotiator interface {
 // and overlay windows included in one final-job handoff. JSON tags are the
 // receipt wire contract: moving the type must not rename a field.
 type SegmentPrepTiming struct {
-	Segments     int                 `json:"segments,omitempty"`
-	Reused       int                 `json:"reused,omitempty"`
-	Cached       int                 `json:"cached,omitempty"`
-	Derived      int                 `json:"derived,omitempty"`
-	Copied       int                 `json:"copied,omitempty"`
-	DownloadMS   int64               `json:"download_ms,omitempty"`
-	EncodeMS     int64               `json:"encode_ms,omitempty"`
-	VerifyMS     int64               `json:"verify_ms,omitempty"`
-	PublishMS    int64               `json:"publish_ms,omitempty"`
-	Bytes        int64               `json:"bytes,omitempty"`
-	PaddedFrames int64               `json:"padded_frames,omitempty"`
-	Windows      []SegmentPrepWindow `json:"windows,omitempty"`
+	Segments     int   `json:"segments,omitempty"`
+	Reused       int   `json:"reused,omitempty"`
+	Cached       int   `json:"cached,omitempty"`
+	Derived      int   `json:"derived,omitempty"`
+	Copied       int   `json:"copied,omitempty"`
+	DownloadMS   int64 `json:"download_ms,omitempty"`
+	EncodeMS     int64 `json:"encode_ms,omitempty"`
+	VerifyMS     int64 `json:"verify_ms,omitempty"`
+	PublishMS    int64 `json:"publish_ms,omitempty"`
+	Bytes        int64 `json:"bytes,omitempty"`
+	PaddedFrames int64 `json:"padded_frames,omitempty"`
+	// NegotiationVeto names why the handoff could not keep one shared
+	// non-canonical source identity and fell back to the canonical lane. Empty
+	// means the negotiation found a shared identity (or was not needed). It is
+	// diagnostics only: the canonical lane is always executable.
+	NegotiationVeto string              `json:"negotiation_veto,omitempty"`
+	Windows         []SegmentPrepWindow `json:"windows,omitempty"`
 }
 
 // SegmentPrepWindow identifies the work for one non-stock timeline placement.
