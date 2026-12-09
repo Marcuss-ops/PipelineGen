@@ -221,6 +221,63 @@ func validRequest(content string) StageRequest {
 	}
 }
 
+// ── Disk budget: the stub is gone ────────────────────────────────────
+
+// TestStoreService_Stage_RejectsWhenFreeSpaceIsBelowTheFloor pins the
+// fail-closed half of the 2026-12-09 audit: the quota/disk step used to be a
+// fail-open stub, so a staging volume could fill up and the failure surfaced
+// later as an unrelated render error.
+func TestStoreService_Stage_RejectsWhenFreeSpaceIsBelowTheFloor(t *testing.T) {
+	svc, repo := newTestService(t)
+	svc.freeBytes = func(string) (int64, error) { return 1024, nil }
+	svc.SetDiskBudget(0, 1<<20)
+
+	_, err := svc.Stage(context.Background(), validRequest("payload"))
+	if !errors.Is(err, artifact.ErrDiskSpaceLow) {
+		t.Fatalf("error = %v, want ErrDiskSpaceLow", err)
+	}
+	if len(repo.rows) != 0 {
+		t.Fatalf("a rejected stage must not commit a row, got %d", len(repo.rows))
+	}
+	entries, readErr := os.ReadDir(filepath.Join(svc.workspaceDir, "job-test-1"))
+	if readErr == nil && len(entries) != 0 {
+		t.Fatalf("a rejected stage must not leave a file, got %d entries", len(entries))
+	}
+}
+
+// TestStoreService_Stage_RejectsAnArtifactAboveThePerArtifactCap pins the
+// quota half: the file is written (the size is only known after the stream),
+// then removed and the row is never committed.
+func TestStoreService_Stage_RejectsAnArtifactAboveThePerArtifactCap(t *testing.T) {
+	svc, repo := newTestService(t)
+	svc.freeBytes = func(string) (int64, error) { return 1 << 40, nil }
+	svc.SetDiskBudget(8, 0)
+
+	_, err := svc.Stage(context.Background(), validRequest("0123456789"))
+	if !errors.Is(err, artifact.ErrQuotaExceeded) {
+		t.Fatalf("error = %v, want ErrQuotaExceeded", err)
+	}
+	if len(repo.rows) != 0 {
+		t.Fatalf("an over-cap stage must not commit a row, got %d", len(repo.rows))
+	}
+	entries, readErr := os.ReadDir(filepath.Join(svc.workspaceDir, "job-test-1"))
+	if readErr == nil && len(entries) != 0 {
+		t.Fatalf("an over-cap stage must not leave a file, got %d entries", len(entries))
+	}
+}
+
+// TestStoreService_Stage_RefusesWhenFreeSpaceCannotBeMeasured keeps the check
+// honest: an unmeasurable filesystem is a refusal, not a licence to write.
+func TestStoreService_Stage_RefusesWhenFreeSpaceCannotBeMeasured(t *testing.T) {
+	svc, _ := newTestService(t)
+	svc.freeBytes = func(string) (int64, error) { return 0, errors.New("statfs unavailable") }
+
+	_, err := svc.Stage(context.Background(), validRequest("payload"))
+	if err == nil || !strings.Contains(err.Error(), "measure free space") {
+		t.Fatalf("error = %v, want a free-space measurement refusal", err)
+	}
+}
+
 // ── Test 1: Happy path ───────────────────────────────────────────────
 
 func TestStoreService_Stage_HappyPath(t *testing.T) {

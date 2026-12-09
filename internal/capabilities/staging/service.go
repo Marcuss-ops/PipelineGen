@@ -25,15 +25,18 @@
 //     (ErrPathInvalid, defense-in-depth against JobID with
 //     traversal characters).
 //
-// Implementation notes (Push 3.1c forward-pointer):
-//   - Quota/disk check is currently a stub (see Step 4 below).
-//     The forward-pointer is `ErrQuotaExceeded` + `ErrDiskSpaceLow`
-//     from the artifact domain; a real disk-quota enforcement
-//     (syscall.Statfs + workspace accounting) lands in 3.1c.
-//   - Outbox commit is NOT included in this push. The current
-//     Service commits the artifact row but emits NO outbox event;
-//     the publisher worker is wired in Push 3.1c via a TX-aware
-//     Repository.InsertWithOutbox primitive.
+// Implementation notes:
+//   - Quota/disk enforcement is REAL (2026-12-09): a per-artifact cap
+//     (`ErrQuotaExceeded`) and a workspace free-space floor
+//     (`ErrDiskSpaceLow`) are checked before the write and re-checked after
+//     it. The previous stub was fail-open, so a staging volume could fill up
+//     and the failure surfaced later as an unrelated render error. The
+//     incoming size is not known in advance (the request carries an
+//     io.Reader), so the pre-write gate is the floor and the post-write gate
+//     is the cap plus the floor again.
+//   - Outbox commit is included: the artifact row and the
+//     `artifact.staged.v1` event commit together via
+//     Repository.InsertWithOutbox.
 package staging
 
 import (
@@ -56,6 +59,17 @@ import (
 // Compile-time assertion: *StoreService satisfies the Store port.
 var _ Store = (*StoreService)(nil)
 
+const (
+	// DefaultMaxArtifactBytes is the per-artifact cap. It matches the
+	// standalone staging store's default so the two staging paths cannot
+	// disagree about what "too large" means.
+	DefaultMaxArtifactBytes int64 = 10 * 1024 * 1024 * 1024
+
+	// DefaultMinFreeBytes is the workspace free-space floor. A staging write
+	// that would leave the volume below it is refused before it starts.
+	DefaultMinFreeBytes int64 = 1 * 1024 * 1024 * 1024
+)
+
 // StoreService is the canonical concrete for staging.Store.
 type StoreService struct {
 	// repo is the artifact.ArtifactStageRepository port (single-writer for the
@@ -76,6 +90,20 @@ type StoreService struct {
 
 	// clock returns the current time. Default is time.Now.
 	clock func() time.Time
+
+	// maxArtifactBytes caps one staged artifact. A larger write is removed
+	// and rejected with artifact.ErrQuotaExceeded.
+	maxArtifactBytes int64
+
+	// minFreeBytes is the workspace free-space floor. It is checked before
+	// the write and again after it, so a write that consumes the last of the
+	// volume is rejected instead of committed.
+	minFreeBytes int64
+
+	// freeBytes measures the free space of the workspace filesystem. It is a
+	// field so tests can inject a deterministic value; production uses
+	// syscall.Statfs (see disk_unix.go).
+	freeBytes func(path string) (int64, error)
 }
 
 // NewStoreService constructs the canonical FASE 3 staging
@@ -89,11 +117,46 @@ func NewStoreService(repo artifact.ArtifactStageRepository, workspaceDir string)
 		return nil, fmt.Errorf("staging.NewStoreService: workspaceDir is required")
 	}
 	return &StoreService{
-		repo:         repo,
-		workspaceDir: workspaceDir,
-		idGen:        defaultIDGenerator,
-		clock:        func() time.Time { return time.Now().UTC() },
+		repo:             repo,
+		workspaceDir:     workspaceDir,
+		idGen:            defaultIDGenerator,
+		clock:            func() time.Time { return time.Now().UTC() },
+		maxArtifactBytes: DefaultMaxArtifactBytes,
+		minFreeBytes:     DefaultMinFreeBytes,
+		freeBytes:        workspaceFreeBytes,
 	}, nil
+}
+
+// SetDiskBudget overrides the per-artifact cap and the free-space floor. A
+// non-positive value keeps the current default, so a caller can raise only the
+// limit it cares about.
+func (s *StoreService) SetDiskBudget(maxArtifactBytes, minFreeBytes int64) {
+	if s == nil {
+		return
+	}
+	if maxArtifactBytes > 0 {
+		s.maxArtifactBytes = maxArtifactBytes
+	}
+	if minFreeBytes > 0 {
+		s.minFreeBytes = minFreeBytes
+	}
+}
+
+// checkFreeSpace enforces the workspace floor. An unmeasurable filesystem is a
+// refusal, not a licence to write: the caller asked for a budget check and the
+// service cannot prove it holds.
+func (s *StoreService) checkFreeSpace() error {
+	if s.freeBytes == nil {
+		return fmt.Errorf("%w: no free-space probe configured for %q", ErrWorkspacePermission, s.workspaceDir)
+	}
+	free, err := s.freeBytes(s.workspaceDir)
+	if err != nil {
+		return fmt.Errorf("%w: measure free space of %q: %v", ErrWorkspacePermission, s.workspaceDir, err)
+	}
+	if free < s.minFreeBytes {
+		return fmt.Errorf("%w: %d bytes free in %q, floor is %d", artifact.ErrDiskSpaceLow, free, s.workspaceDir, s.minFreeBytes)
+	}
+	return nil
 }
 
 // defaultIDGenerator produces `art_<unix_nano>_<8hex>` IDs.
@@ -140,6 +203,13 @@ func (s *StoreService) Stage(ctx context.Context, req StageRequest) (*StageRecei
 	localPath := filepath.Join(jobDir, stageID)
 	if !isSafeSubpath(s.workspaceDir, localPath) {
 		return nil, fmt.Errorf("%w: localPath=%q outside workspace=%q", ErrPathInvalid, localPath, s.workspaceDir)
+	}
+	// Step 3b: free-space floor BEFORE the write. The incoming size is not
+	// known (the request carries an io.Reader), so the floor is the only
+	// pre-write guarantee: a volume already below it must not receive a file
+	// that will be removed a moment later.
+	if err := s.checkFreeSpace(); err != nil {
+		return nil, err
 	}
 	dst, err := os.OpenFile(localPath, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o644)
 	if err != nil {
@@ -191,16 +261,19 @@ func (s *StoreService) Stage(ctx context.Context, req StageRequest) (*StageRecei
 
 	hashHex := hex.EncodeToString(hasher.Sum(nil))
 
-	// Step 5: quota/disk check (forward-pointer stub). A real
-	// enforcement (syscall.Statfs + workspace accounting) lands
-	// in a follow-up push. The stub is intentionally fail-OPEN: it
-	// returns nil so the pipeline can proceed; the forward-
-	// pointer enforcement will REJECT oversized writes with
-	// artifact.ErrQuotaExceeded + artifact.ErrDiskSpaceLow.
-	// godlike/07 fail-closed: a future change MUST replace this
-	// stub with a real check (the seed for the audit story is
-	// "the stub was always meant to be replaced").
-	_ = ctx // quota check will use ctx for cancellation
+	// Step 5: quota/disk enforcement. The per-artifact cap is checked on the
+	// measured size; the free-space floor is checked again because the write
+	// just consumed part of the volume. Both remove the file before returning,
+	// so a rejected stage never leaves an orphan.
+	if written > s.maxArtifactBytes {
+		_ = os.Remove(localPath)
+		return nil, fmt.Errorf("%w: staged %d bytes for job %q, cap is %d", artifact.ErrQuotaExceeded, written, req.JobID, s.maxArtifactBytes)
+	}
+	if err := s.checkFreeSpace(); err != nil {
+		_ = os.Remove(localPath)
+		return nil, err
+	}
+	_ = ctx // the remaining pipeline steps do not need cancellation here
 
 	// Step 6: TX-aware commit via Repository.InsertWithOutbox.
 	// godlike/07 atomicity: the artifact_stages row + the

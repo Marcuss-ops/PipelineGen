@@ -25,6 +25,7 @@ questa passata, è **una sola classe di falso verde ancora aperta**:
 | Split-brain (A3) | corretto: `internal/platform/proclock` + `runtimefacts`, test di esclusività | resta la prova live su systemd |
 | GOP grid (A5) | corretto: invariante + certificazione avcC (`ac5c0142c`) + property test; il test ha trovato un secondo difetto (clamp con `source_in` non nullo), corretto | — |
 | Cache Objectstore (A6) | corretto: `ensureCertifiedFinalJobObjectStored` fa HEAD prima della firma | resta la matrice di retention come policy scritta |
+| Budget di staging (A7) | **corretto**: il passo quota/disco era uno stub fail-open; ora cap per artifact + floor prima e dopo la scrittura | restano le prenotazioni per job (ticket 08) |
 | Coalescing burn-in (B1) | **chiuso**: la causa era il sigillo tardivo della durata, non il coalescer | nessun codice da scrivere (perf/03) |
 | Contatori `scene_ready_wait` (D1) | corretto: tre barrier + ticker 25 s (perf/05) | resta la lettura nei job nuovi |
 | DEFERRED vs FAILED (D2) | parziale: `job.DeferredAfter` + `WorkerJobDeferredTotal` esistono | resta la semantica uniforme su polling remoto |
@@ -51,6 +52,7 @@ presente, manca una prova) · **ESTERNO** (richiede host o altra repository) ·
 | A4 | Unificare il validatore dei timed cue (finestra inclusa) | [01](01-finestra-cue-sottotitoli.md) | **FATTO** | replay del payload reale |
 | A5 | Finestre GOP: invariante e property test | [02](02-certificazione-cross-repo-e-deploy.md) | **FATTO** | property test aggiunto; ha trovato un clamp off-grid con `source_in` non nullo, corretto |
 | A6 | Cache Objectstore scaduta: politica | [02](02-certificazione-cross-repo-e-deploy.md) | FATTO (codice) | matrice di retention come policy scritta |
+| A7 | Budget di staging: cap per artifact e floor di spazio | [08](08-budget-staging-e-prenotazioni.md) | **FATTO** | prenotazioni per job e autorità del server sullo spazio |
 
 ### Pacchetto B — Eliminazione degli sprechi
 
@@ -68,6 +70,7 @@ presente, manca una prova) · **ESTERNO** (richiede host o altra repository) ·
 | # | Attività | Ticket | Stato | Residuo |
 |---|---|---|---|---|
 | C1 | Release immutabili e drain controllato | [02](02-certificazione-cross-repo-e-deploy.md) | PARZIALE | `scripts/build-release.sh` esiste; manca `/opt/.../releases/<sha>` |
+| C6 | Staging: prenotazioni per job e tmpfs vs NVMe | [08](08-budget-staging-e-prenotazioni.md) | PARZIALE | cap e floor fatti; prenotazioni e resolver restano |
 | C2 | Provisioning degli scope M2M | [05](05-delivery-resumable-e-scope-m2m.md) | ESTERNO | `social.channels.read` sulla chiave del Master |
 | C3 | Delivery diretta resumable senza download del Producer | [05](05-delivery-resumable-e-scope-m2m.md) | PARZIALE | stato di delivery separato dal render |
 | C4 | Template longform con contratti editoriali | [06](06-longform-resume-ledger-template.md) | PARZIALE | `min/max_duration_ms` propagati fino al receipt |
