@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"os"
 	"strings"
 	"sync"
 	"time"
@@ -125,7 +126,35 @@ type SceneTextGenerator struct {
 	segmentConcurrency int
 }
 
-const defaultSceneGenerationTimeout = 3 * time.Minute
+const (
+	defaultSceneGenerationTimeout = 3 * time.Minute
+	// defaultSmallModelGenerationTimeout bounds one small-local-model scene.
+	// payloadcheck caps a gemma e2b/e4b scene at 220 words, which is ~300
+	// tokens: 90s is generous for a healthy GPU run and short enough that a
+	// wedged model fails while the operator is still watching. The 2026-12-09
+	// job sat 10m37s on script 1/6 because nothing bounded the small model
+	// tighter than the generic 3 minute wait (and retries multiplied it).
+	defaultSmallModelGenerationTimeout = 90 * time.Second
+)
+
+// sceneGenerationDeadline resolves the per-call budget: explicit operator
+// override first, then a small-local-model ceiling, then the historical
+// three-minute window. The Ollama chat call is not streamed, so there is no
+// token-level progress signal to reset; the budget is therefore a wall-clock
+// ceiling on ONE attempt, sized to the word contract the payload gate already
+// enforces rather than to a generic number.
+func sceneGenerationDeadline(model string) time.Duration {
+	if raw := strings.TrimSpace(os.Getenv("VELOX_SCENE_GENERATION_TIMEOUT")); raw != "" {
+		if parsed, err := time.ParseDuration(raw); err == nil && parsed >= 10*time.Second {
+			return parsed
+		}
+	}
+	m := strings.ToLower(strings.TrimSpace(model))
+	if strings.Contains(m, "gemma") && (strings.Contains(m, "e2b") || strings.Contains(m, "e4b")) {
+		return defaultSmallModelGenerationTimeout
+	}
+	return defaultSceneGenerationTimeout
+}
 
 // SetSegmentConcurrency configures the bounded fan-out used by streaming
 // scene generation. The Engine's GenerationGate remains the hard Ollama
@@ -453,12 +482,13 @@ func (g *SceneTextGenerator) generateStreamSegment(
 		return intro
 	}
 
-	segmentCtx, cancelSegment := context.WithTimeout(ctx, defaultSceneGenerationTimeout)
+	generationBudget := sceneGenerationDeadline(segmentReq.Model)
+	segmentCtx, cancelSegment := context.WithTimeout(ctx, generationBudget)
 	defer cancelSegment()
 	result, genErr := g.Engine.Generate(segmentCtx, &segmentPlan)
 	if genErr != nil {
 		if errors.Is(genErr, context.DeadlineExceeded) {
-			return sceneSegmentResult{index: index, err: fmt.Errorf("scenetext: segment %d generation timed out after %s (model request or admission queue): %w", index, defaultSceneGenerationTimeout, genErr)}
+			return sceneSegmentResult{index: index, err: fmt.Errorf("scenetext: segment %d generation stalled for %s (model %q, no reply within the budget; model request or admission queue): %w", index, generationBudget, segmentReq.Model, genErr)}
 		}
 		return sceneSegmentResult{index: index, err: fmt.Errorf("scenetext: segment %d generate failed: %w", index, genErr)}
 	}
@@ -635,12 +665,13 @@ func (g *SceneTextGenerator) runEngineGeneration(ctx context.Context, plan *scri
 	if healthErr != nil {
 		return nil, fmt.Errorf("scenetext: model unavailable before generation: %w", healthErr)
 	}
-	generationCtx, cancelGeneration := context.WithTimeout(ctx, defaultSceneGenerationTimeout)
+	generationBudget := sceneGenerationDeadline(plan.Model)
+	generationCtx, cancelGeneration := context.WithTimeout(ctx, generationBudget)
 	defer cancelGeneration()
 	engineResult, err := g.Engine.Generate(generationCtx, plan)
 	if err != nil {
 		if errors.Is(err, context.DeadlineExceeded) {
-			return nil, fmt.Errorf("scenetext: generation timed out after %s (model request or admission queue): %w", defaultSceneGenerationTimeout, err)
+			return nil, fmt.Errorf("scenetext: generation stalled for %s (model %q, no reply within the budget; model request or admission queue): %w", generationBudget, plan.Model, err)
 		}
 		return nil, fmt.Errorf("scenetext: engine generate failed: %w", err)
 	}

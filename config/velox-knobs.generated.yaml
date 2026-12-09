@@ -7,6 +7,12 @@
 # environment directly. An unset variable uses `default`.
 
 knobs:
+  VELOX_ALLOW_NO_FINAL_JOB:
+    kind: env
+    default: ""
+    safe_production: "unset (boot fails closed without the final-job handoff in --mode all|worker)"
+    owner: "internal/app/wiring/wire_script.go"
+    description: "Explicit opt-out that lets a job-running mode boot without the remote final-job handoff; final_job=true requests then fail closed at submit."
   VELOX_ARTIFACT_TOKEN:
     kind: env
     default: ""
@@ -163,12 +169,24 @@ knobs:
     safe_production: "bin/mediasampler"
     owner: "internal/app/modules/media_pool_ranker.go"
     description: "Rust mediasampler worker used by the canonical media ranker (rank_candidates)."
+  VELOX_SCENE_GENERATION_TIMEOUT:
+    kind: env
+    default: "90s (gemma e2b/e4b) / 3m"
+    safe_production: "unset (small-model 90s ceiling, 3m otherwise)"
+    owner: "internal/app/modules/script/scene_text_generator.go"
+    description: "Wall-clock budget for ONE scene text generation attempt; overrides the small-local-model ceiling and the generic 3m window."
   VELOX_SCHEDULER_INTERVAL:
     kind: config
     default: "30s"
     safe_production: "30s"
     owner: "internal/platform/config/jobs.go"
     description: "Scheduler tick interval for background jobs."
+  VELOX_SCRIPT_OVERLAP_MAX:
+    kind: env
+    default: "0.35"
+    safe_production: "0.35 (35% of 8-word shingles)"
+    owner: "internal/capabilities/script/preflight_script_overlap.go"
+    description: "Maximum share of an episode's 8-word shingles that may also appear in one delivered episode of the same project/language before SCRIPT_DUPLICATE_OVERLAP refuses the preflight."
   VELOX_SCRIPTS_LOCALIZED_RENDER_GLOBAL_CONCURRENCY:
     kind: config
     default: "6"
@@ -181,6 +199,12 @@ knobs:
     safe_production: "0 (defer to the voiceover provider bound, then 4)"
     owner: "internal/platform/config/scripts.go"
     description: "Concurrency of the script-generation voiceover pool; 0 defers to the voiceover provider bound and then to 4."
+  VELOX_SERVER_LOCK_PATH:
+    kind: env
+    default: "<data_dir>/pipelinegen.lock"
+    safe_production: "unset (per-data-dir default)"
+    owner: "cmd/server/main.go"
+    description: "Exclusive process lock that refuses a second PipelineGen instance on the same data directory, naming the holder PID."
   VELOX_YOUTUBE_ASYNC_ENRICHMENT:
     kind: env
     default: ""

@@ -15,6 +15,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
 	infraoverlays "github.com/Marcuss-ops/PipelineGen/internal/platform/overlays"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/rendercacheinfo"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/runtimefacts"
 )
 
 // registerHealthRoutes wires the unified health surface: /health with
@@ -61,6 +62,9 @@ func (r *Router) registerHealthRoutes(engine *gin.Engine, log *zap.Logger) *tran
 	// instance the enqueuer uses instead of a re-derived guess.
 	healthHandler.SetRenderCacheStatus(rendercacheinfo.Current)
 	healthHandler.SetGPUAdmission(gpuAdmissionSnapshot)
+	// Final-job wiring is composition-time state; publishing it on /ready lets
+	// a canary reject a process that cannot dispatch final_job=true requests.
+	healthHandler.SetFinalJobHandoff(runtimefacts.FinalJobHandoffWired)
 	engine.GET("/health", healthHandler.Health)
 	engine.GET("/ready", healthHandler.Ready)
 

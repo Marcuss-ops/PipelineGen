@@ -31,6 +31,17 @@ func TestFailRunClosesTerminalFailure(t *testing.T) {
 	require.NoError(t, db.QueryRow(`SELECT finished_at FROM run_observability WHERE run_id=?`, runID).Scan(&finished))
 	require.True(t, finished.Valid && finished.String != "",
 		"a terminal failure must close the run window")
+
+	// The durable submission attempt (attempt_id = run_id + ":script") must
+	// close with the same terminal verdict; otherwise it stays RUNNING forever
+	// and the recovery/lease logic sees an active attempt for a failed run.
+	var attemptStatus, attemptCode string
+	var attemptFinished sql.NullString
+	require.NoError(t, db.QueryRow(`SELECT status, error_code, finished_at FROM job_attempts WHERE attempt_id=?`, runID+":script").Scan(&attemptStatus, &attemptCode, &attemptFinished))
+	require.Equal(t, "FAILED", attemptStatus)
+	require.Equal(t, "PROVIDER_TIMEOUT", attemptCode)
+	require.True(t, attemptFinished.Valid && attemptFinished.String != "",
+		"a terminal failure must close the durable attempt")
 }
 
 // TestFailRunLeavesRetryOpen pins the other half: a failure with a retry

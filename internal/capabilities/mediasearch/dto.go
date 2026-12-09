@@ -49,6 +49,14 @@ type searchResultItem struct {
 	SemanticRole string `json:"semantic_role,omitempty"`
 	MediaType    string `json:"media_type"`
 	PreviewURL   string `json:"preview_url"`
+	DurationMs   int64  `json:"duration_ms,omitempty"`
+	// AssemblyReady is nil when the row was never measured. The consumer must
+	// treat unknown as "not ready", never as ready.
+	AssemblyReady       *bool  `json:"assembly_ready"`
+	AssemblyReadyReason string `json:"assembly_ready_reason,omitempty"`
+	ExtradataSHA256     string `json:"extradata_sha256,omitempty"`
+	HasBFrames          int    `json:"has_b_frames,omitempty"`
+	FPS                 string `json:"fps,omitempty"`
 }
 
 // ReadinessReport exposes only canonical semantic-media dependencies. pgvector

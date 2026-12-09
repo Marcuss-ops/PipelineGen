@@ -288,6 +288,10 @@ func RenderedClipAssetRef(ctx context.Context, resolver FinalJobAssetResolver, r
 		if strings.TrimSpace(rendered.ArtifactURL) == "" && strings.TrimSpace(rendered.StorageKey) == "" {
 			return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q has no certified locator", SceneID, rendered.AssetID)
 		}
+		// The render certificate proves the bytes were uploaded once; the
+		// handoff's single bounded census
+		// (VerifyFinalJobRuntimeAssetAvailability) re-checks every non-stock
+		// runtime asset once before submit, so signing here stays HEAD-free.
 		asset, err := signCertifiedFinalJobObject(storageKey, sha, size)
 		if err != nil {
 			return nil, 0, err

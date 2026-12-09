@@ -55,21 +55,24 @@ func TestBuildLocalMediaSearchQuery_AllTermsKeepPositionalContract(t *testing.T)
 		Limit:    5,
 	})
 
-	if !strings.Contains(query, "LIKE $9") || !strings.Contains(query, "LIKE $10") {
+	// source_id ($9) and duration_ms ($10) were added ahead of the per-term
+	// clauses, so the terms now occupy $11/$12. The invariant under test is
+	// that both terms stay contiguous and ahead of the lifecycle pair.
+	if !strings.Contains(query, "LIKE $11") || !strings.Contains(query, "LIKE $12") {
 		t.Fatalf("per-term placeholders shifted:\n%s", query)
 	}
 	// The lifecycle allow-list is now bound from the canonical policy: two
-	// values occupy $11/$12, so the LIMIT follows at $13.
-	if !strings.Contains(query, "lifecycle_state IN ($11, $12)") {
+	// values occupy $13/$14, so the LIMIT follows at $15.
+	if !strings.Contains(query, "lifecycle_state IN ($13, $14)") {
 		t.Fatalf("lifecycle placeholders missing:\n%s", query)
 	}
-	if !strings.Contains(query, "LIMIT $13") {
-		t.Fatalf("limit placeholder should be $13:\n%s", query)
+	if !strings.Contains(query, "LIMIT $15") {
+		t.Fatalf("limit placeholder should be $15:\n%s", query)
 	}
-	if len(args) != 13 {
-		t.Fatalf("args length = %d, want 13: %v", len(args), args)
+	if len(args) != 15 {
+		t.Fatalf("args length = %d, want 15: %v", len(args), args)
 	}
-	if args[10] != "ACTIVE" || args[11] != "PUBLISHED" {
-		t.Fatalf("lifecycle args = %v, want the canonical allow-list [ACTIVE PUBLISHED]", args[10:12])
+	if args[12] != "ACTIVE" || args[13] != "PUBLISHED" {
+		t.Fatalf("lifecycle args = %v, want the canonical allow-list [ACTIVE PUBLISHED]", args[12:14])
 	}
 }

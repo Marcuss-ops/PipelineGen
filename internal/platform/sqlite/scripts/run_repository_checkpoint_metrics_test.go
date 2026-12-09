@@ -34,7 +34,10 @@ const runRepositoryCheckpointTestSchema = `
 		attempt_number INTEGER NOT NULL DEFAULT 1,
 		status         TEXT NOT NULL DEFAULT '',
 		created_at     TEXT NOT NULL DEFAULT '',
-		updated_at     TEXT NOT NULL DEFAULT ''
+		updated_at     TEXT NOT NULL DEFAULT '',
+		finished_at    TEXT,
+		error_code     TEXT,
+		error          TEXT
 	);
 	CREATE TABLE run_observability (
 		run_id                TEXT PRIMARY KEY,

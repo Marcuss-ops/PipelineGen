@@ -34,6 +34,9 @@ const (
 	RouteM2MJobs = "/api/v1/jobs"
 	// RouteMediaSearch is the unified media search surface.
 	RouteMediaSearch = "/api/media/search"
+	// RouteOperatorAsset is GET /api/assets/operator/assets/:id — the flat
+	// operator read model (locations, text tracks, assembly facts).
+	RouteOperatorAsset = "/api/assets/operator/assets/%s"
 )
 
 // Discovery / metadata endpoints (the remote material agent's read side).

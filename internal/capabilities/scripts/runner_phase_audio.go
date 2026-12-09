@@ -449,6 +449,15 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 		r.failRunWithRetry(ctx, runID, StageCompilingAudio, err)
 		return false
 	}
+	// Measured, not estimated: the certified master is the last point before
+	// artifacts reach Drive where a 5:30 answer to a 27:00 request is still
+	// cheap to refuse. The step is not completed (the checkpoint stays open) so
+	// the same run cannot be resumed onto a short master.
+	if err := durationShortfallAtRuntime(req.ScriptParams.MinDurationMS, finalAudio.DurationMS); err != nil {
+		r.failExecutionStepBestEffort(ctx, exec, audioStep, err)
+		r.failRunWithRetry(ctx, runID, StageCompilingAudio, err)
+		return false
+	}
 	if err := r.completeExecutionStep(ctx, exec, audioStep); err != nil {
 		r.failExecutionStepBestEffort(ctx, exec, audioStep, err)
 		r.failRunWithRetry(ctx, runID, StageCompilingAudio, err)

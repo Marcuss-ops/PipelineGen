@@ -126,6 +126,11 @@ type searchRequestFilter struct {
 	AssetKind     string `json:"asset_kind,omitempty"`
 	SemanticRole  string `json:"semantic_role,omitempty"`
 	DurationMsMin int    `json:"duration_ms_min,omitempty"`
+	DurationMsMax int    `json:"duration_ms_max,omitempty"`
+	// AssemblyReady is a tri-state fitler: omitted = all rows, true/false =
+	// measured ready/not-ready. Unmeasured rows never match either value.
+	AssemblyReady *bool  `json:"assembly_ready,omitempty"`
+	SourceID      string `json:"source_id,omitempty"`
 }
 
 // Search is the HTTP handler for POST /api/media/search.
@@ -247,6 +252,9 @@ func (h *Handler) Search(c *gin.Context) {
 			AssetKind:      strings.TrimSpace(req.Filters.AssetKind),
 			SemanticRole:   strings.TrimSpace(req.Filters.SemanticRole),
 			DurationMsMin:  req.Filters.DurationMsMin,
+			DurationMsMax:  req.Filters.DurationMsMax,
+			AssemblyReady:  req.Filters.AssemblyReady,
+			SourceID:       strings.TrimSpace(req.Filters.SourceID),
 			Sort:           sortMode,
 			PublishedAfter: publishedAfter,
 		},

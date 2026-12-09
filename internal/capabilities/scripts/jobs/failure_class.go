@@ -55,6 +55,22 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 		return job.FailureDeterministic
 	}
 
+	// The source asset has a READY transcript row but no usable timed cues
+	// (prompt/brief text persisted as a transcript, or a track whose cues were
+	// never materialized). The same asset and language produce the same verdict
+	// on every attempt: job_1796817193511570337_bdbe47cf spent 25.3 minutes and
+	// died at 83% on this, and two more attempts would have repeated it verbatim.
+	if has("has no usable timed cues", "source_subtitles_unusable", "carry prompt/brief text") {
+		return job.FailureDeterministic
+	}
+
+	// The certified master is shorter than the declared minimum: the text that
+	// produced it is immutable across attempts, so a retry re-renders the same
+	// short video. Refusing early is the whole point of the runtime guard.
+	if has("duration_shortfall_at_runtime") {
+		return job.FailureDeterministic
+	}
+
 	switch code {
 	case "EMPTY_RESULT", "SEMANTIC_CERTIFICATION_FAILED", "DOCUMENT_FAILED", "IMAGE_PREFLIGHT_FAILED":
 		// Certification/contract: the same inputs produce the same verdict.

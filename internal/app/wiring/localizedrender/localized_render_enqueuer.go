@@ -411,7 +411,7 @@ func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguage(ctx con
 		if findErr != nil {
 			return false, fmt.Errorf("localized render: find fallback subtitles for %q/%q: %w", assetID, language, findErr)
 		}
-		return candidate != nil && authoritativeSubtitleSource(candidate) && len(candidateCues) > 0 && !invalidSubtitleText(candidate.TextContent, candidateCues), nil
+		return detail.UsableSubtitleSource(candidate, candidateCues), nil
 	}
 	originalLanguages := make([]string, 0, len(sourceLanguages))
 	for language := range sourceLanguages {
@@ -478,31 +478,11 @@ func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguage(ctx con
 }
 
 func authoritativeSubtitleSource(track *detail.TextTrack) bool {
-	if track == nil {
-		return false
-	}
-	if track.IsOriginal {
-		return true
-	}
-	language := strings.TrimSpace(track.LanguageCode)
-	sourceLanguage := strings.TrimSpace(track.SourceLanguageCode)
-	return track.SourceType != detail.TextSourceTranslation && (sourceLanguage == "" || sourceLanguage == language)
+	return detail.AuthoritativeSubtitleSource(track)
 }
 
-// minSubtitleSourceConfidence is the floor below which an ASR track is not
-// trusted as the clip's source language. Short dialect clips are regularly
-// misdetected as es/hr/bn with confidence 0.19–0.59; treating those rows as
-// authoritative forces a translation from a language the audio is not in and
-// fails the render after script and TTS. When the requested language track is
-// missing, a low-confidence foreign track is ignored and the caller generates
-// a transcript in the language the job actually declares.
-const minSubtitleSourceConfidence = 0.65
-
 func reliableSubtitleSource(track *detail.TextTrack) bool {
-	if track == nil || track.Confidence == nil {
-		return true
-	}
-	return *track.Confidence >= minSubtitleSourceConfidence
+	return detail.ReliableSubtitleSource(track)
 }
 
 func (a *localizedRenderEnqueuerAdapter) ensureDatabaseSubtitles(ctx context.Context, assetID, sourceLang, targetLang string, in scriptgeneration.LocalizedRenderInput) (bool, error) {
@@ -638,21 +618,7 @@ func (a *localizedRenderEnqueuerAdapter) ensureTargetSubtitleTrack(ctx context.C
 }
 
 func invalidSubtitleText(trackText string, cues []detail.TimedCue) bool {
-	text := strings.ToLower(strings.TrimSpace(trackText))
-	if strings.Contains(text, "clip description:") || strings.Contains(text, "source text:") ||
-		strings.Contains(text, "write a script") || strings.Contains(text, "write a narration") ||
-		strings.Contains(text, "write a brief") || strings.Contains(text, "write a summary") {
-		return true
-	}
-	for _, cue := range cues {
-		cueText := strings.ToLower(strings.TrimSpace(cue.Text))
-		if strings.Contains(cueText, "clip description:") || strings.Contains(cueText, "source text:") ||
-			strings.Contains(cueText, "write a script") || strings.Contains(cueText, "write a narration") ||
-			strings.Contains(cueText, "write a brief") || strings.Contains(cueText, "write a summary") {
-			return true
-		}
-	}
-	return false
+	return detail.InvalidSubtitleText(trackText, cues)
 }
 
 func NewLocalizedRenderEnqueuerAdapter(svc localizedLocalizer, tracks detail.TextTrackRepository, cues texttracks.TimedCueWriter, cfg LocalizedRenderEnqueuerConfig, log *zap.Logger, extras ...interface{}) *localizedRenderEnqueuerAdapter {

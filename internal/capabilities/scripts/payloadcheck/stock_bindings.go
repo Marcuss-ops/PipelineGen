@@ -56,6 +56,13 @@ func stockBindingErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
 	sceneSeen := make(map[string]int, len(bindings))
 	var out []string
 	for i, binding := range bindings {
+		// A cliprender_* asset is a fragment the renderer already prepared, not
+		// a stock source. Binding it as stock produced a late failure (or the
+		// wrong visual) after the run had already paid for TTS and overlays.
+		if strings.HasPrefix(strings.ToLower(strings.TrimSpace(binding.AssetID)), "cliprender_") {
+			out = append(out, fmt.Sprintf("%s: STOCK_BINDING_IS_PREPARED_FRAGMENT: stock_bindings[%d] names %q, a prepared fragment; use a catalog clip asset or a stock-pool folder_id", ref, i, binding.AssetID))
+			continue
+		}
 		segmentID := strings.TrimSpace(binding.SegmentID)
 		target := -1
 		switch {

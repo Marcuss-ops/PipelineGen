@@ -49,7 +49,17 @@ const (
 	// that distinction (the plan does not record stock vs prepared); the dry-run
 	// can, because the runtime asset carries the role.
 	DryRunCodeStockFrameGrid = "STOCK_SEGMENT_FRAME_SHORTFALL"
+	// DryRunCodeOffGOPGrid is the r4 (2026-12-09) divergence: the preparer's
+	// packet-copy lane only accepts a window that starts on the 2s keyframe
+	// grid (finalJobWindowOnGOPGrid). A plan segment off that grid can only be
+	// encoded, and local encode is forbidden — the run dies after voiceover.
+	DryRunCodeOffGOPGrid = "SOURCE_WINDOW_OFF_GOP_GRID"
 )
+
+// finalJobGOPGridUS is the packet-copy keyframe grid (2s). It matches
+// finalJobDelivery.KeyframeInterval and finalJobWindowOnGOPGrid; the dry-run
+// test asserts the compiler and the preparer agree on it.
+const finalJobGOPGridUS int64 = 2_000_000
 
 // DryRunIssue is one concrete reason the hand-off would fail. Field names the
 // asset, segment or track the operator has to fix; Message is the sentence.
@@ -117,7 +127,7 @@ func DryRunFinalJobPlan(plan FinalJobCompiledPlan, runtimeAssets []kerneljob.Run
 	report := DryRunReport{Checks: []string{
 		"plan_shape", "frame_grid_coverage", "manifest_binding",
 		"asset_locator", "asset_sha256", "asset_size", "source_window",
-		"stock_frame_grid",
+		"stock_frame_grid", "source_gop_grid",
 	}}
 	if plan.DurationUS <= 0 {
 		report.add(DryRunCodePlanShape, "duration_us", "compiled plan has no positive duration")
@@ -131,10 +141,32 @@ func DryRunFinalJobPlan(plan FinalJobCompiledPlan, runtimeAssets []kerneljob.Run
 		report.add(DryRunCodePlanShape, "video_tracks", "compiled plan carries no video track")
 		return report
 	}
+	// Only a prepared scene fragment is copied window-for-window, so only it
+	// must start on the packet-copy grid. A stock window is cut by the Master's
+	// stock lane from the bound Drive source; an overlay artifact is a
+	// pre-composed timeline whose windows are placed by the overlay lane. Both
+	// ignore the Producer's 2s grid by design.
+	gridExemptAssets := make(map[string]struct{}, len(runtimeAssets))
+	for _, asset := range runtimeAssets {
+		switch strings.ToLower(strings.TrimSpace(asset.Role)) {
+		case "stock", "overlay", "overlay_timeline":
+			gridExemptAssets[strings.TrimSpace(asset.AssetID)] = struct{}{}
+		}
+	}
 	for index, track := range plan.VideoTracks {
 		report.Segments += len(track.Segments)
 		if len(track.Segments) == 0 {
 			report.add(DryRunCodePlanShape, fmt.Sprintf("video_tracks[%d]", index), "video track has no segments")
+		}
+		for _, segment := range track.Segments {
+			if _, exempt := gridExemptAssets[strings.TrimSpace(segment.AssetID)]; segment.StockPoolSlot || exempt {
+				continue
+			}
+			if segment.SourceInUS%finalJobGOPGridUS != 0 {
+				report.add(DryRunCodeOffGOPGrid, segment.SegmentID,
+					"source_in_us=%d is not on the %dus packet-copy grid; SegmentPreparer would refuse it with LOCAL_ENCODE_FORBIDDEN/off_gop_grid",
+					segment.SourceInUS, finalJobGOPGridUS)
+			}
 		}
 	}
 	report.Assets = len(plan.Assets)

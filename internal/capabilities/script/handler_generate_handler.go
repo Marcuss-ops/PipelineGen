@@ -62,6 +62,7 @@ import (
 	"go.uber.org/zap"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/submission"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/usecase"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/usecase/gencore"
@@ -113,6 +114,9 @@ type HandlerGenerate struct {
 	// preflightBackground answers whether the policy-selected plate is
 	// materializable. Optional: nil reports the plate as unverified.
 	preflightBackground BackgroundAvailabilityReader
+	// preflightRecentScripts reads delivered narratives for the duplicate-text
+	// gate. Optional: nil reports the gate as unverified.
+	preflightRecentScripts scriptports.RecentNarrativeReader
 	// voiceForLanguage returns the configured voice for an item language so
 	// the preflight can refuse a certified impossibility (Remy + it-IT) before
 	// TTS. nil leaves the check to the runner's fail-closed gate.

@@ -104,6 +104,7 @@ func initCompositionMinimalWithContext(_ context.Context, cfg *config.Config, lo
 		partialCleanup()
 		return nil, nil, nil, fmt.Errorf("failed to build composition root: %w", err)
 	}
+	root.Mode = mode
 
 	// PR-WORKER-RUNNER-INPROCESS-MIGRATION (July 2026): construct the
 	// local broker BEFORE startBackgroundJobs so the job-runner sees a

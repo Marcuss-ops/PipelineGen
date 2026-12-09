@@ -1,0 +1,96 @@
+package media
+
+import (
+	"encoding/json"
+	"strings"
+	"testing"
+
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
+)
+
+func canonicalMetadataJSON(t *testing.T) string {
+	t.Helper()
+	facts := assemblyready.VideoFacts{
+		Codec:              "h264", // ffprobe codec_name the contract compares
+		Profile:            kernelmedia.CanonicalVideoCodecProfile,
+		Level:              40,
+		Width:              kernelmedia.CanonicalWidth,
+		Height:             kernelmedia.CanonicalHeight,
+		PixelFormat:        kernelmedia.CanonicalVideoPixelFormat,
+		FPSNum:             kernelmedia.CanonicalFPSNum,
+		FPSDen:             kernelmedia.CanonicalFPSDen,
+		SARNum:             1,
+		SARDen:             1,
+		TimeBaseNum:        1,
+		TimeBaseDen:        kernelmedia.CanonicalVideoTimescale,
+		ColorRange:         kernelmedia.CanonicalVideoColorRange,
+		ColorSpace:         kernelmedia.CanonicalVideoColorSpace,
+		ColorTransfer:      kernelmedia.CanonicalVideoColorTransfer,
+		ColorPrimaries:     kernelmedia.CanonicalVideoColorPrimaries,
+		FieldOrder:         "progressive",
+		ExtradataSHA256:    kernelmedia.CanonicalVideoExtradataSHA256,
+		GOPFrames:          kernelmedia.CanonicalVideoGOP,
+		GOPAligned:         true,
+		FirstFrameKeyframe: true,
+		ClosedGOP:          true,
+	}
+	if !facts.AssemblyReady() {
+		t.Fatalf("fixture facts are not assembly-ready: %v", facts.Deficiencies())
+	}
+	blob, err := json.Marshal(facts.Metadata())
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	return string(blob)
+}
+
+func TestAssemblyReadyFromMetadataJSON(t *testing.T) {
+	if !assemblyReadyFromMetadataJSON(canonicalMetadataJSON(t)) {
+		t.Fatal("canonical metadata must be assembly_ready")
+	}
+	if assemblyReadyFromMetadataJSON("") {
+		t.Fatal("empty metadata (unmeasured row) must not be assembly_ready")
+	}
+	if assemblyReadyFromMetadataJSON(`{"video_probe":"ffprobe"}`) {
+		t.Fatal("missing facts must not be assembly_ready")
+	}
+	if assemblyReadyFromMetadataJSON(`not-json`) {
+		t.Fatal("unparsable metadata must not be assembly_ready")
+	}
+}
+
+func TestOperatorAssemblyReadySQLMirrorsTheContract(t *testing.T) {
+	expr := operatorAssemblyReadySQL("m")
+	for _, want := range []string{
+		"m.media_type = 'video'",
+		"video_probe", "video_codec", "video_profile", "video_level",
+		"video_width", "video_height", "video_pix_fmt", "video_fps",
+		"video_sar", "video_time_base", "video_color_range",
+		"video_extradata_sha256", "video_gop_aligned",
+		"video_first_frame_keyframe", "video_closed_gop",
+		kernelmedia.CanonicalVideoExtradataSHA256,
+	} {
+		if !strings.Contains(expr, want) {
+			t.Fatalf("predicate missing %q: %s", want, expr)
+		}
+	}
+	if strings.Contains(expr, "video_probe\") + \" = ''") {
+		t.Fatalf("predicate must require a probe marker: %s", expr)
+	}
+}
+
+func TestAssemblyReadyRejectsNonCanonicalDimensions(t *testing.T) {
+	var metadata map[string]string
+	if err := json.Unmarshal([]byte(canonicalMetadataJSON(t)), &metadata); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	metadata[assemblyready.MetaVideoWidth] = "1280"
+	blob, err := json.Marshal(metadata)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	if assemblyReadyFromMetadataJSON(string(blob)) {
+		t.Fatal("1280-wide row must not be assembly_ready")
+	}
+}

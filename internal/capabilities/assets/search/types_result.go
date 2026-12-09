@@ -43,10 +43,19 @@ type Candidate struct {
 	ViewCount    int64      `json:"view_count,omitempty"`
 	Width        int        `json:"width,omitempty"`
 	Height       int        `json:"height,omitempty"`
-	Tags         []string   `json:"tags,omitempty"`
-	DriveLink    string     `json:"-"` // internal SQLite enrichment; never public JSON
-	Score        float64    `json:"score"`
-	Hash         string     `json:"hash,omitempty"`
+	// Assembly facts, read from the catalog row the ingest wrote. They let an
+	// operator answer "which clips can I copy?" without ffprobe on the host
+	// (ticket 10). AssemblyReady stays nil when the row was never measured:
+	// unknown is not ready.
+	AssemblyReady       *bool    `json:"assembly_ready"`
+	AssemblyReadyReason string   `json:"assembly_ready_reason,omitempty"`
+	ExtradataSHA256     string   `json:"extradata_sha256,omitempty"`
+	HasBFrames          int      `json:"has_b_frames,omitempty"`
+	FPS                 string   `json:"fps,omitempty"`
+	Tags                []string `json:"tags,omitempty"`
+	DriveLink           string   `json:"-"` // internal SQLite enrichment; never public JSON
+	Score               float64  `json:"score"`
+	Hash                string   `json:"hash,omitempty"`
 }
 
 // ── Result ──────────────────────────────────────────────────────────

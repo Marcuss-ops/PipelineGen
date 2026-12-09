@@ -79,6 +79,28 @@ func TestAssetSubtitleProberAcceptsHighConfidenceTranslatableSource(t *testing.T
 	}
 }
 
+func TestAssetSubtitleProberRejectsPromptTextTranscript(t *testing.T) {
+	track := detail.TextTrack{
+		AssetID: "clip-1", LanguageCode: "it", SourceLanguageCode: "it",
+		TextKind: detail.TextTrackTranscript, Status: detail.TextTrackReady,
+		IsCurrent: true, IsOriginal: true,
+		TextContent: "Clip description: a man walks into the room",
+	}
+	prober := &assetSubtitleProber{tracks: &fakeSubtitleTracks{
+		ready: map[string]*detail.TextTrack{"clip-1|it": &track},
+		cues: map[string][]detail.TimedCue{
+			"clip-1|it": {{StartMs: 0, EndMs: 1000, Text: "Clip description: a man walks into the room"}},
+		},
+		all: map[string][]detail.TextTrack{"clip-1": {track}},
+	}}
+	err := prober.ProbeClipSubtitle(context.Background(), "clip-1", "it")
+	// The localized render rejects prompt/brief text; the preflight must use
+	// the same predicate or the run dies at 83% (job bdbe47cf, 2026-12-09).
+	if err == nil || !strings.Contains(err.Error(), "SOURCE_SUBTITLES_UNUSABLE") {
+		t.Fatalf("error = %v, want SOURCE_SUBTITLES_UNUSABLE", err)
+	}
+}
+
 func TestAssetSubtitleProberAllowsUntranscribedClip(t *testing.T) {
 	prober := &assetSubtitleProber{tracks: &fakeSubtitleTracks{
 		ready: map[string]*detail.TextTrack{},

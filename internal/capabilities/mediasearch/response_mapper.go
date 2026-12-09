@@ -40,13 +40,19 @@ func resultToResponse(r *search.Result, query string, mode search.SearchMode, un
 		}
 		for _, c := range r.Items {
 			items = append(items, searchResultItem{
-				AssetID:      c.AssetID,
-				Score:        c.Score,
-				Title:        c.Title,
-				Source:       c.Source,
-				AssetKind:    c.AssetKind,
-				SemanticRole: c.SemanticRole,
-				MediaType:    c.MediaType,
+				AssetID:             c.AssetID,
+				Score:               c.Score,
+				Title:               c.Title,
+				Source:              c.Source,
+				AssetKind:           c.AssetKind,
+				SemanticRole:        c.SemanticRole,
+				MediaType:           c.MediaType,
+				DurationMs:          c.DurationMs,
+				AssemblyReady:       c.AssemblyReady,
+				AssemblyReadyReason: c.AssemblyReadyReason,
+				ExtradataSHA256:     c.ExtradataSHA256,
+				HasBFrames:          c.HasBFrames,
+				FPS:                 c.FPS,
 				// PreviewURL passes through UNCHANGED:
 				// search.Candidate.PreviewURL is the canonical
 				// signed delivery URL produced by the only

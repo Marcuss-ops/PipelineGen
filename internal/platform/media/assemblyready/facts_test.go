@@ -78,6 +78,18 @@ func TestDeficienciesNameMissingExtradataAndGeometry(t *testing.T) {
 	}
 }
 
+// The verdict compares the ffprobe codec_name ("h264"), not the encoder that
+// produced the bytes ("libx264"): the message must name the value the file
+// actually carries and the value ffprobe would have to report.
+func TestDeficienciesNameTheStreamCodecNotTheEncoder(t *testing.T) {
+	facts := canonicalFacts()
+	facts.Codec = "hevc"
+	joined := strings.Join(facts.Deficiencies(), "; ")
+	if !strings.Contains(joined, "codec=hevc (atteso h264)") {
+		t.Fatalf("deficiencies %q do not name the measured stream codec", joined)
+	}
+}
+
 func TestMetadataRoundTrip(t *testing.T) {
 	facts := canonicalFacts()
 	stored := facts.Metadata()

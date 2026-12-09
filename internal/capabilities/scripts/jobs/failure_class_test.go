@@ -86,6 +86,20 @@ func TestClassifyRunFailure_MeasuredMessages(t *testing.T) {
 			want:    job.FailureDeterministic,
 		},
 		{
+			name:    "a measured master shorter than the minimum is deterministic",
+			stage:   "COMPILING_AUDIO",
+			code:    "COMPILING_AUDIO_FAILED",
+			message: "DURATION_SHORTFALL_AT_RUNTIME: certified audio is 330.0s but min_duration_ms=1620.0s (1290.0s short). Publication refused",
+			want:    job.FailureDeterministic,
+		},
+		{
+			name:    "unusable timed cues are a source defect, not a transient render failure",
+			stage:   "RENDERING_VIDEO",
+			code:    "RENDERING_FAILED",
+			message: `localized render failed fixed-media localized render scene hook-ris-02 clip yt_gM_7UnW1YZw_220_228_v1 language it failed: localized render: original subtitle track for "yt_gM_7UnW1YZw_220_228_v1" has no usable timed cues`,
+			want:    job.FailureDeterministic,
+		},
+		{
 			name:    "plan references a clip it never certified",
 			stage:   "PUBLISHING_DOCUMENTS",
 			code:    "ENQUEUE_FAILED",
@@ -156,6 +170,24 @@ func TestClassifyRunFailure_MeasuredMessages(t *testing.T) {
 			stage:   "UNKNOWN_STAGE",
 			code:    "NO_ERROR_CODE",
 			message: "no error message recorded",
+			want:    job.FailureInfrastructure,
+		},
+		{
+			// 2026-12-08 v6: the artifact was a valid 31-minute MP4 and had
+			// already been uploaded when the final probe was SIGKILLed. The
+			// bytes were never disproven, so the retry must not be spent on a
+			// contract verdict.
+			name:    "killed final probe is infrastructure, not an invalid artifact",
+			stage:   "PUBLISHING_DOCUMENTS",
+			code:    "PUBLISHING_DOCUMENTS_FAILED",
+			message: `remote final job: executor video.assemble.copy.v1@1 failed: code="FINAL_OUTPUT_INVALID" detail="final artifact ffprobe failed: ffprobe exec: signal: killed"`,
+			want:    job.FailureInfrastructure,
+		},
+		{
+			name:    "timed-out final probe is infrastructure",
+			stage:   "PUBLISHING_DOCUMENTS",
+			code:    "PUBLISHING_DOCUMENTS_FAILED",
+			message: `remote final job: final artifact ffprobe failed: ffprobe /tmp/parent.mp4: PROBE_TIMEOUT: context deadline exceeded`,
 			want:    job.FailureInfrastructure,
 		},
 		{

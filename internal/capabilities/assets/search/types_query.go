@@ -212,6 +212,15 @@ type Filters struct {
 	AssetKind     string
 	SemanticRole  string
 	DurationMsMin int // inclusive lower bound on duration (videos only)
+	DurationMsMax int // inclusive upper bound on duration (videos only)
+	// AssemblyReady is tri-state: nil keeps every row, true keeps only rows
+	// whose measured bitstream is VELOX_ASSEMBLY_READY_V1, false keeps only
+	// rows that are measured and not ready. Unmeasured rows never satisfy
+	// either boolean: "unknown" is not "ready".
+	AssemblyReady *bool
+	// SourceID is an exact provider identity (YouTube video id, Drive file id,
+	// or catalog asset id). A free-text query cannot answer "this exact clip".
+	SourceID string
 	// Sort is forwarded to discovery providers that support native sorting.
 	Sort string
 	// PublishedAfter is forwarded to providers with native publication-date filters.

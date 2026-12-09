@@ -19,6 +19,18 @@ type AdminUploadCommand struct {
 	FolderID    string
 	Filename    string
 	Description string
+	// Optional identity carried by the canonical operator upload command.
+	// ContentHash is the hex SHA-256 of the local bytes; IdempotencyKey makes
+	// a resumed upload find the file it already created instead of writing a
+	// duplicate; SizeBytes is the pre-computed length the uploader verifies.
+	ContentHash    string
+	IdempotencyKey string
+	SizeBytes      int64
+	// ConflictPolicy is the canonical Drive collision verdict. The zero value
+	// keeps the historical admin behaviour (overwrite); an operator resuming a
+	// large upload passes ConflictSkip so an already-present file is reused
+	// instead of uploaded again.
+	ConflictPolicy ConflictPolicy
 }
 
 // NewAdminUploadService constructs the admin upload use case.
@@ -46,13 +58,20 @@ func (s *AdminUploadService) Publish(ctx context.Context, cmd AdminUploadCommand
 		return nil, fmt.Errorf("delivery: admin upload filename is required")
 	}
 
+	policy := cmd.ConflictPolicy
+	if policy == ConflictPolicyUnset {
+		policy = ConflictOverwrite
+	}
 	result, err := s.publisher.Publish(ctx, PublishRequest{
 		Destination:         DestinationAdmin,
 		LocalPath:           cmd.LocalPath,
 		Filename:            cmd.Filename,
 		Description:         cmd.Description,
 		DestinationFolderID: cmd.FolderID,
-		ConflictPolicy:      ConflictOverwrite,
+		ConflictPolicy:      policy,
+		ContentHash:         strings.TrimSpace(cmd.ContentHash),
+		IdempotencyKey:      strings.TrimSpace(cmd.IdempotencyKey),
+		SizeBytes:           cmd.SizeBytes,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("delivery: admin upload %q: %w", cmd.Filename, err)

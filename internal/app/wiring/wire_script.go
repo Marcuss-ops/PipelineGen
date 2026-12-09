@@ -5,6 +5,7 @@ package wiring
 import (
 	"context"
 	"fmt"
+	"os"
 	"strings"
 
 	scriptwiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/script"
@@ -37,6 +38,7 @@ import (
 	ollamaclient "github.com/Marcuss-ops/PipelineGen/internal/platform/ollama/client"
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/renderinggen"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/runtimefacts"
 	sqlitescripts "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/scripts"
 	topicsourcecache "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/topicsourcecache"
 
@@ -449,6 +451,12 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 			Folders:      preflightStockFolders,
 			Publishing:   preflightPublishing,
 			DriveFolders: preflightDriveFolders,
+			RecentScripts: func() scriptports.RecentNarrativeReader {
+				if root.Repos == nil || root.Repos.ScriptsRepo == nil {
+					return nil
+				}
+				return root.Repos.ScriptsRepo
+			}(),
 			Background: scriptpreflight.NewBackgroundAvailabilityGate(
 				root.Drive.Reader,
 				cfg.Storage.FullPath("cas/sha256"),
@@ -502,7 +510,28 @@ func newRemoteFinalJobAdapter(root *ComposeRoot, tempRoot string) (*scriptwiring
 	)
 }
 
+// finalJobHandoffRequired reports whether this process must refuse to boot
+// without the remote final-job handoff. Only a mode that executes jobs can
+// strand a final_job=true request after its TTS/overlay spend; server,
+// scheduler and maintenance modes do not run the runner. The opt-out is an
+// explicit, documented escape hatch for environments that intentionally serve
+// non-final payloads.
+func finalJobHandoffRequired(root *ComposeRoot) bool {
+	if strings.TrimSpace(os.Getenv("VELOX_ALLOW_NO_FINAL_JOB")) == "1" {
+		return false
+	}
+	if root == nil {
+		return false
+	}
+	switch strings.TrimSpace(root.Mode) {
+	case "all", "worker":
+		return true
+	}
+	return false
+}
+
 func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, root *ComposeRoot, log *zap.Logger) error {
+	runtimefacts.SetFinalJobHandoffWired(false)
 	if scriptwiring.FakeFinalJobRequested() {
 		runner.SetFinalJobSubmitter(scriptwiring.NewFakeFinalJobSubmitter())
 		log.Warn("remote final-job handoff SIMULATED (" + scriptwiring.FakeFinalJobEnv + "=1): no render will be dispatched; timings cover the LOCAL pipeline only")
@@ -510,6 +539,13 @@ func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, 
 	}
 	remoteFinalJob, err := newRemoteFinalJobAdapter(root, cfg.Storage.TempPath())
 	if err != nil {
+		// A warning here produced a server that answered /health and /ready 200,
+		// passed preflight, then killed every final_job=true run after its
+		// expensive stages (2026-12-09 split-brain incident). In a job-running
+		// mode the only honest outcome is refusing to start.
+		if finalJobHandoffRequired(root) {
+			return fmt.Errorf("remote final-job handoff is not wired in --mode %s: final_job=true jobs would fail after TTS/overlay work (fix the media SSOT/Drive credentials or set VELOX_ALLOW_NO_FINAL_JOB=1 to boot without it): %w", root.Mode, err)
+		}
 		log.Warn("remote final-job handoff unavailable; final_job=true requests will fail closed", zap.Error(err))
 		return nil
 	}
@@ -540,6 +576,11 @@ func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, 
 	remoteFinalJob.SetMediaPreflighter(rustexec.NewClient(cfg.External.RustMusclesPath, cfg.External.FfmpegPath, log))
 	runner.SetFinalJobSubmitter(remoteFinalJob)
 	runner.SetFinalJobCapabilityPreflight(remoteFinalJob.CheckFinalJobCapabilities)
+	// The HTTP preflight answers the same question before submit; without this
+	// the Master created an attempt, paid TTS/overlays, and only then learned
+	// that no lane could run the plan (2026-12-09).
+	scriptapi.SetFinalJobCapabilityProbe(remoteFinalJob.CheckFinalJobCapabilities)
+	runtimefacts.SetFinalJobHandoffWired(true)
 	log.Info("remote final-job handoff wired", zap.String("master_url", remoteFinalJob.BaseURL()), zap.Int("non_stock_fragment_lanes", fragmentLanes), zap.Bool("fragment_cache", fragmentCacheDir != ""))
 	return nil
 }

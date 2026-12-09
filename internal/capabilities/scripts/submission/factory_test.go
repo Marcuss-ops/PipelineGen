@@ -42,6 +42,7 @@ func TestSubmitRequestFactory_Build(t *testing.T) {
 		Items: []scriptdomain.GenerationItemV2{
 			{
 				ID:       "item-1",
+				Project:  "produzioni-test",
 				Title:    "Test",
 				Language: "en",
 				Source: scriptdomain.SourceSpec{
@@ -78,6 +79,12 @@ func TestSubmitRequestFactory_Build(t *testing.T) {
 	if req.JobMaxRetries != 3 {
 		t.Fatalf("expected max retries 3, got %d", req.JobMaxRetries)
 	}
+	if req.Project != "produzioni-test" {
+		t.Fatalf("expected project produzioni-test, got %s", req.Project)
+	}
+	if req.VideoName != "item-1" {
+		t.Fatalf("expected video name item-1, got %s", req.VideoName)
+	}
 
 	// Request hash must cover the complete canonical JSON payload.
 	wantPayload, err := json.Marshal(env)
@@ -105,6 +112,7 @@ func TestSubmitRequestFactory_Build_ForceRefreshPropagated(t *testing.T) {
 		Items: []scriptdomain.GenerationItemV2{
 			{
 				ID:       "item-1",
+				Project:  "produzioni-test",
 				Title:    "Test",
 				Language: "en",
 				Source: scriptdomain.SourceSpec{

@@ -98,6 +98,7 @@ func NewScriptFlowHandler(deps ScriptFlowDeps) *ScriptFlowHandler {
 	gen.SetPublishingPreflight(deps.Preflight.Publishing)
 	gen.SetDriveSubfolderPreflight(deps.Preflight.DriveFolders)
 	gen.SetBackgroundPreflight(deps.Preflight.Background)
+	gen.SetRecentScriptsPreflight(deps.Preflight.RecentScripts)
 	gen.SetVoiceLanguagePreflight(deps.Preflight.VoiceForLanguage)
 
 	return &ScriptFlowHandler{

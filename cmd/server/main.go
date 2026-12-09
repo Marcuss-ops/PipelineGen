@@ -27,6 +27,8 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
+	"path/filepath"
+	"strings"
 	"syscall"
 
 	"go.uber.org/zap"
@@ -37,6 +39,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	logging "github.com/Marcuss-ops/PipelineGen/internal/platform/logging"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/proclock"
 )
 
 // `--mode` semantics (matches `app.startBackgroundJobs`):
@@ -85,6 +88,23 @@ func main() {
 	logging.Init(cfg.Logging.Level, cfg.Logging.Format)
 	log := logging.Get().Named("server")
 	defer func() { _ = logging.Sync() }()
+
+	// One process per data directory, enforced by the kernel before any listener
+	// or worker exists. The 2026-12-09 incident ran a rogue binary outside
+	// systemd on :8000 while systemd crash-looped a second instance; both
+	// answered /health and claimed jobs. Taking the lock here makes the second
+	// process exit with the holder's PID instead of silently splitting the
+	// queue.
+	lockPath := strings.TrimSpace(os.Getenv("VELOX_SERVER_LOCK_PATH"))
+	if lockPath == "" {
+		lockPath = filepath.Join(cfg.Storage.AbsDataDir(), "pipelinegen.lock")
+	}
+	processLock, err := proclock.Acquire(lockPath)
+	if err != nil {
+		log.Fatal("refusing to start a second PipelineGen instance", zap.String("lock", lockPath), zap.Error(err))
+	}
+	defer func() { _ = processLock.Close() }()
+	log.Info("process lock acquired", zap.String("lock", lockPath))
 
 	// The media toolchain is part of the process contract: a stale probe
 	// silently changes assembly decisions, so refuse to start instead of

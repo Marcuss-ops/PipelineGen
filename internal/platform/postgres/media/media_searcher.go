@@ -595,6 +595,11 @@ type LocalMediaSearchRequest struct {
 	Language            string
 	Limit               int
 	ExcludeUnclassified bool
+	// SourceID is an exact identity filter (catalog id, Drive file id, or
+	// provider video id). A free-text query cannot answer "this exact clip".
+	SourceID string
+	// DurationMSMax is an inclusive upper bound on duration_ms.
+	DurationMSMax int
 }
 
 // SearchLocal performs a bounded lexical search over the PostgreSQL media
@@ -641,9 +646,12 @@ func buildLocalMediaSearchQuery(req LocalMediaSearchRequest) (string, []any) {
 		  AND ($5 = '' OR media_type = $5)
 		  AND ($6 = '' OR asset_kind = $6)
 		  AND ($7 = '' OR semantic_role = $7)
-		  AND ($8 = '' OR language = $8)`
+		  AND ($8 = '' OR language = $8)
+		  AND ($9 = '' OR id = $9 OR source_video_id = $9 OR drive_file_id = $9)
+		  AND ($10 = 0 OR duration_ms <= $10)`
 	args := []any{text, pattern, source, strings.TrimSpace(req.Category), strings.TrimSpace(req.MediaType),
-		strings.TrimSpace(req.AssetKind), strings.TrimSpace(req.SemanticRole), strings.TrimSpace(req.Language)}
+		strings.TrimSpace(req.AssetKind), strings.TrimSpace(req.SemanticRole), strings.TrimSpace(req.Language),
+		strings.TrimSpace(req.SourceID), req.DurationMSMax}
 	// One AND clause per term: the caller asked for every keyword to match.
 	for _, term := range req.AllTerms {
 		trimmed := strings.ToLower(strings.TrimSpace(term))

@@ -609,8 +609,6 @@ func (b *finalJobSceneBuilder) appendClipScene(segment capabilityaudio.TimelineS
 			return visualErr
 		} else if ok {
 			asset, durationMS = visual, visualDurationMS
-		} else if len(b.result.LocalizedRenders) != 0 {
-			return err
 		} else {
 			// A phrase-only scene has no source video to localize. Its certified
 			// full-frame phrase render is already the visual for that scene, so

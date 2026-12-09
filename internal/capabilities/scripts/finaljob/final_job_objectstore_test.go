@@ -25,6 +25,21 @@ func TestFinalJobRenderArtifactRefUsesTheCertifiedObjectStore(t *testing.T) {
 	t.Setenv("OBJECTSTORE_SIGNING_SECRET", strings.Repeat("s", 32))
 
 	sha := strings.Repeat("a", 64)
+	// The certificate is not proof of existence: the handoff must revalidate
+	// before signing, so the fake store has to answer the HEAD.
+	var heads atomic.Int32
+	store := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodHead || r.URL.Path != "/objects/"+sha {
+			w.WriteHeader(http.StatusNotFound)
+			return
+		}
+		heads.Add(1)
+		w.Header().Set("Content-Length", "4096")
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer store.Close()
+	t.Setenv("RENDERINGGEN_STORE_URL", store.URL)
+
 	artifact := &contract.RenderArtifact{
 		ID: "overlay-1", DriveFileID: "legacy-drive-id",
 		SHA256: sha, StorageKey: sha, SizeBytes: 4096,
@@ -36,6 +51,9 @@ func TestFinalJobRenderArtifactRefUsesTheCertifiedObjectStore(t *testing.T) {
 	if err != nil {
 		t.Fatalf("finalJobRenderArtifactRef: %v", err)
 	}
+	if heads.Load() != 1 {
+		t.Fatalf("availability HEAD count = %d, want 1", heads.Load())
+	}
 	if _, ok := ref["drive_file_id"]; ok {
 		t.Fatalf("hand-off ref exposes drive_file_id %v; the master consumes the object store", ref["drive_file_id"])
 	}
@@ -45,6 +63,32 @@ func TestFinalJobRenderArtifactRefUsesTheCertifiedObjectStore(t *testing.T) {
 	uri, _ := ref["source_uri"].(string)
 	if !strings.HasPrefix(uri, "https://objects.example/objects/") || !strings.Contains(uri, "sig=") {
 		t.Fatalf("source_uri = %q, want the signed object-store locator", uri)
+	}
+}
+
+// TestFinalJobRenderArtifactRefRefusesAReclaimedObject pins the fix for
+// job_1796805092921884083_5c3ed2fc: a cached overlay whose bytes the sweeper
+// removed must fail here, naming the object, instead of dying mid-assembly with
+// "asset not found (source=master_asset_bridge)".
+func TestFinalJobRenderArtifactRefRefusesAReclaimedObject(t *testing.T) {
+	t.Setenv("OBJECTSTORE_PUBLIC_URL", "https://objects.example")
+	t.Setenv("OBJECTSTORE_SIGNING_SECRET", strings.Repeat("s", 32))
+
+	sha := strings.Repeat("c", 64)
+	store := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer store.Close()
+	t.Setenv("RENDERINGGEN_STORE_URL", store.URL)
+
+	artifact := &contract.RenderArtifact{
+		ID: "overlay-reclaimed", SHA256: sha, StorageKey: sha, SizeBytes: 4096,
+		DurationUS: 2_000_000, FrameCount: 48, FPSNum: 24, FPSDen: 1,
+	}
+	if _, err := finalJobRenderArtifactRef(context.Background(), artifact); err == nil {
+		t.Fatal("reclaimed object was signed without revalidation")
+	} else if !strings.Contains(err.Error(), "no longer available") || !strings.Contains(err.Error(), sha) {
+		t.Fatalf("error = %v, want a fail-closed reclaim message naming the object", err)
 	}
 }
 

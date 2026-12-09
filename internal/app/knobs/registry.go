@@ -72,6 +72,12 @@ type Knob struct {
 // the boot log inherit this order, and a stable diff is part of reviewability.
 var registry = []Knob{
 	{
+		Name: "VELOX_ALLOW_NO_FINAL_JOB", Kind: KindEnv, Default: "",
+		Owner:          "internal/app/wiring/wire_script.go",
+		SafeProduction: "unset (boot fails closed without the final-job handoff in --mode all|worker)",
+		Description:    "Explicit opt-out that lets a job-running mode boot without the remote final-job handoff; final_job=true requests then fail closed at submit.",
+	},
+	{
 		Name: "VELOX_ARTIFACT_TOKEN", Kind: KindEnv, Default: "",
 		Owner:          "internal/app/modules/script/remote_final_job.go",
 		SafeProduction: "unset (or artifact-store token)",
@@ -259,10 +265,22 @@ var registry = []Knob{
 		Description:    "Rust semantic-engine binary used by the opt-in live blend test.",
 	},
 	{
+		Name: "VELOX_SCENE_GENERATION_TIMEOUT", Kind: KindEnv, Default: "90s (gemma e2b/e4b) / 3m",
+		Owner:          "internal/app/modules/script/scene_text_generator.go",
+		SafeProduction: "unset (small-model 90s ceiling, 3m otherwise)",
+		Description:    "Wall-clock budget for ONE scene text generation attempt; overrides the small-local-model ceiling and the generic 3m window.",
+	},
+	{
 		Name: "VELOX_SCHEDULER_INTERVAL", Kind: KindConfig, Default: "30s",
 		Owner:          "internal/platform/config/jobs.go",
 		SafeProduction: "30s",
 		Description:    "Scheduler tick interval for background jobs.",
+	},
+	{
+		Name: "VELOX_SCRIPT_OVERLAP_MAX", Kind: KindEnv, Default: "0.35",
+		Owner:          "internal/capabilities/script/preflight_script_overlap.go",
+		SafeProduction: "0.35 (35% of 8-word shingles)",
+		Description:    "Maximum share of an episode's 8-word shingles that may also appear in one delivered episode of the same project/language before SCRIPT_DUPLICATE_OVERLAP refuses the preflight.",
 	},
 	{
 		Name: "VELOX_SCRIPTS_LOCALIZED_RENDER_GLOBAL_CONCURRENCY", Kind: KindConfig, Default: "6",
@@ -275,6 +293,12 @@ var registry = []Knob{
 		Owner:          "internal/platform/config/scripts.go",
 		SafeProduction: "0 (defer to the voiceover provider bound, then 4)",
 		Description:    "Concurrency of the script-generation voiceover pool; 0 defers to the voiceover provider bound and then to 4.",
+	},
+	{
+		Name: "VELOX_SERVER_LOCK_PATH", Kind: KindEnv, Default: "<data_dir>/pipelinegen.lock",
+		Owner:          "cmd/server/main.go",
+		SafeProduction: "unset (per-data-dir default)",
+		Description:    "Exclusive process lock that refuses a second PipelineGen instance on the same data directory, naming the holder PID.",
 	},
 	{
 		Name: "VELOX_SEMANTIC_BLEND_FIXTURE", Kind: KindTestOnly, Default: "",

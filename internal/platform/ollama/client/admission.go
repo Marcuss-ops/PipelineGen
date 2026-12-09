@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	logger "github.com/Marcuss-ops/PipelineGen/internal/platform/logging"
 
@@ -56,7 +57,30 @@ const (
 	// ollama.service). Reading it keeps the client aligned with the server
 	// without a second place to edit.
 	serverParallelEnvVar = "OLLAMA_NUM_PARALLEL"
+
+	// defaultAdmissionWaitTimeout bounds the QUEUE wait (the shared in-flight
+	// budget), not the generation. Before this, a saturated endpoint consumed
+	// the same three-minute budget as inference, so a scene could be killed for
+	// waiting in line while the model was healthy. Zero disables the bound.
+	defaultAdmissionWaitTimeout = 60 * time.Second
+
+	admissionWaitEnvVar = "VELOX_OLLAMA_ADMISSION_TIMEOUT"
 )
+
+// admissionWaitTimeout is the explicit queue-wait budget. It is deliberately
+// separate from the generation deadline: queuing and inference are different
+// failures with different remedies (add capacity vs. change the model/prompt).
+func admissionWaitTimeout() time.Duration {
+	raw := strings.TrimSpace(os.Getenv(admissionWaitEnvVar))
+	if raw == "" {
+		return defaultAdmissionWaitTimeout
+	}
+	parsed, err := time.ParseDuration(raw)
+	if err != nil || parsed < 0 {
+		return defaultAdmissionWaitTimeout
+	}
+	return parsed
+}
 
 // AdmissionStats is a snapshot of one endpoint's admission limiter. Peak and
 // Deferred are the evidence that the budget is actually binding: Peak must

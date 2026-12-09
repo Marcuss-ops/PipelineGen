@@ -19,6 +19,11 @@ import (
 // ComposeRoot is the assembled composition tree. Bundle ownership is split
 // across focused type files; this root contains only the graph itself.
 type ComposeRoot struct {
+	// Mode is the validated --mode this process was started with. It is set by
+	// the composition entry point so capability wiring can fail closed where the
+	// mode actually runs jobs, without threading the flag through every builder.
+	Mode string
+
 	CanonicalAssetWriter assetspersistence.CanonicalAssetWriter
 	MediaExec            mediaexec.ExecutionConfig
 	ClipRenderRuntime    *clipswiring.ClipRenderRuntime

@@ -41,7 +41,11 @@ type AssetInventoryQuery struct {
 	HasEmbedding   *bool
 	HasDriveFile   *bool
 	HasSpeech      *bool
-	Limit          int
+	// AssemblyReady filters on the derived VELOX_ASSEMBLY_READY_V1 verdict.
+	// nil means "do not filter"; false is NOT the same as unknown (an
+	// unmeasured row is not ready).
+	AssemblyReady *bool
+	Limit         int
 	Offset         int
 }
 
@@ -79,6 +83,11 @@ type AssetInventoryItem struct {
 	// content), which is what lets a remote indexer sync transcript coverage
 	// without downloading the video.
 	HasSpeech bool `json:"has_speech"`
+	// AssemblyReady reports whether the indexed bitstream satisfies the
+	// VELOX_ASSEMBLY_READY_V1 contract (the same verdict the stock preflight
+	// and the remote assembler use). It is false for a row that was never
+	// measured: unknown is not ready.
+	AssemblyReady bool `json:"assembly_ready"`
 
 	ContentHash        string `json:"content_hash,omitempty"`
 	IndexedContentHash string `json:"indexed_content_hash,omitempty"`

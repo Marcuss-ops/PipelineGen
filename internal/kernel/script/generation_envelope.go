@@ -49,6 +49,12 @@ type GenerationEnvelopeV2 struct {
 	// an active or completed record.
 	ForceRefresh bool `json:"force_refresh,omitempty"`
 
+	// AllowScriptOverlap is the explicit operator override for a deliberate
+	// remake: the preflight duplicate gate reports the overlap as a warning
+	// instead of refusing the run. It never disables the gate silently, and
+	// every use is named in the preflight report.
+	AllowScriptOverlap bool `json:"allow_script_overlap,omitempty"`
+
 	// FinalJob marks this generation as requesting the final-render handoff.
 	// The complete final video is Master-owned, so a final job ALWAYS hands off
 	// and the local join never runs; false keeps the local-only workflow.

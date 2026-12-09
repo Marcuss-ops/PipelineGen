@@ -135,7 +135,18 @@ func (r *Runner) runSceneTextPhase(ctx context.Context, runID string, req contra
 				r.log.Warn("pre-TTS scene text checkpoint failed",
 					zap.String("run_id", runID), zap.Error(err))
 			}
-			hb.setOp("scene_ready_wait")
+			// Name the barrier the wait is parked on. "scene_ready_wait" alone
+			// conflates TTS, NLP and the render fan-out; on 2026-12-09 it made
+			// a render-bound run look TTS-bound for sixteen minutes.
+			path.ready.waitObserver = func(operation string, completed, total int) {
+				hb.setOp(operation)
+				r.log.Info("scene_ready_wait_phase",
+					zap.String("run_id", runID),
+					zap.String("barrier", operation),
+					zap.Int("completed", completed),
+					zap.Int("total", total),
+				)
+			}
 			scenes, streamTranslationMetrics, streamAudioMetrics, genErr = path.ready.wait(ctx, scenes)
 			if genErr != nil {
 				cause := fmt.Errorf("scene ready downstream failed: %w", hb.annotate(genErr))

@@ -30,6 +30,15 @@ func finalJobPreflightPayload(finalJob bool) string {
 
 func postFinalJobPreflight(t *testing.T, body string) *httptest.ResponseRecorder {
 	t.Helper()
+	// TestMain installs the wiring fact a --mode all process has; the unwired
+	// verdict has its own test that flips it explicitly.
+	return postFinalJobPreflightRaw(t, body)
+}
+
+// postFinalJobPreflightRaw leaves the process-local wiring fact untouched, so
+// a test can exercise the unwired verdict.
+func postFinalJobPreflightRaw(t *testing.T, body string) *httptest.ResponseRecorder {
+	t.Helper()
 	gin.SetMode(gin.TestMode)
 	h := NewHandlerGenerate(nil, nil, nil, nil, nil)
 	r := gin.New()

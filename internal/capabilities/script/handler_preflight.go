@@ -40,6 +40,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"os"
 	"sort"
 	"strings"
 
@@ -47,11 +48,14 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/animreg"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
+	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
+	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/audio/voicelanguage"
 	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/runtimefacts"
 )
 
 // AssetPreflightFact is the narrow catalog view the gate reads. It mirrors the
@@ -218,6 +222,9 @@ type PreflightDeps struct {
 	Publishing   PublishingTargetPreflightReader
 	DriveFolders DriveSubfolderPreflightReader
 	Background   BackgroundAvailabilityReader
+	// RecentScripts reads the delivered narratives the duplicate gate compares
+	// against. nil leaves the check explicitly unverified.
+	RecentScripts scriptports.RecentNarrativeReader
 	// VoiceForLanguage resolves the configured Edge voice for a language.
 	// nil leaves the voice/language check unverified (it is then enforced by
 	// the TTS runner gate, but the preflight cannot name the pair early).
@@ -317,6 +324,12 @@ type preflightReport struct {
 	// verdict nor a plan verdict into a contract error.
 	FinalJob *finalJobPreflightSection `json:"final_job,omitempty"`
 
+	// FinalJobHandoffWired answers, for a final_job payload, whether the process
+	// answering this request can actually dispatch the render. A nil value
+	// means the payload is not a final job. It never blocks on its own: the
+	// submit gate for a missing handoff is the boot-time fail-fast in wiring.
+	FinalJobHandoffWired *bool `json:"final_job_handoff_wired,omitempty"`
+
 	// AutomaticMotionsExcluded lists automatic-pool motions removed because
 	// the deployed Vulkan backend has no native node for them. Explicit pins
 	// are errors, never silently replaced.
@@ -329,6 +342,14 @@ type preflightReport struct {
 	// BackgroundResolved names the plate the selection policy would use, so
 	// the operator sees the choice before the render.
 	BackgroundResolved string `json:"background_resolved,omitempty"`
+
+	// ScriptOverlap records the duplicate-text verdict (ticket 12). An
+	// unverified verdict is explicit, never a silent pass.
+	ScriptOverlap *scriptOverlapReport `json:"script_overlap,omitempty"`
+
+	// StockSummary shows the declared stock source and its variety before the
+	// submit, so a pool replaced by two fixed clips is visible metadata.
+	StockSummary *stockSummaryReport `json:"stock_summary,omitempty"`
 }
 
 // PreflightRoute registers POST /preflight on the script router group.
@@ -383,6 +404,16 @@ func (h *HandlerGenerate) SetDriveSubfolderPreflight(reader DriveSubfolderPrefli
 	h.preflightDriveFolders = reader
 }
 
+// SetRecentScriptsPreflight wires the delivered-narrative ledger used by POST
+// /preflight to refuse a text that copies an existing episode. A nil reader is
+// reported as unverified, never as a pass.
+func (h *HandlerGenerate) SetRecentScriptsPreflight(reader scriptports.RecentNarrativeReader) {
+	if h == nil {
+		return
+	}
+	h.preflightRecentScripts = reader
+}
+
 // SetVoiceLanguagePreflight wires the configured voice lookup used by POST
 // /preflight to refuse a certified voice/language impossibility (Remy + it-IT
 // on Edge) before TTS spends attempts or produces French audio.
@@ -434,8 +465,13 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	h.collectPreflightPublishing(ctx, env, &report)
 	h.collectPreflightDriveFolders(ctx, env, &report)
 	collectFinalJobPlanDryRun(env, &report)
+	collectDurationBudget(env, &report)
+	collectFinalJobHandoff(env, &report)
+	collectFinalJobCapabilities(ctx, env, &report)
 	collectFixedSectionWindows(env, &report)
 	collectStockSubtitleWarnings(env, &report)
+	collectStockSummary(env, &report)
+	h.collectScriptOverlap(ctx, env, &report)
 	// The submit path is the boundary where a statistically impossible
 	// small-model budget stops being advisory: refuse it with 422 before the
 	// run spends LLM/TTS/render time. payloadlint keeps the advisory band.
@@ -444,6 +480,83 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	report.OK = len(report.Errors) == 0 && !report.Unverified
 	report.Verified = !report.Unverified
 	return report
+}
+
+// collectDurationBudget rejects a payload whose own text cannot fill the
+// declared runtime. The 2026-12-09 incident delivered 5:30 videos against a
+// ~30 minute request: /api/script/preflight returned ok, the LLM budget gate
+// refused the long scenes, and the duration contract was never compared with
+// the words the voice would actually speak. The estimate is text/rate based
+// (EstimateRequestDuration), so it cannot be satisfied by inflating planned
+// duration_ms windows that no audio fills.
+func collectDurationBudget(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil {
+		return
+	}
+	for index := range env.Items {
+		item := &env.Items[index]
+		spec := item.ScriptParams
+		if spec.MinDurationMS <= 0 && spec.MaxDurationMS <= 0 {
+			continue
+		}
+		// The estimate is per narrated segment. A payload that declares no
+		// segment budgets has nothing to add up here; durationContractErrors
+		// already owns the half-declared contract.
+		if len(spec.Segments) == 0 {
+			continue
+		}
+		label := strings.TrimSpace(item.ID)
+		if label == "" {
+			label = fmt.Sprintf("items[%d]", index)
+		}
+		estimate := scriptgen.EstimateRequestDuration(spec, item.Intro, item.Outro, item.Output.TTSRate)
+		if estimate.UnknownSegments > 0 {
+			report.Warnings = append(report.Warnings, fmt.Sprintf(
+				"%s: DURATION_BUDGET_UNPROVEN: %d verbatim segment(s) declare no text or word budget; the runtime estimate cannot be compared with min_duration_ms=%d",
+				label, estimate.UnknownSegments, spec.MinDurationMS))
+			continue
+		}
+		if spec.MaxDurationMS > 0 && estimate.EstimatedMS > spec.MaxDurationMS {
+			report.Errors = append(report.Errors, fmt.Sprintf(
+				"%s: DURATION_BUDGET_OVERFLOW: estimated %ds exceeds max_duration_ms=%ds; shorten the text or keep the declared maximum honest",
+				label, estimate.EstimatedMS/1000, spec.MaxDurationMS/1000))
+		}
+		if spec.MinDurationMS > 0 && estimate.EstimatedMS < spec.MinDurationMS {
+			deficitMS := spec.MinDurationMS - estimate.EstimatedMS
+			// 150 wpm is the canonical rate; naming the shortfall in words makes
+			// the remedy concrete without pretending to know the voice's exact
+			// pacing.
+			missingWords := deficitMS * scriptpkg.DefaultSpeechWordsPerMinute / 60_000
+			report.Errors = append(report.Errors, fmt.Sprintf(
+				"%s: DURATION_BUDGET_SHORTFALL: text/rate estimate is %ds but min_duration_ms=%d (%ds short, about %d words at %d wpm). Add text or raise target_words; do NOT reduce the requested runtime",
+				label, estimate.EstimatedMS/1000, spec.MinDurationMS/1000, deficitMS/1000, missingWords, scriptpkg.DefaultSpeechWordsPerMinute))
+		}
+	}
+}
+
+// collectFinalJobHandoff publishes the process-local wiring fact for a
+// final_job payload and refuses the submission when this process cannot
+// dispatch it. The boot-time fail-fast in wiring already stops a job-running
+// mode without the handoff; this gate covers the explicit
+// VELOX_ALLOW_NO_FINAL_JOB=1 opt-out, where the process is alive on purpose but
+// a final_job=true request would still die after TTS and overlays
+// (job_1796807398874630587_7b674811, 2026-12-09).
+func collectFinalJobHandoff(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil || !env.FinalJob {
+		return
+	}
+	wired := runtimefacts.FinalJobHandoffWired()
+	report.FinalJobHandoffWired = &wired
+	if wired {
+		return
+	}
+	if strings.TrimSpace(os.Getenv("VELOX_ALLOW_NO_FINAL_JOB")) == "1" {
+		report.Warnings = append(report.Warnings,
+			"FINAL_JOB_HANDOFF_NOT_WIRED: this process opted out with VELOX_ALLOW_NO_FINAL_JOB=1; a final_job=true run would fail after TTS/overlay")
+		return
+	}
+	report.Errors = append(report.Errors,
+		"FINAL_JOB_HANDOFF_NOT_WIRED: this process cannot dispatch final_job=true (remote final-job handoff not wired); fix the media SSOT/Drive credentials, restart in a job-running mode, or set VELOX_ALLOW_NO_FINAL_JOB=1 if the payload is intentionally local-only")
 }
 
 // collectPreflightTTSRate validates every item's output.tts_rate with the same
@@ -875,12 +988,38 @@ func (h *HandlerGenerate) collectPreflightStock(ctx context.Context, env *script
 			"stock: registro stock non collegato a questa istanza — %d riferimento/i non verificati", len(refs)))
 	default:
 		report.Stock = h.checkPreflightStock(ctx, refs)
+		promoteUnmeasuredExtradataForFinalJob(env, report.Stock)
 		for _, check := range report.Stock {
 			if len(check.Problems) == 0 {
 				continue
 			}
 			report.Errors = append(report.Errors, "stock "+stockCheckLabel(check)+": "+strings.Join(check.Problems, "; "))
 		}
+	}
+}
+
+// promoteUnmeasuredExtradataForFinalJob turns the advisory "avcC not measured"
+// warning into a hard error for a final_job payload. The final job certifies the
+// bytes and refuses a non-canonical extradata at assembly time (ticket 05), so a
+// green preflight on an unmeasured source was a lie that cost the whole
+// voiceover before failing (2026-12-09). Non-final payloads keep the warning:
+// they may never reach the packet-copy path.
+func promoteUnmeasuredExtradataForFinalJob(env *scriptpkg.GenerationEnvelopeV2, checks []stockPreflightCheck) {
+	if env == nil || !env.FinalJob {
+		return
+	}
+	for index := range checks {
+		check := &checks[index]
+		kept := check.Warnings[:0]
+		for _, warning := range check.Warnings {
+			if strings.Contains(warning, "extradata_sha256 assente in catalogo") {
+				check.Problems = append(check.Problems, warning+
+					" [SOURCE_CERTIFICATION_UNMEASURED: a final_job payload requires a measured extradata_sha256; ingest the stock with admin ingest-stock-folder or bind a certified asset]")
+				continue
+			}
+			kept = append(kept, warning)
+		}
+		check.Warnings = kept
 	}
 }
 

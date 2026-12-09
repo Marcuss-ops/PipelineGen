@@ -53,7 +53,25 @@ type sceneReadyCoordinator struct {
 	localized map[int]map[contract.Language]*scriptpkg.SceneAnnotations
 	nlpErrors []error
 	nlpSlots  concurrent.Semaphore
+
+	// rendersDispatched counts the localized render units this coordinator
+	// spawned (scene fan-out + fixed-media fan-out). It is the denominator of
+	// the render barrier, so the heartbeat can say "12 of 65" instead of
+	// leaving the operator to guess which of the three waits is blocked.
+	rendersDispatched int
+
+	// waitObserver receives the barrier the wait is currently parked on.
+	// It is nil-safe: tests and callers that do not own a heartbeat leave it
+	// unset, and the coordinator stays decoupled from the runner's stage.
+	waitObserver func(operation string, completed, total int)
 }
+
+// sceneReadyRenderWaitReportInterval is how often the render barrier
+// re-reports its progress while it is blocked. A longform render fan-out can
+// last minutes; the stage heartbeat alone cannot say whether the barrier is
+// moving, so this cadence is intentionally coarser than the heartbeat and
+// never becomes a per-render log line.
+const sceneReadyRenderWaitReportInterval = 25 * time.Second
 
 // sceneLanguageOutcome is the per-language result of the fan-out. The
 // coordinator applies it to the scene after the join, so the scene's Text and
@@ -319,6 +337,20 @@ func (c *sceneReadyCoordinator) applySceneVoiceovers(out *contract.Scene, outcom
 	if out.Voiceover == nil {
 		out.Voiceover = make(map[contract.Language]contract.AudioReference)
 	}
+	// Seal the scene's duration BEFORE dispatching any render. The render
+	// window is derived from this duration (`narratedRenderWindowMS`), and a
+	// narration scene that still carries DurationMS=0 renders the WHOLE
+	// source clip instead of its voiceover window. On the 2026-12-09 longform
+	// that made every bridge render the full 60 s clip — byte-identical to
+	// the cutaway of the same clip, so the same plan revision was rendered
+	// twice (once per scene). Sealing first keeps the bridge at its ~12 s
+	// voiceover window and the two scenes distinct.
+	if len(outcomes) > 0 {
+		out.DurationMS = sealedSceneDurationMS(pipeline.explicitDurationMS, pipeline.mode, out.Clip != nil, outcomes[0].audioRef.Duration)
+		if out.DurationMS > 0 && pipeline.explicitDurationMS <= 0 {
+			out.DurationUS = out.DurationMS * 1000
+		}
+	}
 	voiceoverCalls := 0
 	for _, res := range outcomes {
 		if res.audioRef.ID == "" {
@@ -339,12 +371,6 @@ func (c *sceneReadyCoordinator) applySceneVoiceovers(out *contract.Scene, outcom
 			AssetID: out.Voiceover[res.lang].ID, Status: "COMPLETED",
 		}); err != nil {
 			return err
-		}
-	}
-	if len(outcomes) > 0 {
-		out.DurationMS = sealedSceneDurationMS(pipeline.explicitDurationMS, pipeline.mode, out.Clip != nil, outcomes[0].audioRef.Duration)
-		if out.DurationMS > 0 && pipeline.explicitDurationMS <= 0 {
-			out.DurationUS = out.DurationMS * 1000
 		}
 	}
 	if voiceoverCalls > 0 {
@@ -382,6 +408,9 @@ func (c *sceneReadyCoordinator) dispatchSceneLocalizedRender(scene contract.Scen
 	// of the whole source clip (contesto-* used 6–8s of a 48–50s clip and the
 	// worker rendered every frame).
 	maxDurationMS := narratedRenderWindowMS(scene)
+	c.mu.Lock()
+	c.rendersDispatched++
+	c.mu.Unlock()
 	c.renderWg.Add(1)
 	go func() {
 		defer c.renderWg.Done()
@@ -428,6 +457,13 @@ func (c *sceneReadyCoordinator) launchFixedMediaRenders(scene contract.Scene) {
 	if c == nil {
 		return
 	}
+	if c.req.Render.Enabled && fixedMediaNeedsLocalizedRender(c.req, scene) {
+		if units, langs := len(RenderUnitsForScene(scene)), len(fixedRenderLanguages(c.req, scene)); units > 0 && langs > 0 {
+			c.mu.Lock()
+			c.rendersDispatched += units * langs
+			c.mu.Unlock()
+		}
+	}
 	c.runner.launchFixedMediaRenders(c.ctx, c.runID, c.req, c.routing, c.exec, scene, &c.renderWg, nil, fixedMediaRenderSink{
 		OnRendered: func(rendered contract.LocalizedRenderResult) error {
 			c.mu.Lock()
@@ -445,6 +481,11 @@ func (c *sceneReadyCoordinator) launchFixedMediaRenders(scene contract.Scene) {
 }
 
 func (c *sceneReadyCoordinator) wait(ctx context.Context, scenes []contract.Scene) ([]contract.Scene, *contract.TranslationPipelineMetrics, *contract.AudioPipelineMetrics, error) {
+	// The three barriers below have completely different owners and failure
+	// modes (TTS provider, NLP analysis, GPU render fan-out). Report each one
+	// by name so an operator watching the heartbeat knows which wait is
+	// blocked without reconstructing it from other processes' logs.
+	c.observeWait("scene_ready_wait_tts", 0, len(scenes))
 	// Wait for all scene processors (translation + TTS) to finish.
 	done := make(chan struct{})
 	go func() { c.wg.Wait(); close(done) }()
@@ -453,6 +494,7 @@ func (c *sceneReadyCoordinator) wait(ctx context.Context, scenes []contract.Scen
 	case <-ctx.Done():
 		return nil, nil, nil, ctx.Err()
 	}
+	c.observeWait("scene_ready_wait_nlp", 0, len(scenes))
 	nlpDone := make(chan struct{})
 	go func() { c.nlpWg.Wait(); close(nlpDone) }()
 	select {
@@ -462,12 +504,23 @@ func (c *sceneReadyCoordinator) wait(ctx context.Context, scenes []contract.Scen
 	}
 	// Wait for all async render goroutines to finish so renderedVideos()
 	// and renderFailures() are complete when the caller collects them.
+	completed, total := c.renderProgress()
+	c.observeWait("scene_ready_wait_localized_renders", completed, total)
 	renderDone := make(chan struct{})
 	go func() { c.renderWg.Wait(); close(renderDone) }()
-	select {
-	case <-renderDone:
-	case <-ctx.Done():
-		return nil, nil, nil, ctx.Err()
+	ticker := time.NewTicker(sceneReadyRenderWaitReportInterval)
+	defer ticker.Stop()
+renderWait:
+	for {
+		select {
+		case <-renderDone:
+			break renderWait
+		case <-ctx.Done():
+			return nil, nil, nil, ctx.Err()
+		case <-ticker.C:
+			completed, total := c.renderProgress()
+			c.observeWait("scene_ready_wait_localized_renders", completed, total)
+		}
 	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -533,6 +586,24 @@ func (c *sceneReadyCoordinator) wait(ctx context.Context, scenes []contract.Scen
 		zap.Int("voiceover_db_cache_hits", dbCacheHits),
 	)
 	return ordered, &contract.TranslationPipelineMetrics{Calls: int(translation.Calls), Concurrency: c.runner.translationConcurrency, WallMS: translation.WallMs}, &contract.AudioPipelineMetrics{TTSCalls: int(voiceover.Calls), TTSMS: voiceover.TotalMs, VoiceoverDBCacheHits: dbCacheHits}, nil
+}
+
+// observeWait notifies the current barrier without coupling the coordinator
+// to the runner's stageHeartbeat. A nil observer is a no-op.
+func (c *sceneReadyCoordinator) observeWait(operation string, completed, total int) {
+	if c == nil || c.waitObserver == nil {
+		return
+	}
+	c.waitObserver(operation, completed, total)
+}
+
+// renderProgress returns the render barrier's (completed, dispatched) pair
+// under the coordinator mutex. Failures count as completed: the barrier is
+// about work that reached a terminal outcome, not about success.
+func (c *sceneReadyCoordinator) renderProgress() (int, int) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return len(c.rendered) + len(c.failures), c.rendersDispatched
 }
 
 // renderedVideos returns the certified produced videos accumulated from the

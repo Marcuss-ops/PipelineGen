@@ -74,16 +74,33 @@ func signStoredFinalJobObject(_ string, storageKey, sha string, sizeBytes int64)
 
 // signCertifiedFinalJobObject signs a reference to bytes that another
 // certified boundary (RenderingGen) already uploaded and described by its
-// immutable content address. Unlike finalJobObjectStoreRef it deliberately
-// performs NO availability HEAD: re-checking an object the renderer just
-// certified is the duplicate round-trip this path exists to remove. Callers
-// must pass the exact certified identity; shape is validated here, existence
-// is the certificate's claim.
+// immutable content address. It signs only; the caller must have revalidated
+// availability with ensureCertifiedFinalJobObjectStored. The certificate
+// proves the bytes were uploaded once, not that they still exist: the remote
+// sweeper reclaimed a cached overlay while its entry survived, and the run died
+// mid-assembly with "asset not found (source=master_asset_bridge)"
+// (job_1796805092921884083_5c3ed2fc, 2026-12-09).
 func signCertifiedFinalJobObject(storageKey, sha string, sizeBytes int64) (map[string]any, error) {
 	if sizeBytes <= 0 {
 		return nil, fmt.Errorf("certified objectstore asset requires a positive size")
 	}
 	return signStoredFinalJobObject("", storageKey, sha, sizeBytes)
+}
+
+// ensureCertifiedFinalJobObjectStored revalidates a renderer-certified object
+// immediately before the handoff signs it. Re-checking an object the renderer
+// just certified used to be skipped as a duplicate round-trip; a reclaimed
+// cache entry then failed the whole assembly, which costs far more than one
+// HEAD. A miss is fail-closed and names the object and the remedy.
+func ensureCertifiedFinalJobObjectStored(ctx context.Context, storageKey, sha string, sizeBytes int64) error {
+	key := strings.ToLower(strings.TrimSpace(storageKey))
+	if key == "" {
+		key = strings.ToLower(strings.TrimSpace(sha))
+	}
+	if err := ensureFinalJobObjectStored(ctx, key, sizeBytes); err != nil {
+		return fmt.Errorf("certified final-job object %s is no longer available in the Objectstore (it may have been reclaimed after the render); re-render the artifact or restore the object: %w", key, err)
+	}
+	return nil
 }
 
 func ensureFinalJobObjectStored(ctx context.Context, sha string, expectedSize int64) error {
@@ -357,10 +374,13 @@ func finalJobRenderArtifactRef(ctx context.Context, artifact *contract.RenderArt
 		if storageKey == "" {
 			storageKey = strings.ToLower(strings.TrimSpace(artifact.SHA256))
 		}
-		if strings.TrimSpace(artifact.StorageKey) == "" {
-			if err := ensureFinalJobObjectStored(ctx, strings.ToLower(strings.TrimSpace(artifact.SHA256)), artifact.SizeBytes); err != nil {
-				return nil, err
-			}
+		// A storage-keyed artifact still gets one availability HEAD here: a
+		// cached overlay can outlive the bytes the sweeper reclaimed, and the
+		// failure must name the object before the Master is told it exists.
+		// Fresh clip publication keeps its own HEAD-free path; the pre-submit
+		// census deduplicates the rest.
+		if err := ensureCertifiedFinalJobObjectStored(ctx, storageKey, artifact.SHA256, artifact.SizeBytes); err != nil {
+			return nil, err
 		}
 		ref, err = signCertifiedFinalJobObject(storageKey, artifact.SHA256, artifact.SizeBytes)
 	} else {

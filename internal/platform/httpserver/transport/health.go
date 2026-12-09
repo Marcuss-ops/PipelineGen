@@ -52,6 +52,11 @@ type HealthHandler struct {
 	// Set via SetWireRegistry at composition root after the gin
 	// engine has all routes registered.
 	wire *WireRegistry
+	// finalJobHandoff reports whether the process actually wired the remote
+	// final-job submitter. It is a process-local fact, not a config value: a
+	// server that answers 200 while every final_job=true request is doomed is
+	// exactly the false green the 2026-12-09 incident hit.
+	finalJobHandoff func() bool
 	// build, when set, supplies the runtime build identity published as the
 	// "build" object on BOTH /health and /ready. It exists so the question
 	// "is this process running the binary and config I just built?" is one
@@ -123,6 +128,12 @@ func (h *HealthHandler) SetRenderCacheStatus(fn func() rendercacheinfo.Status) {
 // ready payload unchanged for fixtures that construct the handler directly.
 func (h *HealthHandler) SetGPUAdmission(fn func() GPUAdmissionStatus) {
 	h.gpuAdmission = fn
+}
+
+// SetFinalJobHandoff installs the process-local final-job wiring accessor. nil
+// omits the field, keeping the payload shape stable for direct fixtures.
+func (h *HealthHandler) SetFinalJobHandoff(fn func() bool) {
+	h.finalJobHandoff = fn
 }
 
 func (h *HealthHandler) gpuAdmissionStatus() *GPUAdmissionStatus {
@@ -308,6 +319,12 @@ func (h *HealthHandler) Ready(c *gin.Context) {
 			payload["status"] = "not ready"
 			payload["ready_blocked_by"] = "dirty_build"
 		}
+	}
+	if h.finalJobHandoff != nil {
+		// Published even while the process is otherwise ready: an operator can
+		// tell "final job can be dispatched" from "server is up" without
+		// submitting a job to find out the hard way.
+		payload["final_job_handoff_wired"] = h.finalJobHandoff()
 	}
 	if cache := h.renderCacheStatus(); cache != nil {
 		// A canary that waits on /ready also observes whether the render

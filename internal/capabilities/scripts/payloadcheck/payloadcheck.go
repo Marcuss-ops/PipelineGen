@@ -83,6 +83,8 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		out = append(out, subtitleFontErrors(item, ref)...)
 		out = append(out, mediaModeImageErrors(item, ref)...)
 	}
+	out = append(out, finalJobStockDiversityErrors(env)...)
+	out = append(out, finalJobPhraseOnlyAmbiguityErrors(env)...)
 	return out
 }
 
@@ -207,7 +209,7 @@ func segmentBudgetFindings(ref, model string, segments []scriptpkg.ScriptSegment
 			}
 		}
 		if target > 220 && !verbatim {
-			out = append(out, fmt.Sprintf("%s: SEGMENT_TARGET_TOO_LARGE: segment %q target=%d exceeds the small-model comfort ceiling 220", ref, id, target))
+			out = append(out, fmt.Sprintf("%s: SEGMENT_TARGET_TOO_LARGE: segment %q target=%d exceeds the small-model comfort ceiling 220. Do NOT shorten the requested video: use source_text_verbatim=true with prose already written, select a large/cloud model for the scene, or split the narration into more scenes at <=220 words each", ref, id, target))
 		}
 	}
 	return out

@@ -257,7 +257,7 @@ func (p *assetSubtitleProber) ProbeClipSubtitle(ctx context.Context, clipID, lan
 	if err != nil {
 		return fmt.Errorf("clip %q/%q: %w", clipID, language, err)
 	}
-	if track != nil && len(cues) > 0 && reliableProbeTrack(track) {
+	if detail.UsableSubtitleSource(track, cues) && reliableProbeTrack(track) {
 		return nil
 	}
 	tracks, err := p.tracks.ListByAsset(ctx, clipID)
@@ -270,9 +270,9 @@ func (p *assetSubtitleProber) ProbeClipSubtitle(ctx context.Context, clipID, lan
 		// every job whose clips have not been ingested yet.
 		return nil
 	}
-	var unreliable []string
+	var unreliable, unusable []string
 	for _, candidate := range tracks {
-		if candidate.TextKind != detail.TextTrackTranscript || candidate.Status != detail.TextTrackReady || !candidate.IsCurrent || !authoritativeProbeTrack(candidate) {
+		if candidate.TextKind != detail.TextTrackTranscript || candidate.Status != detail.TextTrackReady || !candidate.IsCurrent || !detail.AuthoritativeSubtitleSource(&candidate) {
 			continue
 		}
 		if !reliableProbeTrack(&candidate) {
@@ -287,28 +287,28 @@ func (p *assetSubtitleProber) ProbeClipSubtitle(ctx context.Context, clipID, lan
 		if findErr != nil {
 			return fmt.Errorf("clip %q/%q: find source %q: %w", clipID, language, candidate.LanguageCode, findErr)
 		}
-		if len(sourceCues) > 0 {
+		if detail.UsableSubtitleSource(&candidate, sourceCues) {
 			return nil
 		}
+		if len(sourceCues) > 0 {
+			// READY, timed and authoritative, but the text is prompt/brief
+			// material: the localized render rejects it. Reporting success here
+			// is the false green that cost job_1796817193511570337_bdbe47cf
+			// 25.3 minutes before failing at 83%.
+			unusable = append(unusable, candidate.LanguageCode)
+		}
+	}
+	if len(unusable) > 0 {
+		return fmt.Errorf("clip %q/%q: SOURCE_SUBTITLES_UNUSABLE: track(s) %s are READY and timed but carry prompt/brief text, not speech; regenerate the transcript before rendering", clipID, language, strings.Join(unusable, ", "))
 	}
 	if len(unreliable) > 0 {
-		return fmt.Errorf("no READY timed %q subtitles; unreliable source track(s): %s", language, strings.Join(unreliable, ", "))
+		return fmt.Errorf("clip %q/%q: no READY timed %q subtitles; unreliable source track(s): %s", clipID, language, language, strings.Join(unreliable, ", "))
 	}
-	return fmt.Errorf("no READY timed %q subtitles and no usable source transcript", language)
+	return fmt.Errorf("clip %q/%q: no READY timed %q subtitles and no usable source transcript", clipID, language, language)
 }
 
 func reliableProbeTrack(track *detail.TextTrack) bool {
-	if track == nil || track.Confidence == nil {
-		return true
-	}
-	return *track.Confidence >= 0.65
-}
-
-func authoritativeProbeTrack(track detail.TextTrack) bool {
-	if track.IsOriginal {
-		return true
-	}
-	return track.SourceType != detail.TextSourceTranslation && (track.SourceLanguageCode == "" || track.SourceLanguageCode == track.LanguageCode)
+	return detail.ReliableSubtitleSource(track)
 }
 
 var _ scriptgen.ClipPreflighter = (*assetServiceClipProber)(nil)

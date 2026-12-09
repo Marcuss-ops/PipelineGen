@@ -146,7 +146,7 @@ func (f VideoFacts) LevelLabel() string {
 // 422 and in the indexer log.
 func (f VideoFacts) Deficiencies() []string {
 	var problems []string
-	if want := kernelmedia.CanonicalVideoCodec; !strings.EqualFold(strings.TrimSpace(f.Codec), "h264") {
+	if want := kernelmedia.CanonicalVideoStreamCodec; !strings.EqualFold(strings.TrimSpace(f.Codec), want) {
 		problems = append(problems, fmt.Sprintf("codec=%s (atteso %s)", orUnknown(f.Codec), want))
 	}
 	if want := kernelmedia.CanonicalVideoCodecProfile; !strings.EqualFold(strings.TrimSpace(f.Profile), want) {

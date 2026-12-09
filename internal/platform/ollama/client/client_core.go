@@ -287,10 +287,15 @@ func (c *Client) doChatRequest(ctx context.Context, model string, messages []typ
 	// make Ollama rebuild the model the warm-up just loaded.
 	requestOptions = residentRunnerOptions(requestOptions)
 
+	// A token-level watchdog needs a token-level signal: the chat call must be
+	// streamed, otherwise the server sends nothing until the whole answer is
+	// ready and silence cannot be told apart from a hang.
+	idleTimeout, firstTokenTimeout := streamWatchdogTimeouts()
+	streaming := idleTimeout > 0
 	req := types.ChatRequest{
 		Model:     model,
 		Messages:  messages,
-		Stream:    false,
+		Stream:    streaming,
 		KeepAlive: keepAlive,
 		Options:   requestOptions,
 		// P0.2 (June 2026): thread Format as a TOP-LEVEL body field.
@@ -309,13 +314,27 @@ func (c *Client) doChatRequest(ctx context.Context, model string, messages []typ
 
 	// Take the endpoint's shared in-flight budget for the whole round trip,
 	// decode included: a request that is still reading tokens is still holding
-	// a runner slot on the server.
-	if err := c.acquireOllamaSlot(ctx); err != nil {
+	// a runner slot on the server. The wait has its OWN budget so a saturated
+	// endpoint is reported as a queue fact instead of consuming the inference
+	// deadline.
+	admissionCtx := ctx
+	if budget := admissionWaitTimeout(); budget > 0 {
+		var cancelAdmission context.CancelFunc
+		admissionCtx, cancelAdmission = context.WithTimeout(ctx, budget)
+		defer cancelAdmission()
+	}
+	if err := c.acquireOllamaSlot(admissionCtx); err != nil {
 		return ChatResult{}, err
 	}
 	defer c.releaseOllamaSlot()
 
-	httpReq, err := http.NewRequestWithContext(ctx, "POST", c.baseURL+"/api/chat", bytes.NewReader(body))
+	requestCtx := ctx
+	var cancelStream context.CancelFunc
+	if streaming {
+		requestCtx, cancelStream = context.WithCancel(ctx)
+		defer cancelStream()
+	}
+	httpReq, err := http.NewRequestWithContext(requestCtx, "POST", c.baseURL+"/api/chat", bytes.NewReader(body))
 	if err != nil {
 		return ChatResult{}, err
 	}
@@ -339,7 +358,12 @@ func (c *Client) doChatRequest(ctx context.Context, model string, messages []typ
 	}
 
 	var result types.ChatResponse
-	if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
+	if streaming {
+		result, err = decodeChatStream(resp.Body, idleTimeout, firstTokenTimeout, cancelStream)
+		if err != nil {
+			return ChatResult{}, err
+		}
+	} else if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
 		return ChatResult{}, err
 	}
 	logger.Info("Ollama chat response received",

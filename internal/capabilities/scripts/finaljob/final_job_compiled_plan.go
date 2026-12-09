@@ -649,10 +649,16 @@ func finalJobAppendBaseSegmentsWithPhysical(base []FinalJobBaseSegment, startUS,
 				for remaining > 0 {
 					chunkFrames := min(remaining, windowFrames)
 					chunkDurationUS := kerneljob.FrameDurationUSAtFPS(chunkFrames, fpsNum, fpsDen)
+					// Every chunk starts at the same certified cut start. A residual
+					// tail used to start at sourceOut-chunkDuration, which is off the
+					// 2s GOP grid by construction: SegmentPreparer then refused the
+					// whole segment with LOCAL_ENCODE_FORBIDDEN/off_gop_grid even
+					// though the source was assembly-ready (2026-12-09,
+					// job_1796802452861979722_5259c8b7 segment-0065). The plan models
+					// an overrun as repeated passes over the selected window, so a
+					// prefix of that window is both GOP-aligned and consistent with
+					// the full passes above.
 					chunkInUS := sourceInUS
-					if chunkFrames < windowFrames {
-						chunkInUS = source.SourceInUS + source.SourceDurationUS - chunkDurationUS
-					}
 					if chunkInUS < sourceInUS || chunkInUS+chunkDurationUS > source.SourceInUS+source.SourceDurationUS {
 						return nil, nextFrame, fmt.Errorf("final_job clip segment %q frame-exact window exceeds the selected source range", source.AssetID)
 					}

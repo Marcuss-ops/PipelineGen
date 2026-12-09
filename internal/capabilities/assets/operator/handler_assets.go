@@ -86,6 +86,7 @@ func (h *Handler) handleListAssets(c *gin.Context) {
 		"has_embedding":  &query.HasEmbedding,
 		"has_drive_file": &query.HasDriveFile,
 		"has_speech":     &query.HasSpeech,
+		"assembly_ready": &query.AssemblyReady,
 	} {
 		raw := strings.TrimSpace(c.Query(name))
 		if raw == "" {

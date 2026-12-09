@@ -26,6 +26,8 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/operator"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 )
 
 // operatorJSONText projects one metadata_json key as TEXT. It is the
@@ -66,6 +68,73 @@ func operatorAssetStateProjectionSQL(alias string) string {
 // operatorItemProjection is the shared SELECT list for the list and detail
 // arms. Both arms must project the same columns in the same order so
 // scanOperatorItems is the single scan site.
+// assemblyReadyFromMetadataJSON rebuilds the bitstream facts the indexer wrote
+// and applies the ONE canonical verdict. A row without video_probe is unknown
+// and therefore not ready; an unparsable blob is treated the same way rather
+// than failing the whole inventory page.
+func assemblyReadyFromMetadataJSON(raw string) bool {
+	if strings.TrimSpace(raw) == "" {
+		return false
+	}
+	var metadata map[string]any
+	if err := json.Unmarshal([]byte(raw), &metadata); err != nil {
+		return false
+	}
+	facts, ok := assemblyready.FromMetadata(func(key string) string {
+		value, exists := metadata[key]
+		if !exists {
+			return ""
+		}
+		text, isString := value.(string)
+		if !isString {
+			return ""
+		}
+		return text
+	})
+	return ok && facts.AssemblyReady()
+}
+
+// operatorAssemblyReadySQL mirrors assemblyReadyFromMetadataJSON in SQL so the
+// filter and the field can never disagree. Every clause is the canonical
+// contract from kernel/media, read from the metadata the indexer wrote; a row
+// without video_probe is not ready, and neither is a row whose facts are
+// missing or non-canonical.
+func operatorAssemblyReadySQL(alias string) string {
+	meta := func(key string) string {
+		return "(NULLIF(" + alias + ".metadata_json, '')::jsonb)->>'" + key + "'"
+	}
+	lower := func(key string) string {
+		return "lower(COALESCE(" + meta(key) + ", ''))"
+	}
+	boolean := func(key string) string {
+		return lower(key) + " = 'true'"
+	}
+	clauses := []string{
+		alias + ".media_type = 'video'",
+		"COALESCE(" + meta("video_probe") + ", '') <> ''",
+		lower("video_codec") + " = '" + kernelmedia.CanonicalVideoStreamCodec + "'",
+		lower("video_profile") + " = '" + kernelmedia.CanonicalVideoCodecProfile + "'",
+		lower("video_level") + " = '" + kernelmedia.CanonicalVideoCodecLevel + "'",
+		"COALESCE(" + meta("video_has_b_frames") + ", '') = '0'",
+		"COALESCE(" + meta("video_width") + ", '') = '" + fmt.Sprint(kernelmedia.CanonicalWidth) + "'",
+		"COALESCE(" + meta("video_height") + ", '') = '" + fmt.Sprint(kernelmedia.CanonicalHeight) + "'",
+		lower("video_pix_fmt") + " = '" + kernelmedia.CanonicalVideoPixelFormat + "'",
+		"COALESCE(" + meta("video_fps") + ", '') = '" + fmt.Sprintf("%d/%d", kernelmedia.CanonicalFPSNum, kernelmedia.CanonicalFPSDen) + "'",
+		"COALESCE(" + meta("video_sar") + ", '') = '1:1'",
+		"COALESCE(" + meta("video_time_base") + ", '') IN ('1/" + fmt.Sprint(kernelmedia.CanonicalVideoTimescale) + "', '1/" + fmt.Sprint(kernelmedia.CanonicalFPSNum*512) + "')",
+		lower("video_color_range") + " = '" + kernelmedia.CanonicalVideoColorRange + "'",
+		lower("video_color_space") + " = '" + kernelmedia.CanonicalVideoColorSpace + "'",
+		lower("video_color_transfer") + " = '" + kernelmedia.CanonicalVideoColorTransfer + "'",
+		lower("video_color_primaries") + " = '" + kernelmedia.CanonicalVideoColorPrimaries + "'",
+		lower("video_field_order") + " = 'progressive'",
+		lower("video_extradata_sha256") + " = '" + strings.ToLower(kernelmedia.CanonicalVideoExtradataSHA256) + "'",
+		boolean("video_gop_aligned"),
+		boolean("video_first_frame_keyframe"),
+		boolean("video_closed_gop"),
+	}
+	return "(" + strings.Join(clauses, " AND ") + ")"
+}
+
 func operatorItemProjection() string {
 	return `
     m.id,
@@ -87,9 +156,10 @@ func operatorItemProjection() string {
     CASE WHEN COALESCE(emb.n, 0) > 0 THEN 1 ELSE 0 END AS has_embedding,
     COALESCE(sp.has_speech, 0) AS has_speech,
     COALESCE(o.pending_events, 0) AS pending_outbox_events,
-    ` + operatorJSONText("m.metadata_json", "last_index_error") + ` AS last_error,
-    m.created_at,
-    m.updated_at`
+    	    ` + operatorJSONText("m.metadata_json", "last_index_error") + ` AS last_error,
+	    m.created_at,
+	    m.updated_at,
+	    COALESCE(m.metadata_json, '') AS metadata_json`
 }
 
 // operatorLocFlagsCTE is the two derived aggregates that keep the list a single
@@ -212,6 +282,13 @@ func (r *OperatorInventoryReader) list(ctx context.Context, query operator.Asset
 	if query.HasSpeech != nil {
 		conds = append(conds, speechPresenceSQL(*query.HasSpeech))
 	}
+	if query.AssemblyReady != nil {
+		ready := operatorAssemblyReadySQL("m")
+		if !*query.AssemblyReady {
+			ready = "NOT " + ready
+		}
+		conds = append(conds, ready)
+	}
 
 	searchCond := "TRUE"
 	if strings.TrimSpace(query.Search) != "" {
@@ -297,7 +374,7 @@ func scanOperatorItems(rows *sql.Rows) ([]*operator.AssetInventoryItem, error) {
 		var lifecycleStr, assetStateStr, indexStateStr string
 		var indexedHash, embeddingVersion, lastError sql.NullString
 		var hasLocal, hasDrive, hasEmbedding, hasSpeech int
-		var createdAt, updatedAt string
+		var createdAt, updatedAt, metadataJSON string
 
 		if err := rows.Scan(
 			&item.ID,
@@ -322,6 +399,7 @@ func scanOperatorItems(rows *sql.Rows) ([]*operator.AssetInventoryItem, error) {
 			&lastError,
 			&createdAt,
 			&updatedAt,
+			&metadataJSON,
 		); err != nil {
 			return nil, err
 		}
@@ -335,6 +413,7 @@ func scanOperatorItems(rows *sql.Rows) ([]*operator.AssetInventoryItem, error) {
 		item.HasDriveFile = hasDrive == 1
 		item.HasEmbedding = hasEmbedding == 1
 		item.HasSpeech = hasSpeech == 1
+		item.AssemblyReady = assemblyReadyFromMetadataJSON(metadataJSON)
 		item.LastError = lastError.String
 
 		item.IndexHealth = operator.ResolveIndexHealth(operator.IndexHealthInput{
