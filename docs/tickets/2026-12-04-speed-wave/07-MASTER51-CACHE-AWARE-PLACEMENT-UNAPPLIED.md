@@ -1,8 +1,8 @@
-# Ticket 07 — Il patch cache-aware di Master 51 è pronto ma non applicato
+# Ticket 07 — Placement cache-aware di Master 51
 
 **Data:** 2026-12-04
 **Priorità:** P1 — `remote_execution_ms` 60–98 s → 20–30 s attesi
-**Stato:** BLOCCATO — il codice del Master (`DataServer`/`RenderingGen/shared/contract`) non è in questo workspace; il patch non è applicabile né verificabile da `refactored/`.
+**Stato:** DEPLOYED — certificazione live delle metriche e del relax ancora aperta.
 **Ambito:** Master 51 / `DataServer` (fuori da `refactored/`)
 
 ## Problema
@@ -33,3 +33,17 @@ Il patch che tiene FINALIZE sullo stesso worker che ha eseguito PREPARE — quin
 ## Esito verifica (2026-12-04)
 
 Ricontrollato il workspace: `RenderingGen/shared/contract/placement_pin.go` non esiste e non c'è una directory `DataServer/`. Il patch `docs/tickets/structural-fixes-2026-12-03/patches/0002-master51-cache-aware-placement.patch` resta l'unico artefatto disponibile qui. Va applicato e testato **nel repo del Master**, poi deployato; nessuna modifica a `refactored/` può anticiparlo. La metrica da leggere resta `remote_execution_ms` p50 e la quota di FINALIZE pinnati sullo stesso worker del PREPARE.
+
+## Aggiornamento operativo (2026-12-09)
+
+Il blocco di repository/deploy del 4 dicembre è superato. Patch applicata nel repo Master, committata su `main` e rilasciata con immagine firmata:
+
+- **Commit Master:** `34fa37ed9e9960f581422d149fa8aadbc4ee75c3` (`fix(placement): reuse prepared worker for finalization`).
+- **Immagine:** `ghcr.io/marcuss-ops/velox-server@sha256:784fc04528a10e7fa753e7691b26d97825211dd1a50d51418abc7c4627f03170` (firma Cosign keyless verificata da GitHub Actions).
+- **Identità live:** `/health` healthy, `git_commit=34fa37ed9e9960f581422d149fa8aadbc4ee75c3`, `/health/ready` ready con 11 check; il digest configurato sul Master coincide. `/health` non espone `git_dirty`; l'immagine è stata costruita dal checkout CI pulito di quel commit.
+- **Build/test del patch:** `go build ./...` e `go test ./internal/placement/... ./internal/store/... ./internal/handlers/server/pipeline/... ./internal/grpcserver/...` verdi; CI race shards e build/sign verdi.
+- **Limite cluster:** il Master ha un solo worker connesso (`host_57_129_132_133`, host 57). Lo scoring cross-worker non è misurabile finché non è connesso un secondo worker; il pin PREPARE→FINALIZE resta misurabile.
+- **Run live:** dopo il deploy non risultano tre longform completati per la misura. Il tentativo Totti (`job_1796847788922458856_13859cb8`) si è fermato nel Producer prima dell'handoff al Master: piano overlay rifiutato perché una componente colore era fuori da `[0,1]`. Il tentativo Garlasco (`job_1796847922695296151_77d92776`) si è fermato anch'esso prima dell'handoff, al segmento 30/90: il testo generato aveva 48 parole contro il minimo 54. Nessuno dei due produce un campione di placement; non è stato creato alcun task Master da queste run.
+- **Worker gate per la rimozione remux Producer:** l'immagine live è `ghcr.io/marcuss-ops/velox-worker@sha256:ab1ca4ee6374bb4bfd6fcaaf7e85586cdc4409acbf4654bc78e4ab6b0bdca13e`, con revision label `9fe523188c24b3613f98c9148700afd4db2d7370`. La storia disponibile localmente non contiene `cf565186`, quindi l'ascendenza richiesta non è ancora provata. Nessun remux Producer è stato rimosso.
+
+**Criteri ancora aperti:** 3 longform completati; stesso worker PREPARE/FINALIZE ≥90%; `remote_execution_ms` p50 ≤30s; test live di worker perso dopo PREPARE con riassegnazione entro un ciclo di placement. I test unitari del patch coprono il fallback del pin automatico orfano e la protezione del pin operatore, ma non sostituiscono il test live di perdita worker.
