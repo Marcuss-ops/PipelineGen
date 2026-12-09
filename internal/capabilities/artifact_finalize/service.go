@@ -80,6 +80,29 @@ type finalizerService struct {
 	// log is *zap.Logger for the Info-level "finalize completed"
 	// audit line + the Debug-level "no stages for job_id" trace.
 	log *zap.Logger
+
+	// releaser is the optional staging-budget release. Finalize runs after every
+	// artifact of the job is PUBLISHED, which is exactly the moment the claim no
+	// longer protects anything: the bytes cannot be re-rendered from a source
+	// that no longer needs its estimate. A nil releaser is a deployment without
+	// reservations (tests, admin CLIs).
+	releaser StagingReleaser
+}
+
+// StagingReleaser drops the staging budget claim of a job. The staging store
+// satisfies it structurally, so this package does not import the staging
+// capability's concrete type.
+type StagingReleaser interface {
+	ReleaseStaging(ctx context.Context, jobID string) error
+}
+
+// SetStagingReleaser wires the optional budget release. A nil releaser keeps
+// the finalizer working exactly as before.
+func (s *finalizerService) SetStagingReleaser(releaser StagingReleaser) {
+	if s == nil {
+		return
+	}
+	s.releaser = releaser
 }
 
 // NewFinalizerService constructs the canonical FASE 3
@@ -259,6 +282,18 @@ func (s *finalizerService) Finalize(ctx context.Context, jobID string) (*Finaliz
 			return result, fmt.Errorf("artifact_finalize.Finalize: MarkSucceeded (job_id=%s id=%s): %w", jobID, st.ID, err)
 		}
 		result.FlippedToSucceeded++
+	}
+
+	// Step 5b: release the staging budget. The artifacts are published, so the
+	// claim no longer protects a republish; keeping it would shrink the volume
+	// for every later job until the TTL. A failed release is a warning, never a
+	// finalize failure: the artifact is already published and the TTL bounds the
+	// leak.
+	if s.releaser != nil {
+		if err := s.releaser.ReleaseStaging(ctx, jobID); err != nil {
+			s.log.Warn("finalize: release staging reservation failed; the claim expires on its TTL",
+				zap.String("job_id", jobID), zap.Error(err))
+		}
 	}
 
 	// Step 6: audit log line. Info level so a finished saga

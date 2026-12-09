@@ -49,6 +49,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/event"
@@ -104,6 +105,15 @@ type StoreService struct {
 	// field so tests can inject a deterministic value; production uses
 	// syscall.Statfs (see disk_unix.go).
 	freeBytes func(path string) (int64, error)
+
+	// reservations is the per-volume budget ledger. The floor check subtracts
+	// the live claims, so two jobs cannot each pass the floor and then saturate
+	// the volume together.
+	reservations ReservationLedger
+
+	// reserveMu serializes claim+measure so two concurrent reservations cannot
+	// both read the same free space and both pass.
+	reserveMu sync.Mutex
 }
 
 // NewStoreService constructs the canonical FASE 3 staging
@@ -124,7 +134,66 @@ func NewStoreService(repo artifact.ArtifactStageRepository, workspaceDir string)
 		maxArtifactBytes: DefaultMaxArtifactBytes,
 		minFreeBytes:     DefaultMinFreeBytes,
 		freeBytes:        workspaceFreeBytes,
+		reservations:     NewMemoryReservationLedger(),
 	}, nil
+}
+
+// SetReservationLedger replaces the budget ledger. A nil ledger keeps the
+// current one; tests inject a deterministic clock through this seam.
+func (s *StoreService) SetReservationLedger(ledger ReservationLedger) {
+	if s == nil || ledger == nil {
+		return
+	}
+	s.reservations = ledger
+}
+
+// ReserveStaging claims bytes for a job BEFORE they are written. The claim is
+// checked against the free space minus the live claims, so concurrent jobs
+// cannot both pass the floor and then saturate the volume. An expired claim
+// stops counting, which is why a TTL is mandatory.
+func (s *StoreService) ReserveStaging(ctx context.Context, req ReservationRequest) (Reservation, error) {
+	if s == nil {
+		return Reservation{}, fmt.Errorf("%w: staging service is nil", ErrReservationInvalid)
+	}
+	if s.reservations == nil {
+		return Reservation{}, fmt.Errorf("%w: no reservation ledger configured", ErrReservationInvalid)
+	}
+	s.reserveMu.Lock()
+	defer s.reserveMu.Unlock()
+	if err := s.ensureBudget(ctx, req.Bytes); err != nil {
+		return Reservation{}, err
+	}
+	return s.reservations.Claim(ctx, req)
+}
+
+// ConsumeStaging converts written bytes from a claim into physical usage. The
+// claim stays alive (and keeps its expiry) so the job's remaining estimate is
+// still protected: only the part already on disk stops being counted twice.
+func (s *StoreService) ConsumeStaging(ctx context.Context, jobID string, bytes int64) error {
+	if s == nil || s.reservations == nil {
+		return nil
+	}
+	return s.reservations.Consume(ctx, jobID, bytes)
+}
+
+// ReleaseStaging drops a job's claim. The finalizer calls it once every
+// artifact of the job is published: until then the claim protects the bytes a
+// republish may still need.
+func (s *StoreService) ReleaseStaging(ctx context.Context, jobID string) error {
+	if s == nil || s.reservations == nil {
+		return nil
+	}
+	return s.reservations.Release(ctx, jobID)
+}
+
+// AvailableStagingBytes is the budget a new claim can use: free space minus
+// the live claims. The floor is not subtracted here; callers that need the
+// writable amount subtract it themselves.
+func (s *StoreService) AvailableStagingBytes(ctx context.Context) (int64, error) {
+	if s == nil {
+		return 0, fmt.Errorf("%w: staging service is nil", ErrWorkspacePermission)
+	}
+	return s.measuredAvailable(ctx)
 }
 
 // SetDiskBudget overrides the per-artifact cap and the free-space floor. A
@@ -142,19 +211,39 @@ func (s *StoreService) SetDiskBudget(maxArtifactBytes, minFreeBytes int64) {
 	}
 }
 
-// checkFreeSpace enforces the workspace floor. An unmeasurable filesystem is a
-// refusal, not a licence to write: the caller asked for a budget check and the
-// service cannot prove it holds.
-func (s *StoreService) checkFreeSpace() error {
+// measuredAvailable is free space on the workspace filesystem minus the live
+// reservations. An unmeasurable filesystem is a refusal, not a licence to
+// write: the caller asked for a budget check and the service cannot prove it
+// holds.
+func (s *StoreService) measuredAvailable(ctx context.Context) (int64, error) {
 	if s.freeBytes == nil {
-		return fmt.Errorf("%w: no free-space probe configured for %q", ErrWorkspacePermission, s.workspaceDir)
+		return 0, fmt.Errorf("%w: no free-space probe configured for %q", ErrWorkspacePermission, s.workspaceDir)
 	}
 	free, err := s.freeBytes(s.workspaceDir)
 	if err != nil {
-		return fmt.Errorf("%w: measure free space of %q: %v", ErrWorkspacePermission, s.workspaceDir, err)
+		return 0, fmt.Errorf("%w: measure free space of %q: %v", ErrWorkspacePermission, s.workspaceDir, err)
 	}
-	if free < s.minFreeBytes {
-		return fmt.Errorf("%w: %d bytes free in %q, floor is %d", artifact.ErrDiskSpaceLow, free, s.workspaceDir, s.minFreeBytes)
+	var live int64
+	if s.reservations != nil {
+		now := time.Now()
+		live = s.reservations.LiveBytes(ctx, now)
+	}
+	return free - live, nil
+}
+
+// ensureBudget enforces the workspace floor plus the requested extra bytes.
+// extra is what the caller is about to consume (a stream of unknown size
+// passes 0: the floor alone is the pre-write guarantee).
+func (s *StoreService) ensureBudget(ctx context.Context, extra int64) error {
+	if extra < 0 {
+		extra = 0
+	}
+	available, err := s.measuredAvailable(ctx)
+	if err != nil {
+		return err
+	}
+	if available < s.minFreeBytes+extra {
+		return fmt.Errorf("%w: %d bytes available in %q (floor %d, request %d)", artifact.ErrDiskSpaceLow, available, s.workspaceDir, s.minFreeBytes, extra)
 	}
 	return nil
 }
@@ -204,11 +293,19 @@ func (s *StoreService) Stage(ctx context.Context, req StageRequest) (*StageRecei
 	if !isSafeSubpath(s.workspaceDir, localPath) {
 		return nil, fmt.Errorf("%w: localPath=%q outside workspace=%q", ErrPathInvalid, localPath, s.workspaceDir)
 	}
-	// Step 3b: free-space floor BEFORE the write. The incoming size is not
-	// known (the request carries an io.Reader), so the floor is the only
-	// pre-write guarantee: a volume already below it must not receive a file
-	// that will be removed a moment later.
-	if err := s.checkFreeSpace(); err != nil {
+	// Step 3b: budget BEFORE the write. A reader that declares its size is
+	// claimed explicitly (so concurrent jobs cannot both pass the floor); an
+	// unknown stream gets the floor check only, because the pre-write estimate
+	// is exactly zero. Nothing is written more than the claim covers: the
+	// per-artifact cap still rejects a surprise oversize after the write.
+	declared, sizeKnown := declaredSize(req.Content)
+	if sizeKnown {
+		if _, err := s.ReserveStaging(ctx, ReservationRequest{
+			JobID: req.JobID, Owner: reservationOwner, Bytes: declared, TTL: DefaultReservationTTL,
+		}); err != nil {
+			return nil, err
+		}
+	} else if err := s.ensureBudget(ctx, 0); err != nil {
 		return nil, err
 	}
 	dst, err := os.OpenFile(localPath, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o644)
@@ -269,11 +366,17 @@ func (s *StoreService) Stage(ctx context.Context, req StageRequest) (*StageRecei
 		_ = os.Remove(localPath)
 		return nil, fmt.Errorf("%w: staged %d bytes for job %q, cap is %d", artifact.ErrQuotaExceeded, written, req.JobID, s.maxArtifactBytes)
 	}
-	if err := s.checkFreeSpace(); err != nil {
+	if err := s.ensureBudget(ctx, 0); err != nil {
 		_ = os.Remove(localPath)
 		return nil, err
 	}
-	_ = ctx // the remaining pipeline steps do not need cancellation here
+	// The claim has become physical bytes: stop counting it as a future
+	// estimate. The claim itself (and its expiry) stays until the job's
+	// artifacts are finalized, so a republish still finds its budget.
+	if err := s.ConsumeStaging(ctx, req.JobID, written); err != nil {
+		_ = os.Remove(localPath)
+		return nil, fmt.Errorf("staging: consume reservation for job %q: %w", req.JobID, err)
+	}
 
 	// Step 6: TX-aware commit via Repository.InsertWithOutbox.
 	// godlike/07 atomicity: the artifact_stages row + the

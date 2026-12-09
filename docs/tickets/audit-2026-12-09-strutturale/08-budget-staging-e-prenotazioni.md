@@ -64,7 +64,7 @@ Test aggiunti:
 
 ## 3. Cosa resta aperto (e perché)
 
-### 3.1 Prenotazioni per job
+### 3.1 Prenotazioni per job — **implementato**
 
 Due job concorrenti possono superare **entrambi** il floor e poi saturare il
 volume insieme. La formula corretta è quella dell'audit:
@@ -75,16 +75,41 @@ spazio_richiesto = riserva_operativa
                  + staging_gia_prenotato
 ```
 
-Il posto giusto non è un nuovo servizio: `preparation_claim_snapshots` ha già
-`speculative_work_ms`, `queue_wait_ms` e `queue_position_at_plan`. Serve una
-colonna/riga di prenotazione per job (bytes riservati, scadenza, owner) e:
+Implementazione (`internal/capabilities/staging`):
 
-1. il claim riserva i byte stimati dal payload (`duration_ms`, numero clip);
-2. il rilascio avviene su consegna o cleanup, non a fine scrittura;
-3. un artifact recuperabile resta protetto fino alla pubblicazione;
-4. il floor di `StoreService` diventa `free - prenotato < floor`.
+- `reservations.go`: `Reservation`, `ReservationRequest`, `ReservationLedger`,
+  `MemoryReservationLedger`. Il ledger è **process-wide** perché il volume di
+  staging è locale al processo e un solo PipelineGen possiede la data dir
+  (`proclock`).
+- Il claim è **additivo**: ogni artifact di un job aggiunge i propri byte alla
+  stessa prenotazione (`Claim`), così un job con tre clip non azzera il claim
+  della prima quando scrive la terza.
+- `Consume` converte i byte scritti da stima a spazio fisico: si evita il
+  doppio conteggio, ma il claim resta vivo fino al rilascio.
+- **Scadenza obbligatoria** (`DefaultReservationTTL = 6h`): un claim senza TTL
+  è un leak per costruzione e viene rifiutato con `ErrReservationInvalid`; un
+  claim scaduto non conta più e viene purgato alla lettura.
+- `StoreService.ReserveStaging` fa `free - prenotato < floor + richiesto`
+  **sotto lo stesso mutex** della misura, quindi due claim concorrenti non
+  possono leggere lo stesso spazio libero e passare entrambi.
+- `StoreService.Stage` prenota la dimensione **dichiarata** dal reader
+  (`Len()`/`Stat()`) prima della scrittura, e la consuma dopo; uno stream di
+  dimensione ignota resta coperto dal floor pre-write più il floor post-write.
+- Il rilascio è agganciato a `artifact_finalize`: `Finalize` chiama
+  `ReleaseStaging(jobID)` quando ogni artifact del job è PUBLISHED (hook
+  `SetStagingReleaser`, wiring in `BuildArtifactFinalizeBundle`). Un errore di
+  rilascio è un warning, non un fallimento: l'artifact è già pubblicato e il
+  TTL limita il leak.
 
-Costo: una migrazione e un punto di claim. **Non** un nuovo orchestratore.
+Test: `TestReserveStagingSerializesConcurrentJobsOnTheSameVolume`,
+`TestStageClaimsTheDeclaredSizeAndConsumesIt`,
+`TestAvailableStagingBytesSubtractsLiveClaims`, i test del ledger
+(accumulo/consumo/scadenza/rilascio) e
+`TestFinalizerService_Finalize_ReleasesStagingClaimAfterPublish`.
+
+Residuo dichiarato: il ledger non è persistito. Un restart perde i claim, cosa
+che nel verso sicuro riapre il volume (il prossimo write rimisura il disco);
+non esiste invece il caso opposto di un claim fantasma dopo il riavvio.
 
 ### 3.2 RAM vs NVMe
 
@@ -113,8 +138,10 @@ capability) e non duplichi la formula.
 - [x] Nessun percorso accetta una scrittura sotto il floor di spazio.
 - [x] Misurazione impossibile = rifiuto, non fail-open.
 - [x] Test dei tre casi (floor, cap, misurazione).
-- [ ] Prenotazione per job con scadenza e rilascio su consegna.
-- [ ] `free - prenotato < floor` come unico verdetto, condiviso con il client.
+- [x] Prenotazione per job con scadenza e rilascio su consegna.
+- [x] `free - prenotato < floor` sul server (`StoreService.ensureBudget`).
+- [ ] Il client smette di ricalcolare lo spazio e riporta il verdetto di
+      `/api/script/preflight` (autorità unica, vedi §3.3).
 - [ ] Policy tmpfs/NVMe nel resolver, con prova che un MP4 longform non finisce
       su tmpfs.
 

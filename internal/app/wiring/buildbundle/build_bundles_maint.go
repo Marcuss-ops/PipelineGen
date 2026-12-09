@@ -209,6 +209,14 @@ func BuildArtifactFinalizeBundle(staging *StagingBundle, log *zap.Logger) (*Fina
 		return nil, fmt.Errorf("build artifact_finalize: NewFinalizerService: %w", err)
 	}
 
+	// Step 3: release the job's staging budget once its artifacts are
+	// published. The staging store owns the claim; the finalizer only needs the
+	// two-method surface, so the wiring is a type assertion, not a dependency on
+	// the concrete service.
+	if releaser, ok := staging.Store.(artifactfinalize.StagingReleaser); ok {
+		finalizer.SetStagingReleaser(releaser)
+	}
+
 	log.Info("artifact_finalize bundle wired (FASE 3 Spina Dorsale Push 3.1d)",
 		zap.String("repository_table", "artifact_stages"),
 	)

@@ -278,6 +278,71 @@ func TestStoreService_Stage_RefusesWhenFreeSpaceCannotBeMeasured(t *testing.T) {
 	}
 }
 
+// ── Reservations: two jobs cannot both pass the floor ────────────────
+
+func TestReserveStagingSerializesConcurrentJobsOnTheSameVolume(t *testing.T) {
+	svc, _ := newTestService(t)
+	// 300 bytes of volume, 100 of floor: exactly one 150-byte job fits.
+	svc.freeBytes = func(string) (int64, error) { return 300, nil }
+	svc.SetDiskBudget(0, 100)
+	ctx := context.Background()
+
+	if _, err := svc.ReserveStaging(ctx, ReservationRequest{JobID: "job-a", Owner: "w", Bytes: 150, TTL: time.Hour}); err != nil {
+		t.Fatalf("first reservation: %v", err)
+	}
+	// The second job sees free(300) - reserved(150) = 150 < floor(100)+150.
+	if _, err := svc.ReserveStaging(ctx, ReservationRequest{JobID: "job-b", Owner: "w", Bytes: 150, TTL: time.Hour}); !errors.Is(err, artifact.ErrDiskSpaceLow) {
+		t.Fatalf("second reservation error = %v, want ErrDiskSpaceLow", err)
+	}
+	// Releasing the delivered job frees its claim for the waiting one.
+	if err := svc.ReleaseStaging(ctx, "job-a"); err != nil {
+		t.Fatalf("release: %v", err)
+	}
+	if _, err := svc.ReserveStaging(ctx, ReservationRequest{JobID: "job-b", Owner: "w", Bytes: 150, TTL: time.Hour}); err != nil {
+		t.Fatalf("reservation after release: %v", err)
+	}
+}
+
+func TestStageClaimsTheDeclaredSizeAndConsumesIt(t *testing.T) {
+	svc, _ := newTestService(t)
+	svc.freeBytes = func(string) (int64, error) { return 1 << 20, nil }
+	svc.SetDiskBudget(0, 1<<10)
+	ctx := context.Background()
+
+	receipt, err := svc.Stage(ctx, validRequest("0123456789"))
+	if err != nil {
+		t.Fatalf("Stage: %v", err)
+	}
+	// The declared bytes were claimed before the write and consumed after it,
+	// so the live estimate is back to zero while the claim itself still exists
+	// (it is released at finalize, not at write).
+	live := svc.reservations.LiveBytes(ctx, time.Now())
+	if live != 0 {
+		t.Fatalf("live reservation after stage = %d, want 0 (consumed by %d written bytes)", live, receipt.Size)
+	}
+	snap := svc.reservations.(*MemoryReservationLedger).Snapshot(time.Now())
+	if len(snap) != 1 || snap[0].JobID != "job-test-1" {
+		t.Fatalf("claim snapshot = %+v, want the job claim kept until finalize", snap)
+	}
+}
+
+func TestAvailableStagingBytesSubtractsLiveClaims(t *testing.T) {
+	svc, _ := newTestService(t)
+	svc.freeBytes = func(string) (int64, error) { return 5000, nil }
+	svc.SetDiskBudget(0, 100)
+	ctx := context.Background()
+	if _, err := svc.ReserveStaging(ctx, ReservationRequest{JobID: "job-a", Owner: "w", Bytes: 2000, TTL: time.Hour}); err != nil {
+		t.Fatalf("reserve: %v", err)
+	}
+	available, err := svc.AvailableStagingBytes(ctx)
+	if err != nil {
+		t.Fatalf("available: %v", err)
+	}
+	if available != 3000 {
+		t.Fatalf("available = %d, want 5000-2000=3000", available)
+	}
+}
+
 // ── Test 1: Happy path ───────────────────────────────────────────────
 
 func TestStoreService_Stage_HappyPath(t *testing.T) {
