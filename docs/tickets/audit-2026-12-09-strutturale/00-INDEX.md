@@ -175,8 +175,8 @@ selezione clip ha reso visibili.
 
 | # | Problema | Impatto misurato | Stato |
 |---|---|---|---|
-| [09](09-fatti-di-montaggio-assenti-dalla-search.md) | La search ANN non porta `duration_ms`/fatti `assembly_*` che il runbook promette; il CLI `velox` del runbook non esiste sull'host | 252 candidati → 252 `GET` per-asset; un clip non pronto scoperto solo a mano | **RISOLTO NEL CODICE** (working tree): fatti idratati da `metadata_json` in `GetMany`, filtro `assembly_ready` applicato anche sulla lane ANN, `width`/`height` nel wire; test verdi. Resta la prova live al redeploy |
-| [10](10-assembly-ready-ignoto-diventa-falso.md) | Il dettaglio asset piega il tri-stato `assembly_ready` a `false` senza motivo | «mai misurato» e «misurato non montabile» sono indistinguibili | **RISOLTO NEL CODICE** (working tree): `assembly_ready_known` + `assembly_ready_reason` dal vocabolario del preflight; test verdi. Resta la prova `curl` al redeploy |
+| [09](09-fatti-di-montaggio-assenti-dalla-search.md) | La search ANN non porta `duration_ms`/fatti `assembly_*` che il runbook promette; il CLI `velox` del runbook non esiste sull'host | 252 candidati → 252 `GET` per-asset; un clip non pronto scoperto solo a mano | **RISOLTO NEL CODICE** (`7e8f0c08a`): fatti idratati da `metadata_json` in `GetMany`, filtro `assembly_ready` applicato anche sulla lane ANN, `width`/`height` nel wire; test verdi. Resta la prova live al redeploy |
+| [10](10-assembly-ready-ignoto-diventa-falso.md) | Il dettaglio asset piega il tri-stato `assembly_ready` a `false` senza motivo | «mai misurato» e «misurato non montabile» sono indistinguibili | **RISOLTO NEL CODICE** (`7e8f0c08a`): `assembly_ready_known` + `assembly_ready_reason` dal vocabolario del preflight; test verdi. Resta la prova `curl` al redeploy |
 
 Il tetto di 50 `script_params.segments` (già
 [38](../de_gennaro_contorno_20261204/38-trilogia-limite-50-segmenti.md)) è stato

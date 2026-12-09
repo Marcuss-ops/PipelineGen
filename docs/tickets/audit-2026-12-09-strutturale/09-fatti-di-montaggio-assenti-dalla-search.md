@@ -5,7 +5,7 @@
 **Osservato durante:** payload `totti-ilary-20261209-glitch-r7`
 **Area:** `internal/capabilities/mediasearch/response_mapper.go`,
 `internal/capabilities/assets/search/`, `docs/operations/media-clip-discovery-and-review.md`
-**Stato:** RISOLTO NEL CODICE (working tree) — verifica live al prossimo deploy
+**Stato:** RISOLTO NEL CODICE — commit `7e8f0c08a`; verifica live al prossimo deploy
 
 ---
 
@@ -122,7 +122,7 @@ motivo coerente.
 - Se il vocabolario dei motivi viene duplicato nel mapper invece di usare
   quello del preflight, i due verdetti divergono di nuovo.
 
-## 7. Risoluzione (2026-12-09, working tree)
+## 7. Risoluzione (2026-12-09, commit `7e8f0c08a`)
 
 La causa era doppia e stava tutta nella lane ANN, non nel mapper:
 

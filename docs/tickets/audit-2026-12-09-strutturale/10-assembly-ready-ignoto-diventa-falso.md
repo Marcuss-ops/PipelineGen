@@ -5,7 +5,7 @@
 **Osservato durante:** selezione clip per `totti-ilary-20261209-glitch-r7`
 **Area:** `internal/capabilities/assets/operator/inventory_types.go`,
 `internal/platform/postgres/media/operator_inventory_*`
-**Stato:** RISOLTO NEL CODICE (working tree) — verifica live al prossimo deploy
+**Stato:** RISOLTO NEL CODICE — commit `7e8f0c08a`; verifica live al prossimo deploy
 
 ---
 
@@ -93,7 +93,7 @@ done
 - Un `assembly_ready_reason` popolato a mano nel read model duplica la logica
   del preflight: va letto dalla stessa funzione che produce il verdetto.
 
-## 7. Risoluzione (2026-12-09, working tree)
+## 7. Risoluzione (2026-12-09, commit `7e8f0c08a`)
 
 Scelta l'opzione non breaking: `assembly_ready` resta un booleano (fail-closed
 per il montaggio) e accanto arrivano due campi.
