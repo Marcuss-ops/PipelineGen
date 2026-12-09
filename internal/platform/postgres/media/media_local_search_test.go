@@ -44,6 +44,71 @@ func TestBuildLocalMediaSearchQuery_EmptyLanguageMeansNoFilter(t *testing.T) {
 	}
 }
 
+// TestBuildLocalMediaSearchQuery_FolderExact pins the non-recursive folder
+// filter: one equality on media_assets.folder_id, bound after the lifecycle
+// allow-list so the LIMIT placeholder stays last (ticket 10).
+func TestBuildLocalMediaSearchQuery_FolderExact(t *testing.T) {
+	query, args := buildLocalMediaSearchQuery(LocalMediaSearchRequest{
+		FolderID: "drive-folder-123",
+		Limit:    25,
+	})
+
+	if !strings.Contains(query, "AND folder_id = $") {
+		t.Fatalf("exact folder predicate missing:\n%s", query)
+	}
+	if strings.Contains(query, "clip_folders") {
+		t.Fatalf("non-recursive folder filter must not scan clip_folders:\n%s", query)
+	}
+	if got := args[len(args)-2]; got != "drive-folder-123" {
+		t.Fatalf("folder arg = %v, want drive-folder-123", got)
+	}
+	if got := args[len(args)-1]; got != 25 {
+		t.Fatalf("limit arg = %v, want 25 (folder arg must precede it)", got)
+	}
+}
+
+// TestBuildLocalMediaSearchQuery_FolderRecursive pins the recursive scope: the
+// root's own clips OR every asset whose folder_path is a descendant path. The
+// tree is encoded as folder_path because clip_folders has no parent column.
+func TestBuildLocalMediaSearchQuery_FolderRecursive(t *testing.T) {
+	query, args := buildLocalMediaSearchQuery(LocalMediaSearchRequest{
+		FolderID:        "drive-folder-123",
+		FolderRecursive: true,
+		Limit:           10,
+	})
+
+	for _, want := range []string{"folder_id = $", "folder_path IN (", "FROM clip_folders", "LIKE"} {
+		if !strings.Contains(query, want) {
+			t.Fatalf("recursive folder predicate missing %q:\n%s", want, query)
+		}
+	}
+	if got := args[len(args)-2]; got != "drive-folder-123" {
+		t.Fatalf("folder arg = %v, want drive-folder-123", got)
+	}
+	if got := args[len(args)-1]; got != 10 {
+		t.Fatalf("limit arg = %v, want 10", got)
+	}
+}
+
+// TestCompileMediaSearchWhere_FolderRecursive proves the vector leg honours
+// the same folder scope, so a hybrid answer cannot mix out-of-folder clips.
+func TestCompileMediaSearchWhere_FolderRecursive(t *testing.T) {
+	where, args, err := compileMediaSearchWhere("", true, mediaSearchFilterDims{
+		folderID: "drive-folder-123", folderRecursive: true,
+	}, nil)
+	if err != nil {
+		t.Fatalf("compileMediaSearchWhere: %v", err)
+	}
+	for _, want := range []string{"a.folder_id = $", "a.folder_path IN (", "FROM clip_folders"} {
+		if !strings.Contains(where, want) {
+			t.Fatalf("vector folder predicate missing %q:\n%s", want, where)
+		}
+	}
+	if got := args[len(args)-1]; got != "drive-folder-123" {
+		t.Fatalf("folder arg = %v, want drive-folder-123", got)
+	}
+}
+
 // TestBuildLocalMediaSearchQuery_AllTermsKeepPositionalContract guards the
 // dynamic placeholder arithmetic: adding the language parameter must not shift
 // the per-term clauses or the LIMIT placeholder.

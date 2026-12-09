@@ -131,6 +131,11 @@ type searchRequestFilter struct {
 	// measured ready/not-ready. Unmeasured rows never match either value.
 	AssemblyReady *bool  `json:"assembly_ready,omitempty"`
 	SourceID      string `json:"source_id,omitempty"`
+	// FolderID + recursive enumerate one catalog folder, optionally with its
+	// whole subtree. They are an enumeration request rather than a text
+	// search, so an empty query is accepted when a folder is named.
+	FolderID  string `json:"folder_id,omitempty"`
+	Recursive bool   `json:"recursive,omitempty"`
 }
 
 // Search is the HTTP handler for POST /api/media/search.
@@ -182,8 +187,12 @@ func (h *Handler) Search(c *gin.Context) {
 	}
 
 	q := strings.TrimSpace(req.Query)
-	if q == "" {
-		apiutil.BadRequest(c, "query is required")
+	folderID := strings.TrimSpace(req.Filters.FolderID)
+	// A folder enumeration (ticket 10) has no text query: the filter IS the
+	// question. Everything else still requires one, so an accidental empty
+	// search cannot fan out across the whole catalog.
+	if q == "" && folderID == "" && strings.TrimSpace(req.Filters.SourceID) == "" {
+		apiutil.BadRequest(c, "query is required (or a filters.folder_id / filters.source_id enumeration)")
 		return
 	}
 	limit := defaults.Int(req.Limit, DefaultLimit)
@@ -244,19 +253,21 @@ func (h *Handler) Search(c *gin.Context) {
 		Cursor:   req.Cursor,
 		Actor:    actor,
 		Filters: Filters{
-			Source:         strings.TrimSpace(req.Filters.Source),
-			MediaType:      strings.TrimSpace(req.Filters.MediaType),
-			Category:       strings.TrimSpace(req.Filters.Category),
-			Language:       strings.TrimSpace(req.Filters.Language),
-			Tags:           req.Filters.Tags,
-			AssetKind:      strings.TrimSpace(req.Filters.AssetKind),
-			SemanticRole:   strings.TrimSpace(req.Filters.SemanticRole),
-			DurationMsMin:  req.Filters.DurationMsMin,
-			DurationMsMax:  req.Filters.DurationMsMax,
-			AssemblyReady:  req.Filters.AssemblyReady,
-			SourceID:       strings.TrimSpace(req.Filters.SourceID),
-			Sort:           sortMode,
-			PublishedAfter: publishedAfter,
+			Source:          strings.TrimSpace(req.Filters.Source),
+			MediaType:       strings.TrimSpace(req.Filters.MediaType),
+			Category:        strings.TrimSpace(req.Filters.Category),
+			Language:        strings.TrimSpace(req.Filters.Language),
+			Tags:            req.Filters.Tags,
+			AssetKind:       strings.TrimSpace(req.Filters.AssetKind),
+			SemanticRole:    strings.TrimSpace(req.Filters.SemanticRole),
+			DurationMsMin:   req.Filters.DurationMsMin,
+			DurationMsMax:   req.Filters.DurationMsMax,
+			AssemblyReady:   req.Filters.AssemblyReady,
+			SourceID:        strings.TrimSpace(req.Filters.SourceID),
+			FolderID:        folderID,
+			FolderRecursive: req.Filters.Recursive,
+			Sort:            sortMode,
+			PublishedAfter:  publishedAfter,
 		},
 	})
 	if err != nil {
@@ -302,8 +313,15 @@ func (h *Handler) Search(c *gin.Context) {
 		return
 	}
 
+	items := res.Items
+	if items == nil {
+		// Contract: an empty answer is `[]`, never `null`. Callers parse the
+		// shape once and must not need a nil check per request.
+		items = []Candidate{}
+	}
 	c.JSON(http.StatusOK, gin.H{
-		"items":           res.Items,
+		"items":           items,
+		"total":           len(items),
 		"next_cursor":     res.NextCursor,
 		"partial":         res.Partial,
 		"provider_errors": res.ProviderErrors,

@@ -76,4 +76,8 @@ type AssetFilter struct {
 	AssetKind             string
 	SemanticRole          string
 	FolderNormalizedGroup string
+	// FolderID / FolderRecursive scope the catalog read to one folder and,
+	// when requested, its whole subtree (ticket 10).
+	FolderID        string
+	FolderRecursive bool
 }

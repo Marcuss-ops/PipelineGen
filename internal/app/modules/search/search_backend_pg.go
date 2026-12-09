@@ -112,6 +112,8 @@ func (b *pgLocalSearchBackend) searchByText(ctx context.Context, q search.Query)
 		Language:            strings.TrimSpace(q.Filters.Language),
 		MediaType:           mediaType,
 		SourceID:            strings.TrimSpace(q.Filters.SourceID),
+		FolderID:            strings.TrimSpace(q.Filters.FolderID),
+		FolderRecursive:     q.Filters.FolderRecursive,
 		DurationMSMax:       q.Filters.DurationMsMax,
 		Limit:               storeLimit,
 		ExcludeUnclassified: true,
@@ -183,6 +185,8 @@ func mediaCandidate(rec *pgmedia.MediaAssetRecord, score float64) search.Candida
 		MediaType:    rec.MediaType,
 		ThumbnailURL: rec.ThumbnailURL,
 		DriveLink:    rec.DriveLink,
+		FolderID:     rec.FolderID,
+		FolderPath:   rec.FolderPath,
 		DurationMs:   rec.DurationMS,
 		Score:        score,
 	}

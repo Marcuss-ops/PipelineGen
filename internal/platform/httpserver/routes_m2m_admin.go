@@ -30,11 +30,20 @@ var m2mClientIDPattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$`
 
 // knownM2MScopes is the closed grant set. An unknown scope is a 400 because it
 // would be a silent no-op grant (nothing checks it).
+//
+// social.channels.read is in the vocabulary because the Master build mounts
+// the social catalog routes that require it and PipelineGen's veloxsocial
+// client calls them to resolve a channel name before a final job renders. A
+// deployment that mints keys for a Producer must be able to grant it here:
+// leaving it out made the canonical mint (and ops/jobs/remote/provision-key.sh)
+// answer 400 for a scope the caller genuinely uses, which sent operators to
+// hand-edited SQL instead of the admin surface.
 var knownM2MScopes = map[string]bool{
-	"jobs.submit": true,
-	"jobs.read":   true,
-	"jobs.cancel": true,
-	"media.read":  true,
+	"jobs.submit":          true,
+	"jobs.read":            true,
+	"jobs.cancel":          true,
+	"media.read":           true,
+	"social.channels.read": true,
 }
 
 type createM2MKeyRequest struct {

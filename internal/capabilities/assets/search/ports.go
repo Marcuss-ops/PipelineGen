@@ -122,8 +122,14 @@ type VectorSearchRequest struct {
 	// into its WHERE fragment; adapters that predate them may ignore them.
 	AssetKind    string
 	SemanticRole string
-	WorkspaceID  string // VECTOR-004: tenant isolation filter (applied to pgvector payload)
-	IsSystem     bool   // ADMIN scope bypass — skips workspace isolation for admin users
+	// FolderID / FolderRecursive narrow the vector leg to a catalog folder
+	// subtree (ticket 10). They must be compiled here too: a folder filter
+	// honoured only by the lexical leg silently mixes out-of-folder clips
+	// into a hybrid/ANN answer.
+	FolderID        string
+	FolderRecursive bool
+	WorkspaceID     string // VECTOR-004: tenant isolation filter (applied to pgvector payload)
+	IsSystem        bool   // ADMIN scope bypass — skips workspace isolation for admin users
 }
 
 // VectorSearchResult is a single match from a vector search.
@@ -190,8 +196,11 @@ type HybridSearchRequest struct {
 	// AssetKind / SemanticRole: see VectorSearchRequest.AssetKind.
 	AssetKind    string
 	SemanticRole string
-	WorkspaceID  string // VECTOR-004: tenant isolation filter (applied to pgvector payload)
-	IsSystem     bool   // admin/reconcile flag — skips workspace must-clause in CompileVectorFilter
+	// FolderID / FolderRecursive: see VectorSearchRequest.FolderID.
+	FolderID        string
+	FolderRecursive bool
+	WorkspaceID     string // VECTOR-004: tenant isolation filter (applied to pgvector payload)
+	IsSystem        bool   // admin/reconcile flag — skips workspace must-clause in CompileVectorFilter
 }
 
 // ── Local search ports ────────────────────────────────────────────────

@@ -221,6 +221,11 @@ type Filters struct {
 	// SourceID is an exact provider identity (YouTube video id, Drive file id,
 	// or catalog asset id). A free-text query cannot answer "this exact clip".
 	SourceID string
+	// FolderID scopes the catalog read to one folder; FolderRecursive includes
+	// every descendant folder. This is what makes "what is inside this Drive
+	// folder?" answerable without listing the tree by hand (ticket 10).
+	FolderID        string
+	FolderRecursive bool
 	// Sort is forwarded to discovery providers that support native sorting.
 	Sort string
 	// PublishedAfter is forwarded to providers with native publication-date filters.

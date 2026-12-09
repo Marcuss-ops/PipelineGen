@@ -141,6 +141,7 @@ func (s *MediaSearcher) Search(ctx context.Context, req appsearch.VectorSearchRe
 	where, args, err := compileMediaSearchWhere(req.WorkspaceID, req.IsSystem, mediaSearchFilterDims{
 		source: req.Source, category: req.Category, mediaType: req.MediaType, language: req.Language,
 		assetKind: req.AssetKind, semanticRole: req.SemanticRole,
+		folderID: req.FolderID, folderRecursive: req.FolderRecursive,
 	}, req.LifecycleState)
 	if err != nil {
 		return nil, err
@@ -203,6 +204,7 @@ func (s *MediaSearcher) HybridSearch(ctx context.Context, req appsearch.HybridSe
 	where, args, err := compileMediaSearchWhere(req.WorkspaceID, req.IsSystem, mediaSearchFilterDims{
 		source: req.Source, category: req.Category, mediaType: req.MediaType, language: req.Language,
 		assetKind: req.AssetKind, semanticRole: req.SemanticRole,
+		folderID: req.FolderID, folderRecursive: req.FolderRecursive,
 	}, req.LifecycleState)
 	if err != nil {
 		return nil, err
@@ -487,6 +489,11 @@ type mediaSearchFilterDims struct {
 	language     string
 	assetKind    string
 	semanticRole string
+	// folder scope (ticket 10): the ANN leg must honour the same folder
+	// filter as the lexical leg, or a filtered search silently mixes clips
+	// from outside the requested folder.
+	folderID        string
+	folderRecursive bool
 }
 
 // compileMediaSearchWhere builds the WHERE fragment shared by Search and
@@ -543,7 +550,9 @@ func compileMediaSearchWhere(workspaceID string, isSystem bool, dims mediaSearch
 	}
 	clauses = append(clauses, fmt.Sprintf("a.lifecycle_state IN (%s)", strings.Join(placeholders, ", ")))
 
-	return "WHERE " + strings.Join(clauses, "\n\t\t  AND "), args, nil
+	where := "WHERE " + strings.Join(clauses, "\n\t\t  AND ")
+	where, args = appendMediaFolderScope(where, args, dims.folderID, dims.folderRecursive, "a.")
+	return where, args, nil
 }
 
 // normalizeSearchLimit clamps the requested limit into the canonical
@@ -598,8 +607,46 @@ type LocalMediaSearchRequest struct {
 	// SourceID is an exact identity filter (catalog id, Drive file id, or
 	// provider video id). A free-text query cannot answer "this exact clip".
 	SourceID string
+	// FolderID is the catalog folder identity (Drive folder id) a caller wants
+	// to enumerate. FolderRecursive also includes every descendant folder.
+	// The tree is encoded as clip_folders.folder_path, so the recursive scope
+	// is a path-prefix match on the root folder's recorded path (ticket 10).
+	FolderID        string
+	FolderRecursive bool
 	// DurationMSMax is an inclusive upper bound on duration_ms.
 	DurationMSMax int
+}
+
+// appendMediaFolderScope compiles the folder predicate shared by the lexical
+// and vector search paths. prefix is "a." inside the ANN/Hybrid queries and ""
+// in the single-table lexical query.
+//
+// The recursive form is deliberately a subquery rather than `WITH RECURSIVE`:
+// clip_folders has no parent column (migration 007), so the hierarchy only
+// exists as folder_path prefixes written by the ingest. Resolving the root's
+// path once and matching descendants by prefix is the recursive closure of
+// that encoding; the depth a LIKE can walk is bounded by the stored path, so
+// there is no unbounded fan-out. Exact folder_id is always included because a
+// root folder's own clips may predate (or have lost) their folder_path.
+func appendMediaFolderScope(where string, args []any, folderID string, recursive bool, prefix string) (string, []any) {
+	folderID = strings.TrimSpace(folderID)
+	if folderID == "" {
+		return where, args
+	}
+	args = append(args, folderID)
+	idx := len(args)
+	if !recursive {
+		return fmt.Sprintf("%s\n\t\t  AND %sfolder_id = $%d", where, prefix, idx), args
+	}
+	predicate := fmt.Sprintf(`%s
+		  AND (%[1]sfolder_id = $%[2]d OR (%[1]sfolder_path <> '' AND %[1]sfolder_path IN (
+		      SELECT f.folder_path FROM clip_folders f
+		      WHERE f.folder_path <> '' AND (
+		        f.folder_path = (SELECT r.folder_path FROM clip_folders r WHERE r.folder_id = $%[2]d AND r.folder_path <> '' LIMIT 1)
+		        OR f.folder_path LIKE (SELECT r.folder_path || '/%%' FROM clip_folders r WHERE r.folder_id = $%[2]d AND r.folder_path <> '' LIMIT 1)
+		      )
+		  )))`, prefix, idx)
+	return where + predicate, args
 }
 
 // SearchLocal performs a bounded lexical search over the PostgreSQL media
@@ -668,6 +715,9 @@ func buildLocalMediaSearchQuery(req LocalMediaSearchRequest) (string, []any) {
 	lifecycleClause, lifecycleArgs := lifecycleStatePlaceholders(len(args) + 1)
 	query += "\n\t\t  AND lifecycle_state IN (" + lifecycleClause + ")"
 	args = append(args, lifecycleArgs...)
+	// Folder scope last so every placeholder above keeps its position; the
+	// LIMIT placeholder is computed after it.
+	query, args = appendMediaFolderScope(query, args, req.FolderID, req.FolderRecursive, "")
 	query += `
 		ORDER BY ` + TimestampExpr("updated_at") + ` DESC, id ASC
 		LIMIT $` + strconv.Itoa(len(args)+1)

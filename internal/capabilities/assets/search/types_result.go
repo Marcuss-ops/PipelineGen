@@ -47,15 +47,19 @@ type Candidate struct {
 	// operator answer "which clips can I copy?" without ffprobe on the host
 	// (ticket 10). AssemblyReady stays nil when the row was never measured:
 	// unknown is not ready.
-	AssemblyReady       *bool    `json:"assembly_ready"`
-	AssemblyReadyReason string   `json:"assembly_ready_reason,omitempty"`
-	ExtradataSHA256     string   `json:"extradata_sha256,omitempty"`
-	HasBFrames          int      `json:"has_b_frames,omitempty"`
-	FPS                 string   `json:"fps,omitempty"`
-	Tags                []string `json:"tags,omitempty"`
-	DriveLink           string   `json:"-"` // internal SQLite enrichment; never public JSON
-	Score               float64  `json:"score"`
-	Hash                string   `json:"hash,omitempty"`
+	AssemblyReady       *bool  `json:"assembly_ready"`
+	AssemblyReadyReason string `json:"assembly_ready_reason,omitempty"`
+	ExtradataSHA256     string `json:"extradata_sha256,omitempty"`
+	HasBFrames          int    `json:"has_b_frames,omitempty"`
+	FPS                 string `json:"fps,omitempty"`
+	// Folder facts let a folder-scoped answer be grouped back into a tree
+	// without a second round trip (ticket 10).
+	FolderID   string   `json:"folder_id,omitempty"`
+	FolderPath string   `json:"folder_path,omitempty"`
+	Tags       []string `json:"tags,omitempty"`
+	DriveLink  string   `json:"-"` // internal SQLite enrichment; never public JSON
+	Score      float64  `json:"score"`
+	Hash       string   `json:"hash,omitempty"`
 }
 
 // ── Result ──────────────────────────────────────────────────────────

@@ -139,7 +139,10 @@ fi
 
 # Reject typos loudly: a scope that nothing checks is a silent no-op grant, and
 # a scope this surface never issues silently produces 403s on every route.
-VALID_SCOPES=("jobs.submit" "jobs.read" "media.read")
+# The vocabulary must match the server's knownM2MScopes
+# (internal/platform/httpserver/routes_m2m_admin.go): a scope the server grants
+# but this script refuses (or vice versa) sends the operator to hand-edited SQL.
+VALID_SCOPES=("jobs.submit" "jobs.read" "media.read" "social.channels.read")
 IFS=',' read -r -a SCOPE_LIST <<<"$SCOPES"
 for s in "${SCOPE_LIST[@]}"; do
   [[ -n "$s" ]] || fail "--scopes contains an empty entry"

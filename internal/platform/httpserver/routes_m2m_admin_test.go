@@ -130,6 +130,56 @@ func TestM2MAdminKeysCreateListRevoke(t *testing.T) {
 	}
 }
 
+// TestM2MAdminKeysMintSocialChannelsScope pins the grant the Producer needs
+// (tickets 09/16): GET /api/v1/social/channels is called with these scopes, so
+// the admin mint must accept social.channels.read instead of answering 400 and
+// sending the operator to hand-edited SQL. The scope must also survive the
+// runtime lookup: a mint that echoes a scope the authenticator never sees would
+// be the same silent no-op the closed set exists to prevent.
+func TestM2MAdminKeysMintSocialChannelsScope(t *testing.T) {
+	store, _ := newM2MAdminTestStore(t)
+	engine := newM2MAdminTestEngine(store)
+
+	w := doM2MAdmin(t, engine, http.MethodPost, "/api/v1/admin/m2m/keys",
+		`{"client_id":"creator-77-master-01","description":"PipelineGen Producer","scopes":["jobs.submit","social.channels.read"]}`)
+	if w.Code != http.StatusCreated {
+		t.Fatalf("create status = %d, want 201 (body=%s)", w.Code, w.Body.String())
+	}
+	var created struct {
+		Secret string `json:"secret"`
+		Client struct {
+			Scopes []string `json:"scopes"`
+		} `json:"client"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &created); err != nil {
+		t.Fatal(err)
+	}
+	if created.Secret == "" {
+		t.Fatalf("create body carries no secret: %s", w.Body.String())
+	}
+	want := map[string]bool{"jobs.submit": false, "social.channels.read": false}
+	for _, scope := range created.Client.Scopes {
+		if _, ok := want[scope]; ok {
+			want[scope] = true
+		}
+	}
+	for scope, seen := range want {
+		if !seen {
+			t.Fatalf("created scopes = %v, missing %q", created.Client.Scopes, scope)
+		}
+	}
+
+	client, err := store.LookupClient(t.Context(), store.HashClientSecret(created.Secret))
+	if err != nil || client == nil {
+		t.Fatalf("LookupClient after create: client=%v err=%v", client, err)
+	}
+	for _, scope := range []string{"jobs.submit", "social.channels.read"} {
+		if !client.HasScope(scope) {
+			t.Fatalf("stored client scopes = %v, missing %q", client.Scopes, scope)
+		}
+	}
+}
+
 func TestM2MAdminKeysRejectsDuplicateAndUnknownScope(t *testing.T) {
 	store, _ := newM2MAdminTestStore(t)
 	engine := newM2MAdminTestEngine(store)
@@ -140,6 +190,8 @@ func TestM2MAdminKeysRejectsDuplicateAndUnknownScope(t *testing.T) {
 	if w := doM2MAdmin(t, engine, http.MethodPost, "/api/v1/admin/m2m/keys", body); w.Code != http.StatusConflict {
 		t.Fatalf("duplicate create status = %d, want 409 (body=%s)", w.Code, w.Body.String())
 	}
+	// media.write stays an unknown scope: the set grew by the one cross-service
+	// scope that is actually checked, not by every plausible name.
 	if w := doM2MAdmin(t, engine, http.MethodPost, "/api/v1/admin/m2m/keys",
 		`{"client_id":"pc-remote-02","scopes":["media.write"]}`); w.Code != http.StatusBadRequest {
 		t.Fatalf("unknown scope status = %d, want 400 (body=%s)", w.Code, w.Body.String())
