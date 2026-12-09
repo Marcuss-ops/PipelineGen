@@ -152,10 +152,14 @@ go test ./internal/capabilities/scripts/finaljob -count=1      OK
 gofmt -l <file toccati>                                        vuoto
 ```
 
-`go test ./internal/capabilities/scripts/...` non è verde **per un file in
-lavorazione di un agente parallelo** (`payloadcheck/stock_bindings.go` +
-`visual_sources.go` non tracciati, `undefined: stockBindingPosition`): non è
-una regressione di questo audit e non è stato toccato qui.
+`go build ./...` e `go test ./internal/capabilities/scripts/...` possono essere
+rossi **per file in lavorazione di un agente parallelo**
+(`payloadcheck/stock_bindings.go` + `visual_sources.go` non tracciati,
+`undefined: stockBindingPosition`; `usecase/gencore/segment_validation.go` con
+`segmentCacheKey` variabile chiamata come funzione e
+`segment_validation_cache.go` non tracciato). Non sono regressioni di questo
+audit e non sono stati toccati qui: i pacchetti modificati in questo lavoro
+passano tutti.
 
 Nessuna misura live, nessun deploy e nessun benchmark GPU è stato eseguito:
 questi richiedono gli host 77/51/57 e sono marcati ESTERNO nei ticket.
