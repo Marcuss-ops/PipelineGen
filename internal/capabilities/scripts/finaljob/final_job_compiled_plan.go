@@ -689,7 +689,15 @@ func finalJobAppendBaseSegmentsWithPhysical(base []FinalJobBaseSegment, startUS,
 				if sourceDurationUS > availableUS {
 					sourceDurationUS = availableUS
 				}
-			} else if maxSourceInUS := source.SourceDurationUS - sourceDurationUS; sourceInUS > maxSourceInUS {
+			} else if maxSourceInUS := source.SourceInUS + source.SourceDurationUS - sourceDurationUS; sourceInUS > maxSourceInUS {
+				// The clamp is relative to the CERTIFIED CUT START, not to the
+				// file's zero. Without source.SourceInUS a non-zero editorial cut
+				// (source_in_us=1s on a 1.83s window) was pulled back to
+				// sourceDuration-window (250ms), which is off the GOP grid by
+				// construction and made SegmentPreparer refuse the segment with
+				// LOCAL_ENCODE_FORBIDDEN/off_gop_grid. The property test
+				// TestFinalJobBaseCompilerKeepsEveryPlacementOnTheCertifiedCutStart
+				// reproduces it deterministically.
 				sourceInUS = maxSourceInUS
 			}
 		}

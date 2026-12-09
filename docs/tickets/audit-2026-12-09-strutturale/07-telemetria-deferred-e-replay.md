@@ -43,7 +43,30 @@ stesso secchio dei fallimenti, ed è così che 400 minuti sono stati attribuiti 
 - il watchdog del prefetch già corretto (`9305d11`) per non consumare i
   tentativi durante una ripresa.
 
-### 2.3 Regola da applicare ovunque
+### 2.3 Cosa è già implementato (verificato nel repo)
+
+Il percorso remoto distingue già i due esiti:
+
+- `ErrFinalJobPending` → `deriveErrorCode` produce il codice stabile
+  `REMOTE_RENDER_PENDING` **prima** delle euristiche sui messaggi (che
+  altrimenti lo avrebbero chiamato `PROVIDER_TIMEOUT`);
+- `runner_lifecycle.go` incrementa `receipt.Yields`, salva il checkpoint e
+  rilascia l'attesa (`failRunWithRetry`);
+- `incompleteRunError` traduce una run non completata in `job.DeferredAfter`
+  quando la classe è ritentabile, quindi lo **step** del job è `DEFERRED`
+  (`statusDeferred`) e non `FAILED`;
+- un worker fermato (`job.WorkerStopped`) non scrive `FAILED`: lascia la run al
+  checkpoint per la ripresa differita.
+
+**Residuo reale:** la *run ledger* resta `FAILED` con codice
+`REMOTE_RENDER_PENDING`. Il job è differito, la run no. La correzione minima,
+senza cambiare lo schema, è un campo derivato nel report
+(`deferred: true` quando `error_code=REMOTE_RENDER_PENDING`) e un conteggio
+separato nella scorecard; un nuovo stato `DEFERRED` nella tabella run
+richiederebbe una migrazione e l'aggiornamento di tutti i lettori, quindi non
+va fatto per un problema di sola lettura.
+
+### 2.4 Regola da applicare ovunque
 
 | Situazione | Stato corretto | Retry |
 |---|---|---|
@@ -57,7 +80,7 @@ Criterio: nessun job con `failure_stage=render` e causa "timeout di polling";
 il conteggio `WorkerJobDeferredTotal` cresce nei casi di rete, non nei casi di
 errore definitivo.
 
-### 2.4 Campi mancanti (senza nuovo database)
+### 2.5 Campi mancanti (senza nuovo database)
 
 Da aggiungere a `run_operation_observations.metadata_json` (o come colonne se
 diventano query frequenti):

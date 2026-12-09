@@ -23,7 +23,7 @@ questa passata, è **una sola classe di falso verde ancora aperta**:
 | Sottotitoli: cue esistenti ma **fuori dalla finestra** resa | **aperta** → corretta in questo audit (ticket 01) | preflight verde, render morto all'83% |
 | Probe ffprobe ucciso (A1) | corretto nel codice (worker `d24448bd`), deploy esterno | recupero manuale se il worker non è aggiornato |
 | Split-brain (A3) | corretto: `internal/platform/proclock` + `runtimefacts`, test di esclusività | resta la prova live su systemd |
-| GOP grid (A5) | corretto: invariante `chunkFrames >= windowFrames` + certificazione avcC (`ac5c0142c`) | restano i property test (ticket 02) |
+| GOP grid (A5) | corretto: invariante + certificazione avcC (`ac5c0142c`) + property test; il test ha trovato un secondo difetto (clamp con `source_in` non nullo), corretto | — |
 | Cache Objectstore (A6) | corretto: `ensureCertifiedFinalJobObjectStored` fa HEAD prima della firma | resta la matrice di retention come policy scritta |
 | Coalescing burn-in (B1) | **chiuso**: la causa era il sigillo tardivo della durata, non il coalescer | nessun codice da scrivere (perf/03) |
 | Contatori `scene_ready_wait` (D1) | corretto: tre barrier + ticker 25 s (perf/05) | resta la lettura nei job nuovi |
@@ -49,7 +49,7 @@ presente, manca una prova) · **ESTERNO** (richiede host o altra repository) ·
 | A2 | Clean build e revisioni dei submodule | [02](02-certificazione-cross-repo-e-deploy.md) | PARZIALE | URL `RenderginGen.git` in `.gitmodules`; inventario SHA |
 | A3 | Eliminare lo split-brain e correggere la readiness | [02](02-certificazione-cross-repo-e-deploy.md) | PARZIALE | prova "seconda istanza non reclama job" su host |
 | A4 | Unificare il validatore dei timed cue (finestra inclusa) | [01](01-finestra-cue-sottotitoli.md) | **FATTO** | replay del payload reale |
-| A5 | Finestre GOP: invariante e property test | [02](02-certificazione-cross-repo-e-deploy.md) | PARZIALE | property test su durate residue e fps frazionari |
+| A5 | Finestre GOP: invariante e property test | [02](02-certificazione-cross-repo-e-deploy.md) | **FATTO** | property test aggiunto; ha trovato un clamp off-grid con `source_in` non nullo, corretto |
 | A6 | Cache Objectstore scaduta: politica | [02](02-certificazione-cross-repo-e-deploy.md) | FATTO (codice) | matrice di retention come policy scritta |
 
 ### Pacchetto B — Eliminazione degli sprechi
@@ -78,7 +78,7 @@ presente, manca una prova) · **ESTERNO** (richiede host o altra repository) ·
 | # | Attività | Ticket | Stato | Residuo |
 |---|---|---|---|---|
 | D1 | Separare i contatori TTS, NLP e render | perf/05 (chiuso) | FATTO | — |
-| D2 | Correggere la classificazione DEFERRED/FAILED | [07](07-telemetria-deferred-e-replay.md) | PARZIALE | polling remoto ≠ fallimento |
+| D2 | Correggere la classificazione DEFERRED/FAILED | [07](07-telemetria-deferred-e-replay.md) | PARZIALE | job già `DEFERRED` (`REMOTE_RENDER_PENDING`); resta la run ledger `FAILED` |
 | D3 | Profilare blur e condividere la texture | perf/06 | ESTERNO | misura prima di toccare gli shader |
 | D4 | Tuning Ollama residente e CPU budget | [07](07-telemetria-deferred-e-replay.md) | ESTERNO | warm-up 118,8 s misurato |
 | D5 | Replay end-to-end con fault injection | [07](07-telemetria-deferred-e-replay.md) | ESTERNO | i 10 casi di accettazione dell'audit §20 |

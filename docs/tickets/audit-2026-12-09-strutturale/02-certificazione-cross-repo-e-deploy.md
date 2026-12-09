@@ -43,6 +43,11 @@ Inoltre:
 | restart serializzato | `with_restart_lock` (flock) | due operatori che riavviano insieme |
 | drain prima del restart | `check_no_running_jobs` (`?status=RUNNING`) | restart che uccide un job in volo |
 
+Anche il wiring è fail-closed: `wireScriptGenerationFinalJob` rifiuta di partire
+in `--mode all|worker` quando l'handoff final job non è cablato (l'escape hatch
+esplicito è `VELOX_ALLOW_NO_FINAL_JOB=1`), quindi un server che risponde
+`/health` 200 non può più uccidere ogni run `final_job=true` dopo TTS e overlay.
+
 **Residuo (esterno).** Manca la prova che la seconda istanza *non reclami job*,
 non solo che non apra il lock. Procedura:
 
@@ -80,10 +85,36 @@ windowFrames` senza allineamento, e la certificazione avcC è stata estesa ai
 byte NVENC a GOP fisso (`ac5c0142c`, `feat(media): certify the fixed-GOP NVENC
 avcC as a second identity`).
 
-**Residuo: property test.** L'audit chiede quattro classi che oggi non sono
-coperte in modo esaustivo. Il posto giusto è accanto ai test esistenti del
-compilatore (`internal/capabilities/scripts/finaljob/*_test.go`), con
-`testing/quick` o una tabella generata.
+**Property test aggiunto** (`final_job_compiled_plan_gop_property_test.go`),
+e ha trovato subito un secondo difetto reale: nel ramo generico il clamp
+
+```go
+maxSourceInUS := source.SourceDurationUS - sourceDurationUS
+```
+
+ignorava `source.SourceInUS`. Con un taglio editoriale non nullo
+(`source_in_us=1s` su una finestra di 1,83 s) l'inizio veniva riportato a
+`sourceDuration-window = 250 ms`, cioè **fuori dalla griglia GOP**, e
+SegmentPreparer avrebbe rifiutato il segmento con
+`LOCAL_ENCODE_FORBIDDEN/off_gop_grid` dopo il voiceover. La formula corretta è
+relativa al cut start certificato:
+
+```go
+maxSourceInUS := source.SourceInUS + source.SourceDurationUS - sourceDurationUS
+```
+
+Il test enumera in modo deterministico (seed fisso) 24/25/29.97 fps, tagli a
+0/1s/2s, durate intere, ±1 µs e clip da 1–3 frame, e verifica: copertura
+esatta, nessun offset negativo, nessuna finestra oltre la sorgente, e — quando
+la timeline sta dentro la sorgente — **ogni** placement parte dal cut start
+certificato. Un secondo test pinna il caso r4aa (narrazione più lunga della
+sorgente) su sette timeline diverse.
+
+**Residuo:** i casi con timeline più lunga della sorgente restano esenti
+dall'asserzione forte (il clamp può spostare l'inizio di una sorgente con
+ultimo frame parziale). Se si vuole fail-closed anche lì, la scelta è
+clampare la **durata** invece dell'inizio, ma richiede una decisione sul
+contratto del tail (frame tenuto vs ripetuto) e non è stata presa qui.
 
 ```go
 // Proprietà: per ogni (sourceDurationUS, windowUS, gopFrames, fpsNum, fpsDen)
@@ -262,7 +293,12 @@ grep -n 'ensureCertifiedFinalJobObjectStored' \
 - [x] C1: esiste uno script di release immutabile che rifiuta dirty tree e
       commit non pushati.
 - [ ] A3: prova live della seconda istanza (comandi sopra).
-- [ ] A5: property test su durate residue, source offset, GOP 48, fps frazionari.
-- [ ] A2: URL submodule aggiornato e clone vergine verificato.
+- [x] A5: property test su durate residue, source offset, fps frazionari, e
+      correzione del clamp off-grid con `source_in` non nullo.
+- [ ] A5: caso GOP 48 esplicito (il test copre 24/25/29.97; il 48 è lo stesso
+      invariante ma va aggiunto alla tabella quando il profilo lo richiede).
+- [x] A2: URL del submodule aggiornato a `RenderingGen.git` (commit del
+      superproject `77045af4`).
+- [ ] A2: clone vergine `--recurse-submodules` verificato sull'host.
 - [ ] A1: canary worker 57 sulla SHA che contiene `e3d98a6`.
 - [ ] C1: prima release `/opt/pipelinegen/releases/<sha>` attiva e verificata.
