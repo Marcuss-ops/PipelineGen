@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"os"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
@@ -305,6 +306,14 @@ func FinalJobObjectStoreConfigured() bool {
 	return strings.TrimSpace(os.Getenv("OBJECTSTORE_PUBLIC_URL")) != ""
 }
 
+// finalJobAvailabilityCheckConcurrency bounds the pre-FINALIZE availability
+// probes. The checks are independent HEADs on the same store, so a small fixed
+// window removes the serial latency without turning a large handoff into a
+// burst the Objectstore has to absorb. Eight is the same order as the upload
+// connection pool (MaxIdleConnsPerHost = 16) and leaves headroom for the
+// producer's other requests.
+const finalJobAvailabilityCheckConcurrency = 8
+
 // VerifyFinalJobRuntimeAssetAvailability checks every direct-source runtime
 // asset against the private Objectstore before FINALIZE. A cached render can be
 // certified by its content address while the TTL/LRU sweeper has already
@@ -315,11 +324,21 @@ func FinalJobObjectStoreConfigured() bool {
 // Stock assets are excluded: they live on Drive and their availability is the
 // Master's deferred-Drive responsibility. A miss here is a hard error naming
 // the asset, never a silent link to bytes that no longer exist.
+//
+// The probes run with a bounded concurrency, but the error is chosen by INPUT
+// order, not by completion order: a handoff with two missing objects must name
+// the same one on every retry, otherwise a diagnosis becomes a race.
 func VerifyFinalJobRuntimeAssetAvailability(ctx context.Context, assets []kerneljob.RuntimeAssetV1) error {
 	if !FinalJobObjectStoreConfigured() {
 		return nil
 	}
-	checked := make(map[string]int64, len(assets))
+	type availabilityCheck struct {
+		assetID string
+		sha     string
+		size    int64
+	}
+	checks := make([]availabilityCheck, 0, len(assets))
+	seen := make(map[string]int64, len(assets))
 	for _, asset := range assets {
 		if strings.EqualFold(strings.TrimSpace(asset.Role), "stock") {
 			continue
@@ -328,13 +347,40 @@ func VerifyFinalJobRuntimeAssetAvailability(ctx context.Context, assets []kernel
 		if len(sha) != 64 || asset.SizeBytes <= 0 {
 			continue
 		}
-		if size, seen := checked[sha]; seen && size == asset.SizeBytes {
+		if size, ok := seen[sha]; ok && size == asset.SizeBytes {
 			continue
 		}
-		if err := ensureFinalJobObjectStored(ctx, sha, asset.SizeBytes); err != nil {
-			return fmt.Errorf("final_job runtime asset %q is not available for handoff: %w", asset.AssetID, err)
+		seen[sha] = asset.SizeBytes
+		checks = append(checks, availabilityCheck{assetID: asset.AssetID, sha: sha, size: asset.SizeBytes})
+	}
+	if len(checks) == 0 {
+		return nil
+	}
+
+	failures := make([]error, len(checks))
+	gate := make(chan struct{}, finalJobAvailabilityCheckConcurrency)
+	var wg sync.WaitGroup
+	for index, check := range checks {
+		wg.Add(1)
+		go func(index int, check availabilityCheck) {
+			defer wg.Done()
+			select {
+			case gate <- struct{}{}:
+				defer func() { <-gate }()
+			case <-ctx.Done():
+				failures[index] = ctx.Err()
+				return
+			}
+			if err := ensureFinalJobObjectStored(ctx, check.sha, check.size); err != nil {
+				failures[index] = fmt.Errorf("final_job runtime asset %q is not available for handoff: %w", check.assetID, err)
+			}
+		}(index, check)
+	}
+	wg.Wait()
+	for _, err := range failures {
+		if err != nil {
+			return err
 		}
-		checked[sha] = asset.SizeBytes
 	}
 	return nil
 }

@@ -11,6 +11,7 @@ import (
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	segmentcontract "github.com/Marcuss-ops/PipelineGen/internal/kernel/media/finaljob"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
+	platformfinaljob "github.com/Marcuss-ops/PipelineGen/internal/platform/media/finaljob"
 	"go.uber.org/zap"
 )
 
@@ -93,6 +94,13 @@ func prepareFinalJobVideoSegments(ctx context.Context, plan *FinalJobCompiledPla
 	if err != nil {
 		return nil, err
 	}
+	// Phase 1c — decide the lane from the CERTIFIED METADATA before producing
+	// any byte. The preparer's byte census remains the authority; this only
+	// avoids a copy-lane attempt the certificate already rules out, which used
+	// to re-run the whole handoff in the canonical lane after the first
+	// failure. The decision is one value for the whole handoff because every
+	// fragment must carry the same decoder configuration.
+	identity = finalJobEarlyLaneIdentity(work, identity)
 	for index := range work {
 		work[index].request.ExtradataSHA256 = identity
 	}
@@ -340,6 +348,30 @@ func negotiateFinalJobHandoffIdentity(ctx context.Context, preparer FinalJobVide
 		return "", nil
 	}
 	return negotiated, nil
+}
+
+// finalJobEarlyLaneIdentity returns the identity the handoff will actually
+// use, falling back to the canonical libx264 lane ("") when the certified
+// metadata of ANY window proves the negotiated copy lane cannot serve it.
+//
+// This is the cheap decision; finalJobPrepareSegmentsWithLaneFallback stays as
+// the safety net for facts only the byte probe can see (for example a GOP that
+// does not close despite the certificate). An empty or canonical identity is
+// returned unchanged: there is nothing cheaper than the lane already chosen.
+func finalJobEarlyLaneIdentity(work []finalJobSegmentWork, identity string) string {
+	if strings.TrimSpace(identity) == "" || strings.EqualFold(identity, kernelmedia.CanonicalVideoExtradataSHA256) {
+		return identity
+	}
+	for _, item := range work {
+		if reason := platformfinaljob.FragmentWindowCopyable(item.source, item.request, identity); reason != nil {
+			zap.L().Info("final_job lane decision: canonical libx264",
+				zap.String("segment", item.request.SegmentID),
+				zap.String("handoff_avcc", identity),
+				zap.String("reason", reason.Error()))
+			return ""
+		}
+	}
+	return identity
 }
 
 // prepareFinalJobSegmentsWithLaneFallback prepares the fragments on the
