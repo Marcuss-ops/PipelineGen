@@ -662,3 +662,33 @@ func (a *actorCapturingAggregator) Search(_ context.Context, q search.Query) (*s
 	*a.captured = q
 	return &search.Result{Items: []search.Candidate{}}, nil
 }
+
+// TestSearchHandlerAcceptsFolderEnumerationWithoutQuery pins the ticket-10
+// enumeration contract on the internal transport too: filters.folder_id is
+// the question, so an empty query must reach the aggregator with the folder
+// scope intact instead of being rejected as an empty search.
+func TestSearchHandlerAcceptsFolderEnumerationWithoutQuery(t *testing.T) {
+	var captured search.Query
+	stub := &actorCapturingAggregator{captured: &captured}
+	h := NewHandler(WireParams{Aggregator: stub, Log: nil})
+
+	c, w := newTestGinContext()
+	c.Set("is_admin", true)
+
+	body := strings.NewReader(`{"query":"","filters":{"folder_id":"folder-1","recursive":true},"limit":50}`)
+	req := httptest.NewRequest("POST", "/search", body)
+	req.Header.Set("Content-Type", "application/json")
+	c.Request = req
+
+	h.Search(c)
+
+	if w.Code != 200 {
+		t.Fatalf("status = %d, want 200; body=%s", w.Code, w.Body.String())
+	}
+	if captured.Text != "" {
+		t.Fatalf("Text = %q, want empty enumeration query", captured.Text)
+	}
+	if captured.Filters.FolderID != "folder-1" || !captured.Filters.FolderRecursive {
+		t.Fatalf("filters = %+v, want folder-1 recursive", captured.Filters)
+	}
+}

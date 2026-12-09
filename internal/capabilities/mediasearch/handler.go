@@ -220,9 +220,11 @@ func (h *Handler) Search(c *gin.Context) {
 	// Canonical required-string normalization (TrimSpace + non-empty).
 	// binding:"required" only rejects an absent key — a whitespace-only
 	// query would otherwise pass the transport and become Text=="" in the
-	// domain, producing a semantically-empty search. Fail closed here.
+	// domain, producing a semantically-empty search. Fail closed here,
+	// except for a folder/source enumeration (ticket 10): there the filter IS
+	// the question, so an empty query must not be answered with 400.
 	query := strings.TrimSpace(req.Query)
-	if query == "" {
+	if query == "" && strings.TrimSpace(req.Filters.FolderID) == "" {
 		apiutil.BadRequest(c, "query is required")
 		return
 	}

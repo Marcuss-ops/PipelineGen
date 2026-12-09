@@ -3,7 +3,10 @@ package mediasearch
 // searchRequest is the JSON body. workspace_id and other auth-context fields
 // are deliberately absent: tenant scope comes from authenticated context.
 type searchRequest struct {
-	Query    string              `json:"query" binding:"required"`
+	// No binding:"required" here: the handler enforces a non-empty query with
+	// one narrow exception (ticket 10), a filters.folder_id enumeration where
+	// the folder scope IS the question. Validation lives in one place.
+	Query    string              `json:"query"`
 	Mode     string              `json:"mode,omitempty"`
 	Universe string              `json:"universe,omitempty"`
 	Limit    int                 `json:"limit,omitempty"`

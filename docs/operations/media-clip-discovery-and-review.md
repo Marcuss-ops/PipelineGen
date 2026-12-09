@@ -77,6 +77,8 @@ velox stock inspect-folder '<drive_folder_id>' --recursive --json
 
 The command pages the same `POST /api/media/search` contract the render consumes (`limit 200`, `next_cursor`) and prints per-folder counts of certified / measured-non-ready / unmeasured clips plus the non-ready files with their actual reason (for example `off_gop_grid`).
 
+The recursion walks the `/`-separated `folder_path` values written at ingest, not the Drive tree: a parent Drive folder whose children were ingested as independent paths (each folder carrying only its own name) enumerates zero clips, so inspect the folder that actually owns the clips. `velox stock inspect-folder 1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40 --recursive` on the Garlasco stock returns the same 19 certified clips as the job's `catalog-verify.json`.
+
 ## 2d. Is this clip about the episode?
 
 A `final_job` preflight compares every intro/coda clip with the item title (`media_plan.intro`, `media_plan.post_segments`, `intro.clip_ids`, `outro.clip_ids`). The verdict is advisory by default and explicit when it cannot be measured:
