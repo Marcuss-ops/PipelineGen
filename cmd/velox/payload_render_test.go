@@ -1,10 +1,15 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // templatePath points at the real checked-in template. Tests run from the
@@ -65,6 +70,48 @@ func TestPayloadRenderWritesContentAddressedValidatedFile(t *testing.T) {
 		if !strings.Contains(body, want) {
 			t.Fatalf("rendered body missing %s:\n%s", want, body)
 		}
+	}
+}
+
+// TestCanonicalLongformTemplate is the ticket-12 acceptance check for the
+// canonical 27-33 minute stock-pool payload: it must render, pass the same
+// ingress validation/lint the submit path uses, and estimate inside its own
+// declared duration band without overrides.
+func TestCanonicalLongformTemplate(t *testing.T) {
+	templateFile := filepath.Join("..", "..", "ops", "jobs", "canonical", "longform-30m-drive-stock-v3.json")
+	outPath := filepath.Join(t.TempDir(), "canonical-30m.json")
+	code, _, errOut := capture(t, func() int {
+		return run([]string{
+			"payload", "render", "--template", templateFile,
+			"--id", "canonical-30m", "--title", "Canonico trenta minuti",
+			"--project", "canonical", "--topic", "tema canonico", "--source-text", "testo canonico",
+			"--folder", "canonical-folder", "--stock-folder", "stock-folder-1",
+			"--drive-folder-id", "drive-folder-1",
+			"--intro-clip-1", "intro-1", "--intro-clip-2", "intro-2", "--intro-clip-3", "intro-3",
+			"--outro-clip-1", "outro-1", "--out", outPath,
+		})
+	})
+	if code != exitOK {
+		t.Fatalf("exit=%d err=%q", code, errOut)
+	}
+	raw, err := os.ReadFile(outPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := validateRenderedPayload(raw); err != nil {
+		t.Fatalf("canonical payload does not validate: %v", err)
+	}
+	var env scriptpkg.GenerationEnvelopeV2
+	if err := json.Unmarshal(raw, &env); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	if findings := payloadcheck.SubmissionErrors(&env); len(findings) > 0 {
+		t.Fatalf("canonical payload does not lint: %v", findings)
+	}
+	item := env.Items[0]
+	estimate := scriptgen.EstimateRequestDuration(item.ScriptParams, item.Intro, item.Outro, item.Output.TTSRate)
+	if estimate.EstimatedMS < item.ScriptParams.MinDurationMS || estimate.EstimatedMS > item.ScriptParams.MaxDurationMS {
+		t.Fatalf("estimate %dms is outside %d..%dms", estimate.EstimatedMS, item.ScriptParams.MinDurationMS, item.ScriptParams.MaxDurationMS)
 	}
 }
 

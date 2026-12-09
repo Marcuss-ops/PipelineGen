@@ -193,8 +193,19 @@ verify-push: verify-foundation verify-static verify-unit-fast verify-changed-com
 verify-unit-race: go-version-check
 	$(GO) test -race ./internal/... ./cmd/... ./pkg/...
 
+# verify-clean-build — build a `git archive HEAD` tree, so an ignored-but-
+# embedded fixture can never break every clean clone again (2026-12-09).
+verify-clean-build:
+	@bash scripts/ci/verify-clean-build.sh
+
+# verify-deliverables — every ops/jobs/**/deliverables.json must be schema-valid
+# and slot-unique. Incomplete batches are allowed; invented or duplicated
+# receipts are not (ticket 13).
+verify-deliverables:
+	@$(GO) run ./cmd/velox batch verify --root ops/jobs
+
 # verify-main — canonical daily fail-closed headless gate.
-verify-main: verify-push verify-architecture
+verify-main: verify-push verify-architecture verify-clean-build verify-deliverables
 	@echo "✅ verify-main passed"
 
 # verify-race — explicit race-detector gate. Foundation runs as a shared

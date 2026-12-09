@@ -33,6 +33,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"sync"
@@ -43,10 +44,13 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cli"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outbox"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outboxevents"
 )
 
@@ -70,6 +74,7 @@ func RunIngestStockFolder(args []string) error {
 	limit := fs.Int("limit", 0, "Process at most N files (0 = all); useful for a smoke test")
 	normalize := fs.Bool("normalize", true, "Re-encode files that are not assembly-ready before indexing")
 	dryRun := fs.Bool("dry-run", false, "Audit and report only: no encode, no upload, no catalog write")
+	reuseYTIdentity := fs.Bool("reuse-yt-identity", true, "Reuse the yt_<video>_<start>_<end>_vN identity carried by the file name instead of writing a Drive-ID row")
 	timeout := fs.Duration("timeout", 2*time.Hour, "Overall command timeout")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -99,6 +104,19 @@ func RunIngestStockFolder(args []string) error {
 	if root == nil || root.Drive == nil || root.Drive.Reader == nil || root.Repos == nil || root.Repos.ClipsRepo == nil || root.Outbox == nil || root.Outbox.Dispatcher == nil || root.Outbox.EventsPool == nil || root.Outbox.EventsRepo == nil {
 		return fmt.Errorf("drive reader, clips repository and outbox dispatcher are required")
 	}
+	// The admin composition builds the dispatcher before the canonical media
+	// writer is attached, so its media path is closed. Rebind it to the
+	// canonical committer exactly like the server's process bundle does;
+	// otherwise every stock index fails with "canonical AssetCommitter is
+	// required" before the file reaches the catalog.
+	if committer, ok := root.CanonicalAssetWriter.(persistence.AssetCommitter); ok && committer != nil && root.DB != nil && root.DB.DB != nil {
+		root.Outbox.Dispatcher = outbox.NewDispatcher(
+			root.Outbox.EventsRepo,
+			outbox.NewManager(root.DB.DB, log),
+			log,
+			committer,
+		)
+	}
 	if !*dryRun && root.Drive.Publisher == nil {
 		return fmt.Errorf("drive publisher is required to normalize in place")
 	}
@@ -111,16 +129,17 @@ func RunIngestStockFolder(args []string) error {
 		log:  log,
 		root: root,
 		opts: stockFolderOptions{
-			folderID:    rootID,
-			localSubdir: strings.TrimSpace(*localSubdir),
-			category:    strings.TrimSpace(*category),
-			group:       strings.TrimSpace(*group),
-			source:      strings.TrimSpace(*source),
-			tags:        cli.SplitCSV(*tags),
-			normalize:   *normalize,
-			dryRun:      *dryRun,
-			ffmpegPath:  cfg.External.FfmpegPath,
-			ffprobePath: assemblyready.FFprobePath(cfg.External.FfmpegPath),
+			folderID:        rootID,
+			localSubdir:     strings.TrimSpace(*localSubdir),
+			category:        strings.TrimSpace(*category),
+			group:           strings.TrimSpace(*group),
+			source:          strings.TrimSpace(*source),
+			tags:            cli.SplitCSV(*tags),
+			normalize:       *normalize,
+			dryRun:          *dryRun,
+			reuseYTIdentity: *reuseYTIdentity,
+			ffmpegPath:      cfg.External.FfmpegPath,
+			ffprobePath:     assemblyready.FFprobePath(cfg.External.FfmpegPath),
 		},
 	}
 	if ing.opts.localSubdir == "" {
@@ -186,16 +205,17 @@ func RunIngestStockFolder(args []string) error {
 }
 
 type stockFolderOptions struct {
-	folderID    string
-	localSubdir string
-	category    string
-	group       string
-	source      string
-	tags        []string
-	normalize   bool
-	dryRun      bool
-	ffmpegPath  string
-	ffprobePath string
+	folderID        string
+	localSubdir     string
+	category        string
+	group           string
+	source          string
+	tags            []string
+	normalize       bool
+	dryRun          bool
+	reuseYTIdentity bool
+	ffmpegPath      string
+	ffprobePath     string
 }
 
 // stockFile is one video file found in the Drive subtree, with the path
@@ -377,12 +397,16 @@ func (ing *stockFolderIngest) processOne(ctx context.Context, file stockFile, po
 	} else {
 		ing.readyFiles.Add(1)
 	}
-	if err := ing.indexOne(ctx, file); err != nil {
+	identity, err := ing.indexOne(ctx, file)
+	if err != nil {
 		return err
 	}
 	ing.indexedFiles.Add(1)
+	if identity == "" {
+		identity = file.info.ID
+	}
 	fmt.Printf("OK [%d/%d] %s: id=%s normalized=%v level=%s b_frames=%d avcC=%s gop=%d gop_aligned=%v first_keyframe=%v closed_gop=%v\n",
-		position, total, file.relPath, file.info.ID, normalized,
+		position, total, file.relPath, identity, normalized,
 		facts.LevelLabel(), facts.HasBFrames, shortSHA(facts.ExtradataSHA256),
 		facts.GOPFrames, facts.GOPAligned, facts.FirstFrameKeyframe, facts.ClosedGOP)
 	return nil
@@ -415,15 +439,68 @@ func (ing *stockFolderIngest) replaceInPlace(ctx context.Context, file stockFile
 
 // indexOne writes the catalog row through the same core index-drive-clip uses,
 // so the facts a pool preflight reads have one producer.
-func (ing *stockFolderIngest) indexOne(ctx context.Context, file stockFile) error {
+func (ing *stockFolderIngest) indexOne(ctx context.Context, file stockFile) (string, error) {
 	manifest := ing.manifestFor(file)
 	if err := manifest.Validate(); err != nil {
-		return fmt.Errorf("build manifest: %w", err)
+		return "", fmt.Errorf("build manifest: %w", err)
+	}
+	target := ing.identityTarget(ctx, file)
+	identity := ""
+	if target != nil {
+		identity = target.ID
 	}
 	ing.indexMu.Lock()
 	defer ing.indexMu.Unlock()
-	_, err := indexDriveClip(ctx, ing.root, ing.cfg, ing.log, manifest, file.info.ID, false, ing.deadLettersBefore, nil)
-	return err
+	_, err := indexDriveClip(ctx, ing.root, ing.cfg, ing.log, manifest, file.info.ID, false, ing.deadLettersBefore, target)
+	return identity, err
+}
+
+// ytClipIdentityPattern isolates the asset identity a downloaded YouTube clip
+// carries in its own file name (BuildClipFilename):
+//
+//	yt_<11-char video ID>_<start>_<end>_<policy>_<slug>.mp4
+//
+// The suffix after the policy is editorial and not part of the identity.
+var ytClipIdentityPattern = regexp.MustCompile(`^(yt_[A-Za-z0-9_-]{11}_\d+_\d+_v\d+)_`)
+
+// clipIdentityFromName returns the catalog asset ID encoded in a clip file
+// name, or "" when the file is not a named YouTube clip.
+func clipIdentityFromName(name string) string {
+	m := ytClipIdentityPattern.FindStringSubmatch(strings.TrimSpace(name))
+	if len(m) < 2 {
+		return ""
+	}
+	return m[1]
+}
+
+// identityTarget resolves the catalog row a file name already owns, so a
+// re-encode refreshes that row instead of creating a second asset for the same
+// bytes. It refuses to reuse an identity whose stored Drive file is another
+// file: rebinding an existing clip to different bytes is a data change, not an
+// ingest side effect.
+func (ing *stockFolderIngest) identityTarget(ctx context.Context, file stockFile) *asset.Asset {
+	if !ing.opts.reuseYTIdentity {
+		return nil
+	}
+	id := clipIdentityFromName(file.info.Name)
+	if id == "" {
+		return nil
+	}
+	existing, err := ing.root.GetMediaClip(ctx, id)
+	if err != nil {
+		ing.log.Warn("stock folder ingest: identity lookup failed; falling back to the Drive ID",
+			zap.String("asset_id", id), zap.String("drive_file_id", file.info.ID), zap.Error(err))
+		return nil
+	}
+	if existing == nil {
+		return nil
+	}
+	if stored := strings.TrimSpace(existing.DriveFileID()); stored != "" && stored != strings.TrimSpace(file.info.ID) {
+		ing.log.Warn("stock folder ingest: clip name identity points at another Drive file; falling back to the Drive ID",
+			zap.String("asset_id", id), zap.String("stored_drive_file_id", stored), zap.String("drive_file_id", file.info.ID))
+		return nil
+	}
+	return existing
 }
 
 // manifestFor synthesises the catalog row for a stock clip from its location in

@@ -139,6 +139,22 @@ func TestManifestForRootLevelFileUsesTheRootSubdir(t *testing.T) {
 	}
 }
 
+func TestClipIdentityFromName(t *testing.T) {
+	cases := map[string]string{
+		"yt_-tovqVj6Wuc_124_180_v1_galileo-bellarmino-e-il-cannocchiale-rif.mp4": "yt_-tovqVj6Wuc_124_180_v1",
+		"yt_ABCDEFGHIJK_0_29_v2_slug.mp4":                                        "yt_ABCDEFGHIJK_0_29_v2",
+		"clip_08.mp4":                                                            "",
+		"hook_01.mp4":                                                            "",
+		"yt_short_1_2_v1_x.mp4":                                                  "",
+		"":                                                                       "",
+	}
+	for name, want := range cases {
+		if got := clipIdentityFromName(name); got != want {
+			t.Errorf("clipIdentityFromName(%q) = %q, want %q", name, got, want)
+		}
+	}
+}
+
 func TestIsStockVideoInfoMatchesThePoolGate(t *testing.T) {
 	if !isStockVideoInfo(drive.DriveFileInfo{Name: "a.MP4"}) {
 		t.Fatal("uppercase .MP4 must be a stock candidate")

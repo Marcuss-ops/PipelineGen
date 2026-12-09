@@ -30,6 +30,11 @@ readonly READY_PROBE_TIMEOUT="15"
 readonly DEFAULT_RESTART_TIMEOUT="30"
 readonly DEFAULT_LOG_LINES="80"
 readonly CANARY_PATH="/api/drive/canary-upload"
+# Two operators (or two agents) restarting at the same time is how a job gets
+# killed mid-render: both pass the RUNNING check, then both stop the unit.
+# The lock serializes the whole restart, not only the systemctl call.
+readonly RESTART_LOCK="${PIPELINEGEN_RESTART_LOCK:-/var/lock/pipelinegen-restart.lock}"
+readonly RESTART_LOCK_WAIT="${PIPELINEGEN_RESTART_LOCK_WAIT:-120}"
 
 SYSTEMCTL_BIN="${SYSTEMCTL_BIN:-systemctl}"
 SUDO_BIN="${SUDO_BIN:-sudo}"
@@ -70,6 +75,8 @@ validate_configuration() {
         fail 'PIPELINEGEN_RESTART_TIMEOUT must be a positive integer'
     [[ "$LOG_LINES" =~ ^[1-9][0-9]*$ ]] ||
         fail 'PIPELINEGEN_LOG_LINES must be a positive integer'
+    command -v "$JQ_BIN" >/dev/null 2>&1 ||
+        fail 'jq is required to verify the /health build identity'
     [[ "$BASE_URL" =~ ^https?://[^[:space:]/]+(:[0-9]+)?$ ]] ||
         fail 'PIPELINEGEN_BASE_URL must be an http(s) URL without a path'
 }
@@ -98,16 +105,61 @@ is_active() {
     "$SYSTEMCTL_BIN" is-active --quiet "$SERVICE" 2>/dev/null
 }
 
+# service_main_pid is systemd's answer to "which process is the unit?". 0 means
+# the unit has no main process (inactive/failed).
+service_main_pid() {
+    local pid
+    pid="$("$SYSTEMCTL_BIN" show -p MainPID --value "$SERVICE" 2>/dev/null || true)"
+    [[ "$pid" =~ ^[0-9]+$ ]] || pid=0
+    printf '%s' "$pid"
+}
+
+# health_build_pid is the PID the process on BASE_URL says it is. It is the only
+# way to tell the unit's process from a rogue one holding the same port: both
+# answer /health with the same shape.
+health_build_pid() {
+    local body pid
+    body="$("$CURL_BIN" --silent --show-error --fail --max-time 5 "$BASE_URL/health" 2>/dev/null)" || return 1
+    pid="$(printf '%s' "$body" | "$JQ_BIN" -r '.build.pid // empty' 2>/dev/null)" || return 1
+    [[ "$pid" =~ ^[1-9][0-9]*$ ]] || return 1
+    printf '%s' "$pid"
+}
+
+# check_no_rogue_instance refuses a restart when the port is served by a process
+# that is not systemd's MainPID. On 2026-12-09 a manual process held :8000 while
+# the unit crash-looped; restart printed "active" and changed nothing.
+check_no_rogue_instance() {
+    local force="${1:-0}" health_pid main_pid
+    if ! health_pid="$(health_build_pid)"; then
+        return 0
+    fi
+    main_pid="$(service_main_pid)"
+    if [[ "$main_pid" != "0" && "$health_pid" == "$main_pid" ]]; then
+        log "port owner matches systemd MainPID $main_pid"
+        return 0
+    fi
+    if [[ "$force" == "1" ]]; then
+        log "WARNING: PID $health_pid owns $BASE_URL but systemd MainPID is $main_pid; restart forced"
+        return 0
+    fi
+    fail "PID $health_pid owns $BASE_URL but systemd MainPID is $main_pid; a pipelinegen outside $SERVICE is running. Stop it first, or pass --force"
+}
+
 wait_active() {
-    local deadline=$((SECONDS + READY_TIMEOUT))
+    local deadline=$((SECONDS + READY_TIMEOUT)) main_pid health_pid
     while (( SECONDS < deadline )); do
         if is_active; then
-            log "$SERVICE is active"
-            return 0
+            main_pid="$(service_main_pid)"
+            # "active" only means some process exists. Identity is the contract:
+            # the process answering /health must be the unit's MainPID.
+            if health_pid="$(health_build_pid)" && [[ "$main_pid" != "0" && "$health_pid" == "$main_pid" ]]; then
+                log "$SERVICE is active (MainPID $main_pid, /health agrees)"
+                return 0
+            fi
         fi
         sleep 1
     done
-    fail "$SERVICE did not become active within ${READY_TIMEOUT}s"
+    fail "$SERVICE did not become the process answering $BASE_URL within ${READY_TIMEOUT}s (MainPID=$(service_main_pid) health_pid=$(health_build_pid 2>/dev/null || echo unavailable))"
 }
 
 check_ready() {
@@ -177,6 +229,13 @@ check_no_running_jobs() {
 	# inspect. Permit bringing it back; the queue drain guard applies only to
 	# services that are currently serving work.
 	if ! is_active; then
+	    # Inactive does not mean stopped: a manual process outside the cgroup can
+	    # still hold the port and the queue. Querying it is how the stale "active"
+	    # verdict was produced, so an answering port is a refusal, not a skip.
+	    local health_pid
+	    if health_pid="$(health_build_pid)"; then
+	        fail "$SERVICE is inactive but PID $health_pid answers $BASE_URL/health; refusing to treat it as stopped"
+	    fi
 	    log "$SERVICE is inactive; skipping active-job query"
 	    return 0
 	fi
@@ -202,8 +261,35 @@ check_no_running_jobs() {
     log 'active-job check passed (0 RUNNING jobs)'
 }
 
+# with_restart_lock serializes restarts across operators. flock is advisory but
+# released by the kernel when the holder dies, so no stale lock can block a
+# legitimate restart. Without flock the operation still runs (a missing
+# util-linux must not make the service unmanageable), with an explicit warning.
+with_restart_lock() {
+    if ! command -v flock >/dev/null 2>&1; then
+        log 'flock not available: restart is NOT serialized across operators'
+        "$@"
+        return $?
+    fi
+    if ! mkdir -p "$(dirname -- "$RESTART_LOCK")" 2>/dev/null; then
+        log "cannot create $(dirname -- "$RESTART_LOCK"): restart is NOT serialized"
+        "$@"
+        return $?
+    fi
+    if ! exec 9>"$RESTART_LOCK"; then
+        log "cannot open $RESTART_LOCK: restart is NOT serialized"
+        "$@"
+        return $?
+    fi
+    if ! flock -w "$RESTART_LOCK_WAIT" 9; then
+        fail "another restart is still holding $RESTART_LOCK after ${RESTART_LOCK_WAIT}s; refusing to stop the unit twice"
+    fi
+    "$@"
+}
+
 restart_service() {
     local force="${1:-0}"
+    check_no_rogue_instance "$force"
     if [[ "$force" == "1" ]]; then
         log 'restart forced; active jobs may be interrupted'
     else
@@ -258,14 +344,14 @@ main() {
             fi
             ;;
         restart)
-            restart_service "$force"
+            with_restart_lock restart_service "$force"
             ;;
         verify)
             wait_active
             check_ready
             ;;
         restart-verify)
-            restart_service "$force"
+            with_restart_lock restart_service "$force"
             check_ready
             check_drive_canary
             printf 'PASS\n'

@@ -2,6 +2,7 @@ package drive
 
 import (
 	"context"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"testing"
@@ -56,15 +57,26 @@ func TestListFolderVideosHonorsLimit(t *testing.T) {
 func TestOnboardReportIsWrittenAtomically(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "report.json")
 	report := &folderOnboardReport{FolderID: "folder-1", Project: "p"}
-	report.add(folderOnboardFile{DriveFileID: "a", Status: "indexed"})
-	report.add(folderOnboardFile{DriveFileID: "b", Status: "unchanged"})
-	report.add(folderOnboardFile{DriveFileID: "c", Status: "needs_normalization"})
+	report.add(folderOnboardFile{Location: folderOnboardLocation{DriveFileID: "a"}, Status: "indexed"})
+	report.add(folderOnboardFile{Location: folderOnboardLocation{DriveFileID: "b"}, Status: "unchanged"})
+	report.add(folderOnboardFile{Location: folderOnboardLocation{DriveFileID: "c"}, Status: "needs_normalization"})
 	if err := report.write(path); err != nil {
 		t.Fatalf("write: %v", err)
 	}
 	raw, err := os.ReadFile(path)
 	if err != nil || len(raw) == 0 {
 		t.Fatalf("read report: %v", err)
+	}
+	var flat struct {
+		Files []struct {
+			DriveFileID string `json:"drive_file_id"`
+		} `json:"files"`
+	}
+	if err := json.Unmarshal(raw, &flat); err != nil {
+		t.Fatalf("report JSON: %v", err)
+	}
+	if len(flat.Files) != 3 || flat.Files[0].DriveFileID != "a" {
+		t.Fatalf("report lost its flat drive_file_id shape: %s", raw)
 	}
 	entries, _ := os.ReadDir(filepath.Dir(path))
 	for _, entry := range entries {

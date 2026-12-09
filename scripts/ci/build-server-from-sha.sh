@@ -31,6 +31,35 @@ if ! commit="$(git -C "$repo" rev-parse --verify --quiet "$rev^{commit}")"; then
 fi
 short="$(git -C "$repo" rev-parse --short "$commit")"
 
+# A build killed with SIGKILL cannot run the EXIT trap, so its worktree stays
+# registered and its directory keeps occupying disk. Prune only this script's
+# own prefix, only when older than the retention window (default 24h), and
+# never touch a path whose basename does not match — an operator worktree must
+# survive regardless of age.
+prune_stale_build_worktrees() {
+  local retention_hours="${PIPELINEGEN_STALE_BUILD_RETENTION_HOURS:-24}"
+  [[ "$retention_hours" =~ ^[0-9]+$ ]] || retention_hours=24
+  local cutoff path base mtime
+  cutoff=$(( $(date +%s) - retention_hours * 3600 ))
+  while IFS= read -r path; do
+    [[ -n "$path" ]] || continue
+    base="$(basename "$path")"
+    [[ "$base" == pipelinegen-build-* ]] || continue
+    if [[ ! -d "$path" ]]; then
+      git -C "$repo" worktree remove --force "$path" >/dev/null 2>&1 || true
+      continue
+    fi
+    mtime="$(stat -c %Y "$path" 2>/dev/null || stat -f %m "$path" 2>/dev/null || echo 0)"
+    [[ "$mtime" =~ ^[0-9]+$ ]] || continue
+    if (( mtime < cutoff )); then
+      printf 'build-server-from-sha: pruning stale worktree %s\n' "$path" >&2
+      git -C "$repo" worktree remove --force "$path" >/dev/null 2>&1 || rm -rf "$path"
+    fi
+  done < <(git -C "$repo" worktree list --porcelain | awk '/^worktree /{print substr($0,10)}')
+  git -C "$repo" worktree prune >/dev/null 2>&1 || true
+}
+prune_stale_build_worktrees
+
 worktree="$(mktemp -d "${TMPDIR:-/tmp}/pipelinegen-build-${short}-XXXXXX")"
 cleanup() {
   git -C "$repo" worktree remove --force "$worktree" >/dev/null 2>&1 || rm -rf "$worktree"

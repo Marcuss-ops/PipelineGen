@@ -64,6 +64,15 @@ func cmdPayloadRender(args []string) int {
 		"source_text":  fs.get("source-text", fs.get("title", "")),
 		"drive_folder": fs.get("folder", ""),
 		"target_words": fs.get("target-words", "150"),
+		// Canonical long-form template keys (longform-30m-drive-stock-v3):
+		// the stock pool, the Drive destination id and the archival intro/outro.
+		"project":         fs.get("project", ""),
+		"stock_folder_id": fs.get("stock-folder", ""),
+		"drive_folder_id": fs.get("drive-folder-id", ""),
+		"intro_clip_1":    fs.get("intro-clip-1", ""),
+		"intro_clip_2":    fs.get("intro-clip-2", ""),
+		"intro_clip_3":    fs.get("intro-clip-3", ""),
+		"outro_clip_1":    fs.get("outro-clip-1", ""),
 	}
 	if overridesPath := fs.get("overrides", ""); overridesPath != "" {
 		overrides, err := readPayloadOverrides(overridesPath)

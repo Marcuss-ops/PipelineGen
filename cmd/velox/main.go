@@ -73,6 +73,8 @@ func run(args []string) int {
 		return cmdBurnSubtitles(rest)
 	case "search":
 		return cmdSearch(rest)
+	case "clips":
+		return cmdClips(rest)
 	case "jobs":
 		return cmdJobs(rest)
 	case "gc":
@@ -81,6 +83,8 @@ func run(args []string) int {
 		return cmdTypes(rest)
 	case "payload":
 		return cmdPayload(rest)
+	case "batch":
+		return cmdBatch(rest)
 	default:
 		_, _ = os.Stderr.WriteString("velox: unknown command " + cmd + "\n\n")
 		usage(os.Stderr)

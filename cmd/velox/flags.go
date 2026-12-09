@@ -23,12 +23,22 @@ Usage:
                  [--font NAME] [--font-size PX] [--keep-ass DIR] [--no-verify] [--json]
   velox search   "<query>" [--source SOURCE] [--kind ASSET_KIND] [--role SEMANTIC_ROLE]
                  [--limit N] [--universe U] [--mode hybrid|ann] [--m2m] [--json]
+  velox clips search --query TEXT [--assembly-ready|--not-assembly-ready]
+                 [--kind ASSET_KIND] [--source SOURCE] [--source-id ID] [--limit N] [--json]
+  velox clips get <asset_id> [--json]
   velox jobs     [--json]
   velox gc       [--data-dir DIR] [--older-than 24h] [--include-cas] [--apply] [--json]
   velox types    --m2m [--json]
   velox payload render [--template FILE] [--id ID] [--title TITLE] [--language LANG]
                  [--source-text TEXT] [--topic TOPIC] [--folder DRIVE_FOLDER]
                  [--target-words N] [--overrides FILE] [--out FILE|DIR] [--json]
+                 [--project P] [--stock-folder ID] [--drive-folder-id ID]
+                 [--intro-clip-1 ID --intro-clip-2 ID --intro-clip-3 ID] [--outro-clip-1 ID]
+  velox batch init   --batch NAME --project P --count N [--path FILE]
+  velox batch record --batch NAME --slot N --job ID --drive-file ID
+                 --duration-s N --sha256 HEX [--title TITLE] [--path FILE]
+  velox batch status --batch NAME [--path FILE] [--json]
+  velox batch verify [--root DIR]   (schema + slot uniqueness for every ledger)
 
 Environment:
   VELOX_BASE_URL      server base URL (default http://<loopback>:$VELOX_PORT or :8000)

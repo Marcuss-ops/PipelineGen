@@ -35,13 +35,41 @@ const (
 	maxOnboardDepth     = 8
 )
 
+// folderOnboardFile is one row of the onboarding report. The content address
+// and the provider location live in separate declarations: one struct must not
+// own both facts (percheck_media_identity_no_location_fields, godlike/06).
+// MarshalJSON keeps the flat report shape operators already read.
 type folderOnboardFile struct {
-	DriveFileID string `json:"drive_file_id"`
-	Name        string `json:"name"`
-	Status      string `json:"status"`
-	Reason      string `json:"reason,omitempty"`
-	LocalPath   string `json:"local_path,omitempty"`
-	SHA256      string `json:"sha256,omitempty"`
+	Name     string                `json:"name"`
+	Status   string                `json:"status"`
+	Reason   string                `json:"reason,omitempty"`
+	SHA256   string                `json:"sha256,omitempty"`
+	Location folderOnboardLocation `json:"-"`
+}
+
+// folderOnboardLocation is the provider-location portion of one report row.
+type folderOnboardLocation struct {
+	DriveFileID string
+	LocalPath   string
+}
+
+// MarshalJSON flattens Location back into the historical report JSON.
+func (f folderOnboardFile) MarshalJSON() ([]byte, error) {
+	return json.Marshal(struct {
+		DriveFileID string `json:"drive_file_id"`
+		Name        string `json:"name"`
+		Status      string `json:"status"`
+		Reason      string `json:"reason,omitempty"`
+		LocalPath   string `json:"local_path,omitempty"`
+		SHA256      string `json:"sha256,omitempty"`
+	}{
+		DriveFileID: f.Location.DriveFileID,
+		Name:        f.Name,
+		Status:      f.Status,
+		Reason:      f.Reason,
+		LocalPath:   f.Location.LocalPath,
+		SHA256:      f.SHA256,
+	})
 }
 
 type folderOnboardReport struct {
@@ -161,7 +189,7 @@ func RunOnboardFolder(args []string) error {
 	}
 	report := &folderOnboardReport{FolderID: *folderID, Project: *project, Recursive: *recursive}
 	for _, file := range files {
-		entry := folderOnboardFile{DriveFileID: file.ID, Name: file.Name}
+		entry := folderOnboardFile{Name: file.Name, Location: folderOnboardLocation{DriveFileID: file.ID}}
 		if unchanged, reason := onboardingContentAlreadyPresent(cfg, root, file); unchanged {
 			entry.Status = "unchanged"
 			report.add(entry)
@@ -181,7 +209,7 @@ func RunOnboardFolder(args []string) error {
 			continue
 		}
 		entry.Status = "indexed"
-		entry.LocalPath = indexed.LocalPath
+		entry.Location.LocalPath = indexed.LocalPath
 		entry.SHA256 = indexed.Facts.ExtradataSHA256
 		report.add(entry)
 	}

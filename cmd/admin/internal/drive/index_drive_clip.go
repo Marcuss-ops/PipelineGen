@@ -57,11 +57,13 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/rustexec"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outbox"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outboxevents"
 )
 
@@ -106,6 +108,19 @@ func RunIndexDriveClip(args []string) error {
 	defer rootCleanup()
 	if root == nil || root.Drive == nil || root.Drive.Reader == nil || root.Repos == nil || root.Repos.ClipsRepo == nil || root.Outbox == nil || root.Outbox.Dispatcher == nil || root.Outbox.EventsPool == nil || root.Outbox.EventsRepo == nil {
 		return fmt.Errorf("drive reader, clips repository and outbox dispatcher are required")
+	}
+	// The admin composition builds the dispatcher before the canonical media
+	// writer is attached, so its media path is closed. Rebind it to the
+	// canonical committer exactly like the server's process bundle does;
+	// otherwise every index fails with "canonical AssetCommitter is required"
+	// before the file reaches the catalog.
+	if committer, ok := root.CanonicalAssetWriter.(persistence.AssetCommitter); ok && committer != nil && root.DB != nil && root.DB.DB != nil {
+		root.Outbox.Dispatcher = outbox.NewDispatcher(
+			root.Outbox.EventsRepo,
+			outbox.NewManager(root.DB.DB, log),
+			log,
+			committer,
+		)
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Minute)
@@ -330,6 +345,10 @@ func indexDriveClip(
 	clip.SetLocalPath(localPath)
 	clip.SetContentHash(hash)
 	clip.SetMetadataString("size_bytes", fmt.Sprintf("%d", size))
+	// drive_bytes is the size Drive declares for the file we just downloaded.
+	// It is rewritten here so a re-encode that replaces the bytes in place
+	// cannot leave a size that describes a file which no longer exists.
+	clip.SetMetadataString("drive_bytes", fmt.Sprintf("%d", meta.Size))
 	clip.SetMetadataString("mime_type", meta.MimeType)
 	// duration_source tags how the duration above was obtained:
 	//   "measured"           — ffprobe succeeded

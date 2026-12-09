@@ -93,6 +93,7 @@ var commandRegistry = map[string]commandHandler{
 	"rehydrate-clip":                 drive.RunRehydrateClip,
 	"index-provided-sound-effects":   soundeffects.RunIndexProvidedSoundEffects,
 	"index-sound-effects-drive":      soundeffects.RunIndexSoundEffectsDrive,
+	"job-timings":                    maintenance.RunJobTimings,
 	"keep-drive-folder-files":        drive.RunKeepDriveFolderFiles,
 	"list-drive-folder":              drive.RunListDriveFolder,
 	"normalize-sound-effects-drive":  soundeffects.RunNormalizeSoundEffectsDrive,

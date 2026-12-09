@@ -209,6 +209,9 @@ tmp_lang_audit/
 # ============================================
 .cache/
 *.cache/
+# Local verification caches (go build/test) must never enter a commit.
+.gocache-*/
+
 *_summary.txt
 *_summary.pdf
 *.tmp.txt
@@ -470,6 +473,11 @@ ops/jobs/*/cache/
 # Purged from history 2026-11-21: generated effect plates, renders and
 # screenshots stay local (or on Drive). History carries code and docs.
 *.mp4
+# ...except the toolchain probe fixture. internal/platform/media/toolchain
+# embeds it with //go:embed, so ignoring it broke `go build ./...` in every
+# clean worktree/clone (2026-12-09: `pattern testdata/progressive.mp4: no
+# matching files found`). It is a 1.7 KB, 1-frame H.264 file with no content.
+!internal/platform/media/toolchain/testdata/progressive.mp4
 *.mov
 *.webm
 *.png

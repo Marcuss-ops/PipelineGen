@@ -20,7 +20,10 @@ MIN_FREE_BYTES="${VELOX_MIN_FREE_BYTES:-2147483648}"
 # filesystem protects large volumes where 2 GiB is noise, and an explicit
 # staging estimate protects a retry that must hold input + output + cache at
 # once. The required amount is the maximum of the three.
-MIN_FREE_PERCENT="${VELOX_MIN_FREE_PERCENT:-5}"
+# The floor (2 GiB) and the explicit staging need are the real requirements;
+# a flat 5% on a 319 GB volume demanded ~17 GB even for a 0.5 GB job and made
+# every command pass an override. 2% stays as a large-volume guard only.
+MIN_FREE_PERCENT="${VELOX_MIN_FREE_PERCENT:-2}"
 REQUIRED_STAGING_BYTES="${VELOX_REQUIRED_STAGING_BYTES:-0}"
 # Probe the filesystem the worker will write to, not necessarily the checkout
 # that submits the request.
@@ -150,6 +153,21 @@ run_submit_or_preflight() {
     fi
     printf "%s" "$body"
   }
+  # print_timing renders the canonical /full timing projection at the terminal
+  # boundary. Before this, answering "how long did the video take?" required
+  # grepping a transcript and produced a fabricated multi-hour estimate while
+  # the real runs were 4m00s-4m25s (2026-12-09).
+  print_timing() {
+    local body="$1"
+    printf '%s' "$body" | jq -r "
+      if (.timing == null or .timing.wall_ms == null) then
+        \"TIMING unavailable: no persisted run report for this job\"
+      else
+        \"TIMING wall=\((.timing.wall_ms // 0) / 1000)s queue=\((.timing.queue_wait_ms // 0) / 1000)s bottleneck=\(.timing.bottleneck_stage // \"unattributed\") (\(.timing.bottleneck_percent // 0)%) phases=\(((.timing.stages // []) | length))\",
+        ((.timing.critical_path // [])[] | \"  \(.name): \((.duration_ms // 0) / 1000)s (\(.percent // 0)%)\")
+      end"
+  }
+
   # A 422 is a payload verdict, not a transport failure: keep the body so the
   # operator sees the gate errors instead of a bare HTTP status.
   preflight=$(request_json 1 "$base/api/script/preflight" --data-binary "@$payload")
@@ -158,6 +176,15 @@ run_submit_or_preflight() {
     exit 1
   fi
   printf "%s\\n" "$preflight" | jq -c "{ok, items, clips, final_job: (.delivery_mode == \"final_video\"), delivery_mode, warnings, unverified, errors}"
+  # The stock line makes a degraded visual source visible BEFORE the submit:
+  # a 30-minute video built from two fixed clips is not a detail (ticket 12).
+  printf "%s\\n" "$preflight" | jq -r "
+    if .stock_summary == null then empty else
+      \"stock: pool=\(if (.stock_summary.source == \"pool\" or .stock_summary.source == \"mixed\") then \"yes\" else \"no\" end)\" +
+      \" distinct=\(.stock_summary.distinct_assets)\" +
+      \" intro=\(.stock_summary.intro_clips)\" +
+      \" (soglia: \(.stock_summary.threshold_assets) / pool)\"
+    end"
   if [[ "$8" == "1" ]]; then
     exit 0
   fi
@@ -220,17 +247,26 @@ run_submit_or_preflight() {
           sleep "$6"
           continue
         fi
+        # The delivered identity belongs in the terminal summary: before this,
+        # the operator had to search the logs (or Drive) for the file id of a
+        # 30-minute master (ticket 09).
         printf "%s\n" "$body" | jq --arg job_id "$job_id" \
           "{job_id: \$job_id, status, parent_state: (.result.parent_state // null), current_stage, drive_publication,
+            drive_file_id: (.drive_file_id // ([.. | objects | select((.kind? // \"\") == \"final_video\") | .drive_file_id] | map(select(. != null)) | first) // null),
+            drive_link: ([.. | objects | select((.kind? // \"\") == \"final_video\") | .drive_link] | map(select(. != null)) | first // null),
             expected: (.result.result.render_metrics.expected // null),
             successful: (.result.result.render_metrics.successful // null),
             failed: (.result.result.render_metrics.failed // null),
             localized_renders: (.result.result.localized_renders | length // 0)}"
+        print_timing "$body"
         exit 0
         ;;
       FAILED|ERROR|CANCELLED|REJECTED|DEAD_LETTER)
         printf "%s\n" "$body" | jq --arg job_id "$job_id" \
           "{job_id: \$job_id, status, current_stage, error, events: (.events[-10:] // [])}"
+        # Timings matter most on failure: they say which phase burned the time
+        # before the run died.
+        print_timing "$body"
         exit 1
         ;;
     esac
