@@ -73,14 +73,16 @@ func (a *Aggregator) Compare(ctx context.Context, jobIDs []string) (AggregatePer
 func Build(run kernobs.RunReport, audio scriptgeneration.AudioPipelineMetrics, steps []scriptgeneration.ExecutionStep, resolver PhaseResolver) PerformanceReport {
 	phases := resolver.Resolve(run, audio, steps)
 	return PerformanceReport{
-		JobID:      run.JobID,
-		WallTimeMS: run.WallTimeMs,
-		Script:     scriptSummary(run, steps),
-		Phases:     phases,
-		Unmeasured: unmeasuredPhases(phases),
-		Waits:      waitSummary(run),
-		Audio:      audioSummary(audio),
-		Waste:      wasteSummary(run),
+		JobID:        run.JobID,
+		WallTimeMS:   run.WallTimeMs,
+		Script:       scriptSummary(run, steps),
+		Phases:       phases,
+		Unmeasured:   unmeasuredPhases(phases),
+		Waits:        waitSummary(run),
+		Audio:        audioSummary(audio),
+		Waste:        wasteSummary(run),
+		Model:        modelSummary(run),
+		CriticalPath: criticalPathSummary(run),
 	}
 }
 
@@ -105,10 +107,20 @@ func Aggregate(reports []PerformanceReport) AggregatePerformanceReport {
 	out := AggregatePerformanceReport{JobIDs: make([]string, 0, len(reports))}
 	wallValues := make([]int64, 0, len(reports))
 	byPhase := make(map[PerformancePhase][]int64, len(Phases()))
+	warmValues := make([]int64, 0, len(reports))
+	criticalPathValues := make([]int64, 0, len(reports))
 	for _, r := range reports {
 		out.JobIDs = append(out.JobIDs, r.JobID)
 		wallValues = append(wallValues, r.WallTimeMS)
 		out.Waste.Add(r.Waste)
+		// Only a job that actually recorded the fact contributes: a missing
+		// warm operation or scene timeline must not enter the stats as a zero.
+		if r.Model.WarmOps > 0 {
+			warmValues = append(warmValues, r.Model.WarmMS)
+		}
+		if r.CriticalPath.Measured {
+			criticalPathValues = append(criticalPathValues, r.CriticalPath.TotalMS)
+		}
 		for _, m := range r.Phases {
 			if m.Measured {
 				byPhase[m.Phase] = append(byPhase[m.Phase], m.DurationMS)
@@ -118,6 +130,8 @@ func Aggregate(reports []PerformanceReport) AggregatePerformanceReport {
 
 	wallAvg := avgOf(wallValues)
 	out.Wall = phaseStats("", wallValues, 0)
+	out.ModelWarm = phaseStats(PhaseModelWarm, warmValues, wallAvg)
+	out.CriticalPath = phaseStats(PhaseCriticalPath, criticalPathValues, wallAvg)
 	for _, p := range Phases() {
 		st := phaseStats(p, byPhase[p], wallAvg)
 		out.Phases = append(out.Phases, st)

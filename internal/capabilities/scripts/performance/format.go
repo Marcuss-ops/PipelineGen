@@ -54,6 +54,14 @@ func RenderText(r AggregatePerformanceReport) string {
 			r.Waste.RenderCacheHits, formatMS(float64(r.Waste.CanonicalReencodeMS)),
 			formatBytes(r.Waste.BytesTransferred), r.Waste.DeliveryRetries)
 	}
+	if r.ModelWarm.MeasuredJobs > 0 || r.CriticalPath.MeasuredJobs > 0 {
+		// Two derived numbers beside the phase table: how much was paid to load
+		// the model, and which chain actually gated the run. A missing
+		// measurement renders as "-", never as 0.
+		fmt.Fprintf(&b, "\ncritical path: %s | model warm: %s\n",
+			formatStats(r.CriticalPath, "jobs"),
+			formatStats(r.ModelWarm, "loads"))
+	}
 	if len(r.Unmeasured) > 0 {
 		names := make([]string, 0, len(r.Unmeasured))
 		for _, p := range r.Unmeasured {
@@ -78,6 +86,16 @@ func formatMS(ms float64) string {
 		return fmt.Sprintf("%.0fms", ms)
 	}
 	return fmt.Sprintf("%.2fs", ms/1000)
+}
+
+// formatStats renders a derived PhaseStats as "median (p95, N)". An empty
+// stats block renders as "-": the absence is the information.
+func formatStats(s PhaseStats, unit string) string {
+	if s.MeasuredJobs == 0 {
+		return "-"
+	}
+	return fmt.Sprintf("%s median (p95 %s, %d %s)",
+		formatMS(float64(s.MedianMS)), formatMS(float64(s.P95MS)), s.MeasuredJobs, unit)
 }
 
 func formatPct(p float64) string {

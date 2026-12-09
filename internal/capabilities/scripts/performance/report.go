@@ -57,6 +57,26 @@ type ScriptSummary struct {
 	OverheadMS  int64 `json:"overhead_ms"`
 }
 
+// ModelSummary is the LLM residency projection: the wall a run paid to load
+// its model(s) before generating a single token. A run that never recorded a
+// warm operation keeps WarmOps=0, so "no model load" and "not measured" stay
+// distinguishable from the counts themselves.
+type ModelSummary struct {
+	WarmMS  int64 `json:"warm_ms"`
+	WarmOps int   `json:"warm_operations"`
+}
+
+// CriticalPathSummary is the gating chain of the run: the longest dependency
+// path through the per-scene trace (scene_timeline_critical_path.go), computed
+// without summing concurrent work. Measured is false when the run persisted no
+// scene timeline (older runs): a zero would read as "no critical path"
+// instead of "not measured".
+type CriticalPathSummary struct {
+	TotalMS  int64 `json:"total_ms"`
+	Measured bool  `json:"measured"`
+	Stages   int   `json:"stages,omitempty"`
+}
+
 // PerformanceReport is the read-only per-job performance view.
 type PerformanceReport struct {
 	JobID      string             `json:"job_id"`
@@ -70,6 +90,10 @@ type PerformanceReport struct {
 	// canonical re-encode wall, transferred bytes and delivery retries. It is
 	// counted from operation rows, never summed into a phase.
 	Waste WasteSummary `json:"waste"`
+	// Model is the LLM residency cost (warm operations).
+	Model ModelSummary `json:"model"`
+	// CriticalPath is the gating dependency chain of the run.
+	CriticalPath CriticalPathSummary `json:"critical_path"`
 }
 
 // PhaseStats aggregates one phase across several jobs. MeasuredJobs is the
@@ -111,4 +135,11 @@ type AggregatePerformanceReport struct {
 	// jobs. Counts add; nothing is averaged, because "1.4 duplicate renders"
 	// would be a number that cannot exist.
 	Waste WasteSummary `json:"waste"`
+	// ModelWarm aggregates the warm-operation wall of the jobs that measured
+	// it. A job with no warm operation is NOT a zero: it simply does not
+	// contribute, so MeasuredJobs says how many did.
+	ModelWarm PhaseStats `json:"model_warm"`
+	// CriticalPath aggregates the critical-chain total of the jobs whose scene
+	// timeline was persisted.
+	CriticalPath PhaseStats `json:"critical_path"`
 }

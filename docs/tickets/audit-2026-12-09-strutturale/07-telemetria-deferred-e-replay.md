@@ -98,12 +98,20 @@ Sono **conteggi**, non durate: non entrano nella tabella delle fasi e non si
 sommano al wall time. `duplicate_renders = render_requests - render_unique` è il
 numero con cui si giudica il coalescing.
 
-Restano da aggiungere:
+**Implementati anche i due derivati** (`residency.go`):
 
-| Campo | Perché |
-|---|---|
-| `model_warm_ms` | costo di caricamento LLM (oggi solo nei log Ollama) |
-| `critical_path_ms` | proiezione terminale nel CLI (oggi in `critical_path_classify.py`) |
+| Campo | Sorgente | Regola |
+|---|---|---|
+| `model.warm_ms` / `warm_operations` | operazioni `warm` di Ollama | zero operazioni = nessun caricamento, non 0 ms misurato |
+| `critical_path.total_ms` / `measured` / `stages` | `SceneTimeline.CriticalPath()` | catena più lunga sul DAG per scena, **senza** sommare lavoro concorrente; nessuna timeline persistita → `measured=false` |
+
+Nell'aggregato compaiono come `model_warm` e `critical_path` (`PhaseStats`:
+min/median/p95/max) e contribuiscono **solo** i job che hanno misurato il
+fatto: un job senza warm o senza timeline non entra come zero. Nel testo:
+
+```text
+critical path: 8.00s median (p95 8.00s, 1 jobs) | model warm: 1.00s median (p95 3.00s, 2 loads)
+```
 
 Regola: si aggiungono **campi** alle osservazioni esistenti, non un nuovo
 database e non un log per frame.
@@ -186,7 +194,8 @@ senza metrica è "non eseguito", non "passato".
 - [ ] `DEFERRED` distinto da `FAILED` in tutti i percorsi (polling, rete,
       provider) con test.
 - [x] Sei campi di spreco proiettati da `job-timings` (conteggi, non durate).
-- [ ] `model_warm_ms` e `critical_path_ms` nel report.
+- [x] `model_warm_ms` e `critical_path_ms` nel report (per job e aggregato,
+      con `measured` esplicito per la timeline assente).
 - [ ] `job-timings` mostra il collo di bottiglia corrente, non la somma delle
       operazioni.
 - [ ] Ollama: seconda richiesta < 5 s, nessun evict durante un job.

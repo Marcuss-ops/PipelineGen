@@ -82,6 +82,7 @@ presente, manca una prova) · **ESTERNO** (richiede host o altra repository) ·
 |---|---|---|---|---|
 | D1 | Separare i contatori TTS, NLP e render | perf/05 (chiuso) | FATTO | — |
 | D2 | Correggere la classificazione DEFERRED/FAILED | [07](07-telemetria-deferred-e-replay.md) | PARZIALE | job già `DEFERRED` (`REMOTE_RENDER_PENDING`); resta la run ledger `FAILED` |
+| D6 | `model_warm_ms` e `critical_path_ms` in `job-timings` | [07](07-telemetria-deferred-e-replay.md) | **FATTO** | proiettati con `measured` esplicito, per job e aggregato |
 | D3 | Profilare blur e condividere la texture | perf/06 | ESTERNO | misura prima di toccare gli shader |
 | D4 | Tuning Ollama residente e CPU budget | [07](07-telemetria-deferred-e-replay.md) | ESTERNO | warm-up 118,8 s misurato |
 | D5 | Replay end-to-end con fault injection | [07](07-telemetria-deferred-e-replay.md) | ESTERNO | i 10 casi di accettazione dell'audit §20 |
