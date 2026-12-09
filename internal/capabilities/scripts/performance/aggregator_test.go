@@ -3,6 +3,7 @@ package performance
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 
 	scriptgeneration "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
@@ -228,6 +229,39 @@ func TestAggregatorSurfacesLoadError(t *testing.T) {
 
 	if _, err := agg.BuildJobReport(context.Background(), "j1"); err == nil {
 		t.Error("expected load error to propagate")
+	}
+}
+
+// A job with no canonical performance row is skipped with its reason; the
+// other jobs' timings must still be reported (2026-12-09, admin job-timings).
+func TestAggregatorCompareSkipsUnloadableJob(t *testing.T) {
+	src := fakeSource{load: func(_ context.Context, jobID string) (kernobs.RunReport, scriptgeneration.AudioPipelineMetrics, []scriptgeneration.ExecutionStep, error) {
+		if jobID == "missing" {
+			return kernobs.RunReport{}, scriptgeneration.AudioPipelineMetrics{}, nil, errors.New("no job for id missing")
+		}
+		return kernobs.RunReport{JobID: jobID, WallTimeMs: 1000}, scriptgeneration.AudioPipelineMetrics{}, nil, nil
+	}}
+	got, err := NewAggregator(src, nil).Compare(context.Background(), []string{"j1", "missing"})
+	if err != nil {
+		t.Fatalf("compare: %v", err)
+	}
+	if len(got.JobIDs) != 1 || got.JobIDs[0] != "j1" {
+		t.Fatalf("job ids = %v, want only the loadable job", got.JobIDs)
+	}
+	if len(got.Skipped) != 1 || got.Skipped[0].JobID != "missing" || !strings.Contains(got.Skipped[0].Reason, "no job for id") {
+		t.Fatalf("skipped = %+v, want the missing job with its reason", got.Skipped)
+	}
+	if text := RenderText(got); !strings.Contains(text, "skipped: 1 job") {
+		t.Fatalf("rendered report does not name the skipped job:\n%s", text)
+	}
+}
+
+func TestAggregatorCompareFailsClosedWhenNothingLoads(t *testing.T) {
+	src := fakeSource{load: func(context.Context, string) (kernobs.RunReport, scriptgeneration.AudioPipelineMetrics, []scriptgeneration.ExecutionStep, error) {
+		return kernobs.RunReport{}, scriptgeneration.AudioPipelineMetrics{}, nil, errors.New("boom")
+	}}
+	if _, err := NewAggregator(src, nil).Compare(context.Background(), []string{"a", "b"}); err == nil {
+		t.Fatal("expected an error when no job can be loaded")
 	}
 }
 

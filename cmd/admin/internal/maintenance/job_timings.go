@@ -56,12 +56,15 @@ func RunJobTimings(args []string) error {
 	}
 	defer func() { _ = dbSet.Close() }()
 
+	// The performance source resolves the job type from the jobs database, so
+	// it must receive that handle: passing the primary (media) database made
+	// every lookup fail with `no job for id` even when the job existed.
+	jobsDB := dbSet.Primary.DB
+	if dbSet.Jobs != nil {
+		jobsDB = dbSet.Jobs.DB
+	}
 	ids := cli.SplitBackfillCSV(*jobIDs)
 	if len(ids) == 0 {
-		jobsDB := dbSet.Primary.DB
-		if dbSet.Jobs != nil {
-			jobsDB = dbSet.Jobs.DB
-		}
 		ids, err = recentScriptJobIDs(context.Background(), jobsDB, *project, *last)
 		if err != nil {
 			return err
@@ -71,7 +74,7 @@ func RunJobTimings(args []string) error {
 		return errors.New("no script jobs matched; nothing to report")
 	}
 
-	src, err := perfstore.NewSource(dbSet.Primary.DB, dbSet.Observability.DB)
+	src, err := perfstore.NewSource(jobsDB, dbSet.Observability.DB)
 	if err != nil {
 		return err
 	}

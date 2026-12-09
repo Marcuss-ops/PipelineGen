@@ -52,6 +52,12 @@ func RenderText(r AggregatePerformanceReport) string {
 		}
 		fmt.Fprintf(&b, "\nunmeasured: %s\n", strings.Join(names, ", "))
 	}
+	if len(r.Skipped) > 0 {
+		fmt.Fprintf(&b, "\nskipped: %d job(s) without canonical timings\n", len(r.Skipped))
+		for _, s := range r.Skipped {
+			fmt.Fprintf(&b, "  - %s: %s\n", s.JobID, s.Reason)
+		}
+	}
 	return b.String()
 }
 
