@@ -13,6 +13,7 @@ package main
 // because a running job may still own them.
 
 import (
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
@@ -20,6 +21,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/proclock"
 )
 
 // gcTargetSpec is one scratch location. prefix narrows a shared directory to
@@ -165,16 +168,35 @@ func cmdGC(args []string) int {
 	}
 	targets = append(targets, casTarget)
 
+	apply := fs.has("apply")
+	// Two concurrent sweeps would both decide a file is reclaimable and then
+	// race each other (and a run reading the same fragment cache). The lock is
+	// per data directory, so a second `velox gc --apply` refuses instead of
+	// pruning the same tree twice.
+	if apply {
+		sweepLock, lockErr := proclock.Acquire(filepath.Join(dataDir, ".gc.lock"))
+		if lockErr != nil {
+			if errors.Is(lockErr, proclock.ErrAlreadyRunning) {
+				fmt.Fprintf(os.Stderr, "velox gc: another sweep is already pruning %s; %v\n", dataDir, lockErr)
+				return exitFailure
+			}
+			fmt.Fprintf(os.Stderr, "velox gc: cannot take the sweep lock: %v\n", lockErr)
+			return exitFailure
+		}
+		defer sweepLock.Close()
+	}
 	cutoff := time.Now().Add(-olderThan)
 	// A worker deletes its workspace when the run terminates, so a workspace
 	// whose newest write is inside the retention window belongs to a run that is
 	// still non-terminal (or crashed less than the cutoff ago). While one exists,
-	// the shared clip caches are not collected: a clip downloaded at the start of
-	// a long run would otherwise age past the cutoff while the run still needs
+	// the shared render caches are not collected: a clip downloaded at the start
+	// of a long run would otherwise age past the cutoff while the run still needs
 	// it. The gate is deliberately blunt — one live run keeps the whole cache —
-	// because the cache is shared and no entry names its owning run.
+	// because the cache is shared and no entry names its owning run. The same
+	// rule protects data/final-job-fragments: a reused overlay can be older than
+	// the cutoff while a live run still references it, and the 2026-12-09
+	// incident lost exactly those bytes (ticket 05).
 	activeJob := activeJobWorkspace(filepath.Join(tempRoot, "pipelinegen", "jobs"), "job_", cutoff)
-	apply := fs.has("apply")
 	report := gcReport{
 		DataDir: dataDir, TempRoot: tempRoot, OlderThan: olderThan.String(),
 		Cutoff: cutoff.UTC().Format(time.RFC3339), Applied: apply,
@@ -185,7 +207,7 @@ func cmdGC(args []string) int {
 			report.Targets = append(report.Targets, entry)
 			continue
 		}
-		if activeJob != "" && clipCacheTarget(target.name) {
+		if activeJob != "" && sharedRunScratchTarget(target.name) {
 			entry.Enabled = false
 			entry.SkipReason = "non-terminal run workspace " + activeJob + " is still being written"
 			countGCTree(target.path, &entry)
@@ -263,8 +285,12 @@ func plural(n int, one, many string) string {
 // clipCacheTarget names the shared caches that hold clip bytes a live run may
 // still read. They are the materialized content-addressed store (render clips)
 // and the audio-asset store (analysis clips downloaded from Drive).
-func clipCacheTarget(name string) bool {
-	return name == "temp-materialized" || name == "temp-audioassets"
+// sharedRunScratchTarget reports the targets that a non-terminal run can still
+// read: the materialized/audio-asset caches and the final-job fragment cache.
+// They are content-addressed and shared between runs, so an entry older than the
+// cutoff is not necessarily unreferenced.
+func sharedRunScratchTarget(name string) bool {
+	return name == "temp-materialized" || name == "temp-audioassets" || name == "final-job-fragments"
 }
 
 // activeJobWorkspace returns the name of a job workspace whose newest write is
