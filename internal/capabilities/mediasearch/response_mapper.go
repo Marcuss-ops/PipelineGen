@@ -53,6 +53,8 @@ func resultToResponse(r *search.Result, query string, mode search.SearchMode, un
 				ExtradataSHA256:     c.ExtradataSHA256,
 				HasBFrames:          c.HasBFrames,
 				FPS:                 c.FPS,
+				FolderID:            c.FolderID,
+				FolderPath:          c.FolderPath,
 				// PreviewURL passes through UNCHANGED:
 				// search.Candidate.PreviewURL is the canonical
 				// signed delivery URL produced by the only
@@ -134,8 +136,10 @@ func searchQueryFromRequest(req searchRequest, mode search.SearchMode, limit int
 			MediaType:     mediaType,
 			Category:      strings.TrimSpace(req.Filters.Category),
 			Language:      strings.TrimSpace(req.Filters.Language),
-			Tags:          req.Filters.Tags,
-			DurationMsMin: req.Filters.DurationMsMin,
+			Tags:            req.Filters.Tags,
+			DurationMsMin:   req.Filters.DurationMsMin,
+			FolderID:        strings.TrimSpace(req.Filters.FolderID),
+			FolderRecursive: req.Filters.Recursive,
 		},
 	}
 }

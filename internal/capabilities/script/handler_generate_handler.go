@@ -117,6 +117,10 @@ type HandlerGenerate struct {
 	// preflightRecentScripts reads delivered narratives for the duplicate-text
 	// gate. Optional: nil reports the gate as unverified.
 	preflightRecentScripts scriptports.RecentNarrativeReader
+	// preflightClipSemantic compares an intro/coda clip with the episode
+	// theme. Optional: nil reports each bound clip as CLIP_SEMANTIC_UNMEASURED
+	// instead of a silent pass.
+	preflightClipSemantic ClipSemanticReader
 	// voiceForLanguage returns the configured voice for an item language so
 	// the preflight can refuse a certified impossibility (Remy + it-IT) before
 	// TTS. nil leaves the check to the runner's fail-closed gate.

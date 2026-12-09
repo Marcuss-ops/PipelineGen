@@ -61,9 +61,36 @@ Filter without `ffprobe`:
 ```bash
 velox clips search --query "matrimonio" --assembly-ready --limit 40
 velox clips search --query "x" --source-id '<youtube_or_drive_id>' --json
+velox clips search --folder-id '<drive_folder_id>' --recursive --assembly-ready --json
 ```
 
 `assembly_ready=true` returns only certified rows; `false` returns measured non-ready rows; omitting the flag returns all. Unmeasured rows match neither boolean — unknown is not ready.
+
+## 2c. What is inside a folder (and can I copy it?)
+
+A folder enumeration is a filter, not a text search: `filters.folder_id` is accepted with an empty `query`, and `filters.recursive=true` also returns every descendant folder. The tree is encoded as `media_assets.folder_path` (the `clip_folders` projection has no parent column), so the recursive scope matches the root folder's recorded path prefix and always includes the root's own clips. Both the lexical leg and the pgvector ANN/hybrid leg apply the same SQL predicate, so a hybrid answer cannot mix clips from outside the folder.
+
+```bash
+velox stock inspect-folder '<drive_folder_id>'
+velox stock inspect-folder '<drive_folder_id>' --recursive --json
+```
+
+The command pages the same `POST /api/media/search` contract the render consumes (`limit 200`, `next_cursor`) and prints per-folder counts of certified / measured-non-ready / unmeasured clips plus the non-ready files with their actual reason (for example `off_gop_grid`).
+
+## 2d. Is this clip about the episode?
+
+A `final_job` preflight compares every intro/coda clip with the item title (`media_plan.intro`, `media_plan.post_segments`, `intro.clip_ids`, `outro.clip_ids`). The verdict is advisory by default and explicit when it cannot be measured:
+
+- `CLIP_SEMANTIC_OFF_THEME` — warning with clip id, cosine similarity and theme when the similarity is below `VELOX_CLIP_SEMANTIC_MIN_SIMILARITY` (default `0.30`, clamped to `[0,1]`).
+- `CLIP_SEMANTIC_NEGATIVE_TOPIC` — error when the clip's `metadata_json.negative_topics` (or legacy `negative_constraints`) names a topic the episode title mentions.
+- `CLIP_SEMANTIC_UNMEASURED` — warning when the media PostgreSQL plane, the clip indexer embedding service, the clip text or the clip's text embedding is missing. A gate that cannot see the clip never reports a pass.
+- `CLIP_SEMANTIC_THEME_MISSING` — warning when clips are bound but `item.title` is empty.
+
+The similarity uses the clip's pinned `text` row in `media_embeddings` and the same embedding service that indexed it; results are cached per `(asset_id, brief hash)` and the check adds no probe. Warnings appear in the preflight JSON and in the `submit-and-poll.sh` summary; only negative topics block the submit.
+
+```bash
+VELOX_CLIP_SEMANTIC_MIN_SIMILARITY=0.35 refactored/scripts/submit-and-poll.sh payload.json progetto
+```
 
 ## 3. Watch or listen to a clip
 
@@ -133,6 +160,7 @@ bin/admin upload-drive-file \
 | Semantic discovery | `POST /api/media/search` | Admin API; short query, `mode: ann`, suitable filters. |
 | Typed discovery | `velox clips search --query TEXT --assembly-ready --json` | Same route; adds `assembly_ready`, `assembly_ready_reason`, `extradata_sha256`, `has_b_frames`, `fps`, `duration_ms` at the top level. |
 | Inspect one clip | `velox clips get <asset_id> --json` | Flat operator read model; no `jq`/quoting in the operational path. |
+| Enumerate a folder | `velox stock inspect-folder <folder_id> [--recursive] [--json]` | `filters.folder_id` (+ `recursive`); per-folder readiness counts, no `ffprobe`. |
 | Text/ID inventory | `GET /api/assets/operator/assets` | Admin API; search and filter; cursor-paginated. |
 | Inspect one asset | `GET /api/assets/operator/assets/{id}` | Admin API; includes locations and current text tracks. |
 | Preview a local file | `GET /api/assets/operator/assets/{id}/preview` | Admin API; local location only. |

@@ -27,7 +27,7 @@ runtime/preflight e comportamenti dell'agente che il codice non impediva.
 | 07 | [Timeout LLM, hang e long-form](07-timeout-llm-e-longform.md) | P1 | risolto nel working tree · residuo: deploy | 10m37s appeso, video da 5:30 |
 | 08 | [Release tree, drift, `/ready`, disco](08-release-tree-drift-ready-disco.md) | P1 | risolto nel working tree · residuo: deploy strict + `/ready` | override su ogni comando |
 | 09 | [Drive >512 MB e scope M2M](09-drive-upload-grandi-e-scope-m2m.md) | P1 | parziale: upload/verify risolti · residuo esterno: scope M2M | doppio salto manuale, 403 |
-| 10 | [Catalogo clip e filtri assembly-ready](10-catalogo-clip-e-filtri-assembly-ready.md) | P1 | parziale: filtro/CLI risolti · residuo: folder ricorsiva, gate semantico | ffprobe a mano, clip fuori tema |
+| 10 | [Catalogo clip e filtri assembly-ready](10-catalogo-clip-e-filtri-assembly-ready.md) | P1 | risolto nel working tree · residuo: deploy | ffprobe a mano, clip fuori tema |
 | 11 | [Durata violata: `DURATION_BUDGET_SHORTFALL`](11-duration-budget-shortfall.md) | P1 | risolto nel working tree · residuo: deploy | 5:30 al posto di 30 min |
 | 12 | [Stock diversity e testo duplicato](12-stock-diversity-e-duplicazione-testo.md) | P1 | risolto nel working tree · residuo: deploy | 2 clip per 6 scene |
 | 13 | [Ledger deliverable e igiene workspace](13-ledger-deliverable-e-igiene-workspace.md) | P1/P2 | risolto nei commit di questa sessione | conteggio perso, hook aggirati |

@@ -100,6 +100,7 @@ func NewScriptFlowHandler(deps ScriptFlowDeps) *ScriptFlowHandler {
 	gen.SetBackgroundPreflight(deps.Preflight.Background)
 	gen.SetRecentScriptsPreflight(deps.Preflight.RecentScripts)
 	gen.SetVoiceLanguagePreflight(deps.Preflight.VoiceForLanguage)
+	gen.SetClipSemanticPreflight(deps.Preflight.ClipSemantic)
 
 	return &ScriptFlowHandler{
 		log:           log,

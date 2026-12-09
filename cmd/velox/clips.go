@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 	"time"
 
@@ -25,6 +26,8 @@ func cmdClips(args []string) int {
 		return cmdClipsSearch(args[1:])
 	case "get":
 		return cmdClipsGet(args[1:])
+	case "inspect-folder":
+		return cmdClipsInspectFolder(args[1:])
 	default:
 		fmt.Fprintf(os.Stderr, "velox clips: unknown subcommand %q\n", args[0])
 		return exitUsage
@@ -40,8 +43,9 @@ func cmdClipsSearch(args []string) int {
 	}
 	cfg.json = fs.has("json")
 	query := strings.TrimSpace(fs.get("query", strings.Join(fs.pos, " ")))
-	if query == "" {
-		fmt.Fprintln(os.Stderr, "velox clips search: --query is required")
+	folderID := strings.TrimSpace(fs.get("folder-id", ""))
+	if query == "" && folderID == "" && strings.TrimSpace(fs.get("source-id", "")) == "" {
+		fmt.Fprintln(os.Stderr, "velox clips search: --query, --folder-id or --source-id is required")
 		return exitUsage
 	}
 	filters := map[string]any{}
@@ -58,6 +62,10 @@ func cmdClipsSearch(args []string) int {
 	}
 	if id := fs.get("source-id", ""); id != "" {
 		filters["source_id"] = id
+	}
+	if folderID != "" {
+		filters["folder_id"] = folderID
+		filters["recursive"] = fs.has("recursive")
 	}
 	body := map[string]any{
 		"query":   query,
@@ -90,13 +98,17 @@ func cmdClipsSearch(args []string) int {
 			AssemblyReady       *bool   `json:"assembly_ready"`
 			AssemblyReadyReason string  `json:"assembly_ready_reason"`
 		} `json:"items"`
-		Count int `json:"count"`
+		Total int `json:"total"`
 	}
 	if err := json.Unmarshal(raw, &envelope); err != nil {
 		fmt.Fprintf(os.Stderr, "velox clips search: decode response: %v\n", err)
 		return exitFailure
 	}
-	fmt.Printf("clips: %d\n", envelope.Count)
+	count := envelope.Total
+	if count == 0 {
+		count = len(envelope.Items)
+	}
+	fmt.Printf("clips: %d\n", count)
 	for _, item := range envelope.Items {
 		ready := "UNMEASURED"
 		if item.AssemblyReady != nil {
@@ -170,6 +182,238 @@ func cmdClipsGet(args []string) int {
 		fmt.Println()
 	}
 	return exitOK
+}
+
+// cmdStock is the stock-catalog surface. It shares the clips implementation:
+// a stock folder is a catalog folder, and duplicating the enumeration would
+// let the two surfaces disagree about readiness counts.
+func cmdStock(args []string) int {
+	if len(args) == 0 {
+		fmt.Fprintln(os.Stderr, "velox stock: usage: inspect-folder <folder_id> [--recursive] [--json]")
+		return exitUsage
+	}
+	switch args[0] {
+	case "inspect-folder":
+		return cmdClipsInspectFolder(args[1:])
+	default:
+		fmt.Fprintf(os.Stderr, "velox stock: unknown subcommand %q\n", args[0])
+		return exitUsage
+	}
+}
+
+// clipSearchItem is the flat catalog contract: the fields an operator needs
+// are top-level, so a consumer never reads item.asset.id or item.media.*
+// (ticket 10).
+type clipSearchItem struct {
+	AssetID             string  `json:"asset_id"`
+	Title               string  `json:"title"`
+	Source              string  `json:"source"`
+	AssetKind           string  `json:"asset_kind"`
+	MediaType           string  `json:"media_type"`
+	DurationMs          int64   `json:"duration_ms"`
+	Score               float64 `json:"score"`
+	AssemblyReady       *bool   `json:"assembly_ready"`
+	AssemblyReadyReason string  `json:"assembly_ready_reason"`
+	FolderID            string  `json:"folder_id"`
+	FolderPath          string  `json:"folder_path"`
+}
+
+type clipSearchEnvelope struct {
+	Items      []clipSearchItem `json:"items"`
+	Total      int              `json:"total"`
+	NextCursor string           `json:"next_cursor"`
+}
+
+// fetchClipPages reads one folder enumeration across cursor pages. The
+// handler caps a page at 200 rows, so a large subtree needs the loop; the
+// page bound keeps a runaway cursor from turning the CLI into an infinite
+// download.
+func fetchClipPages(ctx context.Context, client *veloxclient.Client, body map[string]any, maxPages int) ([]clipSearchItem, error) {
+	if maxPages <= 0 {
+		maxPages = 25
+	}
+	all := make([]clipSearchItem, 0, 200)
+	cursor := ""
+	for page := 0; page < maxPages; page++ {
+		request := make(map[string]any, len(body)+1)
+		for key, value := range body {
+			request[key] = value
+		}
+		if cursor != "" {
+			request["cursor"] = cursor
+		}
+		raw, err := client.PostJSON(ctx, veloxclient.RouteMediaSearch, request)
+		if err != nil {
+			return nil, err
+		}
+		var envelope clipSearchEnvelope
+		if err := json.Unmarshal(raw, &envelope); err != nil {
+			return nil, fmt.Errorf("decode response: %w", err)
+		}
+		all = append(all, envelope.Items...)
+		if strings.TrimSpace(envelope.NextCursor) == "" || len(envelope.Items) == 0 {
+			break
+		}
+		cursor = envelope.NextCursor
+	}
+	return all, nil
+}
+
+// folderInspection is the per-folder aggregate the operator reads instead of
+// listing the Drive tree by hand.
+type folderInspection struct {
+	Path         string
+	Videos       int
+	Ready        int
+	NotReady     int
+	Unmeasured   int
+	NonReadyList []clipSearchItem
+}
+
+// cmdClipsInspectFolder resolves a folder subtree with per-folder readiness
+// counts. It answers "what is inside this folder and what can I copy?" with
+// the same catalog rows the render consumes, so the count and the search can
+// never disagree.
+func cmdClipsInspectFolder(args []string) int {
+	cfg := loadConfig()
+	fs, err := parseFlags(args)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "velox clips inspect-folder: %v\n", err)
+		return exitUsage
+	}
+	cfg.json = fs.has("json")
+	folderID := strings.TrimSpace(fs.get("folder-id", ""))
+	if folderID == "" && len(fs.pos) == 1 {
+		folderID = strings.TrimSpace(fs.pos[0])
+	}
+	if folderID == "" || len(fs.pos) > 1 {
+		fmt.Fprintln(os.Stderr, "velox clips inspect-folder: <folder_id> is required")
+		return exitUsage
+	}
+	filters := map[string]any{"folder_id": folderID, "recursive": fs.has("recursive")}
+	if source := fs.get("source", ""); source != "" {
+		filters["source"] = source
+	}
+	body := map[string]any{"query": "", "limit": 200, "filters": filters}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 120*time.Second)
+	defer cancel()
+	items, err := fetchClipPages(ctx, newClient(cfg), body, 50)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "velox clips inspect-folder: %v\n", err)
+		return exitFailure
+	}
+
+	byPath := make(map[string]*folderInspection)
+	root := &folderInspection{Path: folderID}
+	var unassigned []clipSearchItem
+	for _, item := range items {
+		root.Videos++
+		switch {
+		case item.AssemblyReady == nil:
+			root.Unmeasured++
+		case *item.AssemblyReady:
+			root.Ready++
+		default:
+			root.NotReady++
+			root.NonReadyList = append(root.NonReadyList, item)
+		}
+		path := strings.TrimSpace(item.FolderPath)
+		if path == "" {
+			path = strings.TrimSpace(item.FolderID)
+		}
+		if path == "" {
+			unassigned = append(unassigned, item)
+			continue
+		}
+		stats := byPath[path]
+		if stats == nil {
+			stats = &folderInspection{Path: path}
+			byPath[path] = stats
+		}
+		stats.Videos++
+		switch {
+		case item.AssemblyReady == nil:
+			stats.Unmeasured++
+		case *item.AssemblyReady:
+			stats.Ready++
+		default:
+			stats.NotReady++
+			stats.NonReadyList = append(stats.NonReadyList, item)
+		}
+	}
+
+	if cfg.json {
+		paths := make([]string, 0, len(byPath))
+		for path := range byPath {
+			paths = append(paths, path)
+		}
+		sort.Strings(paths)
+		folders := make([]map[string]any, 0, len(paths))
+		for _, path := range paths {
+			stats := byPath[path]
+			if stats.Videos == 0 {
+				continue
+			}
+			folders = append(folders, map[string]any{
+				"path": path, "videos": stats.Videos, "ready": stats.Ready,
+				"not_ready": stats.NotReady, "unmeasured": stats.Unmeasured,
+			})
+		}
+		return emitJSONOrFailure(map[string]any{
+			"ok": true, "folder_id": folderID, "recursive": fs.has("recursive"),
+			"total": len(items), "ready": root.Ready, "not_ready": root.NotReady,
+			"unmeasured": root.Unmeasured, "folders": folders,
+		})
+	}
+
+	fmt.Printf("folder %s  \"%s\"\n", folderID, folderID)
+	fmt.Printf("  video: %d (certificati %d, non certificati %d, non indicizzati %d)\n",
+		len(items), root.Ready, root.NotReady, root.Unmeasured)
+	paths := make([]string, 0, len(byPath))
+	for path := range byPath {
+		paths = append(paths, path)
+	}
+	sort.Strings(paths)
+	for _, path := range paths {
+		stats := byPath[path]
+		if stats.Videos == 0 {
+			continue
+		}
+		depth := strings.Count(strings.Trim(path, "/"), "/")
+		fmt.Printf("%s├─ %s  video %d (certificati %d, non certificati %d, non indicizzati %d)\n",
+			strings.Repeat("  ", depth+1), path, stats.Videos, stats.Ready, stats.NotReady, stats.Unmeasured)
+	}
+	if len(unassigned) > 0 {
+		fmt.Printf("  senza folder_path: %d\n", len(unassigned))
+	}
+	printed := 0
+	for _, stats := range append([]*folderInspection{root}, folderStatsInOrder(paths, byPath)...) {
+		for _, item := range stats.NonReadyList {
+			if printed == 0 {
+				fmt.Println("non assembly-ready:")
+			}
+			reason := strings.TrimSpace(item.AssemblyReadyReason)
+			if reason == "" {
+				reason = "motivo non registrato"
+			}
+			fmt.Printf("  - %s  %s\n", item.AssetID, reason)
+			printed++
+		}
+	}
+	return exitOK
+}
+
+func emitJSONOrFailure(value any) int { return emitJSON(value) }
+
+func folderStatsInOrder(paths []string, byPath map[string]*folderInspection) []*folderInspection {
+	out := make([]*folderInspection, 0, len(paths))
+	for _, path := range paths {
+		if stats := byPath[path]; stats != nil && stats.Videos > 0 {
+			out = append(out, stats)
+		}
+	}
+	return out
 }
 
 func writeRawJSON(raw []byte) int {

@@ -229,6 +229,9 @@ type PreflightDeps struct {
 	// nil leaves the voice/language check unverified (it is then enforced by
 	// the TTS runner gate, but the preflight cannot name the pair early).
 	VoiceForLanguage func(language string) string
+	// ClipSemantic compares an intro/coda clip with the episode theme.
+	// nil keeps the gate mounted and reports its clips as unmeasured.
+	ClipSemantic ClipSemanticReader
 }
 
 // assetPreflightCheck is the per-clip JSON verdict.
@@ -417,6 +420,12 @@ func (h *HandlerGenerate) SetRecentScriptsPreflight(reader scriptports.RecentNar
 // SetVoiceLanguagePreflight wires the configured voice lookup used by POST
 // /preflight to refuse a certified voice/language impossibility (Remy + it-IT
 // on Edge) before TTS spends attempts or produces French audio.
+// SetClipSemanticPreflight wires the clip/brief similarity reader. A nil
+// reader keeps the gate mounted and makes it report its clips as unmeasured.
+func (h *HandlerGenerate) SetClipSemanticPreflight(reader ClipSemanticReader) {
+	h.preflightClipSemantic = reader
+}
+
 func (h *HandlerGenerate) SetVoiceLanguagePreflight(voiceForLanguage func(language string) string) {
 	if h == nil {
 		return
@@ -457,6 +466,7 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	h.collectPreflightVoiceLanguages(env, &report)
 	h.collectPreflightMotions(env, &report)
 	h.collectPreflightEditorialSlots(env, &report)
+	h.collectPreflightClipSemantics(ctx, env, &report)
 	h.collectPreflightBackground(ctx, env, &report)
 	reqs := scriptpkg.CollectClipRequirements(env)
 	report.Clips = len(reqs)

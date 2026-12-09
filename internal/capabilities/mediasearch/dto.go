@@ -17,6 +17,10 @@ type searchRequestFilter struct {
 	Language      string   `json:"language,omitempty"`
 	Tags          []string `json:"tags,omitempty"`
 	DurationMsMin int      `json:"duration_ms_min,omitempty"`
+	// FolderID + Recursive scope the catalog read to a folder subtree
+	// (ticket 10); the tree is encoded as folder_path prefixes.
+	FolderID  string `json:"folder_id,omitempty"`
+	Recursive bool   `json:"recursive,omitempty"`
 }
 
 // searchResponse is derived from search.Result. Raw Drive locators never cross
@@ -57,6 +61,8 @@ type searchResultItem struct {
 	ExtradataSHA256     string `json:"extradata_sha256,omitempty"`
 	HasBFrames          int    `json:"has_b_frames,omitempty"`
 	FPS                 string `json:"fps,omitempty"`
+	FolderID            string `json:"folder_id,omitempty"`
+	FolderPath          string `json:"folder_path,omitempty"`
 }
 
 // ReadinessReport exposes only canonical semantic-media dependencies. pgvector

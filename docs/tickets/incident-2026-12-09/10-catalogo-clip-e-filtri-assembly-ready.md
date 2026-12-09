@@ -4,7 +4,7 @@
 **Priorità:** P1 (l'operatore non può rispondere "quali clip posso usare?" senza ffprobe a mano)
 **Area:** `refactored/internal/platform/postgres/media/`,
 `internal/capabilities/media/`, `cmd/velox/`, preflight final job
-**Stato:** PARZIALE — `assembly_ready` derivato da `metadata_json`, filtro SQL e CLI `velox clips` risolti; restano folder ricorsiva e gate semantico.
+**Stato:** RISOLTO NEL WORKING TREE — `assembly_ready`, folder ricorsiva con conteggi, CLI `velox clips`/`velox stock inspect-folder` e gate semantico intro/coda (warning + negative topics) implementati e testati.
 
 > **Esito 2026-12-09.** Il contratto di ricerca espone ora, top-level,
 > `assembly_ready` (nil = mai misurato), `assembly_ready_reason` (vocabolario
@@ -17,11 +17,20 @@
 > e `velox clips get <asset_id>`, documentati al posto degli esempi `curl+jq`.
 > Prove: `go test ./internal/app/modules/search ./internal/capabilities/assets/search ./cmd/velox`
 > (verdi), `go build ./...`.
-> **Non implementati (richiedono dati/servizi che il repository non ha):**
-> `folder_id&recursive=true` con CTE sull'albero cartelle e conteggi per
-> cartella, `velox stock inspect-folder`, e il warning semantico
-> `VELOX_CLIP_SEMANTIC_MIN_SIMILARITY` nel preflight (embedding + negative
-> topics). Restano aperti nel ticket.
+> **Residui chiusi il 2026-12-09:** `filters.folder_id` + `filters.recursive`
+> su entrambe le superfici (il subtree è il closure dei prefissi di
+> `folder_path`), `velox stock inspect-folder` con conteggi certificati /
+> non certificati / non indicizzati e motivi, e il gate semantico
+> `CLIP_SEMANTIC_OFF_THEME` / `CLIP_SEMANTIC_NEGATIVE_TOPIC` /
+> `CLIP_SEMANTIC_UNMEASURED` con soglia
+> `VELOX_CLIP_SEMANTIC_MIN_SIMILARITY=0.30` e cache per
+> `(asset_id, brief_hash)`. Il lettore usa `media_embeddings` (famiglia
+> `text`) e il servizio embedding del clip indexer: se uno dei due manca, il
+> preflight lo dichiara non misurato invece di passare in verde.
+> Prove: `go test ./internal/capabilities/assets/search
+> ./internal/capabilities/mediasearch ./cmd/velox
+> ./internal/capabilities/script ./internal/app/modules/script` (verdi),
+> `go build ./...`.
 **Evidenza:**
 la ricerca per ID YouTube di una sottocartella stock ha restituito
 `{"items":null,"total":0}`; la cartella Drive aveva 11 sottocartelle annidate;
@@ -193,9 +202,9 @@ Casi:
       senza un motivo esplicito.
 - [ ] `assembly_ready` è un campo top-level e un filtro su entrambe le
       superfici.
-- [ ] `folder_id` ricorsivo restituisce l'intero albero con conteggi.
-- [ ] L'operatore non usa più `ffprobe` a mano per sapere cosa è copiabile.
-- [ ] Il preflight segnala le clip fuori tema prima del render.
+- [x] `folder_id` ricorsivo restituisce l'intero albero con conteggi.
+- [x] L'operatore non usa più `ffprobe` a mano per sapere cosa è copiabile.
+- [x] Il preflight segnala le clip fuori tema prima del render.
 - [ ] `velox` sostituisce gli esempi `curl`/`jq` nella documentazione.
 
 ## 4. Rischi

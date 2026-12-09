@@ -30,6 +30,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/audio/voicelanguage"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/embeddings"
 	module "github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver/middleware"
 	mediafinaljob "github.com/Marcuss-ops/PipelineGen/internal/platform/media/finaljob"
@@ -259,6 +260,7 @@ type scriptFlowRuntime struct {
 	preflightStockFolders scriptapi.StockFolderPreflightReader
 	preflightPublishing   scriptapi.PublishingTargetPreflightReader
 	preflightDriveFolders scriptapi.DriveSubfolderPreflightReader
+	preflightClipSemantic scriptapi.ClipSemanticReader
 	adminToken            string
 }
 
@@ -308,6 +310,28 @@ func buildScriptFlowRuntime(cfg *config.Config, root *ComposeRoot, log *zap.Logg
 	var preflightDriveFolders scriptapi.DriveSubfolderPreflightReader
 	if root.Jobs != nil && root.Jobs.Repo != nil {
 		preflightDriveFolders = scriptpreflight.NewScriptDriveSubfolderPreflightGate(root.Jobs.Repo)
+	}
+
+	// Ticket 10 step 5: compare an intro/coda clip with the episode theme.
+	// The reader needs both the media catalog (clip text + its pinned text
+	// embedding) and the configured embedding service (theme vector); when
+	// either is missing the gate stays mounted and reports the clips as
+	// CLIP_SEMANTIC_UNMEASURED instead of a silent green.
+	var preflightClipSemantic scriptapi.ClipSemanticReader
+	if root.MediaPostgres != nil && cfg != nil && strings.TrimSpace(cfg.ClipIndexer.ServerURL) != "" {
+		serverURL := cfg.ClipIndexer.ServerURL
+		timeout := cfg.ClipIndexer.EmbedTimeout()
+		preflightClipSemantic = scriptwiring.NewPostgresClipSemanticReader(root.MediaPostgres, scriptwiring.ClipSemanticEmbedderFunc(
+			func(ctx context.Context, text string) ([]float32, error) {
+				res, err := embeddings.NewHTTPTextEmbedderWithTimeout(serverURL, timeout).Embed(ctx, text)
+				if err != nil {
+					return nil, err
+				}
+				return res.Vector, nil
+			}))
+		log.Info("wireScriptFlow: clip semantic preflight wired (ticket 10)")
+	} else {
+		log.Warn("wireScriptFlow: clip semantic preflight not wired (media PostgreSQL or clip indexer missing); intro/coda clips report CLIP_SEMANTIC_UNMEASURED")
 	}
 
 	var preflightPublishing scriptapi.PublishingTargetPreflightReader
@@ -389,6 +413,7 @@ func buildScriptFlowRuntime(cfg *config.Config, root *ComposeRoot, log *zap.Logg
 		preflightStockFolders: preflightStockFolders,
 		preflightPublishing:   preflightPublishing,
 		preflightDriveFolders: preflightDriveFolders,
+		preflightClipSemantic: preflightClipSemantic,
 		adminToken:            adminToken,
 	}, nil
 }
@@ -422,6 +447,7 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 	preflightStockFolders := runtime.preflightStockFolders
 	preflightPublishing := runtime.preflightPublishing
 	preflightDriveFolders := runtime.preflightDriveFolders
+	preflightClipSemantic := runtime.preflightClipSemantic
 	adminToken := runtime.adminToken
 
 	scriptDeps := scriptapi.Dependencies{
@@ -451,6 +477,7 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 			Folders:      preflightStockFolders,
 			Publishing:   preflightPublishing,
 			DriveFolders: preflightDriveFolders,
+			ClipSemantic: preflightClipSemantic,
 			RecentScripts: func() scriptports.RecentNarrativeReader {
 				if root.Repos == nil || root.Repos.ScriptsRepo == nil {
 					return nil

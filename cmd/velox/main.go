@@ -75,6 +75,8 @@ func run(args []string) int {
 		return cmdSearch(rest)
 	case "clips":
 		return cmdClips(rest)
+	case "stock":
+		return cmdStock(rest)
 	case "jobs":
 		return cmdJobs(rest)
 	case "gc":
