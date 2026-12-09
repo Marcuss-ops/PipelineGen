@@ -71,7 +71,9 @@ type sceneReadyCoordinator struct {
 // last minutes; the stage heartbeat alone cannot say whether the barrier is
 // moving, so this cadence is intentionally coarser than the heartbeat and
 // never becomes a per-render log line.
-const sceneReadyRenderWaitReportInterval = 25 * time.Second
+//
+// It is a var so a test can shorten it; production never assigns it.
+var sceneReadyRenderWaitReportInterval = 25 * time.Second
 
 // sceneLanguageOutcome is the per-language result of the fan-out. The
 // coordinator applies it to the scene after the join, so the scene's Text and
@@ -504,8 +506,19 @@ func (c *sceneReadyCoordinator) wait(ctx context.Context, scenes []contract.Scen
 	}
 	// Wait for all async render goroutines to finish so renderedVideos()
 	// and renderFailures() are complete when the caller collects them.
-	completed, total := c.renderProgress()
-	c.observeWait("scene_ready_wait_localized_renders", completed, total)
+	// Report the render barrier once on entry, on every tick while blocked,
+	// and once with the terminal count. A repeated (completed,total) pair is
+	// suppressed so an idle barrier does not emit duplicate lines.
+	lastCompleted, lastTotal := -1, -1
+	reportRenders := func() {
+		completed, total := c.renderProgress()
+		if completed == lastCompleted && total == lastTotal {
+			return
+		}
+		lastCompleted, lastTotal = completed, total
+		c.observeWait("scene_ready_wait_localized_renders", completed, total)
+	}
+	reportRenders()
 	renderDone := make(chan struct{})
 	go func() { c.renderWg.Wait(); close(renderDone) }()
 	ticker := time.NewTicker(sceneReadyRenderWaitReportInterval)
@@ -518,10 +531,10 @@ renderWait:
 		case <-ctx.Done():
 			return nil, nil, nil, ctx.Err()
 		case <-ticker.C:
-			completed, total := c.renderProgress()
-			c.observeWait("scene_ready_wait_localized_renders", completed, total)
+			reportRenders()
 		}
 	}
+	reportRenders()
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if len(c.errors) > 0 {

@@ -44,6 +44,7 @@ func BuildPlan(item scriptpkg.GenerationItemV2) scriptpkg.ResolvedGenerationPlan
 		Segments:           scriptpkg.CloneScriptSegments(item.ScriptParams.Segments),
 		ExtractEntities:    item.Output.ExtractEntities,
 		SourceTextVerbatim: item.ScriptParams.SourceTextVerbatim,
+		AutoBeats:          item.ScriptParams.AutoBeats,
 		SentencesPerImage:  item.ScriptParams.SentencesPerImage,
 		ImagesPerScene:     item.ScriptParams.ImagesPerScene,
 		MinImagesPerSource: item.ScriptParams.MinImagesPerSource,

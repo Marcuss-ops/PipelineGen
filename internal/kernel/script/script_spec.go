@@ -140,10 +140,18 @@ type ScriptSpec struct {
 	Segments      []ScriptSegment `json:"segments,omitempty"`
 	// SourceTextVerbatim makes per-segment SourceText the exact narration
 	// input for translate-only runs; the script text generator is bypassed.
-	SourceTextVerbatim bool     `json:"source_text_verbatim,omitempty"`
-	SegmentTopics      []string `json:"segment_topics,omitempty"`
-	SentencesPerImage  int      `json:"sentences_per_image,omitempty"`
-	ImagesPerScene     int      `json:"images_per_scene,omitempty"`
+	SourceTextVerbatim bool `json:"source_text_verbatim,omitempty"`
+	// AutoBeats lets a segment above the small-model comfort ceiling (220
+	// words) be generated as consecutive beats instead of being refused:
+	// PlanBeats splits the target, each beat is one model call, and the beat
+	// texts are concatenated into the single scene the segment owns. It only
+	// affects generated text (never source_text_verbatim or clip-evidence
+	// plans), and a beat failure fails the segment — a truncated narration is
+	// never delivered (ticket 07).
+	AutoBeats         bool     `json:"auto_beats,omitempty"`
+	SegmentTopics     []string `json:"segment_topics,omitempty"`
+	SentencesPerImage int      `json:"sentences_per_image,omitempty"`
+	ImagesPerScene    int      `json:"images_per_scene,omitempty"`
 	// MinImagesPerSource is the minimum number of ready images each image
 	// provider (internet_images, image_generation) must deliver for a segment
 	// before the materializer stops early. 0 disables the floor.

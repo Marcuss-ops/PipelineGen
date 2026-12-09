@@ -73,7 +73,7 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		if ref == "" {
 			ref = fmt.Sprintf("items[%d]", i)
 		}
-		out = append(out, segmentBudgetFindings(ref, item.Model, item.ScriptParams.Segments, item.ScriptParams.SourceTextVerbatim, true)...)
+		out = append(out, segmentBudgetFindings(ref, item.Model, item.ScriptParams.Segments, item.ScriptParams.SourceTextVerbatim, item.ScriptParams.AutoBeats, true)...)
 		out = append(out, stockBindingErrors(item, ref)...)
 		// The delivery-contract and media-mode contradictions are hard gates at
 		// SUBMIT time only: the archive lint keeps historical payloads readable,
@@ -144,7 +144,7 @@ func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefr
 			out = append(out, fmt.Sprintf("%s: TARGET_WORDS_WIDE: target_words=%d is more than twice the %d supplied segment words", ref, item.ScriptParams.TargetWords, words))
 		}
 	}
-	out = append(out, segmentBudgetWarnings(ref, item.Model, item.ScriptParams.Segments, item.ScriptParams.SourceTextVerbatim)...)
+	out = append(out, segmentBudgetWarnings(ref, item.Model, item.ScriptParams.Segments, item.ScriptParams.SourceTextVerbatim, item.ScriptParams.AutoBeats)...)
 	out = append(out, durationContractWarnings(ref, item.ScriptParams)...)
 	out = append(out, mediaModeImageWarnings(ref, item)...)
 	return out
@@ -158,8 +158,8 @@ func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefr
 // because the recorded corpus contains many valid historical payloads with the
 // same shape; the operator sees the risk before submit without the linter
 // rejecting the archive.
-func segmentBudgetWarnings(ref, model string, segments []scriptpkg.ScriptSegment, verbatim bool) []string {
-	return segmentBudgetFindings(ref, model, segments, verbatim, false)
+func segmentBudgetWarnings(ref, model string, segments []scriptpkg.ScriptSegment, verbatim, autoBeats bool) []string {
+	return segmentBudgetFindings(ref, model, segments, verbatim, autoBeats, false)
 }
 
 // segmentBudgetFindings is the ONE budget check. submission=false is the
@@ -177,7 +177,7 @@ func segmentBudgetWarnings(ref, model string, segments []scriptpkg.ScriptSegment
 // only long-form verbatim payload shape unsubmittable. The min/target window
 // checks stay in force for both shapes: they predict the run's own word-count
 // verdict, which verbatim still applies to its authored text.
-func segmentBudgetFindings(ref, model string, segments []scriptpkg.ScriptSegment, verbatim, submission bool) []string {
+func segmentBudgetFindings(ref, model string, segments []scriptpkg.ScriptSegment, verbatim, autoBeats, submission bool) []string {
 	if !isSmallLocalModel(model) {
 		return nil
 	}
@@ -209,7 +209,19 @@ func segmentBudgetFindings(ref, model string, segments []scriptpkg.ScriptSegment
 			}
 		}
 		if target > 220 && !verbatim {
-			out = append(out, fmt.Sprintf("%s: SEGMENT_TARGET_TOO_LARGE: segment %q target=%d exceeds the small-model comfort ceiling 220. Do NOT shorten the requested video: use source_text_verbatim=true with prose already written, select a large/cloud model for the scene, or split the narration into more scenes at <=220 words each", ref, id, target))
+			if autoBeats {
+				// auto_beats is the native long-form path: the generator plans
+				// the same budget as consecutive beats, so the ceiling stops
+				// being a refusal and becomes a plan the operator can read.
+				// It is a warning (archive band only): the submission gate has
+				// nothing to refuse once the generator can size the calls.
+				if !submission {
+					beats := scriptpkg.PlanBeats(target, scriptpkg.DefaultBeatWords)
+					out = append(out, fmt.Sprintf("%s: BEATS_PLANNED: segment %q target=%d → %d beat(s) %v words via script_params.auto_beats; the generator calls the model once per beat and concatenates, so the video keeps its declared duration", ref, id, target, len(beats), beats))
+				}
+			} else {
+				out = append(out, fmt.Sprintf("%s: SEGMENT_TARGET_TOO_LARGE: segment %q target=%d exceeds the small-model comfort ceiling 220. Do NOT shorten the requested video: use source_text_verbatim=true with prose already written, select a large/cloud model for the scene, or set script_params.auto_beats=true to generate %d beats of ~220 words each", ref, id, target, len(scriptpkg.PlanBeats(target, scriptpkg.DefaultBeatWords))))
+			}
 		}
 	}
 	return out

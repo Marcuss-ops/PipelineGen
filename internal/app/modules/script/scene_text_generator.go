@@ -139,8 +139,8 @@ const (
 
 // sceneGenerationDeadline resolves the per-call budget: explicit operator
 // override first, then a small-local-model ceiling, then the historical
-// three-minute window. The Ollama chat call is not streamed, so there is no
-// token-level progress signal to reset; the budget is therefore a wall-clock
+// three-minute window. The Ollama chat call IS streamed (ticket 07), so the
+// token-level idle watchdog owns "model stalled"; this budget is the wall-clock
 // ceiling on ONE attempt, sized to the word contract the payload gate already
 // enforces rather than to a generic number.
 func sceneGenerationDeadline(model string) time.Duration {
@@ -154,6 +154,25 @@ func sceneGenerationDeadline(model string) time.Duration {
 		return defaultSmallModelGenerationTimeout
 	}
 	return defaultSceneGenerationTimeout
+}
+
+// defaultRunGenerationBudget bounds one item's whole scene-text phase. Ticket
+// 07: retries and several long segments could each stay inside their own
+// deadline while the run itself never ended (the 2026-12-09 session watched
+// 10m37s on script 1/6). The cap is on the RUN, not on a call: 45 minutes is
+// the documented contractual window for a 30-minute piece.
+const defaultRunGenerationBudget = 45 * time.Minute
+
+// runGenerationBudget resolves the whole-run text budget from
+// VELOX_SCRIPT_TOTAL_TIMEOUT, refusing a value below one minute so a typo
+// cannot abort every run instantly.
+func runGenerationBudget() time.Duration {
+	if raw := strings.TrimSpace(os.Getenv("VELOX_SCRIPT_TOTAL_TIMEOUT")); raw != "" {
+		if parsed, err := time.ParseDuration(raw); err == nil && parsed >= time.Minute {
+			return parsed
+		}
+	}
+	return defaultRunGenerationBudget
 }
 
 // SetSegmentConcurrency configures the bounded fan-out used by streaming
@@ -343,6 +362,10 @@ func (g *SceneTextGenerator) GenerateSceneTextStreamWithTrace(
 	if emit == nil {
 		return scriptpkg.SourceTrace{}, fmt.Errorf("scenetext: stream emit callback is required")
 	}
+	// One budget for the whole item: per-call deadlines bound a model, this
+	// bounds the run. Every per-call context derives from it.
+	ctx, cancelRun := context.WithTimeout(ctx, runGenerationBudget())
+	defer cancelRun()
 	plan, err := g.buildPlan(ctx, req)
 	if err != nil {
 		return scriptpkg.SourceTrace{}, err
@@ -483,9 +506,20 @@ func (g *SceneTextGenerator) generateStreamSegment(
 	}
 
 	generationBudget := sceneGenerationDeadline(segmentReq.Model)
-	segmentCtx, cancelSegment := context.WithTimeout(ctx, generationBudget)
-	defer cancelSegment()
-	result, genErr := g.Engine.Generate(segmentCtx, &segmentPlan)
+	var result *gencore.EngineResult
+	var genErr error
+	// Ticket 07: a segment above the small-model comfort ceiling is generated
+	// as consecutive beats when the payload opts in (auto_beats). Each beat is
+	// one model call with its own deadline; a beat failure fails the segment,
+	// so a truncated narration is never delivered. Every other shape keeps the
+	// single-call path untouched.
+	if beats := segmentBeats(segmentPlan, generationTargetForBeats(segmentReq, segment, segmentTarget)); len(beats) > 1 {
+		result, genErr = g.generateBeatSegment(ctx, segmentPlan, segment, beats)
+	} else {
+		segmentCtx, cancelSegment := context.WithTimeout(ctx, generationBudget)
+		defer cancelSegment()
+		result, genErr = g.Engine.Generate(segmentCtx, &segmentPlan)
+	}
 	if genErr != nil {
 		if errors.Is(genErr, context.DeadlineExceeded) {
 			return sceneSegmentResult{index: index, err: fmt.Errorf("scenetext: segment %d generation stalled for %s (model %q, no reply within the budget; model request or admission queue): %w", index, generationBudget, segmentReq.Model, genErr)}
@@ -546,6 +580,116 @@ func (g *SceneTextGenerator) generateStreamSegment(
 	// (streaming path: one segment, one scene).
 	markSegmentStockClips(scenes[0].Clips, segment)
 	return sceneSegmentResult{index: index, scene: scenes[0]}
+}
+
+// generationTargetForBeats returns the word budget the segment's narration aims
+// at. The caller's declared target wins over the plan-derived one so a beat
+// plan never shrinks the episode.
+func generationTargetForBeats(req scriptgen.GenerateRequest, segment scriptpkg.ScriptSegment, segmentTarget int) int {
+	if target := req.Generation().ScriptParams.TargetWords; target > 0 && target > segmentTarget {
+		return target
+	}
+	return segmentTarget
+}
+
+// segmentBeats returns the beat plan for a segment that opts into auto_beats,
+// or nil when the single-call path must run. Verbatim narration is authored
+// prose and clip-evidence plans are transcript-bound: neither is a small-model
+// text problem, so neither is split.
+func segmentBeats(plan scriptpkg.ResolvedGenerationPlan, target int) []int {
+	if !plan.AutoBeats || plan.SourceTextVerbatim || plan.ClipEvidence != nil {
+		return nil
+	}
+	if target <= scriptpkg.DefaultBeatWords {
+		return nil
+	}
+	return scriptpkg.PlanBeats(target, scriptpkg.DefaultBeatWords)
+}
+
+// generateBeatSegment writes one segment as consecutive beats and returns the
+// concatenated narration as a single engine result, so the normal conversion,
+// scene-id and clip-attachment path runs unchanged.
+func (g *SceneTextGenerator) generateBeatSegment(
+	ctx context.Context,
+	plan scriptpkg.ResolvedGenerationPlan,
+	segment scriptpkg.ScriptSegment,
+	beats []int,
+) (*gencore.EngineResult, error) {
+	parts := make([]string, 0, len(beats))
+	narrated := ""
+	for i, words := range beats {
+		beatPlan := plan
+		beatSegment := segment
+		beatSegment.TargetWords = words
+		// The caller's bounds describe the whole scene, not one beat; keeping
+		// them here would reject every beat for being "too short".
+		beatSegment.MinWords = 0
+		beatSegment.MaxWords = 0
+		beatPlan.Segments = []scriptpkg.ScriptSegment{beatSegment}
+		beatPlan.TargetWords = words
+		if i > 0 && narrated != "" {
+			// Progressive state: the next beat sees where the narration arrived
+			// and is told to advance the story instead of restating it. Putting
+			// it in Guidelines keeps it inside both the rendered prompt and the
+			// cache fingerprint, so two beats with the same word budget never
+			// collide on one cache key.
+			beatPlan.Guidelines = strings.TrimSpace(plan.Guidelines +
+				"\n\nDo not repeat facts already narrated; advance the story. Already narrated (for continuity only):\n" + narrated)
+		}
+		beatPlan.CacheKey = scriptpkg.BuildCacheKey(&beatPlan)
+		beatCtx, cancelBeat := context.WithTimeout(ctx, sceneGenerationDeadline(plan.Model))
+		beatResult, err := g.Engine.Generate(beatCtx, &beatPlan)
+		cancelBeat()
+		if err != nil {
+			return nil, fmt.Errorf("BEAT_GENERATION_FAILED: segment %q beat %d/%d: %w", segment.ID, i+1, len(beats), err)
+		}
+		text := strings.TrimSpace(beatResult.Output.Text)
+		if text == "" {
+			return nil, fmt.Errorf("BEAT_GENERATION_FAILED: segment %q beat %d/%d returned no text", segment.ID, i+1, len(beats))
+		}
+		parts = append(parts, text)
+		narrated = trailingSentences(text, 2)
+	}
+	combined := strings.Join(parts, "\n\n")
+	words := len(strings.Fields(combined))
+	return &gencore.EngineResult{
+		Output: scriptpkg.ModelScriptOutputV1{
+			SchemaVersion: 1,
+			Text:          combined,
+			WordCount:     words,
+		},
+		WordCount:   words,
+		Model:       plan.Model,
+		CacheStatus: "generated",
+	}, nil
+}
+
+// trailingSentences returns the last n sentences of text (whitespace collapsed),
+// which is the shortest useful continuity handoff between beats.
+func trailingSentences(text string, n int) string {
+	text = strings.TrimSpace(text)
+	if text == "" || n <= 0 {
+		return ""
+	}
+	sentences := make([]string, 0, 4)
+	start := 0
+	for i, r := range text {
+		switch r {
+		case '.', '!', '?':
+			sentences = append(sentences, strings.TrimSpace(text[start:i+1]))
+			start = i + 1
+		}
+	}
+	if tail := strings.TrimSpace(text[start:]); tail != "" {
+		sentences = append(sentences, tail)
+	}
+	if len(sentences) == 0 {
+		return text
+	}
+	if len(sentences) > n {
+		sentences = sentences[len(sentences)-n:]
+	}
+	return strings.Join(sentences, " ")
 }
 
 // authoredIntroScene returns the caller's intro verbatim when the segment is an

@@ -1236,6 +1236,17 @@ preflight:
   margin. A refused but otherwise valid body answers `422`, not `400`.
 - `SEGMENT_TARGET_TOO_LARGE` — the same models lose coherence above 220 words
   in one segment; the submit boundary refuses the shape, the archive lint warns.
+  Do **not** shorten the video: set `source_text_verbatim=true` with prose
+  already written, select a large/cloud model, or set
+  `script_params.auto_beats=true`.
+- `BEATS_PLANNED` (warning) — `script_params.auto_beats=true` accepts a segment
+  above 220 words and names the plan the generator will run (for example
+  `900 → [220 220 220 240]`). Each beat is one model call with progressive
+  context; the beat texts are concatenated into the segment's single scene, so
+  the declared duration is kept. A beat failure fails the segment with
+  `BEAT_GENERATION_FAILED` and its index — a truncated narration is never
+  delivered. It does not apply to `source_text_verbatim` (authored prose) or
+  clip-evidence plans (transcript-bound).
 
 ```bash
 go run ./cmd/payloadlint ../ops/jobs            # every recorded job envelope

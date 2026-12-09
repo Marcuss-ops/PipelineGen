@@ -98,6 +98,11 @@ type ResolvedGenerationPlan struct {
 	// from OutputSpec so scene-level default toggles inherit one owner.
 	ExtractEntities    Toggle `json:"extract_entities,omitempty"`
 	SourceTextVerbatim bool   `json:"source_text_verbatim,omitempty"`
+	// AutoBeats lets the scene generator split a narration budget above the
+	// small-model ceiling into consecutive model calls (ticket 07). It is
+	// carried on the plan so the generator, the fingerprint and the cache key
+	// agree on which calling shape produced the text.
+	AutoBeats          bool   `json:"auto_beats,omitempty"`
 	SentencesPerImage  int    `json:"sentences_per_image,omitempty"`
 	ImagesPerScene     int    `json:"images_per_scene,omitempty"`
 	MinImagesPerSource int    `json:"min_images_per_source,omitempty"`

@@ -317,6 +317,7 @@ func newResolvedGenerationPlan(req scriptgen.GenerateRequest, topic, title, rend
 		SegmentWords:       gen.ScriptParams.SegmentWords,
 		Segments:           append([]scriptpkg.ScriptSegment(nil), gen.ScriptParams.Segments...),
 		SourceTextVerbatim: gen.ScriptParams.SourceTextVerbatim,
+		AutoBeats:          gen.ScriptParams.AutoBeats,
 		SentencesPerImage:  gen.ScriptParams.SentencesPerImage,
 		ImagesPerScene:     gen.ScriptParams.ImagesPerScene,
 		Style:              textutil.FirstNonEmpty(gen.Style, gen.ScriptParams.Style),
