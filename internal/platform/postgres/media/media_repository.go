@@ -299,21 +299,40 @@ func (s *MediaSearcher) GetAsset(ctx context.Context, assetID string) (*MediaAss
 // GetAssetsByIDs returns the canonical records for the supplied ids, deduped
 // and in input order. Unknown ids are skipped (hydration is best-effort; a
 // single missing row must not fail a batch read).
+//
+// The read is ONE statement (`id = ANY($1)`), not a GetAsset loop: a batch of N
+// assets used to cost N round trips even though every row shares the same
+// projection. Ordering is restored in memory from the deduped input id list,
+// so the wire order of the SELECT cannot change the result.
 func (s *MediaSearcher) GetAssetsByIDs(ctx context.Context, assetIDs []string) ([]MediaAssetRecord, error) {
 	if s == nil || s.db == nil {
 		return nil, fmt.Errorf("postgres media: media read repository not wired")
 	}
 	ids := dedupeHydrationIDs(assetIDs)
-	out := make([]MediaAssetRecord, 0, len(ids))
-	for _, id := range ids {
-		rec, err := s.GetAsset(ctx, id)
-		if err != nil {
-			if errors.Is(err, ErrMediaAssetNotFound) {
-				continue
-			}
-			return nil, err
+	if len(ids) == 0 {
+		return []MediaAssetRecord{}, nil
+	}
+	rows, err := s.db.QueryContext(ctx, `SELECT `+mediaAssetReadColumns+` FROM media_assets WHERE id = ANY($1::text[])`, ids)
+	if err != nil {
+		return nil, fmt.Errorf("postgres media: batch get %d assets: %w", len(ids), err)
+	}
+	defer func() { _ = rows.Close() }()
+	byID := make(map[string]MediaAssetRecord, len(ids))
+	for rows.Next() {
+		rec, scanErr := scanMediaAssetRecord(rows)
+		if scanErr != nil {
+			return nil, fmt.Errorf("postgres media: scan batch asset: %w", scanErr)
 		}
-		out = append(out, *rec)
+		byID[rec.ID] = *rec
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("postgres media: read batch assets: %w", err)
+	}
+	out := make([]MediaAssetRecord, 0, len(byID))
+	for _, id := range ids {
+		if rec, ok := byID[id]; ok {
+			out = append(out, rec)
+		}
 	}
 	return out, nil
 }
@@ -409,14 +428,18 @@ func (s *MediaSearcher) GetMany(
 		return []appsearch.MediaAsset{}, nil
 	}
 
+	rows, err := s.fetchAssetsForWorkspace(ctx, ids, strings.TrimSpace(actor.WorkspaceID))
+	if err != nil {
+		return nil, fmt.Errorf("postgres media searcher: hydrate %d assets: %w", len(ids), err)
+	}
 	out := make([]appsearch.MediaAsset, 0, len(ids))
+	// Rebuild the caller's order from the deduped id list: the SELECT returns
+	// rows in whatever order the planner chose, and a hydration page must not
+	// depend on that.
 	for _, id := range ids {
-		row, err := s.fetchAssetForWorkspace(ctx, id, strings.TrimSpace(actor.WorkspaceID))
-		if err != nil {
-			if errors.Is(err, sql.ErrNoRows) {
-				continue
-			}
-			return nil, fmt.Errorf("postgres media searcher: hydrate asset %q: %w", id, err)
+		row, ok := rows[id]
+		if !ok {
+			continue
 		}
 		if !appsearch.IsSearchableLifecycleState(row.LifecycleState) {
 			continue
@@ -440,34 +463,47 @@ func (s *MediaSearcher) GetMany(
 	return out, nil
 }
 
-// fetchAssetForWorkspace repeats the workspace predicate when the verified
-// search actor carries one. Empty workspace is reserved for admin/system
-// searches: the vector leg has already enforced IsSystem there, while normal
-// user searches always carry the authenticated workspace.
-func (s *MediaSearcher) fetchAssetForWorkspace(ctx context.Context, assetID, workspaceID string) (*assetRow, error) {
+// fetchAssetsForWorkspace hydrates a whole batch in ONE statement. The
+// workspace predicate is repeated when the verified search actor carries one:
+// empty workspace is reserved for admin/system searches, where the vector leg
+// has already enforced IsSystem, while normal user searches always carry the
+// authenticated workspace. Authorization and lifecycle filtering stay exactly
+// where they were; only the per-id round trip is gone.
+func (s *MediaSearcher) fetchAssetsForWorkspace(ctx context.Context, assetIDs []string, workspaceID string) (map[string]assetRow, error) {
 	query := `
 		SELECT id, name, title, source, media_type, category, language,
 		       tags, search_text, duration_ms, lifecycle_state,
 		       youtube_video_id, youtube_url, start_time, end_time, style,
 		       asset_kind, semantic_role
 		FROM media_assets
-		WHERE id = $1
+		WHERE id = ANY($1::text[])
 	`
-	args := []any{assetID}
+	args := []any{assetIDs}
 	if workspaceID != "" {
 		query += " AND workspace_id = $2"
 		args = append(args, workspaceID)
 	}
 
-	row := s.db.QueryRowContext(ctx, query, args...)
-	var a assetRow
-	if err := row.Scan(&a.ID, &a.Name, &a.Title, &a.Source, &a.MediaType, &a.Category, &a.Language,
-		&a.Tags, &a.SearchText, &a.DurationMs, &a.LifecycleState,
-		&a.YouTubeVideoID, &a.YouTubeURL, &a.StartTime, &a.EndTime, &a.Style,
-		&a.AssetKind, &a.SemanticRole); err != nil {
+	rows, err := s.db.QueryContext(ctx, query, args...)
+	if err != nil {
 		return nil, err
 	}
-	return &a, nil
+	defer func() { _ = rows.Close() }()
+	out := make(map[string]assetRow, len(assetIDs))
+	for rows.Next() {
+		var a assetRow
+		if err := rows.Scan(&a.ID, &a.Name, &a.Title, &a.Source, &a.MediaType, &a.Category, &a.Language,
+			&a.Tags, &a.SearchText, &a.DurationMs, &a.LifecycleState,
+			&a.YouTubeVideoID, &a.YouTubeURL, &a.StartTime, &a.EndTime, &a.Style,
+			&a.AssetKind, &a.SemanticRole); err != nil {
+			return nil, err
+		}
+		out[a.ID] = a
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func dedupeHydrationIDs(assetIDs []string) []string {
