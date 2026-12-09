@@ -144,8 +144,15 @@ go test ./internal/kernel/asset/detail -count=1                OK
 go test ./internal/app/modules/media -count=1                  OK
 go test ./internal/app/wiring/localizedrender -count=1         OK
 go test ./internal/capabilities/scripts -count=1               OK
+go test ./internal/capabilities/scripts/finaljob -count=1      OK
+  (property test GOP: ha trovato il clamp off-grid con source_in non nullo)
 gofmt -l <file toccati>                                        vuoto
 ```
+
+`go test ./internal/capabilities/scripts/...` non è verde **per un file in
+lavorazione di un agente parallelo** (`payloadcheck/stock_bindings.go` +
+`visual_sources.go` non tracciati, `undefined: stockBindingPosition`): non è
+una regressione di questo audit e non è stato toccato qui.
 
 Nessuna misura live, nessun deploy e nessun benchmark GPU è stato eseguito:
 questi richiedono gli host 77/51/57 e sono marcati ESTERNO nei ticket.
