@@ -183,6 +183,13 @@ func buildScriptUseCases(
 	// ── Generate job handler ────────────────────────────────────
 	genJobHandler := jobs.NewGenerateJobHandler(oneUC, manyUC, log)
 	genJobHandler.SetArtifactTempRoot(cfg.Storage.TempPath())
+	// One lane per process. A multi-worker deployment needs the documented
+	// job_lanes row variant instead; until then this bounds THIS process.
+	genJobHandler.SetLongformLane(
+		cfg.Jobs.ScriptLongformMaxConcurrent,
+		cfg.Jobs.ScriptLongformMinScenes,
+		cfg.Jobs.ScriptLongformRetrySeconds,
+	)
 
 	return oneUC, manyUC, genJobHandler, nil
 }

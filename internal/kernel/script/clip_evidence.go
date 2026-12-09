@@ -1,6 +1,9 @@
 package script
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"maps"
 	"slices"
 	"strconv"
@@ -25,6 +28,21 @@ type ClipEvidence struct {
 	LanguageCode         string                `json:"language_code,omitempty"`
 	TextTrackVersion     string                `json:"text_track_version,omitempty"`
 	TranscriptHash       string                `json:"transcript_hash,omitempty"`
+}
+
+// Fingerprint is a stable identity for the evidence a segment cache key
+// depends on. encoding/json sorts map keys, so the digest does not change with
+// map iteration order and never includes timestamps or job ids.
+func (e *ClipEvidence) Fingerprint() string {
+	if e == nil {
+		return ""
+	}
+	data, err := json.Marshal(e)
+	if err != nil {
+		return ""
+	}
+	sum := sha256.Sum256(data)
+	return hex.EncodeToString(sum[:])
 }
 
 // ModelSourceText returns the narration-safe projection of the evidence.

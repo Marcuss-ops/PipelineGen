@@ -399,7 +399,16 @@ and `amount` for `halftone`; `intensity` for `banded_grain`; one of
 `echo` and `radial_blur`; `intensity` for `film_halation` and
 `anamorphic_streak` (`radius` is the halation radius in px or the streak length
 in px); `angle` for `twirl`; `radius` for `ripple`. A type without it would
-render nothing, so it is rejected rather than shipped as decoration. Effects decorate the photographic surface
+render nothing, so it is rejected rather than shipped as decoration.
+
+Scanlines also accept a named `preset` instead of explicit numbers —
+`crt_subtle` (amount 0.12, wavelength 0.020), `crt_visible` (0.18, 0.025) or
+`crt_strong` (0.24, 0.030). The preset is expanded during normalization, so
+the renderer sees the same numeric fields; `preset` with `amount` or
+`wavelength` is rejected with `EFFECT_PRESET_CONFLICT`. Any legal but
+invisible scanline combination (amount < 0.10 or wavelength outside
+0.010–0.050) emits an `EFFECT_NEARLY_INVISIBLE` submit warning rather than a
+blocking error. Effects decorate the photographic surface
 only — never captions or plates — and are honored by standalone images,
 composites and entity cards.
 `grid` is the image counterpart of `output.render.grid` and needs **no**
@@ -563,6 +572,21 @@ For `script_params.segments[]` entries with `no_voiceover:true`,
 canonical media duration; provide `duration_ms` only when an editorial trim is
 intended. The fixed-media intro/outro playback policy still uses an explicit
 source window.
+
+`duration_ms` / `start_ms` on every editorial clip (`media_plan.intro`,
+`media_plan.post_segments[]`, fixed intro/outro) follow ONE rule, enforced by
+`ResolveClipPlaybackWindow` and by `/api/script/preflight`:
+
+- `duration_ms: 0` (or omitted) means **the whole clip**: the catalog duration
+  fills the window. No agent has to copy milliseconds by hand.
+- `start_ms > 0` + `duration_ms > 0` is an **explicit trim**: it must fit inside
+  the catalog duration (overflow of more than 250 ms is refused).
+- `start_ms: 0` + `duration_ms > 0` is a **whole-clip window**: the declared
+  duration must match the catalog within ±250 ms. A shorter whole clip is
+  refused with `CLIP_DURATION_MISMATCH`; use `start_ms > 0` for a real trim.
+- `media_plan.post_segments[]` requires a positive `duration_ms`: it becomes its
+own audio scene before any asset is resolved, so there is no catalog duration
+to borrow.
 
 - `version` is `2` (legacy) or `3` (canonical) — see
   [Contract versions](#contract-versions). Any other value is rejected.
@@ -1239,6 +1263,30 @@ preflight:
   Do **not** shorten the video: set `source_text_verbatim=true` with prose
   already written, select a large/cloud model, or set
   `script_params.auto_beats=true`.
+- `SCRIPT_LONGFORM_LANE` (runtime policy) — a `script.generate` with ≥20
+  scenes or ≥1,500 target words takes a process-wide heavy-job slot
+  (`jobs.script_longform_max_concurrent`, env
+  `VELOX_SCRIPT_LONGFORM_MAX_CONCURRENT`, default `1`; `0` disables it). When
+  the lane is busy the job returns a **deferral** (`RETRY_WAIT`) without
+  consuming an attempt and without holding its lease. The current limit is
+  per-process; a multi-worker deployment needs the documented `job_lanes` row
+  variant. `scripts/submit-and-poll.sh` additionally offers an operator-side
+  `VELOX_SERIALIZE_LONGFORM=1` flock for manual batches.
+- `SEGMENT_SOFT_FLOOR` (runtime policy, not a submit error) — after every
+  bounded repair failed, a scene whose ONLY defect is a 1–3-word (or 10%)
+  deficit against its explicit `min_words` may be accepted. The tolerance is
+  capped per RUN: `scripts.segment_soft_floor_max` (env
+  `VELOX_SCRIPTS_SEGMENT_SOFT_FLOOR_MAX`, default `2`; `0` disables it). The
+  third deficit in one run still fails, and the aggregate
+  `min_total_words`/total gate still rejects a script whose total is short.
+  The acceptance is logged with `word_budget_policy=soft_floor` and
+  `soft_floor_used=<n>/<max>`.
+- `SEGMENT_CACHE_HIT` (runtime policy) — a scene whose exact contract (model,
+  language, prompt layout, source text, budget, clips and evidence) is
+  unchanged reuses its validated text from the exact-output store
+  (`mode=segment-v1`). The hit is re-validated against the current gates before
+  use; `force_refresh` bypasses the cache. This is what lets a one-scene fix
+  reuse the other 89 scenes instead of regenerating the whole script.
 - `BEATS_PLANNED` (warning) — `script_params.auto_beats=true` accepts a segment
   above 220 words and names the plan the generator will run (for example
   `900 → [220 220 220 240]`). Each beat is one model call with progressive

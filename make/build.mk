@@ -157,6 +157,14 @@ check-clean-tree:
 # Build only the server binary. This is the canonical target for server
 # smoke checks and lightweight container builds. It is a release path, so it
 # requires a clean tree: a dirty binary cannot be attributed to a revision.
+# Operator CLIs (admin, velox). Built from the SAME revision as the server:
+# a stale bin/admin diagnoses against a contract the running server no longer
+# has (ticket 16, P2-8).
+build-tools: check-clean-tree go-version-check
+	@mkdir -p bin
+	GOFLAGS="$(GO_BUILD_GOFLAGS)" $(GO) build -ldflags "$(LDFLAGS) $(GO_LINKER_FLAGS)" -o bin/admin ./cmd/admin
+	GOFLAGS="$(GO_BUILD_GOFLAGS)" $(GO) build -ldflags "$(LDFLAGS) $(GO_LINKER_FLAGS)" -o bin/velox ./cmd/velox
+
 build-server: check-clean-tree go-version-check rust-fetch
 	@mkdir -p bin
 	@set -eu; tmp=bin/pipelinegen.new; trap 'rm -f "$$tmp"' EXIT; \

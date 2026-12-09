@@ -95,6 +95,11 @@ type HandlerGenerate struct {
 	// segment burns subtitles). Optional: nil keeps the route contract-only
 	// and reports unverified=true.
 	preflightAssets AssetPreflightReader
+	// preflightSubtitles is the SAME clip-subtitle predicate the media runner
+	// uses (media.NewClipSubtitleProber): cue usability, source authority and
+	// cue coverage in the declared window. nil reports subtitled clips as
+	// unverified instead of counting text_tracks rows.
+	preflightSubtitles scriptgen.ClipSubtitleProber
 	// preflightStock is the media-registry reader for the stock sources the
 	// body binds (CS27-06). Optional like preflightAssets: nil reports the
 	// stock section as unverified instead of a false green.

@@ -1,0 +1,926 @@
+{
+  "url": "https://www.youtube.com/watch?v=glKKFn8XyyE",
+  "strategy": "verify",
+  "concurrency": 3,
+  "keep_audio": true,
+  "write_summary": true,
+  "destination": {
+    "folder_id": "1LuECuZcd8kSU42_76vARm1b4JoeVt5cH",
+    "create_subfolder": true,
+    "subfolder_name": "Joe Budden Tapes"
+  },
+  "segments": [
+    {
+      "start": "00:00:02",
+      "end": "00:01:02",
+      "name": "Le aspettative irrealistiche di Pac su Big",
+      "category": "celebrity_interview",
+      "summary": "Joe Budden sostiene che Tupac avesse aspettative irrealistiche su Biggie: sapeva come funzionavano le strade di New York e lo aveva avvertito.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "Le aspettative irrealistiche di Pac su Big"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Joe Budden"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Joe Budden Tupac Biggie aspettative irrealistiche East Coast street politics New York gangster avvertimento amicizia Quad Studios",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Joe Budden Tupac Biggie aspettative irrealistiche East Coast street politics New York gangster avvertimento amicizia Quad Studios",
+          "summary": "Joe Budden sostiene che Tupac avesse aspettative irrealistiche su Biggie: sapeva come funzionavano le strade di New York e lo aveva avvertito.",
+          "title": "Le aspettative irrealistiche di Pac su Big"
+        }
+      ]
+    },
+    {
+      "start": "00:01:02",
+      "end": "00:02:02",
+      "name": "Restare neutrale è scegliere una parte",
+      "category": "celebrity_interview",
+      "summary": "Per Tupac restare nel mezzo significava schierarsi con chi lo aveva colpito: un amico doveva dirgli almeno cosa aveva sentito.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "Restare neutrale è scegliere una parte"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Joe Budden"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "neutralità conformismo amicizia Tupac Biggie sostegno lealtà omertà strada tradimento Joe Budden",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "neutralità conformismo amicizia Tupac Biggie sostegno lealtà omertà strada tradimento Joe Budden",
+          "summary": "Per Tupac restare nel mezzo significava schierarsi con chi lo aveva colpito: un amico doveva dirgli almeno cosa aveva sentito.",
+          "title": "Restare neutrale è scegliere una parte"
+        }
+      ]
+    },
+    {
+      "start": "00:02:06",
+      "end": "00:03:06",
+      "name": "Haitian Jack, Jimmy Henchman: fuori liga",
+      "category": "celebrity_interview",
+      "summary": "Budden ricorda che Tupac si stava muovendo tra i più pericolosi gangster di New York, gente con cui un rapper non doveva avere nulla a che fare.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "Haitian Jack, Jimmy Henchman: fuori liga"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Haitian Jack",
+        "Jimmy Henchman"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Haitian Jack Jimmy Henchman New York gangster anni 90 Quad Studios Tupac Biggie 50 Cent Ghetto Quran music business pericolo",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Haitian Jack Jimmy Henchman New York gangster anni 90 Quad Studios Tupac Biggie 50 Cent Ghetto Quran music business pericolo",
+          "summary": "Budden ricorda che Tupac si stava muovendo tra i più pericolosi gangster di New York, gente con cui un rapper non doveva avere nulla a che fare.",
+          "title": "Haitian Jack, Jimmy Henchman: fuori liga"
+        }
+      ]
+    },
+    {
+      "start": "00:03:07",
+      "end": "00:04:07",
+      "name": "Giocare dumb non è neutrale",
+      "category": "celebrity_interview",
+      "summary": "La differenza è tra essere neutrale e fare finta di non sapere: per Tupac Biggie aveva scelto la seconda, per paura.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "Giocare dumb non è neutrale"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Joe Budden"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac Biggie neutralità acting dumb omertà paura gangster Brooklyn musicisti guerra Joe Budden",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Biggie neutralità acting dumb omertà paura gangster Brooklyn musicisti guerra Joe Budden",
+          "summary": "La differenza è tra essere neutrale e fare finta di non sapere: per Tupac Biggie aveva scelto la seconda, per paura.",
+          "title": "Giocare dumb non è neutrale"
+        }
+      ]
+    },
+    {
+      "start": "00:06:42",
+      "end": "00:07:42",
+      "name": "Chi ha rilasciato Who Shot Ya?",
+      "category": "celebrity_interview",
+      "summary": "Budden analizza l'uscita di Who Shot Ya: Biggie non c'entrava, ma Bad Boy cavalcò il momento invece di chiarire.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "Chi ha rilasciato Who Shot Ya?"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Lil Cease"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Who Shot Ya Biggie Bad Boy Lil Cease Tupac Quad Studios sei colpi cinque colpi marketing Bad Boy release timing",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Who Shot Ya Biggie Bad Boy Lil Cease Tupac Quad Studios sei colpi cinque colpi marketing Bad Boy release timing",
+          "summary": "Budden analizza l'uscita di Who Shot Ya: Biggie non c'entrava, ma Bad Boy cavalcò il momento invece di chiarire.",
+          "title": "Chi ha rilasciato Who Shot Ya?"
+        }
+      ]
+    },
+    {
+      "start": "00:09:16",
+      "end": "00:10:16",
+      "name": "La paranoia di Pac era visibile",
+      "category": "celebrity_interview",
+      "summary": "Budden dice che la paranoia di Tupac dopo la sparatoria era evidente, ma anche comprensibile per chi aveva visto quello che aveva visto.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "La paranoia di Pac era visibile"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Puffy"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac paranoia trauma sparatoria cinque colpi linguaggio del corpo Puffy Biggie intervista articoli anni 90",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac paranoia trauma sparatoria cinque colpi linguaggio del corpo Puffy Biggie intervista articoli anni 90",
+          "summary": "Budden dice che la paranoia di Tupac dopo la sparatoria era evidente, ma anche comprensibile per chi aveva visto quello che aveva visto.",
+          "title": "La paranoia di Pac era visibile"
+        }
+      ]
+    },
+    {
+      "start": "00:10:52",
+      "end": "00:11:52",
+      "name": "Pac non ha detto che Big lo ha impostato",
+      "category": "celebrity_interview",
+      "summary": "Nell'intervista Tupac non dice che Biggie lo ha impostato, ma che aveva paura: una distinzione che Budden considera cruciale.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "Pac non ha detto che Big lo ha impostato"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Angie Martinez"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac Biggie impostato sparatoria intervista Angie Martinez paura chiarimento morte Biggie conseguenze errate",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Biggie impostato sparatoria intervista Angie Martinez paura chiarimento morte Biggie conseguenze errate",
+          "summary": "Nell'intervista Tupac non dice che Biggie lo ha impostato, ma che aveva paura: una distinzione che Budden considera cruciale.",
+          "title": "Pac non ha detto che Big lo ha impostato"
+        }
+      ]
+    },
+    {
+      "start": "00:12:25",
+      "end": "00:13:25",
+      "name": "Death Row East e gli artisti East Coast",
+      "category": "celebrity_interview",
+      "summary": "Budden ricorda che Tupac aveva Method Man, Redman e Naughty by Nature nel suo cerchio: la guerra delle coste fu in gran parte una narrazione mediatica.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "Death Row East e gli artisti East Coast"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Method Man",
+        "Redman"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Death Row East Method Man Redman Naughty by Nature Wu-Tang Bad Boy East Coast West Coast media spin Tupac album",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Death Row East Method Man Redman Naughty by Nature Wu-Tang Bad Boy East Coast West Coast media spin Tupac album",
+          "summary": "Budden ricorda che Tupac aveva Method Man, Redman e Naughty by Nature nel suo cerchio: la guerra delle coste fu in gran parte una narrazione mediatica.",
+          "title": "Death Row East e gli artisti East Coast"
+        }
+      ]
+    },
+    {
+      "start": "00:13:30",
+      "end": "00:14:30",
+      "name": "Il problema era Big, non l'East Coast",
+      "category": "celebrity_interview",
+      "summary": "Il conflitto era con Biggie e Bad Boy, non con l'intera East Coast: fu il business e la copertura mediatica a trasformarlo in una guerra tra coste.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "Il problema era Big, non l'East Coast"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac Biggie Bad Boy Death Row business viaggi New York Los Angeles East Coast West Coast guerra mediatica",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Biggie Bad Boy Death Row business viaggi New York Los Angeles East Coast West Coast guerra mediatica",
+          "summary": "Il conflitto era con Biggie e Bad Boy, non con l'intera East Coast: fu il business e la copertura mediatica a trasformarlo in una guerra tra coste.",
+          "title": "Il problema era Big, non l'East Coast"
+        }
+      ]
+    },
+    {
+      "start": "00:15:30",
+      "end": "00:16:30",
+      "name": "Angie aveva 25 anni e nessuna sicurezza",
+      "category": "celebrity_interview",
+      "summary": "Budden elogia Angie: a 25 anni, senza sicurezza, intervistò Tupac che le offrì una pistola più volte e lei rifiutò.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "Angie aveva 25 anni e nessuna sicurezza"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Angie Martinez"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Angie Martinez venticinque anni intervista Tupac pistola sicurezza coraggio giornalismo anni 90 New York",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Angie Martinez venticinque anni intervista Tupac pistola sicurezza coraggio giornalismo anni 90 New York",
+          "summary": "Budden elogia Angie: a 25 anni, senza sicurezza, intervistò Tupac che le offrì una pistola più volte e lei rifiutò.",
+          "title": "Angie aveva 25 anni e nessuna sicurezza"
+        }
+      ]
+    },
+    {
+      "start": "00:24:54",
+      "end": "00:25:54",
+      "name": "Perché Pac cavalcava la West Coast",
+      "category": "celebrity_interview",
+      "summary": "La rivelazione più forte dei nastri: Tupac spiega perché cavalcava la West Coast, la costa che gli aveva dato tutto.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "Perché Pac cavalcava la West Coast"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas",
+        "Joe Budden"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac West Coast prima soldi California lealtà Digital Underground Oakland riscatto appartenenza Joe Budden nastri",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac West Coast prima soldi California lealtà Digital Underground Oakland riscatto appartenenza Joe Budden nastri",
+          "summary": "La rivelazione più forte dei nastri: Tupac spiega perché cavalcava la West Coast, la costa che gli aveva dato tutto.",
+          "title": "Perché Pac cavalcava la West Coast"
+        }
+      ]
+    },
+    {
+      "start": "00:25:54",
+      "end": "00:26:54",
+      "name": "Il tradimento e l'abbandono",
+      "category": "celebrity_interview",
+      "summary": "Budden chiude sul tema della lealtà: Tupac trattava gli amici come famiglia e ogni abbandono era una ferita profonda.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "moment"
+      ],
+      "topics": [
+        "Il tradimento e l'abbandono"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Angie Martinez",
+        "Nas",
+        "Joe Budden",
+        "Stretch"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac lealtà tradimento Stretch abbandono famiglia amici dolore voce nastri Angie Martinez Joe Budden",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac lealtà tradimento Stretch abbandono famiglia amici dolore voce nastri Angie Martinez Joe Budden",
+          "summary": "Budden chiude sul tema della lealtà: Tupac trattava gli amici come famiglia e ogni abbandono era una ferita profonda.",
+          "title": "Il tradimento e l'abbandono"
+        }
+      ]
+    },
+    {
+      "start": "00:00:15",
+      "end": "00:00:29",
+      "name": "Aveva aspettative irrealistiche",
+      "category": "hook",
+      "summary": "Tupac pretese da Biggie ciò che le strade di New York non permettevano.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "hook"
+      ],
+      "topics": [
+        "Aveva aspettative irrealistiche"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac Biggie aspettative irrealistiche East Coast street politics",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Biggie aspettative irrealistiche East Coast street politics",
+          "summary": "Tupac pretese da Biggie ciò che le strade di New York non permettevano.",
+          "title": "Aveva aspettative irrealistiche"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:01:20",
+      "end": "00:01:34",
+      "name": "Restare nel mezzo è scegliere",
+      "category": "hook",
+      "summary": "Restare neutrali, per Tupac, era già scegliere una parte.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "hook"
+      ],
+      "topics": [
+        "Restare nel mezzo è scegliere"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "neutralità scelta amicizia Tupac Biggie lealtà tradimento",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "neutralità scelta amicizia Tupac Biggie lealtà tradimento",
+          "summary": "Restare neutrali, per Tupac, era già scegliere una parte.",
+          "title": "Restare nel mezzo è scegliere"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:02:20",
+      "end": "00:02:34",
+      "name": "Haitian Jack e Jimmy Henchman",
+      "category": "hook",
+      "summary": "I nomi che spiegano perché quella guerra era fuori scala.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "hook"
+      ],
+      "topics": [
+        "Haitian Jack e Jimmy Henchman"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Haitian Jack",
+        "Jimmy Henchman"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Haitian Jack Jimmy Henchman gangster New York Tupac Biggie pericolo",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Haitian Jack Jimmy Henchman gangster New York Tupac Biggie pericolo",
+          "summary": "I nomi che spiegano perché quella guerra era fuori scala.",
+          "title": "Haitian Jack e Jimmy Henchman"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:07:00",
+      "end": "00:07:14",
+      "name": "Sei colpi per sicurezza",
+      "category": "hook",
+      "summary": "«Sei colpi per sicurezza»: il dettaglio che fece leggere Who Shot Ya come una minaccia.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "hook"
+      ],
+      "topics": [
+        "Sei colpi per sicurezza"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Who Shot Ya sei colpi cinque colpi Biggie Tupac Bad Boy diss",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Who Shot Ya sei colpi cinque colpi Biggie Tupac Bad Boy diss",
+          "summary": "«Sei colpi per sicurezza»: il dettaglio che fece leggere Who Shot Ya come una minaccia.",
+          "title": "Sei colpi per sicurezza"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:10:58",
+      "end": "00:11:12",
+      "name": "Non ha detto che Big lo impostò",
+      "category": "hook",
+      "summary": "Tupac non accusò Biggie di averlo impostato: disse che aveva paura.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "hook"
+      ],
+      "topics": [
+        "Non ha detto che Big lo impostò"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac Biggie impostato intervista paura chiarimento verità",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Biggie impostato intervista paura chiarimento verità",
+          "summary": "Tupac non accusò Biggie di averlo impostato: disse che aveva paura.",
+          "title": "Non ha detto che Big lo impostò"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:13:10",
+      "end": "00:13:24",
+      "name": "Il problema era Big",
+      "category": "hook",
+      "summary": "Il bersaglio era Biggie, non l'intera East Coast.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "hook"
+      ],
+      "topics": [
+        "Il problema era Big"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac Biggie Bad Boy Death Row conflitto personale East Coast",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Biggie Bad Boy Death Row conflitto personale East Coast",
+          "summary": "Il bersaglio era Biggie, non l'intera East Coast.",
+          "title": "Il problema era Big"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:24:58",
+      "end": "00:25:12",
+      "name": "Perché cavalcava la West Coast",
+      "category": "hook",
+      "summary": "La West Coast gli aveva dato tutto: per questo la rivendicava.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "hook"
+      ],
+      "topics": [
+        "Perché cavalcava la West Coast"
+      ],
+      "mentioned_people": [
+        "Tupac"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac West Coast California soldi lealtà Digital Underground Oakland",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac West Coast California soldi lealtà Digital Underground Oakland",
+          "summary": "La West Coast gli aveva dato tutto: per questo la rivendicava.",
+          "title": "Perché cavalcava la West Coast"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:26:10",
+      "end": "00:26:24",
+      "name": "Il dolore per Stretch",
+      "category": "hook",
+      "summary": "Il tradimento di Stretch è una delle ferite più profonde.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "hook"
+      ],
+      "topics": [
+        "Il dolore per Stretch"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Stretch"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac Stretch tradimento abbandono lealtà amicizia dolore",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Stretch tradimento abbandono lealtà amicizia dolore",
+          "summary": "Il tradimento di Stretch è una delle ferite più profonde.",
+          "title": "Il dolore per Stretch"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:00:40",
+      "end": "00:00:54",
+      "name": "Big lo aveva avvertito",
+      "category": "micro_clip",
+      "summary": "Biggie lo aveva avvertito: le conseguenze furono una scelta di Tupac.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "micro"
+      ],
+      "topics": [
+        "Big lo aveva avvertito"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Biggie Tupac avvertimento gangster New York scelta conseguenze",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Biggie Tupac avvertimento gangster New York scelta conseguenze",
+          "summary": "Biggie lo aveva avvertito: le conseguenze furono una scelta di Tupac.",
+          "title": "Big lo aveva avvertito"
+        }
+      ]
+    },
+    {
+      "start": "00:01:45",
+      "end": "00:01:59",
+      "name": "Neutralità è conformarsi",
+      "category": "micro_clip",
+      "summary": "«La neutralità è conformarsi»: la frase di Tupac citata da Budden.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "micro"
+      ],
+      "topics": [
+        "Neutralità è conformarsi"
+      ],
+      "mentioned_people": [
+        "Tupac"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac neutralità conformismo scelta amicizia lealtà",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac neutralità conformismo scelta amicizia lealtà",
+          "summary": "«La neutralità è conformarsi»: la frase di Tupac citata da Budden.",
+          "title": "Neutralità è conformarsi"
+        }
+      ]
+    },
+    {
+      "start": "00:03:30",
+      "end": "00:03:44",
+      "name": "Non era una partita",
+      "category": "micro_clip",
+      "summary": "Non era una faida tra rapper: era vita o morte.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "micro"
+      ],
+      "topics": [
+        "Non era una partita"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "gangster New York anni 90 vita morte Tupac Biggie musica",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "gangster New York anni 90 vita morte Tupac Biggie musica",
+          "summary": "Non era una faida tra rapper: era vita o morte.",
+          "title": "Non era una partita"
+        }
+      ]
+    },
+    {
+      "start": "00:06:55",
+      "end": "00:07:09",
+      "name": "Non volevano sembrare suckers",
+      "category": "micro_clip",
+      "summary": "Bad Boy non chiarì perché non voleva sembrare debole.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "micro"
+      ],
+      "topics": [
+        "Non volevano sembrare suckers"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Bad Boy Who Shot Ya suckers immagine Biggie Tupac diss",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Bad Boy Who Shot Ya suckers immagine Biggie Tupac diss",
+          "summary": "Bad Boy non chiarì perché non voleva sembrare debole.",
+          "title": "Non volevano sembrare suckers"
+        }
+      ]
+    },
+    {
+      "start": "00:11:20",
+      "end": "00:11:34",
+      "name": "La sua paranoia era reale",
+      "category": "micro_clip",
+      "summary": "La paranoia di Tupac non era infondata: era il risultato del trauma.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "micro"
+      ],
+      "topics": [
+        "La sua paranoia era reale"
+      ],
+      "mentioned_people": [
+        "Tupac"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac paranoia trauma sparatoria cinque colpi realtà",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac paranoia trauma sparatoria cinque colpi realtà",
+          "summary": "La paranoia di Tupac non era infondata: era il risultato del trauma.",
+          "title": "La sua paranoia era reale"
+        }
+      ]
+    },
+    {
+      "start": "00:12:50",
+      "end": "00:13:04",
+      "name": "Meth e Redman sull'album",
+      "category": "micro_clip",
+      "summary": "Method Man e Redman sull'album dimostrano che non era una guerra contro l'East Coast.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "micro"
+      ],
+      "topics": [
+        "Meth e Redman sull'album"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Method Man",
+        "Redman"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Method Man Redman Naughty by Nature Tupac album Death Row East collaborazione",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Method Man Redman Naughty by Nature Tupac album Death Row East collaborazione",
+          "summary": "Method Man e Redman sull'album dimostrano che non era una guerra contro l'East Coast.",
+          "title": "Meth e Redman sull'album"
+        }
+      ]
+    },
+    {
+      "start": "00:25:30",
+      "end": "00:25:44",
+      "name": "Lealtà totale",
+      "category": "micro_clip",
+      "summary": "La lealtà era il valore che spiegava tutte le sue reazioni.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "glKKFn8XyyE",
+        "micro"
+      ],
+      "topics": [
+        "Lealtà totale"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+      "source_channel": "JBTV After Hours",
+      "description": "Tupac lealtà amici famiglia rispetto tradimento nastri",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac lealtà amici famiglia rispetto tradimento nastri",
+          "summary": "La lealtà era il valore che spiegava tutte le sue reazioni.",
+          "title": "Lealtà totale"
+        }
+      ]
+    }
+  ]
+}

@@ -59,6 +59,12 @@ type Dependencies struct {
 	// preserves the legacy key-only hit path.
 	InputRevisions InputDigestResolver
 
+	// DestinationFolderResolverWired states whether the worker can create a
+	// Drive subfolder. It is false in delivery_mode=object_store, where the
+	// publisher never creates folders: accepting a subfolder_name there used to
+	// return 202 and fail every job inside the worker (ticket 16, P1-5).
+	DestinationFolderResolverWired bool
+
 	// Logger is the structured logger. Optional (nil → zap.NewNop()).
 	Logger *zap.Logger
 
@@ -109,7 +115,8 @@ func Build(deps Dependencies) (api.Descriptor, error) {
 
 	handler := NewHandler(deps.Jobs, log).
 		WithRenderCache(deps.RenderCache).
-		WithInputDigestResolver(deps.InputRevisions)
+		WithInputDigestResolver(deps.InputRevisions).
+		WithDestinationFolderResolverWired(deps.DestinationFolderResolverWired)
 	handler.Idempotency = deps.Idempotency
 
 	mod := api.NewRouteModule(

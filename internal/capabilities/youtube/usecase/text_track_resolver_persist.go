@@ -158,6 +158,7 @@ func (r *TextTrackResolver) MaterializePayloadTexts(clipID string, texts []youtu
 		isOriginal := t.IsOriginal ||
 			srcType == detail.TextSourceProvided ||
 			srcType == detail.TextSourceYouTubeSubtitle ||
+			srcType == detail.TextSourceYouTubeAutoCaption ||
 			srcType == detail.TextSourceWhisper
 
 		// godlike/06 SSOT: the SourceLanguageCode derivation lives

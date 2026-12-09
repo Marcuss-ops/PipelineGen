@@ -37,8 +37,10 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
+	"time"
 )
 
 // FetchFullVTT downloads the auto-generated transcript for videoURL
@@ -60,11 +62,36 @@ import (
 // alongside the -o output template (yt-dlp accepts global options
 // before OR after the positional URL).
 func (a *SubtitleFetcherAdapter) FetchFullVTT(ctx context.Context, videoURL string) ([]TimedEntry, error) {
+	res, err := a.fetchVTTPath(ctx, videoURL, a.langs)
+	if err != nil || res.Path == "" {
+		return nil, err
+	}
+	return ParseVTTEntries(res.Path, 0, 0)
+}
+
+// fetchedSubtitle is the resolved cache file plus its provenance. AutoCaption
+// is true only when the bounded second (auto-subs) attempt produced the file.
+type fetchedSubtitle struct {
+	Path        string
+	Language    string
+	AutoCaption bool
+}
+
+// fetchVTTPath is the single download policy for both public entry points:
+//
+//  1. configured/manual languages, with the canonical BaseArgs prefix;
+//  2. if nothing landed, ONE bounded auto-caption attempt (--sub-langs all,
+//     max 10 files) so a clip whose language is outside media.multilingual
+//     still gets a transcript instead of a 404 (ticket 16, P2-8).
+//
+// Resolution after a run always prefers a configured language, then the first
+// alphabetical <id>.<lang>.vtt, labelled with its real filename language.
+func (a *SubtitleFetcherAdapter) fetchVTTPath(ctx context.Context, videoURL, langs string) (fetchedSubtitle, error) {
 	if a.cacheDir == "" {
-		return nil, fmt.Errorf("subtitles: cacheDir is required")
+		return fetchedSubtitle{}, fmt.Errorf("subtitles: cacheDir is required")
 	}
 	if videoURL == "" {
-		return nil, fmt.Errorf("subtitles: videoURL is required")
+		return fetchedSubtitle{}, fmt.Errorf("subtitles: videoURL is required")
 	}
 	id := extractIDFromURL(videoURL)
 
@@ -75,18 +102,18 @@ func (a *SubtitleFetcherAdapter) FetchFullVTT(ctx context.Context, videoURL stri
 	// the configured language is never downloaded and the clip ships
 	// whatever happened to be cached, labelled as if it were the
 	// configured one.
-	if cachedPath, ok := a.resolveCachedConfiguredVTT(id); ok {
-		return ParseVTTEntries(cachedPath, 0, 0)
+	if cachedPath, ok := a.resolveConfiguredVTTIn(id, langs); ok {
+		return fetchedSubtitle{Path: cachedPath, Language: vttLanguageToken(id, cachedPath)}, nil
 	}
 	if err := os.MkdirAll(a.cacheDir, 0o755); err != nil {
-		return nil, fmt.Errorf("subtitles: mkdir cache: %w", err)
+		return fetchedSubtitle{}, fmt.Errorf("subtitles: mkdir cache: %w", err)
 	}
 	args := a.cmdBuilder.BaseArgs(videoURL, a.useCookies)
 	args = append(args,
 		"--write-auto-subs",
 		"--write-subs",
 		"--skip-download",
-		"--sub-langs", a.langs,
+		"--sub-langs", langs,
 		"--sub-format", "vtt",
 		"--convert-subs", "vtt",
 	)
@@ -94,14 +121,32 @@ func (a *SubtitleFetcherAdapter) FetchFullVTT(ctx context.Context, videoURL stri
 	args = append(args, "-o", filepath.Join(a.cacheDir, "%(id)s.%(ext)s"))
 	// best-effort: no error if yt-dlp can't fetch subs.
 	_, _, _ = a.runner.Run(ctx, a.ytdlpPath, args)
-	// Post-run resolution uses the FULL preference (configured languages
-	// first, then the <id>.*.vtt fallback) so an out-of-config track is
-	// still surfaced — honestly labelled by its own filename language
-	// rather than dropped.
-	if cachedPath, _, ok := a.resolveCachedVTT(id); ok {
-		return ParseVTTEntries(cachedPath, 0, 0)
+	if cachedPath, ok := a.resolveConfiguredVTTIn(id, langs); ok {
+		return fetchedSubtitle{Path: cachedPath, Language: vttLanguageToken(id, cachedPath)}, nil
 	}
-	return nil, nil
+	if cachedPath, lang, ok := a.resolveCachedVTT(id); ok {
+		return fetchedSubtitle{Path: cachedPath, Language: lang}, nil
+	}
+
+	// Second attempt: AUTO captions only, bounded. One run, at most 10
+	// files, same cache dir. No --write-subs: a manual track was already
+	// searched above. Nothing is written outside cacheDir.
+	autoArgs := a.cmdBuilder.BaseArgs(videoURL, a.useCookies)
+	autoArgs = append(autoArgs,
+		"--write-auto-subs",
+		"--skip-download",
+		"--sub-langs", "all",
+		"--sub-format", "vtt",
+		"--convert-subs", "vtt",
+		"--max-downloads", "10",
+	)
+	autoArgs = append(autoArgs, videoURL)
+	autoArgs = append(autoArgs, "-o", filepath.Join(a.cacheDir, "%(id)s.%(ext)s"))
+	_, _, _ = a.runner.Run(ctx, a.ytdlpPath, autoArgs)
+	if path, lang, ok := a.resolveCachedVTT(id); ok {
+		return fetchedSubtitle{Path: path, Language: lang, AutoCaption: true}, nil
+	}
+	return fetchedSubtitle{}, nil
 }
 
 // splitLangs splits the configured BCP-47 CSV into trimmed, non-empty
@@ -162,13 +207,17 @@ func (a *SubtitleFetcherAdapter) resolveCachedVTT(videoID string) (string, strin
 // FetchFullVTT: an out-of-config leftover must never look like "the
 // requested language is already cached".
 func (a *SubtitleFetcherAdapter) resolveCachedConfiguredVTT(videoID string) (string, bool) {
+	return a.resolveConfiguredVTTIn(videoID, a.langs)
+}
+
+func (a *SubtitleFetcherAdapter) resolveConfiguredVTTIn(videoID, langs string) (string, bool) {
 	if videoID == "" || a.cacheDir == "" {
 		return "", false
 	}
 	if bare := filepath.Join(a.cacheDir, videoID+".vtt"); fileExists(bare) {
 		return bare, true
 	}
-	for _, lang := range splitLangs(a.langs) {
+	for _, lang := range splitLangs(langs) {
 		for _, cand := range []string{
 			filepath.Join(a.cacheDir, videoID+"."+lang+".vtt"),
 			filepath.Join(a.cacheDir, videoID+"."+lang+"-orig.vtt"),
@@ -179,6 +228,66 @@ func (a *SubtitleFetcherAdapter) resolveCachedConfiguredVTT(videoID string) (str
 		}
 	}
 	return "", false
+}
+
+var subtitleLanguageTokenRE = regexp.MustCompile(`^[a-zA-Z]{2,3}(-[a-zA-Z0-9]+)+$|^[a-zA-Z]{2,3}$`)
+
+// AvailableSubtitleLanguages lists the tracks yt-dlp reports for videoURL
+// (--list-subs is metadata only, no download). It is a best-effort DIAGNOSTIC
+// for the transcript 404: a failure returns an empty list, never an error that
+// would mask the real "no transcript" verdict.
+func (a *SubtitleFetcherAdapter) AvailableSubtitleLanguages(ctx context.Context, videoURL string) []string {
+	if a.cacheDir == "" || videoURL == "" {
+		return nil
+	}
+	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	defer cancel()
+	args := a.cmdBuilder.BaseArgs(videoURL, a.useCookies)
+	args = append(args, "--list-subs", videoURL)
+	stdout, _, err := a.runner.Run(ctx, a.ytdlpPath, args)
+	if err != nil {
+		return nil
+	}
+	seen := make(map[string]struct{})
+	out := make([]string, 0, 8)
+	for _, line := range strings.Split(stdout, "\n") {
+		fields := strings.Fields(strings.TrimSpace(line))
+		if len(fields) == 0 {
+			continue
+		}
+		code := fields[0]
+		if !subtitleLanguageTokenRE.MatchString(code) {
+			continue
+		}
+		low := strings.ToLower(code)
+		if _, ok := seen[low]; ok {
+			continue
+		}
+		seen[low] = struct{}{}
+		out = append(out, low)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// fetchLangPreference prefixes the requested language to the configured
+// preference. It lets the transcript endpoint honour ?language= without
+// changing the shared SubtitleFetcher port (optional interface on the
+// handler).
+func fetchLangPreference(requested, configured string) string {
+	requested = strings.TrimSpace(requested)
+	if requested == "" {
+		return configured
+	}
+	for _, lang := range splitLangs(configured) {
+		if strings.EqualFold(lang, requested) {
+			return configured
+		}
+	}
+	if strings.TrimSpace(configured) == "" {
+		return requested
+	}
+	return requested + "," + configured
 }
 
 // vttLanguageToken extracts the language token yt-dlp inserted into

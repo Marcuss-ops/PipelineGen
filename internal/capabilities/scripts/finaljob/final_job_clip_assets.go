@@ -196,7 +196,12 @@ func resolveFinalJobFixedMediaAsset(ctx context.Context, resolver FinalJobAssetR
 	// container rounding cannot masquerade as a trim.
 	delta := renderedDurationMS - expectedDurationMS
 	if delta < -finalJobFixedClipDurationToleranceMS || delta > finalJobFixedClipDurationToleranceMS {
-		return nil, fmt.Errorf("final_job localized fixed clip %q changed the requested %dms window to %dms; refusing a trimmed or extended subtitle render", clipID, expectedDurationMS, renderedDurationMS)
+		hint := ""
+		if expectedDurationMS == sourceDurationMS {
+			hint = "; full-clip window changed by the render"
+		}
+		return nil, fmt.Errorf("final_job localized fixed clip %q changed the requested %dms window to %dms (source=%dms, delta %+dms, tolerance ±%dms); refusing a trimmed or extended subtitle render%s",
+			clipID, expectedDurationMS, renderedDurationMS, sourceDurationMS, delta, finalJobFixedClipDurationToleranceMS, hint)
 	}
 	// The certified render's own probed duration is what the timeline must
 	// use: it describes the bytes being copied, not the catalog estimate.

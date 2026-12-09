@@ -239,6 +239,10 @@ type ScriptsConfig struct {
 	// MaxSegmentRegenerationAttempts bounds retries after the initial
 	// generation. Default 2 (at most three provider calls total).
 	MaxSegmentRegenerationAttempts int `yaml:"max_segment_regeneration_attempts" env:"VELOX_SCRIPTS_MAX_SEGMENT_REGENERATION_ATTEMPTS" default:"2"`
+	// SegmentSoftFloorMax bounds how many scenes in ONE run may be accepted
+	// below their explicit minimum by a small, word-count-only deficit.
+	// Default 2; 0 disables the soft floor (the pre-ticket behaviour).
+	SegmentSoftFloorMax int `yaml:"segment_soft_floor_max" env:"VELOX_SCRIPTS_SEGMENT_SOFT_FLOOR_MAX" default:"2"`
 
 	// NLPConcurrency bounds concurrent SceneAnalysis (entity / important phrase
 	// / important word extraction) scenes in the incremental VidRush pipeline.

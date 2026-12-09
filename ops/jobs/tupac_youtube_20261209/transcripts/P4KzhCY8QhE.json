@@ -1,0 +1,473 @@
+{
+ "ok": true,
+ "video_id": "P4KzhCY8QhE",
+ "language": "en",
+ "source_language": "en",
+ "source_type": "youtube_auto_caption",
+ "is_original": true,
+ "provider": "yt-dlp",
+ "text": "One person or a few people should be bigger than the program. And the program should have been launched at the time; we all would have sat down to talk and created something magical and powerful that would still be relevant today. Rap would be much better. Hip hop would be much better today as a whole if those tapes had been released. Hey Suge, I understand what you're saying too . You say that if those tapes had come out 30 years ago, they would have started the dialogue while everyone was still here . Yes, if those tapes had been released and they had known what we were planning and what Pac was saying. Making Death Row East, doing this, and you know, it's all about the community. And therefore, it would have forced us to sit like men. Are you saying you would have sat down with Biggie ? Of course. I spoke with Biggie many times. Why not? Everyone seemed like, \"What I feel like I heard Puff start Bad Boy. Puff worked for Uptown. When he was preparing to start Bad Boy , he talked to me about it. I let him use all my things. I let him use things from The Chronic and Doggystyle without charging him a penny. I didn't pick up Puff from the airport. Do you know what I mean? So having a disagreement isn't the worst thing in the world . But as strong men, we could have improved it for the entire hip hop community. For all of the United States. We were in...don't get me wrong. Yes , we're getting a little negative. What's wrong with that? But you have to go through the negative to get to the positive. You need rain to appreciate the sun.",
+ "cues": [
+  {
+   "start_ms": 4586,
+   "end_ms": 4596,
+   "text": "One person or a few people should be"
+  },
+  {
+   "start_ms": 4596,
+   "end_ms": 7039,
+   "text": "One person or a few people should be bigger than the program."
+  },
+  {
+   "start_ms": 7039,
+   "end_ms": 7049,
+   "text": "bigger than the program."
+  },
+  {
+   "start_ms": 7049,
+   "end_ms": 9589,
+   "text": "bigger than the program. And the program should have been launched at the"
+  },
+  {
+   "start_ms": 9589,
+   "end_ms": 9599,
+   "text": "And the program should have been launched at the"
+  },
+  {
+   "start_ms": 9599,
+   "end_ms": 12203,
+   "text": "And the program should have been launched at the time; we all would have sat down"
+  },
+  {
+   "start_ms": 12203,
+   "end_ms": 12213,
+   "text": "time; we all would have sat down"
+  },
+  {
+   "start_ms": 12213,
+   "end_ms": 14881,
+   "text": "time; we all would have sat down to talk and created something magical"
+  },
+  {
+   "start_ms": 14881,
+   "end_ms": 14891,
+   "text": "to talk and created something magical"
+  },
+  {
+   "start_ms": 14891,
+   "end_ms": 18151,
+   "text": "to talk and created something magical and powerful that would still be relevant today."
+  },
+  {
+   "start_ms": 18151,
+   "end_ms": 18161,
+   "text": "and powerful that would still be relevant today."
+  },
+  {
+   "start_ms": 18161,
+   "end_ms": 20119,
+   "text": "and powerful that would still be relevant today. Rap would be much better. Hip hop"
+  },
+  {
+   "start_ms": 20119,
+   "end_ms": 20129,
+   "text": "Rap would be much better. Hip hop"
+  },
+  {
+   "start_ms": 20129,
+   "end_ms": 22524,
+   "text": "Rap would be much better. Hip hop would be much better today as a whole if"
+  },
+  {
+   "start_ms": 22524,
+   "end_ms": 22534,
+   "text": "would be much better today as a whole if"
+  },
+  {
+   "start_ms": 22534,
+   "end_ms": 25090,
+   "text": "would be much better today as a whole if those tapes had been released."
+  },
+  {
+   "start_ms": 25090,
+   "end_ms": 25100,
+   "text": "those tapes had been released."
+  },
+  {
+   "start_ms": 25100,
+   "end_ms": 27626,
+   "text": "those tapes had been released. Hey Suge, I understand what you're saying too"
+  },
+  {
+   "start_ms": 27626,
+   "end_ms": 27636,
+   "text": "Hey Suge, I understand what you're saying too"
+  },
+  {
+   "start_ms": 27636,
+   "end_ms": 30120,
+   "text": "Hey Suge, I understand what you're saying too . You say that if those tapes had"
+  },
+  {
+   "start_ms": 30120,
+   "end_ms": 30130,
+   "text": ". You say that if those tapes had"
+  },
+  {
+   "start_ms": 30130,
+   "end_ms": 32714,
+   "text": ". You say that if those tapes had come out 30 years ago, they would have started the"
+  },
+  {
+   "start_ms": 32714,
+   "end_ms": 32724,
+   "text": "come out 30 years ago, they would have started the"
+  },
+  {
+   "start_ms": 32724,
+   "end_ms": 35248,
+   "text": "come out 30 years ago, they would have started the dialogue while everyone was still here"
+  },
+  {
+   "start_ms": 35248,
+   "end_ms": 35258,
+   "text": "dialogue while everyone was still here"
+  },
+  {
+   "start_ms": 35258,
+   "end_ms": 38060,
+   "text": "dialogue while everyone was still here ."
+  },
+  {
+   "start_ms": 40631,
+   "end_ms": 40641,
+   "text": "Yes, if those tapes had been released and"
+  },
+  {
+   "start_ms": 40641,
+   "end_ms": 43405,
+   "text": "Yes, if those tapes had been released and they had known what we were planning and what"
+  },
+  {
+   "start_ms": 43405,
+   "end_ms": 43415,
+   "text": "they had known what we were planning and what"
+  },
+  {
+   "start_ms": 43415,
+   "end_ms": 45260,
+   "text": "they had known what we were planning and what Pac was saying."
+  },
+  {
+   "start_ms": 45260,
+   "end_ms": 45270,
+   "text": "Pac was saying."
+  },
+  {
+   "start_ms": 45270,
+   "end_ms": 47292,
+   "text": "Pac was saying. Making Death Row East, doing this,"
+  },
+  {
+   "start_ms": 47292,
+   "end_ms": 47302,
+   "text": "Making Death Row East, doing this,"
+  },
+  {
+   "start_ms": 47302,
+   "end_ms": 51330,
+   "text": "Making Death Row East, doing this, and you know, it's all about the community."
+  },
+  {
+   "start_ms": 53292,
+   "end_ms": 53302,
+   "text": "And therefore, it would have forced us to"
+  },
+  {
+   "start_ms": 53302,
+   "end_ms": 55800,
+   "text": "And therefore, it would have forced us to sit like men. Are"
+  },
+  {
+   "start_ms": 55800,
+   "end_ms": 55887,
+   "text": "sit like men. Are"
+  },
+  {
+   "start_ms": 57636,
+   "end_ms": 57646,
+   "text": "you saying you would have sat down with Biggie"
+  },
+  {
+   "start_ms": 57646,
+   "end_ms": 59950,
+   "text": "you saying you would have sat down with Biggie ?"
+  },
+  {
+   "start_ms": 61049,
+   "end_ms": 61059,
+   "text": "Of course."
+  },
+  {
+   "start_ms": 61059,
+   "end_ms": 63510,
+   "text": "Of course. I spoke with Biggie many times. Why"
+  },
+  {
+   "start_ms": 63510,
+   "end_ms": 63520,
+   "text": "I spoke with Biggie many times. Why"
+  },
+  {
+   "start_ms": 63520,
+   "end_ms": 64200,
+   "text": "I spoke with Biggie many times. Why not?"
+  },
+  {
+   "start_ms": 64200,
+   "end_ms": 64210,
+   "text": "not?"
+  },
+  {
+   "start_ms": 64210,
+   "end_ms": 66450,
+   "text": "not? Everyone seemed like, \"What"
+  },
+  {
+   "start_ms": 66450,
+   "end_ms": 66554,
+   "text": "Everyone seemed like, \"What"
+  },
+  {
+   "start_ms": 73371,
+   "end_ms": 73381,
+   "text": "I feel like I heard Puff start Bad"
+  },
+  {
+   "start_ms": 73381,
+   "end_ms": 74741,
+   "text": "I feel like I heard Puff start Bad Boy."
+  },
+  {
+   "start_ms": 74741,
+   "end_ms": 74751,
+   "text": "Boy."
+  },
+  {
+   "start_ms": 74751,
+   "end_ms": 76469,
+   "text": "Boy. Puff worked for Uptown."
+  },
+  {
+   "start_ms": 76469,
+   "end_ms": 76479,
+   "text": "Puff worked for Uptown."
+  },
+  {
+   "start_ms": 76479,
+   "end_ms": 78115,
+   "text": "Puff worked for Uptown. When he was preparing to start Bad Boy"
+  },
+  {
+   "start_ms": 78115,
+   "end_ms": 78125,
+   "text": "When he was preparing to start Bad Boy"
+  },
+  {
+   "start_ms": 78125,
+   "end_ms": 81169,
+   "text": "When he was preparing to start Bad Boy , he talked to me about it. I"
+  },
+  {
+   "start_ms": 81169,
+   "end_ms": 81179,
+   "text": ", he talked to me about it. I"
+  },
+  {
+   "start_ms": 81179,
+   "end_ms": 83790,
+   "text": ", he talked to me about it. I let him use all my things. I"
+  },
+  {
+   "start_ms": 83790,
+   "end_ms": 83800,
+   "text": "let him use all my things. I"
+  },
+  {
+   "start_ms": 83800,
+   "end_ms": 86256,
+   "text": "let him use all my things. I let him use things from The Chronic and"
+  },
+  {
+   "start_ms": 86256,
+   "end_ms": 86266,
+   "text": "let him use things from The Chronic and"
+  },
+  {
+   "start_ms": 86266,
+   "end_ms": 90080,
+   "text": "let him use things from The Chronic and Doggystyle without charging him a penny."
+  },
+  {
+   "start_ms": 90080,
+   "end_ms": 90090,
+   "text": "Doggystyle without charging him a penny."
+  },
+  {
+   "start_ms": 90090,
+   "end_ms": 92490,
+   "text": "Doggystyle without charging him a penny. I didn't pick up Puff from the airport."
+  },
+  {
+   "start_ms": 92490,
+   "end_ms": 92500,
+   "text": "I didn't pick up Puff from the airport."
+  },
+  {
+   "start_ms": 92500,
+   "end_ms": 93970,
+   "text": "I didn't pick up Puff from the airport. Do you know what I mean?"
+  },
+  {
+   "start_ms": 93970,
+   "end_ms": 93980,
+   "text": "Do you know what I mean?"
+  },
+  {
+   "start_ms": 93980,
+   "end_ms": 96349,
+   "text": "Do you know what I mean? So"
+  },
+  {
+   "start_ms": 96349,
+   "end_ms": 96359,
+   "text": "So"
+  },
+  {
+   "start_ms": 96359,
+   "end_ms": 98359,
+   "text": "So having a disagreement isn't the worst thing in the world"
+  },
+  {
+   "start_ms": 98359,
+   "end_ms": 98369,
+   "text": "having a disagreement isn't the worst thing in the world"
+  },
+  {
+   "start_ms": 98369,
+   "end_ms": 100260,
+   "text": "having a disagreement isn't the worst thing in the world ."
+  },
+  {
+   "start_ms": 100260,
+   "end_ms": 100270,
+   "text": "."
+  },
+  {
+   "start_ms": 100270,
+   "end_ms": 102335,
+   "text": ". But as strong men, we could have"
+  },
+  {
+   "start_ms": 102335,
+   "end_ms": 102345,
+   "text": "But as strong men, we could have"
+  },
+  {
+   "start_ms": 102345,
+   "end_ms": 104708,
+   "text": "But as strong men, we could have improved it for the entire"
+  },
+  {
+   "start_ms": 104708,
+   "end_ms": 104718,
+   "text": "improved it for the entire"
+  },
+  {
+   "start_ms": 104718,
+   "end_ms": 106629,
+   "text": "improved it for the entire hip hop community."
+  },
+  {
+   "start_ms": 106629,
+   "end_ms": 106639,
+   "text": "hip hop community."
+  },
+  {
+   "start_ms": 106639,
+   "end_ms": 108292,
+   "text": "hip hop community. For all of the United States."
+  },
+  {
+   "start_ms": 108292,
+   "end_ms": 108302,
+   "text": "For all of the United States."
+  },
+  {
+   "start_ms": 108302,
+   "end_ms": 110516,
+   "text": "For all of the United States. We were in...don't get me wrong. Yes"
+  },
+  {
+   "start_ms": 110516,
+   "end_ms": 110526,
+   "text": "We were in...don't get me wrong. Yes"
+  },
+  {
+   "start_ms": 110526,
+   "end_ms": 112213,
+   "text": "We were in...don't get me wrong. Yes , we're getting a little negative. What's"
+  },
+  {
+   "start_ms": 112213,
+   "end_ms": 112223,
+   "text": ", we're getting a little negative. What's"
+  },
+  {
+   "start_ms": 112223,
+   "end_ms": 113463,
+   "text": ", we're getting a little negative. What's wrong with that?"
+  },
+  {
+   "start_ms": 113463,
+   "end_ms": 113473,
+   "text": "wrong with that?"
+  },
+  {
+   "start_ms": 113473,
+   "end_ms": 114623,
+   "text": "wrong with that? But you have to go through the negative"
+  },
+  {
+   "start_ms": 114623,
+   "end_ms": 114633,
+   "text": "But you have to go through the negative"
+  },
+  {
+   "start_ms": 114633,
+   "end_ms": 115920,
+   "text": "But you have to go through the negative to get to the positive."
+  },
+  {
+   "start_ms": 115920,
+   "end_ms": 115930,
+   "text": "to get to the positive."
+  },
+  {
+   "start_ms": 115930,
+   "end_ms": 119236,
+   "text": "to get to the positive. You need rain to appreciate the"
+  },
+  {
+   "start_ms": 119236,
+   "end_ms": 119246,
+   "text": "You need rain to appreciate the"
+  },
+  {
+   "start_ms": 119246,
+   "end_ms": 121570,
+   "text": "You need rain to appreciate the sun."
+  }
+ ],
+ "cue_count": 92
+}

@@ -396,7 +396,11 @@ type VideoFrameStrokeSpec struct {
 // VideoClipEffectSpec selects a bounded native Chronon effect for the clip
 // composite. Its shared kernel validator is also used by cliprender planning.
 type VideoClipEffectSpec struct {
-	Type       string  `json:"type" yaml:"type"`
+	Type string `json:"type" yaml:"type"`
+	// Preset is a closed, perceptibility-tested scanline look
+	// (crt_subtle/crt_visible/crt_strong). It is mutually exclusive with
+	// explicit amount/wavelength and is expanded during normalization.
+	Preset     string  `json:"preset,omitempty" yaml:"preset,omitempty"`
 	Amount     float64 `json:"amount,omitempty" yaml:"amount,omitempty"`
 	Radius     float64 `json:"radius,omitempty" yaml:"radius,omitempty"`
 	Softness   float64 `json:"softness,omitempty" yaml:"softness,omitempty"`

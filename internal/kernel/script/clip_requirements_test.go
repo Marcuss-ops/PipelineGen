@@ -3,6 +3,8 @@ package script
 import (
 	"reflect"
 	"testing"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
 // TestCollectClipRequirementsMergesBindings pins the rule the CLI and the
@@ -63,5 +65,77 @@ func TestCollectClipRequirementsDedupesWhitespace(t *testing.T) {
 func TestCollectClipRequirementsNilEnvelope(t *testing.T) {
 	if got := CollectClipRequirements(nil); got != nil {
 		t.Fatalf("requirements = %+v, want nil", got)
+	}
+}
+
+// TestClipRequirementCarriesSubtitleLanguages pins the language set the HTTP
+// preflight probes: output.languages is deduplicated, and an item without an
+// explicit list falls back to its own language (ticket 16, P0-4).
+func TestClipRequirementCarriesSubtitleLanguages(t *testing.T) {
+	env := &GenerationEnvelopeV2{
+		Items: []GenerationItemV2{
+			{
+				Language: "it",
+				Output: OutputSpec{
+					Languages: []string{" it ", "en", "it"},
+					Render:    VideoRenderSpec{Subtitles: &VideoSubtitlesSpec{Enabled: true}},
+				},
+				ScriptParams: ScriptSpec{Segments: []ScriptSegment{
+					{ID: "s1", ClipIDs: []string{"clip-a"}},
+				}},
+			},
+			{
+				Language: "fr",
+				ScriptParams: ScriptSpec{Segments: []ScriptSegment{
+					{ID: "s2", ClipIDs: []string{"clip-a"}},
+				}},
+			},
+		},
+	}
+	got := CollectClipRequirements(env)
+	if len(got) != 1 {
+		t.Fatalf("requirements = %+v, want one clip", got)
+	}
+	if !reflect.DeepEqual(got[0].SubtitleLanguages, []string{"it", "en", "fr"}) {
+		t.Fatalf("languages = %v, want [it en fr]", got[0].SubtitleLanguages)
+	}
+}
+
+// TestClipRequirementSubtitlesDisabledCarriesNoLanguages keeps a muted render
+// from probing a language it will never burn.
+func TestClipRequirementSubtitlesDisabledCarriesNoLanguages(t *testing.T) {
+	env := &GenerationEnvelopeV2{Items: []GenerationItemV2{{
+		Language: "it",
+		Output: OutputSpec{
+			Languages: []string{"it"},
+			Render:    VideoRenderSpec{Subtitles: &VideoSubtitlesSpec{Enabled: false}},
+		},
+		ScriptParams: ScriptSpec{Segments: []ScriptSegment{{ID: "s1", ClipIDs: []string{"clip-a"}}}},
+	}}}
+	got := CollectClipRequirements(env)
+	if len(got) != 1 || len(got[0].SubtitleLanguages) != 0 {
+		t.Fatalf("requirements = %+v, want no subtitle languages", got)
+	}
+}
+
+// TestClipRequirementPairsWindowStartWithLongestDuration forbids mixing the
+// longest duration with another binding's offset: the pair must describe one
+// real window.
+func TestClipRequirementPairsWindowStartWithLongestDuration(t *testing.T) {
+	env := &GenerationEnvelopeV2{Items: []GenerationItemV2{{
+		Language: "it",
+		ScriptParams: ScriptSpec{Segments: []ScriptSegment{
+			{ID: "beat", ClipIDs: []string{"clip-a"}, DurationMS: 14_000, TargetWords: 40},
+		}},
+		MediaPlan: media.MediaPlanSpec{Intro: &media.VisualSlotPlan{Clips: []media.VisualClip{
+			{AssetID: "clip-a", StartMs: 390_000, DurationMs: 58_000},
+		}}},
+	}}}
+	got := CollectClipRequirements(env)
+	if len(got) != 1 {
+		t.Fatalf("requirements = %+v, want one clip", got)
+	}
+	if got[0].StartMS != 390_000 || got[0].DurationMS != 58_000 {
+		t.Fatalf("window = %d+%d, want start 390000 duration 58000", got[0].StartMS, got[0].DurationMS)
 	}
 }

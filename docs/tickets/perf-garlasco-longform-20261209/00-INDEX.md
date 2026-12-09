@@ -107,3 +107,8 @@ lane_wait p50 <30% quando i job superano le lane, allowlist avcC (pacchetto
 pronto e testato: [02-AVCC-RICERTIFICATION-PACKAGE.md](02-AVCC-RICERTIFICATION-PACKAGE.md);
 resta la prova end-to-end sul Master) e A/B `effects`/`grid` (richiede render
 overlay).
+
+**Vedi anche:** [ticket 16 dell'incidente 2026-12-09](../incident-2026-12-09/16-run-bruciate-20261209-analisi-e-rimedi.md)
+— analisi delle 17 run `script.generate` della sessione Saviano/Garlasco
+(14 fallite, >3h20m sprecate) con il rimedio passo-passo dei difetti di
+preflight, word-count, copertura visuale, concorrenza longform e tooling.

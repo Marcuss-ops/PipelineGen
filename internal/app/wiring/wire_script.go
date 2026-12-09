@@ -8,6 +8,7 @@ import (
 	"os"
 	"strings"
 
+	mediasub "github.com/Marcuss-ops/PipelineGen/internal/app/modules/media"
 	scriptwiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/script"
 	vidrushwiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/vidrush"
 	vowiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/voiceover"
@@ -256,6 +257,7 @@ type scriptFlowRuntime struct {
 	submissionSvc         *opsapp.Service
 	clipsSearcher         scriptapi.ClipSearcher
 	preflightAssets       scriptapi.AssetPreflightReader
+	preflightSubtitles    scriptgen.ClipSubtitleProber
 	preflightStock        scriptapi.StockPreflightReader
 	preflightStockFolders scriptapi.StockFolderPreflightReader
 	preflightPublishing   scriptapi.PublishingTargetPreflightReader
@@ -278,6 +280,14 @@ func buildScriptFlowRuntime(cfg *config.Config, root *ComposeRoot, log *zap.Logg
 	var preflightAssets scriptapi.AssetPreflightReader
 	if root.MediaPostgres != nil {
 		preflightAssets = scriptpreflight.NewScriptAssetPreflightGate(pgmedia.NewOperatorInventoryReader(root.MediaPostgres, log))
+	}
+	// The subtitle gate is the SAME prober the media runner receives: counting
+	// text_tracks rows let a READY-but-brief transcript pass the endpoint and
+	// fail the render 25 minutes later (ticket 16, P0-4). A missing text-track
+	// repository leaves it nil, and the route answers unverified instead of ok.
+	var preflightSubtitles scriptgen.ClipSubtitleProber
+	if root.Repos != nil && root.Repos.TextTrackRepo != nil {
+		preflightSubtitles = mediasub.NewClipSubtitleProber(root.Repos.TextTrackRepo)
 	}
 
 	// CS27-06: the stock sources a body binds are part of the same Stage 0
@@ -409,6 +419,7 @@ func buildScriptFlowRuntime(cfg *config.Config, root *ComposeRoot, log *zap.Logg
 		submissionSvc:         submissionSvc,
 		clipsSearcher:         clipsSearcher,
 		preflightAssets:       preflightAssets,
+		preflightSubtitles:    preflightSubtitles,
 		preflightStock:        preflightStock,
 		preflightStockFolders: preflightStockFolders,
 		preflightPublishing:   preflightPublishing,
@@ -443,6 +454,7 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 	submissionSvc := runtime.submissionSvc
 	clipsSearcher := runtime.clipsSearcher
 	preflightAssets := runtime.preflightAssets
+	preflightSubtitles := runtime.preflightSubtitles
 	preflightStock := runtime.preflightStock
 	preflightStockFolders := runtime.preflightStockFolders
 	preflightPublishing := runtime.preflightPublishing
@@ -473,6 +485,7 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 		ClipsSearcher: clipsSearcher,
 		Preflight: scriptapi.PreflightDeps{
 			Assets:       preflightAssets,
+			Subtitles:    preflightSubtitles,
 			Stock:        preflightStock,
 			Folders:      preflightStockFolders,
 			Publishing:   preflightPublishing,

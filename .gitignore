@@ -464,6 +464,12 @@ ops/jobs/*/drive_upload/
 # stay tracked so a batch remains reproducible.
 ops/jobs/*/cache/
 
+# Scraped YouTube pages (2026-12-09): machine output, not a job definition.
+# The page embeds public INNERTUBE keys that the secret audit flags as
+# generic-api-key (108 findings on tupac_youtube_20261209/page.html); the
+# reproducible inputs are ids.txt, jobs.tsv and the payloads.
+ops/jobs/*/page.html
+
 # Root-level build outputs (2026-12-03): `go build ./cmd/payloadlint` and
 # `go build ./cmd/verbatimcheck` drop ~29 MB and ~27 MB ELF binaries at the repo
 # root; both tools are run with `go run ./cmd/...`, so the binaries stay local.

@@ -287,6 +287,10 @@ func BuildAIBundle(ctx context.Context, cfg *config.Config, dbs *Databases, log 
 		cfg.Scripts.TotalWordsTolerancePercent,
 		cfg.Scripts.MaxSegmentRegenerationAttempts,
 	)
+	engine.ConfigureSegmentSoftFloorMax(cfg.Scripts.SegmentSoftFloorMax)
+	// Per-segment reuse uses the same exact-output store as the whole-script
+	// memory gate; one table, one TTL, one sweep.
+	engine.SetSegmentCache(memGate)
 
 	// PR-PY-CLIPS-CORRETTE-TRADOTTE Fase 5 (July 2026): the
 	// WhisperTranscriber adapter is the SOLE canonical concrete

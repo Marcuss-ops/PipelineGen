@@ -79,6 +79,10 @@ type Handler struct {
 	// Idempotency is the reusable Gin idempotency middleware applied
 	// to POST /clips/render. nil disables (test fixtures).
 	Idempotency gin.HandlerFunc
+
+	// destinationFolderWired is true only when the worker can create the Drive
+	// subfolder. False in delivery_mode=object_store (ticket 16, P1-5).
+	destinationFolderWired bool
 }
 
 // NewHandler constructs the thin handler. jobsSvc is mandatory.
@@ -87,6 +91,30 @@ func NewHandler(jobsSvc job.Service, log *zap.Logger) *Handler {
 		log = zap.NewNop()
 	}
 	return &Handler{jobsSvc: jobsSvc, log: log}
+}
+
+// WithDestinationFolderResolverWired records whether the worker can create a
+// Drive destination subfolder. When false, a request that declares one is
+// refused at the edge instead of being accepted and killed in the worker.
+func (h *Handler) WithDestinationFolderResolverWired(wired bool) *Handler {
+	if h != nil {
+		h.destinationFolderWired = wired
+	}
+	return h
+}
+
+// validateDestination refuses destination.subfolder_name when no Drive folder
+// resolver is wired (object_store delivery). It runs before normalization and
+// before any job is created.
+func (h *Handler) validateDestination(req *RenderRequest) error {
+	if req == nil || req.Destination == nil {
+		return nil
+	}
+	name := strings.TrimSpace(req.Destination.SubfolderName)
+	if name == "" || h.destinationFolderWired {
+		return nil
+	}
+	return fmt.Errorf("destination.subfolder_name=%q is not supported in delivery_mode=object_store: Drive folder creation is disabled; omit subfolder_name or set jobs.clip_render_delivery_mode=drive", name)
 }
 
 // WithRenderCache attaches the deterministic render cache for the
@@ -142,6 +170,14 @@ func (h *Handler) Render(c *gin.Context) {
 	// document fails at the transport instead of pinning a Master worker.
 	req, ok := decodeStrictBody[RenderRequest](c, MaxClipRenderRequestBytes, "request")
 	if !ok {
+		return
+	}
+	if err := h.validateDestination(&req); err != nil {
+		c.JSON(http.StatusBadRequest, renderResponse{
+			Status:    StatusError,
+			Error:     err.Error(),
+			ErrorCode: ErrCodeInvalidPayload,
+		})
 		return
 	}
 

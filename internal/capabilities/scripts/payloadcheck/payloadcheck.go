@@ -83,6 +83,10 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		out = append(out, subtitleFontErrors(item, ref)...)
 		out = append(out, mediaModeImageErrors(item, ref)...)
 	}
+	// The builder's clip-only fallback requires an artifact this payload never
+	// asked anyone to produce; refuse it before TTS/render instead of after 25
+	// minutes in PUBLISHING_DOCUMENTS (ticket 16, P0-3).
+	out = append(out, sceneVisualSourceErrors(env)...)
 	out = append(out, finalJobStockDiversityErrors(env)...)
 	out = append(out, finalJobPhraseOnlyAmbiguityErrors(env)...)
 	return out
@@ -97,6 +101,7 @@ func SubmissionWarnings(env *scriptpkg.GenerationEnvelopeV2) []string {
 		blocked[finding] = struct{}{}
 	}
 	var out []string
+	out = append(out, sceneVisualSourceWarnings(env)...)
 	for _, warning := range SemanticWarnings(env) {
 		if _, ok := blocked[warning]; ok {
 			continue
@@ -147,6 +152,26 @@ func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefr
 	out = append(out, segmentBudgetWarnings(ref, item.Model, item.ScriptParams.Segments, item.ScriptParams.SourceTextVerbatim, item.ScriptParams.AutoBeats)...)
 	out = append(out, durationContractWarnings(ref, item.ScriptParams)...)
 	out = append(out, mediaModeImageWarnings(ref, item)...)
+	out = append(out, effectPerceptibilityWarnings(ref, item)...)
+	return out
+}
+
+// effectPerceptibilityWarnings surfaces scanline combinations that are inside
+// the contract but invisible at 1080p. It is the check whose absence shipped a
+// 35-minute video with no visible scanlines (ticket 16, P2-7).
+func effectPerceptibilityWarnings(ref string, item *scriptpkg.GenerationItemV2) []string {
+	var out []string
+	for _, effect := range item.Output.Render.Effects {
+		effective := effect
+		if strings.TrimSpace(effect.Preset) != "" {
+			if expanded, err := scriptpkg.ExpandEffectPreset(effect); err == nil {
+				effective = expanded
+			}
+		}
+		for _, warning := range scriptpkg.EffectPerceptibilityWarnings(effective) {
+			out = append(out, ref+": "+warning)
+		}
+	}
 	return out
 }
 

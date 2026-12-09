@@ -1,0 +1,130 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=Lavj5n6flPw",
+  "title": "Spice 1: Tupac Told Me What He Heard Lil Cease Say | Cam Capone News",
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:12",
+      "end": "01:12",
+      "topic": "Hit 'Em Up in auto: era tutto vero",
+      "vector_description": "Spice 1 Tupac Hit Em Up auto primo ascolto Faith Evans tradimento Bad Boy Biggie testo vero rabbia vendetta Outlawz",
+      "summary": "Spice 1 racconta di aver ascoltato Hit 'Em Up in auto con Tupac: ogni parola era vera, compresa la parte su Faith Evans."
+    },
+    {
+      "clip_id": 2,
+      "start": "01:06",
+      "end": "02:06",
+      "topic": "Non un mixtape: un singolo",
+      "vector_description": "Hit Em Up album singolo hit radio mixtape underground Tupac rabbia Spice 1 decisione marketing Death Row",
+      "summary": "Spice 1 pensava che Hit 'Em Up sarebbe uscita underground, invece Tupac voleva farne un singolo da classifica: capì quanto fosse furioso."
+    },
+    {
+      "clip_id": 3,
+      "start": "02:08",
+      "end": "03:08",
+      "topic": "La frase di Lil Cease",
+      "vector_description": "Lil Cease Biggie Puffy sparatoria Quad Studios frase rivelatrice rapina omicidio Tupac Spice 1 ospedale",
+      "summary": "Tupac gli confidò di aver sentito Lil Cease dire «pensavo avessero detto che non avrebbero fatto nulla», la frase che cambiò tutto."
+    },
+    {
+      "clip_id": 4,
+      "start": "03:08",
+      "end": "04:08",
+      "topic": "Spice 1 evita Lil Cease al club",
+      "vector_description": "Spice 1 Lil Cease club Allen Iverson Black Rob tensione rifiuto confronto Tupac tradimento New York",
+      "summary": "Al club, con Allen Iverson e Black Rob presenti, Spice 1 rifiutò di parlare con Lil Cease perché era troppo arrabbiato per quella frase."
+    },
+    {
+      "clip_id": 5,
+      "start": "04:08",
+      "end": "05:08",
+      "topic": "Doveva essere una rapina, non una sparatoria",
+      "vector_description": "Quad Studios rapina sparatoria cinque colpi Tupac ascensore sangue sigaretta recitazione gangster Biggie Puffy",
+      "summary": "Spice 1 spiega che Tupac non doveva essere ucciso, solo rapinato: la sparatoria fu un'escalation, e Tupac si comportò da gangster anche ferito."
+    },
+    {
+      "clip_id": 6,
+      "start": "05:08",
+      "end": "06:08",
+      "topic": "L'esclusiva tenuta per anni",
+      "vector_description": "Spice 1 intervista esclusiva segreto Lil Cease Tupac frase rivelazione Cam Capone News verità taciuta",
+      "summary": "Spice 1 dice di aver tenuto questo segreto per anni e di raccontarlo ora per la prima volta."
+    }
+  ],
+  "hooks": [
+    {
+      "clip_id": "h1",
+      "start": "00:20",
+      "end": "00:34",
+      "topic": "Mi fece sentire la canzone in auto",
+      "vector_description": "Spice 1 Tupac auto Hit Em Up primo ascolto Faith Evans",
+      "summary": "Tupac gli fece ascoltare Hit 'Em Up in macchina, prima che uscisse."
+    },
+    {
+      "clip_id": "h2",
+      "start": "01:20",
+      "end": "01:34",
+      "topic": "Non un mixtape, un singolo",
+      "vector_description": "Hit Em Up singolo album radio Tupac rabbia marketing",
+      "summary": "Tupac voleva che Hit 'Em Up fosse un singolo, non un mixtape."
+    },
+    {
+      "clip_id": "h3",
+      "start": "02:39",
+      "end": "02:53",
+      "topic": "Sentì Lil Cease dire quella frase",
+      "vector_description": "Lil Cease frase sparatoria Tupac rapina Biggie Puffy rivelazione",
+      "summary": "La frase di Lil Cease che Tupac sentì e non dimenticò mai."
+    },
+    {
+      "clip_id": "h4",
+      "start": "05:20",
+      "end": "05:34",
+      "topic": "Non dovevano sparargli",
+      "vector_description": "rapina sparatoria Quad Studios Tupac cinque colpi escalation",
+      "summary": "Doveva essere una rapina: sparargli fu un'altra cosa."
+    },
+    {
+      "clip_id": "h5",
+      "start": "05:47",
+      "end": "06:01",
+      "topic": "L'ho tenuto segreto per anni",
+      "vector_description": "Spice 1 segreto anni esclusiva Tupac Lil Cease intervista",
+      "summary": "Spice 1 racconta per la prima volta un segreto custodito per anni."
+    }
+  ],
+  "microclips": [
+    {
+      "clip_id": "m1",
+      "start": "00:45",
+      "end": "00:59",
+      "topic": "Quella canzone era tutta vera",
+      "vector_description": "Hit Em Up testo vero Faith Evans Tupac Spice 1 tradimento",
+      "summary": "«Quella canzone era tutta vera»: nessuna frase inventata."
+    },
+    {
+      "clip_id": "m2",
+      "start": "01:45",
+      "end": "01:59",
+      "topic": "Capii che era furioso",
+      "vector_description": "Tupac rabbia Hit Em Up singolo Spice 1 consapevolezza",
+      "summary": "Fu il tono di Tupac a fargli capire quanto fosse furioso."
+    },
+    {
+      "clip_id": "m3",
+      "start": "03:30",
+      "end": "03:44",
+      "topic": "Non volevo parlargli",
+      "vector_description": "Spice 1 Lil Cease club rifiuto rabbia Allen Iverson Black Rob",
+      "summary": "Al club non volle nemmeno avvicinare Lil Cease."
+    },
+    {
+      "clip_id": "m4",
+      "start": "04:25",
+      "end": "04:39",
+      "topic": "Volevano solo rapinarlo",
+      "vector_description": "Quad Studios rapina Tupac sparatoria cinque colpi intenzione",
+      "summary": "L'intenzione era rapinarlo, non ucciderlo."
+    }
+  ]
+}

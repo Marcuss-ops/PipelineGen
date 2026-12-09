@@ -21,6 +21,7 @@ type clipEffectField struct {
 }
 
 var clipEffectFields = []clipEffectField{
+	{"preset", func(e VideoClipEffectSpec) bool { return strings.TrimSpace(e.Preset) != "" }},
 	{"amount", func(e VideoClipEffectSpec) bool { return e.Amount != 0 }},
 	{"radius", func(e VideoClipEffectSpec) bool { return e.Radius != 0 }},
 	{"softness", func(e VideoClipEffectSpec) bool { return e.Softness != 0 }},
@@ -89,7 +90,7 @@ var clipEffectSpecs = map[string]clipEffectSpec{
 	"glitch": requiring(newVideoClipEffectSpec([]string{"amount", "seed"},
 		clipEffectCheck{"amount", "in [0,1]", func(e VideoClipEffectSpec) bool { return inRange(e.Amount, 0, 1) }},
 	), "amount"),
-	"scanlines": requiring(newVideoClipEffectSpec([]string{"amount", "wavelength"},
+	"scanlines": requiring(newVideoClipEffectSpec([]string{"preset", "amount", "wavelength"},
 		clipEffectCheck{"amount", "in [0,0.25]", func(e VideoClipEffectSpec) bool { return inRange(e.Amount, 0, .25) }},
 		clipEffectCheck{"wavelength", "in [0.002,1]", func(e VideoClipEffectSpec) bool { return inRange(e.Wavelength, .002, 1) }},
 	), "amount", "wavelength"),
@@ -235,18 +236,30 @@ func ValidateVideoClipEffects(effects []VideoClipEffectSpec, grid *VideoClipGrid
 		if !supported {
 			return fmt.Errorf("effects[%d].type %q is unsupported", i, e.Type)
 		}
+		// Presets are validated and expanded BEFORE the numeric checks: a
+		// preset supplies amount/wavelength, so the required-field gate must
+		// see the expanded values. Preset + explicit fields is an error, not a
+		// silent precedence rule.
+		effective := e
+		if strings.TrimSpace(e.Preset) != "" {
+			expanded, expandErr := ExpandEffectPreset(e)
+			if expandErr != nil {
+				return fmt.Errorf("effects[%d]: %w", i, expandErr)
+			}
+			effective = expanded
+		}
 		// A declared effect whose defining parameter is missing renders as a
 		// silent no-op (the wire default is zero), so it is rejected here
 		// rather than shipped as a look that draws nothing.
 		for _, name := range spec.required {
-			if !fieldSupplied(e, name) {
+			if !fieldSupplied(effective, name) {
 				return bad(name, "supplied (effect \""+e.Type+"\" needs it to be visible)")
 			}
 		}
 		for _, group := range spec.requiredAny {
 			oneSupplied := false
 			for _, name := range group {
-				if fieldSupplied(e, name) {
+				if fieldSupplied(effective, name) {
 					oneSupplied = true
 					break
 				}
@@ -256,7 +269,7 @@ func ValidateVideoClipEffects(effects []VideoClipEffectSpec, grid *VideoClipGrid
 			}
 		}
 		for _, check := range spec.checks {
-			if !check.ok(e) {
+			if !check.ok(effective) {
 				return bad(check.name, check.bounds)
 			}
 		}

@@ -31,6 +31,14 @@ type ClipRequirement struct {
 	// never the catalog duration: the preflight compares the two so a clip cut
 	// for 52,01 s is rejected before a render uses it as 53,01 s.
 	DurationMS int64
+	// StartMS is the clip-local source offset of the longest declared window.
+	// It pairs with DurationMS: a window is "start_ms > 0 + duration_ms" (an
+	// explicit trim) or "start_ms == 0 + duration_ms" (a full-clip window).
+	StartMS int64
+	// SubtitleLanguages lists the languages the run will render subtitles in.
+	// The subtitle preflight probes each one: a clip whose only usable track is
+	// "en" cannot be rendered in "it" just because the payload declares it.
+	SubtitleLanguages []string
 }
 
 // CollectClipRequirements walks every place an envelope binds media and
@@ -53,7 +61,7 @@ func CollectClipRequirements(env *GenerationEnvelopeV2) []ClipRequirement {
 	byID := make(map[string]*ClipRequirement)
 	order := make([]string, 0, len(env.Items))
 
-	add := func(clipID string, needSpeech bool, sceneID string, durationMS int64) {
+	add := func(clipID string, needSpeech bool, sceneID string, startMS, durationMS int64, languages []string) {
 		clipID = strings.TrimSpace(clipID)
 		if clipID == "" {
 			return
@@ -71,8 +79,19 @@ func CollectClipRequirements(env *GenerationEnvelopeV2) []ClipRequirement {
 		}
 		// The clip must satisfy every window that binds it, so the longest
 		// declared duration is the one worth comparing against the catalog.
+		// StartMS follows the winning window instead of being aggregated
+		// separately: mixing the longest duration with another binding's
+		// offset would describe a window no scene asked for.
 		if durationMS > req.DurationMS {
 			req.DurationMS = durationMS
+			req.StartMS = startMS
+		}
+		for _, language := range languages {
+			language = strings.TrimSpace(language)
+			if language == "" || containsString(req.SubtitleLanguages, language) {
+				continue
+			}
+			req.SubtitleLanguages = append(req.SubtitleLanguages, language)
 		}
 		sceneID = strings.TrimSpace(sceneID)
 		if sceneID == "" {
@@ -88,12 +107,15 @@ func CollectClipRequirements(env *GenerationEnvelopeV2) []ClipRequirement {
 
 	for i := range env.Items {
 		item := &env.Items[i]
+		languages := itemSubtitleLanguages(item)
 		for _, clipID := range item.Source.ClipIDs {
-			add(clipID, true, "", 0)
+			add(clipID, true, "", 0, 0, languages)
 		}
 		for _, segment := range item.ScriptParams.Segments {
 			for _, clipID := range segment.ClipIDs {
-				add(clipID, !segment.NoVoiceover, segment.ID, segment.DurationMS)
+				// A segment declares a render length, not a source offset: the
+				// window starts at the clip head.
+				add(clipID, !segment.NoVoiceover, segment.ID, 0, segment.DurationMS, languages)
 			}
 		}
 		for _, section := range []*FixedSection{item.Intro, item.Outro} {
@@ -101,17 +123,17 @@ func CollectClipRequirements(env *GenerationEnvelopeV2) []ClipRequirement {
 				continue
 			}
 			for _, clipID := range section.ClipIDs {
-				add(clipID, false, "", 0)
+				add(clipID, false, "", 0, 0, languages)
 			}
 		}
 		if intro := item.MediaPlan.Intro; intro != nil {
 			for _, clip := range intro.Clips {
-				add(clip.AssetID, false, "intro", clip.DurationMs)
+				add(clip.AssetID, false, "intro", clip.StartMs, clip.DurationMs, languages)
 			}
 		}
 		for _, post := range item.MediaPlan.PostSegments {
 			for _, clip := range post.Clips {
-				add(clip.AssetID, false, post.SegmentID, clip.DurationMs)
+				add(clip.AssetID, false, post.SegmentID, clip.StartMs, clip.DurationMs, languages)
 			}
 		}
 		for _, assignment := range item.MediaPlan.Assignments {
@@ -123,7 +145,8 @@ func CollectClipRequirements(env *GenerationEnvelopeV2) []ClipRequirement {
 			if clipID == "" {
 				clipID = strings.TrimSpace(assignment.Asset.AssetID)
 			}
-			add(clipID, false, assignment.SegmentID, max(assignment.Asset.EndMs-assignment.Asset.StartMs, 0))
+			add(clipID, false, assignment.SegmentID, assignment.Asset.StartMs,
+				max(assignment.Asset.EndMs-assignment.Asset.StartMs, 0), languages)
 		}
 	}
 
@@ -132,4 +155,42 @@ func CollectClipRequirements(env *GenerationEnvelopeV2) []ClipRequirement {
 		out = append(out, *byID[id])
 	}
 	return out
+}
+
+// itemSubtitleLanguages is the set of languages whose subtitles this item will
+// render. output.render.subtitles == nil means the render keeps its default
+// subtitle lane, so the item language is the one to probe; an explicit
+// subtitles block only counts when enabled. The item language is the fallback
+// for a subtitled render that does not list output.languages explicitly.
+func itemSubtitleLanguages(item *GenerationItemV2) []string {
+	if item == nil {
+		return nil
+	}
+	subtitlesActive := item.Output.Render.Subtitles == nil || item.Output.Render.Subtitles.Enabled
+	if !subtitlesActive {
+		return nil
+	}
+	out := make([]string, 0, len(item.Output.Languages)+1)
+	for _, language := range item.Output.Languages {
+		language = strings.TrimSpace(language)
+		if language == "" || containsString(out, language) {
+			continue
+		}
+		out = append(out, language)
+	}
+	if len(out) == 0 {
+		if language := strings.TrimSpace(item.Language); language != "" {
+			out = append(out, language)
+		}
+	}
+	return out
+}
+
+func containsString(values []string, target string) bool {
+	for _, value := range values {
+		if value == target {
+			return true
+		}
+	}
+	return false
 }

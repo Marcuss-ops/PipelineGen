@@ -176,6 +176,7 @@ func TestGenerateSegment_RejectsCorruptBriefBeforeInference(t *testing.T) {
 		time.Now(),
 		segmentValidationSettings{segmentTolerancePercent: 10, totalTolerancePercent: 10},
 		nil,
+		newSoftFloorLedger(2),
 		func(context.Context, scriptports.TextGenerationRequest) (*scriptports.GenerationResult, error) {
 			calls++
 			return &scriptports.GenerationResult{Script: "non dovrebbe accadere"}, nil

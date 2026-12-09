@@ -232,6 +232,11 @@ type PreflightDeps struct {
 	// ClipSemantic compares an intro/coda clip with the episode theme.
 	// nil keeps the gate mounted and reports its clips as unmeasured.
 	ClipSemantic ClipSemanticReader
+	// Subtitles probes the canonical clip-subtitle predicate (cue usability,
+	// source authority and cue coverage in the declared window). It must be the
+	// same implementation the media runner uses; nil reports subtitled clips as
+	// unverified instead of counting text_tracks rows.
+	Subtitles scriptgen.ClipSubtitleProber
 }
 
 // assetPreflightCheck is the per-clip JSON verdict.
@@ -371,6 +376,17 @@ func (h *HandlerGenerate) SetAssetPreflight(reader AssetPreflightReader) {
 		return
 	}
 	h.preflightAssets = reader
+}
+
+// SetSubtitlePreflight wires the canonical clip-subtitle predicate used by
+// POST /preflight. It is the same prober the media runner receives, so the two
+// gates cannot disagree about a READY-but-unusable transcript (ticket 16,
+// P0-4). A nil prober is reported as unverified, never as a pass.
+func (h *HandlerGenerate) SetSubtitlePreflight(prober scriptgen.ClipSubtitleProber) {
+	if h == nil {
+		return
+	}
+	h.preflightSubtitles = prober
 }
 
 // SetStockPreflight wires the media-registry reader (and, when available, the
@@ -750,8 +766,11 @@ func validateEditorialClips(label, section string, clips []mediadomain.VisualCli
 		return fmt.Errorf("%s: %s: POST_SEGMENT_EMPTY/INTRO_CLIP_UNRESOLVED: nessuna clip dichiarata", label, section)
 	}
 	for i, clip := range clips {
-		if strings.TrimSpace(clip.AssetID) == "" || clip.DurationMs <= 0 || clip.StartMs < 0 {
-			return fmt.Errorf("%s: %s[%d]: asset_id, duration_ms positivo e start_ms non negativo sono obbligatori", label, section, i)
+		// duration_ms == 0 is the "whole clip" spelling (ticket 16, P0-2): the
+		// catalog duration fills the window. A NEGATIVE duration is still a
+		// malformed payload.
+		if strings.TrimSpace(clip.AssetID) == "" || clip.DurationMs < 0 || clip.StartMs < 0 {
+			return fmt.Errorf("%s: %s[%d]: asset_id, duration_ms >= 0 e start_ms non negativo sono obbligatori", label, section, i)
 		}
 	}
 	return nil
@@ -892,6 +911,7 @@ func (h *HandlerGenerate) collectPreflightAssets(ctx context.Context, reqs []scr
 			"asset: catalogo non collegato a questa istanza — %d clip(s) non verificati", len(reqs)))
 	default:
 		report.Assets = h.checkPreflightAssets(ctx, reqs)
+		h.collectPreflightSubtitles(ctx, reqs, report.Assets, report)
 		for _, check := range report.Assets {
 			if check.OK {
 				continue
@@ -901,6 +921,57 @@ func (h *HandlerGenerate) collectPreflightAssets(ctx context.Context, reqs []scr
 				where += " (" + strings.Join(check.Scenes, ", ") + ")"
 			}
 			report.Errors = append(report.Errors, "asset "+where+": "+strings.Join(check.Problems, "; "))
+		}
+	}
+}
+
+// collectPreflightSubtitles runs the canonical clip-subtitle predicate for
+// every speech-bearing requirement. It replaces the former `TextTracks == 0`
+// count: a READY track with prompt-like text (or with all of its cues outside
+// the rendered window) is a "1" for a row count and a render failure for the
+// runner, which is exactly the 25-minute false green ticket 16 records.
+//
+// The verdict is attached to the same asset check the catalog produced, so a
+// clip never appears both green and broken in one report.
+func (h *HandlerGenerate) collectPreflightSubtitles(ctx context.Context, reqs []scriptpkg.ClipRequirement, checks []assetPreflightCheck, report *preflightReport) {
+	if h == nil || report == nil {
+		return
+	}
+	for i := range reqs {
+		req := reqs[i]
+		if !req.NeedSpeech {
+			continue
+		}
+		if h.preflightSubtitles == nil {
+			report.Unverified = true
+			report.Warnings = append(report.Warnings, fmt.Sprintf(
+				"asset %s: SUBTITLE_PREFLIGHT_UNWIRED: prober sottotitoli non collegato — usabilità delle tracce non verificata per le lingue %s",
+				req.ClipID, strings.Join(req.SubtitleLanguages, ", ")))
+			continue
+		}
+		languages := req.SubtitleLanguages
+		if len(languages) == 0 {
+			report.Warnings = append(report.Warnings, fmt.Sprintf(
+				"asset %s: SUBTITLE_LANGUAGE_UNKNOWN: nessuna lingua dichiarata per un render con sottotitoli; il prober non può scegliere la traccia",
+				req.ClipID))
+			continue
+		}
+		for _, language := range languages {
+			var err error
+			if windowed, ok := h.preflightSubtitles.(scriptgen.ClipWindowSubtitleProber); ok && req.DurationMS > 0 {
+				err = windowed.ProbeClipSubtitleWindow(ctx, req.ClipID, language, req.StartMS, req.StartMS+req.DurationMS)
+			} else {
+				err = h.preflightSubtitles.ProbeClipSubtitle(ctx, req.ClipID, language)
+			}
+			if err == nil {
+				continue
+			}
+			if i < len(checks) {
+				checks[i].Problems = append(checks[i].Problems, err.Error())
+				checks[i].OK = false
+			} else {
+				report.Errors = append(report.Errors, "asset "+req.ClipID+": "+err.Error())
+			}
 		}
 	}
 }
@@ -980,7 +1051,46 @@ func collectFixedSectionWindows(env *scriptpkg.GenerationEnvelopeV2, report *pre
 			}
 			report.Errors = append(report.Errors, label+": "+pair.name+" "+strings.Join(problems, "; "))
 		}
+		// media_plan.intro and post_segments are materialized by the final-job
+		// builder, so their windows must obey the SAME rule (ticket 16, P0-2).
+		if intro := item.MediaPlan.Intro; intro != nil {
+			report.Errors = append(report.Errors, editorialWindowErrors(label, "media_plan.intro", intro.Clips, durations)...)
+		}
+		for _, post := range item.MediaPlan.PostSegments {
+			section := "media_plan.post_segments[" + strings.TrimSpace(post.SegmentID) + "]"
+			// A post-segment becomes its own audio scene before any asset is
+			// resolved, so duration_ms: 0 has no catalog duration to borrow:
+			// demand the window instead of silently dropping the coda.
+			for i, clip := range post.Clips {
+				if clip.DurationMs == 0 {
+					report.Errors = append(report.Errors, fmt.Sprintf(
+						"%s: %s[%d] %s: CLIP_DURATION_REQUIRED: duration_ms: 0 non è risolvibile per un post_segment; dichiara la finestra",
+						label, section, i, clip.AssetID))
+				}
+			}
+			report.Errors = append(report.Errors, editorialWindowErrors(label, section, post.Clips, durations)...)
+		}
 	}
+}
+
+// editorialWindowErrors applies ResolveClipPlaybackWindow to every visual clip
+// the final-job builder will materialize. duration_ms == 0 resolves to the
+// catalog duration, so no agent has to copy milliseconds by hand; an explicit
+// short window without start_ms is refused with the exact delta.
+func editorialWindowErrors(label, section string, clips []mediadomain.VisualClip, durations map[string]int64) []string {
+	var out []string
+	for i, clip := range clips {
+		catalogMS, known := durations[strings.TrimSpace(clip.AssetID)]
+		if !known {
+			// The asset section already reports an unknown/missing clip; do not
+			// invent a second verdict from a duration this route does not have.
+			continue
+		}
+		if _, err := scriptpkg.ResolveClipPlaybackWindow(clip.StartMs, clip.DurationMs, catalogMS); err != nil {
+			out = append(out, fmt.Sprintf("%s: %s[%d] %s: CLIP_DURATION_MISMATCH: %s", label, section, i, clip.AssetID, err.Error()))
+		}
+	}
+	return out
 }
 
 // collectPreflightStock fills the per-source section. A stock source the Master
@@ -1287,11 +1397,13 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 	// a clip cut for 52,01 s and used as 53,01 s used to fail mid-render. The
 	// check only runs when the payload declares the window, so payloads that
 	// derive it from the asset are never judged against a guess.
-	if req.DurationMS > 0 && fact.DurationMS > 0 {
-		if overflow := req.DurationMS - fact.DurationMS; overflow > preflightClipDurationToleranceMS {
-			check.Problems = append(check.Problems, fmt.Sprintf(
-				"durata richiesta %dms supera i %dms nel catalogo di %dms (tolleranza %dms): la clip non copre la finestra del piano",
-				req.DurationMS, fact.DurationMS, overflow, preflightClipDurationToleranceMS))
+	if req.DurationMS >= 0 && fact.DurationMS > 0 {
+		// ONE rule for both directions (ticket 16, P0-2). The old check only
+		// refused overflow, so a full-clip window shorter than the physical clip
+		// (14s declared, 17s rendered) passed and the final job refused it after
+		// 90 renders. A genuine short trim must declare start_ms > 0.
+		if _, err := scriptpkg.ResolveClipPlaybackWindow(req.StartMS, req.DurationMS, fact.DurationMS); err != nil {
+			check.Problems = append(check.Problems, "CLIP_DURATION_MISMATCH: "+err.Error())
 		}
 	}
 	if req.NeedSpeech && fact.TextTracks == 0 {
@@ -1322,12 +1434,6 @@ func fallbackValue(value, fallback string) string {
 	}
 	return value
 }
-
-// preflightClipDurationToleranceMS bounds the drift a declared clip window may
-// have against the catalog before it is a problem. It covers container and
-// frame rounding (one frame at 24 fps is 42 ms), not the one-second mismatch
-// CS27-06 recorded.
-const preflightClipDurationToleranceMS = 250
 
 // checkPreflightStock resolves every declared stock source sequentially, for
 // the same reason checkPreflightAssets does: a registry lookup is one indexed

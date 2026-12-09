@@ -92,7 +92,10 @@ func TestSubtitles_DelegatesToBaseArgs_CanonicalPlayerClient(t *testing.T) {
 
 	_, err := a.FetchFullVTT(context.Background(), "https://www.youtube.com/watch?v=dQw4w9WgXcQ")
 	require.NoError(t, err)
-	require.Equal(t, 1, runner.calls, "ProcessRunner.Run must be invoked exactly once")
+	// Two calls are the canonical path: the configured-language attempt, then
+	// the ONE bounded auto-caption fallback when no VTT landed (ticket 16,
+	// P2-8). Both must carry the same BaseArgs prefix; argv holds the last one.
+	require.Equal(t, 2, runner.calls, "configured attempt + one bounded auto-caption fallback")
 	require.NotEmpty(t, runner.argv, "argv must not be empty")
 
 	// 1. Canonical web,android is present (the f3f1ee90 web-first policy)

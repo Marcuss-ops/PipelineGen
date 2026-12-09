@@ -94,6 +94,7 @@ func NewScriptFlowHandler(deps ScriptFlowDeps) *ScriptFlowHandler {
 		deps.Generate.ResearchPreflight,
 	)
 	gen.SetAssetPreflight(deps.Preflight.Assets)
+	gen.SetSubtitlePreflight(deps.Preflight.Subtitles)
 	gen.SetStockPreflight(deps.Preflight.Stock, deps.Preflight.Folders)
 	gen.SetPublishingPreflight(deps.Preflight.Publishing)
 	gen.SetDriveSubfolderPreflight(deps.Preflight.DriveFolders)

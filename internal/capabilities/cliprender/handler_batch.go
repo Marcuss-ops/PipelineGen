@@ -163,6 +163,19 @@ func (h *Handler) RenderBatch(c *gin.Context) {
 	if !ok {
 		return
 	}
+	// Validate EVERY destination before any item is normalized or enqueued: a
+	// batch must be refused atomically, with zero jobs created (ticket 16,
+	// P1-5).
+	for i := range req.Items {
+		if err := h.validateDestination(&req.Items[i]); err != nil {
+			c.JSON(http.StatusBadRequest, renderResponse{
+				Status:    StatusError,
+				Error:     fmt.Sprintf("items[%d]: %v", i, err),
+				ErrorCode: ErrCodeInvalidPayload,
+			})
+			return
+		}
+	}
 	perItemFP, ok := normalizeBatchItems(c, req.Items)
 	if !ok {
 		return

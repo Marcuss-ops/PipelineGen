@@ -1,0 +1,82 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=P4KzhCY8QhE",
+  "title": "Suge Knight Says Tupac Tapes May Have Brought Him, Biggie and Diddy Together | TMZ",
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:04",
+      "end": "00:40",
+      "topic": "Se i nastri fossero usciti 30 anni fa",
+      "vector_description": "Suge Knight Tupac tapes nastri inediti Death Row Records 1996 dialogo Biggie Puffy Sean Combs hip hop community program launching magical powerful",
+      "summary": "Suge sostiene che pubblicare i nastri allora avrebbe costretto tutti a sedersi e parlare, creando qualcosa di potente e ancora rilevante oggi."
+    },
+    {
+      "clip_id": 2,
+      "start": "00:40",
+      "end": "01:13",
+      "topic": "Death Row East e la comunità",
+      "vector_description": "Death Row East New York Tupac tapes piano community Biggie confronto uomini rispetto quartieri hip hop 1996",
+      "summary": "I nastri avrebbero spiegato il progetto Death Row East e la visione comunitaria di Tupac, forzando un confronto diretto con Biggie."
+    },
+    {
+      "clip_id": 3,
+      "start": "01:13",
+      "end": "02:01",
+      "topic": "Puff, Biggie e i cataloghi usati gratis",
+      "vector_description": "Puffy Sean Combs Uptown Records Bad Boy The Chronic Doggystyle Suge Knight cataloghi gratis aeroporto debito rispetto business hip hop",
+      "summary": "Suge ricorda di aver lasciato usare a Puffy i cataloghi di The Chronic e Doggystyle senza chiedere un dollaro, e dice che un disaccordo non è la fine del mondo."
+    }
+  ],
+  "hooks": [
+    {
+      "clip_id": "h1",
+      "start": "00:12",
+      "end": "00:26",
+      "topic": "Se quei nastri fossero usciti",
+      "vector_description": "Tupac tapes nastri inediti 30 anni dialogo Biggie Puffy hip hop community",
+      "summary": "Suge dice che quei nastri avrebbero cambiato la storia del rap."
+    },
+    {
+      "clip_id": "h2",
+      "start": "00:47",
+      "end": "01:01",
+      "topic": "Avrei dialogato con Biggie",
+      "vector_description": "Suge Knight Biggie Smalls dialogo Death Row East rispetto confronto",
+      "summary": "«Certo che mi sarei seduto con Biggie»: la disponibilità al confronto."
+    },
+    {
+      "clip_id": "h3",
+      "start": "01:26",
+      "end": "01:40",
+      "topic": "Puff ha usato i miei cataloghi gratis",
+      "vector_description": "Puffy Sean Combs The Chronic Doggystyle Suge Knight cataloghi gratis Bad Boy Uptown",
+      "summary": "Suge ricorda il favore economico fatto a Puffy all'inizio di Bad Boy."
+    }
+  ],
+  "microclips": [
+    {
+      "clip_id": "m1",
+      "start": "00:20",
+      "end": "00:33",
+      "topic": "Il rap sarebbe migliore oggi",
+      "vector_description": "Tupac tapes rap hip hop 30 anni dialogo comunità eredità",
+      "summary": "Secondo Suge, il rap oggi sarebbe migliore se quei nastri fossero usciti."
+    },
+    {
+      "clip_id": "m2",
+      "start": "00:56",
+      "end": "01:09",
+      "topic": "Death Row East",
+      "vector_description": "Death Row East New York Tupac piano espansione East Coast 1996",
+      "summary": "Il progetto Death Row East come ponte tra le due coste."
+    },
+    {
+      "clip_id": "m3",
+      "start": "01:37",
+      "end": "01:50",
+      "topic": "La pioggia per apprezzare il sole",
+      "vector_description": "Suge Knight metafora pioggia sole negativo positivo hip hop sofferenza",
+      "summary": "«Bisogna passare dal negativo per arrivare al positivo»: la metafora di Suge."
+    }
+  ]
+}

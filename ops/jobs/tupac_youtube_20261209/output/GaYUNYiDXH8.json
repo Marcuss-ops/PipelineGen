@@ -1,0 +1,202 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=GaYUNYiDXH8",
+  "title": "Eyewitness Who Saw Faith Evans Enter 2Pac Bedroom | The Art Of Dialogue",
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:08",
+      "end": "01:08",
+      "topic": "Tupac appena uscito, al Beverly Hills Hotel",
+      "vector_description": "Tupac Shakur Beverly Hills Hotel cauzione un milione dieci percento centomila dollari Big Syke carcere appena rilasciato bar hotel",
+      "summary": "Il testimone racconta di aver incontrato Tupac appena uscito dal carcere al Beverly Hills Hotel, con Big Syke, mentre era ancora in libertà provvisoria."
+    },
+    {
+      "clip_id": 2,
+      "start": "01:08",
+      "end": "02:08",
+      "topic": "La notte in suite: Moët e All Eyez on Me",
+      "vector_description": "suite Beverly Hills Hotel Moët champagne All Eyez on Me album Death Row studio bottiglie musica ospiti notte",
+      "summary": "In suite, Tupac e il testimone bevvero Moët e lavorarono ad All Eyez on Me, aprendo una bottiglia dopo l'altra in attesa delle ragazze."
+    },
+    {
+      "clip_id": 3,
+      "start": "02:44",
+      "end": "03:44",
+      "topic": "Faith arriva e va dritta in camera",
+      "vector_description": "Faith Evans arrivo Beverly Hills Hotel camera da letto Tupac neonata Amber corridoio testimone occhiuto figlia",
+      "summary": "Arrivata con la figlia piccola, Faith lascia la bambina e va dritta verso la camera di Tupac, come se sapesse esattamente dove andare."
+    },
+    {
+      "clip_id": 4,
+      "start": "03:44",
+      "end": "04:44",
+      "topic": "Tupac in asciugamano che la cerca",
+      "vector_description": "Tupac asciugamano cerca Faith fuga testimone Drew corridoio delusione rabbia notte hotel",
+      "summary": "Poco dopo Tupac esce in asciugamano chiedendo dove fosse finita Faith: lei se n'era già andata con il testimone."
+    },
+    {
+      "clip_id": 5,
+      "start": "04:44",
+      "end": "05:44",
+      "topic": "La canzone scritta la mattina dopo",
+      "vector_description": "Death Row Studios I Wonder Why They Call You Bitch Faith Evans canzone scritta mattina dopo Tupac All About You",
+      "summary": "La mattina dopo, a Death Row, Tupac scrisse I Wonder Why They Call You: secondo il testimone parla chiaramente di Faith."
+    },
+    {
+      "clip_id": 6,
+      "start": "05:44",
+      "end": "06:44",
+      "topic": "La porta si apre: chi è?",
+      "vector_description": "porta suite buio felpa occhiali carnagione chiara Faith Evans voce Hey Drew corridoio camera",
+      "summary": "Il testimone ricorda la porta che si apre nel buio: una figura snella in felpa e occhiali, carnagione chiara, che dice «Hey Drew» e svolta l'angolo."
+    },
+    {
+      "clip_id": 7,
+      "start": "06:44",
+      "end": "07:44",
+      "topic": "Lei conosceva già la stanza",
+      "vector_description": "Faith Evans camera da letto familiarità percorso nessuna guida testimone occhiuto Beverly Hills suite Tupac",
+      "summary": "Nessuno la guidò: Faith conosceva già il percorso verso la camera, segno per il testimone che fosse stata lì prima."
+    },
+    {
+      "clip_id": 8,
+      "start": "07:44",
+      "end": "08:44",
+      "topic": "Pac scriveva testi a velocità assurda",
+      "vector_description": "Tupac scrittura testi velocità Death Row Studios All About You Outlawz studio registrazione album creatività",
+      "summary": "Il testimone descrive Tupac scrivere testi a una velocità incredibile e registrare All About You quella stessa mattina."
+    },
+    {
+      "clip_id": 9,
+      "start": "09:47",
+      "end": "10:47",
+      "topic": "Perché mentire su Faith?",
+      "vector_description": "Tupac Faith Evans verità menzogna testimone camera da letto relazione tradimento Biggie reputazione donne",
+      "summary": "Il testimone si chiede perché Tupac dovrebbe mentire su una cosa del genere: non era nella stanza, ma vide Faith entrare e svoltare l'angolo."
+    },
+    {
+      "clip_id": 10,
+      "start": "10:47",
+      "end": "11:47",
+      "topic": "La versione di Faith non regge",
+      "vector_description": "Faith Evans versione ufficiale smentita testimone pettegolezzo vecchia signora denaro Tupac canzone Death Row",
+      "summary": "Il testimone definisce «discorsi da vecchia» la versione di Faith e dice che la sua presenza quella notte è un fatto."
+    },
+    {
+      "clip_id": 11,
+      "start": "12:19",
+      "end": "13:19",
+      "topic": "Monie Love e la difesa di Faith",
+      "vector_description": "Monie Love Faith Evans difesa documentario testimone verità amicizia protezione Tupac nastri",
+      "summary": "Sul documentario in cui Monie Love difende Faith, il testimone risponde che ognuno protegge la propria amica, ma la verità resta la verità."
+    }
+  ],
+  "hooks": [
+    {
+      "clip_id": "h1",
+      "start": "00:20",
+      "end": "00:34",
+      "topic": "Ero nella stanza quando arrivò Faith",
+      "vector_description": "testimone oculare Faith Evans stanza Tupac Beverly Hills Hotel",
+      "summary": "«Ero lì quando Faith arrivò nella stanza di Tupac»."
+    },
+    {
+      "clip_id": "h2",
+      "start": "01:20",
+      "end": "01:34",
+      "topic": "Pac era appena uscito",
+      "vector_description": "Tupac appena uscito carcere Beverly Hills Hotel cauzione Big Syke",
+      "summary": "Tupac era appena uscito dal carcere e già lavorava all'album."
+    },
+    {
+      "clip_id": "h3",
+      "start": "02:55",
+      "end": "03:09",
+      "topic": "Lei andò dritta in camera",
+      "vector_description": "Faith Evans camera da letto Tupac percorso diretto Beverly Hills Hotel",
+      "summary": "Faith attraversò la suite e andò dritta verso la camera di Tupac."
+    },
+    {
+      "clip_id": "h4",
+      "start": "04:30",
+      "end": "04:44",
+      "topic": "Dov'è quella?",
+      "vector_description": "Tupac asciugamano cerca Faith fuga rabbia hotel",
+      "summary": "Tupac uscì in asciugamano chiedendo dove fosse finita."
+    },
+    {
+      "clip_id": "h5",
+      "start": "06:10",
+      "end": "06:24",
+      "topic": "La porta si aprì",
+      "vector_description": "porta suite buio Faith Evans felpa occhiali Hey Drew",
+      "summary": "La porta si aprì nel buio e una figura sottile entrò nella suite."
+    },
+    {
+      "clip_id": "h6",
+      "start": "07:10",
+      "end": "07:24",
+      "topic": "Sapeva dov'era la camera",
+      "vector_description": "Faith Evans conosceva camera Tupac nessuna guida familiarità",
+      "summary": "Nessuno le indicò la strada: sapeva già dove andare."
+    },
+    {
+      "clip_id": "h7",
+      "start": "10:55",
+      "end": "11:09",
+      "topic": "Perché mentire su una cosa così?",
+      "vector_description": "Tupac Faith menzogna verità testimone relazione perché",
+      "summary": "Perché Tupac avrebbe dovuto inventarsi una cosa del genere?"
+    }
+  ],
+  "microclips": [
+    {
+      "clip_id": "m1",
+      "start": "00:45",
+      "end": "00:59",
+      "topic": "Un milione di cauzione",
+      "vector_description": "Tupac cauzione un milione dieci percento centomila dollari Beverly Hills",
+      "summary": "Tupac era fuori con una cauzione da un milione di dollari."
+    },
+    {
+      "clip_id": "m2",
+      "start": "02:20",
+      "end": "02:34",
+      "topic": "Otto bottiglie pronte",
+      "vector_description": "Moët champagne bottiglie suite Tupac All Eyez on Me notte",
+      "summary": "Otto bottiglie pronte: la notte era appena cominciata."
+    },
+    {
+      "clip_id": "m3",
+      "start": "03:30",
+      "end": "03:44",
+      "topic": "La mandai da Pac",
+      "vector_description": "testimone Faith Evans manda da Tupac camera bambina Amber",
+      "summary": "Fu il testimone a dire a Faith di andare da Tupac."
+    },
+    {
+      "clip_id": "m4",
+      "start": "04:55",
+      "end": "05:09",
+      "topic": "Scrisse la canzone la mattina dopo",
+      "vector_description": "Tupac I Wonder Why They Call You Faith canzone Death Row mattina",
+      "summary": "La mattina dopo la canzone su Faith era già pronta."
+    },
+    {
+      "clip_id": "m5",
+      "start": "06:50",
+      "end": "07:04",
+      "topic": "Nessuno la guidò",
+      "vector_description": "Faith Evans camera Tupac nessuna guida percorso familiare",
+      "summary": "Entrò senza che nessuno le dicesse dove andare."
+    },
+    {
+      "clip_id": "m6",
+      "start": "09:20",
+      "end": "09:34",
+      "topic": "Non ero nella stanza",
+      "vector_description": "testimone camera da letto Tupac Faith non presente verità",
+      "summary": "Il testimone chiarisce: non era nella stanza, ma vide tutto il resto."
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=PHchdmmJi5k",
+  "title": "Angie Martinez Panics After Getting Exposed For Betraying Tupac | Poetik Flakko",
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:01",
+      "end": "01:01",
+      "topic": "Angie in panico dopo le critiche",
+      "vector_description": "Angie Martinez panico critiche Tupac tapes Netflix Roc Nation risposta podcast opinione pubblica tradimento",
+      "summary": "Poetik Flakko analizza la risposta di Angie Martinez alle critiche sull'uscita dei nastri di Tupac e sul ruolo di Roc Nation."
+    },
+    {
+      "clip_id": 2,
+      "start": "01:01",
+      "end": "02:01",
+      "topic": "50 minuti diventati 8 ore",
+      "vector_description": "Angie Martinez Tupac tapes 50 minuti audio otto ore quattro parti Netflix documentario money grab allungamento contenuto",
+      "summary": "Flakko mette in dubbio la buona fede del progetto: 50 minuti di Tupac trasformati in una serie Netflix di otto ore."
+    },
+    {
+      "clip_id": 3,
+      "start": "02:06",
+      "end": "03:06",
+      "topic": "Sembrava in buona fede, poi no",
+      "vector_description": "Angie Martinez buona fede Roc Nation manipolazione comportamento ingannevole commenti pubblico delusione",
+      "summary": "Flakko racconta di aver inizialmente difeso Angie, per poi ricredersi vedendo il suo comportamento e le sue spiegazioni."
+    },
+    {
+      "clip_id": 4,
+      "start": "03:08",
+      "end": "04:08",
+      "topic": "Il calcolo Netflix vs Patreon",
+      "vector_description": "Netflix Patreon cinque dollari abbonati bootleg social clip soldi Netflix deal Angie Martinez",
+      "summary": "Flakko smonta l'argomento del Patreon: cento abbonati da cinque dollari non valgono quanto un accordo Netflix."
+    },
+    {
+      "clip_id": 5,
+      "start": "04:39",
+      "end": "05:39",
+      "topic": "Il panel e Joe Budden in lacrime",
+      "vector_description": "panel Wallo Charlamagne Joe Budden lacrime prima volta insieme Angie Martinez media hip hop rispetto Tupac",
+      "summary": "Flakko difende la scelta del panel: Charlamagne e Joe Budden nella stessa stanza per la prima volta, con Joe commosso."
+    },
+    {
+      "clip_id": 6,
+      "start": "06:14",
+      "end": "07:14",
+      "topic": "I grandi assenti: Vlad e Gilly",
+      "vector_description": "DJ Vlad VladTV Gilly Million Dollars Worth of Game Wack 100 panel assenza Tupac murder documentario media",
+      "summary": "Flakko attacca l'assenza di DJ Vlad e Gilly dal panel: proprio chi ha seguito il caso Tupac e la guerra delle coste."
+    },
+    {
+      "clip_id": 7,
+      "start": "08:18",
+      "end": "09:18",
+      "topic": "L'agenda Jay-Z",
+      "vector_description": "Jay-Z Roc Nation Tupac legacy ridimensionamento agenda panel GOAT dibattito tre mesi media Netflix",
+      "summary": "Secondo Flakko il documentario serve a ridimensionare Tupac per preparare, entro tre mesi, il dibattito su Jay-Z come GOAT."
+    },
+    {
+      "clip_id": 8,
+      "start": "10:56",
+      "end": "11:56",
+      "topic": "Dream Hampton chiama Pac 'bitch'",
+      "vector_description": "Dream Hampton Tupac bitch Netflix documentario insulto donna scrittrice femminista morte rispetto legacy",
+      "summary": "Flakko condanna Dream Hampton che, in un documentario su Tupac, lo chiama «bitch» davanti alla telecamera."
+    },
+    {
+      "clip_id": 9,
+      "start": "12:18",
+      "end": "13:18",
+      "topic": "Angie difende Dream Hampton",
+      "vector_description": "Angie Martinez Dream Hampton difesa Netflix intervista Tupac rispetto diabolico delusione",
+      "summary": "Angie, dopo giorni per riflettere, difende la scelta di includere Dream Hampton e dice che lo rifarebbe."
+    },
+    {
+      "clip_id": 10,
+      "start": "14:20",
+      "end": "15:20",
+      "topic": "Attaccare una donna? La scusa",
+      "vector_description": "misoginia attacco donne scusa genere Angie Martinez critiche Tupac rispetto femminismo media",
+      "summary": "Flakko smonta la scusa del sessismo usata per difendere Angie: le critiche riguardano i fatti, non il genere."
+    }
+  ],
+  "hooks": [
+    {
+      "clip_id": "h1",
+      "start": "00:10",
+      "end": "00:24",
+      "topic": "Angie Martinez è nel panico",
+      "vector_description": "Angie Martinez panico critiche Tupac tapes Netflix Roc Nation",
+      "summary": "Angie Martinez va nel panico dopo essere stata esposta."
+    },
+    {
+      "clip_id": "h2",
+      "start": "01:35",
+      "end": "01:49",
+      "topic": "Quattro parti per 50 minuti",
+      "vector_description": "Netflix quattro parti 50 minuti Tupac audio otto ore documentario",
+      "summary": "Quattro episodi Netflix per 50 minuti di audio: dov'è la logica?"
+    },
+    {
+      "clip_id": "h3",
+      "start": "06:25",
+      "end": "06:39",
+      "topic": "Mancava il più grande podcaster",
+      "vector_description": "DJ Vlad VladTV assenza panel Tupac documentario Wack 100 Gilly",
+      "summary": "Nel panel su Tupac mancava proprio DJ Vlad."
+    },
+    {
+      "clip_id": "h4",
+      "start": "08:30",
+      "end": "08:44",
+      "topic": "L'agenda è Jay-Z GOAT",
+      "vector_description": "Jay-Z GOAT Tupac agenda Roc Nation panel tre mesi dibattito",
+      "summary": "L'agenda nascosta sarebbe il dibattito su Jay-Z come più grande di sempre."
+    },
+    {
+      "clip_id": "h5",
+      "start": "11:05",
+      "end": "11:19",
+      "topic": "Ha chiamato Pac 'bitch'",
+      "vector_description": "Dream Hampton Tupac bitch Netflix insulto morto rispetto",
+      "summary": "Dream Hampton ha chiamato Tupac «bitch» in un documentario su di lui."
+    },
+    {
+      "clip_id": "h6",
+      "start": "12:30",
+      "end": "12:44",
+      "topic": "Angie lo rifarebbe",
+      "vector_description": "Angie Martinez Dream Hampton difesa rifarebbe Netflix Tupac",
+      "summary": "Angie difende Dream Hampton e dice che la reinviterebbe."
+    },
+    {
+      "clip_id": "h7",
+      "start": "14:30",
+      "end": "14:44",
+      "topic": "È facile attaccare le donne",
+      "vector_description": "attacco donne scusa genere misoginia Angie Martinez critiche Tupac",
+      "summary": "«È facile attaccare le donne»: la scusa usata per non rispondere nel merito."
+    }
+  ],
+  "microclips": [
+    {
+      "clip_id": "m1",
+      "start": "00:40",
+      "end": "00:54",
+      "topic": "Sembrava imparziale, ora no",
+      "vector_description": "Angie Martinez imparzialità New York paura guerra intervista Tupac bias",
+      "summary": "Angie ammette di poter essere sembrata prevenuta a 25 anni."
+    },
+    {
+      "clip_id": "m2",
+      "start": "02:20",
+      "end": "02:34",
+      "topic": "Forse avevate ragione",
+      "vector_description": "Flakko ricreduto Angie Martinez Roc Nation manipolazione pubblico",
+      "summary": "Flakko ammette di essersi sbagliato su Angie."
+    },
+    {
+      "clip_id": "m3",
+      "start": "04:15",
+      "end": "04:29",
+      "topic": "Il Patreon non avrebbe reso",
+      "vector_description": "Patreon cinque dollari abbonati bootleg Netflix soldi Angie Martinez",
+      "summary": "Il Patreon da cinque dollari non avrebbe fruttato quanto Netflix."
+    },
+    {
+      "clip_id": "m4",
+      "start": "09:00",
+      "end": "09:14",
+      "topic": "Tra 3 mesi Jay-Z GOAT",
+      "vector_description": "Jay-Z GOAT tre mesi panel Tupac Netflix agenda Roc Nation",
+      "summary": "La previsione: tra tre mesi gli stessi volti parleranno di Jay-Z GOAT."
+    },
+    {
+      "clip_id": "m5",
+      "start": "11:35",
+      "end": "11:49",
+      "topic": "Ha ballato sulla tomba",
+      "vector_description": "Dream Hampton articolo morte Tupac celebrazione tomba rispetto",
+      "summary": "Dream Hampton aveva già scritto un articolo che celebrava la morte di Tupac."
+    },
+    {
+      "clip_id": "m6",
+      "start": "15:30",
+      "end": "15:44",
+      "topic": "Perché attaccare una donna?",
+      "vector_description": "scusa genere attacco donne critiche Angie Martinez Tupac rispetto",
+      "summary": "La domanda finale: perché ridurre tutto a un attacco contro una donna?"
+    }
+  ]
+}

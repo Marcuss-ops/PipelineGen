@@ -82,6 +82,7 @@ func NormalizeItem(item *scriptpkg.GenerationItemV2, preset scriptpkg.Preset, cf
 	// ── Step 1: preset overrides ───────────────────────────────────
 	ApplyPreset(item, preset)
 	applyMediaDensity(&item.ScriptParams)
+	applyEffectPresets(item)
 
 	// ── Step 2: config defaults ────────────────────────────────────
 	applyConfigDefaults(item, cfg)
@@ -136,6 +137,21 @@ func applyMediaDensity(spec *scriptpkg.ScriptSpec) {
 	}
 	if spec.ImagesPerScene <= 0 {
 		spec.ImagesPerScene = images
+	}
+}
+
+// applyEffectPresets expands named scanline looks into the numeric fields the
+// renderer already consumes. An invalid preset is left untouched for the
+// contract validator to reject with its stable EFFECT_PRESET_* code.
+func applyEffectPresets(item *scriptpkg.GenerationItemV2) {
+	for i := range item.Output.Render.Effects {
+		effect := &item.Output.Render.Effects[i]
+		if strings.TrimSpace(effect.Preset) == "" {
+			continue
+		}
+		if expanded, err := scriptpkg.ExpandEffectPreset(*effect); err == nil {
+			*effect = expanded
+		}
 	}
 }
 

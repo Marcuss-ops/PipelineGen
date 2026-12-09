@@ -69,7 +69,7 @@ func TestGenerateSegmentAcceptsOvershootViaDeterministicTrim(t *testing.T) {
 		context.Background(), plan, scriptports.TextGenerationRequest{Model: plan.Model},
 		0, plan.Segments[0], "worker-test", time.Now(),
 		segmentValidationSettings{segmentTolerancePercent: 15, totalTolerancePercent: 10, maxRegenerationAttempts: 3},
-		nil, gen.GenerateScript,
+		nil, newSoftFloorLedger(2), gen.GenerateScript,
 	)
 	if out.err != nil {
 		t.Fatalf("over-max draft failed instead of being trimmed: %v", out.err)

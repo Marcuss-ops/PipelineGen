@@ -45,11 +45,21 @@ const preflightRoutePayload = `{
   }]
 }`
 
+// alwaysUsableSubtitleProber satisfies the subtitle gate for fixtures that
+// assert catalog/location facts. The unwired and unusable cases have their own
+// tests in handler_preflight_subtitles_test.go (ticket 16, P0-4).
+type alwaysUsableSubtitleProber struct{}
+
+func (alwaysUsableSubtitleProber) ProbeClipSubtitle(context.Context, string, string) error {
+	return nil
+}
+
 func newPreflightRouter(t *testing.T, reader AssetPreflightReader) *gin.Engine {
 	t.Helper()
 	gin.SetMode(gin.TestMode)
 	h := NewHandlerGenerate(nil, nil, nil, nil, nil)
 	h.SetAssetPreflight(reader)
+	h.SetSubtitlePreflight(alwaysUsableSubtitleProber{})
 	r := gin.New()
 	r.POST("/api/script/preflight", h.Preflight)
 	return r
@@ -134,26 +144,39 @@ func TestScriptPreflightRejectsTightSmallModelBudget(t *testing.T) {
 	}
 }
 
-func TestScriptPreflightDurationIsOverflowOnly(t *testing.T) {
+// TestScriptPreflightClipWindowIsBidirectional pins the P0-2 rule: a whole-clip
+// window must match the catalog in BOTH directions, while an explicit trim
+// (start_ms > 0) is free to be shorter. The old check only refused overflow,
+// which let a 14s declaration ride on a 17s clip until the final job refused it.
+func TestScriptPreflightClipWindowIsBidirectional(t *testing.T) {
 	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
 		"clip": {ClipID: "clip", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 52_010, TextTracks: 1,
 			LocalPath: "clip.mp4", HasLocalFile: true},
 	}}
 	for _, tc := range []struct {
+		name      string
+		start     int64
 		requested int64
 		wantError string
 	}{
-		{requested: 51_000},
-		{requested: 52_200},
-		{requested: 53_010, wantError: "di 1000ms"},
+		{name: "full clip within tolerance", requested: 52_100},
+		{name: "explicit trim", start: 10_000, requested: 5_000},
+		{name: "zero duration is the whole clip", requested: 0},
+		{name: "shorter full clip", requested: 17_000, wantError: "per un trim esplicito serve start_ms > 0"},
+		{name: "overflow", requested: 53_010, wantError: "supera la durata catalogo"},
 	} {
-		check := preflightAssetCheck(context.Background(), reader, scriptpkg.ClipRequirement{ClipID: "clip", DurationMS: tc.requested})
-		if tc.wantError == "" && len(check.Problems) != 0 {
-			t.Errorf("requested=%dms problems=%v, want green", tc.requested, check.Problems)
-		}
-		if tc.wantError != "" && (len(check.Problems) == 0 || !strings.Contains(strings.Join(check.Problems, " "), tc.wantError)) {
-			t.Errorf("requested=%dms problems=%v, want explicit overflow %q", tc.requested, check.Problems, tc.wantError)
-		}
+		t.Run(tc.name, func(t *testing.T) {
+			check := preflightAssetCheck(context.Background(), reader, scriptpkg.ClipRequirement{
+				ClipID: "clip", StartMS: tc.start, DurationMS: tc.requested,
+			})
+			joined := strings.Join(check.Problems, " ")
+			if tc.wantError == "" && len(check.Problems) != 0 {
+				t.Errorf("start=%d requested=%d problems=%v, want green", tc.start, tc.requested, check.Problems)
+			}
+			if tc.wantError != "" && !strings.Contains(joined, tc.wantError) {
+				t.Errorf("start=%d requested=%d problems=%v, want %q", tc.start, tc.requested, check.Problems, tc.wantError)
+			}
+		})
 	}
 }
 

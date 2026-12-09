@@ -53,6 +53,26 @@ type GenerateJobHandler struct {
 	runRepo       scriptgen.RunRepository
 	durableRunner *scriptgen.Runner
 	tempRoot      string
+	// longformLane bounds concurrent heavy script.generate jobs. nil means
+	// the bound is disabled (the pre-ticket behaviour).
+	longformLane       *LongformLane
+	longformMinScenes  int
+	longformRetryAfter int
+}
+
+// SetLongformLane wires the process-wide heavy-job semaphore. maxConcurrent
+// <= 0 disables it; minScenes/retrySeconds use the canonical defaults when
+// zero.
+func (h *GenerateJobHandler) SetLongformLane(maxConcurrent, minScenes, retrySeconds int) {
+	if h == nil {
+		return
+	}
+	h.longformLane = NewLongformLane(maxConcurrent)
+	if minScenes <= 0 {
+		minScenes = 20
+	}
+	h.longformMinScenes = minScenes
+	h.longformRetryAfter = retrySeconds
 }
 
 // NewGenerateJobHandler wires the handler to the unified use cases.
@@ -80,6 +100,25 @@ func NewGenerateJobHandler(
 
 // SetArtifactTempRoot wires the single persistent scratch root used for
 // generated script/audio/video sidecars in both durable and direct lanes.
+// acquireLongformLane returns (release, nil) when the lane slot was obtained,
+// (nil, nil) when the job is not longform or the lane is disabled, and
+// (nil, deferral) when another longform holds the slot.
+func (h *GenerateJobHandler) acquireLongformLane(env *domainScript.GenerationEnvelopeV2) (func(), error) {
+	if h == nil || h.longformLane == nil || !IsLongformEnvelope(env, h.longformMinScenes) {
+		return nil, nil
+	}
+	if !h.longformLane.TryAcquire() {
+		if h.log != nil {
+			h.log.Info("script_longform_deferred",
+				zap.Int("lane_capacity", h.longformLane.Capacity()),
+				zap.String("reason", "longform lane busy"))
+		}
+		return nil, job.DeferredAfter(longformRetryDelay(h.longformRetryAfter),
+			"script longform lane busy: retry when the running longform finishes")
+	}
+	return h.longformLane.Release, nil
+}
+
 func (h *GenerateJobHandler) SetArtifactTempRoot(root string) {
 	if h == nil {
 		return
@@ -252,6 +291,15 @@ func (h *GenerateJobHandler) Handle(
 			}))
 		}
 		return nil, job.NewClassifiedFailure(job.FailureConfiguration, "FINALIZING", code, message)
+	}
+
+	// Acquire the heavy-job lane before any LLM/TTS/render work. A busy lane
+	// returns a deferral: the job goes back to RETRY_WAIT without consuming an
+	// attempt and without holding its lease (ticket 16, P1-6).
+	if release, deferred := h.acquireLongformLane(env); deferred != nil {
+		return nil, deferred
+	} else if release != nil {
+		defer release()
 	}
 
 	if h.log != nil {

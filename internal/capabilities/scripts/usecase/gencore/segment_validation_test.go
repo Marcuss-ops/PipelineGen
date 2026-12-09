@@ -559,10 +559,13 @@ func TestSoftFloorAcceptable(t *testing.T) {
 			"total words=86 below minimum=90 target=150",
 		}, true},
 		{"shortfall beyond ten percent", plan("gemma4:e4b", 7125, 5000, 50), budget, 95, wordReasons, false},
-		{"non small model", plan("gpt-4", 7125, 5000, 50), budget, 100, wordReasons, false},
+		// The model is not part of the rule: a different local model may use
+		// the same bounded tolerance. The aggregate gate judges the total.
+		{"non small model", plan("gpt-4", 7125, 5000, 50), budget, 100, wordReasons, true},
 		{"other validation reason", plan("gemma4:e4b", 7125, 5000, 50), budget, 100, []string{"segment[0] narration is missing required facts"}, false},
 		{"explicit maximum exceeded", plan("gemma4:e4b", 7125, 5000, 50), segmentBudget{Target: 165, Min: 110, RequestedMin: 110, Max: 90}, 100, wordReasons, false},
-		{"no aggregate slack", plan("gemma4:e4b", 5000, 5000, 50), budget, 100, wordReasons, false},
+		// The run ledger, not the plan, bounds how many scenes can use it.
+		{"no aggregate slack", plan("gemma4:e4b", 5000, 5000, 50), budget, 100, wordReasons, true},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

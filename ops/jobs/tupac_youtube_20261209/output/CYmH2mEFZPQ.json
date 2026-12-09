@@ -1,0 +1,154 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=CYmH2mEFZPQ",
+  "title": "Angie Martinez Releases The Full 2-Hour Interview With 2Pac | Breakfast Club",
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:03",
+      "end": "01:03",
+      "topic": "Angie pubblica l'intervista completa",
+      "vector_description": "Angie Martinez intervista completa Tupac due ore otto minuti quinto episodio Netflix lettera ferite profonde saggezza patrimonio hip hop",
+      "summary": "Breakfast Club annuncia l'uscita dell'intervista integrale di due ore e otto minuti, con la lettera di Angie su ferite e saggezza da tramandare."
+    },
+    {
+      "clip_id": 2,
+      "start": "01:04",
+      "end": "02:04",
+      "topic": "Perché non l'ha pubblicata subito",
+      "vector_description": "Angie Martinez contesto Faith Evans vittima di guerra Mobb Deep Havoc Outlaws pace guarigione documentario Netflix",
+      "summary": "Angie spiega di aver voluto dare contesto alle parti più dure: Faith Evans come vittima della guerra e le conversazioni con Havoc dei Mobb Deep."
+    },
+    {
+      "clip_id": 3,
+      "start": "02:08",
+      "end": "03:08",
+      "topic": "La gente è arrabbiata per cosa?",
+      "vector_description": "pubblico rabbia Tupac parole panel Angie Martinez bias New York regola del dieci reazioni fan media",
+      "summary": "Il pubblico è diviso tra chi ama l'onestà dell'intervista e chi critica le parole di Tupac, il panel e la parzialità di Angie."
+    },
+    {
+      "clip_id": 4,
+      "start": "03:11",
+      "end": "04:11",
+      "topic": "Il Tupac completo",
+      "vector_description": "Tupac complesso essere umano quattro episodi grandezze difetti verità fan dissezione documentario completo",
+      "summary": "Chi guarda tutti e quattro gli episodi vede il Tupac completo: un essere umano complesso con grandezze e difetti."
+    },
+    {
+      "clip_id": 5,
+      "start": "04:14",
+      "end": "05:14",
+      "topic": "Non è stato per soldi",
+      "vector_description": "soldi Patreon cinque dollari Angie Martinez carriera American Idol Simon Cowell Randy Jackson Netflix progetto",
+      "summary": "Angie ribadisce che non è stato un money grab: se avesse voluto soldi avrebbe messo tutto su Patreon a cinque dollari."
+    },
+    {
+      "clip_id": 6,
+      "start": "05:15",
+      "end": "06:15",
+      "topic": "Angie non ha bisogno di soldi",
+      "vector_description": "Angie Martinez Radio Hall of Fame Hollywood Walk of Fame carriera patrimonio indipendenza economica nuova generazione",
+      "summary": "Breakfast Club difende Angie: è nella Radio Hall of Fame e sulla Hollywood Walk of Fame, non ha bisogno di soldi."
+    },
+    {
+      "clip_id": 7,
+      "start": "06:18",
+      "end": "07:18",
+      "topic": "I negazionisti diranno che è AI",
+      "vector_description": "negazionisti AI editing nastri Tupac Angie Martinez narrativa social media verità complotto",
+      "summary": "Previsione amara: anche con l'intervista integrale, i negazionisti diranno che è AI o che è stata montata."
+    }
+  ],
+  "hooks": [
+    {
+      "clip_id": "h1",
+      "start": "00:15",
+      "end": "00:29",
+      "topic": "Due ore e otto minuti",
+      "vector_description": "Angie Martinez Tupac intervista completa due ore otto minuti Netflix quinto episodio",
+      "summary": "L'intervista integrale dura due ore e otto minuti."
+    },
+    {
+      "clip_id": "h2",
+      "start": "01:20",
+      "end": "01:34",
+      "topic": "Volevo dare contesto",
+      "vector_description": "Angie Martinez contesto Faith Evans Mobb Deep parti dure documentario",
+      "summary": "Angie voleva che le parti più dure avessero un contesto."
+    },
+    {
+      "clip_id": "h3",
+      "start": "02:20",
+      "end": "02:34",
+      "topic": "Di cosa è arrabbiata la gente?",
+      "vector_description": "rabbia pubblico Tupac panel Angie Martinez bias parole fan",
+      "summary": "La domanda centrale: di cosa è davvero arrabbiato il pubblico?"
+    },
+    {
+      "clip_id": "h4",
+      "start": "04:25",
+      "end": "04:39",
+      "topic": "Non è stato per soldi",
+      "vector_description": "soldi Patreon Angie Martinez Netflix progetto Tupac tapes",
+      "summary": "Angie nega che il progetto sia stato fatto per soldi."
+    },
+    {
+      "clip_id": "h5",
+      "start": "05:30",
+      "end": "05:44",
+      "topic": "Non ha bisogno di soldi",
+      "vector_description": "Angie Martinez Radio Hall of Fame Hollywood Walk of Fame patrimonio carriera",
+      "summary": "Angie non ha bisogno economico: la sua carriera parla per lei."
+    },
+    {
+      "clip_id": "h6",
+      "start": "06:30",
+      "end": "06:44",
+      "topic": "Diranno che è AI",
+      "vector_description": "negazionisti AI editing Tupac nastri social narrativa complotto",
+      "summary": "I negazionisti non ammetteranno mai di essersi sbagliati."
+    }
+  ],
+  "microclips": [
+    {
+      "clip_id": "m1",
+      "start": "00:40",
+      "end": "00:54",
+      "topic": "Ferite profonde e saggezza",
+      "vector_description": "Angie Martinez lettera ferite profonde saggezza Tupac capitolo hip hop",
+      "summary": "La lettera di Angie: ferite profonde ma anche saggezza da imparare."
+    },
+    {
+      "clip_id": "m2",
+      "start": "01:50",
+      "end": "02:04",
+      "topic": "Faith era una vittima",
+      "vector_description": "Faith Evans vittima di guerra Angie Martinez contesto Tupac Bad Boy",
+      "summary": "Per Angie, Faith Evans è stata una vittima di quella guerra."
+    },
+    {
+      "clip_id": "m3",
+      "start": "03:30",
+      "end": "03:44",
+      "topic": "Il Tupac completo",
+      "vector_description": "Tupac completo complesso essere umano quattro episodi verità",
+      "summary": "Solo guardando tutto si ottiene il ritratto completo di Tupac."
+    },
+    {
+      "clip_id": "m4",
+      "start": "04:50",
+      "end": "05:04",
+      "topic": "Patreon da 5 dollari",
+      "vector_description": "Patreon cinque dollari Angie Martinez soldi Tupac tapes",
+      "summary": "Il paradosso del Patreon da cinque dollari come prova di non avidità."
+    },
+    {
+      "clip_id": "m5",
+      "start": "06:50",
+      "end": "07:04",
+      "topic": "Non ammetteranno di sbagliare",
+      "vector_description": "negazionisti social verità Tupac AI editing ammissione errore",
+      "summary": "Sui social nessuno ammette di aver sbagliato, nemmeno davanti all'evidenza."
+    }
+  ]
+}

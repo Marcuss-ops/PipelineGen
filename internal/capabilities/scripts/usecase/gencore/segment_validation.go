@@ -107,7 +107,10 @@ func (e *Engine) generateSegments(
 	stopWords := linguistics.DefaultProfiles().StopWords("en")
 	texts := make([]string, len(plan.Segments))
 	var first *ports.GenerationResult
-	results := e.runSegmentFanout(ctx, plan, req, settings, stopWords, generate)
+	// One ledger per run: the soft floor is a run-level budget, not a
+	// per-segment property (ticket 16, P0-1).
+	softFloor := newSoftFloorLedger(settings.softFloorMax)
+	results := e.runSegmentFanout(ctx, plan, req, settings, stopWords, softFloor, generate)
 	for output := range results {
 		if output.err != nil {
 			fallback, ok := e.recoverSegmentFallback(plan, output.index, output.err, settings)
@@ -122,7 +125,7 @@ func (e *Engine) generateSegments(
 			first = output.result
 		}
 	}
-	return assembleSegmentResult(plan, first, texts, settings)
+	return assembleSegmentResult(plan, first, texts, settings, softFloor)
 }
 
 // segmentOutput is one completed (or failed) segment generation.
@@ -302,6 +305,7 @@ func (e *Engine) generateSegment(
 	queuedAt time.Time,
 	settings segmentValidationSettings,
 	stopWords map[string]struct{},
+	softFloor *softFloorLedger,
 	generate func(context.Context, ports.TextGenerationRequest) (*ports.GenerationResult, error),
 ) segmentOutput {
 	segmentPlan := *plan
@@ -345,6 +349,20 @@ func (e *Engine) generateSegment(
 	baseRepairAssignment := segmentReq.SegmentAssignment
 	useSharedPrefix := SegmentPromptLayout() == SegmentPromptLayoutSharedPrefix
 	budget := segmentBudgetFor(plan, index, settings.segmentTolerancePercent)
+	// Per-segment cache (ticket 16, P0-1): a run that changes one scene reuses
+	// the other 89. It is consulted only when the cache is wired and the run
+	// is not a forced refresh; every hit is re-validated above.
+	cacheKey := ""
+	if e.segmentCache != nil && plan != nil && !plan.ForceRefresh {
+		cacheKey = segmentCacheKey(plan, segment, segmentReq)
+		if cachedText, hit := e.findCachedSegment(ctx, plan, &segmentPlan, segment, cacheKey, settings); hit {
+			return segmentOutput{index: index, text: cachedText, result: &ports.GenerationResult{
+				Script:           cachedText,
+				WordCount:        textutil.CountWords(cachedText),
+				GenerationSource: "segment_cache",
+			}}
+		}
+	}
 	// MinWords is the provider's writing target and output-token budget;
 	// the independent QA gate below still uses budget.Min.
 	segmentReq.MinWords = budget.Target
@@ -368,6 +386,9 @@ func (e *Engine) generateSegment(
 	// instead of failing a job whose text was already acceptable (ticket 51).
 	lastValidCandidate := ""
 	lastValidWords := 0
+	// cacheable is false when the accepted text is a soft floor: it passed
+	// only because this run spent one of its two repair slots.
+	cacheable := true
 	softTargetTried := false
 	attemptLimit := settings.maxRegenerationAttempts
 	// applySegmentRepair routes a repair to the layout in use without
@@ -467,7 +488,7 @@ func (e *Engine) generateSegment(
 				lastValidCandidate = candidate[0]
 				lastValidWords = actualWords
 				if e.log != nil {
-					e.log.Debug("segment accepted word budget", segmentBudgetLogFields(segment, index, attempt, budget, actualWords)...)
+					e.log.Debug("segment accepted word budget", segmentBudgetLogFields(segment, index, attempt, budget, actualWords, "segment_words_tolerance")...)
 				}
 				// Ticket 51: the small model stops at 83-109 words against a
 				// 150-word target because min_words is only a floor. One bounded
@@ -498,7 +519,7 @@ func (e *Engine) generateSegment(
 					zap.Int("normalized_words", textutil.CountWords(candidate[0])),
 					zap.Strings("validation_reasons", singleReport.Reasons),
 				}
-				e.log.Debug("segment response rejected", append(fields, segmentBudgetLogFields(segment, index, attempt, budget, actualWords)...)...)
+				e.log.Debug("segment response rejected", append(fields, segmentBudgetLogFields(segment, index, attempt, budget, actualWords, "segment_words_tolerance")...)...)
 			}
 		}
 		if attempt == attemptLimit {
@@ -508,12 +529,17 @@ func (e *Engine) generateSegment(
 				lastCandidate:      lastCandidate,
 				lastWords:          lastWords,
 				lastReasons:        lastReasons,
-			})
+			}, softFloor)
 			if terminal != nil {
 				lastErr = terminal
 				break
 			}
 			acceptedText = accepted
+			// A soft-floor acceptance is a repair budget, not a reusable
+			// contract: cache only texts that passed the normal gates.
+			if lastValidCandidate == "" {
+				cacheable = false
+			}
 			break
 		}
 		// P1-5 (anti-muda): the legacy code appended the repair suffix
@@ -539,12 +565,15 @@ func (e *Engine) generateSegment(
 		}
 		return segmentOutput{index: index, result: result, err: lastErr}
 	}
+	if cacheable && cacheKey != "" {
+		e.saveCachedSegment(ctx, plan, segment, cacheKey, acceptedText)
+	}
 	return segmentOutput{index: index, text: acceptedText, result: result}
 }
 
 // runSegmentFanout runs the bounded worker pool and returns the completion
 // channel. Results arrive in completion order, exactly as the inline pool did.
-func (e *Engine) runSegmentFanout(ctx context.Context, plan *scriptpkg.ResolvedGenerationPlan, req ports.TextGenerationRequest, settings segmentValidationSettings, stopWords map[string]struct{}, generate func(context.Context, ports.TextGenerationRequest) (*ports.GenerationResult, error)) <-chan segmentOutput {
+func (e *Engine) runSegmentFanout(ctx context.Context, plan *scriptpkg.ResolvedGenerationPlan, req ports.TextGenerationRequest, settings segmentValidationSettings, stopWords map[string]struct{}, softFloor *softFloorLedger, generate func(context.Context, ports.TextGenerationRequest) (*ports.GenerationResult, error)) <-chan segmentOutput {
 	workers := len(plan.Segments)
 	if e.generationGate != nil {
 		workers = e.generationGate.Capacity()
@@ -570,7 +599,7 @@ func (e *Engine) runSegmentFanout(ctx context.Context, plan *scriptpkg.ResolvedG
 		go func(workerID int) {
 			defer wg.Done()
 			for job := range jobs {
-				results <- e.generateSegment(ctx, plan, req, job.index, plan.Segments[job.index], fmt.Sprintf("seg-worker-%d", workerID), job.queuedAt, settings, stopWords, generate)
+				results <- e.generateSegment(ctx, plan, req, job.index, plan.Segments[job.index], fmt.Sprintf("seg-worker-%d", workerID), job.queuedAt, settings, stopWords, softFloor, generate)
 			}
 		}(worker)
 	}
@@ -616,11 +645,11 @@ func (e *Engine) recoverSegmentFallback(plan *scriptpkg.ResolvedGenerationPlan, 
 
 // assembleSegmentResult validates the assembled texts and builds the final
 // result from the first engine response.
-func assembleSegmentResult(plan *scriptpkg.ResolvedGenerationPlan, first *ports.GenerationResult, texts []string, settings segmentValidationSettings) (*ports.GenerationResult, error) {
+func assembleSegmentResult(plan *scriptpkg.ResolvedGenerationPlan, first *ports.GenerationResult, texts []string, settings segmentValidationSettings, softFloor *softFloorLedger) (*ports.GenerationResult, error) {
 	if first == nil {
 		return nil, fmt.Errorf("%w: no segments generated", scriptpkg.ErrSegmentValidationFailed)
 	}
-	if err := validateGeneratedSegments(plan, texts, settings); err != nil {
+	if err := validateGeneratedSegmentsWithSoftFloor(plan, texts, settings, softFloor.tolerated()); err != nil {
 		return nil, err
 	}
 	frozenText := assembleFrozenSegments(texts)

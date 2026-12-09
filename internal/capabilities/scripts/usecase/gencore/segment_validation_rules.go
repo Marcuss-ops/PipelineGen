@@ -33,7 +33,10 @@ func absInt(value int) int {
 // segmentBudgetLogFields is the single telemetry projection for the word
 // budget: target, requested minimum, effective minimum, actual words,
 // deviation and the policy that produced them.
-func segmentBudgetLogFields(segment scriptpkg.ScriptSegment, index, attempt int, budget segmentBudget, actual int) []zap.Field {
+func segmentBudgetLogFields(segment scriptpkg.ScriptSegment, index, attempt int, budget segmentBudget, actual int, policy string) []zap.Field {
+	if policy == "" {
+		policy = "segment_words_tolerance"
+	}
 	return []zap.Field{
 		zap.String("segment_id", segmentIdentity(segment, index)),
 		zap.Int("attempt", attempt+1),
@@ -43,7 +46,7 @@ func segmentBudgetLogFields(segment scriptpkg.ScriptSegment, index, attempt int,
 		zap.Int("actual_words", actual),
 		zap.Float64("deviation_percent", scriptpkg.WordDeviationPercent(actual, budget.Target)),
 		zap.Float64("tolerance_percent", scriptpkg.SegmentWordsTolerancePercent),
-		zap.String("word_budget_policy", "segment_words_tolerance"),
+		zap.String("word_budget_policy", policy),
 	}
 }
 
@@ -84,6 +87,9 @@ type segmentValidationSettings struct {
 	segmentTolerancePercent float64
 	totalTolerancePercent   float64
 	maxRegenerationAttempts int
+	// softFloorMax bounds how many scenes in ONE run may use the soft floor.
+	// Zero disables the soft floor entirely (the pre-ticket behaviour).
+	softFloorMax int
 }
 
 func (e *Engine) segmentSettings() segmentValidationSettings {
@@ -103,7 +109,33 @@ func (e *Engine) segmentSettings() segmentValidationSettings {
 	} else if settings.maxRegenerationAttempts < 0 {
 		settings.maxRegenerationAttempts = 0
 	}
+	settings.softFloorMax = defaultSegmentSoftFloorMax
+	if e.segmentSoftFloorSet {
+		settings.softFloorMax = e.segmentSoftFloorMax
+		if settings.softFloorMax < 0 {
+			settings.softFloorMax = 0
+		}
+	}
 	return settings
+}
+
+// defaultSegmentSoftFloorMax is the canonical number of scenes per run that
+// may be accepted below their explicit minimum. It is small on purpose: two
+// raccordi of one to three words are editorial noise, ninety are a broken
+// contract.
+const defaultSegmentSoftFloorMax = 2
+
+// ConfigureSegmentSoftFloorMax sets how many scenes in one run may use the
+// bounded soft floor. Zero disables it; negative is clamped to zero.
+func (e *Engine) ConfigureSegmentSoftFloorMax(max int) {
+	if e == nil {
+		return
+	}
+	if max < 0 {
+		max = 0
+	}
+	e.segmentSoftFloorMax = max
+	e.segmentSoftFloorSet = true
 }
 
 // ConfigureSegmentValidation sets the bounded segment QA policy. Zero values
@@ -131,11 +163,15 @@ type segmentBudget struct {
 // otherwise complete long-form script.
 const softFloorDeficitPercent = 10
 
-// softFloorAcceptable reports whether an exhausted segment may be kept as a
-// bounded soft floor. It is intentionally limited to the small local Gemma
-// models, requires the shortfall to be word-count-only, and requires the
-// plan's total target to leave enough slack that the same deficit could be
-// repeated on every segment without breaking the aggregate minimum.
+// softFloorDeficitWords is the absolute floor of the tolerance: ceil(20*10%)
+// is 2, but a three-word deficit on a 20-word raccordo does not change the
+// scene. Above this, the deficit is editorial, not rounding.
+const softFloorDeficitWords = 3
+
+// softFloorAcceptable decides ONLY whether this scene's deficit is small.
+// How many scenes in the run may use it is the ledger's decision: without that
+// per-run cap, ninety scenes at 90% of their minimum would all pass and the
+// explicit contract would stop existing.
 func softFloorAcceptable(plan *scriptpkg.ResolvedGenerationPlan, budget segmentBudget, actual int, reasons []string) bool {
 	if plan == nil || actual <= 0 || budget.RequestedMin <= 0 || actual >= budget.Min {
 		return false
@@ -143,33 +179,13 @@ func softFloorAcceptable(plan *scriptpkg.ResolvedGenerationPlan, budget segmentB
 	if budget.Max > 0 && actual > budget.Max {
 		return false
 	}
-	model := strings.ToLower(strings.TrimSpace(plan.Model))
-	if !strings.Contains(model, "e2b") && !strings.Contains(model, "e4b") {
-		return false
-	}
 	deficit := budget.RequestedMin - actual
 	limit := int(math.Ceil(float64(budget.RequestedMin) * softFloorDeficitPercent / 100))
+	if limit < softFloorDeficitWords {
+		limit = softFloorDeficitWords
+	}
 	if deficit <= 0 || deficit > limit {
 		return false
-	}
-	if len(plan.Segments) == 0 {
-		return false
-	}
-	// A single-scene/streaming plan has no aggregate slack to spend: the
-	// segment budget is the whole plan, and its target/min are already the
-	// scene's own values. Applying the aggregate check here rejected a
-	// 86-word epilogue against an explicit 90-word minimum even though the
-	// deficit was inside the bounded soft floor. Multi-scene plans still
-	// have to leave enough aggregate slack for the same deficit on every
-	// scene.
-	if len(plan.Segments) > 1 {
-		if plan.TargetWords <= 0 || plan.MinWords <= 0 {
-			return false
-		}
-		slack := plan.TargetWords - plan.MinWords
-		if slack <= 0 || deficit > slack/len(plan.Segments) {
-			return false
-		}
 	}
 	if len(reasons) == 0 {
 		return false
@@ -181,6 +197,8 @@ func softFloorAcceptable(plan *scriptpkg.ResolvedGenerationPlan, budget segmentB
 		if strings.Contains(reason, "total words=") && strings.Contains(reason, "below minimum=") {
 			continue
 		}
+		// Missing facts, a duplicated incipit or copied text are not length
+		// deficits and get no tolerance at all.
 		return false
 	}
 	return true
@@ -385,6 +403,14 @@ type segmentValidationReport struct {
 }
 
 func validateSegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string, settings segmentValidationSettings) segmentValidationReport {
+	return validateSegmentTextsWithSoftFloor(plan, texts, settings, nil)
+}
+
+// validateSegmentTextsWithSoftFloor re-applies the gates at assembly time. The
+// tolerated set names the segments the run-level ledger already accepted below
+// their minimum: their word deficit is not re-litigated, while every other
+// gate (facts, maximum, incipit, totals) still applies.
+func validateSegmentTextsWithSoftFloor(plan *scriptpkg.ResolvedGenerationPlan, texts []string, settings segmentValidationSettings, tolerated map[int]struct{}) segmentValidationReport {
 	report := segmentValidationReport{Valid: true}
 	if plan == nil || len(plan.Segments) == 0 {
 		return report
@@ -424,7 +450,11 @@ func validateSegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string
 			report.Reasons = append(report.Reasons,
 				fmt.Sprintf("segment[%d] narration is missing required facts %q", i, missingFacts))
 		}
-		if actual < budget.Min || (budget.Max > 0 && actual > budget.Max) {
+		belowMin := actual < budget.Min
+		if _, toleratedDeficit := tolerated[i]; toleratedDeficit {
+			belowMin = false
+		}
+		if belowMin || (budget.Max > 0 && actual > budget.Max) {
 			invalid[i] = struct{}{}
 			reason := fmt.Sprintf("segment[%d] words=%d below effective minimum=%d (requested_minimum=%d target=%d)", i, actual, budget.Min, budget.RequestedMin, budget.Target)
 			if budget.Max > 0 && actual > budget.Max {
@@ -457,7 +487,11 @@ func validateSegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string
 	report.TotalTarget = totalTarget
 	report.TotalMin = totalMin
 	report.TotalMax = totalMax
-	if actualTotal < totalMin || (totalMax > 0 && actualTotal > totalMax) {
+	// A single-scene plan has no aggregate distribution to judge: its total is
+	// the segment that already passed or failed its own gate. Re-applying the
+	// minimum here rejected a single raccordo accepted by the soft floor, while
+	// a multi-scene script must still satisfy the aggregate contract.
+	if len(plan.Segments) > 1 && (actualTotal < totalMin || (totalMax > 0 && actualTotal > totalMax)) {
 		report.Valid = false
 		reason := fmt.Sprintf("total words=%d below minimum=%d target=%d", actualTotal, totalMin, totalTarget)
 		if totalMax > 0 && actualTotal > totalMax {

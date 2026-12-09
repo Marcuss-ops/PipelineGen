@@ -148,6 +148,18 @@ func NewSubtitleFetcherAdapter(cfg SubtitleCacheConfig, runner ProcessRunnerPort
 // Whisper). Returns a typed error on network failure, parse failure,
 // or missing cache configuration.
 func (a *SubtitleFetcherAdapter) FetchSegmentSubtitles(ctx context.Context, videoID string, startSec, endSec int) (*detail.ResolvedTextBundle, error) {
+	return a.segmentSubtitles(ctx, videoID, a.langs, startSec, endSec)
+}
+
+// FetchSegmentSubtitlesWithLanguage is the optional transcript-endpoint
+// surface: it puts the caller's ?language= first, then the configured
+// preference. It adds no new method to the shared SubtitleFetcher port, so
+// existing fakes and callers are untouched.
+func (a *SubtitleFetcherAdapter) FetchSegmentSubtitlesWithLanguage(ctx context.Context, videoID, language string, startSec, endSec int) (*detail.ResolvedTextBundle, error) {
+	return a.segmentSubtitles(ctx, videoID, fetchLangPreference(language, a.langs), startSec, endSec)
+}
+
+func (a *SubtitleFetcherAdapter) segmentSubtitles(ctx context.Context, videoID, langs string, startSec, endSec int) (*detail.ResolvedTextBundle, error) {
 	if a.cacheDir == "" {
 		return nil, fmt.Errorf("subtitles.FetchSegmentSubtitles: cacheDir is required")
 	}
@@ -155,17 +167,18 @@ func (a *SubtitleFetcherAdapter) FetchSegmentSubtitles(ctx context.Context, vide
 		return nil, fmt.Errorf("subtitles.FetchSegmentSubtitles: videoID is required")
 	}
 
-	// Build the canonical watch URL so FetchFullVTT triggers the
+	// Build the canonical watch URL so the download leaf triggers the
 	// yt-dlp --write-auto-subs download when no cached VTT exists
 	// yet. url.QueryEscape guards against videoIDs containing stray
 	// characters — yt-dlp accepts both but the canonical form is
 	// query-escaped.
 	vttURL := "https://www.youtube.com/watch?v=" + url.QueryEscape(videoID)
-	if _, fetchErr := a.FetchFullVTT(ctx, vttURL); fetchErr != nil {
+	res, fetchErr := a.fetchVTTPath(ctx, vttURL, langs)
+	if fetchErr != nil {
 		return nil, fmt.Errorf("subtitles.FetchSegmentSubtitles: fetch: %w", fetchErr)
 	}
 
-	vttPath, fileLang, found := a.resolveCachedVTT(videoID)
+	vttPath, fileLang, found := res.Path, res.Language, res.Path != ""
 	if !found {
 		// No VTT landed (e.g. yt-dlp succeeded but wrote nothing).
 		// The fallback sentinel (nil, nil) lets the application-layer
@@ -207,7 +220,7 @@ func (a *SubtitleFetcherAdapter) FetchSegmentSubtitles(ctx context.Context, vide
 	// with a wrong source language (the "wrong subs although the language
 	// is configured correctly" symptom). godlike/07: an unparseable
 	// filename token collapses to "und", never to a configured guess.
-	lang := subtitleLanguageFor(fileLang, a.langs)
+	lang := subtitleLanguageFor(fileLang, langs)
 
 	if isContentEmpty(len(cues), plain) {
 		// No usable content for the requested window — the fallback
@@ -215,14 +228,24 @@ func (a *SubtitleFetcherAdapter) FetchSegmentSubtitles(ctx context.Context, vide
 		return triggerWhisperFallback()
 	}
 
+	sourceType := detail.TextSourceYouTubeSubtitle
+	provider := "yt-dlp"
+	if res.AutoCaption {
+		// The bounded auto-caption fallback ran because no configured or
+		// manual track existed. Label it explicitly: the caller must not
+		// mistake auto text for manual or Whisper output (ticket 16, P2-8).
+		sourceType = detail.TextSourceYouTubeAutoCaption
+		provider = "yt-dlp:auto-fallback"
+	}
+
 	return &detail.ResolvedTextBundle{
 		LanguageCode:       lang,
 		SourceLanguageCode: lang, // YT subtitle is original language
 		PlainText:          plain,
 		Cues:               cues,
-		SourceType:         detail.TextSourceYouTubeSubtitle,
+		SourceType:         sourceType,
 		IsOriginal:         true,
-		Provider:           "yt-dlp",
+		Provider:           provider,
 		ModelName:          "yt-auto",
 		ModelVersion:       "",
 		Confidence:         nil,

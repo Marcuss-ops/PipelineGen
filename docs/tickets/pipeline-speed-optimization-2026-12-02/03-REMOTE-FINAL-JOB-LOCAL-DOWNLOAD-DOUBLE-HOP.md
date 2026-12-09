@@ -120,3 +120,21 @@ Il bypass lato Producer **è già implementato**, ma **disattivato in produzione
 - `/full`: `drive_publication=published`, `final_video_delivered=true`, `render_status=rendered`.
 - Diagnosi dei run precedenti: r1 (`d5568917c`/`e630a7f31`) ha prodotto un upload locale perché il Master scartava il piano con `render_only=true`; r2 è fallito sull'envelope (`final_job PREPARE must declare video.render.v2 render_only`). `28bf24eee` ammette `render_only=false` solo con piano esplicito e r3 certifica; `0ec6336d0` proietta la consegna diretta dal manifest.
 - Commit e deploy: branch `cert/finalize-direct-drive-20261203`, binario `ae393c5b27c8b47073e5045fc106bf49b1235a191dcf32f5f8fab20443013d6e`; `/health` `git_commit=0ec6336d0`, `git_dirty=false`. Push su `main` non ancora eseguita.
+
+---
+
+## Conferma in produzione (2026-12-09)
+
+Il salto diretto non è più un esito isolato: tutte e tre le consegne long-form concluse il 2026-12-09 (`project=garlasco_saviano_longform_v9e`, `final_job: true`) hanno ricevuto il composito **direttamente dal Master**, senza download né re-upload sul Producer.
+
+| Job Producer | `delivery_status` | `drive_file_id` | `artifact_download_ms` | `post_writer_finalize` | eventi `drive_delivery` |
+|---|---|---|---:|---:|---:|
+| `job_1796829836999724802_bc321ef9` | `SUCCEEDED` | `1-F08aDNR6Z4-RC0nXX3TXlSUKW3XMJV_` | assente (skip) | 5 ms | 0 |
+| `job_1796827544742674573_006ac8a2` | `SUCCEEDED` | `1hN71Tn-U4a8Ju5k1MBOSkCRDWA-5s0lw` | assente (skip) | — | 0 |
+| `job_1796827547816125926_264f5cc8` | `SUCCEEDED` | `1EDMIQCW1kTLtluTNsH8Jl84Xb1-Y-4pn` | assente (skip) | — | 0 |
+
+Evidenza: `data/jobs/jobs.db.sqlite` → `job_results.result_payload.result.remote_final_job`. Su `bc321ef9` l'`artifact_url` è `https://drive.google.com/file/d/1-F08aDNR6Z4-RC0nXX3TXlSUKW3XMJV_/view`, `execution_ms=45000`, `handoff_ms=36630`, `queue_ms=49000`, nessuna chiave `artifact_download_ms`/`artifact_download_bytes`/`artifact_download_reused` nel timing (il percorso di download non è mai stato eseguito).
+
+**Correzione al Passo 1 di questo ticket:** `VELOX_FINAL_JOB_DRIVE_DESTINATION_ID` **non è impostata** su questo host (`systemctl show pipelinegen -p Environment` non la riporta, e non compare in `/etc/pipelinegen/pipelinegen.env`). Quindi `attachFinalJobDeliveryPlan` non aggiunge alcuna voce Drive al piano. Il salto resta comunque attivo perché la decisione non dipende dall'env: `materializeArtifact`/`withDownloadedArtifact` (`internal/app/modules/script/remote_final_job_artifact.go`, ~riga 225) salta il download quando la **receipt** dichiara `delivery_status=SUCCEEDED` + `drive_file_id` + URL HTTPS. La destination globale serve solo al ramo `optional` (`finalJobMasterOwnsCompositeDelivery`), non alla certificazione del doppio hop.
+
+**Limite dell'evidenza:** questi tre run sono `garlasco_saviano_longform_v9e`, non Totti; il criterio §4.2 «su un job Totti» resta coperto dalla certificazione del 2026-12-03 qui sopra, e il 2026-12-09 ne conferma la tenuta su un secondo progetto. Il residuo di wall-time (`remote_final_job` 131 s su `bc321ef9`) **non** è download: è coda e attesa del worker (`queue_ms=49 s`, `wait_ms=93 s`), cioè il tema di #46(c), non di questo ticket.

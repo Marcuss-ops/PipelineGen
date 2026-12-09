@@ -86,10 +86,25 @@ type Engine struct {
 	segmentWordsTolerancePercent   float64
 	totalWordsTolerancePercent     float64
 	maxSegmentRegenerationAttempts int
-	defaultLanguage                string
-	defaultTone                    string
-	wordsPerMinute                 int
-	generationGate                 *scriptgen.GenerationGate
+	// segmentSoftFloorMax/Set distinguish "not configured" (canonical 2)
+	// from an explicit 0, which disables the soft floor (ticket 16, P0-1).
+	segmentSoftFloorMax int
+	segmentSoftFloorSet bool
+	// segmentCache is the exact-output store used for per-segment reuse.
+	// nil disables the cache; it is never a correctness gate.
+	segmentCache    ports.MemoryGate
+	defaultLanguage string
+	defaultTone     string
+	wordsPerMinute  int
+	generationGate  *scriptgen.GenerationGate
+}
+
+// SetSegmentCache wires the exact-output store used to reuse one validated
+// scene when only another scene changed. nil disables per-segment reuse.
+func (e *Engine) SetSegmentCache(cache ports.MemoryGate) {
+	if e != nil {
+		e.segmentCache = cache
+	}
 }
 
 // SetGenerationGate limits the individual Ollama invocation. It must not be

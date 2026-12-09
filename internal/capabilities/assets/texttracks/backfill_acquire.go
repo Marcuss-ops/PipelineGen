@@ -326,6 +326,8 @@ func acquiredFromLabel(st detail.TextTrackSource) string {
 		return "local_file"
 	case detail.TextSourceYouTubeSubtitle:
 		return "youtube_subtitle"
+	case detail.TextSourceYouTubeAutoCaption:
+		return "auto_caption"
 	case detail.TextSourceWhisper:
 		return "whisper"
 	default:
@@ -344,7 +346,7 @@ func acquiredFromLabel(st detail.TextTrackSource) string {
 // same source_type — no drift.
 func providerFromSourceType(st detail.TextTrackSource) string {
 	switch st {
-	case detail.TextSourceYouTubeSubtitle:
+	case detail.TextSourceYouTubeSubtitle, detail.TextSourceYouTubeAutoCaption:
 		return "youtube"
 	case detail.TextSourceWhisper:
 		return "whisper"

@@ -328,7 +328,7 @@ func TestScriptPreflightFailsWhenClipDurationDiffersFromCatalog(t *testing.T) {
 		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
-	for _, want := range []string{"durata richiesta 53010ms", "52010ms nel catalogo"} {
+	for _, want := range []string{"CLIP_DURATION_MISMATCH", "[0,53010]ms", "catalogo=52010ms"} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)
 		}

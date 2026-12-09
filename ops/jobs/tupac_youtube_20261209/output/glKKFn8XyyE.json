@@ -1,0 +1,226 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=glKKFn8XyyE",
+  "title": "2pac Tapes BREAKDOWN | Joe Budden | JBTV After Hours",
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:02",
+      "end": "01:02",
+      "topic": "Le aspettative irrealistiche di Pac su Big",
+      "vector_description": "Joe Budden Tupac Biggie aspettative irrealistiche East Coast street politics New York gangster avvertimento amicizia Quad Studios",
+      "summary": "Joe Budden sostiene che Tupac avesse aspettative irrealistiche su Biggie: sapeva come funzionavano le strade di New York e lo aveva avvertito."
+    },
+    {
+      "clip_id": 2,
+      "start": "01:02",
+      "end": "02:02",
+      "topic": "Restare neutrale è scegliere una parte",
+      "vector_description": "neutralità conformismo amicizia Tupac Biggie sostegno lealtà omertà strada tradimento Joe Budden",
+      "summary": "Per Tupac restare nel mezzo significava schierarsi con chi lo aveva colpito: un amico doveva dirgli almeno cosa aveva sentito."
+    },
+    {
+      "clip_id": 3,
+      "start": "02:06",
+      "end": "03:06",
+      "topic": "Haitian Jack, Jimmy Henchman: fuori liga",
+      "vector_description": "Haitian Jack Jimmy Henchman New York gangster anni 90 Quad Studios Tupac Biggie 50 Cent Ghetto Quran music business pericolo",
+      "summary": "Budden ricorda che Tupac si stava muovendo tra i più pericolosi gangster di New York, gente con cui un rapper non doveva avere nulla a che fare."
+    },
+    {
+      "clip_id": 4,
+      "start": "03:07",
+      "end": "04:07",
+      "topic": "Giocare dumb non è neutrale",
+      "vector_description": "Tupac Biggie neutralità acting dumb omertà paura gangster Brooklyn musicisti guerra Joe Budden",
+      "summary": "La differenza è tra essere neutrale e fare finta di non sapere: per Tupac Biggie aveva scelto la seconda, per paura."
+    },
+    {
+      "clip_id": 5,
+      "start": "06:42",
+      "end": "07:42",
+      "topic": "Chi ha rilasciato Who Shot Ya?",
+      "vector_description": "Who Shot Ya Biggie Bad Boy Lil Cease Tupac Quad Studios sei colpi cinque colpi marketing Bad Boy release timing",
+      "summary": "Budden analizza l'uscita di Who Shot Ya: Biggie non c'entrava, ma Bad Boy cavalcò il momento invece di chiarire."
+    },
+    {
+      "clip_id": 6,
+      "start": "09:16",
+      "end": "10:16",
+      "topic": "La paranoia di Pac era visibile",
+      "vector_description": "Tupac paranoia trauma sparatoria cinque colpi linguaggio del corpo Puffy Biggie intervista articoli anni 90",
+      "summary": "Budden dice che la paranoia di Tupac dopo la sparatoria era evidente, ma anche comprensibile per chi aveva visto quello che aveva visto."
+    },
+    {
+      "clip_id": 7,
+      "start": "10:52",
+      "end": "11:52",
+      "topic": "Pac non ha detto che Big lo ha impostato",
+      "vector_description": "Tupac Biggie impostato sparatoria intervista Angie Martinez paura chiarimento morte Biggie conseguenze errate",
+      "summary": "Nell'intervista Tupac non dice che Biggie lo ha impostato, ma che aveva paura: una distinzione che Budden considera cruciale."
+    },
+    {
+      "clip_id": 8,
+      "start": "12:25",
+      "end": "13:25",
+      "topic": "Death Row East e gli artisti East Coast",
+      "vector_description": "Death Row East Method Man Redman Naughty by Nature Wu-Tang Bad Boy East Coast West Coast media spin Tupac album",
+      "summary": "Budden ricorda che Tupac aveva Method Man, Redman e Naughty by Nature nel suo cerchio: la guerra delle coste fu in gran parte una narrazione mediatica."
+    },
+    {
+      "clip_id": 9,
+      "start": "13:30",
+      "end": "14:30",
+      "topic": "Il problema era Big, non l'East Coast",
+      "vector_description": "Tupac Biggie Bad Boy Death Row business viaggi New York Los Angeles East Coast West Coast guerra mediatica",
+      "summary": "Il conflitto era con Biggie e Bad Boy, non con l'intera East Coast: fu il business e la copertura mediatica a trasformarlo in una guerra tra coste."
+    },
+    {
+      "clip_id": 10,
+      "start": "15:30",
+      "end": "16:30",
+      "topic": "Angie aveva 25 anni e nessuna sicurezza",
+      "vector_description": "Angie Martinez venticinque anni intervista Tupac pistola sicurezza coraggio giornalismo anni 90 New York",
+      "summary": "Budden elogia Angie: a 25 anni, senza sicurezza, intervistò Tupac che le offrì una pistola più volte e lei rifiutò."
+    },
+    {
+      "clip_id": 11,
+      "start": "24:54",
+      "end": "25:54",
+      "topic": "Perché Pac cavalcava la West Coast",
+      "vector_description": "Tupac West Coast prima soldi California lealtà Digital Underground Oakland riscatto appartenenza Joe Budden nastri",
+      "summary": "La rivelazione più forte dei nastri: Tupac spiega perché cavalcava la West Coast, la costa che gli aveva dato tutto."
+    },
+    {
+      "clip_id": 12,
+      "start": "25:54",
+      "end": "26:54",
+      "topic": "Il tradimento e l'abbandono",
+      "vector_description": "Tupac lealtà tradimento Stretch abbandono famiglia amici dolore voce nastri Angie Martinez Joe Budden",
+      "summary": "Budden chiude sul tema della lealtà: Tupac trattava gli amici come famiglia e ogni abbandono era una ferita profonda."
+    }
+  ],
+  "hooks": [
+    {
+      "clip_id": "h1",
+      "start": "00:15",
+      "end": "00:29",
+      "topic": "Aveva aspettative irrealistiche",
+      "vector_description": "Tupac Biggie aspettative irrealistiche East Coast street politics",
+      "summary": "Tupac pretese da Biggie ciò che le strade di New York non permettevano."
+    },
+    {
+      "clip_id": "h2",
+      "start": "01:20",
+      "end": "01:34",
+      "topic": "Restare nel mezzo è scegliere",
+      "vector_description": "neutralità scelta amicizia Tupac Biggie lealtà tradimento",
+      "summary": "Restare neutrali, per Tupac, era già scegliere una parte."
+    },
+    {
+      "clip_id": "h3",
+      "start": "02:20",
+      "end": "02:34",
+      "topic": "Haitian Jack e Jimmy Henchman",
+      "vector_description": "Haitian Jack Jimmy Henchman gangster New York Tupac Biggie pericolo",
+      "summary": "I nomi che spiegano perché quella guerra era fuori scala."
+    },
+    {
+      "clip_id": "h4",
+      "start": "07:00",
+      "end": "07:14",
+      "topic": "Sei colpi per sicurezza",
+      "vector_description": "Who Shot Ya sei colpi cinque colpi Biggie Tupac Bad Boy diss",
+      "summary": "«Sei colpi per sicurezza»: il dettaglio che fece leggere Who Shot Ya come una minaccia."
+    },
+    {
+      "clip_id": "h5",
+      "start": "10:58",
+      "end": "11:12",
+      "topic": "Non ha detto che Big lo impostò",
+      "vector_description": "Tupac Biggie impostato intervista paura chiarimento verità",
+      "summary": "Tupac non accusò Biggie di averlo impostato: disse che aveva paura."
+    },
+    {
+      "clip_id": "h6",
+      "start": "13:10",
+      "end": "13:24",
+      "topic": "Il problema era Big",
+      "vector_description": "Tupac Biggie Bad Boy Death Row conflitto personale East Coast",
+      "summary": "Il bersaglio era Biggie, non l'intera East Coast."
+    },
+    {
+      "clip_id": "h7",
+      "start": "24:58",
+      "end": "25:12",
+      "topic": "Perché cavalcava la West Coast",
+      "vector_description": "Tupac West Coast California soldi lealtà Digital Underground Oakland",
+      "summary": "La West Coast gli aveva dato tutto: per questo la rivendicava."
+    },
+    {
+      "clip_id": "h8",
+      "start": "26:10",
+      "end": "26:24",
+      "topic": "Il dolore per Stretch",
+      "vector_description": "Tupac Stretch tradimento abbandono lealtà amicizia dolore",
+      "summary": "Il tradimento di Stretch è una delle ferite più profonde."
+    }
+  ],
+  "microclips": [
+    {
+      "clip_id": "m1",
+      "start": "00:40",
+      "end": "00:54",
+      "topic": "Big lo aveva avvertito",
+      "vector_description": "Biggie Tupac avvertimento gangster New York scelta conseguenze",
+      "summary": "Biggie lo aveva avvertito: le conseguenze furono una scelta di Tupac."
+    },
+    {
+      "clip_id": "m2",
+      "start": "01:45",
+      "end": "01:59",
+      "topic": "Neutralità è conformarsi",
+      "vector_description": "Tupac neutralità conformismo scelta amicizia lealtà",
+      "summary": "«La neutralità è conformarsi»: la frase di Tupac citata da Budden."
+    },
+    {
+      "clip_id": "m3",
+      "start": "03:30",
+      "end": "03:44",
+      "topic": "Non era una partita",
+      "vector_description": "gangster New York anni 90 vita morte Tupac Biggie musica",
+      "summary": "Non era una faida tra rapper: era vita o morte."
+    },
+    {
+      "clip_id": "m4",
+      "start": "06:55",
+      "end": "07:09",
+      "topic": "Non volevano sembrare suckers",
+      "vector_description": "Bad Boy Who Shot Ya suckers immagine Biggie Tupac diss",
+      "summary": "Bad Boy non chiarì perché non voleva sembrare debole."
+    },
+    {
+      "clip_id": "m5",
+      "start": "11:20",
+      "end": "11:34",
+      "topic": "La sua paranoia era reale",
+      "vector_description": "Tupac paranoia trauma sparatoria cinque colpi realtà",
+      "summary": "La paranoia di Tupac non era infondata: era il risultato del trauma."
+    },
+    {
+      "clip_id": "m6",
+      "start": "12:50",
+      "end": "13:04",
+      "topic": "Meth e Redman sull'album",
+      "vector_description": "Method Man Redman Naughty by Nature Tupac album Death Row East collaborazione",
+      "summary": "Method Man e Redman sull'album dimostrano che non era una guerra contro l'East Coast."
+    },
+    {
+      "clip_id": "m7",
+      "start": "25:30",
+      "end": "25:44",
+      "topic": "Lealtà totale",
+      "vector_description": "Tupac lealtà amici famiglia rispetto tradimento nastri",
+      "summary": "La lealtà era il valore che spiegava tutte le sue reazioni."
+    }
+  ]
+}

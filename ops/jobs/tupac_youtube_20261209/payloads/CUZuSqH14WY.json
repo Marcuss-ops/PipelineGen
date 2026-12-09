@@ -1,0 +1,651 @@
+{
+  "url": "https://www.youtube.com/watch?v=CUZuSqH14WY",
+  "strategy": "verify",
+  "concurrency": 3,
+  "keep_audio": true,
+  "write_summary": true,
+  "destination": {
+    "folder_id": "1LuECuZcd8kSU42_76vARm1b4JoeVt5cH",
+    "create_subfolder": true,
+    "subfolder_name": "Yayo Murda 2Pac"
+  },
+  "segments": [
+    {
+      "start": "00:00:01",
+      "end": "00:01:01",
+      "name": "Angie sapeva di rischiare",
+      "category": "celebrity_interview",
+      "summary": "Tony Yayo e Uncle Murda spiegano che Angie Martinez non restò sul set di New York, New York perché sapeva che la situazione poteva diventare pericolosa.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "moment"
+      ],
+      "topics": [
+        "Angie sapeva di rischiare"
+      ],
+      "mentioned_people": [
+        "Angie Martinez",
+        "Monie Love",
+        "Tony Yayo",
+        "Uncle Murda"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Angie Martinez New York New York video Dogg Pound Monie Love minaccia sparatoria guerra coste prudenza sopravvivenza giornalismo",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Angie Martinez New York New York video Dogg Pound Monie Love minaccia sparatoria guerra coste prudenza sopravvivenza giornalismo",
+          "summary": "Tony Yayo e Uncle Murda spiegano che Angie Martinez non restò sul set di New York, New York perché sapeva che la situazione poteva diventare pericolosa.",
+          "title": "Angie sapeva di rischiare"
+        }
+      ]
+    },
+    {
+      "start": "00:01:04",
+      "end": "00:02:04",
+      "name": "Puff chiamato 'cream puff'",
+      "category": "celebrity_interview",
+      "summary": "I due rapper collegano la reazione di Tupac a Puffy alle frequentazioni ambigue di Bad Boy e al parallelo con la guerra tra 50 Cent e G-Unit.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "moment"
+      ],
+      "topics": [
+        "Puff chiamato 'cream puff'"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Puffy"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Puffy Sean Combs cream puff gangster Bad Boy Tupac 50 Cent G-Unit estorsione strada lealtà industria musicale",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Puffy Sean Combs cream puff gangster Bad Boy Tupac 50 Cent G-Unit estorsione strada lealtà industria musicale",
+          "summary": "I due rapper collegano la reazione di Tupac a Puffy alle frequentazioni ambigue di Bad Boy e al parallelo con la guerra tra 50 Cent e G-Unit.",
+          "title": "Puff chiamato 'cream puff'"
+        }
+      ]
+    },
+    {
+      "start": "00:02:05",
+      "end": "00:03:05",
+      "name": "Tupac sentiva di essere stato tradito",
+      "category": "celebrity_interview",
+      "summary": "Tupac sentiva che tutti, non solo l'industria, gli avessero voltato le spalle: anche Stretch e i ragazzi di Brooklyn.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "moment"
+      ],
+      "topics": [
+        "Tupac sentiva di essere stato tradito"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Stretch"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Tupac Biggie Brooklyn Stretch New York tradimento amicizia sparatoria prigione silenzio quartiere",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Biggie Brooklyn Stretch New York tradimento amicizia sparatoria prigione silenzio quartiere",
+          "summary": "Tupac sentiva che tutti, non solo l'industria, gli avessero voltato le spalle: anche Stretch e i ragazzi di Brooklyn.",
+          "title": "Tupac sentiva di essere stato tradito"
+        }
+      ]
+    },
+    {
+      "start": "00:03:07",
+      "end": "00:04:07",
+      "name": "Stretch non andò a trovarlo in carcere",
+      "category": "celebrity_interview",
+      "summary": "Yayo e Murda discutono la spiegazione di Ed Lover sul perché Stretch non potesse visitare Tupac in carcere, mettendone in dubbio la verità.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "moment"
+      ],
+      "topics": [
+        "Stretch non andò a trovarlo in carcere"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Stretch",
+        "Ed Lover"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Stretch Tupac carcere Rikers visita detenuti condanna penale Ed Lover Money Bags Brooklyn regole carcerarie",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Stretch Tupac carcere Rikers visita detenuti condanna penale Ed Lover Money Bags Brooklyn regole carcerarie",
+          "summary": "Yayo e Murda discutono la spiegazione di Ed Lover sul perché Stretch non potesse visitare Tupac in carcere, mettendone in dubbio la verità.",
+          "title": "Stretch non andò a trovarlo in carcere"
+        }
+      ]
+    },
+    {
+      "start": "00:04:10",
+      "end": "00:05:10",
+      "name": "Nessuno voleva problemi con Brooklyn",
+      "category": "celebrity_interview",
+      "summary": "Tupac non aveva paura dei protagonisti di Brooklyn, mentre molti altri preferivano non esporsi: questa differenza spiega la sua solitudine.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "moment"
+      ],
+      "topics": [
+        "Nessuno voleva problemi con Brooklyn"
+      ],
+      "mentioned_people": [
+        "Tupac"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Brooklyn estorsione quartiere criminalità Tupac coraggio Sparatoria New York Los Angeles Death Row rappresaglia",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Brooklyn estorsione quartiere criminalità Tupac coraggio Sparatoria New York Los Angeles Death Row rappresaglia",
+          "summary": "Tupac non aveva paura dei protagonisti di Brooklyn, mentre molti altri preferivano non esporsi: questa differenza spiega la sua solitudine.",
+          "title": "Nessuno voleva problemi con Brooklyn"
+        }
+      ]
+    },
+    {
+      "start": "00:05:12",
+      "end": "00:06:12",
+      "name": "Angie ha taciuto per 30 anni",
+      "category": "celebrity_interview",
+      "summary": "I due si chiedono se l'uscita dei nastri cambi l'immagine di Tupac, ricordando le sue radici nelle Pantere Nere e i brani come Brenda's Got a Baby.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "moment"
+      ],
+      "topics": [
+        "Angie ha taciuto per 30 anni"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Angie Martinez",
+        "Nas"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Angie Martinez nastri trenta anni silenzio Tupac Pantere Nere Brenda's Got a Baby coscienza politica rivoluzione percezione pubblica",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Angie Martinez nastri trenta anni silenzio Tupac Pantere Nere Brenda's Got a Baby coscienza politica rivoluzione percezione pubblica",
+          "summary": "I due si chiedono se l'uscita dei nastri cambi l'immagine di Tupac, ricordando le sue radici nelle Pantere Nere e i brani come Brenda's Got a Baby.",
+          "title": "Angie ha taciuto per 30 anni"
+        }
+      ]
+    },
+    {
+      "start": "00:06:12",
+      "end": "00:07:12",
+      "name": "Due lati di Pac",
+      "category": "celebrity_interview",
+      "summary": "Nell'intervista emergono entrambi i Tupac: quello scherzoso e quello passionale, capace di passare dalla rabbia al rispetto per le donne.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "moment"
+      ],
+      "topics": [
+        "Due lati di Pac"
+      ],
+      "mentioned_people": [
+        "Tupac"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Tupac doppia personalità carefree passionate rispetto donne rabbia lucidità Pantere Nere rivoluzione intervista Angie",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac doppia personalità carefree passionate rispetto donne rabbia lucidità Pantere Nere rivoluzione intervista Angie",
+          "summary": "Nell'intervista emergono entrambi i Tupac: quello scherzoso e quello passionale, capace di passare dalla rabbia al rispetto per le donne.",
+          "title": "Due lati di Pac"
+        }
+      ]
+    },
+    {
+      "start": "00:07:12",
+      "end": "00:08:12",
+      "name": "Cosa voleva davvero da Biggie",
+      "category": "celebrity_interview",
+      "summary": "Tupac non chiedeva a Biggie di fare la guerra, ma di dirgli chi lo aveva colpito: Big, però, non controllava quei gangster.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "moment"
+      ],
+      "topics": [
+        "Cosa voleva davvero da Biggie"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Biggie Tupac nomi sparatori Brooklyn Quart Studios vendetta regole strada Big non poteva controllare gangster",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Biggie Tupac nomi sparatori Brooklyn Quart Studios vendetta regole strada Big non poteva controllare gangster",
+          "summary": "Tupac non chiedeva a Biggie di fare la guerra, ma di dirgli chi lo aveva colpito: Big, però, non controllava quei gangster.",
+          "title": "Cosa voleva davvero da Biggie"
+        }
+      ]
+    },
+    {
+      "start": "00:00:20",
+      "end": "00:00:34",
+      "name": "Non mi userai per farti sparare",
+      "category": "hook",
+      "summary": "Angie non si fece usare come esca in un video che poteva finire male.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "hook"
+      ],
+      "topics": [
+        "Non mi userai per farti sparare"
+      ],
+      "mentioned_people": [
+        "Angie Martinez",
+        "Monie Love"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Angie Martinez New York New York video sparatoria Monie Love prudenza",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Angie Martinez New York New York video sparatoria Monie Love prudenza",
+          "summary": "Angie non si fece usare come esca in un video che poteva finire male.",
+          "title": "Non mi userai per farti sparare"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:01:20",
+      "end": "00:01:34",
+      "name": "Lo chiamò cream puff",
+      "category": "hook",
+      "summary": "«Cream puff»: l'insulto di Tupac a Puffy che cambiò la storia del rap.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "hook"
+      ],
+      "topics": [
+        "Lo chiamò cream puff"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Puffy"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Puffy cream puff Tupac Bad Boy gangster 50 Cent",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Puffy cream puff Tupac Bad Boy gangster 50 Cent",
+          "summary": "«Cream puff»: l'insulto di Tupac a Puffy che cambiò la storia del rap.",
+          "title": "Lo chiamò cream puff"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:02:20",
+      "end": "00:02:34",
+      "name": "Tutti gli voltarono le spalle",
+      "category": "hook",
+      "summary": "Tupac era convinto che tutti gli avessero voltato le spalle.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "hook"
+      ],
+      "topics": [
+        "Tutti gli voltarono le spalle"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Stretch"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Tupac tradimento amici industria Brooklyn Stretch carcere",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac tradimento amici industria Brooklyn Stretch carcere",
+          "summary": "Tupac era convinto che tutti gli avessero voltato le spalle.",
+          "title": "Tutti gli voltarono le spalle"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:03:25",
+      "end": "00:03:39",
+      "name": "Stretch non venne a trovarlo",
+      "category": "hook",
+      "summary": "Stretch non andò mai a trovarlo in carcere.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "hook"
+      ],
+      "topics": [
+        "Stretch non venne a trovarlo"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Stretch",
+        "Ed Lover"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Stretch Tupac carcere visita Rikers Ed Lover spiegazione",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Stretch Tupac carcere visita Rikers Ed Lover spiegazione",
+          "summary": "Stretch non andò mai a trovarlo in carcere.",
+          "title": "Stretch non venne a trovarlo"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:05:30",
+      "end": "00:05:44",
+      "name": "Ha taciuto 30 anni",
+      "category": "hook",
+      "summary": "Angie ha tenuto quei nastri nascosti per trent'anni.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "hook"
+      ],
+      "topics": [
+        "Ha taciuto 30 anni"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Angie Martinez",
+        "Nas"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Angie Martinez trenta anni nastri Tupac silenzio intervista",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Angie Martinez trenta anni nastri Tupac silenzio intervista",
+          "summary": "Angie ha tenuto quei nastri nascosti per trent'anni.",
+          "title": "Ha taciuto 30 anni"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:07:25",
+      "end": "00:07:39",
+      "name": "Voleva solo i nomi",
+      "category": "hook",
+      "summary": "Tupac non voleva una guerra: voleva solo i nomi.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "hook"
+      ],
+      "topics": [
+        "Voleva solo i nomi"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Tupac Biggie nomi sparatori Quart Studios vendetta regole strada",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Biggie nomi sparatori Quart Studios vendetta regole strada",
+          "summary": "Tupac non voleva una guerra: voleva solo i nomi.",
+          "title": "Voleva solo i nomi"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:00:40",
+      "end": "00:00:54",
+      "name": "Angie non si fece usare",
+      "category": "micro_clip",
+      "summary": "Angie capì che restare sul set era troppo rischioso.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "micro"
+      ],
+      "topics": [
+        "Angie non si fece usare"
+      ],
+      "mentioned_people": [
+        "Angie Martinez",
+        "Monie Love"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Angie Martinez video New York New York pericolo Monie Love scelta",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Angie Martinez video New York New York pericolo Monie Love scelta",
+          "summary": "Angie capì che restare sul set era troppo rischioso.",
+          "title": "Angie non si fece usare"
+        }
+      ]
+    },
+    {
+      "start": "00:02:40",
+      "end": "00:02:54",
+      "name": "Big lo aveva avvertito",
+      "category": "micro_clip",
+      "summary": "Biggie aveva avvertito Tupac di stare lontano da certi personaggi.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "micro"
+      ],
+      "topics": [
+        "Big lo aveva avvertito"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Biggie Tupac avvertimento Brooklyn gangster fiducia",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Biggie Tupac avvertimento Brooklyn gangster fiducia",
+          "summary": "Biggie aveva avvertito Tupac di stare lontano da certi personaggi.",
+          "title": "Big lo aveva avvertito"
+        }
+      ]
+    },
+    {
+      "start": "00:04:25",
+      "end": "00:04:39",
+      "name": "Doveva convivere con Brooklyn",
+      "category": "micro_clip",
+      "summary": "Stretch doveva continuare a vivere a Brooklyn, Tupac no.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "micro"
+      ],
+      "topics": [
+        "Doveva convivere con Brooklyn"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Stretch"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Stretch Brooklyn vita quotidiana gangster Tupac partenza Los Angeles",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Stretch Brooklyn vita quotidiana gangster Tupac partenza Los Angeles",
+          "summary": "Stretch doveva continuare a vivere a Brooklyn, Tupac no.",
+          "title": "Doveva convivere con Brooklyn"
+        }
+      ]
+    },
+    {
+      "start": "00:06:30",
+      "end": "00:06:44",
+      "name": "Pac era due persone",
+      "category": "micro_clip",
+      "summary": "Nello stesso uomo convivevano il ragazzo scherzoso e il rivoluzionario arrabbiato.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "micro"
+      ],
+      "topics": [
+        "Pac era due persone"
+      ],
+      "mentioned_people": [
+        "Tupac"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Tupac doppia personalità rabbia rispetto donne intervista Angie",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac doppia personalità rabbia rispetto donne intervista Angie",
+          "summary": "Nello stesso uomo convivevano il ragazzo scherzoso e il rivoluzionario arrabbiato.",
+          "title": "Pac era due persone"
+        }
+      ]
+    },
+    {
+      "start": "00:07:50",
+      "end": "00:08:04",
+      "name": "Big non poteva controllarli",
+      "category": "micro_clip",
+      "summary": "Biggie non aveva il controllo sui gangster che circondavano il caso.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "CUZuSqH14WY",
+        "micro"
+      ],
+      "topics": [
+        "Big non poteva controllarli"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie"
+      ],
+      "source_title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+      "source_channel": "The Real Report Uncensored",
+      "description": "Biggie gangster Brooklyn controllo sparatoria Tupac nomi",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Biggie gangster Brooklyn controllo sparatoria Tupac nomi",
+          "summary": "Biggie non aveva il controllo sui gangster che circondavano il caso.",
+          "title": "Big non poteva controllarli"
+        }
+      ]
+    }
+  ]
+}

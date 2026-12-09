@@ -230,6 +230,7 @@ func BuildCreatorRuntime(cfg *config.Config, log *zap.Logger) (*CreatorRuntime, 
 	engine := gencore.NewEngine(ollamaadapters.NewScriptGeneratorAdapter(scriptGen), nil, log)
 	engine.ConfigureScriptDefaults(cfg.Scripts.DefaultLanguage, cfg.Scripts.DefaultTone, cfg.Scripts.Defaults.WordsPerMinute)
 	engine.ConfigureSegmentValidation(cfg.Scripts.SegmentWordsTolerancePercent, cfg.Scripts.TotalWordsTolerancePercent, cfg.Scripts.MaxSegmentRegenerationAttempts)
+	engine.ConfigureSegmentSoftFloorMax(cfg.Scripts.SegmentSoftFloorMax)
 
 	log.Info("creator: script engine constructed")
 

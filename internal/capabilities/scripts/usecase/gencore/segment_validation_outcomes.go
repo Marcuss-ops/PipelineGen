@@ -49,7 +49,7 @@ type exhaustedAttemptState struct {
 
 // exhaustedAttemptOutcome decides the last-attempt result: keep the last valid
 // draft, accept a bounded soft floor, or return the terminal validation error.
-func (e *Engine) exhaustedAttemptOutcome(plan *scriptpkg.ResolvedGenerationPlan, index int, segment scriptpkg.ScriptSegment, budget segmentBudget, state exhaustedAttemptState) (string, error) {
+func (e *Engine) exhaustedAttemptOutcome(plan *scriptpkg.ResolvedGenerationPlan, index int, segment scriptpkg.ScriptSegment, budget segmentBudget, state exhaustedAttemptState, ledger *softFloorLedger) (string, error) {
 	if state.lastValidCandidate != "" {
 		if e.log != nil {
 			e.log.Warn("segment kept the last valid draft after a failed soft-target expansion",
@@ -59,7 +59,7 @@ func (e *Engine) exhaustedAttemptOutcome(plan *scriptpkg.ResolvedGenerationPlan,
 		}
 		return state.lastValidCandidate, nil
 	}
-	if softFloorAcceptable(plan, budget, state.lastWords, state.lastReasons) {
+	if softFloorAcceptable(plan, budget, state.lastWords, state.lastReasons) && ledger.tryConsume(index) {
 		if e.log != nil {
 			e.log.Warn("segment accepted bounded word soft floor",
 				zap.String("segment_id", segmentIdentity(segment, index)),
@@ -67,6 +67,9 @@ func (e *Engine) exhaustedAttemptOutcome(plan *scriptpkg.ResolvedGenerationPlan,
 				zap.Int("effective_min_words", budget.Min),
 				zap.Int("requested_min_words", budget.RequestedMin),
 				zap.Int("deficit_words", budget.RequestedMin-state.lastWords),
+				zap.String("word_budget_policy", "soft_floor"),
+				zap.Int("soft_floor_used", ledger.Used()),
+				zap.Int("soft_floor_max", ledger.Max()),
 				zap.String("model", plan.Model))
 		}
 		return state.lastCandidate, nil

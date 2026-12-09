@@ -228,6 +228,15 @@ type JobsConfig struct {
 	SchedulerMaxConcurrent int    `yaml:"scheduler_max_concurrent" env:"VELOX_SCHEDULER_MAX_CONCURRENT" default:"0"`
 	SchedulerInterval      string `yaml:"scheduler_interval" env:"VELOX_SCHEDULER_INTERVAL" default:"30s"`
 
+	// ScriptLongformMaxConcurrent bounds how many HEAVY script.generate jobs
+	// may run at once (ticket 16, P1-6). Three 90-scene jobs at the same time
+	// tripled every phase and expired a lease. Default 1; 0 disables the lane.
+	ScriptLongformMaxConcurrent int `yaml:"script_longform_max_concurrent" env:"VELOX_SCRIPT_LONGFORM_MAX_CONCURRENT" default:"1"`
+	// ScriptLongformMinScenes is the scene count above which a job is heavy.
+	ScriptLongformMinScenes int `yaml:"script_longform_min_scenes" env:"VELOX_SCRIPT_LONGFORM_MIN_SCENES" default:"20"`
+	// ScriptLongformRetrySeconds is the deferral delay while the lane is busy.
+	ScriptLongformRetrySeconds int `yaml:"script_longform_retry_seconds" env:"VELOX_SCRIPT_LONGFORM_RETRY_SECONDS" default:"60"`
+
 	// EnableBackgroundJobs controls whether background workers/schedulers run.
 	// Default true; set to false via env VELOX_ENABLE_BACKGROUND_JOBS=false for dev mode.
 	EnableBackgroundJobs bool `yaml:"enable_background_jobs" env:"VELOX_ENABLE_BACKGROUND_JOBS" default:"true"`

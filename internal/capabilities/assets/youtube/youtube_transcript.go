@@ -1,6 +1,7 @@
 package youtube
 
 import (
+	"context"
 	"net/http"
 	"strconv"
 	"strings"
@@ -18,6 +19,18 @@ import (
 type transcriptWindow struct {
 	StartSec int `json:"start_sec"`
 	EndSec   int `json:"end_sec"`
+}
+
+// transcriptLanguageSource is the optional adapter surface that honours the
+// caller's ?language= before the configured preference. It stays out of the
+// shared SubtitleFetcher port so existing fakes do not need a new method.
+type transcriptLanguageSource interface {
+	FetchSegmentSubtitlesWithLanguage(ctx context.Context, videoID, language string, startSec, endSec int) (*detail.ResolvedTextBundle, error)
+}
+
+// subtitleLanguageLister is the optional diagnostic surface for the 404 body.
+type subtitleLanguageLister interface {
+	AvailableSubtitleLanguages(ctx context.Context, videoURL string) []string
 }
 
 // TranscriptResponse is the wire shape of GET /api/clips/transcript.
@@ -78,17 +91,50 @@ func (h *YouTubeClipHandler) GetTranscript(c *gin.Context) {
 		return
 	}
 
-	bundle, err := h.transcript.FetchSegmentSubtitles(c.Request.Context(), videoID, startSec, endSec)
+	language := strings.TrimSpace(c.Query("language"))
+	var bundle *detail.ResolvedTextBundle
+	if withLang, ok := h.transcript.(transcriptLanguageSource); ok && language != "" {
+		bundle, err = withLang.FetchSegmentSubtitlesWithLanguage(c.Request.Context(), videoID, language, startSec, endSec)
+	} else {
+		bundle, err = h.transcript.FetchSegmentSubtitles(c.Request.Context(), videoID, startSec, endSec)
+	}
 	if err != nil {
 		apiutil.InternalError(c, err)
 		return
 	}
 	if bundle == nil || bundle.IsEmpty() {
-		apiutil.NotFound(c, "no transcript available for this video (no captions on the configured languages)")
+		h.transcriptNotFound(c, videoURL, language)
 		return
 	}
 
 	apiutil.OK(c, newTranscriptResponse("", videoID, bundle, startSec, endSec))
+}
+
+// transcriptNotFound is a diagnostic 404: it names what was asked for and
+// which subtitle languages the video actually has, instead of the old generic
+// "no captions on the configured languages" that pushed the caller into
+// workarounds (ticket 16, P2-8).
+func (h *YouTubeClipHandler) transcriptNotFound(c *gin.Context, videoURL, requestedLanguage string) {
+	reason := "no_captions_on_video"
+	if requestedLanguage != "" {
+		reason = "requested_language_missing"
+	}
+	body := gin.H{"ok": false, "error": "no transcript available for this video"}
+	if lister, ok := h.transcript.(subtitleLanguageLister); ok {
+		if langs := lister.AvailableSubtitleLanguages(c.Request.Context(), videoURL); len(langs) > 0 {
+			body["available_subtitle_languages"] = langs
+			if requestedLanguage != "" {
+				reason = "requested_language_missing"
+			} else {
+				reason = "configured_languages_missing"
+			}
+		}
+	}
+	if requestedLanguage != "" {
+		body["requested_language"] = requestedLanguage
+	}
+	body["reason"] = reason
+	c.JSON(http.StatusNotFound, body)
 }
 
 // getAssetTranscript is the non-YouTube path: it never pretends a non-YouTube

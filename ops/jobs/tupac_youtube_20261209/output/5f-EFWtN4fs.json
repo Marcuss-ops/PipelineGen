@@ -1,0 +1,162 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=5f-EFWtN4fs",
+  "title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:01",
+      "end": "01:01",
+      "topic": "Nas e la traccia Machiavelli",
+      "vector_description": "Nas Tupac Machiavelli diss The Message Outlawz Las Vegas settembre 13 morte pioggia compleanno accordo rimozione verso collaborazione",
+      "summary": "Nas racconta che lui e Tupac avevano chiarito la diss track Machiavelli e dovevano incontrarsi a Las Vegas, ma Tupac morì il giorno prima del suo compleanno."
+    },
+    {
+      "clip_id": 2,
+      "start": "01:03",
+      "end": "02:03",
+      "topic": "La lite con Jungle e la tregua",
+      "vector_description": "Nas Jungle fratello rissa backstage award show Tupac The Message diss misunderstanding fratelli Queensbridge Las Vegas tregua",
+      "summary": "Dopo una lite tra Tupac e Jungle, Nas chiarisce con lui backstage: «siamo fratelli, non dobbiamo passare per questo»."
+    },
+    {
+      "clip_id": 3,
+      "start": "02:03",
+      "end": "03:03",
+      "topic": "New York amava Tupac",
+      "vector_description": "Nas Tupac morte New York Coliseum concerto annuncio momento di silenzio amore rispetto nonostante beef",
+      "summary": "Nas racconta di aver lasciato che fosse lui ad annunciare la morte di Tupac sul palco del Coliseo, davanti a New York, con un momento di silenzio."
+    },
+    {
+      "clip_id": 4,
+      "start": "03:06",
+      "end": "04:06",
+      "topic": "Nas non ha mai parlato male di Pac",
+      "vector_description": "Nas Tupac diss rispetto silenzio media Snoop Dogg positività esempio maturità perdita amico",
+      "summary": "Nonostante le diss, Nas non ha mai parlato male di Tupac: un modello di come si gestisce il lutto senza alimentare la guerra."
+    },
+    {
+      "clip_id": 5,
+      "start": "04:06",
+      "end": "05:06",
+      "topic": "La lezione dei Five Percent",
+      "vector_description": "Five Percent Nation Nas conoscenza di sé consapevolezza supremazia razziale crescita interiore Tupac comprensione mediazione",
+      "summary": "La militanza di Nas nei Five Percent gli ha dato la lucidità per capire Tupac senza rancore e senza cercare vendetta."
+    },
+    {
+      "clip_id": 6,
+      "start": "05:06",
+      "end": "06:06",
+      "topic": "Dolore, ego e soldi: la stessa guerra",
+      "vector_description": "Tupac Nas dolore ego denaro fama giovani ventenni fratelli umanità comprensione perdono hip hop",
+      "summary": "Napoleon spiega che dietro la guerra c'erano dolore, ego e soldi: tolti quelli, Tupac e Nas erano la stessa cosa."
+    },
+    {
+      "clip_id": 7,
+      "start": "06:43",
+      "end": "07:43",
+      "topic": "Lei ha ferito Pac, lui ha risposto",
+      "vector_description": "Angie Martinez tapes Tupac dolore tradimento Biggie Puffy Bad Boy thug forever Vibe intervista ferita",
+      "summary": "I nastri mostrano un Tupac ferito che risponde a chi gli ha fatto male: «se vuoi fare il thug, devi esserlo per sempre»."
+    },
+    {
+      "clip_id": 8,
+      "start": "07:43",
+      "end": "08:43",
+      "topic": "Diddy manovrava Biggie",
+      "vector_description": "Diddy Puff Daddy Biggie Smalls influenza Bad Boy Tupac guerra Nas Prodigy Mobb Deep lealtà manipolazione",
+      "summary": "Secondo Napoleon, Biggie non voleva la guerra ma Diddy lo spinse contro Tupac; Nas e Prodigy, invece, sono rimasti leali."
+    }
+  ],
+  "hooks": [
+    {
+      "clip_id": "h1",
+      "start": "00:20",
+      "end": "00:34",
+      "topic": "Pac doveva togliere la diss",
+      "vector_description": "Tupac Machiavelli diss Nas rimozione accordo Las Vegas",
+      "summary": "Tupac aveva accettato di togliere la diss contro Nas."
+    },
+    {
+      "clip_id": "h2",
+      "start": "01:20",
+      "end": "01:34",
+      "topic": "Pensava che lo stessi dissando",
+      "vector_description": "Tupac Nas The Message incomprensione fratelli backstage",
+      "summary": "Tupac pensava che Nas lo avesse dissato su The Message."
+    },
+    {
+      "clip_id": "h3",
+      "start": "02:20",
+      "end": "02:34",
+      "topic": "New York gli ha mostrato amore",
+      "vector_description": "New York Tupac morte Coliseum Nas annuncio amore rispetto",
+      "summary": "New York mostrò a Tupac un amore enorme proprio quando morì."
+    },
+    {
+      "clip_id": "h4",
+      "start": "03:20",
+      "end": "03:34",
+      "topic": "Nas non ha mai risposto",
+      "vector_description": "Nas Tupac diss silenzio rispetto maturità media positività",
+      "summary": "Nas non ha mai risposto alle diss di Tupac."
+    },
+    {
+      "clip_id": "h5",
+      "start": "06:55",
+      "end": "07:09",
+      "topic": "Si sentiva tradito",
+      "vector_description": "Tupac tradimento Biggie Puffy dolore Angie tapes ferita",
+      "summary": "Nei nastri si sente tutto il dolore di chi si è sentito tradito."
+    },
+    {
+      "clip_id": "h6",
+      "start": "08:10",
+      "end": "08:24",
+      "topic": "Diddy era nella testa di Biggie",
+      "vector_description": "Diddy Biggie influenza Bad Boy Tupac guerra manipolazione",
+      "summary": "Diddy influenzava Biggie e lo spingeva verso la guerra."
+    }
+  ],
+  "microclips": [
+    {
+      "clip_id": "m1",
+      "start": "00:45",
+      "end": "00:59",
+      "topic": "Dovevamo incontrarci a Las Vegas",
+      "vector_description": "Tupac Nas Las Vegas incontro morte settembre 13 compleanno",
+      "summary": "L'incontro chiarificatore a Las Vegas non avvenne mai."
+    },
+    {
+      "clip_id": "m2",
+      "start": "01:45",
+      "end": "01:59",
+      "topic": "Eravamo fratelli",
+      "vector_description": "Nas Tupac fratelli rispetto chiarimento backstage",
+      "summary": "«Siamo fratelli»: la frase che chiude la lite con Jungle."
+    },
+    {
+      "clip_id": "m3",
+      "start": "02:45",
+      "end": "02:59",
+      "topic": "L'ha annunciato dal palco",
+      "vector_description": "Nas Coliseum Tupac morte annuncio momento di silenzio New York",
+      "summary": "Nas gli concesse il palco per annunciare la morte dell'amico-nemico."
+    },
+    {
+      "clip_id": "m4",
+      "start": "05:20",
+      "end": "05:34",
+      "topic": "Togli dolore, ego e soldi",
+      "vector_description": "dolore ego denaro Tupac Nas fratelli unità consapevolezza",
+      "summary": "Senza dolore, ego e soldi, Tupac e Nas erano la stessa persona."
+    },
+    {
+      "clip_id": "m5",
+      "start": "08:30",
+      "end": "08:44",
+      "topic": "Biggie non voleva la guerra",
+      "vector_description": "Biggie Smalls guerra Tupac Diddy influenza Bad Boy lealtà",
+      "summary": "Biggie non voleva lo scontro, ma fu influenzato da Diddy."
+    }
+  ]
+}

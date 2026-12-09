@@ -86,11 +86,12 @@ func stockBindingErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
 			sceneSeen[sceneID] = i
 			continue
 		default:
-			if binding.Index < 0 || binding.Index >= len(item.ScriptParams.Segments) {
+			pos, ok := stockBindingPosition(item, binding)
+			if !ok {
 				out = append(out, fmt.Sprintf("%s: STOCK_BINDING_INDEX_OUT_OF_RANGE: stock_bindings[%d] index %d is outside the %d script segments", ref, i, binding.Index, len(item.ScriptParams.Segments)))
 				continue
 			}
-			target = binding.Index
+			target = pos
 		}
 		if prior, duplicate := seen[target]; duplicate {
 			out = append(out, fmt.Sprintf("%s: STOCK_BINDING_DUPLICATE: stock_bindings[%d] and stock_bindings[%d] both target segment position %d", ref, prior, i, target))
@@ -99,4 +100,30 @@ func stockBindingErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
 		seen[target] = i
 	}
 	return out
+}
+
+// stockBindingPosition is the ONE resolution of a stock binding to a script
+// segment: segment_id first, then the declared index. scene_id is a runtime
+// identity the payload cannot prove here, so it resolves to nothing. Both the
+// binding validator and the visual-coverage gate use this function; a second
+// copy of the rule is how one gate accepts a placement the other cannot see.
+func stockBindingPosition(item *scriptpkg.GenerationItemV2, binding scriptpkg.StockBindingInput) (int, bool) {
+	if item == nil {
+		return 0, false
+	}
+	if segmentID := strings.TrimSpace(binding.SegmentID); segmentID != "" {
+		for i := range item.ScriptParams.Segments {
+			if strings.TrimSpace(item.ScriptParams.Segments[i].ID) == segmentID {
+				return i, true
+			}
+		}
+		return 0, false
+	}
+	if strings.TrimSpace(binding.SceneID) != "" {
+		return 0, false
+	}
+	if binding.Index >= 0 && binding.Index < len(item.ScriptParams.Segments) {
+		return binding.Index, true
+	}
+	return 0, false
 }

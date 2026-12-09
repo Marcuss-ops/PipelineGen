@@ -588,7 +588,7 @@ func mapClipRenderCues(in []cliprender.Cue) []detail.TimedCue {
 // provider label persisted on the text track (whisper/youtube, else empty).
 func clipRenderProviderFor(st detail.TextTrackSource) string {
 	switch st {
-	case detail.TextSourceYouTubeSubtitle:
+	case detail.TextSourceYouTubeSubtitle, detail.TextSourceYouTubeAutoCaption:
 		return "youtube"
 	case detail.TextSourceWhisper:
 		return "whisper"

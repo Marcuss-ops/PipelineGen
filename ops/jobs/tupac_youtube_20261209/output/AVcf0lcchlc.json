@@ -1,0 +1,106 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=AVcf0lcchlc",
+  "title": "2Pac Was Getting At Jay-Z | Napoleon | The Art Of Dialogue",
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:08",
+      "end": "01:08",
+      "topic": "I nastri tagliati: manca quasi un'ora",
+      "vector_description": "Napoleon Outlawz Tupac intervista Angie Martinez due ore registrazione 45 minuti tagli editing Materiale mancante Jay-Z Mobb Deep Faith Evans",
+      "summary": "Napoleon dice che l'intervista durava due ore ma Tupac parlava per circa 45-60 minuti: gran parte del materiale è stata tagliata."
+    },
+    {
+      "clip_id": 2,
+      "start": "01:08",
+      "end": "02:08",
+      "topic": "Cosa andava tagliato: Faith e Mobb Deep",
+      "vector_description": "Napoleon editing Faith Evans Mobb Deep Tupac rabbia anni 90 rispetto donne bambini famiglia droga sobrietà figli",
+      "summary": "Napoleon avrebbe tagliato le parti su Faith Evans e Mobb Deep: parole dette con rabbia da un ventitreenne, non adatte a un documento definitivo."
+    },
+    {
+      "clip_id": 3,
+      "start": "02:14",
+      "end": "03:14",
+      "topic": "Pac non attaccava solo Biggie",
+      "vector_description": "Tupac Biggie Puffy attacchi mirati Outlawz Death Row faide personali rispetto donne bambini media editing",
+      "summary": "Napoleon chiarisce che gli attacchi di Tupac erano diretti a persone specifiche, non a un'intera costa, e che alcune parti andavano omesse."
+    },
+    {
+      "clip_id": 4,
+      "start": "03:17",
+      "end": "04:17",
+      "topic": "Il taglio selettivo e la vera agenda",
+      "vector_description": "editing selettivo Jay-Z Faith Evans nastri Tupac industria discografica convenienza agenda media rispetto legacy censura",
+      "summary": "Napoleon accusa chi ha editato di aver tolto Jay-Z ma lasciato Faith: la domanda è quale fosse l'obiettivo reale del montaggio."
+    }
+  ],
+  "hooks": [
+    {
+      "clip_id": "h1",
+      "start": "00:14",
+      "end": "00:28",
+      "topic": "Mancava quasi un'ora di Tupac",
+      "vector_description": "Tupac intervista due ore 45 minuti editing materiale tagliato Angie Martinez",
+      "summary": "Due ore di registrazione, ma solo 45-60 minuti di Tupac: il resto è stato tagliato."
+    },
+    {
+      "clip_id": "h2",
+      "start": "00:56",
+      "end": "01:10",
+      "topic": "Il pezzo su Faith andava tagliato",
+      "vector_description": "Faith Evans Tupac editing rispetto donne figli Napoli Napoleon",
+      "summary": "Napoleon ritiene che la parte su Faith Evans non dovesse uscire."
+    },
+    {
+      "clip_id": "h3",
+      "start": "02:20",
+      "end": "02:34",
+      "topic": "Non era solo Biggie nel mirino",
+      "vector_description": "Tupac Biggie attacchi mirati Outlawz faida personale non East Coast",
+      "summary": "Gli attacchi erano personali, non una guerra contro l'East Coast."
+    },
+    {
+      "clip_id": "h4",
+      "start": "03:38",
+      "end": "03:52",
+      "topic": "Hanno tolto Jay-Z e lasciato Faith",
+      "vector_description": "editing Jay-Z Faith Evans Tupac nastri agenda industria rispetto",
+      "summary": "Il taglio selettivo tradisce un'agenda: perché togliere Jay-Z e lasciare Faith?"
+    }
+  ],
+  "microclips": [
+    {
+      "clip_id": "m1",
+      "start": "00:30",
+      "end": "00:44",
+      "topic": "45 minuti su 2 ore",
+      "vector_description": "Tupac intervista due ore 45 minuti editing materiale mancante",
+      "summary": "La sproporzione tra durata della registrazione e parlato effettivo."
+    },
+    {
+      "clip_id": "m2",
+      "start": "01:30",
+      "end": "01:44",
+      "topic": "Pac era arrabbiato, non lucido",
+      "vector_description": "Tupac rabbia anni 90 gioventù 23 anni Mobb Deep Faith inesperienza",
+      "summary": "A 23 anni, con quella rabbia, alcune frasi non andavano pubblicate."
+    },
+    {
+      "clip_id": "m3",
+      "start": "02:40",
+      "end": "02:54",
+      "topic": "Potevano evitare donne e bambini",
+      "vector_description": "rispetto donne bambini famiglia Tupac editing Napoleon responsabilità",
+      "summary": "Napoleon avrebbe protetto donne e bambini con un montaggio più rispettoso."
+    },
+    {
+      "clip_id": "m4",
+      "start": "04:05",
+      "end": "04:20",
+      "topic": "Qual era il tuo obiettivo?",
+      "vector_description": "agenda editing Tupac nastri Jay-Z Faith industria domanda finale",
+      "summary": "La domanda che smonta il montaggio: qual era l'obiettivo?"
+    }
+  ]
+}

@@ -40,11 +40,15 @@ type TextTrackSource string
 const (
 	TextSourceProvided        TextTrackSource = "provided"
 	TextSourceYouTubeSubtitle TextTrackSource = "youtube_subtitle"
-	TextSourceWhisper         TextTrackSource = "whisper"
-	TextSourceTranslation     TextTrackSource = "translation"
-	TextSourceManual          TextTrackSource = "manual"
-	TextSourceVisualAnalysis  TextTrackSource = "visual_analysis"
-	TextSourceVectorRecovery  TextTrackSource = "vector-recovery"
+	// TextSourceYouTubeAutoCaption is a yt-dlp AUTO-generated caption track
+	// recovered as a bounded fallback when no configured/manual track exists.
+	// It is never presented as manual or Whisper text (ticket 16, P2-8).
+	TextSourceYouTubeAutoCaption TextTrackSource = "auto_caption"
+	TextSourceWhisper            TextTrackSource = "whisper"
+	TextSourceTranslation        TextTrackSource = "translation"
+	TextSourceManual             TextTrackSource = "manual"
+	TextSourceVisualAnalysis     TextTrackSource = "visual_analysis"
+	TextSourceVectorRecovery     TextTrackSource = "vector-recovery"
 )
 
 // TextTrackStatus is the tri-state lifecycle of a text track.

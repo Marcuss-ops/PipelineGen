@@ -157,8 +157,12 @@ func promoteFinalJobVisualSlots(env *scriptpkg.GenerationEnvelopeV2, item *scrip
 			return *clips[i].Position < *clips[j].Position
 		})
 		first := clips[0]
-		if strings.TrimSpace(first.AssetID) == "" || first.DurationMs <= 0 || first.StartMs < 0 {
-			return fmt.Errorf("final_job media_plan.intro manual clips require asset_id, positive duration_ms, and non-negative start_ms")
+		// duration_ms == 0 means "the whole clip": the catalog duration fills
+		// the window in the fixed-media resolver (requested window 0 is the
+		// complete-clip sentinel). Requiring a hand-copied duration was how
+		// 14000ms ended up on a 17s clip (ticket 16, P0-2).
+		if strings.TrimSpace(first.AssetID) == "" || first.DurationMs < 0 || first.StartMs < 0 {
+			return fmt.Errorf("final_job media_plan.intro manual clips require asset_id, duration_ms >= 0, and non-negative start_ms")
 		}
 		ids := make([]string, 0, len(clips))
 		for _, clip := range clips {
@@ -167,13 +171,19 @@ func promoteFinalJobVisualSlots(env *scriptpkg.GenerationEnvelopeV2, item *scrip
 			}
 			ids = append(ids, strings.TrimSpace(clip.AssetID))
 		}
+		// A zero window stays zero: the fixed-media resolver then uses the
+		// catalog duration instead of a null [start,start) window.
+		sourceOutMS := int64(0)
+		if first.DurationMs > 0 {
+			sourceOutMS = first.StartMs + first.DurationMs
+		}
 		item.Intro = &scriptpkg.FixedSection{
 			ClipIDs: ids,
 			Title:   strings.TrimSpace(item.MediaPlan.Intro.Goal),
 			Playback: scriptpkg.FixedPlaybackPolicy{
 				AudioMode:   finalJobVisualSlotAudioMode(ids),
 				SourceInMS:  first.StartMs,
-				SourceOutMS: first.StartMs + first.DurationMs,
+				SourceOutMS: sourceOutMS,
 			},
 		}
 		item.MediaPlan.Intro = nil

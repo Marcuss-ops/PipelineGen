@@ -11,7 +11,11 @@ import (
 // generation. Per-segment validation remains in validateSegmentTexts; this
 // helper owns only the final relaxed-clip policy and error formatting.
 func validateGeneratedSegments(plan *scriptpkg.ResolvedGenerationPlan, texts []string, settings segmentValidationSettings) error {
-	report := validateSegmentTexts(plan, texts, settings)
+	return validateGeneratedSegmentsWithSoftFloor(plan, texts, settings, nil)
+}
+
+func validateGeneratedSegmentsWithSoftFloor(plan *scriptpkg.ResolvedGenerationPlan, texts []string, settings segmentValidationSettings, tolerated map[int]struct{}) error {
+	report := validateSegmentTextsWithSoftFloor(plan, texts, settings, tolerated)
 	if report.Valid || relaxedShortClipQuality(plan) || relaxedStockOnlySegmentsQuality(plan, texts, settings) {
 		return nil
 	}

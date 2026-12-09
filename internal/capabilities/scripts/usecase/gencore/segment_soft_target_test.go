@@ -36,7 +36,7 @@ func runSoftTargetSegment(t *testing.T, gen *sequentialSegmentGenerator, attempt
 		context.Background(), plan, scriptports.TextGenerationRequest{Model: plan.Model},
 		0, segment, "worker-test", time.Now(),
 		segmentValidationSettings{segmentTolerancePercent: 15, totalTolerancePercent: 10, maxRegenerationAttempts: attempts},
-		nil, gen.GenerateScript,
+		nil, newSoftFloorLedger(2), gen.GenerateScript,
 	)
 }
 

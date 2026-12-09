@@ -76,14 +76,21 @@ func registerClipRender(registry *module.Registry, log *zap.Logger, cfg *config.
 		return err
 	}
 
+	deliveryMode, modeErr := config.NormalizeClipRenderDeliveryMode(cfg.Jobs.ClipRenderDeliveryMode)
+	if modeErr != nil {
+		return fmt.Errorf("registerClipRender: %w", modeErr)
+	}
 	descriptor, err := cliprender.Build(cliprender.Dependencies{
 		Jobs:           root.Jobs.Facade,
 		EnabledFunc:    func() bool { return cfg.Features.ClipRenderEnabled },
 		Idempotency:    idempotencyHandler,
 		RenderCache:    renderCache,
 		InputRevisions: preparer,
-		Logger:         log,
-		ModuleOpts:     nil,
+		// The worker only builds a Drive folder resolver outside object_store;
+		// the HTTP edge must know the same fact before returning 202.
+		DestinationFolderResolverWired: deliveryMode != config.ClipRenderDeliveryObjectStore,
+		Logger:                         log,
+		ModuleOpts:                     nil,
 	})
 	if err != nil {
 		return fmt.Errorf("registerClipRender: cliprender.Build: %w", err)

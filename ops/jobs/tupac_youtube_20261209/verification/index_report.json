@@ -1,0 +1,217 @@
+{
+  "generated_at": "2026-12-09T19:08:44",
+  "totals": {
+    "expected": 195,
+    "exists": 195,
+    "indexed": 195,
+    "active": 195,
+    "has_embedding": 195,
+    "has_drive_file": 195,
+    "missing": 0,
+    "bad_state": 0,
+    "search_verified": 195,
+    "search_missing_ids": 0
+  },
+  "videos": [
+    {
+      "video_id": "5f-EFWtN4fs",
+      "subfolder": "Nas Angie Tapes",
+      "expected": 19,
+      "exists": 19,
+      "indexed": 19,
+      "active": 19,
+      "has_embedding": 19,
+      "has_drive_file": 19,
+      "states": {
+        "ACTIVE/INDEXED/INDEXED": 19
+      },
+      "missing_assets": [],
+      "not_indexed": [],
+      "drive_files": 19,
+      "search_http": 200,
+      "search_total": 19,
+      "search_hits": 19,
+      "search_missing": []
+    },
+    {
+      "video_id": "AVcf0lcchlc",
+      "subfolder": "Napoleon Jay-Z",
+      "expected": 12,
+      "exists": 12,
+      "indexed": 12,
+      "active": 12,
+      "has_embedding": 12,
+      "has_drive_file": 12,
+      "states": {
+        "ACTIVE/INDEXED/INDEXED": 12
+      },
+      "missing_assets": [],
+      "not_indexed": [],
+      "drive_files": 12,
+      "search_http": 200,
+      "search_total": 12,
+      "search_hits": 12,
+      "search_missing": []
+    },
+    {
+      "video_id": "CUZuSqH14WY",
+      "subfolder": "Yayo Murda 2Pac",
+      "expected": 19,
+      "exists": 19,
+      "indexed": 19,
+      "active": 19,
+      "has_embedding": 19,
+      "has_drive_file": 19,
+      "states": {
+        "ACTIVE/INDEXED/INDEXED": 19
+      },
+      "missing_assets": [],
+      "not_indexed": [],
+      "drive_files": 19,
+      "search_http": 200,
+      "search_total": 19,
+      "search_hits": 19,
+      "search_missing": []
+    },
+    {
+      "video_id": "CYmH2mEFZPQ",
+      "subfolder": "Breakfast Club Tapes",
+      "expected": 18,
+      "exists": 18,
+      "indexed": 18,
+      "active": 18,
+      "has_embedding": 18,
+      "has_drive_file": 18,
+      "states": {
+        "ACTIVE/INDEXED/INDEXED": 18
+      },
+      "missing_assets": [],
+      "not_indexed": [],
+      "drive_files": 18,
+      "search_http": 200,
+      "search_total": 18,
+      "search_hits": 18,
+      "search_missing": []
+    },
+    {
+      "video_id": "GaYUNYiDXH8",
+      "subfolder": "Faith Evans Eyewitness",
+      "expected": 24,
+      "exists": 24,
+      "indexed": 24,
+      "active": 24,
+      "has_embedding": 24,
+      "has_drive_file": 24,
+      "states": {
+        "ACTIVE/INDEXED/INDEXED": 24
+      },
+      "missing_assets": [],
+      "not_indexed": [],
+      "drive_files": 24,
+      "search_http": 200,
+      "search_total": 24,
+      "search_hits": 24,
+      "search_missing": []
+    },
+    {
+      "video_id": "Lavj5n6flPw",
+      "subfolder": "Spice 1 Lil Cease",
+      "expected": 15,
+      "exists": 15,
+      "indexed": 15,
+      "active": 15,
+      "has_embedding": 15,
+      "has_drive_file": 15,
+      "states": {
+        "ACTIVE/INDEXED/INDEXED": 15
+      },
+      "missing_assets": [],
+      "not_indexed": [],
+      "drive_files": 15,
+      "search_http": 200,
+      "search_total": 15,
+      "search_hits": 15,
+      "search_missing": []
+    },
+    {
+      "video_id": "P4KzhCY8QhE",
+      "subfolder": "Suge Knight TMZ",
+      "expected": 9,
+      "exists": 9,
+      "indexed": 9,
+      "active": 9,
+      "has_embedding": 9,
+      "has_drive_file": 9,
+      "states": {
+        "ACTIVE/INDEXED/INDEXED": 9
+      },
+      "missing_assets": [],
+      "not_indexed": [],
+      "drive_files": 9,
+      "search_http": 200,
+      "search_total": 9,
+      "search_hits": 9,
+      "search_missing": []
+    },
+    {
+      "video_id": "PHchdmmJi5k",
+      "subfolder": "Poetik Flakko Angie",
+      "expected": 23,
+      "exists": 23,
+      "indexed": 23,
+      "active": 23,
+      "has_embedding": 23,
+      "has_drive_file": 23,
+      "states": {
+        "ACTIVE/INDEXED/INDEXED": 23
+      },
+      "missing_assets": [],
+      "not_indexed": [],
+      "drive_files": 23,
+      "search_http": 200,
+      "search_total": 23,
+      "search_hits": 23,
+      "search_missing": []
+    },
+    {
+      "video_id": "a1tHoalGgso",
+      "subfolder": "Angie Martinez 1996",
+      "expected": 29,
+      "exists": 29,
+      "indexed": 29,
+      "active": 29,
+      "has_embedding": 29,
+      "has_drive_file": 29,
+      "states": {
+        "ACTIVE/INDEXED/INDEXED": 29
+      },
+      "missing_assets": [],
+      "not_indexed": [],
+      "drive_files": 29,
+      "search_http": 200,
+      "search_total": 29,
+      "search_hits": 29,
+      "search_missing": []
+    },
+    {
+      "video_id": "glKKFn8XyyE",
+      "subfolder": "Joe Budden Tapes",
+      "expected": 27,
+      "exists": 27,
+      "indexed": 27,
+      "active": 27,
+      "has_embedding": 27,
+      "has_drive_file": 27,
+      "states": {
+        "ACTIVE/INDEXED/INDEXED": 27
+      },
+      "missing_assets": [],
+      "not_indexed": [],
+      "drive_files": 27,
+      "search_http": 200,
+      "search_total": 27,
+      "search_hits": 27,
+      "search_missing": []
+    }
+  ]
+}

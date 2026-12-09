@@ -1,0 +1,660 @@
+{
+  "url": "https://www.youtube.com/watch?v=5f-EFWtN4fs",
+  "strategy": "verify",
+  "concurrency": 3,
+  "keep_audio": true,
+  "write_summary": true,
+  "destination": {
+    "folder_id": "1LuECuZcd8kSU42_76vARm1b4JoeVt5cH",
+    "create_subfolder": true,
+    "subfolder_name": "Nas Angie Tapes"
+  },
+  "segments": [
+    {
+      "start": "00:00:01",
+      "end": "00:01:01",
+      "name": "Nas e la traccia Machiavelli",
+      "category": "celebrity_interview",
+      "summary": "Nas racconta che lui e Tupac avevano chiarito la diss track Machiavelli e dovevano incontrarsi a Las Vegas, ma Tupac morì il giorno prima del suo compleanno.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "moment"
+      ],
+      "topics": [
+        "Nas e la traccia Machiavelli"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Nas Tupac Machiavelli diss The Message Outlawz Las Vegas settembre 13 morte pioggia compleanno accordo rimozione verso collaborazione",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Nas Tupac Machiavelli diss The Message Outlawz Las Vegas settembre 13 morte pioggia compleanno accordo rimozione verso collaborazione",
+          "summary": "Nas racconta che lui e Tupac avevano chiarito la diss track Machiavelli e dovevano incontrarsi a Las Vegas, ma Tupac morì il giorno prima del suo compleanno.",
+          "title": "Nas e la traccia Machiavelli"
+        }
+      ]
+    },
+    {
+      "start": "00:01:03",
+      "end": "00:02:03",
+      "name": "La lite con Jungle e la tregua",
+      "category": "celebrity_interview",
+      "summary": "Dopo una lite tra Tupac e Jungle, Nas chiarisce con lui backstage: «siamo fratelli, non dobbiamo passare per questo».",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "moment"
+      ],
+      "topics": [
+        "La lite con Jungle e la tregua"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Nas Jungle fratello rissa backstage award show Tupac The Message diss misunderstanding fratelli Queensbridge Las Vegas tregua",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Nas Jungle fratello rissa backstage award show Tupac The Message diss misunderstanding fratelli Queensbridge Las Vegas tregua",
+          "summary": "Dopo una lite tra Tupac e Jungle, Nas chiarisce con lui backstage: «siamo fratelli, non dobbiamo passare per questo».",
+          "title": "La lite con Jungle e la tregua"
+        }
+      ]
+    },
+    {
+      "start": "00:02:03",
+      "end": "00:03:03",
+      "name": "New York amava Tupac",
+      "category": "celebrity_interview",
+      "summary": "Nas racconta di aver lasciato che fosse lui ad annunciare la morte di Tupac sul palco del Coliseo, davanti a New York, con un momento di silenzio.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "moment"
+      ],
+      "topics": [
+        "New York amava Tupac"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Nas Tupac morte New York Coliseum concerto annuncio momento di silenzio amore rispetto nonostante beef",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Nas Tupac morte New York Coliseum concerto annuncio momento di silenzio amore rispetto nonostante beef",
+          "summary": "Nas racconta di aver lasciato che fosse lui ad annunciare la morte di Tupac sul palco del Coliseo, davanti a New York, con un momento di silenzio.",
+          "title": "New York amava Tupac"
+        }
+      ]
+    },
+    {
+      "start": "00:03:06",
+      "end": "00:04:06",
+      "name": "Nas non ha mai parlato male di Pac",
+      "category": "celebrity_interview",
+      "summary": "Nonostante le diss, Nas non ha mai parlato male di Tupac: un modello di come si gestisce il lutto senza alimentare la guerra.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "moment"
+      ],
+      "topics": [
+        "Nas non ha mai parlato male di Pac"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas",
+        "Snoop Dogg"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Nas Tupac diss rispetto silenzio media Snoop Dogg positività esempio maturità perdita amico",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Nas Tupac diss rispetto silenzio media Snoop Dogg positività esempio maturità perdita amico",
+          "summary": "Nonostante le diss, Nas non ha mai parlato male di Tupac: un modello di come si gestisce il lutto senza alimentare la guerra.",
+          "title": "Nas non ha mai parlato male di Pac"
+        }
+      ]
+    },
+    {
+      "start": "00:04:06",
+      "end": "00:05:06",
+      "name": "La lezione dei Five Percent",
+      "category": "celebrity_interview",
+      "summary": "La militanza di Nas nei Five Percent gli ha dato la lucidità per capire Tupac senza rancore e senza cercare vendetta.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "moment"
+      ],
+      "topics": [
+        "La lezione dei Five Percent"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Five Percent Nation Nas conoscenza di sé consapevolezza supremazia razziale crescita interiore Tupac comprensione mediazione",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Five Percent Nation Nas conoscenza di sé consapevolezza supremazia razziale crescita interiore Tupac comprensione mediazione",
+          "summary": "La militanza di Nas nei Five Percent gli ha dato la lucidità per capire Tupac senza rancore e senza cercare vendetta.",
+          "title": "La lezione dei Five Percent"
+        }
+      ]
+    },
+    {
+      "start": "00:05:06",
+      "end": "00:06:06",
+      "name": "Dolore, ego e soldi: la stessa guerra",
+      "category": "celebrity_interview",
+      "summary": "Napoleon spiega che dietro la guerra c'erano dolore, ego e soldi: tolti quelli, Tupac e Nas erano la stessa cosa.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "moment"
+      ],
+      "topics": [
+        "Dolore, ego e soldi: la stessa guerra"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas",
+        "Napoleon"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Tupac Nas dolore ego denaro fama giovani ventenni fratelli umanità comprensione perdono hip hop",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Nas dolore ego denaro fama giovani ventenni fratelli umanità comprensione perdono hip hop",
+          "summary": "Napoleon spiega che dietro la guerra c'erano dolore, ego e soldi: tolti quelli, Tupac e Nas erano la stessa cosa.",
+          "title": "Dolore, ego e soldi: la stessa guerra"
+        }
+      ]
+    },
+    {
+      "start": "00:06:43",
+      "end": "00:07:43",
+      "name": "Lei ha ferito Pac, lui ha risposto",
+      "category": "celebrity_interview",
+      "summary": "I nastri mostrano un Tupac ferito che risponde a chi gli ha fatto male: «se vuoi fare il thug, devi esserlo per sempre».",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "moment"
+      ],
+      "topics": [
+        "Lei ha ferito Pac, lui ha risposto"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Puffy",
+        "Angie Martinez",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Angie Martinez tapes Tupac dolore tradimento Biggie Puffy Bad Boy thug forever Vibe intervista ferita",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Angie Martinez tapes Tupac dolore tradimento Biggie Puffy Bad Boy thug forever Vibe intervista ferita",
+          "summary": "I nastri mostrano un Tupac ferito che risponde a chi gli ha fatto male: «se vuoi fare il thug, devi esserlo per sempre».",
+          "title": "Lei ha ferito Pac, lui ha risposto"
+        }
+      ]
+    },
+    {
+      "start": "00:07:43",
+      "end": "00:08:43",
+      "name": "Diddy manovrava Biggie",
+      "category": "celebrity_interview",
+      "summary": "Secondo Napoleon, Biggie non voleva la guerra ma Diddy lo spinse contro Tupac; Nas e Prodigy, invece, sono rimasti leali.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "moment"
+      ],
+      "topics": [
+        "Diddy manovrava Biggie"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Diddy",
+        "Nas",
+        "Mobb Deep",
+        "Napoleon"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Diddy Puff Daddy Biggie Smalls influenza Bad Boy Tupac guerra Nas Prodigy Mobb Deep lealtà manipolazione",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Diddy Puff Daddy Biggie Smalls influenza Bad Boy Tupac guerra Nas Prodigy Mobb Deep lealtà manipolazione",
+          "summary": "Secondo Napoleon, Biggie non voleva la guerra ma Diddy lo spinse contro Tupac; Nas e Prodigy, invece, sono rimasti leali.",
+          "title": "Diddy manovrava Biggie"
+        }
+      ]
+    },
+    {
+      "start": "00:00:20",
+      "end": "00:00:34",
+      "name": "Pac doveva togliere la diss",
+      "category": "hook",
+      "summary": "Tupac aveva accettato di togliere la diss contro Nas.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "hook"
+      ],
+      "topics": [
+        "Pac doveva togliere la diss"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Tupac Machiavelli diss Nas rimozione accordo Las Vegas",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Machiavelli diss Nas rimozione accordo Las Vegas",
+          "summary": "Tupac aveva accettato di togliere la diss contro Nas.",
+          "title": "Pac doveva togliere la diss"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:01:20",
+      "end": "00:01:34",
+      "name": "Pensava che lo stessi dissando",
+      "category": "hook",
+      "summary": "Tupac pensava che Nas lo avesse dissato su The Message.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "hook"
+      ],
+      "topics": [
+        "Pensava che lo stessi dissando"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Tupac Nas The Message incomprensione fratelli backstage",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Nas The Message incomprensione fratelli backstage",
+          "summary": "Tupac pensava che Nas lo avesse dissato su The Message.",
+          "title": "Pensava che lo stessi dissando"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:02:20",
+      "end": "00:02:34",
+      "name": "New York gli ha mostrato amore",
+      "category": "hook",
+      "summary": "New York mostrò a Tupac un amore enorme proprio quando morì.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "hook"
+      ],
+      "topics": [
+        "New York gli ha mostrato amore"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "New York Tupac morte Coliseum Nas annuncio amore rispetto",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "New York Tupac morte Coliseum Nas annuncio amore rispetto",
+          "summary": "New York mostrò a Tupac un amore enorme proprio quando morì.",
+          "title": "New York gli ha mostrato amore"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:03:20",
+      "end": "00:03:34",
+      "name": "Nas non ha mai risposto",
+      "category": "hook",
+      "summary": "Nas non ha mai risposto alle diss di Tupac.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "hook"
+      ],
+      "topics": [
+        "Nas non ha mai risposto"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Nas Tupac diss silenzio rispetto maturità media positività",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Nas Tupac diss silenzio rispetto maturità media positività",
+          "summary": "Nas non ha mai risposto alle diss di Tupac.",
+          "title": "Nas non ha mai risposto"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:06:55",
+      "end": "00:07:09",
+      "name": "Si sentiva tradito",
+      "category": "hook",
+      "summary": "Nei nastri si sente tutto il dolore di chi si è sentito tradito.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "hook"
+      ],
+      "topics": [
+        "Si sentiva tradito"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Puffy",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Tupac tradimento Biggie Puffy dolore Angie tapes ferita",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac tradimento Biggie Puffy dolore Angie tapes ferita",
+          "summary": "Nei nastri si sente tutto il dolore di chi si è sentito tradito.",
+          "title": "Si sentiva tradito"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:08:10",
+      "end": "00:08:24",
+      "name": "Diddy era nella testa di Biggie",
+      "category": "hook",
+      "summary": "Diddy influenzava Biggie e lo spingeva verso la guerra.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "hook"
+      ],
+      "topics": [
+        "Diddy era nella testa di Biggie"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Diddy"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Diddy Biggie influenza Bad Boy Tupac guerra manipolazione",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Diddy Biggie influenza Bad Boy Tupac guerra manipolazione",
+          "summary": "Diddy influenzava Biggie e lo spingeva verso la guerra.",
+          "title": "Diddy era nella testa di Biggie"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:00:45",
+      "end": "00:00:59",
+      "name": "Dovevamo incontrarci a Las Vegas",
+      "category": "micro_clip",
+      "summary": "L'incontro chiarificatore a Las Vegas non avvenne mai.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "micro"
+      ],
+      "topics": [
+        "Dovevamo incontrarci a Las Vegas"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Tupac Nas Las Vegas incontro morte settembre 13 compleanno",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Tupac Nas Las Vegas incontro morte settembre 13 compleanno",
+          "summary": "L'incontro chiarificatore a Las Vegas non avvenne mai.",
+          "title": "Dovevamo incontrarci a Las Vegas"
+        }
+      ]
+    },
+    {
+      "start": "00:01:45",
+      "end": "00:01:59",
+      "name": "Eravamo fratelli",
+      "category": "micro_clip",
+      "summary": "«Siamo fratelli»: la frase che chiude la lite con Jungle.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "micro"
+      ],
+      "topics": [
+        "Eravamo fratelli"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Nas Tupac fratelli rispetto chiarimento backstage",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Nas Tupac fratelli rispetto chiarimento backstage",
+          "summary": "«Siamo fratelli»: la frase che chiude la lite con Jungle.",
+          "title": "Eravamo fratelli"
+        }
+      ]
+    },
+    {
+      "start": "00:02:45",
+      "end": "00:02:59",
+      "name": "L'ha annunciato dal palco",
+      "category": "micro_clip",
+      "summary": "Nas gli concesse il palco per annunciare la morte dell'amico-nemico.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "micro"
+      ],
+      "topics": [
+        "L'ha annunciato dal palco"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Nas Coliseum Tupac morte annuncio momento di silenzio New York",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Nas Coliseum Tupac morte annuncio momento di silenzio New York",
+          "summary": "Nas gli concesse il palco per annunciare la morte dell'amico-nemico.",
+          "title": "L'ha annunciato dal palco"
+        }
+      ]
+    },
+    {
+      "start": "00:05:20",
+      "end": "00:05:34",
+      "name": "Togli dolore, ego e soldi",
+      "category": "micro_clip",
+      "summary": "Senza dolore, ego e soldi, Tupac e Nas erano la stessa persona.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "micro"
+      ],
+      "topics": [
+        "Togli dolore, ego e soldi"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Nas"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "dolore ego denaro Tupac Nas fratelli unità consapevolezza",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "dolore ego denaro Tupac Nas fratelli unità consapevolezza",
+          "summary": "Senza dolore, ego e soldi, Tupac e Nas erano la stessa persona.",
+          "title": "Togli dolore, ego e soldi"
+        }
+      ]
+    },
+    {
+      "start": "00:08:30",
+      "end": "00:08:44",
+      "name": "Biggie non voleva la guerra",
+      "category": "micro_clip",
+      "summary": "Biggie non voleva lo scontro, ma fu influenzato da Diddy.",
+      "tags": [
+        "tupac",
+        "2pac",
+        "5f-EFWtN4fs",
+        "micro"
+      ],
+      "topics": [
+        "Biggie non voleva la guerra"
+      ],
+      "mentioned_people": [
+        "Tupac",
+        "Biggie",
+        "Diddy"
+      ],
+      "source_title": "Nas Speaks Out on Tupac's Angie Martinez Interview | ViralMedia",
+      "source_channel": "ViralMedia",
+      "description": "Biggie Smalls guerra Tupac Diddy influenza Bad Boy lealtà",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Biggie Smalls guerra Tupac Diddy influenza Bad Boy lealtà",
+          "summary": "Biggie non voleva lo scontro, ma fu influenzato da Diddy.",
+          "title": "Biggie non voleva la guerra"
+        }
+      ]
+    }
+  ]
+}

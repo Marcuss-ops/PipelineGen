@@ -15,7 +15,7 @@ if (( $# > 0 )); then
   filtered_args=()
   for arg in "$@"; do
     case "$arg" in
-      --allow-server-revision) ALLOW_SERVER_REVISION=1 ;;
+      --allow-server-revision|--allow-commit-drift) ALLOW_SERVER_REVISION=1 ;;
       *) filtered_args+=("$arg") ;;
     esac
   done
@@ -24,7 +24,7 @@ fi
 [[ "$ALLOW_SERVER_REVISION" == "0" || "$ALLOW_SERVER_REVISION" == "1" ]] || {
   echo "VELOX_ALLOW_SERVER_REVISION deve essere 0 o 1" >&2; exit 2
 }
-PAYLOAD="${1:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS] [--allow-server-revision]}"
+PAYLOAD="${1:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS] [--allow-server-revision|--allow-commit-drift]}"
 PROJECT="${2:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS]}"
 IDEMPOTENCY_KEY="${3:-$(basename "$PAYLOAD" .json)-$(date -u +%Y%m%dT%H%M%SZ)}"
 TIMEOUT_SECONDS="${4:-3600}"
@@ -143,8 +143,18 @@ preflight() {
     "$free_bytes" "$total_bytes" "$required_bytes" "$WORKER_ROOT" "$server_commit" "$PAYLOAD" >&2
 }
 
-if [[ "${VELOX_SKIP_PREFLIGHT:-0}" != "1" ]]; then
+# VELOX_SKIP_LOCAL_PREFLIGHT skips ONLY health/disk/revision. The API payload
+# gate in run_submit_or_preflight below is never optional. VELOX_SKIP_PREFLIGHT
+# is the deprecated spelling: it maps here with a warning so a script written
+# before the split cannot silently keep its old reach.
+if [[ "${VELOX_SKIP_PREFLIGHT:-0}" == "1" && "${VELOX_SKIP_LOCAL_PREFLIGHT:-0}" != "1" ]]; then
+  echo "preflight: VELOX_SKIP_PREFLIGHT è deprecato; usare VELOX_SKIP_LOCAL_PREFLIGHT=1 (salta solo health/disco/revisione, MAI /api/script/preflight)" >&2
+  VELOX_SKIP_LOCAL_PREFLIGHT=1
+fi
+if [[ "${VELOX_SKIP_LOCAL_PREFLIGHT:-0}" != "1" ]]; then
   preflight || exit $?
+else
+  echo "preflight locale saltato (VELOX_SKIP_LOCAL_PREFLIGHT=1): /api/script/preflight resta obbligatorio" >&2
 fi
 
 # run_submit_or_preflight owns the authenticated half of the flow. The first
@@ -316,6 +326,18 @@ run_submit_or_preflight() {
 if [[ "${VELOX_PREFLIGHT_ONLY:-0}" == "1" ]]; then
   run_submit_or_preflight 1 || exit $?
   exit 0
+fi
+
+# Serializza i submit longform quando richiesto. Non è un limite server-side:
+# è una protezione per l'operatore che lancia 3 payload a mano (ticket 16, P1-6).
+# La lane server-side resta l'unico limite strutturale; questo evita solo che
+# tre submit manuali partano nello stesso secondo mentre si aspetta il deploy.
+if [[ "${VELOX_SERIALIZE_LONGFORM:-0}" == "1" ]]; then
+  exec 9>"${VELOX_LONGFORM_LOCK:-/tmp/velox-longform.lock}"
+  flock -w "${VELOX_LONGFORM_LOCK_WAIT:-1800}" 9 || {
+    echo "longform lock occupato: un'altra run è in corso" >&2
+    exit 3
+  }
 fi
 
 run_submit_or_preflight 0

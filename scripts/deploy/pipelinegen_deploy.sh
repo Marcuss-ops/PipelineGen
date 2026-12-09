@@ -183,12 +183,27 @@ step_build() {
     log "build: make build-server"
     require_cmd "$MAKE_BIN"
     "$MAKE_BIN" -C "$ROOT_DIR" build-server
+    # The operator CLIs are part of the deployment: if they are not rebuilt
+    # from this commit, `admin` diagnoses the previous contract (ticket 16,
+    # P2-8).
+    log "build: make build-tools"
+    "$MAKE_BIN" -C "$ROOT_DIR" build-tools
   fi
   [ -f "$BIN_PATH" ] || die "built binary not found at $BIN_PATH"
   [ -x "$BIN_PATH" ] || die "built binary is not executable: $BIN_PATH"
   BUILT_SHA="$(file_sha256 "$BIN_PATH")"
   BUILT_SHA1="$("$SHA1_BIN" "$BIN_PATH" | cut -d' ' -f1)"
   log "build: sha256=$BUILT_SHA"
+  for tool in admin velox; do
+    tool_path="$ROOT_DIR/bin/$tool"
+    if [ -x "$tool_path" ]; then
+      log "build: tool $tool sha256=$(file_sha256 "$tool_path")"
+    elif [ "$SKIP_BUILD" = "1" ]; then
+      log "build: WARN tool $tool unavailable (--skip-build); its revision is not attributable"
+    else
+      die "built tool not found or not executable: $tool_path"
+    fi
+  done
 }
 
 # ── 2. install ────────────────────────────────────────────────────────
@@ -317,7 +332,8 @@ if [ "$DRY_RUN" = "1" ]; then
   log "  service:      $SERVICE"
   log "  base url:     $BASE_URL"
   log "  binary:       $BIN_PATH"
-  log "  build:        $([ "$SKIP_BUILD" = "1" ] && echo skip || echo 'make build-server')"
+  log "  build:        $([ "$SKIP_BUILD" = "1" ] && echo skip || echo 'make build-server + build-tools')"
+  log "  tools:        $ROOT_DIR/bin/{admin,velox} sha256 logged after build"
   log "  drain:        $([ "$SKIP_RESTART" = "1" ] && echo skip || echo "${DRAIN_SECONDS}s before restart")"
   log "  restart:      $([ "$SKIP_RESTART" = "1" ] && echo skip || echo "$PIPELINEGENCTL_BIN restart")"
   if [ "$SKIP_RESTART" = "1" ]; then

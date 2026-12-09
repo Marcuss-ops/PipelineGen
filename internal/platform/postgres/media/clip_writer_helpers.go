@@ -240,6 +240,7 @@ func validateLocalizedClipPolicy(cmd localized.CommitLocalizedClipCommand) error
 		}
 		if t.SourceType != detail.TextSourceProvided &&
 			t.SourceType != detail.TextSourceYouTubeSubtitle &&
+			t.SourceType != detail.TextSourceYouTubeAutoCaption &&
 			t.SourceType != detail.TextSourceWhisper {
 			continue
 		}

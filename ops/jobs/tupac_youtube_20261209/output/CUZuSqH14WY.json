@@ -1,0 +1,162 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=CUZuSqH14WY",
+  "title": "Tony Yayo & Uncle Murda break down Tupac's LEAKED interview | The Real Report Uncensored",
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:01",
+      "end": "01:01",
+      "topic": "Angie sapeva di rischiare",
+      "vector_description": "Angie Martinez New York New York video Dogg Pound Monie Love minaccia sparatoria guerra coste prudenza sopravvivenza giornalismo",
+      "summary": "Tony Yayo e Uncle Murda spiegano che Angie Martinez non restò sul set di New York, New York perché sapeva che la situazione poteva diventare pericolosa."
+    },
+    {
+      "clip_id": 2,
+      "start": "01:04",
+      "end": "02:04",
+      "topic": "Puff chiamato 'cream puff'",
+      "vector_description": "Puffy Sean Combs cream puff gangster Bad Boy Tupac 50 Cent G-Unit estorsione strada lealtà industria musicale",
+      "summary": "I due rapper collegano la reazione di Tupac a Puffy alle frequentazioni ambigue di Bad Boy e al parallelo con la guerra tra 50 Cent e G-Unit."
+    },
+    {
+      "clip_id": 3,
+      "start": "02:05",
+      "end": "03:05",
+      "topic": "Tupac sentiva di essere stato tradito",
+      "vector_description": "Tupac Biggie Brooklyn Stretch New York tradimento amicizia sparatoria prigione silenzio quartiere",
+      "summary": "Tupac sentiva che tutti, non solo l'industria, gli avessero voltato le spalle: anche Stretch e i ragazzi di Brooklyn."
+    },
+    {
+      "clip_id": 4,
+      "start": "03:07",
+      "end": "04:07",
+      "topic": "Stretch non andò a trovarlo in carcere",
+      "vector_description": "Stretch Tupac carcere Rikers visita detenuti condanna penale Ed Lover Money Bags Brooklyn regole carcerarie",
+      "summary": "Yayo e Murda discutono la spiegazione di Ed Lover sul perché Stretch non potesse visitare Tupac in carcere, mettendone in dubbio la verità."
+    },
+    {
+      "clip_id": 5,
+      "start": "04:10",
+      "end": "05:10",
+      "topic": "Nessuno voleva problemi con Brooklyn",
+      "vector_description": "Brooklyn estorsione quartiere criminalità Tupac coraggio Sparatoria New York Los Angeles Death Row rappresaglia",
+      "summary": "Tupac non aveva paura dei protagonisti di Brooklyn, mentre molti altri preferivano non esporsi: questa differenza spiega la sua solitudine."
+    },
+    {
+      "clip_id": 6,
+      "start": "05:12",
+      "end": "06:12",
+      "topic": "Angie ha taciuto per 30 anni",
+      "vector_description": "Angie Martinez nastri trenta anni silenzio Tupac Pantere Nere Brenda's Got a Baby coscienza politica rivoluzione percezione pubblica",
+      "summary": "I due si chiedono se l'uscita dei nastri cambi l'immagine di Tupac, ricordando le sue radici nelle Pantere Nere e i brani come Brenda's Got a Baby."
+    },
+    {
+      "clip_id": 7,
+      "start": "06:12",
+      "end": "07:12",
+      "topic": "Due lati di Pac",
+      "vector_description": "Tupac doppia personalità carefree passionate rispetto donne rabbia lucidità Pantere Nere rivoluzione intervista Angie",
+      "summary": "Nell'intervista emergono entrambi i Tupac: quello scherzoso e quello passionale, capace di passare dalla rabbia al rispetto per le donne."
+    },
+    {
+      "clip_id": 8,
+      "start": "07:12",
+      "end": "08:12",
+      "topic": "Cosa voleva davvero da Biggie",
+      "vector_description": "Biggie Tupac nomi sparatori Brooklyn Quart Studios vendetta regole strada Big non poteva controllare gangster",
+      "summary": "Tupac non chiedeva a Biggie di fare la guerra, ma di dirgli chi lo aveva colpito: Big, però, non controllava quei gangster."
+    }
+  ],
+  "hooks": [
+    {
+      "clip_id": "h1",
+      "start": "00:20",
+      "end": "00:34",
+      "topic": "Non mi userai per farti sparare",
+      "vector_description": "Angie Martinez New York New York video sparatoria Monie Love prudenza",
+      "summary": "Angie non si fece usare come esca in un video che poteva finire male."
+    },
+    {
+      "clip_id": "h2",
+      "start": "01:20",
+      "end": "01:34",
+      "topic": "Lo chiamò cream puff",
+      "vector_description": "Puffy cream puff Tupac Bad Boy gangster 50 Cent",
+      "summary": "«Cream puff»: l'insulto di Tupac a Puffy che cambiò la storia del rap."
+    },
+    {
+      "clip_id": "h3",
+      "start": "02:20",
+      "end": "02:34",
+      "topic": "Tutti gli voltarono le spalle",
+      "vector_description": "Tupac tradimento amici industria Brooklyn Stretch carcere",
+      "summary": "Tupac era convinto che tutti gli avessero voltato le spalle."
+    },
+    {
+      "clip_id": "h4",
+      "start": "03:25",
+      "end": "03:39",
+      "topic": "Stretch non venne a trovarlo",
+      "vector_description": "Stretch Tupac carcere visita Rikers Ed Lover spiegazione",
+      "summary": "Stretch non andò mai a trovarlo in carcere."
+    },
+    {
+      "clip_id": "h5",
+      "start": "05:30",
+      "end": "05:44",
+      "topic": "Ha taciuto 30 anni",
+      "vector_description": "Angie Martinez trenta anni nastri Tupac silenzio intervista",
+      "summary": "Angie ha tenuto quei nastri nascosti per trent'anni."
+    },
+    {
+      "clip_id": "h6",
+      "start": "07:25",
+      "end": "07:39",
+      "topic": "Voleva solo i nomi",
+      "vector_description": "Tupac Biggie nomi sparatori Quart Studios vendetta regole strada",
+      "summary": "Tupac non voleva una guerra: voleva solo i nomi."
+    }
+  ],
+  "microclips": [
+    {
+      "clip_id": "m1",
+      "start": "00:40",
+      "end": "00:54",
+      "topic": "Angie non si fece usare",
+      "vector_description": "Angie Martinez video New York New York pericolo Monie Love scelta",
+      "summary": "Angie capì che restare sul set era troppo rischioso."
+    },
+    {
+      "clip_id": "m2",
+      "start": "02:40",
+      "end": "02:54",
+      "topic": "Big lo aveva avvertito",
+      "vector_description": "Biggie Tupac avvertimento Brooklyn gangster fiducia",
+      "summary": "Biggie aveva avvertito Tupac di stare lontano da certi personaggi."
+    },
+    {
+      "clip_id": "m3",
+      "start": "04:25",
+      "end": "04:39",
+      "topic": "Doveva convivere con Brooklyn",
+      "vector_description": "Stretch Brooklyn vita quotidiana gangster Tupac partenza Los Angeles",
+      "summary": "Stretch doveva continuare a vivere a Brooklyn, Tupac no."
+    },
+    {
+      "clip_id": "m4",
+      "start": "06:30",
+      "end": "06:44",
+      "topic": "Pac era due persone",
+      "vector_description": "Tupac doppia personalità rabbia rispetto donne intervista Angie",
+      "summary": "Nello stesso uomo convivevano il ragazzo scherzoso e il rivoluzionario arrabbiato."
+    },
+    {
+      "clip_id": "m5",
+      "start": "07:50",
+      "end": "08:04",
+      "topic": "Big non poteva controllarli",
+      "vector_description": "Biggie gangster Brooklyn controllo sparatoria Tupac nomi",
+      "summary": "Biggie non aveva il controllo sui gangster che circondavano il caso."
+    }
+  ]
+}
