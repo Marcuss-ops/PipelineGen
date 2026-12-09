@@ -46,7 +46,7 @@ type AssetInventoryQuery struct {
 	// unmeasured row is not ready).
 	AssemblyReady *bool
 	Limit         int
-	Offset         int
+	Offset        int
 }
 
 // AssetInventoryPage is the response shape for List.

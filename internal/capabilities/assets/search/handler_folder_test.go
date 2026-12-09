@@ -20,7 +20,7 @@ type folderSpyBackend struct {
 	query Query
 }
 
-func (s *folderSpyBackend) Name() string              { return "local" }
+func (s *folderSpyBackend) Name() string               { return "local" }
 func (s *folderSpyBackend) Capabilities() []Capability { return []Capability{CapVideo} }
 func (s *folderSpyBackend) Universe() SearchUniverse   { return SearchCatalog }
 

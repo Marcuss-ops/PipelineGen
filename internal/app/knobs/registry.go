@@ -283,6 +283,12 @@ var registry = []Knob{
 		Description:    "Maximum share of an episode's 8-word shingles that may also appear in one delivered episode of the same project/language before SCRIPT_DUPLICATE_OVERLAP refuses the preflight.",
 	},
 	{
+		Name: "VELOX_SCRIPT_TOTAL_TIMEOUT", Kind: KindEnv, Default: "45m",
+		Owner:          "internal/app/modules/script/scene_text_generator.go",
+		SafeProduction: "45m (values below 1m are ignored)",
+		Description:    "Wall-clock cap for ONE item's whole scene-text phase; every per-scene deadline derives from it, so retries and several long segments cannot keep a run alive past it (ticket 07).",
+	},
+	{
 		Name: "VELOX_SCRIPTS_LOCALIZED_RENDER_GLOBAL_CONCURRENCY", Kind: KindConfig, Default: "6",
 		Owner:          "internal/platform/config/scripts.go",
 		SafeProduction: "6 (machine render ceiling)",

@@ -187,6 +187,12 @@ knobs:
     safe_production: "0.35 (35% of 8-word shingles)"
     owner: "internal/capabilities/script/preflight_script_overlap.go"
     description: "Maximum share of an episode's 8-word shingles that may also appear in one delivered episode of the same project/language before SCRIPT_DUPLICATE_OVERLAP refuses the preflight."
+  VELOX_SCRIPT_TOTAL_TIMEOUT:
+    kind: env
+    default: "45m"
+    safe_production: "45m (values below 1m are ignored)"
+    owner: "internal/app/modules/script/scene_text_generator.go"
+    description: "Wall-clock cap for ONE item's whole scene-text phase; every per-scene deadline derives from it, so retries and several long segments cannot keep a run alive past it (ticket 07)."
   VELOX_SCRIPTS_LOCALIZED_RENDER_GLOBAL_CONCURRENCY:
     kind: config
     default: "6"

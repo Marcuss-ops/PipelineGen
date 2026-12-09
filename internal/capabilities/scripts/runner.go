@@ -71,7 +71,7 @@ type Runner struct {
 	// verification has completed and before GPU overlay rendering begins.
 	overlayModelHandoff         func(context.Context) error
 	finalJobCapabilityPreflight func(context.Context, contract.GenerateRequest) error
-	sceneSemanticAnalyzer SceneSemanticAnalyzer
+	sceneSemanticAnalyzer       SceneSemanticAnalyzer
 
 	// ttsConcurrency bounds the TTS voiceover worker pool: the voiceover
 	// phase fans out scene×language synthesis to at most this many concurrent

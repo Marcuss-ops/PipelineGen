@@ -18,7 +18,7 @@ import (
 // run in other processes; both are pinned to the same bytes by
 // CanonicalVideoExtradataSHA256 and the cross-repo mirror tests.
 const (
-	CanonicalVideoCodec          = "libx264"
+	CanonicalVideoCodec = "libx264"
 	// CanonicalVideoStreamCodec is the ffprobe codec_name of the bytes the
 	// canonical lane emits. CanonicalVideoCodec names the *encoder* that
 	// produces them; ffprobe reports the bitstream as "h264". Encoder policy
