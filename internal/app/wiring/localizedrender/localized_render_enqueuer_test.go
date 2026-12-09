@@ -400,7 +400,7 @@ func TestLocalizedRenderEnqueuer_UsesOriginalTranscriptInsteadOfAlphabeticalTran
 	adapter := newTestEnqueuerAdapter(&recordingLocalizer{}, repo, &recordingCueWriter{})
 
 	for _, target := range []string{"pt", "pl", "ru", "tr", "id"} {
-		got, err := adapter.resolveExistingSubtitleLanguage(context.Background(), "clip-1", target)
+		got, err := adapter.resolveExistingSubtitleLanguage(context.Background(), "clip-1", target, 0)
 		if err != nil {
 			t.Fatalf("target %q: resolve source: %v", target, err)
 		}
@@ -427,12 +427,44 @@ func TestLocalizedRenderEnqueuer_IgnoresLowConfidenceMisdetectedSource(t *testin
 	// The shared harness seeds en/es/it; this scenario is exactly the one where
 	// no requested `it` track exists and only a low-confidence `es` row does.
 	repo.ready = map[string][]detail.TimedCue{"es": {{StartMs: 0, EndMs: 1200, Text: "No, inmediatamente"}}}
-	got, err := adapter.resolveExistingSubtitleLanguage(context.Background(), "clip-1", "it")
+	got, err := adapter.resolveExistingSubtitleLanguage(context.Background(), "clip-1", "it", 0)
 	if err != nil {
 		t.Fatalf("resolve source: %v", err)
 	}
 	if got != "" {
 		t.Fatalf("source language = %q, want empty so the caller generates the requested it track", got)
+	}
+}
+
+// TestLocalizedRenderEnqueuer_FailsEarlyWhenNoCueFallsInsideTheSealedWindow
+// pins the window half of the subtitle contract: a valid READY transcript can
+// still have no cue inside the window a narration beat renders. The ASS compile
+// drops every cue and the render dies with "no cues remain inside clip
+// duration" after script and TTS were paid for; the identity resolution now
+// reaches the same verdict first, with the window in the message.
+func TestLocalizedRenderEnqueuer_FailsEarlyWhenNoCueFallsInsideTheSealedWindow(t *testing.T) {
+	repo := &recordingTrackRepo{
+		listed: []detail.TextTrack{{
+			LanguageCode: "it", SourceLanguageCode: "it", TextKind: detail.TextTrackTranscript,
+			Status: detail.TextTrackReady, IsCurrent: true, IsOriginal: true,
+		}},
+	}
+	adapter := newTestEnqueuerAdapter(&recordingLocalizer{}, repo, &recordingCueWriter{})
+	// Speech only at 20–24 s of a 60 s clip: the beat renders the first 6.9 s.
+	repo.ready = map[string][]detail.TimedCue{"it": {{StartMs: 20000, EndMs: 24000, Text: "si parla dopo il taglio"}}}
+
+	if got, err := adapter.resolveExistingSubtitleLanguage(context.Background(), "clip-1", "it", 0); err != nil || got != "it" {
+		t.Fatalf("unbounded resolve = %q, %v; want it", got, err)
+	}
+	_, err := adapter.resolveExistingSubtitleLanguage(context.Background(), "clip-1", "it", 6917)
+	if err == nil || !strings.Contains(err.Error(), "SOURCE_SUBTITLES_OUT_OF_WINDOW") {
+		t.Fatalf("error = %v, want SOURCE_SUBTITLES_OUT_OF_WINDOW before the render", err)
+	}
+	if !strings.Contains(err.Error(), "6917 ms render window") {
+		t.Fatalf("the rejection must name the window that failed: %v", err)
+	}
+	if got, err := adapter.resolveExistingSubtitleLanguage(context.Background(), "clip-1", "it", 24000); err != nil || got != "it" {
+		t.Fatalf("windowed resolve = %q, %v; want it", got, err)
 	}
 }
 

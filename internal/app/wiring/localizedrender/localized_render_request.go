@@ -584,7 +584,14 @@ func (a *localizedRenderEnqueuerAdapter) resolveRenderIdentity(ctx context.Conte
 	if sourceLang == "" || targetLang == "" {
 		return localizedRenderIdentity{}, fmt.Errorf("localized render: source and target language are required (scene %q)", in.SceneID)
 	}
-	resolved, err := a.resolveExistingSubtitleLanguage(ctx, assetID, sourceLang)
+	// The sealed window bounds what the renderer will actually draw. Fixed
+	// media montages may be legitimately speech-free inside the window, so the
+	// window rule only applies to narrated units.
+	windowMS := in.MaxDurationMS
+	if in.FixedMedia {
+		windowMS = 0
+	}
+	resolved, err := a.resolveExistingSubtitleLanguage(ctx, assetID, sourceLang, windowMS)
 	if err != nil {
 		return localizedRenderIdentity{}, err
 	}

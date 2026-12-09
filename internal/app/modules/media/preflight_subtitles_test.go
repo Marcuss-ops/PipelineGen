@@ -101,6 +101,38 @@ func TestAssetSubtitleProberRejectsPromptTextTranscript(t *testing.T) {
 	}
 }
 
+func TestAssetSubtitleProberRejectsCuesOutsideTheRenderedWindow(t *testing.T) {
+	track := detail.TextTrack{
+		AssetID: "yt_clip_220_228", LanguageCode: "it", SourceLanguageCode: "it",
+		TextKind: detail.TextTrackTranscript, Status: detail.TextTrackReady,
+		IsCurrent: true, IsOriginal: true,
+		TextContent: "si parla dopo il taglio",
+	}
+	prober := &assetSubtitleProber{tracks: &fakeSubtitleTracks{
+		ready: map[string]*detail.TextTrack{"yt_clip_220_228|it": &track},
+		cues: map[string][]detail.TimedCue{
+			// Speech lives at 20–24 s of the clip; the hook renders 6.9 s from 0.
+			"yt_clip_220_228|it": {{StartMs: 20000, EndMs: 24000, Text: "si parla dopo il taglio"}},
+		},
+		all: map[string][]detail.TextTrack{"yt_clip_220_228": {track}},
+	}}
+	if err := prober.ProbeClipSubtitle(context.Background(), "yt_clip_220_228", "it"); err != nil {
+		t.Fatalf("without a window the track is a valid source: %v", err)
+	}
+	err := prober.ProbeClipSubtitleWindow(context.Background(), "yt_clip_220_228", "it", 0, 6917)
+	if err == nil || !strings.Contains(err.Error(), "SOURCE_SUBTITLES_OUT_OF_WINDOW") {
+		t.Fatalf("error = %v, want SOURCE_SUBTITLES_OUT_OF_WINDOW", err)
+	}
+	if !strings.Contains(err.Error(), "20000–24000 ms") {
+		t.Fatalf("the rejection must name where the speech actually is: %v", err)
+	}
+	// A window that covers the cues is accepted: the same track serves a cut
+	// that actually contains the speech.
+	if err := prober.ProbeClipSubtitleWindow(context.Background(), "yt_clip_220_228", "it", 18000, 24000); err != nil {
+		t.Fatalf("a window containing the cues must pass: %v", err)
+	}
+}
+
 func TestAssetSubtitleProberAllowsUntranscribedClip(t *testing.T) {
 	prober := &assetSubtitleProber{tracks: &fakeSubtitleTracks{
 		ready: map[string]*detail.TextTrack{},

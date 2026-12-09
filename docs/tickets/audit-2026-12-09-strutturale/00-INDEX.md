@@ -1,0 +1,151 @@
+# Audit strutturale 2026-12-09 — indice e piano di completamento
+
+**Origine:** audit strutturale del 2026-12-09 sulle sette repository
+(`PipelineGen`, `RenderingGen`, `Chronon3d`, `VeloxEditiingg`, `InstaeditLogin`,
+`VeloxEditing`, `BrainRust`), letto contro il codice di `refactored/` (unico
+repository attivo in questo workspace) e i ticket già esistenti.
+
+**Regola:** ogni riga dichiara cosa è **verificato nel repo** e cosa è
+**esterno** (host 77/51/57, altre repository). Un item non è chiuso perché
+esiste un commit: si chiude con uno SHA **e** un comando con output, oppure
+resta aperto con il motivo scritto accanto.
+
+---
+
+## 1. Cosa cambia rispetto all'audit
+
+L'audit elenca 14 famiglie di problemi e 22 attività. Molte erano già state
+affrontate dall'incidente del 2026-12-08/09. La differenza vera, trovata in
+questa passata, è **una sola classe di falso verde ancora aperta**:
+
+| Classe | Stato reale nel codice | Conseguenza |
+|---|---|---|
+| Sottotitoli: cue esistenti ma **fuori dalla finestra** resa | **aperta** → corretta in questo audit (ticket 01) | preflight verde, render morto all'83% |
+| Probe ffprobe ucciso (A1) | corretto nel codice (worker `d24448bd`), deploy esterno | recupero manuale se il worker non è aggiornato |
+| Split-brain (A3) | corretto: `internal/platform/proclock` + `runtimefacts`, test di esclusività | resta la prova live su systemd |
+| GOP grid (A5) | corretto: invariante `chunkFrames >= windowFrames` + certificazione avcC (`ac5c0142c`) | restano i property test (ticket 02) |
+| Cache Objectstore (A6) | corretto: `ensureCertifiedFinalJobObjectStored` fa HEAD prima della firma | resta la matrice di retention come policy scritta |
+| Coalescing burn-in (B1) | **chiuso**: la causa era il sigillo tardivo della durata, non il coalescer | nessun codice da scrivere (perf/03) |
+| Contatori `scene_ready_wait` (D1) | corretto: tre barrier + ticker 25 s (perf/05) | resta la lettura nei job nuovi |
+| DEFERRED vs FAILED (D2) | parziale: `job.DeferredAfter` + `WorkerJobDeferredTotal` esistono | resta la semantica uniforme su polling remoto |
+
+Quindi il lavoro di codice di questo audit è concentrato nel ticket 01; tutto
+il resto è **certificazione e orchestrazione**, che è esattamente la tesi
+dell'audit ("non aggiungere uno strato, completare le garanzie ai confini").
+
+---
+
+## 2. Piano operativo — 22 attività
+
+Legenda stato: **FATTO** (codice + test nel repo) · **PARZIALE** (codice
+presente, manca una prova) · **ESTERNO** (richiede host o altra repository) ·
+**DECISO** (chiuso per decisione, non serve codice).
+
+### Pacchetto A — Affidabilità
+
+| # | Attività | Ticket | Stato | Residuo |
+|---|---|---|---|---|
+| A1 | Certificare il worker 57 con il fix muxer/ffprobe | [02](02-certificazione-cross-repo-e-deploy.md) | ESTERNO | deploy + canary con SHA-256 e `probe_ms` |
+| A2 | Clean build e revisioni dei submodule | [02](02-certificazione-cross-repo-e-deploy.md) | PARZIALE | URL `RenderginGen.git` in `.gitmodules`; inventario SHA |
+| A3 | Eliminare lo split-brain e correggere la readiness | [02](02-certificazione-cross-repo-e-deploy.md) | PARZIALE | prova "seconda istanza non reclama job" su host |
+| A4 | Unificare il validatore dei timed cue (finestra inclusa) | [01](01-finestra-cue-sottotitoli.md) | **FATTO** | replay del payload reale |
+| A5 | Finestre GOP: invariante e property test | [02](02-certificazione-cross-repo-e-deploy.md) | PARZIALE | property test su durate residue e fps frazionari |
+| A6 | Cache Objectstore scaduta: politica | [02](02-certificazione-cross-repo-e-deploy.md) | FATTO (codice) | matrice di retention come policy scritta |
+
+### Pacchetto B — Eliminazione degli sprechi
+
+| # | Attività | Ticket | Stato | Residuo |
+|---|---|---|---|---|
+| B1 | Coalescing dei render realmente equivalenti | perf/03 (chiuso) | DECISO | nessun codice: i piani post-fix non sono più identici |
+| B2 | Resume per scena senza `force_refresh` | [06](06-longform-resume-ledger-template.md) | PARZIALE | invalidazione selettiva delle scene dipendenti |
+| B3 | Certificare encoding single-session e fast-path | [03](03-profilo-nativo-nvenc-e-lane-gpu.md) | PARZIALE | profilo nativo condiviso fra 4 componenti |
+| B4 | Benchmark GPU con 2 e 3 lane | [03](03-profilo-nativo-nvenc-e-lane-gpu.md) | ESTERNO | matrice A/B/C/D sull'host con la A4000 |
+| B5 | Distribuire l'audio parallelo già implementato | [04](04-audio-brainrust-segmenti.md) | ESTERNO | deploy BrainRust + misura 1/4/8/16 segmenti |
+| B6 | Anticipare il prepare plan-independent | [06](06-longform-resume-ledger-template.md) | PARZIALE | separare le unità che non dipendono dall'audio |
+
+### Pacchetto C — Automazione operativa
+
+| # | Attività | Ticket | Stato | Residuo |
+|---|---|---|---|---|
+| C1 | Release immutabili e drain controllato | [02](02-certificazione-cross-repo-e-deploy.md) | PARZIALE | `scripts/build-release.sh` esiste; manca `/opt/.../releases/<sha>` |
+| C2 | Provisioning degli scope M2M | [05](05-delivery-resumable-e-scope-m2m.md) | ESTERNO | `social.channels.read` sulla chiave del Master |
+| C3 | Delivery diretta resumable senza download del Producer | [05](05-delivery-resumable-e-scope-m2m.md) | PARZIALE | stato di delivery separato dal render |
+| C4 | Template longform con contratti editoriali | [06](06-longform-resume-ledger-template.md) | PARZIALE | `min/max_duration_ms` propagati fino al receipt |
+| C5 | Riusare il ledger job per batch e deliverable | [06](06-longform-resume-ledger-template.md) | PARZIALE | conteggio per deliverable, non per job |
+
+### Pacchetto D — Ottimizzazione finale
+
+| # | Attività | Ticket | Stato | Residuo |
+|---|---|---|---|---|
+| D1 | Separare i contatori TTS, NLP e render | perf/05 (chiuso) | FATTO | — |
+| D2 | Correggere la classificazione DEFERRED/FAILED | [07](07-telemetria-deferred-e-replay.md) | PARZIALE | polling remoto ≠ fallimento |
+| D3 | Profilare blur e condividere la texture | perf/06 | ESTERNO | misura prima di toccare gli shader |
+| D4 | Tuning Ollama residente e CPU budget | [07](07-telemetria-deferred-e-replay.md) | ESTERNO | warm-up 118,8 s misurato |
+| D5 | Replay end-to-end con fault injection | [07](07-telemetria-deferred-e-replay.md) | ESTERNO | i 10 casi di accettazione dell'audit §20 |
+
+---
+
+## 3. Ordine di esecuzione (dipendenze reali)
+
+1. **A4** — già fatto qui: è l'unico difetto deterministico ancora verde al
+   submit. Verifica: `go test ./internal/kernel/asset/detail
+   ./internal/app/modules/media ./internal/capabilities/scripts
+   ./internal/app/wiring/localizedrender`.
+2. **A5/A2** — i property test GOP e l'inventario SHA sono prerequisiti del
+   deploy: senza, il deploy non è attribuibile.
+3. **C1 + A1** — release immutabile e drain, poi il worker 57 sulla stessa SHA.
+   Un deploy prima della release tree ripete il drift del 2026-12-09.
+4. **C2/C3** — sbloccano la pubblicazione: senza `social.channels.read` la
+   delivery resta 403 e ogni retry può rifare il render.
+5. **B3/B4** — solo dopo che il deploy è stabile: cambiare lane e profilo su un
+   host con drift rende il benchmark non interpretabile.
+6. **B5, B2/B6, C4/C5, D2/D4/D5** — ottimizzazioni e certificazione finale.
+
+**Non** si avviano due pacchetti in parallelo sullo stesso host: è la causa
+misurata dei restart concorrenti del 2026-12-09.
+
+---
+
+## 4. Criteri di accettazione finali (audit §20)
+
+| Test di accettazione | Risultato richiesto | Dove si verifica |
+|---|---|---|
+| Job con sottotitoli fuori finestra | 422 al submit | ticket 01 |
+| Clip con ingresso GOP incompatibile | rifiutata o preparata | A5 |
+| Render equivalente ripetuto | una sola esecuzione fisica | perf/03 + B1 |
+| Riavvio dopo testo e TTS | nessun rifacimento delle unità valide | B2 |
+| Timeout pubblicazione | artifact preservato | C3 |
+| Cache Objectstore con oggetto eliminato | recupero selettivo | A6 |
+| Worker con probe interrotto | nessuna perdita di artifact | A1 |
+| Secondo processo PipelineGen | avvio rifiutato | A3 |
+| Pubblicazione 429/409 | retry/riconciliazione senza render | C2/C3 |
+| Video 35–50 minuti | durata rispettata | C4 |
+| Batch di più video | tutti i deliverable tracciati | C5 |
+| Deploy cross-repo | SHA e versione verificabili | C1 |
+
+---
+
+## 5. Cosa non va aggiunto (vincolo di progetto)
+
+Nessun nuovo scheduler, cache parallela, motore di rendering, database di
+telemetria, orchestratore di deployment, agente LLM di validazione, fallback
+CPU automatico. Ogni ticket qui sotto è scritto per **usare** le primitive
+esistenti: `proclock`, `runtimefacts`, CAS content-addressed, checkpoint,
+admission control GPU, receipt del muxer, `reservation` dello staging, tabelle
+`run_*`.
+
+---
+
+## 6. Stato delle verifiche eseguite in questo audit
+
+```text
+go build ./internal/...                                        OK
+go test ./internal/kernel/asset/detail -count=1                OK
+go test ./internal/app/modules/media -count=1                  OK
+go test ./internal/app/wiring/localizedrender -count=1         OK
+go test ./internal/capabilities/scripts -count=1               OK
+gofmt -l <file toccati>                                        vuoto
+```
+
+Nessuna misura live, nessun deploy e nessun benchmark GPU è stato eseguito:
+questi richiedono gli host 77/51/57 e sono marcati ESTERNO nei ticket.

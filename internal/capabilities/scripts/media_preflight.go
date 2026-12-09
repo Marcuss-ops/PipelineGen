@@ -56,6 +56,18 @@ type ClipSubtitleProber interface {
 	ProbeClipSubtitle(ctx context.Context, clipID, language string) error
 }
 
+// ClipWindowSubtitleProber is the window-aware extension of ClipSubtitleProber.
+// A clip can have a READY, timed, authoritative transcript with real speech
+// text and still be unusable for the window that will be rendered: the cues may
+// all lie outside it. The render side has always applied this rule when it
+// trims cues to the clip duration, and the preflight did not, so a narration
+// beat over the tail of a long clip passed preflight and failed the render. The
+// window is in CLIP-LOCAL milliseconds, the same timeline the persisted cues
+// use (RebaseCuesForClip) and the same one MaxDurationMS bounds.
+type ClipWindowSubtitleProber interface {
+	ProbeClipSubtitleWindow(ctx context.Context, clipID, language string, sourceInMS, sourceOutMS int64) error
+}
+
 // ImageProviderHealthProbe verifies that at least one image-retrieval provider
 // is healthy BEFORE the run spends generation work. The per-provider
 // Diagnostics() surface (/api/system/doctor) already reported this state, but
@@ -301,6 +313,23 @@ func probeClipSubtitles(ctx context.Context, in MediaPreflightInput, collector *
 	if !in.SubtitlesEnabled || len(in.SubtitleLanguages) == 0 {
 		return
 	}
+	// The declared media window is part of the subtitle contract. An explicit
+	// segment duration becomes a [0, duration_ms] window (ApplySegmentClipBindings
+	// projects duration_ms onto every bound clip); a fixed section keeps its
+	// source in/out. A clip with no declared window keeps the unbounded probe.
+	windows := make(map[string]FixedClipPreflight, len(in.FixedClips))
+	for _, fixed := range in.FixedClips {
+		if fixed.SourceOutMS <= fixed.SourceInMS {
+			continue
+		}
+		previous, ok := windows[fixed.ClipID]
+		// The WIDEST declared window wins: a clip used both for a short beat and
+		// for its whole body is usable if any of its windows has a cue.
+		if !ok || fixed.SourceOutMS-fixed.SourceInMS > previous.SourceOutMS-previous.SourceInMS {
+			windows[fixed.ClipID] = fixed
+		}
+	}
+	windowProber, windowAware := in.ClipSubtitleProber.(ClipWindowSubtitleProber)
 	seen := make(map[string]struct{}, len(in.ClipIDs)*len(in.SubtitleLanguages))
 	for _, id := range uniqueClipProbeIDs(in.ClipIDs) {
 		for _, rawLanguage := range in.SubtitleLanguages {
@@ -314,6 +343,7 @@ func probeClipSubtitles(ctx context.Context, in MediaPreflightInput, collector *
 			}
 			seen[key] = struct{}{}
 			id, language := id, language
+			window, hasWindow := windows[id]
 			if in.ClipSubtitleProber == nil {
 				collector.fail(PreflightFailure{
 					Category: "clip_subtitles", AssetID: id,
@@ -322,10 +352,20 @@ func probeClipSubtitles(ctx context.Context, in MediaPreflightInput, collector *
 				continue
 			}
 			collector.goRun(func() {
-				if err := in.ClipSubtitleProber.ProbeClipSubtitle(ctx, id, language); err != nil {
+				var err error
+				if windowAware && hasWindow {
+					err = windowProber.ProbeClipSubtitleWindow(ctx, id, language, window.SourceInMS, window.SourceOutMS)
+				} else {
+					err = in.ClipSubtitleProber.ProbeClipSubtitle(ctx, id, language)
+				}
+				if err != nil {
+					detail := fmt.Sprintf("no burnable %q subtitles: %v", language, err)
+					if windowAware && hasWindow {
+						detail = fmt.Sprintf("no burnable %q subtitles in the %d–%d ms window: %v", language, window.SourceInMS, window.SourceOutMS, err)
+					}
 					collector.fail(PreflightFailure{
 						Category: "clip_subtitles", AssetID: id,
-						Detail: fmt.Sprintf("no burnable %q subtitles: %v", language, err),
+						Detail: detail,
 					})
 				}
 			})

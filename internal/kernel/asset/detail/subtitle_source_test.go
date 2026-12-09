@@ -35,6 +35,62 @@ func TestUsableSubtitleSourceSharesTheRenderPredicate(t *testing.T) {
 	}
 }
 
+func TestCuesWithinWindowMatchesTheRenderTrim(t *testing.T) {
+	cues := []TimedCue{
+		{StartMs: 0, EndMs: 900, Text: "prima"},
+		{StartMs: 6000, EndMs: 8000, Text: "nel taglio"},
+		{StartMs: 20000, EndMs: 24000, Text: "fuori finestra"},
+		{StartMs: 1000, EndMs: 2000, Text: "   "},
+	}
+	// A 6.917 s narration window keeps the cues that intersect it, clamps the
+	// straddling one to the window end and drops the later ones.
+	got := CuesWithinWindow(cues, 0, 6917)
+	if len(got) != 2 {
+		t.Fatalf("expected 2 cues inside the window, got %d: %+v", len(got), got)
+	}
+	if got[1].EndMs != 6917 {
+		t.Fatalf("a straddling cue must be clamped to the window end, got end=%d", got[1].EndMs)
+	}
+	if got[0].Text != "prima" || got[1].Text != "nel taglio" {
+		t.Fatalf("unexpected cue selection: %+v", got)
+	}
+	// An offset window only keeps the cue that actually overlaps it.
+	offset := CuesWithinWindow(cues, 18000, 22000)
+	if len(offset) != 1 || offset[0].Text != "fuori finestra" {
+		t.Fatalf("an offset window must select the cue that overlaps it: %+v", offset)
+	}
+	if offset[0].StartMs != 20000 || offset[0].EndMs != 22000 {
+		t.Fatalf("the offset window must clamp both ends: %+v", offset[0])
+	}
+	// No window (end <= start) applies no temporal bound but still rejects
+	// empty text and non-positive intervals.
+	unbounded := CuesWithinWindow(cues, 0, 0)
+	if len(unbounded) != 3 {
+		t.Fatalf("an unbounded window must keep the three timed non-empty cues, got %d", len(unbounded))
+	}
+}
+
+func TestUsableSubtitleSourceInWindowRejectsCuesOutsideTheRenderedWindow(t *testing.T) {
+	source := &TextTrack{
+		LanguageCode: "it", SourceLanguageCode: "it", IsOriginal: true,
+		TextKind: TextTrackTranscript, Status: TextTrackReady, IsCurrent: true,
+		TextContent: "si parla al secondo venti",
+	}
+	cues := []TimedCue{{StartMs: 20000, EndMs: 24000, Text: "si parla al secondo venti"}}
+	if !UsableSubtitleSource(source, cues) {
+		t.Fatal("the track itself is a valid source: the defect is the window")
+	}
+	if UsableSubtitleSourceInWindow(source, cues, 0, 6917) {
+		t.Fatal("a 6.9 s window with no cue inside it cannot be captioned")
+	}
+	if !UsableSubtitleSourceInWindow(source, cues, 18000, 24000) {
+		t.Fatal("the same cues are usable for the window that contains them")
+	}
+	if !UsableSubtitleSourceInWindow(source, cues, 0, 0) {
+		t.Fatal("an unknown window must not fail the check")
+	}
+}
+
 func TestReliableSubtitleSourceConfidenceFloor(t *testing.T) {
 	low, high := 0.43, 0.91
 	if ReliableSubtitleSource(&TextTrack{Confidence: &low}) {

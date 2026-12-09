@@ -81,3 +81,64 @@ func UsableSubtitleSource(track *TextTrack, cues []TimedCue) bool {
 	}
 	return !InvalidSubtitleText(track.TextContent, cues)
 }
+
+// CuesWithinWindow keeps only the cues that can draw text inside the render
+// window [startMS, endMS). It is the canonical window rule: a cue is clamped
+// into the window, a cue that begins at or after endMS is dropped, and a cue
+// that collapses after clamping carries no visible frame range and is dropped
+// too. endMS <= startMS means "no window" and applies no temporal bound.
+//
+// This mirrors exactly what the two render-side trimmers already do
+// (cliprender/adapters trimClipRenderCues and localization/adapters
+// compileSubtitles): a cue set can be READY, timed and free of prompt text and
+// still produce "no cues remain inside clip duration" because every cue lies
+// outside the window that is actually rendered. The preflight must reach the
+// same verdict with the same rule, otherwise it stays green until the render
+// has already paid for script, TTS and overlays.
+func CuesWithinWindow(cues []TimedCue, startMS, endMS int64) []TimedCue {
+	if len(cues) == 0 {
+		return nil
+	}
+	bounded := endMS > startMS
+	out := make([]TimedCue, 0, len(cues))
+	for _, cue := range cues {
+		if strings.TrimSpace(cue.Text) == "" {
+			continue
+		}
+		start, end := cue.StartMs, cue.EndMs
+		if bounded {
+			if start < startMS {
+				start = startMS
+			}
+			if end > endMS {
+				end = endMS
+			}
+			if start >= endMS {
+				continue
+			}
+		}
+		if end <= start {
+			continue
+		}
+		out = append(out, TimedCue{StartMs: start, EndMs: end, Text: cue.Text})
+	}
+	return out
+}
+
+// UsableCuesWithinWindow reports whether at least one cue with non-empty text
+// survives the window. A window with zero usable cues cannot be captioned, so
+// burning subtitles over it is a deterministic pre-generation failure.
+func UsableCuesWithinWindow(cues []TimedCue, startMS, endMS int64) bool {
+	return len(CuesWithinWindow(cues, startMS, endMS)) > 0
+}
+
+// UsableSubtitleSourceInWindow is UsableSubtitleSource plus the window rule. It
+// is the predicate the preflight and the render lane must share when the media
+// window is known: the same track and cues that are usable for a 50 s clip are
+// not usable for the 6 s window that a narration beat renders.
+func UsableSubtitleSourceInWindow(track *TextTrack, cues []TimedCue, startMS, endMS int64) bool {
+	if !UsableSubtitleSource(track, cues) {
+		return false
+	}
+	return UsableCuesWithinWindow(cues, startMS, endMS)
+}

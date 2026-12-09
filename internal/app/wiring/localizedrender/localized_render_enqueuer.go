@@ -374,12 +374,26 @@ func metricsMapFromJSON(raw string) map[string]float64 {
 	return metrics
 }
 
-func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguage(ctx context.Context, assetID, requested string) (string, error) {
+// resolveExistingSubtitleLanguage picks the source language of a localized
+// render. windowMS is the sealed render window (0 = unknown/unbounded): the
+// renderer only draws cues inside it, so a track whose cues all lie outside the
+// window cannot caption this render even though the track itself is valid.
+func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguage(ctx context.Context, assetID, requested string, windowMS int64) (string, error) {
 	track, cues, err := a.tracks.FindReady(ctx, assetID, requested, detail.TextTrackTranscript)
 	if err != nil {
 		return "", fmt.Errorf("localized render: find source subtitles for %q: %w", assetID, err)
 	}
-	requestedUsable := track != nil && len(cues) > 0 && !invalidSubtitleText(track.TextContent, cues) && reliableSubtitleSource(track)
+	inWindow := func(candidateCues []detail.TimedCue) bool {
+		if windowMS <= 0 {
+			return true
+		}
+		return detail.UsableCuesWithinWindow(candidateCues, 0, windowMS)
+	}
+	var windowMiss []string
+	requestedUsable := track != nil && len(cues) > 0 && !invalidSubtitleText(track.TextContent, cues) && reliableSubtitleSource(track) && inWindow(cues)
+	if track != nil && len(cues) > 0 && detail.UsableSubtitleSource(track, cues) && !inWindow(cues) {
+		windowMiss = append(windowMiss, strings.TrimSpace(track.LanguageCode))
+	}
 	if requestedUsable && authoritativeSubtitleSource(track) {
 		return requested, nil
 	}
@@ -411,7 +425,14 @@ func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguage(ctx con
 		if findErr != nil {
 			return false, fmt.Errorf("localized render: find fallback subtitles for %q/%q: %w", assetID, language, findErr)
 		}
-		return detail.UsableSubtitleSource(candidate, candidateCues), nil
+		if !detail.UsableSubtitleSource(candidate, candidateCues) {
+			return false, nil
+		}
+		if !inWindow(candidateCues) {
+			windowMiss = append(windowMiss, language)
+			return false, nil
+		}
+		return true, nil
 	}
 	originalLanguages := make([]string, 0, len(sourceLanguages))
 	for language := range sourceLanguages {
@@ -470,6 +491,12 @@ func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguage(ctx con
 		// below remains responsible for acquiring one in the declared source
 		// language.
 		return "", nil
+	}
+	if len(windowMiss) > 0 {
+		// The track and its text are valid; only the window has no cue. The ASS
+		// compile would drop every cue and fail with "no cues remain inside clip
+		// duration" after the whole scene prefix had already been paid for.
+		return "", fmt.Errorf("localized render: SOURCE_SUBTITLES_OUT_OF_WINDOW: track(s) %s have no cue inside the %d ms render window for %q; move the clip window onto the speech or regenerate the transcript for this cut", strings.Join(windowMiss, ", "), windowMS, assetID)
 	}
 	if len(sourceLanguages) > 0 {
 		return "", fmt.Errorf("localized render: original subtitle track for %q has no usable timed cues", assetID)

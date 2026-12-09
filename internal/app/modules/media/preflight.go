@@ -247,17 +247,53 @@ type assetSubtitleProber struct {
 	tracks SubtitleTrackLookup
 }
 
+// NewClipSubtitleProber returns the canonical clip-subtitle predicate shared by
+// the media preflight and POST /api/script/preflight. Both callers must ask the
+// same question of the same repository: the HTTP route used to count
+// text_tracks rows while the runner probed cue usability, so a READY-but-brief
+// track was a "1" for one gate and a render failure for the other (ticket 16,
+// P0-4). One implementation, two callers.
+func NewClipSubtitleProber(tracks SubtitleTrackLookup) scriptgen.ClipSubtitleProber {
+	return &assetSubtitleProber{tracks: tracks}
+}
+
 var _ scriptgen.ClipSubtitleProber = (*assetSubtitleProber)(nil)
+var _ scriptgen.ClipWindowSubtitleProber = (*assetSubtitleProber)(nil)
 
 func (p *assetSubtitleProber) ProbeClipSubtitle(ctx context.Context, clipID, language string) error {
+	return p.probeClipSubtitle(ctx, clipID, language, 0, 0)
+}
+
+// ProbeClipSubtitleWindow applies the same subtitle contract as
+// ProbeClipSubtitle plus the declared media window. A clip whose cues all lie
+// outside the window that will be rendered cannot be captioned: the render
+// side trims cues to the window and fails with "no cues remain inside clip
+// duration", while an unwindowed preflight accepted the very same track. The
+// check is deliberately limited to the fixed window the caller declares; a
+// clip with no declared window keeps the unbounded verdict.
+func (p *assetSubtitleProber) ProbeClipSubtitleWindow(ctx context.Context, clipID, language string, sourceInMS, sourceOutMS int64) error {
+	return p.probeClipSubtitle(ctx, clipID, language, sourceInMS, sourceOutMS)
+}
+
+func (p *assetSubtitleProber) probeClipSubtitle(ctx context.Context, clipID, language string, sourceInMS, sourceOutMS int64) error {
 	if p == nil || p.tracks == nil {
 		return fmt.Errorf("subtitle track lookup not wired — cannot verify clip %q", clipID)
+	}
+	bounded := sourceOutMS > sourceInMS
+	usable := func(track *detail.TextTrack, cues []detail.TimedCue) bool {
+		if !detail.UsableSubtitleSource(track, cues) {
+			return false
+		}
+		if !bounded {
+			return true
+		}
+		return detail.UsableCuesWithinWindow(cues, sourceInMS, sourceOutMS)
 	}
 	track, cues, err := p.tracks.FindReady(ctx, clipID, language, detail.TextTrackTranscript)
 	if err != nil {
 		return fmt.Errorf("clip %q/%q: %w", clipID, language, err)
 	}
-	if detail.UsableSubtitleSource(track, cues) && reliableProbeTrack(track) {
+	if usable(track, cues) && reliableProbeTrack(track) {
 		return nil
 	}
 	tracks, err := p.tracks.ListByAsset(ctx, clipID)
@@ -270,7 +306,7 @@ func (p *assetSubtitleProber) ProbeClipSubtitle(ctx context.Context, clipID, lan
 		// every job whose clips have not been ingested yet.
 		return nil
 	}
-	var unreliable, unusable []string
+	var unreliable, unusable, outOfWindow []string
 	for _, candidate := range tracks {
 		if candidate.TextKind != detail.TextTrackTranscript || candidate.Status != detail.TextTrackReady || !candidate.IsCurrent || !detail.AuthoritativeSubtitleSource(&candidate) {
 			continue
@@ -287,16 +323,24 @@ func (p *assetSubtitleProber) ProbeClipSubtitle(ctx context.Context, clipID, lan
 		if findErr != nil {
 			return fmt.Errorf("clip %q/%q: find source %q: %w", clipID, language, candidate.LanguageCode, findErr)
 		}
-		if detail.UsableSubtitleSource(&candidate, sourceCues) {
+		if usable(&candidate, sourceCues) {
 			return nil
 		}
-		if len(sourceCues) > 0 {
+		if len(sourceCues) > 0 && detail.UsableSubtitleSource(&candidate, sourceCues) {
+			// The track and its text are valid: only the declared window has no
+			// cue. The render trims cues to exactly that window, so this is the
+			// same late failure with a deterministic cause available now.
+			outOfWindow = append(outOfWindow, fmt.Sprintf("%s(cover %s)", candidate.LanguageCode, cueCoverage(sourceCues)))
+		} else if len(sourceCues) > 0 {
 			// READY, timed and authoritative, but the text is prompt/brief
 			// material: the localized render rejects it. Reporting success here
 			// is the false green that cost job_1796817193511570337_bdbe47cf
 			// 25.3 minutes before failing at 83%.
 			unusable = append(unusable, candidate.LanguageCode)
 		}
+	}
+	if len(outOfWindow) > 0 {
+		return fmt.Errorf("clip %q/%q: SOURCE_SUBTITLES_OUT_OF_WINDOW: no cue inside the rendered window %d–%d ms (track(s) %s); move the clip window onto the speech or regenerate the transcript for this cut before rendering", clipID, language, sourceInMS, sourceOutMS, strings.Join(outOfWindow, ", "))
 	}
 	if len(unusable) > 0 {
 		return fmt.Errorf("clip %q/%q: SOURCE_SUBTITLES_UNUSABLE: track(s) %s are READY and timed but carry prompt/brief text, not speech; regenerate the transcript before rendering", clipID, language, strings.Join(unusable, ", "))
@@ -309,6 +353,30 @@ func (p *assetSubtitleProber) ProbeClipSubtitle(ctx context.Context, clipID, lan
 
 func reliableProbeTrack(track *detail.TextTrack) bool {
 	return detail.ReliableSubtitleSource(track)
+}
+
+// cueCoverage describes the time range a persisted cue set occupies, so an
+// out-of-window rejection names where the speech actually is instead of only
+// saying that the window is empty.
+func cueCoverage(cues []detail.TimedCue) string {
+	var first, last int64
+	seen := false
+	for _, cue := range cues {
+		if strings.TrimSpace(cue.Text) == "" || cue.EndMs <= cue.StartMs {
+			continue
+		}
+		if !seen {
+			first = cue.StartMs
+			seen = true
+		}
+		if cue.EndMs > last {
+			last = cue.EndMs
+		}
+	}
+	if !seen {
+		return "no timed cues"
+	}
+	return fmt.Sprintf("%d–%d ms", first, last)
 }
 
 var _ scriptgen.ClipPreflighter = (*assetServiceClipProber)(nil)
