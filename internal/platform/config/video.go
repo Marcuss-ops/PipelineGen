@@ -143,6 +143,18 @@ type VideoConfig struct {
 	// The historical executor default is 3; 0/negative resolves to that
 	// default so an unconfigured operator keeps today's behavior.
 	MaxParallelCuts int `yaml:"max_parallel_cuts" default:"3"`
+	// DecodeAccelerator is the Go-owned decode policy handed to the Rust
+	// execution plane (auto|none|cuda|qsv|vaapi). "auto" keeps the
+	// historical coupling where the encoder family selects its matching
+	// hwaccel backend; the explicit values let a GPU decode a source while a
+	// software encoder still emits the canonical bitstream, or pin CPU decode
+	// when the GPU is needed elsewhere.
+	DecodeAccelerator string `yaml:"decode_accelerator" default:"auto"`
+	// EncoderThreads is the opt-in encoder thread budget (`-threads`). Zero
+	// leaves the value to FFmpeg's own heuristic, which is the historical
+	// behaviour and keeps a re-encode bit-reproducible across hosts with
+	// different CPU counts.
+	EncoderThreads int `yaml:"encoder_threads" default:"0"`
 }
 
 // WithDefaults returns a copy of VideoConfig with zero-values replaced by defaults.
@@ -198,6 +210,12 @@ func (v VideoConfig) WithDefaults() VideoConfig {
 	}
 	if v.MaxParallelCuts <= 0 {
 		v.MaxParallelCuts = 3
+	}
+	if v.DecodeAccelerator == "" {
+		v.DecodeAccelerator = "auto"
+	}
+	if v.EncoderThreads < 0 {
+		v.EncoderThreads = 0
 	}
 	// Note: OverlayOpacity == 0 means fully transparent (no overlay); < 0 means use default.
 	if v.OverlayOpacity < 0 {

@@ -54,6 +54,12 @@ func (p *VideoProcessor) Cut(ctx context.Context, req stockpipeline.CutRequest) 
 		// Capacity policy travels only when the composition root supplied it
 		// (>0); omitempty keeps the historical Rust default otherwise.
 		MaxParallelCuts: uint32(p.maxParallelCuts),
+		// Decode is decoupled from encode: an explicit policy lets the GPU
+		// decode while libx264 keeps the certified bitstream, and "none"
+		// pins CPU decode. Empty keeps the executor's auto behaviour.
+		DecodeAccelerator: p.decodeAccelerator,
+		// Encoder thread budget is opt-in; 0 omits the field entirely.
+		EncoderThreads: uint32(p.encoderThreads),
 	}
 	wireJobs := make([]cutRequestJob, len(req.Jobs))
 	for i, job := range req.Jobs {

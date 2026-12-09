@@ -82,6 +82,49 @@ func TestResponseDecodesAudioPreMixTimings(t *testing.T) {
 	}
 }
 
+// TestRequestCarriesDecodeAndThreadCapacityPolicy pins the two optional
+// capacity knobs: an explicit value must reach the executor under its wire
+// name, and an unset value must be omitted entirely so the Rust side keeps
+// its historical behaviour (auto decode, FFmpeg-chosen thread count).
+func TestRequestCarriesDecodeAndThreadCapacityPolicy(t *testing.T) {
+	explicit, err := json.Marshal(request{
+		Version: ProtocolVersion, Operation: OperationCutBatch,
+		SourcePath: "/in.mp4", DecodeAccelerator: "cuda", EncoderThreads: 4,
+		Jobs: []cutRequestJob{{JobID: "a", StartSec: 0, EndSec: 1, OutputPath: "/a.mp4"}},
+	})
+	if err != nil {
+		t.Fatalf("marshal explicit capacity policy: %v", err)
+	}
+	var withPolicy map[string]any
+	if err := json.Unmarshal(explicit, &withPolicy); err != nil {
+		t.Fatalf("decode explicit capacity policy: %v", err)
+	}
+	if got := withPolicy["decode_accelerator"]; got != "cuda" {
+		t.Fatalf("decode_accelerator = %v, want \"cuda\"", got)
+	}
+	if got := withPolicy["encoder_threads"]; got != float64(4) {
+		t.Fatalf("encoder_threads = %v, want 4", got)
+	}
+
+	omitted, err := json.Marshal(request{
+		Version: ProtocolVersion, Operation: OperationCutBatch, SourcePath: "/in.mp4",
+	})
+	if err != nil {
+		t.Fatalf("marshal default capacity policy: %v", err)
+	}
+	// A fresh map: unmarshalling into a non-nil map would merge into the
+	// previous payload and hide a field that was actually omitted.
+	var withoutPolicy map[string]any
+	if err := json.Unmarshal(omitted, &withoutPolicy); err != nil {
+		t.Fatalf("decode default capacity policy: %v", err)
+	}
+	for _, key := range []string{"decode_accelerator", "encoder_threads"} {
+		if value, present := withoutPolicy[key]; present {
+			t.Fatalf("%s must be omitted when unset, got %v", key, value)
+		}
+	}
+}
+
 func TestRequestValidateAcceptsRenderAudioPlanEnvelope(t *testing.T) {
 	req := request{Version: ProtocolVersion, Operation: OperationRenderAudioPlan, OutputPath: "/tmp/final_audio.m4a", AudioPlan: json.RawMessage(`{"version":"compiled-audio-plan.v1"}`), AudioAssets: []audioAsset{{AssetID: "vo-1", Path: "/tmp/vo.mp3"}}}
 	if err := req.Validate(); err != nil {

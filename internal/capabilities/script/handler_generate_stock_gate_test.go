@@ -13,11 +13,11 @@ import (
 // bypassable. /generate must refuse a stock pool the Master cannot resolve
 // before it creates the job, instead of discovering it after the render.
 
-func newGenerateRouterWithStock(t *testing.T, folders StockFolderPreflightReader) *gin.Engine {
+func newGenerateRouterWithStock(t *testing.T, stock StockPreflightReader, folders StockFolderPreflightReader) *gin.Engine {
 	t.Helper()
 	gin.SetMode(gin.TestMode)
 	h := NewHandlerGenerate(nil, nil, nil, nil, nil)
-	h.SetStockPreflight(fakeStockReader{}, folders)
+	h.SetStockPreflight(stock, folders)
 	r := gin.New()
 	h.GenerateRoute(r.Group("/api/script"))
 	return r
@@ -44,7 +44,7 @@ func TestGenerateRejectsUnresolvableStockPool(t *testing.T) {
 			},
 		},
 	}
-	rec := postGenerateTo(t, newGenerateRouterWithStock(t, folders), preflightR12Payload, "stock-pool-gate")
+	rec := postGenerateTo(t, newGenerateRouterWithStock(t, fakeStockReader{}, folders), preflightR12Payload, "stock-pool-gate")
 	if rec.Code != http.StatusUnprocessableEntity {
 		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
 	}
@@ -61,6 +61,25 @@ func TestGenerateRejectsUnresolvableStockPool(t *testing.T) {
 	}
 }
 
+func TestGenerateAdmitsConcreteStockWithoutMeasuredExtradata(t *testing.T) {
+	// A concrete binding the operator selected is admitted with a warning: the
+	// final job can re-encode it. The preflight still names the risk; the submit
+	// boundary must not turn it into a refusal.
+	stock := fakeStockReader{facts: map[string]StockPreflightFact{
+		"13Hsr2UnregisteredDriveFile": {
+			DriveFileID: "13Hsr2UnregisteredDriveFile", Name: "raw-interview.mp4",
+			DurationUS: 5_000_000, ContentSHA256Len: 64,
+		},
+	}}
+	rec := postGenerateTo(t, newGenerateRouterWithStock(t, stock, nil), preflightR14Payload, "stock-concrete-unmeasured")
+	if rec.Code != http.StatusServiceUnavailable {
+		t.Fatalf("status=%d body=%s, want the nil-submitter 503 past the stock gate", rec.Code, rec.Body.String())
+	}
+	if strings.Contains(rec.Body.String(), "STOCK_VALIDATION_FAILED") {
+		t.Fatalf("unmeasured concrete binding blocked: %s", rec.Body.String())
+	}
+}
+
 func TestGeneratePassesFullyIndexedStockPoolToSubmission(t *testing.T) {
 	// A resolvable pool must not be blocked by the new gate: it reaches the
 	// nil-submitter 503 of this fixture, which is the pre-existing boundary.
@@ -70,7 +89,7 @@ func TestGeneratePassesFullyIndexedStockPoolToSubmission(t *testing.T) {
 			"1augiasOnlyFolderId001": {DriveFiles: 2, Certified: 2},
 		},
 	}
-	rec := postGenerateTo(t, newGenerateRouterWithStock(t, folders), preflightR12Payload, "stock-pool-gate-ok")
+	rec := postGenerateTo(t, newGenerateRouterWithStock(t, fakeStockReader{}, folders), preflightR12Payload, "stock-pool-gate-ok")
 	if rec.Code != http.StatusServiceUnavailable {
 		t.Fatalf("status=%d body=%s, want the nil-submitter 503 past the stock gate", rec.Code, rec.Body.String())
 	}

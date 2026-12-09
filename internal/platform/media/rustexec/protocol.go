@@ -71,15 +71,24 @@ type request struct {
 	// MaxParallelCuts is the Go-owned cut fanout capacity policy. Zero
 	// (omitempty) keeps the Rust executor's historical default (3); the
 	// executor fails closed on values above its validated ceiling.
-	MaxParallelCuts uint32          `json:"max_parallel_cuts,omitempty"`
-	DurationSec     float64         `json:"duration_sec,omitempty"`
-	KeepAudio       bool            `json:"keep_audio,omitempty"`
-	NoAudio         bool            `json:"no_audio,omitempty"`
-	InputPaths      []string        `json:"input_paths,omitempty"`
-	Jobs            []cutRequestJob `json:"jobs,omitempty"`
-	MaxDurationSec  float64         `json:"max_duration_sec,omitempty"`
-	AudioPlan       json.RawMessage `json:"audio_plan,omitempty"`
-	AudioAssets     []audioAsset    `json:"audio_assets,omitempty"`
+	MaxParallelCuts uint32 `json:"max_parallel_cuts,omitempty"`
+	// DecodeAccelerator is the Go-owned decode policy (auto|none|cuda|qsv|vaapi).
+	// Empty (omitempty) keeps the Rust executor's historical auto behaviour,
+	// where the encoder codec family selects the hwaccel backend. An explicit
+	// value decouples decode from encode: a GPU can decode while libx264 emits
+	// the canonical bitstream.
+	DecodeAccelerator string `json:"decode_accelerator,omitempty"`
+	// EncoderThreads is the opt-in encoder thread budget (`-threads`). Zero
+	// (omitempty) leaves the value to FFmpeg's own heuristic.
+	EncoderThreads uint32          `json:"encoder_threads,omitempty"`
+	DurationSec    float64         `json:"duration_sec,omitempty"`
+	KeepAudio      bool            `json:"keep_audio,omitempty"`
+	NoAudio        bool            `json:"no_audio,omitempty"`
+	InputPaths     []string        `json:"input_paths,omitempty"`
+	Jobs           []cutRequestJob `json:"jobs,omitempty"`
+	MaxDurationSec float64         `json:"max_duration_sec,omitempty"`
+	AudioPlan      json.RawMessage `json:"audio_plan,omitempty"`
+	AudioAssets    []audioAsset    `json:"audio_assets,omitempty"`
 	// Preflight is the typed, read-only pre-render payload. The report comes
 	// back in response.Preflight and Go derives the blocking decision.
 	Preflight *PreflightRequest `json:"preflight,omitempty"`

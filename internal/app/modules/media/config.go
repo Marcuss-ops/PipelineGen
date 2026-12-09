@@ -17,7 +17,8 @@ func MediaexecConfig(cfg *config.Config) mediaexec.ExecutionConfig {
 	// MaxParallelCuts is capacity policy, not artifact geometry: it is
 	// resolved once here so every downstream builder receives the
 	// application-owned value instead of re-reading platform/config.
-	maxParallelCuts := cfg.Video.WithDefaults().MaxParallelCuts
+	resolvedVideo := cfg.Video.WithDefaults()
+	maxParallelCuts := resolvedVideo.MaxParallelCuts
 	return mediaexec.ExecutionConfig{
 		Profile: mediaexec.VideoProfile{
 			Width:            profile.Width,
@@ -30,7 +31,9 @@ func MediaexecConfig(cfg *config.Config) mediaexec.ExecutionConfig {
 			SampleRate:       profile.SampleRate,
 			Channels:         profile.Channels,
 		},
-		Policy:          mediaexec.EncoderPolicy{Codec: policy.Codec, Preset: policy.Preset, CRF: policy.CRF},
-		MaxParallelCuts: maxParallelCuts,
+		Policy:            mediaexec.EncoderPolicy{Codec: policy.Codec, Preset: policy.Preset, CRF: policy.CRF},
+		MaxParallelCuts:   maxParallelCuts,
+		DecodeAccelerator: resolvedVideo.DecodeAccelerator,
+		EncoderThreads:    resolvedVideo.EncoderThreads,
 	}
 }

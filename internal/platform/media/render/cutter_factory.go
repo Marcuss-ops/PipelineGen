@@ -19,8 +19,9 @@ import (
 // process/cancellation/limiter policy.
 
 // NewConfiguredCutterWithExecutionConfig wires the full Go-owned media
-// execution contract — policy, profile, and the cut capacity policy
-// (MaxParallelCuts) — into the Rust cutter backend.
+// execution contract — policy, profile, the cut capacity policy
+// (MaxParallelCuts), and the decode/thread policy (DecodeAccelerator,
+// EncoderThreads) — into the Rust cutter backend.
 func NewConfiguredCutterWithExecutionConfig(rustBinary, ffmpegPath string, execCfg mediaexec.ExecutionConfig, log *zap.Logger, executor *rustexec.Executor) (stockpipeline.VideoCutter, error) {
 	if executor == nil {
 		if strings.TrimSpace(rustBinary) == "" {

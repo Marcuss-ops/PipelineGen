@@ -95,12 +95,19 @@ type ExecutionConfig struct {
 	Profile VideoProfile
 	Policy  EncoderPolicy
 	// MaxParallelCuts is the Go-owned capacity policy for the cut_batch
-	// wave fanout (concurrent FFmpeg processes per source). Zero means
+	// worker pool (concurrent FFmpeg processes per source). Zero means
 	// "unspecified": the adapter omits max_parallel_cuts from the wire and
 	// the Rust executor keeps its historical default (3). Positive values
 	// must respect the Rust ceiling; Oversized values fail closed in the
 	// executor instead of hammering a shared worker.
 	MaxParallelCuts int
+	// DecodeAccelerator is the Go-owned decode policy (auto|none|cuda|qsv|vaapi).
+	// Empty omits the field and keeps the Rust executor's historical auto
+	// behaviour; an unknown token fails closed there.
+	DecodeAccelerator string
+	// EncoderThreads is the opt-in encoder thread budget (`-threads`). Zero
+	// omits the field so FFmpeg keeps choosing its own thread count.
+	EncoderThreads int
 }
 
 type NormalizeOptions struct {

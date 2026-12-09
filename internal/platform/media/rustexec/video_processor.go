@@ -26,6 +26,12 @@ type VideoProcessor struct {
 	// maxParallelCuts is the Go-owned cut fanout capacity policy. Zero
 	// keeps the wire default (the Rust executor's historical 3).
 	maxParallelCuts int
+	// decodeAccelerator is the Go-owned decode policy (auto|none|cuda|qsv|vaapi).
+	// Empty keeps the executor's historical auto behaviour.
+	decodeAccelerator string
+	// encoderThreads is the opt-in encoder thread budget (-threads). Zero
+	// leaves the value to FFmpeg's heuristic.
+	encoderThreads int
 }
 
 // CombinedAudioRenderer is the production bridge from the durable script
@@ -108,7 +114,8 @@ func NewConfiguredVideoProcessorWithExecutor(executor *Executor, policy mediaexe
 func NewConfiguredVideoProcessorWithExecutionConfig(executor *Executor, exec mediaexec.ExecutionConfig, log *zap.Logger) *VideoProcessor {
 	return &VideoProcessor{
 		client: NewClientWithExecutor(executor, log), policy: exec.Policy, profile: exec.Profile,
-		maxParallelCuts: exec.MaxParallelCuts,
+		maxParallelCuts: exec.MaxParallelCuts, decodeAccelerator: exec.DecodeAccelerator,
+		encoderThreads: exec.EncoderThreads,
 	}
 }
 
