@@ -22,8 +22,8 @@ più o che aveva una premessa falsa.
 
 | # | Intervento | Ticket | Stato verificato | Prova |
 |---|---|---|---|---|
-| 1 | `GetAssetsByIDs` e `GetMany`: da N query a una query batch | [01](01-batch-sql-media-hydration.md) | **FATTO nel working tree, NON in HEAD** | 2 test live PostgreSQL PASS (0,77 s); `git show HEAD` mostra ancora il ciclo |
-| 2 | Validazione placement del worker: da O(n²) a O(n) | [02](02-worker-placement-validation-lineare.md) | **FATTO nel working tree del worker, NON committato** | `go test -run TestValidateCopyOnlyPlan` → `ok 0.038s`; `git status` mostra i due file modificati |
+| 1 | `GetAssetsByIDs` e `GetMany`: da N query a una query batch | [01](01-batch-sql-media-hydration.md) | **FATTO in HEAD** (`7d149d33c`) | 2 test live PostgreSQL PASS (0,77 s); `git show HEAD` mostra `id = ANY($1::text[])` |
+| 2 | Validazione placement del worker: da O(n²) a O(n) | [02](02-worker-placement-validation-lineare.md) | **FATTO in HEAD** (`cf565186`) | `go test -run TestValidateCopyOnlyPlan` → `ok 0.038s`; il set è a `video_assemble_copy.go:389-399` in HEAD |
 | 3 | Eliminare il remux `PlacementTag` nel Producer | [03](03-placement-remux-elimination.md) | APERTO | richiede contratto Master + worker deployed |
 | 4 | Decidere il profilo avcC prima della preparazione | [04](04-avcc-lane-decision-early.md) | **FATTO** (`0d21c73cf`) | `FragmentWindowCopyable` + `finalJobEarlyLaneIdentity`; test 13 casi PASS |
 | 5 | Objectstore: receipt autorevole al posto dei HEAD ridondanti | [05](05-objectstore-head-receipt.md) | **PARZIALE** — Fase D fatta (`0d21c73cf`) | HEAD pre-FINALIZE con semaforo 8 ed errore per ordine di input; receipt/lease fuori repo |
@@ -36,7 +36,7 @@ più o che aveva una premessa falsa.
 | 12 | Chronon3d: lavoro GPU e mappe CPU | [12](12-chronon3d-gpu-and-maps.md) | APERTO | richiede profilo del render graph |
 | 13 | Complessità ciclomatica, wrapper e codice morto | [13](13-complexity-and-dead-code.md) | APERTO | richiede baseline `dupl`/`cyclo` aggiornata |
 | 14 | Deriva dell'audit: affermazioni non più vere | [14](14-deriva-audit-head-vs-worktree.md) | **FATTO** (documentale) | matrice al §2, con comandi di verifica |
-| 15 | Lavoro dell'audit non committato (due repository) | [15](15-lavoro-non-committato.md) | **CHIUSO per il codice** (`7d149d33c`, `cf565186`) | entrambi i fix sono in HEAD; resta il commit documentale |
+| 15 | Lavoro dell'audit non committato (due repository) | [15](15-lavoro-non-committato.md) | **CHIUSO** (`7d149d33c`, `cf565186`, `5ffea28b9`) | entrambi i fix e i documenti sono in HEAD |
 
 ---
 
@@ -69,9 +69,9 @@ e 10 sono stati corretti di conseguenza.
 
 | Criterio | Come si verifica | Stato |
 |---|---|---|
-| Una idratazione multipla costa una statement | test ticket 01 | **PASS** (working tree) |
-| L'ordine richiesto è preservato | test ticket 01 | **PASS** (working tree) |
-| Workspace e lifecycle non sono allentati | test ticket 01 | **PASS** (working tree) |
+| Una idratazione multipla costa una statement | test ticket 01 | **PASS** (HEAD `7d149d33c`) |
+| L'ordine richiesto è preservato | test ticket 01 | **PASS** (HEAD `7d149d33c`) |
+| Workspace e lifecycle non sono allentati | test ticket 01 | **PASS** (HEAD `7d149d33c`) |
 | La correzione batch è in HEAD, non solo su disco | `git show HEAD:...media_repository.go` | **PASS** (`7d149d33c`) |
 | Un frammento può occupare 10 posizioni | test ticket 02 | **PASS** |
 | La validazione non è quadratica | benchmark ticket 02 | **PASS** (4,3×) |
@@ -111,9 +111,9 @@ Esito reale:
 ok  github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media  0.769s
 ```
 
-Ma `git show HEAD:internal/platform/postgres/media/media_repository.go`
-contiene ancora il ciclo `for _, id := range ids { rec, err := s.GetAsset(...) }`.
-La correzione è **solo nel working tree**. Vedi ticket 15.
+`git show HEAD:internal/platform/postgres/media/media_repository.go` contiene la
+query batch (`WHERE id = ANY($1::text[])`) dal commit `7d149d33c`: la correzione
+è in HEAD, non solo su disco. Vedi ticket 15.
 
 ### 4.2 Validazione placement del worker (ticket 02)
 
@@ -125,9 +125,8 @@ go test ./internal/taskrunner/executors/ -run 'TestValidateCopyOnlyPlan' -count=
 ```
 
 Esito reale: `ok velox-worker-agent/internal/taskrunner/executors 0.038s`.
-Il set `used[placement{...}]` è presente a `video_assemble_copy.go:389-399`.
-Attenzione: `git status` nel repo worker mostra entrambi i file come ` M`
-(HEAD `d24448bd`): anche questa correzione è solo nel working tree. Vedi
+Il set `used[placement{...}]` è in HEAD (`git show
+HEAD:.../video_assemble_copy.go` → righe 389-399, commit `cf565186`). Vedi
 ticket 15 §9.
 
 ### 4.3 Cosa NON è stato toccato
@@ -162,7 +161,7 @@ per entrambi i commit: verde.
 Durante questa passata un'altra sessione stava modificando
 `internal/capabilities/script/`, `internal/capabilities/scripts/gencore/`,
 `internal/capabilities/scripts/performance/` e
-`internal/capabilities/staging/`. Il working tree contiene ~40 file modificati
+`internal/capabilities/staging/`. Il working tree conteneva ~40 file modificati
 non attribuibili a questo audit; **nessuno di quei file è stato toccato qui**.
 I ticket 03, 04, 06 e 13 riguardano file che oggi risultano non modificati
 (`placement.go`, `final_job_plan_prepare.go`, `runner_localized_render_coalesce.go`),
@@ -218,8 +217,8 @@ che una non è attiva, si riapre **quella** con l'evidenza, non tutte.
 
 ## 7. Ordine di esecuzione consigliato
 
-1. **Fatto** — ticket 15: i due fix sono in HEAD (`7d149d33c`, `cf565186`).
-   Resta il commit documentale di questa directory.
+1. **Fatto** — ticket 15: i due fix sono in HEAD (`7d149d33c`, `cf565186`) e
+   questa directory è nel commit `5ffea28b9`.
 2. **Fatto** — ticket 04: la lane si decide prima di produrre byte
    (`0d21c73cf`). Resta una run reale per il contatore.
 3. **Ticket 03** — la demolizione con il guadagno maggiore: elimina processi,

@@ -1,7 +1,7 @@
 # 02 — Worker: validazione placement da O(n²) a O(n)
 
 **Priorità:** P1 (costo CPU deterministico, non il collo di bottiglia principale)
-**Stato:** **FATTO nel working tree del worker — NON committato** (2026-12-09)
+**Stato:** **FATTO in HEAD** (commit worker `cf565186`, 2026-12-09) — test PASS
 **Repository:** `VeloxEditiingg`
 **File:** `RemoteCodex/native/worker-agent-go/internal/taskrunner/executors/video_assemble_copy.go`
 **Test:** `.../video_assemble_copy_test.go`
@@ -122,17 +122,15 @@ Il test a 10 placement è presente (`video_assemble_copy_test.go:235`), il
 benchmark a 194 segmenti è presente (`:124`). Il ticket è confermato **FATTO**
 nella repository del worker.
 
-**Ma non è committato.** `git status` nel repo `VeloxEditiingg` (HEAD
-`d24448bd`) mostra:
+**Ed è committato** (`cf565186`):
 
-```text
- M RemoteCodex/native/worker-agent-go/internal/taskrunner/executors/video_assemble_copy.go
- M RemoteCodex/native/worker-agent-go/internal/taskrunner/executors/video_assemble_copy_test.go
+```bash
+git show HEAD:RemoteCodex/native/worker-agent-go/internal/taskrunner/executors/video_assemble_copy.go \
+  | sed -n '385,400p'
 ```
 
-Vale lo stesso rischio del ticket 01: un `git checkout` o uno `stash` cancella
-la correzione, e una CI che parte da un checkout pulito non la vede. La
-procedura di commit è nel ticket [15](15-lavoro-non-committato.md) §9.
+mostra il set `used[placement{...}]`. La procedura usata è nel ticket
+[15](15-lavoro-non-committato.md) §9.
 
 ## 6. Cosa resta
 

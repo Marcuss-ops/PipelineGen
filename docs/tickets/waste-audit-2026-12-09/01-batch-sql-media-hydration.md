@@ -1,13 +1,14 @@
 # 01 — Idratazione media: da N query a una query batch
 
 **Priorità:** P0 (latenza e carico DB)
-**Stato:** **FATTO nel working tree — NON in HEAD** (verificato 2026-12-09)
+**Stato:** **FATTO in HEAD** (commit `7d149d33c`, 2026-12-09) — test PostgreSQL PASS
 **File:** `internal/platform/postgres/media/media_repository.go`
 **Test:** `internal/platform/postgres/media/media_repository_batch_test.go`
 
 ## 0. Stato reale al 2026-12-09 (leggere prima del resto)
 
-Il fix descritto in questo ticket **non è committato**. La verifica diretta:
+Il fix descritto in questo ticket **è committato** (`7d149d33c`). La verifica
+diretta:
 
 ```bash
 cd refactored
@@ -15,35 +16,17 @@ git show HEAD:internal/platform/postgres/media/media_repository.go \
   | sed -n '/func (s \*MediaSearcher) GetAssetsByIDs/,/^}/p'
 ```
 
-A HEAD il corpo è ancora:
-
-```go
-ids := dedupeHydrationIDs(assetIDs)
-out := make([]MediaAssetRecord, 0, len(ids))
-for _, id := range ids {
-    rec, err := s.GetAsset(ctx, id)   // N round trip
-    ...
-}
-```
-
-Nel working tree il corpo usa una sola statement:
+A HEAD il corpo usa una sola statement:
 
 ```go
 rows, err := s.db.QueryContext(ctx,
     `SELECT `+mediaAssetReadColumns+` FROM media_assets WHERE id = ANY($1::text[])`, ids)
 ```
 
-`git status --porcelain internal/platform/postgres/media/` mostra:
-
-```text
- M internal/platform/postgres/media/media_repository.go
- M internal/platform/postgres/media/clip_writer_helpers.go
-?? internal/platform/postgres/media/media_repository_batch_test.go
-```
-
-Il file `clip_writer_helpers.go` è modificato da un'altra sessione: **non va
-staged**. La procedura di commit selettivo è nel ticket
-[15](15-lavoro-non-committato.md).
+`git status --porcelain internal/platform/postgres/media/` è pulito per i file
+del ticket. Il commit selettivo è stato fatto con la procedura del ticket
+[15](15-lavoro-non-committato.md), senza toccare `clip_writer_helpers.go`
+(modificato da un'altra sessione).
 
 I test sono stati rieseguiti e passano davvero (output riprodotto):
 
@@ -172,8 +155,8 @@ solo `gofmt` ai loro file; nessuna modifica di comportamento.
 
 ## 6. Cosa resta
 
-- **Committare** il fix e il test con la procedura del ticket 15. Finché resta
-  nel working tree, un `git checkout` o un `git stash` lo cancella.
+- **Committato** (`7d149d33c`): fix e test sono in HEAD, non più a rischio di
+  `git checkout` o `git stash`.
 - Nessun chiamante in-tree usa `GetAssetsByIDs` oggi. Il metodo resta perché è
   l'API batch del repository; quando un consumatore idrata più asset deve usare
   questo, non un ciclo su `GetAsset`.

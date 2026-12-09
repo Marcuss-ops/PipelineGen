@@ -1,7 +1,7 @@
 # 15 — Il lavoro dell'audit non è committato
 
 **Priorità:** P0 operativa (rischio di perdere la correzione)
-**Stato:** **CHIUSO per il codice** (2026-12-09) — restano i commit documentali
+**Stato:** **CHIUSO** (2026-12-09) — codice in `7d149d33c` e `cf565186`, documenti in `5ffea28b9`
 **File PipelineGen:** `internal/platform/postgres/media/media_repository.go`,
 `internal/platform/postgres/media/media_repository_batch_test.go`
 **File worker:** `RemoteCodex/native/worker-agent-go/internal/taskrunner/executors/video_assemble_copy.go`,
@@ -10,8 +10,12 @@
 
 ## 1. Il problema
 
-La correzione del ticket 01 esiste **solo nel working tree**. `HEAD`
-(`94f33904c`) contiene ancora il ciclo `GetAsset` per ogni id. Chiunque esegua:
+> **Aggiornamento 2026-12-09:** risolto. I due fix sono in HEAD
+> (`7d149d33c` PipelineGen, `cf565186` worker) e questa directory è nel commit
+> `5ffea28b9`. Il testo che segue è la fotografia del problema com'era prima.
+
+La correzione del ticket 01 esisteva **solo nel working tree**. `HEAD`
+(`94f33904c`) conteneva ancora il ciclo `GetAsset` per ogni id. Chiunque esegua:
 
 ```bash
 git checkout -- internal/platform/postgres/media/media_repository.go
