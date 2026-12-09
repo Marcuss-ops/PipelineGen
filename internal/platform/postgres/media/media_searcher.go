@@ -434,6 +434,10 @@ type assetRow struct {
 	// (media_assets.asset_kind / semantic_role).
 	AssetKind    string
 	SemanticRole string
+	// MetadataJSON is scanned only by the GetMany hydration projection (the
+	// ranking queries use mediaSearcherHydrationColumns + scanTargets and do
+	// not select it). It carries the measured bitstream facts (ticket 09).
+	MetadataJSON string
 }
 
 // assetToVectorSearchResult maps a hydrated SSOT row onto the canonical

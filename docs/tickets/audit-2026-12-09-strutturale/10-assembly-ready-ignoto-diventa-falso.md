@@ -5,7 +5,7 @@
 **Osservato durante:** selezione clip per `totti-ilary-20261209-glitch-r7`
 **Area:** `internal/capabilities/assets/operator/inventory_types.go`,
 `internal/platform/postgres/media/operator_inventory_*`
-**Stato:** aperto
+**Stato:** RISOLTO NEL CODICE (working tree) — verifica live al prossimo deploy
 
 ---
 
@@ -67,12 +67,12 @@ problema è che il verdetto non lo dice.
 
 ## 4. Criteri di accettazione
 
-- [ ] Il dettaglio asset distingue "mai misurato" da "misurato non pronto"
+- [x] Il dettaglio asset distingue "mai misurato" da "misurato non pronto"
       (campo esplicito o puntatore nullo).
-- [ ] Un asset misurato non pronto espone un `assembly_ready_reason` non vuoto.
-- [ ] Un asset mai misurato espone `assembly_ready_known:false` (o `null`) e
+- [x] Un asset misurato non pronto espone un `assembly_ready_reason` non vuoto.
+- [x] Un asset mai misurato espone `assembly_ready_known:false` (o `null`) e
       nessun motivo inventato.
-- [ ] Test: riga legacy senza metadata, riga con metadata non conforme, riga
+- [x] Test: riga legacy senza metadata, riga con metadata non conforme, riga
       certificata.
 
 ## 5. Verifica
@@ -92,3 +92,36 @@ done
   il JSON come booleano: preferire il campo aggiuntivo.
 - Un `assembly_ready_reason` popolato a mano nel read model duplica la logica
   del preflight: va letto dalla stessa funzione che produce il verdetto.
+
+## 7. Risoluzione (2026-12-09, working tree)
+
+Scelta l'opzione non breaking: `assembly_ready` resta un booleano (fail-closed
+per il montaggio) e accanto arrivano due campi.
+
+- `AssetInventoryItem` espone `assembly_ready_known` (false = mai misurato) e
+  `assembly_ready_reason` (vuoto se pronto o ignoto).
+- `assemblyReadinessFromMetadataJSON` sostituisce il vecchio helper booleano:
+  decodifica `metadata_json` una volta, ricostruisce i fatti con
+  `assemblyready.FromMetadata` e restituisce `(known, ready, reason)`. Il
+  motivo è `strings.Join(facts.Deficiencies(), ", ")`, cioè lo STESSO
+  vocabolario che il preflight stampa nel 422: nessuna seconda tabella di
+  verdetti.
+- Lista e dettaglio passano dallo stesso `scanOperatorItems`, quindi il
+  tri-stato è coerente sulle due gambe; il filtro SQL `assembly_ready=true|false`
+  resta invariato (l'ignoto non matcha nessuno dei due).
+
+Verifica nel repo:
+
+```text
+go test ./internal/platform/postgres/media ./internal/capabilities/assets/operator   OK
+```
+
+`TestAssemblyReadinessFromMetadataJSON` copre esattamente la matrice richiesta:
+riga certificata (`known=true, ready=true, reason=""`), riga legacy senza
+metadata (`known=false`), metadata illeggibile (`known=false`), probe senza
+fatti (`known=true, ready=false, reason≠""`), avcC non certificato e
+1280-wide (`known=true, ready=false`).
+
+Residuo: la prova `curl` di §5 sul dettaglio reale richiede il redeploy; il
+server in esecuzione è precedente a questo codice e il deploy è bloccato dal
+tree sporco dell'agente parallelo.

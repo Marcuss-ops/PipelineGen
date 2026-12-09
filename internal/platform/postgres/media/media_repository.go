@@ -12,6 +12,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	appsearch "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/search"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 )
 
 // ErrMediaAssetNotFound is the typed not-found sentinel for the media read
@@ -444,7 +445,7 @@ func (s *MediaSearcher) GetMany(
 		if !appsearch.IsSearchableLifecycleState(row.LifecycleState) {
 			continue
 		}
-		out = append(out, appsearch.MediaAsset{
+		asset := appsearch.MediaAsset{
 			ID:             row.ID,
 			Name:           row.Name,
 			Title:          row.Title,
@@ -458,9 +459,51 @@ func (s *MediaSearcher) GetMany(
 			LifecycleState: row.LifecycleState,
 			AssetKind:      row.AssetKind,
 			SemanticRole:   row.SemanticRole,
-		})
+		}
+		projectMeasuredAssemblyFacts(&asset, row.MetadataJSON)
+		out = append(out, asset)
 	}
 	return out, nil
+}
+
+// projectMeasuredAssemblyFacts copies the bitstream facts the ingest wrote into
+// the hydration row. The semantic (ANN) lane hydrates media_assets through
+// GetMany, so without this projection every search hit carried no geometry,
+// fps or readiness and an operator had to GET one asset per candidate
+// (ticket 09). A row without the probe marker stays AssemblyReady=nil:
+// unknown is not false, and it is never ready.
+func projectMeasuredAssemblyFacts(asset *appsearch.MediaAsset, metadataJSON string) {
+	if asset == nil {
+		return
+	}
+	var metadata map[string]any
+	if raw := strings.TrimSpace(metadataJSON); raw != "" {
+		_ = json.Unmarshal([]byte(raw), &metadata)
+	}
+	facts, measured := assemblyready.FromMetadata(func(key string) string {
+		value, exists := metadata[key]
+		if !exists {
+			return ""
+		}
+		text, ok := value.(string)
+		if !ok {
+			return ""
+		}
+		return text
+	})
+	if !measured {
+		return
+	}
+	ready := facts.AssemblyReady()
+	asset.AssemblyReady = &ready
+	asset.ExtradataSHA256 = facts.ExtradataSHA256
+	asset.HasBFrames = facts.HasBFrames
+	asset.Width = facts.Width
+	asset.Height = facts.Height
+	asset.FPS = facts.FPSLabel()
+	if !ready {
+		asset.AssemblyReadyReason = strings.Join(facts.Deficiencies(), ", ")
+	}
 }
 
 // fetchAssetsForWorkspace hydrates a whole batch in ONE statement. The
@@ -474,7 +517,7 @@ func (s *MediaSearcher) fetchAssetsForWorkspace(ctx context.Context, assetIDs []
 		SELECT id, name, title, source, media_type, category, language,
 		       tags, search_text, duration_ms, lifecycle_state,
 		       youtube_video_id, youtube_url, start_time, end_time, style,
-		       asset_kind, semantic_role
+		       asset_kind, semantic_role, COALESCE(metadata_json, '')
 		FROM media_assets
 		WHERE id = ANY($1::text[])
 	`
@@ -495,7 +538,7 @@ func (s *MediaSearcher) fetchAssetsForWorkspace(ctx context.Context, assetIDs []
 		if err := rows.Scan(&a.ID, &a.Name, &a.Title, &a.Source, &a.MediaType, &a.Category, &a.Language,
 			&a.Tags, &a.SearchText, &a.DurationMs, &a.LifecycleState,
 			&a.YouTubeVideoID, &a.YouTubeURL, &a.StartTime, &a.EndTime, &a.Style,
-			&a.AssetKind, &a.SemanticRole); err != nil {
+			&a.AssetKind, &a.SemanticRole, &a.MetadataJSON); err != nil {
 			return nil, err
 		}
 		out[a.ID] = a

@@ -71,6 +71,15 @@ func buildSemanticQueryPlan(b *semanticSearchBackend, q search.Query, vec []floa
 			fetchLimit = search.MaxLimit
 		}
 	}
+	// Assembly facts live in metadata_json, so the exact readiness predicate is
+	// applied after hydration. Over-fetch a bounded window exactly like the
+	// lexical leg instead of returning fewer rows than the caller asked for.
+	if q.Filters.AssemblyReady != nil {
+		fetchLimit *= 4
+		if fetchLimit > search.MaxLimit {
+			fetchLimit = search.MaxLimit
+		}
+	}
 
 	return semanticQueryPlan{
 		vector:         vec,
@@ -206,6 +215,12 @@ func (b *semanticSearchBackend) hydrateSemanticCandidates(
 		if q.Filters.DurationMsMin > 0 && a.DurationMs < q.Filters.DurationMsMin {
 			continue
 		}
+		// Tri-state readiness: an unmeasured row never matches either boolean.
+		if q.Filters.AssemblyReady != nil {
+			if a.AssemblyReady == nil || *a.AssemblyReady != *q.Filters.AssemblyReady {
+				continue
+			}
+		}
 		assetsByID[a.ID] = a
 
 		// Admin users access files directly and need no signed URL.
@@ -231,6 +246,16 @@ func (b *semanticSearchBackend) hydrateSemanticCandidates(
 			MediaType:    a.MediaType,
 			Title:        semanticDisplayTitle(a.Title, a.Name),
 			Name:         a.Name,
+			// Measured catalog facts travel with the hit, so selecting a clip no
+			// longer costs one operator GET per candidate (ticket 09).
+			DurationMs:          int64(a.DurationMs),
+			Width:               a.Width,
+			Height:              a.Height,
+			FPS:                 a.FPS,
+			AssemblyReady:       a.AssemblyReady,
+			AssemblyReadyReason: a.AssemblyReadyReason,
+			ExtradataSHA256:     a.ExtradataSHA256,
+			HasBFrames:          a.HasBFrames,
 			// Raw Drive links stay out of public candidates; PreviewURL is the
 			// signed delivery surface and the only client-facing locator.
 			PreviewURL: url,

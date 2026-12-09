@@ -20,6 +20,10 @@ type searchRequestFilter struct {
 	Language      string   `json:"language,omitempty"`
 	Tags          []string `json:"tags,omitempty"`
 	DurationMsMin int      `json:"duration_ms_min,omitempty"`
+	// AssemblyReady is tri-state: omitted keeps every row, true keeps only
+	// measured ready rows, false only measured not-ready rows. Unmeasured rows
+	// match neither boolean, exactly like the catalog filter.
+	AssemblyReady *bool `json:"assembly_ready,omitempty"`
 	// FolderID + Recursive scope the catalog read to a folder subtree
 	// (ticket 10); the tree is encoded as folder_path prefixes.
 	FolderID  string `json:"folder_id,omitempty"`
@@ -57,6 +61,8 @@ type searchResultItem struct {
 	MediaType    string `json:"media_type"`
 	PreviewURL   string `json:"preview_url"`
 	DurationMs   int64  `json:"duration_ms,omitempty"`
+	Width        int    `json:"width,omitempty"`
+	Height       int    `json:"height,omitempty"`
 	// AssemblyReady is nil when the row was never measured. The consumer must
 	// treat unknown as "not ready", never as ready.
 	AssemblyReady       *bool  `json:"assembly_ready"`

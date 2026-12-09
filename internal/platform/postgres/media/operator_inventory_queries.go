@@ -68,17 +68,20 @@ func operatorAssetStateProjectionSQL(alias string) string {
 // operatorItemProjection is the shared SELECT list for the list and detail
 // arms. Both arms must project the same columns in the same order so
 // scanOperatorItems is the single scan site.
-// assemblyReadyFromMetadataJSON rebuilds the bitstream facts the indexer wrote
-// and applies the ONE canonical verdict. A row without video_probe is unknown
-// and therefore not ready; an unparsable blob is treated the same way rather
-// than failing the whole inventory page.
-func assemblyReadyFromMetadataJSON(raw string) bool {
+// assemblyReadinessFromMetadataJSON rebuilds the bitstream facts the indexer
+// wrote and applies the ONE canonical verdict, preserving its tri-state. A row
+// without video_probe is unknown (known=false) and therefore not ready; an
+// unparsable blob is treated the same way rather than failing the whole
+// inventory page. A measured rejection carries the same deficiency vocabulary
+// the preflight prints, so the operator can tell "re-probe this file" from
+// "this file is genuinely not assemblable" (ticket 10).
+func assemblyReadinessFromMetadataJSON(raw string) (known bool, ready bool, reason string) {
 	if strings.TrimSpace(raw) == "" {
-		return false
+		return false, false, ""
 	}
 	var metadata map[string]any
 	if err := json.Unmarshal([]byte(raw), &metadata); err != nil {
-		return false
+		return false, false, ""
 	}
 	facts, ok := assemblyready.FromMetadata(func(key string) string {
 		value, exists := metadata[key]
@@ -91,7 +94,13 @@ func assemblyReadyFromMetadataJSON(raw string) bool {
 		}
 		return text
 	})
-	return ok && facts.AssemblyReady()
+	if !ok {
+		return false, false, ""
+	}
+	if facts.AssemblyReady() {
+		return true, true, ""
+	}
+	return true, false, strings.Join(facts.Deficiencies(), ", ")
 }
 
 // operatorAssemblyReadySQL mirrors assemblyReadyFromMetadataJSON in SQL so the
@@ -426,7 +435,7 @@ func scanOperatorItems(rows *sql.Rows) ([]*operator.AssetInventoryItem, error) {
 		item.HasDriveFile = hasDrive == 1
 		item.HasEmbedding = hasEmbedding == 1
 		item.HasSpeech = hasSpeech == 1
-		item.AssemblyReady = assemblyReadyFromMetadataJSON(metadataJSON)
+		item.AssemblyReadyKnown, item.AssemblyReady, item.AssemblyReadyReason = assemblyReadinessFromMetadataJSON(metadataJSON)
 		item.LastError = lastError.String
 
 		item.IndexHealth = operator.ResolveIndexHealth(operator.IndexHealthInput{

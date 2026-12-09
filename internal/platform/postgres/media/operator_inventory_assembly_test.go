@@ -45,18 +45,18 @@ func canonicalMetadataJSON(t *testing.T) string {
 	return string(blob)
 }
 
-func TestAssemblyReadyFromMetadataJSON(t *testing.T) {
-	if !assemblyReadyFromMetadataJSON(canonicalMetadataJSON(t)) {
-		t.Fatal("canonical metadata must be assembly_ready")
+func TestAssemblyReadinessFromMetadataJSON(t *testing.T) {
+	if known, ready, reason := assemblyReadinessFromMetadataJSON(canonicalMetadataJSON(t)); !known || !ready || reason != "" {
+		t.Fatalf("canonical metadata = known:%v ready:%v reason:%q, want measured ready with no reason", known, ready, reason)
 	}
-	if assemblyReadyFromMetadataJSON("") {
-		t.Fatal("empty metadata (unmeasured row) must not be assembly_ready")
+	if known, ready, reason := assemblyReadinessFromMetadataJSON(""); known || ready || reason != "" {
+		t.Fatalf("empty metadata = known:%v ready:%v reason:%q, want unknown with no invented reason", known, ready, reason)
 	}
-	if assemblyReadyFromMetadataJSON(`{"video_probe":"ffprobe"}`) {
-		t.Fatal("missing facts must not be assembly_ready")
+	if known, ready, reason := assemblyReadinessFromMetadataJSON(`{"video_probe":"ffprobe"}`); !known || ready || reason == "" {
+		t.Fatalf("probe marker without facts = known:%v ready:%v reason:%q, want measured not-ready WITH a reason", known, ready, reason)
 	}
-	if assemblyReadyFromMetadataJSON(`not-json`) {
-		t.Fatal("unparsable metadata must not be assembly_ready")
+	if known, ready, reason := assemblyReadinessFromMetadataJSON(`not-json`); known || ready || reason != "" {
+		t.Fatalf("unparsable metadata = known:%v ready:%v reason:%q, want unknown", known, ready, reason)
 	}
 	// The second certified lane is assembly-ready too; a third hash is not.
 	var metadata map[string]string
@@ -68,7 +68,7 @@ func TestAssemblyReadyFromMetadataJSON(t *testing.T) {
 	if err != nil {
 		t.Fatalf("marshal: %v", err)
 	}
-	if !assemblyReadyFromMetadataJSON(string(blob)) {
+	if _, ready, _ := assemblyReadinessFromMetadataJSON(string(blob)); !ready {
 		t.Fatal("a row measured with the certified NVENC lane must be assembly_ready")
 	}
 	metadata[assemblyready.MetaVideoExtradataSHA256] = "0556bdf2" + strings.Repeat("0", 56)
@@ -76,7 +76,7 @@ func TestAssemblyReadyFromMetadataJSON(t *testing.T) {
 	if err != nil {
 		t.Fatalf("marshal: %v", err)
 	}
-	if assemblyReadyFromMetadataJSON(string(blob)) {
+	if _, ready, _ := assemblyReadinessFromMetadataJSON(string(blob)); ready {
 		t.Fatal("a foreign avcC must not be assembly_ready")
 	}
 }
@@ -112,7 +112,7 @@ func TestAssemblyReadyRejectsNonCanonicalDimensions(t *testing.T) {
 	if err != nil {
 		t.Fatalf("marshal: %v", err)
 	}
-	if assemblyReadyFromMetadataJSON(string(blob)) {
+	if _, ready, _ := assemblyReadinessFromMetadataJSON(string(blob)); ready {
 		t.Fatal("1280-wide row must not be assembly_ready")
 	}
 }

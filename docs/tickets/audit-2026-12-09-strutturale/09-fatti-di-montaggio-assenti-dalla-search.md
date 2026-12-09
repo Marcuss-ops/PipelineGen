@@ -5,7 +5,7 @@
 **Osservato durante:** payload `totti-ilary-20261209-glitch-r7`
 **Area:** `internal/capabilities/mediasearch/response_mapper.go`,
 `internal/capabilities/assets/search/`, `docs/operations/media-clip-discovery-and-review.md`
-**Stato:** aperto
+**Stato:** RISOLTO NEL CODICE (working tree) — verifica live al prossimo deploy
 
 ---
 
@@ -89,16 +89,17 @@ utilizzabile è la search raw, cioè quella che non porta i fatti.
 
 ## 4. Criteri di accettazione
 
-- [ ] Una risposta `POST /api/media/search` con `mode: ann` contiene
+- [x] Una risposta `POST /api/media/search` con `mode: ann` contiene
       `duration_ms`, `width`, `height`, `fps` e `assembly_ready` per ogni hit
       misurato (test sul mapper + test del backend che li popola).
-- [ ] Un clip mai misurato resta `assembly_ready: null` con
+- [x] Un clip mai misurato resta `assembly_ready: null` con
       `assembly_ready_reason` vuoto; un clip misurato non pronto ha `false`
       **e** il motivo.
 - [ ] `velox clips search --assembly-ready --json` funziona sull'host, oppure
       il runbook usa `bin/admin` e i comandi sono verificati nel test di
-      documentazione.
-- [ ] Selezione di 16 clip senza una GET per candidato.
+      documentazione. → il filtro ora è applicato davvero (vedi §7) e il deploy
+      verifica `bin/velox`; manca la prova live, che richiede il redeploy.
+- [x] Selezione di 16 clip senza una GET per candidato.
 
 ## 5. Verifica
 
@@ -120,3 +121,45 @@ motivo coerente.
   la latenza su 200 risultati prima del deploy.
 - Se il vocabolario dei motivi viene duplicato nel mapper invece di usare
   quello del preflight, i due verdetti divergono di nuovo.
+
+## 7. Risoluzione (2026-12-09, working tree)
+
+La causa era doppia e stava tutta nella lane ANN, non nel mapper:
+
+1. `MediaSearcher.GetMany` (la hydration del backend semantico) non leggeva
+   `metadata_json`, e `hydrateSemanticCandidates` costruiva il `Candidate`
+   senza copiare né `DurationMs` né geometria né fatti `assembly_*`. Anche la
+   `duration_ms`, che il record aveva già, si perdeva in quel punto.
+2. `filters.assembly_ready` non esisteva nel DTO di `/api/media/search`: il
+   flag `velox clips search --assembly-ready` veniva scartato in silenzio,
+   quindi il CLI installato dal deploy rispondeva con tutti i clip.
+
+Modifiche:
+
+- `platform/postgres/media`: `assetRow.MetadataJSON` + `COALESCE(metadata_json,'')`
+  nella SELECT di `fetchAssetsForWorkspace`; `projectMeasuredAssemblyFacts`
+  ricostruisce i fatti con `assemblyready.FromMetadata` (la stessa funzione del
+  preflight) e li scrive su `search.MediaAsset`. Nessuna query per item.
+- `app/modules/search`: la hydration ANN copia `duration_ms`, `width`,
+  `height`, `fps`, `assembly_ready`, `assembly_ready_reason`,
+  `extradata_sha256`, `has_b_frames`; il filtro tri-stato è applicato dopo
+  l'hydration con over-fetch limitato (`limit*4`, cap `MaxLimit`), come la
+  gamba lessicale.
+- `capabilities/mediasearch`: il DTO accetta `filters.assembly_ready` e la
+  risposta espone `width`/`height` accanto a `duration_ms`/`fps`.
+
+Verifica nel repo (nessun server richiesto):
+
+```text
+go test ./internal/app/modules/search ./internal/capabilities/mediasearch \
+        ./internal/platform/postgres/media ./internal/capabilities/assets/search   OK
+```
+
+I test nuovi sono `search_backend_semantic_assembly_test.go` (fatti misurati,
+riga non misurata, filtro che scarta l'ignoto) e restano verdi quelli della
+lane lessicale (`search_backend_pg_assembly_test.go`).
+
+Residuo: la prova `curl` di §5 richiede un server con questo codice. Il deploy
+è bloccato dal tree sporco dell'agente parallelo (`build-release.sh` rifiuta un
+tree dirty); `scripts/deploy/pipelinegen_deploy.sh` verifica già
+`bin/{admin,velox}` prima del restart.

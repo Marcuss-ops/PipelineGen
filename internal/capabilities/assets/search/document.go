@@ -107,16 +107,24 @@ type MediaAsset struct {
 	// (physical provenance). A stock clip acquired from YouTube carries
 	// Source="youtube" AND AssetKind="stock_video"; without this field a
 	// caller could only tell them apart by inspecting the id prefix.
-	AssetKind      string   `json:"asset_kind,omitempty"`
-	SemanticRole   string   `json:"semantic_role,omitempty"`
-	MediaType      string   `json:"media_type"`
-	Category       string   `json:"category"`
-	Tags           []string `json:"tags,omitempty"`
-	Language       string   `json:"language,omitempty"`
-	DurationMs     int      `json:"duration_ms,omitempty"`
-	Width          int      `json:"width,omitempty"`
-	Height         int      `json:"height,omitempty"`
-	SearchText     string   `json:"search_text,omitempty"`
-	DriveLink      string   `json:"-"` // PR-SEARCH-DRIVELINK: in-memory enrichment only
-	LifecycleState string   `json:"-"`
+	AssetKind    string   `json:"asset_kind,omitempty"`
+	SemanticRole string   `json:"semantic_role,omitempty"`
+	MediaType    string   `json:"media_type"`
+	Category     string   `json:"category"`
+	Tags         []string `json:"tags,omitempty"`
+	Language     string   `json:"language,omitempty"`
+	DurationMs   int      `json:"duration_ms,omitempty"`
+	Width        int      `json:"width,omitempty"`
+	Height       int      `json:"height,omitempty"`
+	// Assembly facts measured at ingest, rebuilt from the same metadata_json
+	// the local search reads. AssemblyReady stays nil when the row was never
+	// measured: unknown is not ready, and it is not a measured "false".
+	AssemblyReady       *bool  `json:"assembly_ready,omitempty"`
+	AssemblyReadyReason string `json:"assembly_ready_reason,omitempty"`
+	ExtradataSHA256     string `json:"extradata_sha256,omitempty"`
+	HasBFrames          int    `json:"has_b_frames,omitempty"`
+	FPS                 string `json:"fps,omitempty"`
+	SearchText          string `json:"search_text,omitempty"`
+	DriveLink           string `json:"-"` // PR-SEARCH-DRIVELINK: in-memory enrichment only
+	LifecycleState      string `json:"-"`
 }

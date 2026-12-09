@@ -86,8 +86,15 @@ type AssetInventoryItem struct {
 	// AssemblyReady reports whether the indexed bitstream satisfies the
 	// VELOX_ASSEMBLY_READY_V1 contract (the same verdict the stock preflight
 	// and the remote assembler use). It is false for a row that was never
-	// measured: unknown is not ready.
-	AssemblyReady bool `json:"assembly_ready"`
+	// measured: unknown is not ready. AssemblyReadyKnown is what distinguishes
+	// that fail-closed default from a measured rejection, so an operator knows
+	// whether to re-probe the file or pick another clip (ticket 10).
+	AssemblyReady      bool `json:"assembly_ready"`
+	AssemblyReadyKnown bool `json:"assembly_ready_known"`
+	// AssemblyReadyReason carries the preflight vocabulary (`off_gop_grid`,
+	// `b_frames=2 (atteso 0)`, …) when the verdict is a MEASURED false. It is
+	// empty for a ready row and for an unmeasured one.
+	AssemblyReadyReason string `json:"assembly_ready_reason,omitempty"`
 
 	ContentHash        string `json:"content_hash,omitempty"`
 	IndexedContentHash string `json:"indexed_content_hash,omitempty"`
