@@ -159,9 +159,11 @@ La matrice dell'audit è quindi già rispettata:
 | 404 durante preparazione | fail-closed con rimedio |
 | timeout/5xx | errore ritentabile, nessuna invalidazione immediata |
 
-**Residuo documentale**: la matrice va scritta in
-`docs/operations/final-job-artifact-first-recovery.md` come policy di
-retention (chi può cancellare un oggetto e quando). Non serve altro codice.
+**Policy scritta** in `docs/operations/final-job-artifact-first-recovery.md`
+§5b: matrice provenienza → verifica → comportamento su miss, identità = digest
+dei byte, una HEAD per sha per run, chi può cancellare (niente pin/lease/run
+vivo), un 404 è un fatto sulla cache e non un errore di contratto. Non serve
+altro codice.
 
 ---
 
@@ -290,6 +292,7 @@ grep -n 'ensureCertifiedFinalJobObjectStored' \
       processo che risponde.
 - [x] A3: restart serializzato e drain quando il servizio è attivo.
 - [x] A6: nessuna firma di un artifact Objectstore senza verifica di esistenza.
+- [x] A6: policy di retention scritta (provenienza, HEAD deduplicata, GC).
 - [x] C1: esiste uno script di release immutabile che rifiuta dirty tree e
       commit non pushati.
 - [ ] A3: prova live della seconda istanza (comandi sopra).

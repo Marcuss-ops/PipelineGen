@@ -141,6 +141,48 @@ Per la diagnostica del run vedere `docs/operations/job-debug-runbook.md`.
 
 ---
 
+## 5b. Politica di retention dell'Objectstore
+
+Un artifact appena pubblicato e una cache persistente non sono la stessa cosa.
+La verifica di esistenza va dosata sulla provenienza, non applicata a ogni
+asset a ogni esecuzione (centinaia di HEAD inutili) né saltata per sempre (un
+oggetto reclamato fa morire l'assemblaggio a metà).
+
+| Provenienza | Verifica | Comportamento su miss |
+|---|---|---|
+| artifact appena pubblicato dal renderer | nessuna HEAD: il receipt certifica i byte | — |
+| artifact con pin o lease valido | nessuna HEAD: il lease è la garanzia | — |
+| cache persistente senza garanzia | una HEAD, deduplicata per sha nel run | 404 → ripubblica dalla copia locale se esiste |
+| cache persistente, copia locale assente | una HEAD | 404 → rigenera **solo** quell'asset |
+| timeout o 5xx durante la HEAD | retry controllato | nessuna invalidazione immediata |
+
+Regole:
+
+1. **L'identità è il digest dei byte**, non il nome del file né un alias. Due
+   path diversi con lo stesso sha sono lo stesso oggetto.
+2. **Una HEAD per sha per run**, non una per riferimento: la deduplica vive in
+   `final_job_objectstore.go` e non va duplicata altrove.
+3. **Chi può cancellare**: il GC può rimuovere solo oggetti senza pin, senza
+   lease e non referenziati da un run vivo. Un artifact recuperabile resta
+   protetto fino alla pubblicazione (vedi `docs/operations/overlayjoin-temp-space.md`
+   per lo spazio temporaneo e `drive-locale-20261207` per il GC delle cache).
+4. **Un 404 non è un errore di contratto**: è un fatto sulla cache. La
+   classificazione deve permettere il recupero selettivo, non il re-render
+   dell'intero video.
+5. **Nessuna seconda cache**: la policy estende la certificazione esistente,
+   non crea un secondo store.
+
+Verifica manuale di un oggetto sospetto:
+
+```bash
+sha=<sha256 dell'artifact>
+curl -sS -o /dev/null -w '%{http_code}\n' -I "$OBJECTSTORE_URL/objects/$sha"
+# 200 → l'oggetto c'è; 404 → ripubblicare dalla copia locale o rigenerare
+#        solo l'asset che lo referenzia
+```
+
+---
+
 ## 6. Limiti noti
 
 - Un receipt `FAILED` **senza SHA-256** non è promuovibile: la verifica dei byte

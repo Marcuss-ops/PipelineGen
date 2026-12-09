@@ -51,7 +51,7 @@ presente, manca una prova) · **ESTERNO** (richiede host o altra repository) ·
 | A3 | Eliminare lo split-brain e correggere la readiness | [02](02-certificazione-cross-repo-e-deploy.md) | PARZIALE | prova "seconda istanza non reclama job" su host |
 | A4 | Unificare il validatore dei timed cue (finestra inclusa) | [01](01-finestra-cue-sottotitoli.md) | **FATTO** | replay del payload reale |
 | A5 | Finestre GOP: invariante e property test | [02](02-certificazione-cross-repo-e-deploy.md) | **FATTO** | property test aggiunto; ha trovato un clamp off-grid con `source_in` non nullo, corretto |
-| A6 | Cache Objectstore scaduta: politica | [02](02-certificazione-cross-repo-e-deploy.md) | FATTO (codice) | matrice di retention come policy scritta |
+| A6 | Cache Objectstore scaduta: politica | [02](02-certificazione-cross-repo-e-deploy.md) | **FATTO** | codice (HEAD deduplicata) + policy §5b del runbook |
 | A7 | Budget di staging: cap per artifact e floor di spazio | [08](08-budget-staging-e-prenotazioni.md) | **FATTO** | prenotazioni per job e autorità del server sullo spazio |
 
 ### Pacchetto B — Eliminazione degli sprechi
