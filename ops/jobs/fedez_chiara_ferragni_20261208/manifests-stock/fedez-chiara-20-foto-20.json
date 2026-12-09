@@ -1,0 +1,24 @@
+{
+  "drive_file_id": "1QEb3DkIvJ1WGHJFOBpNYt4Lk-n5R3dMn",
+  "name": "Fedez e Chiara Ferragni — foto 20",
+  "description": "Clip stock «foto 20» della libreria Drive Fedez e Chiara Ferragni (14FbolfeT7fku8EUSXM93K_jPypK5qPKg), file foto_20.mp4. Materiale di repertorio senza audio usato come base visiva per i soggetti Fedez e Chiara Ferragni.",
+  "tags": [
+    "stock",
+    "saggezza",
+    "fedez_e_chiara_ferragni",
+    "foto-20"
+  ],
+  "source": "stock",
+  "category": "stock",
+  "group": "fedez_e_chiara_ferragni_stock",
+  "local_subdir": "stock/saggezza/fedez-e-chiara-ferragni",
+  "default_filename": "foto_20.mp4",
+  "metadata": {
+    "content_type": "stock_clip",
+    "subject": "Fedez e Chiara Ferragni",
+    "audio_policy": "silent",
+    "drive_folder": "Stock/Saggezza/Fedez e Chiara Ferragni",
+    "drive_file_id": "1QEb3DkIvJ1WGHJFOBpNYt4Lk-n5R3dMn",
+    "drive_bytes": "692061"
+  }
+}

@@ -1,0 +1,3459 @@
+{
+  "channel_id": "",
+  "correlation_id": "20261209-112146-5d19837d8a249562",
+  "created_at": "2026-12-09T11:21:46Z",
+  "current_attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+  "current_correlation_id": "20261209-112146-5d19837d8a249562",
+  "current_detail": "job completed successfully",
+  "current_kind": "youtube_clip.extract",
+  "current_micro_kind": "job.complete",
+  "current_parent_run_id": "",
+  "current_payload": {},
+  "current_run_id": "run_1796815306660787425_51faad006b4c",
+  "current_sequence": 46,
+  "current_stage": "job_completed",
+  "current_status": "completed",
+  "current_step": "SUCCEEDED",
+  "current_sub_kind": "job.complete",
+  "current_trace": {
+    "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+    "correlation_id": "20261209-112146-5d19837d8a249562",
+    "parent_run_id": "",
+    "run_id": "run_1796815306660787425_51faad006b4c",
+    "sequence": 46
+  },
+  "drive_file_id": "",
+  "drive_folder_id": "",
+  "drive_publication": "",
+  "drive_subfolder_name": "",
+  "error": "",
+  "events": [
+    {
+      "id": "evt_1796815306625945654_1042fc",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-09T11:21:46Z"
+    },
+    {
+      "id": "evt_1796815306654486575_81de7e",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796815306636557004_e7872ca6",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796815306636557004_e7872ca6",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_433931_3"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_433931_3"
+      },
+      "created_at": "2026-12-09T11:21:46Z"
+    },
+    {
+      "id": "evt_1796815306672281130_016d79",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_433931_3",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796815306636557004_e7872ca6",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796815306636557004_e7872ca6",
+          "revision": 2,
+          "worker_id": "YOutube_433931_3"
+        },
+        "revision": 2,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_433931_3"
+      },
+      "created_at": "2026-12-09T11:21:46Z"
+    },
+    {
+      "id": "evt_1796815306680898658_4d927f",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-09T11:21:46Z"
+    },
+    {
+      "id": "evt_1796815376657129878_4155de",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Downloading source sections: 1/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Downloading source sections: 1/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/4 blocks",
+        "micro_kind": "1_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/4 blocks",
+          "progress": 10
+        },
+        "progress": 10,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_4",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-09T11:22:56Z"
+    },
+    {
+      "id": "evt_1796815376660121423_2490de",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Downloading source sections: 2/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Downloading source sections: 2/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 2/4 blocks",
+        "micro_kind": "2_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 2/4 blocks",
+          "progress": 15
+        },
+        "progress": 15,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 4,
+        "status": "running",
+        "sub_kind": "2_4",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 4
+        }
+      },
+      "created_at": "2026-12-09T11:22:56Z"
+    },
+    {
+      "id": "evt_1796815376669859123_d67581",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Downloading source sections: 3/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Downloading source sections: 3/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 3/4 blocks",
+        "micro_kind": "3_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 3/4 blocks",
+          "progress": 20
+        },
+        "progress": 20,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 5,
+        "status": "running",
+        "sub_kind": "3_4",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 5
+        }
+      },
+      "created_at": "2026-12-09T11:22:56Z"
+    },
+    {
+      "id": "evt_1796815376717758449_c86951",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Downloading source sections: 4/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Downloading source sections: 4/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 4/4 blocks",
+        "micro_kind": "4_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 4/4 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 6,
+        "status": "running",
+        "sub_kind": "4_4",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 6
+        }
+      },
+      "created_at": "2026-12-09T11:22:56Z"
+    },
+    {
+      "id": "evt_1796815386512594060_6bd771",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 1/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 1/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/19 segments done",
+        "micro_kind": "1_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/19 segments done",
+          "progress": 28
+        },
+        "progress": 28,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 8,
+        "status": "running",
+        "sub_kind": "1_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 8
+        }
+      },
+      "created_at": "2026-12-09T11:23:06Z"
+    },
+    {
+      "id": "evt_1796815389031718799_805a10",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 2/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 2/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/19 segments done",
+        "micro_kind": "2_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/19 segments done",
+          "progress": 32
+        },
+        "progress": 32,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 10,
+        "status": "running",
+        "sub_kind": "2_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 10
+        }
+      },
+      "created_at": "2026-12-09T11:23:09Z"
+    },
+    {
+      "id": "evt_1796815407521236735_99493c",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 3/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 3/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/19 segments done",
+        "micro_kind": "3_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/19 segments done",
+          "progress": 36
+        },
+        "progress": 36,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 12,
+        "status": "running",
+        "sub_kind": "3_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 12
+        }
+      },
+      "created_at": "2026-12-09T11:23:27Z"
+    },
+    {
+      "id": "evt_1796815411453333998_ec4bc1",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 4/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 4/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/19 segments done",
+        "micro_kind": "4_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/19 segments done",
+          "progress": 39
+        },
+        "progress": 39,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 14,
+        "status": "running",
+        "sub_kind": "4_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 14
+        }
+      },
+      "created_at": "2026-12-09T11:23:31Z"
+    },
+    {
+      "id": "evt_1796815418062932880_cec672",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 5/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 5/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/19 segments done",
+        "micro_kind": "5_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/19 segments done",
+          "progress": 43
+        },
+        "progress": 43,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 16,
+        "status": "running",
+        "sub_kind": "5_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 16
+        }
+      },
+      "created_at": "2026-12-09T11:23:38Z"
+    },
+    {
+      "id": "evt_1796815420042792598_183db5",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 6/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 6/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/19 segments done",
+        "micro_kind": "6_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/19 segments done",
+          "progress": 47
+        },
+        "progress": 47,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 18,
+        "status": "running",
+        "sub_kind": "6_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 18
+        }
+      },
+      "created_at": "2026-12-09T11:23:40Z"
+    },
+    {
+      "id": "evt_1796815423871209730_e745c9",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 7/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 7/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/19 segments done",
+        "micro_kind": "7_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/19 segments done",
+          "progress": 50
+        },
+        "progress": 50,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 20,
+        "status": "running",
+        "sub_kind": "7_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 20
+        }
+      },
+      "created_at": "2026-12-09T11:23:43Z"
+    },
+    {
+      "id": "evt_1796815432305795279_f6f6ee",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 8/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 8/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/19 segments done",
+        "micro_kind": "8_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/19 segments done",
+          "progress": 54
+        },
+        "progress": 54,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 22,
+        "status": "running",
+        "sub_kind": "8_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 22
+        }
+      },
+      "created_at": "2026-12-09T11:23:52Z"
+    },
+    {
+      "id": "evt_1796815436514974715_018901",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 9/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 9/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/19 segments done",
+        "micro_kind": "9_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/19 segments done",
+          "progress": 58
+        },
+        "progress": 58,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 24,
+        "status": "running",
+        "sub_kind": "9_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 24
+        }
+      },
+      "created_at": "2026-12-09T11:23:56Z"
+    },
+    {
+      "id": "evt_1796815445063281729_34287d",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 10/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 10/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/19 segments done",
+        "micro_kind": "10_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/19 segments done",
+          "progress": 61
+        },
+        "progress": 61,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 26,
+        "status": "running",
+        "sub_kind": "10_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 26
+        }
+      },
+      "created_at": "2026-12-09T11:24:05Z"
+    },
+    {
+      "id": "evt_1796815455446585810_017269",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 11/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 11/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/19 segments done",
+        "micro_kind": "11_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/19 segments done",
+          "progress": 65
+        },
+        "progress": 65,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 28,
+        "status": "running",
+        "sub_kind": "11_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 28
+        }
+      },
+      "created_at": "2026-12-09T11:24:15Z"
+    },
+    {
+      "id": "evt_1796815456277846392_153b34",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 12/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 12/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/19 segments done",
+        "micro_kind": "12_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/19 segments done",
+          "progress": 69
+        },
+        "progress": 69,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 30,
+        "status": "running",
+        "sub_kind": "12_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 30
+        }
+      },
+      "created_at": "2026-12-09T11:24:16Z"
+    },
+    {
+      "id": "evt_1796815461120693291_8e971a",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 13/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 13/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/19 segments done",
+        "micro_kind": "13_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/19 segments done",
+          "progress": 72
+        },
+        "progress": 72,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 32,
+        "status": "running",
+        "sub_kind": "13_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 32
+        }
+      },
+      "created_at": "2026-12-09T11:24:21Z"
+    },
+    {
+      "id": "evt_1796815472878919059_b72a65",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 14/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 14/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/19 segments done",
+        "micro_kind": "14_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/19 segments done",
+          "progress": 76
+        },
+        "progress": 76,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 34,
+        "status": "running",
+        "sub_kind": "14_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 34
+        }
+      },
+      "created_at": "2026-12-09T11:24:32Z"
+    },
+    {
+      "id": "evt_1796815480488276005_0a2c62",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 15/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 15/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/19 segments done",
+        "micro_kind": "15_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/19 segments done",
+          "progress": 80
+        },
+        "progress": 80,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 36,
+        "status": "running",
+        "sub_kind": "15_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 36
+        }
+      },
+      "created_at": "2026-12-09T11:24:40Z"
+    },
+    {
+      "id": "evt_1796815488162922711_e3bbde",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 16/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 16/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 16/19 segments done",
+        "micro_kind": "16_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 16/19 segments done",
+          "progress": 83
+        },
+        "progress": 83,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 38,
+        "status": "running",
+        "sub_kind": "16_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 38
+        }
+      },
+      "created_at": "2026-12-09T11:24:48Z"
+    },
+    {
+      "id": "evt_1796815492653409593_7bcbee",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 17/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 17/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 17/19 segments done",
+        "micro_kind": "17_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 17/19 segments done",
+          "progress": 87
+        },
+        "progress": 87,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 40,
+        "status": "running",
+        "sub_kind": "17_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 40
+        }
+      },
+      "created_at": "2026-12-09T11:24:52Z"
+    },
+    {
+      "id": "evt_1796815500315922639_a62102",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 18/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 18/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 18/19 segments done",
+        "micro_kind": "18_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 18/19 segments done",
+          "progress": 91
+        },
+        "progress": 91,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 42,
+        "status": "running",
+        "sub_kind": "18_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 42
+        }
+      },
+      "created_at": "2026-12-09T11:25:00Z"
+    },
+    {
+      "id": "evt_1796815513141281657_fd9928",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 19/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 19/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 19/19 segments done",
+        "micro_kind": "19_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 19/19 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 44,
+        "status": "running",
+        "sub_kind": "19_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 44
+        }
+      },
+      "created_at": "2026-12-09T11:25:13Z"
+    },
+    {
+      "id": "evt_1796815513153589498_986968",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 45,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 45
+        }
+      },
+      "created_at": "2026-12-09T11:25:13Z"
+    },
+    {
+      "id": "evt_1796815513166761634_7a34ff",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 46,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 46
+        }
+      },
+      "created_at": "2026-12-09T11:25:13Z"
+    }
+  ],
+  "final_job": false,
+  "final_video_delivered": false,
+  "id": "job_1796815306626396347_20f94e30",
+  "job": {
+    "id": "job_1796815306626396347_20f94e30",
+    "type": "youtube_clip.extract",
+    "status": "SUCCEEDED",
+    "priority": 0,
+    "payload": {
+      "concurrency": 3,
+      "destination": {
+        "create_subfolder": true,
+        "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa",
+        "subfolder_name": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      "force_keyframes": true,
+      "keep_audio": true,
+      "require_transcript_ready": true,
+      "segments": [
+        {
+          "category": "hook",
+          "end": "00:14",
+          "hook": "Hook: La reputazione di Cappa dipende da un video?",
+          "name": "Hook: La reputazione di Cappa dipende da un video?",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "00:00",
+          "summary": "Apertura diretta: Tosatto contesta a Cappa l’idea che la sua reputazione dipenda dai video pubblicati.",
+          "tags": [
+            "Ermanno",
+            "Cappa",
+            "Andrea",
+            "Tosatto",
+            "querela",
+            "reputazione",
+            "Garlasco"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Apertura diretta: Tosatto contesta a Cappa l’idea che la sua reputazione dipenda dai video pubblicati.",
+              "transcript": "Caro Erman K, tu mi hai querelato accusandomi di diffamazione e stalking per qualche video su YouTube in cui ho parlato di te. Ma come fai a pensare che la tua reputazione dipenda sottoscritto"
+            }
+          ],
+          "topics": [
+            "Ermanno",
+            "Cappa",
+            "Andrea",
+            "Tosatto",
+            "querela",
+            "reputazione",
+            "Garlasco"
+          ]
+        },
+        {
+          "category": "clip",
+          "end": "00:58",
+          "name": "L’apertura e la sfida a Ermanno Cappa",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "00:00",
+          "summary": "Tosatto si rivolge direttamente a Ermanno Cappa, menziona la querela e introduce la propria lettura del caso. Annuncia poi la ricostruzione dal 13 agosto 2007.",
+          "tags": [
+            "Andrea",
+            "Tosatto",
+            "Ermanno",
+            "Cappa",
+            "querela",
+            "diffamazione",
+            "stalking",
+            "reputazione",
+            "Garlasco",
+            "Genova"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto si rivolge direttamente a Ermanno Cappa, menziona la querela e introduce la propria lettura del caso. Annuncia poi la ricostruzione dal 13 agosto 2007.",
+              "transcript": "Caro Erman K, tu mi hai querelato accusandomi di diffamazione e stalking per qualche video su YouTube in cui ho parlato di te. Ma come fai a pensare che la tua reputazione dipenda sottoscritto quando là fuori c'è un oceano di persone convinte che tu sia tutt'altro che estraneo alla faccenda di Garlasco? Vedi, Ermanno, io non sono nato a Tromello, io sono nato a Genova e a Genova siamo nati combattenti. Può darsi che io farò la fine del genovese Giustiniani che cadde a Costantinopoli, ma vedi, lui cadde tenendo botta fino all'ultimo. Lui non si piegò nemmeno di fronte ai colpi di cannone dell'esercito ottomano. Figurati se io smetto di parlare di fronte a qualche querela dal sapore intimidatorio. E allora seguimi. Cominciamo dal 2007. È il 13 agosto."
+            }
+          ],
+          "topics": [
+            "Andrea",
+            "Tosatto",
+            "Ermanno",
+            "Cappa",
+            "querela",
+            "diffamazione",
+            "stalking",
+            "reputazione",
+            "Garlasco",
+            "Genova"
+          ]
+        },
+        {
+          "category": "microclip",
+          "end": "00:24",
+          "hook": "Microclip: «La tua reputazione dipende da me?»",
+          "name": "Microclip: «La tua reputazione dipende da me?»",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "00:10",
+          "summary": "Una domanda breve e tagliente apre il video.",
+          "tags": [
+            "Ermanno",
+            "Cappa",
+            "reputazione",
+            "querela",
+            "Garlasco"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Una domanda breve e tagliente apre il video.",
+              "transcript": "per qualche video su YouTube in cui ho parlato di te. Ma come fai a pensare che la tua reputazione dipenda sottoscritto quando là fuori c'è un oceano di persone convinte che tu sia tutt'altro che estraneo alla faccenda di Garlasco?"
+            }
+          ],
+          "topics": [
+            "Ermanno",
+            "Cappa",
+            "reputazione",
+            "querela",
+            "Garlasco"
+          ]
+        },
+        {
+          "category": "clip",
+          "end": "02:00",
+          "name": "L’esclusione della Polizia e la riunione a casa Cappa",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "01:00",
+          "summary": "Tosatto racconta l’arrivo degli investigatori e sostiene che la Polizia fu estromessa. Pone domande sulla riunione che, secondo il suo racconto, si sarebbe svolta a casa di Cappa.",
+          "tags": [
+            "13",
+            "agosto",
+            "2007",
+            "Chiara",
+            "Poggi",
+            "Garlasco",
+            "Carabinieri",
+            "Polizia",
+            "Cassese",
+            "San",
+            "Giuliano",
+            "riunione",
+            "casa",
+            "Ermanno",
+            "Cappa"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto racconta l’arrivo degli investigatori e sostiene che la Polizia fu estromessa. Pone domande sulla riunione che, secondo il suo racconto, si sarebbe svolta a casa di Cappa.",
+              "transcript": "Cominciamo dal 2007. È il 13 agosto. Chiara è appena stata ritrovata morta. Sul posto arrivano i carabinieri di Garlasco. Serra, Muscatelli, Pennini, Marchetto non c'è. Da Vigevano arriva a Cassese insieme ai suoi uomini. Come arriva sul posto manda via la squadra mobile della polizia. E qui abbiamo già la prima anomalia. La polizia viene completamente tagliata fuori dal caso Garlasco. Se ne occuperanno da all'ora in poi solamente i carabinieri. Nel pomeriggio arriva il maresciallo Marchetto, ma arriva anche il nucleo operativo di Pavia con a Capo San Giuliano e qua abbiamo la seconda anomalia, caro Ermanno, infatti è sera e San Giuliano fa una riunione non in caserma, a casa tua, mentre Cassese va a casa Poggi. Che cosa vi siete detti in"
+            }
+          ],
+          "topics": [
+            "13",
+            "agosto",
+            "2007",
+            "Chiara",
+            "Poggi",
+            "Garlasco",
+            "Carabinieri",
+            "Polizia",
+            "Cassese",
+            "San",
+            "Giuliano",
+            "riunione",
+            "casa",
+            "Ermanno",
+            "Cappa"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "01:59",
+          "hook": "Hook: La riunione a casa Cappa",
+          "name": "Hook: La riunione a casa Cappa",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "01:45",
+          "summary": "Tosatto definisce anomala la riunione che colloca a casa di Cappa e chiede cosa vi sarebbe stato detto.",
+          "tags": [
+            "San",
+            "Giuliano",
+            "riunione",
+            "casa",
+            "Ermanno",
+            "Cappa",
+            "Garlasco",
+            "13",
+            "agosto",
+            "2007"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto definisce anomala la riunione che colloca a casa di Cappa e chiede cosa vi sarebbe stato detto.",
+              "transcript": "Giuliano e qua abbiamo la seconda anomalia, caro Ermanno, infatti è sera e San Giuliano fa una riunione non in caserma, a casa tua, mentre Cassese va a casa Poggi. Che cosa vi siete detti in"
+            }
+          ],
+          "topics": [
+            "San",
+            "Giuliano",
+            "riunione",
+            "casa",
+            "Ermanno",
+            "Cappa",
+            "Garlasco",
+            "13",
+            "agosto",
+            "2007"
+          ]
+        },
+        {
+          "category": "microclip",
+          "end": "02:11",
+          "hook": "Microclip: «Che cosa vi siete detti?»",
+          "name": "Microclip: «Che cosa vi siete detti?»",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "01:59",
+          "summary": "Tosatto chiude la domanda sulla riunione che colloca a casa di Cappa.",
+          "tags": [
+            "Ermanno",
+            "Cappa",
+            "riunione",
+            "San",
+            "Giuliano",
+            "Garlasco"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto chiude la domanda sulla riunione che colloca a casa di Cappa.",
+              "transcript": "casa Poggi. Che cosa vi siete detti in quella riunione? L'avvocato Tizzoni è a Napoli, viene richiamato a casa e risponde \"Signor sì\". Gli viene affidata la famiglia Poggi, \"Tua figlia Stefania"
+            }
+          ],
+          "topics": [
+            "Ermanno",
+            "Cappa",
+            "riunione",
+            "San",
+            "Giuliano",
+            "Garlasco"
+          ]
+        },
+        {
+          "category": "clip",
+          "end": "03:56",
+          "name": "Le affermazioni attribuite a Sempio su Tizzoni e Garofano",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "02:56",
+          "summary": "Tosatto attribuisce a un’intercettazione di Andrea Sempio l’affermazione che Tizzoni dettasse la linea a Garofano. Collega poi questa versione ai pedali analizzati dal RIS.",
+          "tags": [
+            "Andrea",
+            "Sempio",
+            "intercettazione",
+            "avvocato",
+            "Tizzoni",
+            "Luciano",
+            "Garofano",
+            "RIS",
+            "Garlasco",
+            "bicicletta",
+            "pedali"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto attribuisce a un’intercettazione di Andrea Sempio l’affermazione che Tizzoni dettasse la linea a Garofano. Collega poi questa versione ai pedali analizzati dal RIS.",
+              "transcript": "generalissimo garofano. Vuole esserci a qualunque costo. Pizza miglio ci fa sapere che pronti via Garofano prende il controllo della situazione e da quel momento al risoglia che Garofano non voglia. Sempio in un'intercettazione ci dice che Tizzoni comanda i Poggi. E già questo è strano perché un avvocato dovrebbe consigliare al limite i propri assistiti, non comandarli. Ma soprattutto Andrea Sempio ci dice che Tizzoni detta la linea a Garofano. Lui dice Garofano fa tutto quello che vuole Tizzoni. D'altronde, come mai al RIS vengono analizzati dei pedali di una bicicletta che non è nemmeno nera? Forse dipende dalla meravigliosa idea che Tizzoni si era messo in testa e che aveva immediatamente contagiato anche il generale Garofano. E chi suggerì a"
+            }
+          ],
+          "topics": [
+            "Andrea",
+            "Sempio",
+            "intercettazione",
+            "avvocato",
+            "Tizzoni",
+            "Luciano",
+            "Garofano",
+            "RIS",
+            "Garlasco",
+            "bicicletta",
+            "pedali"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "03:41",
+          "hook": "Hook: Sempio dice che Tizzoni dettava la linea",
+          "name": "Hook: Sempio dice che Tizzoni dettava la linea",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "03:26",
+          "summary": "Tosatto attribuisce a Sempio l’affermazione che Tizzoni dettasse la linea a Garofano.",
+          "tags": [
+            "Andrea",
+            "Sempio",
+            "intercettazione",
+            "Tizzoni",
+            "Garofano",
+            "RIS",
+            "Garlasco"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto attribuisce a Sempio l’affermazione che Tizzoni dettasse la linea a Garofano.",
+              "transcript": "comandarli. Ma soprattutto Andrea Sempio ci dice che Tizzoni detta la linea a Garofano. Lui dice Garofano fa tutto quello che vuole Tizzoni. D'altronde, come mai al RIS vengono analizzati dei pedali di una bicicletta che non è"
+            }
+          ],
+          "topics": [
+            "Andrea",
+            "Sempio",
+            "intercettazione",
+            "Tizzoni",
+            "Garofano",
+            "RIS",
+            "Garlasco"
+          ]
+        },
+        {
+          "category": "microclip",
+          "end": "03:48",
+          "hook": "Microclip: I pedali della bicicletta non nera",
+          "name": "Microclip: I pedali della bicicletta non nera",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "03:40",
+          "summary": "Tosatto solleva una domanda sui pedali e sulla bicicletta, come parte della propria ricostruzione.",
+          "tags": [
+            "RIS",
+            "pedali",
+            "bicicletta",
+            "Garlasco",
+            "Tizzoni",
+            "Garofano"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto solleva una domanda sui pedali e sulla bicicletta, come parte della propria ricostruzione.",
+              "transcript": "come mai al RIS vengono analizzati dei pedali di una bicicletta che non è nemmeno nera? Forse dipende dalla meravigliosa idea che Tizzoni si era"
+            }
+          ],
+          "topics": [
+            "RIS",
+            "pedali",
+            "bicicletta",
+            "Garlasco",
+            "Tizzoni",
+            "Garofano"
+          ]
+        },
+        {
+          "category": "clip",
+          "end": "05:17",
+          "name": "L’episodio di Marchetto e l’incontro in casa Sindoca",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "04:31",
+          "summary": "Tosatto riferisce la propria versione delle difficoltà incontrate dal maresciallo Marchetto e racconta un episodio in casa Sindoca, dove afferma che sarebbe comparso Tizzoni.",
+          "tags": [
+            "maresciallo",
+            "Marchetto",
+            "mobbing",
+            "vessazioni",
+            "Sindoca",
+            "avvocato",
+            "Tizzoni",
+            "Garlasco",
+            "falsa",
+            "testimonianza"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto riferisce la propria versione delle difficoltà incontrate dal maresciallo Marchetto e racconta un episodio in casa Sindoca, dove afferma che sarebbe comparso Tizzoni.",
+              "transcript": "te ne racconto un'altra. Quando Marchetto si mette in testa ad indagare a 360°, comincia a subire mobbing e vessazione. Un giorno, fuori da un bar, viene visto dal compianto Sindoca che, mosso a pietà lo invita a casa di sua mamma per un caffè. Qui gli presenta l'avvocato di sfiducia carta. E lo sai chi sbuca fuori da una tenda del salotto di mamma si indoca come il fantasma dell'opera? Tizzoni, il buon Marchetto finirà poi querelato dalla famiglia Appoggi proprio tramite Tizzoni, condannato per falsa testimonianza e fatto fuori dai giochi. Chissà, forse questa sentenza di"
+            }
+          ],
+          "topics": [
+            "maresciallo",
+            "Marchetto",
+            "mobbing",
+            "vessazioni",
+            "Sindoca",
+            "avvocato",
+            "Tizzoni",
+            "Garlasco",
+            "falsa",
+            "testimonianza"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "05:10",
+          "hook": "Hook: Chi spunta da dietro la tenda?",
+          "name": "Hook: Chi spunta da dietro la tenda?",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "04:56",
+          "summary": "Tosatto usa la metafora del Fantasma dell’Opera per introdurre l’episodio che racconta su Marchetto e Tizzoni.",
+          "tags": [
+            "Marchetto",
+            "Sindoca",
+            "casa",
+            "Tizzoni",
+            "Garlasco",
+            "Fantasma",
+            "Opera"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto usa la metafora del Fantasma dell’Opera per introdurre l’episodio che racconta su Marchetto e Tizzoni.",
+              "transcript": "sfiducia carta. E lo sai chi sbuca fuori da una tenda del salotto di mamma si indoca come il fantasma dell'opera? Tizzoni, il buon Marchetto finirà poi querelato dalla famiglia Appoggi proprio"
+            }
+          ],
+          "topics": [
+            "Marchetto",
+            "Sindoca",
+            "casa",
+            "Tizzoni",
+            "Garlasco",
+            "Fantasma",
+            "Opera"
+          ]
+        },
+        {
+          "category": "microclip",
+          "end": "05:06",
+          "hook": "Microclip: «Il Fantasma dell’Opera»",
+          "name": "Microclip: «Il Fantasma dell’Opera»",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "04:58",
+          "summary": "La metafora del Fantasma dell’Opera introduce l’episodio narrato da Tosatto.",
+          "tags": [
+            "Tizzoni",
+            "Marchetto",
+            "Sindoca",
+            "Garlasco"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "La metafora del Fantasma dell’Opera introduce l’episodio narrato da Tosatto.",
+              "transcript": "sfiducia carta. E lo sai chi sbuca fuori da una tenda del salotto di mamma si indoca come il fantasma dell'opera? Tizzoni, il buon Marchetto finirà poi"
+            }
+          ],
+          "topics": [
+            "Tizzoni",
+            "Marchetto",
+            "Sindoca",
+            "Garlasco"
+          ]
+        },
+        {
+          "category": "clip",
+          "end": "07:22",
+          "name": "Le domande su Feltri e sull’intercettazione familiare",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "06:30",
+          "summary": "Tosatto collega le posizioni pubbliche di Feltri su Stasi alle domande rivolte a Cappa. Inserisce un breve scambio intercettato tra Cappa e la figlia Stefania, senza fornire tutto il contesto.",
+          "tags": [
+            "Vittorio",
+            "Feltri",
+            "Alberto",
+            "Stasi",
+            "Ermanno",
+            "Cappa",
+            "Stefania",
+            "intercettazione",
+            "Garlasco"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto collega le posizioni pubbliche di Feltri su Stasi alle domande rivolte a Cappa. Inserisce un breve scambio intercettato tra Cappa e la figlia Stefania, senza fornire tutto il contesto.",
+              "transcript": "direzione che dovrebbe prendere il Ris. E vogliamo parlare della faccenda Feltri. Feltri da sempre è stato innocentista nei confronti di Alberto. Ad un certo punto tu ti incazz, contatti il senatore Caruso, muovi Mari e Monti, arrivi Financo al garante della privacy e cerchi di mettergli il bavaglio. Come mai a te interessa trovare il colpevole dell'omicidio di tua nipote? O interessa che il colpevole sia Alberto Stasi in un'intercettazione, che cosa dici a tua figlia Stefania che minaccia di incularvi tutti? &gt;&gt; Io sto giro veramente di inculo tutti. &gt;&gt; Vi tutti. Io &gt;&gt; Io cosa c'entro? &gt;&gt; Ma cosa stai dicendo, Stefania? &gt;&gt; Tu hai capito benissimo cosa voglio dire a papà."
+            }
+          ],
+          "topics": [
+            "Vittorio",
+            "Feltri",
+            "Alberto",
+            "Stasi",
+            "Ermanno",
+            "Cappa",
+            "Stefania",
+            "intercettazione",
+            "Garlasco"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "07:09",
+          "hook": "Hook: Cappa voleva che il colpevole fosse Stasi?",
+          "name": "Hook: Cappa voleva che il colpevole fosse Stasi?",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "06:54",
+          "summary": "Tosatto pone a Cappa una domanda provocatoria sul suo interesse per l’identificazione di Stasi come colpevole.",
+          "tags": [
+            "Ermanno",
+            "Cappa",
+            "Alberto",
+            "Stasi",
+            "Vittorio",
+            "Feltri",
+            "Garlasco"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto pone a Cappa una domanda provocatoria sul suo interesse per l’identificazione di Stasi come colpevole.",
+              "transcript": "mai a te interessa trovare il colpevole dell'omicidio di tua nipote? O interessa che il colpevole sia Alberto Stasi in un'intercettazione, che cosa dici a tua figlia Stefania che minaccia di incularvi tutti?"
+            }
+          ],
+          "topics": [
+            "Ermanno",
+            "Cappa",
+            "Alberto",
+            "Stasi",
+            "Vittorio",
+            "Feltri",
+            "Garlasco"
+          ]
+        },
+        {
+          "category": "microclip",
+          "end": "07:25",
+          "hook": "Microclip: «Tu non sai cosa ho fatto per te»",
+          "name": "Microclip: «Tu non sai cosa ho fatto per te»",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "07:13",
+          "summary": "Breve scambio attribuito a un’intercettazione tra Stefania e il padre; il segmento non chiarisce da solo il contesto.",
+          "tags": [
+            "intercettazione",
+            "Stefania",
+            "Cappa",
+            "Garlasco",
+            "famiglia"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Breve scambio attribuito a un’intercettazione tra Stefania e il padre; il segmento non chiarisce da solo il contesto.",
+              "transcript": "&gt;&gt; Io sto giro veramente di inculo tutti. &gt;&gt; Vi tutti. Io &gt;&gt; Io cosa c'entro? &gt;&gt; Ma cosa stai dicendo, Stefania? &gt;&gt; Tu hai capito benissimo cosa voglio dire a papà. &gt;&gt; Ma tu sai cosa ho fatto io per te? Tu non lo sai fino in fondo, eh?"
+            }
+          ],
+          "topics": [
+            "intercettazione",
+            "Stefania",
+            "Cappa",
+            "Garlasco",
+            "famiglia"
+          ]
+        },
+        {
+          "category": "clip",
+          "end": "08:23",
+          "name": "I tabulati e i richiami alla Cassazione",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "07:30",
+          "summary": "Tosatto domanda perché Pappalardo avrebbe fotografato i tabulati delle figlie e perché Tizzoni richiami la Cassazione. Presenta i collegamenti come interrogativi.",
+          "tags": [
+            "Pappalardo",
+            "tabulati",
+            "telefonici",
+            "Stefania",
+            "Chiara",
+            "Poggi",
+            "Cassazione",
+            "Alberto",
+            "Stasi",
+            "revisione",
+            "Garlasco"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto domanda perché Pappalardo avrebbe fotografato i tabulati delle figlie e perché Tizzoni richiami la Cassazione. Presenta i collegamenti come interrogativi.",
+              "transcript": "fatto? Vogliamo aggiungere Pappalardo che fotografa di nascosto i tabulati delle conversazioni tra le tue figlie e Chiara Poggi. Perché Papalardo ha fatto questo secondo te? E perché Tizzoni fa sempre riferimento alla Cassazione come la soluzione di tutti i mali? La Cassazione condannò Stasi nel 2015 e oggi Tizzoni spera nella Cassazione anche riguardo al processo di revisione. Perché Tizzoni non punta ai giudici di Brescia, ma alla Cassazione e perché la Cassazione ha bastonato Vitelli? Non sarà un messaggio per i giudici di Brescia? Caro Ermanno, quali poteri potrebbero eventualmente influire sulla Cassazione oltre al Presidente della Repubblica e al CSM? Forse la Banca"
+            }
+          ],
+          "topics": [
+            "Pappalardo",
+            "tabulati",
+            "telefonici",
+            "Stefania",
+            "Chiara",
+            "Poggi",
+            "Cassazione",
+            "Alberto",
+            "Stasi",
+            "revisione",
+            "Garlasco"
+          ]
+        },
+        {
+          "category": "clip",
+          "end": "09:10",
+          "name": "I quesiti sui rapporti con Banca d’Italia e sugli accessi al RIS",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "08:23",
+          "summary": "Tosatto formula domande sui rapporti di Cappa e cita nomi e date che associa agli accessi al RIS. Le implicazioni suggerite restano ipotesi del parlante.",
+          "tags": [
+            "Ermanno",
+            "Cappa",
+            "Banca",
+            "d’Italia",
+            "Giuliano",
+            "Pisapia",
+            "Luigi",
+            "Domenico",
+            "Cerqua",
+            "Tizzoni",
+            "Capra",
+            "RIS",
+            "Portera",
+            "18",
+            "19",
+            "Garlasco"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto formula domande sui rapporti di Cappa e cita nomi e date che associa agli accessi al RIS. Le implicazioni suggerite restano ipotesi del parlante.",
+              "transcript": "Repubblica e al CSM? Forse la Banca d'Italia. Che rapporti hai tu con la Banca d'Italia? Perché tua figlia nel 2007, in un'intercettazione tira in mezzo il sindaco di Milano Giuliano Pisapia, il magistrato Luigi Domenico Cerqua all'epoca presidente della Corte d'Appello, non arriveranno mai così in alto. Lei le presenta come figure vicine a te e pronte a supportarti. Supportarti riguardo a cosa? Come mai Tizzoni e Capra erano al ris il 18 quando Portera fa il miracolo il 19? Come mai davanti a questa domanda Marino non ha risposto? Ermanno, tu forse speri di avere 10 100 1000"
+            }
+          ],
+          "topics": [
+            "Ermanno",
+            "Cappa",
+            "Banca",
+            "d’Italia",
+            "Giuliano",
+            "Pisapia",
+            "Luigi",
+            "Domenico",
+            "Cerqua",
+            "Tizzoni",
+            "Capra",
+            "RIS",
+            "Portera",
+            "18",
+            "19",
+            "Garlasco"
+          ]
+        },
+        {
+          "category": "hook",
+          "end": "09:12",
+          "hook": "Hook: Tizzoni e Capra al RIS il 18, Portera il 19",
+          "name": "Hook: Tizzoni e Capra al RIS il 18, Portera il 19",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "08:57",
+          "summary": "Tosatto chiede perché Tizzoni e Capra fossero al RIS il giorno prima dell’episodio che attribuisce a Portera.",
+          "tags": [
+            "Tizzoni",
+            "Capra",
+            "RIS",
+            "Portera",
+            "18",
+            "19",
+            "Garlasco"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Tosatto chiede perché Tizzoni e Capra fossero al RIS il giorno prima dell’episodio che attribuisce a Portera.",
+              "transcript": "cosa? Come mai Tizzoni e Capra erano al ris il 18 quando Portera fa il miracolo il 19? Come mai davanti a questa domanda Marino non ha risposto? Ermanno, tu forse speri di avere 10 100 1000"
+            }
+          ],
+          "topics": [
+            "Tizzoni",
+            "Capra",
+            "RIS",
+            "Portera",
+            "18",
+            "19",
+            "Garlasco"
+          ]
+        },
+        {
+          "category": "clip",
+          "end": "10:12",
+          "name": "La chiusura: appello a chiarire e nuova querela",
+          "source_channel": "Andrea Tosatto",
+          "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+          "start": "09:25",
+          "summary": "Nel finale Tosatto invita Cappa a prendere le distanze dalle condotte che gli attribuisce e ad aiutarlo a chiarire la vicenda. Chiude con una frase provocatoria sulla possibilità di un’altra querela.",
+          "tags": [
+            "Ermanno",
+            "Cappa",
+            "Andrea",
+            "Tosatto",
+            "querela",
+            "verità",
+            "giustizia",
+            "Garlasco",
+            "Portera",
+            "Marino",
+            "Garofano"
+          ],
+          "texts": [
+            {
+              "is_original": true,
+              "language_code": "it",
+              "model_name": "YouTube automatic captions",
+              "source_language_code": "it",
+              "source_type": "youtube_subtitle",
+              "summary": "Nel finale Tosatto invita Cappa a prendere le distanze dalle condotte che gli attribuisce e ad aiutarlo a chiarire la vicenda. Chiude con una frase provocatoria sulla possibilità di un’altra querela.",
+              "transcript": "non ce n'è. Allora, se tu sei davvero estraneo, indignati per quello che ha fatto Portera, per quello che ha fatto Marino, per quello che ha fatto Garofano, per quello che hanno fatto gli inquirenti sul territorio e aiutami ad arrivare alla testa del serpente nell'interesse tuo, di tuo nipote, dei tuoi cognati e anche della verità, perché tu sei uomo di legge. Dovresti avere a cuore la verità e la giustizia. Se invece preferisci procedere con un'altra querela, la prenderò come la più meravigliosa ammissione di intraneità che potrei ascoltare da parte tua. Ti saluto car"
+            }
+          ],
+          "topics": [
+            "Ermanno",
+            "Cappa",
+            "Andrea",
+            "Tosatto",
+            "querela",
+            "verità",
+            "giustizia",
+            "Garlasco",
+            "Portera",
+            "Marino",
+            "Garofano"
+          ]
+        }
+      ],
+      "strategy": "verify",
+      "url": "https://www.youtube.com/watch?v=gM_7UnW1YZw",
+      "write_summary": true
+    },
+    "result": {
+      "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+      "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa",
+      "folder": null,
+      "items": [
+        {
+          "id": "yt_gM_7UnW1YZw_0_14_v1",
+          "name": "Hook La reputazione di Cappa dipende da un video",
+          "start": "00:00",
+          "end": "00:14",
+          "end_seconds": 14,
+          "duration_seconds": 14,
+          "filename": "yt_gM_7UnW1YZw_0_14_v1_hook-la-reputazione-di-cappa-dipende-da.mp4",
+          "content_sha256": "4a26668426b233f940119665e9f298053cf871c1c9d260204b0dbb1061174d81",
+          "size_bytes": 3453794,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_0_14_v1_hook-la-reputazione-di-cappa-dipende-da.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_0_58_v1",
+          "name": "L’apertura e la sfida a Ermanno Cappa",
+          "start": "00:00",
+          "end": "00:58",
+          "end_seconds": 58,
+          "duration_seconds": 58,
+          "filename": "yt_gM_7UnW1YZw_0_58_v1_l-apertura-e-la-sfida-a-ermanno-cappa.mp4",
+          "content_sha256": "6fc394c1e2ee22f05cfecae614147518d1ef4d683eedd14f6506e1dfb0f69f3b",
+          "size_bytes": 14893226,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_0_58_v1_l-apertura-e-la-sfida-a-ermanno-cappa.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_10_24_v1",
+          "name": "Microclip «La tua reputazione dipende da me »",
+          "start": "00:10",
+          "end": "00:24",
+          "start_seconds": 10,
+          "end_seconds": 24,
+          "duration_seconds": 14,
+          "filename": "yt_gM_7UnW1YZw_10_24_v1_microclip-la-tua-reputazione-dipende-da.mp4",
+          "content_sha256": "f45b1cb0f72d71d49062e185a5669e3cd6367c50613a6e0cbfc22db285a60cc7",
+          "size_bytes": 3499741,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_10_24_v1_microclip-la-tua-reputazione-dipende-da.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_60_120_v1",
+          "name": "L’esclusione della Polizia e la riunione a casa Cappa",
+          "start": "01:00",
+          "end": "02:00",
+          "start_seconds": 60,
+          "end_seconds": 120,
+          "duration_seconds": 60,
+          "filename": "yt_gM_7UnW1YZw_60_120_v1_l-esclusione-della-polizia-e-la-riunione.mp4",
+          "content_sha256": "63b45a3fda04abe22ca1cd8a314e715ac7719d8de15d63bc324352e600101171",
+          "size_bytes": 14992254,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_60_120_v1_l-esclusione-della-polizia-e-la-riunione.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_105_119_v1",
+          "name": "Hook La riunione a casa Cappa",
+          "start": "01:45",
+          "end": "01:59",
+          "start_seconds": 105,
+          "end_seconds": 119,
+          "duration_seconds": 14,
+          "filename": "yt_gM_7UnW1YZw_105_119_v1_hook-la-riunione-a-casa-cappa.mp4",
+          "content_sha256": "4374b44a8fb221f35ef1b3062033a3d1ae51414d858e11f3637967908bb7c985",
+          "size_bytes": 4125521,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_105_119_v1_hook-la-riunione-a-casa-cappa.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_119_131_v1",
+          "name": "Microclip «Che cosa vi siete detti »",
+          "start": "01:59",
+          "end": "02:11",
+          "start_seconds": 119,
+          "end_seconds": 131,
+          "duration_seconds": 12,
+          "filename": "yt_gM_7UnW1YZw_119_131_v1_microclip-che-cosa-vi-siete-detti.mp4",
+          "content_sha256": "fd4db93aea36851b5eb0747a3af5e0636ce6512d7a1c6cbc0d80b5f205d89821",
+          "size_bytes": 2939050,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_119_131_v1_microclip-che-cosa-vi-siete-detti.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_176_236_v1",
+          "name": "Le affermazioni attribuite a Sempio su Tizzoni e Garofano",
+          "start": "02:56",
+          "end": "03:56",
+          "start_seconds": 176,
+          "end_seconds": 236,
+          "duration_seconds": 60,
+          "filename": "yt_gM_7UnW1YZw_176_236_v1_le-affermazioni-attribuite-a-sempio-su-t.mp4",
+          "content_sha256": "fc05e6b2d36cad0961bdc0907aa4513c35d797d5f07a0f7ff07f2b5762fdcac0",
+          "size_bytes": 17482021,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_176_236_v1_le-affermazioni-attribuite-a-sempio-su-t.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_206_221_v1",
+          "name": "Hook Sempio dice che Tizzoni dettava la linea",
+          "start": "03:26",
+          "end": "03:41",
+          "start_seconds": 206,
+          "end_seconds": 221,
+          "duration_seconds": 15,
+          "filename": "yt_gM_7UnW1YZw_206_221_v1_hook-sempio-dice-che-tizzoni-dettava-la.mp4",
+          "content_sha256": "db6d7e3f5d25d149b92b006c2e7627edbc33ec0cb5561b63894f3ecbef7fc6d6",
+          "size_bytes": 4400510,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_206_221_v1_hook-sempio-dice-che-tizzoni-dettava-la.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_220_228_v1",
+          "name": "Microclip I pedali della bicicletta non nera",
+          "start": "03:40",
+          "end": "03:48",
+          "start_seconds": 220,
+          "end_seconds": 228,
+          "duration_seconds": 8,
+          "filename": "yt_gM_7UnW1YZw_220_228_v1_microclip-i-pedali-della-bicicletta-non.mp4",
+          "content_sha256": "796ef9ec1ed25d8a3d646499170e93b7978b5251d28d7815eb4f791cc5244b83",
+          "size_bytes": 2529622,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_220_228_v1_microclip-i-pedali-della-bicicletta-non.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_271_317_v1",
+          "name": "L’episodio di Marchetto e l’incontro in casa Sindoca",
+          "start": "04:31",
+          "end": "05:17",
+          "start_seconds": 271,
+          "end_seconds": 317,
+          "duration_seconds": 46,
+          "filename": "yt_gM_7UnW1YZw_271_317_v1_l-episodio-di-marchetto-e-l-incontro-in.mp4",
+          "content_sha256": "2c69c81bbd2c27f1860b2fab3f4a9c53ae5b63aaced4207db68ecdfd30e4d3f6",
+          "size_bytes": 12150982,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_271_317_v1_l-episodio-di-marchetto-e-l-incontro-in.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_296_310_v1",
+          "name": "Hook Chi spunta da dietro la tenda",
+          "start": "04:56",
+          "end": "05:10",
+          "start_seconds": 296,
+          "end_seconds": 310,
+          "duration_seconds": 14,
+          "filename": "yt_gM_7UnW1YZw_296_310_v1_hook-chi-spunta-da-dietro-la-tenda.mp4",
+          "content_sha256": "e4dd457c2b9dc4bbd5bdcf3f112bb78d3410e585834e97e90f9521c6b3554f17",
+          "size_bytes": 2978237,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_296_310_v1_hook-chi-spunta-da-dietro-la-tenda.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_298_306_v1",
+          "name": "Microclip «Il Fantasma dell’Opera»",
+          "start": "04:58",
+          "end": "05:06",
+          "start_seconds": 298,
+          "end_seconds": 306,
+          "duration_seconds": 8,
+          "filename": "yt_gM_7UnW1YZw_298_306_v1_microclip-il-fantasma-dell-opera.mp4",
+          "content_sha256": "ee1f0e23e3cf1cf12902f5269e5118616ea191c7a6ae7b005c1a8f635f3b8032",
+          "size_bytes": 1864348,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_298_306_v1_microclip-il-fantasma-dell-opera.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_390_442_v1",
+          "name": "Le domande su Feltri e sull’intercettazione familiare",
+          "start": "06:30",
+          "end": "07:22",
+          "start_seconds": 390,
+          "end_seconds": 442,
+          "duration_seconds": 52,
+          "filename": "yt_gM_7UnW1YZw_390_442_v1_le-domande-su-feltri-e-sull-intercettazi.mp4",
+          "content_sha256": "569aab7c614d62f7a3e10c4ca04b6900dd96625a1abdbb650bf0bcaecb7fcff8",
+          "size_bytes": 12212966,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_390_442_v1_le-domande-su-feltri-e-sull-intercettazi.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_414_429_v1",
+          "name": "Hook Cappa voleva che il colpevole fosse Stasi",
+          "start": "06:54",
+          "end": "07:09",
+          "start_seconds": 414,
+          "end_seconds": 429,
+          "duration_seconds": 15,
+          "filename": "yt_gM_7UnW1YZw_414_429_v1_hook-cappa-voleva-che-il-colpevole-fosse.mp4",
+          "content_sha256": "3e48eddc93e524c7f745ac395a57d8373ba40d23c1aa6e9702c522c52cb3e332",
+          "size_bytes": 4602901,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_414_429_v1_hook-cappa-voleva-che-il-colpevole-fosse.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_433_445_v1",
+          "name": "Microclip «Tu non sai cosa ho fatto per te»",
+          "start": "07:13",
+          "end": "07:25",
+          "start_seconds": 433,
+          "end_seconds": 445,
+          "duration_seconds": 12,
+          "filename": "yt_gM_7UnW1YZw_433_445_v1_microclip-tu-non-sai-cosa-ho-fatto-per-t.mp4",
+          "content_sha256": "458a81d7d1f540fa7137e5c9c9c29eb770d933123314de14715305c771bb618c",
+          "size_bytes": 1234961,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_433_445_v1_microclip-tu-non-sai-cosa-ho-fatto-per-t.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_450_503_v1",
+          "name": "I tabulati e i richiami alla Cassazione",
+          "start": "07:30",
+          "end": "08:23",
+          "start_seconds": 450,
+          "end_seconds": 503,
+          "duration_seconds": 53,
+          "filename": "yt_gM_7UnW1YZw_450_503_v1_i-tabulati-e-i-richiami-alla-cassazione.mp4",
+          "content_sha256": "1ee6c524ffbdc173dc3f6113f18899b48a87244a4be623208fdafc9517429753",
+          "size_bytes": 13542444,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_450_503_v1_i-tabulati-e-i-richiami-alla-cassazione.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_503_550_v1",
+          "name": "I quesiti sui rapporti con Banca d’Italia e sugli accessi al RIS",
+          "start": "08:23",
+          "end": "09:10",
+          "start_seconds": 503,
+          "end_seconds": 550,
+          "duration_seconds": 47,
+          "filename": "yt_gM_7UnW1YZw_503_550_v1_i-quesiti-sui-rapporti-con-banca-d-itali.mp4",
+          "content_sha256": "c6aee63a2c52c7e3befd3afaf96bc8d41f1f7b6b34dfd8ffcdb9cb28275358be",
+          "size_bytes": 11643129,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_503_550_v1_i-quesiti-sui-rapporti-con-banca-d-itali.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_537_552_v1",
+          "name": "Hook Tizzoni e Capra al RIS il 18 Portera il 19",
+          "start": "08:57",
+          "end": "09:12",
+          "start_seconds": 537,
+          "end_seconds": 552,
+          "duration_seconds": 15,
+          "filename": "yt_gM_7UnW1YZw_537_552_v1_hook-tizzoni-e-capra-al-ris-il-18-porter.mp4",
+          "content_sha256": "fb5f8d4f294ba76b7795bc078a22d997df42cf6128d388dc3ef2f7a30c1396af",
+          "size_bytes": 3421146,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_537_552_v1_hook-tizzoni-e-capra-al-ris-il-18-porter.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        },
+        {
+          "id": "yt_gM_7UnW1YZw_565_612_v1",
+          "name": "La chiusura appello a chiarire e nuova querela",
+          "start": "09:25",
+          "end": "10:12",
+          "start_seconds": 565,
+          "end_seconds": 612,
+          "duration_seconds": 47,
+          "filename": "yt_gM_7UnW1YZw_565_612_v1_la-chiusura-appello-a-chiarire-e-nuova-q.mp4",
+          "content_sha256": "ea16fbc96d145ec2ee9e4d40ee1d5540369140ac297561c770cff19d63e50196",
+          "size_bytes": 14627103,
+          "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_565_612_v1_la-chiusura-appello-a-chiarire-e-nuova-q.mp4",
+          "delivery_status": "pending",
+          "status": "processed",
+          "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+          "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+        }
+      ],
+      "message": "YouTube clip extraction completed",
+      "ok": true,
+      "source_url": "https://www.youtube.com/watch?v=gM_7UnW1YZw",
+      "stats": {
+        "requested": 19,
+        "processed": 19,
+        "skipped": 0,
+        "failed": 0
+      },
+      "video_id": "gM_7UnW1YZw"
+    },
+    "progress": 100,
+    "retry_count": 0,
+    "max_retries": 2,
+    "worker_id": "YOutube_433931_3",
+    "revision": 3,
+    "correlation_id": "20261209-112146-5d19837d8a249562",
+    "created_at": "2026-12-09T11:21:46Z",
+    "updated_at": "2026-12-09T11:25:13.17955834Z",
+    "started_at": "2026-12-09T11:21:46.660782901Z",
+    "completed_at": "2026-12-09T11:25:13.17955834Z",
+    "scheduling": {
+      "job_type": "youtube_clip.extract",
+      "available_at": "2026-12-09T11:21:46Z",
+      "priority": 0
+    }
+  },
+  "lease_expiry": null,
+  "progress": 100,
+  "remote_final_job_id": "",
+  "remote_final_job_status": "",
+  "remote_final_job_timing": null,
+  "render_status": "",
+  "result": {
+    "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+    "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa",
+    "folder": null,
+    "items": [
+      {
+        "id": "yt_gM_7UnW1YZw_0_14_v1",
+        "name": "Hook La reputazione di Cappa dipende da un video",
+        "start": "00:00",
+        "end": "00:14",
+        "end_seconds": 14,
+        "duration_seconds": 14,
+        "filename": "yt_gM_7UnW1YZw_0_14_v1_hook-la-reputazione-di-cappa-dipende-da.mp4",
+        "content_sha256": "4a26668426b233f940119665e9f298053cf871c1c9d260204b0dbb1061174d81",
+        "size_bytes": 3453794,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_0_14_v1_hook-la-reputazione-di-cappa-dipende-da.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_0_58_v1",
+        "name": "L’apertura e la sfida a Ermanno Cappa",
+        "start": "00:00",
+        "end": "00:58",
+        "end_seconds": 58,
+        "duration_seconds": 58,
+        "filename": "yt_gM_7UnW1YZw_0_58_v1_l-apertura-e-la-sfida-a-ermanno-cappa.mp4",
+        "content_sha256": "6fc394c1e2ee22f05cfecae614147518d1ef4d683eedd14f6506e1dfb0f69f3b",
+        "size_bytes": 14893226,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_0_58_v1_l-apertura-e-la-sfida-a-ermanno-cappa.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_10_24_v1",
+        "name": "Microclip «La tua reputazione dipende da me »",
+        "start": "00:10",
+        "end": "00:24",
+        "start_seconds": 10,
+        "end_seconds": 24,
+        "duration_seconds": 14,
+        "filename": "yt_gM_7UnW1YZw_10_24_v1_microclip-la-tua-reputazione-dipende-da.mp4",
+        "content_sha256": "f45b1cb0f72d71d49062e185a5669e3cd6367c50613a6e0cbfc22db285a60cc7",
+        "size_bytes": 3499741,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_10_24_v1_microclip-la-tua-reputazione-dipende-da.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_60_120_v1",
+        "name": "L’esclusione della Polizia e la riunione a casa Cappa",
+        "start": "01:00",
+        "end": "02:00",
+        "start_seconds": 60,
+        "end_seconds": 120,
+        "duration_seconds": 60,
+        "filename": "yt_gM_7UnW1YZw_60_120_v1_l-esclusione-della-polizia-e-la-riunione.mp4",
+        "content_sha256": "63b45a3fda04abe22ca1cd8a314e715ac7719d8de15d63bc324352e600101171",
+        "size_bytes": 14992254,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_60_120_v1_l-esclusione-della-polizia-e-la-riunione.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_105_119_v1",
+        "name": "Hook La riunione a casa Cappa",
+        "start": "01:45",
+        "end": "01:59",
+        "start_seconds": 105,
+        "end_seconds": 119,
+        "duration_seconds": 14,
+        "filename": "yt_gM_7UnW1YZw_105_119_v1_hook-la-riunione-a-casa-cappa.mp4",
+        "content_sha256": "4374b44a8fb221f35ef1b3062033a3d1ae51414d858e11f3637967908bb7c985",
+        "size_bytes": 4125521,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_105_119_v1_hook-la-riunione-a-casa-cappa.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_119_131_v1",
+        "name": "Microclip «Che cosa vi siete detti »",
+        "start": "01:59",
+        "end": "02:11",
+        "start_seconds": 119,
+        "end_seconds": 131,
+        "duration_seconds": 12,
+        "filename": "yt_gM_7UnW1YZw_119_131_v1_microclip-che-cosa-vi-siete-detti.mp4",
+        "content_sha256": "fd4db93aea36851b5eb0747a3af5e0636ce6512d7a1c6cbc0d80b5f205d89821",
+        "size_bytes": 2939050,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_119_131_v1_microclip-che-cosa-vi-siete-detti.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_176_236_v1",
+        "name": "Le affermazioni attribuite a Sempio su Tizzoni e Garofano",
+        "start": "02:56",
+        "end": "03:56",
+        "start_seconds": 176,
+        "end_seconds": 236,
+        "duration_seconds": 60,
+        "filename": "yt_gM_7UnW1YZw_176_236_v1_le-affermazioni-attribuite-a-sempio-su-t.mp4",
+        "content_sha256": "fc05e6b2d36cad0961bdc0907aa4513c35d797d5f07a0f7ff07f2b5762fdcac0",
+        "size_bytes": 17482021,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_176_236_v1_le-affermazioni-attribuite-a-sempio-su-t.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_206_221_v1",
+        "name": "Hook Sempio dice che Tizzoni dettava la linea",
+        "start": "03:26",
+        "end": "03:41",
+        "start_seconds": 206,
+        "end_seconds": 221,
+        "duration_seconds": 15,
+        "filename": "yt_gM_7UnW1YZw_206_221_v1_hook-sempio-dice-che-tizzoni-dettava-la.mp4",
+        "content_sha256": "db6d7e3f5d25d149b92b006c2e7627edbc33ec0cb5561b63894f3ecbef7fc6d6",
+        "size_bytes": 4400510,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_206_221_v1_hook-sempio-dice-che-tizzoni-dettava-la.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_220_228_v1",
+        "name": "Microclip I pedali della bicicletta non nera",
+        "start": "03:40",
+        "end": "03:48",
+        "start_seconds": 220,
+        "end_seconds": 228,
+        "duration_seconds": 8,
+        "filename": "yt_gM_7UnW1YZw_220_228_v1_microclip-i-pedali-della-bicicletta-non.mp4",
+        "content_sha256": "796ef9ec1ed25d8a3d646499170e93b7978b5251d28d7815eb4f791cc5244b83",
+        "size_bytes": 2529622,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_220_228_v1_microclip-i-pedali-della-bicicletta-non.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_271_317_v1",
+        "name": "L’episodio di Marchetto e l’incontro in casa Sindoca",
+        "start": "04:31",
+        "end": "05:17",
+        "start_seconds": 271,
+        "end_seconds": 317,
+        "duration_seconds": 46,
+        "filename": "yt_gM_7UnW1YZw_271_317_v1_l-episodio-di-marchetto-e-l-incontro-in.mp4",
+        "content_sha256": "2c69c81bbd2c27f1860b2fab3f4a9c53ae5b63aaced4207db68ecdfd30e4d3f6",
+        "size_bytes": 12150982,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_271_317_v1_l-episodio-di-marchetto-e-l-incontro-in.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_296_310_v1",
+        "name": "Hook Chi spunta da dietro la tenda",
+        "start": "04:56",
+        "end": "05:10",
+        "start_seconds": 296,
+        "end_seconds": 310,
+        "duration_seconds": 14,
+        "filename": "yt_gM_7UnW1YZw_296_310_v1_hook-chi-spunta-da-dietro-la-tenda.mp4",
+        "content_sha256": "e4dd457c2b9dc4bbd5bdcf3f112bb78d3410e585834e97e90f9521c6b3554f17",
+        "size_bytes": 2978237,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_296_310_v1_hook-chi-spunta-da-dietro-la-tenda.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_298_306_v1",
+        "name": "Microclip «Il Fantasma dell’Opera»",
+        "start": "04:58",
+        "end": "05:06",
+        "start_seconds": 298,
+        "end_seconds": 306,
+        "duration_seconds": 8,
+        "filename": "yt_gM_7UnW1YZw_298_306_v1_microclip-il-fantasma-dell-opera.mp4",
+        "content_sha256": "ee1f0e23e3cf1cf12902f5269e5118616ea191c7a6ae7b005c1a8f635f3b8032",
+        "size_bytes": 1864348,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_298_306_v1_microclip-il-fantasma-dell-opera.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_390_442_v1",
+        "name": "Le domande su Feltri e sull’intercettazione familiare",
+        "start": "06:30",
+        "end": "07:22",
+        "start_seconds": 390,
+        "end_seconds": 442,
+        "duration_seconds": 52,
+        "filename": "yt_gM_7UnW1YZw_390_442_v1_le-domande-su-feltri-e-sull-intercettazi.mp4",
+        "content_sha256": "569aab7c614d62f7a3e10c4ca04b6900dd96625a1abdbb650bf0bcaecb7fcff8",
+        "size_bytes": 12212966,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_390_442_v1_le-domande-su-feltri-e-sull-intercettazi.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_414_429_v1",
+        "name": "Hook Cappa voleva che il colpevole fosse Stasi",
+        "start": "06:54",
+        "end": "07:09",
+        "start_seconds": 414,
+        "end_seconds": 429,
+        "duration_seconds": 15,
+        "filename": "yt_gM_7UnW1YZw_414_429_v1_hook-cappa-voleva-che-il-colpevole-fosse.mp4",
+        "content_sha256": "3e48eddc93e524c7f745ac395a57d8373ba40d23c1aa6e9702c522c52cb3e332",
+        "size_bytes": 4602901,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_414_429_v1_hook-cappa-voleva-che-il-colpevole-fosse.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_433_445_v1",
+        "name": "Microclip «Tu non sai cosa ho fatto per te»",
+        "start": "07:13",
+        "end": "07:25",
+        "start_seconds": 433,
+        "end_seconds": 445,
+        "duration_seconds": 12,
+        "filename": "yt_gM_7UnW1YZw_433_445_v1_microclip-tu-non-sai-cosa-ho-fatto-per-t.mp4",
+        "content_sha256": "458a81d7d1f540fa7137e5c9c9c29eb770d933123314de14715305c771bb618c",
+        "size_bytes": 1234961,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_433_445_v1_microclip-tu-non-sai-cosa-ho-fatto-per-t.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_450_503_v1",
+        "name": "I tabulati e i richiami alla Cassazione",
+        "start": "07:30",
+        "end": "08:23",
+        "start_seconds": 450,
+        "end_seconds": 503,
+        "duration_seconds": 53,
+        "filename": "yt_gM_7UnW1YZw_450_503_v1_i-tabulati-e-i-richiami-alla-cassazione.mp4",
+        "content_sha256": "1ee6c524ffbdc173dc3f6113f18899b48a87244a4be623208fdafc9517429753",
+        "size_bytes": 13542444,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_450_503_v1_i-tabulati-e-i-richiami-alla-cassazione.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_503_550_v1",
+        "name": "I quesiti sui rapporti con Banca d’Italia e sugli accessi al RIS",
+        "start": "08:23",
+        "end": "09:10",
+        "start_seconds": 503,
+        "end_seconds": 550,
+        "duration_seconds": 47,
+        "filename": "yt_gM_7UnW1YZw_503_550_v1_i-quesiti-sui-rapporti-con-banca-d-itali.mp4",
+        "content_sha256": "c6aee63a2c52c7e3befd3afaf96bc8d41f1f7b6b34dfd8ffcdb9cb28275358be",
+        "size_bytes": 11643129,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_503_550_v1_i-quesiti-sui-rapporti-con-banca-d-itali.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_537_552_v1",
+        "name": "Hook Tizzoni e Capra al RIS il 18 Portera il 19",
+        "start": "08:57",
+        "end": "09:12",
+        "start_seconds": 537,
+        "end_seconds": 552,
+        "duration_seconds": 15,
+        "filename": "yt_gM_7UnW1YZw_537_552_v1_hook-tizzoni-e-capra-al-ris-il-18-porter.mp4",
+        "content_sha256": "fb5f8d4f294ba76b7795bc078a22d997df42cf6128d388dc3ef2f7a30c1396af",
+        "size_bytes": 3421146,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_537_552_v1_hook-tizzoni-e-capra-al-ris-il-18-porter.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      },
+      {
+        "id": "yt_gM_7UnW1YZw_565_612_v1",
+        "name": "La chiusura appello a chiarire e nuova querela",
+        "start": "09:25",
+        "end": "10:12",
+        "start_seconds": 565,
+        "end_seconds": 612,
+        "duration_seconds": 47,
+        "filename": "yt_gM_7UnW1YZw_565_612_v1_la-chiusura-appello-a-chiarire-e-nuova-q.mp4",
+        "content_sha256": "ea16fbc96d145ec2ee9e4d40ee1d5540369140ac297561c770cff19d63e50196",
+        "size_bytes": 14627103,
+        "local_path": "data/media/clips/general/yt_gM_7UnW1YZw/yt_gM_7UnW1YZw_565_612_v1_la-chiusura-appello-a-chiarire-e-nuova-q.mp4",
+        "delivery_status": "pending",
+        "status": "processed",
+        "drive_folder_id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+        "drive_folder_path": "gM_7UnW1YZw - RIS Ermanno Cappa"
+      }
+    ],
+    "message": "YouTube clip extraction completed",
+    "ok": true,
+    "source_url": "https://www.youtube.com/watch?v=gM_7UnW1YZw",
+    "stats": {
+      "requested": 19,
+      "processed": 19,
+      "skipped": 0,
+      "failed": 0
+    },
+    "video_id": "gM_7UnW1YZw"
+  },
+  "retryable": false,
+  "stages": [],
+  "started_at": "2026-12-09T11:21:46.660782901Z",
+  "status": "SUCCEEDED",
+  "timeline": [
+    {
+      "id": "evt_1796815306625945654_1042fc",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "job_queued",
+      "message": "job queued",
+      "data": {
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "job queued",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.queue",
+        "payload": {
+          "status": "QUEUED"
+        },
+        "status": "queued",
+        "sub_kind": "job.queue",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        }
+      },
+      "created_at": "2026-12-09T11:21:46Z"
+    },
+    {
+      "id": "evt_1796815306654486575_81de7e",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "job_running",
+      "message": "job started",
+      "data": {
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "job started",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796815306636557004_e7872ca6",
+        "micro_kind": "worker.execute",
+        "payload": {
+          "lease_id": "lease_1796815306636557004_e7872ca6",
+          "revision": 2,
+          "status": "RUNNING",
+          "worker_id": "YOutube_433931_3"
+        },
+        "revision": 2,
+        "status": "running",
+        "sub_kind": "worker.execute",
+        "trace": {
+          "attempt_id": "",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "",
+          "sequence": 0
+        },
+        "worker_id": "YOutube_433931_3"
+      },
+      "created_at": "2026-12-09T11:21:46Z"
+    },
+    {
+      "id": "evt_1796815306672281130_016d79",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "leased",
+      "message": "job claimed by worker YOutube_433931_3",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "job lease acquired",
+        "kind": "youtube_clip.extract",
+        "lease_id": "lease_1796815306636557004_e7872ca6",
+        "micro_kind": "worker.claim",
+        "parent_run_id": "",
+        "payload": {
+          "lease_id": "lease_1796815306636557004_e7872ca6",
+          "revision": 2,
+          "worker_id": "YOutube_433931_3"
+        },
+        "revision": 2,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 1,
+        "status": "running",
+        "sub_kind": "worker.claim",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 1
+        },
+        "worker_id": "YOutube_433931_3"
+      },
+      "created_at": "2026-12-09T11:21:46Z"
+    },
+    {
+      "id": "evt_1796815306680898658_4d927f",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Job started, preparing extraction",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Job started, preparing extraction",
+        "kind": "youtube_clip.extract",
+        "message": "Job started, preparing extraction",
+        "micro_kind": "job_started",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Job started, preparing extraction",
+          "progress": 5
+        },
+        "progress": 5,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 2,
+        "status": "running",
+        "sub_kind": "job_started",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 2
+        }
+      },
+      "created_at": "2026-12-09T11:21:46Z"
+    },
+    {
+      "id": "evt_1796815376657129878_4155de",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Downloading source sections: 1/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Downloading source sections: 1/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 1/4 blocks",
+        "micro_kind": "1_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 1/4 blocks",
+          "progress": 10
+        },
+        "progress": 10,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 3,
+        "status": "running",
+        "sub_kind": "1_4",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 3
+        }
+      },
+      "created_at": "2026-12-09T11:22:56Z"
+    },
+    {
+      "id": "evt_1796815376660121423_2490de",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Downloading source sections: 2/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Downloading source sections: 2/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 2/4 blocks",
+        "micro_kind": "2_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 2/4 blocks",
+          "progress": 15
+        },
+        "progress": 15,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 4,
+        "status": "running",
+        "sub_kind": "2_4",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 4
+        }
+      },
+      "created_at": "2026-12-09T11:22:56Z"
+    },
+    {
+      "id": "evt_1796815376669859123_d67581",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Downloading source sections: 3/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Downloading source sections: 3/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 3/4 blocks",
+        "micro_kind": "3_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 3/4 blocks",
+          "progress": 20
+        },
+        "progress": 20,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 5,
+        "status": "running",
+        "sub_kind": "3_4",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 5
+        }
+      },
+      "created_at": "2026-12-09T11:22:56Z"
+    },
+    {
+      "id": "evt_1796815376717758449_c86951",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Downloading source sections: 4/4 blocks",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Downloading source sections: 4/4 blocks",
+        "kind": "youtube_clip.extract",
+        "message": "Downloading source sections: 4/4 blocks",
+        "micro_kind": "4_4",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Downloading source sections: 4/4 blocks",
+          "progress": 25
+        },
+        "progress": 25,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 6,
+        "status": "running",
+        "sub_kind": "4_4",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 6
+        }
+      },
+      "created_at": "2026-12-09T11:22:56Z"
+    },
+    {
+      "id": "evt_1796815386512594060_6bd771",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 1/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 1/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 1/19 segments done",
+        "micro_kind": "1_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 1/19 segments done",
+          "progress": 28
+        },
+        "progress": 28,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 8,
+        "status": "running",
+        "sub_kind": "1_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 8
+        }
+      },
+      "created_at": "2026-12-09T11:23:06Z"
+    },
+    {
+      "id": "evt_1796815389031718799_805a10",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 2/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 2/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 2/19 segments done",
+        "micro_kind": "2_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 2/19 segments done",
+          "progress": 32
+        },
+        "progress": 32,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 10,
+        "status": "running",
+        "sub_kind": "2_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 10
+        }
+      },
+      "created_at": "2026-12-09T11:23:09Z"
+    },
+    {
+      "id": "evt_1796815407521236735_99493c",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 3/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 3/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 3/19 segments done",
+        "micro_kind": "3_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 3/19 segments done",
+          "progress": 36
+        },
+        "progress": 36,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 12,
+        "status": "running",
+        "sub_kind": "3_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 12
+        }
+      },
+      "created_at": "2026-12-09T11:23:27Z"
+    },
+    {
+      "id": "evt_1796815411453333998_ec4bc1",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 4/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 4/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 4/19 segments done",
+        "micro_kind": "4_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 4/19 segments done",
+          "progress": 39
+        },
+        "progress": 39,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 14,
+        "status": "running",
+        "sub_kind": "4_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 14
+        }
+      },
+      "created_at": "2026-12-09T11:23:31Z"
+    },
+    {
+      "id": "evt_1796815418062932880_cec672",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 5/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 5/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 5/19 segments done",
+        "micro_kind": "5_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 5/19 segments done",
+          "progress": 43
+        },
+        "progress": 43,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 16,
+        "status": "running",
+        "sub_kind": "5_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 16
+        }
+      },
+      "created_at": "2026-12-09T11:23:38Z"
+    },
+    {
+      "id": "evt_1796815420042792598_183db5",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 6/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 6/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 6/19 segments done",
+        "micro_kind": "6_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 6/19 segments done",
+          "progress": 47
+        },
+        "progress": 47,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 18,
+        "status": "running",
+        "sub_kind": "6_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 18
+        }
+      },
+      "created_at": "2026-12-09T11:23:40Z"
+    },
+    {
+      "id": "evt_1796815423871209730_e745c9",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 7/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 7/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 7/19 segments done",
+        "micro_kind": "7_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 7/19 segments done",
+          "progress": 50
+        },
+        "progress": 50,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 20,
+        "status": "running",
+        "sub_kind": "7_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 20
+        }
+      },
+      "created_at": "2026-12-09T11:23:43Z"
+    },
+    {
+      "id": "evt_1796815432305795279_f6f6ee",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 8/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 8/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 8/19 segments done",
+        "micro_kind": "8_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 8/19 segments done",
+          "progress": 54
+        },
+        "progress": 54,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 22,
+        "status": "running",
+        "sub_kind": "8_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 22
+        }
+      },
+      "created_at": "2026-12-09T11:23:52Z"
+    },
+    {
+      "id": "evt_1796815436514974715_018901",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 9/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 9/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 9/19 segments done",
+        "micro_kind": "9_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 9/19 segments done",
+          "progress": 58
+        },
+        "progress": 58,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 24,
+        "status": "running",
+        "sub_kind": "9_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 24
+        }
+      },
+      "created_at": "2026-12-09T11:23:56Z"
+    },
+    {
+      "id": "evt_1796815445063281729_34287d",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 10/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 10/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 10/19 segments done",
+        "micro_kind": "10_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 10/19 segments done",
+          "progress": 61
+        },
+        "progress": 61,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 26,
+        "status": "running",
+        "sub_kind": "10_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 26
+        }
+      },
+      "created_at": "2026-12-09T11:24:05Z"
+    },
+    {
+      "id": "evt_1796815455446585810_017269",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 11/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 11/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 11/19 segments done",
+        "micro_kind": "11_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 11/19 segments done",
+          "progress": 65
+        },
+        "progress": 65,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 28,
+        "status": "running",
+        "sub_kind": "11_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 28
+        }
+      },
+      "created_at": "2026-12-09T11:24:15Z"
+    },
+    {
+      "id": "evt_1796815456277846392_153b34",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 12/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 12/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 12/19 segments done",
+        "micro_kind": "12_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 12/19 segments done",
+          "progress": 69
+        },
+        "progress": 69,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 30,
+        "status": "running",
+        "sub_kind": "12_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 30
+        }
+      },
+      "created_at": "2026-12-09T11:24:16Z"
+    },
+    {
+      "id": "evt_1796815461120693291_8e971a",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 13/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 13/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 13/19 segments done",
+        "micro_kind": "13_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 13/19 segments done",
+          "progress": 72
+        },
+        "progress": 72,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 32,
+        "status": "running",
+        "sub_kind": "13_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 32
+        }
+      },
+      "created_at": "2026-12-09T11:24:21Z"
+    },
+    {
+      "id": "evt_1796815472878919059_b72a65",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 14/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 14/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 14/19 segments done",
+        "micro_kind": "14_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 14/19 segments done",
+          "progress": 76
+        },
+        "progress": 76,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 34,
+        "status": "running",
+        "sub_kind": "14_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 34
+        }
+      },
+      "created_at": "2026-12-09T11:24:32Z"
+    },
+    {
+      "id": "evt_1796815480488276005_0a2c62",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 15/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 15/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 15/19 segments done",
+        "micro_kind": "15_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 15/19 segments done",
+          "progress": 80
+        },
+        "progress": 80,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 36,
+        "status": "running",
+        "sub_kind": "15_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 36
+        }
+      },
+      "created_at": "2026-12-09T11:24:40Z"
+    },
+    {
+      "id": "evt_1796815488162922711_e3bbde",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 16/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 16/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 16/19 segments done",
+        "micro_kind": "16_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 16/19 segments done",
+          "progress": 83
+        },
+        "progress": 83,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 38,
+        "status": "running",
+        "sub_kind": "16_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 38
+        }
+      },
+      "created_at": "2026-12-09T11:24:48Z"
+    },
+    {
+      "id": "evt_1796815492653409593_7bcbee",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 17/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 17/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 17/19 segments done",
+        "micro_kind": "17_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 17/19 segments done",
+          "progress": 87
+        },
+        "progress": 87,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 40,
+        "status": "running",
+        "sub_kind": "17_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 40
+        }
+      },
+      "created_at": "2026-12-09T11:24:52Z"
+    },
+    {
+      "id": "evt_1796815500315922639_a62102",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 18/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 18/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 18/19 segments done",
+        "micro_kind": "18_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 18/19 segments done",
+          "progress": 91
+        },
+        "progress": 91,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 42,
+        "status": "running",
+        "sub_kind": "18_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 42
+        }
+      },
+      "created_at": "2026-12-09T11:25:00Z"
+    },
+    {
+      "id": "evt_1796815513141281657_fd9928",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "Extracting clips: 19/19 segments done",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "Extracting clips: 19/19 segments done",
+        "kind": "youtube_clip.extract",
+        "message": "Extracting clips: 19/19 segments done",
+        "micro_kind": "19_19",
+        "parent_run_id": "",
+        "payload": {
+          "message": "Extracting clips: 19/19 segments done",
+          "progress": 95
+        },
+        "progress": 95,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 44,
+        "status": "running",
+        "sub_kind": "19_19",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 44
+        }
+      },
+      "created_at": "2026-12-09T11:25:13Z"
+    },
+    {
+      "id": "evt_1796815513153589498_986968",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "progress",
+      "message": "YouTube clip extraction completed",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "YouTube clip extraction completed",
+        "kind": "youtube_clip.extract",
+        "message": "YouTube clip extraction completed",
+        "micro_kind": "youtube_clip",
+        "parent_run_id": "",
+        "payload": {
+          "message": "YouTube clip extraction completed",
+          "progress": 100
+        },
+        "progress": 100,
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 45,
+        "status": "completed",
+        "sub_kind": "youtube_clip",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 45
+        }
+      },
+      "created_at": "2026-12-09T11:25:13Z"
+    },
+    {
+      "id": "evt_1796815513166761634_7a34ff",
+      "job_id": "job_1796815306626396347_20f94e30",
+      "type": "job_completed",
+      "message": "job completed successfully",
+      "data": {
+        "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+        "correlation_id": "20261209-112146-5d19837d8a249562",
+        "detail": "job completed successfully",
+        "kind": "youtube_clip.extract",
+        "micro_kind": "job.complete",
+        "payload": {},
+        "run_id": "run_1796815306660787425_51faad006b4c",
+        "sequence": 46,
+        "status": "completed",
+        "sub_kind": "job.complete",
+        "trace": {
+          "attempt_id": "attempt_1796815306660142917_40f1c9b8b1e4276b",
+          "correlation_id": "20261209-112146-5d19837d8a249562",
+          "parent_run_id": "",
+          "run_id": "run_1796815306660787425_51faad006b4c",
+          "sequence": 46
+        }
+      },
+      "created_at": "2026-12-09T11:25:13Z"
+    }
+  ],
+  "timing": {
+    "wall_ms": 206510,
+    "execution_wall_ms": 206510,
+    "attributed_ms": 203749,
+    "unattributed_ms": 2761,
+    "unattributed_percent": 1.3369812599874098,
+    "overlapped_ms": 0,
+    "bottleneck_stage": "youtube.segment_fanout",
+    "bottleneck_percent": 66.05684954723742,
+    "critical_path": [
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 67328,
+        "percent": 32.60277952641519,
+        "anchored": true,
+        "start_offset_ms": 2728,
+        "end_offset_ms": 70057,
+        "gap_before_ms": 2728
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 136414,
+        "percent": 66.05684954723742,
+        "anchored": true,
+        "start_offset_ms": 70058,
+        "end_offset_ms": 206472,
+        "gap_before_ms": 1
+      },
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 6,
+        "percent": 0.002905428308556486,
+        "anchored": true,
+        "start_offset_ms": 206502,
+        "end_offset_ms": 206508,
+        "gap_before_ms": 30
+      }
+    ],
+    "stages": [
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 6
+      },
+      {
+        "name": "youtube.commit",
+        "duration_ms": 1269
+      },
+      {
+        "name": "youtube.cut",
+        "duration_ms": 361141
+      },
+      {
+        "name": "youtube.section_staging",
+        "duration_ms": 67328
+      },
+      {
+        "name": "youtube.segment_fanout",
+        "duration_ms": 136414
+      },
+      {
+        "name": "youtube.transcript",
+        "duration_ms": 2
+      }
+    ],
+    "run_mode": "warm",
+    "force_refresh": false
+  },
+  "type": "youtube_clip.extract",
+  "updated_at": "2026-12-09T11:25:13.17955834Z",
+  "warnings": [],
+  "worker_id": "YOutube_433931_3"
+}

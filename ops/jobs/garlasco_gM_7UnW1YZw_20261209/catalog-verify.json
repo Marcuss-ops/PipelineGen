@@ -1,0 +1,33 @@
+{
+  "catalog_count": 19,
+  "expected_catalog_ids_match": true,
+  "metrics": {
+    "asset_state": {
+      "READY": 19
+    },
+    "index_state": {
+      "INDEXED": 19
+    },
+    "health": {
+      "INDEXED": 19
+    },
+    "drive": {
+      "true": 19
+    },
+    "speech": {
+      "true": 19
+    }
+  },
+  "drive_count": 19,
+  "drive_filenames_match": true,
+  "folder": {
+    "id": "1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+    "name": "gM_7UnW1YZw - RIS Ermanno Cappa",
+    "mime_type": "application/vnd.google-apps.folder",
+    "web_view_link": "https://drive.google.com/drive/folders/1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40",
+    "parents": [
+      "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp"
+    ]
+  },
+  "drive_matching_file_count": 19
+}

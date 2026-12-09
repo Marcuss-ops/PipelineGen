@@ -1,0 +1,811 @@
+{
+  "url": "https://www.youtube.com/watch?v=gM_7UnW1YZw",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "destination": {
+    "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+    "subfolder_name": "gM_7UnW1YZw - RIS Ermanno Cappa",
+    "create_subfolder": true
+  },
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "00:14",
+      "name": "Hook: La reputazione di Cappa dipende da un video?",
+      "category": "hook",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Apertura diretta: Tosatto contesta a Cappa l’idea che la sua reputazione dipenda dai video pubblicati.",
+      "topics": [
+        "Ermanno",
+        "Cappa",
+        "Andrea",
+        "Tosatto",
+        "querela",
+        "reputazione",
+        "Garlasco"
+      ],
+      "tags": [
+        "Ermanno",
+        "Cappa",
+        "Andrea",
+        "Tosatto",
+        "querela",
+        "reputazione",
+        "Garlasco"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "Caro Erman K, tu mi hai querelato accusandomi di diffamazione e stalking per qualche video su YouTube in cui ho parlato di te. Ma come fai a pensare che la tua reputazione dipenda sottoscritto",
+          "summary": "Apertura diretta: Tosatto contesta a Cappa l’idea che la sua reputazione dipenda dai video pubblicati.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ],
+      "hook": "Hook: La reputazione di Cappa dipende da un video?"
+    },
+    {
+      "start": "00:00",
+      "end": "00:58",
+      "name": "L’apertura e la sfida a Ermanno Cappa",
+      "category": "clip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto si rivolge direttamente a Ermanno Cappa, menziona la querela e introduce la propria lettura del caso. Annuncia poi la ricostruzione dal 13 agosto 2007.",
+      "topics": [
+        "Andrea",
+        "Tosatto",
+        "Ermanno",
+        "Cappa",
+        "querela",
+        "diffamazione",
+        "stalking",
+        "reputazione",
+        "Garlasco",
+        "Genova"
+      ],
+      "tags": [
+        "Andrea",
+        "Tosatto",
+        "Ermanno",
+        "Cappa",
+        "querela",
+        "diffamazione",
+        "stalking",
+        "reputazione",
+        "Garlasco",
+        "Genova"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "Caro Erman K, tu mi hai querelato accusandomi di diffamazione e stalking per qualche video su YouTube in cui ho parlato di te. Ma come fai a pensare che la tua reputazione dipenda sottoscritto quando là fuori c'è un oceano di persone convinte che tu sia tutt'altro che estraneo alla faccenda di Garlasco? Vedi, Ermanno, io non sono nato a Tromello, io sono nato a Genova e a Genova siamo nati combattenti. Può darsi che io farò la fine del genovese Giustiniani che cadde a Costantinopoli, ma vedi, lui cadde tenendo botta fino all'ultimo. Lui non si piegò nemmeno di fronte ai colpi di cannone dell'esercito ottomano. Figurati se io smetto di parlare di fronte a qualche querela dal sapore intimidatorio. E allora seguimi. Cominciamo dal 2007. È il 13 agosto.",
+          "summary": "Tosatto si rivolge direttamente a Ermanno Cappa, menziona la querela e introduce la propria lettura del caso. Annuncia poi la ricostruzione dal 13 agosto 2007.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ]
+    },
+    {
+      "start": "00:10",
+      "end": "00:24",
+      "name": "Microclip: «La tua reputazione dipende da me?»",
+      "category": "microclip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Una domanda breve e tagliente apre il video.",
+      "topics": [
+        "Ermanno",
+        "Cappa",
+        "reputazione",
+        "querela",
+        "Garlasco"
+      ],
+      "tags": [
+        "Ermanno",
+        "Cappa",
+        "reputazione",
+        "querela",
+        "Garlasco"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "per qualche video su YouTube in cui ho parlato di te. Ma come fai a pensare che la tua reputazione dipenda sottoscritto quando là fuori c'è un oceano di persone convinte che tu sia tutt'altro che estraneo alla faccenda di Garlasco?",
+          "summary": "Una domanda breve e tagliente apre il video.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ],
+      "hook": "Microclip: «La tua reputazione dipende da me?»"
+    },
+    {
+      "start": "01:00",
+      "end": "02:00",
+      "name": "L’esclusione della Polizia e la riunione a casa Cappa",
+      "category": "clip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto racconta l’arrivo degli investigatori e sostiene che la Polizia fu estromessa. Pone domande sulla riunione che, secondo il suo racconto, si sarebbe svolta a casa di Cappa.",
+      "topics": [
+        "13",
+        "agosto",
+        "2007",
+        "Chiara",
+        "Poggi",
+        "Garlasco",
+        "Carabinieri",
+        "Polizia",
+        "Cassese",
+        "San",
+        "Giuliano",
+        "riunione",
+        "casa",
+        "Ermanno",
+        "Cappa"
+      ],
+      "tags": [
+        "13",
+        "agosto",
+        "2007",
+        "Chiara",
+        "Poggi",
+        "Garlasco",
+        "Carabinieri",
+        "Polizia",
+        "Cassese",
+        "San",
+        "Giuliano",
+        "riunione",
+        "casa",
+        "Ermanno",
+        "Cappa"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "Cominciamo dal 2007. È il 13 agosto. Chiara è appena stata ritrovata morta. Sul posto arrivano i carabinieri di Garlasco. Serra, Muscatelli, Pennini, Marchetto non c'è. Da Vigevano arriva a Cassese insieme ai suoi uomini. Come arriva sul posto manda via la squadra mobile della polizia. E qui abbiamo già la prima anomalia. La polizia viene completamente tagliata fuori dal caso Garlasco. Se ne occuperanno da all'ora in poi solamente i carabinieri. Nel pomeriggio arriva il maresciallo Marchetto, ma arriva anche il nucleo operativo di Pavia con a Capo San Giuliano e qua abbiamo la seconda anomalia, caro Ermanno, infatti è sera e San Giuliano fa una riunione non in caserma, a casa tua, mentre Cassese va a casa Poggi. Che cosa vi siete detti in",
+          "summary": "Tosatto racconta l’arrivo degli investigatori e sostiene che la Polizia fu estromessa. Pone domande sulla riunione che, secondo il suo racconto, si sarebbe svolta a casa di Cappa.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ]
+    },
+    {
+      "start": "01:45",
+      "end": "01:59",
+      "name": "Hook: La riunione a casa Cappa",
+      "category": "hook",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto definisce anomala la riunione che colloca a casa di Cappa e chiede cosa vi sarebbe stato detto.",
+      "topics": [
+        "San",
+        "Giuliano",
+        "riunione",
+        "casa",
+        "Ermanno",
+        "Cappa",
+        "Garlasco",
+        "13",
+        "agosto",
+        "2007"
+      ],
+      "tags": [
+        "San",
+        "Giuliano",
+        "riunione",
+        "casa",
+        "Ermanno",
+        "Cappa",
+        "Garlasco",
+        "13",
+        "agosto",
+        "2007"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "Giuliano e qua abbiamo la seconda anomalia, caro Ermanno, infatti è sera e San Giuliano fa una riunione non in caserma, a casa tua, mentre Cassese va a casa Poggi. Che cosa vi siete detti in",
+          "summary": "Tosatto definisce anomala la riunione che colloca a casa di Cappa e chiede cosa vi sarebbe stato detto.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ],
+      "hook": "Hook: La riunione a casa Cappa"
+    },
+    {
+      "start": "01:59",
+      "end": "02:11",
+      "name": "Microclip: «Che cosa vi siete detti?»",
+      "category": "microclip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto chiude la domanda sulla riunione che colloca a casa di Cappa.",
+      "topics": [
+        "Ermanno",
+        "Cappa",
+        "riunione",
+        "San",
+        "Giuliano",
+        "Garlasco"
+      ],
+      "tags": [
+        "Ermanno",
+        "Cappa",
+        "riunione",
+        "San",
+        "Giuliano",
+        "Garlasco"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "casa Poggi. Che cosa vi siete detti in quella riunione? L'avvocato Tizzoni è a Napoli, viene richiamato a casa e risponde \"Signor sì\". Gli viene affidata la famiglia Poggi, \"Tua figlia Stefania",
+          "summary": "Tosatto chiude la domanda sulla riunione che colloca a casa di Cappa.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ],
+      "hook": "Microclip: «Che cosa vi siete detti?»"
+    },
+    {
+      "start": "02:56",
+      "end": "03:56",
+      "name": "Le affermazioni attribuite a Sempio su Tizzoni e Garofano",
+      "category": "clip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto attribuisce a un’intercettazione di Andrea Sempio l’affermazione che Tizzoni dettasse la linea a Garofano. Collega poi questa versione ai pedali analizzati dal RIS.",
+      "topics": [
+        "Andrea",
+        "Sempio",
+        "intercettazione",
+        "avvocato",
+        "Tizzoni",
+        "Luciano",
+        "Garofano",
+        "RIS",
+        "Garlasco",
+        "bicicletta",
+        "pedali"
+      ],
+      "tags": [
+        "Andrea",
+        "Sempio",
+        "intercettazione",
+        "avvocato",
+        "Tizzoni",
+        "Luciano",
+        "Garofano",
+        "RIS",
+        "Garlasco",
+        "bicicletta",
+        "pedali"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "generalissimo garofano. Vuole esserci a qualunque costo. Pizza miglio ci fa sapere che pronti via Garofano prende il controllo della situazione e da quel momento al risoglia che Garofano non voglia. Sempio in un'intercettazione ci dice che Tizzoni comanda i Poggi. E già questo è strano perché un avvocato dovrebbe consigliare al limite i propri assistiti, non comandarli. Ma soprattutto Andrea Sempio ci dice che Tizzoni detta la linea a Garofano. Lui dice Garofano fa tutto quello che vuole Tizzoni. D'altronde, come mai al RIS vengono analizzati dei pedali di una bicicletta che non è nemmeno nera? Forse dipende dalla meravigliosa idea che Tizzoni si era messo in testa e che aveva immediatamente contagiato anche il generale Garofano. E chi suggerì a",
+          "summary": "Tosatto attribuisce a un’intercettazione di Andrea Sempio l’affermazione che Tizzoni dettasse la linea a Garofano. Collega poi questa versione ai pedali analizzati dal RIS.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ]
+    },
+    {
+      "start": "03:26",
+      "end": "03:41",
+      "name": "Hook: Sempio dice che Tizzoni dettava la linea",
+      "category": "hook",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto attribuisce a Sempio l’affermazione che Tizzoni dettasse la linea a Garofano.",
+      "topics": [
+        "Andrea",
+        "Sempio",
+        "intercettazione",
+        "Tizzoni",
+        "Garofano",
+        "RIS",
+        "Garlasco"
+      ],
+      "tags": [
+        "Andrea",
+        "Sempio",
+        "intercettazione",
+        "Tizzoni",
+        "Garofano",
+        "RIS",
+        "Garlasco"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "comandarli. Ma soprattutto Andrea Sempio ci dice che Tizzoni detta la linea a Garofano. Lui dice Garofano fa tutto quello che vuole Tizzoni. D'altronde, come mai al RIS vengono analizzati dei pedali di una bicicletta che non è",
+          "summary": "Tosatto attribuisce a Sempio l’affermazione che Tizzoni dettasse la linea a Garofano.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ],
+      "hook": "Hook: Sempio dice che Tizzoni dettava la linea"
+    },
+    {
+      "start": "03:40",
+      "end": "03:48",
+      "name": "Microclip: I pedali della bicicletta non nera",
+      "category": "microclip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto solleva una domanda sui pedali e sulla bicicletta, come parte della propria ricostruzione.",
+      "topics": [
+        "RIS",
+        "pedali",
+        "bicicletta",
+        "Garlasco",
+        "Tizzoni",
+        "Garofano"
+      ],
+      "tags": [
+        "RIS",
+        "pedali",
+        "bicicletta",
+        "Garlasco",
+        "Tizzoni",
+        "Garofano"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "come mai al RIS vengono analizzati dei pedali di una bicicletta che non è nemmeno nera? Forse dipende dalla meravigliosa idea che Tizzoni si era",
+          "summary": "Tosatto solleva una domanda sui pedali e sulla bicicletta, come parte della propria ricostruzione.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ],
+      "hook": "Microclip: I pedali della bicicletta non nera"
+    },
+    {
+      "start": "04:31",
+      "end": "05:17",
+      "name": "L’episodio di Marchetto e l’incontro in casa Sindoca",
+      "category": "clip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto riferisce la propria versione delle difficoltà incontrate dal maresciallo Marchetto e racconta un episodio in casa Sindoca, dove afferma che sarebbe comparso Tizzoni.",
+      "topics": [
+        "maresciallo",
+        "Marchetto",
+        "mobbing",
+        "vessazioni",
+        "Sindoca",
+        "avvocato",
+        "Tizzoni",
+        "Garlasco",
+        "falsa",
+        "testimonianza"
+      ],
+      "tags": [
+        "maresciallo",
+        "Marchetto",
+        "mobbing",
+        "vessazioni",
+        "Sindoca",
+        "avvocato",
+        "Tizzoni",
+        "Garlasco",
+        "falsa",
+        "testimonianza"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "te ne racconto un'altra. Quando Marchetto si mette in testa ad indagare a 360°, comincia a subire mobbing e vessazione. Un giorno, fuori da un bar, viene visto dal compianto Sindoca che, mosso a pietà lo invita a casa di sua mamma per un caffè. Qui gli presenta l'avvocato di sfiducia carta. E lo sai chi sbuca fuori da una tenda del salotto di mamma si indoca come il fantasma dell'opera? Tizzoni, il buon Marchetto finirà poi querelato dalla famiglia Appoggi proprio tramite Tizzoni, condannato per falsa testimonianza e fatto fuori dai giochi. Chissà, forse questa sentenza di",
+          "summary": "Tosatto riferisce la propria versione delle difficoltà incontrate dal maresciallo Marchetto e racconta un episodio in casa Sindoca, dove afferma che sarebbe comparso Tizzoni.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ]
+    },
+    {
+      "start": "04:56",
+      "end": "05:10",
+      "name": "Hook: Chi spunta da dietro la tenda?",
+      "category": "hook",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto usa la metafora del Fantasma dell’Opera per introdurre l’episodio che racconta su Marchetto e Tizzoni.",
+      "topics": [
+        "Marchetto",
+        "Sindoca",
+        "casa",
+        "Tizzoni",
+        "Garlasco",
+        "Fantasma",
+        "Opera"
+      ],
+      "tags": [
+        "Marchetto",
+        "Sindoca",
+        "casa",
+        "Tizzoni",
+        "Garlasco",
+        "Fantasma",
+        "Opera"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "sfiducia carta. E lo sai chi sbuca fuori da una tenda del salotto di mamma si indoca come il fantasma dell'opera? Tizzoni, il buon Marchetto finirà poi querelato dalla famiglia Appoggi proprio",
+          "summary": "Tosatto usa la metafora del Fantasma dell’Opera per introdurre l’episodio che racconta su Marchetto e Tizzoni.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ],
+      "hook": "Hook: Chi spunta da dietro la tenda?"
+    },
+    {
+      "start": "04:58",
+      "end": "05:06",
+      "name": "Microclip: «Il Fantasma dell’Opera»",
+      "category": "microclip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "La metafora del Fantasma dell’Opera introduce l’episodio narrato da Tosatto.",
+      "topics": [
+        "Tizzoni",
+        "Marchetto",
+        "Sindoca",
+        "Garlasco"
+      ],
+      "tags": [
+        "Tizzoni",
+        "Marchetto",
+        "Sindoca",
+        "Garlasco"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "sfiducia carta. E lo sai chi sbuca fuori da una tenda del salotto di mamma si indoca come il fantasma dell'opera? Tizzoni, il buon Marchetto finirà poi",
+          "summary": "La metafora del Fantasma dell’Opera introduce l’episodio narrato da Tosatto.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ],
+      "hook": "Microclip: «Il Fantasma dell’Opera»"
+    },
+    {
+      "start": "06:30",
+      "end": "07:22",
+      "name": "Le domande su Feltri e sull’intercettazione familiare",
+      "category": "clip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto collega le posizioni pubbliche di Feltri su Stasi alle domande rivolte a Cappa. Inserisce un breve scambio intercettato tra Cappa e la figlia Stefania, senza fornire tutto il contesto.",
+      "topics": [
+        "Vittorio",
+        "Feltri",
+        "Alberto",
+        "Stasi",
+        "Ermanno",
+        "Cappa",
+        "Stefania",
+        "intercettazione",
+        "Garlasco"
+      ],
+      "tags": [
+        "Vittorio",
+        "Feltri",
+        "Alberto",
+        "Stasi",
+        "Ermanno",
+        "Cappa",
+        "Stefania",
+        "intercettazione",
+        "Garlasco"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "direzione che dovrebbe prendere il Ris. E vogliamo parlare della faccenda Feltri. Feltri da sempre è stato innocentista nei confronti di Alberto. Ad un certo punto tu ti incazz, contatti il senatore Caruso, muovi Mari e Monti, arrivi Financo al garante della privacy e cerchi di mettergli il bavaglio. Come mai a te interessa trovare il colpevole dell'omicidio di tua nipote? O interessa che il colpevole sia Alberto Stasi in un'intercettazione, che cosa dici a tua figlia Stefania che minaccia di incularvi tutti? &gt;&gt; Io sto giro veramente di inculo tutti. &gt;&gt; Vi tutti. Io &gt;&gt; Io cosa c'entro? &gt;&gt; Ma cosa stai dicendo, Stefania? &gt;&gt; Tu hai capito benissimo cosa voglio dire a papà.",
+          "summary": "Tosatto collega le posizioni pubbliche di Feltri su Stasi alle domande rivolte a Cappa. Inserisce un breve scambio intercettato tra Cappa e la figlia Stefania, senza fornire tutto il contesto.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ]
+    },
+    {
+      "start": "06:54",
+      "end": "07:09",
+      "name": "Hook: Cappa voleva che il colpevole fosse Stasi?",
+      "category": "hook",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto pone a Cappa una domanda provocatoria sul suo interesse per l’identificazione di Stasi come colpevole.",
+      "topics": [
+        "Ermanno",
+        "Cappa",
+        "Alberto",
+        "Stasi",
+        "Vittorio",
+        "Feltri",
+        "Garlasco"
+      ],
+      "tags": [
+        "Ermanno",
+        "Cappa",
+        "Alberto",
+        "Stasi",
+        "Vittorio",
+        "Feltri",
+        "Garlasco"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "mai a te interessa trovare il colpevole dell'omicidio di tua nipote? O interessa che il colpevole sia Alberto Stasi in un'intercettazione, che cosa dici a tua figlia Stefania che minaccia di incularvi tutti?",
+          "summary": "Tosatto pone a Cappa una domanda provocatoria sul suo interesse per l’identificazione di Stasi come colpevole.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ],
+      "hook": "Hook: Cappa voleva che il colpevole fosse Stasi?"
+    },
+    {
+      "start": "07:13",
+      "end": "07:25",
+      "name": "Microclip: «Tu non sai cosa ho fatto per te»",
+      "category": "microclip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Breve scambio attribuito a un’intercettazione tra Stefania e il padre; il segmento non chiarisce da solo il contesto.",
+      "topics": [
+        "intercettazione",
+        "Stefania",
+        "Cappa",
+        "Garlasco",
+        "famiglia"
+      ],
+      "tags": [
+        "intercettazione",
+        "Stefania",
+        "Cappa",
+        "Garlasco",
+        "famiglia"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "&gt;&gt; Io sto giro veramente di inculo tutti. &gt;&gt; Vi tutti. Io &gt;&gt; Io cosa c'entro? &gt;&gt; Ma cosa stai dicendo, Stefania? &gt;&gt; Tu hai capito benissimo cosa voglio dire a papà. &gt;&gt; Ma tu sai cosa ho fatto io per te? Tu non lo sai fino in fondo, eh?",
+          "summary": "Breve scambio attribuito a un’intercettazione tra Stefania e il padre; il segmento non chiarisce da solo il contesto.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ],
+      "hook": "Microclip: «Tu non sai cosa ho fatto per te»"
+    },
+    {
+      "start": "07:30",
+      "end": "08:23",
+      "name": "I tabulati e i richiami alla Cassazione",
+      "category": "clip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto domanda perché Pappalardo avrebbe fotografato i tabulati delle figlie e perché Tizzoni richiami la Cassazione. Presenta i collegamenti come interrogativi.",
+      "topics": [
+        "Pappalardo",
+        "tabulati",
+        "telefonici",
+        "Stefania",
+        "Chiara",
+        "Poggi",
+        "Cassazione",
+        "Alberto",
+        "Stasi",
+        "revisione",
+        "Garlasco"
+      ],
+      "tags": [
+        "Pappalardo",
+        "tabulati",
+        "telefonici",
+        "Stefania",
+        "Chiara",
+        "Poggi",
+        "Cassazione",
+        "Alberto",
+        "Stasi",
+        "revisione",
+        "Garlasco"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "fatto? Vogliamo aggiungere Pappalardo che fotografa di nascosto i tabulati delle conversazioni tra le tue figlie e Chiara Poggi. Perché Papalardo ha fatto questo secondo te? E perché Tizzoni fa sempre riferimento alla Cassazione come la soluzione di tutti i mali? La Cassazione condannò Stasi nel 2015 e oggi Tizzoni spera nella Cassazione anche riguardo al processo di revisione. Perché Tizzoni non punta ai giudici di Brescia, ma alla Cassazione e perché la Cassazione ha bastonato Vitelli? Non sarà un messaggio per i giudici di Brescia? Caro Ermanno, quali poteri potrebbero eventualmente influire sulla Cassazione oltre al Presidente della Repubblica e al CSM? Forse la Banca",
+          "summary": "Tosatto domanda perché Pappalardo avrebbe fotografato i tabulati delle figlie e perché Tizzoni richiami la Cassazione. Presenta i collegamenti come interrogativi.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ]
+    },
+    {
+      "start": "08:23",
+      "end": "09:10",
+      "name": "I quesiti sui rapporti con Banca d’Italia e sugli accessi al RIS",
+      "category": "clip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto formula domande sui rapporti di Cappa e cita nomi e date che associa agli accessi al RIS. Le implicazioni suggerite restano ipotesi del parlante.",
+      "topics": [
+        "Ermanno",
+        "Cappa",
+        "Banca",
+        "d’Italia",
+        "Giuliano",
+        "Pisapia",
+        "Luigi",
+        "Domenico",
+        "Cerqua",
+        "Tizzoni",
+        "Capra",
+        "RIS",
+        "Portera",
+        "18",
+        "19",
+        "Garlasco"
+      ],
+      "tags": [
+        "Ermanno",
+        "Cappa",
+        "Banca",
+        "d’Italia",
+        "Giuliano",
+        "Pisapia",
+        "Luigi",
+        "Domenico",
+        "Cerqua",
+        "Tizzoni",
+        "Capra",
+        "RIS",
+        "Portera",
+        "18",
+        "19",
+        "Garlasco"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "Repubblica e al CSM? Forse la Banca d'Italia. Che rapporti hai tu con la Banca d'Italia? Perché tua figlia nel 2007, in un'intercettazione tira in mezzo il sindaco di Milano Giuliano Pisapia, il magistrato Luigi Domenico Cerqua all'epoca presidente della Corte d'Appello, non arriveranno mai così in alto. Lei le presenta come figure vicine a te e pronte a supportarti. Supportarti riguardo a cosa? Come mai Tizzoni e Capra erano al ris il 18 quando Portera fa il miracolo il 19? Come mai davanti a questa domanda Marino non ha risposto? Ermanno, tu forse speri di avere 10 100 1000",
+          "summary": "Tosatto formula domande sui rapporti di Cappa e cita nomi e date che associa agli accessi al RIS. Le implicazioni suggerite restano ipotesi del parlante.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ]
+    },
+    {
+      "start": "08:57",
+      "end": "09:12",
+      "name": "Hook: Tizzoni e Capra al RIS il 18, Portera il 19",
+      "category": "hook",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Tosatto chiede perché Tizzoni e Capra fossero al RIS il giorno prima dell’episodio che attribuisce a Portera.",
+      "topics": [
+        "Tizzoni",
+        "Capra",
+        "RIS",
+        "Portera",
+        "18",
+        "19",
+        "Garlasco"
+      ],
+      "tags": [
+        "Tizzoni",
+        "Capra",
+        "RIS",
+        "Portera",
+        "18",
+        "19",
+        "Garlasco"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "cosa? Come mai Tizzoni e Capra erano al ris il 18 quando Portera fa il miracolo il 19? Come mai davanti a questa domanda Marino non ha risposto? Ermanno, tu forse speri di avere 10 100 1000",
+          "summary": "Tosatto chiede perché Tizzoni e Capra fossero al RIS il giorno prima dell’episodio che attribuisce a Portera.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ],
+      "hook": "Hook: Tizzoni e Capra al RIS il 18, Portera il 19"
+    },
+    {
+      "start": "09:25",
+      "end": "10:12",
+      "name": "La chiusura: appello a chiarire e nuova querela",
+      "category": "clip",
+      "source_title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+      "source_channel": "Andrea Tosatto",
+      "summary": "Nel finale Tosatto invita Cappa a prendere le distanze dalle condotte che gli attribuisce e ad aiutarlo a chiarire la vicenda. Chiude con una frase provocatoria sulla possibilità di un’altra querela.",
+      "topics": [
+        "Ermanno",
+        "Cappa",
+        "Andrea",
+        "Tosatto",
+        "querela",
+        "verità",
+        "giustizia",
+        "Garlasco",
+        "Portera",
+        "Marino",
+        "Garofano"
+      ],
+      "tags": [
+        "Ermanno",
+        "Cappa",
+        "Andrea",
+        "Tosatto",
+        "querela",
+        "verità",
+        "giustizia",
+        "Garlasco",
+        "Portera",
+        "Marino",
+        "Garofano"
+      ],
+      "texts": [
+        {
+          "language_code": "it",
+          "source_language_code": "it",
+          "transcript": "non ce n'è. Allora, se tu sei davvero estraneo, indignati per quello che ha fatto Portera, per quello che ha fatto Marino, per quello che ha fatto Garofano, per quello che hanno fatto gli inquirenti sul territorio e aiutami ad arrivare alla testa del serpente nell'interesse tuo, di tuo nipote, dei tuoi cognati e anche della verità, perché tu sei uomo di legge. Dovresti avere a cuore la verità e la giustizia. Se invece preferisci procedere con un'altra querela, la prenderò come la più meravigliosa ammissione di intraneità che potrei ascoltare da parte tua. Ti saluto car",
+          "summary": "Nel finale Tosatto invita Cappa a prendere le distanze dalle condotte che gli attribuisce e ad aiutarlo a chiarire la vicenda. Chiude con una frase provocatoria sulla possibilità di un’altra querela.",
+          "source_type": "youtube_subtitle",
+          "is_original": true,
+          "model_name": "YouTube automatic captions"
+        }
+      ]
+    }
+  ]
+}

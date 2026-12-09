@@ -1,0 +1,1929 @@
+{
+  "items": [
+    {
+      "source_asset_id": "yt_gM_7UnW1YZw_10_24_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_gM_7UnW1YZw_220_228_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_gM_7UnW1YZw_298_306_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_gM_7UnW1YZw_433_445_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_gM_7UnW1YZw_105_119_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_ub_tFfgLZ7Y_3843_3900_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_pLsA_6A4-Qc_697_749_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_pLsA_6A4-Qc_708_729_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_ub_tFfgLZ7Y_3073_3136_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_ub_tFfgLZ7Y_185_236_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_NdB8KgQKaFs_254_268_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_NdB8KgQKaFs_336_398_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_NdB8KgQKaFs_649_665_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_NdB8KgQKaFs_914_982_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_dW8uI3LhrMg_551_604_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_dW8uI3LhrMg_8_67_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_dW8uI3LhrMg_200_256_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_-B-la8C38wQ_1874_1934_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_-B-la8C38wQ_2189_2233_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_NdB8KgQKaFs_531_589_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_3L6fqRn2WrA_238_285_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_p7ghlquL5Mw_482_538_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_p7ghlquL5Mw_171_233_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_8Ihn75nfdKs_464_516_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_8Ihn75nfdKs_620_671_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_3L6fqRn2WrA_1500_1603_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_3L6fqRn2WrA_311_384_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_3L6fqRn2WrA_663_724_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_ub_tFfgLZ7Y_330_386_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_NdB8KgQKaFs_846_914_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_8Ihn75nfdKs_581_595_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_8Ihn75nfdKs_979_1030_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_dW8uI3LhrMg_439_456_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_pLsA_6A4-Qc_889_935_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    },
+    {
+      "source_asset_id": "yt_3L6fqRn2WrA_470_537_v1",
+      "transcript": {
+        "mode": "generate",
+        "language": "it",
+        "persist": true
+      },
+      "subtitles": {
+        "enabled": true,
+        "mode": "burn",
+        "style": {
+          "font": "inter_bold",
+          "color": "#FFFFFF",
+          "position": "bottom_center",
+          "stroke": {
+            "color": "#C3132B",
+            "width": 3
+          },
+          "shadow": {
+            "color": "#000000",
+            "opacity": 0.85,
+            "blur_px": 5,
+            "offset_x": 0,
+            "offset_y": 3
+          }
+        }
+      },
+      "background": {
+        "mode": "blur_source",
+        "blur_px": 28,
+        "zoom": 1.1
+      },
+      "output": {
+        "foreground_scale_percent": 75,
+        "grid": {
+          "scope": "foreground",
+          "style": "lines",
+          "color": "#7FA8C8",
+          "spacing_px": 96,
+          "line_width_px": 1,
+          "opacity": 0.08
+        },
+        "effects": [
+          {
+            "type": "scanlines",
+            "amount": 0.08,
+            "wavelength": 0.12
+          }
+        ]
+      },
+      "destination": {
+        "drive_folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+        "subfolder_name": "garlasco-ris-longform-cliprender-v2"
+      }
+    }
+  ]
+}

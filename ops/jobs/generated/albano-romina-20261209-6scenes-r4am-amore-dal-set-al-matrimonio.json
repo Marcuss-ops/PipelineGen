@@ -1,0 +1,449 @@
+{
+  "correlation_id": "albano-romina-r4am-20261209-canonical-scenes",
+  "final_job": true,
+  "force_refresh": true,
+  "items": [
+    {
+      "audio": {
+        "background_music": [
+          {
+            "asset_id": "bgm4",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -6,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -12,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ],
+        "mix_policy": "voiceover_with_ducked_clip",
+        "mode": "COMBINED_TIMELINE",
+        "timing": {
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ],
+          "mode": "required"
+        },
+        "voiceover_languages": [
+          "it"
+        ],
+        "random_sfx_on_clip_start": false
+      },
+      "id": "albano-romina-r4am-amore-dal-set-al-matrimonio-stockbed",
+      "language": "it",
+      "max_image_overlays": 24,
+      "max_overlays_per_scene": 15,
+      "media_plan": {
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "extraction": {
+          "enabled": true,
+          "entity_images": {
+            "enabled": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 1,
+            "required": false,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          },
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 30,
+          "image_search_mode": "automatic",
+          "max_image_queries_per_segment": 4
+        },
+        "include_trace": true,
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "mode": "hybrid",
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 4
+        },
+        "provider_policy": {
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "internet_images": "enabled",
+          "youtube": "disabled"
+        },
+        "intro": {
+          "mode": "manual",
+          "clips": [
+            {
+              "asset_id": "cliprender_6261739d7c845bf1a2b6a51a",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "cliprender_36a4556ddede46d8dd6e7cb8",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "cliprender_c4933fb132e85f5c43bc5605",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "cliprender_cdbb08e2edfc994c8857ce77",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 3
+            }
+          ],
+          "target_duration_ms": 32000,
+          "max_clips": 4,
+          "goal": "Quattro clip ClipRender, Romina solo nell’apertura; audio originale"
+        },
+        "force_refresh_extraction": false,
+        "force_refresh_assets": false,
+        "force_refresh_bindings": false
+      },
+      "model": "gemma4:e4b",
+      "output": {
+        "extract_entities": "enabled",
+        "generate_metadata": true,
+        "generate_timeline": true,
+        "languages": [
+          "it"
+        ],
+        "render": {
+          "background": {
+            "mode": "asset",
+            "asset_id": "drive-background-vecchie-celebrity"
+          },
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "albano-romina-20261209-r4am-20261209-canonical-scenes",
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.12
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            },
+            {
+              "type": "noise",
+              "amount": 0.025,
+              "size": 1,
+              "seed": 18,
+              "animated": true
+            }
+          ],
+          "enabled": true,
+          "foreground_scale_percent": 85,
+          "grid": {
+            "color": "#7FA8C8",
+            "line_width_px": 1,
+            "opacity": 0.08,
+            "scope": "foreground",
+            "spacing_px": 96,
+            "style": "lines"
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "Poppins",
+              "font_size_px": 58,
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#000000",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.55,
+                "blur_px": 4,
+                "offset_y": 2
+              }
+            },
+            "style_id": "subs-young"
+          },
+          "source_frame": {
+            "stroke": {
+              "color": "#000000",
+              "width_px": 3
+            }
+          },
+          "watermark": {
+            "enabled": true,
+            "text": "Gossipando",
+            "position": "top_right",
+            "opacity": 0.82,
+            "margin_px": 36,
+            "style": {
+              "font": "inter_bold",
+              "font_size_px": 32,
+              "color": "#FFFFFF",
+              "stroke": {
+                "color": "#101820",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.7,
+                "blur_px": 8,
+                "offset_y": 3
+              }
+            }
+          }
+        },
+        "save_to_db": true,
+        "stock_enabled": "enabled",
+        "tts_rate": "1.1x",
+        "voiceover_enabled": "enabled",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "voiceover_group": "Velox Max",
+        "stock_bindings": [
+          {
+            "index": 0,
+            "scene_id": "scene-1-incontro",
+            "segment_id": "scene-1-incontro",
+            "asset_id": "19wmm-kmaM_RmUVObkB0Jk6VARkZW__nu",
+            "name": "La certezza di farcela cantando",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 1,
+            "scene_id": "scene-2-duo",
+            "segment_id": "scene-2-duo",
+            "asset_id": "1OydZR1-WPQnw9hLQKkXA4AuipuKSLO5W",
+            "name": "Trentamila persone al matrimonio",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 2,
+            "scene_id": "scene-3-sanremo",
+            "segment_id": "scene-3-sanremo",
+            "asset_id": "19wmm-kmaM_RmUVObkB0Jk6VARkZW__nu",
+            "name": "La certezza di farcela cantando",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 3,
+            "scene_id": "scene-4-crepa",
+            "segment_id": "scene-4-crepa",
+            "asset_id": "1OydZR1-WPQnw9hLQKkXA4AuipuKSLO5W",
+            "name": "Trentamila persone al matrimonio",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 4,
+            "scene_id": "scene-5-ritorno",
+            "segment_id": "scene-5-ritorno",
+            "asset_id": "19wmm-kmaM_RmUVObkB0Jk6VARkZW__nu",
+            "name": "La certezza di farcela cantando",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 5,
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "asset_id": "1OydZR1-WPQnw9hLQKkXA4AuipuKSLO5W",
+            "name": "Trentamila persone al matrimonio",
+            "source": "youtube",
+            "score": 1,
+            "fallback": false,
+            "start_ms": 0,
+            "end_ms": 5000
+          }
+        ]
+      },
+      "overlay_categories": {
+        "brand_text": "disabled",
+        "bullets": "enabled",
+        "charts": "disabled",
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled",
+        "numbers": "enabled",
+        "phrases": "enabled",
+        "quotes": "enabled",
+        "recaps": "disabled",
+        "titles": "enabled"
+      },
+      "overlay_style": {
+        "font_family": "poppins",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow": {
+          "enabled": true,
+          "color": "#000000",
+          "opacity": 0.85,
+          "blur": 10,
+          "offset": [
+            0,
+            4
+          ]
+        },
+        "glow_size": 0,
+        "stroke_size": 0,
+        "bullet": {
+          "font_family": "poppins"
+        }
+      },
+      "project": "produzioni-20261207",
+      "script_params": {
+        "min_words": 911,
+        "segments": [
+          {
+            "id": "scene-1-incontro",
+            "kind": "narration",
+            "topic": "Il set di Nel sole e l’incontro tra due percorsi diversi",
+            "target_words": 158,
+            "source_text": "Al Bano Carrisi nasce a Cellino San Marco nel 1943, in una famiglia contadina. Romina Power nasce a Los Angeles nel 1951, figlia degli attori Tyrone Power e Linda Christian. Nel 1967 i loro percorsi si incontrano sul set di Nel sole, film costruito intorno alla canzone che aveva portato Al Bano al grande pubblico. Romina non è una debuttante: ha già esperienza davanti alla macchina da presa e una vita trascorsa tra paesi diversi. Lui porta con sé la familiarità del paese pugliese e il successo di un cantante ancora giovane; lei arriva da un ambiente internazionale e da una famiglia del cinema. Le differenze sono visibili, ma il set crea uno spazio comune. Tra una ripresa e l’altra nasce un rapporto che il pubblico seguirà per decenni. Non è ancora il duo musicale che conoscerà il mondo: è l’inizio di una relazione tra due persone con storie lontane, unite prima dal cinema e poi dalle canzoni."
+          },
+          {
+            "id": "scene-2-duo",
+            "kind": "narration",
+            "topic": "Le prime canzoni, il matrimonio e la nascita della famiglia",
+            "target_words": 150,
+            "source_text": "Nel 1969 Al Bano scrive Acqua di mare per Romina. È un gesto che porta la relazione dentro la musica: una canzone composta pensando a lei e cantata insieme. L’anno successivo registrano Storia di due innamorati. Il 26 luglio 1970 si sposano a Cellino San Marco. La cerimonia diventa un avvenimento per il paese: la chiesa è gremita e migliaia di persone partecipano alla festa. Non è soltanto l’immagine di una coppia famosa; è il passaggio concreto a una vita familiare condivisa. Nello stesso anno nasce la loro prima figlia, Ylenia. Per Al Bano, il ritorno a Cellino lega il successo nazionale alla propria origine; per Romina, la Puglia diventa una parte stabile della sua vita. La coppia continua a lavorare e a crescere come famiglia. Il matrimonio non mette fine alle differenze da cui erano partiti: le porta dentro una storia comune, osservata dal pubblico e vissuta nel quotidiano."
+          },
+          {
+            "id": "scene-3-sanremo",
+            "kind": "narration",
+            "topic": "Dal duo alla fama internazionale",
+            "target_words": 158,
+            "source_text": "Negli anni successivi la relazione privata e il lavoro musicale si intrecciano sempre di più. Nel 1974 Al Bano e Romina fondano l’etichetta Libra, scelta che dà loro uno spazio di autonomia nelle decisioni artistiche. Nel 1976 partecipano all’Eurovision Song Contest. Nel 1980 si esibiscono a Tokyo, segno di una popolarità che supera i confini italiani. Il loro repertorio cresce e alcuni titoli diventano familiari anche a chi non conosce ogni passaggio della loro vita. Sharazan, Felicità e Ci sarà accompagnano la loro immagine pubblica. Felicità arriva al Festival di Sanremo nel 1982; Ci sarà vince nel 1984. Le due voci funzionano come un dialogo: il pubblico riconosce la coppia anche attraverso il modo in cui si alternano e si incontrano sul palco. La storia d’amore diventa così una storia musicale, ma le due cose non sono identiche. Il successo racconta ciò che gli artisti condividono davanti al pubblico, non tutto ciò che accade nella loro vita privata."
+          },
+          {
+            "id": "scene-4-crepa",
+            "kind": "narration",
+            "topic": "Le figlie e la scomparsa di Ylenia",
+            "target_words": 155,
+            "source_text": "Al Bano e Romina hanno quattro figli: Ylenia, Yari, Cristel e Romina Jr. La famiglia cresce mentre i genitori lavorano in Italia e all’estero e la loro immagine è conosciuta da milioni di persone. Il capitolo più doloroso riguarda Ylenia. Tra il 31 dicembre 1993 e il primo gennaio 1994, a ventitré anni, scompare a New Orleans. Il caso resta irrisolto. Su questo punto il racconto deve fermarsi ai fatti: non esiste una conclusione che autorizzi ipotesi presentate come certezze. I genitori affrontano il dolore in modi diversi. Al Bano ne parla pubblicamente; Romina sceglie una dimensione più privata. Non è necessario stabilire quale risposta sia giusta, né trasformare la differenza in un giudizio. È la stessa perdita attraversata da due persone che hanno condiviso una famiglia e una lunga parte della loro vita. Le altre figlie e il figlio fanno parte della storia familiare, anche quando l’attenzione del pubblico si concentra soprattutto su Ylenia."
+          },
+          {
+            "id": "scene-5-ritorno",
+            "kind": "narration",
+            "topic": "La fine del matrimonio e le vite separate",
+            "target_words": 155,
+            "source_text": "Nel 1995 termina la collaborazione artistica del duo. In seguito anche il matrimonio si conclude: la separazione arriva tra il 1998 e il 1999, mentre il divorzio viene pronunciato nel 2012. Sono date che segnano passaggi diversi e non vanno confuse in un’unica scena conclusiva. La fine della collaborazione, quella del rapporto coniugale e il divorzio legale non avvengono nello stesso momento. Le ragioni private appartengono alle persone coinvolte; se non sono documentate, non vanno riempite con supposizioni. Al Bano prosegue il suo percorso artistico, Romina costruisce il proprio lontano dall’immagine del duo. Le loro vite restano legate dalla storia condivisa e dalla famiglia, ma non diventano una coppia di nuovo. Per il pubblico, la separazione crea una distanza tra la vita vissuta e la memoria musicale. Le canzoni continuano a circolare, mentre i due protagonisti scelgono strade personali diverse. Raccontare questo periodo con rispetto significa accettare che non ogni dettaglio privato debba essere spiegato."
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Mosca 2013 e la storia che continua nelle canzoni",
+            "target_words": 155,
+            "source_text": "Nel 2013 Al Bano e Romina tornano a cantare insieme a Mosca, in occasione dei settant’anni di lui. È la prima esibizione comune dopo circa quindici anni. Il ritorno sorprende il pubblico e riapre una collaborazione artistica che continua con altre tournée e apparizioni. Non è però una riconciliazione sentimentale: i due sono ex coniugi che condividono di nuovo il palco. Questa distinzione permette di guardare alla loro storia senza imporle un finale da favola. C’è stato l’incontro sul set, il matrimonio, la famiglia, la scomparsa di Ylenia, la separazione e poi una musica capace di riunire due voci per una sera. Felicità, Sharazan e Ci sarà continuano a essere cantate da persone di età diverse. Ogni ascoltatore vi porta i propri ricordi, ma le canzoni non cancellano le parti più difficili della vicenda. Ciò che resta è una storia umana complessa e un repertorio condiviso, nato dall’incontro di due percorsi e sopravvissuto al matrimonio."
+          }
+        ],
+        "source_text_verbatim": true,
+        "target_words": 931,
+        "min_duration_ms": 300000,
+        "max_duration_ms": 900000
+      },
+      "source": {
+        "type": "text",
+        "topic": "La storia d’amore di Al Bano e Romina Power: dall’incontro sul set al matrimonio, alla famiglia e alla musica condivisa.",
+        "source_text": "Documentario in italiano sulla storia documentata di Al Bano Carrisi e Romina Power. Focus: La storia d’amore di Al Bano e Romina Power: dall’incontro sul set al matrimonio, alla famiglia e alla musica condivisa."
+      },
+      "style": "Documentario musicale in italiano, caldo, umano e rigorosamente fattuale. Usa i testi forniti senza riscriverli. Non descrivere le clip; mantieni l’attenzione sulla loro relazione, la famiglia e le figlie. Per la scomparsa di Ylenia limita il racconto ai fatti riportati, senza ipotesi. Distingui la fine del matrimonio dalla reunion artistica del 2013.",
+      "title": "Al Bano e Romina — dal set di Nel sole alla storia d’amore",
+      "tone": "documentario musicale, caldo, umano e rigorosamente fattuale",
+      "overlay_images": [
+        {
+          "scene_id": "scene-1-incontro",
+          "asset_id": "b2d17ec6e23d0c10e50da10bc7e9ac8efcdf4187c8a07368046cb98897747199",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/1f/d8/1fd8bc127d645622834a1e90095fd9e2f257436c8a3c96d3ad01fc268e62fbf5",
+          "sha256": "1fd8bc127d645622834a1e90095fd9e2f257436c8a3c96d3ad01fc268e62fbf5",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "scene-2-duo",
+          "asset_id": "8b8b5a17e78f538af3f78bda75d463a43d4b473c8c6df09736f5a2fc987334fa",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/89/49/894910aed733b053ebe3d2b58f96d595d59622cda6e7cf7aca50f021f88a79a2",
+          "sha256": "894910aed733b053ebe3d2b58f96d595d59622cda6e7cf7aca50f021f88a79a2",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "scene-3-sanremo",
+          "asset_id": "909c7e40e57e57fccc1ba036b998e389094260b857cd5cb677d559db6a3ede17",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/58/82/5882ef9a3f85dca61b09d479ee6f87939637244a3ac188ac59248b7d51fa9c4e",
+          "sha256": "5882ef9a3f85dca61b09d479ee6f87939637244a3ac188ac59248b7d51fa9c4e",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "scene-4-crepa",
+          "asset_id": "b670f8a19e0e9ca1bfd51e2c14bfef9c7a06e4d8f42203dccd1664bad2ae85a2",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/2a/f5/2af5b324e6df581107441f19170edab3cac7eebf15e91c178ee5246c507623a5",
+          "sha256": "2af5b324e6df581107441f19170edab3cac7eebf15e91c178ee5246c507623a5",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "scene-5-ritorno",
+          "asset_id": "da1872a1ae4da2462e7cec1f89aea812a59aee545cd6dac01d6ac69a2f2890e3",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/74/d3/74d335f6ee6b939fe5733615d1c8682910e116854db508baf95398db759217e7",
+          "sha256": "74d335f6ee6b939fe5733615d1c8682910e116854db508baf95398db759217e7",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "epilogo-finale",
+          "asset_id": "3ff4cc2234ee2d1fd2eac8152bdab6231bcb1ab8a2bd38367890904b39d53d6e",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/c9/8f/c98f52d4b8f324ff0f63138d0cffb090e6483f88734ac6cf1c00272504f329a8",
+          "sha256": "c98f52d4b8f324ff0f63138d0cffb090e6483f88734ac6cf1c00272504f329a8",
+          "mime_type": "image/jpeg"
+        }
+      ],
+      "animation_counts": {
+        "chain_disabled": 1
+      },
+      "image_motions": [
+        "image_fade_reveal"
+      ],
+      "media_mode": "stock_only"
+    }
+  ],
+  "preset": "custom",
+  "version": 3
+}

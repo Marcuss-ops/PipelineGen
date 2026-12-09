@@ -1,0 +1,665 @@
+{
+  "url": "https://www.youtube.com/watch?v=ZOn-lIJ9Dic",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "strategy": "verify",
+  "segments": [
+    {
+      "start": "0:22",
+      "end": "0:57",
+      "name": "Perché parlare di fragilità",
+      "category": "clip",
+      "summary": "Valentina apre la puntata sulle fragilità con Chiara e Francesca, presentandole come le sorelle Olsen di casa.",
+      "topics": [
+        "Valentina",
+        "Ferragni",
+        "fragilità",
+        "podcast",
+        "Storie",
+        "Oltre",
+        "le",
+        "Stories",
+        "Chiara",
+        "Francesca",
+        "sorelle",
+        "Olsen"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "4:20",
+      "end": "5:18",
+      "name": "Sentirsi outsider e rifugiarsi nei social",
+      "category": "clip",
+      "summary": "Chiara racconta di essersi sentita un'outsider nell'adolescenza, senza un gruppo, e di quanto questo l'abbia spinta verso i social.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "adolescenza",
+        "Cremona",
+        "outsider",
+        "gruppo",
+        "amici",
+        "social",
+        "identità"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "9:57",
+      "end": "10:32",
+      "name": "Genitori severi ma zero competizione",
+      "category": "clip",
+      "summary": "Le tre sorelle sono cresciute con regole severe ma senza favoritismi: zero competizione e la certezza di essere amate allo stesso modo.",
+      "topics": [
+        "genitori",
+        "Ferragni",
+        "severi",
+        "permissivi",
+        "mamma",
+        "papà",
+        "zero",
+        "competizione",
+        "rivalità",
+        "figlie",
+        "preferite"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "11:39",
+      "end": "12:31",
+      "name": "Il lavaggio del cervello della mamma",
+      "category": "clip",
+      "summary": "La mamma ripeteva ogni giorno che avrebbero potuto fare qualsiasi cosa: un «lavaggio del cervello» che ha dato sicurezza ma anche paranoia.",
+      "topics": [
+        "mamma",
+        "Ferragni",
+        "canzone",
+        "nanna",
+        "lavaggio",
+        "del",
+        "cervello",
+        "sicurezza",
+        "grandi",
+        "cose",
+        "premio",
+        "Nobel"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "13:05",
+      "end": "13:44",
+      "name": "I traumi prima dei cinque anni",
+      "category": "clip",
+      "summary": "Il terapista le ha spiegato che i traumi peggiori sono quelli vissuti prima dei 5 anni: un'infanzia serena rende più facile affrontare il resto.",
+      "topics": [
+        "traumi",
+        "infantili",
+        "cinque",
+        "anni",
+        "terapista",
+        "infanzia",
+        "serena",
+        "sicurezza",
+        "bambini"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "16:31",
+      "end": "17:17",
+      "name": "Figlia di, sorella di, moglie di",
+      "category": "clip",
+      "summary": "Essere «figlia di, sorella di, moglie di» porta vantaggi ma anche oneri: Chiara lo definisce oneri e onori.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "figlia",
+        "di",
+        "sorella",
+        "di",
+        "moglie",
+        "di",
+        "oneri",
+        "onori",
+        "vantaggi",
+        "difficoltà"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "17:31",
+      "end": "18:23",
+      "name": "Le sorelle maggiori",
+      "category": "clip",
+      "summary": "Nel periodo di difficoltà Chiara dice che Francesca e Valentina sono diventate le sorelle maggiori, dandole la forza per rialzarsi.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "anno",
+        "difficoltà",
+        "sorelle",
+        "maggiori",
+        "forza",
+        "famiglia",
+        "supporto"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "36:44",
+      "end": "37:41",
+      "name": "Le donne forti spaventano gli uomini",
+      "category": "clip",
+      "summary": "Tutte si considerano donne forti: secondo loro gli uomini le vogliono indipendenti, ma poi pochissimi non si sentono minacciati e cercano di renderle più piccole.",
+      "topics": [
+        "donne",
+        "forti",
+        "indipendenti",
+        "uomini",
+        "ego",
+        "minacciati",
+        "renderti",
+        "più",
+        "piccola",
+        "relazioni"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "37:41",
+      "end": "38:29",
+      "name": "Relazioni tossiche e uomini sicuri",
+      "category": "clip",
+      "summary": "Ammettendo di aver accettato relazioni tossiche, Chiara racconta di aver scelto un uomo non intimorito dalla sua forza.",
+      "topics": [
+        "relazioni",
+        "tossiche",
+        "uomini",
+        "sicuri",
+        "rispetto",
+        "successo",
+        "fidanzata",
+        "gelosia"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "39:35",
+      "end": "40:27",
+      "name": "Pochissimi uomini reggono il successo",
+      "category": "clip",
+      "summary": "Molti uomini capiscono razionalmente il successo delle partner, ma pochissimi riescono a viverlo bene.",
+      "topics": [
+        "partner",
+        "gelosi",
+        "successo",
+        "fidanzata",
+        "coppie",
+        "amiche",
+        "donne",
+        "carriera",
+        "uomini",
+        "razionale"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "43:26",
+      "end": "44:03",
+      "name": "Siete la mia più grande ispirazione",
+      "category": "clip",
+      "summary": "Nel momento di cuore aperto Chiara dice alle sorelle che sono la sua più grande ispirazione, tra lacrime e ironia.",
+      "topics": [
+        "sorelle",
+        "ispirazione",
+        "cuore",
+        "aperto",
+        "piangere",
+        "cuore",
+        "di",
+        "ghiaccio",
+        "Elsa"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "44:13",
+      "end": "45:10",
+      "name": "L'anno più merda, la famiglia come faro",
+      "category": "clip",
+      "summary": "Racconta l'anno più difficile: senza la mamma e le sorelle non sarebbe riuscita a uscirne, sono state il suo faro.",
+      "topics": [
+        "anno",
+        "difficile",
+        "famiglia",
+        "mamma",
+        "supporto",
+        "faro",
+        "luce",
+        "speranza",
+        "ripartenza"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "45:39",
+      "end": "46:11",
+      "name": "Vi ho dato per scontato",
+      "category": "clip",
+      "summary": "Francesca ammette di aver dato per scontato il rapporto con le sorelle e il loro supporto, capendolo solo crescendo.",
+      "topics": [
+        "Francesca",
+        "Ferragni",
+        "rapporto",
+        "sorelle",
+        "supporto",
+        "dato",
+        "per",
+        "scontato",
+        "crescita"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "49:44",
+      "end": "50:35",
+      "name": "Boys don't cry",
+      "category": "clip",
+      "summary": "Secondo loro gli uomini dovrebbero piangere di più: mostrare le emozioni non è debolezza, è la cosa più sexy.",
+      "topics": [
+        "boys",
+        "don't",
+        "cry",
+        "piangere",
+        "emozioni",
+        "mascolinità",
+        "debolezza",
+        "sexy",
+        "uomini"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "52:54",
+      "end": "53:42",
+      "name": "Non bisogna essere Wonder Woman",
+      "category": "clip",
+      "summary": "Chiara sta imparando che non bisogna essere sempre Wonder Woman: ci sono giorni no, e l'importante è sopravvivere.",
+      "topics": [
+        "Wonder",
+        "Woman",
+        "perfezionismo",
+        "mamma",
+        "sopravvivere",
+        "giorni",
+        "no",
+        "accettazione"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "0:22",
+      "end": "0:37",
+      "name": "Hook — Parliamo di fragilità",
+      "category": "hook",
+      "summary": "«Voglio affrontare il tema delle fragilità».",
+      "topics": [
+        "fragilità",
+        "podcast",
+        "Storie",
+        "Oltre",
+        "le",
+        "Stories"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "4:42",
+      "end": "4:56",
+      "name": "Hook — Mi sentivo un'outsider",
+      "category": "hook",
+      "summary": "L'adolescenza da outsider e la spinta verso i social.",
+      "topics": [
+        "adolescenza",
+        "outsider",
+        "gruppo",
+        "social"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "10:19",
+      "end": "10:32",
+      "name": "Hook — Zero competizione",
+      "category": "hook",
+      "summary": "«Fra di noi zero competizione, zero rivalità».",
+      "topics": [
+        "sorelle",
+        "competizione",
+        "rivalità",
+        "genitori"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "11:55",
+      "end": "12:09",
+      "name": "Hook — Mi ha fatto sentire capace",
+      "category": "hook",
+      "summary": "La mamma le ha fatto sentire di poter fare qualsiasi cosa.",
+      "topics": [
+        "mamma",
+        "sicurezza",
+        "capace",
+        "qualsiasi",
+        "cosa"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "15:55",
+      "end": "16:10",
+      "name": "Hook — Il desiderio di essere vista",
+      "category": "hook",
+      "summary": "«Avevo tantissimo questo desiderio di essere vista».",
+      "topics": [
+        "desiderio",
+        "essere",
+        "vista",
+        "identità",
+        "adolescenza"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "16:31",
+      "end": "16:46",
+      "name": "Hook — Oneri e onori",
+      "category": "hook",
+      "summary": "Essere la figlia, la sorella, la moglie di qualcuno: oneri e onori.",
+      "topics": [
+        "figlia",
+        "di",
+        "sorella",
+        "di",
+        "moglie",
+        "di",
+        "oneri",
+        "onori"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "36:44",
+      "end": "36:58",
+      "name": "Hook — Le donne forti spaventano",
+      "category": "hook",
+      "summary": "«Questa cosa spaventa gli uomini?».",
+      "topics": [
+        "donne",
+        "forti",
+        "spaventano",
+        "uomini"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "37:03",
+      "end": "37:18",
+      "name": "Hook — Pochi uomini non si sentono minacciati",
+      "category": "hook",
+      "summary": "Pochi uomini non si sentono minacciati da una donna forte.",
+      "topics": [
+        "uomini",
+        "minacciati",
+        "ego",
+        "renderti",
+        "più",
+        "piccola"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "43:26",
+      "end": "43:41",
+      "name": "Hook — La mia più grande ispirazione",
+      "category": "hook",
+      "summary": "Chiara alle sorelle: «Siete la mia più grande ispirazione».",
+      "topics": [
+        "sorelle",
+        "ispirazione",
+        "cuore",
+        "aperto"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "44:19",
+      "end": "44:33",
+      "name": "Hook — La merda più merda assoluta",
+      "category": "hook",
+      "summary": "L'anno più duro e il supporto della famiglia.",
+      "topics": [
+        "anno",
+        "difficile",
+        "merda",
+        "supporto",
+        "famiglia"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "49:44",
+      "end": "49:58",
+      "name": "Hook — Boys don't cry",
+      "category": "hook",
+      "summary": "Gli uomini dovrebbero piangere di più.",
+      "topics": [
+        "boys",
+        "don't",
+        "cry",
+        "piangere",
+        "emozioni"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "52:54",
+      "end": "53:09",
+      "name": "Hook — Wonder Woman",
+      "category": "hook",
+      "summary": "Non bisogna essere sempre Wonder Woman.",
+      "topics": [
+        "Wonder",
+        "Woman",
+        "perfezionismo",
+        "non",
+        "sempre",
+        "al",
+        "massimo"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "5:18",
+      "end": "5:40",
+      "name": "Microclip — Le cose che ti fanno soffrire",
+      "category": "clip",
+      "summary": "«Le cose che ti servono più nella vita sono quelle che ti fanno soffrire».",
+      "topics": [
+        "soffrire",
+        "crescita",
+        "cose",
+        "necessarie",
+        "consapevolezza"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "9:55",
+      "end": "10:19",
+      "name": "Microclip — La mamma super severa",
+      "category": "clip",
+      "summary": "La mamma era severissima, ma le ha insegnato le cose più importanti.",
+      "topics": [
+        "mamma",
+        "severa",
+        "insegnamenti",
+        "importanti",
+        "figlia"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "16:23",
+      "end": "16:31",
+      "name": "Microclip — Se fossimo nati da genitori differenti",
+      "category": "clip",
+      "summary": "«Chissà se sarebbe mai successa se fossimo nati da genitori differenti».",
+      "topics": [
+        "genitori",
+        "differenti",
+        "destino",
+        "identità"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "38:04",
+      "end": "38:13",
+      "name": "Microclip — Non era intimorita dalla forza",
+      "category": "clip",
+      "summary": "Ha scelto un uomo che non era intimorito dalla sua forza.",
+      "topics": [
+        "uomo",
+        "non",
+        "intimorito",
+        "forza",
+        "successo"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "44:03",
+      "end": "44:13",
+      "name": "Microclip — Cuore di ghiaccio",
+      "category": "clip",
+      "summary": "«Io ho il cuore di ghiaccio. Elsa».",
+      "topics": [
+        "cuore",
+        "ghiaccio",
+        "Elsa",
+        "ironia",
+        "sorelle"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "45:30",
+      "end": "45:39",
+      "name": "Microclip — La t-shirt rubata",
+      "category": "clip",
+      "summary": "«Vi ho rubato quella t-shirt. Nel 2009. E quell'orologio che non trovi».",
+      "topics": [
+        "t-shirt",
+        "rubata",
+        "orologio",
+        "2009",
+        "sorelle"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "50:47",
+      "end": "50:57",
+      "name": "Microclip — A volte non piacersi è ok",
+      "category": "clip",
+      "summary": "«A volte non piacersi è ok».",
+      "topics": [
+        "non",
+        "piacersi",
+        "accettazione"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "53:00",
+      "end": "53:14",
+      "name": "Microclip — Non tutti i giorni al massimo",
+      "category": "clip",
+      "summary": "«Non si può essere tutti i giorni al massimo: bisogna sopravvivere».",
+      "topics": [
+        "non",
+        "tutti",
+        "i",
+        "giorni",
+        "massimo",
+        "sopravvivere"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    },
+    {
+      "start": "12:36",
+      "end": "12:56",
+      "name": "Microclip — Tu farai grandi cose",
+      "category": "clip",
+      "summary": "«Tu farai grandi cose quando sarai grande»: uno stimolo che però generava anche paranoia.",
+      "topics": [
+        "mamma",
+        "grandi",
+        "cose",
+        "premio",
+        "Nobel",
+        "paranoia",
+        "aspettative"
+      ],
+      "source_title": "(S1:EP3) Chiara Ferragni e Francesca Ferragni: essere fragili è ok! | Storie Oltre Le Stories",
+      "source_channel": "Valentina Ferragni"
+    }
+  ],
+  "destination": {
+    "folder_id": "1RdI5-zd9KDVsGaiKPfKBRwDAVPAqML0q",
+    "create_subfolder": false
+  }
+}

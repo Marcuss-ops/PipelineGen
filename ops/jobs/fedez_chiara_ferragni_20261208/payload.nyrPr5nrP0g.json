@@ -1,0 +1,127 @@
+{
+  "url": "https://www.youtube.com/watch?v=nyrPr5nrP0g",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "strategy": "verify",
+  "segments": [
+    {
+      "start": "00:16",
+      "end": "00:38",
+      "name": "Tutto parte da quel Sanremo",
+      "category": "clip",
+      "summary": "Il racconto parte dal Sanremo 2023 e dal vestito con le parole «Pensati libera»: un messaggio per tutte, ma prima di tutto per lei che non si sentiva libera.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "Sanremo",
+        "2023",
+        "vestito",
+        "Pensati",
+        "libera",
+        "catene"
+      ],
+      "source_title": "Da Fedez a Josè: Chiara Ferragni racconta la sua nuova vita - La volta buona 24/11/2026",
+      "source_channel": "Rai"
+    },
+    {
+      "start": "00:38",
+      "end": "00:51",
+      "name": "La relazione con Fedez era in crisi",
+      "category": "clip",
+      "summary": "Il rapporto con Fedez mostrava i suoi limiti e la relazione era sempre più in crisi, fino a una telefonata che Chiara non avrebbe mai dimenticato.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "Fedez",
+        "crisi",
+        "relazione",
+        "telefonata",
+        "indimenticabile"
+      ],
+      "source_title": "Da Fedez a Josè: Chiara Ferragni racconta la sua nuova vita - La volta buona 24/11/2026",
+      "source_channel": "Rai"
+    },
+    {
+      "start": "00:52",
+      "end": "01:03",
+      "name": "19 dicembre 2024: la confessione del tradimento",
+      "category": "clip",
+      "summary": "È il 19 dicembre 2024 quando Federico la chiama per confessarle il tradimento con Angelica Montini.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "Fedez",
+        "tradimento",
+        "Angelica",
+        "Montini",
+        "19",
+        "dicembre",
+        "2024"
+      ],
+      "source_title": "Da Fedez a Josè: Chiara Ferragni racconta la sua nuova vita - La volta buona 24/11/2026",
+      "source_channel": "Rai"
+    },
+    {
+      "start": "01:04",
+      "end": "01:21",
+      "name": "Lo vedo come un capitolo chiuso",
+      "category": "clip",
+      "summary": "Oggi Chiara riesce a guardare il matrimonio naufragato con serenità, come un capitolo chiuso senza astio, da cui sono nati Leone e Vittoria.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "matrimonio",
+        "capitolo",
+        "chiuso",
+        "serenità",
+        "Leone",
+        "Vittoria"
+      ],
+      "source_title": "Da Fedez a Josè: Chiara Ferragni racconta la sua nuova vita - La volta buona 24/11/2026",
+      "source_channel": "Rai"
+    },
+    {
+      "start": "01:25",
+      "end": "01:41",
+      "name": "Mia mamma è stata la mia forza",
+      "category": "clip",
+      "summary": "Racconta che la madre è stata la sua forza e la sua corazza: non l'ha mai lasciata sola, nemmeno agli appuntamenti dagli avvocati.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "madre",
+        "forza",
+        "corazza",
+        "avvocati",
+        "bambini"
+      ],
+      "source_title": "Da Fedez a Josè: Chiara Ferragni racconta la sua nuova vita - La volta buona 24/11/2026",
+      "source_channel": "Rai"
+    },
+    {
+      "start": "01:48",
+      "end": "02:06",
+      "name": "Il viaggio in Colombia e Josè",
+      "category": "clip",
+      "summary": "Spiega di essersi attaccata al viaggio in Colombia della sorella, dove ha conosciuto Josè: quella solarità è lo spirito da cui vuole ripartire.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "Colombia",
+        "sorella",
+        "Josè",
+        "Hernandez",
+        "ripartire"
+      ],
+      "source_title": "Da Fedez a Josè: Chiara Ferragni racconta la sua nuova vita - La volta buona 24/11/2026",
+      "source_channel": "Rai"
+    }
+  ],
+  "destination": {
+    "folder_id": "1RdI5-zd9KDVsGaiKPfKBRwDAVPAqML0q",
+    "create_subfolder": false
+  }
+}

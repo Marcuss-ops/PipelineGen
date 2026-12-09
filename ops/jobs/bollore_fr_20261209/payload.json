@@ -1,0 +1,420 @@
+{
+  "version": 2,
+  "preset": "custom",
+  "final_job": true,
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "bollore-fr-20261209",
+      "project": "produzioni-20261209",
+      "title": "Vincent Bolloré arrêté, Adieu pour toujours !",
+      "language": "fr",
+      "source": {
+        "type": "text",
+        "topic": "Vincent Bolloré face à la justice : le procès des ports africains (Togo, Guinée), du 7 au 17 décembre 2026",
+        "source_text": "Cinq blocs narratifs en ordre chronologique sur Vincent Bolloré et le procès des ports africains : l'ascension de l'industriel breton, les ports de Lomé et de Conakry, l'enquête ouverte en 2012 et le renvoi de 2026, le procès du 7 au 17 décembre 2026, puis les enjeux du verdict et l'après-procès.",
+        "cache": {},
+        "research": {}
+      },
+      "style": "Ouvre avec cinq extraits d'archive avec audio original. Poursuis avec cinq scènes chronologiques en français, chacune entre 700 et 900 mots, et termine par un épilogue intégré à la cinquième scène (cinq blocs narratifs au total). Utilise uniquement les faits du source_text de chaque scène : aucun nom, date, lieu, chiffre ou citation inventés. Ne décris pas les clips d'archive. Rappelle la présomption d'innocence de Vincent Bolloré. Le titre est accrocheur : le script doit rétablir les faits avec précision, notamment que Vincent Bolloré n'a pas été arrêté, qu'il comparaît libre, et que l'homme qui l'a giflé a été placé en garde à vue. Garde les overlays éditoriaux lisibles, jusqu'à 15 par scène. En fin de chaque scène, insère deux clips originaux pertinents de 5 secondes, comme dans le plan média.",
+      "script_params": {
+        "target_words": 4200,
+        "min_words": 3600,
+        "min_duration_ms": 1200000,
+        "max_duration_ms": 1800000,
+        "segments": [
+          {
+            "id": "scene-1-ascension",
+            "kind": "narration",
+            "topic": "L'ascension de Vincent Bolloré, de l'industrie papetière bretonne à l'empire logistique et médiatique.",
+            "source_text": "Vincent Bolloré est né le 1er avril 1952 à Boulogne-Billancourt, dans une famille d'industriels bretons. Le groupe familial, fondé au XIXe siècle dans le papier, s'est développé à Ergué-Gabéric, dans le Finistère. Après des études à l'université Paris-X Nanterre et à la faculté de droit, il prend la direction de l'entreprise familiale dans les années 1980. Il transforme progressivement le groupe papetier en un ensemble industriel et logistique. Dans les années 1990 et 2000, le groupe Bolloré se déploie en Afrique, notamment dans le transport maritime, la logistique portuaire et le négoce de matières premières. Il obtient la concession du terminal à conteneurs du port de Lomé, au Togo, en 2001. Le port de Lomé devient un hub régional majeur pour le transbordement vers l'Afrique de l'Ouest et du Centre. Le groupe gère également des activités portuaires à Conakry, en Guinée. Cette implantation africaine fait de Vincent Bolloré un acteur économique de premier plan sur le continent. En parallèle, il diversifie ses activités en France : il prend le contrôle de la compagnie maritime Delmas, du groupe de communication Havas, puis du groupe Canal+ et de plusieurs médias. Il devient l'une des figures les plus influentes du capitalisme français. Sa fortune est estimée à plusieurs milliards d'euros. Il est aussi connu pour ses convictions conservatrices et son soutien à des médias de droite. Le procès qui s'ouvre en décembre 2026 ne porte pas sur l'ensemble de cette carrière, mais sur une période précise : les années 2009-2011, lorsque le groupe Bolloré cherche à consolider ses concessions portuaires en Afrique de l'Ouest. Selon l'accusation, des prestations de communication auraient été fournies à bas coût aux campagnes présidentielles de Faure Gnassingbé au Togo et d'Alpha Condé en Guinée, en échange de la prolongation ou de l'obtention de contrats portuaires. Vincent Bolloré conteste ces accusations. Il comparaît libre devant le tribunal correctionnel de Paris, du 7 au 17 décembre 2026. Il est présumé innocent jusqu'à la décision définitive. Le procès est l'aboutissement d'une enquête ouverte en juillet 2012, soit quatorze ans plus tôt. Entre-temps, le groupe Bolloré a vendu une partie de ses activités logistiques africaines au groupe MSC, en 2022. Vincent Bolloré, lui, a consolidé son empire médiatique, avec Canal+, CNews, Europe 1, le Journal du Dimanche et le groupe Hachette. Le procès des ports africains est donc aussi le procès d'une époque : celle où un industriel français pouvait négocier directement avec des chefs d'État africains pour obtenir des concessions stratégiques. La justice devra déterminer si ces négociations ont franchi la ligne rouge de la corruption. Le tribunal examinera les contrats, les flux financiers, les courriels et les témoignages. Les débats doivent durer jusqu'au 17 décembre. Le verdict sera mis en délibéré. Vincent Bolloré encourt jusqu'à dix ans d'emprisonnement et une amende de 150 000 euros. Deux anciens dirigeants du groupe comparaissent à ses côtés. La défense conteste la régularité de la procédure et plaide la nullité. Les parties civiles réclament la reconnaissance de leur préjudice. Le procès s'annonce comme l'un des plus suivis de l'année 2026."
+          },
+          {
+            "id": "scene-2-ports",
+            "kind": "narration",
+            "topic": "Les ports de Lomé et de Conakry, les campagnes de 2010 et les soupçons de corruption.",
+            "source_text": "L'affaire dite des ports africains repose sur un mécanisme simple en apparence. Le groupe Bolloré, via sa filiale de communication Euro RSCG, devenue Havas, aurait fourni des prestations à prix réduit aux campagnes présidentielles de Faure Gnassingbé au Togo et d'Alpha Condé en Guinée, en 2010. En échange, le groupe aurait obtenu la prolongation de la concession du port de Lomé, qu'il détenait depuis 2001, et des avantages pour le port de Conakry. Selon l'accusation, les prestations pour la campagne togolaise s'élèvent à environ 400 000 euros. Elles auraient été facturées à un tarif inférieur au prix du marché, ce qui constitue, selon les enquêteurs, un avantage indu au profit du candidat. La campagne de Faure Gnassingbé, candidat à sa réélection en 2010, était confrontée à une opposition divisée et à une situation politique tendue. Le groupe Bolloré, déjà très implanté en Afrique de l'Ouest, souhaitait sécuriser sa position. La concession du port de Lomé était stratégique : elle permettait de contrôler une partie du trafic de conteneurs entre l'Europe, l'Asie et l'Afrique de l'Ouest. Le port de Lomé est devenu, au fil des années, le principal hub de transbordement de la région. Selon l'accusation, la prolongation de la concession aurait été obtenue grâce à ces prestations de communication. En Guinée, le mécanisme serait comparable : le groupe aurait soutenu la campagne d'Alpha Condé, élu président en 2010, en échange d'avantages pour le port de Conakry. La justice soupçonne des prestations de communication à prix réduit et des avantages accordés aux campagnes. La défense affirme que les contrats étaient légitimes, facturés à leur juste valeur et conclus dans le cadre normal des affaires. Elle conteste l'existence d'un pacte de corruption. Les enquêteurs s'appuient sur des documents saisis, des témoignages et des échanges internes. L'enquête a été ouverte en juillet 2012, après des révélations de presse et une plainte d'une organisation anticorruption. Elle a connu de multiples rebondissements : perquisitions, mises en examen, recours, expertises. En mars 2026, le juge d'instruction a signé une ordonnance de renvoi devant le tribunal correctionnel de Paris. Vincent Bolloré est renvoyé pour corruption d'agent public étranger au Togo et complicité d'abus de confiance au Togo et en Guinée. Deux anciens dirigeants du groupe sont renvoyés pour les mêmes faits. Les faits remontent à 2009-2011. La justice devra déterminer si les prestations de communication constituaient une contrepartie illicite ou un simple contrat commercial. Elle devra aussi vérifier si Vincent Bolloré était personnellement informé et impliqué. La défense souligne qu'il n'existe aucune preuve d'un accord secret. Les parties civiles réclament la reconnaissance de leur préjudice. Le procès devra trancher ces questions. Il s'ouvre le 7 décembre 2026, plus de dix ans après l'ouverture de l'information judiciaire. Vincent Bolloré est présumé innocent. Le tribunal correctionnel de Paris examinera les faits pendant dix jours, jusqu'au 17 décembre."
+          },
+          {
+            "id": "scene-3-enquete",
+            "kind": "narration",
+            "topic": "L'enquête ouverte en 2012, les rebondissements, le renvoi de mars 2026 et l'échec du plaider-coupable.",
+            "source_text": "L'enquête sur les ports africains a commencé en juillet 2012. Elle a été ouverte par le parquet de Paris après des révélations de presse et une plainte de l'association anticorruption Sherpa. Les investigations ont été confiées à des juges d'instruction. Elles ont donné lieu à des perquisitions au siège du groupe Bolloré, à des auditions et à des commissions rogatoires internationales. Vincent Bolloré a été mis en examen. Deux anciens dirigeants du groupe l'ont été également. L'affaire a connu de multiples rebondissements. La défense a contesté la compétence des juges français, arguant que les faits s'étaient déroulés à l'étranger. Elle a également soulevé des nullités de procédure. Les recours ont allongé la durée de l'instruction. En 2022, le groupe Bolloré a vendu sa filiale de logistique africaine à MSC, mettant fin à une partie de son implantation portuaire. En mars 2026, après plus de dix ans d'enquête, le juge d'instruction a rendu son ordonnance de renvoi. Vincent Bolloré et deux anciens cadres sont renvoyés devant le tribunal correctionnel de Paris. Les chefs d'accusation sont la corruption d'agent public étranger au Togo et la complicité d'abus de confiance au Togo et en Guinée. Une procédure de plaider-coupable a été tentée. Elle aurait permis d'éviter un procès public en échange d'une reconnaissance de culpabilité et d'une peine négociée. Mais les négociations ont échoué, et l'affaire est allée devant le tribunal. Le procès s'est ouvert le lundi 7 décembre 2026, au tribunal correctionnel de Paris. La première journée a été marquée par un incident. À son arrivée, Vincent Bolloré a été giflé par Michel Bosio, le président d'Africarail, un homme d'affaires en conflit avec lui depuis des années. Michel Bosio lui a lancé : « Vous êtes un voleur, vous avez volé Michel Rocard. » Il a été immédiatement interpellé par les policiers et placé en garde à vue pour violence avec préméditation. Le parquet de Paris a confirmé la mesure. L'audience a commencé une heure plus tard. La présidente du tribunal a regretté « le démarrage un peu mouvementé » du procès. L'avocate de Vincent Bolloré, Me Céline Astolfe, a déclaré : « Nous tous ici, gens de justice, nous regrettons qu'un justiciable puisse ne pas être en sécurité dans une enceinte judiciaire. » La défense a ensuite plaidé la nullité de la procédure. Elle conteste la régularité de la procédure. Les parties civiles ont également pris la parole. Le procès doit durer jusqu'au 17 décembre. Les débats porteront sur les contrats de communication, les flux financiers et le rôle personnel de Vincent Bolloré. Le tribunal entendra les parties et les témoins. Le verdict sera mis en délibéré. Vincent Bolloré est présumé innocent. Il comparaît libre. Contrairement à ce que suggère le titre de ce reportage, il n'a pas été arrêté. C'est l'homme qui l'a giflé qui a été placé en garde à vue. Le procès, lui, continue."
+          },
+          {
+            "id": "scene-4-proces",
+            "kind": "narration",
+            "topic": "Le procès du 7 au 17 décembre 2026 : les charges, la défense, la gifle et les parties civiles.",
+            "source_text": "Le procès de Vincent Bolloré s'ouvre dans un contexte particulier. À 74 ans, l'industriel comparaît pour corruption d'agent public étranger au Togo et complicité d'abus de confiance au Togo et en Guinée. Les faits remontent aux années 2009-2011. Ils concernent les campagnes présidentielles de Faure Gnassingbé au Togo et d'Alpha Condé en Guinée. Selon l'accusation, le groupe Bolloré a financé ces campagnes par des prestations de communication à prix réduit, en échange de la prolongation de la concession du port de Lomé et d'avantages pour le port de Conakry. La défense conteste l'existence d'un pacte de corruption. Elle affirme que les contrats étaient légitimes et que les prestations ont été facturées normalement. Elle plaide la nullité de la procédure. Les parties civiles, dont l'association Sherpa, réclament la reconnaissance de leur préjudice. Le tribunal correctionnel de Paris est composé de trois magistrats. La présidente dirigera les débats. Le ministère public représentera l'accusation. Les avocats de Vincent Bolloré et des deux anciens dirigeants plaideront la relaxe. Les peines encourues sont celles prévues par la loi au moment des faits : jusqu'à dix ans d'emprisonnement et une amende de 150 000 euros. La défense conteste la régularité de la procédure et la compétence de la justice française. La justice française s'est déclarée compétente pour juger des faits commis à l'étranger. Les débats porteront sur les contrats, les flux financiers et les témoignages. Les juges devront déterminer si Vincent Bolloré était personnellement informé des conditions des contrats. Ils devront aussi évaluer le rôle des deux anciens dirigeants. L'affaire est l'une des plus importantes affaires de corruption impliquant un industriel français. Elle intervient dans un contexte de défiance envers les élites. Vincent Bolloré est un patron de médias influent, propriétaire de Canal+, CNews, Europe 1, du Journal du Dimanche et du groupe Hachette. Son influence politique est régulièrement critiquée. Le procès est suivi par de nombreux journalistes. Michel Bosio, l'homme qui a giflé Vincent Bolloré, a été placé en garde à vue. Il devra répondre de violence avec préméditation. La défense de Vincent Bolloré a condamné l'agression. Le procès se poursuit jusqu'au 17 décembre. Le verdict sera rendu ultérieurement. Vincent Bolloré encourt une peine de prison, mais aussi une amende et une éventuelle inscription au casier judiciaire. Une condamnation pourrait avoir des conséquences sur son rôle dans ses entreprises. Elle pourrait aussi fragiliser son empire médiatique. La défense espère une relaxe. Les parties civiles espèrent une condamnation. Le tribunal devra trancher. Vincent Bolloré est présumé innocent jusqu'à la décision définitive. Le procès des ports africains est donc un moment clé pour la justice française et pour l'avenir de l'un de ses industriels les plus puissants."
+          },
+          {
+            "id": "scene-5-verdict",
+            "kind": "narration",
+            "topic": "Les enjeux du verdict, les peines encourues, l'après-procès et l'empire médiatique de Bolloré.",
+            "source_text": "Le procès des ports africains doit s'achever le 17 décembre 2026. Le tribunal correctionnel de Paris entendra les dernières plaidoiries, puis mettra l'affaire en délibéré. Le verdict sera rendu ultérieurement. Vincent Bolloré encourt jusqu'à dix ans d'emprisonnement et une amende de 150 000 euros. Il peut être relaxé, condamné à une peine de prison avec sursis, à une amende, ou à une peine ferme. Une condamnation pourrait avoir des conséquences sur son rôle dans ses entreprises. Elle pourrait aussi fragiliser son empire médiatique. Vincent Bolloré est âgé de 74 ans. S'il est condamné, il pourra faire appel. La procédure pourrait donc durer encore plusieurs années. L'affaire des ports africains est l'une des plus longues instructions de la justice française. Elle a duré plus de dix ans. Elle a connu des rebondissements, des recours et des tensions. Elle a aussi révélé les liens entre les milieux d'affaires français et les dirigeants africains. Le procès a été marqué par la gifle reçue par Vincent Bolloré le premier jour. L'incident a dominé les médias. Il a rappelé la tension qui entoure l'industriel. Michel Bosio, l'auteur de la gifle, a été placé en garde à vue. Il avait travaillé avec Michel Rocard sur un projet de ligne ferroviaire en Afrique de l'Ouest. Le procès a aussi été marqué par les plaidoiries de la défense, qui conteste la procédure. Les parties civiles demandent réparation. Le tribunal devra dire si les prestations de communication constituaient une corruption ou un contrat commercial. La décision sera suivie par les médias, les milieux d'affaires et les organisations anticorruption. Vincent Bolloré est présumé innocent. Le titre de ce reportage, « Vincent Bolloré arrêté, Adieu pour toujours ! », est volontairement provocateur. Il ne correspond pas à la réalité judiciaire : Vincent Bolloré n'a pas été arrêté. Il comparaît libre. C'est l'homme qui l'a giflé qui a été placé en garde à vue. Le procès, lui, est bien réel. Il pourrait marquer un tournant dans la carrière de l'industriel. Il pourrait aussi renforcer la lutte contre la corruption internationale. La France a été critiquée pour la lenteur de ses procédures dans les affaires impliquant des entreprises françaises à l'étranger. Ce procès est donc un test pour la justice française. Le verdict dira si les juges considèrent que les contrats de communication étaient légitimes ou s'ils constituaient une contrepartie illicite. Il dira aussi si Vincent Bolloré était personnellement responsable. L'industriel, lui, continue de diriger son empire. Il a cédé une partie de ses activités logistiques africaines à MSC en 2022. Il reste un acteur majeur des médias et de l'édition. Son influence ne disparaîtra pas avec le verdict. Mais le procès des ports africains restera comme un moment où il a dû s'expliquer devant la justice. Adieu pour toujours ? Peut-être pas. Mais un chapitre de sa carrière s'achève. Le tribunal correctionnel de Paris rendra sa décision. Vincent Bolloré est présumé innocent jusqu'à la décision définitive."
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "artlist": "disabled",
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled"
+        },
+        "intro": {
+          "mode": "manual",
+          "clips": [
+            {
+              "asset_id": "yt_81x4UvoqXZ0_0_29_v1",
+              "duration_ms": 5000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "yt_81x4UvoqXZ0_6_16_v1",
+              "duration_ms": 5000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "yt_J0S1MLYtJCU_0_40_v1",
+              "duration_ms": 5000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "yt_J0S1MLYtJCU_48_62_v1",
+              "duration_ms": 5000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "yt_J0S1MLYtJCU_82_100_v1",
+              "duration_ms": 5000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 4
+            }
+          ],
+          "target_duration_ms": 25000,
+          "max_clips": 5,
+          "goal": "Cinq extraits des clips Bolloré déjà indexés : le tribunal, l agression, la colère, les ports et la vente de l empire."
+        },
+        "post_segments": [
+          {
+            "segment_id": "scene-1-ascension",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "18DlZT8Y9HG8eofZT5P_EjHriK1CKulcu",
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "1bliIPULwM7tTMol6bsRrLrOLm8F-Uwqu",
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "scene-2-ports",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1db-O2zZWAi16UNN6BprgEDuctAWLkIvs",
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "19U_VnqxBg6BIlsyta7DAyI4pcHIEwSfR",
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "scene-3-enquete",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1hFOKYTVVndL3EGa_UoLqndbJg_jylEjQ",
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "1gbK13llV-iMss0HNN1GbX_1VagZnZhct",
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "scene-4-proces",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1JYowqWBjhuz1ER1uR5oZMcUAbazqB-Bv",
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "12iCcuxFBaf394Tw9XzzgpcC67-O4nVo3",
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "scene-5-verdict",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1C_AipXjz8s_klRCT8fiwl1hh6zaL6xCd",
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "15HY7dPNOGJocq6be8owzlsAgEGB1PKrp",
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 30,
+          "max_image_queries_per_segment": 0,
+          "image_search_mode": "automatic"
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      },
+      "output": {
+        "delivery": {},
+        "render": {
+          "enabled": true,
+          "background": {
+            "mode": "asset",
+            "asset_id": "drive-background-vecchie-celebrity"
+          },
+          "watermark": {
+            "enabled": true,
+            "text": "Gossipando",
+            "position": "top_right",
+            "opacity": 0.82,
+            "margin_px": 36,
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "font_size_px": 32,
+              "stroke": {
+                "color": "#101820",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.7,
+                "blur_px": 8,
+                "offset_y": 3
+              }
+            }
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young",
+            "style": {
+              "font": "Poppins",
+              "position": "bottom_center",
+              "color": "#FFFFFF",
+              "font_size_px": 58,
+              "stroke": {
+                "color": "#000000",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.55,
+                "blur_px": 4,
+                "offset_y": 2
+              }
+            }
+          },
+          "source_frame": {
+            "stroke": {
+              "width_px": 3,
+              "color": "#000000"
+            }
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.12
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            },
+            {
+              "type": "noise",
+              "amount": 0.025,
+              "size": 1,
+              "seed": 18,
+              "animated": true
+            }
+          ],
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "color": "#7FA8C8",
+            "opacity": 0.08
+          },
+          "foreground_scale_percent": 85,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "bollore-fr-20261209"
+        },
+        "audio": {},
+        "tts_rate": "1.1x",
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "segment_id": "scene-1-ascension",
+            "asset_id": "drive-background-vecchie-celebrity",
+            "start_ms": 0,
+            "end_ms": 0
+          },
+          {
+            "segment_id": "scene-2-ports",
+            "asset_id": "drive-background-vecchie-celebrity",
+            "start_ms": 0,
+            "end_ms": 0
+          },
+          {
+            "segment_id": "scene-3-enquete",
+            "asset_id": "drive-background-vecchie-celebrity",
+            "start_ms": 0,
+            "end_ms": 0
+          },
+          {
+            "segment_id": "scene-4-proces",
+            "asset_id": "drive-background-vecchie-celebrity",
+            "start_ms": 0,
+            "end_ms": 0
+          },
+          {
+            "segment_id": "scene-5-verdict",
+            "asset_id": "drive-background-vecchie-celebrity",
+            "start_ms": 0,
+            "end_ms": 0
+          }
+        ],
+        "save_to_db": true,
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "languages": [
+          "fr"
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "fr"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm4",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -6,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -12,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "overlay_categories": {
+        "images": "disabled",
+        "maps": "disabled"
+      },
+      "max_map_overlays": 0,
+      "overlay_style": {
+        "shadow": {
+          "enabled": true,
+          "color": "#000000",
+          "opacity": 0.85,
+          "blur": 10,
+          "offset": [
+            0,
+            4
+          ]
+        },
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "font_family": "poppins",
+        "bullet": {
+          "font_family": "poppins"
+        },
+        "glow_size": 0,
+        "stroke_size": 0
+      },
+      "overlay_background": null
+    }
+  ]
+}

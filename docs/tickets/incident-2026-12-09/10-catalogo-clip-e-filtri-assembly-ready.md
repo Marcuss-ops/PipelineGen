@@ -31,6 +31,20 @@
 > ./internal/capabilities/mediasearch ./cmd/velox
 > ./internal/capabilities/script ./internal/app/modules/script` (verdi),
 > `go build ./...`.
+>
+> **Implementazione della folder scope (2026-12-09).** Un unico predicato,
+> `appendMediaFolderScope` (`internal/platform/postgres/media/media_searcher.go`),
+> è compilato sia nella gamba lessicale (`SearchLocal`) sia in quella
+> ANN/hybrid (`compileMediaSearchWhere`): senza di esso un filtro onorato da
+> una sola gamba mescolerebbe clip fuori cartella in una risposta hybrid. La
+> forma ricorsiva risolve il `folder_path` della radice una volta e include i
+> discendenti per prefisso, più sempre i clip della radice stessa. Il contratto
+> HTTP accetta `query` vuota solo quando c'è `filters.folder_id` (o
+> `source_id`), `items` è sempre `[]` e mai `null`, e `total` è il conteggio
+> numerico della pagina. Test: `TestBuildLocalMediaSearchQuery_FolderExact`,
+> `..._FolderRecursive`, `TestCompileMediaSearchWhere_FolderRecursive`,
+> `handler_folder_test.go`, `handler_folder_enumeration_test.go`,
+> `clips_folder_test.go`.
 **Evidenza:**
 la ricerca per ID YouTube di una sottocartella stock ha restituito
 `{"items":null,"total":0}`; la cartella Drive aveva 11 sottocartelle annidate;

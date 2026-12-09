@@ -1,0 +1,181 @@
+{
+  "video_url": "https://www.youtube.com/watch?v=gM_7UnW1YZw",
+  "title": "GARLASCO: CHI C'È DIETRO AL RIS? ERMANNO CAPPA AIUTAMI TU.",
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:00",
+      "end": "00:58",
+      "topic": "L’apertura e la sfida a Ermanno Cappa",
+      "vector_description": "Andrea Tosatto Ermanno Cappa querela diffamazione stalking reputazione Garlasco Genova",
+      "summary": "Tosatto si rivolge direttamente a Ermanno Cappa, menziona la querela e introduce la propria lettura del caso. Annuncia poi la ricostruzione dal 13 agosto 2007.",
+      "category": "clip"
+    },
+    {
+      "clip_id": 2,
+      "start": "01:00",
+      "end": "02:00",
+      "topic": "L’esclusione della Polizia e la riunione a casa Cappa",
+      "vector_description": "13 agosto 2007 Chiara Poggi Garlasco Carabinieri Polizia Cassese San Giuliano riunione casa Ermanno Cappa",
+      "summary": "Tosatto racconta l’arrivo degli investigatori e sostiene che la Polizia fu estromessa. Pone domande sulla riunione che, secondo il suo racconto, si sarebbe svolta a casa di Cappa.",
+      "category": "clip"
+    },
+    {
+      "clip_id": 3,
+      "start": "02:56",
+      "end": "03:56",
+      "topic": "Le affermazioni attribuite a Sempio su Tizzoni e Garofano",
+      "vector_description": "Andrea Sempio intercettazione avvocato Tizzoni Luciano Garofano RIS Garlasco bicicletta pedali",
+      "summary": "Tosatto attribuisce a un’intercettazione di Andrea Sempio l’affermazione che Tizzoni dettasse la linea a Garofano. Collega poi questa versione ai pedali analizzati dal RIS.",
+      "category": "clip"
+    },
+    {
+      "clip_id": 4,
+      "start": "04:31",
+      "end": "05:17",
+      "topic": "L’episodio di Marchetto e l’incontro in casa Sindoca",
+      "vector_description": "maresciallo Marchetto mobbing vessazioni Sindoca avvocato Tizzoni Garlasco falsa testimonianza",
+      "summary": "Tosatto riferisce la propria versione delle difficoltà incontrate dal maresciallo Marchetto e racconta un episodio in casa Sindoca, dove afferma che sarebbe comparso Tizzoni.",
+      "category": "clip"
+    },
+    {
+      "clip_id": 5,
+      "start": "06:30",
+      "end": "07:22",
+      "topic": "Le domande su Feltri e sull’intercettazione familiare",
+      "vector_description": "Vittorio Feltri Alberto Stasi Ermanno Cappa Stefania intercettazione Garlasco",
+      "summary": "Tosatto collega le posizioni pubbliche di Feltri su Stasi alle domande rivolte a Cappa. Inserisce un breve scambio intercettato tra Cappa e la figlia Stefania, senza fornire tutto il contesto.",
+      "category": "clip"
+    },
+    {
+      "clip_id": 6,
+      "start": "07:30",
+      "end": "08:23",
+      "topic": "I tabulati e i richiami alla Cassazione",
+      "vector_description": "Pappalardo tabulati telefonici Stefania Chiara Poggi Cassazione Alberto Stasi revisione Garlasco",
+      "summary": "Tosatto domanda perché Pappalardo avrebbe fotografato i tabulati delle figlie e perché Tizzoni richiami la Cassazione. Presenta i collegamenti come interrogativi.",
+      "category": "clip"
+    },
+    {
+      "clip_id": 7,
+      "start": "08:23",
+      "end": "09:10",
+      "topic": "I quesiti sui rapporti con Banca d’Italia e sugli accessi al RIS",
+      "vector_description": "Ermanno Cappa Banca d’Italia Giuliano Pisapia Luigi Domenico Cerqua Tizzoni Capra RIS Portera 18 19 Garlasco",
+      "summary": "Tosatto formula domande sui rapporti di Cappa e cita nomi e date che associa agli accessi al RIS. Le implicazioni suggerite restano ipotesi del parlante.",
+      "category": "clip"
+    },
+    {
+      "clip_id": 8,
+      "start": "09:25",
+      "end": "10:12",
+      "topic": "La chiusura: appello a chiarire e nuova querela",
+      "vector_description": "Ermanno Cappa Andrea Tosatto querela verità giustizia Garlasco Portera Marino Garofano",
+      "summary": "Nel finale Tosatto invita Cappa a prendere le distanze dalle condotte che gli attribuisce e ad aiutarlo a chiarire la vicenda. Chiude con una frase provocatoria sulla possibilità di un’altra querela.",
+      "category": "clip"
+    }
+  ],
+  "hooks": [
+    {
+      "clip_id": 9,
+      "start": "00:00",
+      "end": "00:14",
+      "topic": "Hook: La reputazione di Cappa dipende da un video?",
+      "vector_description": "Ermanno Cappa Andrea Tosatto querela reputazione Garlasco",
+      "summary": "Apertura diretta: Tosatto contesta a Cappa l’idea che la sua reputazione dipenda dai video pubblicati.",
+      "category": "hook"
+    },
+    {
+      "clip_id": 10,
+      "start": "01:45",
+      "end": "01:59",
+      "topic": "Hook: La riunione a casa Cappa",
+      "vector_description": "San Giuliano riunione casa Ermanno Cappa Garlasco 13 agosto 2007",
+      "summary": "Tosatto definisce anomala la riunione che colloca a casa di Cappa e chiede cosa vi sarebbe stato detto.",
+      "category": "hook"
+    },
+    {
+      "clip_id": 11,
+      "start": "03:26",
+      "end": "03:41",
+      "topic": "Hook: Sempio dice che Tizzoni dettava la linea",
+      "vector_description": "Andrea Sempio intercettazione Tizzoni Garofano RIS Garlasco",
+      "summary": "Tosatto attribuisce a Sempio l’affermazione che Tizzoni dettasse la linea a Garofano.",
+      "category": "hook"
+    },
+    {
+      "clip_id": 12,
+      "start": "04:56",
+      "end": "05:10",
+      "topic": "Hook: Chi spunta da dietro la tenda?",
+      "vector_description": "Marchetto Sindoca casa Tizzoni Garlasco Fantasma Opera",
+      "summary": "Tosatto usa la metafora del Fantasma dell’Opera per introdurre l’episodio che racconta su Marchetto e Tizzoni.",
+      "category": "hook"
+    },
+    {
+      "clip_id": 13,
+      "start": "06:54",
+      "end": "07:09",
+      "topic": "Hook: Cappa voleva che il colpevole fosse Stasi?",
+      "vector_description": "Ermanno Cappa Alberto Stasi Vittorio Feltri Garlasco",
+      "summary": "Tosatto pone a Cappa una domanda provocatoria sul suo interesse per l’identificazione di Stasi come colpevole.",
+      "category": "hook"
+    },
+    {
+      "clip_id": 14,
+      "start": "08:57",
+      "end": "09:12",
+      "topic": "Hook: Tizzoni e Capra al RIS il 18, Portera il 19",
+      "vector_description": "Tizzoni Capra RIS Portera 18 19 Garlasco",
+      "summary": "Tosatto chiede perché Tizzoni e Capra fossero al RIS il giorno prima dell’episodio che attribuisce a Portera.",
+      "category": "hook"
+    }
+  ],
+  "microclips": [
+    {
+      "clip_id": 15,
+      "start": "00:10",
+      "end": "00:24",
+      "topic": "Microclip: «La tua reputazione dipende da me?»",
+      "vector_description": "Ermanno Cappa reputazione querela Garlasco",
+      "summary": "Una domanda breve e tagliente apre il video.",
+      "category": "microclip"
+    },
+    {
+      "clip_id": 16,
+      "start": "01:59",
+      "end": "02:11",
+      "topic": "Microclip: «Che cosa vi siete detti?»",
+      "vector_description": "Ermanno Cappa riunione San Giuliano Garlasco",
+      "summary": "Tosatto chiude la domanda sulla riunione che colloca a casa di Cappa.",
+      "category": "microclip"
+    },
+    {
+      "clip_id": 17,
+      "start": "03:40",
+      "end": "03:48",
+      "topic": "Microclip: I pedali della bicicletta non nera",
+      "vector_description": "RIS pedali bicicletta Garlasco Tizzoni Garofano",
+      "summary": "Tosatto solleva una domanda sui pedali e sulla bicicletta, come parte della propria ricostruzione.",
+      "category": "microclip"
+    },
+    {
+      "clip_id": 18,
+      "start": "04:58",
+      "end": "05:06",
+      "topic": "Microclip: «Il Fantasma dell’Opera»",
+      "vector_description": "Tizzoni Marchetto Sindoca Garlasco",
+      "summary": "La metafora del Fantasma dell’Opera introduce l’episodio narrato da Tosatto.",
+      "category": "microclip"
+    },
+    {
+      "clip_id": 19,
+      "start": "07:13",
+      "end": "07:25",
+      "topic": "Microclip: «Tu non sai cosa ho fatto per te»",
+      "vector_description": "intercettazione Stefania Cappa Garlasco famiglia",
+      "summary": "Breve scambio attribuito a un’intercettazione tra Stefania e il padre; il segmento non chiarisce da solo il contesto.",
+      "category": "microclip"
+    }
+  ]
+}

@@ -256,3 +256,30 @@ File corrotto di controllo: deve fallire PROBE_FAILED (non infrastruttura)
   solo l'arricchimento successivo.
 - **Rollback:** ripristinare il binario worker precedente (SHA annotato) e
   lasciare il Producer aggiornato: artifact-first non peggiora il caso vecchio.
+
+## Aggiornamento 2026-12-09 — probe resistente all'OOM (worker-agent)
+
+Il probe che muore di segnale non descrive l'artifact: nel worker
+(`VeloxEditiingg/RemoteCodex/native/worker-agent-go`) la classificazione
+esisteva già (`PROBE_KILLED` → `Environment()`), ma il primo SIGKILL chiudeva
+comunque la certificazione. Aggiunto un secondo tentativo a basso consumo in
+`internal/publisher/manifest_ffprobe.go`:
+
+- primo tentativo: `-probesize 16M -analyzeduration 5M`;
+- se il verdetto è `PROBE_KILLED`, **un** retry con
+  `-probesize 4M -analyzeduration 1M -threads 1`;
+- se anche il retry muore, si restituisce la classificazione del primo
+  tentativo (`PROBE_KILLED`, infrastruttura, mai `FINAL_OUTPUT_INVALID`).
+
+Test aggiunti (verdi, `go test ./internal/publisher`):
+
+- `TestProbeMediaDetailsRetriesWithLowMemoryAfterKilledProbe` — il primo probe
+  viene ucciso, il retry certifica l'artifact; 2 invocazioni esatte.
+- `TestProbeMediaDetailsKilledProbeRetriesOnceThenReportsEnvironment` — due
+  SIGKILL → `PROBE_KILLED`/`Environment()=true`, sempre 2 tentativi.
+
+**Non ancora attivo in produzione:** il final job che ha fallito gira sul Master
+remoto; il binario `velox-worker-agent` va ricompilato e distribuito là perché
+il retry abbia effetto. Il codice locale compila (`go build ./...`) e i test
+passano. La classificazione lato Producer (`failure_class.go`) già tratta
+`ffprobe exec: signal: killed` come infrastruttura.

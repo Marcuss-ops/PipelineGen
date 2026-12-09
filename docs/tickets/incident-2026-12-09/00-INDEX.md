@@ -24,15 +24,22 @@ runtime/preflight e comportamenti dell'agente che il codice non impediva.
 | 04 | [GOP grid nel compilatore final job](04-gop-grid-compilatore-final-job.md) | **P0** | risolto nel working tree · residuo: replay r4 | job morto dopo voiceover |
 | 05 | [Cache overlay vs Objectstore](05-cache-overlay-objectstore-head.md) | **P0** | risolto nel working tree · residuo: replay con overlay riusati | overlay disattivati per aggirare |
 | 06 | [Preflight falsi verdi (5 classi)](06-preflight-falsi-verdi.md) | P1 | risolto nel working tree (5/5 classi) · residuo: deploy | render completi sprecati |
-| 07 | [Timeout LLM, hang e long-form](07-timeout-llm-e-longform.md) | P1 | risolto nel working tree · residuo: deploy | 10m37s appeso, video da 5:30 |
+| 07 | [Timeout LLM, hang e long-form](07-timeout-llm-e-longform.md) | P1 | **CHIUSO**: idle watchdog, deadline per chiamata, `VELOX_SCRIPT_TOTAL_TIMEOUT`, beat long-form (`auto_beats`) · residuo: deploy | 10m37s appeso, video da 5:30 |
 | 08 | [Release tree, drift, `/ready`, disco](08-release-tree-drift-ready-disco.md) | P1 | risolto nel working tree · residuo: deploy strict + `/ready` | override su ogni comando |
-| 09 | [Drive >512 MB e scope M2M](09-drive-upload-grandi-e-scope-m2m.md) | P1 | parziale: upload/verify risolti · residuo esterno: scope M2M | doppio salto manuale, 403 |
-| 10 | [Catalogo clip e filtri assembly-ready](10-catalogo-clip-e-filtri-assembly-ready.md) | P1 | risolto nel working tree · residuo: deploy | ffprobe a mano, clip fuori tema |
-| 11 | [Durata violata: `DURATION_BUDGET_SHORTFALL`](11-duration-budget-shortfall.md) | P1 | risolto nel working tree · residuo: deploy | 5:30 al posto di 30 min |
-| 12 | [Stock diversity e testo duplicato](12-stock-diversity-e-duplicazione-testo.md) | P1 | risolto nel working tree · residuo: deploy | 2 clip per 6 scene |
+| 09 | [Drive >512 MB e scope M2M](09-drive-upload-grandi-e-scope-m2m.md) | P1 | **CHIUSO lato codice**: upload/verify/resume + single-hop + riepilogo · residuo esterno: scope M2M e probe live | doppio salto manuale, 403 |
+| 10 | [Catalogo clip e filtri assembly-ready](10-catalogo-clip-e-filtri-assembly-ready.md) | P1 | **CHIUSO**: `assembly_ready`, folder ricorsiva su entrambe le gambe, `velox stock inspect-folder`, gate semantico intro/coda | ffprobe a mano, clip fuori tema |
+| 11 | [Durata violata: `DURATION_BUDGET_SHORTFALL`](11-duration-budget-shortfall.md) | P1 | **CHIUSO**: guardia runtime `DURATION_SHORTFALL_AT_RUNTIME` · residuo: deploy | 5:30 al posto di 30 min |
+| 12 | [Stock diversity e testo duplicato](12-stock-diversity-e-duplicazione-testo.md) | P1 | **CHIUSO**: overlap/diversità/stock summary/template canonico · residuo: deploy | 2 clip per 6 scene |
 | 13 | [Ledger deliverable e igiene workspace](13-ledger-deliverable-e-igiene-workspace.md) | P1/P2 | risolto nei commit di questa sessione | conteggio perso, hook aggirati |
 | 14 | [Telemetria tempi CLI](14-telemetria-tempi-cli.md) | P1 | risolto nel working tree | stima "circa 2 ore" |
-| 15 | [Sottotitoli senza cue usabili](15-sottotitoli-senza-cue-falso-verde.md) | **P0** | risolto nel working tree: predicato unico preflight/render + classe deterministica | 25,3 min bruciati al 83% |
+| 15 | [Sottotitoli senza cue usabili](15-sottotitoli-senza-cue-falso-verde.md) | **P0** | **CHIUSO**: predicato unico preflight/render + classe deterministica | 25,3 min bruciati al 83% |
+
+Tutti i ticket sono chiusi lato codice o dichiarano esplicitamente il solo
+residuo operativo (deploy, restart reale, scope M2M del Master). Il dettaglio
+delle modifiche del 2026-12-09 è in [`CHANGELOG-2026-12-09.md`](CHANGELOG-2026-12-09.md).
+I ticket #01, #02, #06, #08, #11, #12 e #14 restano "risolti nel working tree"
+perché la verifica finale richiede il deploy: il codice è già nel repository e
+non c'è lavoro residuo da fare qui.
 
 ---
 

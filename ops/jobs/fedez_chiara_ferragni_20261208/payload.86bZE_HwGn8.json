@@ -1,0 +1,807 @@
+{
+  "url": "https://www.youtube.com/watch?v=86bZE_HwGn8",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "strategy": "verify",
+  "segments": [
+    {
+      "start": "0:00",
+      "end": "0:18",
+      "name": "Il mistero della letterina di Sanremo",
+      "category": "clip",
+      "summary": "Selvaggia apre chiedendo chi ha scritto la letterina «Piccola Chiara»: Fabio conferma che è di Chiara, poi rivista con gli autori.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "letterina",
+        "Piccola",
+        "Chiara",
+        "Sanremo",
+        "autrice",
+        "testo",
+        "autori",
+        "esibizione"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "3:28",
+      "end": "3:56",
+      "name": "C'è chi mi ha offerto del denaro",
+      "category": "clip",
+      "summary": "Racconta di aver rifiutato soldi e interviste con domande concordate, rivendicando la responsabilità di ciò che ha fatto.",
+      "topics": [
+        "Fabio",
+        "D'Amato",
+        "denaro",
+        "offerte",
+        "interviste",
+        "domande",
+        "concordate",
+        "Lucarelli",
+        "responsabilità",
+        "reputazione"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "5:32",
+      "end": "6:19",
+      "name": "Vengo in pace",
+      "category": "clip",
+      "summary": "Legge il messaggio con cui ha chiesto a Selvaggia di incontrarla: nessuna rivelazione shock, solo la voglia di chiudere un cerchio.",
+      "topics": [
+        "Fabio",
+        "D'Amato",
+        "messaggio",
+        "Selvaggia",
+        "Lucarelli",
+        "incontro",
+        "chiusura",
+        "cerchio",
+        "pietismo",
+        "suicidi"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "24:20",
+      "end": "25:03",
+      "name": "Tutti dicevano che era una cazzata",
+      "category": "clip",
+      "summary": "Quando ha lasciato il lavoro per Chiara Ferragni, colleghi e una potente PR della moda gli dicevano che stava facendo una cazzata.",
+      "topics": [
+        "Fabio",
+        "D'Amato",
+        "Chiara",
+        "Ferragni",
+        "lasciato",
+        "lavoro",
+        "ostilità",
+        "pregiudizio",
+        "PR",
+        "moda",
+        "sei",
+        "mesi",
+        "pentirai"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "27:39",
+      "end": "28:28",
+      "name": "Chiara era un cecchino",
+      "category": "clip",
+      "summary": "Nel primo meeting sul bilancio resta colpito dalla determinazione di Chiara, che ai collaboratori dice che le cose sono diventate serie.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "determinazione",
+        "meeting",
+        "bilancio",
+        "cecchino",
+        "dipendenti",
+        "cosa",
+        "seria",
+        "amici"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "33:52",
+      "end": "34:44",
+      "name": "Chiara ha lottato per stare con Federico",
+      "category": "clip",
+      "summary": "Alcune PR e marchi chic non la volevano perché la storia con Fedez la rendeva nazionalpopolare: lei se n'è fregata e ha scelto lui.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "Federico",
+        "Fedez",
+        "PR",
+        "marchi",
+        "moda",
+        "nazionalpopolare",
+        "Ferragnez",
+        "posizionamento"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "45:01",
+      "end": "45:39",
+      "name": "Privato e pubblico si mescolano",
+      "category": "clip",
+      "summary": "Per anni ha tenuto il caso Ferragni fuori dalla sfera pubblica, ma ammette che quando sei sempre «on» privato e pubblico finiscono per mescolarsi.",
+      "topics": [
+        "Fabio",
+        "D'Amato",
+        "privacy",
+        "esposizione",
+        "mediatica",
+        "caso",
+        "Ferragni",
+        "errore",
+        "on"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "52:29",
+      "end": "53:16",
+      "name": "La riunione finta dei Ferragnez",
+      "category": "clip",
+      "summary": "I dipendenti raccontano che la riunione era già avvenuta e che il set è stato ricostruito per le telecamere: lui risponde che è stata rifatta sotto i riflettori.",
+      "topics": [
+        "De",
+        "Ferragnez",
+        "riunione",
+        "fittizia",
+        "set",
+        "ricostruito",
+        "telecamere",
+        "dipendenti",
+        "Chiara",
+        "Ferragni"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "54:33",
+      "end": "55:11",
+      "name": "Il capro espiatorio",
+      "category": "clip",
+      "summary": "Selvaggia gli chiede se si sta difendendo per scaricare Chiara: lui insiste che in ufficio c'era lui, ma che lei c'era come amministratore delegato.",
+      "topics": [
+        "Pandoro",
+        "Gate",
+        "capro",
+        "espiatorio",
+        "Chiara",
+        "Ferragni",
+        "ufficio",
+        "amministratore",
+        "delegato",
+        "assente"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:03:30",
+      "end": "1:04:23",
+      "name": "L'intuizione: da influencer a testimonial",
+      "category": "clip",
+      "summary": "Ha capito prima degli altri che le influencer potevano diventare testimonial credibili dei grandi marchi, non semplici rivenditrici di prodotti.",
+      "topics": [
+        "influencer",
+        "testimonial",
+        "marchi",
+        "moda",
+        "posizionamento",
+        "Dior",
+        "Kate",
+        "Moss",
+        "internazionalizzazione",
+        "beauty"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:05:29",
+      "end": "1:06:24",
+      "name": "Lancôme e il salto di livello",
+      "category": "clip",
+      "summary": "La campagna Lancôme con Zendaya, Lupita Nyong'o, Isabella Rossellini e Penelope Cruz è l'esempio della scelta di posizionamento fatta per Chiara.",
+      "topics": [
+        "Lancôme",
+        "fondotinta",
+        "Zendaya",
+        "Lupita",
+        "Nyong'o",
+        "mascara",
+        "Isabella",
+        "Rossellini",
+        "Penelope",
+        "Cruz",
+        "Chiara",
+        "Ferragni"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:09:10",
+      "end": "1:10:08",
+      "name": "Non ero d'accordo nel fare i Ferragnez",
+      "category": "clip",
+      "summary": "Confessa di non essere stato d'accordo con il progetto The Ferragnez: lo considerava un doppione delle Instagram Stories e non ne condivideva la narrazione.",
+      "topics": [
+        "The",
+        "Ferragnez",
+        "Amazon",
+        "Prime",
+        "video",
+        "discussione",
+        "Fabio",
+        "D'Amato",
+        "doppione",
+        "Instagram",
+        "storytelling"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:15:03",
+      "end": "1:15:52",
+      "name": "Il discorso di Chiara a Valentina prima di Dior",
+      "category": "clip",
+      "summary": "Racconta il discorso con cui Chiara, prima di una sfilata Dior, ha detto a Valentina di essere grata e di non confrontarsi con chi è più ricco.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "Valentina",
+        "Ferragni",
+        "sfilata",
+        "Dior",
+        "posizionamento",
+        "insicurezza",
+        "gratitudine",
+        "sorelle"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:23:13",
+      "end": "1:24:02",
+      "name": "Fedez: «Viveva della luce riflessa di mia moglie»",
+      "category": "clip",
+      "summary": "Legge il passaggio del libro di Fedez che lo accusa di vivere della luce riflessa di Chiara: lui risponde che è una proiezione e ironizza sui tacchi.",
+      "topics": [
+        "Fedez",
+        "libro",
+        "ballerino",
+        "flamenco",
+        "Fabio",
+        "D'Amato",
+        "luce",
+        "riflessa",
+        "moglie",
+        "onnipotente",
+        "pezze",
+        "da",
+        "piedi"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:28:54",
+      "end": "1:29:50",
+      "name": "La canotta di Sanremo e il fisico",
+      "category": "clip",
+      "summary": "Fedez gli aveva commentato la magrezza e la canotta di Sanremo: scopre che aveva mandato una sua foto al personal trainer per diventare come lui.",
+      "topics": [
+        "Fedez",
+        "canotta",
+        "Sanremo",
+        "fisico",
+        "palestra",
+        "cardio",
+        "carboidrati",
+        "screenshottare",
+        "foto",
+        "personal",
+        "trainer"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:39:51",
+      "end": "1:40:46",
+      "name": "L'esibizione del privilegio",
+      "category": "clip",
+      "summary": "Selvaggia gli chiede perché non è intervenuto sull'ostentazione del privilegio: dice di averlo fatto con più forza dopo Sanremo, vero spartiacque.",
+      "topics": [
+        "privilegio",
+        "attico",
+        "Chiara",
+        "Ferragni",
+        "Carraffitti",
+        "Milano",
+        "invidia",
+        "sociale",
+        "Sanremo",
+        "spartiacque"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:46:39",
+      "end": "1:47:31",
+      "name": "Sanremo: il momento giusto",
+      "category": "clip",
+      "summary": "Racconta la genesi di Sanremo: Chiara gli disse che Amadeus l'aveva contattata e insieme hanno valutato se fosse il momento giusto.",
+      "topics": [
+        "Sanremo",
+        "Chiara",
+        "Ferragni",
+        "Amadeus",
+        "progetto",
+        "set",
+        "lago",
+        "di",
+        "Como",
+        "decisione",
+        "management"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:55:10",
+      "end": "1:56:08",
+      "name": "La stola «Pensati Libera»",
+      "category": "clip",
+      "summary": "La stola e lo slogan «Pensati Libera» sono un'idea di Maria Grazia Chiuri: speravano diventasse virale e ammette che messaggio e commerciale si sono mescolati.",
+      "topics": [
+        "Pensati",
+        "Libera",
+        "stola",
+        "Maria",
+        "Grazia",
+        "Chiuri",
+        "Dior",
+        "collettivo",
+        "artisti",
+        "meme",
+        "scala",
+        "Sanremo"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "2:00:20",
+      "end": "2:01:17",
+      "name": "Fedez si prese la luce di Sanremo",
+      "category": "clip",
+      "summary": "A Sanremo ci furono screzi con il marito: Fedez si prese la luce che in quel momento doveva essere di Chiara, togliendole spazio sui media.",
+      "topics": [
+        "Sanremo",
+        "Fedez",
+        "Chiara",
+        "Ferragni",
+        "luce",
+        "riflessa",
+        "camerino",
+        "screzi",
+        "giornali",
+        "televisione"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "2:04:12",
+      "end": "2:04:58",
+      "name": "Arriviamo al Pandoro Gate",
+      "category": "clip",
+      "summary": "Selvaggia arriva al Pandoro Gate: ricorda l'inchiesta del dicembre 2022 e la multa Antitrust arrivata un anno dopo, tra le prime reazioni.",
+      "topics": [
+        "Pandoro",
+        "Gate",
+        "dicembre",
+        "2022",
+        "inchiesta",
+        "Domani",
+        "multa",
+        "Antitrust",
+        "reazioni",
+        "domande"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "0:00",
+      "end": "0:08",
+      "name": "Hook — La letterina di Chiara",
+      "category": "hook",
+      "summary": "Cold open: chi ha scritto la letterina di Sanremo?",
+      "topics": [
+        "letterina",
+        "Piccola",
+        "Chiara",
+        "mistero",
+        "autrice",
+        "Sanremo"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "3:28",
+      "end": "3:40",
+      "name": "Hook — Mi hanno offerto del denaro",
+      "category": "hook",
+      "summary": "«C'è chi mi ha offerto del denaro, ma non mi interessa».",
+      "topics": [
+        "denaro",
+        "offerto",
+        "rifiutato",
+        "interviste",
+        "concordate"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "5:58",
+      "end": "6:10",
+      "name": "Hook — Vengo in pace",
+      "category": "hook",
+      "summary": "Il passaggio del messaggio a Selvaggia: «Vengo in pace».",
+      "topics": [
+        "messaggio",
+        "Lucarelli",
+        "vengo",
+        "in",
+        "pace",
+        "chiusura",
+        "cerchio"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "24:20",
+      "end": "24:33",
+      "name": "Hook — Ma è una cazzata",
+      "category": "hook",
+      "summary": "Le reazioni quando annunciò di andare a lavorare con Chiara Ferragni.",
+      "topics": [
+        "lasciato",
+        "lavoro",
+        "Chiara",
+        "Ferragni",
+        "cazzata",
+        "pregiudizio"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "27:39",
+      "end": "27:53",
+      "name": "Hook — Chiara era un cecchino",
+      "category": "hook",
+      "summary": "La determinazione di Chiara al primo meeting sul bilancio.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "cecchino",
+        "meeting",
+        "bilancio",
+        "determinazione"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "33:52",
+      "end": "34:05",
+      "name": "Hook — Ha lottato per Federico",
+      "category": "hook",
+      "summary": "I marchi non la volevano con Fedez, lei se n'è fregata.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "Fedez",
+        "PR",
+        "marchi",
+        "lottato",
+        "nazionalpopolare"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "54:51",
+      "end": "55:04",
+      "name": "Hook — Chiara Ferragni non c'era",
+      "category": "hook",
+      "summary": "«In ufficio c'era lui, Chiara Ferragni non c'era».",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "ufficio",
+        "assente",
+        "Pandoro",
+        "capro",
+        "espiatorio"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:09:10",
+      "end": "1:09:24",
+      "name": "Hook — Non ero d'accordo sui Ferragnez",
+      "category": "hook",
+      "summary": "Il dissenso sul progetto The Ferragnez.",
+      "topics": [
+        "The",
+        "Ferragnez",
+        "Amazon",
+        "Prime",
+        "non",
+        "d'accordo",
+        "doppione"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:29:50",
+      "end": "1:30:04",
+      "name": "Hook — Fedez voleva diventare te",
+      "category": "hook",
+      "summary": "La rivelazione sul commento di Fedez al suo fisico.",
+      "topics": [
+        "Fedez",
+        "voleva",
+        "diventare",
+        "Fabio",
+        "D'Amato",
+        "fisico",
+        "personal",
+        "trainer"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:23:13",
+      "end": "1:23:28",
+      "name": "Hook — Ballerino di flamenco",
+      "category": "hook",
+      "summary": "La definizione di Fedez nel suo libro.",
+      "topics": [
+        "Fedez",
+        "libro",
+        "ballerino",
+        "flamenco",
+        "Fabio",
+        "D'Amato"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "2:04:12",
+      "end": "2:04:26",
+      "name": "Hook — Arriviamo al Pandoro Gate",
+      "category": "hook",
+      "summary": "L'ultima domanda apre il Pandoro Gate.",
+      "topics": [
+        "Pandoro",
+        "Gate",
+        "inchiesta",
+        "Domani",
+        "dicembre",
+        "2022"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "7:13",
+      "end": "7:32",
+      "name": "Microclip — Due ore di flusso di coscienza",
+      "category": "clip",
+      "summary": "Due ore di chiacchierata no stop, come una seduta dallo psicologo.",
+      "topics": [
+        "due",
+        "ore",
+        "flusso",
+        "di",
+        "coscienza",
+        "psicologo",
+        "chiacchierata"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "52:29",
+      "end": "52:48",
+      "name": "Microclip — La riunione rifatta sotto le telecamere",
+      "category": "clip",
+      "summary": "La riunione sarebbe già avvenuta e sarebbe stata ricostruita per le telecamere.",
+      "topics": [
+        "riunione",
+        "già",
+        "avvenuta",
+        "set",
+        "ricostruito",
+        "De",
+        "Ferragnez",
+        "telecamere"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "53:00",
+      "end": "53:16",
+      "name": "Microclip — Se era già stata, l'abbiamo rifatta",
+      "category": "clip",
+      "summary": "«Se fosse stata già fatta, probabilmente sì: l'avevamo rifatta sotto le telecamere».",
+      "topics": [
+        "riunione",
+        "finale",
+        "passaggio",
+        "consegne",
+        "rifatta",
+        "telecamere",
+        "Chiara",
+        "Ferragni"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:31:51",
+      "end": "1:32:04",
+      "name": "Microclip — Essere il marito di una donna di successo",
+      "category": "clip",
+      "summary": "La riflessione sul perché essere il marito di una donna di successo sia complicatissimo.",
+      "topics": [
+        "marito",
+        "donna",
+        "successo",
+        "complicato",
+        "invidia",
+        "maschile",
+        "psicologa"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:23:34",
+      "end": "1:23:48",
+      "name": "Microclip — Viveva della luce riflessa",
+      "category": "clip",
+      "summary": "Le parole di Fedez su di lui, tra luce riflessa e onnipotenza.",
+      "topics": [
+        "Fedez",
+        "libro",
+        "luce",
+        "riflessa",
+        "moglie",
+        "onnipotente",
+        "pezze",
+        "da",
+        "piedi"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:27:00",
+      "end": "1:27:05",
+      "name": "Microclip — Sarei andato altrove",
+      "category": "clip",
+      "summary": "Sulle voci di un management imposto da Fedez: «Sarei andato altrove».",
+      "topics": [
+        "voci",
+        "management",
+        "Fedez",
+        "sarei",
+        "andato",
+        "altrove"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "2:02:53",
+      "end": "2:03:08",
+      "name": "Microclip — Non era più affidabile",
+      "category": "clip",
+      "summary": "Chiara era agitata sul piano personale e questo impattava sul lavoro, ma restava affidabile.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "agitazione",
+        "personale",
+        "lavoro",
+        "affidabile",
+        "complicato"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "2:03:19",
+      "end": "2:03:30",
+      "name": "Microclip — Quattro o cinque del mattino",
+      "category": "clip",
+      "summary": "La notte della fine di Sanremo è tornato a casa alle 4-5, sfiancato dal carico emotivo.",
+      "topics": [
+        "Sanremo",
+        "notte",
+        "fine",
+        "ritorno",
+        "casa",
+        "quattro",
+        "cinque",
+        "carico",
+        "emotivo"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    },
+    {
+      "start": "1:24:38",
+      "end": "1:24:57",
+      "name": "Microclip — Vuoi rispondere al marito del tuo capo?",
+      "category": "clip",
+      "summary": "«Io non ho mai litigato con Fedez. Vuoi rispondere al marito del tuo capo?».",
+      "topics": [
+        "marito",
+        "capo",
+        "Fedez",
+        "rispondere",
+        "battuta",
+        "Fabio",
+        "D'Amato",
+        "sciampi"
+      ],
+      "source_title": "Fabio Damato: la favola Ferragni ha chiesto il conto - PARTE 1: prima del Pandoro Gate",
+      "source_channel": "Vale tutto di Selvaggia Lucarelli"
+    }
+  ],
+  "destination": {
+    "folder_id": "1RdI5-zd9KDVsGaiKPfKBRwDAVPAqML0q",
+    "create_subfolder": false
+  }
+}

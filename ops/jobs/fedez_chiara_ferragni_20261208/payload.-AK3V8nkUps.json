@@ -1,0 +1,217 @@
+{
+  "url": "https://www.youtube.com/watch?v=-AK3V8nkUps",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "write_summary": true,
+  "require_transcript_ready": true,
+  "strategy": "verify",
+  "segments": [
+    {
+      "start": "00:11",
+      "end": "00:24",
+      "name": "Per anni non volevo vedere uomini",
+      "category": "clip",
+      "summary": "Chiara racconta che per anni non voleva vedere uomini e che rivedere le clip del documentario le fa un effetto strano.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "documentario",
+        "clip",
+        "Colombia",
+        "uomini",
+        "paura"
+      ],
+      "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+      "source_channel": "Netflix Italia"
+    },
+    {
+      "start": "00:27",
+      "end": "00:43",
+      "name": "Il mood che cambia nei video",
+      "category": "clip",
+      "summary": "Commentando le immagini del viaggio in Colombia nota come il suo umore cambi da un video all'altro e chiude con «la mamma ha sempre ragione».",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "mood",
+        "video",
+        "Colombia",
+        "mamma",
+        "ragione"
+      ],
+      "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+      "source_channel": "Netflix Italia"
+    },
+    {
+      "start": "00:43",
+      "end": "00:54",
+      "name": "Cartagena è bellissima",
+      "category": "clip",
+      "summary": "Descrive Cartagena come bellissima e l'incontro con una persona con cui si è sentita finalmente semplice.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "Cartagena",
+        "Colombia",
+        "incontro",
+        "semplice"
+      ],
+      "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+      "source_channel": "Netflix Italia"
+    },
+    {
+      "start": "00:54",
+      "end": "01:06",
+      "name": "Sono tornata con un'energia diversa",
+      "category": "clip",
+      "summary": "Non sa come andrà con lui, ma sa che quella cosa è possibile e dice di essere tornata dal viaggio con un'energia diversa.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "energia",
+        "diversa",
+        "Colombia",
+        "possibilità",
+        "futuro"
+      ],
+      "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+      "source_channel": "Netflix Italia"
+    },
+    {
+      "start": "01:17",
+      "end": "01:32",
+      "name": "Mi sono imbucata nel viaggio in Colombia",
+      "category": "clip",
+      "summary": "Dopo Natale e Capodanno si è unita al viaggio in Colombia della sorella e dei suoi amici, tra euforia e momenti di down.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "Colombia",
+        "viaggio",
+        "sorella",
+        "Natale",
+        "Capodanno"
+      ],
+      "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+      "source_channel": "Netflix Italia"
+    },
+    {
+      "start": "01:34",
+      "end": "01:47",
+      "name": "Jose potrebbe piacerti",
+      "category": "clip",
+      "summary": "In taxi verso Cartagena la sorella le dice che Jose è carino e potrebbe piacerle, presentandole un amico locale.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "sorella",
+        "taxi",
+        "Jose",
+        "Cartagena",
+        "carino"
+      ],
+      "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+      "source_channel": "Netflix Italia"
+    },
+    {
+      "start": "02:05",
+      "end": "02:19",
+      "name": "Entrai nella hall e lui la illuminava",
+      "category": "clip",
+      "summary": "Racconta l'ingresso nella hall dell'hotel a Cartagena e l'uomo solare che, entrando in una stanza, la illuminava.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "hall",
+        "hotel",
+        "Cartagena",
+        "incontro",
+        "solare"
+      ],
+      "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+      "source_channel": "Netflix Italia"
+    },
+    {
+      "start": "02:40",
+      "end": "02:58",
+      "name": "Se volevo fare solo le solite cose",
+      "category": "clip",
+      "summary": "Riporta il confronto con Fabio: fare Sanremo e le solite cose note, senza sperimentare, lo avrebbe messo in dubbio sul restarle accanto.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "Fedez",
+        "Sanremo",
+        "solite",
+        "cose",
+        "sfide",
+        "fianco"
+      ],
+      "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+      "source_channel": "Netflix Italia"
+    },
+    {
+      "start": "03:33",
+      "end": "03:53",
+      "name": "Quando un rapporto ha cose sbagliate",
+      "category": "clip",
+      "summary": "Spiega il meccanismo per cui in un rapporto con cose sbagliate ci si aggrappa a quelle buone, e chi ti vuole cambiare ti fa sentire speciale solo se cambi.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "rapporto",
+        "sbagliato",
+        "attaccarsi",
+        "cose",
+        "buone",
+        "terapia"
+      ],
+      "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+      "source_channel": "Netflix Italia"
+    },
+    {
+      "start": "04:02",
+      "end": "04:17",
+      "name": "Devi accettarti per quello che sei",
+      "category": "clip",
+      "summary": "La lezione appresa: accettarsi anche per quello che si è adesso, non solo per la persona che si vorrebbe essere in futuro.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "accettarsi",
+        "terapia",
+        "persona",
+        "presente",
+        "futuro"
+      ],
+      "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+      "source_channel": "Netflix Italia"
+    },
+    {
+      "start": "04:50",
+      "end": "05:15",
+      "name": "Quando chat si comporta male è un uomo",
+      "category": "clip",
+      "summary": "Ammettendo di usare ChatGPT per i testi, ricorda quando si è inventato dei dati e chiude con l'ironia: quando si comporta male è un uomo, quando aiuta è una donna.",
+      "topics": [
+        "Chiara",
+        "Ferragni",
+        "chat",
+        "gpt",
+        "dati",
+        "avvocato",
+        "ironia",
+        "chat",
+        "uomo",
+        "donna"
+      ],
+      "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+      "source_channel": "Netflix Italia"
+    }
+  ],
+  "destination": {
+    "folder_id": "1RdI5-zd9KDVsGaiKPfKBRwDAVPAqML0q",
+    "create_subfolder": false
+  }
+}

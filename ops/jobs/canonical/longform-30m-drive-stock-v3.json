@@ -1,0 +1,102 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "final_job": true,
+  "items": [
+    {
+      "id": {{json .id}},
+      "project": {{json .project}},
+      "language": "it",
+      "title": {{json .title}},
+      "media_mode": "stock_only",
+      "source": {
+        "type": "text",
+        "topic": {{json .topic}},
+        "source_text": {{json .source_text}}
+      },
+      "script_params": {
+        "min_duration_ms": 1620000,
+        "max_duration_ms": 1980000,
+        "segments": [
+          {
+            "id": "scene-1-apertura",
+            "kind": "narration",
+            "topic": "L'apertura",
+            "target_words": 800,
+            "stock_folder_id": {{json .stock_folder_id}}
+          },
+          {
+            "id": "scene-2-incontro",
+            "kind": "narration",
+            "topic": "L'incontro",
+            "target_words": 800,
+            "stock_folder_id": {{json .stock_folder_id}}
+          },
+          {
+            "id": "scene-3-ascesa",
+            "kind": "narration",
+            "topic": "L'ascesa",
+            "target_words": 800,
+            "stock_folder_id": {{json .stock_folder_id}}
+          },
+          {
+            "id": "scene-4-crisi",
+            "kind": "narration",
+            "topic": "La crisi",
+            "target_words": 800,
+            "stock_folder_id": {{json .stock_folder_id}}
+          },
+          {
+            "id": "scene-5-ritorno",
+            "kind": "narration",
+            "topic": "Il ritorno",
+            "target_words": 800,
+            "stock_folder_id": {{json .stock_folder_id}}
+          },
+          {
+            "id": "scene-6-epilogo",
+            "kind": "narration",
+            "topic": "L'epilogo",
+            "target_words": 800,
+            "stock_folder_id": {{json .stock_folder_id}}
+          }
+        ]
+      },
+      "intro": {
+        "clip_ids": [
+          {{json .intro_clip_1}},
+          {{json .intro_clip_2}},
+          {{json .intro_clip_3}}
+        ],
+        "title": "Apertura — tre voci d'archivio",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 6000
+        }
+      },
+      "outro": {
+        "clip_ids": [
+          {{json .outro_clip_1}}
+        ],
+        "title": "Chiusura — l'ultima immagine",
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 6000
+        }
+      },
+      "output": {
+        "render": {
+          "enabled": true,
+          "drive_folder_id": {{json .drive_folder_id}},
+          "drive_subfolder_name": {{json .drive_folder}}
+        },
+        "save_to_db": true,
+        "stock_enabled": "enabled",
+        "voiceover_enabled": "enabled",
+        "tts_rate": "1.0x"
+      }
+    }
+  ]
+}

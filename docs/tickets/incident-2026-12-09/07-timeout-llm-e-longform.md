@@ -4,7 +4,7 @@
 **Priorità:** P1 (blocca il long-form e produce script degradati)
 **Area:** `refactored/internal/app/modules/script/scene_text_generator.go`,
 `internal/platform/ollama/`, `internal/capabilities/scripts/payloadcheck/payloadcheck.go`
-**Stato:** RISOLTO NEL WORKING TREE — watchdog idle sui token, deadline della generazione scene, budget durata; test dedicati verdi. Residuo: deploy.
+**Stato:** RISOLTO — watchdog idle sui token, deadline per chiamata, cap globale del run e long-form nativo a beat (`script_params.auto_beats`); test dedicati verdi. Residuo operativo: deploy.
 
 > **Esito 2026-12-09.** La chat Ollama è ora **streamed** (`client_core.go`):
 > `decodeChatStream` riarma un watchdog a ogni frame e cancella la richiesta
@@ -13,9 +13,25 @@
 > `ErrStreamStalled` non è ritentato. L'attesa in coda ha un budget separato
 > (`VELOX_OLLAMA_ADMISSION_TIMEOUT`, default 60 s): saturazione ≠ inferenza.
 > Il messaggio `SEGMENT_TARGET_TOO_LARGE` nomina le remedy senza suggerire di
-> accorciare il video. Resta aperto il partizionamento a beat
-> (`planBeats`/`auto_beats`). Prove: `go test ./internal/platform/ollama/...`,
+> accorciare il video. Prove: `go test ./internal/platform/ollama/...`,
 > `go test ./internal/capabilities/scripts/payloadcheck`.
+>
+> **Beat long-form (chiuso il 2026-12-09).** `scriptpkg.PlanBeats(total, 220)`
+> partiziona il budget (900 → `[220 220 220 240]`, somma conservata) e
+> `script_params.auto_beats=true` è il flag che la attiva: payloadcheck non
+> rifiuta più `SEGMENT_TARGET_TOO_LARGE` ma emette `BEATS_PLANNED` con il piano,
+> e il generatore esegue una chiamata per beat, in sequenza, passando l'ultimo
+> periodo narrato come contesto di continuità (in `Guidelines`, così il
+> fingerprint/cache key di due beat con lo stesso budget non collidono). I testi
+> vengono concatenati e convertiti in UN solo scene come prima; un beat fallito
+> fallisce il segmento con `BEAT_GENERATION_FAILED` e l'indice, mai un testo
+> troncato. Il cap globale è ora `VELOX_SCRIPT_TOTAL_TIMEOUT` (default 45m,
+> valori sotto 1m ignorati), applicato all'intera fase di testo dell'item, da cui
+> derivano tutte le deadline per chiamata. Prove:
+> `go test ./internal/kernel/script -run PlanBeats`,
+> `go test ./internal/capabilities/scripts/payloadcheck` (incluso
+> `payloadcheck_auto_beats_test.go`), `go test ./internal/app/modules/script`,
+> `go build ./...`.
 **Evidenza:**
 `job_1796800587457787190_a41c44e9` → `PROVIDER_TIMEOUT` dopo 3m0s;
 `job_1796800951669398744_dfaf2374` → bloccato 10m37s su script 1/6

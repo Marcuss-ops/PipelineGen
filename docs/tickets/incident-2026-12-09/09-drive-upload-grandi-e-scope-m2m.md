@@ -4,7 +4,7 @@
 **Priorità:** P1 (doppio salto manuale su ogni video lungo; pubblicazione diretta impossibile)
 **Area:** `refactored/cmd/admin/internal/drive/`, `internal/platform/drive/`,
 `internal/platform/veloxsocial/`, Master/InstaEdit (scope M2M)
-**Stato:** PARZIALE — upload/verify/idempotenza/JSON/timeout risolti e testati; lo scope M2M e il deploy Drive restano azioni esterne al repository.
+**Stato:** CHIUSO LATO CODICE — upload/verify/idempotenza/JSON/timeout risolti e testati; per lo scope M2M esistono ora il runbook operativo e la probe fail-closed. Residuo esterno: eseguire il provisionamento sul Master e le due probe live.
 
 > **Esito 2026-12-09.** `bin/admin upload-drive-file` è il comando canonico:
 > `--file/--parent/--name` (alias di `--input/--folder-id/--filename`),
@@ -23,6 +23,22 @@
 > `@Gossipando`: sono configurazione/deploy remoto, non codice di questo
 > repository. Nessun test di upload reale da 1 GB è stato eseguito (richiede
 > credenziali Drive e un file reale).
+>
+> **Procedura pronta (2026-12-09).** Il passo 4 ha ora un runbook eseguibile:
+> `docs/operations/m2m-scope-provisioning-and-probes.md` (inventario della
+> chiave, rotazione con i quattro scope, installazione del secret sul Producer,
+> matrice degli errori, rollback) e una probe dedicata
+> `scripts/ops/verify-master-social-scope.sh` che verifica la lettura del
+> catalogo con controllo negativo (senza header deve essere 401/403) ed esce
+> 3 su `m2m_scope_rejected`, 4 se la route non è montata. La probe
+> `jobs.submit` resta `ops/jobs/remote/verify-remote.sh`. Inoltre il mint
+> canonico accetta ora `social.channels.read` (`knownM2MScopes` in
+> `internal/platform/httpserver/routes_m2m_admin.go` e `VALID_SCOPES` di
+> `ops/jobs/remote/provision-key.sh`), quindi non serve più mettere mano al
+> database per concederlo. Verificato:
+> `bash -n`, smoke test locale della probe (route non montata → exit 4,
+> messaggio corretto) e `go test ./internal/platform/httpserver -run M2MAdmin`
+> (incluso `TestM2MAdminKeysMintSocialChannelsScope`).
 **Evidenza:**
 il connettore MCP Drive rifiuta file >100/512 MB; i video da 30+ min pesano
 785–1.065 MB → script `/tmp/*.sh`, doppio salto worker → locale → Drive, upload

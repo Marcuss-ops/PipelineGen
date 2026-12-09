@@ -1,0 +1,415 @@
+{
+  "correlation_id": "albano-romina-r4aw-musica-palco-drive-stock-30m-rewrite",
+  "final_job": true,
+  "force_refresh": true,
+  "items": [
+    {
+      "audio": {
+        "background_music": [
+          {
+            "asset_id": "bgm4",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -6,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -12,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ],
+        "mix_policy": "voiceover_with_ducked_clip",
+        "mode": "COMBINED_TIMELINE",
+        "timing": {
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ],
+          "mode": "required"
+        },
+        "voiceover_languages": [
+          "it"
+        ],
+        "random_sfx_on_clip_start": false
+      },
+      "id": "albano-romina-r4aw-musica-palco-drive-stock-30m",
+      "language": "it",
+      "max_image_overlays": 24,
+      "max_overlays_per_scene": 15,
+      "media_plan": {
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "extraction": {
+          "enabled": true,
+          "entity_images": {
+            "enabled": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 1,
+            "required": false,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          },
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 30,
+          "image_search_mode": "automatic",
+          "max_image_queries_per_segment": 4
+        },
+        "include_trace": true,
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "mode": "hybrid",
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 4
+        },
+        "provider_policy": {
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "internet_images": "enabled",
+          "youtube": "disabled"
+        },
+        "intro": {
+          "mode": "manual",
+          "clips": [
+            {
+              "asset_id": "cliprender_720ee3e8ccb6ef927be17708",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "cliprender_5e6ffed367974094a914293a",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "cliprender_3c708a0fa6d6bd830a0fdadc",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "cliprender_459b639eb4fafa4802013a9e",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "cliprender_36a4556ddede46d8dd6e7cb8",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 4
+            },
+            {
+              "asset_id": "cliprender_6261739d7c845bf1a2b6a51a",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 5
+            },
+            {
+              "asset_id": "cliprender_86b897997013ceced5043eb8",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 6
+            },
+            {
+              "asset_id": "cliprender_98824c4824f8a26576b6c34d",
+              "duration_ms": 8000,
+              "start_ms": 0,
+              "locked": true,
+              "position": 7
+            }
+          ],
+          "target_duration_ms": 64000,
+          "max_clips": 8,
+          "goal": "Otto clip ClipRender consecutive, pertinenti alla storia d’amore, alla famiglia o alla musica"
+        },
+        "force_refresh_extraction": false,
+        "force_refresh_assets": false,
+        "force_refresh_bindings": false
+      },
+      "model": "gemma4:e4b",
+      "output": {
+        "extract_entities": "enabled",
+        "generate_metadata": true,
+        "generate_timeline": true,
+        "languages": [
+          "it"
+        ],
+        "render": {
+          "background": {
+            "mode": "asset",
+            "asset_id": "drive-background-vecchie-celebrity"
+          },
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "albano-romina-20261209-r4aw-musica-palco-30m-drive-stock",
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.12
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            },
+            {
+              "type": "noise",
+              "amount": 0.025,
+              "size": 1,
+              "seed": 18,
+              "animated": true
+            }
+          ],
+          "enabled": true,
+          "foreground_scale_percent": 85,
+          "grid": {
+            "color": "#7FA8C8",
+            "line_width_px": 1,
+            "opacity": 0.08,
+            "scope": "foreground",
+            "spacing_px": 96,
+            "style": "lines"
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "Poppins",
+              "font_size_px": 58,
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#000000",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.55,
+                "blur_px": 4,
+                "offset_y": 2
+              }
+            },
+            "style_id": "subs-young"
+          },
+          "source_frame": {
+            "stroke": {
+              "color": "#000000",
+              "width_px": 3
+            }
+          },
+          "watermark": {
+            "enabled": true,
+            "text": "Gossipando",
+            "position": "top_right",
+            "opacity": 0.82,
+            "margin_px": 36,
+            "style": {
+              "font": "inter_bold",
+              "font_size_px": 32,
+              "color": "#FFFFFF",
+              "stroke": {
+                "color": "#101820",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.7,
+                "blur_px": 8,
+                "offset_y": 3
+              }
+            }
+          }
+        },
+        "save_to_db": true,
+        "stock_enabled": "enabled",
+        "tts_rate": "1.1x",
+        "voiceover_enabled": "enabled",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "voiceover_group": "Velox Max"
+      },
+      "overlay_categories": {
+        "brand_text": "disabled",
+        "bullets": "enabled",
+        "charts": "disabled",
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled",
+        "numbers": "disabled",
+        "phrases": "enabled",
+        "quotes": "enabled",
+        "recaps": "disabled",
+        "titles": "enabled"
+      },
+      "overlay_style": {
+        "font_family": "poppins",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow": {
+          "enabled": true,
+          "color": "#000000",
+          "opacity": 0.85,
+          "blur": 10,
+          "offset": [
+            0,
+            4
+          ]
+        },
+        "glow_size": 0,
+        "stroke_size": 0,
+        "bullet": {
+          "font_family": "poppins"
+        }
+      },
+      "project": "produzioni-20261207",
+      "script_params": {
+        "min_words": 6032,
+        "segments": [
+          {
+            "id": "scene-1-incontro",
+            "kind": "narration",
+            "topic": "Un incontro sul set e l’avvio di un legame pubblico",
+            "target_words": 1042,
+            "source_text": "Nel 1967, un progetto cinematografico divenne il crocevia di due traiettorie di vita distinte. Al Bano Carrisi, nato nel 1943 a Cellino San Marco, aveva già saputo conquistare il pubblico con la sua musica, in particolare con il successo di \"Nel sole\". D'altra parte, Romina Power, nata a Los Angeles nel 1951, figlia degli attori Tyrone Power e Linda Christian, fu selezionata per questo film, un'opera costruita attorno alla sua canzone.\n\nIl loro incontro avvenne sul set di riprese. La scintilla si accese in un ambiente di lavoro, sotto lo sguardo attento della macchina da presa, e quella scintilla crebbe man mano che l'interesse del pubblico si focalizzava su di loro. Sebbene si potesse facilmente immaginare un incontro ideale, la realtà era più complessa: due artisti, un film di successo e la nascita di un legame che si intrecciò rapidamente con la dimensione musicale.\n\nIl contrasto tra le radici pugliesi di Al Bano e l'esperienza internazionale di Romina divenne presto parte integrante della loro immagine pubblica. La coppia rappresentava mondi diversi che avevano scelto di condividere una parte fondamentale della propria esistenza, senza che questo significasse annullare le storie individuali che li avevano plasmati. Tra le scene girate e sotto il fascio dei riflettori, tra le comparse, fiorì un sentimento profondo.\n\nQuesta connessione si concretizzò artisticamente. Nel 1969, Al Bano compose \"Acqua di mare\" specificamente per Romina, affiancandola al microfono. Due anni dopo, nel 1970, registrarono insieme \"Storia di due innamorati\". Il 26 luglio dello stesso anno, la coppia scelse Cellino San Marco per celebrare il loro matrimonio. Nonostante le riserve di alcune famiglie, l'intera comunità del paese si mobilitò a loro sostegno, trasformando l'evento in una festa collettiva che riempì la piazza. Nello stesso anno, nacque la loro prima figlia, Ylenia Maria Sole.\n\nLa loro vita musicale subì una metamorfosi radicale: da interpreti solisti, iniziarono a diventare due voci che condividevano la stessa melodia. Un altro passo cruciale arrivò nel 1974 con la fondazione della loro etichetta discografica, la Libra. Questo atto simboleggiava il desiderio di prendere in mano la propria arte, di non essere semplici esecutori, ma creatori delle proprie opere.\n\nIn quell'Italia degli anni Settanta, un periodo di trasformazione sociale e di crescita economica, la loro storia assunse una risonanza simbolica potente. L'incontro tra il mondo più radicato del Sud, quasi contadino, e lo splendore internazionale del cinema americano si fuse nel canto. Il pubblico percepì in loro una narrazione di fantasia resa possibile, e iniziarono a costruire una carriera che superava i confini nazionali.\n\n\"Nel sole\" raccontava un amore semplice e radioso, e il film lo portò sullo schermo, presentando il pubblico ad Al Bano accanto a un'attrice di calibro internazionale, suscitando immediata curiosità. Romina Power non era affatto una neofita sul set; aveva già accumulato esperienza lavorando in produzioni italiane ed europee, possedendo una comprensione della macchina da presa che superava quella di molti suoi colleghi.\n\nLe differenze nelle loro origini erano evidenti nei dettagli quotidiani: da una parte, la vita legata alla terra, le celebrazioni locali, l'ambiente del seminario; dall'altra, le ville di Hollywood, i lunghi viaggi attraverso l'Atlantico e la presenza di nomi illustri del panorama cinematografico.\n\nIl matrimonio a Cellino, celebrato con una partecipazione inaspettata, sorprese gli sposi stessi. La piazza si animò con persone provenienti anche dai comuni limitrofi. Questo incontro non fu solo un episodio romantico da narrare in seguito; fu il momento in cui due percorsi molto diversi iniziarono a influenzarsi reciprocamente. Al Bano portava con sé una disciplina forgiata lontano dai palcoscenici, radicata in una famiglia che conosceva il valore del lavoro quotidiano. Romina, invece, arrivava con una familiarità precoce con le dinamiche del cinema e un'infanzia attraversata da culture e lingue diverse.\n\nSul set, ciascuno trovava nell'altro ciò che gli mancava: lui, una prospettiva di libertà internazionale; lei, un ancoraggio a una terra riconoscibile. La curiosità del pubblico precedette la collaborazione musicale e contribuì a rendere credibile la coppia che appariva nei film e nelle fotografie. Il matrimonio a Cellino non cancellò le disparità; le rese visibili all'interno di una narrazione condivisa, davanti a una comunità che partecipava come se quel legame fosse un bene comune.\n\nQuando iniziarono a cantare insieme, la relazione privata si elevò a forma pubblica: due timbri, due accenti, due immagini che potevano coesistere senza mescolarsi. La creazione della Libra aggiunse una dimensione ulteriore, quella delle scelte artistiche prese con autonomia.\n\nDa questo inizio emerge quindi una doppia genesi: una famiglia e un progetto professionale, nati nello stesso momento e destinati a evolvere insieme. Ciò che colpisce, ripercorrendo questo inizio, è la naturalezza con cui una vicenda intima si trasformò in racconto pubblico. Il paese, il set, le canzoni e le immagini finirono nello stesso quadro, e il pubblico imparò a vedere nei due giovani non solo una coppia di artisti, ma la dimostrazione che mondi distanti potevano incontrarsi.\n\nLa Puglia più legata al territorio e la California del cinema non erano semplicemente due luoghi geografici; erano due modi distinti di concepire il futuro. In Al Bano si percepiva la continuità di un radicamento familiare e territoriale; in Romina, la spinta verso ciò che si trovava oltre i confini. La loro storia offriva a entrambi un elemento di ricambio: lui poteva raccontare l'essenza del Sud a un pubblico globale senza tradire le proprie origini; lei poteva portare nell'Italia del boom una familiarità con l'orizzonte mondiale che non suonava come un’estraneità.\n\nLa voce, in questo scambio, divenne il primo linguaggio comune. Prima delle interviste, prima delle tournée, c'erano due timbri che si cercavano e che il pubblico riconobbe come complementari. La Libra, nata poco dopo, riflette questa stessa logica: la volontà di prendere le redini delle proprie decisioni, di non limitarsi a eseguire ciò che era stato scritto altrove. È un dettaglio che definisce il carattere del loro progetto più di qualsiasi dichiarazione. Da quel momento, la coppia non fu solo un soggetto da osservare, ma un’impresa che definiva il proprio repertorio, i propri tempi e le modalità della propria presenza. E il matrimonio in piazza, con l'affluenza di persone anche dai paesi vicini, rese evidente che quella scelta toccava una comunità intera. L'inizio, dunque, non fu una favola privata; fu una promessa pubblica, tessuta di canzoni e di una vita destinata a raccontarsi per decenni.",
+            "stock_folder_id": "19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2",
+            "stock_folder_link": "https://drive.google.com/drive/folders/19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2"
+          },
+          {
+            "id": "scene-2-duo",
+            "kind": "narration",
+            "topic": "Quando la coppia comincia a cantare insieme",
+            "target_words": 1036,
+            "source_text": "Nel 1969, Al Bano compose per Romina la canzone \"Acqua di mare\". L'anno successivo, i due registrarono \"Storia di due innamorati\" e celebravano il loro matrimonio a Cellino San Marco il 26 luglio. In quegli stessi mesi nacque Ylenia. La loro vita privata e il progetto professionale si svilupparono in un intreccio quasi parallelo: si formarono una famiglia e, allo stesso tempo, una coppia musicale distintiva.\n\nNel 1974, decisero di fondare la loro etichetta discografica, Libra, un passo che simboleggiava il desiderio di autonomia nel loro lavoro. Il palco divenne la vetrina più eloquente del loro legame: due voci che si alternavano, narrando sentimenti profondi, accolte da un pubblico pronto a identificarsi con la loro immagine di coppia ideale. Tuttavia, la scena pubblica non poteva contenere l'intera narrazione della loro esistenza. L'immagine che presentavano al mondo era solo una parte; il matrimonio e la vita familiare risiedevano in una dimensione più intima. Questa distinzione si rivelò cruciale molti anni dopo, quando la loro collaborazione avrebbe assunto forme diverse rispetto al vincolo coniugale.\n\nDurante una delle loro esibizioni, un piccolo lapsus di Al Bano venne accolto dal pubblico non con critica, ma con un sorriso di comprensione. Il passo successivo li portò nel 1980 al Festival mondiale della canzone di Tokyo, dove si esibirono con \"Amarci è\" e ricevettero il prestigioso premio Kawakami.\n\nIl vero salto di qualità e di portata avvenne nel novembre del 1981, quando \"Sharazan\" scalò le classifiche in numerosi paesi europei e latinoamericani. Questo evento trasformò il duo da una coppia italiana di rilievo a un fenomeno di portata internazionale. Le loro tournée si ampliarono, i palcoscenici si ingrandirono e le loro canzoni iniziarono ad essere associate a produzioni cinematografiche.\n\nIl successo che raggiunsero trascendeva la mera dimensione commerciale. Le due voci operavano come un vero e proprio dialogo, una risposta continua l'una all'altra, un elemento che il pubblico percepiva fin dai primissimi istanti. Al Bano offriva l'impeto e la potenza sonora, mentre Romina contribuiva con la luce e il contrasto necessari. In un'epoca in cui la musica italiana faticava a superare i confini nazionali, loro riuscirono a farsi sentire in Sudamerica e a riempire teatri in tutta Europa. La coppia intuì che la loro forza non risiedeva nella somma delle loro singole traiettorie, ma in quell'entità unica che nasceva solo nella loro unione: il duo.\n\nLe riviste li seguivano con attenzione, la televisione li invitava incessantemente, mentre le sfumature della loro vita privata rimanevano celate dietro le quinte. In soli sei anni, passarono dall'album d'esordio al panorama globale, un percorso che poche formazioni italiane avevano mai intrapreso.\n\nNel 1975, con \"Dialogo\", iniziarono a partecipare a \"Un disco per l'estate\", segnando l'inizio di un repertorio costruito sulla collaborazione totale: lui scriveva, lei interpretava, e le loro voci si alternavano e si sovrapponevano. La televisione italiana li ospitò frequentemente, permettendo al pubblico di riconoscere il loro stile anche senza assistere al video.\n\nIl loro successo internazionale non fu frutto di un singolo evento fortuito. Si costruì attraverso una serie di passaggi che, uno alla volta, allargavano la loro sfera di influenza e la fiducia nel progetto. \"Dialogo\" fornì il primo spazio per sperimentare l'equilibrio tra le voci; le apparizioni televisive li resero riconoscibili anche a chi non seguiva ogni uscita discografica.\n\nL'Eurovision del 1976 rappresentò una prova particolarmente significativa: la canzone era presentata in lingua inglese e il palcoscenico richiedeva di comunicare a spettatori che non condividevano necessariamente la lingua italiana. Il settimo posto ottenuto non racconta da sé l'impatto di quell'esperienza. Il risultato francese e le successive vetrine all'estero dimostrarono che il duo poteva essere compreso anche al di fuori del loro mercato d'origine. A Tokyo, nel 1980, si confrontarono con un ambiente completamente nuovo e ricevettero un riconoscimento che confermò la direzione che stavano seguendo. Successivamente, \"Sharazan\" portò la loro immagine e il loro repertorio in una dimensione ancora più vasta.\n\nIn ogni fase si rinforzava lo stesso concetto: non si trattava di una competizione tra due artisti solisti, bensì di una conversazione musicale. Albano sosteneva le frasi con una voce potente; Romina alleggeriva e completava l'intreccio melodico. Il pubblico riconosceva questa combinazione in pochi secondi. Le tournée, i festival e le apparizioni televisive ripetevano questo messaggio fino a quando la coppia artistica divenne familiare anche a chi ignorava la loro storia privata.\n\nLa loro espansione avvenne con una gradualità che sembrava naturale, ma ogni passo richiedeva adattamento e impegno costante. Il duo, osservato da vicino, era prima di tutto un mestiere, più che un'immagine. Le due voci non si limitavano a turnarsi; si rispondevano, si coprivano, cedevano spazio all'altra. Questa sottile dinamica era percepita dal pubblico senza bisogno di spiegazioni. Una canzone cantata insieme si trasforma in un dialogo, e in questo scambio, ognuno mantiene una propria cifra stilistica riconoscibile. Albano portava la spinta, la forza, la capacità di chiudere un pensiero con determinazione; Romina apportava la luce, il contrasto, una leggerezza nella melodia che ammorbidiva la presenza della voce maschile.\n\nIl risultato non era la semplice somma di due carriere, ma un equilibrio delicato che sarebbe stato arduo replicare altrove. Le tournée e la televisione li insegnarono a dialogare con pubblici eterogenei: chi conosceva ogni parola, chi li scopriva per la prima volta, chi ascoltava in una lingua diversa dalla loro.\n\nLa musica italiana di quegli anni viaggiava prevalentemente attraverso festival e dischi, ma la coppia aggiunse un elemento visivo fondamentale: due persone che si guardavano mentre cantavano, conferendo credibilità sul palco a ciò che raccontavano nel testo. Questa credibilità divenne una risorsa preziosa anche quando il repertorio si evolveva. Il duo poteva permettersi melodie più semplici grazie alla forza della loro presenza scenica, e poteva osare sperimentare perché il pubblico riconosceva sempre quella risonanza comune.\n\nOgni tappa internazionale, da questo punto di vista, non fu soltanto un successo commerciale; fu la convalida che quel dialogo musicale funzionasse anche lontano dalle proprie radici. Il successo si ottenne perché la forma era ben definita, ma la forma da sola non basta. Dietro c'erano prove meticolose, scelte di arrangiamento sapienti, una disciplina lavorativa che il pubblico non vedeva ma che teneva unita l'intera impresa. Il duo viveva dunque di questa doppia natura: l'impatto immediato dell'immagine e la paziente costruzione del merito artistico.",
+            "stock_folder_id": "19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2",
+            "stock_folder_link": "https://drive.google.com/drive/folders/19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2"
+          },
+          {
+            "id": "scene-3-sanremo",
+            "kind": "narration",
+            "topic": "Una voce condivisa e un successo che supera i confini",
+            "target_words": 1074,
+            "source_text": "Negli anni Settanta e Ottanta, l'eco del duo iniziò a risuonare oltre i confini nazionali, conquistando un pubblico internazionale. Il loro viaggio su questo palcoscenico globale vide tappe significative: la partecipazione all'Eurovision nel 1976 e un esibizione memorabile a Tokyo nel 1980. Tra le melodie che divennero parte del repertorio più amato, spiccano \"Sharazan\", \"Felicità\" e \"Ci sarà\".\n\n\"Felicità\" si presentò al Festival di Sanremo nel 1982, e solo due anni dopo, \"Ci sarà\" portò il duo alla vittoria di quel prestigioso evento. Questa notorietà trasformò la coppia in un'immagine familiare per milioni di persone. Il ricordo che permane è legato non solo alle melodie, ma anche al modo in cui le due voci si intrecciavano nelle strofe, per poi convergere in un ritornello comune. Questa sintonia era frutto di anni di lavoro congiunto, ma non permetteva di svelare ogni sfaccettatura della loro vita privata. La carriera condivisa dimostrò la sua capacità di persistere anche oltre la fase sentimentale che l'aveva accompagnata, un percorso che il tempo avrebbe confermato. Il loro repertorio rimase accessibile anche quando la loro vita coniugale prese direzioni diverse.\n\nPer comprendere appieno la loro storia, è fondamentale tenere a mente due elementi paralleli: il successo fu costruito da due pilastri distinti, e la loro vita personale avrebbe assunto un corso autonomo. Nello stesso anno del culmine di questa fama, nel 1985, nacque la loro terza figlia, Cristèl, mentre il duo era impegnato nel tour \"Magic White Night\" in Unione Sovietica. In quel paese, la loro popolarità era straordinaria; le loro canzoni risuonavano ben oltre le sale da concerto, e questi tour lasciarono un segno indelebile per decenni.\n\nGli album successivi, come \"Sempre sempre\", \"Libertà\" e \"Fragile\", consolidarono una formula matura, basata su melodie italiane potenti, arricchite da grandi cori e arrangiamenti di altissima cura. Nel 1987, nacque la quarta figlia, Romina Jr. Jolanda, che avrebbe poi ricevuto l'affetto di madre e nonna. Nello stesso anno, \"Nostalgia canaglia\" ottenne un terzo posto a Sanremo.\n\nTra il 1967 e il 1984, Al Bano e Romina girarono sette film interamente basati sulle loro composizioni, un modello spettacolare che fondeva con maestria cinema, televisione e musica. Questi anni rappresentarono il loro periodo d'oro: il duo operava come una vera e propria macchina produttiva, rilasciando dischi, riempiendo teatri e partecipando a programmi, cementando la loro immagine come una presenza familiare per milioni di persone.\n\nTuttavia, questo successo monumentale portò con sé una pressione crescente, poiché la loro vita privata fu progressivamente trasformata in materiale di pubblico interesse a causa della loro visibilità diffusa. \"Felicità\" resiste grazie a un ritornello che non necessita di spiegazioni, a quel dialogo armonioso tra due voci, a un testo semplice e all'idea di gioia universale che trascende le barriere linguistiche. È per questo che il brano mantiene la sua forza, anche dopo aver raggiunto un secondo posto al festival. Due anni dopo, \"Ci sarà\" acquisì un tono più solenne, segnando la maturità raggiunta dal duo e chiudendo un ciclo iniziato anni prima.\n\nL'Eurovision del 1985 si tenne a Göteborg, e \"Magic, Oh Magic\" riportò l'Italia in gara con una formula ormai perfettamente affinata. Il viaggio in Unione Sovietica per il tour \"Magic White Night\" non fu un evento di scarso rilievo; in quel paese il duo riempì palazzi dello sport, lasciando un ricordo che avrebbe attraversato generazioni. Gli album di quel periodo enfatizzarono la qualità degli arrangiamenti, impiegando orchestre e cori, dimostrando un duo capace di eccellere sia nelle sale da concerto che nelle piazze.\n\nSanremo ebbe il potere di trasformare canzoni già amate in un fenomeno collettivo. \"Felicità\", con il suo ritornello immediato e il dialogo tra le due voci, superò il perimetro della competizione per iniziare una vita propria. Il secondo posto del 1982 non ostacolò la sua ascesa; anzi, con il passare degli anni, la posizione in classifica divenne meno rilevante della memoria collettiva che la canzone aveva saputo creare. \"Ci sarà\", vincitrice nel 1984, aggiunse un altro capitolo, dimostrando che il duo poteva tornare sullo stesso palco senza rimanere vincolato da un singolo trionfo.\n\nLa televisione fu fondamentale nel fissare quei momenti: gesti, abiti e ritornelli venivano ripresi e riproposti, entrando nelle case degli spettatori insieme alla musica. Il loro repertorio funzionava perché era intrinsecamente facile da ricordare, ma non privo di profondità. Il contrasto tra la voce più energica di Albano e quella più cristallina di Romina infondeva movimento alle melodie. Accanto alla scena pubblica, la vita familiare continuava a svilupparsi, con i figli che crescevano mentre il calendario professionale si faceva sempre più denso. Da quel momento, ogni brano poteva essere fruito su due livelli: come successo popolare e come traccia di una coppia che condivideva casa, viaggi e lavoro.\n\nIn quegli anni, Sanremo era molto più di una semplice gara. Era il momento in cui una canzone si cristallizzava in un fatto condiviso: la si ascoltava una sera e il giorno dopo la si cantava ovunque. Per una coppia già affermata, salire su quel palco significava misurarsi con un rituale nazionale, non solo con una classifica. \"Felicità\" e \"Ci sarà\" appartengono a momenti diversi di quella narrazione, ma entrambi rivelano la stessa abilità: trasformare una performance televisiva in un ricordo collettivo. Il piazzamento è oggetto di cronaca; la canzone è il cuore per chi la ascolta anni dopo. È quest'ultima dimensione che spiega la longevità del duo.\n\nAccanto ai festival, c'erano i dischi, i tour, i film costruiti attorno alle canzoni e una vita familiare in espansione mentre il calendario lavorativo si riempiva. L'intero meccanismo funzionava perché ogni elemento si alimentava dell'altro: una canzone portava a un film, un film a una tournée, e una tournée a nuove composizioni. Ma questa stessa esposizione aveva un costo. Quando la sfera privata viene esposta al pubblico, i confini si sfumano e le scelte personali vengono interpretate come parti di un racconto più ampio. Negli anni d'oro questo meccanismo sembrava naturale, quasi una concessione del successo; più tardi avrebbe rivelato la sua natura più esigente. Ripercorrere quel periodo significa dunque tenere insieme due immagini: la coppia che riempie i teatri e la famiglia che cerca di preservare la propria intimità. La musica offriva una lingua comune anche quando la quotidianità imponeva compromessi. \"Felicità\", con il suo ritornello immediato, rimase il simbolo più puro di quella fase; \"Ci sarà\", più matura, ne fu la conferma. Tra questi momenti, album, tournée e un pubblico che imparava le canzoni senza conoscere le complessità che si svolgevano dietro le quinte.",
+            "stock_folder_id": "19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2",
+            "stock_folder_link": "https://drive.google.com/drive/folders/19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2"
+          },
+          {
+            "id": "scene-4-crepa",
+            "kind": "narration",
+            "topic": "La famiglia e la scomparsa di Ylenia",
+            "target_words": 1071,
+            "source_text": "La famiglia di Al Bano e Romina è composta da quattro figli: Ylenia, Yari, Cristel e Romina Jr. Sebbene la loro vita si sia svolta sotto i riflettori dei riflettori, non ogni aspetto della loro esistenza è mai stato reso pubblico. Tra gli eventi più profondamente toccanti e dolorosi, spicca la vicenda di Ylenia. Lei scomparve a New Orleans, tra la fine del 1993 e l'inizio del 1994, a ventitré anni. Il mistero che la circonda rimane irrisolto.\n\nAl Bano ha scelto di affrontare questa perdita nel dibattito pubblico, mentre Romina ha optato per un percorso più intimo e riservato. È fondamentale che questa differenza di approccio non venga interpretata come un conflitto, né che si cerchi di offrire risposte dove la realtà è un vuoto. Non è lecito ipotizzare pensieri o sentimenti dei figli; l'unica strada percorribile è mantenere la massima sobrietà, lasciando che i fatti rimangano il centro di ogni racconto.\n\nLa scomparsa di Ylenia si colloca prima della conclusione della loro collaborazione artistica, ma questo evento tragico non può essere utilizzato come giustificazione automatica per le scelte private dei genitori. Si tratta di un lutto familiare con un esito che rimane ignoto.\n\nNel 1995, la partnership artistica raggiunse il suo termine, mettendo in pausa quella traiettoria che li aveva portati così lontano. L'ultima volta che si esibirono insieme fu al Maracanã di Rio de Janeiro, un momento di grande risonanza, avvenuto sotto gli occhi di Papa Giovanni Paolo II. Questo evento può essere visto come la chiusura di un’epoca di grande splendore.\n\nTra il 1998 e il 1999, si concretizzò la separazione legale dopo ventinove anni di matrimonio, un processo che si risolse formalmente solo nel 2012. Al Bano proseguì il suo cammino come artista solista, partecipando senza interruzioni significative a Sanremo, al teatro e alla televisione. Romina, d'altra parte, costruì una nuova vita, condividendola con Fabrizio Frizzi, un’esperienza che la portò nel vasto panorama televisivo, e dedicandosi contemporaneamente alla pittura.\n\nLa conclusione del duo non fu un evento improvviso e rumoroso, ma piuttosto una lenta e graduale divergenza di sentieri. Questo processo continuò a essere percepito dal pubblico attraverso la persistente richiesta dei loro brani. Le loro canzoni rimasero vive nei palinsesti e nelle celebrazioni, mentre la coppia, nella sfera privata, si stava lentamente dissolvendo.\n\nLa stampa seguì ogni evoluzione, e le voci si moltiplicarono, ma i fatti fondamentali rimasero chiari: la scomparsa di una figlia, la fine di una collaborazione artistica, la dissoluzione di un matrimonio durato decenni. Questo periodo rappresenta forse il momento più arduo della loro storia, quel punto in cui il successo non riuscì a offrire alcuna forma di protezione.\n\nRicordando il 1989, quando tornarono a Sanremo con \"Cara terra mia\", un brano che celebrava le radici e il senso di appartenenza, il pubblico li aveva ancora riconosciuti come pilastri della musica italiana. Pochi anni dopo, l'ombra della scomparsa di Ylenia mutò drasticamente il tono di tutto. Le cronache seguirono il caso per anni, la famiglia lanciò appelli pubblici, e i genitori tornarono più volte a New Orleans.\n\nRomina scelse di affrontare questo dolore attraverso una lente diversa da quella adottata da Al Bano, e questa discrepanza divenne, di per sé, un elemento di discussione nel pubblico. La coppia artistica si affievolì mentre la sfera privata si sgretolava; non ci fu un addio scenografico, ma un lento e inevitabile ritirarsi. La scomparsa di Ylenia ridefinì il significato di ogni apparizione pubblica della famiglia. Una narrazione che fino ad allora si era costruita attraverso canzoni, tournée e fotografie fu attraversata da una domanda senza risposta.\n\nNon esiste un modo semplice per trasformare un dolore così profondo in racconto, e le scelte divergenti di Albano e Romina illustrano quanto personale possa essere il modo di confrontarsi con l'assenza. Lui ne parlò con maggiore frequenza davanti alle telecamere; lei mantenne una riservatezza che non equivaleva a oblio. Nessuna delle due reazioni può essere ridotta a una singola spiegazione. La loro vita privata, già esposta al giudizio pubblico per anni, si rese ancora più fragile proprio nel momento in cui avrebbe avuto più bisogno di tutela.\n\nNel 1995, la collaborazione artistica si interruppe e le loro traiettorie professionali presero direzioni distinte. Negli anni successivi arrivarono la separazione e, infine, il divorzio, ma le date legali non riescono a descrivere appieno ciò che accadde tra loro. Rimaneva una famiglia, una storia musicale e una perdita che trascendeva il passato.\n\nAnche il pubblico dovette imparare a distinguere la nostalgia per la coppia sul palco dalla realtà di due individui che stavano attraversando una profonda crisi. Questo capitolo non offre una chiusura ordinata: mantiene viva la distinzione tra ciò che è noto e ciò che resta incompreso. Esiste un punto in cui il racconto pubblico non riesce più a contenere il peso del dolore privato. La scomparsa di Ylenia segna quel confine. Da quel momento, ogni apparizione, ogni brano musicale e ogni silenzio vengono letti attraverso quella domanda senza risposta.\n\nNon esiste una versione della storia che possa chiudere il caso, e nessuna narrazione può sostituire la ricerca di una figlia. Le scelte differenti di Albano e Romina devono essere interpretate nel contesto di questa impossibilità: parlare apertamente o custodire il silenzio non sono due modi di dimenticare, ma due modi di convivere con la stessa assenza. Il pubblico, abituato a un'immagine di coppia sorridente, dovette imparare a separare l'artista dalla persona.\n\nLa fine della collaborazione, nel 1995, e le successive separazioni legali non furono un tradimento della storia precedente; furono il modo in cui due vite tentarono di proseguire dopo una frattura profonda. L'ultima esibizione al Maracanã, davanti a Papa Giovanni Paolo II, rimane un'immagine ambigua: un palcoscenico vastissimo, un pubblico immensissimo e, insieme, la sensazione di un commiato che forse nessuno stava realmente osservando. Da quel momento, le carriere presero strade separate. Al Bano rimase ancorato al circuito televisivo e teatrale; Romina costruì una vita nuova tra la televisione, la pittura e la memoria di sua figlia.\n\nIl racconto che il pubblico aveva amato non poté più essere narrato nello stesso modo. Eppure le canzoni continuarono a circolare, perché la loro forza non era dipendente dalla continuità del duo. Questo capitolo è il più delicato da raccontare senza cadere nel dettaglio superfluo o nel giudizio. La cosa più onesta che possiamo fare è riconoscere ciò che è certo, rispettare ciò che resta ignoto, e non pretendere che una narrazione pubblica possa spiegare la complessità di una vita privata.",
+            "stock_folder_id": "19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2",
+            "stock_folder_link": "https://drive.google.com/drive/folders/19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2"
+          },
+          {
+            "id": "scene-5-ritorno",
+            "kind": "narration",
+            "topic": "La separazione e la fine del primo capitolo del duo",
+            "target_words": 1073,
+            "source_text": "Nel corso del tempo, il percorso artistico di Al Bano e Romina ha attraversato momenti di profonda trasformazione. La collaborazione che li aveva visti insieme come duo ha preso una piega diversa intorno al 1995. Il periodo successivo, tra il 1998 e il 1999, segnò l'inizio di una separazione più profonda, culminata con la pronuncia del divorzio nel 2012. È fondamentale notare che queste date non coincidono perfettamente, delineando una cronologia complessa tra la fine del progetto musicale e quella del vincolo matrimoniale.\n\nNonostante questa separazione, entrambi gli artisti hanno proseguito la loro attività, ma su sentieri eminentemente personali e autonomi. La narrazione pubblica tende spesso a circoscrivere la loro storia a un'unica domanda: le ragioni di questa rottura. Tuttavia, in assenza di dichiarazioni definitive, tentare di fornire una risposta sarebbe un atto di speculazione. È più corretto concentrarsi su ciò che è documentato, riconoscendo al contempo che la sfera intima di ogni individuo rimane privata.\n\nLe loro composizioni, al contrario, hanno mantenuto una vibrante presenza nel panorama musicale. Per chi le ascolta, queste canzoni continuano a evocare l'immagine di una coppia iconica degli anni Ottanta. Per gli artisti stessi, rimangono il frutto di un lavoro congiunto, un patrimonio creativo condiviso. La conclusione del matrimonio non equivale a una cancellazione del passato, né il passato impone necessariamente un desiderio di ricongiungimento sentimentale. Il loro legame ha mutato forma, ma la musica conserva una memoria comune inalterata.\n\nAl Bano ha mantenuto la sua residenza e la sua base operativa a Cellino San Marco, dove gestisce la tenuta e l'azienda agricola, continuando parallelamente una carriera attiva attraverso nuovi rilascio discografici e impegni teatrali. Romina, invece, ha sviluppato un itinerario che la ha portato tra gli Stati Uniti e la Puglia, dedicandosi alla pittura e all'apicoltura, portando con sé anche il ricordo della loro figlia.\n\nLe cifre parlano con chiarezza del loro impatto: la loro discografia supera le stime di centocinquantamila copie vendute, un traguardo raggiunto attraverso oltre venti album. Questo dato testimonia profondamente come le loro melodie abbiano intessuto la quotidianità di moltissime persone. Brani come \"Felicità\", \"Ci sarà\", \"Sharazan\" e \"Nostalgia canaglia\" continuano a risuonare attraverso diverse generazioni, e in numerosi paesi, questi pezzi rimangono il primo riferimento quando si parla di musica italiana.\n\nLa loro vicenda rappresenta un caso di studio straordinario: due traiettorie artistiche distinte che si sono fuse in un successo vasto, capace di trascendere confini e barriere linguistiche. È una narrazione familiare che il pubblico ha seguito con un coinvolgimento quasi personale. La chiusura di questo capitolo non ha significato una ricongiunzione totale, bensì l'assunzione di un accordo più maturo e pragmatico: due individui che hanno imparato a condividere nuovamente lo stesso palcoscenico senza la pressione di dover ricostruire ciò che avevano lasciato.\n\nLe tournée degli anni Duemiladieci hanno riempito teatri e arene, accogliendo un pubblico eterogeneo, composto sia da chi li aveva scoperti durante gli anni Ottanta, sia da nuove generazioni che li hanno conosciuti attraverso la famiglia. I filmati di queste esibizioni congiunte si diffondono online, alimentando una rinnovata domanda di spettacoli dal vivo. Al Bano prosegue il suo rilascio di musica, raccontando la propria esperienza tra la Puglia e i palchi, e nel 2023 compie ottant'anni, consolidando la sua figura come un elemento imprescindibile della canzone italiana. Romina continua la sua attività pittorica, partecipa a programmi televisivi e, quando lo ritiene opportuno, dedica spazio alla figlia, mantenendo viva l'attenzione pubblica sulla loro storia. I figli hanno intrapreso percorsi ben distinti, spaziando tra musica, impresa e vita privata, e l'attenzione mediatica sulla famiglia persiste.\n\nLa riapparizione nel 2013 fu significativa proprio perché non tentava di annullare gli anni vissuti separatamente. Il ritorno a Mosca riunì due voci che il pubblico aveva imparato a riconoscere, ma non ripristinò automaticamente la vita condivisa. Sul palco, la familiarità musicale poteva riemergere: un attacco, una risposta, un ritornello familiare a migliaia di persone. Al di fuori del palco, ogni persona manteneva la propria storia e i propri confini. Questa distinzione è ciò che rende il loro incontro più complesso di una semplice favola di riconciliazione. Non narra il ritorno a un matrimonio, ma la possibilità di incontrarsi nuovamente attraverso il linguaggio musicale che entrambi padroneggiano.\n\nNegli anni successivi, le esibizioni congiunte hanno riportato in auge un repertorio che molti spettatori associavano alla propria giovinezza, mentre nuove fasce di pubblico lo scoprivano attraverso i legami familiari o i media digitali. La reazione del pubblico ha dimostrato che quelle canzoni non erano confinate al passato degli anni Ottanta. Il loro significato evolveva a seconda di chi le ascoltava: per alcuni erano echi di feste e televisione, per altri, un incontro inaspettato con la musica italiana di un'epoca passata.\n\nAlbano e Romina potevano condividere una scena senza dover simulare che ogni questione fosse risolta. Tornare insieme su un palco, dopo tutto ciò che era accaduto, non significava ricominciare da capo. Significava piuttosto riconoscere che una porzione della propria storia apparteneva anche all'altro, e che tale porzione poteva ancora essere condivisa di fronte a una platea. L'evento di Mosca del 2013 deve essere letto in questa luce: non come una riconciliazione emotiva, ma come la riaffermazione di un mestiere comune. Le due voci avevano continuato a esistere singolarmente; rimetterle insieme richiedeva ascolto, misura e la capacità di concedere spazio. Il pubblico ha risposto perché riconosceva non solo le canzoni, ma anche il modo in cui quelle canzoni erano nate.\n\nIn sala c'erano chi aveva seguito la coppia negli anni Ottanta e chi l'aveva scoperto tramite i genitori o i video. La stessa performance assumeva sfumature diverse a seconda dell'osservatore. È qui che la storia smette di essere un racconto esclusivo di due artisti e si trasforma in un patrimonio collettivo.\n\nAlbano e Romina hanno proseguito a vivere vite separate: lui tra la tenuta di Cellino San Marco, il rilascio di dischi e il teatro; lei tra gli Stati Uniti e la Puglia, tra la pittura e l'apicoltura. Ma il repertorio comune è rimasto accessibile, come una lingua che può essere riattivata quando le circostanze lo consentono. Non si tratta di una risoluzione dei conflitti del passato, né cancella la scomparsa di Ylenia. È piuttosto la prova che una collaborazione artistica può sopravvivere alla fine di un matrimonio senza cadere nel melodramma. Le tournée e le apparizioni successive hanno rinnovato questa possibilità, dimostrando che il pubblico non chiedeva una favola di lieto fine, ma la possibilità di riascoltare quelle melodie dalla voce di chi le aveva originate.",
+            "stock_folder_id": "19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2",
+            "stock_folder_link": "https://drive.google.com/drive/folders/19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2"
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Il ritorno sul palco non è un ritorno di coppia",
+            "target_words": 1054,
+            "source_text": "Nel 2013, a Mosca, Al Bano e Romina si ritrovano sul palco dopo un lungo intervallo di circa quindici anni. Questo rientro sul palcoscenico riporta in auge il repertorio che li ha uniti in passato, dando il via a una nuova stagione di esibizioni e tournée. È fondamentale precisare che questa ritrovata collaborazione artistica non implica un ritorno alla vita coniugale; si tratta di due professionisti che hanno concluso il loro matrimonio, ma che condividono un legame musicale profondo.\n\nQuesta distinzione non sminuisce l'importanza degli spettacoli che offrono. Al contrario, essa permette di apprezzare l'intesa artistica in sé, senza che essa debba essere interpretata come un annuncio di un progetto personale o privato. La loro vicenda è un intreccio complesso: un amore nato nel contesto del lavoro, la costruzione di una famiglia, la creazione di canzoni di grande risonanza popolare, una successiva separazione e, infine, questo ricongiungimento professionale. Nessuno di questi momenti costituisce un cancellatore degli altri; tutti coesistono nella narrazione della loro vita.\n\nBrani come \"Felicità\" e \"Sharazan\" continuano a essere cantati, mentre la trama personale rimane stratificata, non completamente svelata al pubblico. Ciò che permane, in sostanza, sono due voci, un catalogo musicale familiare e il rispetto di un confine necessario: non imporre un lieto fine che i protagonisti stessi non hanno mai dichiarato.\n\nLa dimensione familiare ha sempre avuto un suo peso. I genitori hanno affrontato l'assenza in modi diversi: Al Bano ha scelto di affrontarla pubblicamente, mentre Romina ha mantenuto la propria esperienza nel regno della sfera privata. Questo approccio non costituisce una contraddizione da giudicare, ma piuttosto la diversa strategia con cui due individui cercano di navigare la stessa esperienza di perdita.\n\nNel 1995, la collaborazione artistica si conclude per un certo periodo. L'ultima esibizione insieme si tiene al Maracanã di Rio de Janeiro, un palcoscenico di portata monumentale, davanti a Papa Giovanni Paolo II. Questo momento funge da commiato, un addio che, all'epoca, nessuno era consapevole di dover osservare.\n\nTra il 1998 e il 1999, la separazione assume una forma legale, dopo ventinove anni di matrimonio, culminando con il divorzio nel 2012. Da quel momento, le loro traiettorie individuali si diramano. Al Bano continua a essere presente in contesti come Sanremo, il teatro e la televisione. Romina, d'altra parte, dedica il suo tempo a Fabrizio Frizzi e alla pittura.\n\nPoi, nel 2013, per celebrare i settant'anni di Al Bano, avviene il ritorno a Mosca, nella Crocus Hall. Questa è la prima volta che cantano insieme dopo circa quindici anni, e da questo punto ripartono nuove attività, programmi televisivi e ospitate. Non si tratta di una riconciliazione sentimentale; è la riscoperta di un linguaggio comune tra due artisti che hanno condiviso una porzione significativa della propria esistenza, un linguaggio che si manifesta solo sotto le luci del palco.\n\nOggi, Al Bano vive a Cellino San Marco, tra la sua tenuta e l'azienda agricola. Romina, invece, alterna la vita tra gli Stati Uniti e la Puglia, dedicandosi alla pittura, all'apicoltura e alla memoria di loro figlia.\n\nCiò che resiste sono le canzoni, melodie che hanno toccato generazioni diverse, e una domanda aperta che nessun resoconto può chiudere: cosa significa per due persone che si sono incontrate su un set nel 1967 ritrovarsi sul palco quasi cinquant'anni dopo aver cessato di essere marito e moglie? La risposta non è contenuta in una dichiarazione definitiva. Essa risiede nel pubblico, che continua a richiedere quelle melodie, e in loro che scelgono di cantarle.\n\nOsservare l'intera vicenda da una distanza rispettosa significa riuscire a tenere insieme la grande popolarità e la complessa vita privata, impedendo che una annulli l'altra. Le canzoni hanno superato i loro autori; \"Felicità\" e \"Sharazan\" sono state interpretate in contesti e lingue differenti, mentre i nomi di Albano e Romina continuano a evocare un'immagine specifica della musica melodica italiana.\n\nTuttavia, questo repertorio non è un monumento statico. Ogni nuova esibizione lo modella leggermente, poiché chi ascolta porta con sé i propri ricordi, le proprie domande e le proprie interpretazioni del loro rapporto. La storia di Ylenia rimane una ferita che non può essere facilmente sanata con una risposta univoca. Il divorzio, le carriere che hanno preso strade separate e questo ritorno sul palco sono capitoli distinti, pur appartenendo alla stessa storia di vita.\n\nNon è necessario scegliere tra il ricordo della coppia felice e la realtà della separazione: entrambi fanno parte del tessuto della loro storia. Forse è proprio questo che mantiene vivo l'interesse del pubblico. Non solo perché sono melodie familiari, ma perché conservano l'eco di un incontro concreto che ha resistito a trasformazioni profonde.\n\nIn definitiva, rimane una scena semplice: due artisti, ciascuno con il proprio microfono, di fronte a una platea che riconosce le prime note. Il resto non viene risolto da un epilogo definitivo. Continua nel modo in cui le canzoni si tramandano da una generazione all'altra.\n\nÈ necessario comprendere come approcciare questa storia senza cadere nella tentazione di semplificarla. Non si tratta solo della carriera di due artisti che hanno prodotto numerosi dischi; è anche il modo in cui una parte della musica italiana è entrata nelle case, nelle celebrazioni e nei ricordi di persone che non hanno mai avuto contatto diretto con i protagonisti.\n\nLe canzoni possiedono una vita autonoma, che persiste anche quando i loro autori non sono più una coppia. Eppure, questa vita non è del tutto indipendente dalla dimensione umana: ogni volta che \"Felicità\" o \"Sharazan\" vengono eseguite, il pubblico porta con sé anche ciò che sa del contesto più ampio. Questa compresenza di sfera pubblica e dolore privato è difficile da sciogliere, e forse è proprio questo che conferisce profondità al racconto.\n\nLa grandezza del successo e il peso del dolore personale non si annullano a vicenda. Il successo non ha offerto immunità alla perdita, e la perdita non ha cancellato la gioia che quelle canzoni hanno generato. Mantenere in equilibrio queste due dimensioni è l'unico modo onesto per raccontare questa storia. Il resto è affidato al flusso del tempo: le nuove generazioni ascolteranno i brani senza conoscere ogni dettaglio cronologico, o conosceranno le date e percepiranno le canzoni in modo diverso. In ogni caso, qualcosa si trasmette. Forse l'eredità più autentica non è un dato di fatturato o un primato, ma la possibilità di riconoscere una voce condivisa e di continuare, collettivamente, a interrogarsi sul destino di quella storia.",
+            "stock_folder_id": "19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2",
+            "stock_folder_link": "https://drive.google.com/drive/folders/19l0pp0RwY4eUwRwxIcsq_TgyWOUMeYL2"
+          }
+        ],
+        "source_text_verbatim": true,
+        "target_words": 6350,
+        "min_duration_ms": 1920000,
+        "max_duration_ms": 2700000
+      },
+      "source": {
+        "type": "text",
+        "topic": "La storia di Al Bano e Romina Power: l’amore, la collaborazione musicale, la separazione e la reunion artistica.",
+        "source_text": "Documentario in italiano sulla storia documentata di Al Bano Carrisi e Romina Power. Focus: La storia di Al Bano e Romina Power: l’amore, la collaborazione musicale, la separazione e la reunion artistica."
+      },
+      "style": "Documentario musicale in italiano, caldo, umano e rigorosamente fattuale. Usa i testi forniti senza riscriverli. Non descrivere le clip; mantieni l’attenzione sulla loro relazione, la famiglia e le figlie. Per la scomparsa di Ylenia limita il racconto ai fatti riportati, senza ipotesi. Distingui la fine del matrimonio dalla reunion artistica del 2013.",
+      "title": "Al Bano e Romina: una storia d’amore tra musica e palcoscenico",
+      "tone": "documentario musicale, caldo, umano e rigorosamente fattuale",
+      "overlay_images": [
+        {
+          "scene_id": "scene-1-incontro",
+          "asset_id": "b2d17ec6e23d0c10e50da10bc7e9ac8efcdf4187c8a07368046cb98897747199",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/1f/d8/1fd8bc127d645622834a1e90095fd9e2f257436c8a3c96d3ad01fc268e62fbf5",
+          "sha256": "1fd8bc127d645622834a1e90095fd9e2f257436c8a3c96d3ad01fc268e62fbf5",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "scene-2-duo",
+          "asset_id": "8b8b5a17e78f538af3f78bda75d463a43d4b473c8c6df09736f5a2fc987334fa",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/89/49/894910aed733b053ebe3d2b58f96d595d59622cda6e7cf7aca50f021f88a79a2",
+          "sha256": "894910aed733b053ebe3d2b58f96d595d59622cda6e7cf7aca50f021f88a79a2",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "scene-3-sanremo",
+          "asset_id": "909c7e40e57e57fccc1ba036b998e389094260b857cd5cb677d559db6a3ede17",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/58/82/5882ef9a3f85dca61b09d479ee6f87939637244a3ac188ac59248b7d51fa9c4e",
+          "sha256": "5882ef9a3f85dca61b09d479ee6f87939637244a3ac188ac59248b7d51fa9c4e",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "scene-4-crepa",
+          "asset_id": "b670f8a19e0e9ca1bfd51e2c14bfef9c7a06e4d8f42203dccd1664bad2ae85a2",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/2a/f5/2af5b324e6df581107441f19170edab3cac7eebf15e91c178ee5246c507623a5",
+          "sha256": "2af5b324e6df581107441f19170edab3cac7eebf15e91c178ee5246c507623a5",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "scene-5-ritorno",
+          "asset_id": "da1872a1ae4da2462e7cec1f89aea812a59aee545cd6dac01d6ac69a2f2890e3",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/74/d3/74d335f6ee6b939fe5733615d1c8682910e116854db508baf95398db759217e7",
+          "sha256": "74d335f6ee6b939fe5733615d1c8682910e116854db508baf95398db759217e7",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "epilogo-finale",
+          "asset_id": "3ff4cc2234ee2d1fd2eac8152bdab6231bcb1ab8a2bd38367890904b39d53d6e",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/c9/8f/c98f52d4b8f324ff0f63138d0cffb090e6483f88734ac6cf1c00272504f329a8",
+          "sha256": "c98f52d4b8f324ff0f63138d0cffb090e6483f88734ac6cf1c00272504f329a8",
+          "mime_type": "image/jpeg"
+        }
+      ],
+      "animation_counts": {
+        "chain_disabled": 1
+      },
+      "image_motions": [
+        "image_fade_reveal"
+      ],
+      "media_mode": "stock_only"
+    }
+  ],
+  "preset": "custom",
+  "version": 3
+}
