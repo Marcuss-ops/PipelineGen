@@ -1,37 +1,40 @@
 # Totti & Ilary — longform glitch (2026-12-09)
 
-## Consegna corrente — r7 (27 min 25 s)
+## Consegna corrente — r8 (49 min 52 s)
 
-Video consegnato: **27 min 25 s**, 16 clip, effetto glitch, BGM chill (`bgm4`),
-sottotitoli burn.
+Video consegnato: **49 min 52 s** (2.992.666 ms), 24 clip distinte, effetto
+glitch, BGM chill (`bgm4`), sottotitoli burn.
 
-- Job: `job_1796843354143101602_5d8e8770` (SUCCEEDED, `final_video_delivered=true`)
-- Drive: <https://drive.google.com/file/d/1b2qTWyaGpT9kl9Fa16AbaM62cPj5WV6M/view>
-- Cartella Drive: `totti-ilary-20261209-glitch-r7`
-- Payload valido: `totti-ilary-20261209-glitch-r7.generate.json`
-- Rendering: 50/50 scene, 0 fallite, wall 808 s; durata master 1.644.792 ms
+- Job: `job_1796847994659842627_49c06725` (SUCCEEDED, `final_video_delivered=true`)
+- Drive: <https://drive.google.com/file/d/1gd4G5suzkWV2KkxsdYmR8rc93-oRcgiA/view>
+- Cartella Drive: `totti-ilary-20261209-glitch-r8`
+  (`1f8IxwnlD0srIRiltpTZ_f5wQGVfRTVL4`), master 1.317.440.866 byte
+- Payload valido: `totti-ilary-20261209-glitch-r8.generate.json`
+- Rendering: 96/96 scene, 0 fallite, wall 907 s
 
-Rispetto alla r6 (18:42) il video è più lungo di 8 min 43 s: 6 microclip in
-apertura invece di 5, 10 clip integrali nel corpo invece di 4, epilogo in 18
-passaggi invece di 10.
+Rispetto alla r7 (27:25) è quasi il doppio: 8 microclip in apertura, **due
+descrizioni per ogni clip**, 16 capitoli con clip integrale e descrizione, ed
+epilogo in 24 passaggi invece di 18.
 
-### Struttura r7
+### Struttura r8
 
 | Blocco | Contenuto | Segmenti |
 |---|---|---|
-| Intro | 6 microclip consecutive, `no_voiceover`, durata piena della clip (44 + 51 + 55 + 13 + 52 + 59 s) | 6 |
-| Descrizione | 6 voci leggere da 55 parole, una per clip | 6 |
-| Corpo | 10 capitoli narrati da ~110 parole, ciascuno seguito da una clip integrale con audio originale (55–60 s) | 20 |
-| Epilogo | 18 segmenti narrati da ~80 parole, chiusura senza verdetto | 18 |
+| Intro | 8 microclip consecutive, `no_voiceover`, durata piena (44+51+55+13+52+59+52+58 s) | 8 |
+| Descrizione intro | 2 voci leggere da 55 parole per clip | 16 |
+| Corpo | 16 capitoli narrati da ~110 parole, 16 clip integrali (47–60 s), 16 descrizioni da 70 parole | 48 |
+| Epilogo | 24 segmenti narrati da ~80 parole, chiusura senza verdetto | 24 |
 
-Totale 50 segmenti, il tetto di `script_params.segments`
-(`VELOX_SCRIPTS_MAX_SEGMENTS_CAP=50`). Per stare nel cap la r7 ha rinunciato
-alle frasi-ponte separate: il capitolo introduce la clip e la clip parte subito
-dopo. Ogni scena narrata porta comunque `clip_ids`, altrimenti il final job la
-tratta come clip-only e pretende un render certificato.
+Totale 96 segmenti su un tetto reale di 100 (`config.yaml` → `max_segments_cap:
+100`; la r7 si era fermata a 50 per un limite allora più basso). 5.680 parole
+target, minimo 3.976 (70%). Ogni scena narrata porta `clip_ids`, altrimenti il
+final job la tratta come clip-only e pretende un render certificato.
 
-Durata stimata dal testo: 2.870 parole target (2.473 generate) ≈ 19 min di
-voce, più 13 min 39 s di audio clip.
+## Consegna precedente — r7 (27 min 25 s)
+
+- Job: `job_1796843354143101602_5d8e8770` (SUCCEEDED)
+- Drive: <https://drive.google.com/file/d/1b2qTWyaGpT9kl9Fa16AbaM62cPj5WV6M/view>
+- Payload: `totti-ilary-20261209-glitch-r7.generate.json` (50 segmenti, 16 clip)
 
 ## Consegna precedente — r6 (18 min 42 s)
 
@@ -54,12 +57,28 @@ voce, più 13 min 39 s di audio clip.
    target più alti.
 5. `segment_words` è il fallback di target per le scene clip: se resta alto, la
    validazione chiede più parole di quante il modello ne scriva.
-6. Il payload è limitato a **50** `script_params.segments`: clip, descrizioni,
-   capitoli ed epilogo condividono lo stesso budget.
-7. Un clip va scelto solo se `assembly_ready=true` nel dettaglio asset. La
-   search ANN non riporta i fatti di montaggio (ticket
+6. Il payload è limitato a `VELOX_SCRIPTS_MAX_SEGMENTS_CAP`: clip, descrizioni,
+   capitoli ed epilogo condividono lo stesso budget. Il valore deployato è
+   **100** (`config.yaml`); la r8 ne usa 96.
+7. Un clip va scelto solo se `assembly_ready=true` nel dettaglio asset. Dal
+   commit `7e8f0c08a` la search ANN porta i fatti di montaggio (ticket
    [09](../../docs/tickets/audit-2026-12-09-strutturale/09-fatti-di-montaggio-assenti-dalla-search.md)),
-   quindi la verifica per-asset è obbligatoria prima del submit.
+   ma finché il server non viene redeployato la verifica per-asset resta la
+   prova operativa.
+
+## Libreria clip — canonica al 2026-12-09
+
+Tutte le clip usate e la libreria Drive sono state riprocessate senza mai
+ricodificare: erano già H.264 High 4.0, 1920x1080, 24 fps, 0 B-frame, avcC
+`7201ce80a2b2…`, GOP 48 allineato e chiuso.
+
+- 36 clip Totti/Ilary non misurate: `index-drive-clip --asset-id`, 36/36 OK
+  (`reindex-clips.log`).
+- Cartella Drive `Ilary Blasi` (`1J_O6…`, 92 video): 92/92 già assembly-ready,
+  92 indicizzati, 0 ricodifiche (`ingest-ilary-folder.log`).
+- Cartella Drive `totti_ilary_corona_20261130` (`1PcRR…`, 58 video): 58/58 già
+  assembly-ready, 0 normalizzate, 58 indicizzate, 0 fallite
+  (`ingest-corona-folder.log`).
 
 ## Iterazioni fallite (conservate come prova)
 
@@ -72,3 +91,5 @@ voce, più 13 min 39 s di audio clip.
 | `-r5` | `ENQUEUE_FAILED`: scena `capitolo-12` senza clip certificata |
 | `-r6` | **SUCCEEDED** (18:42) |
 | `-r7` | **SUCCEEDED** (27:25); un clip dell'intro sostituito prima del submit perché `assembly_ready=false` |
+| `-r8` (primo submit) | `PUBLISHING_DOCUMENTS_FAILED`: il Master risponde 404 sul job remoto `job_7470ab38b28afb3a` (`job_id does not match any known creator forwarding`); render e artifact locali completati, nessuna consegna Drive. Ticket [11](../../docs/tickets/audit-2026-12-09-strutturale/11-remote-final-job-404.md) |
+| `-r8b` | **SUCCEEDED** (49:52), stesso payload con chiave di idempotenza nuova |

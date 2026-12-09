@@ -169,17 +169,20 @@ questi richiedono gli host 77/51/57 e sono marcati ESTERNO nei ticket.
 
 ## 7. Ticket aperti durante l'esecuzione operativa (2026-12-09)
 
-Emersi costruendo il longform `totti-ilary-20261209-glitch-r7` (16 clip, 50
-scene). Non sono regressioni dell'audit: sono difetti di osservabilità che la
-selezione clip ha reso visibili.
+Emersi costruendo i longform `totti-ilary-20261209-glitch-r7` (16 clip, 50
+scene) e `-r8` (24 clip, 96 scene). Non sono regressioni dell'audit: sono
+difetti di osservabilità e di robustezza del final job che la selezione clip ha
+reso visibili.
 
 | # | Problema | Impatto misurato | Stato |
 |---|---|---|---|
 | [09](09-fatti-di-montaggio-assenti-dalla-search.md) | La search ANN non porta `duration_ms`/fatti `assembly_*` che il runbook promette; il CLI `velox` del runbook non esiste sull'host | 252 candidati → 252 `GET` per-asset; un clip non pronto scoperto solo a mano | **RISOLTO NEL CODICE** (`7e8f0c08a`): fatti idratati da `metadata_json` in `GetMany`, filtro `assembly_ready` applicato anche sulla lane ANN, `width`/`height` nel wire; test verdi. Resta la prova live al redeploy |
 | [10](10-assembly-ready-ignoto-diventa-falso.md) | Il dettaglio asset piega il tri-stato `assembly_ready` a `false` senza motivo | «mai misurato» e «misurato non montabile» sono indistinguibili | **RISOLTO NEL CODICE** (`7e8f0c08a`): `assembly_ready_known` + `assembly_ready_reason` dal vocabolario del preflight; test verdi. Resta la prova `curl` al redeploy |
+| [11](11-remote-final-job-404.md) | Il Master risponde 404 `job_not_found` sul job remoto durante `PUBLISHING_DOCUMENTS` e il run diventa `FAILED` al primo attempt | Render r8 completo (96 scene) buttato; ~24 min e un resubmit manuale per consegnare 49:52 | **APERTO** (P1): forwarding non persistito e 404 classificato `unknown`; mitigato con chiave di idempotenza nuova |
 
 Il tetto di 50 `script_params.segments` (già
 [38](../de_gennaro_contorno_20261204/38-trilogia-limite-50-segmenti.md)) è stato
-incontrato di nuovo: per stare nel cap il payload r7 ha rinunciato alle 10
-frasi-ponte e ha tenuto 10 capitoli + 10 clip + 18 parti di epilogo. Nessun
-ticket nuovo: è la stessa limitazione, con una vittima in più.
+incontrato con la r7: per stare nel cap ha rinunciato alle 10 frasi-ponte e ha
+tentato 10 capitoli + 10 clip + 18 parti di epilogo. Il valore deployato ora è
+`max_segments_cap: 100`: la r8 usa 96 segmenti (24 clip) e non ha dovuto
+sacrificare nulla. La limitazione resta per payload sopra il centinaio.
