@@ -33,6 +33,28 @@ func TestFinalJobOverlayStreamWireSeparatesCanonicalFromLegacy(t *testing.T) {
 	}
 }
 
+// The second certified lane travels with its own encoder revision. A declared
+// NVENC avcC + NVENC revision is a proven copy_ready claim; the same hash with
+// the libx264 revision is a contradiction and must not be relayed.
+func TestFinalJobOverlayStreamWireRelaysCertifiedNVENCLane(t *testing.T) {
+	stream := &capmodel.OverlayManifestStream{
+		ProfileID: kernelmedia.OverlayVideoOnlyAssemblyProfileID, ExtradataSHA256: kernelmedia.NVENCVideoExtradataSHA256,
+		TimeBaseNum: 1, TimeBaseDen: 90000, EncoderRevision: kernelmedia.NVENCVideoProfileRevision,
+	}
+	got := finalJobOverlayStreamWire(&capmodel.OverlayManifest{Stream: stream}, &RenderArtifact{ProfileID: kernelmedia.OverlayVideoOnlyAssemblyProfileID})
+	if got == nil || !got.CopyReady || got.ExtradataSHA256 != kernelmedia.NVENCVideoExtradataSHA256 ||
+		got.EncoderRevision != kernelmedia.NVENCVideoProfileRevision || got.TimeBaseDen != 90000 {
+		t.Fatalf("certified NVENC declared stream = %+v", got)
+	}
+
+	contradictory := *stream
+	contradictory.EncoderRevision = kernelmedia.CanonicalVideoProfileRevision
+	got = finalJobOverlayStreamWire(&capmodel.OverlayManifest{Stream: &contradictory}, &RenderArtifact{ProfileID: kernelmedia.OverlayVideoOnlyAssemblyProfileID})
+	if got == nil || got.CopyReady || got.ExtradataSHA256 != "" {
+		t.Fatalf("NVENC avcC with an x264 revision must not be copy_ready: %+v", got)
+	}
+}
+
 func TestFinalJobOverlayStreamWireRefusesUnprovenCanonicalClaims(t *testing.T) {
 	canonicalStream := &capmodel.OverlayManifestStream{
 		ProfileID: kernelmedia.OverlayVideoOnlyAssemblyProfileID, ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,

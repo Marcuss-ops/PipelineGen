@@ -58,6 +58,27 @@ func TestAssemblyReadyFromMetadataJSON(t *testing.T) {
 	if assemblyReadyFromMetadataJSON(`not-json`) {
 		t.Fatal("unparsable metadata must not be assembly_ready")
 	}
+	// The second certified lane is assembly-ready too; a third hash is not.
+	var metadata map[string]string
+	if err := json.Unmarshal([]byte(canonicalMetadataJSON(t)), &metadata); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	metadata[assemblyready.MetaVideoExtradataSHA256] = kernelmedia.NVENCVideoExtradataSHA256
+	blob, err := json.Marshal(metadata)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	if !assemblyReadyFromMetadataJSON(string(blob)) {
+		t.Fatal("a row measured with the certified NVENC lane must be assembly_ready")
+	}
+	metadata[assemblyready.MetaVideoExtradataSHA256] = "0556bdf2" + strings.Repeat("0", 56)
+	blob, err = json.Marshal(metadata)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	if assemblyReadyFromMetadataJSON(string(blob)) {
+		t.Fatal("a foreign avcC must not be assembly_ready")
+	}
 }
 
 func TestOperatorAssemblyReadySQLMirrorsTheContract(t *testing.T) {
@@ -70,6 +91,7 @@ func TestOperatorAssemblyReadySQLMirrorsTheContract(t *testing.T) {
 		"video_extradata_sha256", "video_gop_aligned",
 		"video_first_frame_keyframe", "video_closed_gop",
 		kernelmedia.CanonicalVideoExtradataSHA256,
+		kernelmedia.NVENCVideoExtradataSHA256,
 	} {
 		if !strings.Contains(expr, want) {
 			t.Fatalf("predicate missing %q: %s", want, expr)

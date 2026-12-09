@@ -1,6 +1,7 @@
 package media
 
 import (
+	"strings"
 	"testing"
 )
 
@@ -17,6 +18,60 @@ func TestCanonicalVideoProfileRevisionIsPinned(t *testing.T) {
 		contract.KeyframeInterval != 48 || contract.BFrames != 0 || !contract.ClosedGOP ||
 		contract.VideoExtradataSHA256 != CanonicalVideoExtradataSHA256 {
 		t.Fatalf("revision %q no longer names the High 4.0 / refs 1 / GOP 48 contract", CanonicalVideoProfileRevision)
+	}
+}
+
+// TestCertifiedVideoIdentitiesAreClosedAndPaired pins the second identity as a
+// closed registry, not a wildcard: both hashes are 64 lowercase hex, they are
+// distinct, each carries its own encoder revision, and nothing else is
+// certified. Every source-facing gate asks this registry, so a typo or a
+// driver-specific hash cannot enter one gate and miss another.
+func TestCertifiedVideoIdentitiesAreClosedAndPaired(t *testing.T) {
+	identities := CertifiedVideoBitstreamIdentities()
+	if len(identities) != 2 {
+		t.Fatalf("certified identities = %d, want the canonical and NVENC lanes", len(identities))
+	}
+	seen := make(map[string]bool, len(identities))
+	for _, identity := range identities {
+		if len(identity.ExtradataSHA256) != 64 || strings.ToLower(identity.ExtradataSHA256) != identity.ExtradataSHA256 {
+			t.Fatalf("certified hash %q is not 64 lowercase hex", identity.ExtradataSHA256)
+		}
+		if seen[identity.ExtradataSHA256] {
+			t.Fatalf("duplicate certified hash %s", identity.ExtradataSHA256)
+		}
+		seen[identity.ExtradataSHA256] = true
+		if identity.EncoderRevision == "" {
+			t.Fatalf("certified hash %s has no encoder revision", identity.ExtradataSHA256)
+		}
+		resolved, ok := CertifiedVideoIdentityFor(strings.ToUpper(identity.ExtradataSHA256) + "\n")
+		if !ok || resolved != identity {
+			t.Fatalf("CertifiedVideoIdentityFor(%s) = %+v/%v, want the registered lane", identity.ExtradataSHA256, resolved, ok)
+		}
+	}
+	if !IsCertifiedVideoExtradata(NVENCVideoExtradataSHA256) || !IsCertifiedVideoExtradata(CanonicalVideoExtradataSHA256) {
+		t.Fatal("both certified hashes must be accepted")
+	}
+	if IsCertifiedVideoExtradata("0556bdf2"+strings.Repeat("0", 56)) || IsCertifiedVideoExtradata("") {
+		t.Fatal("the registry must not accept foreign or empty avcC values")
+	}
+	if NVENCVideoProfileRevision == CanonicalVideoProfileRevision {
+		t.Fatal("the NVENC lane must not share the canonical lane revision")
+	}
+}
+
+// TestCertifiedNVENCContractValidates proves the second identity is a complete
+// assembly contract value, not only a preflight exception: an assembly contract
+// that names the NVENC bytes satisfies ValidateExact, while a third hash is
+// still refused.
+func TestCertifiedNVENCContractValidates(t *testing.T) {
+	contract := DefaultAssemblyMediaContract()
+	contract.VideoExtradataSHA256 = NVENCVideoExtradataSHA256
+	if err := contract.ValidateExact(); err != nil {
+		t.Fatalf("NVENC assembly contract rejected: %v", err)
+	}
+	contract.VideoExtradataSHA256 = "0556bdf2" + strings.Repeat("0", 56)
+	if err := contract.ValidateExact(); err == nil {
+		t.Fatal("a non-certified avcC must not validate as an assembly contract")
 	}
 }
 

@@ -168,13 +168,18 @@ func (f VideoFacts) Deficiencies() []string {
 		problems = append(problems, fmt.Sprintf(
 			"fps=%s (atteso %d/%d)", orUnknown(f.FPSLabel()), kernelmedia.CanonicalFPSNum, kernelmedia.CanonicalFPSDen))
 	}
-	switch got := strings.ToLower(strings.TrimSpace(f.ExtradataSHA256)); got {
-	case "":
-		problems = append(problems, "extradata assente (atteso l'avcC canonico "+shortSHA(kernelmedia.CanonicalVideoExtradataSHA256)+")")
-	case strings.ToLower(kernelmedia.CanonicalVideoExtradataSHA256):
+	// Two decoder configurations are certified for an assembly source: the
+	// canonical libx264 lane and the measured fixed-GOP NVENC lane. A mixed plan
+	// still fails later, in the handoff negotiation, because a packet-copy mux
+	// cannot carry two avcC records; here the question is only whether this row
+	// is one of the certified bitstreams, not whether it matches a global lane.
+	switch got := strings.ToLower(strings.TrimSpace(f.ExtradataSHA256)); {
+	case got == "":
+		problems = append(problems, "extradata assente (atteso uno dei profili certificati "+kernelmedia.CertifiedVideoExtradataShortList()+")")
+	case kernelmedia.IsCertifiedVideoExtradata(got):
 	default:
 		problems = append(problems, fmt.Sprintf(
-			"extradata=%s (atteso %s)", shortSHA(got), shortSHA(kernelmedia.CanonicalVideoExtradataSHA256)))
+			"extradata=%s (atteso %s)", shortSHA(got), kernelmedia.CertifiedVideoExtradataShortList()))
 	}
 	if f.SARNum <= 0 || f.SARDen <= 0 {
 		problems = append(problems, "SAR non misurata (atteso 1:1); re-indicizza il file")

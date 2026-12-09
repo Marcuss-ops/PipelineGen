@@ -127,12 +127,25 @@ func operatorAssemblyReadySQL(alias string) string {
 		lower("video_color_transfer") + " = '" + kernelmedia.CanonicalVideoColorTransfer + "'",
 		lower("video_color_primaries") + " = '" + kernelmedia.CanonicalVideoColorPrimaries + "'",
 		lower("video_field_order") + " = 'progressive'",
-		lower("video_extradata_sha256") + " = '" + strings.ToLower(kernelmedia.CanonicalVideoExtradataSHA256) + "'",
+		lower("video_extradata_sha256") + " IN (" + operatorCertifiedExtradataSQLList() + ")",
 		boolean("video_gop_aligned"),
 		boolean("video_first_frame_keyframe"),
 		boolean("video_closed_gop"),
 	}
 	return "(" + strings.Join(clauses, " AND ") + ")"
+}
+
+// operatorCertifiedExtradataSQLList renders the closed certified avcC set for
+// the assembly-ready predicate. The set lives in the kernel, so a row certified
+// with the NVENC lane is listed by the same authority the gates use instead of
+// a second, drifting SQL literal.
+func operatorCertifiedExtradataSQLList() string {
+	hashes := kernelmedia.CertifiedVideoExtradataList()
+	quoted := make([]string, 0, len(hashes))
+	for _, hash := range hashes {
+		quoted = append(quoted, "'"+strings.ToLower(hash)+"'")
+	}
+	return strings.Join(quoted, ",")
 }
 
 func operatorItemProjection() string {

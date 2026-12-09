@@ -7,7 +7,7 @@
 `refactored/internal/kernel/media/assembly_contract.go`
 (`CanonicalVideoExtradataSHA256`)
 **Spreco:** Sovra-elaborazione
-**Stato:** PARZIALE — probe e hash NVENC misurati e stabili; allowlist non attivata (ricertificazione bloccante, vedi Esito)
+**Stato:** PACCHETTO PRONTO — seconda identità nel registro e in tutti i gate sorgente, con test; allowlist del worker non attivata (serve la prova end-to-end, vedi [02-AVCC-RICERTIFICATION-PACKAGE.md](02-AVCC-RICERTIFICATION-PACKAGE.md))
 
 ## Sintomo
 
@@ -275,36 +275,35 @@ dichiara bloccante. Inoltre `isCanonicalOverlayV3` limita il remux alla lane V3:
 la lane V1 continuerebbe comunque a usare x264. Il contratto di bitstream resta
 invariato.
 
-**Criteri:** [x] hash stabile; [ ] allowlist + remux < 2 s (bloccato dalla
-ricertificazione, motivo scritto); [ ] ricertificazione end-to-end. Il probe e
-l'hash sono pronti per il passo successivo.
+**Criteri:** [x] hash stabile; [x] gate estesi con test (pacchetto del
+2026-12-09, vedi sotto); [ ] allowlist + remux < 2 s (serve la prova end-to-end);
+[ ] ricertificazione end-to-end (Master 51 + playback). Il probe e l'hash sono
+pronti e il codice non è più il blocco: lo è solo la prova remota.
 
-## Tentativo di ricertificazione 2026-12-09 — bloccato dai gate a valle
+## Ricertificazione 2026-12-09 — pacchetto pronto (gate estesi, con test)
 
-Prima di scrivere l'allowlist sono stati letti i gate che consumano l'avcC. Non
-accettano una seconda identità: la confrontano con la costante unica.
+Il primo tentativo si era fermato perché i gate confrontavano ogni sorgente con
+la costante unica. Il pacchetto
+[02-AVCC-RICERTIFICATION-PACKAGE.md](02-AVCC-RICERTIFICATION-PACKAGE.md)
+introduce il registro chiuso `internal/kernel/media/certified_video_identity.go`
+e separa due domande che prima erano confuse:
 
-| Gate | File | Regola |
-|---|---|---|
-| Assembly-ready facts | `internal/platform/media/assemblyready/facts.go:172-178` | `switch got { case CanonicalVideoExtradataSHA256: ... default: problema }` |
-| Encoder Rust | `internal/platform/media/rustexec/video_processor.go:286` | `VideoExtradataSHA256 != CanonicalVideoExtradataSHA256` → `CANONICAL_VIDEO_EXTRADATA_MISMATCH` |
-| Mirror sezioni | `internal/platform/downloader/mirror_sections.go:341` | mismatch → sezione scartata |
-| Placement/certify | `internal/platform/media/finaljob/placement.go:241` | certifica con la costante canonica |
-| Negoziazione identità | `internal/platform/media/finaljob/identity.go:66-100` | accetterebbe un'identità condivisa, ma solo se tutti i segmenti la portano |
+- **sorgente certificata** → `IsCertifiedVideoExtradata` (libx264 **o** NVENC):
+  assembly-ready, preflight stock, pool, publisher `clip.render`, stream wire
+  V3, inventario operatore, copy-eligibility del cutter;
+- **output del nostro encoder x264** → resta la sola costante canonica: verifica
+  `CutAndNormalize`, cut batch stock, mirror sezioni, join overlay locale.
 
-Conseguenza: abilitare `native_avcc_sha256` con l'hash NVENC
-(`fee62853…`) farebbe passare il remux nel worker ma **fallirebbe**
-l'assembly-ready, il mirror e la certificazione del final job. La
-ricertificazione non è una riga di config: richiede di cambiare
-`CanonicalVideoExtradataSHA256` (o introdurre una seconda identità negoziata)
-in tutti i gate, con test, e un final job funzionante.
+La sicurezza non è indebolita: il vincolo "un solo `avcC` per assemblaggio"
+resta, la negoziazione per handoff resta l'unica autorità e un piano misto
+libx264+NVENC ricade sulla lane canonica. I test che trattavano `fee62853…`
+come hash estraneo sono stati aggiornati (preflight, pool, stream wire) e i gate
+che la accettano hanno un test dedicato.
 
-Per questo l'allowlist è rimasta **vuota**: attivarla ora romperebbe i job V3
-reali e potrebbe avvelenare la cache (stessa plan revision, avcC diverso).
-Il percorso di remux resta coperto dai test esistenti, verdi:
-`TestCanonicalizeOutputMP4AcceptsRecertifiedNVENCWithoutReencode`,
-`TestProcessorOutputProfileCarriesRecertifiedAVCC`,
-`TestCanonicalizeOverlayV3EmitsThePinnedStream`.
+**Allowlist ancora vuota di proposito.** Attivarla è ora solo configurazione del
+worker, ma resta bloccata dalla prova end-to-end (job di 3 clip + final job sul
+Master 51 + playback + primo GOP byte-identico), non dal codice. Vedi §6 del
+pacchetto.
 
 **Playback:** non eseguibile finché il final job remoto non produce un master
 (vedi `docs/tickets/incident-2026-12-09/01-final-output-invalid-probe-ucciso.md`).

@@ -92,6 +92,12 @@ func TestOverlayRenderCacheLaneOverrideAndEpoch(t *testing.T) {
 	if got := OverlayRenderCacheBitstreamLane(); got != strings.Repeat("a", 64) {
 		t.Fatalf("lane override = %q, want lower-cased 64-hex value", got)
 	}
+	// The second certified source lane is a legal explicit override; the cache
+	// key includes it, so an NVENC row can never be served to a canonical plan.
+	t.Setenv(OverlayRenderCacheBitstreamLaneEnv, kernelmedia.NVENCVideoExtradataSHA256)
+	if got := OverlayRenderCacheBitstreamLane(); got != kernelmedia.NVENCVideoExtradataSHA256 {
+		t.Fatalf("certified NVENC lane override = %q", got)
+	}
 	t.Setenv(OverlayRenderCacheBitstreamLaneEnv, "not-a-hash")
 	if got := OverlayRenderCacheBitstreamLane(); got != kernelmedia.CanonicalVideoExtradataSHA256 {
 		t.Fatalf("malformed lane override accepted: %q", got)

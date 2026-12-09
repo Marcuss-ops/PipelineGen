@@ -53,8 +53,9 @@ const OverlayRenderCacheEpochEnv = "PIPELINEGEN_OVERLAY_CACHE_EPOCH"
 
 // OverlayRenderCacheBitstreamLaneEnv overrides the decoder-configuration lane
 // the cache is allowed to store and serve. Default is the canonical libx264
-// avcC; a deployment that produces another lane must set it explicitly, and
-// the value is part of the key so the two lanes can never alias.
+// avcC; a deployment that produces another CERTIFIED lane (for example the
+// measured fixed-GOP NVENC avcC) must set it explicitly, and the value is part
+// of the key so the two lanes can never alias.
 const OverlayRenderCacheBitstreamLaneEnv = "VELOX_OVERLAY_CACHE_BITSTREAM_LANE"
 
 // OverlayRenderCacheEncoderPolicyEnv is the hash of RenderingGen's encoder

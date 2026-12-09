@@ -103,5 +103,7 @@ Modifiche applicate (working tree, non ancora committate):
 
 Risultato misurato: concorrenza render ≥2 (prima 1), lane_wait 0,1 ms per i job
 ammessi, GPU 46% di picco, VRAM < 6 GB, nessun OOM. Restano aperti: GPU >50%,
-lane_wait p50 <30% quando i job superano le lane, allowlist avcC (serve la
-ricertificazione end-to-end) e A/B `effects`/`grid` (richiede render overlay).
+lane_wait p50 <30% quando i job superano le lane, allowlist avcC (pacchetto
+pronto e testato: [02-AVCC-RICERTIFICATION-PACKAGE.md](02-AVCC-RICERTIFICATION-PACKAGE.md);
+resta la prova end-to-end sul Master) e A/B `effects`/`grid` (richiede render
+overlay).

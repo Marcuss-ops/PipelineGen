@@ -360,6 +360,12 @@ var ffprobeBinary = "ffprobe"
 // canvas is the delivery one. The canonical hash was measured at 1920x1080 and
 // the SPS encodes the resolution, so a smaller canvas has a legitimate identity
 // of its own; there the gate is homogeneity across the parts instead.
+//
+// This is a LOCAL PRODUCER gate: the parts are written by this pipeline's
+// libx264 recipe (or by a single renderer lane joined as-is), not by an
+// arbitrary certified source. It therefore pins the canonical record; the
+// second certified source lane (NVENC) enters at the render artifact,
+// preflight and handoff-negotiation gates, not at this join.
 func expectedJoinIdentity(spec Spec) string {
 	if spec.Width == kernelmedia.CanonicalWidth && spec.Height == kernelmedia.CanonicalHeight {
 		return kernelmedia.CanonicalVideoExtradataSHA256

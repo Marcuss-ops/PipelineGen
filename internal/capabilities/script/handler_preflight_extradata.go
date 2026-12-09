@@ -35,10 +35,15 @@ func stockExtradataVerdict(source, extradataSHA256 string) (problems, warnings [
 		return nil, []string{fmt.Sprintf(
 			"%s: extradata_sha256 assente in catalogo — la compatibilità packet-copy non è misurata; il final job certifica i byte prima dell'assembly e li rifiuta se non sono canonici. %s",
 			source, stockExtradataRemedy)}
-	case !strings.EqualFold(measured, media.CanonicalVideoExtradataSHA256):
+	case !media.IsCertifiedVideoExtradata(measured):
+		// A measured foreign avcC is refused, but "foreign" now means outside a
+		// closed two-lane set: the canonical libx264 record and the measured
+		// fixed-GOP NVENC record. Both are assembly sources; the handoff
+		// negotiator refuses a mixed plan, so accepting the second lane here
+		// cannot silently join two decoder configurations.
 		return []string{fmt.Sprintf(
-			"%s: extradata codec incompatibile con VELOX_ASSEMBLY_READY_V1: %s (richiesto %s); %s",
-			source, measured, media.CanonicalVideoExtradataSHA256, stockExtradataRemedy)}, nil
+			"%s: extradata codec incompatibile con VELOX_ASSEMBLY_READY_V1: %s (certificati: %s); %s",
+			source, measured, media.CertifiedVideoExtradataShortList(), stockExtradataRemedy)}, nil
 	}
 	return nil, nil
 }

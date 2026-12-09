@@ -141,9 +141,13 @@ func (p *ClipRenderPublisher) publishPhase(phase, runID string, fields ...zap.Fi
 // contract boundary explicitly; it does not claim these facts came from
 // ffprobe.
 func clipRenderAssemblyMetadata(in cliprender.RenderPublishInput) map[string]any {
+	// The contract may name either certified decoder configuration: the
+	// renderer can publish the canonical libx264 lane or the measured fixed-GOP
+	// NVENC lane. What the certificate must not do is name a third avcC, which
+	// no gate downstream would accept.
 	if in.Contract == nil || in.Outcome == nil || !in.Contract.AssemblyReady ||
 		in.Contract.ID != kernelmedia.AssemblyMediaContractID ||
-		in.Contract.VideoExtradataSHA256 != kernelmedia.CanonicalVideoExtradataSHA256 {
+		!kernelmedia.IsCertifiedVideoExtradata(in.Contract.VideoExtradataSHA256) {
 		return nil
 	}
 	probe, err := cliprender.OutputProbeFromCertified(in.Outcome)

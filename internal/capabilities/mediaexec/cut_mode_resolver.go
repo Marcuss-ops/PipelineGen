@@ -105,9 +105,14 @@ func (DefaultCutModeResolver) ResolveCutMode(in CutEligibilityInput) CutMode {
 	target := in.Target.WithDefaults()
 	f := in.Source
 
+	// Copy eligibility asks whether the SOURCE carries a certified decoder
+	// configuration, not whether it matches one global lane: a stream copy
+	// preserves whichever certified avcC is on disk, and the final-job handoff
+	// negotiates the shared identity (falling back to libx264 when a plan would
+	// mix two lanes). A non-certified record still normalizes here.
 	videoConformant := strings.EqualFold(strings.TrimSpace(f.VideoCodec), "h264") &&
 		strings.EqualFold(strings.TrimSpace(f.PixelFormat), "yuv420p") &&
-		strings.EqualFold(strings.TrimSpace(f.VideoExtradataSHA256), kernelmedia.CanonicalVideoExtradataSHA256) &&
+		kernelmedia.IsCertifiedVideoExtradata(f.VideoExtradataSHA256) &&
 		f.Width == target.Width &&
 		f.Height == target.Height &&
 		f.FPSNum == target.FPSNum &&

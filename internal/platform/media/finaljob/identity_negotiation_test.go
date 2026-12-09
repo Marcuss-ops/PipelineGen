@@ -72,7 +72,9 @@ func certifiedNegotiationSource(native string) scriptfinaljob.RuntimeAssetV1 {
 // A render artifact already certifies the exact facts the byte census would
 // recover. Negotiation must read them and never download or ffprobe the file.
 func TestNegotiateVideoSegmentIdentityTrustsTheRenderCertificate(t *testing.T) {
-	native := strings.Repeat("a", 64)
+	// The certificate names the second certified lane (fixed-GOP NVENC): the
+	// negotiator keeps the identity it proves instead of forcing libx264.
+	native := kernelmedia.NVENCVideoExtradataSHA256
 	source := certifiedNegotiationSource(native)
 	transport := &recordingRoundTripper{}
 	preparer := &SegmentPreparer{client: &http.Client{Transport: transport}, lanes: 4}

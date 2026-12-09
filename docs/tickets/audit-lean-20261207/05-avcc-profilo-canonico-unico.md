@@ -140,7 +140,10 @@ stesso fatto da due lati: il rifiuto della lane copy e la rinuncia della
 negoziazione a monte.
 
 **Criterio 5 — test con fixture non canonica: FATTO (2026-12-08).** Coperto il
-rifiuto nel preflight (fixture con `fee62853…`); il rifiuto copy-only è ora un
+rifiuto nel preflight (fixture con `fee62853…`; dal 2026-12-09 quell'hash è la
+seconda identità certificata e il preflight la accetta: il rifiuto resta testato
+con una fixture estranea `0556bdf2…`, vedi
+[02-AVCC-RICERTIFICATION-PACKAGE.md](../perf-garlasco-longform-20261209/02-AVCC-RICERTIFICATION-PACKAGE.md)); il rifiuto copy-only è ora un
 helper unico e un test pinna il contratto: una configurazione di decoder estranea
 chiede `normalize and certify the source off-runtime`, non un encode locale
 (`copy_refusal_test.go`, commit `9948c91c8`). Il piano compilato non può chiedere

@@ -139,8 +139,12 @@ func TestScriptStockFoldersGateNamesEveryUnindexedVideoFile(t *testing.T) {
 func TestScriptStockFoldersGateRejectsUncertifiedCatalogRows(t *testing.T) {
 	noHash := certifiedStockAsset("no-hash")
 	noHash.SetContentHash("")
-	nonCanonical := certifiedStockAsset("bad-codec")
-	nonCanonical.SetMetadataString(assemblyready.MetaVideoExtradataSHA256, "fee62853c6f6e500c24bf2b83b4c0f7b4a9a143fc7b747da0f2410d7e4bddd4d")
+	foreignAVCC := certifiedStockAsset("bad-codec")
+	foreignAVCC.SetMetadataString(assemblyready.MetaVideoExtradataSHA256, "0556bdf2"+strings.Repeat("0", 56))
+	// The fixed-GOP NVENC record is the second certified lane: the pool gate
+	// must count it as certified, not as a codec defect.
+	nvenc := certifiedStockAsset("nvenc")
+	nvenc.SetMetadataString(assemblyready.MetaVideoExtradataSHA256, kernelmedia.NVENCVideoExtradataSHA256)
 	notActive := certifiedStockAsset("staging")
 	notActive.LifecycleState = asset.StateProcessing
 	noDuration := certifiedStockAsset("no-duration")
@@ -154,10 +158,11 @@ func TestScriptStockFoldersGateRejectsUncertifiedCatalogRows(t *testing.T) {
 			{ID: "staging", Name: "c.mp4", MimeType: "video/mp4"},
 			{ID: "no-duration", Name: "d.mp4", MimeType: "video/mp4"},
 			{ID: "canonical", Name: "e.mp4", MimeType: "video/mp4"},
+			{ID: "nvenc", Name: "f.mp4", MimeType: "video/mp4"},
 		}},
 		registry: poolRegistryStub{saved: map[string]*asset.Asset{
-			"no-hash": noHash, "bad-codec": nonCanonical, "staging": notActive,
-			"no-duration": noDuration, "canonical": canonical,
+			"no-hash": noHash, "bad-codec": foreignAVCC, "staging": notActive,
+			"no-duration": noDuration, "canonical": canonical, "nvenc": nvenc,
 		}},
 	}
 	fact, found, err := gate.PreflightStockPool(context.Background(), "folder-1")
@@ -166,11 +171,11 @@ func TestScriptStockFoldersGateRejectsUncertifiedCatalogRows(t *testing.T) {
 	}
 	// A row that exists but cannot be certified is NOT "unindexed": the
 	// operator must see the actual defect, not a missing-row verdict.
-	if fact.Certified != 1 || len(fact.Unindexed) != 0 || len(fact.NotAssemblyReady) != 4 {
-		t.Fatalf("pool fact = %+v, want 1 certified and 4 non-assembly-ready", fact)
+	if fact.Certified != 2 || len(fact.Unindexed) != 0 || len(fact.NotAssemblyReady) != 4 {
+		t.Fatalf("pool fact = %+v, want 2 certified (canonical + NVENC) and 4 non-assembly-ready", fact)
 	}
 	joined := strings.Join(fact.NotAssemblyReady, " | ")
-	for _, want := range []string{"sha256 del contenuto non registrato", "extradata=fee62853c6f6…", "asset non attivo", "durata non registrata"} {
+	for _, want := range []string{"sha256 del contenuto non registrato", "extradata=0556bdf20000…", "asset non attivo", "durata non registrata"} {
 		if !strings.Contains(joined, want) {
 			t.Errorf("verdict %q missing %q", joined, want)
 		}

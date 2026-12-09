@@ -2,7 +2,13 @@
 
 Documento di riferimento per il ticket [05 — profilo `avcC` canonico unico](../tickets/audit-lean-20261207/05-avcc-profilo-canonico-unico.md).
 Risponde a una domanda sola: **quali byte video possono entrare nell'assemblaggio
-senza essere ricodificati, e chi li garantisce**.
+senza essere ricodificati, e chi li garantisce**. Dal 2026-12-09 le identità
+ammesse sono **due** (libx264 e NVENC fixed-GOP), elencate nel registro
+`internal/kernel/media/certified_video_identity.go`: il vincolo "una sola
+identità per piano" non cambia, cambia il numero di lane che possono
+rappresentarla. Il pacchetto di ricertificazione e la prova end-to-end richiesta
+per attivare la seconda lane sono in
+[`../tickets/perf-garlasco-longform-20261209/02-AVCC-RICERTIFICATION-PACKAGE.md`](../tickets/perf-garlasco-longform-20261209/02-AVCC-RICERTIFICATION-PACKAGE.md).
 
 ## 1. Perché esiste una sola identità per piano
 
@@ -35,6 +41,23 @@ Unica dichiarazione: `internal/kernel/media/canonical_video.go`.
 è l'identità byte che quei parametri producono a 1920×1080@24. Non è un numero
 scelto: è misurato, e vale finché la ricetta non cambia.
 
+## 2b. La seconda identità certificata (NVENC fixed-GOP)
+
+| Proprietà | Valore |
+|---|---|
+| encoder | `h264_nvenc`, GOP fisso 48, `-no-scenecut`, `-forced-idr`, `bf=0` |
+| profile / level | High / 4.0 |
+| `CanonicalVideoExtradataSHA256` | `fee62853c6f6e500c24bf2b83b4c0f7b4a9a143fc7b747da0f2410d7e4bddd4d` |
+| revisione lane | `velox-avc1-high40-nvenc-fixedgop-v1` |
+| timebase emesso | 1/12288, riportato a 1/90000 dal remux packet-copy |
+| provenienza | tre render identici sul worker (2026-12-09), stesso driver/versione |
+
+L'hash è **misurato e specifico del driver**: un aggiornamento NVENC può
+cambiare SPS/PPS. In quel caso si rimisura e si ricertifica; non si aggiunge un
+wildcard e non si riusa il vecchio hash. Il gate che accetta una *sorgente*
+chiede `media.IsCertifiedVideoExtradata`; i gate che certificano un *output*
+del nostro encoder x264 continuano a pretendere il solo record canonico.
+
 ## 3. Il limite fisico da non dimenticare
 
 Un encoder GPU (`h264_nvenc`) **non può emettere** i byte SPS/PPS di libx264: sono
@@ -64,7 +87,8 @@ non lo chiude.
 ## 5. Dove la pipeline rifiuta (fail-closed)
 
 - **Binding stock** — `HandlerGenerate.preflightStockCheck`: `extradata_sha256`
-  assente **o** diverso dall'identità canonica è un `problem`, non un warning. La
+  assente **o** fuori dall'insieme delle identità certificate (libx264 e NVENC
+  fixed-GOP) è un `problem`, non un warning. La
   risposta nomina il file e il comando di rimedio
   (`admin ingest-stock-folder` / `index-drive-clip`). Prima di questa regola una
   riga indicizzata senza misura passava il preflight e diventava una ricodifica o
@@ -94,8 +118,10 @@ sqlite3 data/media/media.db.sqlite \
      from media_assets where drive_file_id='<id>'"
 ```
 
-Il valore atteso per la lane canonica è
-`7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a`.
-Un `extradata_hash` diverso è legittimo **solo** se tutto il piano condivide
-quella identità e il dry-run di hand-off la negozia; in ogni altro caso il file va
-normalizzato e re-indicizzato.
+I valori attesi sono quelli del registro
+`internal/kernel/media/certified_video_identity.go`:
+`7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a` (libx264) e
+`fee62853c6f6e500c24bf2b83b4c0f7b4a9a143fc7b747da0f2410d7e4bddd4d` (NVENC
+fixed-GOP). Un `extradata_hash` fuori da questo insieme è legittimo **solo** se
+il file viene prima normalizzato; un hash dell'insieme è ammesso **solo** se
+tutto il piano condivide quella identità e il dry-run di hand-off la negozia.

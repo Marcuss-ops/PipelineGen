@@ -90,6 +90,28 @@ func TestDeficienciesNameTheStreamCodecNotTheEncoder(t *testing.T) {
 	}
 }
 
+// The second certified lane is a full assembly source, not an exception: a row
+// measured with the fixed-GOP NVENC avcC is assembly-ready, and the gate still
+// names any third identity. The handoff negotiation, not this row-level gate,
+// is what refuses a plan that would mix the two lanes.
+func TestCertifiedNVENCFactsAreAssemblyReady(t *testing.T) {
+	facts := canonicalFacts()
+	facts.ExtradataSHA256 = kernelmedia.NVENCVideoExtradataSHA256
+	if problems := facts.Deficiencies(); len(problems) != 0 {
+		t.Fatalf("certified NVENC facts reported %v", problems)
+	}
+	if !facts.AssemblyReady() {
+		t.Fatal("certified NVENC facts are not assembly-ready")
+	}
+	facts.ExtradataSHA256 = "0556bdf2f8b2" + strings.Repeat("0", 52)
+	if facts.AssemblyReady() {
+		t.Fatal("a third avcC must not become assembly-ready")
+	}
+	if joined := strings.Join(facts.Deficiencies(), "; "); !strings.Contains(joined, "7201ce80a2b2…") || !strings.Contains(joined, "fee62853c6f6…") {
+		t.Fatalf("the refusal must name both certified lanes: %q", joined)
+	}
+}
+
 func TestMetadataRoundTrip(t *testing.T) {
 	facts := canonicalFacts()
 	stored := facts.Metadata()

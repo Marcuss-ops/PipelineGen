@@ -100,6 +100,11 @@ func (p *VideoProcessor) Cut(ctx context.Context, req stockpipeline.CutRequest) 
 		// not enough — the exact SPS/PPS must be the canonical record, or
 		// `concat -c copy` applies one segment's parameter sets to another
 		// segment's slices. A failed gate makes the clip unpublishable.
+		//
+		// This is an ENCODER-OUTPUT gate (the stock cutter asks the canonical
+		// libx264 encoder for fresh bytes), so the second certified source lane
+		// is deliberately not accepted here: a cut that returns NVENC bytes did
+		// not run the certified recipe and must fail.
 		if item.VideoExtradataSHA256 != kernelmedia.CanonicalVideoExtradataSHA256 {
 			result.Items[i].Status = stockpipeline.CutItemStatusFailed
 			result.Items[i].Err = fmt.Errorf(

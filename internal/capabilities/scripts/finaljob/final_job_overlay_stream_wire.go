@@ -66,19 +66,25 @@ func FinalJobOverlayStreamWire(manifest *capmodel.OverlayManifest, artifact *con
 	}
 	if manifest != nil && manifest.Stream != nil {
 		declared := manifest.Stream
-		// A declared stream is a CLAIM, not proof. Relay the canonical facts
-		// only when the manifest's claim matches both the artifact's lane and
-		// every canonical value; otherwise downgrade to copy_ready=false and
-		// do not transport an extradata/timebase that would invite a copy.
-		if strings.TrimSpace(declared.ProfileID) == profileID &&
+		// A declared stream is a CLAIM, not proof. Relay the certified facts
+		// only when the manifest's claim matches the artifact's lane, names a
+		// certified decoder configuration AND pairs that hash with the encoder
+		// revision that produces it; otherwise downgrade to copy_ready=false
+		// and do not transport an extradata/timebase that would invite a copy.
+		//
+		// Two lanes are certified: libx264 and fixed-GOP NVENC. A claim of
+		// the NVENC avcC with the libx264 revision is exactly the mismatch this
+		// check exists to catch, because the revision is part of the work/cache
+		// identity even when the hash alone would look valid.
+		if identity, certified := kernelmedia.CertifiedVideoIdentityFor(declared.ExtradataSHA256); certified &&
+			strings.TrimSpace(declared.ProfileID) == profileID &&
 			declared.ProfileID == kernelmedia.OverlayVideoOnlyAssemblyProfileID &&
-			declared.ExtradataSHA256 == kernelmedia.CanonicalVideoExtradataSHA256 &&
 			declared.TimeBaseNum == 1 && declared.TimeBaseDen == 90000 &&
-			declared.EncoderRevision == kernelmedia.CanonicalVideoProfileRevision {
+			strings.EqualFold(strings.TrimSpace(declared.EncoderRevision), identity.EncoderRevision) {
 			return &kerneljob.OverlayStreamV1{
-				ProfileID: declared.ProfileID, ExtradataSHA256: declared.ExtradataSHA256,
+				ProfileID: declared.ProfileID, ExtradataSHA256: identity.ExtradataSHA256,
 				TimeBaseNum: declared.TimeBaseNum, TimeBaseDen: declared.TimeBaseDen,
-				EncoderRevision: declared.EncoderRevision, CopyReady: true,
+				EncoderRevision: identity.EncoderRevision, CopyReady: true,
 			}
 		}
 		return &kerneljob.OverlayStreamV1{ProfileID: profileID, CopyReady: false}
@@ -86,6 +92,11 @@ func FinalJobOverlayStreamWire(manifest *capmodel.OverlayManifest, artifact *con
 	if profileID != kernelmedia.OverlayVideoOnlyAssemblyProfileID {
 		return &kerneljob.OverlayStreamV1{ProfileID: profileID, CopyReady: false}
 	}
+	// No manifest stream means no measured claim: the only lane this code can
+	// vouch for is the canonical one. An NVENC V3 artifact must declare its
+	// stream (hash + revision) to be relayed as copy_ready; guessing the second
+	// lane from the profile id alone would invite a copy of bytes nobody
+	// certified.
 	return &kerneljob.OverlayStreamV1{
 		ProfileID: profileID, ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
 		TimeBaseNum: 1, TimeBaseDen: 90000,

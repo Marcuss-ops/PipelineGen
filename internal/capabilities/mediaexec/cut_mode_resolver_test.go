@@ -1,6 +1,7 @@
 package mediaexec
 
 import (
+	"strings"
 	"testing"
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
@@ -40,6 +41,30 @@ func TestResolveCutMode_CopyEligibleCanonicalSource(t *testing.T) {
 	})
 	if got != CutModeCopy {
 		t.Fatalf("ResolveCutMode = %q, want %q (fully canonical source must stream-copy)", got, CutModeCopy)
+	}
+}
+
+// A source carrying the second certified decoder configuration (fixed-GOP
+// NVENC) may still be stream-copied: the copy preserves a certified identity,
+// and the handoff negotiator refuses a plan that would mix it with libx264.
+// A non-certified record is not a wildcard and normalizes.
+func TestResolveCutMode_CopyEligibleCertifiedNVENCSource(t *testing.T) {
+	target := canonicalTarget()
+	input := CutEligibilityInput{
+		Source: MediaFacts{
+			VideoCodec: "h264", PixelFormat: "yuv420p",
+			VideoExtradataSHA256: kernelmedia.NVENCVideoExtradataSHA256,
+			Width:                target.Width, Height: target.Height,
+			FPSNum: target.FPSNum, FPSDen: target.FPSDen,
+		},
+		Target: target, StartSec: 0, EndSec: 5, KeepAudio: false, StreamCopySafe: true,
+	}
+	if got := ResolveCutMode(input); got != CutModeCopy {
+		t.Fatalf("certified NVENC source = %q, want %q", got, CutModeCopy)
+	}
+	input.Source.VideoExtradataSHA256 = "0556bdf2" + strings.Repeat("0", 56)
+	if got := ResolveCutMode(input); got != CutModeNormalize {
+		t.Fatalf("foreign avcC source = %q, want %q", got, CutModeNormalize)
 	}
 }
 

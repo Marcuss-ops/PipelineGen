@@ -95,6 +95,21 @@ const (
 	// the producer, the copy gate, the assembler and the final mux all compare.
 	CanonicalVideoExtradataSHA256 = "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a"
 
+	// NVENCVideoExtradataSHA256 is the SECOND certified decoder
+	// configuration: the avcC the fixed-GOP NVENC lane emits at 1920x1080@24.
+	// It is measured, not declared: three identical renders on the render
+	// worker produced this exact SHA-256, with High 4.0, 24/1 fps, closed GOP
+	// 48, no B-frames and container timescale 1/12288 (the 1/90000 timebase is
+	// restored by the packet-copy remux).
+	//
+	// It is NOT a replacement for CanonicalVideoExtradataSHA256 and it is not
+	// a wildcard: the two hashes are the only bitstream identities the gates
+	// accept, and every consumer that compares a SOURCE asks the shared
+	// predicate (IsCertifiedVideoExtradata) instead of hard-coding one lane.
+	// A different NVENC driver or encoder version can emit different SPS/PPS;
+	// the hash must then be re-measured and re-certified, never guessed.
+	NVENCVideoExtradataSHA256 = "fee62853c6f6e500c24bf2b83b4c0f7b4a9a143fc7b747da0f2410d7e4bddd4d"
+
 	// CanonicalVideoProfileRevision names the exact encoder lane behind
 	// CanonicalVideoExtradataSHA256. Profile and level alone are not a version:
 	// the same High 4.0 nominal profile can be produced with different reference
@@ -104,6 +119,13 @@ const (
 	// to stay equal. It is a revision of VELOX_ASSEMBLY_READY_V1 (High 4.0),
 	// never of the High 4.1 V2 contract.
 	CanonicalVideoProfileRevision = "velox-avc1-high40-ref1-bt709-v1"
+
+	// NVENCVideoProfileRevision names the encoder lane behind
+	// NVENCVideoExtradataSHA256. The revision travels with the identity in the
+	// render certificate: an artifact claiming the NVENC avcC must also name
+	// the lane that produced it, so an older x264 artifact can never be read as
+	// the NVENC lane (or vice versa) just because one fact matches.
+	NVENCVideoProfileRevision = "velox-avc1-high40-nvenc-fixedgop-v1"
 )
 
 // FrameRate is a rational framerate. Exact equality via cross-multiplication
@@ -294,8 +316,13 @@ func (c AssemblyMediaContract) ValidateExact() error {
 	if c.VideoLevel != expectedLevel {
 		return fmt.Errorf("level %q != %s", c.VideoLevel, expectedLevel)
 	}
-	if c.VideoExtradataSHA256 != CanonicalVideoExtradataSHA256 {
-		return fmt.Errorf("video extradata %q != canonical %s", c.VideoExtradataSHA256, CanonicalVideoExtradataSHA256)
+	// Two certified decoder configurations exist: the canonical libx264 lane and
+	// the measured fixed-GOP NVENC lane. Accepting the second one here does not
+	// relax the gate to "any avcC": both hashes carry High 4.0 / 1920x1080@24 /
+	// closed GOP 48 and differ only in the encoder that produced them.
+	if _, certified := CertifiedVideoIdentityFor(c.VideoExtradataSHA256); !certified {
+		return fmt.Errorf("video extradata %q is not a certified decoder configuration (%s)",
+			c.VideoExtradataSHA256, CertifiedVideoExtradataShortList())
 	}
 	if c.AudioCodec != "aac" || c.AudioProfile != "LC" || c.AudioSampleRate != 48000 || c.AudioChannels != 2 || c.AudioChannelLayout != "stereo" || c.AudioBitrate != expectedBitrate {
 		return fmt.Errorf("audio %s/%s/%d/%d/%s/%s mismatch", c.AudioCodec, c.AudioProfile, c.AudioSampleRate, c.AudioChannels, c.AudioChannelLayout, c.AudioBitrate)

@@ -207,17 +207,32 @@ func TestScriptPreflightRejectsIncompatibleStockExtradata(t *testing.T) {
 	stock := fakeStockReader{facts: map[string]StockPreflightFact{
 		"13Hsr2UnregisteredDriveFile": {
 			DriveFileID: "13Hsr2UnregisteredDriveFile", DurationUS: 5_000_000,
-			ContentSHA256Len: 64, ExtradataSHA256: "fee62853c6f6e500c24bf2b83b4c0f7b4a9a143fc7b747da0f2410d7e4bddd4d",
+			ContentSHA256Len: 64, ExtradataSHA256: "0556bdf2" + strings.Repeat("0", 56),
 		},
 	}}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
 	if rec.Code != http.StatusUnprocessableEntity {
 		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
 	}
-	for _, want := range []string{`"ok":false`, "extradata codec incompatibile", "fee62853c6f6e500"} {
+	for _, want := range []string{`"ok":false`, "extradata codec incompatibile", "0556bdf20000", "fee62853c6f6"} {
 		if !strings.Contains(rec.Body.String(), want) {
 			t.Fatalf("body missing %q: %s", want, rec.Body.String())
 		}
+	}
+}
+
+// The second certified lane is a valid stock source: the preflight must accept
+// a measured fixed-GOP NVENC record instead of treating it as a codec defect.
+func TestScriptPreflightAcceptsCertifiedNVENCStockExtradata(t *testing.T) {
+	stock := fakeStockReader{facts: map[string]StockPreflightFact{
+		"13Hsr2UnregisteredDriveFile": {
+			DriveFileID: "13Hsr2UnregisteredDriveFile", DurationUS: 5_000_000,
+			ContentSHA256Len: 64, ExtradataSHA256: kernelmedia.NVENCVideoExtradataSHA256,
+		},
+	}}
+	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"ok":true`) {
+		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
 	}
 }
 

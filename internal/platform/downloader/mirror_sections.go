@@ -337,6 +337,10 @@ func (d *YTDLPDownloader) cutSectionLocal(ctx context.Context, srcPath, destPath
 		_ = os.Remove(destPath)
 		return fmt.Errorf("probe canonical section output metadata: invalid ffprobe response")
 	}
+	// Encoder-output gate: the section was just re-encoded with the canonical
+	// libx264 recipe above, so only that record is acceptable. A second
+	// certified SOURCE identity (NVENC) cannot be produced by this code and
+	// would mean the recipe did not take effect.
 	got := strings.TrimPrefix(strings.TrimSpace(report.Streams[0].ExtradataHash), "SHA256:")
 	if got != media.CanonicalVideoExtradataSHA256 {
 		_ = os.Remove(destPath)

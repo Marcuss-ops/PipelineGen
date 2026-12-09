@@ -283,6 +283,10 @@ func (p *VideoProcessor) verifyCanonicalVideoOutput(ctx context.Context, path st
 		_ = os.Remove(path)
 		return fmt.Errorf("probe encoded video output: %w", err)
 	}
+	// This gate certifies the OUTPUT of the local canonical encoder, so it stays
+	// pinned to the libx264 record: admitting the NVENC identity here would let
+	// an encoder-policy regression pass as a canonical encode. Source-facing
+	// gates use IsCertifiedVideoExtradata instead.
 	if result.Metadata == nil || !kerneldigest.IsCanonicalSHA256(result.Metadata.VideoExtradataSHA256) || result.Metadata.VideoExtradataSHA256 != kernelmedia.CanonicalVideoExtradataSHA256 {
 		got := ""
 		if result.Metadata != nil {
