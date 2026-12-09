@@ -110,7 +110,11 @@ func cmdGC(args []string) int {
 	tempRoot := tempScratchRoot(dataDir)
 
 	targets := []gcTargetSpec{
-		{name: "final-job-fragments", path: filepath.Join(dataDir, "final-job-fragments"), enabled: true},
+		// The fragment cache is content-addressed and sharded (<2 hex>/<key>), so
+		// the age test must read each FILE: a shard directory created long ago
+		// would otherwise be deleted wholesale, including fragments a live run
+		// still needs (2026-12-09, ticket 05).
+		{name: "final-job-fragments", path: filepath.Join(dataDir, "final-job-fragments"), enabled: true, recursive: true},
 		// Compiled final_audio masters of past jobs. The Master 51 consumes them
 		// through the ObjectStore handoff; the local copy has no reader after the
 		// job closes.

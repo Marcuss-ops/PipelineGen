@@ -45,16 +45,27 @@ func (a *Aggregator) BuildJobReport(ctx context.Context, jobID string) (Performa
 }
 
 // Compare loads and projects each job, then aggregates them in JobIDs order.
+// A job whose canonical source cannot be loaded is reported as skipped with
+// its reason instead of aborting the whole listing: a missing measurement is a
+// gap to surface, not a reason to hide every other job's timings. When no job
+// can be loaded the error still fails closed.
 func (a *Aggregator) Compare(ctx context.Context, jobIDs []string) (AggregatePerformanceReport, error) {
 	reports := make([]PerformanceReport, 0, len(jobIDs))
+	skipped := make([]SkippedJob, 0)
 	for _, id := range jobIDs {
 		report, err := a.BuildJobReport(ctx, id)
 		if err != nil {
-			return AggregatePerformanceReport{}, err
+			skipped = append(skipped, SkippedJob{JobID: id, Reason: err.Error()})
+			continue
 		}
 		reports = append(reports, report)
 	}
-	return Aggregate(reports), nil
+	if len(reports) == 0 && len(skipped) > 0 {
+		return AggregatePerformanceReport{Skipped: skipped}, fmt.Errorf("performance: no job could be loaded (%d skipped): %s", len(skipped), skipped[0].Reason)
+	}
+	out := Aggregate(reports)
+	out.Skipped = skipped
+	return out, nil
 }
 
 // Build projects one job's canonical inputs into a PerformanceReport using the

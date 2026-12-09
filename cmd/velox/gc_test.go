@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 	"time"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/proclock"
 )
 
 func writeAgedFile(t *testing.T, path string, modTime time.Time) {
@@ -160,6 +162,70 @@ func TestCmdGCHoldsClipCacheWhileAJobWorkspaceIsLive(t *testing.T) {
 		if _, err := os.Stat(path); !os.IsNotExist(err) {
 			t.Errorf("%s must be collected once no run is live (stat err=%v)", name, err)
 		}
+	}
+}
+
+// Ticket 05 criterion: a final-job fragment (a reused overlay, for instance) can
+// be older than the retention cutoff while a live run still references it. The
+// sweep must keep the fragment cache for the whole lifetime of the run, because
+// the 2026-12-09 incident lost a cached overlay whose Objectstore copy had
+// already been swept: the job died with `asset not found` after the voiceover.
+func TestCmdGCHoldsFinalJobFragmentsWhileAJobWorkspaceIsLive(t *testing.T) {
+	t.Setenv("VELOX_GC_VAR_TMP_DIR", "-")
+	tempRoot := t.TempDir()
+	t.Setenv("VELOX_TEMP_DIR", tempRoot)
+	dataDir := t.TempDir()
+	old := time.Now().Add(-48 * time.Hour)
+
+	fragment := filepath.Join(dataDir, "final-job-fragments", "a8", "bdb8f17d.mp4")
+	writeAgedFile(t, fragment, old)
+	liveWorkspace := filepath.Join(tempRoot, "pipelinegen", "jobs", "job_live", "input", "clip.mp4")
+	writeAgedFile(t, liveWorkspace, time.Now().Add(-time.Minute))
+
+	if code := cmdGC([]string{"--data-dir", dataDir, "--older-than", "24h", "--apply"}); code != exitOK {
+		t.Fatalf("cmdGC exit = %d, want %d", code, exitOK)
+	}
+	if _, err := os.Stat(fragment); err != nil {
+		t.Fatalf("final-job fragment must be kept while a job workspace is live: %v", err)
+	}
+
+	ageTree(t, filepath.Join(tempRoot, "pipelinegen", "jobs", "job_live"), old)
+	if code := cmdGC([]string{"--data-dir", dataDir, "--older-than", "24h", "--apply"}); code != exitOK {
+		t.Fatalf("second cmdGC exit = %d, want %d", code, exitOK)
+	}
+	if _, err := os.Stat(fragment); !os.IsNotExist(err) {
+		t.Fatalf("fragment must be collected once no run is live (stat err=%v)", err)
+	}
+}
+
+// A second concurrent `--apply` must refuse rather than prune the same tree: two
+// sweeps can both classify a file as reclaimable while a run is reading it, and
+// the losing sweep then deletes bytes the winner is still publishing.
+func TestCmdGCRefusesAConcurrentSweep(t *testing.T) {
+	t.Setenv("VELOX_GC_VAR_TMP_DIR", "-")
+	dataDir := t.TempDir()
+	old := time.Now().Add(-48 * time.Hour)
+	fragment := filepath.Join(dataDir, "final-job-fragments", "a8", "overlay.mp4")
+	writeAgedFile(t, fragment, old)
+
+	held, err := proclock.Acquire(filepath.Join(dataDir, ".gc.lock"))
+	if err != nil {
+		t.Fatalf("hold sweep lock: %v", err)
+	}
+	if code := cmdGC([]string{"--data-dir", dataDir, "--older-than", "24h", "--apply"}); code != exitFailure {
+		t.Fatalf("cmdGC exit = %d, want %d while another sweep holds the lock", code, exitFailure)
+	}
+	if _, err := os.Stat(fragment); err != nil {
+		t.Errorf("a refused sweep must not delete anything: %v", err)
+	}
+	if err := held.Close(); err != nil {
+		t.Fatalf("release sweep lock: %v", err)
+	}
+	if code := cmdGC([]string{"--data-dir", dataDir, "--older-than", "24h", "--apply"}); code != exitOK {
+		t.Fatalf("cmdGC after release exit = %d, want %d", code, exitOK)
+	}
+	if _, err := os.Stat(fragment); !os.IsNotExist(err) {
+		t.Fatalf("the released sweep must collect the old fragment (stat err=%v)", err)
 	}
 }
 

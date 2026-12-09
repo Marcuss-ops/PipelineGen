@@ -83,6 +83,16 @@ type PhaseStats struct {
 	PctWall      float64          `json:"pct_wall,omitempty"`
 }
 
+// SkippedJob records a job whose canonical source could not be loaded. The
+// aggregate never invents a timing for it: the reason is surfaced next to the
+// job id, so one missing performance row cannot hide the other jobs' data
+// (2026-12-09: `admin job-timings` failed the whole listing because one job
+// had no performance row).
+type SkippedJob struct {
+	JobID  string `json:"job_id"`
+	Reason string `json:"reason"`
+}
+
 // AggregatePerformanceReport compares several jobs. Wall aggregates the
 // wall_time_ms column; PctWall on each phase is that phase's average divided
 // by the wall average (times 100), so phases can be ranked against total wall
@@ -92,4 +102,5 @@ type AggregatePerformanceReport struct {
 	Wall       PhaseStats         `json:"wall"`
 	Phases     []PhaseStats       `json:"phases"`
 	Unmeasured []PerformancePhase `json:"unmeasured,omitempty"`
+	Skipped    []SkippedJob       `json:"skipped_jobs,omitempty"`
 }

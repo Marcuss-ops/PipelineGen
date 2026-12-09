@@ -6,7 +6,25 @@ set -Eeuo pipefail
 # printed. This is the operator path used by live certification jobs.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BASE_URL="${VELOX_BASE_URL:-http://127.0.0.1:8000}"
-PAYLOAD="${1:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS]}"
+# A release tree is built from a clean commit and is not the checkout that
+# submits the job: requiring identical revisions would refuse every operational
+# run. The flag skips only the revision comparison; /ready and the disk gate
+# still apply, so a stale or dirty server cannot masquerade as deployable.
+ALLOW_SERVER_REVISION="${VELOX_ALLOW_SERVER_REVISION:-0}"
+if (( $# > 0 )); then
+  filtered_args=()
+  for arg in "$@"; do
+    case "$arg" in
+      --allow-server-revision) ALLOW_SERVER_REVISION=1 ;;
+      *) filtered_args+=("$arg") ;;
+    esac
+  done
+  set -- ${filtered_args[@]+"${filtered_args[@]}"}
+fi
+[[ "$ALLOW_SERVER_REVISION" == "0" || "$ALLOW_SERVER_REVISION" == "1" ]] || {
+  echo "VELOX_ALLOW_SERVER_REVISION deve essere 0 o 1" >&2; exit 2
+}
+PAYLOAD="${1:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS] [--allow-server-revision]}"
 PROJECT="${2:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS]}"
 IDEMPOTENCY_KEY="${3:-$(basename "$PAYLOAD" .json)-$(date -u +%Y%m%dT%H%M%SZ)}"
 TIMEOUT_SECONDS="${4:-3600}"
@@ -61,6 +79,13 @@ drift_is_documentation_only() {
   return 0
 }
 
+# ready_is_green is the release-tree contract: a server whose checkout is not
+# the submitting HEAD must still answer /ready, which means a clean build and a
+# wired final-job handoff. It never replaces the disk or payload gates.
+ready_is_green() {
+  "$CURL_BIN" -fsS --max-time 3 "$BASE_URL/ready" >/dev/null 2>&1
+}
+
 # Fail before the Master creates an attempt, not after the render. Both checks
 # are the failures that actually blocked the 2026-11-03 runs: a full disk
 # (`free disk space below minimum`) and a service that was not answering.
@@ -78,8 +103,15 @@ preflight() {
     # commit must not force a redeploy before every live run. Accept the drift
     # only when the running revision is an ancestor of HEAD AND every path
     # between them is documentation or a job payload. Anything else (code,
-    # config, migrations, unknown history) stays a hard failure.
-    if ! drift_is_documentation_only "$server_commit" "$local_commit"; then
+    # config, migrations, unknown history) stays a hard failure — unless the
+    # operator declares a release tree: then /ready is the authority.
+    if [[ "$ALLOW_SERVER_REVISION" == "1" ]]; then
+      if ! ready_is_green; then
+        printf 'preflight: revision drift server=%s checkout=%s accettato solo con /ready 200; il server non è pronto (dirty build o handoff final job assente)\n' "${server_commit:-missing}" "$local_commit" >&2
+        return 3
+      fi
+      printf 'preflight: revisione del release tree accettata server=%s checkout=%s (/ready=200, /ready è l autorità)\n' "${server_commit:-missing}" "$local_commit" >&2
+    elif ! drift_is_documentation_only "$server_commit" "$local_commit"; then
       printf 'preflight: drift commit server=%s checkout=%s; verifica con `make deploy-status`, poi esegui `scripts/deploy/pipelinegen_deploy.sh` prima del submit\n' "${server_commit:-missing}" "$local_commit" >&2
       return 3
     fi

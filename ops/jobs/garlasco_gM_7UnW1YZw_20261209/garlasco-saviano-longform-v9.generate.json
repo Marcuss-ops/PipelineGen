@@ -1,0 +1,2435 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "garlasco-saviano-longform-20261209-v9",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "garlasco-saviano-longform-20261209-v9",
+      "project": "garlasco_saviano_longform_20261209-v9",
+      "title": "Garlasco e processo mediatico: Saviano, cronaca e spettacolo",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente e attribuito alle fonti.",
+      "style": "Documentario longform in italiano, 35–50 minuti. Apri con cinque microclip consecutive di Roberto Saviano e voci diverse (giornalista, avvocato, criminologa, consulente), senza narrazione introduttiva. Alterna nel corpo raccordi narrati concisi e clip integrali con audio originale. Tema: il confine tra cronaca giudiziaria, intrattenimento true crime e processo mediatico. Attribuisci opinioni e accuse, non presentare ipotesi come fatti e non confondere condanna definitiva, istanza di revisione e indagine. Epilogo narrato di almeno dieci minuti su responsabilità del racconto, presunzione d’innocenza e aggiornamenti giudiziari al 9 dicembre 2026; usa B-roll d’archivio sul caso sotto la voce e abbassa l’audio originale.",
+      "source": {
+        "type": "clips",
+        "topic": "Garlasco e processo mediatico: Saviano, cronaca e spettacolo",
+        "source_text": "Montaggio tematico su commenti pubblici al caso Garlasco, responsabilità del racconto e distinzione tra spettacolo mediatico e atti giudiziari. Le clip di Saviano, giornalisti, legali e consulenti riportano opinioni dei rispettivi parlanti, non prove autonome. Mantenere presunzione d’innocenza e attribuire con chiarezza fatti, accuse, ipotesi e commenti. Aggiornamento al 9 dicembre 2026: ANSA riferisce la rimozione di Alberto Marino dall’incarico al RIS e l’annullamento dell’audizione di Antonio Scoppetta prevista per il 10 dicembre. Revisione Stasi, procedimento Sempio e filone RIS restano distinti.",
+        "clip_ids": [
+          "yt_gM_7UnW1YZw_10_24_v1",
+          "yt_gM_7UnW1YZw_220_228_v1",
+          "yt_gM_7UnW1YZw_298_306_v1",
+          "yt_gM_7UnW1YZw_433_445_v1",
+          "yt_gM_7UnW1YZw_105_119_v1",
+          "yt_ub_tFfgLZ7Y_3843_3900_v1",
+          "yt_pLsA_6A4-Qc_697_749_v1",
+          "yt_pLsA_6A4-Qc_708_729_v1",
+          "yt_ub_tFfgLZ7Y_3073_3136_v1",
+          "yt_ub_tFfgLZ7Y_185_236_v1",
+          "yt_NdB8KgQKaFs_254_268_v1",
+          "yt_NdB8KgQKaFs_336_398_v1",
+          "yt_NdB8KgQKaFs_649_665_v1",
+          "yt_NdB8KgQKaFs_914_982_v1",
+          "yt_dW8uI3LhrMg_551_604_v1",
+          "yt_dW8uI3LhrMg_8_67_v1",
+          "yt_dW8uI3LhrMg_200_256_v1",
+          "yt_-B-la8C38wQ_1874_1934_v1",
+          "yt_-B-la8C38wQ_2189_2233_v1",
+          "yt_NdB8KgQKaFs_531_589_v1",
+          "yt_3L6fqRn2WrA_238_285_v1",
+          "yt_p7ghlquL5Mw_482_538_v1",
+          "yt_p7ghlquL5Mw_171_233_v1",
+          "yt_8Ihn75nfdKs_464_516_v1",
+          "yt_8Ihn75nfdKs_620_671_v1",
+          "yt_3L6fqRn2WrA_1500_1603_v1",
+          "yt_3L6fqRn2WrA_311_384_v1",
+          "yt_3L6fqRn2WrA_663_724_v1",
+          "yt_ub_tFfgLZ7Y_330_386_v1",
+          "yt_NdB8KgQKaFs_846_914_v1",
+          "yt_8Ihn75nfdKs_581_595_v1",
+          "yt_8Ihn75nfdKs_979_1030_v1",
+          "yt_dW8uI3LhrMg_439_456_v1",
+          "yt_pLsA_6A4-Qc_889_935_v1",
+          "yt_3L6fqRn2WrA_470_537_v1",
+          "yt_p7ghlquL5Mw_8_22_v1",
+          "yt_dW8uI3LhrMg_91_108_v1",
+          "yt_p7ghlquL5Mw_73_128_v1",
+          "yt_8Ihn75nfdKs_336_351_v1",
+          "yt_-B-la8C38wQ_0_14_v1",
+          "yt_p7ghlquL5Mw_390_448_v1",
+          "yt_p7ghlquL5Mw_671_728_v1",
+          "yt_p7ghlquL5Mw_817_866_v1"
+        ],
+        "num_clips": 43,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 3340,
+        "min_words": 2500,
+        "segment_words": 90,
+        "concurrency": 3,
+        "segments": [
+          {
+            "id": "hook-saviano-media-01",
+            "kind": "clip",
+            "topic": "Saviano: il confine tra cronaca e spettacolo",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_73_128_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "hook-bocellari-02",
+            "kind": "clip",
+            "topic": "Bocellari: la domanda giuridica",
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_91_108_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "hook-bruzzone-03",
+            "kind": "clip",
+            "topic": "Bruzzone: il processo mediatico",
+            "clip_ids": [
+              "yt_8Ihn75nfdKs_336_351_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "hook-degiuseppe-04",
+            "kind": "clip",
+            "topic": "De Giuseppe: le voci ancora da ascoltare",
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_185_236_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "hook-garofano-05",
+            "kind": "clip",
+            "topic": "Garofano: leggere gli accertamenti nel loro tempo",
+            "clip_ids": [
+              "yt_-B-la8C38wQ_0_14_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-01",
+            "kind": "narration",
+            "topic": "Il lavoro ancora coperto da segreto",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Inquadra con cautela le informazioni riferite da De Giuseppe: i dettagli coperti da segreto non sono verificabili dal pubblico e non vanno presentati come prova. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_3843_3900_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-01",
+            "kind": "clip",
+            "topic": "Il lavoro ancora coperto da segreto",
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_3843_3900_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-02",
+            "kind": "narration",
+            "topic": "Le corse negative e le versioni dei fascicoli",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Ricostruisci con cautela il tema delle corse negative e dei fascicoli: chiarisci quali elementi sono riportati nel materiale e quali restano oggetto di verifica. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_pLsA_6A4-Qc_697_749_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-02",
+            "kind": "clip",
+            "topic": "Le corse negative e le versioni dei fascicoli",
+            "clip_ids": [
+              "yt_pLsA_6A4-Qc_697_749_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-03",
+            "kind": "narration",
+            "topic": "La discrepanza tra PDF e fascicolo cartaceo",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Spiega la differenza segnalata tra copia digitale e fascicolo cartaceo senza presentarla come prova di manipolazione accertata. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_pLsA_6A4-Qc_708_729_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-03",
+            "kind": "clip",
+            "topic": "La discrepanza tra PDF e fascicolo cartaceo",
+            "clip_ids": [
+              "yt_pLsA_6A4-Qc_708_729_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 21000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-04",
+            "kind": "narration",
+            "topic": "Il colloquio con i periti sul DNA",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Introduci il colloquio con i periti e inquadra quantità, qualità e sequenza dei test come materia tecnica controversa. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_3073_3136_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-04",
+            "kind": "clip",
+            "topic": "Il colloquio con i periti sul DNA",
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_3073_3136_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 63000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-05",
+            "kind": "narration",
+            "topic": "Le persone informate e la nuova inchiesta",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Presenta il ruolo delle persone informate come pista investigativa e ricorda che le dichiarazioni riportate non stabiliscono responsabilità. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_185_236_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-05",
+            "kind": "clip",
+            "topic": "Le persone informate e la nuova inchiesta",
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_185_236_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-06",
+            "kind": "narration",
+            "topic": "Le riquantificazioni del settembre 2007",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Inquadra le riquantificazioni del 2007 come dato riferito nel materiale, distinguendo il risultato analitico dalla sua interpretazione processuale. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_254_268_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-06",
+            "kind": "clip",
+            "topic": "Le riquantificazioni del settembre 2007",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_254_268_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-07",
+            "kind": "narration",
+            "topic": "La revisione di Stasi e la responsabilità di terzi",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Spiega che la richiesta di revisione valuta la condanna di Stasi secondo i suoi presupposti; non richiede di dimostrare chi altro abbia ucciso Chiara. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_336_398_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-07",
+            "kind": "clip",
+            "topic": "La revisione di Stasi e la responsabilità di terzi",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_336_398_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 62000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-08",
+            "kind": "narration",
+            "topic": "I reperti e i pilastri della condanna secondo Zanella",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Presenta la valutazione di Zanella come posizione di un consulente, non come conclusione condivisa da una decisione giudiziaria. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_649_665_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-08",
+            "kind": "clip",
+            "topic": "I reperti e i pilastri della condanna secondo Zanella",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_649_665_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 16000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-09",
+            "kind": "narration",
+            "topic": "L’archiviazione di Sempio nel 2017",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Ricostruisci l’archiviazione del 2017 e il parere tecnico citato, distinguendo quel procedimento dall’indagine riaperta successivamente. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_914_982_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-09",
+            "kind": "clip",
+            "topic": "L’archiviazione di Sempio nel 2017",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_914_982_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 68000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-10",
+            "kind": "narration",
+            "topic": "Gli errori metodologici e la scena del crimine",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Distingui errori metodologici, eventuale dolo e responsabilità penale; le tre categorie non sono equivalenti. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_551_604_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-10",
+            "kind": "clip",
+            "topic": "Gli errori metodologici e la scena del crimine",
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_551_604_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-11",
+            "kind": "narration",
+            "topic": "La strategia per l’istanza di revisione",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Spiega a che punto è la preparazione dell’istanza di revisione e quali atti vengono esaminati dalla difesa. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_8_67_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-11",
+            "kind": "clip",
+            "topic": "La strategia per l’istanza di revisione",
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_8_67_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-12",
+            "kind": "narration",
+            "topic": "La sospensione della pena e il giudicato",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Descrivi il rapporto tra sospensione della pena e richiesta di revisione, senza suggerire che la presentazione produca una scarcerazione automatica. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_200_256_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-12",
+            "kind": "clip",
+            "topic": "La sospensione della pena e il giudicato",
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_200_256_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-13",
+            "kind": "narration",
+            "topic": "Gli standard investigativi del 2007",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Contestualizza gli standard investigativi del 2007 e riporta la cautela di Garofano nel confrontarli con le pratiche attuali. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_-B-la8C38wQ_1874_1934_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-13",
+            "kind": "clip",
+            "topic": "Gli standard investigativi del 2007",
+            "clip_ids": [
+              "yt_-B-la8C38wQ_1874_1934_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-14",
+            "kind": "narration",
+            "topic": "La valutazione di Garofano sugli indizi",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Riporta la valutazione di Garofano sugli indizi come opinione del consulente; la condanna di Stasi resta definitiva finché un giudice non la rivede. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_-B-la8C38wQ_2189_2233_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-14",
+            "kind": "clip",
+            "topic": "La valutazione di Garofano sugli indizi",
+            "clip_ids": [
+              "yt_-B-la8C38wQ_2189_2233_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 44000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-15",
+            "kind": "narration",
+            "topic": "La ricostruzione della condanna e il percorso in bicicletta",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Presenta la ricostruzione come lettura del materiale difensivo e segnala che la valutazione complessiva resta affidata ai giudici. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_531_589_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-15",
+            "kind": "clip",
+            "topic": "La ricostruzione della condanna e il percorso in bicicletta",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_531_589_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-16",
+            "kind": "narration",
+            "topic": "Sempio sulle contestazioni e sulle perizie",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Riporta ciò che Sempio dichiara sul possibile rinvio a giudizio, distinguendo le sue parole dalle decisioni che la Procura e il giudice devono ancora assumere. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_238_285_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-16",
+            "kind": "clip",
+            "topic": "Sempio sulle contestazioni e sulle perizie",
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_238_285_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 47000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-17",
+            "kind": "narration",
+            "topic": "Il piano mediatico e quello giudiziario",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Introduci il commento di Saviano sul divario tra attenzione televisiva e stato effettivo degli atti giudiziari. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_482_538_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-17",
+            "kind": "clip",
+            "topic": "Il piano mediatico e quello giudiziario",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_482_538_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-18",
+            "kind": "narration",
+            "topic": "Il dibattito mediatico e la presunzione d’innocenza",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Usa questa riflessione per ricordare che la discussione pubblica può condizionare la percezione, ma non sostituisce prove o sentenze. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_171_233_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-18",
+            "kind": "clip",
+            "topic": "Il dibattito mediatico e la presunzione d’innocenza",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_171_233_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 62000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-19",
+            "kind": "narration",
+            "topic": "Il profilo genetico secondo il verbale peritale",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Riassumi la spiegazione di Bruzzone sul verbale dell’incidente probatorio e attribuiscile il commento; il profilo non viene qui identificato come appartenente a Sempio. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_8Ihn75nfdKs_464_516_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-19",
+            "kind": "clip",
+            "topic": "Il profilo genetico secondo il verbale peritale",
+            "clip_ids": [
+              "yt_8Ihn75nfdKs_464_516_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-20",
+            "kind": "narration",
+            "topic": "La spazzatura e le richieste di analisi",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Spiega cosa riferisce la clip sulla possibilità di esaminare i rifiuti e non confondere una mancata istanza con la certezza di un risultato alternativo. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_8Ihn75nfdKs_620_671_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-20",
+            "kind": "clip",
+            "topic": "La spazzatura e le richieste di analisi",
+            "clip_ids": [
+              "yt_8Ihn75nfdKs_620_671_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-21",
+            "kind": "narration",
+            "topic": "Sempio sulle verifiche relative al RIS",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Riassumi la posizione di Sempio sulle verifiche del RIS, mantenendo distinta la sua dichiarazione dagli accertamenti autonomi della Procura. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_1500_1603_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-21",
+            "kind": "clip",
+            "topic": "Sempio sulle verifiche relative al RIS",
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_1500_1603_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 103000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-22",
+            "kind": "narration",
+            "topic": "Il DNA sotto le unghie e l’incidente probatorio",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Spiega i limiti indicati per il profilo genetico subungueale e perché il grado di certezza è centrale nel dibattito tecnico. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_311_384_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-22",
+            "kind": "clip",
+            "topic": "Il DNA sotto le unghie e l’incidente probatorio",
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_311_384_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 73000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-23",
+            "kind": "narration",
+            "topic": "I rapporti tra Sempio e Chiara Poggi",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Attribuisci a Sempio la descrizione dei rapporti con Chiara e Marco; presenta la sua versione come dichiarazione dell’interessato, non come fatto autonomamente accertato. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_663_724_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-23",
+            "kind": "clip",
+            "topic": "I rapporti tra Sempio e Chiara Poggi",
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_663_724_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 61000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-24",
+            "kind": "narration",
+            "topic": "L’inchiesta giornalistica e l’incontro con Stasi",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Introduci il racconto giornalistico sull’avvio dell’inchiesta e sugli incontri con Stasi, separando l’esperienza del cronista dalle prove del procedimento. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_330_386_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-24",
+            "kind": "clip",
+            "topic": "L’inchiesta giornalistica e l’incontro con Stasi",
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_330_386_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-25",
+            "kind": "narration",
+            "topic": "I test del 2014 e il DNA subungueale",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Presenta la ricostruzione di Zanella sui test del 2014 e sul DNA subungueale come interpretazione tecnica da confrontare con gli atti peritali. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_846_914_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-25",
+            "kind": "clip",
+            "topic": "I test del 2014 e il DNA subungueale",
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_846_914_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 68000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-26",
+            "kind": "narration",
+            "topic": "Saviano: raccontare il delitto senza indicare un colpevole",
+            "source_text": "Collega il passaggio di Saviano ai riferimenti letterari citati nel segmento. Presentali come il suo punto di vista sul true crime e sul racconto del delitto, non come prova o ricostruzione processuale.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_390_448_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-26",
+            "kind": "clip",
+            "topic": "Saviano: raccontare il delitto senza indicare un colpevole",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_390_448_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-27",
+            "kind": "narration",
+            "topic": "La sentenza definitiva e i limiti processuali",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Spiega il vincolo della sentenza definitiva e perché un eventuale processo a Sempio richiederebbe prima un diverso quadro giudiziario. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_8Ihn75nfdKs_979_1030_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-27",
+            "kind": "clip",
+            "topic": "La sentenza definitiva e i limiti processuali",
+            "clip_ids": [
+              "yt_8Ihn75nfdKs_979_1030_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-28",
+            "kind": "narration",
+            "topic": "La scelta difensiva sulla sospensione della pena",
+            "source_text": "Scrivi una breve voce fuori campo originale in italiano, da 25 a 30 parole, che introduca la clip successiva. Ricollega la valutazione della sospensione alla strategia processuale della difesa, senza formulare previsioni sull’esito della revisione. Niente citazioni inventate, niente affermazioni oltre gli atti o la fonte.",
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_439_456_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-28",
+            "kind": "clip",
+            "topic": "La scelta difensiva sulla sospensione della pena",
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_439_456_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 17000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-29",
+            "kind": "narration",
+            "topic": "Saviano: intrattenimento e dolore",
+            "source_text": "Riassumi la critica di Saviano alla trasformazione del true crime in intrattenimento. Attribuisci la valutazione a lui e separala dai fatti processuali del caso Garlasco.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_671_728_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-29",
+            "kind": "clip",
+            "topic": "Saviano: intrattenimento e dolore",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_671_728_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "voce-ponte-30",
+            "kind": "narration",
+            "topic": "Saviano: il delitto come spettacolo mediatico",
+            "source_text": "Presenta la riflessione di Saviano sul consumo televisivo dei delitti domestici e sullo spazio riservato alle questioni pubbliche. Mantieni il passaggio nel piano dell’opinione.",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_817_866_v1"
+            ],
+            "target_words": 28,
+            "min_words": 15,
+            "max_words": 35,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-corpo-30",
+            "kind": "clip",
+            "topic": "Saviano: il delitto come spettacolo mediatico",
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_817_866_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale-01",
+            "kind": "narration",
+            "topic": "La condanna definitiva di Stasi",
+            "source_text": "Chiarisci che Alberto Stasi resta condannato in via definitiva. Spiega che una richiesta di revisione non annulla né sospende da sola la sentenza e non equivale a un’assoluzione. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_8_67_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-02",
+            "kind": "narration",
+            "topic": "La richiesta di revisione",
+            "source_text": "Descrivi il ruolo della Corte d’appello di Brescia nel valutare le istanze di revisione della Procura generale di Milano e della difesa. Le loro argomentazioni attendono una decisione. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_1500_1603_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-03",
+            "kind": "narration",
+            "topic": "Il vaglio di ammissibilità",
+            "source_text": "Spiega in parole semplici che la prima domanda è se le istanze possano essere ammesse alla procedura di revisione. Non anticipare la risposta dei giudici. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_3073_3136_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-04",
+            "kind": "narration",
+            "topic": "Gli elementi indicati dalle parti",
+            "source_text": "Presenta gli elementi citati nelle richieste come argomenti sottoposti alla Corte, non come fatti già rivalutati o conclusioni giudiziarie. Attribuisci sempre le tesi alla parte che le sostiene. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_185_236_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-05",
+            "kind": "narration",
+            "topic": "La posizione di Andrea Sempio",
+            "source_text": "Ricorda che Andrea Sempio è imputato secondo la richiesta di rinvio a giudizio della Procura di Pavia e ha dichiarato la propria innocenza. La decisione spetta al giudice. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_336_398_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-06",
+            "kind": "narration",
+            "topic": "L’udienza preliminare",
+            "source_text": "Riferisci che l’udienza preliminare per Sempio è fissata al 25 febbraio 2027. In quella sede il GUP dovrà decidere se disporre il processo o adottare un diverso provvedimento. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_914_982_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-07",
+            "kind": "narration",
+            "topic": "Due procedimenti distinti",
+            "source_text": "Distingui l’udienza preliminare di Sempio dal procedimento di revisione di Stasi. Hanno oggetto, parti e decisioni differenti e non possono essere confusi in un’unica ipotesi. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_551_604_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-08",
+            "kind": "narration",
+            "topic": "Il filone sulle procedure RIS",
+            "source_text": "Presenta separatamente l’indagine sulle presunte anomalie nella documentazione delle analisi RIS sui pedali. Descrivi gli addebiti come ipotesi investigate, non come responsabilità accertate. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_-B-la8C38wQ_1874_1934_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-09",
+            "kind": "narration",
+            "topic": "Che cosa significa una verifica tecnica",
+            "source_text": "Spiega che ogni risultato scientifico va letto con metodo, campione, margini d’incertezza e contesto. Non trasformare un singolo dato tecnico in una conclusione sulla colpevolezza. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_531_589_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-10",
+            "kind": "narration",
+            "topic": "Le tracce biologiche",
+            "source_text": "Ricorda che interpretazioni di tracce e profili genetici possono essere contestate da consulenti e parti. Riporta le conclusioni attribuendole alla fonte e al procedimento in cui sono state formulate. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_311_384_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-11",
+            "kind": "narration",
+            "topic": "Il valore del contraddittorio",
+            "source_text": "Descrivi il contraddittorio come il luogo in cui tesi e metodi possono essere esaminati e contestati. Una dichiarazione televisiva non sostituisce una perizia acquisita e discussa in sede giudiziaria. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_8Ihn75nfdKs_464_516_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-12",
+            "kind": "narration",
+            "topic": "Documenti e catena di custodia",
+            "source_text": "Spiega perché la provenienza dei reperti, la loro tracciabilità e la conservazione della documentazione contano negli accertamenti. Non affermare irregolarità oltre quelle riferite dagli inquirenti. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_-B-la8C38wQ_2189_2233_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-13",
+            "kind": "narration",
+            "topic": "Il trasferimento di Alberto Marino",
+            "source_text": "Riporta l’aggiornamento ANSA dell’8 dicembre 2026: Alberto Marino è stato rimosso dall’incarico al RIS e trasferito ad altro incarico. La decisione organizzativa non prova un reato. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_p7ghlquL5Mw_171_233_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-14",
+            "kind": "narration",
+            "topic": "L’iscrizione nel registro degli indagati",
+            "source_text": "Precisa che Marino risulta indagato per presunte false dichiarazioni al pubblico ministero. Indagato non significa condannato; gli addebiti dovranno essere verificati nelle sedi competenti. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_330_386_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-15",
+            "kind": "narration",
+            "topic": "Le domande della Procura",
+            "source_text": "Secondo ANSA, gli inquirenti intendono verificare se Marino abbia agito autonomamente e se vi siano eventuali rapporti con presunti istigatori o beneficiari. Sono ipotesi investigative. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_NdB8KgQKaFs_846_914_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-16",
+            "kind": "narration",
+            "topic": "Le verifiche non sono un verdetto",
+            "source_text": "Ribadisci che perquisizioni, acquisizioni e accertamenti servono a raccogliere elementi. Non equivalgono a una decisione sulla responsabilità di una persona né sull’esito degli altri procedimenti. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_8Ihn75nfdKs_979_1030_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-17",
+            "kind": "narration",
+            "topic": "La posizione di Luciano Garofano",
+            "source_text": "Riferisci con attribuzione il coinvolgimento di Luciano Garofano nel filone RIS e le contestazioni riportate dalla stampa. Distingui la posizione di indagato da qualsiasi responsabilità accertata. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_pLsA_6A4-Qc_697_749_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-18",
+            "kind": "narration",
+            "topic": "Nessuna inferenza sulle intenzioni",
+            "source_text": "Non dedurre accordi, intenzioni o coordinamenti da contatti o dichiarazioni riportati dai media. Per ogni ricostruzione indica chi l’ha sostenuta e quale atto l’ha resa nota. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_ub_tFfgLZ7Y_3843_3900_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-19",
+            "kind": "narration",
+            "topic": "L’audizione di Antonio Scoppetta",
+            "source_text": "ANSA riferisce che l’audizione di Antonio Scoppetta prevista per il 10 dicembre 2026 è stata annullata e che i motivi non sono stati resi noti. Non formulare spiegazioni. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_dW8uI3LhrMg_200_256_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-20",
+            "kind": "narration",
+            "topic": "I diversi calendari giudiziari",
+            "source_text": "Confronta le tappe note: udienza preliminare di Sempio il 25 febbraio e vaglio delle richieste di revisione atteso a marzo. Per Brescia non indicare una data non confermata. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_663_724_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-21",
+            "kind": "narration",
+            "topic": "La revisione attesa a marzo",
+            "source_text": "Ricorda che le notizie disponibili collocano a marzo il vaglio delle istanze di revisione a Brescia, ma non riportano ancora una data precisa. Evita di presentare una previsione come calendario definitivo. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_8Ihn75nfdKs_620_671_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-22",
+            "kind": "narration",
+            "topic": "Le tre linee procedurali",
+            "source_text": "Ricapitola i tre percorsi: revisione della condanna di Stasi, udienza preliminare per Sempio e indagine sulle presunte anomalie RIS. Nessuno determina automaticamente l’esito degli altri. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_470_537_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-23",
+            "kind": "narration",
+            "topic": "Le notizie e le fonti",
+            "source_text": "Invita a separare notizie verificate, ricostruzioni giornalistiche, tesi difensive, ipotesi investigative e decisioni giudiziarie. Le clip mostrano le parole delle fonti, non sostituiscono gli atti integrali. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_pLsA_6A4-Qc_889_935_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-24",
+            "kind": "narration",
+            "topic": "Le qualifiche corrette",
+            "source_text": "Usa con precisione le qualifiche di condannato, indagato e imputato. La presunzione d’innocenza vale per chi non ha una condanna definitiva; la richiesta di revisione non cancella quella di Stasi. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_238_285_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-25",
+            "kind": "narration",
+            "topic": "Chiusura rispettosa",
+            "source_text": "Chiudi con rispetto per Chiara Poggi, la sua famiglia e tutte le persone coinvolte. Gli aggiornamenti del dicembre 2026 aprono passaggi da valutare, ma non consentono di anticipare le decisioni dei giudici. Scrivi circa 100 parole in italiano, in un solo paragrafo orale e documentaristico, con tono prudente. Non aggiungere fatti o citazioni e attribuisci ogni accusa o aggiornamento alla fonte.",
+            "target_words": 100,
+            "min_words": 70,
+            "max_words": 120,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            },
+            "clip_ids": [
+              "yt_3L6fqRn2WrA_663_724_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-saviano-longform-v9",
+          "render_concurrency": 4,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.18,
+              "wavelength": 0.025
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ],
+  "final_job": true
+}

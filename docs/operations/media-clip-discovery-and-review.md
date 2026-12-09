@@ -6,44 +6,25 @@ The same catalog is available in the operator console at `/admin` (Content Libra
 
 ## 1. Search for clips
 
-For semantic discovery, use the indexed media API with a short query, ANN mode, and the media filters that fit the task. Load the admin token through `with-velox-auth`; never read or print the secret file directly.
+For semantic discovery, use the typed catalog CLI with a short query, ANN mode, and the media filters that fit the task. It loads the admin token through `with-velox-auth`; never read or print the secret file directly.
 
 ```bash
-refactored/scripts/with-velox-auth bash -c '
-curl -sS -X POST "${VELOX_BASE_URL:-http://127.0.0.1:8000}/api/media/search" \
-  -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN" \
-  -H "Content-Type: application/json" \
-  --data-binary @- <<JSON
-{"query":"short topic query","mode":"ann","filters":{"source":"youtube","media_type":"video"},"limit":40}
-JSON
-'
+velox clips search --query "short topic query" --mode ann \
+  --source youtube --limit 40
+# the same envelope as the API, for machine consumption:
+velox clips search --query "short topic query" --mode ann --limit 40 --json
 ```
 
-Use a query describing the subject or scene, not a long paragraph. To find an asset by a known title, source ID, or exact phrase, use the operator inventory endpoint:
+Use a query describing the subject or scene, not a long paragraph. To find an exact source ID or a folder subtree use `--source-id` / `--folder-id` (see §2b and §2c). The raw endpoint remains `POST /api/media/search`; `velox clips search` is the supported operator path because it removes the `curl`/`jq` quoting that broke repeated discovery runs.
 
-```bash
-refactored/scripts/with-velox-auth bash -c '
-curl -sS --get "${VELOX_BASE_URL:-http://127.0.0.1:8000}/api/assets/operator/assets" \
-  -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN" \
-  --data-urlencode "search=search words" \
-  --data-urlencode "source=youtube" \
-  --data-urlencode "media_type=video" \
-  --data-urlencode "limit=100"
-'
-```
-
-The inventory endpoint supports filters such as `source`, `provider`, `media_type`, `lifecycle_state`, `asset_state`, `index_state`, `has_drive_file`, and `has_speech`. Results are paginated; follow `next_cursor` / `has_more` rather than assuming one page is complete. Search is a discovery aid: when a result matters, inspect its exact asset ID.
+The operator inventory (`GET /api/assets/operator/assets`) supports filters such as `source`, `provider`, `media_type`, `lifecycle_state`, `asset_state`, `index_state`, `has_drive_file`, and `has_speech`. Results are paginated; follow `next_cursor` / `has_more` rather than assuming one page is complete. Search is a discovery aid: when a result matters, inspect its exact asset ID.
 
 ## 2. Inspect an asset and its text
 
 Fetch the full operator inspection for each candidate. It includes asset identity and state, metadata, known locations, processing history, and current `text_tracks` (transcripts, translations, summaries, with timed cues when present).
 
 ```bash
-refactored/scripts/with-velox-auth bash -c '
-ASSET_ID="yt_<source-id>_<start>_<end>_v1"
-curl -sS "${VELOX_BASE_URL:-http://127.0.0.1:8000}/api/assets/operator/assets/${ASSET_ID}" \
-  -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN"
-'
+velox clips get 'yt_<source-id>_<start>_<end>_v1' --json
 ```
 
 For an exact source video, IDs commonly contain the YouTube ID (`yt_<11-character-id>_...`). A planner asset may instead have a `planner:` ID. Keep the full asset ID when moving from search to inspection or download; a source-video ID and a clip asset ID are not interchangeable.

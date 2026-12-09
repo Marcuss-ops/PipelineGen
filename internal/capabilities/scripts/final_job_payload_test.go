@@ -1480,7 +1480,17 @@ func TestBuildFinalJobPayloadsPlacesPostSegmentAtSceneEnd(t *testing.T) {
 		AudioOutput: AudioOutput{
 			CanonicalTimeline: &capabilityaudio.CanonicalTimeline{
 				DurationUS: 5_000_000,
-				Segments:   []capabilityaudio.TimelineSegment{{ID: "scene-1", DurationUS: 5_000_000}},
+				// The post segment is an audio coda with its own timeline
+				// segment (pause-narration contract): it does not shrink the
+				// narration scene, so scene-1 keeps 3 of its 5 seconds.
+				Segments: []capabilityaudio.TimelineSegment{
+					{ID: "scene-1", DurationUS: 3_000_000},
+					{ID: "finaljob-post-segment/scene-1", DurationUS: 2_000_000,
+						AudioIntents: []capabilityaudio.AudioIntent{{
+							Mode: capabilityaudio.AudioClip, ClipAssetID: "post-clip",
+							SourceDurationUS: 2_000_000, TimelineDurationUS: 2_000_000,
+						}}},
+				},
 			},
 			FinalAudio: certifiedFinalAudio(5000),
 		},
@@ -1529,7 +1539,11 @@ func TestBuildFinalJobPayloadsPlacesPostSegmentAtSceneEnd(t *testing.T) {
 	}
 }
 
-func TestBuildFinalJobPayloadsRejectsPostSegmentThatDoesNotFit(t *testing.T) {
+// A post_segments entry that has no matching audio coda on the canonical
+// timeline can never be placed, so the handoff fails closed. This is the
+// current contract (the coda has its own timeline segment); the older
+// "does not fit inside the scene" case no longer exists.
+func TestBuildFinalJobPayloadsRejectsPostSegmentWithoutCanonicalCoda(t *testing.T) {
 	result := &GenerateResult{
 		Scenes: []Scene{{ID: "scene-1", Stock: concreteStockBinding("drive-asset-1000", 0, 1000)}},
 		AudioOutput: AudioOutput{
@@ -1554,8 +1568,8 @@ func TestBuildFinalJobPayloadsRejectsPostSegmentThatDoesNotFit(t *testing.T) {
 		},
 	}
 	_, _, err := BuildFinalJobPayloads(context.Background(), "run-post", req, result, finalJobPayloadResolver{})
-	if err == nil || !strings.Contains(err.Error(), "need 2000ms") {
-		t.Fatalf("BuildFinalJobPayloads error = %v, want a fail-closed post_segment duration error", err)
+	if err == nil || !strings.Contains(err.Error(), "no clip-only coda") {
+		t.Fatalf("BuildFinalJobPayloads error = %v, want a fail-closed missing-coda error", err)
 	}
 }
 

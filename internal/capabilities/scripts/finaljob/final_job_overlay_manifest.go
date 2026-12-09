@@ -398,17 +398,25 @@ func finalJobManifestWire(ctx context.Context, result *contract.GenerateResult, 
 		// planned window ends past that scene boundary would otherwise split the
 		// following clip at an arbitrary source timestamp (often off its GOP
 		// grid). Keep the rendered overlay frames inside their owning scene.
-		if sceneEndUS, ok := finalJobOverlaySceneTimelineEndUS(result, item.SceneID); ok {
-			if placementOutUS > sceneEndUS {
-				trimUS := placementOutUS - sceneEndUS
-				placementOutUS = sceneEndUS
-				if entry.ArtifactOutUS != nil {
-					artifactOutUS := *entry.ArtifactOutUS - trimUS
-					entry.ArtifactOutUS = &artifactOutUS
-				}
+		sceneEndUS, hasSceneEnd := finalJobOverlaySceneTimelineEndUS(result, item.SceneID)
+		if hasSceneEnd && placementOutUS > sceneEndUS {
+			trimUS := placementOutUS - sceneEndUS
+			placementOutUS = sceneEndUS
+			if entry.ArtifactOutUS != nil {
+				artifactOutUS := *entry.ArtifactOutUS - trimUS
+				entry.ArtifactOutUS = &artifactOutUS
 			}
 		}
 		if placementOutUS <= placementInUS {
+			// The clamp left nothing to place. An entry that starts at or past
+			// its own scene end was never placeable: silently dropping it hides
+			// a Producer/render disagreement until the master is watched
+			// (2026-12-09, the fail-closed base bound). Entries that merely end
+			// beyond the scene are still trimmed above and kept.
+			if hasSceneEnd && placementInUS >= sceneEndUS {
+				startFrame := (placementInUS*int64(fpsNum) + frameDenominator - 1) / frameDenominator
+				return nil, fmt.Errorf("final_job overlay %q starts at frame %d after the certified base ends at frame %d", entry.ItemID, startFrame, baseFrameCount)
+			}
 			continue
 		}
 		// Use the clamped semantic window for frame accounting and wire output.

@@ -24,6 +24,9 @@ done
 # Other calls (/health) inherit the test's stdin, so they must not block on it.
 if (( config_stdin )); then cat >/dev/null 2>&1 || true; fi
 case "$url" in
+  */ready)
+    if [[ -f "$TEST_STATE/ready_fail" ]]; then exit 22; fi
+    printf '{"status":"ready"}\n'; exit 0 ;;
   */health) printf '{"build":{"git_commit":"%s"},"temp_dir":"%s"}\n' "$VELOX_EXPECTED_SERVER_COMMIT" "$VELOX_WORKER_ROOT"; exit 0 ;;
   */api/script/preflight)
     if [[ -f "$TEST_STATE/preflight_fail" ]]; then
@@ -151,8 +154,9 @@ make_drift_repo() {
 }
 
 run_preflight_only() {
-  local repo="$1" server="$2"
+  local repo="$1" server="$2" allow_revision="${3:-0}"
   TEST_STATE="$TMP/state" \
+  VELOX_ALLOW_SERVER_REVISION="$allow_revision" \
   VELOX_AUTH_BIN="$TMP/auth" \
   VELOX_CURL_BIN="$TMP/bin/curl" \
   VELOX_DF_BIN="$TMP/bin/df" \
@@ -225,5 +229,26 @@ set -e
 [[ $code -eq 0 ]] || fail "clean preflight-only exit=$code, want 0; output=$out"
 grep -q '"ok":true' <<<"$out" || fail "API preflight summary missing: $out"
 [[ ! -f "$TMP/state/generate_called" ]] || fail "preflight-only submitted the job"
+
+# 9. A release tree may run a different revision: the flag skips only the
+#    revision comparison, and /ready remains the authority.
+rm -f "$TMP/state/ready_fail"
+set +e
+out="$(run_preflight_only "$ROOT" 'deadbeefcafe' 1 2>&1)"
+code=$?
+set -e
+[[ $code -eq 0 ]] || fail "release-tree preflight exit=$code, want 0; output=$out"
+grep -q 'revisione del release tree accettata' <<<"$out" || fail "release-tree acceptance not reported: $out"
+
+# 10. The same drift is refused when /ready is not green: a dirty build or a
+#     server without the final-job handoff must not accept a submit.
+touch "$TMP/state/ready_fail"
+set +e
+out="$(run_preflight_only "$ROOT" 'deadbeefcafe' 1 2>&1)"
+code=$?
+set -e
+[[ $code -eq 3 ]] || fail "release-tree preflight with /ready down exit=$code, want 3; output=$out"
+grep -q 'accettato solo con /ready 200' <<<"$out" || fail "missing /ready refusal: $out"
+rm -f "$TMP/state/ready_fail"
 
 echo "submit-and-poll tests: PASS"
