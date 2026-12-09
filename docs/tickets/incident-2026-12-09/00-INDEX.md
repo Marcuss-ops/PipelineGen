@@ -33,13 +33,29 @@ runtime/preflight e comportamenti dell'agente che il codice non impediva.
 | 13 | [Ledger deliverable e igiene workspace](13-ledger-deliverable-e-igiene-workspace.md) | P1/P2 | risolto nei commit di questa sessione | conteggio perso, hook aggirati |
 | 14 | [Telemetria tempi CLI](14-telemetria-tempi-cli.md) | P1 | risolto nel working tree | stima "circa 2 ore" |
 | 15 | [Sottotitoli senza cue usabili](15-sottotitoli-senza-cue-falso-verde.md) | **P0** | **CHIUSO**: predicato unico preflight/render + classe deterministica | 25,3 min bruciati al 83% |
+| 16 | [Run Saviano/Garlasco: otto difetti e rimedi](16-run-bruciate-20261209-analisi-e-rimedi.md) | **P0/P1/P2** | **APERTO (solo live)**: codice + test in-repo per word-count, finestre clip, copertura visuale, sottotitoli HTTP, destination object_store, lane longform, scanlines, tooling; restano deploy e prove 1–7 del §15 | 14 run fallite / >3h20m |
+| 17 | [Piano multi-host: worker 57, Master 51, host 77](17-piano-multi-host-20261209.md) | **P0/P1/P2** | **APERTO (solo live)**: W1/W2 in-repo; **M3 receipt Drive verificato live il 2026-12-09**; restano deploy worker, scope M2M, split PREPARE, avcC, DB e misure GPU | lavoro manuale ricorrente + run lente |
 
-Tutti i ticket sono chiusi lato codice o dichiarano esplicitamente il solo
+I ticket #01–#15 sono chiusi lato codice o dichiarano esplicitamente il solo
 residuo operativo (deploy, restart reale, scope M2M del Master). Il dettaglio
 delle modifiche del 2026-12-09 è in [`CHANGELOG-2026-12-09.md`](CHANGELOG-2026-12-09.md).
 I ticket #01, #02, #06, #08, #11, #12 e #14 restano "risolti nel working tree"
 perché la verifica finale richiede il deploy: il codice è già nel repository e
 non c'è lavoro residuo da fare qui.
+
+Il ticket **#16** nasce dalla sessione `codex-session-01a25a75-…` (17 run
+`script.generate`, 14 fallite). I rimedi P0-1…P2-8 sono ora **implementati e
+testati in questo checkout** (dettaglio e comandi in §15.1); il ticket resta
+APERTO solo per le prove che richiedono deploy o LLM reale: preflight HTTP su
+v2/v3/v8/v9d, 3 longform concorrenti, SHA dei tool dopo un deploy, replay v7
+con ≥89/90 cache hit e la lista 1–7 del §15. Va letto prima di qualunque nuova
+run longform.
+
+Il ticket **#17** copre i tre host oltre il Producer: worker 57, Master 51 e
+host 77. Distingue ciò che è già codice/test (`d24448bd` per probe e staging,
+receipt Drive diretto nel DataServer) da ciò che è solo live (scope M2M,
+tuning cache, split PREPARE, avcC, DB, lane GPU) e corregge quattro
+affermazioni dell'analisi operativa. È il runbook da seguire dopo il ticket 16.
 
 ---
 
