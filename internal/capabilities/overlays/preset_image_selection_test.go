@@ -1,6 +1,10 @@
 package overlays
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/animreg"
+)
 
 // image_neon_trace ends in VK_ERROR_DEVICE_LOST at frame 2 on the Vulkan
 // daemon, which fails the whole render job. Until the GPU path is certified it
@@ -28,8 +32,24 @@ func TestImageNeonTraceIsQuarantinedFromAutomaticImagePools(t *testing.T) {
 	if containsMotionID(automatic, id) {
 		t.Fatalf("automatic pool still contains the quarantined motion %s", id)
 	}
-	if len(automatic) != len(certified)-1 {
-		t.Fatalf("automatic pool = %d motions, certified = %d: exactly one quarantine is expected", len(automatic), len(certified))
+	// The only motions the automatic pool may lose are the Vulkan quarantines
+	// declared in animreg. Pinning the count alone (or hardcoding "one") hides
+	// both a new quarantine and an inventory entry that vanished for another
+	// reason, so the expectation is derived from the quarantine table.
+	wantAutomatic := 0
+	for _, motionID := range certified {
+		if _, quarantined := animreg.VulkanMotionQuarantine[motionID]; !quarantined {
+			wantAutomatic++
+		}
+	}
+	if len(automatic) != wantAutomatic {
+		t.Fatalf("automatic pool = %d motions, want %d (certified %d minus %d Vulkan quarantines)",
+			len(automatic), wantAutomatic, len(certified), len(certified)-wantAutomatic)
+	}
+	for motionID := range animreg.VulkanMotionQuarantine {
+		if containsMotionID(certified, motionID) && containsMotionID(automatic, motionID) {
+			t.Fatalf("%s is Vulkan-quarantined but still reachable by an automatic plan", motionID)
+		}
 	}
 }
 

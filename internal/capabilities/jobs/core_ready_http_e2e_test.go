@@ -57,6 +57,9 @@ func TestCoreReadyScriptIsAvailableOnCanonicalJobPollingEndpoint(t *testing.T) {
 		run_id TEXT NOT NULL DEFAULT '',
 		attempt_number INTEGER NOT NULL DEFAULT 1,
 		status TEXT NOT NULL DEFAULT '',
+		finished_at TEXT,
+		error_code TEXT NOT NULL DEFAULT '',
+		error TEXT NOT NULL DEFAULT '',
 		created_at TEXT NOT NULL DEFAULT '',
 		updated_at TEXT NOT NULL DEFAULT ''
 	);
@@ -151,6 +154,7 @@ func TestFailedLocalizedRenderAttributionAppearsOnCanonicalJobPollingEndpoint(t 
 	_, err = db.Exec(`CREATE TABLE job_attempts (
 		attempt_id TEXT PRIMARY KEY, job_id TEXT NOT NULL DEFAULT '', run_id TEXT NOT NULL DEFAULT '',
 		attempt_number INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL DEFAULT '',
+		finished_at TEXT, error_code TEXT NOT NULL DEFAULT '', error TEXT NOT NULL DEFAULT '',
 		created_at TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL DEFAULT ''
 	);
 	CREATE TABLE run_observability (
