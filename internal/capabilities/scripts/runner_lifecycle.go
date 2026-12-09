@@ -427,7 +427,30 @@ func (r *Runner) completeRun(ctx context.Context, runID string, result *contract
 		// Compute the canonical invariants from the Run's own report
 		// and KPIs. These are the single-source-of-truth checks that
 		// operators can monitor without recomputing anything by hand.
-		kpis := run.Report().KPIs
+		runReport := run.Report()
+		kpis := runReport.KPIs
+		// The stage timings are the canonical source for the wall offsets the
+		// KPI block exposes. Nothing projected them before, so the fields
+		// stayed at zero and the invariants below became false negatives.
+		runStart := runReport.StartedAt
+		for _, stage := range runReport.Stages {
+			switch stage.Name {
+			case "overlay_render":
+				if kpis.RenderFirstStartedMs == 0 && !stage.StartedAt.IsZero() {
+					kpis.RenderFirstStartedMs = stage.StartedAt.Sub(runStart).Milliseconds()
+				}
+			case "audio_compile":
+				if kpis.AudioCompileStartedMs == 0 && !stage.StartedAt.IsZero() {
+					kpis.AudioCompileStartedMs = stage.StartedAt.Sub(runStart).Milliseconds()
+				}
+				if kpis.AudioCompileFinishedMs == 0 && !stage.FinishedAt.IsZero() {
+					kpis.AudioCompileFinishedMs = stage.FinishedAt.Sub(runStart).Milliseconds()
+				}
+			}
+		}
+		if kpis.AudioCompileFinishedMs > 0 {
+			kpis.CoreReadyMs = kpis.AudioCompileFinishedMs
+		}
 
 		// Invariant: render.first_started < generate.finished
 		// (for streaming/clip mode, render should start BEFORE Gemma finishes)
@@ -446,7 +469,7 @@ func (r *Runner) completeRun(ctx context.Context, runID string, result *contract
 			kpis.TTSFirstStartedMs > 0 && kpis.AudioCompileStartedMs > 0
 
 		// Invariant: unattributed / total < 5%
-		kpis.InvariantUnattributedBelowFivePercent = sum.UnattributedPercent < 5.0
+		kpis.InvariantUnattributedBelowFivePercent = runReport.UnattributedPercent < 5.0
 
 		run.SetKPIs(kpis)
 

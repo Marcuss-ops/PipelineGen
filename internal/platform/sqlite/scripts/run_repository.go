@@ -163,8 +163,18 @@ func (r *SQLiteRunRepository) UpdateStage(ctx context.Context, runID string, sta
 	if err != nil {
 		return err
 	}
-	_, err = r.db.ExecContext(ctx, `UPDATE run_observability SET status=?,workflow_payload_json=?,updated_at=? WHERE run_id=?`, canonicalStatus(status), string(body), formatTime(run.UpdatedAt), runID)
-	return err
+	if _, err = r.db.ExecContext(ctx, `UPDATE run_observability SET status=?,workflow_payload_json=?,updated_at=? WHERE run_id=?`, canonicalStatus(status), string(body), formatTime(run.UpdatedAt), runID); err != nil {
+		return err
+	}
+	// The submission attempt is created with attempt_id = run_id + ":script"
+	// and is owned by this repository, not by the observability recorder.
+	// Close it when the run reaches its terminal success state.
+	if status == runport.RunStatusCompleted {
+		if _, err := r.db.ExecContext(ctx, `UPDATE job_attempts SET status='SUCCEEDED', finished_at=?, updated_at=? WHERE attempt_id=?`, formatTime(run.UpdatedAt), formatTime(run.UpdatedAt), runID+":script"); err != nil {
+			return fmt.Errorf("scriptgeneration: close attempt: %w", err)
+		}
+	}
+	return nil
 }
 
 func (r *SQLiteRunRepository) FailRun(ctx context.Context, input runport.FailRunInput) error {
@@ -186,8 +196,17 @@ func (r *SQLiteRunRepository) FailRun(ctx context.Context, input runport.FailRun
 	if input.NextRetryAt == nil {
 		finishedAt = formatTime(run.UpdatedAt)
 	}
-	_, err = r.db.ExecContext(ctx, `UPDATE run_observability SET status='FAILED',error_code=?,error=?,workflow_payload_json=?,updated_at=?,finished_at=COALESCE(finished_at,?) WHERE run_id=?`, input.ErrorCode, input.ErrorMessage, string(body), formatTime(run.UpdatedAt), finishedAt, input.RunID)
-	return err
+	if _, err = r.db.ExecContext(ctx, `UPDATE run_observability SET status='FAILED',error_code=?,error=?,workflow_payload_json=?,updated_at=?,finished_at=COALESCE(finished_at,?) WHERE run_id=?`, input.ErrorCode, input.ErrorMessage, string(body), formatTime(run.UpdatedAt), finishedAt, input.RunID); err != nil {
+		return err
+	}
+	// A terminal failure closes the durable submission attempt too. A retry
+	// keeps the attempt RUNNING because the same run will be resumed.
+	if input.NextRetryAt == nil {
+		if _, err := r.db.ExecContext(ctx, `UPDATE job_attempts SET status='FAILED', finished_at=?, error_code=?, error=?, updated_at=? WHERE attempt_id=?`, formatTime(run.UpdatedAt), input.ErrorCode, input.ErrorMessage, formatTime(run.UpdatedAt), input.RunID+":script"); err != nil {
+			return fmt.Errorf("scriptgeneration: close attempt: %w", err)
+		}
+	}
+	return nil
 }
 
 func (r *SQLiteRunRepository) SavePartialResult(ctx context.Context, runID string, result *runport.GenerateResult) error {

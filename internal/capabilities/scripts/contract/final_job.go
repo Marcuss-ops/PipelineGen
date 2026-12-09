@@ -57,6 +57,11 @@ type RemoteFinalJobResult struct {
 	// PublicationStatus aggregates Deliveries into the one word a caller reads
 	// first: published, partially_published, failed or pending.
 	PublicationStatus string `json:"publication_status,omitempty"`
+	// RecoveredFrom is the terminal Master status a receipt was promoted from
+	// after its artifact verified locally. Empty for a normal SUCCEEDED
+	// receipt. It exists so an artifact-first recovery is auditable instead of
+	// looking like the Master always succeeded.
+	RecoveredFrom string `json:"recovered_from,omitempty"`
 }
 
 // RemoteFinalJobDelivery is one destination of a publication. RemoteURL is the

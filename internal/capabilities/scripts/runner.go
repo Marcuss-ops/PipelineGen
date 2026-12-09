@@ -70,9 +70,7 @@ type Runner struct {
 	// overlayModelHandoff unloads resident inference models after image
 	// verification has completed and before GPU overlay rendering begins.
 	overlayModelHandoff         func(context.Context) error
-	finalJobCapabilityPreflight interface {
-		CheckFinalJobCapabilities(context.Context, contract.GenerateRequest) error
-	}
+	finalJobCapabilityPreflight func(context.Context, contract.GenerateRequest) error
 	sceneSemanticAnalyzer SceneSemanticAnalyzer
 
 	// ttsConcurrency bounds the TTS voiceover worker pool: the voiceover

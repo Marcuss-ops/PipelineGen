@@ -220,7 +220,7 @@ func (r *JobRegistryRecorder) Finish(ctx context.Context, j *kernjob.Job, stepID
 	if stepID == "" {
 		stepID = executionStepID(j.ID, attemptID, j.Revision)
 	}
-	if err := r.registry.RecordStep(ctx, capregistry.Step{StepID: stepID, JobID: j.ID, StepName: "worker.execution", StepType: "worker", Status: stepStatus, StartedAt: formatTime(started), CompletedAt: completed, DurationMS: duration, MetricsJSON: reportJSON(report), CreatedAt: completed, ErrorMessage: message}); err != nil {
+	if err := r.registry.RecordStep(ctx, capregistry.Step{StepID: stepID, JobID: j.ID, StepName: "worker.execution", StepType: "worker", Status: stepStatus, StartedAt: formatTime(started), CompletedAt: completed, DurationMS: duration, MetricsJSON: reportJSON(report), CreatedAt: completed, ErrorCode: errorCodeFor(errValue), ErrorMessage: message}); err != nil {
 		r.warn("record worker step terminal state", j.ID, err)
 	}
 	if report != nil {
@@ -335,6 +335,27 @@ func (r *JobRegistryRecorder) event(ctx context.Context, jobID, eventType string
 		r.warn("append job registry event", jobID, err)
 	}
 }
+
+// errorCodeFor gives the step projection a machine-readable failure code.
+// The message alone is not queryable; a probe kill must be distinguishable
+// from a payload error in the step table.
+func errorCodeFor(err error) string {
+	if err == nil {
+		return ""
+	}
+	msg := strings.ToLower(err.Error())
+	switch {
+	case strings.Contains(msg, "signal: killed"):
+		return "INFRASTRUCTURE"
+	case errors.Is(err, context.DeadlineExceeded):
+		return "TIMEOUT"
+	case errors.Is(err, context.Canceled):
+		return "CANCELED"
+	default:
+		return "error"
+	}
+}
+
 func (r *JobRegistryRecorder) warn(operation, jobID string, err error) {
 	if r.log != nil {
 		r.log.Warn("job registry projection failed", zap.String("operation", operation), zap.String("job_id", jobID), zap.Error(err))

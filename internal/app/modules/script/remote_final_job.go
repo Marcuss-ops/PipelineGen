@@ -41,6 +41,12 @@ func (a *RemoteFinalJobAdapter) SubmitFinalJob(ctx context.Context, runID string
 	if strings.EqualFold(strings.TrimSpace(receipt.Status), "SUCCEEDED") {
 		releaseFinalJobOneShotObjects(ctx, result)
 	}
+	if receipt.RecoveredFrom != "" {
+		// Artifact-first recovery: the Master's finalize gate failed after the
+		// bytes were published, and the verified artifact IS the render. The
+		// wait error describes the gate, not the output.
+		return receipt, nil
+	}
 	return receipt, finalJobWaitError(waitErr)
 }
 
@@ -455,6 +461,11 @@ func (a *RemoteFinalJobAdapter) AttachFinalJobForDelivery(ctx context.Context, j
 	receipt, downloadErr := a.materializeFinalReceipt(ctx, req, finalJobResult(id, remote))
 	if downloadErr != nil {
 		return receipt, errors.Join(finalJobWaitError(err), downloadErr)
+	}
+	if receipt.RecoveredFrom != "" {
+		// The attach found a FAILED job whose artifact verified: adopt it
+		// instead of failing a run whose render already exists.
+		return receipt, nil
 	}
 	return receipt, finalJobWaitError(err)
 }

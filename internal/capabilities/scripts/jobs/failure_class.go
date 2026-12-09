@@ -39,6 +39,16 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 		return false
 	}
 
+	// Probe failures are HOST verdicts, not artifact verdicts. A killed or
+	// timed-out ffprobe measured nothing about the bytes it was reading, so the
+	// same artifact can certify on a host with more memory or a shorter scan.
+	// The 2026-12-08 v6 render was a valid 31-minute MP4 whose final probe was
+	// SIGKILLed after the artifact had already been uploaded; classifying it as
+	// a contract failure spent the retry budget on a render that had succeeded.
+	if has("ffprobe exec: signal: killed", "signal: killed", "probe_timeout", "probe canceled", "probe cancelled") {
+		return job.FailureInfrastructure
+	}
+
 	// Cross-code contract assertions: the output was validated against the
 	// certified plan/audio and rejected. Same plan + same audio => same verdict.
 	if has("does not match certified", "exceeds timeline duration") {

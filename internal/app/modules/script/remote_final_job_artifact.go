@@ -166,22 +166,72 @@ func finalJobPublicationStatus(deliveries []scriptgen.RemoteFinalJobDelivery) st
 // download error. A Drive URL is already published, so there is nothing to
 // fetch; a missing artifact token leaves the receipt untouched and the
 // persister fails closed with a configuration error.
+//
+// ARTIFACT-FIRST: a FAILED job whose artifact verifies is promoted to
+// SUCCEEDED. The Master's finalize gate can fail after the bytes were
+// published (2026-12-08 v6: a valid 31-minute MP4 whose probe was SIGKILLed
+// after the upload), and discarding that artifact spends a full re-render on
+// work that already succeeded.
 func (a *RemoteFinalJobAdapter) withDownloadedArtifact(ctx context.Context, receipt scriptgen.RemoteFinalJobResult) (scriptgen.RemoteFinalJobResult, error) {
-	if a == nil || !strings.EqualFold(strings.TrimSpace(receipt.Status), "SUCCEEDED") {
+	if a == nil {
 		return receipt, nil
 	}
+	status := strings.ToUpper(strings.TrimSpace(receipt.Status))
+	if status != "SUCCEEDED" && !artifactFirstRecoverable(receipt) {
+		return receipt, nil
+	}
+	materialized, verified, err := a.materializeArtifact(ctx, receipt)
+	if err != nil {
+		return receipt, err
+	}
+	if status == "SUCCEEDED" {
+		return materialized, nil
+	}
+	if !verified {
+		return receipt, nil
+	}
+	materialized.RecoveredFrom = status
+	materialized.Status = "SUCCEEDED"
+	return materialized, nil
+}
+
+// artifactFirstRecoverable is the fail-closed gate for promoting a FAILED
+// receipt. Only a FAILED job qualifies (a CANCELLED/REJECTED job may carry
+// partial bytes), and the artifact must be verifiable: either the Master
+// already published it to Drive, or the receipt carries the SHA-256 the
+// download is checked against.
+func artifactFirstRecoverable(receipt scriptgen.RemoteFinalJobResult) bool {
+	if !strings.EqualFold(strings.TrimSpace(receipt.Status), "FAILED") {
+		return false
+	}
+	rawURL := strings.TrimSpace(receipt.ArtifactURL)
+	lower := strings.ToLower(rawURL)
+	if strings.EqualFold(strings.TrimSpace(receipt.DeliveryStatus), "SUCCEEDED") &&
+		strings.TrimSpace(receipt.DriveFileID) != "" && strings.HasPrefix(lower, "https://") {
+		return true
+	}
+	if strings.TrimSpace(receipt.SHA256) == "" {
+		return false
+	}
+	return strings.HasPrefix(lower, "https://") || strings.HasPrefix(lower, "http://")
+}
+
+// materializeArtifact downloads and verifies the receipt's artifact. verified
+// reports that the bytes (or the Master's Drive publication) are a certified
+// copy; a skipped download is not a verification.
+func (a *RemoteFinalJobAdapter) materializeArtifact(ctx context.Context, receipt scriptgen.RemoteFinalJobResult) (scriptgen.RemoteFinalJobResult, bool, error) {
 	rawURL := strings.TrimSpace(receipt.ArtifactURL)
 	lower := strings.ToLower(rawURL)
 	if strings.EqualFold(strings.TrimSpace(receipt.DeliveryStatus), "SUCCEEDED") && strings.TrimSpace(receipt.DriveFileID) != "" && strings.HasPrefix(lower, "https://") {
 		// The Master has verified and published this exact artifact. Preserve
 		// its immutable Drive identity and avoid a redundant Producer download.
-		return receipt, nil
+		return receipt, true, nil
 	}
 	if rawURL == "" || (!strings.HasPrefix(lower, "https://") && !strings.HasPrefix(lower, "http://")) {
-		return receipt, nil
+		return receipt, false, nil
 	}
 	if a.artifactCredential() == "" {
-		return receipt, fmt.Errorf("receipt %s: %w", receipt.JobID, ErrRemoteFinalArtifactTokenMissing)
+		return receipt, false, fmt.Errorf("receipt %s: %w", receipt.JobID, ErrRemoteFinalArtifactTokenMissing)
 	}
 	startedAt := time.Now()
 	path, size, sha, reused, err := a.downloadFinalArtifact(ctx, rawURL, receipt.SHA256, receipt.JobID)
@@ -195,7 +245,7 @@ func (a *RemoteFinalJobAdapter) withDownloadedArtifact(ctx context.Context, rece
 	receipt.Timing.ArtifactDownloadBytes = size
 	receipt.Timing.ArtifactDownloadReused = reused
 	if err != nil {
-		return receipt, fmt.Errorf("download remote final artifact %s: %w", receipt.JobID, err)
+		return receipt, false, fmt.Errorf("download remote final artifact %s: %w", receipt.JobID, err)
 	}
 	receipt.ArtifactPath = path
 	receipt.ArtifactSizeBytes = size
@@ -217,7 +267,7 @@ func (a *RemoteFinalJobAdapter) withDownloadedArtifact(ctx context.Context, rece
 		StartedAt:   startedAt,
 		FinishedAt:  finishedAt,
 	}, receipt.Timing.ArtifactDownloadMS)
-	return receipt, nil
+	return receipt, true, nil
 }
 
 // artifactCredential is the credential that owns this job's artifact route. The

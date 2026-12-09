@@ -77,6 +77,19 @@ func (f *SubmitRequestFactory) Build(cmd GenerateCommand) (opsapp.SubmitRequest,
 		return opsapp.SubmitRequest{}, err
 	}
 
+	// The jobs row carries the project and the video name so project-scoped
+	// queries, retention and asset lookup can find the job. The envelope's
+	// first item is the canonical source; the item ID is the video name and
+	// the title is the fallback for callers that only set a title.
+	project, videoName := "", ""
+	if len(cmd.Envelope.Items) > 0 {
+		project = cmd.Envelope.Items[0].Project
+		videoName = cmd.Envelope.Items[0].ID
+		if videoName == "" {
+			videoName = cmd.Envelope.Items[0].Title
+		}
+	}
+
 	return opsapp.SubmitRequest{
 		Scope:          opsapp.ScopeScriptGenerate,
 		IdempotencyKey: cmd.IdempotencyKey,
@@ -86,5 +99,7 @@ func (f *SubmitRequestFactory) Build(cmd GenerateCommand) (opsapp.SubmitRequest,
 		JobPayload:     payload,
 		JobPriority:    policy.Priority,
 		JobMaxRetries:  policy.MaxRetries,
+		Project:        project,
+		VideoName:      videoName,
 	}, nil
 }

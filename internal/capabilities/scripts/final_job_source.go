@@ -27,6 +27,45 @@ func (r *Runner) finalJobDurableReceipt(ctx context.Context, runID string) *Remo
 	return run.Result.RemoteFinalJob
 }
 
+// recoverTerminalFinalJobReceipt gives a FAILED receipt one artifact-first
+// chance before the runner archives it and rotates to a fresh render. The
+// Master may have published the bytes before its own finalize gate failed
+// (2026-12-08 v6: a valid 31-minute MP4 whose probe was SIGKILLed after the
+// upload). Re-attaching runs the adapter's verified recovery; a receipt that
+// cannot be recovered is archived exactly as before.
+func (r *Runner) recoverTerminalFinalJobReceipt(ctx context.Context, runID string, result *GenerateResult, receipt *RemoteFinalJobResult) bool {
+	if receipt == nil || result == nil || r.repo == nil {
+		return false
+	}
+	if !strings.EqualFold(strings.TrimSpace(receipt.Status), "FAILED") {
+		return false
+	}
+	if strings.TrimSpace(receipt.JobID) == "" || strings.TrimSpace(receipt.SHA256) == "" {
+		return false
+	}
+	attacher, ok := r.finalJobSubmitter.(FinalJobAttacher)
+	if !ok {
+		return false
+	}
+	recovered, err := attacher.AttachFinalJob(ctx, receipt.JobID, true)
+	if err != nil || !finalJobReceiptSucceeded(&recovered) {
+		return false
+	}
+	result.RemoteFinalJob = &recovered
+	recordFinalJobReport(ctx, &recovered)
+	if saveErr := r.repo.SavePartialResult(ctx, runID, result); saveErr != nil {
+		r.failRunWithRetry(ctx, runID, StagePublishingDocuments, fmt.Errorf("%w: persist recovered final-job receipt: %w", ErrFinalJobReceiptCheckpoint, saveErr))
+		return false
+	}
+	if r.log != nil {
+		r.log.Info("recovered a failed remote final job from its verified artifact",
+			zap.String("run_id", runID),
+			zap.String("remote_job_id", recovered.JobID),
+			zap.String("recovered_from", recovered.RecoveredFrom))
+	}
+	return true
+}
+
 // submitFinalJob drives the optional remote render handoff. It is attach-first
 // on purpose: an attempt that finds a pending receipt resumes THAT job, because
 // a second PREPARE asks the Master for a second render of work it is already
@@ -55,6 +94,9 @@ func (r *Runner) submitFinalJob(ctx context.Context, runID string, req GenerateR
 			r.log.Info("remote final job already completed by an earlier attempt; reusing its receipt",
 				zap.String("run_id", runID), zap.String("remote_job_id", receipt.JobID))
 		}
+		return true
+	}
+	if r.recoverTerminalFinalJobReceipt(ctx, runID, result, receipt) {
 		return true
 	}
 	attempt := 1

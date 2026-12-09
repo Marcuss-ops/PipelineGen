@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"time"
 
 	domainremote "github.com/Marcuss-ops/PipelineGen/internal/capabilities/remote"
@@ -170,6 +171,14 @@ func (r *SQLiteStore) Fail(ctx context.Context, id string, workerID, leaseID str
 		// CAS fence for the full invariant.
 		observability.JobTransitionConflictTotal.WithLabelValues("fail").Inc()
 		return job.ErrTransitionConflict
+	}
+
+	// Close the submission operation ledger with the terminal failure. The
+	// operations row is created QUEUED by the submission service and is not
+	// updated by the worker; leaving it QUEUED makes the idempotency ledger
+	// lie about a job that already failed.
+	if _, err := tx.ExecContext(ctx, `UPDATE operations SET state='FAILED', updated_at=? WHERE job_id=? AND state='QUEUED'`, nowStr, id); err != nil && !strings.Contains(err.Error(), "no such table: operations") {
+		return fmt.Errorf("fail: close operation ledger: %w", err)
 	}
 
 	if err := insertJobTimelineEvent(ctx, tx, id, "job_failed", errMsg, map[string]any{"error": errMsg}, now); err != nil {

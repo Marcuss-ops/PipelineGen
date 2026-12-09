@@ -287,7 +287,11 @@ func finalJobInputFor(result *contract.GenerateResult) *contract.GenerateResult 
 			CanonicalTimeline: result.CanonicalTimeline,
 			FinalAudio:        result.FinalAudio,
 		},
-		Scenes:              result.Scenes,
+		Scenes: result.Scenes,
+		// ResolvedScenes carries the pre-coda scene starts. The overlay
+		// manifest needs them to shift already-rendered overlay frames onto a
+		// timeline whose post-segment coda moved the scene end.
+		ResolvedScenes:      result.ResolvedScenes,
 		OverlayAudit:        result.OverlayAudit,
 		OverlayPlan:         result.OverlayPlan,
 		OverlayRender:       result.OverlayRender,

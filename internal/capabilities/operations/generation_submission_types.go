@@ -121,6 +121,12 @@ type SubmitRequest struct {
 	JobPriority   int
 	JobMaxRetries int
 
+	// Project and VideoName are the canonical identity fields persisted on
+	// the jobs row. The submission factory extracts them from the envelope's
+	// first item; empty keeps the historical behavior.
+	Project   string
+	VideoName string
+
 	// Optional pre-generated IDs. Empty → service generates.
 	OperationID string
 	JobID       string

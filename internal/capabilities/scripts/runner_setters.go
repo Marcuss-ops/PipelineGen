@@ -321,13 +321,23 @@ func finalAudioCacheReference(ref contract.FinalAudioReference) scriptaudio.Cach
 func (r *Runner) SetFinalJobSubmitter(submitter FinalJobSubmitter) {
 	if r != nil {
 		r.finalJobSubmitter = submitter
+		r.finalJobCapabilityPreflight = nil
 		if preflighter, ok := submitter.(interface {
 			CheckFinalJobCapabilities(context.Context, contract.GenerateRequest) error
 		}); ok {
-			r.finalJobCapabilityPreflight = preflighter
-		} else {
-			r.finalJobCapabilityPreflight = nil
+			r.SetFinalJobCapabilityPreflight(preflighter.CheckFinalJobCapabilities)
 		}
+	}
+}
+
+// SetFinalJobCapabilityPreflight wires the Master's stock-source certification
+// gate explicitly from the composition root. The standalone setter keeps the
+// optional interface path for tests and alternative submitters, while the
+// production adapter can bind its method directly and avoid losing the gate
+// through an interface wrapper.
+func (r *Runner) SetFinalJobCapabilityPreflight(preflight func(context.Context, contract.GenerateRequest) error) {
+	if r != nil {
+		r.finalJobCapabilityPreflight = preflight
 	}
 }
 
@@ -339,9 +349,9 @@ func (r *Runner) CheckFinalJobCapabilities(ctx context.Context, req contract.Gen
 		return nil
 	}
 	if r.finalJobCapabilityPreflight == nil {
-		return fmt.Errorf("%w: remote capability preflight is not wired", ErrFinalJobCapabilityMissing)
+		return fmt.Errorf("%w: remote capability preflight is not wired (submitter=%T)", ErrFinalJobCapabilityMissing, r.finalJobSubmitter)
 	}
-	if err := r.finalJobCapabilityPreflight.CheckFinalJobCapabilities(ctx, req); err != nil {
+	if err := r.finalJobCapabilityPreflight(ctx, req); err != nil {
 		return fmt.Errorf("%w: %w", ErrFinalJobCapabilityMissing, err)
 	}
 	return nil

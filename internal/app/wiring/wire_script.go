@@ -539,6 +539,7 @@ func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, 
 	}, fragmentCacheDir, fragmentLanes, mediafinaljob.PublishFunc(scriptgen.PublishFinalJobLocalObjectVerified)))
 	remoteFinalJob.SetMediaPreflighter(rustexec.NewClient(cfg.External.RustMusclesPath, cfg.External.FfmpegPath, log))
 	runner.SetFinalJobSubmitter(remoteFinalJob)
+	runner.SetFinalJobCapabilityPreflight(remoteFinalJob.CheckFinalJobCapabilities)
 	log.Info("remote final-job handoff wired", zap.String("master_url", remoteFinalJob.BaseURL()), zap.Int("non_stock_fragment_lanes", fragmentLanes), zap.Bool("fragment_cache", fragmentCacheDir != ""))
 	return nil
 }

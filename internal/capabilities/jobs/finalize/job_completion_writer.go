@@ -98,6 +98,14 @@ func (f *Finalizer) markSucceeded(
 		}
 	}
 
+	// Close the submission operation ledger in the same transaction as the
+	// terminal job flip. The submission service writes the row as QUEUED and
+	// nothing else updates it, so a successful job would otherwise leave a
+	// stale QUEUED operation behind.
+	if _, err := tx.ExecContext(ctx, `UPDATE operations SET state='COMPLETED', updated_at=? WHERE job_id=? AND state='QUEUED'`, nowStr, req.Result.JobID); err != nil && !strings.Contains(err.Error(), "no such table: operations") {
+		return fmt.Errorf("finalizer: complete operation ledger: %w", err)
+	}
+
 	// Atomic UPDATE with lease fence (same pattern as the existing
 	// SQLiteStore.Complete in repository_lifecycle.go). Split-plane jobs DBs
 	// intentionally removed the legacy result_json column; job_results above

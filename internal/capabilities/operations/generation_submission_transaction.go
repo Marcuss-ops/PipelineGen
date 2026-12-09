@@ -135,16 +135,19 @@ func (s *Service) persistSubmit(ctx context.Context, req SubmitRequest, prior *O
 
 	// ── Step 9: INSERT jobs row ─────────────────────────────────────
 	newJob := &job.Job{
-		ID:            jobID,
-		Type:          req.JobType,
-		Status:        job.StatusQueued,
-		Priority:      req.JobPriority,
-		Payload:       req.JobPayload,
-		MaxRetries:    req.JobMaxRetries,
-		RetryCount:    0,
-		CorrelationID: req.IdempotencyKey, // mirror: same value as idempotency_key for trace
-		CreatedAt:     now,
-		UpdatedAt:     now,
+		ID:             jobID,
+		Type:           req.JobType,
+		Status:         job.StatusQueued,
+		Priority:       req.JobPriority,
+		Project:        req.Project,
+		VideoName:      req.VideoName,
+		Payload:        req.JobPayload,
+		MaxRetries:     req.JobMaxRetries,
+		RetryCount:     0,
+		CorrelationID:  req.IdempotencyKey, // mirror: same value as idempotency_key for trace
+		IdempotencyKey: req.IdempotencyKey,
+		CreatedAt:      now,
+		UpdatedAt:      now,
 	}
 	if err := s.jobs.CreateInTx(ctx, tx, newJob); err != nil {
 		return nil, fmt.Errorf("operations.Submit: insert job: %w", err)
