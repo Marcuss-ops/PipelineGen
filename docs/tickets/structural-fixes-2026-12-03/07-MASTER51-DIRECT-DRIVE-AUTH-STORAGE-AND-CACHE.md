@@ -130,6 +130,6 @@ Run Totti/Ilary `totti-ilary-cert-final-direct-drive-20261203-r3`:
 
 ### Fase A del ticket 03 — materializzazione prepared fragment
 
-- Aggiunto e committato su Master `6a39deac` il test `TestPreparedFragmentCanBeMaterializedAtMultipleTimelinePlacements` in `shared/contract/compiled_render_plan_v2_validation_test.go`. Costruisce l'`AssetRefV2` da un `PreparedVideoFragmentManifestV1`, lo referenzia da 10 segmenti a posizioni distinte, con `manifest.timeline_start_frame` uguale alla posizione del quarto segmento; verifica validazione, canonicalizzazione e decode/materializzazione senza perdere binding o posizioni.
+- Aggiunto e committato su Master `9000ee49` il test `TestPreparedFragmentCanBeMaterializedAtMultipleTimelinePlacements` in `shared/contract/compiled_render_plan_v2_validation_test.go`. Compila un piano con dieci riferimenti allo stesso asset, converte `PreparedVideoFragmentManifestV1` in `AssetRefV2`, fa materializzare il piano via JSON canonico e decode. `manifest.timeline_start_frame` coincide con la posizione del quarto segmento; la validazione accetta e preserva asset, binding e tutte le posizioni.
 - Verifica: `go test ./shared/contract -count=1` verde.
 - Il worker gate `cf565186` non è ancora provato come antenato della revision live `9fe523188c24…`; nessun codice `derivePlacement` / `remuxTaggedFragment` / `PlacementTag` è stato rimosso.
