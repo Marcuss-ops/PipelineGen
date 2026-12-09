@@ -164,3 +164,22 @@ passano tutti.
 
 Nessuna misura live, nessun deploy e nessun benchmark GPU è stato eseguito:
 questi richiedono gli host 77/51/57 e sono marcati ESTERNO nei ticket.
+
+---
+
+## 7. Ticket aperti durante l'esecuzione operativa (2026-12-09)
+
+Emersi costruendo il longform `totti-ilary-20261209-glitch-r7` (16 clip, 50
+scene). Non sono regressioni dell'audit: sono difetti di osservabilità che la
+selezione clip ha reso visibili.
+
+| # | Problema | Impatto misurato | Stato |
+|---|---|---|---|
+| [09](09-fatti-di-montaggio-assenti-dalla-search.md) | La search ANN non porta `duration_ms`/fatti `assembly_*` che il runbook promette; il CLI `velox` del runbook non esiste sull'host | 252 candidati → 252 `GET` per-asset; un clip non pronto scoperto solo a mano | aperto |
+| [10](10-assembly-ready-ignoto-diventa-falso.md) | Il dettaglio asset piega il tri-stato `assembly_ready` a `false` senza motivo | «mai misurato» e «misurato non montabile» sono indistinguibili | aperto |
+
+Il tetto di 50 `script_params.segments` (già
+[38](../de_gennaro_contorno_20261204/38-trilogia-limite-50-segmenti.md)) è stato
+incontrato di nuovo: per stare nel cap il payload r7 ha rinunciato alle 10
+frasi-ponte e ha tenuto 10 capitoli + 10 clip + 18 parti di epilogo. Nessun
+ticket nuovo: è la stessa limitazione, con una vittima in più.

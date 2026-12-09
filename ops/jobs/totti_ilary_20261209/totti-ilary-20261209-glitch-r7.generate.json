@@ -1,0 +1,917 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "totti-ilary-20261209-glitch-r7",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "totti-ilary-20261209-glitch-r7",
+      "project": "totti_ilary_20261209",
+      "title": "Totti e Ilary: la storia, i riflettori, il dopo",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Leggero, chill, rispettoso; cronaca affettuosa senza verdetti.",
+      "style": "Video longform in italiano, circa 30 minuti, ritmo chill. Apri con sei microclip consecutive senza narrazione introduttiva. Segue una descrizione leggera di ciascuna clip: una breve voce fuori campo per clip, tono da racconto, nessun commento morale. Il corpo alterna dieci capitoli narrati brevi e dieci clip integrali con audio originale, separate da frasi-ponte. Chiudi con un epilogo narrato lungo, in diciotto passaggi riflessivi, senza verdetto. Attribuisci ogni accusa a chi la pronuncia: la versione di Totti, quella di Ilary e le dichiarazioni di Corona restano dichiarazioni di parte, mai fatti accertati. Nessun dettaglio intimo, nessun nome di minori, nessuna ricostruzione inventata. L'effetto glitch è un trattamento visivo leggero, non un commento al contenuto.",
+      "source": {
+        "type": "clips",
+        "topic": "La storia pubblica di Francesco Totti e Ilary Blasi, dal calcio alla televisione, fino alla separazione del 2022.",
+        "source_text": "Fatti utilizzabili: Totti ha giocato tutta la carriera nella Roma ed è stato campione del mondo nel 2006; ha raccontato il rapporto severo con il padre; Ilary Blasi ha costruito una carriera televisiva tra intrattenimento e prima serata; la loro relazione è diventata pubblica nei primi anni Duemila, si sono sposati nel 2005 e hanno tre figli; nel 2022 hanno annunciato la separazione. Fabrizio Corona, ex agente fotografico, ha diffuso dichiarazioni sui media ed è stato ospite televisivo. Ogni accusa va attribuita a chi la pronuncia e non presentata come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio non elencato.",
+        "clip_ids": [
+          "yt_TP1mShMhgzE_0_44_v1",
+          "yt_k9FS4UZPVVI_1231_1282_v1",
+          "yt_k9FS4UZPVVI_90_145_v1",
+          "yt_J7GpwFrGsiU_168_181_v1",
+          "yt_t5m6hgzVInU_764_816_v1",
+          "yt_rLccejx00HA_0_59_v1",
+          "yt_J7GpwFrGsiU_446_503_v1",
+          "yt_J7GpwFrGsiU_2287_2342_v1",
+          "yt_J7GpwFrGsiU_962_1022_v1",
+          "yt_k9FS4UZPVVI_259_309_v1",
+          "yt_TP1mShMhgzE_49_96_v1",
+          "yt_t5m6hgzVInU_1064_1116_v1",
+          "yt_J7GpwFrGsiU_616_673_v1",
+          "yt_t5m6hgzVInU_57_111_v1",
+          "yt_t5m6hgzVInU_311_365_v1",
+          "yt_J7GpwFrGsiU_4010_4069_v1"
+        ],
+        "num_clips": 16,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2870,
+        "min_words": 2439,
+        "segment_words": 110,
+        "concurrency": 3,
+        "segments": [
+          {
+            "id": "hook-01-ilary-diretta",
+            "kind": "clip",
+            "topic": "Ilary in diretta: la tensione con Corona",
+            "clip_ids": [
+              "yt_TP1mShMhgzE_0_44_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 44000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "hook-02-ilary-letterina",
+            "kind": "clip",
+            "topic": "Gli anni da letterina",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_1231_1282_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "hook-03-ilary-podcast",
+            "kind": "clip",
+            "topic": "Ilary e il debutto nel podcast",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_90_145_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "hook-04-totti-padre",
+            "kind": "clip",
+            "topic": "Il padre severo",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_168_181_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "hook-05-passaparola",
+            "kind": "clip",
+            "topic": "L'ingresso a Passaparola",
+            "clip_ids": [
+              "yt_t5m6hgzVInU_764_816_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "hook-06-ilary-netflix",
+            "kind": "clip",
+            "topic": "Ilary si racconta su Netflix",
+            "clip_ids": [
+              "yt_rLccejx00HA_0_59_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-clip-01-ilary-diretta",
+            "kind": "narration",
+            "topic": "Ilary in diretta: la tensione con Corona",
+            "source_text": "Scrivi una descrizione leggera, 55 parole, della clip appena vista: Ilary Blasi in studio, in diretta, risponde a Fabrizio Corona e smentisce la sua ricostruzione. Descrivi solo ciò che si vede e si sente. Non aggiungere accuse, non attribuire intenzioni, non commentare chi ha ragione.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_TP1mShMhgzE_0_44_v1"
+            ]
+          },
+          {
+            "id": "descrizione-clip-02-ilary-letterina",
+            "kind": "narration",
+            "topic": "Gli anni da letterina",
+            "source_text": "Scrivi una descrizione leggera, 55 parole, della clip appena vista: Ilary Blasi ricorda quando, a diciannove anni, imitava in casa l'ingresso in studio di Daria Bignardi sognando la televisione. Descrivi il ricordo in prima persona, tono leggero, senza aggiungere dettagli non dichiarati.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_1231_1282_v1"
+            ]
+          },
+          {
+            "id": "descrizione-clip-03-ilary-podcast",
+            "kind": "narration",
+            "topic": "Ilary e il debutto nel podcast",
+            "source_text": "Scrivi una descrizione leggera, 55 parole, della clip appena vista: Ilary Blasi racconta il suo debutto nel mondo dei podcast e il desiderio di mostrarsi in modo diverso. Descrivi il racconto in prima persona, senza dedurre stati d'animo non dichiarati.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_90_145_v1"
+            ]
+          },
+          {
+            "id": "descrizione-clip-04-totti-padre",
+            "kind": "narration",
+            "topic": "Il padre severo",
+            "source_text": "Scrivi una descrizione leggera, 55 parole, della clip appena vista: Totti ricorda il rapporto severo con il padre durante la carriera. Descrivi il ricordo come racconto personale, senza generalizzare né aggiungere particolari non detti.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_168_181_v1"
+            ]
+          },
+          {
+            "id": "descrizione-clip-05-passaparola",
+            "kind": "narration",
+            "topic": "L'ingresso a Passaparola",
+            "source_text": "Scrivi una descrizione leggera, 55 parole, della clip appena vista: Corona ricostruisce l'ingresso di Ilary Blasi a Passaparola e i meccanismi televisivi di quel periodo. Descrivi la ricostruzione come tale, attribuendola a chi parla.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_t5m6hgzVInU_764_816_v1"
+            ]
+          },
+          {
+            "id": "descrizione-clip-06-ilary-netflix",
+            "kind": "narration",
+            "topic": "Ilary si racconta su Netflix",
+            "source_text": "Scrivi una descrizione leggera, 55 parole, della clip appena vista: Ilary Blasi presenta la nuova serie e dice di mostrare un lato diverso ma autentico di sé. Descrivi la dichiarazione, senza valutarla e senza anticipare contenuti non mostrati.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_rLccejx00HA_0_59_v1"
+            ]
+          },
+          {
+            "id": "capitolo-01",
+            "kind": "narration",
+            "topic": "Le origini: Roma",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sulle origini di Francesco Totti: tutta la carriera nella Roma e il ruolo di capitano. Usa solo questi elementi; non inventare date, cifre o episodi. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_TP1mShMhgzE_0_44_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-01",
+            "kind": "clip",
+            "topic": "Mazzone e i diciassette anni",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_446_503_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-02",
+            "kind": "narration",
+            "topic": "Il mondiale e il padre",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul titolo mondiale del 2006 e sul rapporto severo con il padre, raccontato da Totti stesso. Nessun episodio inventato, nessun dettaglio privato. Tono pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_1231_1282_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-02",
+            "kind": "clip",
+            "topic": "L'infortunio contro l'Empoli",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_2287_2342_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-03",
+            "kind": "narration",
+            "topic": "La città e la squadra",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul legame tra Totti e Roma: una carriera intera in una sola squadra, in una sola città. Non aggiungere episodi, cifre o soprannomi. Tono affettuoso e sobrio.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_90_145_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-03",
+            "kind": "clip",
+            "topic": "La pressione del derby",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_962_1022_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-04",
+            "kind": "narration",
+            "topic": "Ilary e la televisione",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sulla carriera televisiva di Ilary Blasi: esordi nell'intrattenimento, programmi di prima serata, lavoro tra studio e diretta. Non inventare titoli o date non presenti in queste istruzioni.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_168_181_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-04",
+            "kind": "clip",
+            "topic": "La nuova serie e 'Unica'",
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_259_309_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 50000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-05",
+            "kind": "narration",
+            "topic": "Il mestiere della diretta",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano su cosa significa lavorare in diretta televisiva: tempi, imprevisti, pubblico in studio. Descrivi il mestiere in generale, senza attribuire episodi a Ilary e senza nominare programmi.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_t5m6hgzVInU_764_816_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-05",
+            "kind": "clip",
+            "topic": "Ilary risponde a Corona",
+            "clip_ids": [
+              "yt_TP1mShMhgzE_49_96_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 47000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-06",
+            "kind": "narration",
+            "topic": "L'incontro",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano su come la relazione tra Totti e Ilary è diventata pubblica nei primi anni Duemila. Non inventare come si sono conosciuti né dettagli privati: descrivi una storia raccontata dai media, con tono affettuoso.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_rLccejx00HA_0_59_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-06",
+            "kind": "clip",
+            "topic": "La maglia 'Sei Unica'",
+            "clip_ids": [
+              "yt_t5m6hgzVInU_1064_1116_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-07",
+            "kind": "narration",
+            "topic": "Il matrimonio, i figli, la casa",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul matrimonio del 2005, sui tre figli descritti solo come dato pubblico e sulla vita familiare a Roma. Senza nomi di minori, senza dettagli privati, senza episodi inventati. Tono misurato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_446_503_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-07",
+            "kind": "clip",
+            "topic": "Il quasi passaggio al Real Madrid",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_616_673_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-08",
+            "kind": "narration",
+            "topic": "Una famiglia sotto i riflettori",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano su cosa significa vivere una famiglia sotto i riflettori: carriera, città, telecamere e stampa. Nessun episodio specifico, nessun sentimento attribuito. Tono riflessivo.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_2287_2342_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-08",
+            "kind": "clip",
+            "topic": "Corona introduce la testimonianza di Iovino",
+            "clip_ids": [
+              "yt_t5m6hgzVInU_57_111_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-09",
+            "kind": "narration",
+            "topic": "La frattura del 2022",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sull'annuncio della separazione nel 2022: comunicazione pubblica, attenzione mediatica, passaggio a due vite separate. Ogni accusa va attribuita a chi l'ha pronunciata, mai presentata come fatto. Nessun dettaglio intimo.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_962_1022_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-09",
+            "kind": "clip",
+            "topic": "La posta economica della separazione",
+            "clip_ids": [
+              "yt_t5m6hgzVInU_311_365_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-10",
+            "kind": "narration",
+            "topic": "Il dopo: due percorsi",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano su come Totti e Ilary hanno ripreso percorsi separati: lui tra calcio e memoria della carriera, lei tra televisione e nuovi progetti raccontati in prima persona. Tono neutro e non giudicante.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_259_309_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-10",
+            "kind": "clip",
+            "topic": "L'addio al calcio",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4010_4069_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale-01",
+            "kind": "narration",
+            "topic": "Cosa resta di una storia pubblica",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano: cosa resta di una storia diventata pubblica, tra memoria sportiva, televisione e cronaca rosa. Tono chill, nessun giudizio sulle persone.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_TP1mShMhgzE_49_96_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-02",
+            "kind": "narration",
+            "topic": "Il confine tra racconto e vita",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul confine tra racconto mediatico e vita privata: quando la cronaca diventa personaggio. Ricorda che ogni versione appartiene a chi la racconta.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_t5m6hgzVInU_1064_1116_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-03",
+            "kind": "narration",
+            "topic": "Le accuse e il diritto di replica",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano: le accuse circolate sui media restano dichiarazioni di parte finché non sono accertate, e ogni persona ha diritto di replica. Nessun nome nuovo, nessuna sentenza.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_616_673_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-04",
+            "kind": "narration",
+            "topic": "Due professionisti, due carriere",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul valore delle due carriere: il calcio di Totti a Roma e la televisione di Ilary, due mestieri lunghi vissuti in pubblico. Nessun paragone tra le persone.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_t5m6hgzVInU_57_111_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-05",
+            "kind": "narration",
+            "topic": "I figli e la riservatezza",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sull'importanza della riservatezza dei figli: ciò che è pubblico riguarda gli adulti, non i minori. Nessun nome, nessun dettaglio. Tono delicato.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_t5m6hgzVInU_311_365_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-06",
+            "kind": "narration",
+            "topic": "Il tempo e la memoria",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul tempo che separa una storia dalla sua memoria: ciò che resta dopo che i riflettori si spengono. Tono calmo, nessun rimpianto attribuito.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4010_4069_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-07",
+            "kind": "narration",
+            "topic": "Raccontare senza ferire",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su come si racconta una vicenda pubblica senza ferire le persone coinvolte: nomi solo quando servono, fatti solo se accertati, rispetto per chi non parla.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_TP1mShMhgzE_0_44_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-08",
+            "kind": "narration",
+            "topic": "Le parole pubbliche e quelle private",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sulla differenza tra ciò che si dice in pubblico e ciò che appartiene alla vita privata, e sul diritto di non raccontare tutto. Tono rispettoso.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_1231_1282_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-09",
+            "kind": "narration",
+            "topic": "La città che non dimentica",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su Roma e il capitano: una città che riconosce una carriera intera e la porta con sé come memoria condivisa. Nessun episodio specifico, tono affettuoso.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_90_145_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-10",
+            "kind": "narration",
+            "topic": "La televisione come specchio",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su cosa mostra la televisione quando racconta una storia privata: un riflesso parziale, scelto da chi monta. Tono riflessivo, nessun giudizio.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_168_181_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-11",
+            "kind": "narration",
+            "topic": "Il costo della notorietà",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su cosa comporta la notorietà: ogni gesto diventa pubblico e ogni silenzio viene interpretato. Descrivi il meccanismo in generale, senza attribuire sentimenti.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_t5m6hgzVInU_764_816_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-12",
+            "kind": "narration",
+            "topic": "Le amicizie e i silenzi",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul valore delle amicizie discrete e dei silenzi in una vicenda pubblica: chi resta vicino senza parlare. Nessun nome, nessun episodio.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_rLccejx00HA_0_59_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-13",
+            "kind": "narration",
+            "topic": "Il calcio che resta",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul calcio come memoria collettiva: una carriera lunga diventa un pezzo di storia condivisa da chi ha visto quelle partite. Nessun dato, tono calmo.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_446_503_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-14",
+            "kind": "narration",
+            "topic": "Le seconde possibilità",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su ciò che due persone separate possono ancora costruire, senza previsioni e senza gossip: solo la possibilità di nuovi percorsi. Tono positivo e sobrio.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_2287_2342_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-15",
+            "kind": "narration",
+            "topic": "Il rispetto come metodo",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul rispetto come metodo di racconto: dare a ogni versione lo stesso spazio, non trasformare un'ipotesi in certezza, lasciare la parola a chi la vuole usare.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_962_1022_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-16",
+            "kind": "narration",
+            "topic": "La nostalgia e il presente",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sulla nostalgia delle cose viste insieme e sul presente che continua: il ricordo non cancella ciò che è successo dopo. Tono pacato.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_k9FS4UZPVVI_259_309_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-17",
+            "kind": "narration",
+            "topic": "Uno sguardo al futuro",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su ciò che resta da raccontare: nuove carriere, nuovi progetti, una memoria che continua a cambiare forma. Nessuna previsione, nessun gossip.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_TP1mShMhgzE_49_96_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-18",
+            "kind": "narration",
+            "topic": "Chiusura: nessun verdetto",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano che chiuda il video: una storia raccontata con rispetto, senza verdetti, lasciando allo spettatore la libertà di farsi un'idea. Ultima frase breve e pacata, adatta a un'uscita in dissolvenza.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_t5m6hgzVInU_1064_1116_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0.02,
+          0.02,
+          0.04,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "totti-ilary-20261209-glitch-r7",
+          "render_concurrency": 3,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 30,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#5B2BD9",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 6,
+                "offset_x": 0,
+                "offset_y": 3
+              }
+            }
+          },
+          "foreground_scale_percent": 72,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#9B8CD8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.07
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.22,
+              "seed": 7
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": false,
+        "background_music": [
+          {
+            "asset_id": "bgm4",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -26,
+            "fade_in_ms": 1200,
+            "fade_out_ms": 2000,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 150,
+            "duck_release_ms": 600
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ],
+  "final_job": true
+}
