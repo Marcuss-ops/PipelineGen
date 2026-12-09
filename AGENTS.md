@@ -126,6 +126,17 @@ natively (like `render_audio_plan`); the perf e2e test persists
 `wall_ms`/`rtf`/`ffmpeg_ms` into `performance_runs` when
 `STOCKRUST_PERF_DB_PATH` points at a migrated SQLite DB.
 
+## Fail-closed operational rules (2026-12-09 incident)
+
+These rules exist because every one of them was violated in a single session and each violation cost a deliverable or a manual recovery.
+
+- **Never bypass git hooks for routine work.** `git -c core.hooksPath=/dev/null commit`, `--no-verify`, and equivalent escapes are forbidden. If a hook is wrong, fix the hook or ask the operator; do not route around it.
+- **Stage only what your task changed.** Inspect `git diff` and `git status` first; never `git add -A` or `git add .` while unrelated sessions or generated payloads are in the tree. A commit that absorbs another session's 14 files is a data-loss event.
+- **Never silently downgrade a delivery contract.** Duration (`min_duration_ms`), stock pool vs fixed clips, intro/coda clip count, and `final_job` may be changed only with explicit operator confirmation. A preflight refusal names the remedy (add text, raise `target_words`, use a large/cloud model, use `source_text_verbatim`); reducing the requested runtime is not a remedy.
+- **Do not start a second `pipelinegen` by hand.** Use `scripts/systemd/pipelinegenctl restart|verify`. The server takes a `data/pipelinegen.lock` flock and refuses to start with the holder's PID; `pipelinegenctl` refuses when `:8000` answers with a PID different from the unit's `MainPID`.
+- **Do not estimate timings from transcripts.** `scripts/submit-and-poll.sh` prints `TIMING` at the terminal boundary, and `admin job-timings --project <p> --last N` reads the persisted `run_observability` metrics (median/p95 per phase). Use those numbers; never grep a chat log to answer "how long does a video take?".
+- **A render artifact is not proof of existence.** Objectstore bytes can be reclaimed after the render certificate is issued. The handoff now revalidates with a HEAD and fails closed naming the object; do not disable that check to save a round trip.
+
 ## Git workflow
 
 - Work directly on `main`.

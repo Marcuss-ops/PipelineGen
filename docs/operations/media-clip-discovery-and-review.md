@@ -52,6 +52,19 @@ Check `lifecycle_state` before use, then examine `locations` to understand wheth
 
 To read the transcript, inspect `text_tracks` and choose the current track with the needed `text_kind` and language. The full text is in `text_content`; timestamped `cues` help locate a passage without first downloading the video. If the track is absent, the clip may not have a ready transcript; `has_speech=true` is a convenient inventory filter for transcript coverage.
 
+## 2b. Which clips are assembly-ready
+
+Every search hit carries the measured bitstream facts as top-level fields: `assembly_ready` (true/false; `null` means never measured), `assembly_ready_reason` (the same vocabulary as the final-job preflight: `off_gop_grid`, `source_gop_not_closed`, …), `extradata_sha256`, `has_b_frames`, `width`, `height`, `fps` and `duration_ms`. The facts come from the catalog row written at ingest time, not from a probe per request.
+
+Filter without `ffprobe`:
+
+```bash
+velox clips search --query "matrimonio" --assembly-ready --limit 40
+velox clips search --query "x" --source-id '<youtube_or_drive_id>' --json
+```
+
+`assembly_ready=true` returns only certified rows; `false` returns measured non-ready rows; omitting the flag returns all. Unmeasured rows match neither boolean — unknown is not ready.
+
 ## 3. Watch or listen to a clip
 
 If the inspection shows a local file, the operator preview route streams that local file and supports byte ranges. It returns `no local file available` when only a remote location exists.
@@ -92,11 +105,34 @@ Use the transcript and cue times to seek to a passage, for example `ffplay -ss 0
 
 When reporting clip totals, define the scope (source videos, asset IDs, B-roll, derived renders) and deduplicate by full asset ID. A search result count is not necessarily a complete inventory. For a full inventory, page through the operator list with explicit filters and record the query and time of the snapshot.
 
+## Upload a large artifact (>512 MB) to Drive
+
+Long-form masters are 785–1065 MB and the MCP Drive connector refuses files above ~512 MB. Do not write a `/tmp` script or download the file locally to re-upload it by hand: use the canonical admin command, which streams the file through the same chunked/resumable uploader as the renderer.
+
+```bash
+cd refactored
+bin/admin upload-drive-file \
+  --file /var/tmp/pipelinegen/<artifact>.mp4 \
+  --parent <folder_id> \
+  --name "titolo.mp4" \
+  --sha256 <hex> \
+  --resume \
+  --verify-md5 \
+  --json
+```
+
+- `--sha256` is checked against the local bytes; when omitted the command computes and prints it.
+- `--resume` uses the deterministic idempotency key (`filename + sha256`) with `ConflictSkip`: if Drive already holds the same bytes the command returns the existing `file_id` with `"reused": true` and performs no PUT.
+- `--verify-md5` reads the Drive-side MD5 and fails when it differs from the local one. The JSON output is `{"file_id","name","size_bytes","sha256","md5","web_link","verified","reused"}`.
+- The historical spelling `--input/--folder-id/--filename` still works; `--file/--parent/--name` are aliases.
+
 ## Endpoint reference
 
 | Task | Endpoint / command | Notes |
 | --- | --- | --- |
 | Semantic discovery | `POST /api/media/search` | Admin API; short query, `mode: ann`, suitable filters. |
+| Typed discovery | `velox clips search --query TEXT --assembly-ready --json` | Same route; adds `assembly_ready`, `assembly_ready_reason`, `extradata_sha256`, `has_b_frames`, `fps`, `duration_ms` at the top level. |
+| Inspect one clip | `velox clips get <asset_id> --json` | Flat operator read model; no `jq`/quoting in the operational path. |
 | Text/ID inventory | `GET /api/assets/operator/assets` | Admin API; search and filter; cursor-paginated. |
 | Inspect one asset | `GET /api/assets/operator/assets/{id}` | Admin API; includes locations and current text tracks. |
 | Preview a local file | `GET /api/assets/operator/assets/{id}/preview` | Admin API; local location only. |

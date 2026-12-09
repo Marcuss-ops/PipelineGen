@@ -1,0 +1,125 @@
+# Incidente 2026-12-08/09 — indice dei ticket
+
+**Fonte:** `codex-session-01a2599e-6a20-72a0-9b97-04f16a7c9b92.md`
+(31.857 righe, 992 sezioni), incrociata con il codice di `refactored/`,
+`VeloxEditiingg/` e `RenderingGen/` il 2026-12-09.
+**Regola:** ogni ticket contiene sintomo, evidenza, causa verificata nel codice,
+procedura completa, test e criteri di accettazione. Un ticket si chiude solo con
+uno SHA o un comando con output che lo dimostri.
+
+---
+
+## 1. Quadro
+
+La pipeline reale per i tre video da 33–35 minuti (`r4au`, `r4av`, `r4aw`) ha
+impiegato **4m00s – 4m25s** ciascuno, di cui ~36 s di assemblaggio remoto. Oltre
+il 90% delle ~4 ore della sessione è stato speso su 14 problemi distinti: bug di
+runtime/preflight e comportamenti dell'agente che il codice non impediva.
+
+| # | Ticket | Priorità | Stato al 2026-12-09 | Costo evitato |
+|---|---|---|---|---|
+| 01 | [Probe ffprobe ucciso → `FINAL_OUTPUT_INVALID`](01-final-output-invalid-probe-ucciso.md) | **P0** | worker nel commit `d24448bd`; Producer in questo tree · residuo: deploy worker | 8 render rifatti + recupero manuale |
+| 02 | [Split-brain di processo e fail-fast final job](02-split-brain-processo-e-fail-fast-final-job.md) | **P0** | risolto nel working tree · residuo: deploy + restart reale | 3 job uccisi + diagnosi impossibile |
+| 03 | [Build rotta: `progressive.mp4` ignorato](03-build-rotta-fixture-progressive-mp4.md) | **P0** | risolto nel working tree (fixture + gate `verify-clean-build`) | ogni clone pulito + hook aggirati |
+| 04 | [GOP grid nel compilatore final job](04-gop-grid-compilatore-final-job.md) | **P0** | risolto nel working tree · residuo: replay r4 | job morto dopo voiceover |
+| 05 | [Cache overlay vs Objectstore](05-cache-overlay-objectstore-head.md) | **P0** | risolto nel working tree · residuo: replay con overlay riusati | overlay disattivati per aggirare |
+| 06 | [Preflight falsi verdi (5 classi)](06-preflight-falsi-verdi.md) | P1 | risolto nel working tree (5/5 classi) · residuo: deploy | render completi sprecati |
+| 07 | [Timeout LLM, hang e long-form](07-timeout-llm-e-longform.md) | P1 | risolto nel working tree · residuo: deploy | 10m37s appeso, video da 5:30 |
+| 08 | [Release tree, drift, `/ready`, disco](08-release-tree-drift-ready-disco.md) | P1 | risolto nel working tree · residuo: deploy strict + `/ready` | override su ogni comando |
+| 09 | [Drive >512 MB e scope M2M](09-drive-upload-grandi-e-scope-m2m.md) | P1 | parziale: upload/verify risolti · residuo esterno: scope M2M | doppio salto manuale, 403 |
+| 10 | [Catalogo clip e filtri assembly-ready](10-catalogo-clip-e-filtri-assembly-ready.md) | P1 | parziale: filtro/CLI risolti · residuo: folder ricorsiva, gate semantico | ffprobe a mano, clip fuori tema |
+| 11 | [Durata violata: `DURATION_BUDGET_SHORTFALL`](11-duration-budget-shortfall.md) | P1 | risolto nel working tree · residuo: deploy | 5:30 al posto di 30 min |
+| 12 | [Stock diversity e testo duplicato](12-stock-diversity-e-duplicazione-testo.md) | P1 | risolto nel working tree · residuo: deploy | 2 clip per 6 scene |
+| 13 | [Ledger deliverable e igiene workspace](13-ledger-deliverable-e-igiene-workspace.md) | P1/P2 | risolto nei commit di questa sessione | conteggio perso, hook aggirati |
+| 14 | [Telemetria tempi CLI](14-telemetria-tempi-cli.md) | P1 | risolto nel working tree | stima "circa 2 ore" |
+| 15 | [Sottotitoli senza cue usabili](15-sottotitoli-senza-cue-falso-verde.md) | **P0** | risolto nel working tree: predicato unico preflight/render + classe deterministica | 25,3 min bruciati al 83% |
+
+---
+
+## 2. Ordine di intervento
+
+### Subito (P0 — elimina il 90% del tempo perso)
+
+1. **#01** — deploy della classificazione probe su RenderingGen/worker,
+   artifact-first dichiarato prima dell'arricchimento, staging con tetto e
+   cleanup. È il fix che da solo elimina i render rifatti.
+2. **#03 + #02** — committare fixture e lock; fare `fail-fast` il wiring final
+   job; aggiornare `pipelinegenctl` (MainPID == `/health.build.pid`, detection
+   del processo fuori cgroup); bonificare `38a9a640f` e i test untracked.
+3. **#04 + #05** — invariante GOP nel compilatore (dry-run compreso) e
+   verifica/ripubblicazione degli overlay riusati.
+
+### Breve termine (P1 — elimina falsi verdi e regressioni)
+
+4. **#06 + #11 + #12** — chiudere le tre classi di preflight ancora aperte,
+   aggiungere `DURATION_BUDGET_SHORTFALL`, `STOCK_DIVERSITY_TOO_LOW`,
+   `SCRIPT_DUPLICATE_OVERLAP` e il template canonico.
+5. **#07** — watchdog idle sui token, budget scalato, beat gerarchici.
+6. **#08** — release tree separato, drift non bloccante su release sano,
+   soglia disco proporzionata, restart serializzati.
+
+### Completamento operativo
+
+7. **#14 + #09 + #10 + #13** — riepilogo tempi e `job-timings`, upload Drive
+   canonico e scope M2M, filtri catalogo e CLI `velox`, ledger deliverable.
+
+---
+
+## 3. Correzioni all'analisi iniziale
+
+Tre affermazioni della sessione non reggono più contro il codice del 2026-12-09
+e vanno lette insieme al ticket:
+
+1. **`ffprobe -max_alloc`** non esiste: `-max_alloc` è un'opzione di `ffmpeg`.
+   Per `ffprobe` si usano `-probesize`, `-analyzeduration`, il frame count noto
+   e un limite di processo. Il ticket #01 usa la forma corretta.
+2. **`stock_only` + `subtitles.enabled`** è già coperto da un warning
+   esplicito e da un test (`TestScriptPreflightWarnsStockScenesAreCaptionFree`);
+   non è più un falso verde silenzioso. Resta solo la rifinitura del riepilogo.
+3. **extradata** è già rifiutato quando è **misurato** e diverso dal canonico;
+   il falso verde residuo è solo il caso **non misurato** con
+   `final_job=true`. Il ticket #06 lo rende esplicito.
+
+---
+
+## 4. Stato del repository rilevante per i ticket
+
+Al 2026-12-09 `refactored/` è su `38a9a640f` con **55 file** modificati o non
+tracciati. Contengono fix reali non committati:
+
+- `internal/platform/proclock/` + `cmd/server/main.go` — flock di processo (#02);
+- `internal/platform/runtimefacts/` + `wire_script.go` + `health.go` —
+  fail-fast e `final_job_handoff_wired` (#02);
+- `.gitignore` + `internal/platform/media/toolchain/testdata/progressive.mp4` —
+  build pulita (#03);
+- `docs/operations/final-job-artifact-first-recovery.md` +
+  `final_job_artifact_first_test.go` + `remote_final_job_recovery_test.go` —
+  artifact-first (#01);
+- 11 payload `r4am…r4aw` e cartelle `ops/jobs/*_2026*` — materiale di
+  produzione (#13).
+
+Il primo commit di questa wave deve essere la bonifica (#13, Passo 5): finché
+lo stato non è pulito, nessun deploy è attribuibile a un commit.
+
+---
+
+## 5. Verifica minima per chiudere la wave
+
+```bash
+cd refactored
+git status --porcelain          # vuoto
+go build ./...
+go test ./internal/platform/proclock ./internal/app/wiring \
+  ./internal/capabilities/scripts/jobs ./internal/capabilities/script \
+  ./internal/capabilities/scripts/payloadcheck ./internal/capabilities/scripts/finaljob \
+  ./internal/app/modules/script -count=1
+# dopo #13, quando il comando esisterà:
+# make verify-deliverables
+```
+
+Sul worker (dopo il deploy):
+
+```text
+canary corto + canary >30 min con SHA-256, probe_ms, recovered_from
+nessun PROBE_* nel codice d'errore
+```

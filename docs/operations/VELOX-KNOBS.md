@@ -9,6 +9,7 @@ a registry entry.
 
 | Knob | Kind | Default | Owner | Safe in production | Description |
 | --- | --- | --- | --- | --- | --- |
+| `VELOX_ALLOW_NO_FINAL_JOB` | env |  | `internal/app/wiring/wire_script.go` | unset (boot fails closed without the final-job handoff in --mode all\|worker) | Explicit opt-out that lets a job-running mode boot without the remote final-job handoff; final_job=true requests then fail closed at submit. |
 | `VELOX_ARTIFACT_TOKEN` | env |  | `internal/app/modules/script/remote_final_job.go` | unset (or artifact-store token) | Bearer token used by remote_final_job when downloading artifacts from the artifact store. |
 | `VELOX_CONCURRENT_OLLAMA_CALLS` | config | 4 | `internal/platform/config/types.go` | 4 | Parallel Ollama calls allowed per host. |
 | `VELOX_CONCURRENT_VIDEO_EXTRACTS` | config | 5 | `internal/platform/config/types.go` | 5 | Parallel stock-video extraction jobs. |
@@ -35,9 +36,12 @@ a registry entry.
 | `VELOX_POLL_MAX_BACKOFF` | config | 60s | `internal/platform/config/jobs.go` | 60s | Ceiling of the job-runner poll backoff. |
 | `VELOX_PROGRESS_COALESCE_WINDOW` | config | 100ms | `internal/platform/config/jobs.go` | 100ms | Window over which job progress writes are coalesced (0 = passthrough). |
 | `VELOX_RUST_MEDIASAMPLER_PATH` | env | bin/mediasampler | `internal/app/modules/media_pool_ranker.go` | bin/mediasampler | Rust mediasampler worker used by the canonical media ranker (rank_candidates). |
+| `VELOX_SCENE_GENERATION_TIMEOUT` | env | 90s (gemma e2b/e4b) / 3m | `internal/app/modules/script/scene_text_generator.go` | unset (small-model 90s ceiling, 3m otherwise) | Wall-clock budget for ONE scene text generation attempt; overrides the small-local-model ceiling and the generic 3m window. |
 | `VELOX_SCHEDULER_INTERVAL` | config | 30s | `internal/platform/config/jobs.go` | 30s | Scheduler tick interval for background jobs. |
+| `VELOX_SCRIPT_OVERLAP_MAX` | env | 0.35 | `internal/capabilities/script/preflight_script_overlap.go` | 0.35 (35% of 8-word shingles) | Maximum share of an episode's 8-word shingles that may also appear in one delivered episode of the same project/language before SCRIPT_DUPLICATE_OVERLAP refuses the preflight. |
 | `VELOX_SCRIPTS_LOCALIZED_RENDER_GLOBAL_CONCURRENCY` | config | 6 | `internal/platform/config/scripts.go` | 6 (machine render ceiling) | Machine-wide ceiling for localized render jobs. |
 | `VELOX_SCRIPTS_TTS_CONCURRENCY` | config | 0 | `internal/platform/config/scripts.go` | 0 (defer to the voiceover provider bound, then 4) | Concurrency of the script-generation voiceover pool; 0 defers to the voiceover provider bound and then to 4. |
+| `VELOX_SERVER_LOCK_PATH` | env | <data_dir>/pipelinegen.lock | `cmd/server/main.go` | unset (per-data-dir default) | Exclusive process lock that refuses a second PipelineGen instance on the same data directory, naming the holder PID. |
 | `VELOX_YOUTUBE_ASYNC_ENRICHMENT` | env |  | `internal/capabilities/youtube/usecase/process_segment_step6to9.go` | unset (inline enrichment) until the outbox worker is certified | Commit YouTube clips before asynchronous metadata enrichment; boot refuses when the media outbox worker is unavailable. |
 
 ## Inventory-only names
