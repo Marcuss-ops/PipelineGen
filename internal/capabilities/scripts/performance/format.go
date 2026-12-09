@@ -45,6 +45,15 @@ func RenderText(r AggregatePerformanceReport) string {
 	}
 	_ = w.Flush()
 
+	if r.Waste.RenderRequests > 0 || r.Waste.CanonicalReencodeMS > 0 || r.Waste.BytesTransferred > 0 || r.Waste.DeliveryRetries > 0 {
+		// Counts, not durations: a duplicate render is work that produced the
+		// same picture twice, and it must be visible next to the phase table
+		// instead of being inferred from a total.
+		fmt.Fprintf(&b, "\nwaste: renders %d (unique %d, duplicate %d, cache hits %d), canonical re-encode %s, transferred %s, delivery retries %d\n",
+			r.Waste.RenderRequests, r.Waste.RenderUnique, r.Waste.DuplicateRenders(),
+			r.Waste.RenderCacheHits, formatMS(float64(r.Waste.CanonicalReencodeMS)),
+			formatBytes(r.Waste.BytesTransferred), r.Waste.DeliveryRetries)
+	}
 	if len(r.Unmeasured) > 0 {
 		names := make([]string, 0, len(r.Unmeasured))
 		for _, p := range r.Unmeasured {
@@ -73,4 +82,24 @@ func formatMS(ms float64) string {
 
 func formatPct(p float64) string {
 	return fmt.Sprintf("%.1f%%", p)
+}
+
+// formatBytes renders a byte count with the largest unit that keeps it
+// readable. Zero renders as "0B" so an unmeasured transfer is not mistaken for
+// a measured one.
+func formatBytes(bytes int64) string {
+	if bytes <= 0 {
+		return "0B"
+	}
+	units := []string{"B", "KiB", "MiB", "GiB", "TiB"}
+	value := float64(bytes)
+	unit := 0
+	for value >= 1024 && unit < len(units)-1 {
+		value /= 1024
+		unit++
+	}
+	if unit == 0 {
+		return fmt.Sprintf("%dB", bytes)
+	}
+	return fmt.Sprintf("%.1f%s", value, units[unit])
 }

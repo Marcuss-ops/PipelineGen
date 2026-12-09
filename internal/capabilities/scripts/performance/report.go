@@ -66,6 +66,10 @@ type PerformanceReport struct {
 	Unmeasured []UnmeasuredPhase  `json:"unmeasured,omitempty"`
 	Waits      WaitSummary        `json:"waits"`
 	Audio      AudioSummary       `json:"audio"`
+	// Waste is the avoidable-work projection: duplicate renders, cache hits,
+	// canonical re-encode wall, transferred bytes and delivery retries. It is
+	// counted from operation rows, never summed into a phase.
+	Waste WasteSummary `json:"waste"`
 }
 
 // PhaseStats aggregates one phase across several jobs. MeasuredJobs is the
@@ -103,4 +107,8 @@ type AggregatePerformanceReport struct {
 	Phases     []PhaseStats       `json:"phases"`
 	Unmeasured []PerformancePhase `json:"unmeasured,omitempty"`
 	Skipped    []SkippedJob       `json:"skipped_jobs,omitempty"`
+	// Waste sums the per-job avoidable-work projection across the compared
+	// jobs. Counts add; nothing is averaged, because "1.4 duplicate renders"
+	// would be a number that cannot exist.
+	Waste WasteSummary `json:"waste"`
 }

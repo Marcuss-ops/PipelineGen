@@ -82,18 +82,28 @@ errore definitivo.
 
 ### 2.5 Campi mancanti (senza nuovo database)
 
-Da aggiungere a `run_operation_observations.metadata_json` (o come colonne se
-diventano query frequenti):
+**Implementati** in `internal/capabilities/scripts/performance/waste.go` e
+proiettati da `admin job-timings` (testo e JSON, per job e aggregato):
+
+| Campo | Come viene contato |
+|---|---|
+| `render_requests` | operazioni `render` |
+| `render_unique` | identità = `source_sha256 + output_duration_ms + strategy` |
+| `render_cache_hits` | `render` con `cache_hit` |
+| `canonical_reencode_ms` | somma delle operazioni `encode` |
+| `bytes_transferred` | `bytes` di `upload`/`download`/`objectstore_upload`/`drive_publish` |
+| `delivery_retry_count` | `attempts-1` su `publish`/`drive_publish` |
+
+Sono **conteggi**, non durate: non entrano nella tabella delle fasi e non si
+sommano al wall time. `duplicate_renders = render_requests - render_unique` è il
+numero con cui si giudica il coalescing.
+
+Restano da aggiungere:
 
 | Campo | Perché |
 |---|---|
-| `render_unique_count` | quanti render distinti, non quante richieste |
-| `render_cache_hits` | lavoro riutilizzato |
-| `canonical_reencode_ms` | costo della doppia codifica |
-| `model_warm_ms` | costo di caricamento LLM |
-| `bytes_transferred` | traffico ridondante Producer↔Master |
-| `delivery_retry_count` | affidabilità della consegna |
-| `critical_path_ms` | proiezione terminale nel CLI |
+| `model_warm_ms` | costo di caricamento LLM (oggi solo nei log Ollama) |
+| `critical_path_ms` | proiezione terminale nel CLI (oggi in `critical_path_classify.py`) |
 
 Regola: si aggiungono **campi** alle osservazioni esistenti, non un nuovo
 database e non un log per frame.
@@ -175,7 +185,8 @@ senza metrica è "non eseguito", non "passato".
 
 - [ ] `DEFERRED` distinto da `FAILED` in tutti i percorsi (polling, rete,
       provider) con test.
-- [ ] I sette campi mancanti presenti nelle osservazioni (o in `metadata_json`).
+- [x] Sei campi di spreco proiettati da `job-timings` (conteggi, non durate).
+- [ ] `model_warm_ms` e `critical_path_ms` nel report.
 - [ ] `job-timings` mostra il collo di bottiglia corrente, non la somma delle
       operazioni.
 - [ ] Ollama: seconda richiesta < 5 s, nessun evict durante un job.

@@ -80,6 +80,7 @@ func Build(run kernobs.RunReport, audio scriptgeneration.AudioPipelineMetrics, s
 		Unmeasured: unmeasuredPhases(phases),
 		Waits:      waitSummary(run),
 		Audio:      audioSummary(audio),
+		Waste:      wasteSummary(run),
 	}
 }
 
@@ -107,6 +108,7 @@ func Aggregate(reports []PerformanceReport) AggregatePerformanceReport {
 	for _, r := range reports {
 		out.JobIDs = append(out.JobIDs, r.JobID)
 		wallValues = append(wallValues, r.WallTimeMS)
+		out.Waste.Add(r.Waste)
 		for _, m := range r.Phases {
 			if m.Measured {
 				byPhase[m.Phase] = append(byPhase[m.Phase], m.DurationMS)
