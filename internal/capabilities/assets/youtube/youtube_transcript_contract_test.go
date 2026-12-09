@@ -97,17 +97,20 @@ func TestGetTranscript_NotFoundWhenNoCaptions(t *testing.T) {
 	assert.Contains(t, rec.Body.String(), "no transcript available")
 }
 
-// TestGetTranscript_FetchErrorSurfaces500 pins fail-closed error
-// propagation: a fetch/parse failure is a 500, never a 404 that would
-// conflate "broken" with "no captions exist".
-func TestGetTranscript_FetchErrorSurfaces500(t *testing.T) {
+// TestGetTranscript_FetchErrorSurfaces502 pins fail-closed error
+// propagation: a fetch/parse failure is a 502 (retryable acquisition
+// failure), never a 404 that would conflate "broken" with "no captions".
+// Auth/bot-check failures are the 503 arm covered in
+// youtube_transcript_errors_test.go (ticket 19).
+func TestGetTranscript_FetchErrorSurfaces502(t *testing.T) {
 	fetcher := &stubSubtitleFetcher{err: errors.New("yt-dlp exploded")}
 	h := NewYouTubeClipHandler(&recordingYouTubeClipService{}, zap.NewNop(), nil, nil, nil, nil, nil, nil)
 	h.transcript = fetcher
 
 	rec := invokeGetTranscript(t, h, "/api/clips/transcript?url=https%3A%2F%2Fyoutu.be%2F506AyzC7d-k")
 
-	require.Equal(t, http.StatusInternalServerError, rec.Code)
+	require.Equal(t, http.StatusBadGateway, rec.Code)
+	assert.Contains(t, rec.Body.String(), `"reason":"acquisition_failed"`)
 	assert.NotContains(t, rec.Body.String(), `"ok":true`)
 }
 

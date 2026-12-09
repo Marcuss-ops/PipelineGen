@@ -146,3 +146,73 @@ introdotti da queste modifiche.
    raggiungibili; in produzione serve `VELOX_CLIP_SEMANTIC_MIN_SIMILARITY`
    (default 0.30) e il clip indexer attivo per trasformare il warning in una
    misura reale.
+
+## 5. Wave 18–24 (sera 2026-12-09)
+
+### 5.1 Runtime YouTube permanente
+
+- yt-dlp nightly `2026.12.08.232658` installato in `/home/pierone/.local/bin/yt-dlp`
+  dal bundle `yt-dlp_linux` (checksum SHA2 verificato); backup della build
+  precedente accanto al binario.
+- Cookie jar rigenerato da Chrome `Profile 2` e installato in
+  `/etc/pipelinegen/secrets/youtube.cookies.txt` (600, owner `pierone`), con
+  backup; validazione `SID` + `LOGIN_INFO` nel nuovo
+  `scripts/refresh-youtube-cookies.sh`.
+- `scripts/yt-dlp-pipeline` impone `PIPELINEGEN_YTDLP_MIN_VERSION=2026.12.08`
+  (override esplicito `PIPELINEGEN_ALLOW_OLD_YTDLP=1`).
+
+### 5.2 Transcript, ricerca, diagnostica
+
+- `youtube_transcript.go`: auth/bot-check → 503 `auth_required`, errori
+transitori → 502 `acquisition_failed`, 404 solo per assenza reale; il body
+404 espone `video_id`.
+- `subtitles_fetch.go`: l'errore yt-dlp non viene più scartato; `?language=`
+  va in testa alla preferenza e `en-orig` viene trovato dal resolver.
+- `source_id` compilato in `compileMediaSearchWhere` e propagato ad ANN/hybrid.
+- `operator/index-health`: conteggi PostgreSQL reali, `backend`, `measured_at`;
+  endpoint legacy marcato `deprecated` con replacement.
+
+### 5.3 Delivery, probe, Drive
+
+- Nuovo `DeliverySummary` nel result e barriera `AwaitDelivery` sul media SSOT
+  PostgreSQL: Drive+indice devono essere terminali, altrimenti
+  `delivery_timeout`/`delivery_failed` (mai `SUCCEEDED`).
+- `probe`/`register=false` fermano la pipeline dopo cut+hash: nessun asset,
+  nessun outbox, nessun upload; destinazione Drive rifiutata.
+- Probe `yt_RbqkMSu2Si4_0_5_v1` ritirato con `bin/admin
+delete-clip-by-drive-file` (soft-delete); 35 artefatti QA spostati in
+  `Sauca Walka/_excluded/qa-20261209`; 34 cartelle duplicate dell'albero B
+  spostate in `Rap/_excluded/duplicates-20261209`.
+- `scripts/validate-clips-destination.sh` risolve la catena dei parent e
+  rifiuta una destinazione fuori dalla root canonica. Live: Sauca A → OK,
+  Sauca B → exit 3 `DESTINATION_OUTSIDE_CANONICAL_ROOT`.
+
+### 5.4 Prove eseguite
+
+```bash
+cd refactored
+go test ./internal/capabilities/youtube/usecase ./internal/capabilities/youtube/jobs \
+        ./internal/platform/youtube ./internal/capabilities/assets/youtube \
+        ./internal/platform/postgres/media ./internal/app/modules/search \
+        ./internal/capabilities/assets/search ./internal/capabilities/assets/operator \
+        ./internal/capabilities/assets/diagnostics ./internal/platform/config \
+        -run 'Transcript|Subtitle|Probe|Delivery|Classify|FailureCode|Source|LocalMediaSearch|Folder|IndexHealth|Drive|Canonical' -count=1
+go build -buildvcs=false -o /tmp/pipelinegen.new ./cmd/server
+```
+
+Tutti verdi; server ricostruito e riavviato. Verifiche live:
+
+- transcript `en`: HTTP 200, 19 cue;
+- `operator/index-health`: `backend=postgres`, 28.934 asset, 28.123 `INDEXED`;
+- ricerca `pimping` + `source_id=RbqkMSu2Si4`: 40 risultati, probe assente;
+- `verify_job.py`: `expected=40 exists=40 indexed=40 drive_missing=0 search_missing=0`,
+  `VERDICT: OK`.
+
+### 5.5 Residui dichiarati
+
+- Badge UI `DELIVERING` (console non inclusa in questo repository).
+- Guardrail API `DESTINATION_OUTSIDE_CANONICAL_ROOT`: oggi audit+payload, non
+  ancora la catena dei parent in `POST /api/clips/process`.
+- Prova live di un nuovo job con la barriera attiva (il job Sauce è precedente
+  alla barriera; la verifica esistente resta 40/40).
+- Gli altri host devono installare yt-dlp nightly e il cookie jar validato.

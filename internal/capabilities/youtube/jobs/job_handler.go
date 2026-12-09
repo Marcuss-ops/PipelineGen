@@ -5,7 +5,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"os"
+	"strconv"
 	"strings"
+	"time"
 
 	jobtools "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
@@ -20,6 +23,13 @@ import (
 // cycle because usecase/orchestrator.go imports this jobs package).
 type YouTubeExtractor interface {
 	Extract(ctx context.Context, req *youtubetypes.ExtractRequest) (*youtubetypes.ExtractResponse, error)
+}
+
+// DeliveryAwaiter is the optional job-level barrier. The production YouTube
+// service implements it against the PostgreSQL media SSOT; test extractors
+// may omit it and keep the historical success contract (ticket 21).
+type DeliveryAwaiter interface {
+	AwaitDelivery(ctx context.Context, assetIDs []string, driveRequired bool, timeout time.Duration) (*youtubetypes.DeliverySummary, error)
 }
 
 // JobHandler wraps the usecase.Service to satisfy the job-system
@@ -184,6 +194,42 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *job.Job, tools *jobtool
 		return result, classifiedFailureError(classifyErr, failureClass, resp, detail)
 	}
 
+	// Delivery barrier (ticket 21): SUCCEEDED is only legal once every
+	// registered clip has its Drive file and a terminal index state. The
+	// barrier is skipped only when explicitly disabled (timeout <= 0), which
+	// keeps unit fixtures and local-only probes fast.
+	if awaiter, ok := h.svc.(DeliveryAwaiter); ok {
+		if timeout := clipsDeliveryTimeout(); timeout > 0 {
+			ids := make([]string, 0, len(resp.Items))
+			for _, item := range resp.Items {
+				if item.ID != "" && item.Status != "failed" {
+					ids = append(ids, item.ID)
+				}
+			}
+			driveRequired := !req.LocalOnly && !req.Probe && (req.Register == nil || *req.Register)
+			summary, barrierErr := awaiter.AwaitDelivery(ctx, ids, driveRequired, timeout)
+			if barrierErr != nil {
+				result := h.buildResultMap(resp, "YouTube clip extraction finished but delivery verification failed")
+				result["failure_class"] = "delivery_verification_failed"
+				return result, fmt.Errorf("delivery_verification_failed: %w", barrierErr)
+			}
+			resp.Delivery = summary
+			result := h.buildResultMap(resp, "YouTube clip extraction completed")
+			if summary != nil && (summary.Drive.Failed > 0 || summary.Index.Failed > 0) {
+				result["failure_class"] = "delivery_failed"
+				return result, fmt.Errorf("delivery_failed: drive_failed=%d index_failed=%d", summary.Drive.Failed, summary.Index.Failed)
+			}
+			if summary != nil && !summary.Terminal {
+				result["failure_class"] = "delivery_timeout"
+				return result, fmt.Errorf("delivery_timeout: drive_pending=%d index_pending=%d", summary.Drive.Pending, summary.Index.Pending)
+			}
+			if tools.Progress != nil {
+				tools.Progress(100, "YouTube clip extraction completed")
+			}
+			return result, nil
+		}
+	}
+
 	if tools.Progress != nil {
 		tools.Progress(100, "YouTube clip extraction completed")
 	}
@@ -216,6 +262,9 @@ func (h *JobHandler) buildResultMap(resp *youtubetypes.ExtractResponse, message 
 		"drive_folder_id":   resp.DriveFolderID,
 		"drive_folder_path": resp.DriveFolderPath,
 		"message":           message,
+	}
+	if resp.Delivery != nil {
+		result["delivery"] = resp.Delivery
 	}
 	if resp.Error != "" {
 		result["error"] = resp.Error
@@ -251,6 +300,20 @@ func classifiedFailureError(classifyErr error, failureClass string, resp *youtub
 // FailureCode prefix from ProcessYouTubeSegmentUseCase, e.g.
 // `writer_failed: writer rejected locale-not-ready: ...`). It is the
 // human-readable fallback if structured failure serialization ever fails.
+// clipsDeliveryTimeout reads the barrier deadline. 0 disables the barrier
+// explicitly; the default is the 15 minutes declared by ticket 21.
+func clipsDeliveryTimeout() time.Duration {
+	raw := strings.TrimSpace(os.Getenv("VELOX_CLIPS_DELIVERY_TIMEOUT"))
+	if raw == "" {
+		return 15 * time.Minute
+	}
+	seconds, err := strconv.Atoi(raw)
+	if err != nil || seconds < 0 {
+		return 15 * time.Minute
+	}
+	return time.Duration(seconds) * time.Second
+}
+
 func summarizeExtractionItems(items []youtubetypes.ExtractItem) string {
 	var b strings.Builder
 	for i, item := range items {

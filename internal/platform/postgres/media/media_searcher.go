@@ -142,6 +142,7 @@ func (s *MediaSearcher) Search(ctx context.Context, req appsearch.VectorSearchRe
 		source: req.Source, category: req.Category, mediaType: req.MediaType, language: req.Language,
 		assetKind: req.AssetKind, semanticRole: req.SemanticRole,
 		folderID: req.FolderID, folderRecursive: req.FolderRecursive,
+		sourceID: req.SourceID,
 	}, req.LifecycleState)
 	if err != nil {
 		return nil, err
@@ -205,6 +206,7 @@ func (s *MediaSearcher) HybridSearch(ctx context.Context, req appsearch.HybridSe
 		source: req.Source, category: req.Category, mediaType: req.MediaType, language: req.Language,
 		assetKind: req.AssetKind, semanticRole: req.SemanticRole,
 		folderID: req.FolderID, folderRecursive: req.FolderRecursive,
+		sourceID: req.SourceID,
 	}, req.LifecycleState)
 	if err != nil {
 		return nil, err
@@ -498,6 +500,11 @@ type mediaSearchFilterDims struct {
 	// from outside the requested folder.
 	folderID        string
 	folderRecursive bool
+	// sourceID is the exact identity filter (catalog id, provider video id,
+	// Drive file id). The ANN/Hybrid legs must compile it too (ticket 22):
+	// dropping it on a text query returns the whole catalog instead of the
+	// requested video's clips.
+	sourceID string
 }
 
 // compileMediaSearchWhere builds the WHERE fragment shared by Search and
@@ -542,6 +549,12 @@ func compileMediaSearchWhere(workspaceID string, isSystem bool, dims mediaSearch
 		}
 		args = append(args, eq.value)
 		clauses = append(clauses, fmt.Sprintf("a.%s = $%d", eq.col, len(args)))
+	}
+
+	if sourceID := strings.TrimSpace(dims.sourceID); sourceID != "" {
+		args = append(args, sourceID)
+		idx := len(args)
+		clauses = append(clauses, fmt.Sprintf("(a.id = $%d OR a.source_video_id = $%d OR a.drive_file_id = $%d)", idx, idx, idx))
 	}
 
 	if len(lifecycleStates) == 0 {

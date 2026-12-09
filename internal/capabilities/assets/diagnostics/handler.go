@@ -67,9 +67,16 @@ func (h *Handler) IndexHealth(c *gin.Context) {
 	// Surface the index_health sub-check prominently for backwards compat.
 	indexHealth, _ := result.Checks["index_health"]
 	assetStats, _ := result.Checks["asset_stats"]
+	// This legacy surface reads the operational SQLite mirror, which is empty
+	// when PostgreSQL is the media SSOT. Declare the backend and point at the
+	// canonical endpoint instead of returning a misleading all-zero "healthy"
+	// (ticket 23).
 	c.JSON(http.StatusOK, gin.H{
 		"ok":           result.OK,
 		"degraded":     result.Degraded,
+		"backend":      "sqlite",
+		"deprecated":   true,
+		"replacement":  "/api/assets/operator/index-health",
 		"index_health": indexHealth,
 		"asset_stats":  assetStats,
 	})

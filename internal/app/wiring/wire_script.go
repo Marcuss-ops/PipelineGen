@@ -484,12 +484,14 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 		},
 		ClipsSearcher: clipsSearcher,
 		Preflight: scriptapi.PreflightDeps{
-			Assets:       preflightAssets,
-			Subtitles:    preflightSubtitles,
-			Stock:        preflightStock,
-			Folders:      preflightStockFolders,
-			Publishing:   preflightPublishing,
-			DriveFolders: preflightDriveFolders,
+			Assets:    preflightAssets,
+			Subtitles: preflightSubtitles,
+			Stock:     preflightStock,
+			Folders:   preflightStockFolders,
+			Delivery: scriptapi.DeliveryPreflightPorts{
+				Publishing:   preflightPublishing,
+				DriveFolders: preflightDriveFolders,
+			},
 			ClipSemantic: preflightClipSemantic,
 			RecentScripts: func() scriptports.RecentNarrativeReader {
 				if root.Repos == nil || root.Repos.ScriptsRepo == nil {

@@ -188,23 +188,37 @@ func ApplyOverlayTransitions(item *capmodel.OverlayItem, style *scriptpkg.Overla
 	if item == nil || style == nil {
 		return
 	}
-	ApplyOverlayTransitionWindows(&item.MotionParams, style)
+	item.MotionParams, _ = ApplyOverlayTransitionWindows(item.MotionParams, style)
 	for i := range item.ImageLayers {
-		ApplyOverlayTransitionWindows(&item.ImageLayers[i].MotionParams, style)
+		item.ImageLayers[i].MotionParams, _ = ApplyOverlayTransitionWindows(item.ImageLayers[i].MotionParams, style)
 	}
 }
 
-// ApplyOverlayTransitionWindows writes the run-level windows onto one params
-// map and reports whether it changed anything. An entrance with zero frames
-// keeps the preset's certified default; an explicit zero exit disables the
-// preset's exit, which is how a payload asks for an in-only transition.
-func ApplyOverlayTransitionWindows(params *map[string]any, style *scriptpkg.OverlayStyleSpec) bool {
-	if params == nil || style == nil {
-		return false
+// ApplyOverlayTransitionWindows returns a params map with the run-level
+// windows applied and reports whether it changed anything. The input map is
+// never mutated: a projection must not rewrite a map the caller still owns.
+// An entrance with zero frames keeps the preset's certified default; an
+// explicit zero exit disables the preset's exit, which is how a payload asks
+// for an in-only transition.
+func ApplyOverlayTransitionWindows(params map[string]any, style *scriptpkg.OverlayStyleSpec) (map[string]any, bool) {
+	if style == nil {
+		return params, false
 	}
-	changed := applyTransitionWindow(params, style.TransitionIn, "enter_frames", false)
-	changed = applyTransitionWindow(params, style.TransitionOut, "exit_frames", true) || changed
-	return changed
+	out := cloneOverlayParams(params)
+	changed := applyTransitionWindow(out, style.TransitionIn, "enter_frames", false)
+	changed = applyTransitionWindow(out, style.TransitionOut, "exit_frames", true) || changed
+	if !changed {
+		return params, false
+	}
+	return out, true
+}
+
+func cloneOverlayParams(params map[string]any) map[string]any {
+	out := make(map[string]any, len(params))
+	for key, value := range params {
+		out[key] = value
+	}
+	return out
 }
 
 // plannerDefaultEnterFrames is the entrance the Rust planner stamps on every
@@ -214,17 +228,14 @@ func ApplyOverlayTransitionWindows(params *map[string]any, style *scriptpkg.Over
 // more specific choice, so it is preserved.
 const plannerDefaultEnterFrames = 8
 
-func applyTransitionWindow(params *map[string]any, transition *scriptpkg.OverlayTransitionSpec, key string, explicitZero bool) bool {
+func applyTransitionWindow(params map[string]any, transition *scriptpkg.OverlayTransitionSpec, key string, explicitZero bool) bool {
 	if transition == nil {
 		return false
 	}
 	if transition.DurationFrames == 0 && !explicitZero {
 		return false
 	}
-	if *params == nil {
-		*params = map[string]any{}
-	}
-	if existing, exists := (*params)[key]; exists {
+	if existing, exists := params[key]; exists {
 		// Only the planner's entrance default is replaceable. A distinct
 		// entrance (an explicit animation directive) wins, and the planner does
 		// not stamp exits, so an existing exit is always explicit.
@@ -232,7 +243,7 @@ func applyTransitionWindow(params *map[string]any, transition *scriptpkg.Overlay
 			return false
 		}
 	}
-	(*params)[key] = transition.DurationFrames
+	params[key] = transition.DurationFrames
 	return true
 }
 

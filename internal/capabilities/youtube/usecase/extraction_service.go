@@ -141,8 +141,23 @@ func (s *ExtractionService) Extract(ctx context.Context, req *youtubetypes.Extra
 	// request so callers cannot mutate their input or route subtitles into
 	// the clip-media tree.
 	request := req
-	if root := strings.TrimSpace(s.cfg.YouTubeSubtitlesFolderID); root != "" {
-		effective := *req
+	// Probe / register=false is a hard local-only contract: it may not target
+	// a production Drive folder. Refuse the payload instead of silently
+	// uploading benchmark artifacts into the operator tree (ticket 24).
+	if request.Probe || (request.Register != nil && !*request.Register) {
+		if destinationHasDriveIntent(request.Destination) || request.SubtitleDestination != nil {
+			return nil, fmt.Errorf("youtube extraction: probe/register=false cannot target a Drive destination (ticket 24); use a local temp dir")
+		}
+		effective := *request
+		effective.LocalOnly = true
+		effective.Destination = nil
+		effective.SubtitleDestination = nil
+		request = &effective
+	}
+	// The configured Drive root is the permanent subtitle policy for real
+	// extractions. A probe carries no Drive obligation, so it is skipped.
+	if root := strings.TrimSpace(s.cfg.YouTubeSubtitlesFolderID); root != "" && !request.LocalOnly {
+		effective := *request
 		effective.SubtitleDestination = &youtubetypes.SubtitleDestinationRequest{FolderID: root, PerClipSubfolders: true}
 		request = &effective
 	}

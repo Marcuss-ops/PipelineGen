@@ -209,6 +209,17 @@ func (u *ProcessYouTubeSegmentUseCase) Execute(ctx context.Context, cmd youtubet
 		}
 	}
 
+	// Probe mode: the local cut + hash are the entire obligation. No
+	// subtitle acquisition, Drive upload, catalog row or outbox event may
+	// exist for a benchmark/probe artifact (ticket 24).
+	if cmd.SkipRegister {
+		out.Status = "processed"
+		out.Item.Status = "processed"
+		out.Item.LocalPath = localPath
+		out.Item.ContentSHA256 = fileHash
+		return out, nil
+	}
+
 	// Steps 6-9 — subtitle slicing (Step 6) + Whisper fallback (Step 7) +
 	// Drive upload (Step 8) + canonical ClipAsset Writer commit (Step 9).
 	//

@@ -375,6 +375,7 @@ func buildDomainMediaYouTubeService(cfg *config.Config, log *zap.Logger, drive *
 			AssetIndex:  search.AssetIndexService,
 		}, log),
 		MediaProcessor: process.MediaProcessor,
+		AssetReader:    mediaDetailsReaderFromCommitter(committer),
 	}
 	youtubeVideo := youtube.ServiceVideoDeps{
 		VideoPipeline: videoPipelineAdapter,

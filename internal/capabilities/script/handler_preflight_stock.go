@@ -1,0 +1,560 @@
+package script
+
+// handler_preflight_stock.go owns the stock, publishing-target, Drive-folder
+// and per-asset preflight checks. They answer the same question as the main
+// route: can this exact payload start, and does every source it binds exist?
+
+import (
+	"context"
+	"fmt"
+	"strings"
+
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+)
+
+// collectPreflightStock fills the per-source section. A stock source the Master
+// cannot admit is exactly as fatal as a missing clip, and the route used to
+// answer ok=true for both (CS27-06, r12/r14).
+func (h *HandlerGenerate) collectPreflightStock(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	refs := scriptpkg.CollectStockReferences(env)
+	report.StockRefs = len(refs)
+	switch {
+	case len(refs) == 0:
+		// No stock bound: nothing to verify in the registry.
+	case h.preflightStock == nil:
+		report.Unverified = true
+		report.Errors = append(report.Errors, fmt.Sprintf(
+			"stock: registro stock non collegato a questa istanza — %d riferimento/i non verificati", len(refs)))
+	default:
+		report.Stock = h.checkPreflightStock(ctx, refs)
+		promoteUnmeasuredExtradataForFinalJob(env, report.Stock)
+		for _, check := range report.Stock {
+			if len(check.Problems) == 0 {
+				continue
+			}
+			report.Errors = append(report.Errors, "stock "+stockCheckLabel(check)+": "+strings.Join(check.Problems, "; "))
+		}
+	}
+}
+
+// promoteUnmeasuredExtradataForFinalJob turns the advisory "avcC not measured"
+// warning into a hard error for a final_job payload. The final job certifies the
+// bytes and refuses a non-canonical extradata at assembly time (ticket 05), so a
+// green preflight on an unmeasured source was a lie that cost the whole
+// voiceover before failing (2026-12-09). Non-final payloads keep the warning:
+// they may never reach the packet-copy path.
+func promoteUnmeasuredExtradataForFinalJob(env *scriptpkg.GenerationEnvelopeV2, checks []stockPreflightCheck) {
+	if env == nil || !env.FinalJob {
+		return
+	}
+	for index := range checks {
+		check := &checks[index]
+		kept := check.Warnings[:0]
+		for _, warning := range check.Warnings {
+			if strings.Contains(warning, "extradata_sha256 assente in catalogo") {
+				check.Problems = append(check.Problems, warning+
+					" [SOURCE_CERTIFICATION_UNMEASURED: a final_job payload requires a measured extradata_sha256; ingest the stock with admin ingest-stock-folder or bind a certified asset]")
+				continue
+			}
+			kept = append(kept, warning)
+		}
+		check.Warnings = kept
+	}
+}
+
+// collectPreflightPublishing resolves every publishing_target that names a
+// channel against the same catalog the final-job handoff delivers through.
+//
+// The two verdicts are deliberately different. A name that does not resolve
+// (unknown, ambiguous, wrong workspace, unreadable catalog) is an ERROR: the
+// handoff will refuse that target no matter what happens between now and
+// delivery, so a green preflight would be a lie. A name that resolves to a
+// destination the Master marks not publishable is a WARNING: the destination is
+// correct and the block (quota, reauthorisation, an inactive account) is a
+// state an operator can lift before the run, so the gate names it without
+// refusing a payload that may be perfectly intentional.
+//
+// A target that carries destination_id is authoritative and reads no catalog:
+// it is the same opaque identity the Master's planner hydrates, so a lookup
+// could only disagree with the caller.
+func (h *HandlerGenerate) collectPreflightPublishing(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil {
+		return
+	}
+	for index, target := range env.PublishingTargets {
+		if strings.TrimSpace(target.DestinationID) != "" {
+			continue
+		}
+		label := publishingTargetLabel(index, target)
+		if h.preflightPublishing == nil {
+			report.Unverified = true
+			report.Errors = append(report.Errors, label+
+				": catalogo social non collegato a questa istanza — il nome del canale non è verificabile, e il handoff rifiuta un target senza destination_id")
+			continue
+		}
+		fact, err := h.preflightPublishing.PreflightPublishingTarget(ctx, target.WorkspaceID, target.Platform, target.ChannelName)
+		if err != nil {
+			report.Errors = append(report.Errors, label+": "+err.Error())
+			continue
+		}
+		if fact.Publishable {
+			continue
+		}
+		reason := strings.TrimSpace(fact.BlockReason)
+		if reason == "" {
+			reason = "motivo non dichiarato"
+		}
+		name := strings.TrimSpace(target.ChannelName)
+		destination := strings.TrimSpace(fact.DestinationID)
+		if destination == "" {
+			report.Warnings = append(report.Warnings, fmt.Sprintf(
+				"%s: il canale %q non ha una destinazione nel catalogo Master del workspace %d (%s); il handoff non ha un piano di consegna per quel nome",
+				label, name, target.WorkspaceID, reason))
+			continue
+		}
+		report.Warnings = append(report.Warnings, fmt.Sprintf(
+			"%s: il canale %q risolve su %s ma il Master lo segna non pubblicabile (%s); il handoff rifiuterà la consegna finché il blocco resta",
+			label, name, destination, reason))
+	}
+}
+
+// collectPreflightDriveFolders refuses a delivery folder a job is writing into
+// right now, and warns about one that was already delivered.
+//
+// Two jobs sharing one drive_subfolder_name is not a naming taste: the renderer
+// creates-or-reuses the child folder, so the second run writes into the first
+// run's delivery — r6 started writing into r5's folder and r5 was deleted at
+// 85%. That hazard is a race, so it is decided by the claiming job's status:
+//
+//   - claim held by a job that can still write (queued, running, finalizing…) →
+//     ERROR: waiting or renaming makes the collision disappear.
+//   - claim held by a finished job → WARNING naming that job: the folder holds a
+//     delivered file, and overwriting it is the operator's decision, not a
+//     decision this route may take on their behalf. Refusing here would block
+//     every re-run of a project, and the 5/5 v30 payloads of 2026-12-06 all hit
+//     exactly that on their own SUCCEEDED claims.
+//
+// A name the local ledger cannot be read for stays a warning (uniqueness
+// unproven). The ledger covers in-flight submitted payloads and stored result
+// payloads, so it is bounded by payload/result retention (ticket 10): a folder
+// claimed before that window is not visible here; the payload still carries the
+// folder's job identity when the operator includes it in the name.
+func (h *HandlerGenerate) collectPreflightDriveFolders(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil {
+		return
+	}
+	seen := make(map[string]int)
+	for index, item := range env.Items {
+		name := strings.TrimSpace(item.Output.Render.DriveSubfolderName)
+		if name == "" {
+			continue
+		}
+		label := strings.TrimSpace(item.ID)
+		if label == "" {
+			label = fmt.Sprintf("items[%d]", index)
+		}
+		if first, duplicate := seen[name]; duplicate {
+			report.Errors = append(report.Errors, fmt.Sprintf(
+				"%s: drive_subfolder_name %q è dichiarato anche da items[%d]; due item scriverebbero nella stessa cartella Drive",
+				label, name, first))
+			continue
+		}
+		seen[name] = index
+		if h.preflightDriveFolders == nil {
+			report.Warnings = append(report.Warnings, fmt.Sprintf(
+				"%s: unicità della sottocartella Drive %q non verificabile — nessun ledger delle consegne collegato a questa istanza; se la cartella appartiene a un altro job, questo run ci scrive sopra",
+				label, name))
+			continue
+		}
+		claim, found, err := h.preflightDriveFolders.ClaimedDriveSubfolder(ctx, name)
+		if err != nil {
+			report.Warnings = append(report.Warnings, fmt.Sprintf(
+				"%s: unicità della sottocartella Drive %q non verificata — lettura del ledger fallita: %v",
+				label, name, err))
+			continue
+		}
+		if !found {
+			continue
+		}
+		owner := claim.JobID
+		if owner == "" {
+			owner = "job sconosciuto"
+		}
+		details := make([]string, 0, 2)
+		if claim.Status != "" {
+			details = append(details, claim.Status)
+		}
+		if claim.CreatedAt != "" {
+			details = append(details, claim.CreatedAt)
+		}
+		suffix := ""
+		if len(details) > 0 {
+			suffix = " (" + strings.Join(details, ", ") + ")"
+		}
+		if driveSubfolderClaimInFlight(claim.Status) {
+			// The r5/r6 hazard: the other job still owns the folder, so the two
+			// writers would interleave. This is the only case the gate must stop.
+			report.Errors = append(report.Errors, fmt.Sprintf(
+				"%s: drive_subfolder_name %q è in scrittura dal job %s%s, che non è ancora terminale; il renderer riusa la cartella esistente, quindi i due run scriverebbero nella stessa cartella — scegli un nome nuovo (o includi l'id del job nel nome)",
+				label, name, owner, suffix))
+			continue
+		}
+		// A terminal claim names a delivery that is already closed. Refusing it
+		// would turn every legitimate re-run into a rename: the v30 batch proved
+		// it (5/5 refused by folders owned by SUCCEEDED jobs of the same project).
+		// Overwriting a closed delivery is the operator's decision, so it warns
+		// with the previous job named instead of blocking.
+		report.Warnings = append(report.Warnings, fmt.Sprintf(
+			"%s: drive_subfolder_name %q è già stato usato dal job %s%s; il renderer riusa la cartella esistente, quindi questo run sovrascriverà una consegna già chiusa — scegli un nome nuovo se non è intenzionale",
+			label, name, owner, suffix))
+	}
+}
+
+// driveSubfolderClaimInFlight reports whether a ledger claim still has a writer.
+// The four terminal statuses of kernel/job are the only ones that can be
+// overwritten on purpose; everything else (SCHEDULED included: it will write
+// later) can collide with this run. An unknown status is treated as in-flight,
+// because the gate cannot prove the other writer is done.
+func driveSubfolderClaimInFlight(status string) bool {
+	switch strings.ToUpper(strings.TrimSpace(status)) {
+	case "SUCCEEDED", "PARTIALLY_SUCCEEDED", "FAILED", "CANCELLED":
+		return false
+	default:
+		return true
+	}
+}
+
+func publishingTargetLabel(index int, target scriptpkg.PublishingTarget) string {
+	label := fmt.Sprintf("publishing_targets[%d]", index)
+	if name := strings.TrimSpace(target.ChannelName); name != "" {
+		label += " (" + name + ")"
+	}
+	return label
+}
+
+// collectStockSubtitleWarnings names the contract mismatch that made the
+// 2026-11-28 video look broken: a stock-backed item requested
+// subtitles.enabled, but the remote composer deliberately replaces every
+// stock scene's text with a zero-width space (CompositeVideoScene). The render
+// succeeds and only the intro/clip scenes carry captions, so the operator must
+// be told before spending a render — without turning a stylistic
+// contradiction into a hard preflight failure.
+func collectStockSubtitleWarnings(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil {
+		return
+	}
+	for index, item := range env.Items {
+		if item.MediaMode != scriptpkg.MediaModeStockOnly && item.MediaMode != scriptpkg.MediaModeMixed {
+			continue
+		}
+		if item.Output.Render.Subtitles == nil || !item.Output.Render.Subtitles.Enabled {
+			continue
+		}
+		label := strings.TrimSpace(item.ID)
+		if label == "" {
+			label = fmt.Sprintf("items[%d]", index)
+		}
+		report.Warnings = append(report.Warnings, fmt.Sprintf(
+			"%s: media_mode=%s con subtitles.enabled=true — le scene stock restano deliberate caption-free nel render remoto; i sottotitoli coprono solo intro/clip. Rimuovi subtitles.enabled o usa clip_only se il testo deve seguire tutta la narrazione.",
+			label, item.MediaMode))
+	}
+}
+
+// checkPreflightAssets resolves every requirement sequentially. The
+// architecture gate forbids raw goroutines in the transport layer
+// (TestStaticGate_NoConcreteInfrastructureInTransport), and a catalog read per
+// clip is a single indexed lookup: a 22-clip payload is one short request, not
+// a fan-out that would need bounding. Parallelism, when it is needed, belongs
+// behind the port (a read model that batches), not in the handler.
+func (h *HandlerGenerate) checkPreflightAssets(ctx context.Context, reqs []scriptpkg.ClipRequirement) []assetPreflightCheck {
+	out := make([]assetPreflightCheck, 0, len(reqs))
+	for _, req := range reqs {
+		out = append(out, preflightAssetCheck(ctx, h.preflightAssets, req))
+	}
+	return out
+}
+
+// preflightAssetCheck is the pure verdict for one clip, split from the HTTP
+// handler so the rules can be unit-tested without a router or a database.
+func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req scriptpkg.ClipRequirement) (check assetPreflightCheck) {
+	check = assetPreflightCheck{ClipID: req.ClipID, Scenes: append([]string(nil), req.Scenes...)}
+	if reader == nil {
+		check.Problems = []string{"catalogo non collegato"}
+		return check
+	}
+	fact, found, err := reader.PreflightAssetFacts(ctx, req.ClipID)
+	if err != nil {
+		check.Problems = []string{"catalogo non consultabile: " + err.Error()}
+		return check
+	}
+	if !found {
+		check.Problems = []string{"asset non trovato nel catalogo: nessuna riga in media_assets per l'id (atteso local_path o drive_link)"}
+		return check
+	}
+	check.DurationMS = fact.DurationMS
+	if strings.EqualFold(strings.TrimSpace(fact.MediaType), "video") {
+		if fact.VideoAssemblyReady == nil {
+			check.Problems = append(check.Problems, "profilo video non misurato: certificare/normalizzare il file off-runtime prima di avviare il job")
+		} else if !*fact.VideoAssemblyReady {
+			detail := strings.Join(fact.VideoProblems, "; ")
+			if detail == "" {
+				detail = "bitstream non conforme"
+			}
+			check.Problems = append(check.Problems, "video non assembly-ready: "+detail+"; certificare/normalizzare il file off-runtime")
+		}
+	}
+	if !strings.EqualFold(strings.TrimSpace(fact.LifecycleState), "ACTIVE") {
+		check.Problems = append(check.Problems, "lifecycle_state="+fallbackValue(fact.LifecycleState, "sconosciuto")+" (serve ACTIVE)")
+	}
+	if !strings.EqualFold(strings.TrimSpace(fact.AssetState), "READY") {
+		check.Problems = append(check.Problems, "asset_state="+fallbackValue(fact.AssetState, "sconosciuto")+" (serve READY)")
+	}
+	if fact.DurationMS <= 0 {
+		check.Problems = append(check.Problems, "durata sconosciuta (duration_ms<=0: il renderer non ha una finestra valida)")
+	}
+	// A declared editorial window must fit the catalog copy (CS27-06 step 3.4):
+	// a clip cut for 52,01 s and used as 53,01 s used to fail mid-render. The
+	// check only runs when the payload declares the window, so payloads that
+	// derive it from the asset are never judged against a guess.
+	if req.DurationMS >= 0 && fact.DurationMS > 0 {
+		// ONE rule for both directions (ticket 16, P0-2). The old check only
+		// refused overflow, so a full-clip window shorter than the physical clip
+		// (14s declared, 17s rendered) passed and the final job refused it after
+		// 90 renders. A genuine short trim must declare start_ms > 0.
+		if _, err := scriptpkg.ResolveClipPlaybackWindow(req.StartMS, req.DurationMS, fact.DurationMS); err != nil {
+			check.Problems = append(check.Problems, "CLIP_DURATION_MISMATCH: "+err.Error())
+		}
+	}
+	if req.NeedSpeech && fact.TextTracks == 0 {
+		check.Problems = append(check.Problems, "NO_SPEECH: nessuna traccia testo (il render sottotitoli fallirà dopo l'ASR)")
+	}
+	// Reachability is the OVL-06 verdict: a clip with neither a local binary
+	// nor a Drive copy is a fatal preflight failure, named with the path the
+	// resolver expects; a Drive-only clip is a warning, not a pass and not a
+	// block.
+	reachProblems, reachWarnings := scriptpkg.ClipMediaProblems(scriptpkg.ClipMediaReachability{
+		ClipID:            req.ClipID,
+		LocalPath:         fact.LocalPath,
+		DriveLink:         fact.DriveLink,
+		HasLocalFile:      fact.HasLocalFile,
+		HasDriveFile:      fact.HasDriveFile,
+		ObjectStoreSHA256: fact.ObjectStoreSHA256,
+		HasObjectStore:    fact.HasObjectStore,
+	})
+	check.Problems = append(check.Problems, reachProblems...)
+	check.Warnings = append(check.Warnings, reachWarnings...)
+	check.OK = len(check.Problems) == 0
+	return check
+}
+
+func fallbackValue(value, fallback string) string {
+	if strings.TrimSpace(value) == "" {
+		return fallback
+	}
+	return value
+}
+
+// checkPreflightStock resolves every declared stock source sequentially, for
+// the same reason checkPreflightAssets does: a registry lookup is one indexed
+// read, and fanning out would need bounding for no measured benefit. Reported
+// warning lookups (the Drive folder name) are cached per folder.
+func (h *HandlerGenerate) checkPreflightStock(ctx context.Context, refs []scriptpkg.StockReference) []stockPreflightCheck {
+	out := make([]stockPreflightCheck, 0, len(refs))
+	folders := make(map[string]string, len(refs))
+	for _, ref := range refs {
+		out = append(out, h.preflightStockCheck(ctx, ref, folders))
+	}
+	return out
+}
+
+// preflightStockCheck is the pure verdict for one stock source, split from the
+// HTTP handler so the rules can be unit-tested without a router or a database.
+func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg.StockReference, folders map[string]string) stockPreflightCheck {
+	check := stockPreflightCheck{
+		ItemID:    ref.ItemID,
+		Kind:      stockReferenceKind(ref),
+		Index:     ref.Index,
+		Scene:     ref.SceneID,
+		SegmentID: ref.SegmentID,
+		Reference: ref.String(),
+	}
+	switch ref.Kind {
+	case "":
+		check.Problems = append(check.Problems, "nessuna sorgente stock: serve esattamente uno tra asset_id, drive_link e folder_id")
+		return check
+	case scriptpkg.StockReferenceKindAmbiguous:
+		check.Problems = append(check.Problems, "riferimento ambiguo: il binding dichiara più sorgenti ("+strings.Join(ref.Declared, ", ")+") ma il piano ne accetta una sola")
+		return check
+	case scriptpkg.StockReferenceKindInvalid:
+		check.Problems = append(check.Problems, "drive_link non è un URL Drive di file: "+ref.ID)
+		return check
+	case scriptpkg.StockReferenceKindFolder:
+		// The pool is Master-expanded: the Producer never picks the file, so the
+		// verdict is the folder it names plus whether EVERY video file in it is
+		// resolvable by the registry the handoff reads. A shuffle over a folder
+		// with one unindexed file is a pool that can fail at 85% (tickets
+		// 50/54), so that is a problem, not a warning.
+		check.Warnings = append(check.Warnings, h.stockFolderWarnings(ctx, ref, folders)...)
+		h.checkStockPool(ctx, ref, &check)
+		return check
+	}
+	fact, found, err := h.preflightStock.PreflightStockFacts(ctx, StockPreflightRef{Kind: ref.Kind, ID: ref.ID})
+	if err != nil {
+		check.Problems = append(check.Problems, "registro stock non consultabile: "+err.Error())
+		return check
+	}
+	if !found {
+		check.Problems = append(check.Problems, stockReferenceMissingMessage(ref))
+		return check
+	}
+	check.Resolved = true
+	check.DurationUS = fact.DurationUS
+	check.Certified = fact.ContentSHA256Len == 64
+	if ref.Kind == scriptpkg.StockReferenceKindAsset && fact.DriveFileID != "" {
+		check.ResolvedReference = scriptpkg.StockReferenceKindDriveFile + ":" + fact.DriveFileID
+	}
+	if fact.DurationUS <= 0 {
+		check.Problems = append(check.Problems, "durata sconosciuta nel registro (duration_us<=0: il Master non ha una finestra valida)")
+	}
+	if !check.Certified {
+		check.Problems = append(check.Problems, "SHA-256 assente nel registro: il riferimento non è certificabile dal Master")
+	}
+	// The decoder configuration separates the two cases: an unmeasured row is a
+	// warning (the final job certifies the bytes), a measured foreign one is a
+	// refusal. See handler_preflight_extradata.go for the rule and the remedy.
+	source := strings.TrimSpace(fact.Name)
+	if source == "" {
+		source = ref.ID
+	}
+	problems, warnings := stockExtradataVerdict(source, fact.ExtradataSHA256)
+	check.Problems = append(check.Problems, problems...)
+	check.Warnings = append(check.Warnings, warnings...)
+	return check
+}
+
+func stockReferenceKind(ref scriptpkg.StockReference) string {
+	if ref.PoolSlot {
+		return "pool"
+	}
+	return "binding"
+}
+
+// stockReferenceMissingMessage reproduces the exact handoff failure
+// (remote_final_job_resolve.go) so an operator reading the preflight sees the
+// sentence the run would have died with, plus the id to act on.
+func stockReferenceMissingMessage(ref scriptpkg.StockReference) string {
+	if ref.Kind == scriptpkg.StockReferenceKindDriveFile {
+		return fmt.Sprintf("stock Drive file %q has no saved media registry entry; run the stockpipeline first", ref.ID)
+	}
+	return fmt.Sprintf("stock asset %q non è nel media registry: seleziona un asset ingerito oppure referenzia il file Drive", ref.ID)
+}
+
+func stockCheckLabel(check stockPreflightCheck) string {
+	parts := make([]string, 0, 3)
+	if check.ItemID != "" {
+		parts = append(parts, check.ItemID)
+	}
+	if check.SegmentID != "" {
+		parts = append(parts, check.SegmentID)
+	} else if check.Scene != "" {
+		parts = append(parts, check.Scene)
+	}
+	id := check.Reference
+	if id == "" {
+		id = fmt.Sprintf("binding-%d", check.Index)
+	}
+	parts = append(parts, id)
+	return strings.Join(parts, "/")
+}
+
+// stockFolderWarnings names a folder that cannot belong to the declared project
+// (r12: the payload pointed at the Augias folder while the project was
+// DeGennaro). It is a warning, never a verdict: Drive folder naming is
+// editorial, so a mismatch asks the operator to check rather than refusing a
+// payload that may be perfectly deliberate.
+func (h *HandlerGenerate) stockFolderWarnings(ctx context.Context, ref scriptpkg.StockReference, folders map[string]string) []string {
+	name, cached := folders[ref.ID]
+	if !cached && h.preflightFolders != nil {
+		resolved, found, err := h.preflightFolders.PreflightStockFolderName(ctx, ref.ID)
+		if err != nil {
+			folders[ref.ID] = ""
+			return []string{"cartella Drive " + ref.ID + " non verificabile: " + err.Error()}
+		}
+		if found {
+			name = strings.TrimSpace(resolved)
+		}
+		folders[ref.ID] = name
+	}
+	project := strings.TrimSpace(ref.Project)
+	if name == "" || project == "" {
+		return nil
+	}
+	if stockFolderMatchesProject(name, project) {
+		return nil
+	}
+	return []string{fmt.Sprintf(
+		"la cartella Drive %q (%s) non appartiene al progetto dichiarato %q: verifica la folder_id",
+		name, ref.ID, project)}
+}
+
+// stockFolderMatchesProject reports whether the Drive folder name echoes at
+// least one significant token of the declared project. Tokens shorter than four
+// characters are dropped ("de", "il"), and the boilerplate a run name carries
+// is not required to appear in the folder title.
+func stockFolderMatchesProject(folderName, project string) bool {
+	tokens := stockProjectTokens(project)
+	if len(tokens) == 0 {
+		return true
+	}
+	normalized := normalizeStockToken(folderName)
+	if normalized == "" {
+		return true
+	}
+	for _, token := range tokens {
+		if strings.Contains(normalized, token) {
+			return true
+		}
+	}
+	return false
+}
+
+func normalizeStockToken(value string) string {
+	var b strings.Builder
+	for _, r := range strings.ToLower(value) {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
+}
+
+// stockProjectBoilerplateTokens are the words a run name shares with any
+// project, so matching on them would prove nothing.
+var stockProjectBoilerplateTokens = map[string]struct{}{
+	"compilation": {},
+	"final":       {},
+	"video":       {},
+	"videos":      {},
+	"stock":       {},
+	"assets":      {},
+	"drive":       {},
+	"project":     {},
+	"edit":        {},
+}
+
+func stockProjectTokens(project string) []string {
+	fields := strings.FieldsFunc(strings.ToLower(project), func(r rune) bool {
+		return (r < 'a' || r > 'z') && (r < '0' || r > '9')
+	})
+	tokens := make([]string, 0, len(fields))
+	for _, field := range fields {
+		if len(field) < 4 {
+			continue
+		}
+		if _, boilerplate := stockProjectBoilerplateTokens[field]; boilerplate {
+			continue
+		}
+		tokens = append(tokens, field)
+	}
+	return tokens
+}

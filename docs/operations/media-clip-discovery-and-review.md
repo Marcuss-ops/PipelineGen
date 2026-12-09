@@ -2,6 +2,30 @@
 
 Use this workflow whenever you need to find, inspect, locate, watch, or listen to a clip in the Velox media catalog. The media catalog is the source of truth for asset identity and current locations. A repository job folder usually contains payloads and manifests, not the media bytes themselves.
 
+## 0. Canonical Drive trees (use IDs, never names)
+
+There are two Drive trees named `Rap`. Only tree A contains the real clips.
+All clip jobs, audits and operator links MUST use these IDs:
+
+| Folder | ID | Parent |
+|---|---|---|
+| `Rap` (canonical, tree A) | `1CsceU2THbcXuZ0w4wz7pveHtBPbT7Gyx` | `1t_Szw00QTlWc3Oa69hUQ65VXf_a7qxcD` |
+| `Tupac Files` (A) | `1LuECuZcd8kSU42_76vARm1b4JoeVt5cH` | `1Csce…` |
+| `Sauca Walka` (A) | `1s5dNl6a5PvmtoKcWxtYqeorneTFGzJ6l` | `1Csce…` |
+| `Rap` (legacy, tree B) | `1X0xT_jAeo6O6x_2rsWFDW0PIMU__r0KY` | `1HiznfBK9OZr_CcvcJRzkBw12_3rL3x7_` |
+| `Tupac Files` (B, empty) | `1m3-wKQYrCo55j6NllfdBAZVTUqgjxNgR` | `1X0xT…` |
+| `Sauca Walka` (B, empty) | `1X28UnUkx0TaqcvvjowP1Pa2M45wPb4eu` | `1X0xT…` |
+
+The canonical root is configurable as `VELOX_CLIPS_ROOT_ID`. Tree B is
+quarantined under `_excluded/duplicates-20261209` and must never be used for
+new uploads. Run the read-only audit with:
+
+```bash
+scripts/with-velox-auth bash -c 'scripts/audit-drive-duplicates.sh /tmp/drive-duplicates.tsv'
+# before submitting a clips job, prove the destination is inside the canonical root:
+scripts/with-velox-auth bash -c 'scripts/validate-clips-destination.sh <folder_id>'
+```
+
 The same catalog is available in the operator console at `/admin` (Content Library → Asset Inspector). Use the UI when you want to browse or inspect interactively; use the API steps below when you need reproducible searches, exact IDs, transcript text, or machine-readable locations.
 
 ## 1. Search for clips

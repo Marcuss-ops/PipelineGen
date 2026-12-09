@@ -84,7 +84,13 @@ type ExtractRequest struct {
 	Destination    *DestinationRequest `json:"destination,omitempty"`
 	// LocalOnly explicitly opts out of Drive publication. Without this flag a
 	// resolved Drive folder is required before extraction can report success.
-	LocalOnly           bool                        `json:"local_only,omitempty"`
+	LocalOnly bool `json:"local_only,omitempty"`
+	// Probe cuts the segment locally and returns path+SHA only: no Drive
+	// publication, no media_assets commit, no outbox event (ticket 24).
+	Probe bool `json:"probe,omitempty"`
+	// Register=false is the explicit "local cut, no catalog row" mode. nil
+	// preserves the historical contract (always register). Probe implies false.
+	Register            *bool                       `json:"register,omitempty"`
 	SubtitleDestination *SubtitleDestinationRequest `json:"subtitle_destination,omitempty"`
 	// RequireTranscriptReady makes subtitle/transcript acquisition a hard
 	// pre-commit requirement. When true, a segment is never committed or
@@ -195,6 +201,38 @@ type ExtractResponse struct {
 	Error           string        `json:"error,omitempty"`
 	DriveFolderID   string        `json:"drive_folder_id,omitempty"`
 	DriveFolderPath string        `json:"drive_folder_path,omitempty"`
+	// Delivery is the job-level delivery barrier verdict (ticket 21).
+	// terminal=false means at least one required Drive upload or index
+	// transition is still pending; such a job must not be reported as a
+	// plain success.
+	Delivery *DeliverySummary `json:"delivery,omitempty"`
+}
+
+// DeliverySummary aggregates the asynchronous delivery obligations of an
+// extraction job: Drive bytes and the pgvector index transition.
+type DeliverySummary struct {
+	Drive       DriveDeliveryCounts `json:"drive"`
+	Index       IndexDeliveryCounts `json:"index"`
+	Terminal    bool                `json:"terminal"`
+	CompletedAt string              `json:"completed_at,omitempty"`
+}
+
+// DriveDeliveryCounts is the Drive publication channel. Required=false means
+// the job did not incur a Drive obligation (local_only/probe).
+type DriveDeliveryCounts struct {
+	Uploaded int  `json:"uploaded"`
+	Pending  int  `json:"pending"`
+	Failed   int  `json:"failed"`
+	Required bool `json:"required"`
+}
+
+// IndexDeliveryCounts is the pgvector index channel. The index obligation is
+// always required for a registered clip, even in local_only mode.
+type IndexDeliveryCounts struct {
+	Indexed  int  `json:"indexed"`
+	Pending  int  `json:"pending"`
+	Failed   int  `json:"failed"`
+	Required bool `json:"required"`
 }
 
 // FolderInfo holds resolved folder metadata for an extraction run.
@@ -348,6 +386,9 @@ type ProcessSegmentCommand struct {
 	// ExtractRequest. nil preserves the process-wide policy.
 	RequireAllLanguagesBeforeVideo *bool
 	RequireTranscriptReady         *bool
+	// SkipRegister stops after the local cut/hash: no subtitle acquisition,
+	// no Drive upload, no writer commit, no index event (probe mode, ticket 24).
+	SkipRegister bool
 }
 
 type ProcessSegmentResult struct {

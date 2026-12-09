@@ -9,7 +9,6 @@
 package drive
 
 import (
-	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
 	"io"
@@ -56,7 +55,7 @@ func downloadDriveClipToCAS(casDir string, src io.Reader, ext string, expectedSi
 		}
 	}()
 
-	h := sha256.New()
+	h := digest.NewSHA256()
 	size, err = io.Copy(io.MultiWriter(tmp, h), src)
 	if err != nil {
 		return "", "", 0, fmt.Errorf("stream Drive clip: %w", err)

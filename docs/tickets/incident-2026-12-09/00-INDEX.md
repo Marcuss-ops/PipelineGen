@@ -35,6 +35,13 @@ runtime/preflight e comportamenti dell'agente che il codice non impediva.
 | 15 | [Sottotitoli senza cue usabili](15-sottotitoli-senza-cue-falso-verde.md) | **P0** | **CHIUSO**: predicato unico preflight/render + classe deterministica | 25,3 min bruciati al 83% |
 | 16 | [Run Saviano/Garlasco: otto difetti e rimedi](16-run-bruciate-20261209-analisi-e-rimedi.md) | **P0/P1/P2** | **APERTO (solo live)**: codice + test in-repo per word-count, finestre clip, copertura visuale, sottotitoli HTTP, destination object_store, lane longform, scanlines, tooling; restano deploy e prove 1–7 del §15 | 14 run fallite / >3h20m |
 | 17 | [Piano multi-host: worker 57, Master 51, host 77](17-piano-multi-host-20261209.md) | **P0/P1/P2** | **APERTO (solo live)**: W1/W2 in-repo; **M3 receipt Drive verificato live il 2026-12-09**; restano deploy worker, scope M2M, split PREPARE, avcC, DB e misure GPU | lavoro manuale ricorrente + run lente |
+| 18 | [YouTube: bot-check, n challenge e cookie senza sessione](18-youtube-bot-check-ytdlp-e-cookie-sessione.md) | **P0** | **CHIUSO**: nightly `2026.12.08.232658` permanente + guardia versione, cookie con SID/LOGIN_INFO, refresh script, errore job `youtube_auth_required`; live OK | ogni download YouTube nuovo bloccato |
+| 19 | [`/api/clips/transcript` 404 falso e diagnosi](19-transcript-404-falso-e-diagnosi-acquisizione.md) | **P1** | **CHIUSO**: auth→503, transitorio→502, 404 solo reale; `?language=` e `en-orig`; live 200/19 cue | selezione editoriale impossibile / diagnosi fuorviante |
+| 20 | [Due alberi Drive `Rap` e cartelle duplicate](20-doppio-albero-drive-rap-cartelle-duplicate.md) | **P1** | **CHIUSO LATO DATI**: audit script, root canonica config, 34 duplicati in quarantena; residuo guardrail API parent-chain | clip “spariti”, upload nel posto sbagliato |
+| 21 | [`SUCCEEDED` prima di delivery e indice](21-job-succeeded-prima-di-delivery-e-index.md) | **P1** | **CHIUSO LATO CODICE**: blocco `delivery` + barriera PostgreSQL Drive/indice, timeout→`FAILED`; residui badge UI e prova live nuovo job | falsi verdi di consegna, verifiche manuali |
+| 22 | [`filters.source_id` ignorato con query non vuota](22-media-search-source-id-ignorato-con-query.md) | **P1** | **CHIUSO**: predicato su entrambe le gambe + test; live 40/40 per il video, nessun estraneo | enumerazione per video inaffidabile |
+| 23 | [`index-health` a 0 con catalogo PostgreSQL pieno](23-index-health-vuoto-su-catalogo-postgres.md) | **P2** | **CHIUSO**: operator endpoint con conteggi PostgreSQL, `backend` e `measured_at`; legacy marcato deprecato | reindex inutili, allarmi falsi |
+| 24 | [Probe e test nelle cartelle di produzione](24-probe-e-test-nelle-cartelle-di-produzione.md) | **P2** | **CHIUSO**: `probe`/`register=false` + guardrail, probe ritirato, 35 file QA in quarantena; live 40/40 | ricerca e cartelle operative inquinate |
 
 I ticket #01–#15 sono chiusi lato codice o dichiarano esplicitamente il solo
 residuo operativo (deploy, restart reale, scope M2M del Master). Il dettaglio
@@ -56,6 +63,15 @@ host 77. Distingue ciò che è già codice/test (`d24448bd` per probe e staging,
 receipt Drive diretto nel DataServer) da ciò che è solo live (scope M2M,
 tuning cache, split PREPARE, avcC, DB, lane GPU) e corregge quattro
 affermazioni dell'analisi operativa. È il runbook da seguire dopo il ticket 16.
+
+I ticket **#18–#24** nascono dal job Sauce Walka `RbqkMSu2Si4` del
+2026-12-09 (40 segmenti, 20 momenti + 10 hook + 10 microclip). Il job è
+stato consegnato e verificato: **40/40 asset `ACTIVE/INDEXED`**, **40/40 file
+su Drive** (cartella `Sauca Walka` `1s5dNl…`, 184 file dopo la quarantena QA),
+**40/40
+recuperabili** da `POST /api/media/search` con query vuota +
+`filters.source_id`. I ticket documentano i problemi incontrati lungo il
+percorso, non un fallimento della consegna.
 
 ---
 
@@ -85,6 +101,17 @@ affermazioni dell'analisi operativa. È il runbook da seguire dopo il ticket 16.
 
 7. **#14 + #09 + #10 + #13** — riepilogo tempi e `job-timings`, upload Drive
    canonico e scope M2M, filtri catalogo e CLI `velox`, ledger deliverable.
+
+### Wave YouTube/Sauce Walka (2026-12-09)
+
+8. **#18** — yt-dlp pinnato, `--js-runtimes node`, cookie con sessione,
+   preflight auth: senza questo nessun altro punto è verificabile live.
+9. **#21 + #24** — barriera di consegna e modalità probe: eliminano i falsi
+   verdi e l'inquinamento di catalogo/cartelle.
+10. **#19 + #22 + #23** — contratto transcript, filtro `source_id` e
+    diagnostica index: chiudono le diagnosi fuorvianti.
+11. **#20** — consolidamento dell'albero Drive canonico e guardrail sulla
+    destinazione.
 
 ---
 

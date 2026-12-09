@@ -139,9 +139,9 @@ func (a *RemoteFinalJobAdapter) ResolveFinalJobObjectStoreAsset(ctx context.Cont
 		// Objectstore without creating a Producer-local or Drive copy. Trust only
 		// assets carrying the explicit contract marker written by the publisher,
 		// then physically HEAD the exact content address before signing it.
-		if driveID == "" && strings.EqualFold(strings.TrimSpace(mediaAsset.GetMetadataString("origin")), "clip.render") &&
-			strings.TrimSpace(mediaAsset.GetMetadataString("video_contract_id")) != "" &&
-			strings.TrimSpace(mediaAsset.GetMetadataString("video_probe")) == "clip.render.output_contract" {
+		if driveID == "" && strings.EqualFold(strings.TrimSpace(mediaAsset.Origin()), "clip.render") &&
+			strings.TrimSpace(mediaAsset.VideoContractID()) != "" &&
+			strings.TrimSpace(mediaAsset.VideoProbe()) == "clip.render.output_contract" {
 			size := mediaAsset.SizeBytes()
 			ref, publishErr := scriptgen.PublishFinalJobExistingObject(ctx, mediaAsset.ID, sha, size)
 			if publishErr != nil {

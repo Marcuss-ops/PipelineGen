@@ -1,13 +1,13 @@
 package script
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"maps"
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // ClipEvidence is the canonical clip context produced by clip-based source
@@ -41,8 +41,7 @@ func (e *ClipEvidence) Fingerprint() string {
 	if err != nil {
 		return ""
 	}
-	sum := sha256.Sum256(data)
-	return hex.EncodeToString(sum[:])
+	return digest.SHA256Bytes(data)
 }
 
 // ModelSourceText returns the narration-safe projection of the evidence.

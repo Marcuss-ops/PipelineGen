@@ -175,6 +175,12 @@ var mediaIdentityLocationFields = map[string]bool{
 var mediaIdentityNoLocationExemptFiles = map[string]bool{
 	"internal/capabilities/finalization/types_asset_location.go":    true,
 	"internal/capabilities/finalization/types_verified_artifact.go": true,
+	// The velox deliverables ledger is the canonical OWNER of the delivery
+	// record: one slot persists the artifact SHA-256 (which bytes were
+	// delivered) and the Drive file id (where they were delivered). The two
+	// facts are the ledger's reason to exist, not a second identity source;
+	// no decision derives the content address from the location.
+	"cmd/velox/deliverables.go": true,
 	// The overlay wire DTOs are the canonical OWNER of the deployed Master
 	// overlay contract (2026-11-27, CS27-01): the manifest's asset block and
 	// entries carry the provider file id next to the content address because

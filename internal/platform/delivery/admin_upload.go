@@ -15,7 +15,9 @@ type AdminUploadService struct {
 
 // AdminUploadCommand describes one explicit-folder administrative publish.
 type AdminUploadCommand struct {
-	LocalPath   string
+	// LocalPath is a process-local input: the bytes are read by the publisher
+	// in this process and never cross a serialization boundary.
+	LocalPath   string `json:"-"`
 	FolderID    string
 	Filename    string
 	Description string

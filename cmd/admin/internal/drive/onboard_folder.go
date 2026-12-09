@@ -24,6 +24,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cli"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/event"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
@@ -176,7 +177,7 @@ func RunOnboardFolder(args []string) error {
 	if _, err := toolchain.Verify(ctx, cfg.External.FfmpegPath, cfg.External.ResolvedFFprobePath()); err != nil {
 		return fmt.Errorf("media toolchain check: %w", err)
 	}
-	deadLettersBefore, err := root.Outbox.EventsRepo.CountByEventTypeAndStatus(ctx, "asset.index.requested", "dead_letter")
+	deadLettersBefore, err := root.Outbox.EventsRepo.CountByEventTypeAndStatus(ctx, event.AssetIndexRequested, "dead_letter")
 	if err != nil {
 		return fmt.Errorf("read outbox baseline: %w", err)
 	}

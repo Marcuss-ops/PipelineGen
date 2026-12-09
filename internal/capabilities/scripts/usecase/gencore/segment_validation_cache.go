@@ -10,7 +10,6 @@ package gencore
 
 import (
 	"context"
-	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
 	"io"
@@ -19,6 +18,7 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	textutil "github.com/Marcuss-ops/PipelineGen/pkg/textutil"
@@ -39,7 +39,7 @@ const (
 // AFTER segmentReq is composed so it hashes what the model actually receives,
 // not a reconstruction.
 func segmentCacheKey(plan *scriptpkg.ResolvedGenerationPlan, segment scriptpkg.ScriptSegment, segmentReq ports.TextGenerationRequest) string {
-	h := sha256.New()
+	h := digest.NewSHA256()
 	write := func(parts ...string) {
 		for _, part := range parts {
 			io.WriteString(h, strings.TrimSpace(part))

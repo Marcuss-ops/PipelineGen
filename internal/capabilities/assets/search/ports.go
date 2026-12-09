@@ -128,8 +128,13 @@ type VectorSearchRequest struct {
 	// into a hybrid/ANN answer.
 	FolderID        string
 	FolderRecursive bool
-	WorkspaceID     string // VECTOR-004: tenant isolation filter (applied to pgvector payload)
-	IsSystem        bool   // ADMIN scope bypass — skips workspace isolation for admin users
+	// SourceID is the exact identity filter (catalog id, provider video id,
+	// or Drive file id). It must reach BOTH the lexical and ANN/Hybrid legs:
+	// a source-scoped text query that drops it returns the whole catalog
+	// instead of the requested video's clips (ticket 22).
+	SourceID    string
+	WorkspaceID string // VECTOR-004: tenant isolation filter (applied to pgvector payload)
+	IsSystem    bool   // ADMIN scope bypass — skips workspace isolation for admin users
 }
 
 // VectorSearchResult is a single match from a vector search.
@@ -199,8 +204,10 @@ type HybridSearchRequest struct {
 	// FolderID / FolderRecursive: see VectorSearchRequest.FolderID.
 	FolderID        string
 	FolderRecursive bool
-	WorkspaceID     string // VECTOR-004: tenant isolation filter (applied to pgvector payload)
-	IsSystem        bool   // admin/reconcile flag — skips workspace must-clause in CompileVectorFilter
+	// SourceID: see VectorSearchRequest.SourceID.
+	SourceID    string
+	WorkspaceID string // VECTOR-004: tenant isolation filter (applied to pgvector payload)
+	IsSystem    bool   // admin/reconcile flag — skips workspace must-clause in CompileVectorFilter
 }
 
 // ── Local search ports ────────────────────────────────────────────────

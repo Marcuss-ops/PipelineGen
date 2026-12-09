@@ -65,7 +65,8 @@ bash scripts/ci/check-deadcode-baseline.sh   # oppure: make verify-deadcode
 Per ogni simbolo:
 
 - se ha chiamanti di test ma nessun chiamante di produzione, è un wrapper da
-  valutare;
+  valutare; il piano eseguibile e l'inventario delle 15 funzioni in deroga
+  sono nel ticket [16](16-deadcode-deriva-226-vs-211.md);
 - se è esportato per un'adapter, verificare il wiring;
 - non eliminare un simbolo esportato senza controllare i consumer esterni.
 

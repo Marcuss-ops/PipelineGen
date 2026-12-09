@@ -240,7 +240,12 @@ func compileSemanticFilters(q search.Query) (search.SearchScope, search.AssetFil
 			// honours it exactly like the lexical leg (ticket 10).
 			FolderID:        strings.TrimSpace(q.Filters.FolderID),
 			FolderRecursive: q.Filters.FolderRecursive,
-			Language:        strings.TrimSpace(q.Filters.Language),
+			// SourceID travels with the same envelope as FolderID so the
+			// ANN/Hybrid legs cannot silently drop an exact-identity filter
+			// (ticket 22: a text query + source_id used to return the whole
+			// catalog).
+			SourceID: strings.TrimSpace(q.Filters.SourceID),
+			Language: strings.TrimSpace(q.Filters.Language),
 			// Canonical taxonomy dimensions. Source is provenance; the asset
 			// FAMILY (e.g. stock_video) and its usage intent (stock) are these.
 			// Without them the only way to ask for "stock clips" is by

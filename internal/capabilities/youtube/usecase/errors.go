@@ -32,6 +32,7 @@ package usecase
 import (
 	"errors"
 	"fmt"
+	"strings"
 )
 
 // FailureCode is the typed enum the use case returns on the canonical
@@ -72,6 +73,13 @@ const (
 	// `Retryable` field carries the transient classification
 	// (transient = retry budget; terminal = no retry).
 	FailureCodeVideoProcessingFailed FailureCode = "video_processing_failed"
+
+	// FailureCodeYouTubeAuthRequired is the dedicated code for a
+	// bot-check/cookie failure. It stays retryable (a refreshed cookie jar
+	// fixes it) but must not be buried inside a generic
+	// video_processing_failed: operators need to distinguish "refresh
+	// YouTube cookies" from "retry the network" (ticket 18).
+	FailureCodeYouTubeAuthRequired FailureCode = "youtube_auth_required"
 
 	// FailureCodeDriveUploadFailed is returned when the Drive
 	// upload step fails (terminal or transient — see Retryable).
@@ -205,6 +213,38 @@ func NewExtractionError(code FailureCode, retryable bool, message string, cause 
 // Returns true ONLY when the typed path says retryable. Returns
 // false for nil errors, for terminal `*ExtractionError`, and for
 // any error that doesn't carry a typed `*ExtractionError` envelope.
+// ClassifyVideoProcessingFailure gives the job the most specific code for a
+// VideoPipeline error. YouTube bot-check/cookie failures are their own
+// retryable code; everything else keeps the historical classification.
+func ClassifyVideoProcessingFailure(err error) (FailureCode, bool) {
+	if isYouTubeAuthFailure(err) {
+		return FailureCodeYouTubeAuthRequired, true
+	}
+	return FailureCodeVideoProcessingFailed, IsTransientExtractionError(err)
+}
+
+// isYouTubeAuthFailure recognizes the yt-dlp bot-check/cookie signatures at
+// the outer boundary, where the error has already crossed the VideoPipeline
+// port (and therefore lost its concrete type). This is a narrow auth
+// classifier, not the removed generic transient-substring fallback.
+func isYouTubeAuthFailure(err error) bool {
+	if err == nil {
+		return false
+	}
+	low := strings.ToLower(err.Error())
+	for _, marker := range []string{
+		"sign in to confirm",
+		"not a bot",
+		"youtube auth required",
+		"n challenge",
+	} {
+		if strings.Contains(low, marker) {
+			return true
+		}
+	}
+	return false
+}
+
 func IsTransientExtractionError(err error) bool {
 	if err == nil {
 		return false

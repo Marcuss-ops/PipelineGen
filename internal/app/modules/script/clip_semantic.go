@@ -2,9 +2,7 @@ package script
 
 import (
 	"context"
-	"crypto/sha256"
 	"database/sql"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -13,6 +11,7 @@ import (
 	"sync"
 
 	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // PostgresClipSemanticReader answers "is this clip about the episode's
@@ -256,6 +255,5 @@ func ParseVectorLiteral(raw string) ([]float32, error) {
 }
 
 func hashText(text string) string {
-	sum := sha256.Sum256([]byte(text))
-	return hex.EncodeToString(sum[:8])
+	return digest.SHA256Bytes([]byte(text))[:16]
 }

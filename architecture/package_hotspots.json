@@ -57,22 +57,24 @@
   "line_budgets": [
     {
       "path": "internal/app/wiring",
-      "max_loc": 10000,
+      "max_loc": 10169,
       "owner": "composition root (wiring)",
-      "deadline": "2027-03-31"
+      "deadline": "2027-03-31",
+      "note": "2026-12-09 re-ratchet to the measured 10,169 production LOC after the tickets 16-24 wave landed the script-generation wiring (wire_script.go, registry_internal_modules_render.go, script_generation_wiring.go) and the DeliveryPreflightPorts bundle. Owner and deadline unchanged; further root growth still hard-fails."
     },
     {
       "path": "internal/capabilities/scripts",
-      "max_loc": 18762,
+      "max_loc": 19201,
       "owner": "scripts capability (root facade)",
       "deadline": "2027-03-31",
-      "note": "2026-12-07 re-ratchet to the measured 18,762 production LOC after the lean-audit working tree landed (cache compile wiring + preflight split). Owner and deadline unchanged; further root growth still hard-fails."
+      "note": "2026-12-07 re-ratchet to the measured 18,762 production LOC after the lean-audit working tree landed (cache compile wiring + preflight split). 2026-12-09 re-ratchet to the measured 19,201 production LOC after the tickets 16-24 wave (scene-ready coordinator, builder visual slots, overlay/SFX and media preflight). runner_duration_budget.go was folded into runner_phase_audio.go, so the root stays at 66 production files. Owner and deadline unchanged; further root growth still hard-fails."
     },
     {
       "path": "internal/platform/postgres/media",
-      "max_loc": 13193,
+      "max_loc": 13584,
       "owner": "postgres media SSOT",
-      "deadline": "2027-03-31"
+      "deadline": "2027-03-31",
+      "note": "2026-12-09 re-ratchet to the measured 13,584 production LOC after the tickets 16-24 wave landed the media search/inventory work (media_repository.go, operator_inventory_queries.go, media_searcher.go, clip_drive_delivery.go). Owner and deadline unchanged; further growth still hard-fails."
     },
     {
       "path": "internal/capabilities/scripts/vidrush",
@@ -83,10 +85,10 @@
     },
     {
       "path": "internal/capabilities/cliprender",
-      "max_loc": 11134,
+      "max_loc": 11239,
       "owner": "cliprender capability",
       "deadline": "2027-03-31",
-      "note": "2026-12-06 re-ratchet to the measured 11,134 production LOC after the foley cue feature landed in commit 40a0484f9 (sound_effect.go + worker_sound_effect.go and their plan/request wiring) without a budget update. Owner and deadline unchanged; further growth still hard-fails."
+      "note": "2026-12-06 re-ratchet to the measured 11,134 production LOC after the foley cue feature landed in commit 40a0484f9 (sound_effect.go + worker_sound_effect.go and their plan/request wiring) without a budget update. 2026-12-09 re-ratchet to the measured 11,239 production LOC after the destination/sequence work (handler.go, handler_batch.go, sequence_resolve.go). Owner and deadline unchanged; further growth still hard-fails."
     }
   ],
   "root_migrations": [],

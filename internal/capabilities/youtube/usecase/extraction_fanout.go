@@ -198,6 +198,7 @@ func buildSegmentCommand(
 		SubtitleFolderID:               subtitleFolderID,
 		RequireAllLanguagesBeforeVideo: req.RequireAllLanguagesBeforeVideo,
 		RequireTranscriptReady:         req.RequireTranscriptReady,
+		SkipRegister:                   req.Probe || (req.Register != nil && !*req.Register),
 	}
 }
 

@@ -157,9 +157,10 @@ func (u *ProcessYouTubeSegmentUseCase) step3to5_CutRetryHash(
 		IsRetryable:    IsTransientExtractionError,
 	})
 	if err != nil {
+		code, retryable := ClassifyVideoProcessingFailure(err)
 		typed := NewExtractionError(
-			FailureCodeVideoProcessingFailed,
-			IsTransientExtractionError(err),
+			code,
+			retryable,
 			fmt.Sprintf("video processing failed: %v", err),
 			err,
 		)

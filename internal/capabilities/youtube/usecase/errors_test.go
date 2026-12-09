@@ -61,6 +61,20 @@ func TestExtractionError_FormatIncludesCodeAndCause(t *testing.T) {
 // retryable classifier: a *ExtractionError with Retryable=true
 // must classify as transient; a *ExtractionError with
 // Retryable=false must classify as terminal.
+func TestClassifyVideoProcessingFailure_YouTubeAuth(t *testing.T) {
+	code, retryable := ClassifyVideoProcessingFailure(errors.New("failed to download youtube clip: ERROR: Sign in to confirm you’re not a bot"))
+	if code != FailureCodeYouTubeAuthRequired || !retryable {
+		t.Fatalf("auth failure = (%s,%v), want (youtube_auth_required,true)", code, retryable)
+	}
+}
+
+func TestClassifyVideoProcessingFailure_GenericIsNotAuth(t *testing.T) {
+	code, _ := ClassifyVideoProcessingFailure(errors.New("failed to download youtube clip: connection reset"))
+	if code != FailureCodeVideoProcessingFailed {
+		t.Fatalf("generic failure = %s, want video_processing_failed", code)
+	}
+}
+
 func TestIsTransientExtractionError_TypedPath(t *testing.T) {
 	transient := NewExtractionError(FailureCodeVideoProcessingFailed, true, "transient", nil)
 	terminal := NewExtractionError(FailureCodeEmptyLocalPath, false, "terminal", nil)
@@ -148,6 +162,7 @@ func TestFailureCode_StableStringLiterals(t *testing.T) {
 		FailureCodeDurationOutOfRange:    "duration_out_of_range",
 		FailureCodeInvalidTimestamp:      "invalid_timestamp",
 		FailureCodeVideoProcessingFailed: "video_processing_failed",
+		FailureCodeYouTubeAuthRequired:   "youtube_auth_required",
 		FailureCodeDriveUploadFailed:     "drive_upload_failed",
 		FailureCodeWriterFailed:          "writer_failed",
 		FailureCodeClipIdentityInvalid:   "clip_identity_invalid",

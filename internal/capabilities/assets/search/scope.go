@@ -80,4 +80,8 @@ type AssetFilter struct {
 	// when requested, its whole subtree (ticket 10).
 	FolderID        string
 	FolderRecursive bool
+	// SourceID is the exact identity filter (catalog id, provider video id,
+	// or Drive file id). It is carried in the same envelope as FolderID so
+	// the ANN/Hybrid legs cannot silently drop it (ticket 22).
+	SourceID string
 }

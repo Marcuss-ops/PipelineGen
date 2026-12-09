@@ -57,6 +57,25 @@ if [[ -z "${YTDLP_REAL_BIN:-}" && "$REAL_BIN" != "$USER_BIN" ]]; then
   exit 127
 fi
 
+# Version guard (ticket 18): the stable 2026.10.21 build cannot solve the
+# current YouTube EJS challenge ("a.addOnDisposeCallback is not a function"),
+# and silently falling back to it turns every download into a generic FAILED
+# job. Require the nightly that was verified on 2026-12-09; operators can
+# override intentionally with PIPELINEGEN_ALLOW_OLD_YTDLP=1.
+MIN_YTDLP_VERSION="${PIPELINEGEN_YTDLP_MIN_VERSION:-2026.12.08}"
+if [[ "${1:-}" != "--version" && "${PIPELINEGEN_ALLOW_OLD_YTDLP:-0}" != "1" ]]; then
+  YTDLP_VERSION="$("$REAL_BIN" --version 2>/dev/null || true)"
+  if [[ -z "$YTDLP_VERSION" ]]; then
+    echo "yt-dlp-pipeline: cannot determine yt-dlp version (expected >= $MIN_YTDLP_VERSION)" >&2
+    exit 78
+  fi
+  OLDEST="$(printf '%s\n%s\n' "$MIN_YTDLP_VERSION" "$YTDLP_VERSION" | sort -V | head -n1)"
+  if [[ "$OLDEST" != "$MIN_YTDLP_VERSION" ]]; then
+    echo "yt-dlp-pipeline: yt-dlp $YTDLP_VERSION is older than required $MIN_YTDLP_VERSION (nightly EJS fix); upgrade or set PIPELINEGEN_ALLOW_OLD_YTDLP=1" >&2
+    exit 78
+  fi
+fi
+
 # Prefer the nvm node (v22) used for the YouTube JS challenges. The distro
 # /usr/bin/node (v20) that the service PATH resolves first fails to solve
 # the player challenges, so yt-dlp is left without video formats. Prepend

@@ -20,6 +20,25 @@ func (m *Asset) SetDownloadLink(v string) { m.SetMetadataString("download_link",
 func (m *Asset) LocalPath() string        { return m.GetMetadataString("local_path") }
 func (m *Asset) SetLocalPath(v string)    { m.SetMetadataString("local_path", v) }
 
+// ── Video contract provenance accessors ─────────────────────────────────
+// cliprender writes these bare keys on a certified rendition; consumers read
+// them through this typed surface so the key alphabet has one owner
+// (internal/kernel/asset) and no caller re-declares the literal.
+func (m *Asset) Origin() string              { return m.GetMetadataString("origin") }
+func (m *Asset) SetOrigin(v string)          { m.SetMetadataString("origin", v) }
+func (m *Asset) VideoContractID() string     { return m.GetMetadataString("video_contract_id") }
+func (m *Asset) SetVideoContractID(v string) { m.SetMetadataString("video_contract_id", v) }
+func (m *Asset) VideoProbe() string          { return m.GetMetadataString("video_probe") }
+func (m *Asset) SetVideoProbe(v string)      { m.SetMetadataString("video_probe", v) }
+
+// ── Delivery/index state accessors ──────────────────────────────────────
+// The YouTube delivery barrier reads these two bare keys; the typed surface
+// keeps the key alphabet owned by internal/kernel/asset.
+func (m *Asset) DeliveryStatus() string     { return m.GetMetadataString("delivery_status") }
+func (m *Asset) SetDeliveryStatus(v string) { m.SetMetadataString("delivery_status", v) }
+func (m *Asset) IndexState() string         { return m.GetMetadataString("index_state") }
+func (m *Asset) SetIndexState(v string)     { m.SetMetadataString("index_state", v) }
+
 // DEMOLISHED 2026-10-24 (contract phase of migration 229/281): the
 // `content_sha256` compatibility bucket is gone. It held a mix of MD5
 // digests and SHA-256 digests and was "never a decision input"; every

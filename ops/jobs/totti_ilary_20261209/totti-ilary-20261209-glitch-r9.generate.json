@@ -1,0 +1,1497 @@
+{
+  "correlation_id": "totti-ilary-20261209-glitch-r9",
+  "final_job": true,
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "totti-ilary-20261209-glitch-r9",
+      "project": "totti_ilary_20261209",
+      "title": "Totti e Ilary: la guerra legale e le versioni — versione lunga",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Leggero, chill, rispettoso; cronaca affettuosa senza verdetti.",
+      "style": "Video longform in italiano, circa 55 minuti, ritmo chill. Apri con otto microclip consecutive senza narrazione introduttiva, seguite da due descrizioni leggere per clip. Il corpo alterna sedici capitoli narrati brevi, sedici clip integrali con audio originale e una descrizione leggera per ogni clip. Chiudi con un epilogo narrato in ventiquattro passaggi riflessivi, senza verdetto. Attribuisci ogni accusa a chi la pronuncia: le dichiarazioni di Corona, di Iovino e delle parti restano versioni, mai fatti accertati. Nessun dettaglio intimo, nessun nome di minori, nessuna ricostruzione inventata. L'effetto glitch è un trattamento visivo leggero, non un commento al contenuto.",
+      "source": {
+        "type": "clips",
+        "topic": "La guerra legale e mediatica tra Francesco Totti e Ilary Blasi: le accuse, le testimonianze e le versioni raccontate in televisione.",
+        "source_text": "Fatti utilizzabili: Totti e Ilary si sono separati nel 2022; la vicenda ha avuto strascichi giudiziari sul patrimonio e sulle accuse reciproche. Fabrizio Corona ha diffuso dichiarazioni sui media ed è stato ospite televisivo, parlando di testimonianze, presunti patti, un anello, foto e retroscena. Cristiano Iovino è stato indicato come testimone. Ogni accusa va attribuita a chi la pronuncia e non presentata come fatto accertato; nessun dettaglio intimo, nessun nome di minori, nessun episodio non elencato.",
+        "clip_ids": [
+          "yt_kjV3iAPKTik_0_56_v1",
+          "yt_EElc6S7wJZE_2205_2265_v1",
+          "yt_iRLn4csjNPM_64_127_v1",
+          "yt_iRLn4csjNPM_127_218_v1",
+          "yt_2pj0Qx8wgHA_134_189_v1",
+          "yt_2pj0Qx8wgHA_255_303_v1",
+          "yt_FSKwKkziBhk_155_215_v1",
+          "yt_kjV3iAPKTik_110_168_v1",
+          "yt_iRLn4csjNPM_243_317_v1",
+          "yt_iRLn4csjNPM_706_776_v1",
+          "yt_iRLn4csjNPM_428_492_v1",
+          "yt_iRLn4csjNPM_492_590_v1",
+          "yt_iRLn4csjNPM_776_881_v1",
+          "yt_iRLn4csjNPM_317_367_v1",
+          "yt_2pj0Qx8wgHA_208_255_v1",
+          "yt_2pj0Qx8wgHA_303_358_v1",
+          "yt_kjV3iAPKTik_168_210_v1",
+          "yt_kjV3iAPKTik_253_307_v1",
+          "yt_kjV3iAPKTik_307_383_v1",
+          "yt_vt23utCfewY_0_52_v1",
+          "yt_vt23utCfewY_52_101_v1",
+          "yt_vt23utCfewY_101_146_v1",
+          "yt_EElc6S7wJZE_2496_2556_v1",
+          "yt_EElc6S7wJZE_2341_2400_v1"
+        ],
+        "num_clips": 24,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 5680,
+        "min_words": 3976,
+        "segment_words": 110,
+        "concurrency": 3,
+        "segments": [
+          {
+            "id": "hook-01",
+            "kind": "clip",
+            "topic": "L'attacco al documentario Unica",
+            "clip_ids": [
+              "yt_kjV3iAPKTik_0_56_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-a-01",
+            "kind": "narration",
+            "topic": "L'attacco al documentario Unica",
+            "source_text": "Scrivi una descrizione leggera di 55 parole della clip appena vista: Fabrizio Corona attacca il documentario «Unica» di Ilary Blasi e la ricostruzione che contiene. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse e senza dire chi ha ragione.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_0_56_v1"
+            ]
+          },
+          {
+            "id": "descrizione-b-01",
+            "kind": "narration",
+            "topic": "L'attacco al documentario Unica",
+            "source_text": "Scrivi un secondo commento leggero di 55 parole sulla stessa clip: cosa aggiunge al racconto pubblico il tema «L'attacco al documentario Unica»? Attribuisci ogni accusa a chi la pronuncia, senza validarla e senza aggiungere dettagli non dichiarati.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_0_56_v1"
+            ]
+          },
+          {
+            "id": "hook-02",
+            "kind": "clip",
+            "topic": "Lo sfogo contro «Unica» e il caffè",
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2205_2265_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-a-02",
+            "kind": "narration",
+            "topic": "Lo sfogo contro «Unica» e il caffè",
+            "source_text": "Scrivi una descrizione leggera di 55 parole della clip appena vista: Corona si sfoga contro il docufilm «Unica» e prende di mira la scena del caffè. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse e senza dire chi ha ragione.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2205_2265_v1"
+            ]
+          },
+          {
+            "id": "descrizione-b-02",
+            "kind": "narration",
+            "topic": "Lo sfogo contro «Unica» e il caffè",
+            "source_text": "Scrivi un secondo commento leggero di 55 parole sulla stessa clip: cosa aggiunge al racconto pubblico il tema «Lo sfogo contro «Unica» e il caffè»? Attribuisci ogni accusa a chi la pronuncia, senza validarla e senza aggiungere dettagli non dichiarati.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2205_2265_v1"
+            ]
+          },
+          {
+            "id": "hook-03",
+            "kind": "clip",
+            "topic": "Le voci romane su Totti e Iovino",
+            "clip_ids": [
+              "yt_iRLn4csjNPM_64_127_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 63000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-a-03",
+            "kind": "narration",
+            "topic": "Le voci romane su Totti e Iovino",
+            "source_text": "Scrivi una descrizione leggera di 55 parole della clip appena vista: Un audio raccoglie le voci romane su Totti, Iovino e il giro delle testimonianze. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse e senza dire chi ha ragione.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_64_127_v1"
+            ]
+          },
+          {
+            "id": "descrizione-b-03",
+            "kind": "narration",
+            "topic": "Le voci romane su Totti e Iovino",
+            "source_text": "Scrivi un secondo commento leggero di 55 parole sulla stessa clip: cosa aggiunge al racconto pubblico il tema «Le voci romane su Totti e Iovino»? Attribuisci ogni accusa a chi la pronuncia, senza validarla e senza aggiungere dettagli non dichiarati.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_64_127_v1"
+            ]
+          },
+          {
+            "id": "hook-04",
+            "kind": "clip",
+            "topic": "La strategia legale di Totti",
+            "clip_ids": [
+              "yt_iRLn4csjNPM_127_218_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 91000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-a-04",
+            "kind": "narration",
+            "topic": "La strategia legale di Totti",
+            "source_text": "Scrivi una descrizione leggera di 55 parole della clip appena vista: La clip ricostruisce la strategia legale con cui Totti si difende dalle accuse. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse e senza dire chi ha ragione.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_127_218_v1"
+            ]
+          },
+          {
+            "id": "descrizione-b-04",
+            "kind": "narration",
+            "topic": "La strategia legale di Totti",
+            "source_text": "Scrivi un secondo commento leggero di 55 parole sulla stessa clip: cosa aggiunge al racconto pubblico il tema «La strategia legale di Totti»? Attribuisci ogni accusa a chi la pronuncia, senza validarla e senza aggiungere dettagli non dichiarati.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_127_218_v1"
+            ]
+          },
+          {
+            "id": "hook-05",
+            "kind": "clip",
+            "topic": "La guerra legale sul patrimonio",
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_134_189_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-a-05",
+            "kind": "narration",
+            "topic": "La guerra legale sul patrimonio",
+            "source_text": "Scrivi una descrizione leggera di 55 parole della clip appena vista: La clip parla della guerra legale sul patrimonio e del caso giudiziario tra Totti e Ilary. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse e senza dire chi ha ragione.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_134_189_v1"
+            ]
+          },
+          {
+            "id": "descrizione-b-05",
+            "kind": "narration",
+            "topic": "La guerra legale sul patrimonio",
+            "source_text": "Scrivi un secondo commento leggero di 55 parole sulla stessa clip: cosa aggiunge al racconto pubblico il tema «La guerra legale sul patrimonio»? Attribuisci ogni accusa a chi la pronuncia, senza validarla e senza aggiungere dettagli non dichiarati.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_134_189_v1"
+            ]
+          },
+          {
+            "id": "hook-06",
+            "kind": "clip",
+            "topic": "La difesa di Ilary sulla fedeltà",
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_255_303_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 48000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-a-06",
+            "kind": "narration",
+            "topic": "La difesa di Ilary sulla fedeltà",
+            "source_text": "Scrivi una descrizione leggera di 55 parole della clip appena vista: Ilary Blasi costruisce la propria difesa sulla fedeltà e sulla sua versione dei fatti. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse e senza dire chi ha ragione.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_255_303_v1"
+            ]
+          },
+          {
+            "id": "descrizione-b-06",
+            "kind": "narration",
+            "topic": "La difesa di Ilary sulla fedeltà",
+            "source_text": "Scrivi un secondo commento leggero di 55 parole sulla stessa clip: cosa aggiunge al racconto pubblico il tema «La difesa di Ilary sulla fedeltà»? Attribuisci ogni accusa a chi la pronuncia, senza validarla e senza aggiungere dettagli non dichiarati.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_255_303_v1"
+            ]
+          },
+          {
+            "id": "hook-07",
+            "kind": "clip",
+            "topic": "L'accusa su Totti e Sabrina Ferilli",
+            "clip_ids": [
+              "yt_FSKwKkziBhk_155_215_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-a-07",
+            "kind": "narration",
+            "topic": "L'accusa su Totti e Sabrina Ferilli",
+            "source_text": "Scrivi una descrizione leggera di 55 parole della clip appena vista: Corona lancia un'accusa che coinvolge Totti e Sabrina Ferilli, con una presunta reazione. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse e senza dire chi ha ragione.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_FSKwKkziBhk_155_215_v1"
+            ]
+          },
+          {
+            "id": "descrizione-b-07",
+            "kind": "narration",
+            "topic": "L'accusa su Totti e Sabrina Ferilli",
+            "source_text": "Scrivi un secondo commento leggero di 55 parole sulla stessa clip: cosa aggiunge al racconto pubblico il tema «L'accusa su Totti e Sabrina Ferilli»? Attribuisci ogni accusa a chi la pronuncia, senza validarla e senza aggiungere dettagli non dichiarati.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_FSKwKkziBhk_155_215_v1"
+            ]
+          },
+          {
+            "id": "hook-08",
+            "kind": "clip",
+            "topic": "I soprannomi e la dinamica Totti-Ilary",
+            "clip_ids": [
+              "yt_kjV3iAPKTik_110_168_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-a-08",
+            "kind": "narration",
+            "topic": "I soprannomi e la dinamica Totti-Ilary",
+            "source_text": "Scrivi una descrizione leggera di 55 parole della clip appena vista: La clip ricostruisce i soprannomi e la dinamica di coppia tra Totti e Ilary. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse e senza dire chi ha ragione.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_110_168_v1"
+            ]
+          },
+          {
+            "id": "descrizione-b-08",
+            "kind": "narration",
+            "topic": "I soprannomi e la dinamica Totti-Ilary",
+            "source_text": "Scrivi un secondo commento leggero di 55 parole sulla stessa clip: cosa aggiunge al racconto pubblico il tema «I soprannomi e la dinamica Totti-Ilary»? Attribuisci ogni accusa a chi la pronuncia, senza validarla e senza aggiungere dettagli non dichiarati.",
+            "target_words": 55,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_110_168_v1"
+            ]
+          },
+          {
+            "id": "capitolo-01",
+            "kind": "narration",
+            "topic": "La testimonianza di Paolo Tarantini",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «La testimonianza di Paolo Tarantini»: la deposizione di Tarantini e il modo in cui la sua versione entra nel processo. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_243_317_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-01",
+            "kind": "clip",
+            "topic": "Paolo Tarantini racconta la sua versione su Totti, Iovino e le trattative.",
+            "clip_ids": [
+              "yt_iRLn4csjNPM_243_317_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 74000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-01",
+            "kind": "narration",
+            "topic": "La testimonianza di Paolo Tarantini",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: Paolo Tarantini racconta la sua versione su Totti, Iovino e le trattative. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_243_317_v1"
+            ]
+          },
+          {
+            "id": "capitolo-02",
+            "kind": "narration",
+            "topic": "Il sospetto sull'anello da 300.000 euro",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «Il sospetto sull'anello da 300.000 euro»: l'anello, il suo valore e i sospetti che lo circondano, senza trasformarli in prove. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_706_776_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-02",
+            "kind": "clip",
+            "topic": "La clip ricostruisce il sospetto su un anello da 300.000 euro e sul suo ruolo nella vicenda.",
+            "clip_ids": [
+              "yt_iRLn4csjNPM_706_776_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 70000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-02",
+            "kind": "narration",
+            "topic": "Il sospetto sull'anello da 300.000 euro",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip ricostruisce il sospetto su un anello da 300.000 euro e sul suo ruolo nella vicenda. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_706_776_v1"
+            ]
+          },
+          {
+            "id": "capitolo-03",
+            "kind": "narration",
+            "topic": "L'accusa di subornazione di testimone",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «L'accusa di subornazione di testimone»: l'accusa di subornazione, chi la formula e perché è centrale nel confronto legale. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_428_492_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-03",
+            "kind": "clip",
+            "topic": "La clip ricostruisce l'accusa giuridica di subornazione di testimone.",
+            "clip_ids": [
+              "yt_iRLn4csjNPM_428_492_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 64000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-03",
+            "kind": "narration",
+            "topic": "L'accusa di subornazione di testimone",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip ricostruisce l'accusa giuridica di subornazione di testimone. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_428_492_v1"
+            ]
+          },
+          {
+            "id": "capitolo-04",
+            "kind": "narration",
+            "topic": "Il potere silenzioso di Noemi Bocchi",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «Il potere silenzioso di Noemi Bocchi»: il ruolo di Noemi Bocchi nel racconto pubblico, senza dettagli privati. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_492_590_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-04",
+            "kind": "clip",
+            "topic": "La clip racconta il ruolo discreto di Noemi Bocchi e il potere silenzioso che le viene attribuito.",
+            "clip_ids": [
+              "yt_iRLn4csjNPM_492_590_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 98000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-04",
+            "kind": "narration",
+            "topic": "Il potere silenzioso di Noemi Bocchi",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip racconta il ruolo discreto di Noemi Bocchi e il potere silenzioso che le viene attribuito. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_492_590_v1"
+            ]
+          },
+          {
+            "id": "capitolo-05",
+            "kind": "narration",
+            "topic": "L'appello finale di Corona a Ilary",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «L'appello finale di Corona a Ilary»: l'appello finale di Corona e il tono con cui si rivolge a Ilary. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_776_881_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-05",
+            "kind": "clip",
+            "topic": "Corona chiude con un appello diretto a Ilary Blasi.",
+            "clip_ids": [
+              "yt_iRLn4csjNPM_776_881_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 105000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-05",
+            "kind": "narration",
+            "topic": "L'appello finale di Corona a Ilary",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: Corona chiude con un appello diretto a Ilary Blasi. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_776_881_v1"
+            ]
+          },
+          {
+            "id": "capitolo-06",
+            "kind": "narration",
+            "topic": "Il presunto patto tra Totti e Iovino",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «Il presunto patto tra Totti e Iovino»: il presunto accordo e le ragioni per cui resta una ricostruzione. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_317_367_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-06",
+            "kind": "clip",
+            "topic": "La clip parla di un presunto patto tra Totti e Iovino.",
+            "clip_ids": [
+              "yt_iRLn4csjNPM_317_367_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 50000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-06",
+            "kind": "narration",
+            "topic": "Il presunto patto tra Totti e Iovino",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip parla di un presunto patto tra Totti e Iovino. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_317_367_v1"
+            ]
+          },
+          {
+            "id": "capitolo-07",
+            "kind": "narration",
+            "topic": "L'intervista di Iovino al Messaggero",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «L'intervista di Iovino al Messaggero»: l'intervista di Iovino e le dichiarazioni che la accompagnano. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_208_255_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-07",
+            "kind": "clip",
+            "topic": "Cristiano Iovino racconta la sua versione in un'intervista al Messaggero.",
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_208_255_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 47000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-07",
+            "kind": "narration",
+            "topic": "L'intervista di Iovino al Messaggero",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: Cristiano Iovino racconta la sua versione in un'intervista al Messaggero. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_208_255_v1"
+            ]
+          },
+          {
+            "id": "capitolo-08",
+            "kind": "narration",
+            "topic": "Lo scoop di Dillinger News su Iovino",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «Lo scoop di Dillinger News su Iovino»: lo scoop, la fonte e il confine tra notizia e versione di parte. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_303_358_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-08",
+            "kind": "clip",
+            "topic": "Dillinger News pubblica uno scoop su Iovino e sul suo ruolo nella vicenda.",
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_303_358_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-08",
+            "kind": "narration",
+            "topic": "Lo scoop di Dillinger News su Iovino",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: Dillinger News pubblica uno scoop su Iovino e sul suo ruolo nella vicenda. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_303_358_v1"
+            ]
+          },
+          {
+            "id": "capitolo-09",
+            "kind": "narration",
+            "topic": "La ricostruzione dello stesso schema",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «La ricostruzione dello stesso schema»: la ripetizione dello schema e il modo in cui viene raccontata. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_168_210_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-09",
+            "kind": "clip",
+            "topic": "La clip ricostruisce lo stesso schema applicato a un'altra persona.",
+            "clip_ids": [
+              "yt_kjV3iAPKTik_168_210_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 42000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-09",
+            "kind": "narration",
+            "topic": "La ricostruzione dello stesso schema",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip ricostruisce lo stesso schema applicato a un'altra persona. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_168_210_v1"
+            ]
+          },
+          {
+            "id": "capitolo-10",
+            "kind": "narration",
+            "topic": "La sostituzione e le presunte nuove scappatelle",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «La sostituzione e le presunte nuove scappatelle»: la sostituzione e le voci su nuove frequentazioni, senza dettagli intimi. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_253_307_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-10",
+            "kind": "clip",
+            "topic": "La clip parla della sostituzione di Ilary con Noemi e di presunte nuove scappatelle.",
+            "clip_ids": [
+              "yt_kjV3iAPKTik_253_307_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-10",
+            "kind": "narration",
+            "topic": "La sostituzione e le presunte nuove scappatelle",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip parla della sostituzione di Ilary con Noemi e di presunte nuove scappatelle. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_253_307_v1"
+            ]
+          },
+          {
+            "id": "capitolo-11",
+            "kind": "narration",
+            "topic": "Le foto in albergo",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «Le foto in albergo»: le foto, il loro contesto e la programmazione giornalistica. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_307_383_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-11",
+            "kind": "clip",
+            "topic": "La clip ricostruisce lo scoop delle foto scattate in albergo.",
+            "clip_ids": [
+              "yt_kjV3iAPKTik_307_383_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 75010,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-11",
+            "kind": "narration",
+            "topic": "Le foto in albergo",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip ricostruisce lo scoop delle foto scattate in albergo. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_307_383_v1"
+            ]
+          },
+          {
+            "id": "capitolo-12",
+            "kind": "narration",
+            "topic": "La testimonianza di Iovino",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «La testimonianza di Iovino»: la testimonianza di Iovino e le accuse che la circondano. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_vt23utCfewY_0_52_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-12",
+            "kind": "clip",
+            "topic": "Iovino parla della sua testimonianza e dell'accusa che la accompagna.",
+            "clip_ids": [
+              "yt_vt23utCfewY_0_52_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-12",
+            "kind": "narration",
+            "topic": "La testimonianza di Iovino",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: Iovino parla della sua testimonianza e dell'accusa che la accompagna. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_vt23utCfewY_0_52_v1"
+            ]
+          },
+          {
+            "id": "capitolo-13",
+            "kind": "narration",
+            "topic": "La regia di Noemi Bocchi",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «La regia di Noemi Bocchi»: la regia attribuita a Noemi e le voci che la sostengono. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_vt23utCfewY_52_101_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-13",
+            "kind": "clip",
+            "topic": "La clip parla della regia attribuita a Noemi Bocchi e delle voci confermate.",
+            "clip_ids": [
+              "yt_vt23utCfewY_52_101_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-13",
+            "kind": "narration",
+            "topic": "La regia di Noemi Bocchi",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip parla della regia attribuita a Noemi Bocchi e delle voci confermate. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_vt23utCfewY_52_101_v1"
+            ]
+          },
+          {
+            "id": "capitolo-14",
+            "kind": "narration",
+            "topic": "La retrodatazione al 2020",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «La retrodatazione al 2020»: la retrodatazione e il peso che avrebbe sulla ricostruzione. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_vt23utCfewY_101_146_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-14",
+            "kind": "clip",
+            "topic": "La clip ricostruisce la retrodatazione della relazione al 2020.",
+            "clip_ids": [
+              "yt_vt23utCfewY_101_146_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-14",
+            "kind": "narration",
+            "topic": "La retrodatazione al 2020",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip ricostruisce la retrodatazione della relazione al 2020. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_vt23utCfewY_101_146_v1"
+            ]
+          },
+          {
+            "id": "capitolo-15",
+            "kind": "narration",
+            "topic": "Le foto di Totti in albergo",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «Le foto di Totti in albergo»: le foto e il racconto pubblico che ne è nato. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2496_2556_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-15",
+            "kind": "clip",
+            "topic": "La clip torna sulle foto di Totti in albergo e sul racconto che ne è seguito.",
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2496_2556_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-15",
+            "kind": "narration",
+            "topic": "Le foto di Totti in albergo",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip torna sulle foto di Totti in albergo e sul racconto che ne è seguito. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2496_2556_v1"
+            ]
+          },
+          {
+            "id": "capitolo-16",
+            "kind": "narration",
+            "topic": "Come Totti ha sostituito Ilary con Noemi",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «Come Totti ha sostituito Ilary con Noemi»: la ricostruzione della sostituzione, attribuita a Corona. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2341_2400_v1"
+            ]
+          },
+          {
+            "id": "clip-corpo-16",
+            "kind": "clip",
+            "topic": "La clip ricostruisce come, secondo Corona, Totti avrebbe sostituito Ilary con Noemi.",
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2341_2400_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "descrizione-corpo-16",
+            "kind": "narration",
+            "topic": "Come Totti ha sostituito Ilary con Noemi",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip ricostruisce come, secondo Corona, Totti avrebbe sostituito Ilary con Noemi. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2341_2400_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-01",
+            "kind": "narration",
+            "topic": "Cosa resta di una storia pubblica",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su cosa resta di una storia diventata pubblica, tra memoria sportiva, televisione e cronaca rosa. Tono chill, nessun giudizio sulle persone.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_0_56_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-02",
+            "kind": "narration",
+            "topic": "Il confine tra racconto e vita",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul confine tra racconto mediatico e vita privata: quando la cronaca diventa personaggio. Ricorda che ogni versione appartiene a chi la racconta.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2205_2265_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-03",
+            "kind": "narration",
+            "topic": "Le accuse e il diritto di replica",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano: le accuse circolate sui media restano dichiarazioni di parte finché non sono accertate, e ogni persona ha diritto di replica. Nessun nome nuovo, nessuna sentenza.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_64_127_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-04",
+            "kind": "narration",
+            "topic": "Due professionisti, due carriere",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul valore delle due carriere: il calcio di Totti a Roma e la televisione di Ilary, due mestieri lunghi vissuti in pubblico. Nessun paragone tra le persone.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_127_218_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-05",
+            "kind": "narration",
+            "topic": "I figli e la riservatezza",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sull'importanza della riservatezza dei figli: ciò che è pubblico riguarda gli adulti, non i minori. Nessun nome, nessun dettaglio. Tono delicato.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_134_189_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-06",
+            "kind": "narration",
+            "topic": "Il tempo e la memoria",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul tempo che separa una storia dalla sua memoria: ciò che resta dopo che i riflettori si spengono. Tono calmo, nessun rimpianto attribuito.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_255_303_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-07",
+            "kind": "narration",
+            "topic": "Raccontare senza ferire",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su come si racconta una vicenda pubblica senza ferire le persone coinvolte: nomi solo quando servono, fatti solo se accertati, rispetto per chi non parla.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_FSKwKkziBhk_155_215_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-08",
+            "kind": "narration",
+            "topic": "Le parole pubbliche e quelle private",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sulla differenza tra ciò che si dice in pubblico e ciò che appartiene alla vita privata, e sul diritto di non raccontare tutto. Tono rispettoso.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_110_168_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-09",
+            "kind": "narration",
+            "topic": "La città che non dimentica",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su Roma e il capitano: una città che riconosce una carriera intera e la porta con sé come memoria condivisa. Nessun episodio specifico, tono affettuoso.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_243_317_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-10",
+            "kind": "narration",
+            "topic": "La televisione come specchio",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su cosa mostra la televisione quando racconta una storia privata: un riflesso parziale, scelto da chi monta. Tono riflessivo, nessun giudizio.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_706_776_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-11",
+            "kind": "narration",
+            "topic": "Il costo della notorietà",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su cosa comporta la notorietà: ogni gesto diventa pubblico e ogni silenzio viene interpretato. Descrivi il meccanismo in generale, senza attribuire sentimenti.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_428_492_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-12",
+            "kind": "narration",
+            "topic": "Le amicizie e i silenzi",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul valore delle amicizie discrete e dei silenzi in una vicenda pubblica: chi resta vicino senza parlare. Nessun nome, nessun episodio.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_492_590_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-13",
+            "kind": "narration",
+            "topic": "Il calcio che resta",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul calcio come memoria collettiva: una carriera lunga diventa un pezzo di storia condivisa da chi ha visto quelle partite. Nessun dato, tono calmo.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_776_881_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-14",
+            "kind": "narration",
+            "topic": "Le seconde possibilità",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su ciò che due persone separate possono ancora costruire, senza previsioni e senza gossip: solo la possibilità di nuovi percorsi. Tono positivo e sobrio.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_iRLn4csjNPM_317_367_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-15",
+            "kind": "narration",
+            "topic": "Il rispetto come metodo",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul rispetto come metodo di racconto: dare a ogni versione lo stesso spazio, non trasformare un'ipotesi in certezza, lasciare la parola a chi la vuole usare.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_208_255_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-16",
+            "kind": "narration",
+            "topic": "La nostalgia e il presente",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sulla nostalgia delle cose viste insieme e sul presente che continua: il ricordo non cancella ciò che è successo dopo. Tono pacato.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_2pj0Qx8wgHA_303_358_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-17",
+            "kind": "narration",
+            "topic": "Uno sguardo al futuro",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su ciò che resta da raccontare: nuove carriere, nuovi progetti, una memoria che continua a cambiare forma. Nessuna previsione, nessun gossip.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_168_210_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-18",
+            "kind": "narration",
+            "topic": "Il processo e i tempi della giustizia",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sui tempi della giustizia rispetto ai tempi del racconto televisivo: le sentenze arrivano dopo, le versioni circolano prima. Tono neutro, nessun caso specifico.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_253_307_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-19",
+            "kind": "narration",
+            "topic": "Le immagini che restano",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sulle immagini che restano di una carriera e di una storia: un gesto, una maglia, una dichiarazione. Descrivi la memoria visiva senza aggiungere episodi.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_kjV3iAPKTik_307_383_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-20",
+            "kind": "narration",
+            "topic": "La versione dell'altro",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sull'importanza di ascoltare la versione dell'altro prima di formarsi un'idea: due racconti possono essere entrambi sinceri e non coincidere. Tono pacato.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_vt23utCfewY_0_52_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-21",
+            "kind": "narration",
+            "topic": "Il silenzio dei figli",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sul diritto dei figli a restare fuori dalla storia pubblica: nessun nome, nessun dettaglio, nessuna aspettativa. Tono delicato e sobrio.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_vt23utCfewY_52_101_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-22",
+            "kind": "narration",
+            "topic": "La memoria dei tifosi",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano su cosa significa, per un tifoso, ricordare una carriera intera: non solo i trofei, ma le domeniche e le voci allo stadio. Tono affettuoso, nessun dato.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_vt23utCfewY_101_146_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-23",
+            "kind": "narration",
+            "topic": "La fatica di separarsi in pubblico",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sulla fatica di una separazione vissuta davanti a tutti: la vita che cambia mentre le telecamere restano accese. Nessun dettaglio privato, tono rispettoso.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2496_2556_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale-24",
+            "kind": "narration",
+            "topic": "Chiusura: nessun verdetto",
+            "source_text": "Scrivi un paragrafo di circa 80 parole in italiano che chiuda il video: una storia raccontata con rispetto, senza verdetti, lasciando allo spettatore la libertà di farsi un'idea. Ultima frase breve e pacata, adatta a un'uscita in dissolvenza.",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_EElc6S7wJZE_2341_2400_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0.02,
+          0.02,
+          0.04,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "totti-ilary-20261209-glitch-r9",
+          "render_concurrency": 3,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 30,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#5B2BD9",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 6,
+                "offset_x": 0,
+                "offset_y": 3
+              }
+            }
+          },
+          "foreground_scale_percent": 72,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#9B8CD8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.07
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.22,
+              "seed": 7
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": false,
+        "background_music": [
+          {
+            "asset_id": "bgm4",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -26,
+            "fade_in_ms": 1200,
+            "fade_out_ms": 2000,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 150,
+            "duck_release_ms": 600
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ],
+  "preset": "custom",
+  "version": 3
+}

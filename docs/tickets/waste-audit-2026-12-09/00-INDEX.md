@@ -37,6 +37,7 @@ più o che aveva una premessa falsa.
 | 13 | Complessità ciclomatica, wrapper e codice morto | [13](13-complexity-and-dead-code.md) | APERTO | richiede baseline `dupl`/`cyclo` aggiornata |
 | 14 | Deriva dell'audit: affermazioni non più vere | [14](14-deriva-audit-head-vs-worktree.md) | **FATTO** (documentale) | matrice al §2, con comandi di verifica |
 | 15 | Lavoro dell'audit non committato (due repository) | [15](15-lavoro-non-committato.md) | **CHIUSO** (`7d149d33c`, `cf565186`, `5ffea28b9`) | entrambi i fix e i documenti sono in HEAD |
+| 16 | Deriva deadcode 226 vs 211: inventario e sweep | [16](16-deadcode-deriva-226-vs-211.md) | APERTO — 15 funzioni nuove attribuite, piano di sweep pronto | misura 2026-12-09 su `8decb87ba`: `226 > 211`; 13 cancellazioni + 2 cablaggi → 211 |
 
 ---
 
@@ -85,6 +86,7 @@ e 10 sono stati corretti di conseguenza.
 | Nessun resolver SQLite di identità | ticket 09 §0.2 | **APERTO fino a P2-9** (deadline 2026-12-31) |
 | Il polling non moltiplica le richieste a stato invariato | test ticket 10 | **PASS** (backoff già presente) |
 | Il polling non ricostruisce documenti pesanti | endpoint compatto | APERTO |
+| Il gate deadcode è verde e attribuibile per simbolo | `make verify-deadcode` + baseline di `deadcode-baseline.txt` | APERTO (ticket 16) |
 
 ---
 
@@ -221,14 +223,17 @@ che una non è attiva, si riapre **quella** con l'evidenza, non tutte.
    questa directory è nel commit `5ffea28b9`.
 2. **Fatto** — ticket 04: la lane si decide prima di produrre byte
    (`0d21c73cf`). Resta una run reale per il contatore.
-3. **Ticket 03** — la demolizione con il guadagno maggiore: elimina processi,
+3. **Ticket 16** — il gate deadcode è rosso (226 > 211) e il sweep è locale,
+   senza dipendenze: 13 cancellazioni e 2 cablaggi, poi la baseline per
+   simbolo. Va prima delle demolizioni perché sblocca un gate fail-closed.
+4. **Ticket 03** — la demolizione con il guadagno maggiore: elimina processi,
    byte, upload e cache. Prima la certificazione Master+worker (Fase A).
-4. **Ticket 08** — il ritiro V2 è l'unico intervento che riduce codice senza
+5. **Ticket 08** — il ritiro V2 è l'unico intervento che riduce codice senza
    toccare il percorso caldo.
-5. **Ticket 05** — richiede il servizio Objectstore; la Fase D (concorrenza
+6. **Ticket 05** — richiede il servizio Objectstore; la Fase D (concorrenza
    limitata) è l'unica parte eseguibile qui.
-6. **Ticket 10** — solo endpoint compatto; il backoff non va cambiato senza
+7. **Ticket 10** — solo endpoint compatto; il backoff non va cambiato senza
    una misura che giustifichi un `poll_lag` maggiore.
-7. **Ticket 11, 12** — richiedono host di produzione/GPU.
-8. **Ticket 13** — dopo le demolizioni, non prima: altrimenti si rifattorizza
+8. **Ticket 11, 12** — richiedono host di produzione/GPU.
+9. **Ticket 13** — dopo le demolizioni, non prima: altrimenti si rifattorizza
    codice destinato a sparire.

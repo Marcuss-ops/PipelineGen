@@ -14,10 +14,12 @@ ALLOW_SERVER_REVISION="${VELOX_ALLOW_SERVER_REVISION:-0}"
 if (( $# > 0 )); then
   filtered_args=()
   for arg in "$@"; do
-    case "$arg" in
-      --allow-server-revision|--allow-commit-drift) ALLOW_SERVER_REVISION=1 ;;
-      *) filtered_args+=("$arg") ;;
-    esac
+    		case "$arg" in
+		  --allow-server-revision|--allow-commit-drift) ALLOW_SERVER_REVISION=1 ;;
+		  --await-delivery) AWAIT_DELIVERY=1 ;;
+		  --no-await-delivery) AWAIT_DELIVERY=0 ;;
+		  *) filtered_args+=("$arg") ;;
+		esac
   done
   set -- ${filtered_args[@]+"${filtered_args[@]}"}
 fi
@@ -30,6 +32,10 @@ IDEMPOTENCY_KEY="${3:-$(basename "$PAYLOAD" .json)-$(date -u +%Y%m%dT%H%M%SZ)}"
 TIMEOUT_SECONDS="${4:-3600}"
 INTERVAL_SECONDS="${VELOX_POLL_INTERVAL_SECONDS:-3}"
 WAIT_DRIVE_PUBLISHED="${VELOX_WAIT_DRIVE_PUBLISHED:-0}"
+# Extraction jobs expose result.delivery (ticket 21). When present, a
+# SUCCEEDED status is not the terminal boundary until terminal=true. Script
+# jobs have no delivery block, so the default is inert for them.
+AWAIT_DELIVERY="${VELOX_AWAIT_DELIVERY:-1}"
 # The same floor the artifact staging layer enforces (2 GiB): submitting a run
 # that cannot stage its own output only burns a worker and ends in
 # `ErrDiskSpaceLow` after the render. Keep the two numbers aligned.
@@ -59,6 +65,7 @@ AUTH_BIN="${VELOX_AUTH_BIN:-$ROOT/scripts/with-velox-auth}"
 [[ "$MIN_FREE_PERCENT" =~ ^[0-9]+$ ]] && (( MIN_FREE_PERCENT <= 100 )) || { echo "VELOX_MIN_FREE_PERCENT non valido: $MIN_FREE_PERCENT" >&2; exit 2; }
 [[ "$REQUIRED_STAGING_BYTES" =~ ^[0-9]+$ ]] || { echo "VELOX_REQUIRED_STAGING_BYTES non valido: $REQUIRED_STAGING_BYTES" >&2; exit 2; }
 [[ "$WAIT_DRIVE_PUBLISHED" == "0" || "$WAIT_DRIVE_PUBLISHED" == "1" ]] || { echo "VELOX_WAIT_DRIVE_PUBLISHED deve essere 0 o 1" >&2; exit 2; }
+[[ "$AWAIT_DELIVERY" == "0" || "$AWAIT_DELIVERY" == "1" ]] || { echo "VELOX_AWAIT_DELIVERY deve essere 0 o 1" >&2; exit 2; }
 
 # drift_is_documentation_only reports whether the running revision is an
 # ancestor of the checkout and the only paths between the two are docs, job
@@ -241,6 +248,7 @@ run_submit_or_preflight() {
   polling_unavailable=0
   waiting_for_children_reported=0
   waiting_for_drive_reported=0
+  waiting_for_delivery_reported=0
   while (( $(date +%s) < deadline )); do
     # POLLING_UNAVAILABLE is an observation of the transport, not a verdict on
     # the remote job. A long render can outlive a transient master/network
@@ -280,6 +288,22 @@ run_submit_or_preflight() {
             "{job_id: \$job_id, status, parent_state: .result.parent_state, total_items: .result.total_items, succeeded_count: .result.succeeded_count, failed_count: .result.failed_count, child_job_ids: .result.child_job_ids, stage_progress: .result.stage_progress}"
           exit 1
         fi
+        if [[ "$AWAIT_DELIVERY" == "1" ]]; then
+          delivery_terminal=$(printf "%s" "$body" | jq -r ".result.delivery.terminal // .delivery.terminal // empty")
+          if [[ "$delivery_terminal" == "false" ]]; then
+            if (( waiting_for_delivery_reported == 0 )); then
+              printf "job %s SUCCEEDED but delivery is still pending; waiting for Drive+index\\n" "$job_id" >&2
+              waiting_for_delivery_reported=1
+            fi
+            sleep "$6"
+            continue
+          fi
+          delivery_failed=$(printf "%s" "$body" | jq -r "((.result.delivery.drive.failed // 0) + (.result.delivery.index.failed // 0))")
+          if [[ "$delivery_failed" =~ ^[0-9]+$ ]] && (( delivery_failed > 0 )); then
+            printf "%s\\n" "$body" | jq --arg job_id "$job_id" "{job_id: \$job_id, status, delivery: (.result.delivery // .delivery), failure_class: \"delivery_failed\"}"
+            exit 1
+          fi
+        fi
         drive_publication=$(printf "%s" "$body" | jq -r ".drive_publication // \"\"")
         if [[ "$7" == "1" && "$drive_publication" != "published" ]]; then
           if (( waiting_for_drive_reported == 0 )); then
@@ -299,7 +323,8 @@ run_submit_or_preflight() {
             expected: (.result.result.render_metrics.expected // null),
             successful: (.result.result.render_metrics.successful // null),
             failed: (.result.result.render_metrics.failed // null),
-            localized_renders: (.result.result.localized_renders | length // 0)}"
+            localized_renders: (.result.result.localized_renders | length // 0),
+            delivery: (.result.delivery // .delivery // null)}"
         print_timing "$body"
         exit 0
         ;;

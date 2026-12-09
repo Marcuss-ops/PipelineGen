@@ -99,11 +99,25 @@ func (h *YouTubeClipHandler) GetTranscript(c *gin.Context) {
 		bundle, err = h.transcript.FetchSegmentSubtitles(c.Request.Context(), videoID, startSec, endSec)
 	}
 	if err != nil {
-		apiutil.InternalError(c, err)
+		// An acquisition failure is not "no captions": surface it with a
+		// typed reason so the operator knows whether to refresh cookies or
+		// retry (ticket 19).
+		status, reason, retryable := classifyTranscriptError(err)
+		msg := err.Error()
+		if len(msg) > 500 {
+			msg = msg[:500]
+		}
+		c.JSON(status, gin.H{
+			"ok":        false,
+			"error":     msg,
+			"reason":    reason,
+			"retryable": retryable,
+			"video_id":  videoID,
+		})
 		return
 	}
 	if bundle == nil || bundle.IsEmpty() {
-		h.transcriptNotFound(c, videoURL, language)
+		h.transcriptNotFound(c, videoID, videoURL, language)
 		return
 	}
 
@@ -114,12 +128,12 @@ func (h *YouTubeClipHandler) GetTranscript(c *gin.Context) {
 // which subtitle languages the video actually has, instead of the old generic
 // "no captions on the configured languages" that pushed the caller into
 // workarounds (ticket 16, P2-8).
-func (h *YouTubeClipHandler) transcriptNotFound(c *gin.Context, videoURL, requestedLanguage string) {
+func (h *YouTubeClipHandler) transcriptNotFound(c *gin.Context, videoID, videoURL, requestedLanguage string) {
 	reason := "no_captions_on_video"
 	if requestedLanguage != "" {
 		reason = "requested_language_missing"
 	}
-	body := gin.H{"ok": false, "error": "no transcript available for this video"}
+	body := gin.H{"ok": false, "error": "no transcript available for this video", "video_id": videoID}
 	if lister, ok := h.transcript.(subtitleLanguageLister); ok {
 		if langs := lister.AvailableSubtitleLanguages(c.Request.Context(), videoURL); len(langs) > 0 {
 			body["available_subtitle_languages"] = langs
@@ -135,6 +149,21 @@ func (h *YouTubeClipHandler) transcriptNotFound(c *gin.Context, videoURL, reques
 	}
 	body["reason"] = reason
 	c.JSON(http.StatusNotFound, body)
+}
+
+// classifyTranscriptError maps the acquisition failure to an actionable HTTP
+// status. Auth/bot-check is 503 (operator action: refresh cookies), every
+// other acquisition failure is 502 (transient/retryable). A 404 is reserved
+// for a real absence of captions.
+func classifyTranscriptError(err error) (status int, reason string, retryable bool) {
+	low := strings.ToLower(err.Error())
+	if strings.Contains(low, "sign in to confirm") ||
+		strings.Contains(low, "not a bot") ||
+		strings.Contains(low, "auth required") ||
+		strings.Contains(low, "n challenge") {
+		return http.StatusServiceUnavailable, "auth_required", false
+	}
+	return http.StatusBadGateway, "acquisition_failed", true
 }
 
 // getAssetTranscript is the non-YouTube path: it never pretends a non-YouTube

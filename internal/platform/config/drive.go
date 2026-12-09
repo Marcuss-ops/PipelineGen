@@ -51,6 +51,12 @@ type DriveConfig struct {
 	NormalClipsSourceFolder string `yaml:"normal_clips_source_folder" env:"VELOX_DRIVE_NORMAL_CLIPS_SOURCE" default:""`
 
 	ClipsRootFolder string `yaml:"clips_root_folder" env:"VELOX_DRIVE_CLIPS_ROOT" default:""`
+	// CanonicalClipsRootID is the ONE operator-facing Rap/Clips root (ticket
+	// 20). It is deliberately separate from ClipsRootFolder: the latter is
+	// the delivery namespace root and may be a parent of this one. Jobs and
+	// audits use this id to detect duplicate trees and reject destinations
+	// outside it.
+	CanonicalClipsRootID string `yaml:"canonical_clips_root_id" env:"VELOX_CLIPS_ROOT_ID" default:""`
 	// YouTubeSubtitlesRootFolder is the dedicated root for subtitle sidecars.
 	// Each source video gets a child folder below this root.
 	YouTubeSubtitlesRootFolder string `yaml:"youtube_subtitles_root_folder" env:"VELOX_DRIVE_YOUTUBE_SUBTITLES_ROOT" default:""`

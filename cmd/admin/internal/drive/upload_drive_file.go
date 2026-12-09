@@ -2,8 +2,6 @@ package drive
 
 import (
 	"context"
-	"crypto/md5"
-	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"flag"
@@ -16,6 +14,8 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cli"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
 	capdelivery "github.com/Marcuss-ops/PipelineGen/internal/capabilities/delivery"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/checksum"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 )
 
@@ -38,14 +38,14 @@ func identifyLocalFile(path string) (uploadIdentity, error) {
 	if err != nil {
 		return uploadIdentity{}, err
 	}
-	sha := sha256.New()
-	sum := md5.New()
-	if _, err := io.Copy(io.MultiWriter(sha, sum), f); err != nil {
+	sha := digest.NewSHA256()
+	md5hex, err := checksum.LegacyMD5Reader(io.TeeReader(f, sha))
+	if err != nil {
 		return uploadIdentity{}, err
 	}
 	return uploadIdentity{
 		SHA256: hex.EncodeToString(sha.Sum(nil)),
-		MD5:    hex.EncodeToString(sum.Sum(nil)),
+		MD5:    md5hex,
 		Size:   st.Size(),
 	}, nil
 }

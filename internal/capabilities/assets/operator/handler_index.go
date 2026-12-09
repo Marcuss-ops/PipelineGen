@@ -17,6 +17,9 @@
 package operator
 
 import (
+	"net/http"
+	"time"
+
 	apiutil "github.com/Marcuss-ops/PipelineGen/pkg/apiutil"
 	"github.com/gin-gonic/gin"
 )
@@ -28,11 +31,32 @@ func (h *Handler) registerIndexRoutes(rg *gin.RouterGroup) {
 	rg.GET("/index-health", h.handleIndexHealth)
 }
 
-// handleIndexHealth returns index health for the dashboard.
+// handleIndexHealth returns the REAL catalog counts from the PostgreSQL
+// inventory reader, not the retired SQLite store (ticket 23). The response
+// always names its backend and measurement time so an operator can tell
+// "empty catalog" from "unmeasured backend".
 func (h *Handler) handleIndexHealth(c *gin.Context) {
-	// Reuse existing diagnostics data
+	if h.readModel == nil {
+		apiutil.Error(c, http.StatusServiceUnavailable, "index health: PostgreSQL inventory reader not wired")
+		return
+	}
+	facets, err := h.readModel.Facets(c.Request.Context())
+	if err != nil {
+		apiutil.Error(c, http.StatusServiceUnavailable, "index health: "+err.Error())
+		return
+	}
+	byState := make(map[string]int64, len(facets.IndexStates))
+	var total int64
+	for _, group := range facets.IndexStates {
+		byState[group.Code] = group.Count
+		total += group.Count
+	}
 	apiutil.OK(c, gin.H{
-		"ok":       true,
-		"degraded": false,
+		"ok":          true,
+		"backend":     "postgres",
+		"catalog":     gin.H{"total": total, "by_index_state": byState},
+		"index":       gin.H{"ok": true, "degraded": false},
+		"degraded":    false,
+		"measured_at": time.Now().UTC().Format(time.RFC3339),
 	})
 }

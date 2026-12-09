@@ -361,7 +361,8 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 				// Chains lower one layer per segment, so the entrance/exit
 				// windows belong on each segment rather than on the container
 				// item the renderer never draws directly.
-				if capabilityoverlay.ApplyOverlayTransitionWindows(&segment.MotionParams, transitions) {
+				if updated, changedWindow := capabilityoverlay.ApplyOverlayTransitionWindows(segment.MotionParams, transitions); changedWindow {
+					segment.MotionParams = updated
 					changed = true
 				}
 				// Chains carry no item-level asset refs (each photo lives in its

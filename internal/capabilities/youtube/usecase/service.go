@@ -92,6 +92,15 @@ type ServiceAssetDeps struct {
 	AssetDestResolver asset.Resolver
 	LifecycleService  *lifecycle.Service
 	MediaProcessor    detail.MediaProcessor
+	// AssetReader is the PostgreSQL media-SSOT read port used by the
+	// delivery barrier (ticket 21). Nil means the barrier cannot verify
+	// delivery and must not claim terminal success.
+	AssetReader AssetDetailsReader
+}
+
+// AssetDetailsReader is the narrow read contract for the delivery barrier.
+type AssetDetailsReader interface {
+	Get(ctx context.Context, id string) (*asset.Details, error)
 }
 
 // ServiceVideoDeps is the video-pipeline cluster: the
@@ -150,6 +159,7 @@ type Service struct {
 	lifecycleService  *lifecycle.Service
 	assetDestResolver asset.Resolver
 	assetRepo         AssetWriter
+	assetReader       AssetDetailsReader
 
 	// Capability services (PR5 — June 2026; P0.3: MetadataService retired).
 	cache      youtubeports.CachePort
@@ -214,6 +224,7 @@ func NewServiceFromSubBundles(
 		lifecycleService:  asset.LifecycleService,
 		assetDestResolver: asset.AssetDestResolver,
 		assetRepo:         asset.AssetRepo,
+		assetReader:       asset.AssetReader,
 
 		searchRunner:    adapter.SearchRunner,
 		subtitleFetcher: adapter.SubtitleFetcher,

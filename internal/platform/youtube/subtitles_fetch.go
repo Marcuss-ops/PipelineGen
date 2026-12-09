@@ -119,13 +119,19 @@ func (a *SubtitleFetcherAdapter) fetchVTTPath(ctx context.Context, videoURL, lan
 	)
 	args = append(args, videoURL)
 	args = append(args, "-o", filepath.Join(a.cacheDir, "%(id)s.%(ext)s"))
-	// best-effort: no error if yt-dlp can't fetch subs.
-	_, _, _ = a.runner.Run(ctx, a.ytdlpPath, args)
+	_, stderr, runErr := a.runner.Run(ctx, a.ytdlpPath, args)
 	if cachedPath, ok := a.resolveConfiguredVTTIn(id, langs); ok {
 		return fetchedSubtitle{Path: cachedPath, Language: vttLanguageToken(id, cachedPath)}, nil
 	}
 	if cachedPath, lang, ok := a.resolveCachedVTT(id); ok {
 		return fetchedSubtitle{Path: cachedPath, Language: lang}, nil
+	}
+	// A non-zero yt-dlp run with no VTT is NOT the same as "no captions":
+	// bot-check, expired cookies and n-challenge failures used to be dropped
+	// here and surfaced as a 404 "no captions" (ticket 19). Preserve the
+	// acquisition error; keep the genuine no-subtitles exit silent.
+	if fail := subtitleRunFailure(runErr, stderr); fail != nil {
+		return fetchedSubtitle{}, fail
 	}
 
 	// Second attempt: AUTO captions only, bounded. One run, at most 10
@@ -142,11 +148,38 @@ func (a *SubtitleFetcherAdapter) fetchVTTPath(ctx context.Context, videoURL, lan
 	)
 	autoArgs = append(autoArgs, videoURL)
 	autoArgs = append(autoArgs, "-o", filepath.Join(a.cacheDir, "%(id)s.%(ext)s"))
-	_, _, _ = a.runner.Run(ctx, a.ytdlpPath, autoArgs)
+	_, autoStderr, autoErr := a.runner.Run(ctx, a.ytdlpPath, autoArgs)
 	if path, lang, ok := a.resolveCachedVTT(id); ok {
 		return fetchedSubtitle{Path: path, Language: lang, AutoCaption: true}, nil
 	}
+	if fail := subtitleRunFailure(autoErr, autoStderr); fail != nil {
+		return fetchedSubtitle{}, fail
+	}
 	return fetchedSubtitle{}, nil
+}
+
+// subtitleRunFailure converts a yt-dlp subtitle run into the canonical
+// outcome: nil when the tool genuinely found no subtitles, a typed error
+// otherwise. The stderr tail is preserved (truncated) so the transcript
+// handler can classify auth_required vs acquisition_failed (ticket 19).
+func subtitleRunFailure(runErr error, stderr string) error {
+	low := strings.ToLower(stderr)
+	if strings.Contains(low, "has no subtitles") ||
+		strings.Contains(low, "no subtitles") ||
+		strings.Contains(low, "no automatic captions") {
+		return nil
+	}
+	if runErr == nil {
+		return nil
+	}
+	tail := strings.TrimSpace(stderr)
+	if len(tail) > 500 {
+		tail = tail[:500]
+	}
+	if tail == "" {
+		return fmt.Errorf("subtitles: yt-dlp failed: %w", runErr)
+	}
+	return fmt.Errorf("subtitles: yt-dlp failed: %w: %s", runErr, tail)
 }
 
 // splitLangs splits the configured BCP-47 CSV into trimmed, non-empty
@@ -281,7 +314,11 @@ func fetchLangPreference(requested, configured string) string {
 	}
 	for _, lang := range splitLangs(configured) {
 		if strings.EqualFold(lang, requested) {
-			return configured
+			// Explicit ?language= wins: put it first even when it is already
+			// part of the configured CSV. resolveConfiguredVTTIn also probes
+			// the `-orig` variant, so `en` finds `en-orig` without a second
+			// request (ticket 19).
+			return requested + "," + configured
 		}
 	}
 	if strings.TrimSpace(configured) == "" {
