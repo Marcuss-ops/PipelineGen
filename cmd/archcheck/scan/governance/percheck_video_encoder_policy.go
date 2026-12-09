@@ -73,6 +73,10 @@ var videoEncoderPolicyAllowPrefixes = []string{
 	// encoder/preset/CRF tuple that the assemblers and the fragment certifier
 	// share. It declares policy values; it does not build a command line.
 	"internal/kernel/media/canonical_video.go",
+	// The certified bitstream identity table: it names the encoder lane in an
+	// operator-facing Label next to the avcC hash. Declarative policy, not an
+	// FFmpeg command builder.
+	"internal/kernel/media/certified_video_identity.go",
 	"cmd/archcheck/scan",
 }
 
