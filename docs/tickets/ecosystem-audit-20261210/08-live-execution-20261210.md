@@ -99,7 +99,8 @@ dell'ordinal e il comportamento del runner.
 ## Cosa resta non certificato
 
 - **E2E 20 clip** dopo il deploy `1d0a19ff9`: non eseguito in questa sessione.
-- **Riconciliazione** dei 94 locator: audit fatto, modifiche al catalogo no.
+- **Riconciliazione** dei 94 locator: fatta il 2026-12-10 (90/94 risolti; 4
+  file Drive 404 lasciati intatti, dettagli nel ticket 01).
 - **Backfill PTS** dei 6.965 asset: elenco fatto, re-index no.
 - **Master 51 / Worker 57**: deploy non eseguito da qui (SSH non disponibile).
 - **`main` non contiene ancora il merge Codex**: il deploy vive nel branch

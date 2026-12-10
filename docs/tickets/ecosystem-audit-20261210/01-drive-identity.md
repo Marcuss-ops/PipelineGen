@@ -139,9 +139,9 @@ Con il deploy `1d0a19ff9` il consumer live:
 - sceglie la riga canonica nei 89 casi;
 - rifiuta esplicitamente i 5 senza canonica, invece di scegliere `assets[0]`.
 
-La riconciliazione dei 94 record resta da fare: per ognuno serve verificare i
-byte Drive correnti e marcare le righe legacy solo dopo il controllo delle
-referenze. La procedura è sopra.
+La riconciliazione dei 94 record è stata eseguita il 2026-12-10 (vedi
+"Esecuzione della riconciliazione"): 90 locator risolti, 4 file Drive
+inesistenti (404) lasciati intatti.
 
 ## Audit del catalogo (read-only, da eseguire sul DB live)
 
@@ -215,6 +215,49 @@ immutabili.
    lifecycle riporti un certificato nuovo.
 9. **Rollback**: ripristinare lo `lifecycle_state` precedente; nessuna riga è
    stata cancellata.
+
+## Esecuzione della riconciliazione (2026-12-10, 20:15–20:20 UTC)
+
+Comando aggiunto: `admin reconcile-drive-identities` (dry-run di default;
+`--apply` per la scrittura). Verifica i byte correnti con `GetFileMeta` +
+download e SHA-256, sceglie la riga che corrisponde (canonica first) e in una
+transazione per locator distacca le altre.
+
+Risultato:
+
+- 94 locator iniziali, ~925 MB verificati;
+- 90 risolti: 89 con canonica + `1eSz…` senza canonica, winner
+  `cliprender_3f9986…` (3.033.754 byte);
+- 101 righe legacy distaccate: `drive_file_id=''` + metadata
+  `superseded_drive_file_id`, `superseded_by_asset_id`, `superseded_at`,
+  `superseded_reason=drive_identity_reconciliation`;
+- lifecycle invariato (ACTIVE 9316, DELETED 13441, PUBLISHED 20921, STAGING 153);
+  nessuna riga cancellata;
+- verifica: 90/90 locator con esattamente 1 riga ancora bound, 0 winner
+  distaccati;
+- ambigui: 94 → 4.
+
+Non è stato usato `DELETED`: le righe legacy possono essere referenziate da job
+e artifact storici, e il lifecycle le nasconderebbe. Il distacco del locator
+mantiene l'asset indirizzabile per ID e conserva `drive_link` come provenienza.
+
+I 4 locator non risolvibili sono file Drive restituiti 404 (non cancellati dal
+catalogo):
+
+```text
+14XGJtS35yzt_hPZUGVDmjqNM2xWfyED3  2 record
+1RW4fgavpEVqd45FFz7K8o7aoKnyfofL_  3 record
+1V6FC8wRmEshsjXIwZwNrmK_uAmQiQHyo  3 record
+d58696…db76                       2 record
+```
+
+Sono lasciati intatti perché senza byte correnti non esiste un winner
+verificabile. Richiedono ripristino/ingest del file o una quarantena esplicita.
+
+Nota live: il Producer è stato riportato a `d6a65079d` dalla sessione
+concorrente, quindi il binario attivo non contiene ancora il fix consumer di
+`e3eed6f3c`; i 4 locator residui restano a rischio finché non viene
+ridistribuito.
 
 ## Criterio di chiusura
 

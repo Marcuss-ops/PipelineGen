@@ -108,6 +108,7 @@ var commandRegistry = map[string]commandHandler{
 	"performance-cold-warm":          maintenance.RunPerformanceColdWarmReport,
 	"performance-report":             maintenance.RunPerformanceReport,
 	"reachability-graph":             audit.RunReachabilityGraph,
+	"reconcile-drive-identities":     drive.RunReconcileDriveIdentities,
 	"reconcile-orphaned-runs":        maintenance.RunReconcileOrphanedRuns,
 	"register-editorial-assets":      withTimeout(maintenance.RunRegisterEditorialAssets, 2*time.Minute),
 	"remove-drive-folder-recursive":  drive.RunRemoveDriveFolderRecursive,
