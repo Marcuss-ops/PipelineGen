@@ -22,7 +22,7 @@ scritto, non nascosto.
 | 24 scheduler | `4509c8be` + `f52a42b5` | `DeliveryRunner` asincrono, cooldown, wake, certify→prefetch, executor versionati |
 | 25 Notifier | già in `HEAD` | notifier separato + broadcast |
 | 26 L2/staging | `a0c414e` | `PutReaderFile`, `PutStagedFile`, prescale 4-wide; finalizer 4-wide nel working tree (file misto, non committato) |
-| 27 BrainRust | `6b0409e` + `c1504f4` | sha2 in-process, hwaccel in tutte le capability video |
+| 27 BrainRust | `6b0409e` + `c1504f4` + `07caec1` | sha2 in-process, hwaccel in tutte le capability video; `07caec1` rende compilabile un checkout pulito (ticket 32) |
 | 28 trasferimenti | `4509c8be` + `a0c414e` | 3 ffmpeg paralleli, known SHA, immagini header-only, range 4-wide |
 | 29 longform | main (precedente) | cadenza 5 s |
 | 30 SigLIP | `0b4d53353` | 1152d su testo/immagine/batch |
@@ -43,6 +43,39 @@ scritto, non nascosto.
   di sistema; SigLIP nativo caricato e testato.
 - [x] `VELOX_FINAL_JOB_SPLIT_PREPARE=false` **lasciato**: è una guardia di
   correttezza, non un freno puro (vedi sotto).
+
+## Aggiornamento 19:25 UTC
+
+- **Producer live**: `e39122d62` (linea Codex), build 18:07Z, PID 1023059. Non
+  contiene i nostri commit. Il retry `job_1796926146287952447_0021e023` è
+  fallito alle 19:11 perché il Master ha chiuso il remote job
+  `job_9837d78746558c1a` come `CANCELLED` con errore vuoto, dopo che il Worker
+  57 aveva marcato `FAILED` l'asset `ef69d30a…` in `asset_preparation`
+  (`assets_ready=0`, `encode_ms=0`). Dettaglio completo nel ticket
+  [03 dell'incidente](../incident-2026-12-10/03-remote-final-job-cancelled-asset.md).
+- **Nuovo retry Codex**: `job_1796930241306232240_b41784ce` (`…-reindexed`,
+  `force_refresh=true`) creato alle 19:17:21, in `GENERATING_SCENE_TEXT` al
+  21%. Non riavviare il Producer finché è vivo.
+- **Merge unificato**: `integration/20261210` = `f7cdd82ac`, merge di
+  `e39122d62` (fix asset Codex) con `main` (`4279c7164`). Conflitto risolto
+  mantenendo il nostro messaggio diagnostico documentato. Build
+  `bin/pipelinegen` con `GitCommit=f7cdd82ac`, sha256
+  `3220388458eb19050e073f70648bf811e4ae919e968a262a5c520c38540ecef5`;
+  `go build ./...` e `TestPlanAssets` verdi.
+- **BrainRust**: `07caec1` committa i tre file `pipelinegen-muscles` che
+  mancavano (config/cut/encoder). Un checkout pulito di `c1504f4` **non**
+  compilava (5 errori); ora `cargo build --release -p pipelinegen-muscles`
+  riesce e 171 test lib passano. Binario pulito in
+  `/tmp/brainrust-deploy-clean/pipelinegen-muscles`, sha256
+  `fa1ac34d71662cc80039ffd3f731efc1000a2cf5ce7a957a19ba768023713de0`.
+  Vedi [32](32-brainrust-head-non-compila.md).
+- **RenderingGen**: binari nuovi costruiti da `a0c414e` ma **non installati**:
+  queue `19d9d080…`, worker `a0f6a2fa…` in
+  `/tmp/renderinggen-deploy-a0c414e/`. Il worker live (Dec 9) sta renderizzando
+  job cliprender; il riavvio va fatto a coda vuota.
+- **Master 51 / Worker 57**: SSH ancora `Permission denied (publickey,password)`.
+  Il Master risponde alle API con il token M2M del Producer, ma non è
+  deployabile da qui. Il Worker 57 è `host_57_129_132_133`, v1.4.61.
 
 ## Prossimi passi, in ordine
 
@@ -81,8 +114,9 @@ scritto, non nascosto.
 
 ### 4. Deploy BrainRust (27, 28)
 
-- [ ] `6b0409e` + `c1504f4`; build `pipelinegen-muscles`; sostituire il
-  binario usato dal runner.
+- [ ] `6b0409e` + `c1504f4` + `07caec1`; build da checkout pulito; sostituire
+  il binario usato dal runner quando `running_jobs=0` e nessun processo
+  `pipelinegen-muscles` è vivo. Procedura e rollback: [32](32-brainrust-head-non-compila.md).
 - [ ] Un job con normalize/trim/proxy: cercare `-hwaccel` nei comandi e
   verificare che **non** compaia `-hwaccel_output_format`.
 
@@ -129,6 +163,9 @@ scritto, non nascosto.
 **Conclusione onesta:** il codice di tutti i ticket raggiungibili è in `HEAD` e
 verificato; ciò che manca è la distribuzione sui tre host remoti e le misure
 live. I due residui di correttezza (`SPLIT_PREPARE`, `-ss`) sono deliberati e
-motivati, non dimenticati. Il Producer live non è il nostro `HEAD`: è il debug
-`6bbb83719` di una sessione Codex concorrente, quindi il rebuild mainline va
-coordinato, non sovrascritto alla cieca.
+motivati, non dimenticati. Il Producer live è `e39122d62` (linea Codex), non il
+nostro `main`: il merge unificato esiste in `integration/20261210`
+(`f7cdd82ac`) e va deployato quando il retry Codex `b41784ce` termina, non
+sovrascritto alla cieca. Il job Belén/Stefano non è chiuso: il conflitto di
+identità è superato, ma il Master ha cancellato il remote job per un asset
+fallito sul Worker 57 (ticket incidente 03).
