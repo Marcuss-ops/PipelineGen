@@ -33,21 +33,25 @@ e `TestPlanAssets` verdi.
 
 Live già applicato: `media-manifest.conf` disattivato, `chronon3d-b` con
 session reuse, embedding server con SigLIP nativo e `sentencepiece` di sistema.
-Il Producer live è la linea Codex `e39122d62` (build 18:07Z, PID 1023059):
-contiene i fix asset (`2ce20dc0b`, `7c8998e03`, `e39122d62`) ma **non** i nostri
-commit prestazionali. Il retry `job_1796926146287952447_0021e023` è stato
-dead-letterato alle 19:11 perché il Master ha chiuso il remote job
-`job_9837d78746558c1a` come `CANCELLED` con errore vuoto: il Worker 57 aveva
-marcato `FAILED` l'asset `ef69d30a…` in `asset_preparation` (`assets_ready=0`,
-`encode_ms=0`). Vedi [incidente 03](../incident-2026-12-10/03-remote-final-job-cancelled-asset.md).
-Un nuovo retry Codex `job_1796930241306232240_b41784ce` è in corso dal 19:17.
+Il Producer live è il merge `f7cdd82ac` (deploy 19:36Z, PID 1172288,
+sha256 `3220388458…`): `/ready` è `ready`, `running_jobs=0`. Sono stati
+installati anche RenderingGen `a0c414e` (queue+worker) e BrainRust
+`pipelinegen-muscles` da `07caec1` (`fa1ac34d…`), con backup dei binari
+precedenti. Resta il manifest BrainRust vecchio (`91da1ca2…`), quindi
+`make verify-rust-binary` è rosso finché non si ricostruisce il set completo.
+Il retry `job_1796926146287952447_0021e023` è stato dead-letterato alle 19:11;
+il successivo `job_1796930241306232240_b41784ce` è fallito alle 19:34 con un
+**secondo** remote job `job_5c5f58e00c4f4d49` `CANCELLED` e un asset diverso
+ancora `DOWNLOADING` (`assets_failed=0`). Non è un asset corrotto: la
+cancellazione avviene durante `asset_preparation` sul Worker 57. Vedi
+[incidente 03](../incident-2026-12-10/03-remote-final-job-cancelled-asset.md).
 
-Restano: deploy del Producer unificato (`f7cdd82ac`) appena il retry Codex
-finisce, dei binari Master 51 / Worker 57 / RenderingGen / BrainRust, canary
-enforce e misure live. RenderingGen (`a0c414e`) e BrainRust (`07caec1`) hanno i
-binari pronti ma non installati perché ci sono job attivi. Il piano dettagliato
-è in [31-ESECUZIONE-E-PROSSIMI-PASSI.md](31-ESECUZIONE-E-PROSSIMI-PASSI.md); il
-job Belén/Stefano resta aperto con il nuovo incidente 03.
+Restano: deploy di Master 51 / Worker 57 (SSH non disponibile), canary enforce,
+manifest BrainRust completo e misure live. Producer, RenderingGen e
+`pipelinegen-muscles` sono installati e attivi; il job Belén/Stefano resta
+aperto perché il Worker 57 cancella i remote job durante la preparazione asset
+(incidente 03). Il piano dettagliato è in
+[31-ESECUZIONE-E-PROSSIMI-PASSI.md](31-ESECUZIONE-E-PROSSIMI-PASSI.md).
 
 ## Audit ecosistema del 10 dicembre (sera)
 

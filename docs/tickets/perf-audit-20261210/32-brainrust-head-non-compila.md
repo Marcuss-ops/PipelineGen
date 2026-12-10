@@ -3,8 +3,9 @@
 **Data:** 2026-12-10
 **Priorità:** P0 (rendiva non riproducibile ogni build di `pipelinegen-muscles`)
 **Area:** `BrainRust/pipelinegen-muscles` (config, cut, encoder, gpu)
-**Stato:** **CHIUSO nel codice** (`07caec1`), verificato con build e test da
-worktree pulita. Il deploy del binario resta da fare quando non ci sono job.
+**Stato:** **CHIUSO nel codice e installato** (`07caec1`), verificato con
+build e test da worktree pulita. Resta da rigenerare il manifest completo
+(`semantic-engine` + `BRAINRUST_RELEASE.json`) per il freshness gate.
 
 ## Sintomo
 
@@ -95,6 +96,23 @@ Artefatto pulito già messo da parte:
 /tmp/brainrust-deploy-clean/pipelinegen-muscles
 sha256 fa1ac34d71662cc80039ffd3f731efc1000a2cf5ce7a957a19ba768023713de0
 ```
+
+## Deploy eseguito il 2026-12-10 alle 19:38 UTC
+
+Con `running_jobs=0` e nessun processo `pipelinegen-muscles` vivo:
+
+```text
+installato: /refactored/bin/pipelinegen-muscles
+sha256:     fa1ac34d71662cc80039ffd3f731efc1000a2cf5ce7a957a19ba768023713de0
+backup:     /refactored/bin/pipelinegen-muscles.bak-20261210-5b2db4bd
+            (sha256 5b2db4bd68ea4b6e5b8f625f19a775a597931ddeade03bd463791a78b7663e0e)
+```
+
+Il Producer è stato riavviato nello stesso intervento (build `f7cdd82ac`),
+quindi i nuovi processi muscles partono dal binario nuovo. **Residuo:** il
+manifest `bin/BRAINRUST_RELEASE.json` è ancora quello della release
+`91da1ca2…`/v0.3.8; `make verify-rust-binary` fallirà sul `git_sha` finché
+non si esegue il build completo qui sotto (semantic-engine incluso).
 
 ## Deploy (solo a job fermi)
 

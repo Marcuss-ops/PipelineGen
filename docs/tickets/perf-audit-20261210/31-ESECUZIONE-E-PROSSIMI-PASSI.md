@@ -77,6 +77,28 @@ scritto, non nascosto.
   Il Master risponde alle API con il token M2M del Producer, ma non è
   deployabile da qui. Il Worker 57 è `host_57_129_132_133`, v1.4.61.
 
+## Deploy eseguito alle 19:38 UTC
+
+- [x] **Producer**: installato `bin/pipelinegen` dal merge `f7cdd82ac`
+  (sha256 `3220388458…`, versione `worker-calendar-v1.1.0-850-gf7cdd82ac`),
+  backup `bin/pipelinegen.bak-e39122d62` (sha `4a73ea34…`). `/ready`:
+  `status=ready`, `git_commit=f7cdd82ac`, `git_dirty=false`, PID 1172288,
+  `running_jobs=0`. Rollback: rimettere il backup e `systemctl restart
+  pipelinegen`.
+- [x] **RenderingGen**: installati `renderinggen-queue`
+  (`19d9d080…`) e `renderinggen` (`a0f6a2fa…`) da `a0c414e`; entrambi
+  `active`, worker `ready` con GPU Vulkan e coda in ascolto su :8081.
+  Backup in `/usr/local/bin/*.bak-20261210-pre-a0c414e`.
+- [x] **BrainRust**: installato `bin/pipelinegen-muscles`
+  (`fa1ac34d…`) da un checkout pulito di `07caec1`, backup
+  `bin/pipelinegen-muscles.bak-20261210-5b2db4bd` (sha `5b2db4bd…`).
+  Nessun processo muscles era vivo al momento della sostituzione.
+- [ ] **Residuo manifest BrainRust**: `bin/BRAINRUST_RELEASE.json` dichiara
+  ancora la release `91da1ca2…`/v0.3.8 e lo sha vecchio di muscles. Il
+  binario è corretto e attribuibile a `07caec1`, ma `make verify-rust-binary`
+  resta rosso finché non si ricostruisce l'intero set (muscles +
+  semantic-engine + manifest) da `07caec1`. Il comando è nel ticket 32.
+
 ## Prossimi passi, in ordine
 
 ### 1. Deploy Producer (18, 19, 20, 29, incidente 02)

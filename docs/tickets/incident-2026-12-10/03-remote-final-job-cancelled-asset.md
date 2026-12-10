@@ -92,14 +92,37 @@ Campi rilevanti:
 | 19:11:05 | Job in dead letter (`PublishingDocumentsFailed`), non ritentato. |
 | 19:17:21 | Nuovo job `job_1796930241306232240_b41784ce` (`…-reindexed`, force refresh). |
 
+## Secondo tentativo (19:27–19:34)
+
+Il retry `job_1796930241306232240_b41784ce` ha generato un **nuovo** remote
+job `job_5c5f58e00c4f4d49`, cancellato allo stesso modo:
+
+| Campo | Valore |
+|---|---|
+| Creato | `2026-12-10T19:27:43Z` |
+| Lease Worker 57 | `2026-12-10T19:28:00Z` |
+| Finalizzato | `2026-12-10T19:28:04.144254165Z` |
+| Stato | `CANCELLED`, `dispatch_status=job_cancelled`, `error=""` |
+| Asset | `21f07afdffe80c83560dbef0225bfcef4ee6ad5ff9048338c170f530ee916690` |
+| Sorgente | `objectstore`, 2.462.028 byte |
+| Stato asset | `DOWNLOADING`, `assets_failed=0`, `assets_ready=0` |
+| Encode | `encode_ms=0`, `frames=0` |
+
+L'asset è **diverso** dal primo job e non è mai stato marcato `FAILED`:
+la cancellazione arriva mentre il worker sta ancora scaricando. Questo
+esclude un singolo asset corrotto e sposta la causa sulla sessione/lease
+del Worker 57 o su una cancellazione esplicita.
+
 ## Diagnosi
 
-1. **La causa immediata è lato Worker/Master, non l'asset conflict.**
-   Il worker ha scaricato l'asset `ef69d30a…` e poi lo ha marcato `FAILED`
-   prima di qualunque encode. Il Master ha quindi cancellato il piano
-   (`future_asset_plan=cancelled`) e chiuso il job come `CANCELLED`.
-   Il job precedente (`04fc1e33…`) aveva un problema di identità diverso:
-   questo è un **fallimento di preparazione asset** sul Worker 57.
+1. **La cancellazione avviene durante `asset_preparation` sul Worker 57.**
+   Nel primo job l'asset `ef69d30a…` è marcato `FAILED`; nel secondo un asset
+   diverso (`21f07afd…`, objectstore) è ancora `DOWNLOADING`, con
+   `assets_failed=0`. Quindi non è un asset specifico: il job viene cancellato
+   pochi secondi dopo il lease, mentre il worker prepara il primo asset. Le
+   cause plausibili sono la sessione/lease del Worker 57 (drain, heartbeat,
+   riavvio, rifiuto) o una cancellazione esplicita; vanno letti i log di
+   `host_57_129_132_133`.
 
 2. **Il Master perde il motivo.** `error` è vuoto e non esiste un campo
    `cancel_reason`; `dispatch_status` dice solo `job_cancelled`. Un operatore
@@ -131,8 +154,12 @@ Campi rilevanti:
 2. Il nuovo job `job_1796930241306232240_b41784ce` è già partito con
    `force_refresh=true` e correlation `…-reindexed`; seguirlo fino a
    `PUBLISHING_DOCUMENTS`.
-3. Prima che il nuovo job arrivi al render, verificare l'asset
-   `ef69d30a8349970519fdf1f81bf1c5a50ea73511f2fb73f73e68b7644a0aab30`:
+3. Prima che il nuovo job arrivi al render, verificare **entrambi** gli asset
+   visti finora:
+   `ef69d30a8349970519fdf1f81bf1c5a50ea73511f2fb73f73e68b7644a0aab30`
+   (Drive, 1.517.750 byte) e
+   `21f07afdffe80c83560dbef0225bfcef4ee6ad5ff9048338c170f530ee916690`
+   (objectstore, 2.462.028 byte):
 
 ```bash
 # Sul Master (o dove il Worker 57 risolve la Drive):
