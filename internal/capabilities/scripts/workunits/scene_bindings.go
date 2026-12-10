@@ -63,6 +63,14 @@ func resolveStockBindingTarget(scenes []contract.Scene, body []int, input script
 	return body[input.Index], nil
 }
 
+// StockBindingProjectionActive reports whether the request carries a stock
+// projection at all. Overlay-only runs must not acquire or bind scene video:
+// stock folders are base-video input, not overlay input. One definition keeps
+// the batch, streaming and validation paths from drifting apart.
+func StockBindingProjectionActive(req contract.GenerateRequest) bool {
+	return !req.Render.OverlaysOnly && req.MediaMode != scriptpkg.MediaModeClipOnly && len(req.StockBindings) > 0
+}
+
 // ApplyDurableStockBindings projects direct stock bindings onto the durable
 // Scene surface. The legacy postprocessor path performs the equivalent
 // projection on SpecScene; script.generate single-item jobs use this runner
@@ -72,10 +80,7 @@ func resolveStockBindingTarget(scenes []contract.Scene, body []int, input script
 // exactly one body scene, and no two bindings share a scene. A binding that
 // resolves nowhere is an error, never a silent skip.
 func ApplyDurableStockBindings(req contract.GenerateRequest, scenes []contract.Scene) error {
-	// Overlay-only runs must not acquire or bind scene video: stock folders are
-	// base-video input, not overlay input. Leaving the scenes unbound is what
-	// keeps the two pipelines independent.
-	if req.Render.OverlaysOnly || req.MediaMode == scriptpkg.MediaModeClipOnly || len(req.StockBindings) == 0 {
+	if !StockBindingProjectionActive(req) {
 		return nil
 	}
 	body := stockBodyIndexes(scenes)
@@ -114,7 +119,7 @@ func ApplyDurableStockBindings(req contract.GenerateRequest, scenes []contract.S
 // streaming run assembled its scenes: every declared binding still resolves,
 // the target scene carries Stock, and no two bindings share a target.
 func ValidateStockBindingsApplied(req contract.GenerateRequest, scenes []contract.Scene) error {
-	if req.Render.OverlaysOnly || req.MediaMode == scriptpkg.MediaModeClipOnly || len(req.StockBindings) == 0 {
+	if !StockBindingProjectionActive(req) {
 		return nil
 	}
 	body := stockBodyIndexes(scenes)
@@ -177,10 +182,7 @@ func stockBindingFromInput(input scriptpkg.StockBindingInput) *scriptpkg.StockBi
 // bodyOrdinal is the zero-based position of this scene among non-fixed-media
 // body scenes, matching the index space ApplyDurableStockBindings uses.
 func ApplyDurableStockBindingToScene(req contract.GenerateRequest, scene *contract.Scene, bodyOrdinal int) error {
-	if scene == nil || scene.ExecutionMode.IsFixedMedia() {
-		return nil
-	}
-	if req.Render.OverlaysOnly || req.MediaMode == scriptpkg.MediaModeClipOnly || len(req.StockBindings) == 0 {
+	if scene == nil || scene.ExecutionMode.IsFixedMedia() || !StockBindingProjectionActive(req) {
 		return nil
 	}
 	for _, input := range req.StockBindings {
@@ -211,6 +213,47 @@ func ApplyDurableStockBindingToScene(req contract.GenerateRequest, scene *contra
 		return nil
 	}
 	return nil
+}
+
+// StreamingBodyOrdinal derives a streamed scene's zero-based position among
+// non-fixed-media body scenes from the immutable request segments. Streaming
+// generation completes out of order, so an arrival counter hands the second
+// completed scene position 0 and every positional stock binding either binds
+// the wrong scene or fails the declared-index check. This is the
+// order-independent counterpart of stockBodyIndexes: a no_voiceover segment
+// becomes fixed media and owns no body position, exactly as the joined batch
+// projection excludes it.
+//
+// The false result means the request cannot prove the scene's position (no
+// segment matches its id or index, or its segment is a fixed cutaway). Callers
+// must fail closed instead of guessing from completion order.
+func StreamingBodyOrdinal(req contract.GenerateRequest, scene contract.Scene) (int, bool) {
+	segments := req.ScriptParams.Segments
+	if len(segments) == 0 {
+		return 0, false
+	}
+	segmentIndex := -1
+	if id := strings.TrimSpace(scene.ID); id != "" {
+		for i := range segments {
+			if strings.TrimSpace(segments[i].ID) == id {
+				segmentIndex = i
+				break
+			}
+		}
+	}
+	if segmentIndex < 0 && scene.Index >= 0 && scene.Index < len(segments) {
+		segmentIndex = scene.Index
+	}
+	if segmentIndex < 0 || segments[segmentIndex].NoVoiceover {
+		return 0, false
+	}
+	ordinal := 0
+	for i := 0; i < segmentIndex; i++ {
+		if !segments[i].NoVoiceover {
+			ordinal++
+		}
+	}
+	return ordinal, true
 }
 
 // fixedMediaClipProjection creates the authoritative clip/audio projection

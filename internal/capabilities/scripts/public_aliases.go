@@ -422,6 +422,7 @@ var (
 	finalJobPendingID               = finaljob.FinalJobPendingID
 	finalJobPreparedID              = finaljob.FinalJobPreparedID
 	finalJobPreRenderPreflight      = finaljob.FinalJobPreRenderPreflight
+	FinalJobStockPoolFolder         = finaljob.FinalJobStockPoolFolder
 	finalJobReceiptSucceeded        = finaljob.FinalJobReceiptSucceeded
 	finalJobReceiptTerminal         = finaljob.FinalJobReceiptTerminal
 	FinalVideoFilename              = finaljob.FinalVideoFilename
@@ -808,6 +809,8 @@ var (
 	applyDurableStockBindingToScene = workunits.ApplyDurableStockBindingToScene
 	applyDurableStockBindings       = workunits.ApplyDurableStockBindings
 	ValidateStockBindingsApplied    = workunits.ValidateStockBindingsApplied
+	stockBindingProjectionActive    = workunits.StockBindingProjectionActive
+	streamingBodyOrdinal            = workunits.StreamingBodyOrdinal
 	applyExplicitSegmentDuration    = workunits.ApplyExplicitSegmentDuration
 	applyFixedSections              = workunits.ApplyFixedSections
 	applySegmentClipBindings        = workunits.ApplySegmentClipBindings

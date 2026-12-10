@@ -19,24 +19,42 @@ parte che richiede deploy esterno, verifica e rollback.
 | 28 | C11 — verifiche/trasferimenti seriali | **fatto** (`4509c8be`, `a0c414e`): ffmpeg, known SHA, immagini, range | rebuild RenderingGen/Worker |
 | 29 | C12 — pausa 60s tra longform | **fatto** (cadenza 5s; handoff esatto documentato) | restart Producer (build nuovo) |
 | 30 | SigLIP via SentenceTransformer + sentencepiece assente | **fatto** (`0b4d53353`) | **live verificato**: testo/immagine/batch 1152d |
+| 32 | BrainRust `HEAD` non compila da checkout pulito (simboli solo nel working tree) | **fatto** (`07caec1`): config/cut/encoder completati, build pulita + 171 test | installare `pipelinegen-muscles` quando i job sono fermi |
 
 ## Esecuzione 2026-12-10 (sera)
 
 Commit: `refactored` `6f8b4b9d3` (errore identità) + `0b4d53353` (SigLIP);
 `VeloxEditiingg` `4509c8be` + `f52a42b5`; `RenderingGen` `a0c414e`; `BrainRust` `6b0409e` +
-`c1504f4` (solo indentazione).
+`c1504f4` + `07caec1` (quest'ultimo rende compilabile un checkout pulito, ticket 32).
+Merge con i fix asset della sessione Codex: `integration/20261210` = `f7cdd82ac`
+(include `2ce20dc0b`, `6bbb83719`, `7c8998e03`, `e39122d62`); build Producer
+`3220388458eb19050e073f70648bf811e4ae919e968a262a5c520c38540ecef5`, `go build ./...`
+e `TestPlanAssets` verdi.
 
 Live già applicato: `media-manifest.conf` disattivato, `chronon3d-b` con
 session reuse, embedding server con SigLIP nativo e `sentencepiece` di sistema.
-Il Producer è stato riavviato alle 17:23 su `452ba2207`, ma alle 17:39 una
-sessione Codex concorrente ha distribuito `6bbb83719` (worktree
-`/tmp/pipelinegen-stock-dedupe`): stesso messaggio diagnostico, **non** i nostri
-commit. Il rebuild mainline va coordinato, non sovrascritto.
+Il Producer live è la linea Codex `e39122d62` (build 18:07Z, PID 1023059):
+contiene i fix asset (`2ce20dc0b`, `7c8998e03`, `e39122d62`) ma **non** i nostri
+commit prestazionali. Il retry `job_1796926146287952447_0021e023` è stato
+dead-letterato alle 19:11 perché il Master ha chiuso il remote job
+`job_9837d78746558c1a` come `CANCELLED` con errore vuoto: il Worker 57 aveva
+marcato `FAILED` l'asset `ef69d30a…` in `asset_preparation` (`assets_ready=0`,
+`encode_ms=0`). Vedi [incidente 03](../incident-2026-12-10/03-remote-final-job-cancelled-asset.md).
+Un nuovo retry Codex `job_1796930241306232240_b41784ce` è in corso dal 19:17.
 
-Restano: rebuild/deploy del Producer e dei binari Master 51 / Worker 57 /
-RenderingGen / BrainRust, canary enforce, riparazione del job Belén/Stefano e
-misure live. Il piano dettagliato è in
-[31-ESECUZIONE-E-PROSSIMI-PASSI.md](31-ESECUZIONE-E-PROSSIMI-PASSI.md).
+Restano: deploy del Producer unificato (`f7cdd82ac`) appena il retry Codex
+finisce, dei binari Master 51 / Worker 57 / RenderingGen / BrainRust, canary
+enforce e misure live. RenderingGen (`a0c414e`) e BrainRust (`07caec1`) hanno i
+binari pronti ma non installati perché ci sono job attivi. Il piano dettagliato
+è in [31-ESECUZIONE-E-PROSSIMI-PASSI.md](31-ESECUZIONE-E-PROSSIMI-PASSI.md); il
+job Belén/Stefano resta aperto con il nuovo incidente 03.
+
+## Audit ecosistema del 10 dicembre (sera)
+
+Le 24 attività del nuovo audit esterno sono registrate in
+[`../ecosystem-audit-20261210/00-INDEX.md`](../ecosystem-audit-20261210/00-INDEX.md).
+Due fix chiusi in quella sessione: l'ordinal deterministico delle scene in
+streaming e il rifiuto delle identità Drive ambigue nel consumer final job.
 
 ## Verifica eseguita il 2026-12-10
 

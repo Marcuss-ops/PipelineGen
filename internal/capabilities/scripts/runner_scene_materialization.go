@@ -305,7 +305,6 @@ func (r *Runner) generateSceneTextStreamingWithTrace(ctx context.Context, runID 
 	var scenes []contract.Scene
 	var sceneMu sync.Mutex
 	sceneByIndex := make(map[int]contract.Scene)
-	var bodyOrdinal atomic.Int64
 	var progressCompleted atomic.Int64
 	emit := func(scene contract.Scene) error {
 		if scene.TextSource == "" {
@@ -322,8 +321,18 @@ func (r *Runner) generateSceneTextStreamingWithTrace(ctx context.Context, runID 
 		// ORCH-07: project the stock binding before the coordinator observes
 		// the scene. A streaming worker must never see Stock == nil for a
 		// scene the caller already bound to stock media.
-		if !scene.ExecutionMode.IsFixedMedia() {
-			if err := applyDurableStockBindingToScene(req, &scene, int(bodyOrdinal.Add(1))-1); err != nil {
+		//
+		// The position comes from the immutable request segments, never from
+		// completion order: scenes finish out of order, so an atomic arrival
+		// counter would bind scene 2 as body position 0. A scene whose
+		// position the request cannot prove fails closed here instead of
+		// receiving another scene's stock.
+		if !scene.ExecutionMode.IsFixedMedia() && stockBindingProjectionActive(req) {
+			bodyOrdinal, ok := streamingBodyOrdinal(req, scene)
+			if !ok {
+				return fmt.Errorf("stock binding scene %q: the request segments do not determine its body position", scene.ID)
+			}
+			if err := applyDurableStockBindingToScene(req, &scene, bodyOrdinal); err != nil {
 				return fmt.Errorf("stock binding scene %q: %w", scene.ID, err)
 			}
 		}

@@ -10,6 +10,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	drivepkg "github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 	"github.com/Marcuss-ops/PipelineGen/pkg/urlutil"
@@ -20,6 +21,60 @@ import (
 // not match the certified SHA-256/size and cannot be restored. The code is
 // stable so operators and tests can distinguish it from a transient I/O error.
 var ErrFinalJobLocalAssetMismatch = errors.New("LOCAL_ASSET_MISMATCH")
+
+// selectDriveAssetIdentity resolves one Drive locator to one content identity.
+// A canonical catalog row (asset id == Drive file id) is the ingest identity
+// and wins. Without one, rows that agree on SHA-256 and size describe the same
+// bytes and any of them is safe; differing identities are an ambiguous catalog
+// and must be reported, never resolved by slice order. The previous
+// `assets[0]` selection could publish SHA A for a Drive file whose current
+// bytes are SHA B, leaving the Master to reject the render with HTTP 409 after
+// the Producer had already spent it.
+func selectDriveAssetIdentity(driveFileID string, assets []*asset.Asset) (*asset.Asset, error) {
+	driveFileID = strings.TrimSpace(driveFileID)
+	candidates := make([]*asset.Asset, 0, len(assets))
+	var canonical *asset.Asset
+	for _, candidate := range assets {
+		if candidate == nil {
+			continue
+		}
+		if canonical == nil && strings.TrimSpace(candidate.ID) == driveFileID {
+			canonical = candidate
+		}
+		candidates = append(candidates, candidate)
+	}
+	if canonical != nil {
+		return canonical, nil
+	}
+	if len(candidates) == 0 {
+		return nil, nil
+	}
+	// A row without a canonical SHA cannot outrank a certified identity; when
+	// at least one row has bytes, ignore the incomplete legacy rows.
+	certified := make([]*asset.Asset, 0, len(candidates))
+	for _, candidate := range candidates {
+		if len(strings.TrimSpace(candidate.BinarySHA256())) == 64 {
+			certified = append(certified, candidate)
+		}
+	}
+	if len(certified) > 0 {
+		candidates = certified
+	}
+	first := candidates[0]
+	firstSHA := strings.ToLower(strings.TrimSpace(first.BinarySHA256()))
+	firstSize := first.SizeBytes()
+	for _, other := range candidates[1:] {
+		otherSHA := strings.ToLower(strings.TrimSpace(other.BinarySHA256()))
+		otherSize := other.SizeBytes()
+		if otherSHA == firstSHA && otherSize == firstSize {
+			continue
+		}
+		return nil, fmt.Errorf(
+			"Drive file %q resolves to conflicting catalog identities (%s size %d and %s size %d); reconcile the drive_file_id rows before publishing",
+			driveFileID, firstSHA, firstSize, otherSHA, otherSize)
+	}
+	return first, nil
+}
 
 // verifyFinalJobLocalSource hashes the file and compares it with the certified
 // identity. A missing/non-regular file and any mismatch are the same
@@ -81,8 +136,9 @@ func (a *RemoteFinalJobAdapter) ResolveFinalJobObjectStoreAsset(ctx context.Cont
 		if resolveErr != nil {
 			return nil, resolveErr
 		}
-		if len(assets) > 0 {
-			mediaAsset = assets[0]
+		mediaAsset, resolveErr = selectDriveAssetIdentity(id, assets)
+		if resolveErr != nil {
+			return nil, resolveErr
 		}
 	}
 	if mediaAsset == nil {

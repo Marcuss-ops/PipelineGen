@@ -215,7 +215,7 @@ func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID
 		if id == "" {
 			continue
 		}
-		if prior, exists := byDrive[id]; exists && stockPoolAssetVerdict(prior) == "" && stockPoolAssetVerdict(candidate) != "" {
+		if prior, exists := byDrive[id]; exists && !preferStockPoolAsset(candidate, prior) {
 			continue
 		}
 		byDrive[id] = candidate
@@ -243,6 +243,29 @@ func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID
 	sort.Strings(fact.Unindexed)
 	sort.Strings(fact.NotAssemblyReady)
 	return fact, true, nil
+}
+
+// preferStockPoolAsset makes the per-Drive-id choice independent of the
+// repository row order. The canonical ingest row (asset id == Drive file id)
+// wins; between rows of the same rank, a certified row beats an incomplete
+// one; otherwise the first row is kept. Two certified rows that disagree on
+// SHA are not resolved here: the final-job consumer refuses that ambiguity
+// instead of certifying whichever row happened to be last.
+func preferStockPoolAsset(candidate, prior *asset.Asset) bool {
+	if candidate == nil {
+		return false
+	}
+	if prior == nil {
+		return true
+	}
+	candidateCanonical := strings.TrimSpace(candidate.ID) == strings.TrimSpace(candidate.DriveFileID())
+	priorCanonical := strings.TrimSpace(prior.ID) == strings.TrimSpace(prior.DriveFileID())
+	if candidateCanonical != priorCanonical {
+		return candidateCanonical
+	}
+	candidateCertified := stockPoolAssetVerdict(candidate) == ""
+	priorCertified := stockPoolAssetVerdict(prior) == ""
+	return candidateCertified && !priorCertified
 }
 
 // listPoolFolder prefers the recursive listing so the validated set matches
