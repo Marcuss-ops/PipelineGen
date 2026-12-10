@@ -21,8 +21,20 @@ Due episodi, due cartelle episodio sotto gruppi soggetto diversi.
 - **Payload:** `payload.gyfor2bs5Ro.json` (34 segmenti)
 - **Cartella:** `Clips/Saggezza/Fabrizio Corona e Belén Rodríguez/gyfor2bs5Ro - Coronasland - Belen e i Rodriguez - Parte 2`
 - **Folder ID:** `1C2OmiH3uCe_imjOgzwAnO3fupOJeoQj-`
-- **Job:** `job_1796889932674656052_d6dd1d9b`
+- **Job:** `job_1796889932674656052_d6dd1d9b` — `SUCCEEDED`
 - **Idempotency-Key:** `coronasland-gyfor2bs5Ro-20261210-v1`
+
+Verifica:
+
+- Drive: 34 file, 34 `.mp4`, 0 sottocartelle (`GET /api/drive/files?folder_id=…`).
+- Catalogo: 34/34 asset `INDEXED`, `video_codec=h264`, `video_level=4.0`,
+  durata pari alla finestra richiesta (es. `yt_gyfor2bs5Ro_39_72_v1` = 33 s),
+  `tags` = `coronasland|fabrizio corona|saggezza|gyfor2bs5Ro`.
+- Il job ha richiesto più attempt: i retry trovano l'evento di indice già
+  terminale e loggano `ErrOutboxTerminalConflict` (BLOCKER #4), ma la riga
+  `media_assets` è committata e l'asset resta `INDEXED`.
+- Il DTO `GET /api/media/clips/youtube/clips/:id` non espone `folder_path`,
+  quindi la destinazione è stata verificata dai file Drive, non dalla riga.
 
 Il piano editoriale è stato ricostruito dal transcript del video
 (`gyfor2bs5Ro.it.json3`, auto-subtitles it) con timecode verificati a livello di
