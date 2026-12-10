@@ -23,6 +23,9 @@ func TestDeriveRunCountsUsesCompletedStages(t *testing.T) {
 	if got.PlannedClipCount != 3 || got.CreatedClipCount != 3 || got.PublishedClipCount != 3 || got.IndexedClipCount != 3 {
 		t.Fatalf("clip counts = %+v", got)
 	}
+	if got.ClipsProduced != 3 {
+		t.Fatalf("clips_produced = %d, want 3 (created clips)", got.ClipsProduced)
+	}
 }
 
 func TestValidateRunCountsRejectsPartialSuccess(t *testing.T) {

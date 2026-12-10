@@ -399,7 +399,6 @@ func (h *StockHandler) Run(c *gin.Context) {
 		Metadata:                       req.Metadata,
 		Async:                          req.Async,
 		Persist:                        req.Persist,
-		AllowPartialSources:            req.AllowPartialSources,
 		SkipUnavailableSources:         req.SkipUnavailableSources,
 	}
 

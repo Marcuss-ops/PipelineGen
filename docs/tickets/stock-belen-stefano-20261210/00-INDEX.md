@@ -60,7 +60,7 @@ Comandi usati: `GET /api/drive/files?folder_id=…`,
 
 | # | Priorità | Problema | Stato |
 |---|---|---|---|
-| [01](01-una-sorgente-lenta-uccide-il-run.md) | P1 | Una sorgente lenta fa fallire l'intero run e butta 7/8 download | **FIXED** (codice+test) |
+| [01](01-una-sorgente-lenta-uccide-il-run.md) | P1 | Una sorgente lenta fa fallire l'intero run e butta 7/8 download | **FIXED** (parziale di default + result `staged_sources`/`failed_sources`/`clips_produced`; test) |
 | [02](02-download-integrale-e-doppio-nonostante-sections-only.md) | P1 | `sections_only` scarica l'intero sorgente, due volte in parallelo | **FIXED** (codice+test+live) |
 | [03](03-sorgente-geo-bloccata-senza-preflight.md) | P2 | Sorgente geo-bloccata: nessun preflight, il run muore al download | **FIXED** (endpoint+skip+test+live) |
 | [04](04-guardia-versione-ytdlp-inutilizzabile.md) | P2 | Guardia versione `yt-dlp`: blocca la CLI, non copre il servizio | **FIXED** (wrapper+nightly+live) |

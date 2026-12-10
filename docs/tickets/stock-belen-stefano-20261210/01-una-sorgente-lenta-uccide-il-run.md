@@ -98,11 +98,19 @@ parziale delle clip già pianificate per le 7 sorgenti pronte.
   `jobs.youtube_section_download_timeout_seconds` (2700 s in `config.yaml`);
   `StageSource`, `stageSection` e il warmer pre-claim lo passano come
   `PrepareRequest.Timeout`. Il default 10 minuti non è più l'unico bound.
-- `allow_partial_sources` nel payload (`runRequest`, `StockCommand`,
-  `StockRunPayload`, `RunInput`): in `stock.stage_sources` una sorgente fallita
-  non fa più fallire il run; i piani delle sorgenti fallite vengono rimossi e
-  restano visibili in `counts` + `source_errors` del job result.
-- Test: `ingest/step_stage_sources_partial_test.go` (`N-1` sorgenti usabili,
-  piani falliti rimossi, errore ancora esposto). Passa.
+- In `stock.stage_sources` una sorgente fallita **non fa più fallire il run**:
+  i piani delle sorgenti fallite vengono rimossi e il run prosegue con le
+  sorgenti riuscite. È il comportamento di default; `allow_partial_sources` è
+  stato rimosso dal payload perché non esiste più la modalità all-or-nothing.
+  Solo il caso in cui **tutte** le sorgenti falliscono resta fatale
+  (`ErrStockStageSourcesAllFailed`), perché non c'è alcun artefatto da
+  pubblicare.
+- Il job result espone `staged_sources`, `failed_sources` (mappa sorgente →
+  motivo) e `clips_produced`, oltre a `counts.clips_produced`.
+- Test: `ingest/step_stage_sources_partial_test.go` e
+  `ingest/step_stage_sources_concurrency_test.go` (`N-1` sorgenti usabili senza
+  flag, piani falliti rimossi, motivi esposti);
+  `core/run_counts_test.go::TestDeriveRunCountsUsesCompletedStages` verifica
+  `clips_produced`. Passano.
 - Il timeout ora copre una sorgente da 54 minuti; il caso osservato
   (`context deadline exceeded` a 604,92 s) non può più scattare a 10 minuti.

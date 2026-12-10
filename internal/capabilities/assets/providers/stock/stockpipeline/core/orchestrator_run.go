@@ -278,7 +278,24 @@ func (o *Orchestrator) RunResilient(ctx context.Context, input *RunInput) (summa
 	if stageErr != nil {
 		return nil, fmt.Errorf("orchestrator: stage snapshot: %w", stageErr)
 	}
-	summary = &RunSummary{Manifest: state.Manifest, FinalStatus: state.FinalStatus, Counts: state.Counts, Stages: stages}
+	stagedSourceIDs := make([]string, 0, len(state.StagedAssets))
+	for _, staged := range state.StagedAssets {
+		if staged != nil && staged.SourceID != "" {
+			stagedSourceIDs = append(stagedSourceIDs, staged.SourceID)
+		}
+	}
+	sourceErrors := make(map[string]string, len(state.SourceErrors))
+	for sourceID, reason := range state.SourceErrors {
+		sourceErrors[sourceID] = reason
+	}
+	summary = &RunSummary{
+		Manifest:      state.Manifest,
+		FinalStatus:   state.FinalStatus,
+		Counts:        state.Counts,
+		Stages:        stages,
+		StagedSources: stagedSourceIDs,
+		SourceErrors:  sourceErrors,
+	}
 
 	// §12-1 P0 #1 gate: enforce manifest-completeness BEFORE
 	// returning nil. The gate fires in production mode (JobFinalizer

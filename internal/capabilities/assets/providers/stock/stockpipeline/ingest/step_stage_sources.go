@@ -154,29 +154,23 @@ func (StockStageSourcesStep) Run(ctx context.Context, runner core.StepRunner) (e
 	if len(staged) == 0 {
 		return fmt.Errorf("%w: failed_sources=%s", core.ErrStockStageSourcesAllFailed, formatSourceErrors(state.SourceErrors))
 	}
-	// A multi-source stock request is only successful when every planned
-	// source is available. Previously the step treated partial staging as
-	// graceful degradation, allowing a 10-video request with one usable
-	// video to publish successfully while silently dropping the other nine.
+	// Ticket 01: a single slow/restricted source must not discard the clips
+	// already paid for by its siblings. As soon as at least one source staged,
+	// the failed ones are dropped from the plan and the run continues with the
+	// survivors; their reasons stay visible in SourceErrors / failed_sources in
+	// the job result. Only the all-failed case above is fatal, because there is
+	// no artifact to publish.
 	if len(staged) < len(uniqueSources) {
-		// Best-effort mode (ticket 01): keep the sources that staged and drop
-		// the plans of the failed ones, so a single slow/restricted source
-		// cannot discard the clips already paid for by its siblings. The
-		// dropped clips stay visible in the run result through Counts and
-		// SourceErrors; default behaviour is still all-or-nothing.
-		if runner.RunInput() != nil && runner.RunInput().AllowPartialSources {
-			dropped := len(state.Plan)
-			state.Plan = dropPlansForFailedSources(state.Plan, stageFailures)
-			if runner.Log() != nil {
-				runner.Log().Warn("orchestrator: stock.stage_sources: PARTIAL run — publishing staged sources only",
-					zap.Int("staged_sources", len(staged)),
-					zap.Int("requested_sources", len(uniqueSources)),
-					zap.Int("dropped_clips", dropped-len(state.Plan)),
-					zap.String("failed_sources", formatSourceErrors(state.SourceErrors)))
-			}
-			return nil
+		dropped := len(state.Plan)
+		state.Plan = dropPlansForFailedSources(state.Plan, stageFailures)
+		if runner.Log() != nil {
+			runner.Log().Warn("orchestrator: stock.stage_sources: PARTIAL run — publishing staged sources only",
+				zap.Int("staged_sources", len(staged)),
+				zap.Int("requested_sources", len(uniqueSources)),
+				zap.Int("dropped_clips", dropped-len(state.Plan)),
+				zap.String("failed_sources", formatSourceErrors(state.SourceErrors)))
 		}
-		return fmt.Errorf("%w: staged=%d requested=%d failed_sources=%s", core.ErrStockStageSourcesIncomplete, len(staged), len(uniqueSources), formatSourceErrors(state.SourceErrors))
+		return nil
 	}
 
 	runner.State().StagedAssets = staged

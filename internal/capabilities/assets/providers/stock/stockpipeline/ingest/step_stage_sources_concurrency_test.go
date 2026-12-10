@@ -214,10 +214,10 @@ func TestStockStageSources_DownloadBoundIsIndependentOfTheCutBound(t *testing.T)
 	}
 }
 
-// TestStockStageSources_PartialFailureKeepsOrderAndReasons pins the graceful
-// degradation contract under concurrency: one failing source does not cancel
-// its siblings, the successes remain in plan order, and the fail-closed gate
-// still surfaces ErrStockStageSourcesIncomplete with the failed SourceID.
+// TestStockStageSources_PartialFailureKeepsOrderAndReasons pins the ticket-01
+// contract under concurrency: one failing source does not cancel its siblings,
+// the successes remain in plan order and are published, the failed source's
+// plans are dropped, and its reason stays visible in SourceErrors.
 func TestStockStageSources_PartialFailureKeepsOrderAndReasons(t *testing.T) {
 	urls := []string{
 		"https://example.com/a.mp4",
@@ -232,8 +232,8 @@ func TestStockStageSources_PartialFailureKeepsOrderAndReasons(t *testing.T) {
 	runner := newStagingFakeRunner(stageSourcePlans(urls...), stager, 2)
 
 	err := (StockStageSourcesStep{}).Run(context.Background(), runner)
-	if !errors.Is(err, core.ErrStockStageSourcesIncomplete) {
-		t.Fatalf("err = %v, want ErrStockStageSourcesIncomplete", err)
+	if err != nil {
+		t.Fatalf("err = %v, want nil (one failed source is a partial run)", err)
 	}
 
 	gotReason := runner.State().SourceErrors[urls[1]]
@@ -248,5 +248,15 @@ func TestStockStageSources_PartialFailureKeepsOrderAndReasons(t *testing.T) {
 	if staged[0].SourceID != urls[0] || staged[1].SourceID != urls[2] {
 		t.Fatalf("StagedAssets order = [%q, %q], want [%q, %q] in plan order",
 			staged[0].SourceID, staged[1].SourceID, urls[0], urls[2])
+	}
+
+	plans := runner.State().Plan
+	if len(plans) != 2 {
+		t.Fatalf("Plan = %d clips, want 2 (failed source plans dropped)", len(plans))
+	}
+	for _, plan := range plans {
+		if plan.SourceID == urls[1] {
+			t.Fatalf("plan for failed source %q must be dropped", urls[1])
+		}
 	}
 }

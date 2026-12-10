@@ -40,9 +40,6 @@ type runRequest struct {
 	Metadata                       *stockpipeline.ChunkMetadataInput `json:"metadata,omitempty"`
 	Async                          bool                              `json:"async,omitempty"`
 	Persist                        bool                              `json:"persist,omitempty"`
-	// AllowPartialSources keeps the clips of the sources that staged when
-	// another source fails (ticket 01).
-	AllowPartialSources bool `json:"allow_partial_sources,omitempty"`
 	// SkipUnavailableSources drops direct URLs the provider reports as
 	// unavailable in this region before planning (ticket 03).
 	SkipUnavailableSources bool `json:"skip_unavailable_sources,omitempty"`

@@ -1,9 +1,9 @@
 // Package stockpipeline — step_stage_sources_partial_test.go
 //
-// Ticket 01 regression: a multi-source request must be able to survive ONE
-// slow/failed source when the operator opts into allow_partial_sources. The
-// surviving sources keep their clips, the failed source stays visible in
-// SourceErrors, and the run does not return ErrStockStageSourcesIncomplete.
+// Ticket 01 regression: a multi-source request must survive ONE slow/failed
+// source by default. The surviving sources keep their clips, the failed source
+// stays visible in SourceErrors, and the run does not return
+// ErrStockStageSourcesIncomplete.
 package ingest
 
 import (
@@ -24,10 +24,9 @@ func TestStockStageSources_AllowPartialSourcesKeepsNMinusOne(t *testing.T) {
 		failURLs: map[string]bool{urls[0]: true},
 	}
 	runner := newStagingFakeRunner(stageSourcePlans(urls...), stager, 2)
-	runner.runInput.AllowPartialSources = true
 
 	if err := (StockStageSourcesStep{}).Run(context.Background(), runner); err != nil {
-		t.Fatalf("Run with allow_partial_sources: %v (want partial success, not %v)", err, core.ErrStockStageSourcesIncomplete)
+		t.Fatalf("Run with one failed source: %v (want partial success, not %v)", err, core.ErrStockStageSourcesIncomplete)
 	}
 
 	staged := runner.State().StagedAssets

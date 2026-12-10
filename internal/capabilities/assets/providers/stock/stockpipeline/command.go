@@ -58,10 +58,6 @@ type StockSearchAndRunRequest struct {
 	// Persist enables media_assets writing in sync mode (only when
 	// Async=false). See StockRunPayload.Persist for the rationale.
 	Persist bool `json:"persist,omitempty"`
-	// AllowPartialSources publishes the clips of the sources that staged even
-	// when another source failed (ticket 01). Default false keeps a
-	// multi-source request all-or-nothing.
-	AllowPartialSources bool `json:"allow_partial_sources,omitempty"`
 	// SkipUnavailableSources probes direct URLs and drops the ones the
 	// provider reports as unavailable in this region instead of failing the
 	// whole run (ticket 03).
@@ -137,9 +133,8 @@ type StockCommand struct {
 	// route the sync path through the resilient orchestrator with a
 	// synthetic broker lease.
 	Persist bool
-	// AllowPartialSources / SkipUnavailableSources mirror the request
-	// knobs (tickets 01 and 03) across the command boundary.
-	AllowPartialSources    bool
+	// SkipUnavailableSources mirrors the request knob (ticket 03) across the
+	// command boundary.
 	SkipUnavailableSources bool
 	// Progress, when non-nil, is invoked by the runner with percent +
 	// message at each pipeline stage boundary. Mirrors RunInput.Progress
@@ -236,7 +231,6 @@ func FromSearchAndRunRequest(r *StockSearchAndRunRequest) (*StockCommand, error)
 		Metadata:                       metadata,
 		Async:                          r.Async,
 		Persist:                        r.Persist,
-		AllowPartialSources:            r.AllowPartialSources,
 		SkipUnavailableSources:         r.SkipUnavailableSources,
 	}, nil
 }
@@ -277,7 +271,6 @@ func (c *StockCommand) ToRunInput() *RunInput {
 		Metadata:                       c.Metadata,
 		Progress:                       c.Progress,
 		Persist:                        c.Persist,
-		AllowPartialSources:            c.AllowPartialSources,
 		SkipUnavailableSources:         c.SkipUnavailableSources,
 	}
 }
@@ -411,9 +404,6 @@ func (c *StockCommand) ToJobPayload() map[string]any {
 	if c.Async {
 		payload["async"] = true
 	}
-	if c.AllowPartialSources {
-		payload["allow_partial_sources"] = true
-	}
 	if c.SkipUnavailableSources {
 		payload["skip_unavailable_sources"] = true
 	}
@@ -471,9 +461,6 @@ type StockRunPayload struct {
 	// the broker. Defaults to false — existing sync-mode callers are
 	// unaffected.
 	Persist bool `json:"persist,omitempty"`
-	// AllowPartialSources keeps the successfully staged sources when one
-	// source fails (ticket 01).
-	AllowPartialSources bool `json:"allow_partial_sources,omitempty"`
 	// SkipUnavailableSources drops provider-restricted direct URLs before
 	// planning (ticket 03).
 	SkipUnavailableSources bool `json:"skip_unavailable_sources,omitempty"`

@@ -65,6 +65,11 @@ type RunSummary struct {
 	FinalStatus job.Status
 	Counts      RunCounts
 	Stages      []StageSnapshot `json:"stages"`
+	// StagedSources and SourceErrors are the ticket-01 result contract: the
+	// job result names which sources materialised and why the others did not,
+	// including partial runs.
+	StagedSources []string          `json:"staged_sources,omitempty"`
+	SourceErrors  map[string]string `json:"failed_sources,omitempty"`
 }
 
 // StageSnapshot is the stable, read-only stage projection returned with a
@@ -95,6 +100,7 @@ type RunCounts struct {
 	CreatedClipCount     int `json:"created_clip_count"`
 	PublishedClipCount   int `json:"published_clip_count"`
 	PersistedClipCount   int `json:"persisted_clip_count"`
+	ClipsProduced        int `json:"clips_produced"`
 	IndexedClipCount     int `json:"indexed_clip_count"`
 	FailedVideoCount     int `json:"failed_video_count"`
 	FailedClipCount      int `json:"failed_clip_count"`

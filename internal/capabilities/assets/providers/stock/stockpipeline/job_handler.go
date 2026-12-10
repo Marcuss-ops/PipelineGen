@@ -25,6 +25,9 @@ type StockJobResult struct {
 	MetadataLink            string                `json:"metadata_link"`
 	MetadataFileID          string                `json:"metadata_file_id"`
 	Stages                  []StageSnapshot       `json:"stages"`
+	StagedSources           []string              `json:"staged_sources,omitempty"`
+	FailedSources           map[string]string     `json:"failed_sources,omitempty"`
+	ClipsProduced           int                   `json:"clips_produced"`
 	FinalizationStatus      string                `json:"__finalization_status,omitempty"`
 	FinalizationCompletedAt time.Time             `json:"__finalization_completed_at,omitempty"`
 	Counts                  RunCounts             `json:"counts"`
@@ -40,6 +43,13 @@ func (r StockJobResult) ToResultMap() map[string]any {
 		"metadata_link":    r.MetadataLink,
 		"metadata_file_id": r.MetadataFileID,
 		"stages":           r.Stages,
+		"clips_produced":   r.ClipsProduced,
+	}
+	if len(r.StagedSources) > 0 {
+		result["staged_sources"] = r.StagedSources
+	}
+	if len(r.FailedSources) > 0 {
+		result["failed_sources"] = r.FailedSources
 	}
 	if r.Counts != (RunCounts{}) {
 		result["counts"] = r.Counts
@@ -118,7 +128,6 @@ func (s *Service) HandleJob(ctx context.Context, queuedJob *appjobs.Job, tools *
 		FolderName:                     payload.FolderName,
 		DriveFolderID:                  payload.DriveFolderID,
 		FolderID:                       payload.FolderID,
-		AllowPartialSources:            payload.AllowPartialSources,
 		SkipUnavailableSources:         payload.SkipUnavailableSources,
 		FinalizationLease:              extractLease(queuedJob),
 	}
@@ -167,6 +176,9 @@ func (s *Service) HandleJob(ctx context.Context, queuedJob *appjobs.Job, tools *
 		MetadataLink:   projected.MetadataLink,
 		MetadataFileID: projected.MetadataFileID,
 		Stages:         summary.Stages,
+		StagedSources:  summary.StagedSources,
+		FailedSources:  summary.SourceErrors,
+		ClipsProduced:  summary.Counts.CreatedClipCount,
 		Counts:         summary.Counts,
 	}).ToResultMap(), nil
 }

@@ -43,6 +43,7 @@ func DeriveRunCounts(input *RunInput, state *RunState) RunCounts {
 	c.CreatedClipCount = len(state.CutPaths)
 	c.PublishedClipCount = len(state.Published)
 	c.PersistedClipCount = len(state.CutPaths)
+	c.ClipsProduced = c.CreatedClipCount
 	if state.FinalStatus == job.StatusSucceeded {
 		c.IndexedClipCount = len(state.Published)
 	}
