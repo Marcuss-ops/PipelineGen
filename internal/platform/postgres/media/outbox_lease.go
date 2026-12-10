@@ -143,6 +143,28 @@ func (r *Repository) ClaimNext(ctx context.Context, workerID string, leaseTTL ti
 // lease over an unbounded set.
 const outboxDrainBatchSize = 32
 
+// outboxIndexWaitsForEnrichment is the per-asset ordering gate between the
+// two events a clip commit emits in ONE transaction: metadata.enrich.requested
+// and asset.index.requested. Without it the index could be claimed first and
+// embed the RAW text, and the delivery barrier would then see INDEXED before
+// enrichment finished (so a job could report terminal and only later be
+// re-indexed with the enriched text).
+//
+// It is deliberately a claim-time predicate, not a write-time suppression:
+// every producer (including rows already emitted before this change) is
+// covered. A dead-lettered enrichment does NOT block the index — a failed
+// enrichment must not make a clip permanently unsearchable.
+const outboxIndexWaitsForEnrichment = `
+		  AND (
+			event_type <> '` + EventAssetIndexRequested + `'
+			OR NOT EXISTS (
+				SELECT 1 FROM outbox_events enrich
+				WHERE enrich.aggregate_id = outbox_events.aggregate_id
+				  AND enrich.event_type = 'metadata.enrich.requested'
+				  AND enrich.status IN ('pending', 'processing')
+			)
+		  )`
+
 // ClaimBatch claims up to limit pending events in ONE statement under a
 // single lease token. Ordering and fencing match ClaimNext (priority DESC,
 // next_attempt_at ASC, id ASC; FOR UPDATE SKIP LOCKED so concurrent workers
@@ -162,7 +184,7 @@ func (r *Repository) ClaimBatch(ctx context.Context, workerID string, leaseTTL t
 		WITH candidate AS (
 			SELECT id FROM outbox_events
 			WHERE status = 'pending'
-			  AND (`+TimestampExpr("next_attempt_at")+` <= NULLIF($1, '')::timestamptz)
+			  AND (`+TimestampExpr("next_attempt_at")+` <= NULLIF($1, '')::timestamptz)`+outboxIndexWaitsForEnrichment+`
 			ORDER BY priority DESC, `+TimestampExpr("next_attempt_at")+` ASC, id ASC
 			LIMIT $2
 			FOR UPDATE SKIP LOCKED

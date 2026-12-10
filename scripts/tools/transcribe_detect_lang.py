@@ -244,8 +244,17 @@ def extract_audio(video_path: str) -> str:
     """
     fd, out_path = tempfile.mkstemp(suffix=".wav", prefix="whisper_")
     os.close(fd)
+    # Thread budget is part of the contract with the resident daemon: the
+    # Python process already owns ~59 threads (CUDA runtime + CTranslate2 +
+    # the server), and FFmpeg's default is ~1.5x the core count. Under a
+    # 64-task systemd cgroup the audio encoder could not open at all (FFmpeg
+    # exited 245 with "Could not open encoder before EOF" / -22, measured
+    # 2026-12-10), which the Go adapter sees as a daemon miss and retries
+    # through the cold bridge. Two threads are ample for a 16 kHz mono
+    # downmix, and filter_threads=1 stops the graph from spawning its own set.
     subprocess.run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "warning",
+        "-threads", "2", "-filter_threads", "1",
         "-i", video_path,
         "-vn", "-c:a", "pcm_s16le", "-ar", "16000", "-ac", "1",
         out_path

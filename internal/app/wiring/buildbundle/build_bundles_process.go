@@ -388,6 +388,7 @@ func buildOutboxMediaIndex(ctx context.Context, cfg *config.Config, mediaPostgre
 		return index, fmt.Errorf("BuildOutboxBundle: pgvector embedding family bootstrap: %w", err)
 	}
 	index.worker = pgmedia.NewPostgresIndexWorker(pgOutboxRepo, pgVectors, embedder, cfg.MediaPostgreSQL.EmbeddingModel)
+	index.worker = index.worker.WithOutboxConcurrency(cfg.Concurrency.MediaOutboxConcurrency)
 	// The materializer's post-translation reindex must land on this same
 	// PostgreSQL outbox (the ONLY media index owner). ReindexRequester owns the
 	// canonical envelope + terminal-conflict handling.

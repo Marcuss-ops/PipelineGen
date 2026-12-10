@@ -277,5 +277,14 @@ func (s *ExtractionService) Extract(ctx context.Context, req *youtubetypes.Extra
 		return nil, sErr
 	}
 
-	return s.extractFanOut(ctx, request, segments, videoID, outDir, dest.FolderID, dest.FolderPath, subtitleFolderID)
+	// One collector per request (never on the shared service): a multi-clip
+	// source schedules batched materialize jobs after the fan-out instead of
+	// one job per clip. Single-segment runs keep the historical immediate
+	// path, so their job shape is unchanged.
+	var batch *materializeBatch
+	if s.processSeg.media.MaterializeFanOut != nil && len(segments) > 1 {
+		batch = newMaterializeBatch(s.processSeg.media.MaterializeFanOut, videoID)
+	}
+
+	return s.extractFanOut(ctx, request, segments, videoID, outDir, dest.FolderID, dest.FolderPath, subtitleFolderID, batch)
 }

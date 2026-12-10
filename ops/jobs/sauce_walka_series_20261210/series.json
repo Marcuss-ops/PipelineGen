@@ -1,0 +1,550 @@
+{
+  "episodes": [
+    {
+      "key": "story-before-arrest",
+      "title": "Sauce Walka: The Story Before The Arrest",
+      "correlation_id": "sauce-walka-story-before-arrest-20261210",
+      "project": "sauce_walka_story_before_arrest_20261210",
+      "source_topic": "The life and career of Houston rapper Sauce Walka, from his childhood and the founding of The Sauce Factory to his feuds, the 2025 Memphis shooting and the Drake tension, before the federal arrest.",
+      "source_text": "Factual brief. Sauce Walka, born Albert Walker, is a Houston rapper and the founder of The Sauce Factory (TSF). The clips trace his childhood in Houston, the 2009 Trae Day shooting, his time in prison and the $20,000 that helped him restart, the creation of the Sauce Walka persona, the \"drip\" and \"splash\" language, TSF's move from the street to a label, the GoYayo feud, the ambush and death of Bran Bran, the Jay-Z/Ghetto Gospel/FBI episode, the raid and denial, the OnlyFans business, the 2025 Memphis shooting, the revenge and Hail Mary post, the Drake threats and the 2024 truce. Attribute every claim to the clip and the commentator; do not add facts, dates or quotes that are not in the material. Nothing here is a finding in the federal case.",
+      "style": "English longform, about 40-44 minutes, chill pace. Open with eight consecutive micro-clips without intro narration, each followed by a single short comment. The body alternates seventeen short narrated chapters and seventeen full clips with original audio, with no duplicate descriptions after the clip. Close with seventeen reflective passages, one for each story clip, at least ten minutes in total, without a verdict. The thread is the career: how a Houston kid built a persona, a label and a mythology, and where the story started to turn. Attribute every claim to the reporting or the commentator who says it; never present it as an established fact. No private details beyond the public record, no minors' names, no invented reconstruction.",
+      "intro": [
+        {
+          "id": "yt_RbqkMSu2Si4_1830_1843_v1",
+          "duration_ms": 13000,
+          "topic": "Drake and the sauce",
+          "clip_topic": "The clip ties Drake's name to Sauce Walka's \"sauce\" persona and the long tension between them.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip ties Drake's name to Sauce Walka's \"sauce\" persona and the long tension between them. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_1284_1296_v1",
+          "duration_ms": 12000,
+          "topic": "Chanel and child support",
+          "clip_topic": "The clip touches on Chanel, child support and the money around Sauce Walka's family life.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip touches on Chanel, child support and the money around Sauce Walka's family life. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_4C6p1AY95yg_1206_1238_v1",
+          "duration_ms": 32000,
+          "topic": "The Drake money comparison",
+          "clip_topic": "The clip discusses the financial comparison with Drake and child support for Sauce Walka's son Splash.",
+          "source_title": "Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars",
+          "source_channel": "End Of Sentence",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip discusses the financial comparison with Drake and child support for Sauce Walka's son Splash. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_X8aALyYKC4o_2682_2710_v1",
+          "duration_ms": 28000,
+          "topic": "The timing of the arrest",
+          "clip_topic": "The clip notes that the federal arrest in Texas came shortly after a club night involving Drake and Sauce Walka's ex.",
+          "source_title": "Akademiks Reacts To Sauce Walka Federal Court Hearing Tomorrow And The Whole Sauce Factory Story!",
+          "source_channel": "Akademiks Vids",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip notes that the federal arrest in Texas came shortly after a club night involving Drake and Sauce Walka's ex. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_4C6p1AY95yg_1515_1537_v1",
+          "duration_ms": 22000,
+          "topic": "The Sauce Lean precedent",
+          "clip_topic": "The clip recalls the life sentence handed to Sauce Lean as a precedent for the charges Sauce Walka faces.",
+          "source_title": "Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars",
+          "source_channel": "End Of Sentence",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip recalls the life sentence handed to Sauce Lean as a precedent for the charges Sauce Walka faces. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_uFV3MBek5t8_1035_1048_v1",
+          "duration_ms": 13000,
+          "topic": "The leaked Drake audio",
+          "clip_topic": "The clip plays leaked audio in which Sauce Walka says he can have Drake hit and his car shot up.",
+          "source_title": "Sauce Walka Is F****d",
+          "source_channel": "Trap More Ross",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip plays leaked audio in which Sauce Walka says he can have Drake hit and his car shot up. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_JAvAnekt-B0_277_290_v1",
+          "duration_ms": 13000,
+          "topic": "The Drake earnings post",
+          "clip_topic": "The clip reads a post in which Sauce Walka boasts about splitting money that came from Drake.",
+          "source_title": "Sauce Walka Self Snitching Just Earned Him Life In Prison",
+          "source_channel": "Poetik Flakko",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip reads a post in which Sauce Walka boasts about splitting money that came from Drake. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_X8aALyYKC4o_795_816_v1",
+          "duration_ms": 21000,
+          "topic": "The $16,000 text",
+          "clip_topic": "The clip reads text messages in which Sauce Walka says he received $16,000 from Kylie.",
+          "source_title": "Akademiks Reacts To Sauce Walka Federal Court Hearing Tomorrow And The Whole Sauce Factory Story!",
+          "source_channel": "Akademiks Vids",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip reads text messages in which Sauce Walka says he received $16,000 from Kylie. Describe only what is seen and heard; no added accusations, no verdict."
+        }
+      ],
+      "body": [
+        {
+          "id": "yt_RbqkMSu2Si4_4_64_v1",
+          "duration_ms": 60000,
+          "topic": "Houston, 1991",
+          "clip_topic": "The chapter covers Albert Walker's childhood in Houston in 1991 and the family and neighborhood that shaped him.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about Houston, 1991. The clip's catalog summary says: The chapter covers Albert Walker's childhood in Houston in 1991 and the family and neighborhood that shaped him. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "Origins",
+          "epilogue_source": "Write a 40-word English closing note on Origins. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_64_124_v1",
+          "duration_ms": 60000,
+          "topic": "The first choice",
+          "clip_topic": "The chapter covers the early choice between the street and family, and the pull of fast money.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about The first choice. The clip's catalog summary says: The chapter covers the early choice between the street and family, and the pull of fast money. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "The first choice",
+          "epilogue_source": "Write a 40-word English closing note on The first choice. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_254_314_v1",
+          "duration_ms": 60000,
+          "topic": "Trae Day 2009",
+          "clip_topic": "The chapter covers the 2009 Trae Day shooting and how it changed the local scene around him.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about Trae Day 2009. The clip's catalog summary says: The chapter covers the 2009 Trae Day shooting and how it changed the local scene around him. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "A city changes",
+          "epilogue_source": "Write a 40-word English closing note on A city changes. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_314_374_v1",
+          "duration_ms": 60000,
+          "topic": "From prison to $20,000",
+          "clip_topic": "The chapter covers his time in prison and the stranger who gave him $20,000 when he came out.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about From prison to $20,000. The clip's catalog summary says: The chapter covers his time in prison and the stranger who gave him $20,000 when he came out. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "Freedom and money",
+          "epilogue_source": "Write a 40-word English closing note on Freedom and money. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_409_469_v1",
+          "duration_ms": 60000,
+          "topic": "The birth of Sauce Walka",
+          "clip_topic": "The chapter covers the birth of the Sauce Walka persona and the moment he found his name.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about The birth of Sauce Walka. The clip's catalog summary says: The chapter covers the birth of the Sauce Walka persona and the moment he found his name. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "A name",
+          "epilogue_source": "Write a 40-word English closing note on A name. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_499_559_v1",
+          "duration_ms": 60000,
+          "topic": "Drip and splash",
+          "clip_topic": "The chapter covers drip, splash and the language he brought into Houston rap.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about Drip and splash. The clip's catalog summary says: The chapter covers drip, splash and the language he brought into Houston rap. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "Language",
+          "epilogue_source": "Write a 40-word English closing note on Language. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_562_622_v1",
+          "duration_ms": 60000,
+          "topic": "TSF from street to label",
+          "clip_topic": "The chapter covers The Sauce Factory's move from the street to a label.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about TSF from street to label. The clip's catalog summary says: The chapter covers The Sauce Factory's move from the street to a label. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "A label",
+          "epilogue_source": "Write a 40-word English closing note on A label. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_624_684_v1",
+          "duration_ms": 60000,
+          "topic": "The GoYayo feud",
+          "clip_topic": "The chapter covers the feud with GoYayo and the local politics behind it.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about The GoYayo feud. The clip's catalog summary says: The chapter covers the feud with GoYayo and the local politics behind it. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "Local beef",
+          "epilogue_source": "Write a 40-word English closing note on Local beef. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_717_777_v1",
+          "duration_ms": 60000,
+          "topic": "The ambush and Bran Bran",
+          "clip_topic": "The chapter covers the ambush and the death of Bran Bran, and the grief that followed.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about The ambush and Bran Bran. The clip's catalog summary says: The chapter covers the ambush and the death of Bran Bran, and the grief that followed. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "Grief",
+          "epilogue_source": "Write a 40-word English closing note on Grief. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_777_837_v1",
+          "duration_ms": 60000,
+          "topic": "Jay-Z, Ghetto Gospel and the FBI",
+          "clip_topic": "The chapter covers Jay-Z, the Ghetto Gospel project and the FBI attention around him.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about Jay-Z, Ghetto Gospel and the FBI. The clip's catalog summary says: The chapter covers Jay-Z, the Ghetto Gospel project and the FBI attention around him. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "Fame and attention",
+          "epilogue_source": "Write a 40-word English closing note on Fame and attention. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_837_897_v1",
+          "duration_ms": 60000,
+          "topic": "The raid and the denial",
+          "clip_topic": "The chapter covers the raid and the denial that followed.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about The raid and the denial. The clip's catalog summary says: The chapter covers the raid and the denial that followed. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "The raid",
+          "epilogue_source": "Write a 40-word English closing note on The raid. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_902_962_v1",
+          "duration_ms": 60000,
+          "topic": "OnlyFans and digital pimping",
+          "clip_topic": "The chapter covers OnlyFans and what the clip calls digital pimping.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about OnlyFans and digital pimping. The clip's catalog summary says: The chapter covers OnlyFans and what the clip calls digital pimping. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "The digital hustle",
+          "epilogue_source": "Write a 40-word English closing note on The digital hustle. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_963_1023_v1",
+          "duration_ms": 60000,
+          "topic": "Memphis 2025",
+          "clip_topic": "The chapter covers the 2025 Memphis shooting and the questions it left behind.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about Memphis 2025. The clip's catalog summary says: The chapter covers the 2025 Memphis shooting and the questions it left behind. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "A night in Memphis",
+          "epilogue_source": "Write a 40-word English closing note on A night in Memphis. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_1023_1083_v1",
+          "duration_ms": 60000,
+          "topic": "Revenge and the Hail Mary post",
+          "clip_topic": "The chapter covers the revenge and the Hail Mary post after the shooting.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about Revenge and the Hail Mary post. The clip's catalog summary says: The chapter covers the revenge and the Hail Mary post after the shooting. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "Revenge",
+          "epilogue_source": "Write a 40-word English closing note on Revenge. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_1085_1145_v1",
+          "duration_ms": 60000,
+          "topic": "The crash out against Drake",
+          "clip_topic": "The chapter covers the crash out against Drake and the threats that followed.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about The crash out against Drake. The clip's catalog summary says: The chapter covers the crash out against Drake and the threats that followed. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "The Drake tension",
+          "epilogue_source": "Write a 40-word English closing note on The Drake tension. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_1595_1655_v1",
+          "duration_ms": 60000,
+          "topic": "The 2024 truce",
+          "clip_topic": "The chapter covers the 2024 truce and the handshake that seemed to end the feud.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about The 2024 truce. The clip's catalog summary says: The chapter covers the 2024 truce and the handshake that seemed to end the feud. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "Truce",
+          "epilogue_source": "Write a 40-word English closing note on Truce. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_RbqkMSu2Si4_1769_1829_v1",
+          "duration_ms": 60000,
+          "topic": "The hidden Drake diss",
+          "clip_topic": "The chapter covers the hidden Drake diss and the tension that never fully went away.",
+          "source_title": "Sauce Walka's Obsession With Pimping Might Cost Him Everything",
+          "source_channel": "Trap Lore Clips",
+          "chapter_source": "Write a 100-word English chapter about The hidden Drake diss. The clip's catalog summary says: The chapter covers the hidden Drake diss and the tension that never fully went away. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap Lore Clips covering this.",
+          "epilogue_topic": "The diss that stayed",
+          "epilogue_source": "Write a 40-word English closing note on The diss that stayed. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        }
+      ],
+      "clip_ms": 1174000
+    },
+    {
+      "key": "factory-cases",
+      "title": "The Sauce Factory: Cases And Fallout",
+      "correlation_id": "sauce-walka-factory-cases-20261210-v2",
+      "project": "sauce_walka_factory_cases_20261210_v2",
+      "source_topic": "The federal case against Sauce Walka, the evidence, the alleged victims, the Sauce Factory associates and the legal fallout.",
+      "source_text": "Factual brief. In December 2026 federal prosecutors unsealed an indictment charging Houston rapper Sauce Walka, born Albert Walker, with sex trafficking and related offenses. Reporting says the charges carry a mandatory minimum of 15 years and a possible life sentence. The clips cover the indictment, the \"Adult Victim 1\" label, the iCloud and iPad evidence, the woman's account, the baby mother's testimony, the TSF gang classification, the comparisons with Sauce Lean and Cash Out, the arrest, the jail call and the defense lawyer's warning. Attribute every allegation to the indictment, prosecutors or the commentator; nothing is proven in court. Do not invent dates, quotes or details; no minors' names.",
+      "style": "English longform, about 40-44 minutes, chill pace. Open with eight consecutive micro-clips without intro narration, each followed by a single short comment. The body alternates seventeen short narrated chapters and seventeen full clips with original audio, with no duplicate descriptions after the clip. Close with seventeen reflective passages, one for each story clip, at least ten minutes in total, without a verdict. The thread is the case and the fallout: the paperwork, the witnesses, the money, the people around the label and the court of public opinion. Attribute every claim to the reporting or the commentator who says it; never present it as an established fact. No private details beyond the public record, no minors' names, no invented reconstruction.",
+      "intro": [
+        {
+          "id": "yt_X8aALyYKC4o_356_375_v1",
+          "duration_ms": 19000,
+          "topic": "The jail video",
+          "clip_topic": "The clip reacts to a reported jail video in which Sauce Walka smiles behind bars without his grillz.",
+          "source_title": "Akademiks Reacts To Sauce Walka Federal Court Hearing Tomorrow And The Whole Sauce Factory Story!",
+          "source_channel": "Akademiks Vids",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip reacts to a reported jail video in which Sauce Walka smiles behind bars without his grillz. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_4C6p1AY95yg_545_573_v1",
+          "duration_ms": 28000,
+          "topic": "The Tampa assault",
+          "clip_topic": "The clip describes an Escalade assault in Tampa and the tattoos described as branding.",
+          "source_title": "Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars",
+          "source_channel": "End Of Sentence",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip describes an Escalade assault in Tampa and the tattoos described as branding. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_h4dqjPTXj7c_72_84_v1",
+          "duration_ms": 12000,
+          "topic": "TSF already listed as a gang",
+          "clip_topic": "The clip says the TSF brand was already listed in federal courts as a gang involved in trafficking.",
+          "source_title": "The Sauce Walka Files Just Got 10000% Worse",
+          "source_channel": "Poetik Flakko",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip says the TSF brand was already listed in federal courts as a gang involved in trafficking. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_JmUgSGAi1I4_29_43_v1",
+          "duration_ms": 14000,
+          "topic": "The charges revealed",
+          "clip_topic": "The clip reveals the sex-trafficking charges against Sauce Walka after years of him talking openly about the sex trade.",
+          "source_title": "Sauce Walka's Homie Told On Him and got him Picked Up by The Feds for S*x Trafficking?!",
+          "source_channel": "No Jumper",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip reveals the sex-trafficking charges against Sauce Walka after years of him talking openly about the sex trade. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_JmUgSGAi1I4_299_312_v1",
+          "duration_ms": 13000,
+          "topic": "Lil Duval on the charge",
+          "clip_topic": "The clip quotes Lil Duval saying a sex-trafficking charge in Texas is as serious as a murder charge.",
+          "source_title": "Sauce Walka's Homie Told On Him and got him Picked Up by The Feds for S*x Trafficking?!",
+          "source_channel": "No Jumper",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip quotes Lil Duval saying a sex-trafficking charge in Texas is as serious as a murder charge. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_u_PHbEEyJxI_254_268_v1",
+          "duration_ms": 14000,
+          "topic": "The $10,000 loan",
+          "clip_topic": "The clip says the woman borrowed $10,000 to pay Sauce Walka so she could start working for him.",
+          "source_title": "Sauce Walka Tried To Cut Victims Breast Off Her Body",
+          "source_channel": "Poetik Flakko",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip says the woman borrowed $10,000 to pay Sauce Walka so she could start working for him. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_h4dqjPTXj7c_465_475_v1",
+          "duration_ms": 10000,
+          "topic": "The Andrew Tate warning",
+          "clip_topic": "The clip warns Sauce Walka that he has just confessed to the same charges pending against Andrew Tate.",
+          "source_title": "The Sauce Walka Files Just Got 10000% Worse",
+          "source_channel": "Poetik Flakko",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip warns Sauce Walka that he has just confessed to the same charges pending against Andrew Tate. Describe only what is seen and heard; no added accusations, no verdict."
+        },
+        {
+          "id": "yt_4C6p1AY95yg_0_13_v1",
+          "duration_ms": 13000,
+          "topic": "The indictment and the jail confidence",
+          "clip_topic": "The clip opens on the federal indictment and the confidence Sauce Walka showed from jail.",
+          "source_title": "Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars",
+          "source_channel": "End Of Sentence",
+          "comment_source": "Write a 45-word English comment on the clip just shown: The clip opens on the federal indictment and the confidence Sauce Walka showed from jail. Describe only what is seen and heard; no added accusations, no verdict."
+        }
+      ],
+      "body": [
+        {
+          "id": "yt_u_PHbEEyJxI_0_59_v1",
+          "duration_ms": 59000,
+          "topic": "The unsealed indictment",
+          "clip_topic": "The chapter covers the unsealed federal indictment and the \"Adult Victim 1\" label in the documents.",
+          "source_title": "Sauce Walka Tried To Cut Victims Breast Off Her Body",
+          "source_channel": "Poetik Flakko",
+          "chapter_source": "Write a 100-word English chapter about The unsealed indictment. The clip's catalog summary says: The chapter covers the unsealed federal indictment and the \"Adult Victim 1\" label in the documents. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this.",
+          "epilogue_topic": "The paperwork",
+          "epilogue_source": "Write a 40-word English closing note on The paperwork. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_4C6p1AY95yg_376_471_v1",
+          "duration_ms": 95000,
+          "topic": "Cosmetic surgery as an investment",
+          "clip_topic": "The chapter covers the claim that cosmetic surgery was treated as an investment and that the woman was pushed into Houston clubs.",
+          "source_title": "Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars",
+          "source_channel": "End Of Sentence",
+          "chapter_source": "Write a 100-word English chapter about Cosmetic surgery as an investment. The clip's catalog summary says: The chapter covers the claim that cosmetic surgery was treated as an investment and that the woman was pushed into Houston clubs. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows End Of Sentence covering this.",
+          "epilogue_topic": "The body as an asset",
+          "epilogue_source": "Write a 40-word English closing note on The body as an asset. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_JAvAnekt-B0_144_235_v1",
+          "duration_ms": 91000,
+          "topic": "The beginning of the abuse",
+          "clip_topic": "The chapter covers the woman's account of the beginning of the abuse during her detox.",
+          "source_title": "Sauce Walka Self Snitching Just Earned Him Life In Prison",
+          "source_channel": "Poetik Flakko",
+          "chapter_source": "Write a 100-word English chapter about The beginning of the abuse. The clip's catalog summary says: The chapter covers the woman's account of the beginning of the abuse during her detox. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this.",
+          "epilogue_topic": "Control",
+          "epilogue_source": "Write a 40-word English closing note on Control. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_JAvAnekt-B0_62_134_v1",
+          "duration_ms": 72000,
+          "topic": "The Cash Out comparison",
+          "clip_topic": "The chapter covers the comparison with Cash Out's life sentence in Fulton County on similar charges.",
+          "source_title": "Sauce Walka Self Snitching Just Earned Him Life In Prison",
+          "source_channel": "Poetik Flakko",
+          "chapter_source": "Write a 100-word English chapter about The Cash Out comparison. The clip's catalog summary says: The chapter covers the comparison with Cash Out's life sentence in Fulton County on similar charges. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this.",
+          "epilogue_topic": "Precedent",
+          "epilogue_source": "Write a 40-word English closing note on Precedent. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_h4dqjPTXj7c_253_323_v1",
+          "duration_ms": 70000,
+          "topic": "The Sims life sentence",
+          "clip_topic": "The chapter covers the life sentence Judge David Hitner gave Sims and what it suggests about the risk Sauce Walka faces.",
+          "source_title": "The Sauce Walka Files Just Got 10000% Worse",
+          "source_channel": "Poetik Flakko",
+          "chapter_source": "Write a 100-word English chapter about The Sims life sentence. The clip's catalog summary says: The chapter covers the life sentence Judge David Hitner gave Sims and what it suggests about the risk Sauce Walka faces. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this.",
+          "epilogue_topic": "Risk",
+          "epilogue_source": "Write a 40-word English closing note on Risk. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_uFV3MBek5t8_1329_1399_v1",
+          "duration_ms": 70000,
+          "topic": "The former assistant",
+          "clip_topic": "The chapter covers former assistant Mack denying the wealth Sauce Walka displayed and saying the OnlyFans money was gone.",
+          "source_title": "Sauce Walka Is F****d",
+          "source_channel": "Trap More Ross",
+          "chapter_source": "Write a 100-word English chapter about The former assistant. The clip's catalog summary says: The chapter covers former assistant Mack denying the wealth Sauce Walka displayed and saying the OnlyFans money was gone. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap More Ross covering this.",
+          "epilogue_topic": "The money story",
+          "epilogue_source": "Write a 40-word English closing note on The money story. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_4C6p1AY95yg_1005_1073_v1",
+          "duration_ms": 68000,
+          "topic": "Dancing three weeks after birth",
+          "clip_topic": "The chapter covers the baby mother's testimony that she was forced to dance three weeks after giving birth.",
+          "source_title": "Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars",
+          "source_channel": "End Of Sentence",
+          "chapter_source": "Write a 100-word English chapter about Dancing three weeks after birth. The clip's catalog summary says: The chapter covers the baby mother's testimony that she was forced to dance three weeks after giving birth. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows End Of Sentence covering this.",
+          "epilogue_topic": "Motherhood",
+          "epilogue_source": "Write a 40-word English closing note on Motherhood. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_4C6p1AY95yg_916_978_v1",
+          "duration_ms": 62000,
+          "topic": "Akademiks and Myron Gaines",
+          "clip_topic": "The chapter covers Akademiks and former federal agent Myron Gaines analyzing the case.",
+          "source_title": "Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars",
+          "source_channel": "End Of Sentence",
+          "chapter_source": "Write a 100-word English chapter about Akademiks and Myron Gaines. The clip's catalog summary says: The chapter covers Akademiks and former federal agent Myron Gaines analyzing the case. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows End Of Sentence covering this.",
+          "epilogue_topic": "Expert reaction",
+          "epilogue_source": "Write a 40-word English closing note on Expert reaction. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_u_PHbEEyJxI_352_410_v1",
+          "duration_ms": 58000,
+          "topic": "The iPad",
+          "clip_topic": "The chapter covers how the woman was traced through Houston police records and voluntarily handed over her iPad.",
+          "source_title": "Sauce Walka Tried To Cut Victims Breast Off Her Body",
+          "source_channel": "Poetik Flakko",
+          "chapter_source": "Write a 100-word English chapter about The iPad. The clip's catalog summary says: The chapter covers how the woman was traced through Houston police records and voluntarily handed over her iPad. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this.",
+          "epilogue_topic": "The iPad",
+          "epilogue_source": "Write a 40-word English closing note on The iPad. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_JmUgSGAi1I4_725_783_v1",
+          "duration_ms": 58000,
+          "topic": "Adam22 on the downfall",
+          "clip_topic": "The chapter covers Adam22 analyzing Sauce Walka's downward arc and his attempt at a comeback.",
+          "source_title": "Sauce Walka's Homie Told On Him and got him Picked Up by The Feds for S*x Trafficking?!",
+          "source_channel": "No Jumper",
+          "chapter_source": "Write a 100-word English chapter about Adam22 on the downfall. The clip's catalog summary says: The chapter covers Adam22 analyzing Sauce Walka's downward arc and his attempt at a comeback. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows No Jumper covering this.",
+          "epilogue_topic": "The fall",
+          "epilogue_source": "Write a 40-word English closing note on The fall. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_h4dqjPTXj7c_0_56_v1",
+          "duration_ms": 56000,
+          "topic": "The social-media evidence",
+          "clip_topic": "The chapter covers the social-media evidence users gathered and spread after the arrest.",
+          "source_title": "The Sauce Walka Files Just Got 10000% Worse",
+          "source_channel": "Poetik Flakko",
+          "chapter_source": "Write a 100-word English chapter about The social-media evidence. The clip's catalog summary says: The chapter covers the social-media evidence users gathered and spread after the arrest. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this.",
+          "epilogue_topic": "The crowd",
+          "epilogue_source": "Write a 40-word English closing note on The crowd. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_4C6p1AY95yg_128_183_v1",
+          "duration_ms": 55000,
+          "topic": "The Houston investigation",
+          "clip_topic": "The chapter covers the Houston investigation and the use of Instagram to promote the woman.",
+          "source_title": "Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars",
+          "source_channel": "End Of Sentence",
+          "chapter_source": "Write a 100-word English chapter about The Houston investigation. The clip's catalog summary says: The chapter covers the Houston investigation and the use of Instagram to promote the woman. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows End Of Sentence covering this.",
+          "epilogue_topic": "The investigation",
+          "epilogue_source": "Write a 40-word English closing note on The investigation. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_4C6p1AY95yg_480_535_v1",
+          "duration_ms": 55000,
+          "topic": "The iPad and the cash photo",
+          "clip_topic": "The chapter covers the iPad evidence and the Instagram photo with cash.",
+          "source_title": "Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars",
+          "source_channel": "End Of Sentence",
+          "chapter_source": "Write a 100-word English chapter about The iPad and the cash photo. The clip's catalog summary says: The chapter covers the iPad evidence and the Instagram photo with cash. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows End Of Sentence covering this.",
+          "epilogue_topic": "The photo",
+          "epilogue_source": "Write a 40-word English closing note on The photo. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_JAvAnekt-B0_0_55_v1",
+          "duration_ms": 55000,
+          "topic": "The arrest announcement",
+          "clip_topic": "The chapter covers the arrest announcement after the joint FBI Houston investigation.",
+          "source_title": "Sauce Walka Self Snitching Just Earned Him Life In Prison",
+          "source_channel": "Poetik Flakko",
+          "chapter_source": "Write a 100-word English chapter about The arrest announcement. The clip's catalog summary says: The chapter covers the arrest announcement after the joint FBI Houston investigation. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this.",
+          "epilogue_topic": "The arrest",
+          "epilogue_source": "Write a 40-word English closing note on The arrest. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_uFV3MBek5t8_0_52_v1",
+          "duration_ms": 52000,
+          "topic": "The fight with Bambi",
+          "clip_topic": "The chapter covers the August 2026 livestream fight with Bambi, the mother of his child.",
+          "source_title": "Sauce Walka Is F****d",
+          "source_channel": "Trap More Ross",
+          "chapter_source": "Write a 100-word English chapter about The fight with Bambi. The clip's catalog summary says: The chapter covers the August 2026 livestream fight with Bambi, the mother of his child. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap More Ross covering this.",
+          "epilogue_topic": "The private fight",
+          "epilogue_source": "Write a 40-word English closing note on The private fight. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_X8aALyYKC4o_155_206_v1",
+          "duration_ms": 51000,
+          "topic": "The cannabis store",
+          "clip_topic": "The chapter covers footage of items being carried out of Sauce Walka's Houston cannabis store.",
+          "source_title": "Akademiks Reacts To Sauce Walka Federal Court Hearing Tomorrow And The Whole Sauce Factory Story!",
+          "source_channel": "Akademiks Vids",
+          "chapter_source": "Write a 100-word English chapter about The cannabis store. The clip's catalog summary says: The chapter covers footage of items being carried out of Sauce Walka's Houston cannabis store. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Akademiks Vids covering this.",
+          "epilogue_topic": "The store",
+          "epilogue_source": "Write a 40-word English closing note on The store. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        },
+        {
+          "id": "yt_JmUgSGAi1I4_535_582_v1",
+          "duration_ms": 47000,
+          "topic": "The Peso Peso rumor",
+          "clip_topic": "The chapter covers YTM Lilvent's claim that Peso Peso implicated his own brother Julo in the 2022 TSF case.",
+          "source_title": "Sauce Walka's Homie Told On Him and got him Picked Up by The Feds for S*x Trafficking?!",
+          "source_channel": "No Jumper",
+          "chapter_source": "Write a 100-word English chapter about The Peso Peso rumor. The clip's catalog summary says: The chapter covers YTM Lilvent's claim that Peso Peso implicated his own brother Julo in the 2022 TSF case. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows No Jumper covering this.",
+          "epilogue_topic": "The rumor",
+          "epilogue_source": "Write a 40-word English closing note on The rumor. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict."
+        }
+      ],
+      "clip_ms": 1197000
+    }
+  ]
+}

@@ -74,14 +74,17 @@ type Segment struct {
 
 // ExtractRequest is the payload for a YouTube clip extraction request.
 type ExtractRequest struct {
-	URL            string              `json:"url"`
-	Segments       []Segment           `json:"segments"`
-	ForceKeyframes bool                `json:"force_keyframes"`
-	KeepAudio      *bool               `json:"keep_audio,omitempty"`
-	WriteSummary   *bool               `json:"write_summary,omitempty"`
-	Strategy       ExtractionStrategy  `json:"strategy,omitempty"`
-	Concurrency    int                 `json:"concurrency,omitempty"`
-	Destination    *DestinationRequest `json:"destination,omitempty"`
+	URL            string    `json:"url"`
+	Segments       []Segment `json:"segments"`
+	ForceKeyframes bool      `json:"force_keyframes"`
+	KeepAudio      *bool     `json:"keep_audio,omitempty"`
+	// write_summary was removed (2026-12-10): the field was decoded and then
+	// never read, so payloads that set it advertised a cost control that did
+	// not exist. Unknown JSON keys are ignored, so historical payloads still
+	// decode; a summary is the responsibility of metadata.enrich.requested.
+	Strategy    ExtractionStrategy  `json:"strategy,omitempty"`
+	Concurrency int                 `json:"concurrency,omitempty"`
+	Destination *DestinationRequest `json:"destination,omitempty"`
 	// LocalOnly explicitly opts out of Drive publication. Without this flag a
 	// resolved Drive folder is required before extraction can report success.
 	LocalOnly bool `json:"local_only,omitempty"`
@@ -389,6 +392,12 @@ type ProcessSegmentCommand struct {
 	// SkipRegister stops after the local cut/hash: no subtitle acquisition,
 	// no Drive upload, no writer commit, no index event (probe mode, ticket 24).
 	SkipRegister bool
+	// MaterializeBatch, when non-nil, collects this segment's committed clip
+	// instead of scheduling an immediate per-clip job. The extraction fan-out
+	// flushes the collector once after every segment reaches terminal status,
+	// so one source produces a batched fan-out (split into two chunks by the
+	// fan-out helper) rather than one job per clip.
+	MaterializeBatch MaterializeBatchSink `json:"-"`
 }
 
 type ProcessSegmentResult struct {
@@ -412,6 +421,13 @@ type ProcessSegmentResult struct {
 	Status string
 	Error  error
 	Item   ExtractItem
+}
+
+// MaterializeBatchSink collects the clips that committed during one
+// extraction so the fan-out can enqueue the batched materialize work after
+// all segments finish. It is an in-process seam, never serialized.
+type MaterializeBatchSink interface {
+	Add(clipID, sourceLanguage, plainText string)
 }
 
 // ── Commit 2/6 (PR-C-YouTube-Cutover, June 2026) ───────────────────────

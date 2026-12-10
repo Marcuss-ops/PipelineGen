@@ -252,7 +252,17 @@ func (p *VideoProcessor) CutAndNormalize(ctx context.Context, input, output, sta
 	if err := validateCanonicalEncode(codec, preset, crf, profile); err != nil {
 		return err
 	}
-	if err := p.run(ctx, request{
+	if err := p.run(ctx, p.cutAndNormalizeWire(input, output, startSec, endSec, opts, profile, codec, preset, crf)); err != nil {
+		return err
+	}
+	return p.verifyCanonicalVideoOutput(ctx, output)
+}
+
+// cutAndNormalizeWire builds the executor request for a canonical clip cut.
+// It is separate from CutAndNormalize so the wire-level capacity knobs can be
+// asserted without spawning FFmpeg.
+func (p *VideoProcessor) cutAndNormalizeWire(input, output string, startSec, endSec float64, opts mediaexec.CutAndNormalizeOptions, profile mediaexec.VideoProfile, codec, preset string, crf int) request {
+	return request{
 		Operation: "cut_and_normalize", SourcePath: input, OutputPath: output,
 		StartSec: startSec, EndSec: endSec, NoAudio: opts.NoAudio,
 		Width: uint32(profile.Width), Height: uint32(profile.Height), FPSNum: uint32(profile.FPSNum), FPSDen: uint32(profile.FPSDen),
@@ -260,10 +270,12 @@ func (p *VideoProcessor) CutAndNormalize(ctx context.Context, input, output, sta
 		AudioCodec:       profile.AudioCodec, AudioBitrate: profile.AudioBitrate,
 		SampleRate: uint32(profile.SampleRate), Channels: uint32(profile.Channels),
 		Codec: codec, Preset: preset, CRF: crf,
-	}); err != nil {
-		return err
+		// Same opt-in thread budget Cut already passes. Without it
+		// CutAndNormalize left the field at 0, so every concurrent x264
+		// encode used FFmpeg's ~1.5x-cores heuristic. 0 still omits the
+		// field entirely (historical bit-reproducible default).
+		EncoderThreads: uint32(p.encoderThreads),
 	}
-	return p.verifyCanonicalVideoOutput(ctx, output)
 }
 
 func validateCanonicalEncode(codec, preset string, crf int, profile mediaexec.VideoProfile) error {

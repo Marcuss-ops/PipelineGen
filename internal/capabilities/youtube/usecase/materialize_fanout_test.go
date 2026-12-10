@@ -52,8 +52,15 @@ type committedClipCall struct {
 	plainText      string
 }
 
+type batchCall struct {
+	sourceID string
+	items    []detail.MaterializeItem
+	ctxErr   error
+}
+
 type fakeMaterializeFanOut struct {
-	calls []committedClipCall
+	calls   []committedClipCall
+	batches []batchCall
 }
 
 func (f *fakeMaterializeFanOut) EnqueueCommittedClip(_ context.Context, clipID, sourceLanguage, plainText string) {
@@ -61,6 +68,14 @@ func (f *fakeMaterializeFanOut) EnqueueCommittedClip(_ context.Context, clipID, 
 		clipID:         clipID,
 		sourceLanguage: sourceLanguage,
 		plainText:      plainText,
+	})
+}
+
+func (f *fakeMaterializeFanOut) EnqueueCommittedClipBatch(ctx context.Context, sourceID string, items []detail.MaterializeItem) {
+	f.batches = append(f.batches, batchCall{
+		sourceID: sourceID,
+		items:    append([]detail.MaterializeItem(nil), items...),
+		ctxErr:   ctx.Err(),
 	})
 }
 

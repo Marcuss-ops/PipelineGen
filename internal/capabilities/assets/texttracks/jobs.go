@@ -24,6 +24,16 @@ type MaterializeJobPayload struct {
 	SourceTextHash  string   `json:"source_text_hash"`
 	TargetLanguages []string `json:"target_languages,omitempty"`
 	TextKinds       []string `json:"text_kinds"`
+
+	// SourceID names the source video an extraction batch belongs to. It is
+	// optional for single-asset jobs and set by the batched fan-out so the job
+	// log and result can be traced back to one source instead of N clips.
+	SourceID string `json:"source_id,omitempty"`
+	// Items turns this payload into a batch: every item is materialized by the
+	// same worker attempt, sharing TextKinds and TargetLanguages. A payload
+	// with Items must not also carry the single-asset fields (AssetID /
+	// SourceLanguage / SourceTextHash); the handler rejects that ambiguity.
+	Items []detail.MaterializeItem `json:"items,omitempty"`
 }
 
 type MaterializeJobHandler struct {
@@ -98,6 +108,25 @@ func (h *MaterializeJobHandler) HandleJob(
 	if err != nil {
 		return nil, fmt.Errorf("texttracks.materialize: payload decode: %w", err)
 	}
+	if err := h.validatePayload(&cmd); err != nil {
+		return nil, h.classifyError(fmt.Errorf("texttracks.materialize: payload invalid: %w", err))
+	}
+	if len(cmd.Items) > 0 {
+		return h.handleBatch(ctx, j, cmd, pf)
+	}
+	return h.handleOne(ctx, j, cmd, pf)
+}
+
+// handleOne materializes exactly one committed asset. It is the historical
+// single-asset path and the batch's per-item unit, so the two paths cannot
+// drift: a batch item is validated and executed by the same code as a
+// standalone payload.
+func (h *MaterializeJobHandler) handleOne(
+	ctx context.Context,
+	j *job.Job,
+	cmd MaterializeJobPayload,
+	pf func(int, string),
+) (map[string]any, error) {
 	h.log.Info("texttracks.materialize.job.start",
 		zap.String("job_id", j.ID),
 		zap.String("asset_id", cmd.AssetID),
@@ -105,10 +134,6 @@ func (h *MaterializeJobHandler) HandleJob(
 		zap.Int("kind_count", len(cmd.TextKinds)),
 		zap.Int("target_lang_count", len(cmd.TargetLanguages)),
 	)
-
-	if err := h.validatePayload(&cmd); err != nil {
-		return nil, h.classifyError(fmt.Errorf("texttracks.materialize: payload invalid: %w", err))
-	}
 
 	// Empty SourceTextHash is the automatic-ingest path. The artifact has
 	// already been committed, so acquire the original transcript from the
@@ -229,6 +254,65 @@ func (h *MaterializeJobHandler) HandleJob(
 	return result, nil
 }
 
+// handleBatch materializes every committed asset in one job attempt. Items
+// run sequentially: the text-materialize pool owns the parallelism (two
+// lanes by default), so a batch must not multiply translator concurrency.
+// A failed item is recorded and the remaining items still run; the job then
+// fails so the broker retries the idempotent batch. Already-materialized
+// items are skipped by the per-language key check on the retry.
+func (h *MaterializeJobHandler) handleBatch(
+	ctx context.Context,
+	j *job.Job,
+	cmd MaterializeJobPayload,
+	pf func(int, string),
+) (map[string]any, error) {
+	total := len(cmd.Items)
+	results := make([]map[string]any, 0, total)
+	failed := make(map[string]string)
+
+	for i, item := range cmd.Items {
+		if err := ctx.Err(); err != nil {
+			return map[string]any{
+				"source_id":    cmd.SourceID,
+				"item_count":   total,
+				"items":        results,
+				"failed_items": failed,
+			}, err
+		}
+		pf((i*100)/total, fmt.Sprintf("materializing batch item %d/%d", i+1, total))
+
+		one := MaterializeJobPayload{
+			AssetID:         item.AssetID,
+			SourceLanguage:  item.SourceLanguage,
+			SourceTextHash:  item.SourceTextHash,
+			TargetLanguages: append([]string(nil), cmd.TargetLanguages...),
+			TextKinds:       append([]string(nil), cmd.TextKinds...),
+		}
+		res, err := h.handleOne(ctx, j, one, func(int, string) {})
+		entry := map[string]any{"asset_id": item.AssetID}
+		if res != nil {
+			entry["result"] = res
+		}
+		if err != nil {
+			entry["error"] = err.Error()
+			failed[item.AssetID] = err.Error()
+		}
+		results = append(results, entry)
+		pf(((i+1)*100)/total, fmt.Sprintf("materialized batch item %d/%d", i+1, total))
+	}
+
+	out := map[string]any{
+		"source_id":    cmd.SourceID,
+		"item_count":   total,
+		"items":        results,
+		"failed_items": failed,
+	}
+	if len(failed) > 0 {
+		return out, fmt.Errorf("texttracks.materialize: batch %q failed for %d/%d item(s)", cmd.SourceID, len(failed), total)
+	}
+	return out, nil
+}
+
 // decodeMaterializeJobPayload accepts the canonical object form and the
 // legacy double-encoded form written by the pre-fix fanout. The latter is
 // decoded only as a compatibility bridge for already persisted retry jobs;
@@ -257,6 +341,37 @@ func decodeMaterializeJobPayload(raw json.RawMessage) (MaterializeJobPayload, er
 }
 
 func (h *MaterializeJobHandler) validatePayload(cmd *MaterializeJobPayload) error {
+	if len(cmd.Items) > 0 {
+		if cmd.AssetID != "" || cmd.SourceLanguage != "" || cmd.SourceTextHash != "" {
+			return &ErrInvalidMaterializeRequest{
+				Field:  "items",
+				Reason: "a batch payload must not also set asset_id/source_language/source_text_hash",
+			}
+		}
+		if len(cmd.TextKinds) == 0 {
+			return &ErrInvalidMaterializeRequest{
+				Field:  "text_kinds",
+				Reason: "text_kinds must contain at least one kind",
+			}
+		}
+		seen := make(map[string]string, len(cmd.Items))
+		for i, item := range cmd.Items {
+			if item.AssetID == "" {
+				return &ErrInvalidMaterializeRequest{Field: fmt.Sprintf("items[%d].asset_id", i), Reason: "asset_id is required"}
+			}
+			if item.SourceLanguage == "" {
+				return &ErrInvalidMaterializeRequest{Field: fmt.Sprintf("items[%d].source_language", i), Reason: "source_language is required"}
+			}
+			if item.SourceTextHash == "" {
+				return &ErrInvalidMaterializeRequest{Field: fmt.Sprintf("items[%d].source_text_hash", i), Reason: "source_text_hash is required"}
+			}
+			if previous, duplicate := seen[item.AssetID]; duplicate && previous != item.SourceTextHash {
+				return &ErrInvalidMaterializeRequest{Field: fmt.Sprintf("items[%d].asset_id", i), Reason: "the same asset appears with two different source hashes"}
+			}
+			seen[item.AssetID] = item.SourceTextHash
+		}
+		return nil
+	}
 	if cmd.AssetID == "" {
 		return &ErrInvalidMaterializeRequest{Field: "asset_id", Reason: "asset_id is required"}
 	}

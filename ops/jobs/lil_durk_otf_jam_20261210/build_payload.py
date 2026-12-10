@@ -113,9 +113,8 @@ def main() -> None:
     payload = {
         "url": data["video_url"],
         "strategy": "verify",
-        "concurrency": 3,
+        "concurrency": 5,
         "keep_audio": True,
-        "write_summary": True,
         "destination": {
             "folder_id": DEST,
             "create_subfolder": False,

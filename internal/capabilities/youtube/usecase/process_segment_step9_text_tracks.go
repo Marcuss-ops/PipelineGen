@@ -201,7 +201,7 @@ func (u *ProcessYouTubeSegmentUseCase) commitLocalizedClip(
 			// still owed for a text-bearing clip (see materialize_fanout.go).
 			// A visual-only clip has no translation work.
 			if !u.isVisualOnlyClip(cmd) {
-				u.enqueueMaterializeFanOut(ctx, clipID, bundle)
+				u.scheduleMaterialize(ctx, cmd.MaterializeBatch, clipID, bundle)
 			}
 			return "", len(tracks), true, nil
 		}
@@ -392,7 +392,7 @@ func (u *ProcessYouTubeSegmentUseCase) applyVideoUploadResult(out *youtubetypes.
 
 // finalizeLocalizedClip records the commit outcome, flags a committed clip
 // with no text track, and schedules the multilingual materialization.
-func (u *ProcessYouTubeSegmentUseCase) finalizeLocalizedClip(ctx context.Context, out *youtubetypes.ProcessSegmentResult, bundle *detail.ResolvedTextBundle, clipID, eventID string, trackCount int, visualOnly bool) {
+func (u *ProcessYouTubeSegmentUseCase) finalizeLocalizedClip(ctx context.Context, cmd youtubetypes.ProcessSegmentCommand, out *youtubetypes.ProcessSegmentResult, bundle *detail.ResolvedTextBundle, clipID, eventID string, trackCount int, visualOnly bool) {
 	out.IndexedRequestID = eventID
 	// STATE SEMANTICS (Sept 2026): a clip committed with ZERO text tracks
 	// is NOT a completed subtitle pipeline. The clip itself is durable, so
@@ -409,6 +409,6 @@ func (u *ProcessYouTubeSegmentUseCase) finalizeLocalizedClip(ctx context.Context
 	// canonical multilingual materialization for a text-bearing clip we just
 	// committed. Visual-only clips have nothing to translate.
 	if !visualOnly {
-		u.enqueueMaterializeFanOut(ctx, clipID, bundle)
+		u.scheduleMaterialize(ctx, cmd.MaterializeBatch, clipID, bundle)
 	}
 }

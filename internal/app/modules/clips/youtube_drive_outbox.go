@@ -20,6 +20,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 
 	"go.uber.org/zap"
 
@@ -85,6 +86,22 @@ func (h *youtubeClipDriveDeliveryHandler) Handle(ctx context.Context, claim *pgm
 		return fmt.Errorf("%w: %s: %v", errClipDriveDelivery, req.ClipID, err)
 	}
 
+	// The transcript sidecar is an independent Drive object: uploading it in
+	// sequence after the video paid a second create+upload+verify round-trip
+	// (~1.4 s/clip) on a path that already dominates the delivery tail. Both
+	// publishes start together and BOTH must succeed before the row is
+	// reconciled; the event then retries the whole intent on failure, and
+	// ConflictSkip + ContentHash keep the already-uploaded object idempotent.
+	var sidecar sync.WaitGroup
+	var sidecarErr error
+	if req.Subtitle != nil {
+		sidecar.Add(1)
+		go func() {
+			defer sidecar.Done()
+			sidecarErr = h.deliverSidecar(ctx, req)
+		}()
+	}
+
 	result, err := h.publisher.Publish(ctx, delivery.PublishRequest{
 		Destination:         delivery.DestinationYouTubeClip,
 		DestinationFolderID: req.FolderID,
@@ -100,15 +117,15 @@ func (h *youtubeClipDriveDeliveryHandler) Handle(ctx context.Context, claim *pgm
 		// content for the same clip identity replaces the archived object.
 		ConflictPolicy: delivery.ConflictSkip,
 	})
+	sidecar.Wait()
 	if err != nil {
 		return fmt.Errorf("%w: publish clip %s: %v", errClipDriveDelivery, req.ClipID, err)
 	}
 	if result == nil || result.FileID == "" {
 		return fmt.Errorf("%w: Drive returned no file id for %s", errClipDriveDelivery, req.ClipID)
 	}
-
-	if err := h.deliverSidecar(ctx, req); err != nil {
-		return err
+	if sidecarErr != nil {
+		return sidecarErr
 	}
 
 	deliveredMime := mime.TypeByExtension(filepath.Ext(req.Filename))

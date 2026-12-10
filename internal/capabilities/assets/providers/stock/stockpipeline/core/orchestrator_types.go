@@ -69,6 +69,11 @@ type OrchestratorConfig struct {
 	// measured), and shrinking the fan-out cannot be paid back by making
 	// the downloads shorter. 0 means "use the default 6".
 	MaxConcurrentDownloads int
+	// MaxConcurrentUploads bounds the per-source Drive upload pool of
+	// stock.extract_clips. It is the publication-side knob, independent
+	// from the cut fan-out: the bottleneck is the Drive quota, not the
+	// CPU. 0 means "use the default 6".
+	MaxConcurrentUploads int
 	// StrictDurationValidation is enabled only by the production
 	// constructor. It prevents unknown source durations from bypassing
 	// timestamp bounds checks before FFmpeg receives a clip.
@@ -102,6 +107,14 @@ const DefaultMaxConcurrentJobs = 3
 // (and inside Drive/disk headroom) without serializing a 15-source actor
 // set into 5 waves.
 const DefaultMaxConcurrentDownloads = 6
+
+// DefaultMaxConcurrentUploads is the publication pool fallback when
+// OrchestratorConfig.MaxConcurrentUploads is zero. The stock publisher
+// uploads ONE source group at a time in the serial path, so this bound is
+// per group; the pipelined path runs at most a small window of groups and
+// the same bound applies to each. 6 is 2x the previous hardcoded 3 and
+// stays inside the Drive per-user request budget measured on this host.
+const DefaultMaxConcurrentUploads = 6
 
 // DefaultOrchestratorJobId is the Orchestrator's fallback when
 // OrchestratorConfig.JobId is empty — used by Service.Run (the

@@ -84,11 +84,13 @@ type JobsConfig struct {
 	// back. The settle child is deferred (job.OutcomeDeferred — a WAIT that
 	// spends no retry budget) and re-dispatched, so the lane pool tracks the
 	// renders that are actually READY, not every render that is in flight.
-	// Set it above the observed render so the common case still completes in a
-	// single attempt (no added dispatch, no added latency); 0 disables the
-	// deferral entirely and every settle waits the render out (the
-	// pre-deferral behaviour).
-	ClipRenderSettleWaitSeconds int `yaml:"clip_render_settle_wait_seconds" env:"VELOX_CLIP_RENDER_SETTLE_WAIT_SECONDS" default:"60"`
+	// 180s is the measured policy, not a preference: on 2026-12-10 the 48h
+	// telemetry showed 550 clip.render deferral attempts and a clip.render
+	// stage averaging ~75s, already ABOVE the old 60s budget, so the common
+	// clip paid at least one deferral plus its re-queue wait. The
+	// settle pool is dedicated (16 lanes by default), so a longer bounded wait
+	// does not steal general worker slots. 0 disables the deferral entirely.
+	ClipRenderSettleWaitSeconds int `yaml:"clip_render_settle_wait_seconds" env:"VELOX_CLIP_RENDER_SETTLE_WAIT_SECONDS" default:"180"`
 	// ClipRenderSettleWindowSeconds bounds how long a settle continuation may
 	// keep re-polling before it stops deferring and waits the render out in a
 	// SINGLE attempt. It is the loop guard: without it, a render that never

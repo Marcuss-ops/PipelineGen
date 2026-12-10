@@ -162,20 +162,32 @@ check_server_ready() {
     code=$(curl -fsS --max-time "$HTTP_TIMEOUT" -o /dev/null -w '%{http_code}' "${BASE_URL%/}/ready" 2>/dev/null || echo "000")
     [[ "$code" == "200" ]]
 }
+# service_mode prints the running server mode ("all", "worker", ...) from
+# /health. Empty when the payload is unavailable.
+service_mode() {
+    curl -fsS --max-time "$HTTP_TIMEOUT" "${BASE_URL%/}/health" 2>/dev/null \
+        | python3 -c 'import sys,json; print(((json.load(sys.stdin).get("build") or {}).get("mode") or ""))' 2>/dev/null
+}
+
 check_worker_registration() {
-    local resp
-    resp=$(curl -fsS --max-time "$HTTP_TIMEOUT" \
-        -H "Authorization: Bearer ${VELOX_ADMIN_TOKEN:-}" \
-        "${BASE_URL%/}/api/workers" 2>/dev/null || echo "[]")
-    echo "$resp" | grep -q 'job_types' || return 1
-    # Verify at least one worker has non-empty job_types
-    echo "$resp" | python3 -c "
-import sys, json
-d = json.load(sys.stdin)
-workers = d if isinstance(d, list) else d.get('workers', [d])
-caps = [w for w in workers if w.get('job_types')]
-exit(0 if caps else 1)
-" 2>/dev/null
+    # 2026-12-10: this check used to GET /api/workers, a route that does not
+    # exist. The worker broker is mounted on the INTERNAL prefix
+    # (POST /internal/workers/register, /internal/workers/heartbeat), so the
+    # request always returned 404 and the gate failed on a healthy host.
+    #
+    # mode=all executes jobs in-process: there is no separate worker to
+    # register, so the check is a PASS by construction. In any other mode the
+    # canonical truth is the broker-owned worker_nodes table (fresh heartbeat
+    # + non-empty capabilities), not an HTTP route that was never exposed.
+    if [[ "$(service_mode)" == "all" ]]; then
+        return 0
+    fi
+    sqlite3 "$DB_PATH" "
+        SELECT COUNT(*) FROM worker_nodes
+        WHERE status = 'active'
+          AND capabilities_json NOT IN ('', '[]', '{}')
+          AND last_seen_at >= datetime('now', '-2 minutes');
+    " 2>/dev/null | grep -qv '^0$'
 }
 check_worker_capabilities() {
     # Alias: same as registration but checks the capabilities field exists

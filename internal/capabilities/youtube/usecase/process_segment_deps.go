@@ -57,6 +57,7 @@ import (
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	ytmetadata "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/metadata"
 	youtubeports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/ports"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 )
 
 // ProcessSegmentPolicyVersion is the canonical "v1" policy version
@@ -137,6 +138,11 @@ type MaterializeFanOutPort interface {
 	// acquisition chain is scheduled instead of translation. Failures are
 	// logged, never returned: the clip is already durable.
 	EnqueueCommittedClip(ctx context.Context, clipID, sourceLanguage, plainText string)
+	// EnqueueCommittedClipBatch schedules one batched job for the clips of a
+	// single source. Like EnqueueCommittedClip it never returns an error: the
+	// clips are already committed and the operator backfill remains the
+	// recovery path.
+	EnqueueCommittedClipBatch(ctx context.Context, sourceID string, items []detail.MaterializeItem)
 }
 
 // ProcessSegmentMediaDeps bundles the external I/O + stager ports.

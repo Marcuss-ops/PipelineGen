@@ -33,6 +33,7 @@ a registry entry.
 | `VELOX_FINAL_JOB_WORKER_ID` | env |  | `internal/app/modules/script/remote_final_job_config.go` | unset (Master places the job) | Pins the handoff to one worker; the retired worker-51 id is rejected loudly. |
 | `VELOX_MASTER_ADMIN_TOKEN` | env |  | `internal/app/modules/script/remote_final_job.go` | unset (or Master admin token) | Fallback bearer token used by remote_final_job when VELOX_ARTIFACT_TOKEN is unset. |
 | `VELOX_MEDIA_MANIFEST_PATH` | env |  | `internal/capabilities/scripts/adapters/media_manifest_shim.go` | unset | Opt-in media_manifest fast-path used by the composition root. |
+| `VELOX_MEDIA_OUTBOX_CONCURRENCY` | config | 4 | `internal/platform/config/types.go` | 4 | Aggregate-ordered lanes draining one claimed media outbox batch; 1 restores the serial drain. |
 | `VELOX_POLL_MAX_BACKOFF` | config | 60s | `internal/platform/config/jobs.go` | 60s | Ceiling of the job-runner poll backoff. |
 | `VELOX_PROGRESS_COALESCE_WINDOW` | config | 100ms | `internal/platform/config/jobs.go` | 100ms | Window over which job progress writes are coalesced (0 = passthrough). |
 | `VELOX_RUST_MEDIASAMPLER_PATH` | env | bin/mediasampler | `internal/app/modules/media_pool_ranker.go` | bin/mediasampler | Rust mediasampler worker used by the canonical media ranker (rank_candidates). |

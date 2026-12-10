@@ -19,6 +19,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"hash/fnv"
+	"strings"
 	"sync"
 	"time"
 
@@ -81,6 +83,12 @@ type PostgresIndexWorker struct {
 	metrics     OutboxStatusMetrics
 	retention   mediaops.RetentionMetrics
 	metricTypes map[string]struct{}
+
+	// outboxConcurrency is the number of aggregate-ordered lanes used to
+	// drain one claimed batch. Events for the same aggregate always share a
+	// lane, so per-asset ordering is preserved while different clips upload
+	// and enrich in parallel.
+	outboxConcurrency int
 }
 
 // NewPostgresIndexWorker constructs the worker. Every dependency is
@@ -98,14 +106,33 @@ func NewPostgresIndexWorker(repo *Repository, vectors *VectorSurfaceWriter, embe
 		panic("media.NewPostgresIndexWorker: model id is required")
 	}
 	return &PostgresIndexWorker{
-		repo:          repo,
-		vectors:       vectors,
-		embedder:      embedder,
-		ModelID:       modelID,
-		EmbeddingType: "text",
-		handlers:      make(map[string]OutboxHandler),
-		metricTypes:   make(map[string]struct{}),
+		repo:              repo,
+		vectors:           vectors,
+		embedder:          embedder,
+		ModelID:           modelID,
+		EmbeddingType:     "text",
+		handlers:          make(map[string]OutboxHandler),
+		metricTypes:       make(map[string]struct{}),
+		outboxConcurrency: DefaultOutboxConcurrency,
 	}
+}
+
+// DefaultOutboxConcurrency is the number of aggregate-ordered lanes a single
+// claimed batch is drained with. It is deliberately small: each lane may call
+// Ollama and Drive, so unbounded fan-out would only move the queue to those
+// services. Four lanes turn the 28-clip serial tail (~4 min) into four
+// independent streams without reordering events that share an aggregate.
+const DefaultOutboxConcurrency = 4
+
+// WithOutboxConcurrency sets the number of aggregate-ordered drain lanes.
+// Values below 1 keep the current setting; 1 preserves the historical serial
+// behavior.
+func (w *PostgresIndexWorker) WithOutboxConcurrency(concurrency int) *PostgresIndexWorker {
+	if w == nil || concurrency < 1 {
+		return w
+	}
+	w.outboxConcurrency = concurrency
+	return w
 }
 
 // WithOutboxStatusMetrics enables status projection for the supplied event
@@ -417,23 +444,109 @@ func (w *PostgresIndexWorker) prefetchBatchVectors(ctx context.Context, claims [
 // every asset the batch leg could not resolve) goes through Handle. The loop
 // never aborts on a per-event failure — the event owns its retry/dead-letter
 // lifecycle.
+//
+// The batch is split into aggregate-ordered lanes: all events carrying the
+// same aggregate ID run sequentially in their lane, while different clips run
+// in parallel. This is what lets 28 independent Drive uploads and Ollama
+// enrichments overlap without ever delivering two events of the same asset out
+// of order.
 func (w *PostgresIndexWorker) processClaims(ctx context.Context, claims []*OutboxClaim, log Logger) {
 	vectors := w.prefetchBatchVectors(ctx, claims)
-	for _, claim := range claims {
+
+	lanes := w.outboxConcurrency
+	if lanes < 1 {
+		lanes = 1
+	}
+	if lanes > len(claims) {
+		lanes = len(claims)
+	}
+
+	errs := make([]error, len(claims))
+	if lanes <= 1 {
+		for i, claim := range claims {
+			if claim == nil {
+				continue
+			}
+			errs[i] = w.processClaim(ctx, claim, vectors)
+		}
+	} else {
+		buckets := partitionOutboxClaims(claims, lanes)
+		var wg sync.WaitGroup
+		for _, bucket := range buckets {
+			if len(bucket) == 0 {
+				continue
+			}
+			wg.Add(1)
+			go func(bucket []int) {
+				defer wg.Done()
+				for _, i := range bucket {
+					errs[i] = w.processClaim(ctx, claims[i], vectors)
+				}
+			}(bucket)
+		}
+		wg.Wait()
+	}
+
+	// Log in claim order after the lanes finish: deterministic logs and no
+	// concurrent calls into a test Logger that may not be thread-safe.
+	for i, claim := range claims {
+		if errs[i] != nil {
+			w.logf(log, "media index worker: event "+fmt.Sprint(claim.Event.ID)+" failed", errs[i])
+		}
+	}
+}
+
+// processClaim runs one claimed event through the canonical dispatch path.
+func (w *PostgresIndexWorker) processClaim(ctx context.Context, claim *OutboxClaim, vectors map[string][]float32) error {
+	if claim == nil {
+		return nil
+	}
+	if vec, ok := vectors[indexAssetID(claim.Event)]; ok {
+		return w.handleIndexEvent(ctx, claim, vec)
+	}
+	return w.Handle(ctx, claim)
+}
+
+// partitionOutboxClaims assigns each claim position to one of `lanes`
+// buckets. The bucket is derived from the aggregate ID, so every event of the
+// same asset lands in the same bucket; positions inside a bucket keep their
+// original order. Nil claims are skipped.
+func partitionOutboxClaims(claims []*OutboxClaim, lanes int) [][]int {
+	if lanes < 1 {
+		lanes = 1
+	}
+	buckets := make([][]int, lanes)
+	for i, claim := range claims {
 		if claim == nil {
 			continue
 		}
-		var err error
-		if vec, ok := vectors[indexAssetID(claim.Event)]; ok {
-			err = w.handleIndexEvent(ctx, claim, vec)
-		} else {
-			err = w.Handle(ctx, claim)
-		}
-		if err != nil {
-			w.logf(log, "media index worker: event "+fmt.Sprint(claim.Event.ID)+" failed", err)
-			continue
-		}
+		lane := outboxLaneFor(outboxLaneKey(claim.Event), lanes)
+		buckets[lane] = append(buckets[lane], i)
 	}
+	return buckets
+}
+
+// outboxLaneKey picks the identity that must stay ordered. Aggregate ID is the
+// canonical key; older/event-specific rows may leave it empty, so fall back to
+// the event key and finally the row id instead of funnelling every such event
+// into lane 0.
+func outboxLaneKey(evt OutboxEvent) string {
+	if key := strings.TrimSpace(evt.AggregateID); key != "" {
+		return key
+	}
+	if key := strings.TrimSpace(evt.EventKey); key != "" {
+		return key
+	}
+	return fmt.Sprint(evt.ID)
+}
+
+func outboxLaneFor(aggregateID string, lanes int) int {
+	if lanes <= 1 {
+		return 0
+	}
+	h := fnv.New32a()
+	_, _ = h.Write([]byte(aggregateID))
+	return int(h.Sum32() % uint32(lanes))
 }
 
 // failOrFail records the failure and surfaces the error so the worker loop can

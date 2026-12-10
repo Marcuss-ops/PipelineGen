@@ -3,6 +3,8 @@ package rustexec
 import (
 	"encoding/json"
 	"testing"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
 )
 
 func TestRequestValidateMediaexecV2Operations(t *testing.T) {
@@ -122,6 +124,43 @@ func TestRequestCarriesDecodeAndThreadCapacityPolicy(t *testing.T) {
 		if value, present := withoutPolicy[key]; present {
 			t.Fatalf("%s must be omitted when unset, got %v", key, value)
 		}
+	}
+}
+
+// TestCutAndNormalizeCarriesEncoderThreadBudget pins the second half of the
+// thread-budget fix: Cut already forwarded EncoderThreads, but
+// CutAndNormalize silently dropped it, so concurrent clip encodes all used
+// FFmpeg's own (~1.5x cores) heuristic. A configured budget must reach the
+// wire under its canonical name; 0 must stay absent so an unconfigured host
+// keeps byte-for-byte the historical encode.
+func TestCutAndNormalizeCarriesEncoderThreadBudget(t *testing.T) {
+	profile := mediaexec.VideoProfile{
+		Width: 1920, Height: 1080, FPSNum: 24, FPSDen: 1, KeyframeInterval: 48,
+		AudioCodec: "aac", AudioBitrate: "192k", SampleRate: 48000, Channels: 2,
+	}
+	build := func(threads int) map[string]any {
+		processor := &VideoProcessor{encoderThreads: threads}
+		wire := processor.cutAndNormalizeWire(
+			"/in.mp4", "/out.mp4", 1, 6,
+			mediaexec.CutAndNormalizeOptions{NoAudio: false}, profile,
+			"libx264", "veryfast", 23,
+		)
+		raw, err := json.Marshal(wire)
+		if err != nil {
+			t.Fatalf("marshal cut_and_normalize request: %v", err)
+		}
+		var fields map[string]any
+		if err := json.Unmarshal(raw, &fields); err != nil {
+			t.Fatalf("decode cut_and_normalize request: %v", err)
+		}
+		return fields
+	}
+
+	if got := build(4)["encoder_threads"]; got != float64(4) {
+		t.Fatalf("encoder_threads = %v, want 4", got)
+	}
+	if value, present := build(0)["encoder_threads"]; present {
+		t.Fatalf("encoder_threads must be omitted when unset, got %v", value)
 	}
 }
 

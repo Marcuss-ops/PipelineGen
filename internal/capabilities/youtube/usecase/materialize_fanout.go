@@ -29,6 +29,7 @@ package usecase
 import (
 	"context"
 
+	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 )
 
@@ -70,6 +71,29 @@ func (u *ProcessYouTubeSegmentUseCase) enqueueMaterializeFanOut(
 		sourceLanguage, plainText = bundle.LanguageCode, bundle.PlainText
 	}
 	u.media.MaterializeFanOut.EnqueueCommittedClip(ctx, clipID, sourceLanguage, plainText)
+}
+
+// scheduleMaterialize routes one committed clip either to the per-source
+// collector (batched extraction) or to the historical immediate per-clip
+// enqueue (single-segment runs and producers without a batch).
+func (u *ProcessYouTubeSegmentUseCase) scheduleMaterialize(
+	ctx context.Context,
+	batch youtubetypes.MaterializeBatchSink,
+	clipID string,
+	bundle *detail.ResolvedTextBundle,
+) {
+	if clipID == "" {
+		return
+	}
+	if batch != nil {
+		sourceLanguage, plainText := "", ""
+		if bundle != nil && !bundle.IsEmpty() {
+			sourceLanguage, plainText = bundle.LanguageCode, bundle.PlainText
+		}
+		batch.Add(clipID, sourceLanguage, plainText)
+		return
+	}
+	u.enqueueMaterializeFanOut(ctx, clipID, bundle)
 }
 
 // WithMaterializeFanOut late-binds the canonical post-commit fan-out onto

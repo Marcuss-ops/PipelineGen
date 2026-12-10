@@ -41,6 +41,30 @@ type clipUploadResult struct {
 	err      error
 }
 
+// maxDriveUploadWorkers is the hard ceiling for the per-group publication
+// pool. The configured value defaults to 6 and can be lowered for Drive
+// throttling; raising it past 8 has not been measured to help.
+const maxDriveUploadWorkers = 8
+
+// driveUploadWorkerCount resolves the per-group Drive upload pool width from
+// the orchestrator config, clamped to the task count and the 8-worker ceiling.
+func driveUploadWorkerCount(cfg core.OrchestratorConfig, tasks int) int {
+	workers := cfg.MaxConcurrentUploads
+	if workers <= 0 {
+		workers = core.DefaultMaxConcurrentUploads
+	}
+	if workers > maxDriveUploadWorkers {
+		workers = maxDriveUploadWorkers
+	}
+	if workers > tasks {
+		workers = tasks
+	}
+	if workers < 1 {
+		workers = 1
+	}
+	return workers
+}
+
 // runUploadPool publishes every task with a bounded worker pool. It performs
 // NO commit: the caller aborts before commitPendingGroup when any result
 // carries an error, preserving the group's all-or-nothing publication.
@@ -56,10 +80,7 @@ func runUploadPool(ctx context.Context, runner core.StepRunner, tasks []clipUplo
 	}
 	close(taskCh)
 
-	numWorkers := maxDriveUploadWorkers
-	if len(tasks) < numWorkers {
-		numWorkers = len(tasks)
-	}
+	numWorkers := driveUploadWorkerCount(runner.Cfg(), len(tasks))
 	batchRepo := runner.BatchRepository()
 
 	var wg sync.WaitGroup

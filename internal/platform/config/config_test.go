@@ -108,6 +108,7 @@ func TestConfigLoaderResolvesStockConcurrencyBounds(t *testing.T) {
 	// (it only applies non-empty values), so the default tag is what is tested.
 	t.Setenv("VELOX_CONCURRENT_STOCK_DOWNLOADS", "")
 	t.Setenv("VELOX_CONCURRENT_STOCK_CUTS", "")
+	t.Setenv("VELOX_CONCURRENT_STOCK_UPLOADS", "")
 
 	t.Run("defaults when unset", func(t *testing.T) {
 		cfg, err := GetFromPath(filepath.Join(t.TempDir(), "missing.yaml"))
@@ -119,6 +120,9 @@ func TestConfigLoaderResolvesStockConcurrencyBounds(t *testing.T) {
 		}
 		if cfg.Concurrency.MaxConcurrentStockCuts != 3 {
 			t.Fatalf("max_concurrent_stock_cuts default = %d, want 3", cfg.Concurrency.MaxConcurrentStockCuts)
+		}
+		if cfg.Concurrency.MaxConcurrentStockUploads != 6 {
+			t.Fatalf("max_concurrent_stock_uploads default = %d, want 6", cfg.Concurrency.MaxConcurrentStockUploads)
 		}
 	})
 
@@ -138,16 +142,20 @@ func TestConfigLoaderResolvesStockConcurrencyBounds(t *testing.T) {
 		if cfg.Concurrency.MaxConcurrentStockCuts != 3 {
 			t.Fatalf("sibling key lost its default: got %d want 3", cfg.Concurrency.MaxConcurrentStockCuts)
 		}
+		if cfg.Concurrency.MaxConcurrentStockUploads != 6 {
+			t.Fatalf("sibling key lost its default: got %d want 6", cfg.Concurrency.MaxConcurrentStockUploads)
+		}
 	})
 
 	t.Run("environment wins over yaml", func(t *testing.T) {
 		path := filepath.Join(t.TempDir(), "config.yaml")
-		content := []byte("concurrency:\n  max_concurrent_stock_downloads: 9\n  max_concurrent_stock_cuts: 5\n")
+		content := []byte("concurrency:\n  max_concurrent_stock_downloads: 9\n  max_concurrent_stock_cuts: 5\n  max_concurrent_stock_uploads: 4\n")
 		if err := os.WriteFile(path, content, 0o600); err != nil {
 			t.Fatal(err)
 		}
 		t.Setenv("VELOX_CONCURRENT_STOCK_DOWNLOADS", "11")
 		t.Setenv("VELOX_CONCURRENT_STOCK_CUTS", "2")
+		t.Setenv("VELOX_CONCURRENT_STOCK_UPLOADS", "7")
 		cfg, err := GetFromPath(path)
 		if err != nil {
 			t.Fatalf("GetFromPath: %v", err)
@@ -157,6 +165,9 @@ func TestConfigLoaderResolvesStockConcurrencyBounds(t *testing.T) {
 		}
 		if cfg.Concurrency.MaxConcurrentStockCuts != 2 {
 			t.Fatalf("env value not applied: got %d want 2", cfg.Concurrency.MaxConcurrentStockCuts)
+		}
+		if cfg.Concurrency.MaxConcurrentStockUploads != 7 {
+			t.Fatalf("env value not applied: got %d want 7", cfg.Concurrency.MaxConcurrentStockUploads)
 		}
 	})
 

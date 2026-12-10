@@ -79,7 +79,10 @@ SMOKE_TIMEOUT_SECONDS="${SMOKE_TIMEOUT_SECONDS:-3600}"
 SMOKE_POLL_TIMEOUT_SECONDS="${SMOKE_POLL_TIMEOUT_SECONDS:-3000}"
 export SMOKE_TIMEOUT_SECONDS SMOKE_POLL_TIMEOUT_SECONDS
 export SMOKE_HTTP_TIMEOUT_SECONDS="${SMOKE_HTTP_TIMEOUT_SECONDS:-60}"
-export TOKEN_FILE="${TOKEN_FILE:-/etc/pipelinegen/pipelinegen.env}"
+if [[ -z "${VELOX_ADMIN_TOKEN:-}" ]]; then
+    : "${TOKEN_FILE:?set TOKEN_FILE or run under scripts/with-velox-auth}"
+fi
+export TOKEN_FILE
 
 # shellcheck disable=SC1091
 source "$DIR/lib/common.sh"

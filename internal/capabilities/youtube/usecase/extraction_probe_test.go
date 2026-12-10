@@ -18,7 +18,7 @@ func TestBuildSegmentCommand_ProbeSkipsRegistration(t *testing.T) {
 		{Register: &no},
 	}
 	for _, req := range cases {
-		cmd := buildSegmentCommand(&req, youtubetypes.Segment{}, 0, "vid", "/tmp", "", "", "", true)
+		cmd := buildSegmentCommand(&req, youtubetypes.Segment{}, 0, "vid", "/tmp", "", "", "", true, nil)
 		if !cmd.SkipRegister {
 			t.Fatalf("probe=%v register=%v did not set SkipRegister", req.Probe, req.Register)
 		}

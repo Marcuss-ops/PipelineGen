@@ -108,6 +108,7 @@ func (s *Service) runOrchestratorResilient(ctx context.Context, input *RunInput,
 	// Service with no RuntimeConfig) leave the orchestrator's own defaults in
 	// place via the <=0 normalization in the constructors.
 	cfg.MaxConcurrentDownloads, cfg.MaxConcurrentJobs = effectiveExecutionBounds(s)
+	cfg.MaxConcurrentUploads = effectiveUploadWorkers(s)
 	// Phase 2 (July 2026): wire SQLite-backed step store for
 	// crash-resume across process restarts. When db is nil (stock
 	// Service routed via imageSvc, WireStockPipeline stubbed), the
@@ -280,6 +281,16 @@ func effectiveExecutionBounds(s *Service) (downloads, cuts int) {
 		return 0, 0
 	}
 	return s.runtime.MaxConcurrentDownloads, s.runtime.MaxConcurrentCuts
+}
+
+// effectiveUploadWorkers resolves the stock publication pool bound from the
+// Service runtime config. 0 means "unset" and lets the orchestrator apply
+// DefaultMaxConcurrentUploads, same contract as the other execution bounds.
+func effectiveUploadWorkers(s *Service) int {
+	if s == nil || s.runtime == nil {
+		return 0
+	}
+	return s.runtime.MaxConcurrentUploads
 }
 
 // stagerForRun resolves the canonical acquisition.SourceStager for the

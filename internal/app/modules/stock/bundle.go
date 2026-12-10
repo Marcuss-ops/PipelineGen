@@ -90,7 +90,9 @@ func RuntimeConfig(cfg *config.Config) *stockpipeline.RuntimeConfig {
 		WorkDir: cfg.Storage.TempPath(), ClipDurationSec: v.ClipDuration,
 		ChunkDurationSec: v.ChunkDuration, MaxResults: v.MaxClipsPerSource,
 		PolicyVersion: "v1", MaxConcurrentDownloads: cfg.Concurrency.MaxConcurrentStockDownloads,
-		MaxConcurrentCuts: cfg.Concurrency.MaxConcurrentStockCuts, SkipMetadataUpload: false,
+		MaxConcurrentCuts:    cfg.Concurrency.MaxConcurrentStockCuts,
+		MaxConcurrentUploads: cfg.Concurrency.MaxConcurrentStockUploads,
+		SkipMetadataUpload:   false,
 		SourceStagingTimeout: time.Duration(cfg.Jobs.YoutubeSectionDownloadTimeoutSeconds) * time.Second,
 	}
 }

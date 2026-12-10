@@ -1,0 +1,1222 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "sauce-walka-factory-cases-20261210",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "sauce-walka-factory-cases-20261210",
+      "project": "sauce_walka_factory_cases_20261210",
+      "title": "The Sauce Factory: Cases And Fallout",
+      "language": "en",
+      "model": "gemma4:e4b",
+      "tone": "Light, chill, respectful; reaction roundup, no verdict.",
+      "style": "English longform, about 40-44 minutes, chill pace. Open with eight consecutive micro-clips without intro narration, each followed by a single short comment. The body alternates seventeen short narrated chapters and seventeen full clips with original audio, with no duplicate descriptions after the clip. Close with seventeen reflective passages, one for each story clip, at least ten minutes in total, without a verdict. The thread is the case and the fallout: the paperwork, the witnesses, the money, the people around the label and the court of public opinion. Attribute every claim to the reporting or the commentator who says it; never present it as an established fact. No private details beyond the public record, no minors' names, no invented reconstruction.",
+      "source": {
+        "type": "clips",
+        "topic": "The federal case against Sauce Walka, the evidence, the alleged victims, the Sauce Factory associates and the legal fallout.",
+        "source_text": "Factual brief. In December 2026 federal prosecutors unsealed an indictment charging Houston rapper Sauce Walka, born Albert Walker, with sex trafficking and related offenses. Reporting says the charges carry a mandatory minimum of 15 years and a possible life sentence. The clips cover the indictment, the \"Adult Victim 1\" label, the iCloud and iPad evidence, the woman's account, the baby mother's testimony, the TSF gang classification, the comparisons with Sauce Lean and Cash Out, the arrest, the jail call and the defense lawyer's warning. Attribute every allegation to the indictment, prosecutors or the commentator; nothing is proven in court. Do not invent dates, quotes or details; no minors' names.",
+        "clip_ids": [
+          "yt_X8aALyYKC4o_356_375_v1",
+          "yt_4C6p1AY95yg_545_573_v1",
+          "yt_h4dqjPTXj7c_72_84_v1",
+          "yt_JmUgSGAi1I4_29_43_v1",
+          "yt_JmUgSGAi1I4_299_312_v1",
+          "yt_u_PHbEEyJxI_254_268_v1",
+          "yt_h4dqjPTXj7c_465_475_v1",
+          "yt_4C6p1AY95yg_0_13_v1",
+          "yt_u_PHbEEyJxI_0_59_v1",
+          "yt_4C6p1AY95yg_376_471_v1",
+          "yt_JAvAnekt-B0_144_235_v1",
+          "yt_JAvAnekt-B0_62_134_v1",
+          "yt_h4dqjPTXj7c_253_323_v1",
+          "yt_uFV3MBek5t8_1329_1399_v1",
+          "yt_4C6p1AY95yg_1005_1073_v1",
+          "yt_4C6p1AY95yg_916_978_v1",
+          "yt_u_PHbEEyJxI_352_410_v1",
+          "yt_JmUgSGAi1I4_725_783_v1",
+          "yt_h4dqjPTXj7c_0_56_v1",
+          "yt_4C6p1AY95yg_128_183_v1",
+          "yt_4C6p1AY95yg_480_535_v1",
+          "yt_JAvAnekt-B0_0_55_v1",
+          "yt_uFV3MBek5t8_0_52_v1",
+          "yt_X8aALyYKC4o_155_206_v1",
+          "yt_JmUgSGAi1I4_535_582_v1"
+        ],
+        "num_clips": 25,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 4185,
+        "min_words": 3348,
+        "segment_words": 100,
+        "concurrency": 5,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "The jail video",
+            "clip_ids": [
+              "yt_X8aALyYKC4o_356_375_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 19000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-01",
+            "kind": "narration",
+            "topic": "The jail video",
+            "source_text": "Write a 45-word English comment on the clip just shown: The clip reacts to a reported jail video in which Sauce Walka smiles behind bars without his grillz. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_X8aALyYKC4o_356_375_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "The Tampa assault",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_545_573_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 28000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-02",
+            "kind": "narration",
+            "topic": "The Tampa assault",
+            "source_text": "Write a 45-word English comment on the clip just shown: The clip describes an Escalade assault in Tampa and the tattoos described as branding. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_545_573_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "TSF already listed as a gang",
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_72_84_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-03",
+            "kind": "narration",
+            "topic": "TSF already listed as a gang",
+            "source_text": "Write a 45-word English comment on the clip just shown: The clip says the TSF brand was already listed in federal courts as a gang involved in trafficking. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_72_84_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "The charges revealed",
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_29_43_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-04",
+            "kind": "narration",
+            "topic": "The charges revealed",
+            "source_text": "Write a 45-word English comment on the clip just shown: The clip reveals the sex-trafficking charges against Sauce Walka after years of him talking openly about the sex trade. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_29_43_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "Lil Duval on the charge",
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_299_312_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-05",
+            "kind": "narration",
+            "topic": "Lil Duval on the charge",
+            "source_text": "Write a 45-word English comment on the clip just shown: The clip quotes Lil Duval saying a sex-trafficking charge in Texas is as serious as a murder charge. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_299_312_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-06",
+            "kind": "clip",
+            "topic": "The $10,000 loan",
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_254_268_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-06",
+            "kind": "narration",
+            "topic": "The $10,000 loan",
+            "source_text": "Write a 45-word English comment on the clip just shown: The clip says the woman borrowed $10,000 to pay Sauce Walka so she could start working for him. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_254_268_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-07",
+            "kind": "clip",
+            "topic": "The Andrew Tate warning",
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_465_475_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-07",
+            "kind": "narration",
+            "topic": "The Andrew Tate warning",
+            "source_text": "Write a 45-word English comment on the clip just shown: The clip warns Sauce Walka that he has just confessed to the same charges pending against Andrew Tate. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_465_475_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-08",
+            "kind": "clip",
+            "topic": "The indictment and the jail confidence",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_0_13_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-08",
+            "kind": "narration",
+            "topic": "The indictment and the jail confidence",
+            "source_text": "Write a 45-word English comment on the clip just shown: The clip opens on the federal indictment and the confidence Sauce Walka showed from jail. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_0_13_v1"
+            ]
+          },
+          {
+            "id": "chapter-01",
+            "kind": "narration",
+            "topic": "The unsealed indictment",
+            "source_text": "Write a 100-word English chapter about The unsealed indictment. The clip's catalog summary says: The chapter covers the unsealed federal indictment and the \"Adult Victim 1\" label in the documents. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_0_59_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-01",
+            "kind": "clip",
+            "topic": "The chapter covers the unsealed federal indictment and the \"Adult Victim 1\" label in the documents.",
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_0_59_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-02",
+            "kind": "narration",
+            "topic": "Cosmetic surgery as an investment",
+            "source_text": "Write a 100-word English chapter about Cosmetic surgery as an investment. The clip's catalog summary says: The chapter covers the claim that cosmetic surgery was treated as an investment and that the woman was pushed into Houston clubs. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows End Of Sentence covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_376_471_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-02",
+            "kind": "clip",
+            "topic": "The chapter covers the claim that cosmetic surgery was treated as an investment and that the woman was pushed into Houston clubs.",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_376_471_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 95000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-03",
+            "kind": "narration",
+            "topic": "The beginning of the abuse",
+            "source_text": "Write a 100-word English chapter about The beginning of the abuse. The clip's catalog summary says: The chapter covers the woman's account of the beginning of the abuse during her detox. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_JAvAnekt-B0_144_235_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-03",
+            "kind": "clip",
+            "topic": "The chapter covers the woman's account of the beginning of the abuse during her detox.",
+            "clip_ids": [
+              "yt_JAvAnekt-B0_144_235_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 91000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-04",
+            "kind": "narration",
+            "topic": "The Cash Out comparison",
+            "source_text": "Write a 100-word English chapter about The Cash Out comparison. The clip's catalog summary says: The chapter covers the comparison with Cash Out's life sentence in Fulton County on similar charges. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_JAvAnekt-B0_62_134_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-04",
+            "kind": "clip",
+            "topic": "The chapter covers the comparison with Cash Out's life sentence in Fulton County on similar charges.",
+            "clip_ids": [
+              "yt_JAvAnekt-B0_62_134_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 72000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-05",
+            "kind": "narration",
+            "topic": "The Sims life sentence",
+            "source_text": "Write a 100-word English chapter about The Sims life sentence. The clip's catalog summary says: The chapter covers the life sentence Judge David Hitner gave Sims and what it suggests about the risk Sauce Walka faces. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_253_323_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-05",
+            "kind": "clip",
+            "topic": "The chapter covers the life sentence Judge David Hitner gave Sims and what it suggests about the risk Sauce Walka faces.",
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_253_323_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 70000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-06",
+            "kind": "narration",
+            "topic": "The former assistant",
+            "source_text": "Write a 100-word English chapter about The former assistant. The clip's catalog summary says: The chapter covers former assistant Mack denying the wealth Sauce Walka displayed and saying the OnlyFans money was gone. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap More Ross covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_uFV3MBek5t8_1329_1399_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-06",
+            "kind": "clip",
+            "topic": "The chapter covers former assistant Mack denying the wealth Sauce Walka displayed and saying the OnlyFans money was gone.",
+            "clip_ids": [
+              "yt_uFV3MBek5t8_1329_1399_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 70000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-07",
+            "kind": "narration",
+            "topic": "Dancing three weeks after birth",
+            "source_text": "Write a 100-word English chapter about Dancing three weeks after birth. The clip's catalog summary says: The chapter covers the baby mother's testimony that she was forced to dance three weeks after giving birth. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows End Of Sentence covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1005_1073_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-07",
+            "kind": "clip",
+            "topic": "The chapter covers the baby mother's testimony that she was forced to dance three weeks after giving birth.",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1005_1073_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 68000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-08",
+            "kind": "narration",
+            "topic": "Akademiks and Myron Gaines",
+            "source_text": "Write a 100-word English chapter about Akademiks and Myron Gaines. The clip's catalog summary says: The chapter covers Akademiks and former federal agent Myron Gaines analyzing the case. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows End Of Sentence covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_916_978_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-08",
+            "kind": "clip",
+            "topic": "The chapter covers Akademiks and former federal agent Myron Gaines analyzing the case.",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_916_978_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 62000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-09",
+            "kind": "narration",
+            "topic": "The iPad",
+            "source_text": "Write a 100-word English chapter about The iPad. The clip's catalog summary says: The chapter covers how the woman was traced through Houston police records and voluntarily handed over her iPad. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_352_410_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-09",
+            "kind": "clip",
+            "topic": "The chapter covers how the woman was traced through Houston police records and voluntarily handed over her iPad.",
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_352_410_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-10",
+            "kind": "narration",
+            "topic": "Adam22 on the downfall",
+            "source_text": "Write a 100-word English chapter about Adam22 on the downfall. The clip's catalog summary says: The chapter covers Adam22 analyzing Sauce Walka's downward arc and his attempt at a comeback. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows No Jumper covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_725_783_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-10",
+            "kind": "clip",
+            "topic": "The chapter covers Adam22 analyzing Sauce Walka's downward arc and his attempt at a comeback.",
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_725_783_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-11",
+            "kind": "narration",
+            "topic": "The social-media evidence",
+            "source_text": "Write a 100-word English chapter about The social-media evidence. The clip's catalog summary says: The chapter covers the social-media evidence users gathered and spread after the arrest. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_0_56_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-11",
+            "kind": "clip",
+            "topic": "The chapter covers the social-media evidence users gathered and spread after the arrest.",
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_0_56_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-12",
+            "kind": "narration",
+            "topic": "The Houston investigation",
+            "source_text": "Write a 100-word English chapter about The Houston investigation. The clip's catalog summary says: The chapter covers the Houston investigation and the use of Instagram to promote the woman. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows End Of Sentence covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_128_183_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-12",
+            "kind": "clip",
+            "topic": "The chapter covers the Houston investigation and the use of Instagram to promote the woman.",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_128_183_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-13",
+            "kind": "narration",
+            "topic": "The iPad and the cash photo",
+            "source_text": "Write a 100-word English chapter about The iPad and the cash photo. The clip's catalog summary says: The chapter covers the iPad evidence and the Instagram photo with cash. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows End Of Sentence covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_480_535_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-13",
+            "kind": "clip",
+            "topic": "The chapter covers the iPad evidence and the Instagram photo with cash.",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_480_535_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-14",
+            "kind": "narration",
+            "topic": "The arrest announcement",
+            "source_text": "Write a 100-word English chapter about The arrest announcement. The clip's catalog summary says: The chapter covers the arrest announcement after the joint FBI Houston investigation. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Poetik Flakko covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_JAvAnekt-B0_0_55_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-14",
+            "kind": "clip",
+            "topic": "The chapter covers the arrest announcement after the joint FBI Houston investigation.",
+            "clip_ids": [
+              "yt_JAvAnekt-B0_0_55_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-15",
+            "kind": "narration",
+            "topic": "The fight with Bambi",
+            "source_text": "Write a 100-word English chapter about The fight with Bambi. The clip's catalog summary says: The chapter covers the August 2026 livestream fight with Bambi, the mother of his child. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Trap More Ross covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_uFV3MBek5t8_0_52_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-15",
+            "kind": "clip",
+            "topic": "The chapter covers the August 2026 livestream fight with Bambi, the mother of his child.",
+            "clip_ids": [
+              "yt_uFV3MBek5t8_0_52_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-16",
+            "kind": "narration",
+            "topic": "The cannabis store",
+            "source_text": "Write a 100-word English chapter about The cannabis store. The clip's catalog summary says: The chapter covers footage of items being carried out of Sauce Walka's Houston cannabis store. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows Akademiks Vids covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_X8aALyYKC4o_155_206_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-16",
+            "kind": "clip",
+            "topic": "The chapter covers footage of items being carried out of Sauce Walka's Houston cannabis store.",
+            "clip_ids": [
+              "yt_X8aALyYKC4o_155_206_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-17",
+            "kind": "narration",
+            "topic": "The Peso Peso rumor",
+            "source_text": "Write a 100-word English chapter about The Peso Peso rumor. The clip's catalog summary says: The chapter covers YTM Lilvent's claim that Peso Peso implicated his own brother Julo in the 2022 TSF case. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows shows No Jumper covering this. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_535_582_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-17",
+            "kind": "clip",
+            "topic": "The chapter covers YTM Lilvent's claim that Peso Peso implicated his own brother Julo in the 2022 TSF case.",
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_535_582_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 47000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogue-01",
+            "kind": "narration",
+            "topic": "The paperwork",
+            "source_text": "Write a 125-word English closing note on The paperwork. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_0_59_v1"
+            ]
+          },
+          {
+            "id": "epilogue-02",
+            "kind": "narration",
+            "topic": "The body as an asset",
+            "source_text": "Write a 125-word English closing note on The body as an asset. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_376_471_v1"
+            ]
+          },
+          {
+            "id": "epilogue-03",
+            "kind": "narration",
+            "topic": "Control",
+            "source_text": "Write a 125-word English closing note on Control. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_JAvAnekt-B0_144_235_v1"
+            ]
+          },
+          {
+            "id": "epilogue-04",
+            "kind": "narration",
+            "topic": "Precedent",
+            "source_text": "Write a 125-word English closing note on Precedent. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_JAvAnekt-B0_62_134_v1"
+            ]
+          },
+          {
+            "id": "epilogue-05",
+            "kind": "narration",
+            "topic": "Risk",
+            "source_text": "Write a 125-word English closing note on Risk. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_253_323_v1"
+            ]
+          },
+          {
+            "id": "epilogue-06",
+            "kind": "narration",
+            "topic": "The money story",
+            "source_text": "Write a 125-word English closing note on The money story. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_uFV3MBek5t8_1329_1399_v1"
+            ]
+          },
+          {
+            "id": "epilogue-07",
+            "kind": "narration",
+            "topic": "Motherhood",
+            "source_text": "Write a 125-word English closing note on Motherhood. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1005_1073_v1"
+            ]
+          },
+          {
+            "id": "epilogue-08",
+            "kind": "narration",
+            "topic": "Expert reaction",
+            "source_text": "Write a 125-word English closing note on Expert reaction. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_916_978_v1"
+            ]
+          },
+          {
+            "id": "epilogue-09",
+            "kind": "narration",
+            "topic": "The iPad",
+            "source_text": "Write a 125-word English closing note on The iPad. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_352_410_v1"
+            ]
+          },
+          {
+            "id": "epilogue-10",
+            "kind": "narration",
+            "topic": "The fall",
+            "source_text": "Write a 125-word English closing note on The fall. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_725_783_v1"
+            ]
+          },
+          {
+            "id": "epilogue-11",
+            "kind": "narration",
+            "topic": "The crowd",
+            "source_text": "Write a 125-word English closing note on The crowd. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_0_56_v1"
+            ]
+          },
+          {
+            "id": "epilogue-12",
+            "kind": "narration",
+            "topic": "The investigation",
+            "source_text": "Write a 125-word English closing note on The investigation. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_128_183_v1"
+            ]
+          },
+          {
+            "id": "epilogue-13",
+            "kind": "narration",
+            "topic": "The photo",
+            "source_text": "Write a 125-word English closing note on The photo. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_480_535_v1"
+            ]
+          },
+          {
+            "id": "epilogue-14",
+            "kind": "narration",
+            "topic": "The arrest",
+            "source_text": "Write a 125-word English closing note on The arrest. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_JAvAnekt-B0_0_55_v1"
+            ]
+          },
+          {
+            "id": "epilogue-15",
+            "kind": "narration",
+            "topic": "The private fight",
+            "source_text": "Write a 125-word English closing note on The private fight. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_uFV3MBek5t8_0_52_v1"
+            ]
+          },
+          {
+            "id": "epilogue-16",
+            "kind": "narration",
+            "topic": "The store",
+            "source_text": "Write a 125-word English closing note on The store. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_X8aALyYKC4o_155_206_v1"
+            ]
+          },
+          {
+            "id": "epilogue-17",
+            "kind": "narration",
+            "topic": "The rumor",
+            "source_text": "Write a 125-word English closing note on The rumor. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict. Write a fresh closing reflection, not a summary; do not repeat the chapter's facts verbatim. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen' or 'Saul Swalker'), 'The Sauce Factory' (never \"Saul's Factory\"), 'Albert Walker' (not 'Albert Mondane'), 'Peso Peso' (never 'Paiso Paiso'), and 'sex trafficking' (never 'S-trafficking'). Keep these spellings in every sentence.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_535_582_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0.02,
+          0.02,
+          0.04,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "en"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "sauce-walka-factory-cases-20261210",
+          "render_concurrency": 3,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 30,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#5B2BD9",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 6,
+                "offset_x": 0,
+                "offset_y": 3
+              }
+            }
+          },
+          "foreground_scale_percent": 72,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#9B8CD8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.07
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.12,
+              "seed": 7
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm4",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -26,
+            "fade_in_ms": 1200,
+            "fade_out_ms": 2000,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 150,
+            "duck_release_ms": 600
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ]
+}

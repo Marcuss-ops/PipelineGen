@@ -151,6 +151,12 @@ knobs:
     safe_production: "unset"
     owner: "internal/capabilities/scripts/adapters/media_manifest_shim.go"
     description: "Opt-in media_manifest fast-path used by the composition root."
+  VELOX_MEDIA_OUTBOX_CONCURRENCY:
+    kind: config
+    default: "4"
+    safe_production: "4"
+    owner: "internal/platform/config/types.go"
+    description: "Aggregate-ordered lanes draining one claimed media outbox batch; 1 restores the serial drain."
   VELOX_POLL_MAX_BACKOFF:
     kind: config
     default: "60s"

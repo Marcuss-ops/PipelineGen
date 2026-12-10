@@ -116,10 +116,12 @@ func NewWorker(preparer *Preparer, workspaceDir string, log *zap.Logger) (*Worke
 
 // DefaultSettleWait is how long ONE settle attempt holds its worker lane on a
 // running remote render before handing the attempt back. It is set above the
-// observed short-clip render so the common case still completes inside a single
-// attempt (no added latency, no extra dispatch), while a render that outlives it
-// no longer pins a lane for minutes or hours.
-const DefaultSettleWait = 60 * time.Second
+// observed render so the common case still completes inside a single attempt
+// (no added latency, no extra dispatch), while a render that outlives it no
+// longer pins a lane for minutes or hours. The 2026-12-10 48h telemetry put the
+// clip.render stage at ~75s on average, above the former 60s budget, so the
+// common case was paying a deferral by construction.
+const DefaultSettleWait = 3 * time.Minute
 
 // DefaultSettleWindow is how long the settle continuation may keep ASKING (one
 // bounded attempt per dispatch) before it stops deferring and waits the render

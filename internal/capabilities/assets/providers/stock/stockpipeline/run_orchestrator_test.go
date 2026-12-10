@@ -111,12 +111,15 @@ func TestOrchestratorConfigNormalizesUnsetExecutionBounds(t *testing.T) {
 	if o.Config().MaxConcurrentDownloads != DefaultMaxConcurrentDownloads {
 		t.Fatalf("MaxConcurrentDownloads = %d, want %d", o.Config().MaxConcurrentDownloads, DefaultMaxConcurrentDownloads)
 	}
+	if o.Config().MaxConcurrentUploads != DefaultMaxConcurrentUploads {
+		t.Fatalf("MaxConcurrentUploads = %d, want %d", o.Config().MaxConcurrentUploads, DefaultMaxConcurrentUploads)
+	}
 
 	// Explicit values are preserved: only the <=0 "unset" case is normalized.
-	explicit := newStockPipeline(OrchestratorConfig{MaxConcurrentJobs: 2, MaxConcurrentDownloads: 9}, nil, nil, nil)
-	if explicit.Config().MaxConcurrentJobs != 2 || explicit.Config().MaxConcurrentDownloads != 9 {
-		t.Fatalf("explicit bounds were rewritten: jobs=%d downloads=%d, want 2/9",
-			explicit.Config().MaxConcurrentJobs, explicit.Config().MaxConcurrentDownloads)
+	explicit := newStockPipeline(OrchestratorConfig{MaxConcurrentJobs: 2, MaxConcurrentDownloads: 9, MaxConcurrentUploads: 4}, nil, nil, nil)
+	if explicit.Config().MaxConcurrentJobs != 2 || explicit.Config().MaxConcurrentDownloads != 9 || explicit.Config().MaxConcurrentUploads != 4 {
+		t.Fatalf("explicit bounds were rewritten: jobs=%d downloads=%d uploads=%d, want 2/9/4",
+			explicit.Config().MaxConcurrentJobs, explicit.Config().MaxConcurrentDownloads, explicit.Config().MaxConcurrentUploads)
 	}
 }
 

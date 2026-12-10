@@ -95,10 +95,9 @@ def main() -> None:
     payload = {
         "url": data["video_url"],
         "strategy": "verify",
-        "concurrency": 3,
+        "concurrency": 5,
         "force_keyframes": True,
         "keep_audio": True,
-        "write_summary": True,
         "destination": {"folder_id": args.folder_id, "create_subfolder": False},
         "segments": segments,
     }

@@ -321,7 +321,7 @@ Two commit routes write a clip into the PostgreSQL media SSOT:
 
 | Route | Entry point | Fan-out |
 | --- | --- | --- |
-| `POST /api/clips/process` (extraction) | `ProcessYouTubeSegmentUseCase.step6to9_SubtitlesDriveWriter` | ✅ `enqueueMaterializeFanOut` |
+| `POST /api/clips/process` (extraction) | `ProcessYouTubeSegmentUseCase.step6to9_SubtitlesDriveWriter` | ✅ batched for multi-segment sources; per-clip otherwise |
 | `POST /api/media/register-batch` (register) | `youtube.Service.Register → commitClipAtomically` | ✅ since Sept 2026 |
 
 Before the fix the mapping (materialize vs. acquire, `und` language fallback, source-text hash)
@@ -343,6 +343,25 @@ TWO COMMIT OUTCOMES OWE THE FAN-OUT, and both are handled:
   kept its single source transcript. The fan-out is now scheduled on that branch too, mirroring
   the extraction path's `processed_but_index_blocked` branch. A job reported FAILED by BLOCKER #4
   still leaves a durable, fully translated clip — only the re-index event is suppressed.
+
+### Multi-clip sources: batched materialization per source (December 2026)
+
+A multi-segment extraction commits one clip per segment. `Extract` creates a
+per-request collector (`internal/capabilities/youtube/usecase/materialize_batch.go`);
+each committed segment adds its `(clip, language, source hash)` and the collector
+flushes once after the segment fan-out. `MaterializeFanOut.EnqueueMaterializeBatch`
+splits the source into two balanced chunks — matching the default two-lane
+text-materialize pool — and writes the committed assets into
+`MaterializeJobPayload.Items`. Items are grouped by source language before
+chunking, so a mixed-language source keeps each group's source-derived target
+subset. The worker processes a chunk sequentially, so a
+batch never multiplies translator concurrency; a failed item is recorded while the
+others still run, and the job fails so the idempotent retry repairs it. A
+single-segment run and the Register route keep the historical per-clip payload.
+
+The batch active key is `asset.text.materialize.batch:<source>:<chunk>:<digest>`,
+so a re-flush of the same items collapses onto the existing job. A broker failure
+is logged and remains recoverable through `admin text-tracks-backfill --all --apply`.
 
 Live certificate of the seam (2026-09-28): force re-registration of
 `yt_9Q6T-bzF4Vs_122_151_v1` produced, in one journal window,

@@ -33,7 +33,8 @@
 #
 # Environment (see tests/operational/lib/common.sh for the full list):
 #   API_BASE=127.0.0.1:8000   live PipelineGen
-#   TOKEN_FILE=/etc/pipelinegen/pipelinegen.env
+#   TOKEN_FILE=...            canonical credential file, or run under
+#                             scripts/with-velox-auth (which exports the token)
 #   MODEL=...                 override the payload model (default gemma4:e4b)
 #   FORCE_REFRESH=true        cold run: distrust the catalog materializations
 #                             and re-acquire the bytes (default false = warm,
@@ -108,8 +109,12 @@ export SMOKE_TIMEOUT_SECONDS SMOKE_POLL_TIMEOUT_SECONDS
 export SMOKE_HTTP_TIMEOUT_SECONDS="${SMOKE_HTTP_TIMEOUT_SECONDS:-30}"
 # The operational README documents this file as the canonical token source;
 # common.sh has no default of its own. An unreadable file is not fatal: the
-# library falls back to an exported VELOX_ADMIN_TOKEN.
-export TOKEN_FILE="${TOKEN_FILE:-/etc/pipelinegen/pipelinegen.env}"
+# library falls back to an exported VELOX_ADMIN_TOKEN. Requiring the path from
+# the environment keeps the credential-file read inside scripts/with-velox-auth.
+if [[ -z "${VELOX_ADMIN_TOKEN:-}" ]]; then
+    : "${TOKEN_FILE:?set TOKEN_FILE or run under scripts/with-velox-auth}"
+fi
+export TOKEN_FILE
 
 # shellcheck disable=SC1091
 source "$DIR/lib/common.sh"

@@ -59,6 +59,7 @@ for unit in \
   pipelinegen-worker.service \
   chronon3d.service \
   chronon3d-b.service \
+  velox-whisper-daemon.service \
   pipelinegen-scratch-gc.service \
   pipelinegen-scratch-gc.timer; do
   render "$HERE/$unit" "$DEST/$unit"

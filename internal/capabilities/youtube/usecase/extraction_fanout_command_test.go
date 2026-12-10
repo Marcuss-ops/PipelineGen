@@ -29,6 +29,7 @@ func TestBuildSegmentCommand_WiresResolvedSubtitleFolderID(t *testing.T) {
 		"Group/abc12345678",
 		"subtitle-folder-id",
 		true,
+		nil,
 	)
 
 	require.Equal(t, "subtitle-folder-id", cmd.SubtitleFolderID,

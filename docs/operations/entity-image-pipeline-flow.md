@@ -40,7 +40,23 @@ and the Go contract test is the single policy gate.
 catalog outside a `script.generate` job. It runs in two explicit steps because
 identity is not decidable from a file name:
 
+For a bulk seed from encyclopedic sources, `--apply --trusted-source`
+catalogues only candidates whose identity the source itself proves: the
+article lead image, a Wikidata P18 image, a file in the person's own Commons
+category (ownership checked through Wikidata P373 or the category's item), a
+Commons `depicts` (P180) statement, or a file name that states the full name.
+The verdict is `deterministic identity verification confirmed (trusted source)`,
+never the manual-review verdict. An article illustration that names neither the
+person nor a trusted statement is refused, because a person's article also
+illustrates jerseys, awards and other people. A mononym is never proved by a
+file name that merely contains it: `File:Fiorello La Guardia.jpg` is another
+person, so for a single-token name only the lead image, P18, the owned Commons
+category or a `depicts` statement admits a candidate.
+
 ```bash
+# 0. bulk seed from Wikipedia/Commons (review document approved by provenance)
+admin entity-images-import --apply --trusted-source \
+  --review ops/entity-image-review.json
 # 1. propose: resolve <lang>.wikipedia.org/<person>, archive the article images,
 #    write the review document. Nothing is catalogued.
 admin entity-images-import --review ops/entity-image-review.json \

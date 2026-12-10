@@ -751,7 +751,7 @@ lane for the whole render:
 
 | knob | default | meaning |
 |---|---|---|
-| `VELOX_CLIP_RENDER_SETTLE_WAIT_SECONDS` | `60` | how long ONE settle attempt holds its lane. `0` disables the hand-off: every settle waits the render out (the pre-deferral behaviour). Malformed values fail closed. |
+| `VELOX_CLIP_RENDER_SETTLE_WAIT_SECONDS` | `180` | how long ONE settle attempt holds its lane. `0` disables the hand-off: every settle waits the render out (the pre-deferral behaviour). Malformed values fail closed. |
 | `VELOX_CLIP_RENDER_SETTLE_WINDOW_SECONDS` | `1200` | how long a settle continuation may keep asking (one bounded attempt per dispatch). Past it the settle waits the render out in a single attempt — the loop guard. |
 | `VELOX_CLIP_RENDER_SETTLE_WORKERS` | `16` | the dedicated lane pool for settle continuations (see §9) |
 
@@ -762,10 +762,14 @@ is merely **not terminal yet** — a render that FAILED, an unreachable queue, a
 a failed certification still propagate as real errors.
 
 Cost trade-off, stated honestly: the default budget deliberately sits above the
-observed short-clip render, so the common case still finishes in a single
-attempt with no added latency. A render that outlives the budget costs one
-extra dispatch plus the deferral delay — and buys back the lane. Going
-aggressive (e.g. `30`) trades lane occupancy for more attempts and more churn.
+observed render, so the common case still finishes in a single attempt with no
+added latency. The 2026-12-10 48h telemetry measured the clip.render stage at
+~75s on average and 550 deferral attempts; the former 60s budget was below it,
+so the common case paid a deferral plus its re-queue wait by construction. The
+settle pool is dedicated (16 lanes), so a longer bounded wait does not steal
+general worker slots. A render that outlives the budget still costs one extra
+dispatch plus the deferral delay — and buys back the lane. Going aggressive
+(e.g. `30`) trades lane occupancy for more attempts and more churn.
 
 ### Triage
 

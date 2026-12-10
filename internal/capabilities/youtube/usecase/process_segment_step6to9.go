@@ -148,6 +148,6 @@ func (u *ProcessYouTubeSegmentUseCase) step6to9_SubtitlesDriveWriter(
 		return bundle, nil
 	}
 
-	u.finalizeLocalizedClip(ctx, out, bundle, clipID, eventID, trackCount, visualOnly)
+	u.finalizeLocalizedClip(ctx, cmd, out, bundle, clipID, eventID, trackCount, visualOnly)
 	return bundle, nil
 }

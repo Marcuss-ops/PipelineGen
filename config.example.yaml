@@ -232,6 +232,8 @@ video:
   codec: "libx264"
   preset: "veryfast"
   crf: 23
+  # Encoder thread budget (`-threads`). 0 keeps FFmpeg's own heuristic.
+  encoder_threads: 4
   duration: 7
   keyframe_interval: 48
   audio_codec: "aac"
@@ -292,10 +294,12 @@ jobs:
   # returns to RETRY_WAIT with retry_count UNCHANGED and comes back on
   # clip_render_settle_wait_seconds. Set the wait above the observed render so
   # the common case still completes in a single attempt with no added latency;
-  # 0 disables the hand-off entirely (every settle waits the render out).
+  # 180 is the measured default (the 2026-12-10 48h telemetry put the
+  # clip.render stage at ~75s on average, above the former 60s budget); 0 disables the
+  # hand-off entirely (every settle waits the render out).
   # clip_render_settle_window_seconds bounds how long a settle continuation
   # may keep asking before it waits the render out in one attempt (loop guard).
-  clip_render_settle_wait_seconds: 60
+  clip_render_settle_wait_seconds: 180
   clip_render_settle_window_seconds: 1200
   # ── Deferred job scheduling ───────────────────────────────────────
   # A job submitted with a future scheduled_at (POST /api/jobs or the
@@ -357,6 +361,9 @@ concurrency:
   # clip), so the two phases do NOT share a bound.
   max_concurrent_stock_downloads: 6
   max_concurrent_stock_cuts: 3
+  max_concurrent_stock_uploads: 6
+  # Aggregate-ordered lanes draining one claimed media outbox batch.
+  media_outbox_concurrency: 4
 
 features:
   # Stable modules - enable as needed

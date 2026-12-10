@@ -112,9 +112,10 @@ def main() -> None:
     payload = {
         "url": data["video_url"],
         "strategy": "verify",
-        "concurrency": 3,
+        # No "concurrency" pin: the payload inherits the service cap
+        # (VELOX_CONCURRENT_VIDEO_EXTRACTS), so re-tuning the host does not
+        # require touching N payload builders. A pin can only ever narrow.
         "keep_audio": True,
-        "write_summary": True,
         "destination": {
             "folder_id": DEST,
             "create_subfolder": False,

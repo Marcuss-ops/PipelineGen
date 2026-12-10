@@ -812,7 +812,8 @@ func TestStockExtractClips_UploadWorkerPoolLimitsConcurrency(t *testing.T) {
 			TotalMinutes: 1,
 		},
 		cfg: core.OrchestratorConfig{
-			PolicyVersion: "test-policy-v1",
+			PolicyVersion:        "test-policy-v1",
+			MaxConcurrentUploads: 3,
 		},
 		state: state,
 	}

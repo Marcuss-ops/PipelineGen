@@ -245,7 +245,7 @@ func cmdGC(args []string) int {
 	fmt.Printf("velox gc (%s) — %s, older than %s (cutoff %s)\n", mode, dataDir, olderThan, report.Cutoff)
 	// The cache targets live under storage.temp_dir (VELOX_TEMP_DIR). Printing
 	// it makes a "0 entries" cache line explainable instead of looking broken
-	// when the calling shell did not load /etc/pipelinegen/pipelinegen.env.
+	// when the calling shell did not load the canonical PipelineGen credential file.
 	fmt.Printf("  temp root: %s\n", tempRoot)
 	for _, target := range report.Targets {
 		if !target.Enabled {

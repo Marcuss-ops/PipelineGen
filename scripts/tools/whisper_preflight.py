@@ -105,6 +105,21 @@ def _model_check() -> tuple[str | None, dict[str, Any], str | None]:
     if not model:
         return None, {"configured": False}, "VELOX_WHISPER_MODEL must not be empty"
 
+    # Identity guard (2026-12-10): the registry silently said whisper-small
+    # while the unit and the documented contract named large-v3-turbo, so
+    # production ran a smaller model with no error anywhere. An operator who
+    # expects a specific ASR identity now gets a boot-time failure instead of a
+    # silent quality regression. A deliberate VELOX_WHISPER_MODEL override must
+    # update this expectation too — that is the point.
+    expected = os.environ.get("VELOX_WHISPER_EXPECTED_MODEL", "").strip()
+    if expected and model != expected:
+        return None, {
+            "configured": True,
+            "registry": WHISPER_MODEL_NAME,
+            "expected": expected,
+            "selected": model,
+        }, f"ASR identity mismatch: selected={model} expected={expected}"
+
     path_like = model.startswith(("/", "./", "../"))
     if path_like:
         path = Path(model)

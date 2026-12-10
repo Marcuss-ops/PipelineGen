@@ -68,6 +68,10 @@ type RuntimeConfig struct {
 	// is what CLI and test callers get.
 	MaxConcurrentDownloads int
 	MaxConcurrentCuts      int
+	// MaxConcurrentUploads bounds the per-source Drive publication pool
+	// (concurrency.max_concurrent_stock_uploads). Zero keeps the
+	// orchestrator default (6).
+	MaxConcurrentUploads int
 	// SourceStagingTimeout bounds ONE acquisition Prepare call for a stock
 	// source (whole-video stage or single-section stage). Zero keeps the
 	// acquisition stager's canonical 10-minute default. The composition root

@@ -40,6 +40,7 @@ func (s *ExtractionService) extractFanOut(
 	req *youtubetypes.ExtractRequest,
 	segments []youtubetypes.Segment,
 	videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID string,
+	batch *materializeBatch,
 ) (*youtubetypes.ExtractResponse, error) {
 	// Sections-only staging (Sept 2026): the requested segment windows are merged
 	// into contiguous blocks and each block is fetched with ONE sectioned yt-dlp
@@ -59,7 +60,7 @@ func (s *ExtractionService) extractFanOut(
 	allCached := len(segments) > 0
 	if allCached {
 		for i, seg := range segments {
-			cmd := buildSegmentCommand(req, seg, i, videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID, keepAudio)
+			cmd := buildSegmentCommand(req, seg, i, videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID, keepAudio, batch)
 			if !s.processSeg.SegmentCacheHit(ctx, cmd) {
 				allCached = false
 				break
@@ -119,7 +120,7 @@ func (s *ExtractionService) extractFanOut(
 				}()
 				sem <- struct{}{}
 				defer func() { <-sem }()
-				cmd := buildSegmentCommand(req, seg, i, videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID, keepAudio)
+				cmd := buildSegmentCommand(req, seg, i, videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID, keepAudio, batch)
 				// Both fields come from the SAME staged block, so the seek the pipeline
 				// performs (segment start - block start) always refers to the file it
 				// was cut from. Facts were probed once per block, never per segment.
@@ -137,6 +138,11 @@ func (s *ExtractionService) extractFanOut(
 		wg.Wait()
 		return nil
 	})
+	// Every segment has reached terminal status: only clips that actually
+	// committed reached the collector, so the flush can never schedule work
+	// for an unpersisted asset. The collector detaches from a canceled
+	// extraction context internally.
+	batch.Flush(ctx)
 	for _, res := range results {
 		resp.Items = append(resp.Items, res.Item)
 	}
@@ -181,6 +187,7 @@ func buildSegmentCommand(
 	index int,
 	videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID string,
 	keepAudio bool,
+	batch youtubetypes.MaterializeBatchSink,
 ) youtubetypes.ProcessSegmentCommand {
 	return youtubetypes.ProcessSegmentCommand{
 		VideoID:                        videoID,
@@ -199,6 +206,7 @@ func buildSegmentCommand(
 		RequireAllLanguagesBeforeVideo: req.RequireAllLanguagesBeforeVideo,
 		RequireTranscriptReady:         req.RequireTranscriptReady,
 		SkipRegister:                   req.Probe || (req.Register != nil && !*req.Register),
+		MaterializeBatch:               batch,
 	}
 }
 

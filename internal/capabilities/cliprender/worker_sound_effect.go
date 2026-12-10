@@ -26,6 +26,7 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 )
 
 // resolveSoundEffects materializes every cue and validates its window against
@@ -196,7 +197,7 @@ func uploadObject(ctx context.Context, sha, path string) error {
 	base := strings.TrimRight(firstNonEmpty(
 		os.Getenv("RENDERINGGEN_STORE_URL"),
 		os.Getenv("OBJECTSTORE_PUBLIC_URL"),
-		"http://127.0.0.1:9000",
+		config.LoopbackBaseURL(9000),
 	), "/")
 	url := base + "/objects/" + sha
 

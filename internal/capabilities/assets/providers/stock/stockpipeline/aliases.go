@@ -137,6 +137,7 @@ const (
 
 	DefaultMaxConcurrentJobs      = core.DefaultMaxConcurrentJobs
 	DefaultMaxConcurrentDownloads = core.DefaultMaxConcurrentDownloads
+	DefaultMaxConcurrentUploads   = core.DefaultMaxConcurrentUploads
 	DefaultOrchestratorJobId      = core.DefaultOrchestratorJobId
 
 	StepKeyStockPlan         = core.StepKeyStockPlan

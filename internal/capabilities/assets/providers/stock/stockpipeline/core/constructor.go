@@ -57,6 +57,9 @@ func NewOrchestrator(cfg OrchestratorConfig, deps OrchestratorDeps) *Orchestrato
 	if cfg.MaxConcurrentDownloads <= 0 {
 		cfg.MaxConcurrentDownloads = DefaultMaxConcurrentDownloads
 	}
+	if cfg.MaxConcurrentUploads <= 0 {
+		cfg.MaxConcurrentUploads = DefaultMaxConcurrentUploads
+	}
 	if cfg.JobId == "" {
 		cfg.JobId = DefaultOrchestratorJobId
 	}

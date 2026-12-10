@@ -1,0 +1,997 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "sauce-walka-rappers-react-20261210",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "sauce-walka-rappers-react-20261210",
+      "project": "sauce_walka_rappers_react_20261210",
+      "title": "Rappers React To Sauce Walka's Arrest",
+      "language": "en",
+      "model": "gemma4:e4b",
+      "tone": "Light, chill, respectful; reaction roundup, no verdict.",
+      "style": "English longform, about 25-30 minutes, chill pace. Open with eight consecutive micro-clips without intro narration, each followed by a single short comment. The body alternates twelve short narrated chapters and twelve full clips with original audio, with no duplicate descriptions after the clip. Close with twelve short reflective passages, one for each story clip, without a verdict. The thread is the reaction: podcast hosts and rap commentators trying to make sense of the arrest. Attribute every accusation to the indictment, prosecutors or the commentator who says it; never present it as an established fact. No private details beyond the public record, no minors' names, no invented reconstruction.",
+      "source": {
+        "type": "clips",
+        "topic": "Rap podcast hosts and commentators react to Sauce Walka's federal arrest on human-trafficking charges, the allegations in the indictment, and what the case could mean for his career.",
+        "source_text": "Factual brief. Sauce Walka, born Albert Walker, is a Houston rapper and the founder of The Sauce Factory. In December 2026 federal prosecutors unsealed an indictment charging him with sex trafficking and related offenses; reporting says the charges carry a mandatory minimum of 15 years and a possible life sentence. The indictment alleges that he charged a woman a $10,000 choose-up fee, took nearly $1 million of her earnings over about three years, directed her to sell content on OnlyFans and dance at Houston strip clubs, and used violence and threats, including strangling her and threatening her with a knife. It also cites his own livestream statements, including a Kick clip in which he rejects the GTA excuse. Commentators including Joe Budden, DJ Akademiks, Adam22 and Poetik Flakko discuss the case; some clips also cover his history with Drake, the 2025 Memphis shooting, and the life sentence of Sauce Lean. Every allegation must be attributed to the indictment, prosecutors or the commentator who states it; nothing is proven in court. Do not invent dates, quotes or details.",
+        "clip_ids": [
+          "yt_2oxjv_3ob9A_33_44_v1",
+          "yt_JAvAnekt-B0_0_13_v1",
+          "yt_u_PHbEEyJxI_0_14_v1",
+          "yt_JmUgSGAi1I4_29_43_v1",
+          "yt_X8aALyYKC4o_356_375_v1",
+          "yt_uFV3MBek5t8_1035_1048_v1",
+          "yt_JAvAnekt-B0_388_401_v1",
+          "yt_uFV3MBek5t8_785_798_v1",
+          "yt_JmUgSGAi1I4_54_104_v1",
+          "yt_4C6p1AY95yg_232_288_v1",
+          "yt_uFV3MBek5t8_431_491_v1",
+          "yt_u_PHbEEyJxI_505_581_v1",
+          "yt_h4dqjPTXj7c_335_402_v1",
+          "yt_RbqkMSu2Si4_1158_1218_v1",
+          "yt_h4dqjPTXj7c_622_695_v1",
+          "yt_X8aALyYKC4o_2606_2682_v1",
+          "yt_2oxjv_3ob9A_311_374_v1",
+          "yt_X8aALyYKC4o_0_64_v1",
+          "yt_4C6p1AY95yg_1104_1158_v1",
+          "yt_JmUgSGAi1I4_954_1014_v1"
+        ],
+        "num_clips": 20,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2040,
+        "min_words": 1428,
+        "segment_words": 100,
+        "concurrency": 3,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "The panel announces the federal arrest",
+            "clip_ids": [
+              "yt_2oxjv_3ob9A_33_44_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-01",
+            "kind": "narration",
+            "topic": "The panel announces the federal arrest",
+            "source_text": "Write a 45-word English comment on the clip just shown: the Joe Budden panel announces Sauce Walka's federal arrest. Describe only what is seen and heard; no added accusations, no verdict.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_2oxjv_3ob9A_33_44_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "The arrest could mean life",
+            "clip_ids": [
+              "yt_JAvAnekt-B0_0_13_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-02",
+            "kind": "narration",
+            "topic": "The arrest could mean life",
+            "source_text": "Write a 45-word English comment on the clip just shown: Poetik Flakko says the arrest could mean life in prison. Describe only what is seen and heard; no added accusations, no verdict.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_JAvAnekt-B0_0_13_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "The indictment goes public",
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_0_14_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-03",
+            "kind": "narration",
+            "topic": "The indictment goes public",
+            "source_text": "Write a 45-word English comment on the clip just shown: the federal indictment against Sauce Walka is made public. Describe only what is seen and heard; no added accusations, no verdict.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_0_14_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "No Jumper reads the charges",
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_29_43_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-04",
+            "kind": "narration",
+            "topic": "No Jumper reads the charges",
+            "source_text": "Write a 45-word English comment on the clip just shown: No Jumper reveals the sex-trafficking charges against Sauce Walka. Describe only what is seen and heard; no added accusations, no verdict.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_29_43_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "The jail video reaction",
+            "clip_ids": [
+              "yt_X8aALyYKC4o_356_375_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 19000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-05",
+            "kind": "narration",
+            "topic": "The jail video reaction",
+            "source_text": "Write a 45-word English comment on the clip just shown: Akademiks reacts to a reported jail video of Sauce Walka smiling behind bars. Describe only what is seen and heard; no added accusations, no verdict.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_X8aALyYKC4o_356_375_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-06",
+            "kind": "clip",
+            "topic": "The leaked Drake audio",
+            "clip_ids": [
+              "yt_uFV3MBek5t8_1035_1048_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-06",
+            "kind": "narration",
+            "topic": "The leaked Drake audio",
+            "source_text": "Write a 45-word English comment on the clip just shown: leaked audio in which Sauce Walka talks about having Drake hit. Describe only what is seen and heard; no added accusations, no verdict.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_uFV3MBek5t8_1035_1048_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-07",
+            "kind": "clip",
+            "topic": "The two names",
+            "clip_ids": [
+              "yt_JAvAnekt-B0_388_401_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-07",
+            "kind": "narration",
+            "topic": "The two names",
+            "source_text": "Write a 45-word English comment on the clip just shown: the claim that investigators asked detainees for two names. Describe only what is seen and heard; no added accusations, no verdict.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_JAvAnekt-B0_388_401_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-08",
+            "kind": "clip",
+            "topic": "Kylie on the OnlyFans cut",
+            "clip_ids": [
+              "yt_uFV3MBek5t8_785_798_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-08",
+            "kind": "narration",
+            "topic": "Kylie on the OnlyFans cut",
+            "source_text": "Write a 45-word English comment on the clip just shown: Kylie says Sauce Walka took 100% of her OnlyFans earnings. Describe only what is seen and heard; no added accusations, no verdict.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_uFV3MBek5t8_785_798_v1"
+            ]
+          },
+          {
+            "id": "chapter-01",
+            "kind": "narration",
+            "topic": "The arrest and the charges",
+            "source_text": "Write a 100-word English chapter about the arrest. Federal prosecutors unsealed an indictment against Houston rapper Sauce Walka, born Albert Walker, on sex trafficking and related charges. Reporting says he was arrested in North Texas and transferred to Houston, and that the charges carry a mandatory minimum of 15 years and a possible life sentence. Attribute every charge to the indictment and to prosecutors, and say clearly that he is presumed innocent. Do not add details that are not in this brief. The clip that follows shows No Jumper reacting to the arrest and the charges.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_54_104_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-01",
+            "kind": "clip",
+            "topic": "No Jumper reacts to Sauce Walka's arrest in North Texas on sex-trafficking charges.",
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_54_104_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 50000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-02",
+            "kind": "narration",
+            "topic": "The $10,000 choose-up fee",
+            "source_text": "Write a 100-word English chapter about the choose-up fee. According to the indictment, Sauce Walka charged a woman $10,000 before she could work for him; she reportedly borrowed the money to pay it. Prosecutors say he then took nearly $1 million of her earnings over about three years. Present these as allegations attributed to the indictment, not as proven facts. Keep the tone calm and explanatory. The clip that follows shows the federal documents being summarized on End Of Sentence.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_232_288_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-02",
+            "kind": "clip",
+            "topic": "The federal documents describe the $10,000 choose-up fee.",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_232_288_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-03",
+            "kind": "narration",
+            "topic": "OnlyFans and the million-dollar math",
+            "source_text": "Write a 100-word English chapter about the money trail. Reporting on the indictment says the woman sold content on OnlyFans during the pandemic and danced at Houston strip clubs, and that prosecutors describe the earnings as flowing to Sauce Walka. The figure repeated in coverage is nearly $1 million over roughly three years. Attribute the numbers to the indictment and to reporters. Do not speculate about her motives or add private details. The clip that follows shows Trap More Ross discussing the OnlyFans operation.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_uFV3MBek5t8_431_491_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-03",
+            "kind": "clip",
+            "topic": "Trap More Ross discusses the OnlyFans operation and the money.",
+            "clip_ids": [
+              "yt_uFV3MBek5t8_431_491_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-04",
+            "kind": "narration",
+            "topic": "The abuse allegations",
+            "source_text": "Write a 100-word English chapter about the abuse allegations. The indictment, as summarized in reporting, describes controlling rules, a strangling episode and a threat with a knife, including a threat about the woman's breast implants. Use the word alleged and attribute everything to the charging documents. Do not dramatize the violence or describe injuries beyond what the public record states. The clip that follows shows the Poetik Flakko channel reading the allegations.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_505_581_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-04",
+            "kind": "clip",
+            "topic": "Poetik Flakko reads the strangling and knife allegations.",
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_505_581_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 76000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-05",
+            "kind": "narration",
+            "topic": "The livestream that hurt him",
+            "source_text": "Write a 100-word English chapter about Sauce Walka's own livestream words. Reporting says prosecutors cited a Kick livestream in which he rejected the idea that his comments were about the video game GTA and said he was talking about real life. Explain why commentators saw that clip as self-incriminating, while reminding the viewer that the clip is evidence cited by prosecutors and its meaning will be argued in court. The clip that follows shows the Poetik Flakko channel playing that livestream.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_335_402_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-05",
+            "kind": "clip",
+            "topic": "Poetik Flakko plays the Kick livestream in which Sauce Walka rejects the GTA excuse.",
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_335_402_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 67000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-06",
+            "kind": "narration",
+            "topic": "The Drake threats",
+            "source_text": "Write a 100-word English chapter about the Drake threats. Reporting on the case cites recorded audio in which Sauce Walka talks about having Drake's car shot up and says he can get Drake smoked. Attribute the recording to the coverage and do not present the threat as carried out. Note that Drake has not been accused of any wrongdoing in this case. The clip that follows shows Trap Lore Clips reviewing the recorded call.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_RbqkMSu2Si4_1158_1218_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-06",
+            "kind": "clip",
+            "topic": "Trap Lore Clips reviews the recorded call about Drake.",
+            "clip_ids": [
+              "yt_RbqkMSu2Si4_1158_1218_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-07",
+            "kind": "narration",
+            "topic": "The Peso Peso rumor",
+            "source_text": "Write a 100-word English chapter about the Peso Peso rumor. After the arrest, speculation spread that Sauce Walka's associate Peso Peso had cooperated with investigators. Peso Peso publicly denied it, and the clip shows the reaction to those rumors. Make clear that the snitch claim is unverified internet speculation, not a finding in the case, and attribute the denial to Peso Peso. Do not state that anyone cooperated unless a court document says so. The clip that follows shows the Poetik Flakko channel covering the rumor.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_622_695_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-07",
+            "kind": "clip",
+            "topic": "Poetik Flakko covers the Peso Peso snitch rumor.",
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_622_695_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 73000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-08",
+            "kind": "narration",
+            "topic": "The Sauce Lean precedent",
+            "source_text": "Write a 100-word English chapter about the Sauce Lean precedent. Sauce Lean, an artist associated with Sauce Walka's circle, was sentenced to life in prison in a separate human-trafficking case. Reporting and the clip discuss that sentence as context for how federal courts treat these charges. Make clear that this is a different defendant and a different case, and that it does not prove anything about Sauce Walka. Attribute the comparison to the commentator. The clip that follows shows Akademiks discussing the Sauce Lean appeal.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_X8aALyYKC4o_2606_2682_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-08",
+            "kind": "clip",
+            "topic": "Akademiks discusses the Sauce Lean life sentence and appeal.",
+            "clip_ids": [
+              "yt_X8aALyYKC4o_2606_2682_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 76000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-09",
+            "kind": "narration",
+            "topic": "Joe Budden's warning",
+            "source_text": "Write a 100-word English chapter about Joe Budden's reaction. On the Joe Budden Podcast, the hosts argued that prosecutors will use Sauce Walka's own public image and online statements against him. Present this as the hosts' opinion, not as a legal finding. Mention that the clip is commentary and that the defense will have its own explanation. Keep the tone chill and analytical. The clip that follows shows the Joe Budden panel discussing the case.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_2oxjv_3ob9A_311_374_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-09",
+            "kind": "clip",
+            "topic": "The Joe Budden panel says prosecutors will use Sauce Walka's image.",
+            "clip_ids": [
+              "yt_2oxjv_3ob9A_311_374_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 63000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-10",
+            "kind": "narration",
+            "topic": "Akademiks on the hearing",
+            "source_text": "Write a 100-word English chapter about Akademiks' reaction to the federal hearing. Reporting says Sauce Walka was held by U.S. Marshals and appeared in court without bond being set at that stage. Akademiks walks through the timeline and the seriousness of the charges. Attribute the procedural details to the coverage and avoid predicting the outcome. The clip that follows shows Akademiks reacting to the hearing and the wider Sauce Factory story.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_X8aALyYKC4o_0_64_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-10",
+            "kind": "clip",
+            "topic": "Akademiks reacts to the federal hearing and the Sauce Factory story.",
+            "clip_ids": [
+              "yt_X8aALyYKC4o_0_64_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 64000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-11",
+            "kind": "narration",
+            "topic": "Kylie's account",
+            "source_text": "Write a 100-word English chapter about the woman's interview. In an interview with Adam22's No Jumper, Sauce Walka's former partner described an ambush in which she said she was attacked while their infant child was present and he filmed. Present it as her account, attributed to the interview, and note that Sauce Walka has not had the chance to respond in that clip. Do not add intimate details beyond the public interview. The clip that follows shows End Of Sentence summarizing her testimony.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1104_1158_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-11",
+            "kind": "clip",
+            "topic": "End Of Sentence summarizes the account of the ambush.",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1104_1158_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-12",
+            "kind": "narration",
+            "topic": "What the law says",
+            "source_text": "Write a 100-word English chapter about the legal reality. Federal sex-trafficking cases often end in plea deals, and reporting cited by commentators says the conviction rate after federal charges is very high. Explain the difference between a charge, a plea and a sentence, and remind the viewer that Sauce Walka is presumed innocent. Attribute the statistics to the commentators who cite them. Do not give legal advice. The clip that follows shows No Jumper discussing what a conviction could mean.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_954_1014_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-12",
+            "kind": "clip",
+            "topic": "No Jumper discusses what a conviction could mean.",
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_954_1014_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogue-01",
+            "kind": "narration",
+            "topic": "What a federal arrest changes",
+            "source_text": "Write a 40-word English closing note on the arrest itself: how quickly a public persona can become a federal case. Calm, no verdict.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_54_104_v1"
+            ]
+          },
+          {
+            "id": "epilogue-02",
+            "kind": "narration",
+            "topic": "The fee and the money trail",
+            "source_text": "Write a 40-word English closing note on the $10,000 fee and the money trail, using only the allegations already covered. No new facts.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_232_288_v1"
+            ]
+          },
+          {
+            "id": "epilogue-03",
+            "kind": "narration",
+            "topic": "The platform economy",
+            "source_text": "Write a 40-word English closing note on the OnlyFans economy and how it became part of the case. Keep it neutral and attributed.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_uFV3MBek5t8_431_491_v1"
+            ]
+          },
+          {
+            "id": "epilogue-04",
+            "kind": "narration",
+            "topic": "Allegations and the court",
+            "source_text": "Write a 40-word English closing note on the abuse allegations, stressing that they are allegations and that the court will decide. No graphic detail.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_u_PHbEEyJxI_505_581_v1"
+            ]
+          },
+          {
+            "id": "epilogue-05",
+            "kind": "narration",
+            "topic": "The internet as evidence",
+            "source_text": "Write a 40-word English closing note on the livestream evidence and how the internet keeps making self-incrimination easier. Chill, reflective.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_335_402_v1"
+            ]
+          },
+          {
+            "id": "epilogue-06",
+            "kind": "narration",
+            "topic": "A recorded boast is not a proven act",
+            "source_text": "Write a 40-word English closing note on the Drake threats and the difference between a recorded boast and a proven act. No new claims.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_RbqkMSu2Si4_1158_1218_v1"
+            ]
+          },
+          {
+            "id": "epilogue-07",
+            "kind": "narration",
+            "topic": "Rumors are not evidence",
+            "source_text": "Write a 40-word English closing note on rumor culture and the Peso Peso snitch story. Remind the viewer that speculation is not evidence.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_h4dqjPTXj7c_622_695_v1"
+            ]
+          },
+          {
+            "id": "epilogue-08",
+            "kind": "narration",
+            "topic": "A different case, a different defendant",
+            "source_text": "Write a 40-word English closing note on the Sauce Lean precedent and why commentators reach for it. Different case, different defendant.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_X8aALyYKC4o_2606_2682_v1"
+            ]
+          },
+          {
+            "id": "epilogue-09",
+            "kind": "narration",
+            "topic": "Image as evidence",
+            "source_text": "Write a 40-word English closing note on Joe Budden's warning about image and public statements. Opinion, not proof.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_2oxjv_3ob9A_311_374_v1"
+            ]
+          },
+          {
+            "id": "epilogue-10",
+            "kind": "narration",
+            "topic": "The slow pace of federal cases",
+            "source_text": "Write a 40-word English closing note on Akademiks' hearing coverage and the slow pace of federal cases. No predictions.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_X8aALyYKC4o_0_64_v1"
+            ]
+          },
+          {
+            "id": "epilogue-11",
+            "kind": "narration",
+            "topic": "The human cost",
+            "source_text": "Write a 40-word English closing note on the woman's interview and the human cost behind the headlines. Respectful, no graphic detail.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1104_1158_v1"
+            ]
+          },
+          {
+            "id": "epilogue-12",
+            "kind": "narration",
+            "topic": "Presumption of innocence",
+            "source_text": "Write a 40-word English closing note on presumption of innocence and what happens next. No verdict, no prediction.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_JmUgSGAi1I4_954_1014_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0.02,
+          0.02,
+          0.04,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "en"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "sauce-walka-rappers-react-20261210",
+          "render_concurrency": 3,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 30,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#5B2BD9",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 6,
+                "offset_x": 0,
+                "offset_y": 3
+              }
+            }
+          },
+          "foreground_scale_percent": 72,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#9B8CD8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.07
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.12,
+              "seed": 7
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm4",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -26,
+            "fade_in_ms": 1200,
+            "fade_out_ms": 2000,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 150,
+            "duck_release_ms": 600
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ]
+}

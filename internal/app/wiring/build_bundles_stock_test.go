@@ -32,6 +32,7 @@ func TestStockRuntimeConfigCarriesBothConcurrencyBounds(t *testing.T) {
 	cfg := &config.Config{}
 	cfg.Concurrency.MaxConcurrentStockDownloads = 9
 	cfg.Concurrency.MaxConcurrentStockCuts = 2
+	cfg.Concurrency.MaxConcurrentStockUploads = 7
 
 	rt := stockwiring.RuntimeConfig(cfg)
 	if rt == nil {
@@ -42,6 +43,9 @@ func TestStockRuntimeConfigCarriesBothConcurrencyBounds(t *testing.T) {
 	}
 	if rt.MaxConcurrentCuts != 2 {
 		t.Fatalf("MaxConcurrentCuts = %d, want 2 (flattened)", rt.MaxConcurrentCuts)
+	}
+	if rt.MaxConcurrentUploads != 7 {
+		t.Fatalf("MaxConcurrentUploads = %d, want 7 (flattened)", rt.MaxConcurrentUploads)
 	}
 }
 
@@ -59,9 +63,9 @@ func TestStockRuntimeConfigLeavesUnsetBoundsAtZero(t *testing.T) {
 	if rt == nil {
 		t.Fatal("stockRuntimeConfig(&config.Config{}) returned nil")
 	}
-	if rt.MaxConcurrentDownloads != 0 || rt.MaxConcurrentCuts != 0 {
-		t.Fatalf("unset bounds must stay zero (got downloads=%d cuts=%d) so the orchestrator defaults apply",
-			rt.MaxConcurrentDownloads, rt.MaxConcurrentCuts)
+	if rt.MaxConcurrentDownloads != 0 || rt.MaxConcurrentCuts != 0 || rt.MaxConcurrentUploads != 0 {
+		t.Fatalf("unset bounds must stay zero (got downloads=%d cuts=%d uploads=%d) so the orchestrator defaults apply",
+			rt.MaxConcurrentDownloads, rt.MaxConcurrentCuts, rt.MaxConcurrentUploads)
 	}
 }
 

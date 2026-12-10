@@ -102,12 +102,12 @@ func TestBuildSegmentCommandKeepsStockPolicyInMixedJob(t *testing.T) {
 		},
 	}
 
-	stockCmd := buildSegmentCommand(req, req.Segments[0], 0, "vid", t.TempDir(), "", "", "", keepAudio)
+	stockCmd := buildSegmentCommand(req, req.Segments[0], 0, "vid", t.TempDir(), "", "", "", keepAudio, nil)
 	if !uc.isVisualOnlyClip(stockCmd) {
 		t.Fatal("the stock segment in a mixed job must keep the visual-only fast path")
 	}
 
-	interviewCmd := buildSegmentCommand(req, req.Segments[1], 1, "vid", t.TempDir(), "", "", "", keepAudio)
+	interviewCmd := buildSegmentCommand(req, req.Segments[1], 1, "vid", t.TempDir(), "", "", "", keepAudio, nil)
 	if uc.isVisualOnlyClip(interviewCmd) {
 		t.Fatal("the interview segment in a mixed job must keep text acquisition")
 	}

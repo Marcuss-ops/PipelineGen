@@ -1,0 +1,74 @@
+# Velox resident Whisper ASR daemon.
+#
+# WHY: the per-clip bridge spawns two Python processes per clip and cold-loads
+# the ASR model into VRAM every time (measured 9.2 s per invocation on this
+# host, of which well under a second is inference). This unit loads the model
+# once and serves transcripts over /run/velox-whisper/whisper.sock, so the Go
+# adapter (internal/platform/youtube/whisper_transcriber.go) pays inference
+# only. The adapter falls back to the subprocess bridge when the socket is
+# missing, so stopping this unit degrades speed, never correctness.
+#
+# The environment mirrors pipelinegen.service.d/whisper.conf: same CUDA 12
+# loader path, same HF_HOME (the CTranslate2 weights the host provisioned),
+# same VELOX_WHISPER_DEVICE=cuda policy.
+#
+# Install with the tracked renderer (it replaces @VELOX_ROOT@ / @VELOX_HOME@ /
+# @VELOX_USER@; do not install this file raw):
+#   sudo ./scripts/systemd/install.sh
+#   sudo systemctl enable --now velox-whisper-daemon.service
+[Unit]
+Description=Velox resident Whisper ASR daemon (RTX A4000)
+After=network.target
+Before=pipelinegen.service
+# 2026-12-10: the unit was enabled while this script did not exist, so
+# Restart=always produced 3.678 restarts and every clip paid the cold bridge.
+# A broken deployment must stop loudly after 5 attempts in 5 minutes instead.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=@VELOX_USER@
+Group=@VELOX_USER@
+WorkingDirectory=@VELOX_ROOT@/refactored
+# /run/velox-whisper is owned by the service user: the daemon binds its socket
+# there and systemd removes the directory when the unit stops.
+RuntimeDirectory=velox-whisper
+RuntimeDirectoryMode=0755
+EnvironmentFile=-/etc/pipelinegen/pipelinegen.env
+Environment="PATH=@VELOX_ROOT@/refactored/.venv-whisper/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+Environment="LD_LIBRARY_PATH=@VELOX_ROOT@/refactored/.venv-whisper/lib/python3.10/site-packages/nvidia/cublas/lib:@VELOX_ROOT@/refactored/.venv-whisper/lib/python3.10/site-packages/nvidia/cuda_nvrtc/lib:@VELOX_ROOT@/refactored/.venv-whisper/lib/python3.10/site-packages/nvidia/cudnn/lib:/usr/local/lib/ollama/cuda_v12"
+Environment="HF_HOME=@VELOX_HOME@/AI_MODELS/huggingface"
+Environment="VELOX_WHISPER_DEVICE=cuda"
+Environment="VELOX_WHISPER_DAEMON_SOCKET=/run/velox-whisper/whisper.sock"
+Environment="VELOX_WHISPER_DAEMON_PARALLEL=1"
+# Watchdog: answer the client instead of queueing every later request behind a
+# stuck CTranslate2 inference. It cannot interrupt the inference itself.
+Environment="VELOX_WHISPER_DAEMON_REQUEST_TIMEOUT=300"
+# VELOX_WHISPER_MODEL is intentionally NOT set: the canonical identity comes
+# from the registry (scripts/services/model_registry_generated.py). Set it only
+# for a deliberate, documented override — which must also update EXPECTED_MODEL
+# below, otherwise the preflight fails closed (that is the guard).
+Environment="VELOX_WHISPER_EXPECTED_MODEL=openai/whisper-large-v3-turbo"
+#
+# ExecStartPre fails with a readable journal line (missing model, missing CUDA
+# library, unwritable socket directory) before any VRAM is committed.
+ExecStartPre=@VELOX_ROOT@/refactored/.venv-whisper/bin/python3 @VELOX_ROOT@/refactored/scripts/tools/whisper_preflight.py
+ExecStart=@VELOX_ROOT@/refactored/.venv-whisper/bin/python3 @VELOX_ROOT@/refactored/scripts/services/whisper_daemon.py
+Restart=on-failure
+RestartSec=10
+# One inference slot is deliberate (4 requests measured 17.46 s vs 17.15 s for
+# one). TasksMax bounds the connection threads a client can create.
+#
+# 2026-12-10: 64 was too low. The warm large-v3-turbo process alone owns ~59
+# threads (CUDA runtime + CTranslate2 + server), leaving no room for the
+# FFmpeg child that extracts the 16 kHz mono WAV: it failed with exit 245 /
+# "Could not open encoder before EOF" (-22), the daemon answered with a typed
+# error, and the Go adapter fell back to the cold bridge. 256 leaves the whole
+# inference + extraction path headroom while still bounding a runaway client.
+TasksMax=256
+Nice=-5
+OOMScoreAdjust=-200
+
+[Install]
+WantedBy=multi-user.target

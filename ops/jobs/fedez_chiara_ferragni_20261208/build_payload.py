@@ -30,10 +30,9 @@ import json
 import sys
 
 DEFAULTS = {
-    "concurrency": 3,
+    "concurrency": 5,
     "force_keyframes": True,
     "keep_audio": True,
-    "write_summary": True,
     "require_transcript_ready": True,
     "strategy": "verify",
 }

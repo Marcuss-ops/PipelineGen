@@ -1,9 +1,7 @@
 {
   "url": "https://www.youtube.com/watch?v=4C6p1AY95yg",
   "strategy": "verify",
-  "concurrency": 3,
   "keep_audio": true,
-  "write_summary": true,
   "destination": {
     "folder_id": "1s5dNl6a5PvmtoKcWxtYqeorneTFGzJ6l",
     "create_subfolder": false

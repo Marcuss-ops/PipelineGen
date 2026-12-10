@@ -22,10 +22,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
+	"strings"
 	"sync"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/core"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/publish"
+	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 
 	"go.uber.org/zap"
 
@@ -44,9 +47,6 @@ var (
 	ErrStockExtractClipsBeforeSection  = errors.New("stock.extract_clips: clip window precedes the staged section")
 	ErrStockStagedSourceWindowMismatch = errors.New("stock.extract_clips: staged source window differs from the planned section")
 )
-
-// maxDriveUploadWorkers caps concurrent Drive uploads per source group.
-const maxDriveUploadWorkers = 3
 
 // StockExtractClipsStep is the canonical implementation of
 // stock.extract_clips (Step 3 of the 6-step pipeline).
@@ -95,131 +95,194 @@ func orderedPlanGroups(plans []core.ClipPlan) []stockSourceGroup {
 	return groups
 }
 
-// boundedSourceCuts runs only the source-local validation and FFmpeg cut
-// phase in parallel. Durable publication and the shared metadata accumulators
-// remain in plan order in Run, which avoids races in transactional writers,
-// artifact preparation, segment numbering, and checkpoint-visible state while
-// still allowing independent source downloads to consume bounded CPU/FFmpeg.
-func boundedSourceCuts(ctx context.Context, runner core.StepRunner, groups []stockSourceGroup,
-	stagedBySource map[string]*assets.StagedAsset, noAudio bool) ([]stockSourceCutResult, error) {
-	results := make([]stockSourceCutResult, len(groups))
-	if len(groups) == 0 {
-		return results, nil
-	}
+// sourceCutEvent is one source group's cut outcome emitted by
+// streamSourceCuts. groupIndex is the plan-order index; err is non-nil only
+// for a terminal stream error (groupIndex -1), never for a single group.
+type sourceCutEvent struct {
+	groupIndex int
+	result     stockSourceCutResult
+	err        error
+}
 
-	parallelism := runner.Cfg().MaxConcurrentJobs
+// cutFanoutWidth resolves the bounded cut worker count from the configured
+// per-source parallelism.
+func cutFanoutWidth(configured, groups int) int {
+	parallelism := configured
 	if parallelism <= 0 {
 		parallelism = core.DefaultMaxConcurrentJobs
 	}
-	if parallelism > len(groups) {
-		parallelism = len(groups)
+	if parallelism > groups {
+		parallelism = groups
 	}
 	if parallelism < 1 {
 		parallelism = 1
 	}
+	return parallelism
+}
 
-	workCtx, cancel := context.WithCancel(ctx)
-	defer cancel()
-	jobs := make(chan int)
-	var wg sync.WaitGroup
-	var errMu sync.Mutex
-	var firstErr error
-
-	setError := func(err error) {
-		if err == nil {
-			return
-		}
-		errMu.Lock()
-		if firstErr == nil {
-			firstErr = err
-			cancel()
-		}
-		errMu.Unlock()
+// runSourceCut performs the source-local validation and FFmpeg cut phase for
+// one group. A missing staged source is not an error: the production gate in
+// Run reports it after all groups have been considered.
+func runSourceCut(ctx context.Context, runner core.StepRunner, group stockSourceGroup,
+	staged *assets.StagedAsset, noAudio bool) (stockSourceCutResult, error) {
+	if staged == nil {
+		return stockSourceCutResult{}, nil
 	}
 
-	worker := func() {
-		defer wg.Done()
-		for {
-			select {
-			case <-workCtx.Done():
-				return
-			case groupIndex, ok := <-jobs:
-				if !ok {
-					return
-				}
-				group := groups[groupIndex]
-				staged := stagedBySource[group.sourceID]
-				if staged == nil {
-					// Missing sources are handled by the existing production
-					// gate after all groups have been considered. Do not turn
-					// this into a worker error or cancel valid sources.
-					continue
-				}
+	cutOffsetSec, windowErr := stagedSourceCutOffset(staged, group.plans, group.cutOffsetSec)
+	if windowErr != nil {
+		return stockSourceCutResult{}, fmt.Errorf("orchestrator: stock.extract_clips: source window for %s: %w", group.sourceID, windowErr)
+	}
+	sourceDuration, _, validationErr := validateAndProbeSourceDuration(
+		ctx, runner, group.sourceID, staged.LocalPath, staged, group.plans, cutOffsetSec)
+	if validationErr != nil {
+		return stockSourceCutResult{}, validationErr
+	}
+	result, cutErr := ExecuteCuts(
+		ctx, runner, group.sourceID, staged.LocalPath, sourceDuration,
+		group.plans, group.index, noAudio, cutOffsetSec,
+	)
+	successful := result.SuccessfulItems()
+	if cutErr != nil && len(successful) == 0 {
+		return stockSourceCutResult{}, fmt.Errorf("orchestrator: stock.extract_clips: executeCuts failed for source %s: %w", group.sourceID, cutErr)
+	}
+	return stockSourceCutResult{
+		group:     group,
+		result:    result,
+		processed: true,
+	}, nil
+}
 
-				cutOffsetSec, windowErr := stagedSourceCutOffset(staged, group.plans, group.cutOffsetSec)
-				if windowErr != nil {
-					if ctx.Err() == nil {
-						setError(fmt.Errorf("orchestrator: stock.extract_clips: source window for %s: %w", group.sourceID, windowErr))
-					}
+// streamSourceCuts runs the bounded cut fan-out and emits each group's result
+// as soon as that group finishes, instead of waiting for the slowest source.
+// The channel is buffered for every group plus one terminal error, so a
+// consumer that stops early can never deadlock the workers. Exactly one
+// terminal sourceCutEvent (groupIndex -1) is emitted when the fan-out fails
+// or the caller's context is cancelled.
+func streamSourceCuts(ctx context.Context, runner core.StepRunner, groups []stockSourceGroup,
+	stagedBySource map[string]*assets.StagedAsset, noAudio bool) <-chan sourceCutEvent {
+
+	events := make(chan sourceCutEvent, len(groups)+1)
+	if len(groups) == 0 {
+		close(events)
+		return events
+	}
+
+	parallelism := cutFanoutWidth(runner.Cfg().MaxConcurrentJobs, len(groups))
+	workCtx, cancel := context.WithCancel(ctx)
+	concurrent.SafeGo("stock-stream-source-cuts", func() {
+		defer close(events)
+		defer cancel()
+
+		jobs := make(chan int)
+		var wg sync.WaitGroup
+		var errMu sync.Mutex
+		var firstErr error
+		setError := func(err error) {
+			if err == nil {
+				return
+			}
+			errMu.Lock()
+			if firstErr == nil {
+				firstErr = err
+				cancel()
+			}
+			errMu.Unlock()
+		}
+
+		worker := func() {
+			defer wg.Done()
+			for {
+				select {
+				case <-workCtx.Done():
 					return
-				}
-				sourceDuration, _, validationErr := validateAndProbeSourceDuration(
-					workCtx, runner, group.sourceID, staged.LocalPath, staged, group.plans, cutOffsetSec)
-				if validationErr != nil {
-					if ctx.Err() == nil {
-						setError(validationErr)
+				case groupIndex, ok := <-jobs:
+					if !ok {
+						return
 					}
-					return
-				}
-				result, cutErr := ExecuteCuts(
-					workCtx, runner, group.sourceID, staged.LocalPath, sourceDuration,
-					group.plans, group.index, noAudio, cutOffsetSec,
-				)
-				successful := result.SuccessfulItems()
-				if cutErr != nil && len(successful) == 0 {
-					if ctx.Err() == nil {
-						setError(fmt.Errorf("orchestrator: stock.extract_clips: executeCuts failed for source %s: %w", group.sourceID, cutErr))
+					group := groups[groupIndex]
+					result, err := runSourceCut(workCtx, runner, group, stagedBySource[group.sourceID], noAudio)
+					if err != nil {
+						if ctx.Err() == nil {
+							setError(err)
+						}
+						return
 					}
-					return
-				}
-				results[groupIndex] = stockSourceCutResult{
-					group:     group,
-					result:    result,
-					processed: true,
+					select {
+					case events <- sourceCutEvent{groupIndex: groupIndex, result: result}:
+					case <-workCtx.Done():
+						return
+					}
 				}
 			}
 		}
-	}
 
-	wg.Add(parallelism)
-	for i := 0; i < parallelism; i++ {
-		go worker()
-	}
-
-	dispatching := true
-	for i := range groups {
-		if !dispatching {
-			break
+		wg.Add(parallelism)
+		for i := 0; i < parallelism; i++ {
+			concurrent.SafeGo("stock-cut-worker", worker)
 		}
-		select {
-		case jobs <- i:
-		case <-workCtx.Done():
-			dispatching = false
+
+	dispatch:
+		for i := range groups {
+			select {
+			case jobs <- i:
+			case <-workCtx.Done():
+				break dispatch
+			}
+		}
+		close(jobs)
+		wg.Wait()
+
+		errMu.Lock()
+		deferredErr := firstErr
+		errMu.Unlock()
+		if deferredErr == nil {
+			deferredErr = ctx.Err()
+		}
+		if deferredErr != nil {
+			events <- sourceCutEvent{groupIndex: -1, err: deferredErr}
+		}
+	})
+
+	return events
+}
+
+// boundedSourceCuts is the serial collector over streamSourceCuts. It keeps
+// the pre-pipeline contract for existing callers and tests: results indexed by
+// plan order, and a terminal cut error returned after the fan-out drains.
+func boundedSourceCuts(ctx context.Context, runner core.StepRunner, groups []stockSourceGroup,
+	stagedBySource map[string]*assets.StagedAsset, noAudio bool) ([]stockSourceCutResult, error) {
+
+	results := make([]stockSourceCutResult, len(groups))
+	var streamErr error
+	for event := range streamSourceCuts(ctx, runner, groups, stagedBySource, noAudio) {
+		if event.err != nil {
+			streamErr = event.err
+			continue
+		}
+		if event.groupIndex >= 0 && event.groupIndex < len(results) {
+			results[event.groupIndex] = event.result
 		}
 	}
-	close(jobs)
-	wg.Wait()
-
-	errMu.Lock()
-	deferredErr := firstErr
-	errMu.Unlock()
-	if deferredErr != nil {
-		return nil, deferredErr
+	if streamErr != nil {
+		return nil, streamErr
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
 	return results, nil
+}
+
+// stockPublishPipelineEnabled selects the cut->publish pipeline. It is read
+// once per Run; VELOX_STOCK_PIPELINE_PUBLISH=0 restores the historical serial
+// publisher without a redeploy of the binaries.
+func stockPublishPipelineEnabled() bool {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("VELOX_STOCK_PIPELINE_PUBLISH"))) {
+	case "0", "false", "off", "no":
+		return false
+	default:
+		return true
+	}
 }
 
 func (s StockExtractClipsStep) Run(ctx context.Context, runner core.StepRunner) error {
@@ -276,24 +339,45 @@ func (s StockExtractClipsStep) Run(ctx context.Context, runner core.StepRunner) 
 		return err
 	}
 
-	cutResults, cutErr := boundedSourceCuts(ctx, runner, groups, stagedBySource, noAudio)
-	if cutErr != nil {
-		// The fan-out marks artifacts EXTRACTING before any cutter starts.
-		// Reconcile that durable state on both internal failures and caller
-		// cancellation so retries do not inherit stranded in-flight rows.
-		return reconcileRetryable(ctx, runner, batchID, preparedGroups, cutErr)
-	}
+	var (
+		cutPaths          []string
+		publishedChunks   []core.ChunkState
+		contractCounts    map[string]int
+		contractDurations map[string]float64
+		groupBuckets      map[string]*timestampGroupBuffer
+	)
+	if stockPublishPipelineEnabled() {
+		// Pipelined: each source starts hashing/uploading as soon as its cuts
+		// finish, while later sources keep cutting. Scans and commits stay in
+		// plan order (segment naming and metadata are order-sensitive).
+		pipelineCtx, cancelPipeline := context.WithCancel(ctx)
+		stream := streamSourceCuts(pipelineCtx, runner, groups, stagedBySource, noAudio)
+		cutPaths, publishedChunks, contractCounts, contractDurations, groupBuckets, err =
+			publishPipeline(pipelineCtx, runner, stream, preparedGroups, batchID,
+				rootFolderName, resolvedFolderID, timestampGroupName, in)
+		cancelPipeline()
+		if err != nil {
+			// The fan-out marks artifacts EXTRACTING before any cutter starts.
+			// Reconcile that durable state on both internal failures and caller
+			// cancellation so retries do not inherit stranded in-flight rows.
+			return reconcileRetryable(ctx, runner, batchID, preparedGroups, err)
+		}
+	} else {
+		cutResults, cutErr := boundedSourceCuts(ctx, runner, groups, stagedBySource, noAudio)
+		if cutErr != nil {
+			return reconcileRetryable(ctx, runner, batchID, preparedGroups, cutErr)
+		}
 
-	// Merge and publish strictly in plan order. This is deliberate: it keeps
-	// segment filenames and timestamp metadata deterministic, and avoids
-	// requiring every transactional writer/metadata buffer implementation to
-	// become concurrently mutable. The expensive FFmpeg work already ran in
-	// the bounded fan-out above.
-	cutPaths, publishedChunks, contractCounts, contractDurations, groupBuckets, err :=
-		publishSourceGroups(ctx, runner, cutResults, preparedGroups, batchID,
-			rootFolderName, resolvedFolderID, timestampGroupName, in)
-	if err != nil {
-		return err
+		// Merge and publish strictly in plan order. This is deliberate: it keeps
+		// segment filenames and timestamp metadata deterministic, and avoids
+		// requiring every transactional writer/metadata buffer implementation to
+		// become concurrently mutable.
+		cutPaths, publishedChunks, contractCounts, contractDurations, groupBuckets, err =
+			publishSourceGroups(ctx, runner, cutResults, preparedGroups, batchID,
+				rootFolderName, resolvedFolderID, timestampGroupName, in)
+		if err != nil {
+			return err
+		}
 	}
 
 	if err := validateProducedDurationContract(in, plans, contractCounts, contractDurations); err != nil {

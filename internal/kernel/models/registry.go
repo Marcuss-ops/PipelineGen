@@ -161,18 +161,25 @@ var (
 
 	// Whisper is the canonical ASR model (OPTIONAL, upstream of indexing:
 	// video → audio → Whisper → transcript → E5 → pgvector). It is MIT-
-	// licensed, lightweight Whisper small build, and covers 99
-	// languages. The transcription bridge
-	// (scripts/bridges/whisper_transcriber.py) defaults to this model and
-	// permits an explicit VELOX_WHISPER_MODEL override. No revision is
-	// pinned.
+	// licensed and covers 99 languages. The transcription bridge
+	// (scripts/bridges/whisper_transcriber.py) and the resident daemon default
+	// to this model and permit an explicit VELOX_WHISPER_MODEL override. No
+	// revision is pinned.
+	//
+	// 2026-12-10: this entry said openai/whisper-small while
+	// scripts/systemd/pipelinegen.service.d/whisper.conf, the runtime map and
+	// the documented ASR contract all named large-v3-turbo. The daemon was
+	// therefore producing small transcripts silently. large-v3-turbo is the
+	// canonical identity (its CTranslate2 weights are provisioned under
+	// HF_HOME); small remains an explicit benchmark override only. Enabled=true
+	// because a model used in production must not be flagged disabled.
 	Whisper = Model{
-		ID:         "openai/whisper-small",
+		ID:         "openai/whisper-large-v3-turbo",
 		Revision:   "",
 		Dimensions: 0,
 		License:    "MIT",
 		Role:       RoleTranscription,
-		Enabled:    false,
+		Enabled:    true,
 		Languages:  99,
 	}
 )

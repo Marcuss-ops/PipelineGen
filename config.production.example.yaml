@@ -284,6 +284,9 @@ concurrency:
   # clip), so the two phases do NOT share a bound.
   max_concurrent_stock_downloads: 6
   max_concurrent_stock_cuts: 3
+  max_concurrent_stock_uploads: 6
+  # Aggregate-ordered lanes draining one claimed media outbox batch.
+  media_outbox_concurrency: 4
 
 features:
   youtube_enabled: false

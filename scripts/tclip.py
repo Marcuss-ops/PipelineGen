@@ -216,9 +216,12 @@ def _build_payload(a):
     dest = {"folder_id": a.folder_id, "create_subfolder": bool(a.create_subfolder)}
     if a.subfolder:
         dest["subfolder_name"] = a.subfolder
-    payload = {"url": a.url, "strategy": a.strategy, "concurrency": a.concurrency,
-               "keep_audio": True, "write_summary": True,
+    payload = {"url": a.url, "strategy": a.strategy,
+               "keep_audio": True,
                "destination": dest, "segments": segments}
+    # An explicit --concurrency still travels; absent inherits the service cap.
+    if getattr(a, "concurrency", 0):
+        payload["concurrency"] = a.concurrency
     if a.force_keyframes:
         payload["force_keyframes"] = True
     return payload

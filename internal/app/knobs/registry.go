@@ -235,6 +235,12 @@ var registry = []Knob{
 		Description:    "Opt-in media_manifest fast-path used by the composition root.",
 	},
 	{
+		Name: "VELOX_MEDIA_OUTBOX_CONCURRENCY", Kind: KindConfig, Default: "4",
+		Owner:          "internal/platform/config/types.go",
+		SafeProduction: "4",
+		Description:    "Aggregate-ordered lanes draining one claimed media outbox batch; 1 restores the serial drain.",
+	},
+	{
 		Name: "VELOX_OVERLAY_VIDEO_ONLY_V1", Kind: KindMarker, Default: "",
 		Owner:          "internal/kernel/media/assembly_contract.go",
 		SafeProduction: "contract id — not an env var",

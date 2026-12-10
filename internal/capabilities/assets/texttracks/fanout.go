@@ -34,9 +34,11 @@ import (
 	"errors"
 	"fmt"
 	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"sort"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	"github.com/Marcuss-ops/PipelineGen/pkg/corid"
 
@@ -289,6 +291,214 @@ func (f *MaterializeFanOut) EnqueueMaterializeOne(
 		return fmt.Errorf("texttracks.fanout.enqueue: %w", err)
 	}
 	return nil
+}
+
+// materializeBatchChunks is how many jobs one source is split into. The
+// text-materialize pool has two lanes by default: two sequential chunks keep
+// both lanes busy without changing translator concurrency. One chunk would
+// halve the source's throughput; N per-clip jobs recreate the queue churn
+// this batching removes. Two chunks also keep a 27-clip source inside the 2h
+// materialize attempt budget at the observed ~5 min per clip (14 × 5 = 70m).
+const materializeBatchChunks = 2
+
+// EnqueueMaterializeBatch schedules materialization for every committed clip
+// of one source. A single item keeps the historical single-asset payload;
+// a chunk with two or more items becomes one batch payload carrying the
+// canonical source hash the persistence layer wrote. Items are grouped by
+// source language before chunking so each group keeps the target subset
+// derived from its own source. The caller is the extraction fan-out, which
+// collects the clips that actually committed and flushes once after the
+// segment fan-out.
+func (f *MaterializeFanOut) EnqueueMaterializeBatch(
+	ctx context.Context,
+	sourceID string,
+	items []detail.MaterializeItem,
+) error {
+	if strings.TrimSpace(sourceID) == "" {
+		return &ErrInvalidMaterializeRequest{Field: "source_id", Reason: "source_id is required for a batch"}
+	}
+	if len(items) == 0 {
+		return &ErrInvalidMaterializeRequest{Field: "items", Reason: "items must contain at least one committed asset"}
+	}
+	normalized, err := normalizeMaterializeItems(items)
+	if err != nil {
+		return err
+	}
+	if len(normalized) == 1 {
+		item := normalized[0]
+		return f.EnqueueMaterializeOne(
+			ctx, item.AssetID, item.SourceLanguage, item.SourceTextHash,
+			[]detail.TextTrackKind{detail.TextTrackTranscript},
+		)
+	}
+
+	// Group by source language before chunking: the target subset is derived
+	// from the source language, so a mixed-language source cannot share one
+	// batch-level override without either dropping the configured subset or
+	// applying another item's source to this one.
+	groups, order := groupMaterializeItemsByLanguage(normalized)
+	for _, language := range order {
+		group := groups[language]
+		targets := f.effectiveTargets(group[0].SourceLanguage)
+		for i, chunk := range splitMaterializeItems(group, materializeBatchChunks) {
+			if err := f.enqueueMaterializeChunk(ctx, sourceID, i, chunk, targets); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// EnqueueCommittedClipBatch is the void post-commit seam consumed by the
+// extraction fan-out. Like EnqueueCommittedClip it logs instead of
+// propagating: the clips are already durable, and the operator backfill can
+// repair a broker hiccup.
+func (f *MaterializeFanOut) EnqueueCommittedClipBatch(ctx context.Context, sourceID string, items []detail.MaterializeItem) {
+	if f == nil {
+		return
+	}
+	if err := f.EnqueueMaterializeBatch(ctx, sourceID, items); err != nil {
+		f.log.Warn("texttracks.materialize batch fan-out failed (clips are committed; recover via backfill)",
+			zap.String("source_id", sourceID),
+			zap.Error(err))
+	}
+}
+
+func normalizeMaterializeItems(items []detail.MaterializeItem) ([]detail.MaterializeItem, error) {
+	seen := make(map[string]string, len(items))
+	out := make([]detail.MaterializeItem, 0, len(items))
+	for i, item := range items {
+		item.AssetID = strings.TrimSpace(item.AssetID)
+		item.SourceLanguage = strings.TrimSpace(item.SourceLanguage)
+		item.SourceTextHash = strings.TrimSpace(item.SourceTextHash)
+		if item.AssetID == "" {
+			return nil, &ErrInvalidMaterializeRequest{Field: fmt.Sprintf("items[%d].asset_id", i), Reason: "asset_id is required"}
+		}
+		if item.SourceLanguage == "" {
+			return nil, &ErrInvalidMaterializeRequest{Field: fmt.Sprintf("items[%d].source_language", i), Reason: "source_language is required"}
+		}
+		if item.SourceTextHash == "" {
+			return nil, &ErrInvalidMaterializeRequest{Field: fmt.Sprintf("items[%d].source_text_hash", i), Reason: "source_text_hash is required"}
+		}
+		if previous, duplicate := seen[item.AssetID]; duplicate {
+			if previous != item.SourceTextHash {
+				return nil, &ErrInvalidMaterializeRequest{Field: fmt.Sprintf("items[%d].asset_id", i), Reason: "the same asset appears with two different source hashes"}
+			}
+			continue
+		}
+		seen[item.AssetID] = item.SourceTextHash
+		out = append(out, item)
+	}
+	sort.Slice(out, func(i, j int) bool {
+		if out[i].AssetID == out[j].AssetID {
+			return out[i].SourceTextHash < out[j].SourceTextHash
+		}
+		return out[i].AssetID < out[j].AssetID
+	})
+	return out, nil
+}
+
+func groupMaterializeItemsByLanguage(items []detail.MaterializeItem) (map[string][]detail.MaterializeItem, []string) {
+	groups := make(map[string][]detail.MaterializeItem, 1)
+	order := make([]string, 0, 1)
+	for _, item := range items {
+		key := strings.ToLower(item.SourceLanguage)
+		if _, seen := groups[key]; !seen {
+			order = append(order, key)
+		}
+		groups[key] = append(groups[key], item)
+	}
+	return groups, order
+}
+
+func splitMaterializeItems(items []detail.MaterializeItem, chunks int) [][]detail.MaterializeItem {
+	if chunks < 1 {
+		chunks = 1
+	}
+	if len(items) < chunks {
+		chunks = len(items)
+	}
+	out := make([][]detail.MaterializeItem, 0, chunks)
+	base, extra := len(items)/chunks, len(items)%chunks
+	start := 0
+	for i := 0; i < chunks; i++ {
+		size := base
+		if i < extra {
+			size++
+		}
+		out = append(out, items[start:start+size])
+		start += size
+	}
+	return out
+}
+
+func (f *MaterializeFanOut) enqueueMaterializeChunk(
+	ctx context.Context,
+	sourceID string,
+	chunkIndex int,
+	items []detail.MaterializeItem,
+	targets []string,
+) error {
+	if len(items) == 1 {
+		// An odd split can leave a one-item chunk. Keep the historical
+		// single-asset payload for it: a batch of one only adds indirection,
+		// and the per-item target resolution is the more precise contract.
+		item := items[0]
+		return f.EnqueueMaterializeOne(
+			ctx, item.AssetID, item.SourceLanguage, item.SourceTextHash,
+			[]detail.TextTrackKind{detail.TextTrackTranscript},
+		)
+	}
+	payload := MaterializeJobPayload{
+		SourceID:        sourceID,
+		TargetLanguages: append([]string(nil), targets...),
+		TextKinds:       []string{string(detail.TextTrackTranscript)},
+		Items:           append([]detail.MaterializeItem(nil), items...),
+	}
+	chunkDigest := materializeItemsDigest(items)
+	activeKey := fmt.Sprintf(
+		"asset.text.materialize.batch:%s:%d:%s",
+		sourceID, chunkIndex, chunkDigest,
+	)
+
+	f.log.Info("texttracks.fanout.enqueue_batch",
+		zap.String("source_id", sourceID),
+		zap.Int("chunk_index", chunkIndex),
+		zap.Int("item_count", len(items)),
+		zap.Strings("target_languages", payload.TargetLanguages),
+		zap.String("active_key", activeKey),
+	)
+
+	correlationSuffix := fmt.Sprintf("texttracks:materialize:batch:%s:%d:%s", sourceID, chunkIndex, chunkDigest)
+	correlationID := childCorrelationID(ctx, correlationSuffix)
+	if correlationID == "" {
+		// Two chunks enqueued from a context without a parent must not share
+		// the empty correlation value; the digest keeps them distinct while
+		// still stable across retries of the same chunk.
+		correlationID = correlationSuffix
+	}
+	_, err := f.jobs.Enqueue(ctx, &job.EnqueueRequest{
+		Type:          asset.TypeTextMaterialize,
+		Payload:       payload,
+		CorrelationID: correlationID,
+		ActiveKey:     activeKey,
+	})
+	if err != nil {
+		f.log.Warn("texttracks.fanout.enqueue_batch.failed",
+			zap.String("source_id", sourceID),
+			zap.Int("chunk_index", chunkIndex),
+			zap.Error(err))
+		return fmt.Errorf("texttracks.fanout.enqueue_batch: %w", err)
+	}
+	return nil
+}
+
+func materializeItemsDigest(items []detail.MaterializeItem) string {
+	parts := make([]string, 0, len(items)*3)
+	for _, item := range items {
+		parts = append(parts, item.AssetID, item.SourceLanguage, item.SourceTextHash)
+	}
+	return digest.Fingerprint(parts...)
 }
 
 // EnqueueAcquireOne schedules source-transcript acquisition followed by the

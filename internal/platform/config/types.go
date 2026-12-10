@@ -46,6 +46,19 @@ type ConcurrencyConfig struct {
 	// duration, so this is a core-count knob, not a latency knob. Default 3
 	// matches the orchestrator's DefaultMaxConcurrentJobs.
 	MaxConcurrentStockCuts int `yaml:"max_concurrent_stock_cuts" env:"VELOX_CONCURRENT_STOCK_CUTS" default:"3"`
+
+	// MaxConcurrentStockUploads bounds the stock pipeline's Drive upload
+	// pool (stock.extract_clips publication). It is deliberately separate
+	// from the cut knob: uploads wait on the Drive API, not on CPU, and the
+	// serial publisher only ever ran 3 at a time (measured 1m30s-2m05s of
+	// post-cut tail on 120-135 clips). Default 6 = 2x the old constant,
+	// still inside the Drive request budget; the accepted range is 1-8.
+	MaxConcurrentStockUploads int `yaml:"max_concurrent_stock_uploads" env:"VELOX_CONCURRENT_STOCK_UPLOADS" default:"6"`
+
+	// MediaOutboxConcurrency bounds the aggregate-ordered lanes that drain one
+	// claimed media outbox batch. Default 4 matches the worker default; 1
+	// restores the historical serial drain.
+	MediaOutboxConcurrency int `yaml:"media_outbox_concurrency" env:"VELOX_MEDIA_OUTBOX_CONCURRENCY" default:"4"`
 }
 
 // TranslationConfig holds translation-service policy (FASE 9 VO-OPERATIONAL-READINESS, July 2026).
