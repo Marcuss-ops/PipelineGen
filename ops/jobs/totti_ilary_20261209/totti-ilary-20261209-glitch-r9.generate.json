@@ -34,7 +34,7 @@
           "yt_2pj0Qx8wgHA_303_358_v1",
           "yt_kjV3iAPKTik_168_210_v1",
           "yt_kjV3iAPKTik_253_307_v1",
-          "yt_kjV3iAPKTik_307_383_v1",
+          "yt_2pj0Qx8wgHA_0_58_v1",
           "yt_vt23utCfewY_0_52_v1",
           "yt_vt23utCfewY_52_101_v1",
           "yt_vt23utCfewY_101_146_v1",
@@ -847,23 +847,23 @@
           {
             "id": "capitolo-11",
             "kind": "narration",
-            "topic": "Le foto in albergo",
-            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «Le foto in albergo»: le foto, il loro contesto e la programmazione giornalistica. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
+            "topic": "Le scuse di Ilary e la versione su Flavia Vento",
+            "source_text": "Scrivi un paragrafo di circa 110 parole in italiano sul tema «Le scuse di Ilary e la versione su Flavia Vento»: le scuse, la versione di Corona e il peso delle dichiarazioni di parte. Attribuisci ogni accusa a chi la pronuncia e non presentarla come fatto accertato. Nessun dettaglio intimo, nessun nome di minori, nessun episodio inventato. Tono narrativo e pacato.",
             "target_words": 110,
             "clip_ids": [
-              "yt_kjV3iAPKTik_307_383_v1"
+              "yt_2pj0Qx8wgHA_0_58_v1"
             ]
           },
           {
             "id": "clip-corpo-11",
             "kind": "clip",
-            "topic": "La clip ricostruisce lo scoop delle foto scattate in albergo.",
+            "topic": "Corona racconta le scuse di Ilary e la sua versione sui tradimenti dai tempi di Flavia Vento.",
             "clip_ids": [
-              "yt_kjV3iAPKTik_307_383_v1"
+              "yt_2pj0Qx8wgHA_0_58_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 75010,
+            "duration_ms": 58000,
             "overlay_categories": {
               "phrases": "disabled",
               "images": "disabled",
@@ -881,11 +881,11 @@
           {
             "id": "descrizione-corpo-11",
             "kind": "narration",
-            "topic": "Le foto in albergo",
-            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: La clip ricostruisce lo scoop delle foto scattate in albergo. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
+            "topic": "Le scuse di Ilary e la versione su Flavia Vento",
+            "source_text": "Scrivi una descrizione leggera di 70 parole della clip appena vista: Corona racconta le scuse di Ilary e la sua versione sui tradimenti dai tempi di Flavia Vento. Descrivi solo ciò che si vede e si sente, senza aggiungere accuse.",
             "target_words": 70,
             "clip_ids": [
-              "yt_kjV3iAPKTik_307_383_v1"
+              "yt_2pj0Qx8wgHA_0_58_v1"
             ]
           },
           {
@@ -1295,7 +1295,7 @@
             "source_text": "Scrivi un paragrafo di circa 80 parole in italiano sulle immagini che restano di una carriera e di una storia: un gesto, una maglia, una dichiarazione. Descrivi la memoria visiva senza aggiungere episodi.",
             "target_words": 80,
             "clip_ids": [
-              "yt_kjV3iAPKTik_307_383_v1"
+              "yt_2pj0Qx8wgHA_0_58_v1"
             ]
           },
           {
