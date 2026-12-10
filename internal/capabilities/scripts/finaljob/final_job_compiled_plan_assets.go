@@ -309,7 +309,14 @@ func (a *finalJobPlanAssets) add(asset FinalJobPlanAsset) error {
 			continue
 		}
 		if prior.SHA256 != asset.SHA256 || prior.SizeBytes != asset.SizeBytes || prior.Kind != asset.Kind {
-			return fmt.Errorf("asset %q was referenced with conflicting identity", asset.AssetID)
+			// The message must name BOTH identities: the caller cannot repair a
+			// stale catalog row from "conflicting identity" alone, and the two
+			// references may come from different payload phases (stock scene vs
+			// dedicated overlay row). AssetKey is the producer's locator.
+			return fmt.Errorf("asset %q was referenced with conflicting identity: prior{sha256=%s size_bytes=%d kind=%s key=%s} current{sha256=%s size_bytes=%d kind=%s key=%s}",
+				asset.AssetID,
+				prior.SHA256, prior.SizeBytes, prior.Kind, prior.AssetKey,
+				asset.SHA256, asset.SizeBytes, asset.Kind, asset.AssetKey)
 		}
 		if asset.DurationUS > prior.DurationUS {
 			a.items[i].DurationUS = asset.DurationUS
