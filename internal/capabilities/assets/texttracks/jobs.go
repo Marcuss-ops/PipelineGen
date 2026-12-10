@@ -15,6 +15,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
+	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"go.uber.org/zap"
 )
 
@@ -254,12 +255,19 @@ func (h *MaterializeJobHandler) handleOne(
 	return result, nil
 }
 
-// handleBatch materializes every committed asset in one job attempt. Items
-// run sequentially: the text-materialize pool owns the parallelism (two
-// lanes by default), so a batch must not multiply translator concurrency.
-// A failed item is recorded and the remaining items still run; the job then
-// fails so the broker retries the idempotent batch. Already-materialized
-// items are skipped by the per-language key check on the retry.
+// materializeBatchWorkers bounds the per-job asset fan-out. The broker runs
+// two materialize jobs at a time, so four item workers overlap the per-source
+// subtitle tail (the 890dc7de failure spent >10 min on 20 serial assets)
+// without multiplying translator concurrency beyond the translation pool's
+// own bound.
+const materializeBatchWorkers = 4
+
+// handleBatch materializes every committed asset in one job attempt. Items run
+// through a bounded pool: assets are independent, so a 20-clip source must not
+// pay the sum of every subtitle delivery. Results keep payload order and a
+// failed item never stops the others; the job still fails at the end so the
+// broker retries the idempotent batch, and already-materialized items are
+// skipped by the per-language key check on the retry.
 func (h *MaterializeJobHandler) handleBatch(
 	ctx context.Context,
 	j *job.Job,
@@ -267,20 +275,27 @@ func (h *MaterializeJobHandler) handleBatch(
 	pf func(int, string),
 ) (map[string]any, error) {
 	total := len(cmd.Items)
-	results := make([]map[string]any, 0, total)
-	failed := make(map[string]string)
+	pf(0, fmt.Sprintf("materializing %d batch item(s) with %d worker(s)", total, materializeBatchWorkers))
 
-	for i, item := range cmd.Items {
+	type batchOutcome struct {
+		entry map[string]any
+		err   error
+	}
+	outcomes := concurrent.ParallelMap(cmd.Items, materializeBatchWorkers, func(_ int, item detail.MaterializeItem) (outcome batchOutcome) {
+		// ParallelMap isolates a panic per item, but a recovered panic leaves
+		// its zero-value result. Convert it into a failed item so the batch
+		// still fails and the broker retries instead of certifying a hole.
+		defer func() {
+			if recovered := recover(); recovered != nil {
+				outcome = batchOutcome{
+					entry: map[string]any{"asset_id": item.AssetID, "error": fmt.Sprintf("panic: %v", recovered)},
+					err:   fmt.Errorf("panic: %v", recovered),
+				}
+			}
+		}()
 		if err := ctx.Err(); err != nil {
-			return map[string]any{
-				"source_id":    cmd.SourceID,
-				"item_count":   total,
-				"items":        results,
-				"failed_items": failed,
-			}, err
+			return batchOutcome{entry: map[string]any{"asset_id": item.AssetID, "error": err.Error()}, err: err}
 		}
-		pf((i*100)/total, fmt.Sprintf("materializing batch item %d/%d", i+1, total))
-
 		one := MaterializeJobPayload{
 			AssetID:         item.AssetID,
 			SourceLanguage:  item.SourceLanguage,
@@ -295,10 +310,17 @@ func (h *MaterializeJobHandler) handleBatch(
 		}
 		if err != nil {
 			entry["error"] = err.Error()
-			failed[item.AssetID] = err.Error()
 		}
-		results = append(results, entry)
-		pf(((i+1)*100)/total, fmt.Sprintf("materialized batch item %d/%d", i+1, total))
+		return batchOutcome{entry: entry, err: err}
+	})
+
+	results := make([]map[string]any, 0, total)
+	failed := make(map[string]string)
+	for i, outcome := range outcomes {
+		results = append(results, outcome.entry)
+		if outcome.err != nil {
+			failed[cmd.Items[i].AssetID] = outcome.err.Error()
+		}
 	}
 
 	out := map[string]any{

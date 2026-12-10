@@ -3,10 +3,14 @@ package texttracks
 import (
 	"context"
 	"encoding/json"
+	"fmt"
+	"sync/atomic"
 	"testing"
+	"time"
 
 	"go.uber.org/zap"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/translation"
 	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
@@ -23,6 +27,73 @@ func batchPayloadForTest(t *testing.T, sourceID string, items ...detail.Material
 		t.Fatalf("marshal batch payload: %v", err)
 	}
 	return raw
+}
+
+// TestMaterializeJobHandler_BatchRunsItemsConcurrently is the ticket-12
+// regression: a 20-asset batch ran one asset at a time, so the delivery tail
+// was the SUM of every subtitle upload. The hook blocks until at least two
+// items are in flight; a serial loop times out with peak=1.
+func TestMaterializeJobHandler_BatchRunsItemsConcurrently(t *testing.T) {
+	const itemCount = 4
+	repo := newFakeRepo()
+	var inFlight, peak int32
+	release := make(chan struct{})
+	tr := &fakeTranslator{}
+	tr.hook = func(translation.TranslationCommand) error {
+		current := atomic.AddInt32(&inFlight, 1)
+		for {
+			observed := atomic.LoadInt32(&peak)
+			if current <= observed || atomic.CompareAndSwapInt32(&peak, observed, current) {
+				break
+			}
+		}
+		<-release
+		atomic.AddInt32(&inFlight, -1)
+		return nil
+	}
+	m := newTestMaterializer(t, repo, tr, &fakeOutbox{}, "en", []string{"en", "it"}, "model-v1", "prompt-v1")
+	handler := NewMaterializeJobHandler(m, zap.NewNop())
+
+	items := make([]detail.MaterializeItem, 0, itemCount)
+	for i := 0; i < itemCount; i++ {
+		assetID := fmt.Sprintf("clip-%d", i)
+		sourceText := fmt.Sprintf("text %d", i)
+		seedSourceTrack(repo, assetID, "en", detail.TextTrackTranscript, "src-v1", sourceText)
+		items = append(items, detail.MaterializeItem{
+			AssetID:        assetID,
+			SourceLanguage: "en",
+			SourceTextHash: ComputeSourceTextHash(sourceText),
+		})
+	}
+
+	payload := batchPayloadForTest(t, "video-1", items...)
+	done := make(chan error, 1)
+	go func() {
+		_, err := handler.HandleJob(context.Background(), &job.Job{
+			ID:      "job-batch-concurrent",
+			Type:    asset.TypeTextMaterialize,
+			Payload: payload,
+		}, nil)
+		done <- err
+	}()
+
+	deadline := time.After(5 * time.Second)
+	for atomic.LoadInt32(&peak) < 2 {
+		select {
+		case <-deadline:
+			close(release)
+			t.Fatalf("batch items did not overlap (peak=%d); the loop is serial", atomic.LoadInt32(&peak))
+		default:
+			time.Sleep(time.Millisecond)
+		}
+	}
+	close(release)
+	if err := <-done; err != nil {
+		t.Fatalf("HandleJob batch: %v", err)
+	}
+	if got := atomic.LoadInt32(&peak); got < 2 {
+		t.Fatalf("peak in-flight items = %d, want at least 2", got)
+	}
 }
 
 func TestMaterializeJobHandler_BatchProcessesEveryItem(t *testing.T) {
