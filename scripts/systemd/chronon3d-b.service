@@ -39,6 +39,10 @@ User=@VELOX_USER@
 # NVIDIA ICD must be pinned or a headless service can resolve the loader to a
 # different (or absent) Vulkan implementation.
 Environment=VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
+# Match the primary unit: without this, every render on instance B paid a
+# fresh NVENC session init (~0.6s measured) and half the overlay renders lost
+# the codec-session reuse path the primary unit already had.
+Environment=CHRONON_ENCODER_SESSION_REUSE=1
 WorkingDirectory=@VELOX_ROOT@/Chronon3d
 RuntimeDirectory=chronon3d-b
 RuntimeDirectoryMode=0755

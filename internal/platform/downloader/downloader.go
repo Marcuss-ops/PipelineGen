@@ -259,6 +259,10 @@ func NewYTDLP(cfg *config.Config) *YTDLPDownloader {
 	if cooldownSec <= 0 {
 		cooldownSec = int(ytCooldownDefault.Seconds())
 	}
+	sectionConcurrency := cfg.External.YoutubeSectionConcurrency
+	if sectionConcurrency <= 0 {
+		sectionConcurrency = ytSectionConcurrencyDefault
+	}
 	downloadTimeout := time.Duration(cfg.Jobs.YoutubeSectionDownloadTimeoutSeconds) * time.Second
 	if downloadTimeout <= 0 {
 		downloadTimeout = defaultDownloadTimeout
@@ -271,7 +275,7 @@ func NewYTDLP(cfg *config.Config) *YTDLPDownloader {
 		videoPolicy:        cfg.Video.EncoderPolicy(),
 		ytMinSleepSeconds:  minSleep,
 		ytMaxSleepSeconds:  maxSleep,
-		sectionConcurrency: 3,
+		sectionConcurrency: sectionConcurrency,
 		downloadTimeout:    downloadTimeout,
 		ytGate:             ensureYouTubeGate(gateWidth),
 		yt429Cooldown:      time.Duration(cooldownSec) * time.Second,

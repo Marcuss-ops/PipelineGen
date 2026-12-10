@@ -75,6 +75,10 @@ external:
   searxng_language: "en"
   searxng_engines: "bing,mwmbl"
   ytdlp_path: "yt-dlp"
+  # Process-wide yt-dlp gate; keep >= concurrency.max_concurrent_stock_downloads.
+  youtube_global_concurrency: 6
+  # Sections WITHIN one video (previously hardcoded to 3).
+  youtube_section_concurrency: 3
   ffmpeg_path: "ffmpeg"
   rust_muscles_path: "bin/pipelinegen-muscles"
   # Location maps need an explicitly configured geocoder and either a static
@@ -276,6 +280,9 @@ video:
     - "squeezev"
 
 jobs:
+  # The runner clamps this to at least 4; 1 therefore pinned the general pool
+  # to 4 rather than serializing jobs (the scheduler owns that).
+  max_parallel_per_project: 16
   catalog_sync_interval: "6h"
   maintenance_interval: "24h"
   backup_interval: "6h"
@@ -301,6 +308,12 @@ jobs:
   # may keep asking before it waits the render out in one attempt (loop guard).
   clip_render_settle_wait_seconds: 180
   clip_render_settle_window_seconds: 1200
+  # Commit a durable Drive outbox intent instead of blocking extraction on
+  # the upload.
+  youtube_clip_delivery_mode: "deferred"
+  # Deferrals persist DeferredUntil, so Release cannot wake the row directly;
+  # 5s keeps the longform hand-off out of the 60s blind spot.
+  script_longform_retry_seconds: 5
   # ── Deferred job scheduling ───────────────────────────────────────
   # A job submitted with a future scheduled_at (POST /api/jobs or the
   # batch POST /api/jobs/schedule) is persisted as SCHEDULED and promoted
@@ -360,7 +373,8 @@ concurrency:
   # per-invocation cost (latency-bound), cuts are CPU-bound (~3.5 cores per
   # clip), so the two phases do NOT share a bound.
   max_concurrent_stock_downloads: 6
-  max_concurrent_stock_cuts: 3
+  # 5 cuts x video.encoder_threads=4 = 20 of 24 hardware threads.
+  max_concurrent_stock_cuts: 5
   max_concurrent_stock_uploads: 6
   # Aggregate-ordered lanes draining one claimed media outbox batch.
   media_outbox_concurrency: 4

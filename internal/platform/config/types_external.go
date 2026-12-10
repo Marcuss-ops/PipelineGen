@@ -48,8 +48,12 @@ type ExternalConfig struct {
 	YoutubeMinSleepSeconds     int    `yaml:"youtube_min_sleep_seconds" env:"YTDLP_MIN_SLEEP_SECONDS" default:"2"`
 	YoutubeMaxSleepSeconds     int    `yaml:"youtube_max_sleep_seconds" env:"YTDLP_MAX_SLEEP_SECONDS" default:"5"`
 	YoutubeGlobalConcurrency   int    `yaml:"youtube_global_concurrency" env:"VELOX_YOUTUBE_GLOBAL_YTDLP_CONCURRENCY" default:"3"`
-	Youtube429CooldownSeconds  int    `yaml:"youtube_429_cooldown_seconds" env:"VELOX_YOUTUBE_429_COOLDOWN_SECONDS" default:"60"`
-	FfmpegPath                 string `yaml:"ffmpeg_path" env:"FFMPEG_PATH" default:"ffmpeg"`
+	// YoutubeSectionConcurrency bounds concurrent yt-dlp section downloads
+	// INSIDE one video. It used to be a hardcoded 3 beside a configurable
+	// global gate, so the real per-host fan-out was invisible and un-tunable.
+	YoutubeSectionConcurrency int    `yaml:"youtube_section_concurrency" env:"VELOX_YOUTUBE_SECTION_CONCURRENCY" default:"3"`
+	Youtube429CooldownSeconds int    `yaml:"youtube_429_cooldown_seconds" env:"VELOX_YOUTUBE_429_COOLDOWN_SECONDS" default:"60"`
+	FfmpegPath                string `yaml:"ffmpeg_path" env:"FFMPEG_PATH" default:"ffmpeg"`
 	// FFprobePath is the probe that must come from the same build as
 	// FFmpegPath. Empty derives the sibling of FFmpegPath.
 	FFprobePath       string `yaml:"ffprobe_path" env:"FFPROBE_PATH" default:""`

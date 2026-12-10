@@ -17,6 +17,7 @@ Uses APIRouter; __init__.py mounts the router on the FastAPI app via
 app.include_router(text.router).
 """
 
+import asyncio
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
@@ -91,7 +92,11 @@ async def embed(req: EmbedRequest):
             prefix = "query: " if req.type == "query" else "passage: "
             normalized = normalize_text(req.text)
             prefixed = prefix + normalized
-            embedding = model.encode(prefixed, normalize_embeddings=True).tolist()
+            # encode() is synchronous BLAS/CUDA work: run it off the event loop
+            # or every concurrent /embed and /health request stalls behind it.
+            embedding = (
+                await asyncio.to_thread(model.encode, prefixed, normalize_embeddings=True)
+            ).tolist()
             return {
                 "embedding": embedding,
                 "dimensions": len(embedding),
@@ -118,7 +123,9 @@ async def embed_batch(req: BatchTextEmbedRequest):
             prefix = "query: " if req.type == "query" else "passage: "
             normalized = [normalize_text(text) for text in req.texts]
             prefixed = [prefix + text for text in normalized]
-            embeddings = model.encode(prefixed, normalize_embeddings=True).tolist()
+            embeddings = (
+                await asyncio.to_thread(model.encode, prefixed, normalize_embeddings=True)
+            ).tolist()
             if len(embeddings) != len(req.texts):
                 raise HTTPException(
                     status_code=500,
@@ -169,7 +176,9 @@ async def index_text(req: IndexTextRequest):
                 )
             normalized = normalize_text(text)
             prefixed = "passage: " + normalized
-            embedding = model.encode(prefixed, normalize_embeddings=True).tolist()
+            embedding = (
+                await asyncio.to_thread(model.encode, prefixed, normalize_embeddings=True)
+            ).tolist()
 
             return {
                 "embedding": embedding,
@@ -205,7 +214,9 @@ async def index_transcript(req: IndexTextRequest):
 
             normalized = normalize_text(transcript_text)
             prefixed = "passage: " + normalized
-            embedding = model.encode(prefixed, normalize_embeddings=True).tolist()
+            embedding = (
+                await asyncio.to_thread(model.encode, prefixed, normalize_embeddings=True)
+            ).tolist()
 
             return {
                 "embedding": embedding,
@@ -258,7 +269,9 @@ async def index_bulk(req: IndexBulkRequest):
                 try:
                     normalized = normalize_text(text)
                     prefixed = "passage: " + normalized
-                    embedding = model.encode(prefixed, normalize_embeddings=True).tolist()
+                    embedding = (
+                await asyncio.to_thread(model.encode, prefixed, normalize_embeddings=True)
+            ).tolist()
                     successful += 1
                     results.append({
                         "clip_id": clip.clip_id,

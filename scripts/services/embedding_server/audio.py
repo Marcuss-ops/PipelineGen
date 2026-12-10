@@ -3,6 +3,8 @@
 Uses APIRouter; __init__.py mounts this via `app.include_router(audio.router)`.
 """
 
+import asyncio
+
 from fastapi import APIRouter, HTTPException
 
 from . import (
@@ -29,7 +31,7 @@ async def embed_audio(req: EmbedRequest):
         raise HTTPException(status_code=501, detail="CLAP model not loaded")
     async with _audio_inference_sem:
         try:
-            embedding = clap_model.encode(req.text).tolist()
+            embedding = (await asyncio.to_thread(clap_model.encode, req.text)).tolist()
             return {
                 "embedding": embedding,
                 "dimensions": len(embedding),
@@ -51,7 +53,7 @@ async def embed_audio_from_file(req: AudioFileEmbedRequest):
         raise HTTPException(status_code=501, detail="CLAP model not loaded")
     async with _audio_inference_sem:
         try:
-            embedding = clap_model.encode(req.audio_path).tolist()
+            embedding = (await asyncio.to_thread(clap_model.encode, req.audio_path)).tolist()
             return {
                 "embedding": embedding,
                 "dimensions": len(embedding),

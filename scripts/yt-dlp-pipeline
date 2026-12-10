@@ -2,7 +2,7 @@
 # PipelineGen yt-dlp wrapper.
 #
 # This wrapper is the canonical YTDLP_PATH for the pipelinegen systemd
-# service. It fixes two runtime concerns without owning YouTube policy:
+# service. It fixes three runtime concerns without owning YouTube policy:
 #
 #  JS runtime resolution: the systemd service runs with a restricted
 #     PATH that does not include the node/nvm binary dir. yt-dlp's
@@ -64,15 +64,29 @@ fi
 # override intentionally with PIPELINEGEN_ALLOW_OLD_YTDLP=1.
 MIN_YTDLP_VERSION="${PIPELINEGEN_YTDLP_MIN_VERSION:-2026.12.08}"
 if [[ "${1:-}" != "--version" && "${PIPELINEGEN_ALLOW_OLD_YTDLP:-0}" != "1" ]]; then
-  YTDLP_VERSION="$("$REAL_BIN" --version 2>/dev/null || true)"
-  if [[ -z "$YTDLP_VERSION" ]]; then
-    echo "yt-dlp-pipeline: cannot determine yt-dlp version (expected >= $MIN_YTDLP_VERSION)" >&2
-    exit 78
-  fi
-  OLDEST="$(printf '%s\n%s\n' "$MIN_YTDLP_VERSION" "$YTDLP_VERSION" | sort -V | head -n1)"
-  if [[ "$OLDEST" != "$MIN_YTDLP_VERSION" ]]; then
-    echo "yt-dlp-pipeline: yt-dlp $YTDLP_VERSION is older than required $MIN_YTDLP_VERSION (nightly EJS fix); upgrade or set PIPELINEGEN_ALLOW_OLD_YTDLP=1" >&2
-    exit 78
+  # The guard used to start a FULL Python process (`yt-dlp --version`) on every
+  # wrapper invocation: probes, sections and fragments each paid it. That fixed
+  # overhead is larger than the work for small probes, so cache the validated
+  # (binary identity, minimum version) pair. The binary's size+mtime invalidate
+  # the stamp on upgrade; changing the minimum version does too.
+  VERSION_CACHE_DIR="${PIPELINEGEN_YTDLP_VERSION_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/pipelinegen}"
+  BIN_SIG="$(stat -Lc '%s:%Y' -- "$REAL_BIN" 2>/dev/null || printf 'unknown')"
+  STAMP="$VERSION_CACHE_DIR/ytdlp-guard-$(printf '%s' "$REAL_BIN" | cksum | cut -d' ' -f1)"
+  EXPECTED_STAMP="$BIN_SIG|$MIN_YTDLP_VERSION|ok"
+  if [[ ! -f "$STAMP" || "$(cat "$STAMP" 2>/dev/null || true)" != "$EXPECTED_STAMP" ]]; then
+    YTDLP_VERSION="$("$REAL_BIN" --version 2>/dev/null || true)"
+    if [[ -z "$YTDLP_VERSION" ]]; then
+      echo "yt-dlp-pipeline: cannot determine yt-dlp version (expected >= $MIN_YTDLP_VERSION)" >&2
+      exit 78
+    fi
+    OLDEST="$(printf '%s\n%s\n' "$MIN_YTDLP_VERSION" "$YTDLP_VERSION" | sort -V | head -n1)"
+    if [[ "$OLDEST" != "$MIN_YTDLP_VERSION" ]]; then
+      echo "yt-dlp-pipeline: yt-dlp $YTDLP_VERSION is older than required $MIN_YTDLP_VERSION (nightly EJS fix); upgrade or set PIPELINEGEN_ALLOW_OLD_YTDLP=1" >&2
+      exit 78
+    fi
+    if mkdir -p "$VERSION_CACHE_DIR" 2>/dev/null; then
+      printf '%s' "$EXPECTED_STAMP" > "$STAMP.tmp.$$" 2>/dev/null && mv -f "$STAMP.tmp.$$" "$STAMP" 2>/dev/null || rm -f "$STAMP.tmp.$$" 2>/dev/null || true
+    fi
   fi
 fi
 

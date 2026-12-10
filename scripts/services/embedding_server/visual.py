@@ -3,6 +3,8 @@
 Uses APIRouter; __init__.py mounts this via `app.include_router(visual.router)`.
 """
 
+import asyncio
+
 from fastapi import APIRouter, HTTPException
 
 from . import (
@@ -36,7 +38,7 @@ async def embed_visual(req: VisualEmbedRequest):
     _require_siglip()
     async with _visual_inference_sem:
         try:
-            embedding = siglip_model.encode(req.text).tolist()
+            embedding = (await asyncio.to_thread(siglip_model.encode, req.text)).tolist()
             return {
                 "embedding": embedding,
                 "dimensions": len(embedding),
@@ -58,7 +60,7 @@ async def embed_visual_from_image(req: ImageEmbedRequest):
         try:
             from PIL import Image
             img = Image.open(req.image_path).convert("RGB")
-            embedding = siglip_model.encode(img).tolist()
+            embedding = (await asyncio.to_thread(siglip_model.encode, img)).tolist()
             return {
                 "embedding": embedding,
                 "dimensions": len(embedding),
@@ -121,7 +123,7 @@ async def embed_visual_from_images(req: BatchImageEmbedRequest):
             # True vectorised batched inference. siglip_model.encode accepts a
             # list of PIL Images and produces one batched forward pass — much
             # faster than N serial encode() calls under the same semaphore.
-            embeddings = siglip_model.encode(imgs).tolist()
+            embeddings = (await asyncio.to_thread(siglip_model.encode, imgs)).tolist()
 
             # Per-vector cross-shape uniformity — godlike/06 SSOT invariant.
             if not embeddings:
@@ -157,7 +159,7 @@ async def visual_analyze(req: VisualAnalyzeRequest):
             import imagehash
 
             img = Image.open(req.image_path).convert("RGB")
-            embedding = siglip_model.encode(img).tolist()
+            embedding = (await asyncio.to_thread(siglip_model.encode, img)).tolist()
             h = str(imagehash.phash(img))
             width, height = img.size
             return {

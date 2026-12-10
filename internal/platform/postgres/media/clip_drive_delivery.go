@@ -1,9 +1,9 @@
 package media
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
 	"fmt"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // BuildClipDriveDeliveryEventKey returns the canonical idempotency key for a
@@ -22,8 +22,8 @@ func BuildClipDriveDeliveryEventKey(clipID, contentHash, deliveryPayload string)
 	}
 	deliveryHash := "nopayload"
 	if deliveryPayload != "" {
-		sum := sha256.Sum256([]byte(deliveryPayload))
-		deliveryHash = hex.EncodeToString(sum[:8])
+		// Kernel digest SSOT (godlike/06): the first 8 bytes as lowercase hex.
+		deliveryHash = digest.SHA256Bytes([]byte(deliveryPayload))[:16]
 	}
 	return fmt.Sprintf("youtube-drive:%s:%s:%s:v1", clipID, contentHash, deliveryHash)
 }

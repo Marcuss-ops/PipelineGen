@@ -31,6 +31,10 @@ var (
 // ytGateWidth is the canonical fail-closed default applied when config is 0.
 const ytGateWidthDefault = 3
 
+// ytSectionConcurrencyDefault is the in-video section fan-out when the
+// operator has not configured youtube_section_concurrency.
+const ytSectionConcurrencyDefault = 3
+
 // ytCooldownDefault is used when the per-instance cooldown is not configured.
 const ytCooldownDefault = 60 * time.Second
 

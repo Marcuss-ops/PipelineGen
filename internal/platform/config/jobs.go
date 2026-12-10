@@ -236,8 +236,12 @@ type JobsConfig struct {
 	ScriptLongformMaxConcurrent int `yaml:"script_longform_max_concurrent" env:"VELOX_SCRIPT_LONGFORM_MAX_CONCURRENT" default:"1"`
 	// ScriptLongformMinScenes is the scene count above which a job is heavy.
 	ScriptLongformMinScenes int `yaml:"script_longform_min_scenes" env:"VELOX_SCRIPT_LONGFORM_MIN_SCENES" default:"20"`
-	// ScriptLongformRetrySeconds is the deferral delay while the lane is busy.
-	ScriptLongformRetrySeconds int `yaml:"script_longform_retry_seconds" env:"VELOX_SCRIPT_LONGFORM_RETRY_SECONDS" default:"60"`
+	// ScriptLongformRetrySeconds is the re-dispatch cadence while the lane is
+	// busy. A deferral writes DeferredUntil into the job row, so Release()
+	// cannot wake the waiting job directly; the wait is simply "poll again".
+	// 60s left the next longform parked for a minute after the slot freed;
+	// 5s keeps that hand-off inside the noise of job setup.
+	ScriptLongformRetrySeconds int `yaml:"script_longform_retry_seconds" env:"VELOX_SCRIPT_LONGFORM_RETRY_SECONDS" default:"5"`
 
 	// EnableBackgroundJobs controls whether background workers/schedulers run.
 	// Default true; set to false via env VELOX_ENABLE_BACKGROUND_JOBS=false for dev mode.
