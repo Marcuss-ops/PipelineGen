@@ -6,6 +6,7 @@ import (
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
+	"go.uber.org/zap"
 )
 
 // final_job_plan_source_windows.go — source-window quantization and video
@@ -56,17 +57,7 @@ func AlignFinalJobSegmentSourceWindows(plan *FinalJobCompiledPlan, sourceLockedS
 				}
 				continue
 			}
-			totalFrames := asset.FrameCount
-			if totalFrames <= 0 && asset.DurationUS > 0 {
-				totalFrames = FinalJobFrameAtUS(asset.DurationUS, fpsNum, fpsDen)
-				// A container rounds its duration on a different timebase, so the
-				// last complete frame can start up to one tick past the reported
-				// extent (a 2,083,000us clip still carries frame 49 at 24 fps). Only
-				// an overrun larger than one frame means the frame is not there.
-				if totalFrames > 0 && FinalJobFrameStartUS(totalFrames, fpsNum, fpsDen) > asset.DurationUS+FinalJobFrameStartUS(1, fpsNum, fpsDen) {
-					totalFrames--
-				}
-			}
+			totalFrames, assetExtentUS := finalJobAssetGridExtentUS(asset, fpsNum, fpsDen)
 			if totalFrames <= 0 {
 				return fmt.Errorf("segment %q asset %q has no frame-addressable duration", segment.SegmentID, asset.AssetID)
 			}
@@ -75,42 +66,35 @@ func AlignFinalJobSegmentSourceWindows(plan *FinalJobCompiledPlan, sourceLockedS
 			if shortfall > 1 || (shortfall == 1 && startFrame != 0) {
 				return fmt.Errorf("segment %q asks for %d frames from asset %q, which carries %d", segment.SegmentID, segment.FrameCount, asset.AssetID, totalFrames)
 			}
-			if shortfall == 1 && segmentIndex == len(plan.VideoTracks[trackIndex].Segments)-1 {
-				// The worker holds the last displayed frame when the certified
-				// audio stretches the final scene one frame past a whole source
-				// file. Keep the output frame count and clamp only the source
-				// window: a second, sub-window segment would violate the
-				// whole-file stock contract the Master packet-copies. Only the
-				// trailing segment may hold; an earlier one would overlap its
-				// successor on the timeline.
+			if shortfall == 1 {
+				// The source carries one frame fewer than the scene asked for
+				// (r9: 75,010ms of container rounded to 1,800 frames while the
+				// scene wanted 1,801). Runtime preparation is copy-only: no lane
+				// can clone the missing frame, so keeping the old output count
+				// asked the copy gate for a frame past the source and killed the
+				// handoff after the whole voiceover (window_past_source, ticket
+				// 12). Clamp the placement to the certified frames and pull every
+				// later placement back by the same frame: the track stays
+				// contiguous and the audio master is at most one frame longer
+				// than the video, which the muxer already holds.
+				segment.FrameCount = totalFrames
 				segment.SourceInUS = 0
-				segment.SourceDurationUS = asset.DurationUS
-				continue
-			}
-			if shortfall > 0 {
-				if _, sourceLocked := stockIDs[segment.AssetID]; sourceLocked {
-					return fmt.Errorf("stock segment %q is short by %d source frame(s); immutable stock windows cannot be padded", segment.SegmentID, shortfall)
+				segment.SourceDurationUS = assetExtentUS
+				for later := segmentIndex + 1; later < len(plan.VideoTracks[trackIndex].Segments); later++ {
+					plan.VideoTracks[trackIndex].Segments[later].TimelineStartFrame--
 				}
-				// Source availability and output timeline allocation are separate
-				// contracts. Keep FrameCount: changing it here moves the expected
-				// start of every following segment without moving their absolute
-				// TimelineStartFrame, creating a one-frame hole in the compiled
-				// track. The local fragment preparer measures the source bytes and
-				// clones exactly this missing tail frame with tpad. Certify only
-				// the source window that exists; never extend metadata past the
-				// available source frames.
-				segment.SourceInUS = 0
-				segment.SourceDurationUS = min(asset.DurationUS, FinalJobFrameStartUS(totalFrames, fpsNum, fpsDen))
-				if segment.SourceDurationUS <= 0 {
-					return fmt.Errorf("segment %q asset %q has no source window for %d-frame output", segment.SegmentID, asset.AssetID, segment.FrameCount)
-				}
+				zap.L().Warn("final_job source window clamped to the certified frames",
+					zap.String("segment", segment.SegmentID),
+					zap.String("asset", asset.AssetID),
+					zap.Int64("certified_frames", totalFrames),
+					zap.Int64("shifted_frames", 1))
 				continue
 			}
 			maxStart := max(int64(0), totalFrames-segment.FrameCount)
 			startFrame = min(max(startFrame, int64(0)), maxStart)
 			segment.SourceInUS = FinalJobFrameStartUS(startFrame, fpsNum, fpsDen)
 			segment.SourceDurationUS = FinalJobFrameStartUS(startFrame+segment.FrameCount, fpsNum, fpsDen) - segment.SourceInUS
-			if overrun := segment.SourceInUS + segment.SourceDurationUS - asset.DurationUS; overrun > 0 {
+			if overrun := segment.SourceInUS + segment.SourceDurationUS - assetExtentUS; overrun > 0 {
 				// A whole-frame window can exceed a container's reported duration
 				// by a few microseconds because duration is rounded on a different
 				// timebase (for example 55 frames at 24 fps end at 2,291,667us,
@@ -119,12 +103,12 @@ func AlignFinalJobSegmentSourceWindows(plan *FinalJobCompiledPlan, sourceLockedS
 				// timestamp discrepancy; the remote worker still validates the
 				// source bytes before rendering.
 				frameToleranceUS := FinalJobFrameStartUS(1, fpsNum, fpsDen)
-				if shortfall <= 0 && segment.SourceInUS <= asset.DurationUS && overrun <= frameToleranceUS {
-					segment.SourceDurationUS = asset.DurationUS - segment.SourceInUS
+				if segment.SourceInUS <= assetExtentUS && overrun <= frameToleranceUS {
+					segment.SourceDurationUS = assetExtentUS - segment.SourceInUS
 					continue
 				}
-				if shortfall <= 0 || overrun > FinalJobFrameStartUS(shortfall, fpsNum, fpsDen) {
-					return fmt.Errorf("segment %q aligned source window exceeds asset %q: source_in_us=%d source_duration_us=%d asset_duration_us=%d frame_count=%d asset_frame_count=%d shortfall_frames=%d", segment.SegmentID, asset.AssetID, segment.SourceInUS, segment.SourceDurationUS, asset.DurationUS, segment.FrameCount, totalFrames, shortfall)
+				if overrun > FinalJobFrameStartUS(shortfall, fpsNum, fpsDen) {
+					return fmt.Errorf("segment %q aligned source window exceeds asset %q: source_in_us=%d source_duration_us=%d asset_duration_us=%d frame_count=%d asset_frame_count=%d shortfall_frames=%d", segment.SegmentID, asset.AssetID, segment.SourceInUS, segment.SourceDurationUS, assetExtentUS, segment.FrameCount, totalFrames, shortfall)
 				}
 			}
 		}
@@ -162,7 +146,8 @@ func clampFinalJobRuntimeSourceWindows(plan *FinalJobCompiledPlan) error {
 			if !ok || asset.DurationUS <= 0 || segment.SourceDurationUS <= 0 {
 				continue
 			}
-			overrun := segment.SourceInUS + segment.SourceDurationUS - asset.DurationUS
+			_, extentUS := finalJobAssetGridExtentUS(asset, fpsNum, fpsDen)
+			overrun := segment.SourceInUS + segment.SourceDurationUS - extentUS
 			if overrun <= 0 {
 				continue
 			}
@@ -176,10 +161,10 @@ func clampFinalJobRuntimeSourceWindows(plan *FinalJobCompiledPlan) error {
 				endFrame-startFrame != segment.FrameCount {
 				continue
 			}
-			if segment.SourceInUS > asset.DurationUS || overrun > frameToleranceUS {
-				return fmt.Errorf("video_tracks[%d].segments[%d] asset %q: source_range_out_of_bounds after runtime binding (source_in_us=%d source_duration_us=%d asset_duration_us=%d)", trackIndex, segmentIndex, asset.AssetID, segment.SourceInUS, segment.SourceDurationUS, asset.DurationUS)
+			if segment.SourceInUS > extentUS || overrun > frameToleranceUS {
+				return fmt.Errorf("video_tracks[%d].segments[%d] asset %q: source_range_out_of_bounds after runtime binding (source_in_us=%d source_duration_us=%d asset_duration_us=%d)", trackIndex, segmentIndex, asset.AssetID, segment.SourceInUS, segment.SourceDurationUS, extentUS)
 			}
-			segment.SourceDurationUS = asset.DurationUS - segment.SourceInUS
+			segment.SourceDurationUS = extentUS - segment.SourceInUS
 		}
 	}
 	return nil
@@ -193,6 +178,31 @@ func FinalJobFrameAtUS(us, fpsNum, fpsDen int64) int64 {
 
 func FinalJobFrameStartUS(frame, fpsNum, fpsDen int64) int64 {
 	return kernelmedia.FrameIndexToUSAtFPS(frame, fpsNum, fpsDen)
+}
+
+// finalJobAssetGridExtentUS certifies one asset on the output frame grid:
+// frames is the frame count the plan may rely on, extentUS is the matching
+// source extent. The catalog duration can be a few milliseconds longer than
+// the last frame it actually carries (75,010ms for 1,800 frames at 24 fps); a
+// window that trusted it would ask the copy gate for a frame the bytes do not
+// contain. A declared frame count is authoritative; without one the duration
+// is rounded to the nearest frame and kept only when the frame exists within
+// one tick of the reported extent.
+func finalJobAssetGridExtentUS(asset FinalJobPlanAsset, fpsNum, fpsDen int64) (frames, extentUS int64) {
+	frames = asset.FrameCount
+	if frames <= 0 && asset.DurationUS > 0 {
+		frames = FinalJobFrameAtUS(asset.DurationUS, fpsNum, fpsDen)
+		if frames > 0 && FinalJobFrameStartUS(frames, fpsNum, fpsDen) > asset.DurationUS+FinalJobFrameStartUS(1, fpsNum, fpsDen) {
+			frames--
+		}
+	}
+	extentUS = asset.DurationUS
+	if frames > 0 {
+		if gridEnd := FinalJobFrameStartUS(frames, fpsNum, fpsDen); gridEnd > 0 && gridEnd < extentUS {
+			extentUS = gridEnd
+		}
+	}
+	return frames, extentUS
 }
 
 // finalJobFramesCoveringUS returns how many output frames are needed to cover
@@ -387,17 +397,11 @@ func finalJobCompleteVideoFrameCoverageWithStockAssets(segments []FinalJobPlanSe
 		}
 		return segments, nil
 	}
-	// No earlier loopable placement exists. A prepared clip still certifies the
-	// audio master's final <1/24s itself: keep its source window inside the
-	// asset and ask the timeline for one more frame. The trailing source stays
-	// bound to the frames it certifies (AlignFinalJobSegmentSourceWindows) and
-	// the local preparer clones its last frame (tpad stop_mode=clone capped by
-	// -frames:v), so the prepared fragment carries exactly frame_count frames
-	// and the timeline covers the audio master exactly. This is the r26b
-	// clip_only shape: media_mode=clip_only with stock_enabled=disabled has no
-	// StockPoolSlot anywhere, and the 7ms AAC tail made the run die at
-	// PUBLISHING_DOCUMENTS instead of shipping the frame the muxer already
-	// held.
+	// No earlier loopable placement exists. Runtime preparation is copy-only,
+	// so no lane can clone the missing frame: keep the certified frame count
+	// and let the muxer hold the final <1/24s. FinalJobValidateVideoCoverage
+	// allows exactly this one-frame gap; asking the preparer for the frame
+	// would end in window_past_source after the whole voiceover (ticket 12).
 	//
 	// Stock-backed bytes must NOT take this shape: the Master packet-copies
 	// the whole file, so a sub-window/short-source segment is inadmissible and
@@ -405,7 +409,6 @@ func finalJobCompleteVideoFrameCoverageWithStockAssets(segments []FinalJobPlanSe
 	if _, stockBound := sourceLockedAssetIDs[segment.AssetID]; stockBound || totalFrames <= 0 {
 		return nil, fmt.Errorf("final_job V2 trailing segment %q needs one frame but no earlier stock-pool placement can absorb it", segment.SegmentID)
 	}
-	segment.FrameCount++
 	return segments, nil
 }
 

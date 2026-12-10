@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -311,6 +312,15 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 	}
 	if fact.DurationMS <= 0 {
 		check.Problems = append(check.Problems, "durata sconosciuta (duration_ms<=0: il renderer non ha una finestra valida)")
+	} else if alignedMS := kernelmedia.FrameAlignedDurationMSFloor(fact.DurationMS, kernelmedia.CanonicalFPSNum, kernelmedia.CanonicalFPSDen); alignedMS > 0 && alignedMS != fact.DurationMS {
+		// Ticket 12: a container duration such as 75,010ms at 24 fps describes
+		// 1,800 frames (75,000ms), not 1,800.24. The old preflight was green and
+		// the final job discovered the missing 10ms only at PUBLISHING, after
+		// the whole render. Warn now and name the duration the assembler will
+		// certify.
+		check.Warnings = append(check.Warnings, fmt.Sprintf(
+			"FRAME_ALIGNMENT: durata %d ms non è un multiplo esatto del frame a %d/%d fps; il final job la certifica come %d ms e non chiederà frame oltre la sorgente",
+			fact.DurationMS, kernelmedia.CanonicalFPSNum, kernelmedia.CanonicalFPSDen, alignedMS))
 	}
 	// A declared editorial window must fit the catalog copy (CS27-06 step 3.4):
 	// a clip cut for 52,01 s and used as 53,01 s used to fail mid-render. The

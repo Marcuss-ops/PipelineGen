@@ -6,14 +6,17 @@ import (
 	"testing"
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
+	segment "github.com/Marcuss-ops/PipelineGen/internal/kernel/media/finaljob"
+	platformfinaljob "github.com/Marcuss-ops/PipelineGen/internal/platform/media/finaljob"
 )
 
-// TestAlignFinalJobSegmentSourceWindowsPreservesIntermediateTimelineSpan
-// reproduces the one-frame gap caused when a prepared source is one frame
-// shorter than its planned output window. Source availability may be shorter;
-// the output timeline allocation must remain fixed and the fragment preparer
-// supplies the measured tail hold.
-func TestAlignFinalJobSegmentSourceWindowsPreservesIntermediateTimelineSpan(t *testing.T) {
+// TestAlignFinalJobSegmentSourceWindowsClampsOneFrameShortPreparedSource pins
+// the ticket-12 contract: when a prepared source carries one frame fewer than
+// its planned output window, runtime is copy-only and cannot clone the tail.
+// The placement is clamped to the certified frames and every later placement
+// moves back by that frame, so the track stays contiguous and the video is at
+// most one frame shorter than the audio master.
+func TestAlignFinalJobSegmentSourceWindowsClampsOneFrameShortPreparedSource(t *testing.T) {
 	plan := finalJobCompiledPlan{
 		DurationUS: 15_000_000,
 		Output:     finalJobPlanOutputBlock(),
@@ -24,7 +27,7 @@ func TestAlignFinalJobSegmentSourceWindowsPreservesIntermediateTimelineSpan(t *t
 		}}},
 		Assets: []finalJobPlanAsset{
 			{AssetID: "short", SHA256: strings.Repeat("a", 64), SizeBytes: 1, Kind: "video", DurationUS: 4_958_332, FrameCount: 119},
-			{AssetID: "short-two", SHA256: strings.Repeat("b", 64), SizeBytes: 2, Kind: "video", DurationUS: 4_958_332, FrameCount: 119},
+			{AssetID: "short-two", SHA256: strings.Repeat("b", 64), SizeBytes: 2, Kind: "video", DurationUS: 5_000_000, FrameCount: 120},
 			{AssetID: "next", SHA256: strings.Repeat("c", 64), SizeBytes: 3, Kind: "video", DurationUS: 5_000_000, FrameCount: 120},
 		},
 	}
@@ -39,8 +42,8 @@ func TestAlignFinalJobSegmentSourceWindowsPreservesIntermediateTimelineSpan(t *t
 		t.Fatalf("one-frame-short prepared source window must remain admissible: %v", err)
 	}
 	segments := plan.VideoTracks[0].Segments
-	if segments[0].FrameCount != 120 || segments[1].FrameCount != 120 || segments[1].TimelineStartFrame != 120 || segments[2].TimelineStartFrame != 240 {
-		t.Fatalf("timeline = frames %d/%d with starts %d/%d; want 120/120 with starts 120/240", segments[0].FrameCount, segments[1].FrameCount, segments[1].TimelineStartFrame, segments[2].TimelineStartFrame)
+	if segments[0].FrameCount != 119 || segments[1].FrameCount != 120 || segments[1].TimelineStartFrame != 119 || segments[2].TimelineStartFrame != 239 {
+		t.Fatalf("timeline = frames %d/%d with starts %d/%d; want 119/120 with starts 119/239", segments[0].FrameCount, segments[1].FrameCount, segments[1].TimelineStartFrame, segments[2].TimelineStartFrame)
 	}
 	if segments[0].SourceInUS != 0 || segments[0].SourceDurationUS != 4_958_332 {
 		t.Fatalf("source window = %d + %d; want available 119-frame source extent 0 + 4958332", segments[0].SourceInUS, segments[0].SourceDurationUS)
@@ -48,8 +51,66 @@ func TestAlignFinalJobSegmentSourceWindowsPreservesIntermediateTimelineSpan(t *t
 	if err := alignFinalJobSegmentSourceWindows(&plan); err != nil {
 		t.Fatalf("second alignment pass: %v", err)
 	}
-	if got := plan.VideoTracks[0].Segments[0]; got.FrameCount != 120 || got.SourceDurationUS != 4_958_332 {
+	if got := plan.VideoTracks[0].Segments[0]; got.FrameCount != 119 || got.SourceDurationUS != 4_958_332 {
 		t.Fatalf("second alignment changed source/timeline windows: %+v", got)
+	}
+}
+
+// TestAlignFinalJobSegmentSourceWindowsCertifiesOffGridClip pins the exact r9
+// failure: a 75,010ms container is 1,800 frames at 24 fps, while the scene
+// asked for 1,801. The plan must certify the whole-frame extent (75,000ms),
+// not ask the copy gate for a frame past the source. The gate that refused job
+// 1796850080685967373 with window_past_source is exercised directly.
+func TestAlignFinalJobSegmentSourceWindowsCertifiesOffGridClip(t *testing.T) {
+	clipSHA := strings.Repeat("f", 64)
+	nextSHA := strings.Repeat("a", 64)
+	plan := finalJobCompiledPlan{
+		DurationUS: 80_010_000,
+		Output:     finalJobPlanOutputBlock(),
+		VideoTracks: []finalJobPlanVideoTrack{{TrackID: "main-video", Segments: []finalJobPlanSegment{
+			{SegmentID: "segment-0055", AssetID: "clip-75010", SHA256: clipSHA, TimelineStartFrame: 0, FrameCount: 1801, SourceInUS: 0, SourceDurationUS: 75_010_000},
+			{SegmentID: "segment-0056", AssetID: "next", SHA256: nextSHA, TimelineStartFrame: 1801, FrameCount: 120, SourceInUS: 0, SourceDurationUS: 5_000_000},
+		}}},
+		Assets: []finalJobPlanAsset{
+			{AssetID: "clip-75010", SHA256: clipSHA, SizeBytes: 1, Kind: "video", DurationUS: 75_010_000, FrameCount: 1800},
+			{AssetID: "next", SHA256: nextSHA, SizeBytes: 2, Kind: "video", DurationUS: 5_000_000, FrameCount: 120},
+		},
+	}
+
+	if err := alignFinalJobSegmentSourceWindows(&plan); err != nil {
+		t.Fatalf("alignFinalJobSegmentSourceWindows: %v", err)
+	}
+	segments := plan.VideoTracks[0].Segments
+	if segments[0].FrameCount != 1800 || segments[0].SourceInUS != 0 || segments[0].SourceDurationUS != 75_000_000 {
+		t.Fatalf("certified clip window = %+v, want 1,800 frames over 0 + 75000000", segments[0])
+	}
+	if segments[1].TimelineStartFrame != 1800 {
+		t.Fatalf("following placement starts at %d, want 1800: the one-frame clamp must keep the track contiguous", segments[1].TimelineStartFrame)
+	}
+	if err := finalJobValidateVideoCoverage(plan); err != nil {
+		t.Fatalf("one frame of video tail may be held by the muxer: %v", err)
+	}
+	if err := validateFinalJobPlanBindingRules(plan); err != nil {
+		t.Fatalf("certified clip plan violates the binding rules: %v", err)
+	}
+	// The r9 refusal came from this gate: the prepared 1,800-frame fragment must
+	// now be accepted for the exact window the plan certifies.
+	source := map[string]any{
+		"profile_id":           kernelmedia.AssemblyMediaContractID,
+		"extradata_sha256":     kernelmedia.CanonicalVideoExtradataSHA256,
+		"copy_eligible":        true,
+		"first_frame_keyframe": true,
+		"closed_gop":           true,
+		"audio_streams":        int64(0),
+		"width":                int64(1920),
+		"height":               int64(1080),
+		"fps_num":              int64(24),
+		"fps_den":              int64(1),
+		"frame_count":          int64(1800),
+	}
+	request := segment.VideoSegmentRequest{SourceInUS: segments[0].SourceInUS, FrameCount: segments[0].FrameCount}
+	if err := platformfinaljob.FragmentWindowCopyable(source, request, kernelmedia.CanonicalVideoExtradataSHA256); err != nil {
+		t.Fatalf("the certified 1,800-frame window must be copyable, got %v", err)
 	}
 }
 

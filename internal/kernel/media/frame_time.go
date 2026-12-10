@@ -28,3 +28,27 @@ func FrameDurationUSAtFPS(frameCount, fpsNum, fpsDen int64) int64 {
 func FrameDurationUS(frameCount int64) int64 {
 	return FrameDurationUSAtFPS(frameCount, CanonicalFPSNum, CanonicalFPSDen)
 }
+
+// FrameAlignedDurationUSFloor certifies a measured duration on the output frame
+// grid: it keeps only the whole frames that fit inside durationUS and returns
+// their exact span. A container reports its last frame with rounding, so a
+// 75,010,000us clip at 24 fps holds 1,800 frames (75,000,000us), not 1,800.24:
+// the remaining 10ms are a timestamp residue, not a frame. A duration already
+// on the grid is returned unchanged.
+func FrameAlignedDurationUSFloor(durationUS, fpsNum, fpsDen int64) int64 {
+	if durationUS <= 0 || fpsNum <= 0 || fpsDen <= 0 {
+		return 0
+	}
+	frames := durationUS * fpsNum / (1_000_000 * fpsDen)
+	return FrameDurationUSAtFPS(frames, fpsNum, fpsDen)
+}
+
+// FrameAlignedDurationMSFloor is FrameAlignedDurationUSFloor for a millisecond
+// measurement (the catalog's duration_ms), returning milliseconds. It is the
+// value the preflight reports as the certified duration of an off-grid clip.
+func FrameAlignedDurationMSFloor(durationMS, fpsNum, fpsDen int64) int64 {
+	if durationMS <= 0 {
+		return 0
+	}
+	return FrameAlignedDurationUSFloor(durationMS*1_000, fpsNum, fpsDen) / 1_000
+}

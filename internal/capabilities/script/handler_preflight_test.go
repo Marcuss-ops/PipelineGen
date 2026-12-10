@@ -93,6 +93,31 @@ func TestScriptPreflightAcceptsHealthyCatalog(t *testing.T) {
 	}
 }
 
+// TestScriptPreflightWarnsWhenClipDurationIsNotFrameAligned pins ticket 12 at
+// the gate that used to stay green: a 75,010ms catalog duration is 1,800
+// frames at 24 fps (75,000ms), so the final job would certify 75,000ms. The
+// warning names that value instead of letting the run discover it at
+// PUBLISHING_DOCUMENTS.
+func TestScriptPreflightWarnsWhenClipDurationIsNotFrameAligned(t *testing.T) {
+	ready := true
+	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
+		"clip-ok": {ClipID: "clip-ok", MediaType: "video", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 75010, TextTracks: 1,
+			VideoAssemblyReady: &ready, LocalPath: "data/media/clips/general/clip-ok.mp4", HasLocalFile: true},
+		"clip-mute": {ClipID: "clip-mute", MediaType: "video", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 8000,
+			VideoAssemblyReady: &ready, LocalPath: "data/media/clips/general/clip-mute.mp4", HasLocalFile: true},
+	}}
+	rec := postPreflight(t, reader, preflightRoutePayload)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	body := rec.Body.String()
+	for _, want := range []string{`"ok":true`, "FRAME_ALIGNMENT", "75000"} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("body missing %q: %s", want, body)
+		}
+	}
+}
+
 // TestScriptPreflightReportsEffectiveTTSRate pins the rate contract at Stage
 // 0: an omitted output.tts_rate is reported as the natural-speed default, an
 // explicit spelling is normalized once more, and an invalid value fails before
