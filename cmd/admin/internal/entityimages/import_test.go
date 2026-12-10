@@ -177,6 +177,47 @@ func TestReviewDocumentRoundTrip(t *testing.T) {
 	}
 }
 
+func TestTrustedSourceRequiresSourceIdentityEvidence(t *testing.T) {
+	cases := []struct {
+		name      string
+		candidate reviewCandidate
+		want      bool
+	}{
+		{"article lead", reviewCandidate{Lead: true}, true},
+		{"file name states the person", reviewCandidate{NameMatch: true}, true},
+		{"commons category or depicts", reviewCandidate{TrustedSource: true}, true},
+		{"plain article illustration", reviewCandidate{FileTitle: "File:Stadio Olimpico.jpg"}, false},
+	}
+	for _, tc := range cases {
+		if got := candidateTrustedBySource(tc.candidate); got != tc.want {
+			t.Fatalf("%s: candidateTrustedBySource = %t, want %t", tc.name, got, tc.want)
+		}
+	}
+}
+
+func TestTrustedSourceReviewDocumentRoundTrip(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "trusted.json")
+	doc := &reviewDoc{Schema: reviewSchema, Entities: map[string]reviewEntity{
+		"Belén Rodríguez": {CanonicalEntityID: "person:bel-n-rodr-guez", Requested: 15, Candidates: []reviewCandidate{
+			{SourceURL: "https://upload.wikimedia.org/b.jpg", Width: 1200, Height: 1600, TrustedSource: true, Provenance: "commons_category", Approved: true},
+		}},
+	}}
+	if err := writeReview(path, doc); err != nil {
+		t.Fatalf("writeReview: %v", err)
+	}
+	loaded, err := loadReview(path)
+	if err != nil || loaded == nil {
+		t.Fatalf("loadReview = (%v,%v)", loaded, err)
+	}
+	candidate := loaded.Entities["Belén Rodríguez"].Candidates[0]
+	if !candidate.TrustedSource || candidate.Provenance != "commons_category" {
+		t.Fatalf("trusted provenance was not round-tripped: %+v", candidate)
+	}
+	if !candidateTrustedBySource(candidate) {
+		t.Fatal("a commons-category candidate must pass the trusted-source gate")
+	}
+}
+
 func roundTripDoer(fn func(*http.Request) (*http.Response, error)) HTTPDoer {
 	return doerFunc(fn)
 }

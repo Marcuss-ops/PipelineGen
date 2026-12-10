@@ -44,6 +44,13 @@ const reviewSchema = "entity_image_review.v1"
 // reason this command ever writes.
 const reviewQualityReason = "manual visual identity review confirmed"
 
+// trustedSourceQualityReason is the catalog verdict for a candidate whose
+// identity is proven by the encyclopedia source itself (article lead image,
+// Commons category membership, Commons "depicts" statement, or a file name
+// that states the full name). It is the deterministic counterpart of the
+// manual review above and is accepted by IsUsableCandidateQuality.
+const trustedSourceQualityReason = "deterministic identity verification confirmed (trusted source)"
+
 // RunEntityImagesImport proposes candidates for a person, or applies a reviewed
 // document. See the package comment for why the two steps are separate.
 func RunEntityImagesImport(ctx context.Context, args []string) error {
@@ -53,6 +60,7 @@ func RunEntityImagesImport(ctx context.Context, args []string) error {
 	entitiesFile := fs.String("entities-file", "", "File with one PERSON name per line")
 	reviewPath := fs.String("review", "", "Review document: created/updated by a proposal run, read by --apply")
 	applyReview := fs.Bool("apply", false, "Catalogue the approved candidates of an existing review document")
+	trustedSource := fs.Bool("trusted-source", false, "Catalogue only candidates whose identity the source proves (lead image, Commons category/depicts, or a file name stating the full name); no manual pixel review is claimed")
 	maxPerEntity := fs.Int("max-per-entity", 3, "Maximum approved images to catalogue per entity")
 	maxCandidates := fs.Int("max-candidates", 12, "Maximum candidates to download and propose per entity")
 	lang := fs.String("lang", "it", "Wikipedia language edition")
@@ -124,6 +132,7 @@ func RunEntityImagesImport(ctx context.Context, args []string) error {
 		archiveRoot:   archiveRoot,
 		maxPerEntity:  *maxPerEntity,
 		maxCandidates: *maxCandidates,
+		trustedSource: *trustedSource,
 	}
 	reports := make([]entityReport, 0, len(names))
 	for _, name := range names {
@@ -177,6 +186,10 @@ type seedDeps struct {
 	archiveRoot   string
 	maxPerEntity  int
 	maxCandidates int
+	// trustedSource selects the deterministic source verdict instead of the
+	// manual review verdict, and refuses candidates whose source carries no
+	// identity evidence.
+	trustedSource bool
 }
 
 type entityReport struct {
@@ -361,6 +374,10 @@ func applyEntity(ctx context.Context, deps seedDeps, doc *reviewDoc, name string
 		if !candidate.Approved {
 			continue
 		}
+		if deps.trustedSource && !candidateTrustedBySource(candidate) {
+			report.Skipped = append(report.Skipped, fmt.Sprintf("%s: no trusted-source identity evidence", candidate.SourceURL))
+			continue
+		}
 		if len(report.Imported) >= deps.maxPerEntity {
 			report.Skipped = append(report.Skipped, fmt.Sprintf("%s: over --max-per-entity, not catalogued", candidate.SourceURL))
 			continue
@@ -393,8 +410,18 @@ func applyEntity(ctx context.Context, deps seedDeps, doc *reviewDoc, name string
 	return report
 }
 
+// candidateTrustedBySource reports whether the source itself proves the
+// identity: the article lead image, a file name that states the full name, or
+// an explicit Commons category/"depicts" provenance recorded by the seeder.
+// A plain article illustration is not enough; it may show an award, a jersey
+// or a different person.
+func candidateTrustedBySource(candidate reviewCandidate) bool {
+	return candidate.Lead || candidate.NameMatch || candidate.TrustedSource
+}
+
 // catalogueCandidate promotes the reviewed bytes into the CAS and writes the
-// candidate with the manual review verdict. Bytes come from the archive copy
+// candidate with the verdict selected by the caller (manual review or the
+// deterministic trusted-source admission). Bytes come from the archive copy
 // when the reviewer kept it, so the catalogued bytes are the reviewed bytes.
 func catalogueCandidate(ctx context.Context, deps seedDeps, canonicalEntityID string, candidate reviewCandidate, rank int) (string, error) {
 	body, err := reviewedBytes(ctx, deps, candidate)
@@ -412,6 +439,10 @@ func catalogueCandidate(ctx context.Context, deps seedDeps, canonicalEntityID st
 	if !strings.Contains(candidate.SourceURL, "/wikipedia/commons/") {
 		provider = "wikipedia"
 	}
+	qualityReason := reviewQualityReason
+	if deps.trustedSource {
+		qualityReason = trustedSourceQualityReason
+	}
 	candidateID, err := deps.repo.UpsertCandidate(ctx, entitycatalog.Candidate{
 		CanonicalEntityID: canonicalEntityID,
 		Provider:          provider,
@@ -427,7 +458,7 @@ func catalogueCandidate(ctx context.Context, deps seedDeps, canonicalEntityID st
 		TechnicalScore:    0.9,
 		ContentSHA256:     sha,
 		VerifierVersion:   entitycatalog.CandidateVerifierVersion,
-		QualityReason:     reviewQualityReason,
+		QualityReason:     qualityReason,
 	})
 	if err != nil {
 		return "", err

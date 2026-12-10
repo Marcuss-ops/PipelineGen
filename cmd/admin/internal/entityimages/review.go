@@ -46,6 +46,13 @@ type reviewCandidate struct {
 	// must never share a struct with a content address (archcheck
 	// media-identity gate).
 	Archive *reviewArchive `json:"archive,omitempty"`
+	// TrustedSource marks a candidate whose identity is proven by the source
+	// itself: the article's lead image, a file in the person's Commons
+	// category, a Commons "depicts" statement, or a file name that states the
+	// full name. Only a --trusted-source apply may catalogue it.
+	TrustedSource bool `json:"trusted_source,omitempty"`
+	// Provenance names the trusted-source evidence for the operator.
+	Provenance string `json:"provenance,omitempty"`
 	// Approved is set by the operator after looking at the image.
 	Approved bool `json:"approved"`
 }
