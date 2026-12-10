@@ -4,7 +4,7 @@
 **Priorità:** P1 (render completo buttato, resubmit manuale)
 **Osservato durante:** payload `totti-ilary-20261209-glitch-r9`
 **Area:** certificazione durata clip / `finaljob` prepare / preflight
-**Stato:** aperto — mitigato sostituendo la clip da 75,010 s
+**Stato:** risolto nel codice (`6eb76589b`) — resta la prova live al redeploy
 
 ---
 
@@ -51,11 +51,12 @@ certificata non è sulla griglia frame.
 
 ## 4. Criteri di accettazione
 
-- [ ] Una clip da 75.010 ms a 24 fps viene certificata come 75.000 ms, oppure
+- [x] Una clip da 75.010 ms a 24 fps viene certificata come 75.000 ms, oppure
       normalizzata con durata frame-aligned.
-- [ ] Il preflight rifiuta o avvisa su durate non frame-aligned.
-- [ ] Nessun `window_past_source` per uno scarto inferiore a un frame.
-- [ ] Test: asset 75.010 ms + scena da 75.000 ms → pubblicazione riuscita.
+- [x] Il preflight rifiuta o avvisa su durate non frame-aligned (`FRAME_ALIGNMENT`).
+- [x] Nessun `window_past_source` per uno scarto inferiore a un frame.
+- [x] Test: finestra da 1.800 frame su asset da 1.800 frame accettata dal gate
+      copy; scena da 75.010 ms clampata a 75.000 ms.
 
 ## 5. Evidenza
 
@@ -64,3 +65,27 @@ certificata non è sulla griglia frame.
 - Payload corretto: `totti-ilary-20261209-glitch-r9.generate.json` (clip
   sostituita con `yt_2pj0Qx8wgHA_0_58_v1`, 58.000 ms).
 - Resubmit: `job_1796852675330831666_9fd0adf2`.
+
+## 6. Fix implementato (`6eb76589b`)
+
+1. **Certificazione frame-aligned.** `FrameAlignedDurationUSFloor` /
+   `FrameAlignedDurationMSFloor` (`internal/kernel/media/frame_time.go`)
+   convertono 75.010 ms a 24 fps in 1.800 frame / 75.000 ms. Il final job usa
+   `finalJobAssetGridExtentUS`, che limita la durata certificata all'ultimo
+   frame realmente presente anche quando il catalogo riporta il residuo del
+   container.
+2. **Clamp senza encode.** `AlignFinalJobSegmentSourceWindows` non conserva più
+   un frame in più della sorgente: riduce il placement ai frame certificati e
+   sposta indietro i successivi, mantenendo la traccia contigua. La copertura
+   video lascia al muxer il solo hold finale `< 1/24 s`, già ammesso da
+   `FinalJobValidateVideoCoverage`; non chiede più al preparer un frame che non
+   esiste.
+3. **Preflight.** `FRAME_ALIGNMENT` è un warning per ogni clip la cui durata
+   non è multipla del frame a 24 fps, con la durata che il final job userà.
+
+Test verdi: `go test ./internal/kernel/media/`,
+`go test ./internal/capabilities/scripts/`,
+`go test ./internal/capabilities/scripts/finaljob/...`,
+`go test ./internal/capabilities/script/`,
+`go test ./internal/platform/media/finaljob/...` e `go vet` sui pacchetti
+   toccati.
