@@ -91,12 +91,13 @@ Il vincolo non è "un solo ffmpeg", ma un build giusto per consumer:
   validazione canonica H.264: il cutter Go/Rust è certificato sul build
   7.0.2 e non va cambiato.
 - Split definitivo: `FFMPEG_PATH=/usr/local/bin/ffmpeg` resta il build del
-  cutter; il nuovo `YTDLP_FFMPEG_PATH=/usr/bin/ffmpeg` è il build che la
-  wrapper antepone al PATH di yt-dlp (il consumer che segfaultava sulle
-  sezioni HLS). Drop-in versionato:
+  cutter; il nuovo `YTDLP_FFMPEG_PATH=bin/ffmpeg-nvenc/ffmpeg` (8.1.4) è il
+  build che la wrapper antepone al PATH di yt-dlp (il consumer che segfaultava
+  sulle sezioni HLS: anche il 4.4.2 di `/usr/bin` va in SIGSEGV su
+  `4C6p1AY95yg`, vedi incident-2026-12-10/01). Drop-in versionato:
   `scripts/systemd/pipelinegen.service.d/50-stock-toolchain.conf`.
 - `preflight-e2e.sh` rifiuta il 7.0.2-static solo per
   `YTDLP_FFMPEG_PATH`, non per il cutter.
-- Prova live: con `YTDLP_FFMPEG_PATH=/usr/bin/ffmpeg` il taglio
+- Prova live: con `YTDLP_FFMPEG_PATH=bin/ffmpeg-nvenc/ffmpeg` il taglio
   `--download-sections '*10-14'` chiude `RC=0` (nessun `-11`); un job stock
   completo con il cutter su 7.0.2 chiude `SUCCEEDED`.

@@ -1,0 +1,711 @@
+{
+  "url": "https://www.youtube.com/watch?v=Q3FOSF662C0",
+  "strategy": "verify",
+  "concurrency": 3,
+  "keep_audio": true,
+  "write_summary": true,
+  "destination": {
+    "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:00:42",
+      "end": "00:01:45",
+      "name": "I rapporti di OTF con Young Thug, 21 Savage e i dubbi su Lil Baby",
+      "category": "celebrity_interview",
+      "summary": "OTF Jam racconta le alleanze tra OTF e i rapper di Atlanta, spiegando perché intorno a Lil Baby fossero nati dubbi sulla reale affidabilità legata alle dinamiche di gang dei Rollin 60s.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "moment"
+      ],
+      "topics": [
+        "I rapporti di OTF con Young Thug, 21 Savage e i dubbi su Lil Baby"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Lil Durk",
+        "Young Thug",
+        "21 Savage",
+        "Lil Baby"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "OTF Jam Lil Durk Young Thug 21 Savage Lil Baby Rollin 60s Atlanta fiducia gang",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "OTF Jam Lil Durk Young Thug 21 Savage Lil Baby Rollin 60s Atlanta fiducia gang",
+          "summary": "OTF Jam racconta le alleanze tra OTF e i rapper di Atlanta, spiegando perché intorno a Lil Baby fossero nati dubbi sulla reale affidabilità legata alle dinamiche di gang dei Rollin 60s.",
+          "title": "I rapporti di OTF con Young Thug, 21 Savage e i dubbi su Lil Baby"
+        }
+      ]
+    },
+    {
+      "start": "00:02:00",
+      "end": "00:03:04",
+      "name": "Il retroscena su Instagram tra Lil Durk e la ex di Lil Baby",
+      "category": "celebrity_interview",
+      "summary": "Viene raccontato un episodio in cui Lil Durk guardava su Instagram una ragazza legata a Lil Baby esitando a scriverle, finché un'altra persona presente non lo ha spinto a provarci comunque.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "moment"
+      ],
+      "topics": [
+        "Il retroscena su Instagram tra Lil Durk e la ex di Lil Baby"
+      ],
+      "mentioned_people": [
+        "Lil Durk",
+        "Lil Baby",
+        "Diddy"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "Lil Durk Lil Baby Instagram ragazza Diddy incoraggiamento slealtà",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Lil Durk Lil Baby Instagram ragazza Diddy incoraggiamento slealtà",
+          "summary": "Viene raccontato un episodio in cui Lil Durk guardava su Instagram una ragazza legata a Lil Baby esitando a scriverle, finché un'altra persona presente non lo ha spinto a provarci comunque.",
+          "title": "Il retroscena su Instagram tra Lil Durk e la ex di Lil Baby"
+        }
+      ]
+    },
+    {
+      "start": "00:03:58",
+      "end": "00:05:01",
+      "name": "L'incontro in studio a Los Angeles e la reazione spaventata di Future",
+      "category": "celebrity_interview",
+      "summary": "OTF Jam descrive il momento in cui è entrato armato in uno studio di registrazione a Los Angeles cercando Lil Durk, spaventando involontariamente Future e il suo entourage.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "moment"
+      ],
+      "topics": [
+        "L'incontro in studio a Los Angeles e la reazione spaventata di Future"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Lil Durk",
+        "Future"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "OTF Jam Future Lil Durk studio registrazione Los Angeles pistola maschere",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "OTF Jam Future Lil Durk studio registrazione Los Angeles pistola maschere",
+          "summary": "OTF Jam descrive il momento in cui è entrato armato in uno studio di registrazione a Los Angeles cercando Lil Durk, spaventando involontariamente Future e il suo entourage.",
+          "title": "L'incontro in studio a Los Angeles e la reazione spaventata di Future"
+        }
+      ]
+    },
+    {
+      "start": "00:05:01",
+      "end": "00:05:57",
+      "name": "Il confronto tra l'atteggiamento di Future, Moneybagg Yo e Yo Gotti",
+      "category": "celebrity_interview",
+      "summary": "Dopo l'episodio in studio, Jam mette a confronto chi si muove con timore restando attaccato a Durk e chi, come Yo Gotti, si presenta da solo con sicurezza e rispetto.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "moment"
+      ],
+      "topics": [
+        "Il confronto tra l'atteggiamento di Future, Moneybagg Yo e Yo Gotti"
+      ],
+      "mentioned_people": [
+        "Lil Durk",
+        "Future",
+        "Lil Uzi Vert",
+        "Key Glock",
+        "Yo Gotti",
+        "Moneybagg Yo"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "Future Lil Uzi Vert Key Glock Yo Gotti Moneybagg Yo Lil Durk rispetto strada",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Future Lil Uzi Vert Key Glock Yo Gotti Moneybagg Yo Lil Durk rispetto strada",
+          "summary": "Dopo l'episodio in studio, Jam mette a confronto chi si muove con timore restando attaccato a Durk e chi, come Yo Gotti, si presenta da solo con sicurezza e rispetto.",
+          "title": "Il confronto tra l'atteggiamento di Future, Moneybagg Yo e Yo Gotti"
+        }
+      ]
+    },
+    {
+      "start": "00:06:36",
+      "end": "00:07:35",
+      "name": "Opinioni su Meek Mill e il legame tra Tee Grizzley e Booker",
+      "category": "celebrity_interview",
+      "summary": "OTF Jam esprime un giudizio severo sulla credibilità di Meek Mill e conferma lo stretto legame tra il rapper di Detroit Tee Grizzley e Booker dei 600.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "moment"
+      ],
+      "topics": [
+        "Opinioni su Meek Mill e il legame tra Tee Grizzley e Booker"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Lil Durk",
+        "Meek Mill",
+        "Tee Grizzley",
+        "Booker"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "Meek Mill Lil Durk Tee Grizzley Booker 600 Detroit Chicago",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Meek Mill Lil Durk Tee Grizzley Booker 600 Detroit Chicago",
+          "summary": "OTF Jam esprime un giudizio severo sulla credibilità di Meek Mill e conferma lo stretto legame tra il rapper di Detroit Tee Grizzley e Booker dei 600.",
+          "title": "Opinioni su Meek Mill e il legame tra Tee Grizzley e Booker"
+        }
+      ]
+    },
+    {
+      "start": "00:08:17",
+      "end": "00:09:28",
+      "name": "Il caso del presunto rapimento di Gucci Mane da parte degli artisti 1017",
+      "category": "celebrity_interview",
+      "summary": "Si commenta la vicenda del presunto video trapelato in cui alcuni artisti della 1017 avrebbero minacciato Gucci Mane con un Draco per ottenere lo svincolo contrattuale.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "moment"
+      ],
+      "topics": [
+        "Il caso del presunto rapimento di Gucci Mane da parte degli artisti 1017"
+      ],
+      "mentioned_people": [
+        "Gucci Mane",
+        "Pooh Shiesty",
+        "Big Scarr",
+        "Big30"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "Gucci Mane Pooh Shiesty Big Scarr Big30 1017 contratto Draco video leak",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Gucci Mane Pooh Shiesty Big Scarr Big30 1017 contratto Draco video leak",
+          "summary": "Si commenta la vicenda del presunto video trapelato in cui alcuni artisti della 1017 avrebbero minacciato Gucci Mane con un Draco per ottenere lo svincolo contrattuale.",
+          "title": "Il caso del presunto rapimento di Gucci Mane da parte degli artisti 1017"
+        }
+      ]
+    },
+    {
+      "start": "00:10:25",
+      "end": "00:11:25",
+      "name": "La fede islamica di Lil Durk e le conversioni per opportunismo",
+      "category": "celebrity_interview",
+      "summary": "OTF Jam riconosce che Lil Durk pratica sinceramente l'Islam grazie al padre, ma critica molti membri dell'entourage che si sarebbero convertiti solo per compiacerlo.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "moment"
+      ],
+      "topics": [
+        "La fede islamica di Lil Durk e le conversioni per opportunismo"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Lil Durk"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "Lil Durk Islam religione musulmani Chicago conversioni opportunismo",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Lil Durk Islam religione musulmani Chicago conversioni opportunismo",
+          "summary": "OTF Jam riconosce che Lil Durk pratica sinceramente l'Islam grazie al padre, ma critica molti membri dell'entourage che si sarebbero convertiti solo per compiacerlo.",
+          "title": "La fede islamica di Lil Durk e le conversioni per opportunismo"
+        }
+      ]
+    },
+    {
+      "start": "00:13:02",
+      "end": "00:14:14",
+      "name": "Le conversioni in carcere federale e il confronto con un detenuto",
+      "category": "celebrity_interview",
+      "summary": "Jam racconta di aver incontrato in carcere un detenuto convertitosi all'Islam solo per seguire l'esempio di Durk, ricordandogli che nessuno gli pagherà l'affitto o gli avvocati.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "moment"
+      ],
+      "topics": [
+        "Le conversioni in carcere federale e il confronto con un detenuto"
+      ],
+      "mentioned_people": [
+        "Lil Durk"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "carcere federale conversioni Islam Lil Durk detenuti affitto avvocato",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "carcere federale conversioni Islam Lil Durk detenuti affitto avvocato",
+          "summary": "Jam racconta di aver incontrato in carcere un detenuto convertitosi all'Islam solo per seguire l'esempio di Durk, ricordandogli che nessuno gli pagherà l'affitto o gli avvocati.",
+          "title": "Le conversioni in carcere federale e il confronto con un detenuto"
+        }
+      ]
+    },
+    {
+      "start": "00:14:53",
+      "end": "00:16:07",
+      "name": "L'abuso di Adderall, l'influenza di Future e le contraddizioni durante il Ramadan",
+      "category": "celebrity_interview",
+      "summary": "OTF Jam afferma di essere diventato dipendente dall'Adderall frequentando Lil Durk e Future, evidenziando le contraddizioni di chi dichiara di fare il Ramadan continuando a fumare e usare sostanze.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "moment"
+      ],
+      "topics": [
+        "L'abuso di Adderall, l'influenza di Future e le contraddizioni durante il Ramadan"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Lil Durk",
+        "Future"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "Lil Durk Future Adderall dipendenza Ramadan fumo contraddizioni religiose",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Lil Durk Future Adderall dipendenza Ramadan fumo contraddizioni religiose",
+          "summary": "OTF Jam afferma di essere diventato dipendente dall'Adderall frequentando Lil Durk e Future, evidenziando le contraddizioni di chi dichiara di fare il Ramadan continuando a fumare e usare sostanze.",
+          "title": "L'abuso di Adderall, l'influenza di Future e le contraddizioni durante il Ramadan"
+        }
+      ]
+    },
+    {
+      "start": "00:03:58",
+      "end": "00:04:13",
+      "name": "L'accusa diretta a Future",
+      "category": "hook",
+      "summary": "OTF Jam definisce Future estremamente paranoico e racconta che in studio non si staccava mai da Lil Durk.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "hook"
+      ],
+      "topics": [
+        "L'accusa diretta a Future"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Lil Durk",
+        "Future"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "OTF Jam Future studio Lil Durk paura",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "OTF Jam Future studio Lil Durk paura",
+          "summary": "OTF Jam definisce Future estremamente paranoico e racconta che in studio non si staccava mai da Lil Durk.",
+          "title": "L'accusa diretta a Future"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:05:06",
+      "end": "00:05:19",
+      "name": "Future scappa dallo studio dopo averlo visto armato",
+      "category": "hook",
+      "summary": "Il racconto del momento in cui Future decide di andarsene immediatamente dallo studio dopo aver visto Jam entrare armato.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "hook"
+      ],
+      "topics": [
+        "Future scappa dallo studio dopo averlo visto armato"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Future"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "OTF Jam pistola studio Future fuga",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "OTF Jam pistola studio Future fuga",
+          "summary": "Il racconto del momento in cui Future decide di andarsene immediatamente dallo studio dopo aver visto Jam entrare armato.",
+          "title": "Future scappa dallo studio dopo averlo visto armato"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:06:42",
+      "end": "00:06:55",
+      "name": "Il giudizio netto su Meek Mill",
+      "category": "hook",
+      "summary": "Dichiarazione secca con cui OTF Jam liquida Meek Mill sostenendo che la sua parola non abbia alcun valore.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "hook"
+      ],
+      "topics": [
+        "Il giudizio netto su Meek Mill"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Meek Mill"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "OTF Jam Meek Mill credibilità parola",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "OTF Jam Meek Mill credibilità parola",
+          "summary": "Dichiarazione secca con cui OTF Jam liquida Meek Mill sostenendo che la sua parola non abbia alcun valore.",
+          "title": "Il giudizio netto su Meek Mill"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:09:14",
+      "end": "00:09:28",
+      "name": "Il video del Draco puntato contro Gucci Mane",
+      "category": "hook",
+      "summary": "Descrizione del filmato trapelato online in cui Gucci Mane viene ripreso mentre tiene in mano un contratto con un'arma puntata alla schiena.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "hook"
+      ],
+      "topics": [
+        "Il video del Draco puntato contro Gucci Mane"
+      ],
+      "mentioned_people": [
+        "Gucci Mane"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "Gucci Mane Draco contratto video leak rapimento",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Gucci Mane Draco contratto video leak rapimento",
+          "summary": "Descrizione del filmato trapelato online in cui Gucci Mane viene ripreso mentre tiene in mano un contratto con un'arma puntata alla schiena.",
+          "title": "Il video del Draco puntato contro Gucci Mane"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:11:08",
+      "end": "00:11:20",
+      "name": "Finte conversioni per compiacere Lil Durk",
+      "category": "hook",
+      "summary": "OTF Jam accusa chi gli stava intorno di essersi dichiarato musulmano solo per ingraziarsi Lil Durk.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "hook"
+      ],
+      "topics": [
+        "Finte conversioni per compiacere Lil Durk"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Lil Durk"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "Lil Durk Islam conversioni opportunità",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Lil Durk Islam conversioni opportunità",
+          "summary": "OTF Jam accusa chi gli stava intorno di essersi dichiarato musulmano solo per ingraziarsi Lil Durk.",
+          "title": "Finte conversioni per compiacere Lil Durk"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:15:28",
+      "end": "00:15:40",
+      "name": "La dipendenza da Adderall attribuita a Durk e Future",
+      "category": "hook",
+      "summary": "Confessione diretta in cui Jam attribuisce a Lil Durk e Future l'inizio della propria dipendenza da Adderall.",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "hook"
+      ],
+      "topics": [
+        "La dipendenza da Adderall attribuita a Durk e Future"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Lil Durk",
+        "Future"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "OTF Jam dipendenza Adderall Lil Durk Future",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "OTF Jam dipendenza Adderall Lil Durk Future",
+          "summary": "Confessione diretta in cui Jam attribuisce a Lil Durk e Future l'inizio della propria dipendenza da Adderall.",
+          "title": "La dipendenza da Adderall attribuita a Durk e Future"
+        }
+      ],
+      "kind": "hook"
+    },
+    {
+      "start": "00:03:25",
+      "end": "00:03:32",
+      "name": "Sulla verità e la finzione",
+      "category": "micro_clip",
+      "summary": "«Non puoi nascondere la finzione per sempre, la verità viene sempre fuori.»",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "micro"
+      ],
+      "topics": [
+        "Sulla verità e la finzione"
+      ],
+      "mentioned_people": [
+        "OTF Jam"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "verità finzione OTF Jam",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "verità finzione OTF Jam",
+          "summary": "«Non puoi nascondere la finzione per sempre, la verità viene sempre fuori.»",
+          "title": "Sulla verità e la finzione"
+        }
+      ]
+    },
+    {
+      "start": "00:05:10",
+      "end": "00:05:16",
+      "name": "La reazione di Future in studio",
+      "category": "micro_clip",
+      "summary": "«Appena sei uscito, Future ha detto: 'Dobbiamo andarcene subito da qui'.»",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "micro"
+      ],
+      "topics": [
+        "La reazione di Future in studio"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Future"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "Future studio fuga OTF Jam",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Future studio fuga OTF Jam",
+          "summary": "«Appena sei uscito, Future ha detto: 'Dobbiamo andarcene subito da qui'.»",
+          "title": "La reazione di Future in studio"
+        }
+      ]
+    },
+    {
+      "start": "00:06:45",
+      "end": "00:06:54",
+      "name": "Attacco a Meek Mill",
+      "category": "micro_clip",
+      "summary": "«La sua parola non significa niente per me.»",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "micro"
+      ],
+      "topics": [
+        "Attacco a Meek Mill"
+      ],
+      "mentioned_people": [
+        "OTF Jam",
+        "Meek Mill"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "Meek Mill parola valore OTF Jam",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "Meek Mill parola valore OTF Jam",
+          "summary": "«La sua parola non significa niente per me.»",
+          "title": "Attacco a Meek Mill"
+        }
+      ]
+    },
+    {
+      "start": "00:12:24",
+      "end": "00:12:34",
+      "name": "Sulla fede strumentale",
+      "category": "micro_clip",
+      "summary": "«Credo in un potere superiore, ma non mi converto a qualcosa solo per cercare di compiacere qualcun altro.»",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "micro"
+      ],
+      "topics": [
+        "Sulla fede strumentale"
+      ],
+      "mentioned_people": [
+        "OTF Jam"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "religione fede opportunismo OTF Jam",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "religione fede opportunismo OTF Jam",
+          "summary": "«Credo in un potere superiore, ma non mi converto a qualcosa solo per cercare di compiacere qualcun altro.»",
+          "title": "Sulla fede strumentale"
+        }
+      ]
+    },
+    {
+      "start": "00:14:04",
+      "end": "00:14:15",
+      "name": "Avvertimento ai detenuti convertiti per moda",
+      "category": "micro_clip",
+      "summary": "«Lui non ti pagherà l'affitto, non ti tirerà fuori su cauzione e non darà da mangiare ai tuoi figli mentre sei in carcere.»",
+      "tags": [
+        "lil durk",
+        "otf jam",
+        "rap",
+        "Q3FOSF662C0",
+        "micro"
+      ],
+      "topics": [
+        "Avvertimento ai detenuti convertiti per moda"
+      ],
+      "mentioned_people": [
+        "Lil Durk"
+      ],
+      "source_title": "OTF Jam Explains How They Bullied Atlanta Rappers",
+      "source_channel": "Trap Lore Ross",
+      "description": "carcere affitto avvocato figli Lil Durk",
+      "texts": [
+        {
+          "language_code": "it",
+          "source_type": "provided",
+          "is_original": true,
+          "description": "carcere affitto avvocato figli Lil Durk",
+          "summary": "«Lui non ti pagherà l'affitto, non ti tirerà fuori su cauzione e non darà da mangiare ai tuoi figli mentre sei in carcere.»",
+          "title": "Avvertimento ai detenuti convertiti per moda"
+        }
+      ]
+    }
+  ]
+}

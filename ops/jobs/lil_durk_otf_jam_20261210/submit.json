@@ -1,0 +1,6 @@
+=== exists ===
+{"clip_id":"","exists":false,"ok":true}
+HTTP:200
+=== submit ===
+{"job_id":"job_1796895208875211882_58d8d182","message":"YouTube clip extraction job enqueued.","ok":true}
+HTTP:200
