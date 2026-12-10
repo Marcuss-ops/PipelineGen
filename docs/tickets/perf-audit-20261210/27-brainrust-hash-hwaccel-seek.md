@@ -1,6 +1,7 @@
 # 27 — C10: sha256sum forkato, hwaccel non cachati, `-ss` dopo `-i`
 
-**Stato:** parziale. Due fix applicati e verificati; il seek rinviato con piano.
+**Stato:** **fatto 27.1 e 27.2** (commit `6b0409e`, riallineamento `c1504f4`);
+27.3 resta rinviato di proposito in attesa del test di parità byte.
 
 ## 27.1 `sha256sum` forkato per ogni file e per ~40 byte — **fatto**
 
@@ -28,10 +29,15 @@ ffmpeg. Il probe avviene una volta per processo; un errore non viene cachato
 (resta riprovabile). Nota: un upgrade del binario allo stesso path richiede il
 restart del worker per ri-probare.
 
-**Rimanente:** cablare `decode_preamble_args` in `render_stock`,
-`normalize`, `trim`, `proxy` e `extract_timeline_window`, non solo in
-`cut_batch`. Va fatto con un test che verifichi la presenza di `-hwaccel` solo
-quando il probe lo consente e **mai** `-hwaccel_output_format`.
+**Cablato in tutte le capability video (2026-12-10):** `gpu::request_decode_preamble`
+è ora usato da `render_stock` (parti canoniche), `normalize`, `cut_copy`,
+`cut_and_normalize`, `generate_proxy`, `storyboard`, `trim`,
+`transform_operations` (proiezione overlay) e `extract_timeline_window`
+(`transform_manifest`). Il preamble rispetta il policy Go (auto/esplicito) e
+non emette mai `hwaccel_output_format`.
+
+Verifica: `cargo check -p pipelinegen-muscles --offline` verde e `git diff
+--check` pulito dopo il riallineamento a spazi.
 
 ## 27.3 `-ss` dopo `-i` — **rinviato, non sicuro a costo zero**
 
@@ -57,6 +63,7 @@ sposta l'audio di un frame e non è visibile in un test di exit code.
 ```bash
 cd BrainRust && cargo check -p pipelinegen-muscles --offline && \
   cargo test -p pipelinegen-muscles hash --offline
+# commit di riferimento: 6b0409e (funzionale) + c1504f4 (solo indentazione)
 ```
 
 ## Rollback

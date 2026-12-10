@@ -1,7 +1,8 @@
 # 21 — A4: Master in shadow (4× I/O) e Worker 57 con prefetch a 2
 
-**Stato:** bloccato su `VeloxEditiingg` + deploy del Master/Worker. Nessuna
-modifica applicata in questo repository.
+**Stato:** **fatto nel codice** (`VeloxEditiingg` commit `4509c8be`); resta il
+deploy del Master 51 e del Worker 57. Il canary enforce va confrontato con lo
+shadow prima di considerarlo chiuso in produzione.
 
 ## Sintomo
 
@@ -26,9 +27,25 @@ connessioni, e non avvia il task finché il prefetch non è finito.
    diretti usano `http.DefaultTransport` (2 connessioni/host) invece del pool
    da 64.
 
-## Piano completo
+## Fix applicato (2026-12-10)
 
-1. Portare i due default a `"enforce"` **solo dopo** un run di parità:
+1. I due default sono ora `"enforce"` in
+   `DataServer/internal/config/config_runtime.go`; `blobstore.go` usa già
+   `os.Rename` same-device e ricade sulla copia cross-device (test
+   `TestPromoteDurableEnforceRenamesOnSameFilesystem`).
+2. Worker: `PrefetchMaxConcurrent=6`, `VELOX_ASSET_CHUNKED_DOWNLOAD=true` di
+   default con un tri-state (`AssetChunkedDownloadSet`) che preserva un falso
+   esplicito da JSON/env.
+3. I fetch diretti di `asset_transferer.go` usano il transport pooled da 64
+   connessioni, non `http.DefaultTransport`.
+4. Verifiche: `go build ./...` in DataServer e worker-agent-go; test
+   `internal/config`, `internal/deliveries`, `pkg/config`, `internal/worker`,
+   `internal/mediarange`, `internal/publisher` verdi.
+
+## Parità enforce (canary obbligatorio)
+
+La parità shadow non è stata eseguita prima del flip: i test coprono rename e
+fallback, non un artefatto reale. Al primo deploy eseguire:
    ```bash
    VELOX_CHUNKED_DIRECT_ASSEMBLY=enforce
    VELOX_PROMOTE_MODE=enforce
@@ -48,7 +65,8 @@ connessioni, e non avvia il task finché il prefetch non è finito.
    `http.Client` del pool già configurato (riusare il transport da 64
    connessioni del downloader, non crearne un secondo).
 5. Misurare: tempo `wait_before_assets`, `asset.download` p50/p95, RSS, e
-   numero di `capacity_full` prima/dopo.
+   numero di `capacity_full` prima/dopo. Se un artefatto non è byte-identico
+   allo shadow, rimettere `shadow` e aprire un ticket sul caso specifico.
 
 ## Verifica
 
@@ -61,8 +79,8 @@ connessioni, e non avvia il task finché il prefetch non è finito.
 Rimettere `shadow` per entrambe le variabili e riavviare Master e Worker. La
 copia byte-per-byte in `blobstore.go` è il fallback sicuro.
 
-## Perché è bloccato
+## Perché resta aperto
 
-Il Master 51 non gira su questo host e `VeloxEditiingg` è un repository
-separato: la modifica va coordinata con il deploy del DataServer. Il ticket è
-pronto per essere eseguito da chi ha accesso al Master.
+Il codice è in `HEAD` (`4509c8be`), ma il Master 51 e il Worker 57 girano su
+host remoti con binari propri. Il ticket si chiude quando i due binari sono
+deployati e il canary enforce di tre artefatti passa.

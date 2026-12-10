@@ -1,6 +1,7 @@
 # 26 — B9: L2 fredda dopo Put, re-hash in StagingFinalize, fsync inutile
 
-**Stato:** parziale. Un fix applicato, due decisioni motivate.
+**Stato:** **fatto** nel codice (`RenderingGen` commit `a0c414e`; `PutStagedFile`
+era già presente). Resta il deploy del worker RenderingGen.
 
 ## 26.1 `syncParentDir` prima di `os.Rename` — **fatto**
 
@@ -12,30 +13,23 @@ install L2.
 Fix: la chiamata è dopo `os.Rename` (dove ha senso per la durabilità della
 entry). `committed = true` resta invariato. Il test storage passa.
 
-## 26.2 L2 non riscaldata dopo `PutReader`/`PutStaged` — **parziale (sidecar fatto)**
+## 26.2 L2 non riscaldata dopo `PutReader`/`PutStaged` — **fatto**
 
-`putTimingSidecar` ora usa `Client.Put` per i documenti ≤ 4 MiB (warm L2/L1) e
-`PutStagedFile` per quelli grandi (hash dallo stream + warm dal file sorgente),
-con fallback `hash-then-PutReader` se lo staging non è disponibile. Restano da
-coprire i `PutReader` generici e il `ParentFinalizer`.
+`storage.Client.PutReaderFile(ctx, hash, path)` scrive L3 dallo stesso file già
+verificato e poi chiama `warmL2File`; i chiamanti con un file locale
+(`materialize.go`, `segments.go`, `store_artifact.go`) lo usano al posto di
+hash+open+`PutReader`. `PutStagedFile` riscalda già L2 dal sorgente prima di
+chiudere lo staging. `putTimingSidecar` usa `Put` per i documenti piccoli e
+`PutStagedFile` per i grandi.
 
-`storage.go:377-385` (`PutReader`) e `staging_client.go:43-49` (`PutStaged`)
-non chiamano `warmL2`. I chunk appena scritti sullo stesso worker vengono poi
-ri-scaricati da L3 in serie dal `ParentFinalizer`, con SHA-256 e fsync.
+`ParentFinalizer.parentInputPaths` scarica i 4 input in parallelo con ordine
+preservato (`parentInputFetchConcurrency`); il claim "seriale" dell'audit era
+superato. La pubblicazione delle immagini prescalate è passata a un pool di 4
+(vedi 28.2).
 
-**Verificato 2026-12-10:** `ParentFinalizer.parentInputPaths` è già a 4 worker
-(`parentInputFetchConcurrency`) con ordine preservato; il claim dell'audit su
-quel punto è superato. Restano i `PutReader` generici.
-
-Piano per i chiamanti rimanenti (non “rileggere per scaldare”, che
-raddoppierebbe l'I/O):
-1. `PutReader` accetta un `io.Reader` già consumato: introdurre
-   `PutReaderFile(ctx, hash, path)` per i chiamanti che hanno un file locale
-   (es. `store_artifact.go:418`), che scrive su L3 e poi chiama `warmL2File`.
-2. Per `PutStaged` usare il file temporaneo dello staging come sorgente di
-   `warmL2File` prima di cancellarlo.
-3. `ParentFinalizer`: scaricare i chunk in parallelo con
-   `errgroup.SetLimit(N)` invece del ciclo seriale.
+Residuo consapevole: i `PutReader` generici che hanno **solo** un `io.Reader`
+non possono riscaldare L2 senza rileggere i byte; non è stato aggiunto un
+secondo passaggio. Chi ha un file usa `PutReaderFile`.
 
 Misura: `l2_hit_ratio` e tempo di finalize su un job con ≥ 4 chunk.
 
@@ -57,7 +51,7 @@ verifica.
 ## Verifica
 
 ```bash
-cd RenderingGen/renderinggen && go build ./internal/storage/ && \
+cd RenderingGen/renderinggen && go build ./internal/storage/ ./internal/processor/ && \
   go test ./internal/storage/ ./internal/processor/
 ```
 

@@ -1,7 +1,7 @@
 # 24 — B7: overlap render/upload, cooldown sticky 30 s, wake su READY
 
-**Stato:** parziale. Tre fix su quattro applicati; il DeliveryRunner resta da
-cambiare.
+**Stato:** **fatto** nel codice (`VeloxEditiingg` commit `4509c8be` +
+`f52a42b5`); resta il deploy congiunto Master 51 / Worker 57.
 
 ## 24.1 `decrementPhase` nel defer finale — **fatto**
 
@@ -49,31 +49,52 @@ Fix: `Handler.signalAllPlacements()` (snapshot delle sessioni sotto RLock,
 poi `signalPlacement()` su ognuna) e uso nel case `TaskResult`. Il segnale è
 non bloccante e coalescente.
 
-## 24.4 `DeliveryRunner.tick()` blocca 4 slot su `wg.Wait()` — **da fare**
+## 24.4 `DeliveryRunner.tick()` blocca 4 slot su `wg.Wait()` — **fatto**
 
-`VeloxEditiingg/DataServer/internal/...DeliveryRunner` (cercare `wg.Wait` nel
-pacchetto deliveries) lancia il batch e attende il **più lento**: un upload
-lento tiene fermi tutti e 4 gli slot anche quando gli altri sono finiti.
+`DataServer/internal/deliveries/runner.go` lanciava il batch e aspettava il
+**più lento**: un upload lento teneva fermi tutti e 4 gli slot anche quando gli
+altri erano finiti.
 
-Piano:
-1. Sostituire il wait-group unico con un semaforo a `N` slot e una goroutine
-   per delivery; il tick successivo riempie solo gli slot liberi.
-2. Persistere lo stato `in-flight` per delivery, così un riavvio non duplica.
-3. Metrica `delivery_slot_idle_seconds` per provare il guadagno.
+Fix:
+- `tick` calcola solo gli slot liberi (`maxInFlight - inFlightCount`), reclama
+  quel numero di delivery e le lancia in goroutine; ritorna subito.
+- `inFlight`/`inFlightCount` tracciano le consegne vive; il tick successivo
+  riempie i posti liberati senza attendere il batch precedente.
+- Gli errori di stato sono accodati e riportati al chiamante, non persi nel
+  goroutine.
+- Test `TestTickReturnsWhileDeliveryIsInFlight` pinna il ritorno immediato e
+  il refill al tick successivo.
 
-## 24.5 `PhaseRender` per `video.source.certify.v1` — **da verificare**
+Residuo: una metrica `delivery_slot_idle_seconds` non è stata aggiunta; il
+guadagno si misura dai log `delivery tick` e dal tempo di drain della coda.
 
-`VeloxEditiingg/DataServer/internal/store/sqlite_task_query.go:174-191` non
-imposta `Phase`: la certificazione finisce in `PhaseRender` invece che in I/O,
-quindi consuma uno slot render che non usa. Va mappata esplicitamente a
-`PhaseIO` e coperta da un test sulla query.
+## 24.5 `PhaseRender` per `video.source.certify.v1` — **fatto (lato worker)**
+
+La premessa del ticket era imprecisa: `taskCandidatesFromDispatchableJobs`
+lascia `Phase` vuota (`TaskPhaseUnknown`), quindi il matcher usa i `FreeSlots`
+generali e **non** forza il render. Il consumo dello slot render avveniva sul
+worker: `worker_capacity.go` classificava ogni executor sconosciuto come
+`PhaseRender`.
+
+Fix: `classifyExecutor` mappa `video.source.certify.v1` (e le sue versioni
+`@N`) su `PhasePrefetch`; il task di certificazione non apre un motore di
+render e ora usa il pool I/O. Non serve una modifica alla query SQL.
+
+Il test `TestClassifyExecutorUsesPhasePools` ha inoltre scoperto un bug
+pre-esistente: `asset_prefetch@N` e `artifact_publish@N` cadevano nel fallback
+render perché il confronto usava una slice di 14/16 caratteri invece di 15/17.
+Corretto con `strings.HasPrefix` in `f52a42b5`.
+
+Verifica: `go test ./internal/worker/ -run 'Classify|Capacity'` (worker) e
+`go test ./internal/placement/` (il fallback flat resta coperto).
 
 ## Verifica eseguita
 
 ```bash
 cd VeloxEditiingg/DataServer && go build ./... && \
-  go test ./internal/grpcserver/ ./internal/deliveries/providers/ ./internal/assets/
-cd VeloxEditiingg/RemoteCodex/native/worker-agent-go && go build ./...
+  go test ./internal/grpcserver/ ./internal/deliveries/ ./internal/deliveries/providers/ ./internal/assets/
+cd VeloxEditiingg/RemoteCodex/native/worker-agent-go && go build ./... && \
+  go test ./internal/worker/ ./internal/publisher/
 ```
 
 ## Rollback

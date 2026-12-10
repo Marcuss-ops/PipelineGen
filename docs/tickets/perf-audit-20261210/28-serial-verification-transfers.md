@@ -1,6 +1,7 @@
 # 28 — C11: verifiche e trasferimenti seriali
 
-**Stato:** parziale. Il primo fix è applicato; gli altri hanno un piano puntuale.
+**Stato:** **fatto** nel codice (`RenderingGen` `a0c414e`, `VeloxEditiingg`
+`4509c8be`); restano i deploy e le misure live.
 
 ## 28.1 `ValidateDecodeSampled`: 3 ffmpeg in serie — **fatto**
 
@@ -15,49 +16,47 @@ interrompe le altre passate su cancellazione. Test media verdi.
 Misura attesa: ~2-2,5× sul tempo della verifica (da confermare con
 `go test -bench` o un timing sul job reale).
 
-## 28.2 `prescale_images.go` seriale — **parziale (decode fatto)**
+## 28.2 `prescale_images.go` seriale — **fatto**
 
-Le immagini uniche vengono ora decodificate/ridimensionate da 4 worker, con
-ordine di prima apparizione preservato e primo errore deterministico. Restano
-la pubblicazione seriale in `applyPrescaledImages` e il `store.Put` anche sui
-cache hit.
+Le immagini uniche vengono decodificate/ridimensionate da 4 worker, con ordine
+di prima apparizione preservato e primo errore deterministico. La
+pubblicazione in `applyPrescaledImages` usa un pool di 4; l'unione degli alias
+resta sequenziale perché muta lo stato condiviso.
 
-`RenderingGen/renderinggen/internal/processor/prescale_images.go:92-124`
-ridimensiona le immagini una alla volta con `At(x,y).RGBA()` per pixel e fa
-`store.Put` sincrono (HTTP + SHA + fsync) anche sui cache hit.
+Il `store.Put` sui cache hit è **stato lasciato**: non è solo una riscrittura,
+è anche la riparazione di un oggetto L3 mancante o corrotto. Saltarlo in modo
+sicuro richiede una `HEAD`/verifica del digest, non un semplice `continue`.
 
-Piano residuo:
-1. Pubblicare i derivati con un pool limitato invece del ciclo seriale.
-2. Su cache hit, saltare `store.Put` dopo aver verificato il digest.
-3. Misurare `prescale_images_seconds` su un batch di 20 immagini.
+Misura residua: `prescale_images_seconds` su un batch di 20 immagini.
 
-## 28.3 Worker 57: doppio SHA-256 del MP4 finale — **da fare**
+## 28.3 Worker 57: doppio SHA-256 del MP4 finale — **fatto**
 
-`video_assemble_copy.go:159` calcola l'hash del file assemblato;
-`publisher/progressive_upload.go:339-342` lo ricalcola sullo stesso file.
-Piano: passare il digest già calcolato nel descrittore dell'artefatto e usarlo
-nel publisher; il publisher deve rifiutare un digest assente, non ricalcolarlo
-silenziosamente.
+`ProgressiveUploadOptions.KnownSHA256` salta il secondo passaggio completo sul
+file; è cablato da `req.WorkerSHA256` in entrambi i percorsi di upload
+progressivo. Se il digest manca, il publisher mantiene il calcolo (fail-safe),
+non inventa un'identità.
 
-## 28.4 `ffprobe` nel prefetch anche su immagini/JSON — **parziale (documenti fatti)**
+Verifica: `go test ./internal/publisher/ ./internal/taskrunner/executors/`.
 
-`ComputeVerifiedLocalManifest` ora salta il probe per `.json`, `.txt`, `.xml`,
+## 28.4 `ffprobe` nel prefetch anche su immagini/JSON — **fatto**
+
+`ComputeVerifiedLocalManifest` salta il probe per `.json`, `.txt`, `.xml`,
 `.srt`, `.vtt`, `.md`, `.csv`, `.html`, `.yaml`, `.yml`. La decisione è per
 estensione, non per MIME: un `.mp4` troncato viene sniffato come `text/plain` e
-deve continuare a essere probeato (il test esistente lo pinna). Le immagini
-restano probeate perché width/height alimentano il manifest.
+deve continuare a essere probeato (il test esistente lo pinna).
 
-`publisher/manifest_verified_cache.go:51-136` lancia `ffprobe` anche su asset
-già certificati o non media. Piano residuo: consultare la cache verificata **prima** del probe anche sui
-media già certificati e usare le dimensioni note per le immagini, evitando
-ffprobe dove il manifest porta già width/height.
+Le immagini ora usano un fast path header-only: `image.DecodeConfig` ricava
+width/height/formato senza lanciare ffprobe. Il probe resta per i video e per
+gli asset non riconosciuti.
 
-## 28.5 `mediarange.FetchWindow` a range 8 MiB sequenziali — **già parallelo (claim superato)**
+## 28.5 `mediarange.FetchWindow` a range 8 MiB sequenziali — **fatto**
 
-Verificato il 2026-12-10: `writeSparseFile` usa `forEachSparseChunk`, che
-consuma i range con un pool bounded (`sparseFetchConcurrency`) e `WriteAt` su
-finestre disgiunte. Non serve alcuna modifica; il limite del pool resta il
-knob da misurare su un asset ≥ 64 MiB.
+`writeSparseFile` consuma i range con un pool di 4 worker (`sparseFetchConcurrency`)
+e `WriteAt` su finestre disgiunte; il contatore dei byte scaricati è atomico e
+la verifica dei blocchi è resa thread-safe con `verifyMu` e buffer per call.
+
+Misura residua: tempo di download su un asset ≥ 64 MiB e conflitti `verifyMu`
+prima/dopo.
 
 ## Verifica
 

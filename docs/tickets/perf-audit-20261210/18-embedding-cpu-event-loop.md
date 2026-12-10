@@ -1,6 +1,6 @@
 # 18 — A1: embedding server su CPU e encode sincrono sull'event loop
 
-**Stato:** codice fatto; unit live da cambiare e riavviare.
+**Stato:** **fatto e verificato live** il 2026-12-10: text su CUDA, SigLIP nativo su CPU a 1152d, event loop libero. Commit `0b4d53353`.
 
 ## Sintomo
 
@@ -52,14 +52,14 @@ sudo systemctl restart pipelinegen-embedding-server.service
 curl -s http://127.0.0.1:8001/health | jq .
 ```
 
-Il payload `/health` deve riportare `text_device`/`visual_device`/
-`audio_device` = `cuda` e `gpu_required` coerente. Se SigLIP + CLAP + E5
-insieme superano la VRAM, usare `SKIP_SIGLIP=1` **solo** su un host che non fa
-ricerca visiva: non è il caso di questa macchina.
+Il payload `/health` riporta `text_device=cuda:0`, `visual_device=cpu`,
+`audio_device=cpu`. Non mettere SigLIP su CUDA insieme al render: il modello
+so400m occupa ~3 GiB e il render è la priorità. `SKIP_SIGLIP=1` resta
+sconsigliato su questo host perché la ricerca visiva è usata.
 
 ## Verifica
 
-- `python3 -m py_compile scripts/services/embedding_server/{text,visual,audio}.py` → 0.
+- `python3 -m py_compile scripts/services/embedding_server/{__init__,text,visual,audio,siglip_encoder}.py` → 0.
 - Dopo il restart: due richieste `/embed` concorrenti devono entrambe
   rispondere e `/health` deve rispondere durante un `/embed_visual_from_images`.
 
@@ -67,7 +67,7 @@ ricerca visiva: non è il caso di questa macchina.
 
 `PIPELINEGEN_EMBEDDING_DEVICE=cpu` (isolamento render) +
 `PIPELINEGEN_TEXT_EMBEDDING_DEVICE=cuda` nel drop-in
-`render-isolation.conf`. Dopo il restart:
+`render-isolation.conf`. Stato **prima** del fix SigLIP:
 
 ```json
 {"device":"cuda","text_device":"cuda:0",
@@ -75,11 +75,31 @@ ricerca visiva: non è il caso di questa macchina.
 ```
 
 `/embed` → HTTP 200 in 2,68 s; `/health` → HTTP 200 in 8,8 ms durante il
-caricamento; GPU 10,7/16 GiB con il render residente. SigLIP e CLAP restano su
-CPU (SigLIP non è caricato: `visual_device=null`), quindi nessun OOM.
+caricamento; GPU 10,7/16 GiB con il render residente.
+
+**Aggiornamento 17:40 UTC — SigLIP ora caricato.** Il modello restava `null`
+per un bug reale, non per la VRAM: veniva istanziato con
+`SentenceTransformer`, che non supporta i checkpoint SigLIP e fallisce su
+`config.hidden_size`. Il fix `0b4d53353` usa `SiglipModel` + `SiglipProcessor`
+(adapter `siglip_encoder.py`). Inoltre `sentencepiece==0.2.3` mancava nel Python
+di sistema del servizio ed è stato installato con `--no-deps`.
+
+Verifica live del 2026-12-10 17:40 UTC:
+
+```json
+{"text_device":"cuda:0","visual_device":"cpu","audio_device":"cpu"}
+```
+
+- `POST /embed_visual` → 1152 dimensioni.
+- `POST /embed_visual_from_image` → 1152 dimensioni.
+- `POST /embed_visual_from_images` (2 immagini) → 2×1152.
+- `POST /embed` → 768 dimensioni (E5, CUDA).
+
+Dettaglio del bug e procedura: [30-siglip-native-encoder.md](30-siglip-native-encoder.md).
 
 ## Rollback
 
-Rimettere `PIPELINEGEN_EMBEDDING_DEVICE=cpu` e riavviare. Il codice
-`asyncio.to_thread` resta corretto anche su CPU: evita comunque il blocco
-dell'event loop.
+Rimettere `PIPELINEGEN_EMBEDDING_DEVICE=cpu`, togliere il drop-in per-modello e
+riavviare. Il codice `asyncio.to_thread` resta corretto anche su CPU: evita
+comunque il blocco dell'event loop. Per il solo SigLIP, `SKIP_SIGLIP=1`
+riporta gli endpoint visivi a 501 senza toccare testo e audio.

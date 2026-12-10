@@ -1,6 +1,6 @@
 # 20 — A3: freni legacy in `config.yaml` e nelle unit systemd
 
-**Stato:** fatto nel repository; i drop-in live vanno rimossi a mano.
+**Stato:** fatto nel repository e applicato live il 2026-12-10 (con una sola eccezione motivata: `VELOX_FINAL_JOB_SPLIT_PREPARE`).
 
 ## Sintomo
 
@@ -63,9 +63,28 @@ systemctl cat pipelinegen.service
 #   VELOX_MEDIA_MANIFEST_PATH=.../pinned-garlasco-production.json
 ```
 
-Il primo disattiva il PREPARE remoto in parallelo agli overlay; il secondo è un
-manifest globale vecchio. Rimuovere i drop-in, `daemon-reload`, restart.
-Verificare con `systemctl show pipelinegen.service -p Environment`.
+**Eseguito il 2026-12-10 17:23 UTC:**
+
+- `media-manifest.conf` → rinominato in
+  `media-manifest.conf.disabled-20261210`; `daemon-reload`; Producer riavviato
+  (`/ready` 200, build invariata `452ba2207`).
+- `chronon3d-b.service.d/10-session-reuse.conf` creato con
+  `CHRONON_ENCODER_SESSION_REUSE=1`; unit riavviata. Verificato con
+  `systemctl show chronon3d-b.service -p Environment`.
+- `final-job-split-prepare.conf` **lasciato attivo di proposito**: il commento
+del drop-in documenta un guasto di correttezza (FINALIZE remoto
+`SUCCEEDED` con un MP4 che conteneva solo la clip base). Riabilitare il
+PREPARE parallelo solo dopo il confronto pixel a pixel descritto nel ticket
+20/A3; fino ad allora la velocità non vale un output sbagliato.
+
+Verifica:
+
+```bash
+systemctl show pipelinegen.service -p Environment | tr ' ' '\n' | grep -E 'SPLIT_PREPARE|MEDIA_MANIFEST'
+# atteso: solo VELOX_FINAL_JOB_SPLIT_PREPARE=false
+systemctl show chronon3d-b.service -p Environment | grep CHRONON_ENCODER_SESSION_REUSE
+# atteso: CHRONON_ENCODER_SESSION_REUSE=1
+```
 
 ## Verifica
 
