@@ -24,8 +24,10 @@ chiudere lo staging. `putTimingSidecar` usa `Put` per i documenti piccoli e
 
 `ParentFinalizer.parentInputPaths` scarica i 4 input in parallelo con ordine
 preservato (`parentInputFetchConcurrency`); il claim "seriale" dell'audit era
-superato. La pubblicazione delle immagini prescalate è passata a un pool di 4
-(vedi 28.2).
+superato. Questa parte è nel **working tree**, non in `a0c414e`, perché
+`finalization.go` contiene anche modifiche non mie di un'altra sessione: non
+l'ho committata per non mescolare lavoro altrui. La pubblicazione delle immagini
+prescalate è passata a un pool di 4 (vedi 28.2) ed è in `a0c414e`.
 
 Residuo consapevole: i `PutReader` generici che hanno **solo** un `io.Reader`
 non possono riscaldare L2 senza rileggere i byte; non è stato aggiunto un

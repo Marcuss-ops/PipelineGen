@@ -21,7 +21,7 @@ scritto, non nascosto.
 | 23 Drive OAuth | già in `HEAD` | niente GET pubblica con OAuth |
 | 24 scheduler | `4509c8be` + `f52a42b5` | `DeliveryRunner` asincrono, cooldown, wake, certify→prefetch, executor versionati |
 | 25 Notifier | già in `HEAD` | notifier separato + broadcast |
-| 26 L2/staging | `a0c414e` | `PutReaderFile`, `PutStagedFile`, finalizer 4-wide, prescale 4-wide |
+| 26 L2/staging | `a0c414e` | `PutReaderFile`, `PutStagedFile`, prescale 4-wide; finalizer 4-wide nel working tree (file misto, non committato) |
 | 27 BrainRust | `6b0409e` + `c1504f4` | sha2 in-process, hwaccel in tutte le capability video |
 | 28 trasferimenti | `4509c8be` + `a0c414e` | 3 ffmpeg paralleli, known SHA, immagini header-only, range 4-wide |
 | 29 longform | main (precedente) | cadenza 5 s |
