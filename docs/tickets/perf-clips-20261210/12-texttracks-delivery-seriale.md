@@ -163,6 +163,20 @@ Criteri verificati nel repository:
 - [ ] `delivery.drive.failed=0`, `delivery.index.failed=0`,
   `delivery.terminal=true` sul job nuovo.
 
+## 4-bis. Test live sul binario nuovo (2026-12-10 13:27–13:44)
+
+Il candidato `64b69f24…` è stato deployato e il Test 4 è stato rilanciato con
+20 clip su `Clips/_bench_20261205`. L'estrazione è arrivata a 20/20 in ~3m45s,
+ma il job è rimasto al 95%: il batch `texttracks.materialize` **non è stato
+creato** per una collisione `UNIQUE constraint failed: jobs.active_key` con un
+batch identico già `SUCCEEDED` alle 11:51. Il difetto è indipendente dal pool
+da 4 worker ed è tracciato nel **ticket 16** (risolto nel codice, da
+deployare). Il job di test è stato cancellato alle 13:44.
+
+Conseguenza: il parallelismo del batch non è ancora stato esercitato su un job
+reale; il criterio `Post/Delivery ≤ 25 s` resta non misurato. Il rerun va fatto
+solo dopo il deploy della migrazione `011_active_key_nonterminal.sql`.
+
 ## 5. Rollback
 
 Il fix è nel scheduling dei sidecar, non nel bitstream. Un flag

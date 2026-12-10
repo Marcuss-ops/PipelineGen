@@ -78,7 +78,7 @@ func setupTestDB(t *testing.T) *sql.DB {
 		claim_next_age_millis INTEGER NOT NULL DEFAULT 0
 	);
 	CREATE INDEX IF NOT EXISTS idx_jobs_status_priority ON jobs(status, priority DESC, created_at ASC);
-	CREATE UNIQUE INDEX IF NOT EXISTS idx_jobs_active_key ON jobs(active_key) WHERE active_key != '';
+	CREATE UNIQUE INDEX IF NOT EXISTS idx_jobs_active_key ON jobs(active_key) WHERE active_key != '' AND status NOT IN ('SUCCEEDED','PARTIALLY_SUCCEEDED','FAILED','CANCELLED');
 	CREATE UNIQUE INDEX IF NOT EXISTS idx_jobs_type_correlation ON jobs(type, correlation_id) WHERE correlation_id != '';
 	CREATE UNIQUE INDEX IF NOT EXISTS idx_jobs_client_idempotency ON jobs(client_id, idempotency_key) WHERE client_id != '' AND idempotency_key != '';
 	CREATE TABLE IF NOT EXISTS job_events (

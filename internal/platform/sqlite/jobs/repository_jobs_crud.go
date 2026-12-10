@@ -514,9 +514,11 @@ LIMIT ?`
 }
 
 // FindActiveByKey returns the most recent non-terminal job matching
-// the active_key (used for idempotency probes).
+// the active_key (used for idempotency probes). "Non-terminal" is the
+// predicate the UNIQUE index uses: a terminal job has released its key,
+// while WAITING_CHILDREN/RETRY_WAIT/INDEX_PENDING still own theirs.
 func (r *SQLiteStore) FindActiveByKey(ctx context.Context, activeKey string) (*job.Job, error) {
-	query := `SELECT ` + jobColumns + ` FROM jobs WHERE active_key = ? AND active_key != '' AND status IN ('SCHEDULED', 'QUEUED', 'LEASED', 'RUNNING', 'FINALIZING') ORDER BY started_at DESC LIMIT 1`
+	query := `SELECT ` + jobColumns + ` FROM jobs WHERE active_key = ? AND active_key != '' AND status NOT IN ('SUCCEEDED', 'PARTIALLY_SUCCEEDED', 'FAILED', 'CANCELLED') ORDER BY started_at DESC LIMIT 1`
 	j := &job.Job{}
 	if err := scanJobColumns(r.db.QueryRowContext(ctx, query, activeKey), j); err != nil {
 		if err == sql.ErrNoRows {

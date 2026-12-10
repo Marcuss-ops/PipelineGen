@@ -20,6 +20,7 @@ procedura completa di risoluzione, verifica e rollback.
 | 13 | [Task lease renew per il final job](13-task-lease-renew-final-job.md) | **APERTO — P0 esterno**: diagnosi e fix in `VeloxEditiingg/DataServer` + heartbeat producer | elimina `LEASE_EXPIRED` nei run >30m |
 | 14 | [Deploy del candidato e test live 3–5](14-deploy-e-test-live.md) | **APERTO — operativo**: il binario live è precedente ai fix 11/12; mancano misure E2E e cartella stock di test | chiude i criteri live di 11/12/10/05 |
 | 15 | [Drift Git dei submodule](15-drift-git-submodule.md) | **APERTO — igiene**: modifiche non committate in BrainRust/RenderingGen/VeloxEditiingg, 2 commit Master non pushati | allinea codice e binari live |
+| 16 | [`active_key` terminale blocca il replay](16-active-key-terminal-blocca-replay.md) | **RISOLTO nel codice**: l'indice UNIQUE copriva i job terminali; il batch identico non veniva riaccodato e il parent restava al 95% | rerun E2E dopo la migrazione 011 |
 | 07 | [Sidecar e `write_summary`](07-sidecar-e-write-summary.md) | **RISOLTO (Parte A)** | evita upload orfani; rimuove un flag morto |
 
 ## Ordine di esecuzione consigliato
