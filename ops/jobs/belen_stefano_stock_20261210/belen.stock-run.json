@@ -1,0 +1,44 @@
+{
+  "direct_urls": [
+    "https://www.youtube.com/watch?v=IJo4-GdYRt0",
+    "https://www.youtube.com/watch?v=PIT6SJSeetg",
+    "https://www.youtube.com/watch?v=5_otHnSf4_A",
+    "https://www.youtube.com/watch?v=V4H6Qh-x25k",
+    "https://www.youtube.com/watch?v=MPdNv3-xae8",
+    "https://www.youtube.com/watch?v=-K_utfxXKkw",
+    "https://www.youtube.com/watch?v=LkeK25lOatU",
+    "https://www.youtube.com/watch?v=nEh34y_HQT0",
+    "https://www.youtube.com/watch?v=8-16DgKK0c4"
+  ],
+  "source_titles": {
+    "https://www.youtube.com/watch?v=IJo4-GdYRt0": "Mago Forest intervista Belen - GialappaShow St.6",
+    "https://www.youtube.com/watch?v=PIT6SJSeetg": "Un confronto tet a tet tra Valentina Persia e Belen Rodriguez | Only Fun Comico Show",
+    "https://www.youtube.com/watch?v=5_otHnSf4_A": "Belen Rodriguez: Sono la donna del boss (intervista 5/6)",
+    "https://www.youtube.com/watch?v=V4H6Qh-x25k": "Belen Rodriguez: Per Striscia sono tranquilla, Michelle ha un'energia assurda",
+    "https://www.youtube.com/watch?v=MPdNv3-xae8": "Belen Rodriguez si apre completamente per l'intervista sul palco di Vanity Fair Stories",
+    "https://www.youtube.com/watch?v=-K_utfxXKkw": "Tacco 12 e jeans aderente: lo show di Belen Rodriguez in tribunale - La Vita in Diretta 15/05/2017",
+    "https://www.youtube.com/watch?v=LkeK25lOatU": "Vip Champion 2015: intervista a Belen",
+    "https://www.youtube.com/watch?v=nEh34y_HQT0": "Valentina Persia intervista Belen Rodriguez | Sinceramente Persia - One Milf Show",
+    "https://www.youtube.com/watch?v=8-16DgKK0c4": "Belen: Quando facevo la cameriera | Vanity Fair Italia"
+  },
+  "source_durations": {
+    "https://www.youtube.com/watch?v=IJo4-GdYRt0": 515.0,
+    "https://www.youtube.com/watch?v=PIT6SJSeetg": 636.0,
+    "https://www.youtube.com/watch?v=5_otHnSf4_A": 284.0,
+    "https://www.youtube.com/watch?v=V4H6Qh-x25k": 67.0,
+    "https://www.youtube.com/watch?v=MPdNv3-xae8": 503.0,
+    "https://www.youtube.com/watch?v=-K_utfxXKkw": 180.0,
+    "https://www.youtube.com/watch?v=LkeK25lOatU": 111.0,
+    "https://www.youtube.com/watch?v=nEh34y_HQT0": 602.0,
+    "https://www.youtube.com/watch?v=8-16DgKK0c4": 106.0
+  },
+  "target_total_duration_seconds": 540,
+  "target_duration_per_source_seconds": 60,
+  "clips_per_source": 15,
+  "clip_duration_seconds": 4,
+  "download_mode": "sections_only",
+  "drive_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+  "total_minutes": 9,
+  "async": true,
+  "persist": true
+}

@@ -1,0 +1,41 @@
+{
+  "direct_urls": [
+    "https://www.youtube.com/watch?v=TJ-XrM0tzzE",
+    "https://www.youtube.com/watch?v=x2oNAJpRrfU",
+    "https://www.youtube.com/watch?v=JBuQ7mfZ_-w",
+    "https://www.youtube.com/watch?v=ZIPAubvqiIc",
+    "https://www.youtube.com/watch?v=ul_PAg4Au8s",
+    "https://www.youtube.com/watch?v=q18mWCKU-bA",
+    "https://www.youtube.com/watch?v=KYp5fVv2LAE",
+    "https://www.youtube.com/watch?v=68xwpJVsfuI"
+  ],
+  "source_titles": {
+    "https://www.youtube.com/watch?v=TJ-XrM0tzzE": "Stefano de Martino alla Milano Music Week 2026: Sanremo 2027, canzoni in gara, cantanti, titoli",
+    "https://www.youtube.com/watch?v=x2oNAJpRrfU": "QUANDO LA VITA TI PORTA IN SCENA! STEFANO DE MARTINO passa dal BSMT!",
+    "https://www.youtube.com/watch?v=JBuQ7mfZ_-w": "IN CAMERINO CON STEFANO DE MARTINO",
+    "https://www.youtube.com/watch?v=ZIPAubvqiIc": "Stefano De Martino: Il mio Sanremo punk - EP. 94",
+    "https://www.youtube.com/watch?v=ul_PAg4Au8s": "Stefano De Martino ripercorre alcuni momenti indimenticabili della sua vita | Vanity Fair Italia",
+    "https://www.youtube.com/watch?v=q18mWCKU-bA": "Stefano de Martino: sono innamorato di Emma!",
+    "https://www.youtube.com/watch?v=KYp5fVv2LAE": "Stefano De Martino sui video intimi rubati: Non lo auguro a nessuno, non pensavo di essere spiato",
+    "https://www.youtube.com/watch?v=68xwpJVsfuI": "Stefano De Martino: ecco il mio Sanremo 2027 e la serata dedicata ad Eurovision - Intervista"
+  },
+  "source_durations": {
+    "https://www.youtube.com/watch?v=TJ-XrM0tzzE": 1970.0,
+    "https://www.youtube.com/watch?v=x2oNAJpRrfU": 5852.0,
+    "https://www.youtube.com/watch?v=JBuQ7mfZ_-w": 3279.0,
+    "https://www.youtube.com/watch?v=ZIPAubvqiIc": 2527.0,
+    "https://www.youtube.com/watch?v=ul_PAg4Au8s": 812.0,
+    "https://www.youtube.com/watch?v=q18mWCKU-bA": 289.0,
+    "https://www.youtube.com/watch?v=KYp5fVv2LAE": 191.0,
+    "https://www.youtube.com/watch?v=68xwpJVsfuI": 180.0
+  },
+  "target_total_duration_seconds": 480,
+  "target_duration_per_source_seconds": 60,
+  "clips_per_source": 15,
+  "clip_duration_seconds": 4,
+  "download_mode": "sections_only",
+  "drive_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+  "total_minutes": 8,
+  "async": true,
+  "persist": true
+}
