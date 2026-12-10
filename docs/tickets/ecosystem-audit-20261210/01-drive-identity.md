@@ -109,6 +109,40 @@ Casi pinnati:
 - `TestSelectDriveAssetIdentityRefusesConflictingLegacyRows`
 - `TestSelectDriveAssetIdentityEmpty`
 
+## Audit eseguito sul database live (2026-12-10, 19:58 UTC)
+
+Query read-only sul PostgreSQL del Producer, tramite il DSN del processo
+live. Nessuna scrittura.
+
+| Misura | Valore |
+| --- | --- |
+| `drive_file_id` con più di una identità SHA | **94** |
+| … con una riga canonica (`id = drive_file_id`) | **89** |
+| … senza riga canonica | **5** |
+| Asset `clip`/`video` senza `video_probe` | **6.965** |
+
+I 5 locator senza canonica:
+
+```text
+1eSzAhTgr41FEPmeRtD3r2noLZ_YhufPV  records=13 identities=13
+1RW4fgavpEVqd45FFz7K8o7aoKnyfofL_  records=3  identities=3
+1V6FC8wRmEshsjXIwZwNrmK_uAmQiQHyo  records=3  identities=3
+d58696c09884d1338cc004fd219c072197c363fa072e7b8c03fd6d299201db76  records=2 identities=2
+14XGJtS35yzt_hPZUGVDmjqNM2xWfyED3  records=2  identities=2
+```
+
+Il quarto valore è una stringa SHA-256 usata come `drive_file_id`: è un dato
+corrotto, non un locator. Va corretto prima di ogni riconciliazione.
+
+Con il deploy `1d0a19ff9` il consumer live:
+
+- sceglie la riga canonica nei 89 casi;
+- rifiuta esplicitamente i 5 senza canonica, invece di scegliere `assets[0]`.
+
+La riconciliazione dei 94 record resta da fare: per ognuno serve verificare i
+byte Drive correnti e marcare le righe legacy solo dopo il controllo delle
+referenze. La procedura è sopra.
+
 ## Audit del catalogo (read-only, da eseguire sul DB live)
 
 Verificare prima i nomi delle colonne; nel repository la proiezione canonica è

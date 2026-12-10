@@ -65,11 +65,15 @@ coordinato, non sovrascritto.
    SELECT id, drive_file_id, name
    FROM media_assets
    WHERE COALESCE(lifecycle_state,'') <> 'DELETED'
-     AND COALESCE(metadata_json->>'video_probe','') = ''
+     AND COALESCE(metadata_json,'') NOT LIKE '%"video_probe"%'
      AND media_type IN ('clip','video')
    ORDER BY created_at
    LIMIT 200;
    ```
+
+   Misura live del 2026-12-10: **6.965** righe `clip`/`video` senza
+   `video_probe`. È la dimensione del backfill selettivo, non un numero di
+   ricodifiche: il probe certifica i byte esistenti.
 
 4. **Re-index della singola riga** con il percorso canonico:
 

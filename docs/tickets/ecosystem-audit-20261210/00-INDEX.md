@@ -21,6 +21,10 @@ prova manca, il ticket dice esattamente quale comando la produce.
 | Ordinal deterministico delle scene in streaming | [02](02-streaming-scene-ordinal.md) | `go test ./internal/capabilities/scripts/workunits/`, `go test ./internal/capabilities/scripts/ -run TestSceneTextStreaming` |
 | Rifiuto delle identità Drive ambigue nel consumer | [01](01-drive-identity.md) | `go test ./internal/app/modules/script/ -run TestSelectDriveAssetIdentity` |
 | Scelta per Drive id indipendente dall'ordine SQL nel preflight stock | [01](01-drive-identity.md) | `go test ./internal/app/wiring/scriptpreflight/` |
+| Audit read-only delle identità Drive | [01](01-drive-identity.md) | 94 locator ambigui, 89 con canonica, 5 senza |
+| Deploy Producer con entrambe le linee | [08](08-live-execution-20261210.md) | `/ready` `1d0a19ff9`, dirty false, health ok |
+| Manifest BrainRust completo | [08](08-live-execution-20261210.md) | `make verify-rust-binary` PASS |
+| Test runner-level out-of-order | [02](02-streaming-scene-ordinal.md) | `TestSceneTextStreaming_OutOfOrderScenesKeepTheirStockBindings` |
 | Build delle code di codice | — | `go build ./cmd/... ./internal/... ./pkg/...` |
 
 `go build ./...` non è utilizzabile in questa checkout: `data/finalize-staging`
@@ -38,12 +42,12 @@ deploy descritto in [04](04-prewarm-delivery.md) e [07](07-release-acceptance.md
 
 | # | Attività | Stato | Dove |
 | --- | --- | --- | --- |
-| 1 | Riconciliare Drive ID, SHA e record PostgreSQL obsoleti | **codice**; audit DB da eseguire | [01](01-drive-identity.md) |
+| 1 | Riconciliare Drive ID, SHA e record PostgreSQL obsoleti | **codice + audit eseguito** (94/89/5); riconciliazione manuale | [01](01-drive-identity.md) |
 | 2 | Correggere il `bodyOrdinal` concorrente | **codice** | [02](02-streaming-scene-ordinal.md) |
 | 3 | Certificare VideoFacts e PTS durante l'ingest stock | **codice nel working tree**; backfill da eseguire | [03](03-stock-lease.md) |
 | 4 | Completare lifecycle e rinnovo lease remoto | **codice**; test d'integrazione da eseguire | [03](03-stock-lease.md) |
 | 5 | Certificare i tre fix del delivery al 95% | **codice**; replay bloccato dal deploy | [04](04-prewarm-delivery.md) |
-| 6 | Consolidare release e commit locali | **parziale**; push non autorizzato | [07](07-release-acceptance.md) |
+| 6 | Consolidare release e commit locali | **deploy `1d0a19ff9`**; `main` senza merge Codex; push non autorizzato | [08](08-live-execution-20261210.md) |
 
 ### P0 — Parallelismo distribuito
 
@@ -64,7 +68,7 @@ deploy descritto in [04](04-prewarm-delivery.md) e [07](07-release-acceptance.md
 | 14 | Consolidare il fix Drive stream relay | **codice** (`59bbdd19`, `*Session`) | [05](05-placement-renderinggen.md) |
 | 15 | Pubblicare e distribuire il notifier RenderingGen | **codice locale** (`4c52768`), non pushato | [05](05-placement-renderinggen.md) |
 | 16 | Completare il warm L2 nei percorsi generici | **codice locale** (`ce607a6`, `a0c414e`) | [05](05-placement-renderinggen.md) |
-| 17 | Pubblicare hashing Rust in-process e cache hwaccel | **codice** (`6b0409e`, `c1504f4`) | [06](06-brainrust-gpu.md) |
+| 17 | Pubblicare hashing Rust in-process e cache hwaccel | **codice + manifest verde** (`6b0409e`, `c1504f4`, `07caec1`) | [06](06-brainrust-gpu.md) |
 | 18 | Misurare seek, AAC, lane GPU e contesa | **protocollo pronto** | [06](06-brainrust-gpu.md) |
 
 ### P2 — Chiusura strutturale
