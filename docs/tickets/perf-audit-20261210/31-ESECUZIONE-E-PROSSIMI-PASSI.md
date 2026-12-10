@@ -79,12 +79,14 @@ scritto, non nascosto.
 
 ## Deploy eseguito alle 19:38 UTC
 
-- [x] **Producer**: installato `bin/pipelinegen` dal merge `f7cdd82ac`
-  (sha256 `3220388458…`, versione `worker-calendar-v1.1.0-850-gf7cdd82ac`),
-  backup `bin/pipelinegen.bak-e39122d62` (sha `4a73ea34…`). `/ready`:
-  `status=ready`, `git_commit=f7cdd82ac`, `git_dirty=false`, PID 1172288,
-  `running_jobs=0`. Rollback: rimettere il backup e `systemctl restart
-  pipelinegen`.
+- [x] **Producer**: installato `bin/pipelinegen` dal merge `d0db500d3`
+  (sha256 `67587bd0…`, versione `worker-calendar-v1.1.0-855-gd0db500d3`),
+  che unisce la mainline corretta `223e7f119` (fix ticket 33) con i fix asset
+  Codex di `f7cdd82ac`. Backup `bin/pipelinegen.bak-f7cdd82ac` (sha
+  `3220388458…`) e `bin/pipelinegen.bak-e39122d62` (sha `4a73ea34…`).
+  `/ready`: `status=ready`, `git_commit=d0db500d3`, `git_dirty=false`, PID
+  1215865, `running_jobs=0`. Rollback: rimettere il backup e `systemctl
+  restart pipelinegen`.
 - [x] **RenderingGen**: installati `renderinggen-queue`
   (`19d9d080…`) e `renderinggen` (`a0f6a2fa…`) da `a0c414e`; entrambi
   `active`, worker `ready` con GPU Vulkan e coda in ascolto su :8081.

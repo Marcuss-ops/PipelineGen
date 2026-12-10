@@ -33,9 +33,10 @@ e `TestPlanAssets` verdi.
 
 Live già applicato: `media-manifest.conf` disattivato, `chronon3d-b` con
 session reuse, embedding server con SigLIP nativo e `sentencepiece` di sistema.
-Il Producer live è il merge `f7cdd82ac` (deploy 19:36Z, PID 1172288,
-sha256 `3220388458…`): `/ready` è `ready`, `running_jobs=0`. Sono stati
-installati anche RenderingGen `a0c414e` (queue+worker) e BrainRust
+Il Producer live è il merge `d0db500d3` (deploy 19:48Z, PID 1215865,
+sha256 `67587bd0…`), che unisce la mainline `223e7f119` (fix ticket 33) ai
+fix asset Codex di `f7cdd82ac`: `/ready` è `ready`, `running_jobs=0`. Sono
+stati installati anche RenderingGen `a0c414e` (queue+worker) e BrainRust
 `pipelinegen-muscles` da `07caec1` (`fa1ac34d…`), con backup dei binari
 precedenti. Resta il manifest BrainRust vecchio (`91da1ca2…`), quindi
 `make verify-rust-binary` è rosso finché non si ricostruisce il set completo.
