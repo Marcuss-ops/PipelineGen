@@ -54,6 +54,17 @@ ricerca visiva: non è il caso di questa macchina.
 - Dopo il restart: due richieste `/embed` concorrenti devono entrambe
   rispondere e `/health` deve rispondere durante un `/embed_visual_from_images`.
 
+## Tentativo live 2026-12-10 (esito: rollback)
+
+Con `PIPELINEGEN_EMBEDDING_DEVICE=cuda` il processo carica E5 e poi esce con
+`status=1` durante il caricamento di SigLIP; `systemd` riavvia, il check a 180 s
+non vede mai `/health` verde, quindi il drop-in è stato riportato a `cpu`.
+La GPU ospita già il render (~5,6 GiB su 16 GiB): E5 + SigLIP + CLAP insieme non
+ci stanno. Il fix `asyncio.to_thread` resta valido e utile anche su CPU (elimina
+il blocco dell'event loop). Per spostare davvero i modelli servono `SKIP_SIGLIP`
+(o `SKIP_CLAP`), che toglie capacità, oppure un partizionamento per modello su
+processi/GPU diverse: è una decisione operativa, non un cambio di codice.
+
 ## Rollback
 
 Rimettere `PIPELINEGEN_EMBEDDING_DEVICE=cpu` e riavviare. Il codice

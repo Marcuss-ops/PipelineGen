@@ -12,13 +12,19 @@ install L2.
 Fix: la chiamata è dopo `os.Rename` (dove ha senso per la durabilità della
 entry). `committed = true` resta invariato. Il test storage passa.
 
-## 26.2 L2 non riscaldata dopo `PutReader`/`PutStaged` — **da fare**
+## 26.2 L2 non riscaldata dopo `PutReader`/`PutStaged` — **parziale (sidecar fatto)**
+
+`putTimingSidecar` ora usa `Client.Put` per i documenti ≤ 4 MiB (warm L2/L1) e
+`PutStagedFile` per quelli grandi (hash dallo stream + warm dal file sorgente),
+con fallback `hash-then-PutReader` se lo staging non è disponibile. Restano da
+coprire i `PutReader` generici e il `ParentFinalizer`.
 
 `storage.go:377-385` (`PutReader`) e `staging_client.go:43-49` (`PutStaged`)
 non chiamano `warmL2`. I chunk appena scritti sullo stesso worker vengono poi
 ri-scaricati da L3 in serie dal `ParentFinalizer`, con SHA-256 e fsync.
 
-Piano corretto (non “rileggere per scaldare”, che raddoppierebbe l'I/O):
+Piano per i chiamanti rimanenti (non “rileggere per scaldare”, che
+raddoppierebbe l'I/O):
 1. `PutReader` accetta un `io.Reader` già consumato: introdurre
    `PutReaderFile(ctx, hash, path)` per i chiamanti che hanno un file locale
    (es. `store_artifact.go:418`), che scrive su L3 e poi chiama `warmL2File`.

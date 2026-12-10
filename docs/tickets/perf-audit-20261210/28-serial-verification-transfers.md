@@ -15,18 +15,21 @@ interrompe le altre passate su cancellazione. Test media verdi.
 Misura attesa: ~2-2,5× sul tempo della verifica (da confermare con
 `go test -bench` o un timing sul job reale).
 
-## 28.2 `prescale_images.go` seriale — **da fare**
+## 28.2 `prescale_images.go` seriale — **parziale (decode fatto)**
+
+Le immagini uniche vengono ora decodificate/ridimensionate da 4 worker, con
+ordine di prima apparizione preservato e primo errore deterministico. Restano
+la pubblicazione seriale in `applyPrescaledImages` e il `store.Put` anche sui
+cache hit.
 
 `RenderingGen/renderinggen/internal/processor/prescale_images.go:92-124`
 ridimensiona le immagini una alla volta con `At(x,y).RGBA()` per pixel e fa
 `store.Put` sincrono (HTTP + SHA + fsync) anche sui cache hit.
 
-Piano:
-1. Raggruppare le immagini in worker (limite = CPU disponibili, non N).
-2. Usare `golang.org/x/image/draw` (o `draw.CatmullRom`) invece del loop per
-   pixel: è SIMD e già disponibile.
-3. Su cache hit, saltare `store.Put` (verificare il digest prima).
-4. Misurare `prescale_images_seconds` su un batch di 20 immagini.
+Piano residuo:
+1. Pubblicare i derivati con un pool limitato invece del ciclo seriale.
+2. Su cache hit, saltare `store.Put` dopo aver verificato il digest.
+3. Misurare `prescale_images_seconds` su un batch di 20 immagini.
 
 ## 28.3 Worker 57: doppio SHA-256 del MP4 finale — **da fare**
 
@@ -36,12 +39,18 @@ Piano: passare il digest già calcolato nel descrittore dell'artefatto e usarlo
 nel publisher; il publisher deve rifiutare un digest assente, non ricalcolarlo
 silenziosamente.
 
-## 28.4 `ffprobe` nel prefetch anche su immagini/JSON — **da fare**
+## 28.4 `ffprobe` nel prefetch anche su immagini/JSON — **parziale (documenti fatti)**
+
+`ComputeVerifiedLocalManifest` ora salta il probe per `.json`, `.txt`, `.xml`,
+`.srt`, `.vtt`, `.md`, `.csv`, `.html`, `.yaml`, `.yml`. La decisione è per
+estensione, non per MIME: un `.mp4` troncato viene sniffato come `text/plain` e
+deve continuare a essere probeato (il test esistente lo pinna). Le immagini
+restano probeate perché width/height alimentano il manifest.
 
 `publisher/manifest_verified_cache.go:51-136` lancia `ffprobe` anche su asset
-già certificati o non media. Piano: la cache verificata deve essere consultata
-**prima** del probe, e il probe va eseguito solo per MIME video/audio; per
-immagini/JSON usare i metadati del manifest.
+già certificati o non media. Piano residuo: consultare la cache verificata **prima** del probe anche sui
+media già certificati e usare le dimensioni note per le immagini, evitando
+ffprobe dove il manifest porta già width/height.
 
 ## 28.5 `mediarange.FetchWindow` a range 8 MiB sequenziali — **da fare**
 
