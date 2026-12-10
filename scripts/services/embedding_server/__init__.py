@@ -192,7 +192,12 @@ if os.environ.get("SKIP_SIGLIP", "").lower() in ("1", "true", "yes"):
 else:
     try:
         print(f"Loading SigLIP model ({VISUAL_MODEL_NAME}, {VISUAL_MODEL_DIMENSIONS}d)...")
-        siglip_model = SentenceTransformer(
+        # SentenceTransformer does not support SigLIP (it falls back to mean
+        # pooling and then reads a nonexistent config.hidden_size), so load the
+        # native dual-tower model through the small encode() adapter.
+        from scripts.services.embedding_server.siglip_encoder import SiglipEncoder
+
+        siglip_model = SiglipEncoder(
             VISUAL_MODEL_NAME, device=VISUAL_DEVICE_SELECTION.effective
         )
         VISUAL_MODEL_DEVICE = assert_model_device(
