@@ -118,6 +118,9 @@ scritto, non nascosto.
 
 ### 2. Deploy Master 51 / Worker 57 (21, 22, 23, 24)
 
+Procedura di sblocco, canary e criteri di chiusura:
+[34](34-master51-worker57-deploy-ssh.md).
+
 - [ ] `VeloxEditiingg` `f52a42b5` (include `4509c8be`) su entrambi gli host.
 - [ ] Build DataServer (`go build ./...` come minimo; usare il target di
   release del repo) e worker-agent-go (`make build`).

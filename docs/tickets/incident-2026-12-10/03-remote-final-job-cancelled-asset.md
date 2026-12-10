@@ -4,8 +4,10 @@
 **Priorità:** P1 (job editoriale in dead letter; nessun video consegnato)
 **Area:** Master 51 (`GET /api/v1/jobs/{id}`, dispatch), Worker 57
 (`asset_preparation`), Producer (`settleFinalJob`, retry)
-**Stato:** **DIAGNOSI COMPLETA**; nuovo retry `job_1796930241306232240_b41784ce`
-in corso. Fix Master/Producer da applicare.
+**Stato:** **DIAGNOSI COMPLETA; FIX BLOCCATO** dall'accesso SSH a Master 51 /
+Worker 57 (ticket [34](../perf-audit-20261210/34-master51-worker57-deploy-ssh.md)).
+Il retry `job_1796930241306232240_b41784ce` è già fallito con il secondo
+`CANCELLED`; fix Master/Producer da applicare.
 
 ## Evidenza
 
@@ -112,6 +114,13 @@ L'asset è **diverso** dal primo job e non è mai stato marcato `FAILED`:
 la cancellazione arriva mentre il worker sta ancora scaricando. Questo
 esclude un singolo asset corrotto e sposta la causa sulla sessione/lease
 del Worker 57 o su una cancellazione esplicita.
+
+## Blocco operativo
+
+Il Master 51 (`51.91.11.36`) e il Worker 57 non sono raggiungibili via SSH con
+le chiavi presenti: senza accesso non si possono leggere i log del Worker né
+deployare il fix. La procedura di sblocco, il canary e i criteri di chiusura
+sono nel ticket [34](../perf-audit-20261210/34-master51-worker57-deploy-ssh.md).
 
 ## Diagnosi
 

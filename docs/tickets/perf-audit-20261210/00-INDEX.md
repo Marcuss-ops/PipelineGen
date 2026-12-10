@@ -19,7 +19,8 @@ parte che richiede deploy esterno, verifica e rollback.
 | 28 | C11 — verifiche/trasferimenti seriali | **fatto** (`4509c8be`, `a0c414e`): ffmpeg, known SHA, immagini, range | rebuild RenderingGen/Worker |
 | 29 | C12 — pausa 60s tra longform | **fatto** (cadenza 5s; handoff esatto documentato) | restart Producer (build nuovo) |
 | 30 | SigLIP via SentenceTransformer + sentencepiece assente | **fatto** (`0b4d53353`) | **live verificato**: testo/immagine/batch 1152d |
-| 32 | BrainRust `HEAD` non compila da checkout pulito (simboli solo nel working tree) | **fatto** (`07caec1`): config/cut/encoder completati, build pulita + 171 test | installare `pipelinegen-muscles` quando i job sono fermi |
+| 32 | BrainRust `HEAD` non compila da checkout pulito (simboli solo nel working tree) | **fatto** (`07caec1`): config/cut/encoder completati, build pulita + 171 test | set completo installato e verificato |
+| 34 | Master 51 / Worker 57: deploy e canary bloccati | **aperto**: manca una credenziale SSH per `51.91.11.36` | fornire SSH; poi deploy `f52a42b5`, canary 3 artefatti, log incidente 03 |
 
 ## Esecuzione 2026-12-10 (sera)
 
@@ -47,10 +48,11 @@ ancora `DOWNLOADING` (`assets_failed=0`). Non è un asset corrotto: la
 cancellazione avviene durante `asset_preparation` sul Worker 57. Vedi
 [incidente 03](../incident-2026-12-10/03-remote-final-job-cancelled-asset.md).
 
-Restano: deploy di Master 51 / Worker 57 (SSH non disponibile), canary enforce,
-manifest BrainRust completo e misure live. Producer, RenderingGen e
-`pipelinegen-muscles` sono installati e attivi; il job Belén/Stefano resta
-aperto perché il Worker 57 cancella i remote job durante la preparazione asset
+Restano: deploy di Master 51 / Worker 57, canary enforce e misure live; il
+blocco SSH e la procedura di sblocco sono nel ticket
+[34](34-master51-worker57-deploy-ssh.md). Producer, RenderingGen e il set
+BrainRust completo sono installati e attivi; il job Belén/Stefano resta aperto
+perché il Worker 57 cancella i remote job durante la preparazione asset
 (incidente 03). Il piano dettagliato è in
 [31-ESECUZIONE-E-PROSSIMI-PASSI.md](31-ESECUZIONE-E-PROSSIMI-PASSI.md).
 
