@@ -52,11 +52,12 @@ già certificati o non media. Piano residuo: consultare la cache verificata **pr
 media già certificati e usare le dimensioni note per le immagini, evitando
 ffprobe dove il manifest porta già width/height.
 
-## 28.5 `mediarange.FetchWindow` a range 8 MiB sequenziali — **da fare**
+## 28.5 `mediarange.FetchWindow` a range 8 MiB sequenziali — **già parallelo (claim superato)**
 
-Piano: emettere i range in parallelo con un limite (es. 4) e riassemblare in
-ordine; il limite va coordinato con il pool da 64 connessioni del Worker.
-Misurare il tempo di download su un asset ≥ 64 MiB.
+Verificato il 2026-12-10: `writeSparseFile` usa `forEachSparseChunk`, che
+consuma i range con un pool bounded (`sparseFetchConcurrency`) e `WriteAt` su
+finestre disgiunte. Non serve alcuna modifica; il limite del pool resta il
+knob da misurare su un asset ≥ 64 MiB.
 
 ## Verifica
 

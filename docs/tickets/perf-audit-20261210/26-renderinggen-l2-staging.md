@@ -23,6 +23,10 @@ coprire i `PutReader` generici e il `ParentFinalizer`.
 non chiamano `warmL2`. I chunk appena scritti sullo stesso worker vengono poi
 ri-scaricati da L3 in serie dal `ParentFinalizer`, con SHA-256 e fsync.
 
+**Verificato 2026-12-10:** `ParentFinalizer.parentInputPaths` è già a 4 worker
+(`parentInputFetchConcurrency`) con ordine preservato; il claim dell'audit su
+quel punto è superato. Restano i `PutReader` generici.
+
 Piano per i chiamanti rimanenti (non “rileggere per scaldare”, che
 raddoppierebbe l'I/O):
 1. `PutReader` accetta un `io.Reader` già consumato: introdurre
