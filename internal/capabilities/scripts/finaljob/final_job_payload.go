@@ -199,6 +199,13 @@ func hasFinalJobStockBinding(binding *scriptpkg.StockBinding) bool {
 // the folder-only inference: checking only the explicit flag sent a folder-only
 // binding down the concrete-asset path, where the Master rejected it for having
 // no selected file (2026-12-06 validation run, ticket 12/03).
+// FinalJobStockPoolFolder is the exported decision the t=0 prewarm path shares
+// with the final-job builder. Two folder-selection implementations would drift
+// and warm a different folder than the one PREPARE expands.
+func FinalJobStockPoolFolder(req contract.GenerateRequest) (string, error) {
+	return finalJobStockPoolFolder(req)
+}
+
 func finalJobStockPoolFolder(req contract.GenerateRequest) (string, error) {
 	folderID := ""
 	for _, binding := range req.StockBindings {
