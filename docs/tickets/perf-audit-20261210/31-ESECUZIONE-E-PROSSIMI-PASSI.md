@@ -14,8 +14,8 @@ scritto, non nascosto.
 | Ticket | Commit | Prova |
 |---|---|---|
 | 18 embedding | `0b4d53353` | live: E5 768d su CUDA, SigLIP 1152d su CPU, endpoint visivi 200 |
-| 19 yt-dlp | già in `452ba2207` | guard `--version` con cache, gate 6 |
-| 20 freni legacy | già in `452ba2207` + systemd | pool 16, cuts 5, delivery deferred, reranker off, Chronon B session reuse live |
+| 19 yt-dlp | main (precedente) | guard `--version` con cache, gate 6 |
+| 20 freni legacy | main (precedente) + systemd | pool 16, cuts 5, delivery deferred, reranker off, Chronon B session reuse live |
 | 21 Master/Worker | `4509c8be` | enforce, prefetch 6, chunked tri-state, transport pooled |
 | 22 relay Drive | già in `HEAD` | `*Session` |
 | 23 Drive OAuth | già in `HEAD` | niente GET pubblica con OAuth |
@@ -24,14 +24,19 @@ scritto, non nascosto.
 | 26 L2/staging | `a0c414e` | `PutReaderFile`, `PutStagedFile`, finalizer 4-wide, prescale 4-wide |
 | 27 BrainRust | `6b0409e` + `c1504f4` | sha2 in-process, hwaccel in tutte le capability video |
 | 28 trasferimenti | `4509c8be` + `a0c414e` | 3 ffmpeg paralleli, known SHA, immagini header-only, range 4-wide |
-| 29 longform | già in `452ba2207` | cadenza 5 s |
+| 29 longform | main (precedente) | cadenza 5 s |
 | 30 SigLIP | `0b4d53353` | 1152d su testo/immagine/batch |
 | incidente 02 | `6f8b4b9d3` | errore con entrambe le identità + test |
 
 ## Applicato live il 2026-12-10
 
-- [x] Producer riavviato alle 17:23 UTC; `/ready` 200, build invariata
-  `452ba2207` (il binario **non** è stato ricostruito).
+- [x] Producer riavviato alle 17:23 UTC sulla build `452ba2207`.
+- [~] Alle 17:39 UTC una **sessione Codex concorrente** ha distribuito
+  `6bbb83719` dal worktree `/tmp/pipelinegen-stock-dedupe`: contiene lo stesso
+  messaggio diagnostico per l'asset in conflitto (stessi quattro campi), ma
+  **non** i nostri commit né il test. Il Producer live è quella build: non
+  sovrascriverla mentre il debug è in corso; coordinarsi prima del rebuild
+  mainline.
 - [x] `media-manifest.conf` disattivato (`*.disabled-20261210`).
 - [x] `chronon3d-b` con `CHRONON_ENCODER_SESSION_REUSE=1` e unit riavviata.
 - [x] Embedding server riavviato; `sentencepiece==0.2.3` installato nel Python
@@ -43,8 +48,12 @@ scritto, non nascosto.
 
 ### 1. Deploy Producer (18, 19, 20, 29, incidente 02)
 
-- [ ] Build isolata: `sudo scripts/build-isolated.sh` (o il target equivalente
-  del repo), poi `/ready` deve riportare `git_sha` = `6f8b4b9d3` (o successivo).
+- [ ] **Coordinare con la sessione Codex** attiva su
+  `/tmp/pipelinegen-stock-dedupe` prima di toccare il Producer live.
+- [ ] Build isolata da `main`: `sudo scripts/build-isolated.sh` (o il target
+  equivalente del repo), poi `/ready` deve riportare un `git_sha` che contiene
+  `6f8b4b9d3` e `0b4d53353` (non `6bbb83719`, che è il debug della sessione
+  concorrente).
 - [ ] Riavviare `pipelinegen.service`; verificare che `VELOX_MEDIA_MANIFEST_PATH`
   non sia più nell'ambiente.
 - [ ] Verificare `/ready`: `git_dirty=false`, `build_time` nuovo.
@@ -120,4 +129,6 @@ scritto, non nascosto.
 **Conclusione onesta:** il codice di tutti i ticket raggiungibili è in `HEAD` e
 verificato; ciò che manca è la distribuzione sui tre host remoti e le misure
 live. I due residui di correttezza (`SPLIT_PREPARE`, `-ss`) sono deliberati e
-motivati, non dimenticati.
+motivati, non dimenticati. Il Producer live non è il nostro `HEAD`: è il debug
+`6bbb83719` di una sessione Codex concorrente, quindi il rebuild mainline va
+coordinato, non sovrascritto alla cieca.

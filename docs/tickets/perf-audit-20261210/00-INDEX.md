@@ -26,9 +26,12 @@ Commit: `refactored` `6f8b4b9d3` (errore identità) + `0b4d53353` (SigLIP);
 `VeloxEditiingg` `4509c8be` + `f52a42b5`; `RenderingGen` `a0c414e`; `BrainRust` `6b0409e` +
 `c1504f4` (solo indentazione).
 
-Live già applicato: Producer riavviato (build invariata `452ba2207`),
-`media-manifest.conf` disattivato, `chronon3d-b` con session reuse, embedding
-server con SigLIP nativo e `sentencepiece` di sistema.
+Live già applicato: `media-manifest.conf` disattivato, `chronon3d-b` con
+session reuse, embedding server con SigLIP nativo e `sentencepiece` di sistema.
+Il Producer è stato riavviato alle 17:23 su `452ba2207`, ma alle 17:39 una
+sessione Codex concorrente ha distribuito `6bbb83719` (worktree
+`/tmp/pipelinegen-stock-dedupe`): stesso messaggio diagnostico, **non** i nostri
+commit. Il rebuild mainline va coordinato, non sovrascritto.
 
 Restano: rebuild/deploy del Producer e dei binari Master 51 / Worker 57 /
 RenderingGen / BrainRust, canary enforce, riparazione del job Belén/Stefano e

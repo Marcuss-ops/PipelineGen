@@ -61,9 +61,15 @@ Test: `TestPlanAssetsConflictNamesBothIdentities` in
 `final_job_compiled_plan_assets_identity_test.go` (verde con
 `go test ./internal/capabilities/scripts/finaljob/ -run TestPlanAssets`).
 
-**Importante:** il Producer live è ancora `452ba2207`; il messaggio arricchito
-non comparirà finché non viene ricostruito e riavviato il binario. Farlo
-**prima** di ritentare il job, altrimenti si ripete il ciclo alla cieca.
+**Aggiornamento 17:39 UTC — attenzione alla concorrenza.** Una sessione Codex
+concorrente ha distribuito `6bbb83719` dal worktree
+`/tmp/pipelinegen-stock-dedupe`. Quel commit contiene un messaggio
+**equivalente** (stessi quattro campi) ma non il nostro test né gli altri fix;
+non è un discendente di `6f8b4b9d3`. Quindi il messaggio dettagliato è già
+live in forma equivalente, ma il Producer **non** è la nostra build mainline.
+Prima di ritentare il job, verificare `/ready.build.git_sha` e non sovrascrivere
+il debug mentre la sessione Codex sta lavorando: coordinarsi e poi deployare
+`6f8b4b9d3` (o successivo) da `main`.
 
 ## Procedura di riparazione, passo per passo
 
@@ -152,7 +158,9 @@ problema al job successivo.
 
 Il payload è immutabile e il piano viene ricompilato al nuovo hand-off:
 
-1. Ricostruire/deployare il Producer con `6f8b4b9d3` (errore dettagliato).
+1. Quando la sessione Codex ha finito, deployare `main` con `6f8b4b9d3`
+   (errore dettagliato + test). Il live `6bbb83719` ha già un messaggio
+   equivalente, quindi si può leggere l'errore anche prima del rebuild.
 2. Ritentare lo stesso job dal meccanismo di replay usato per gli altri
    `FAILED` (nuova run, stessa correlation).
 3. Se il job è in dead letter, usare la procedura di replay già adottata per
