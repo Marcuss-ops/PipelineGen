@@ -4,7 +4,7 @@
 **Priorità:** P0 — job finale in DLQ, pipeline rotta
 **Area:** conteggio render set, `PUBLISHING_DOCUMENTS`,
 `runner_lifecycle.go`
-**Stato:** **APERTO** — job in dead letter queue
+**Stato:** **RISOLTO nel codice** (`bcf329e9a`); il job r5 resta in DLQ finché non viene riaccodato sul binario nuovo
 
 ---
 
@@ -123,7 +123,52 @@ Dopo il fix:
 - [ ] Il job r5 arriva a `SUCCEEDED` o resta in DLQ con una causa reale.
 - [ ] Nessun altro job finisce in DLQ per lo stesso codice.
 
-## 4. Rollback
+## 4. Esito implementazione (2026-12-10)
+
+Commit: `bcf329e9a` — `fix(scripts): certificare il render set per identità,
+non per ricevuta`.
+
+Il fix non si limita a deduplicare i successi: normalizza l'intero set su una
+identità (`scene_id` + `clip_id` + lingua) e applica una precedenza esplicita.
+
+- `renderunits.RenderIdentityKey` costruisce la chiave canonica dell'unità.
+- `renderunits.PruneCertifiedRenderFailures` elimina i fallimenti la cui
+  identità è coperta da un successo certificato nello stesso attempt: sono
+  ricevute residue di un tentativo precedente, non unità mancanti.
+- `renderunits.CertifyLocalizedRenderSet` restituisce i conteggi certificati
+  (`expected`, `successful`, `failed`) e la lista degli ID realmente falliti.
+- `completeRun` usa il set certificato; l'errore `INCOMPLETE_RENDER_SET` porta
+  ora `failed_ids`, così la DLQ dice quali unità mancano davvero.
+- Gli helper di calcolo vivono in `renderunits`; il facade `scripts` conserva
+  solo gli alias, per rispettare il budget LOC del package.
+
+Verifica eseguita:
+
+```bash
+go test ./internal/capabilities/scripts/ \
+  -run 'TestCertifyLocalizedRenderSet|TestRenderSetSatisfiesExpectation|TestRecomputeLocalizedRenderMetrics' \
+  -count=1
+# PASS (6 test)
+go test ./internal/capabilities/scripts/ ./internal/capabilities/assets/texttracks/ -count=1
+# ok scripts 62.2s; ok texttracks 0.8s
+go build ./...
+# exit 0
+go run ./cmd/archcheck
+# 0 errori, 0 hard gate; restano 11 warning max-lines già noti
+```
+
+Criteri verificati nel repository:
+
+- [x] Il conteggio usa identità uniche, non righe di ricevuta.
+- [x] Il test 67 successi + 4 fallimenti stale passa.
+- [x] Il test 66 successi + 1 fallimento reale (anche duplicato) fallisce.
+- [ ] I 4 falliti del run r5 classificati come stale/duplicati sul DB live:
+  non eseguito; il fix è indipendente dalla loro classificazione perché pota
+  ogni fallimento coperto da un successo certificato.
+- [ ] Il job r5 arriva a `SUCCEEDED`: richiede deploy del binario nuovo e
+  riaccodamento dalla DLQ.
+
+## 5. Rollback
 
 Il fix è nel conteggio, non nel bitstream. Se il nuovo gate è troppo
 permissivo, ripristinare il vecchio conteggio e tenere il job in DLQ finché

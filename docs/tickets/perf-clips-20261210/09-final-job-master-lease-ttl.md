@@ -4,7 +4,7 @@
 **Priorità:** **P0** — blocca il deploy del binario e i test di accettazione 3–5
 **Area:** `internal/platform/remotejob/client.go`,
 `internal/capabilities/scripts/runner_retry.go`, lease di preparazione sul Master
-**Stato:** **APERTO — BLOCCATO** sul lease del Master
+**Stato:** **BLOCCATO** — la correzione vive nel Master (`VeloxEditiingg/DataServer`) e richiede rebuild/deploy del Master; vedi anche il ticket 13
 
 ---
 
@@ -176,6 +176,40 @@ curl -sS "$MASTER/api/v1/jobs/<new-id>" | jq '{
 - [ ] Il job locale arriva a `SUCCEEDED`; il job remoto è `SUCCEEDED`.
 - [ ] Il deploy del candidato `42fa109a…` può avvenire con zero job RUNNING.
 - [ ] I test 3–5 della suite di accettazione possono girare sul binario nuovo.
+
+## 4-bis. Aggiornamento tecnico (2026-12-10)
+
+L'analisi sul codice del Master chiarisce che il TTL scaduto **non è** quello
+dei runtime asset. Sono due clock distinti:
+
+| Clock | Costante | Dove | Effetto |
+|---|---|---|---|
+| Preparazione runtime asset | `DefaultRuntimeAssetsPrepareTTL = 45m` | `DataServer/internal/taskgraph/lifecycle.go` | fallisce i job con `runtime_assets_pending` mai finalizzati |
+| Lease del task | `defaultTaskLeaseTTL = 30m` | `DataServer/internal/store/sqlite_task_lease_claim.go` | scrive `LEASE_EXPIRED` / `master-side lease TTL exceeded` in `sqlite_task_lease_expire.go` |
+
+Il messaggio osservato (`master-side lease TTL exceeded`) è prodotto solo dal
+secondo clock: `ExpireTaskLeaseAtomic` chiude l'attempt con
+`error_code=LEASE_EXPIRED`. Quindi il job è arrivato a FINALIZE quando il task
+era già `LEASED`/`RUNNING` da oltre 30 minuti, oppure il worker che lo teneva
+non ha rinnovato la lease gRPC (`TaskLeaseRenewal`) in tempo.
+
+Il fix del TTL a 45 minuti è già in `origin/main` del Master (commit
+`bfa794c5`, `fix(taskgraph): allow long worker preparation graphs`), ma vale
+solo per i runtime asset: **non estende la lease del task**. Il live Master non
+esegue su questo host e non è stato interrogato; non è quindi possibile
+distinguere ancora tra:
+
+1. task lease scaduta mentre il worker era vivo ma non rinnovava;
+2. task lease scaduta perché il task era stato reclamato e lasciato in attesa
+   degli asset runtime;
+3. orologio/DB del Master con `lease_expires_at` già scaduto al momento del
+   claim.
+
+Sul producer non esiste alcun `Touch`/`Renew` remoto: `remotejob.Client`
+espone solo `PrepareJob`, `Finalize`, `Poll`, `Attach`, `Cancel`. Un `Cancel`
+automatico su `StaleJobError` non è sicuro: potrebbe correre contro un worker
+Master ancora attivo. Il ticket 13 contiene la procedura completa per il
+renew e per la diagnosi dei tre casi.
 
 ## 5. Impatto sul deploy
 

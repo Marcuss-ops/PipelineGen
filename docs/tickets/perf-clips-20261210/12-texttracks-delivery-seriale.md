@@ -4,7 +4,7 @@
 **Priorità:** **P0** — il tail di delivery è >10 min contro il target di 25 s
 **Area:** `texttracks.materialize`, `backfill_subtitles_delivery`,
 `drive/publisher`, post-delivery
-**Stato:** **APERTO** — job E2E fermo al 95%
+**Stato:** **RISOLTO nel codice** (`52320b2ac`); misura E2E da rifare sul binario nuovo
 
 ---
 
@@ -126,7 +126,44 @@ Job `job_1796903512702012512_0d8e35b3`: 18 clip nuove su `xqUHX9QWUeI`
   occupata dal job `890dc7de`. Non è un difetto nuovo, è la stessa corsia
   seriale; il datapoint serve a dimensionare il fix del passo 2.
 
-## 4. Rollback
+## 4. Esito implementazione (2026-12-10)
+
+Commit: `52320b2ac` — `perf(texttracks): materializzare il batch con un pool
+di quattro worker`.
+
+`handleBatch` in `internal/capabilities/assets/texttracks/jobs.go` non percorre
+più gli asset in sequenza:
+
+- `materializeBatchWorkers = 4`, eseguito con `concurrent.ParallelMap`;
+- i risultati restano nell'ordine del payload, quindi il report del job è
+  deterministico;
+- il fallimento di un asset non annulla gli altri: il job raccoglie tutti gli
+  errori e fallisce alla fine, così il retry è idempotente per asset;
+- un panic dentro un item viene convertito in errore dell'item (niente
+  goroutine che muore e lascia il batch a metà);
+- il progress iniziale viene emesso prima del fan-out.
+
+Verifica eseguita:
+
+```bash
+go test ./internal/capabilities/assets/texttracks/ -count=1
+# ok (incluso TestMaterializeJobHandler_BatchRunsItemsConcurrently,
+#     barriera sul traduttore: peak >= 2)
+go build ./...
+# exit 0
+```
+
+Criteri verificati nel repository:
+
+- [x] Il batch processa più asset contemporaneamente (test di concorrenza).
+- [x] Ordine dei risultati e isolamento del fallimento per item.
+- [x] Un panic per item non aborta il processo.
+- [ ] Job E2E `890dc7de`/equivalente su binario nuovo: `SUCCEEDED`.
+- [ ] `Post/Delivery ≤ 25 s` misurato live: richiede deploy e un job reale.
+- [ ] `delivery.drive.failed=0`, `delivery.index.failed=0`,
+  `delivery.terminal=true` sul job nuovo.
+
+## 5. Rollback
 
 Il fix è nel scheduling dei sidecar, non nel bitstream. Un flag
 `VELOX_TEXTRACKS_DELIVERY_PARALLEL=0` può riportare al ciclo seriale; il job
