@@ -71,10 +71,10 @@
     },
     {
       			"path": "internal/platform/postgres/media",
-			"max_loc": 13719,
+			"max_loc": 13728,
 			"owner": "postgres media SSOT",
 			"deadline": "2027-03-31",
-			"note": "2026-12-10 re-ratchet to the measured 13,719 production LOC after the perf-extraction wave landed aggregate-ordered outbox lanes (outbox_worker.go) and the batch-claim predicate (outbox_lease.go). This is a registered ratchet, not an exemption: owner and deadline are unchanged and further growth still hard-fails."
+			"note": "2026-12-10 re-ratchet to the measured 13,728 production LOC: the deferred Drive delivery key now hashes the full delivery intent (clip_drive_delivery.go, +9), so identical bytes re-extracted into a different folder get a fresh obligation instead of being suppressed by the old completed event. This is a registered ratchet, not an exemption: owner and deadline are unchanged and further growth still hard-fails."
     },
     {
       "path": "internal/capabilities/scripts/vidrush",

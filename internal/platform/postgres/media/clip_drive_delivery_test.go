@@ -1,23 +1,36 @@
 package media
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
-// TestBuildClipDriveDeliveryEventKey_ContentScoped pins the identity of the
-// deferred delivery obligation: the same clip+bytes collapse into ONE event
-// (no competing uploads on retry), while a re-extract with different bytes is
-// a fresh delivery that must replace the archived object.
-func TestBuildClipDriveDeliveryEventKey_ContentScoped(t *testing.T) {
-	base := BuildClipDriveDeliveryEventKey("yt_x_0_30_v1", "abc")
-	if base != "youtube-drive:yt_x_0_30_v1:abc:v1" {
+// TestBuildClipDriveDeliveryEventKey_ContentAndDestinationScoped pins the
+// identity of the deferred delivery obligation: the same clip+bytes+intent
+// collapse into ONE event (no competing uploads on retry), while a re-extract
+// with different bytes OR a different destination is a fresh delivery.
+//
+// The live 2026-12-10 failure: identical bytes re-extracted into a different
+// folder reused the completed content-only key, the outbox suppressed the new
+// intent, and the asset stayed without a drive_file_id until the barrier timed
+// out.
+func TestBuildClipDriveDeliveryEventKey_ContentAndDestinationScoped(t *testing.T) {
+	const payload = `{"folder_id":"folder-a","filename":"clip.mp4"}`
+	base := BuildClipDriveDeliveryEventKey("yt_x_0_30_v1", "abc", payload)
+	if !strings.HasPrefix(base, "youtube-drive:yt_x_0_30_v1:abc:") || !strings.HasSuffix(base, ":v1") {
 		t.Fatalf("key = %q", base)
 	}
-	if again := BuildClipDriveDeliveryEventKey("yt_x_0_30_v1", "abc"); again != base {
+	if again := BuildClipDriveDeliveryEventKey("yt_x_0_30_v1", "abc", payload); again != base {
 		t.Fatalf("key is not stable: %q vs %q", base, again)
 	}
-	if other := BuildClipDriveDeliveryEventKey("yt_x_0_30_v1", "def"); other == base {
+	if other := BuildClipDriveDeliveryEventKey("yt_x_0_30_v1", "def", payload); other == base {
 		t.Fatal("a different content hash must produce a different delivery key")
 	}
-	if got := BuildClipDriveDeliveryEventKey("yt_x_0_30_v1", ""); got != "youtube-drive:yt_x_0_30_v1:nocontent:v1" {
-		t.Fatalf("empty hash key = %q", got)
+	if other := BuildClipDriveDeliveryEventKey("yt_x_0_30_v1", "abc", `{"folder_id":"folder-b"}`); other == base {
+		t.Fatal("a different destination must produce a different delivery key")
+	}
+	empty := BuildClipDriveDeliveryEventKey("yt_x_0_30_v1", "", "")
+	if !strings.HasSuffix(empty, ":nocontent:nopayload:v1") {
+		t.Fatalf("empty key = %q", empty)
 	}
 }

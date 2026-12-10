@@ -1,20 +1,29 @@
 package media
 
-import "fmt"
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
+)
 
 // BuildClipDriveDeliveryEventKey returns the canonical idempotency key for a
 // deferred clip Drive delivery:
 //
-//	youtube-drive:<clipID>:<contentHash>:v1
+//	youtube-drive:<clipID>:<contentHash>:<deliveryHash>:v1
 //
-// Content-scoped on purpose. A retry of the same clip+bytes collapses through
-// the outbox conflict arbiter (one delivery obligation, never two competing
-// uploads), while a re-extract that produces DIFFERENT bytes is a fresh
-// delivery: the old artifact on Drive must be replaced, not silently kept
-// because an earlier event already carried this clip id.
-func BuildClipDriveDeliveryEventKey(clipID, contentHash string) string {
+// The delivery hash covers the full intent (destination folder, filename,
+// sidecar), not just the clip bytes. A retry of the same work still collapses
+// through the outbox conflict arbiter, while a re-extract of identical bytes
+// into a DIFFERENT folder is a fresh obligation: the earlier completed event
+// must not suppress the upload and leave the asset without a drive_file_id.
+func BuildClipDriveDeliveryEventKey(clipID, contentHash, deliveryPayload string) string {
 	if contentHash == "" {
 		contentHash = "nocontent"
 	}
-	return fmt.Sprintf("youtube-drive:%s:%s:v1", clipID, contentHash)
+	deliveryHash := "nopayload"
+	if deliveryPayload != "" {
+		sum := sha256.Sum256([]byte(deliveryPayload))
+		deliveryHash = hex.EncodeToString(sum[:8])
+	}
+	return fmt.Sprintf("youtube-drive:%s:%s:%s:v1", clipID, contentHash, deliveryHash)
 }

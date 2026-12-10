@@ -181,7 +181,7 @@ func (c *PostgresMediaCommitter) CommitClipTextAndIndexEvent(
 			AggregateID:   cmd.Clip.ID,
 			AggregateType: "media_asset",
 			PayloadJSON:   cmd.DriveDeliveryJSON,
-			EventKey:      BuildClipDriveDeliveryEventKey(cmd.Clip.ID, cmd.Clip.ContentSHA256),
+			EventKey:      BuildClipDriveDeliveryEventKey(cmd.Clip.ID, cmd.Clip.ContentSHA256, cmd.DriveDeliveryJSON),
 		})
 	}
 
