@@ -59,6 +59,22 @@ const DefaultYouTubeSectionFormatSelectors = "bv*[height<=1080][vcodec^=avc1][ex
 // literal.
 const canonicalYouTubePlayerClient = "android_creator"
 
+// autoYouTubePlayerClient is the opt-out sentinel: emit no player_client
+// extractor arg and let yt-dlp pick its default client set. Some videos expose
+// no downloadable formats to every forced client (observed 2026-12-10 on
+// 4C6p1AY95yg: android_creator/ios/web_creator/tv all returned "Requested
+// format is not available", while the automatic selection returned 299+140).
+const autoYouTubePlayerClient = "default"
+
+func isAutoYouTubePlayerClient(client string) bool {
+	switch strings.ToLower(strings.TrimSpace(client)) {
+	case "", autoYouTubePlayerClient, "auto":
+		return true
+	default:
+		return false
+	}
+}
+
 // defaultYouTubePlayerClientFallback is the fallback order used when the
 // config list is empty (deterministic default for manually-assembled
 // configs that skip the loader). The primary client still runs first.
@@ -68,10 +84,11 @@ var defaultYouTubePlayerClientFallback = []string{"web_creator", "tv"}
 // owns the resolved binary path plus the cookie and JS-runtime locations;
 // callers append their operation-specific flags to BaseArgs or FormatArgs.
 type CommandBuilder struct {
-	Path               string
-	cookiesPath        string
-	jsRuntimePath      string
-	ytPlayerClientList []string
+	Path                  string
+	cookiesPath           string
+	jsRuntimePath         string
+	ytPlayerClientPrimary string
+	ytPlayerClientList    []string
 }
 
 // NewCommandBuilder reads yt-dlp configuration from cfg.External.
@@ -94,11 +111,16 @@ func NewCommandBuilder(cfg *config.Config) *CommandBuilder {
 	if jsRuntimePath == "" {
 		jsRuntimePath = "node"
 	}
+	primaryClient := strings.TrimSpace(cfg.External.YoutubePlayerClientPrimary)
+	if primaryClient == "" {
+		primaryClient = canonicalYouTubePlayerClient
+	}
 	return &CommandBuilder{
-		Path:               cfg.External.ResolvedYtdlpPath(),
-		cookiesPath:        cookiesPath,
-		jsRuntimePath:      jsRuntimePath,
-		ytPlayerClientList: normalizeClientList(cfg.External.YoutubePlayerClientFallback),
+		Path:                  cfg.External.ResolvedYtdlpPath(),
+		cookiesPath:           cookiesPath,
+		jsRuntimePath:         jsRuntimePath,
+		ytPlayerClientPrimary: primaryClient,
+		ytPlayerClientList:    normalizeClientList(cfg.External.YoutubePlayerClientFallback),
 	}
 }
 
@@ -117,8 +139,12 @@ func normalizeClientList(in []string) []string {
 	return out
 }
 
-// PrimaryYouTubePlayerClient returns the canonical first-try player client.
+// PrimaryYouTubePlayerClient returns the configured first-try player client.
+// "default" means "let yt-dlp choose" (no extractor override).
 func (b *CommandBuilder) PrimaryYouTubePlayerClient() string {
+	if b != nil && strings.TrimSpace(b.ytPlayerClientPrimary) != "" {
+		return b.ytPlayerClientPrimary
+	}
 	return canonicalYouTubePlayerClient
 }
 
@@ -185,9 +211,12 @@ func (b *CommandBuilder) BaseArgsForClient(url string, useCookies bool, playerCl
 			playerClient = canonicalYouTubePlayerClient
 		}
 		// The downloader selects one client for each attempt. The primary
-		// android_creator attempt and configured web_creator/tv fallbacks
-		// are all routed through this single extractor-args pair.
-		args = append(args, "--extractor-args", "youtube:player_client="+playerClient)
+		// attempt and configured fallbacks are all routed through this single
+		// extractor-args pair — except the auto sentinel, which must emit no
+		// override at all so yt-dlp can choose a client that exposes formats.
+		if !isAutoYouTubePlayerClient(playerClient) {
+			args = append(args, "--extractor-args", "youtube:player_client="+playerClient)
+		}
 	}
 
 	return args

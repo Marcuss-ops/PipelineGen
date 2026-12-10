@@ -16,6 +16,7 @@ import (
 	"regexp"
 	"slices"
 	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
@@ -345,6 +346,37 @@ func TestCommandBuilder_FallbackYouTubePlayerClients(t *testing.T) {
 		}
 		if slices.Contains(b.FallbackYouTubePlayerClients(), "--MUTATION-MARKER") {
 			t.Fatalf("fallback mutation leaked into the builder")
+		}
+	})
+}
+
+// TestCommandBuilder_PrimaryPlayerClientAuto pins the auto sentinel: when the
+// configured primary is "default" the builder must omit the player_client
+// extractor arg entirely (some videos expose formats only to yt-dlp's own
+// client selection), while the historical default keeps forcing
+// android_creator.
+func TestCommandBuilder_PrimaryPlayerClientAuto(t *testing.T) {
+	t.Run("default config keeps android_creator", func(t *testing.T) {
+		b := NewCommandBuilder(&config.Config{})
+		if got := b.PrimaryYouTubePlayerClient(); got != "android_creator" {
+			t.Fatalf("primary = %q, want android_creator", got)
+		}
+		args := b.BaseArgs("https://www.youtube.com/watch?v=x", true)
+		if !slices.Contains(args, "youtube:player_client=android_creator") {
+			t.Fatalf("android_creator extractor arg missing: %v", args)
+		}
+	})
+
+	t.Run("auto primary omits extractor args", func(t *testing.T) {
+		cfg := &config.Config{External: config.ExternalConfig{YoutubePlayerClientPrimary: "default"}}
+		b := NewCommandBuilder(cfg)
+		if got := b.PrimaryYouTubePlayerClient(); got != "default" {
+			t.Fatalf("primary = %q, want default", got)
+		}
+		for _, arg := range b.BaseArgsForClient("https://www.youtube.com/watch?v=x", true, b.PrimaryYouTubePlayerClient()) {
+			if strings.HasPrefix(arg, "youtube:player_client=") {
+				t.Fatalf("auto primary must not force a player client: %v", arg)
+			}
 		}
 	})
 }

@@ -40,11 +40,16 @@ type ExternalConfig struct {
 	OllamaWarmTimeoutSeconds    int      `yaml:"ollama_warm_timeout_seconds" env:"VELOX_OLLAMA_WARM_TIMEOUT" default:"600"`
 	YtdlpPath                   string   `yaml:"ytdlp_path" env:"YTDLP_PATH" default:"yt-dlp"`
 	YoutubePlayerClientFallback []string `yaml:"youtube_player_client_fallback" env:"VELOX_YOUTUBE_PLAYER_CLIENT_FALLBACK" default:"[]"`
-	YoutubeMinSleepSeconds      int      `yaml:"youtube_min_sleep_seconds" env:"YTDLP_MIN_SLEEP_SECONDS" default:"2"`
-	YoutubeMaxSleepSeconds      int      `yaml:"youtube_max_sleep_seconds" env:"YTDLP_MAX_SLEEP_SECONDS" default:"5"`
-	YoutubeGlobalConcurrency    int      `yaml:"youtube_global_concurrency" env:"VELOX_YOUTUBE_GLOBAL_YTDLP_CONCURRENCY" default:"3"`
-	Youtube429CooldownSeconds   int      `yaml:"youtube_429_cooldown_seconds" env:"VELOX_YOUTUBE_429_COOLDOWN_SECONDS" default:"60"`
-	FfmpegPath                  string   `yaml:"ffmpeg_path" env:"FFMPEG_PATH" default:"ffmpeg"`
+	// YoutubePlayerClientPrimary is the first yt-dlp player client tried.
+	// "default" lets yt-dlp choose (no --extractor-args override): some videos
+	// expose no formats to the forced android_creator/web clients, and the
+	// only way to download them is the automatic client selection.
+	YoutubePlayerClientPrimary string `yaml:"youtube_player_client_primary" env:"VELOX_YOUTUBE_PLAYER_CLIENT_PRIMARY" default:"android_creator"`
+	YoutubeMinSleepSeconds     int    `yaml:"youtube_min_sleep_seconds" env:"YTDLP_MIN_SLEEP_SECONDS" default:"2"`
+	YoutubeMaxSleepSeconds     int    `yaml:"youtube_max_sleep_seconds" env:"YTDLP_MAX_SLEEP_SECONDS" default:"5"`
+	YoutubeGlobalConcurrency   int    `yaml:"youtube_global_concurrency" env:"VELOX_YOUTUBE_GLOBAL_YTDLP_CONCURRENCY" default:"3"`
+	Youtube429CooldownSeconds  int    `yaml:"youtube_429_cooldown_seconds" env:"VELOX_YOUTUBE_429_COOLDOWN_SECONDS" default:"60"`
+	FfmpegPath                 string `yaml:"ffmpeg_path" env:"FFMPEG_PATH" default:"ffmpeg"`
 	// FFprobePath is the probe that must come from the same build as
 	// FFmpegPath. Empty derives the sibling of FFmpegPath.
 	FFprobePath       string `yaml:"ffprobe_path" env:"FFPROBE_PATH" default:""`
