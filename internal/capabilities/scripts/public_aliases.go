@@ -689,11 +689,15 @@ var (
 	// state: the sentinel, the preflight, the exact-set gate and the fan-out
 	// dedupe live in renderunits. The historical names stay here so no call
 	// site or test moved.
-	ErrLocalizedRendererNotWired  = renderunits.ErrRendererNotWired
-	localizedRenderRequested      = renderunits.LocalizedRenderRequested
-	recordRenderExpectations      = renderunits.RecordExpectations
-	renderSetSatisfiesExpectation = renderunits.RenderSetSatisfiesExpectation
-	dedupeLocalizedRenders        = renderunits.DedupeLocalizedRenders
+	ErrLocalizedRendererNotWired    = renderunits.ErrRendererNotWired
+	localizedRenderRequested        = renderunits.LocalizedRenderRequested
+	recordRenderExpectations        = renderunits.RecordExpectations
+	renderSetSatisfiesExpectation   = renderunits.RenderSetSatisfiesExpectation
+	dedupeLocalizedRenders          = renderunits.DedupeLocalizedRenders
+	pruneCertifiedRenderFailures    = renderunits.PruneCertifiedRenderFailures
+	certifyLocalizedRenderSet       = renderunits.CertifyLocalizedRenderSet
+	renderFailureIDs                = renderunits.RenderFailureIDs
+	recomputeLocalizedRenderMetrics = renderunits.RecomputeLocalizedRenderMetrics
 )
 
 // runstate_aliases.go — facade for the durable run aggregate.

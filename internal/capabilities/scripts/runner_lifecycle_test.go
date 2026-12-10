@@ -28,6 +28,7 @@ package scriptgeneration
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 
@@ -58,6 +59,85 @@ func TestRenderSetSatisfiesExpectation(t *testing.T) {
 				t.Fatalf("renderSetSatisfiesExpectation(%d, %d, %d) = %t, want %t", tt.expected, tt.successful, tt.failed, got, tt.want)
 			}
 		})
+	}
+}
+
+// TestCertifyLocalizedRenderSetPrunesStaleFailures pins the r5 regression:
+// 67 certified renders plus 4 failure receipts from an earlier attempt were
+// counted as 67 successful + 4 failed, and the exact render-set gate rejected
+// a run that had delivered every expected unit.
+func TestCertifyLocalizedRenderSetPrunesStaleFailures(t *testing.T) {
+	const expected = 67
+	renders := make([]LocalizedRenderResult, 0, expected)
+	for i := 0; i < expected; i++ {
+		renders = append(renders, LocalizedRenderResult{
+			SceneID:  fmt.Sprintf("scene-%02d", i),
+			Language: "it",
+			ClipID:   "clip",
+		})
+	}
+	failures := make([]LocalizedRenderFailure, 0, 4)
+	for i := 0; i < 4; i++ {
+		failures = append(failures, LocalizedRenderFailure{
+			SceneID:   renders[i].SceneID,
+			Language:  renders[i].Language,
+			ClipID:    renders[i].ClipID,
+			ErrorCode: "RENDER_FAILED",
+			Error:     "stale attempt before the successful retry",
+		})
+	}
+	result := &GenerateResult{
+		ExpectedRenderCount:     expected,
+		LocalizedRenders:        renders,
+		LocalizedRenderFailures: failures,
+		RenderMetrics:           &RenderMetrics{},
+	}
+
+	actual, failed := certifyLocalizedRenderSet(result)
+	if actual != expected || failed != 0 {
+		t.Fatalf("certified set = %d successful / %d failed, want %d / 0", actual, failed, expected)
+	}
+	if len(result.LocalizedRenderFailures) != 0 {
+		t.Fatalf("stale failures survived certification: %+v", result.LocalizedRenderFailures)
+	}
+	if !renderSetSatisfiesExpectation(expected, actual, failed) {
+		t.Fatal("a fully certified run with stale failure receipts must pass the exact render-set gate")
+	}
+}
+
+// TestCertifyLocalizedRenderSetKeepsRealFailure is the negative half: a unit
+// that was never certified remains a failure, is counted once even if the
+// checkpoint carries duplicate receipts, and still fails the gate.
+func TestCertifyLocalizedRenderSetKeepsRealFailure(t *testing.T) {
+	const expected = 67
+	renders := make([]LocalizedRenderResult, 0, expected-1)
+	for i := 0; i < expected-1; i++ {
+		renders = append(renders, LocalizedRenderResult{
+			SceneID:  fmt.Sprintf("scene-%02d", i),
+			Language: "it",
+			ClipID:   "clip",
+		})
+	}
+	missing := LocalizedRenderFailure{
+		SceneID:   fmt.Sprintf("scene-%02d", expected-1),
+		Language:  "it",
+		ClipID:    "clip",
+		ErrorCode: "RENDER_FAILED",
+		Error:     "chronon rejected the scene",
+	}
+	result := &GenerateResult{
+		ExpectedRenderCount:     expected,
+		LocalizedRenders:        renders,
+		LocalizedRenderFailures: []LocalizedRenderFailure{missing, missing},
+		RenderMetrics:           &RenderMetrics{},
+	}
+
+	actual, failed := certifyLocalizedRenderSet(result)
+	if actual != expected-1 || failed != 1 {
+		t.Fatalf("certified set = %d successful / %d failed, want %d / 1", actual, failed, expected-1)
+	}
+	if renderSetSatisfiesExpectation(expected, actual, failed) {
+		t.Fatal("a run missing one real render must not pass the exact render-set gate")
 	}
 }
 

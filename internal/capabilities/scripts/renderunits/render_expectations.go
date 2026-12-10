@@ -2,6 +2,9 @@ package renderunits
 
 import (
 	"errors"
+	"fmt"
+	"strings"
+	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -51,6 +54,15 @@ func RenderSetSatisfiesExpectation(expected, successful, failed int) bool {
 	return successful == expected && failed == 0
 }
 
+// RenderIdentityKey is the artifact identity of one localized render unit:
+// language, scene and clip. It is distinct from RenderUnitKey, which names a
+// stage observation (scene/clip) because the observation carries the language
+// in its own field. A fixed intro/outro can fan out several source clips under
+// the same scene and language, so the clip id is part of this identity.
+func RenderIdentityKey(sceneID string, language contract.Language, clipID string) string {
+	return string(language) + "\x00" + sceneID + "\x00" + clipID
+}
+
 // DedupeLocalizedRenders keeps the newest receipt per render-unit identity
 // (language, scene, clip) while preserving first-seen ordering, which is also
 // the order used to assemble the final timeline.
@@ -61,7 +73,7 @@ func DedupeLocalizedRenders(renders []contract.LocalizedRenderResult) []contract
 	unique := make([]contract.LocalizedRenderResult, 0, len(renders))
 	indices := make(map[string]int, len(renders))
 	for _, rendered := range renders {
-		key := string(rendered.Language) + "\x00" + rendered.SceneID + "\x00" + rendered.ClipID
+		key := RenderIdentityKey(rendered.SceneID, rendered.Language, rendered.ClipID)
 		if index, ok := indices[key]; ok {
 			unique[index] = rendered
 			continue
@@ -70,4 +82,111 @@ func DedupeLocalizedRenders(renders []contract.LocalizedRenderResult) []contract
 		unique = append(unique, rendered)
 	}
 	return unique
+}
+
+// PruneCertifiedRenderFailures removes the failure receipts whose render unit
+// is already certified by a successful receipt, then collapses the remaining
+// failures to one entry per identity (last receipt wins).
+//
+// A resumed attempt appends failures from the attempt that failed; when a
+// later attempt certifies the same unit, the old failure is stale evidence,
+// not a missing render. Counting it made runs report
+// "expected=67 successful=67 failed=4" and fail the exact render-set gate.
+func PruneCertifiedRenderFailures(renders []contract.LocalizedRenderResult, failures []contract.LocalizedRenderFailure) []contract.LocalizedRenderFailure {
+	if len(failures) == 0 {
+		return failures
+	}
+	certified := make(map[string]struct{}, len(renders))
+	for _, rendered := range renders {
+		certified[RenderIdentityKey(rendered.SceneID, rendered.Language, rendered.ClipID)] = struct{}{}
+	}
+	pruned := make([]contract.LocalizedRenderFailure, 0, len(failures))
+	indices := make(map[string]int, len(failures))
+	for _, failure := range failures {
+		key := RenderIdentityKey(failure.SceneID, failure.Language, failure.ClipID)
+		if _, ok := certified[key]; ok {
+			continue
+		}
+		if index, ok := indices[key]; ok {
+			pruned[index] = failure
+			continue
+		}
+		indices[key] = len(pruned)
+		pruned = append(pruned, failure)
+	}
+	return pruned
+}
+
+// CertifyLocalizedRenderSet normalizes the receipt set and returns the counts
+// the exact render-set gate must use. It is the SINGLE owner of that
+// normalization: a success and a stale failure for the same unit cannot both
+// survive, or every resumed attempt would report failed>0 after certifying the
+// full matrix.
+func CertifyLocalizedRenderSet(result *contract.GenerateResult) (int, int) {
+	if result == nil {
+		return 0, 0
+	}
+	result.LocalizedRenders = DedupeLocalizedRenders(result.LocalizedRenders)
+	result.LocalizedRenderFailures = PruneCertifiedRenderFailures(result.LocalizedRenders, result.LocalizedRenderFailures)
+	RecomputeLocalizedRenderMetrics(result)
+	return len(result.LocalizedRenders), len(result.LocalizedRenderFailures)
+}
+
+// RenderFailureIDs formats the surviving failure identities for the
+// INCOMPLETE_RENDER_SET diagnostic. Counting alone cannot distinguish a real
+// missing unit from a stale receipt; the ids make the next investigation
+// concrete. The list is capped so a pathological run cannot flood the error.
+func RenderFailureIDs(failures []contract.LocalizedRenderFailure) string {
+	if len(failures) == 0 {
+		return "none"
+	}
+	const limit = 10
+	parts := make([]string, 0, limit)
+	for i, failure := range failures {
+		if i >= limit {
+			parts = append(parts, fmt.Sprintf("... (%d more)", len(failures)-limit))
+			break
+		}
+		parts = append(parts, fmt.Sprintf("%s/%s/%s", failure.SceneID, failure.Language, failure.ClipID))
+	}
+	return strings.Join(parts, ",")
+}
+
+// RecomputeLocalizedRenderMetrics rebuilds the fan-out summary from the
+// CERTIFIED set. Deduplication (resumed attempts, retried scenes) collapses
+// LocalizedRenders to one receipt per (scene, clip, language) but the running
+// accumulators kept every receipt the attempt produced, so the reported
+// work_ms/wall_ms described renders that are not in the artifact set at all
+// (2026-11-16 Obama runs: 35 cache-hit clips reported work_ms=1.351.641 and
+// wall_ms=175.821 against 0,62 s of real spans). Recomputing at the single
+// completion point makes the numbers describe the delivered clips.
+func RecomputeLocalizedRenderMetrics(result *contract.GenerateResult) {
+	if result == nil || result.RenderMetrics == nil {
+		return
+	}
+	var work, queueWait int64
+	var first, last time.Time
+	for _, rendered := range result.LocalizedRenders {
+		if rendered.WallMS > 0 {
+			work += rendered.WallMS
+		}
+		if rendered.QueueWaitMS > 0 {
+			queueWait += rendered.QueueWaitMS
+		}
+		if !rendered.StartedAt.IsZero() && (first.IsZero() || rendered.StartedAt.Before(first)) {
+			first = rendered.StartedAt
+		}
+		if !rendered.FinishedAt.IsZero() && rendered.FinishedAt.After(last) {
+			last = rendered.FinishedAt
+		}
+	}
+	result.RenderMetrics.WorkMS = work
+	result.RenderMetrics.QueueWaitMS = queueWait
+	result.RenderFirstStartedAt = first
+	result.RenderLastFinishedAt = last
+	if !first.IsZero() && !last.IsZero() {
+		result.RenderMetrics.WallMS = last.Sub(first).Milliseconds()
+		return
+	}
+	result.RenderMetrics.WallMS = 0
 }

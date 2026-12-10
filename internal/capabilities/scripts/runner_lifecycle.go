@@ -379,14 +379,10 @@ func (r *Runner) failRunWithRetry(ctx context.Context, runID string, failedStage
 func (r *Runner) completeRun(ctx context.Context, runID string, result *contract.GenerateResult) error {
 	if result != nil && result.ExpectedRenderCount > 0 {
 		// A resumed durable attempt may load a checkpoint containing render
-		// receipts written before an earlier attempt failed. Collapse those
-		// receipts to the artifact identity used by the final job (scene, clip,
-		// language) before enforcing the expected render matrix.
-		result.LocalizedRenders = dedupeLocalizedRenders(result.LocalizedRenders)
-		// The running accumulators still describe the pre-dedupe receipts, so
-		// the summary is rebuilt from the certified set before it is reported.
-		recomputeLocalizedRenderMetrics(result)
-		actual, failed := len(result.LocalizedRenders), len(result.LocalizedRenderFailures)
+		// receipts written before an earlier attempt failed. Certify the set
+		// before counting: dedupe successes, prune failures the current set
+		// certified, and rebuild the summary from the surviving receipts.
+		actual, failed := certifyLocalizedRenderSet(result)
 		if result.RenderMetrics != nil {
 			result.RenderMetrics.Expected = result.ExpectedRenderCount
 			result.RenderMetrics.Successful = actual
@@ -394,7 +390,8 @@ func (r *Runner) completeRun(ctx context.Context, runID string, result *contract
 		}
 		if !renderSetSatisfiesExpectation(result.ExpectedRenderCount, actual, failed) {
 			r.failRunWithRetry(ctx, runID, StagePublishingDocuments,
-				fmt.Errorf("INCOMPLETE_RENDER_SET: expected=%d successful=%d failed=%d", result.ExpectedRenderCount, actual, failed))
+				fmt.Errorf("INCOMPLETE_RENDER_SET: expected=%d successful=%d failed=%d failed_ids=%s",
+					result.ExpectedRenderCount, actual, failed, renderFailureIDs(result.LocalizedRenderFailures)))
 			return nil
 		}
 	}
