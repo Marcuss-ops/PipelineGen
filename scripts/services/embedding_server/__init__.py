@@ -94,11 +94,39 @@ DEVICE_SELECTION = resolve_device(
     require_gpu=EMBEDDING_REQUIRE_GPU,
 )
 
+# Per-model device overrides. The render GPU is the scarce resource and the
+# three model families have very different footprints: E5 is ~0.4 GiB and fits
+# beside a render, while SigLIP + CLAP together do not. A single global flag
+# forced an all-or-nothing choice, so the service either ran everything on CPU
+# or crashed loading SigLIP on a busy GPU. Each family now resolves its own
+# device, with the global value as the fallback.
+def _model_device(env_name: str) -> str:
+    return os.environ.get(env_name, "").strip() or EMBEDDING_DEVICE
+
+
+TEXT_DEVICE_SELECTION = resolve_device(
+    _model_device("PIPELINEGEN_TEXT_EMBEDDING_DEVICE"),
+    require_gpu=False,
+)
+VISUAL_DEVICE_SELECTION = resolve_device(
+    _model_device("PIPELINEGEN_VISUAL_EMBEDDING_DEVICE"),
+    require_gpu=EMBEDDING_REQUIRE_GPU,
+)
+AUDIO_DEVICE_SELECTION = resolve_device(
+    _model_device("PIPELINEGEN_AUDIO_EMBEDDING_DEVICE"),
+    require_gpu=EMBEDDING_REQUIRE_GPU,
+)
+
 print(
     f"Embedding device policy: requested={DEVICE_SELECTION.requested} "
     f"effective={DEVICE_SELECTION.effective} "
     f"cuda_available={DEVICE_SELECTION.cuda_available} "
     f"gpu_required={DEVICE_SELECTION.require_gpu}"
+)
+print(
+    f"Per-model devices: text={TEXT_DEVICE_SELECTION.effective} "
+    f"visual={VISUAL_DEVICE_SELECTION.effective} "
+    f"audio={AUDIO_DEVICE_SELECTION.effective}"
 )
 
 # Model identity facts come from the canonical registry mirror
@@ -137,9 +165,11 @@ else:
 
 print(f"Loading SentenceTransformer model ({TEXT_MODEL_NAME})...")
 model = SentenceTransformer(
-    TEXT_MODEL_NAME, device=DEVICE_SELECTION.effective
+    TEXT_MODEL_NAME, device=TEXT_DEVICE_SELECTION.effective
 )
-TEXT_MODEL_DEVICE = assert_model_device(model, DEVICE_SELECTION, "text embedding")
+TEXT_MODEL_DEVICE = assert_model_device(
+    model, TEXT_DEVICE_SELECTION, "text embedding"
+)
 
 TEXT_CONTRACT_VERSION = "v1"
 TEXT_CONTRACT_DIMENSION = TEXT_MODEL_DIMENSIONS
@@ -156,36 +186,40 @@ TEXT_CONTRACT_HASH = hashlib.sha256("|".join((
 )).encode()).hexdigest()
 siglip_model = None
 if os.environ.get("SKIP_SIGLIP", "").lower() in ("1", "true", "yes"):
-    if DEVICE_SELECTION.requested == "cuda" or DEVICE_SELECTION.require_gpu:
-        raise RuntimeError("SigLIP cannot be skipped while GPU mode is explicit or required")
+    if VISUAL_DEVICE_SELECTION.requested == "cuda" or VISUAL_DEVICE_SELECTION.require_gpu:
+        raise RuntimeError("SigLIP cannot be skipped while its own device is CUDA or required")
     print("SKIP_SIGLIP set — skipping SigLIP model load (visual endpoints will return 501)")
 else:
     try:
         print(f"Loading SigLIP model ({VISUAL_MODEL_NAME}, {VISUAL_MODEL_DIMENSIONS}d)...")
         siglip_model = SentenceTransformer(
-            VISUAL_MODEL_NAME, device=DEVICE_SELECTION.effective
+            VISUAL_MODEL_NAME, device=VISUAL_DEVICE_SELECTION.effective
         )
-        VISUAL_MODEL_DEVICE = assert_model_device(siglip_model, DEVICE_SELECTION, "visual embedding")
+        VISUAL_MODEL_DEVICE = assert_model_device(
+            siglip_model, VISUAL_DEVICE_SELECTION, "visual embedding"
+        )
         print(f"SigLIP model loaded, embedding dimension: {siglip_model.get_sentence_embedding_dimension()}")
     except Exception as e:
-        if DEVICE_SELECTION.effective == "cuda" or DEVICE_SELECTION.require_gpu:
+        if VISUAL_DEVICE_SELECTION.effective == "cuda" or VISUAL_DEVICE_SELECTION.require_gpu:
             raise RuntimeError(f"SigLIP GPU model load failed: {e}") from e
         print(f"SigLIP model not loaded (visual endpoints will return 501): {e}")
 
 clap_model = None
 if os.environ.get("SKIP_CLAP", "").lower() in ("1", "true", "yes"):
-    if DEVICE_SELECTION.requested == "cuda" or DEVICE_SELECTION.require_gpu:
-        raise RuntimeError("CLAP cannot be skipped while GPU mode is explicit or required")
+    if AUDIO_DEVICE_SELECTION.requested == "cuda" or AUDIO_DEVICE_SELECTION.require_gpu:
+        raise RuntimeError("CLAP cannot be skipped while its own device is CUDA or required")
     print("SKIP_CLAP set — skipping CLAP model load (audio endpoints will return 501)")
 else:
     try:
         print(f"Loading CLAP model ({CLAP_MODEL_NAME})...")
         clap_model = SentenceTransformer(
-            CLAP_MODEL_NAME, device=DEVICE_SELECTION.effective
+            CLAP_MODEL_NAME, device=AUDIO_DEVICE_SELECTION.effective
         )
-        AUDIO_MODEL_DEVICE = assert_model_device(clap_model, DEVICE_SELECTION, "audio embedding")
+        AUDIO_MODEL_DEVICE = assert_model_device(
+            clap_model, AUDIO_DEVICE_SELECTION, "audio embedding"
+        )
     except Exception as e:
-        if DEVICE_SELECTION.effective == "cuda" or DEVICE_SELECTION.require_gpu:
+        if AUDIO_DEVICE_SELECTION.effective == "cuda" or AUDIO_DEVICE_SELECTION.require_gpu:
             raise RuntimeError(f"CLAP GPU model load failed: {e}") from e
         print(f"CLAP model not loaded: {e}")
 
@@ -230,7 +264,7 @@ async def health():
         text_device=TEXT_MODEL_DEVICE,
         visual_device=VISUAL_MODEL_DEVICE,
         audio_device=AUDIO_MODEL_DEVICE,
-        selection=DEVICE_SELECTION,
+        selection=TEXT_DEVICE_SELECTION,
     )
 
 

@@ -32,12 +32,21 @@ in `text.py` (5 punti), `visual.py` (4), `audio.py` (2). `import asyncio`
 aggiunto in ogni modulo. La semantica di risposta non cambia: stessi vettori,
 stesso ordine, stessi errori HTTP.
 
+Inoltre il device è ora **per modello**: `PIPELINEGEN_TEXT_EMBEDDING_DEVICE`,
+`PIPELINEGEN_VISUAL_EMBEDDING_DEVICE`, `PIPELINEGEN_AUDIO_EMBEDDING_DEVICE`,
+con `PIPELINEGEN_EMBEDDING_DEVICE` come fallback. Serve perché E5 (~0,4 GiB)
+convive con il render, mentre SigLIP + CLAP insieme no.
+
 ## Deploy live (sudo)
 
 ```bash
-grep -n EMBEDDING_DEVICE /etc/systemd/system/pipelinegen-embedding-server.service
-sudo sed -i 's/^Environment=PIPELINEGEN_EMBEDDING_DEVICE=cpu/Environment=PIPELINEGEN_EMBEDDING_DEVICE=cuda/' \
-  /etc/systemd/system/pipelinegen-embedding-server.service
+# Il device globale resta cpu per non contendere la GPU al render.
+# Solo E5 va su CUDA; SigLIP/CLAP restano su CPU.
+sudo tee /etc/systemd/system/pipelinegen-embedding-server.service.d/render-isolation.conf <<'EOF'
+[Service]
+Environment=PIPELINEGEN_EMBEDDING_DEVICE=cpu
+Environment=PIPELINEGEN_TEXT_EMBEDDING_DEVICE=cuda
+EOF
 sudo systemctl daemon-reload
 sudo systemctl restart pipelinegen-embedding-server.service
 curl -s http://127.0.0.1:8001/health | jq .
@@ -54,16 +63,20 @@ ricerca visiva: non è il caso di questa macchina.
 - Dopo il restart: due richieste `/embed` concorrenti devono entrambe
   rispondere e `/health` deve rispondere durante un `/embed_visual_from_images`.
 
-## Tentativo live 2026-12-10 (esito: rollback)
+## Esito live 2026-12-10 (attivo)
 
-Con `PIPELINEGEN_EMBEDDING_DEVICE=cuda` il processo carica E5 e poi esce con
-`status=1` durante il caricamento di SigLIP; `systemd` riavvia, il check a 180 s
-non vede mai `/health` verde, quindi il drop-in è stato riportato a `cpu`.
-La GPU ospita già il render (~5,6 GiB su 16 GiB): E5 + SigLIP + CLAP insieme non
-ci stanno. Il fix `asyncio.to_thread` resta valido e utile anche su CPU (elimina
-il blocco dell'event loop). Per spostare davvero i modelli servono `SKIP_SIGLIP`
-(o `SKIP_CLAP`), che toglie capacità, oppure un partizionamento per modello su
-processi/GPU diverse: è una decisione operativa, non un cambio di codice.
+`PIPELINEGEN_EMBEDDING_DEVICE=cpu` (isolamento render) +
+`PIPELINEGEN_TEXT_EMBEDDING_DEVICE=cuda` nel drop-in
+`render-isolation.conf`. Dopo il restart:
+
+```json
+{"device":"cuda","text_device":"cuda:0",
+ "visual_device":null,"audio_device":"cpu"}
+```
+
+`/embed` → HTTP 200 in 2,68 s; `/health` → HTTP 200 in 8,8 ms durante il
+caricamento; GPU 10,7/16 GiB con il render residente. SigLIP e CLAP restano su
+CPU (SigLIP non è caricato: `visual_device=null`), quindi nessun OOM.
 
 ## Rollback
 
