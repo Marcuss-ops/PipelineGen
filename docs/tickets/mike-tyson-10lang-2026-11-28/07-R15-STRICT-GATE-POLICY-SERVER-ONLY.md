@@ -1,6 +1,6 @@
 # r15: strict gate policy is configurable only in the server environment
 
-**Stato:** OPEN
+**Stato:** CLOSED (2026-12-10) — implementato e coperto da test; vedi §Chiusura
 **Priorità:** P0
 **Rilevato:** 2026-11-30, job short EN r15
 
@@ -30,3 +30,27 @@ report editoriale non era presente nel risultato pubblicato.
 
 Un run inviato dal client non può oggi imporre il gate strict. La pubblicazione
 di un job `SUCCEEDED` non dimostra quindi che il gate strict sia stato applicato.
+
+## Chiusura (2026-12-10)
+
+Il criterio è soddisfatto in `HEAD`:
+
+- **Selezione per run**: `editorial_gate_policy` è un campo del payload
+  (`internal/kernel/script/generation_envelope.go:300`,
+  `internal/capabilities/scripts/contract/model.go:121`) e viene propagato a
+  `EditorialGatePolicy` (`builder.go:540`,
+  `runner_overlay_plan_branch.go:212`, `finaljob/overlay_canvas.go:38`).
+- **Default server quando il payload tace**: `editorialGatePolicy`
+  (`overlayplan/freeze.go:198-232`) legge `PIPELINEGEN_EDITORIAL_GATE_POLICY` /
+  `VELOX_EDITORIAL_GATE_POLICY` e ricade su `warn`.
+- **Validazione dei valori**: `strict`, `warn`, `repair_then_warn`; un valore
+  invalido fallisce chiuso come `strict`, non viene ignorato.
+- **Report nella risposta del job**: `result.EditorialQualityGate` è popolato
+  (`freeze.go:135`), esposto come `editorial_quality_gate`
+  (`contract/model_result.go:176`) con `SchemaVersion = editorial-gate.v1`
+  (`editorialgate/editorial_gate.go:32`) e `Policy` dal selettore sopra.
+- **Test**: `go test ./internal/capabilities/scripts/overlayplan/ -run
+  TestEditorialGatePolicyJobOverrideAndServerFallback -count=1` → `ok`;
+  `go test ./internal/capabilities/scripts/editorialgate/ -count=1` → `ok`.
+
+Con questo, il commento dell'indice ("CLOSED") e la scheda sono allineati.

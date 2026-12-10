@@ -5,7 +5,7 @@
 **Osservato durante:** payload `totti-ilary-20261209-glitch-r8`
 **Area:** final job remoto / forwarding del Master, classificazione degli errori
 di polling (`internal/capabilities/scripts`, lane final job)
-**Stato:** aperto — mitigato con un resubmit manuale
+**Stato:** PARZIALE — classificazione Producer corretta nel working tree (2026-12-10); restano il forwarding persistito lato Master e la prova live
 
 ---
 
@@ -87,6 +87,24 @@ curl -sS "http://127.0.0.1:8000/api/jobs/job_1796846219055070354_b3ef89ea/full" 
 
 Atteso dopo il fix: il run non si chiude con `attempt 1/3` su un 404 di
 forwarding; il resubmit manuale non è più necessario.
+
+## 6-bis. Implementazione Producer (2026-12-10)
+
+Il 404 di forwarding non è più `class=unknown`. `classifyRunFailure`
+(`internal/capabilities/scripts/jobs/failure_class.go`) riconosce il messaggio
+reale della r8 (`job_not_found`, "does not match any known creator forwarding")
+e restituisce la nuova classe `job.FailureRemoteNotFound`
+(`internal/kernel/job/failure.go`), che è retryable per costruzione: il run
+deferisce l'attempt invece di chiudersi `FAILED` al primo tentativo.
+
+Test: `go test ./internal/capabilities/scripts/jobs/ ./internal/kernel/job/`
+→ `ok` (il caso è nel corpus `TestClassifyRunFailure_MeasuredMessages` con il
+messaggio r8 copiato da produzione).
+
+Residuo (lato Master, `VeloxEditiingg/DataServer`): il forwarding è già
+persistito in `creator_forwardings`, quindi l'ipotesi "mappa in memoria" del
+§3.1 è smentita; va capita la scadenza/lease che produce il 404 e va aggiunto
+il ri-submit con la STESSA chiave di idempotenza. Prova live: replay r8.
 
 ## 7. Evidenza
 

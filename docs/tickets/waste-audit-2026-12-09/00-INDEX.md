@@ -37,7 +37,7 @@ più o che aveva una premessa falsa.
 | 13 | Complessità ciclomatica, wrapper e codice morto | [13](13-complexity-and-dead-code.md) | APERTO | richiede baseline `dupl`/`cyclo` aggiornata |
 | 14 | Deriva dell'audit: affermazioni non più vere | [14](14-deriva-audit-head-vs-worktree.md) | **FATTO** (documentale) | matrice al §2, con comandi di verifica |
 | 15 | Lavoro dell'audit non committato (due repository) | [15](15-lavoro-non-committato.md) | **CHIUSO** (`7d149d33c`, `cf565186`, `5ffea28b9`) | entrambi i fix e i documenti sono in HEAD |
-| 16 | Deriva deadcode 226 vs 211: inventario e sweep | [16](16-deadcode-deriva-226-vs-211.md) | APERTO — 15 funzioni nuove attribuite, piano di sweep pronto | misura 2026-12-09 su `8decb87ba`: `226 > 211`; 13 cancellazioni + 2 cablaggi → 211 |
+| 16 | Deriva deadcode 226 vs 211: inventario e sweep | [16](16-deadcode-deriva-226-vs-211.md) | **RISOLTO NEL WORKING TREE** (2026-12-10) — 15 voci rimosse/cablate, baseline per simbolo | `make verify-deadcode` → 211/211, `✅`; `scripts/ci/deadcode-baseline.txt` (211 righe) |
 
 ---
 

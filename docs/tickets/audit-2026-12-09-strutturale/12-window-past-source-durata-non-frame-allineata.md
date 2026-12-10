@@ -4,7 +4,11 @@
 **Priorità:** P1 (render completo buttato, resubmit manuale)
 **Osservato durante:** payload `totti-ilary-20261209-glitch-r9`
 **Area:** certificazione durata clip / `finaljob` prepare / preflight
-**Stato:** risolto nel codice (`6eb76589b`) — resta la prova live al redeploy
+**Stato:** risolto nel codice (`6eb76589b`, 2026-12-10 06:57) e presente nel
+binario in esecuzione dal riavvio delle **08:13** del 2026-12-10 (tree pulito,
+`git_dirty=false`). **Prova live ancora aperta:** il run r11 (07:12) è partito
+prima del riavvio e non contiene la clip da 75.010 ms, quindi il fix non è
+stato esercitato (§7).
 
 ---
 
@@ -89,3 +93,56 @@ Test verdi: `go test ./internal/kernel/media/`,
 `go test ./internal/capabilities/script/`,
 `go test ./internal/platform/media/finaljob/...` e `go vet` sui pacchetti
    toccati.
+
+## 7. Esito operativo 2026-12-10 — r9b, r10, r11
+
+| Run | Job | Esito |
+|---|---|---|
+| r9 | `job_1796850080685967373_29a4e62f` | **FAILED** in `PUBLISHING_DOCUMENTS`: `window_past_source` sulla clip `yt_kjV3iAPKTik_307_383_v1` (75.010 ms) |
+| r9b | `job_1796852675330831666_9fd0adf2` | **SUCCEEDED** alle 22:12, Drive `1YwxjQB5mzx-kD84PSE-ezNDrEmPMSUEF`; clip sostituita con `yt_2pj0Qx8wgHA_0_58_v1` (58.000 ms) |
+| r10 | `job_1796850093878810309_da2055ac` | **SUCCEEDED** alle 21:52, Drive `13xHlWcxy6ufrneDPBldCQl8md6rWkgwP`; set di clip nuovo, senza la sorgente da 75.010 ms |
+| r11 | `job_1796885354470271666_b5ca8d46` | **SUCCEEDED** alle 07:12 del 2026-12-10: 23:18 di wall, master 29:44, Drive `1Z6uVoJt-O_tvanTG2AQKGt3x14FRhAVO`; 56 segmenti, 24 clip, glitch `amount 0.12` |
+
+Il r11 (taglio asciutto della r10) conferma che la pipeline arriva alla
+consegna senza `window_past_source`, ma **non è una prova del fix**: nel suo
+payload la clip da 75.010 ms non c'è (dell'album `yt_kjV3iAPKTik` resta solo
+`yt_kjV3iAPKTik_36_51_v1`). Il clamp frame-aligned non è stato esercitato.
+
+Al 2026-12-10 08:13 il Producer è stato riavviato su un albero pulito che
+include `6eb76589b`, quindi la prova non richiede più un deploy. Serve una
+delle due run:
+
+1. replay del payload r9
+   (`ops/jobs/totti_ilary_20261209/totti-ilary-20261209-glitch-r9.generate.json`);
+2. payload minimo con `yt_kjV3iAPKTik_307_383_v1` a 75.010 ms: la durata
+   certificata deve scendere a 75.000 ms (1.800 frame a 24 fps) e il final job
+   non deve rifiutare la finestra.
+
+## 8. Difetto collaterale del poller — `AWAIT_DELIVERY` non esportata
+
+Osservato in `submit-r9b.log:15` e `submit-r10.log:15`:
+
+```text
+_: line 117: AWAIT_DELIVERY: unbound variable
+```
+
+Non è il `window_past_source`: è il ramo `SUCCEEDED` di
+`scripts/submit-and-poll.sh`. Il poller gira dentro
+`scripts/with-velox-auth bash -c '…'`; `AWAIT_DELIVERY` era impostata nello
+script padre ma non esportata, e con `set -u` la subshell moriva appena il job
+passava a `SUCCEEDED`, prima di stampare `drive_file_id`. Effetto: un job
+consegnato sembrava fallito (r9b e r10 sono poi stati verificati a mano).
+
+Fix nel working tree (2026-12-10): `export AWAIT_DELIVERY` dopo la
+validazione, con il commento sul perché.
+
+```bash
+cd refactored
+bash -n scripts/submit-and-poll.sh   # OK
+```
+
+**Limite della verifica:** il percorso di successo non è ancora passato
+end-to-end. Il r11 è stato lanciato con un timeout di polling più corto della
+durata del job: il log finisce con `timeout in attesa del job` alle 06:53,
+mentre il job è arrivato a `SUCCEEDED` alle 07:12. Serve un job che termini
+dentro la finestra di polling per vedere il riepilogo con `drive_file_id`.

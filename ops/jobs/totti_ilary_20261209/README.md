@@ -1,6 +1,32 @@
 # Totti & Ilary — longform glitch (2026-12-09)
 
-## Consegna corrente — r8 (49 min 52 s)
+## Consegna corrente — r11 (29 min 44 s, 2026-12-10)
+
+Taglio asciutto dello stesso materiale della r10: **56 segmenti** invece di 96.
+
+- Job: `job_1796885354470271666_b5ca8d46` (SUCCEEDED 07:12, wall 23:18)
+- Drive: <https://drive.google.com/file/d/1Z6uVoJt-O_tvanTG2AQKGt3x14FRhAVO/view>
+- Durata master: 1.783.791 ms (29:44), 24 clip, glitch `amount 0.12`
+- Payload: `totti-ilary-20261209-glitch-r11.generate.json`
+- Una sola descrizione da 45 parole per ogni microclip d'apertura (la
+  `descrizione-b` è stata rimossa), nessuna descrizione dopo le clip del corpo:
+  restano i 16 capitoli da 100 parole + le 16 clip integrali.
+- Epilogo ridotto da 24 a 8 passaggi da 70 parole; target aggregato 2.520
+  parole (minimo 1.764), clip invariate (1.038 s di girato).
+- Glitch da `amount 0.22` a `0.12` (seed 7 invariato); il resto del look
+  (blur background, griglia, sottotitoli) è identico alla r10.
+
+## Riepilogo r9/r10 (2026-12-09 sera)
+
+- `r9` (`job_1796850080685967373_29a4e62f`): fallita in `PUBLISHING_DOCUMENTS`
+  per `window_past_source` sulla clip da 75.010 ms (ticket 12).
+- `r9b` (`job_1796852675330831666_9fd0adf2`): stessa storia, clip sostituita;
+  **SUCCEEDED** 22:12, Drive `1YwxjQB5mzx-kD84PSE-ezNDrEmPMSUEF`.
+- `r10` (`job_1796850093878810309_da2055ac`): struttura r8 con 8 microclip
+  d'apertura nuove; **SUCCEEDED** 21:52, Drive
+  `13xHlWcxy6ufrneDPBldCQl8md6rWkgwP`.
+
+## Consegna precedente — r8 (49 min 52 s)
 
 Video consegnato: **49 min 52 s** (2.992.666 ms), 24 clip distinte, effetto
 glitch, BGM chill (`bgm4`), sottotitoli burn.
@@ -93,3 +119,6 @@ ricodificare: erano già H.264 High 4.0, 1920x1080, 24 fps, 0 B-frame, avcC
 | `-r7` | **SUCCEEDED** (27:25); un clip dell'intro sostituito prima del submit perché `assembly_ready=false` |
 | `-r8` (primo submit) | `PUBLISHING_DOCUMENTS_FAILED`: il Master risponde 404 sul job remoto `job_7470ab38b28afb3a` (`job_id does not match any known creator forwarding`); render e artifact locali completati, nessuna consegna Drive. Ticket [11](../../docs/tickets/audit-2026-12-09-strutturale/11-remote-final-job-404.md) |
 | `-r8b` | **SUCCEEDED** (49:52), stesso payload con chiave di idempotenza nuova |
+| `-r9` | `PUBLISHING_DOCUMENTS_FAILED`: `window_past_source` su clip da 75.010 ms (ticket 12); resubmit `-r9b` SUCCEEDED |
+| `-r10` | **SUCCEEDED** (21:52), r8 con intro diverse |
+| `-r11` | **SUCCEEDED** (29:44), 56 segmenti, glitch 0.12 |

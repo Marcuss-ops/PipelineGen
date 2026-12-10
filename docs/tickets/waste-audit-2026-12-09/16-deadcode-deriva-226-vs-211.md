@@ -1,7 +1,7 @@
 # 16 — Deriva deadcode 226 vs 211: attribuzione, sweep e ratchet per simbolo
 
 **Priorità:** P1 (gate fail-closed rosso; la baseline non è attribuibile)
-**Stato:** APERTO
+**Stato:** RISOLTO NEL WORKING TREE (2026-12-10) — `make verify-deadcode` verde a 211 con baseline per simbolo; residuo: commit
 **Misura:** 2026-12-09, HEAD `8decb87ba`, `make verify-deadcode` →
 `226 unreachable production functions (max 211)`, exit 1
 **Ambito:** `refactored/` (PipelineGen). Nessuna dipendenza dal Master, dal
@@ -462,6 +462,21 @@ si applica la regola della Fase 2. Questo passo è separato perché il suo
 obiettivo è il ratchet, non la chiusura della deriva.
 
 ---
+
+## 4-bis. Chiusura (2026-12-10)
+
+Sweep eseguito e verificato:
+
+| Voce | Esito |
+|---|---|
+| 11 seam di test | cancellati; i test usano `VulkanUnsupported`, `indexedSoundEffectPool`, `finalJobAppendBaseSegmentsWithPhysical(..., nil)`, `UsableSubtitleSource` + `UsableCuesWithinWindow`, `certifiedVideoIdentities[:]`, `errors.As` su `*HTTPError` |
+| 2 funzioni del blocco post-segmenti | cancellate con `finalJobPostClip` e gli import `sort`/`mediadomain` |
+| Riparazione 311 | cablata in `migrateAll` per `targetDB == "cache"`; `queryable` espone i metodi context; il test non chiama più la funzione a mano |
+| Baseline | `scripts/ci/deadcode-baseline.txt`, 211 righe `path<TAB>simbolo`; lo script fallisce su voci nuove **e** su voci sparite, senza `head` nel ramo di errore |
+| Misura | `make verify-deadcode` → `dead-code guard: 211 unreachable production functions, all in the frozen baseline (max 211)` + `✅` |
+| Test toccati | `animreg`, `cliprender`, `detail`, `payloadcheck`, `vidrush`, `veloxsocial`, `proclock`, `toolchain`, `finaljob` (x2), `sqlite` 311 → tutti `ok` |
+
+Residuo unico: il commit della wave (il working tree è condiviso con un'altra sessione).
 
 ## 5. Criteri di accettazione
 
