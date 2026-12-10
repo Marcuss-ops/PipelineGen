@@ -5,7 +5,8 @@
 **Area:** `refactored/internal/capabilities/scripts` (alias) e
 `finaljob/final_job_payload.go`
 **Stato:** **CHIUSO** — fix `223e7f119`: un checkout pulito di `main` compila
-e il test passa. Il live `d0db500d3` include `223e7f119` e i fix asset Codex.
+e il test passa. Il live `1d0a19ff9` include `223e7f119`, `4c30233b6` e i fix
+asset Codex.
 
 ## Sintomo
 
@@ -47,12 +48,15 @@ sessione.
 
 ## Impatto
 
-- Il live `f7cdd82ac` (build 19:36Z, `/ready` ok) è precedente a
-  `e3eed6f3c` e **non** è affetto: resta installato e funzionante.
+- Il live `1d0a19ff9` (deploy 19:59Z, `/ready` ok, 0 job) include
+  `223e7f119`/`4c30233b6` e i fix asset Codex: è la mainline corretta.
+- Il live `f7cdd82ac` (19:36Z) era precedente a `e3eed6f3c` e non era
+  affetto; è stato superato da `d0db500d3` e poi da `1d0a19ff9`.
 - Il primo merge `integration/20261210b` **non** era deployabile: il build
   falliva e non produceva `bin/pipelinegen`; è stato rimosso.
-- Dopo il fix `223e7f119`, il merge `d0db500d3` (main + fix asset Codex)
-  compila ed è il live dal 19:48Z.
+- Il merge `d0db500d3` (main + fix asset Codex) compilava ed è stato live per
+  pochi minuti, poi il deploy concorrente `1d0a19ff9` lo ha sostituito con un
+  contenuto equivalente/superset.
 - Il prossimo `make build-server` da `main` fallisce il gate `clean-tree` o
   la compilazione, a seconda che il working tree contenga o meno la funzione.
 
@@ -98,3 +102,26 @@ untracked e non entra nel build.
 - Funzione non committata: `finaljob/final_job_payload.go:205`.
 - Alias: `internal/capabilities/scripts/public_aliases.go:425`.
 - Ticket gemello lato Rust: [32](32-brainrust-head-non-compila.md).
+
+## Chiusura — 2026-12-10, 20:00 UTC
+
+- `main` `223e7f119` contiene il wrapper esportato; un worktree pulito di
+  `223e7f119` esegue `go build ./cmd/... ./internal/...` senza errori.
+- Il merge `1d0a19ff9` (main + `integration/20261210b`) compila da worktree
+  pulito; `TestFinalJobStockPoolFolder` e i test dell'ordinal passano.
+- Producer live: `/ready` riporta commit `1d0a19ff9`, versione
+  `worker-calendar-v1.1.0-857-g1d0a19ff9`, `git_dirty=false`, PID `1238676`,
+  `running_jobs=0`; `/health` è `healthy`.
+- Backup del precedente `d6a65079d664`:
+  `bin/pipelinegen.bak-d6a65079d664-1959`.
+- `main` non contiene ancora il merge Codex: il commit distribuito vive nel
+  branch locale `deploy/20261210` (`1d0a19ff9`). Il consolidamento di `main`
+  resta un passo separato, da fare a working tree pulito.
+
+### Criterio di chiusura aggiornato
+
+- [x] Un checkout pulito di `main` compila.
+- [x] Il test del pool folder passa.
+- [x] `make build-server` produce `bin/pipelinegen` da albero pulito.
+- [x] Il binario è distribuito e `/ready` espone lo SHA del merge.
+- [ ] Il merge Codex è dentro `main` (oggi è solo nel branch di deploy).

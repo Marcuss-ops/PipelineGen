@@ -79,14 +79,15 @@ scritto, non nascosto.
 
 ## Deploy eseguito alle 19:38 UTC
 
-- [x] **Producer**: installato `bin/pipelinegen` dal merge `d0db500d3`
-  (sha256 `67587bd0…`, versione `worker-calendar-v1.1.0-855-gd0db500d3`),
-  che unisce la mainline corretta `223e7f119` (fix ticket 33) con i fix asset
-  Codex di `f7cdd82ac`. Backup `bin/pipelinegen.bak-f7cdd82ac` (sha
-  `3220388458…`) e `bin/pipelinegen.bak-e39122d62` (sha `4a73ea34…`).
-  `/ready`: `status=ready`, `git_commit=d0db500d3`, `git_dirty=false`, PID
-  1215865, `running_jobs=0`. Rollback: rimettere il backup e `systemctl
-  restart pipelinegen`.
+- [x] **Producer**: live `1d0a19ff9` (ramo `deploy/20261210`), sha256
+  `e697d591…`, versione `worker-calendar-v1.1.0-857-g1d0a19ff9`, PID 1238676,
+  `/ready` = `ready` con `running_jobs=0`. Contiene i nostri commit
+  (`6f8b4b9d3`, `0b4d53353`), i fix asset Codex (`f7cdd82ac`), la mainline
+  corretta (`223e7f119`, `4c30233b6`) e il fix `e3eed6f3c`. Il precedente
+  `d0db500d3` era un merge equivalente, superato da un deploy concorrente.
+  Backup: `bin/pipelinegen.bak-f7cdd82ac` (sha `3220388458…`) e
+  `bin/pipelinegen.bak-e39122d62` (sha `4a73ea34…`). Rollback: rimettere il
+  backup e `systemctl restart pipelinegen`.
 - [x] **RenderingGen**: installati `renderinggen-queue`
   (`19d9d080…`) e `renderinggen` (`a0f6a2fa…`) da `a0c414e`; entrambi
   `active`, worker `ready` con GPU Vulkan e coda in ascolto su :8081.
@@ -95,11 +96,9 @@ scritto, non nascosto.
   (`fa1ac34d…`) da un checkout pulito di `07caec1`, backup
   `bin/pipelinegen-muscles.bak-20261210-5b2db4bd` (sha `5b2db4bd…`).
   Nessun processo muscles era vivo al momento della sostituzione.
-- [ ] **Residuo manifest BrainRust**: `bin/BRAINRUST_RELEASE.json` dichiara
-  ancora la release `91da1ca2…`/v0.3.8 e lo sha vecchio di muscles. Il
-  binario è corretto e attribuibile a `07caec1`, ma `make verify-rust-binary`
-  resta rosso finché non si ricostruisce l'intero set (muscles +
-  semantic-engine + manifest) da `07caec1`. Il comando è nel ticket 32.
+- [x] **BrainRust set completo**: installati `semantic-engine`
+  (`d19c0b23…`), `pipelinegen-muscles` (`0057e6a9…`) e il manifest
+  `07caec1` con `worktree_dirty=false`; `make verify-rust-binary` è verde.
 
 ## Prossimi passi, in ordine
 
@@ -185,11 +184,13 @@ scritto, non nascosto.
 | incidente 02 | errore diagnostico | test | Producer nuovo | riparazione dati |
 
 **Conclusione onesta:** il codice di tutti i ticket raggiungibili è in `HEAD` e
-verificato; ciò che manca è la distribuzione sui tre host remoti e le misure
-live. I due residui di correttezza (`SPLIT_PREPARE`, `-ss`) sono deliberati e
-motivati, non dimenticati. Il Producer live è `e39122d62` (linea Codex), non il
-nostro `main`: il merge unificato esiste in `integration/20261210`
-(`f7cdd82ac`) e va deployato quando il retry Codex `b41784ce` termina, non
-sovrascritto alla cieca. Il job Belén/Stefano non è chiuso: il conflitto di
-identità è superato, ma il Master ha cancellato il remote job per un asset
-fallito sul Worker 57 (ticket incidente 03).
+verificato; il Producer live `1d0a19ff9` contiene i nostri commit
+(`6f8b4b9d3`, `0b4d53353`), i fix asset Codex (`f7cdd82ac`) e la mainline
+corretta (`223e7f119`, `4c30233b6`), con `/ready` e 0 job. RenderingGen
+`a0c414e` e il set BrainRust completo `07caec1` sono installati;
+`make verify-rust-binary` è verde. Restano il deploy di Master 51 / Worker 57
+(SSH non disponibile: `51.91.11.36` rifiuta le chiavi presenti), il canary
+enforce e le misure live. I due residui di correttezza (`SPLIT_PREPARE`,
+`-ss`) sono deliberati. Il job Belén/Stefano non è chiuso: il conflitto di
+identità è superato, ma il Worker 57 cancella i remote job durante
+`asset_preparation` (ticket incidente 03).

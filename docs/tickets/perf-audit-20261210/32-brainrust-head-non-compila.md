@@ -3,9 +3,9 @@
 **Data:** 2026-12-10
 **Priorità:** P0 (rendiva non riproducibile ogni build di `pipelinegen-muscles`)
 **Area:** `BrainRust/pipelinegen-muscles` (config, cut, encoder, gpu)
-**Stato:** **CHIUSO nel codice e installato** (`07caec1`), verificato con
-build e test da worktree pulita. Resta da rigenerare il manifest completo
-(`semantic-engine` + `BRAINRUST_RELEASE.json`) per il freshness gate.
+**Stato:** **CHIUSO e verificato** (`07caec1`): build e test da worktree
+pulita, set completo installato (`semantic-engine`, `pipelinegen-muscles`,
+manifest) e `make verify-rust-binary` verde.
 
 ## Sintomo
 
@@ -102,17 +102,18 @@ sha256 fa1ac34d71662cc80039ffd3f731efc1000a2cf5ce7a957a19ba768023713de0
 Con `running_jobs=0` e nessun processo `pipelinegen-muscles` vivo:
 
 ```text
-installato: /refactored/bin/pipelinegen-muscles
-sha256:     fa1ac34d71662cc80039ffd3f731efc1000a2cf5ce7a957a19ba768023713de0
-backup:     /refactored/bin/pipelinegen-muscles.bak-20261210-5b2db4bd
-            (sha256 5b2db4bd68ea4b6e5b8f625f19a775a597931ddeade03bd463791a78b7663e0e)
+installato: bin/pipelinegen-muscles      0057e6a9f72ebac1f34e2486f9b78023b186b6479e37564bb974cc21a0dcfa54
+            bin/semantic-engine             d19c0b2373ca257e1548aa10e6ab2dced340ee2bacc73521c9d443ad5f585df6
+            bin/BRAINRUST_RELEASE.json      git_sha=07caec1, worktree_dirty=false
+backup:     bin/pipelinegen-muscles.bak-20261210-fa1ac34d e
+            bin/semantic-engine.bak-20261210-pre-full
 ```
 
-Il Producer è stato riavviato nello stesso intervento (build `f7cdd82ac`),
-quindi i nuovi processi muscles partono dal binario nuovo. **Residuo:** il
-manifest `bin/BRAINRUST_RELEASE.json` è ancora quello della release
-`91da1ca2…`/v0.3.8; `make verify-rust-binary` fallirà sul `git_sha` finché
-non si esegue il build completo qui sotto (semantic-engine incluso).
+Il set è stato costruito da `/tmp/brainrust-clean-c1504f4` (checkout pulito di
+`07caec1`) con `build-semantic-engine.sh`; il primo passaggio muscles-only
+(`fa1ac34d…`) è stato sostituito dal set coerente `0057e6a9…`/`d19c0b23…`.
+Il Producer è stato riavviato dopo l'installazione e `make verify-rust-binary`
+riporta `fresh: BrainRust 07caec1` con entrambi gli SHA.
 
 ## Deploy (solo a job fermi)
 

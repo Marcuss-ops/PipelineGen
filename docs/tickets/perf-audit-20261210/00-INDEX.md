@@ -33,13 +33,13 @@ e `TestPlanAssets` verdi.
 
 Live già applicato: `media-manifest.conf` disattivato, `chronon3d-b` con
 session reuse, embedding server con SigLIP nativo e `sentencepiece` di sistema.
-Il Producer live è il merge `d0db500d3` (deploy 19:48Z, PID 1215865,
-sha256 `67587bd0…`), che unisce la mainline `223e7f119` (fix ticket 33) ai
-fix asset Codex di `f7cdd82ac`: `/ready` è `ready`, `running_jobs=0`. Sono
-stati installati anche RenderingGen `a0c414e` (queue+worker) e BrainRust
-`pipelinegen-muscles` da `07caec1` (`fa1ac34d…`), con backup dei binari
-precedenti. Resta il manifest BrainRust vecchio (`91da1ca2…`), quindi
-`make verify-rust-binary` è rosso finché non si ricostruisce il set completo.
+Il Producer live è `1d0a19ff9` (ramo `deploy/20261210`, deploy 19:59Z, PID
+1238676, sha256 `e697d591…`): contiene `6f8b4b9d3`, `0b4d53353`, i fix asset
+Codex `f7cdd82ac`, la mainline `223e7f119`/`4c30233b6` e `e3eed6f3c`;
+`/ready` è `ready` con `running_jobs=0`. Sono installati RenderingGen
+`a0c414e` (queue+worker) e il set BrainRust completo da `07caec1`
+(`semantic-engine d19c0b23…`, `pipelinegen-muscles 0057e6a9…`, manifest
+`worktree_dirty=false`); `make verify-rust-binary` è verde.
 Il retry `job_1796926146287952447_0021e023` è stato dead-letterato alle 19:11;
 il successivo `job_1796930241306232240_b41784ce` è fallito alle 19:34 con un
 **secondo** remote job `job_5c5f58e00c4f4d49` `CANCELLED` e un asset diverso
